@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ai_source_approval_arlis" model="l10n_am.ai.source.approval.packet">
+            <field name="name">RAG source approval - ARLIS official legal texts</field>
+            <field name="source_id" ref="ai_source_arlis"/>
+            <field name="owner_approval_status">pending</field>
+            <field name="legal_review_status">pending</field>
+            <field name="robots_review_status">pending</field>
+            <field name="storage_policy">metadata_only</field>
+            <field name="crawl_policy">disabled</field>
+            <field name="index_policy">disabled</field>
+            <field name="content_scope">accounting_tax_only</field>
+            <field name="allowed_url_patterns">https://www.arlis.am/*</field>
+            <field name="excluded_url_patterns">/private/&#10;/login</field>
+            <field name="notes">Owner/legal/robots approval required before ARLIS can become a RAG ingestion source.</field>
+        </record>
+
+        <record id="ai_source_approval_petekamutner" model="l10n_am.ai.source.approval.packet">
+            <field name="name">RAG source approval - Petekamutner tax authority guidance</field>
+            <field name="source_id" ref="ai_source_petekamutner"/>
+            <field name="owner_approval_status">pending</field>
+            <field name="legal_review_status">pending</field>
+            <field name="robots_review_status">pending</field>
+            <field name="storage_policy">metadata_only</field>
+            <field name="crawl_policy">disabled</field>
+            <field name="index_policy">disabled</field>
+            <field name="content_scope">accounting_tax_only</field>
+            <field name="allowed_url_patterns">https://www.petekamutner.am/*</field>
+            <field name="excluded_url_patterns">/private/&#10;/login</field>
+            <field name="notes">Owner/legal/robots approval required before Petekamutner can become a RAG ingestion source.</field>
+        </record>
+
+        <record id="ai_source_approval_datalex" model="l10n_am.ai.source.approval.packet">
+            <field name="name">RAG source approval - Datalex court and practice references</field>
+            <field name="source_id" ref="ai_source_datalex"/>
+            <field name="owner_approval_status">pending</field>
+            <field name="legal_review_status">pending</field>
+            <field name="robots_review_status">pending</field>
+            <field name="storage_policy">metadata_only</field>
+            <field name="crawl_policy">disabled</field>
+            <field name="index_policy">disabled</field>
+            <field name="content_scope">accounting_tax_only</field>
+            <field name="allowed_url_patterns">https://www.datalex.am/*</field>
+            <field name="excluded_url_patterns">/private/&#10;/login</field>
+            <field name="notes">Owner/legal/robots approval required before Datalex can become a RAG ingestion source.</field>
+        </record>
+
+        <record id="ai_source_approval_accountant" model="l10n_am.ai.source.approval.packet">
+            <field name="name">RAG source approval - Accountant.am commentary and examples</field>
+            <field name="source_id" ref="ai_source_accountant"/>
+            <field name="owner_approval_status">pending</field>
+            <field name="legal_review_status">pending</field>
+            <field name="robots_review_status">pending</field>
+            <field name="storage_policy">metadata_only</field>
+            <field name="crawl_policy">disabled</field>
+            <field name="index_policy">disabled</field>
+            <field name="content_scope">accounting_tax_only</field>
+            <field name="allowed_url_patterns">https://www.accountant.am/*</field>
+            <field name="excluded_url_patterns">/private/&#10;/login</field>
+            <field name="notes">Owner/legal/robots approval required before Accountant.am can become a RAG ingestion source.</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="external_source_profile_generic_csv_excel" model="l10n_am.external.source.profile">
+            <field name="name">Generic CSV/Excel daily finance source</field>
+            <field name="active" eval="True"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="source_family">generic</field>
+            <field name="import_mode">both</field>
+            <field name="source_of_record_role">primary_external</field>
+            <field name="expected_import_frequency">daily</field>
+            <field name="freshness_tolerance_days">1</field>
+            <field name="allow_odoo_journal_posting" eval="False"/>
+            <field name="notes">Starter profile for generic trial-balance and general-ledger CSV/Excel exports. Read-only reporting lane; Odoo journal posting remains disabled.</field>
+        </record>
+
+        <record id="external_source_profile_armenian_software" model="l10n_am.external.source.profile">
+            <field name="name">Armenian accounting software daily finance source</field>
+            <field name="active" eval="True"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="source_family">armenian_software</field>
+            <field name="import_mode">both</field>
+            <field name="source_of_record_role">primary_external</field>
+            <field name="expected_import_frequency">daily</field>
+            <field name="freshness_tolerance_days">1</field>
+            <field name="allow_odoo_journal_posting" eval="False"/>
+            <field name="notes">Starter profile for Armenian accounting software exports, including Armenian-language header aliases. Read-only reporting lane; Odoo journal posting remains disabled.</field>
+        </record>
+
+        <record id="external_source_profile_one_c" model="l10n_am.external.source.profile">
+            <field name="name">1C daily finance source</field>
+            <field name="active" eval="True"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="source_family">one_c</field>
+            <field name="import_mode">both</field>
+            <field name="source_of_record_role">primary_external</field>
+            <field name="expected_import_frequency">daily</field>
+            <field name="freshness_tolerance_days">1</field>
+            <field name="allow_odoo_journal_posting" eval="False"/>
+            <field name="notes">Starter profile for 1C/Russian trial-balance and general-ledger exports, including Cyrillic header aliases. Read-only reporting lane; Odoo journal posting remains disabled.</field>
+        </record>
+
+        <record id="external_source_profile_uae" model="l10n_am.external.source.profile">
+            <field name="name">UAE accounting software daily finance source</field>
+            <field name="active" eval="True"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="source_family">uae</field>
+            <field name="import_mode">both</field>
+            <field name="source_of_record_role">primary_external</field>
+            <field name="expected_import_frequency">daily</field>
+            <field name="freshness_tolerance_days">1</field>
+            <field name="allow_odoo_journal_posting" eval="False"/>
+            <field name="notes">Starter profile for UAE accounting software exports. Read-only reporting lane; Odoo journal posting remains disabled.</field>
+        </record>
+    </data>
+
+    <function model="l10n_am.external.source.profile" name="action_prepare_builtin_profiles"/>
+</odoo>

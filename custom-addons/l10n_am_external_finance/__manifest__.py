@@ -1,0 +1,26 @@
+{
+    "name": "Armenia - External Finance Import",
+    "version": "0.6.0",
+    "category": "Accounting/Localizations",
+    "summary": "Read-only source-of-record import lane for external trial balance and general ledger data.",
+    "depends": [
+        "l10n_am",
+        "base_import",
+        "account",
+    ],
+    "data": [
+        "security/ir.model.access.csv",
+        "data/source_intake_questions.xml",
+        "data/source_answer_templates.xml",
+        "data/source_profiles.xml",
+        "data/cron_data.xml",
+        "wizard/source_answer_import_wizard_views.xml",
+        "wizard/general_ledger_import_wizard_views.xml",
+        "wizard/trial_balance_import_wizard_views.xml",
+        "views/external_finance_views.xml",
+    ],
+    "author": "Samvel Stepanyan / Armosphera",
+    "license": "LGPL-3",
+    "installable": True,
+    "application": False,
+}

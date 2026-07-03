@@ -1,0 +1,5 @@
+posting_date,document_ref,entry_ref,journal_ref,partner_ref,account_code,account_name,line_label,debit,credit
+2026-04-05,INV-001,JE-001,SALES,Customer A,1110,Cash,Customer payment,120000,0
+2026-04-05,INV-001,JE-001,SALES,Customer A,6110,Revenue,Revenue recognition,0,120000
+2026-04-10,BILL-001,JE-002,PURCHASE,Supplier A,7130,Office expense,Office supplies,30000,0
+2026-04-10,BILL-001,JE-002,PURCHASE,Supplier A,2110,Payable,Supplier payable,0,30000

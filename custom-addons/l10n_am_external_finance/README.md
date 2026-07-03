@@ -1,0 +1,95 @@
+# Armenia External Finance Import
+
+This add-on is the optional path for companies that keep another accounting system as source of record.
+
+Status: 0.6.0. Adds a self-cleaning sample pipeline proof over the read-only trial-balance/general-ledger reporting path, plus the guarded answer-template import wizard and prior dashboard/ratio/freshness slices.
+
+The first implementation lane is read-only:
+
+- accept trial balance and general ledger imports from Armenian accounting software, 1C, UAE tools, or generic CSV/Excel;
+- expose the first-source question packet before any real source profile is created;
+- expose blank JSON answer templates for operator handoff before any real intake answers are entered;
+- validate filled answer-template JSON and create a source-intake packet for owner review;
+- run a synthetic sample pipeline proof that records counters and deletes temporary source rows;
+- capture first-source operator answers before creating a real source profile;
+- normalize rows into review tables;
+- validate period, company, currency, debit/credit balance, date/document/account traceability, account mapping, statement classification, and freshness;
+- expose reporting-ready trial-balance, general-ledger, GL document-diagnostic, Balance Sheet, Balance Sheet Presentation, Profit and Loss, financial-analysis, financial-trend, financial-ratio, and finance-dashboard SQL views for financial statement generation and analysis;
+- do not create Odoo journal entries unless a later explicit approval gate enables posting.
+
+Starter profiles:
+
+- Generic CSV/Excel daily finance source.
+- Armenian accounting software daily finance source.
+- 1C daily finance source.
+- UAE accounting software daily finance source.
+
+Each starter profile is configured for both trial balance and general ledger, prepares editable column aliases, and keeps Odoo journal posting disabled.
+
+Source intake:
+
+- The `Source Intake Questions` menu is read-only and shows the required operator/owner questions before a real intake packet is filled.
+- Required source-question records cover software identity, delivery method, file format, delimiter, export language, sample-file status, header rows, account code sample, currency source, chart alignment, TB headers, GL headers, and freshness tolerance.
+- Family-specific non-blocking questions cover Armenian software, 1C, UAE tools, and generic CSV/Excel workbooks.
+- The question registry does not create profiles, imports, mappings, batches, reports, journals, or approvals.
+- The `Source Answer Templates` menu is read-only and exposes four blank JSON templates, one per source family.
+- Template payloads include the 13 required/blocking common questions plus one family-specific guidance question, with every `answer` value left blank.
+- Answer templates do not fill intake packets, create profiles, import files, create mappings, confirm batches, publish reports, post journals, or approve a source.
+- The `Import Answer Template` wizard validates a filled JSON template and creates only a `Source Intake` record with `approval_status = answers_collected`.
+- Imported intake packets remain in owner-review state until the owner explicitly approves them.
+- The import wizard does not create source profiles, import source rows, create mappings, confirm batches, publish reports, post journals, or approve a source.
+- The `Source Intake` menu records the real software/export contract before adapters are built.
+- Required answers cover software identity, cadence, delivery method, file format, sample-file availability, header-row status, sample account code, currency source, chart-alignment status, and TB/GL headers.
+- Readiness statuses distinguish missing answers, owner review, ready-for-profile, profile-created, and blocked-by-owner.
+- Creating a source profile from intake requires all required answers plus owner approval.
+- The created source profile keeps Odoo journal posting disabled and does not import files, create account mappings, post journals, or publish reports.
+
+Freshness gate:
+
+- Source profiles can be marked as primary external source-of-record profiles.
+- Daily starter profiles use a one-day freshness tolerance.
+- The latest confirmed read-only import run is tracked on the profile.
+- Profiles are missing/current/stale/not-required before downstream statement consumers rely on them.
+- The gate does not fetch source files, call APIs, post journals, or change confirmed source data.
+- A daily cron (`ir_cron_external_finance_freshness_check`) re-evaluates the gate on every primary profile by invalidating the ORM cache. **The cron does not fetch source files, call external APIs, post journals, or create new report rows.**
+
+Reporting readiness:
+
+- The `Reporting Readiness` menu is read-only.
+- It derives rows from source profiles, confirmed import runs, report rows, and financial statement summary rows.
+- It blocks consumers with missing source data, stale source data, or missing statement summary.
+- It becomes ready only when the latest external source dataset is current and statement summary rows exist.
+
+Financial ratios and dashboard (Phase 2):
+
+- `Financial Ratios` menu exposes `l10n_am_external_financial_ratio` — a flat per-(batch, ratio_code) snapshot of current_ratio, debt_to_equity, net_profit_margin, equity_to_assets, working_capital_ratio, return_on_assets, etc. Pre-filtered to reporting_ready batches.
+- `Finance Dashboard` menu exposes `l10n_am_external_finance_dashboard` — one row per primary source profile, with freshness status, latest period end, totals (assets, liabilities, equity), and the three headline ratios as columns. Designed for a finance-team view.
+
+Statement consumers:
+
+- The `Balance Sheet` and `Profit and Loss` menus are read-only.
+- They derive from the financial statement summary view and join the reporting-readiness view.
+- They only show rows where reporting readiness is true for the latest confirmed dataset.
+- They do not create Odoo accounts, journals, moves, filings, or copied report packages.
+- The `Balance Sheet Presentation` menu adds subtotals, current-period result, liabilities/equity including current result, and a balance-check row without posting retained earnings.
+
+Financial analysis:
+
+- The `Financial Analysis` menu is read-only.
+- It derives scale, liquidity, leverage, profitability, and reconciliation metrics from report-ready statement summaries.
+- It includes current-period result in the equity bridge so external datasets can be checked before a full retained-earnings layout is approved.
+- It does not post journals, create accounts, copy report packages, or bypass reporting readiness.
+
+Financial trends:
+
+- The `Financial Trends` menu is read-only.
+- It derives prior-period, current-period, delta, percent-change, and trend-status values from confirmed historical datasets for the same source profile.
+- It only exposes trend rows while the latest profile dataset is reporting-ready.
+- It does not post journals, create accounts, copy report packages, or bypass reporting readiness.
+
+Sample pipeline proof:
+
+- The `Run Sample Pipeline Proof` menu creates temporary trial-balance and general-ledger source profiles, mappings, runs, batches, and lines.
+- It confirms two trial-balance batches and one balanced general-ledger batch, queries the reporting, statement, analysis, ratio, trend, and dashboard-adjacent views, then deletes all temporary source rows.
+- The persisted `Pipeline Proofs` record keeps only counters and cleanup deltas.
+- The proof fails unless temporary profile/run/batch/line/mapping counts return to their starting values, account.move/account.move.line counts stay unchanged, journal posting is not attempted, GL document groups are balanced, and downstream statement/report rows are produced.

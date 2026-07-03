@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_l10n_am_ai_source_user,l10n_am.ai.source user,model_l10n_am_ai_source,base.group_user,1,1,1,0
+access_l10n_am_ai_source_approval_packet_user,l10n_am.ai.source.approval.packet user,model_l10n_am_ai_source_approval_packet,base.group_user,1,1,1,0
+access_l10n_am_ai_memory_reference_user,l10n_am.ai.memory.reference user,model_l10n_am_ai_memory_reference,base.group_user,1,1,1,0
+access_l10n_am_ai_backend_user,l10n_am.ai.backend user,model_l10n_am_ai_backend,base.group_user,1,1,1,0
+access_l10n_am_ai_readiness_check_user,l10n_am.ai.readiness.check user,model_l10n_am_ai_readiness_check,base.group_user,1,1,1,0
+access_l10n_am_ai_copilot_request_user,l10n_am.ai.copilot.request user,model_l10n_am_ai_copilot_request,base.group_user,1,1,1,0
+access_l10n_am_ai_copilot_response_user,l10n_am.ai.copilot.response user,model_l10n_am_ai_copilot_response,base.group_user,1,0,0,0
+access_l10n_am_ai_copilot_tool_call_user,l10n_am.ai.copilot.tool_call user,model_l10n_am_ai_copilot_tool_call,base.group_user,1,1,1,0
+access_l10n_am_ai_provider_config_user,l10n_am.ai.provider.config user,model_l10n_am_ai_provider_config,base.group_user,1,1,1,0
+access_l10n_am_ai_provider_policy_user,l10n_am.ai.provider.policy user,model_l10n_am_ai_provider_policy,base.group_user,1,1,1,0

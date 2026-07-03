@@ -1,0 +1,703 @@
+{
+  "evaluation": {
+    "checks": [
+      {
+        "detail": "local=a3da9339068feed08b4cc7f2171a8b0f57a53f57 remote=a3da9339068feed08b4cc7f2171a8b0f57a53f57",
+        "name": "upstream_odoo_19_sync",
+        "status": "pass"
+      },
+      {
+        "detail": "626 add-ons; 221 l10n_* add-ons",
+        "name": "upstream_addons_inventory",
+        "status": "pass"
+      },
+      {
+        "detail": "modules=650, l10n=221, accounting_l10n=207, custom=6/6, catalog_head=a3da9339068feed08b4cc7f2171a8b0f57a53f57, checker_head=a3da9339068feed08b4cc7f2171a8b0f57a53f57, deps_resolved=True, gates_pass=True",
+        "name": "odoo_module_catalog_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "all expected custom manifests exist",
+        "name": "custom_module_manifests",
+        "status": "pass"
+      },
+      {
+        "detail": "account and Armenia modules installed",
+        "name": "live_module_install_state",
+        "status": "pass"
+      },
+      {
+        "detail": "live versions match custom manifests",
+        "name": "custom_module_version_alignment",
+        "status": "pass"
+      },
+      {
+        "detail": "all expected custom tables/views exist",
+        "name": "custom_tables_and_views",
+        "status": "pass"
+      },
+      {
+        "detail": "draft file accounts=92, groups=24, tax groups=4, taxes=4, fiscal positions=2",
+        "name": "chart_development_template_files",
+        "status": "pass"
+      },
+      {
+        "detail": "duplicate_codes=0, non_digit=0, non_4_digit=0, required_accounts=10/10, required_taxes=2/2, required_families=6/6, group_overlaps=0, tax_country_mismatches=0, fiscal_positions=2",
+        "name": "chart_development_integrity",
+        "status": "pass"
+      },
+      {
+        "detail": "0 accountant-approved validated chart source(s)",
+        "name": "chart_accountant_approval_gate",
+        "status": "blocked"
+      },
+      {
+        "detail": "proofs=1, latest=passed, chart=am, accounts=101, taxes=4, missing_required=0, rollback_confirmed=true, pos_receivable=1310",
+        "name": "chart_load_proof_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "mappings=11, active=11, vat=6, profit_tax=4, employee_income_tax=1, metadata_only=11, tax_template_id_rows=7, account_code_rows=11",
+        "name": "tax_report_mapping_catalog",
+        "status": "pass"
+      },
+      {
+        "detail": "required=11, approved=0, needs_review=11, account_report_implemented=0, blocks_production=11",
+        "name": "tax_report_cpa_approval_gate",
+        "status": "blocked"
+      },
+      {
+        "detail": "return_models=1, line_models=1, safety_fields=3, filed_state_options=0, returns=0, reviewed=0, unblocked=0, filing_attempted=0, report_actions=3, report_templates=3, wizard_actions=3, wizard_views=3",
+        "name": "tax_return_audit_only_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "documents=0, operator_upload_rows=0, document_models=1, line_models=1, ubl_models=1, safety_fields=6, unblocked=0, src_attempted=0, pki_attempted=0, provider_upload_attempted=0, wizard_actions=1, wizard_views=1, safe_access_rules=1",
+        "name": "einvoice_local_generator_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "sources ready=0, embedding ready=0, generation ready=0, model calls allowed=0",
+        "name": "ai_rag_activation_gate",
+        "status": "blocked"
+      },
+      {
+        "detail": "requests=1, blocked=1, ready=0, latest=blocked, latest ready sources=0, embedding=0, generation=0, model_call=false, crawl=false, index=false, accounting_mutation=false, journal_posting=false, filing=false",
+        "name": "ai_copilot_request_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "policies=1, blocked=1, metadata_ready=0, activation_ready=0, latest=blocked, source_policy=blocked, backend_policy=blocked, ready sources=0, embedding=0, generation=0, enterprise=0, crawl=false, index=false, model_call=false, credentials_stored=false, accounting_mutation_allowed=false, journal_posting_allowed=false, filing_allowed=false",
+        "name": "ai_provider_policy_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "intakes=0, ready_for_profile=0, profile_created=0, missing_answers=0",
+        "name": "external_finance_source_intake_gate",
+        "status": "blocked"
+      },
+      {
+        "detail": "questions=17, active=17, required=13, blocking=13, all_family=13, family_specific_families=4, required_keys=13, required_fields=13",
+        "name": "external_finance_source_question_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "templates=4, active=4, families=4, both_mode=4, min_questions=14, min_required=13, min_blocking=13, min_family_guidance=1",
+        "name": "external_finance_answer_template_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "models=1, views=1, actions=1, safe_access_rules=1",
+        "name": "external_finance_answer_import_wizard_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "proofs=1, latest=passed, cleanup=true, journal_posting=false, temp_profiles=2, temp_runs=3, temp_batches=3, temp_lines=20, tb_reports=14, gl_reports=6, summary=19, ready=2, balance_sheet=8, p_l=4, analysis=20, ratios=6, trends=30, cleanup_deltas_clean=True",
+        "name": "external_finance_sample_pipeline_proof_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "profiles=3, active=3, camt=1, mt940=1, csv=1, runs=0, lines=0, matches=0",
+        "name": "bank_statement_import_lane",
+        "status": "pass"
+      },
+      {
+        "detail": "profiles=4, column maps=393, runs=0, confirmed batches=0, journal posting enabled=0",
+        "name": "external_finance_source_of_record_lane",
+        "status": "pass"
+      },
+      {
+        "detail": "source-of-record profiles=4, current=0, missing=4, stale=0",
+        "name": "external_finance_freshness_gate",
+        "status": "blocked"
+      },
+      {
+        "detail": "rows=4, ready=0, missing_source=4, stale_source=0, missing_summary=0",
+        "name": "external_finance_reporting_readiness_gate",
+        "status": "blocked"
+      },
+      {
+        "detail": "reporting_ready=0, balance_sheet_rows=0, profit_loss_rows=0",
+        "name": "external_finance_statement_consumer_gate",
+        "status": "blocked"
+      },
+      {
+        "detail": "reporting_ready=0, balance_sheet_presentation_rows=0",
+        "name": "external_finance_balance_sheet_presentation_gate",
+        "status": "blocked"
+      },
+      {
+        "detail": "reporting_ready=0, financial_analysis_metric_rows=0",
+        "name": "external_finance_analysis_metric_gate",
+        "status": "blocked"
+      },
+      {
+        "detail": "reporting_ready=0, financial_ratio_rows=0",
+        "name": "external_finance_ratio_gate",
+        "status": "blocked"
+      },
+      {
+        "detail": "reporting_ready=0, financial_trend_rows=0",
+        "name": "external_finance_trend_gate",
+        "status": "blocked"
+      },
+      {
+        "detail": "source-of-record profiles=4, dashboard_rows=4, freshness_cron_rows=1",
+        "name": "external_finance_dashboard_cron_gate",
+        "status": "pass"
+      }
+    ],
+    "overall": "development_ready_blocked_by_owner_gates"
+  },
+  "filesystem": {
+    "chart_template_files": {
+      "accounts": 92,
+      "duplicate_code_groups": 0,
+      "errors": [],
+      "fiscal_positions": 2,
+      "group_overlap_pairs": 0,
+      "groups": 24,
+      "non_4_digit_codes": 0,
+      "non_digit_codes": 0,
+      "query_ok": true,
+      "required_accounts_present": 10,
+      "required_families_present": 6,
+      "required_taxes_present": 2,
+      "tax_country_mismatches": 0,
+      "tax_groups": 4,
+      "taxes": 4
+    },
+    "custom_modules": {
+      "l10n_am": {
+        "application": false,
+        "auto_install": [
+          "account"
+        ],
+        "data": [
+          "data/account_data.xml",
+          "data/tax_report_mappings.xml",
+          "security/ir.model.access.csv",
+          "views/chart_source_views.xml",
+          "wizard/chart_source_import_wizard_views.xml"
+        ],
+        "depends": [
+          "account"
+        ],
+        "exists": true,
+        "installable": true,
+        "name": "Armenia - Accounting",
+        "version": "0.2.3"
+      },
+      "l10n_am_ai": {
+        "application": false,
+        "auto_install": null,
+        "data": [
+          "security/ir.model.access.csv",
+          "data/ai_sources.xml",
+          "data/ai_source_approval_packets.xml",
+          "data/ai_backends.xml",
+          "data/ai_provider_policies.xml",
+          "views/ai_source_views.xml"
+        ],
+        "depends": [
+          "l10n_am",
+          "mail"
+        ],
+        "exists": true,
+        "installable": true,
+        "name": "Armenia - Accounting and Tax AI",
+        "version": "0.4.0"
+      },
+      "l10n_am_bank_import": {
+        "application": false,
+        "auto_install": null,
+        "data": [
+          "security/ir.model.access.csv",
+          "data/bank_statement_profiles.xml",
+          "views/bank_statement_views.xml",
+          "wizard/bank_statement_import_wizard_views.xml"
+        ],
+        "depends": [
+          "l10n_am",
+          "l10n_am_external_finance",
+          "account"
+        ],
+        "exists": true,
+        "installable": true,
+        "name": "Armenia - Bank Statement Import",
+        "version": "0.1.1"
+      },
+      "l10n_am_einvoice": {
+        "application": false,
+        "auto_install": null,
+        "data": [
+          "security/ir.model.access.csv",
+          "reports/einvoice_report_views.xml",
+          "views/einvoice_views.xml",
+          "wizard/einvoice_generate_wizard_views.xml"
+        ],
+        "depends": [
+          "l10n_am",
+          "l10n_am_external_finance",
+          "account"
+        ],
+        "exists": true,
+        "installable": true,
+        "name": "Armenia - E-Invoice (UBL 2.1)",
+        "version": "0.1.1"
+      },
+      "l10n_am_external_finance": {
+        "application": false,
+        "auto_install": null,
+        "data": [
+          "security/ir.model.access.csv",
+          "data/source_intake_questions.xml",
+          "data/source_answer_templates.xml",
+          "data/source_profiles.xml",
+          "data/cron_data.xml",
+          "wizard/source_answer_import_wizard_views.xml",
+          "wizard/general_ledger_import_wizard_views.xml",
+          "wizard/trial_balance_import_wizard_views.xml",
+          "views/external_finance_views.xml"
+        ],
+        "depends": [
+          "l10n_am",
+          "base_import",
+          "account"
+        ],
+        "exists": true,
+        "installable": true,
+        "name": "Armenia - External Finance Import",
+        "version": "0.6.0"
+      },
+      "l10n_am_tax": {
+        "application": false,
+        "auto_install": null,
+        "data": [
+          "security/ir.model.access.csv",
+          "reports/templates/tax_return_templates.xml",
+          "reports/tax_return_report_views.xml",
+          "views/tax_return_views.xml",
+          "wizard/vat_return_wizard_views.xml",
+          "wizard/profit_tax_wizard_views.xml",
+          "wizard/employee_withholding_wizard_views.xml"
+        ],
+        "depends": [
+          "l10n_am",
+          "l10n_am_external_finance",
+          "account"
+        ],
+        "exists": true,
+        "installable": true,
+        "name": "Armenia - Tax Reports",
+        "version": "0.1.1"
+      }
+    },
+    "module_catalog": {
+      "all_dependencies_resolved": true,
+      "all_gates_pass": true,
+      "custom_expected_module_count": 6,
+      "custom_module_count": 6,
+      "error": "",
+      "exists": true,
+      "gates": {
+        "custom_dependencies_resolved": "pass",
+        "custom_modules_separate": "pass",
+        "reference_localizations_present": "pass",
+        "upstream_checkout_current": "pass",
+        "upstream_localization_inventory": "pass",
+        "upstream_module_inventory": "pass",
+        "upstream_worktree_clean": "pass"
+      },
+      "generated_at": "2026-07-03T19:17:11.729975+00:00",
+      "git_local_head": "a3da9339068feed08b4cc7f2171a8b0f57a53f57",
+      "git_remote_19_head": "a3da9339068feed08b4cc7f2171a8b0f57a53f57",
+      "missing_dependencies": [],
+      "missing_expected_modules": [],
+      "path": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-module-catalog-latest.json",
+      "query_ok": true,
+      "synchronized_with_remote_19": true,
+      "upstream_accounting_localization_count": 207,
+      "upstream_localization_count": 221,
+      "upstream_module_count": 650,
+      "upstream_tax_report_data_count": 90,
+      "upstream_template_dir_count": 125,
+      "upstream_worktree_clean": true
+    },
+    "upstream_addon_count": 626,
+    "upstream_addons_path_exists": true,
+    "upstream_l10n_addon_count": 221
+  },
+  "generated_at": "2026-07-03T19:18:09.354923+00:00",
+  "git": {
+    "errors": {
+      "local_head": "",
+      "remote_head": ""
+    },
+    "local_branch": "19.0",
+    "local_commit": "a3da9339068feed08b4cc7f2171a8b0f57a53f57\t2026-07-03T14:29:42Z\t[FIX] mrp_account: branch MO validation with main company component",
+    "local_head": "a3da9339068feed08b4cc7f2171a8b0f57a53f57",
+    "remote_19_head": "a3da9339068feed08b4cc7f2171a8b0f57a53f57",
+    "remote_check_ok": true,
+    "synchronized_with_remote_19": true
+  },
+  "root": "/Users/samvelstepanyan/Documents/Odoo Arm",
+  "runtime": {
+    "ai_backends": {
+      "model_calls_allowed": "0",
+      "query_ok": true,
+      "ready": "0",
+      "ready_embedding": "0",
+      "ready_generation": "0",
+      "total": "10"
+    },
+    "ai_copilot_requests": {
+      "blocked": "1",
+      "latest_accounting_record_mutation_attempted": "false",
+      "latest_crawl_attempted": "false",
+      "latest_filing_submission_attempted": "false",
+      "latest_index_attempted": "false",
+      "latest_journal_posting_attempted": "false",
+      "latest_model_calls_attempted": "false",
+      "latest_ready_embedding_backend_count": "0",
+      "latest_ready_generation_backend_count": "0",
+      "latest_ready_source_count": "0",
+      "latest_state": "blocked",
+      "query_ok": true,
+      "ready": "0",
+      "total": "1"
+    },
+    "ai_provider_policies": {
+      "blocked": "1",
+      "latest_accounting_record_mutation_allowed": "false",
+      "latest_backend_policy_status": "blocked",
+      "latest_crawl_attempted": "false",
+      "latest_credentials_stored": "false",
+      "latest_filing_submission_allowed": "false",
+      "latest_index_attempted": "false",
+      "latest_journal_posting_allowed": "false",
+      "latest_model_calls_attempted": "false",
+      "latest_ready_embedding_backend_count": "0",
+      "latest_ready_enterprise_backend_count": "0",
+      "latest_ready_generation_backend_count": "0",
+      "latest_ready_source_count": "0",
+      "latest_source_policy_status": "blocked",
+      "latest_state": "blocked",
+      "query_ok": true,
+      "ready_for_activation": "0",
+      "ready_metadata_only": "0",
+      "total": "1"
+    },
+    "ai_sources": {
+      "approved": "0",
+      "crawl_allowed": "0",
+      "index_allowed": "0",
+      "query_ok": true,
+      "ready": "0",
+      "total": "4"
+    },
+    "bank_statement_import": {
+      "active_profiles": "3",
+      "camt_profiles": "1",
+      "csv_profiles": "1",
+      "lines": "0",
+      "matches": "0",
+      "mt940_profiles": "1",
+      "profiles": "3",
+      "query_ok": true,
+      "runs": "0"
+    },
+    "chart_load_proof": {
+      "latest_account_count": "101",
+      "latest_chart_template_code": "am",
+      "latest_missing_required_code_count": "0",
+      "latest_pos_receivable_code": "1310",
+      "latest_purchase_tax_name": "VAT 20%",
+      "latest_rollback_confirmed": "true",
+      "latest_sale_tax_name": "VAT 20%",
+      "latest_state": "passed",
+      "latest_tax_count": "4",
+      "query_ok": true,
+      "total": "1"
+    },
+    "chart_sources": {
+      "accountant_approved_validated": "0",
+      "query_ok": true,
+      "total": "0",
+      "validated": "0"
+    },
+    "einvoice_module": {
+      "document_line_models": "1",
+      "document_models": "1",
+      "document_rows": "0",
+      "operator_upload_rows": "0",
+      "pki_signing_attempted_rows": "0",
+      "provider_upload_attempted_rows": "0",
+      "query_ok": true,
+      "safe_document_access_rules": "1",
+      "safety_fields": "6",
+      "src_submission_attempted_rows": "0",
+      "ubl_generator_models": "1",
+      "unblocked_document_rows": "0",
+      "wizard_actions": "1",
+      "wizard_views": "1"
+    },
+    "errors": {
+      "ai_backends": "",
+      "ai_copilot_requests": "",
+      "ai_provider_policies": "",
+      "ai_sources": "",
+      "bank_statement_import": "",
+      "chart_load_proof": "",
+      "chart_sources": "",
+      "einvoice_module": "",
+      "external_answer_import_wizard": "",
+      "external_answer_templates": "",
+      "external_finance": "",
+      "external_pipeline_proof": "",
+      "external_source_questions": "",
+      "modules": "",
+      "tables": "",
+      "tax_report_mappings": "",
+      "tax_return_module": ""
+    },
+    "existing_custom_tables": [
+      "l10n_am_ai_backend",
+      "l10n_am_ai_copilot_request",
+      "l10n_am_ai_copilot_response",
+      "l10n_am_ai_copilot_tool_call",
+      "l10n_am_ai_memory_reference",
+      "l10n_am_ai_provider_config",
+      "l10n_am_ai_provider_policy",
+      "l10n_am_ai_readiness_check",
+      "l10n_am_ai_source",
+      "l10n_am_ai_source_approval_packet",
+      "l10n_am_bank_statement_line",
+      "l10n_am_bank_statement_match",
+      "l10n_am_bank_statement_profile",
+      "l10n_am_bank_statement_run",
+      "l10n_am_chart_load_proof",
+      "l10n_am_chart_source",
+      "l10n_am_chart_source_line",
+      "l10n_am_einvoice_document",
+      "l10n_am_einvoice_document_line",
+      "l10n_am_einvoice_generate_wizard",
+      "l10n_am_external_account_map",
+      "l10n_am_external_balance_sheet_line",
+      "l10n_am_external_balance_sheet_presentation_line",
+      "l10n_am_external_column_map",
+      "l10n_am_external_finance_dashboard",
+      "l10n_am_external_financial_analysis_metric",
+      "l10n_am_external_financial_ratio",
+      "l10n_am_external_financial_statement_summary_line",
+      "l10n_am_external_financial_trend_line",
+      "l10n_am_external_general_ledger_document_diagnostic",
+      "l10n_am_external_general_ledger_report_line",
+      "l10n_am_external_import_batch",
+      "l10n_am_external_import_line",
+      "l10n_am_external_import_run",
+      "l10n_am_external_pipeline_proof",
+      "l10n_am_external_profit_loss_line",
+      "l10n_am_external_reporting_readiness_line",
+      "l10n_am_external_source_answer_template",
+      "l10n_am_external_source_intake",
+      "l10n_am_external_source_profile",
+      "l10n_am_external_source_question",
+      "l10n_am_external_trial_balance_report_line",
+      "l10n_am_tax_employee_wizard",
+      "l10n_am_tax_profit_wizard",
+      "l10n_am_tax_report_mapping",
+      "l10n_am_tax_return",
+      "l10n_am_tax_return_line",
+      "l10n_am_tax_vat_return_wizard"
+    ],
+    "external_answer_import_wizard": {
+      "actions": "1",
+      "models": "1",
+      "query_ok": true,
+      "safe_access_rules": "1",
+      "views": "1"
+    },
+    "external_answer_templates": {
+      "active": "4",
+      "both_mode": "4",
+      "min_blocking": "13",
+      "min_family_guidance": "1",
+      "min_questions": "14",
+      "min_required": "13",
+      "query_ok": true,
+      "source_families": "4",
+      "total": "4"
+    },
+    "external_finance": {
+      "balance_sheet_presentation_rows": "0",
+      "balance_sheet_rows": "0",
+      "column_maps": "393",
+      "confirmed_batches": "0",
+      "current_source_record_profiles": "0",
+      "finance_dashboard_rows": "4",
+      "financial_analysis_metric_rows": "0",
+      "financial_ratio_rows": "0",
+      "financial_statement_summary_rows": "0",
+      "financial_trend_rows": "0",
+      "freshness_cron_rows": "1",
+      "general_ledger_report_rows": "0",
+      "import_runs": "0",
+      "journal_posting_enabled_profiles": "0",
+      "missing_answer_source_intakes": "0",
+      "missing_source_record_profiles": "4",
+      "profile_created_source_intakes": "0",
+      "profit_loss_rows": "0",
+      "query_ok": true,
+      "ready_source_intakes": "0",
+      "reporting_missing_source_rows": "4",
+      "reporting_missing_summary_rows": "0",
+      "reporting_readiness_rows": "4",
+      "reporting_ready_rows": "0",
+      "reporting_stale_source_rows": "0",
+      "source_intakes": "0",
+      "source_profiles": "4",
+      "source_record_profiles": "4",
+      "stale_source_record_profiles": "0",
+      "trial_balance_report_rows": "0"
+    },
+    "external_pipeline_proof": {
+      "latest_account_move_count_delta": "0",
+      "latest_account_move_line_count_delta": "0",
+      "latest_balance_sheet_presentation_rows": "22",
+      "latest_balance_sheet_rows": "8",
+      "latest_batch_count_delta": "0",
+      "latest_cleanup_confirmed": "true",
+      "latest_financial_analysis_metric_rows": "20",
+      "latest_financial_ratio_rows": "6",
+      "latest_financial_trend_rows": "30",
+      "latest_general_ledger_batches_confirmed": "1",
+      "latest_general_ledger_report_rows": "6",
+      "latest_gl_document_groups": "3",
+      "latest_gl_unbalanced_document_groups": "0",
+      "latest_journal_posting_attempted": "false",
+      "latest_line_count_delta": "0",
+      "latest_mapping_count_delta": "0",
+      "latest_profile_count_delta": "0",
+      "latest_profit_loss_rows": "4",
+      "latest_reporting_ready_rows": "2",
+      "latest_run_count_delta": "0",
+      "latest_state": "passed",
+      "latest_statement_summary_rows": "19",
+      "latest_temporary_batches_created": "3",
+      "latest_temporary_lines_created": "20",
+      "latest_temporary_mappings_created": "14",
+      "latest_temporary_profiles_created": "2",
+      "latest_temporary_runs_created": "3",
+      "latest_trial_balance_batches_confirmed": "2",
+      "latest_trial_balance_report_rows": "14",
+      "passed": "1",
+      "query_ok": true,
+      "total": "1"
+    },
+    "external_source_questions": {
+      "active": "17",
+      "all_family": "13",
+      "blocking": "13",
+      "family_specific_families": "4",
+      "query_ok": true,
+      "required": "13",
+      "required_question_keys": "13",
+      "required_target_fields": "13",
+      "total": "17"
+    },
+    "missing_custom_tables": [],
+    "module_query_ok": true,
+    "module_rows": [
+      {
+        "latest_version": "19.0.1.4",
+        "name": "account",
+        "state": "installed"
+      },
+      {
+        "latest_version": "19.0.0.2.3",
+        "name": "l10n_am",
+        "state": "installed"
+      },
+      {
+        "latest_version": "19.0.0.4.0",
+        "name": "l10n_am_ai",
+        "state": "installed"
+      },
+      {
+        "latest_version": "19.0.0.1.1",
+        "name": "l10n_am_bank_import",
+        "state": "installed"
+      },
+      {
+        "latest_version": "19.0.0.1.1",
+        "name": "l10n_am_einvoice",
+        "state": "installed"
+      },
+      {
+        "latest_version": "19.0.0.6.0",
+        "name": "l10n_am_external_finance",
+        "state": "installed"
+      },
+      {
+        "latest_version": "19.0.0.1.1",
+        "name": "l10n_am_tax",
+        "state": "installed"
+      }
+    ],
+    "odoo_version": "Odoo Server 19.0-20260630",
+    "odoo_version_error": "",
+    "table_query_ok": true,
+    "tax_report_mappings": {
+      "account_report_implemented": "0",
+      "active": "11",
+      "approved": "0",
+      "blocks_production": "11",
+      "employee_income_tax": "1",
+      "metadata_only": "11",
+      "needs_cpa_review": "11",
+      "profit_tax": "4",
+      "query_ok": true,
+      "required_for_certification": "11",
+      "total": "11",
+      "vat": "6",
+      "with_account_codes": "11",
+      "with_tax_template_ids": "7"
+    },
+    "tax_return_module": {
+      "filed_state_options": "0",
+      "filing_attempted_rows": "0",
+      "query_ok": true,
+      "report_actions": "3",
+      "report_templates": "3",
+      "return_line_models": "1",
+      "return_models": "1",
+      "return_rows": "0",
+      "reviewed_rows": "0",
+      "safety_fields": "3",
+      "unblocked_return_rows": "0",
+      "wizard_actions": "3",
+      "wizard_views": "3"
+    }
+  }
+}

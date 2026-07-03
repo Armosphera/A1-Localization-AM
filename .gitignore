@@ -1,0 +1,23 @@
+/.venv/
+/data/
+/logs/
+/.DS_Store
+*.pyc
+__pycache__/
+
+.gstack/
+
+# Odoo 19 source fork — vendored dependency, not part of this repo's
+# review surface. 1.3 GB of upstream/odoo/ would dominate every diff
+# without adding anything reviewable.
+upstream/
+
+# Postgres data dir from compose; not part of review surface.
+/var/lib/postgresql/
+
+# Local runtime artifacts
+*.log
+.env
+.envrc
+.DS_Store
+*.swp

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ai_source_arlis" model="l10n_am.ai.source">
+            <field name="name">ARLIS official legal texts</field>
+            <field name="url">https://www.arlis.am</field>
+            <field name="source_type">law</field>
+            <field name="authority_rank">10</field>
+            <field name="crawl_allowed">False</field>
+            <field name="index_allowed">False</field>
+            <field name="notes">Metadata-only seed. Crawling and indexing require owner approval.</field>
+        </record>
+        <record id="ai_source_petekamutner" model="l10n_am.ai.source">
+            <field name="name">Petekamutner tax authority guidance</field>
+            <field name="url">https://www.petekamutner.am</field>
+            <field name="source_type">tax_authority</field>
+            <field name="authority_rank">20</field>
+            <field name="crawl_allowed">False</field>
+            <field name="index_allowed">False</field>
+            <field name="notes">Metadata-only seed. Crawling and indexing require owner approval.</field>
+        </record>
+        <record id="ai_source_datalex" model="l10n_am.ai.source">
+            <field name="name">Datalex court and practice references</field>
+            <field name="url">https://www.datalex.am</field>
+            <field name="source_type">court</field>
+            <field name="authority_rank">30</field>
+            <field name="crawl_allowed">False</field>
+            <field name="index_allowed">False</field>
+            <field name="notes">Metadata-only seed. Crawling and indexing require owner approval.</field>
+        </record>
+        <record id="ai_source_accountant" model="l10n_am.ai.source">
+            <field name="name">Accountant.am commentary and examples</field>
+            <field name="url">https://www.accountant.am</field>
+            <field name="source_type">commentary</field>
+            <field name="authority_rank">40</field>
+            <field name="crawl_allowed">False</field>
+            <field name="index_allowed">False</field>
+            <field name="notes">Metadata-only seed. Crawling and indexing require owner approval.</field>
+        </record>
+    </data>
+</odoo>
+

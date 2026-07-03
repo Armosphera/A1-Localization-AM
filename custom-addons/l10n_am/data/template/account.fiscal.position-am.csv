@@ -1,0 +1,3 @@
+"id","name","auto_apply","sequence","country_id","country_group_id"
+"am_fiscal_position_domestic","Armenia - Domestic","1","10","base.am",""
+"am_fiscal_position_foreign","Outside Armenia","0","20","",""

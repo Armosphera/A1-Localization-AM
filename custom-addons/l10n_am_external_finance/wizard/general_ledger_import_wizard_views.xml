@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="general_ledger_import_wizard_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.general.ledger.import.wizard.form</field>
+            <field name="model">l10n_am.external.general.ledger.import.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Import External General Ledger">
+                    <group>
+                        <field name="profile_id"/>
+                        <field name="period_start"/>
+                        <field name="period_end"/>
+                        <field name="delimiter"/>
+                        <field name="source_file_name" invisible="1"/>
+                        <field name="source_file" filename="source_file_name"/>
+                    </group>
+                    <footer>
+                        <button name="action_import_general_ledger" type="object" string="Import for Review" class="oe_highlight"/>
+                        <button string="Cancel" class="btn btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="general_ledger_import_wizard_action" model="ir.actions.act_window">
+            <field name="name">Import External General Ledger</field>
+            <field name="res_model">l10n_am.external.general.ledger.import.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="general_ledger_import_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

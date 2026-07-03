@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--
+            Report actions/templates are intentionally deferred. This
+            module currently provides local XML generation/review only
+            and never contacts SRC, signs XML, or uploads to a provider.
+            Future v0.2.0 work: add a QWeb template for a printable
+            local review copy.
+        -->
+    </data>
+</odoo>

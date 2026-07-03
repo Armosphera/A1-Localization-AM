@@ -1,0 +1,98 @@
+# Odoo Armenia Sync Check
+
+Generated: 2026-07-03T19:18:09.354923+00:00
+Overall status: `development_ready_blocked_by_owner_gates`
+
+## Checks
+
+| Check | Status | Detail |
+| --- | --- | --- |
+| `upstream_odoo_19_sync` | `pass` | local=a3da9339068feed08b4cc7f2171a8b0f57a53f57 remote=a3da9339068feed08b4cc7f2171a8b0f57a53f57 |
+| `upstream_addons_inventory` | `pass` | 626 add-ons; 221 l10n_* add-ons |
+| `odoo_module_catalog_gate` | `pass` | modules=650, l10n=221, accounting_l10n=207, custom=6/6, catalog_head=a3da9339068feed08b4cc7f2171a8b0f57a53f57, checker_head=a3da9339068feed08b4cc7f2171a8b0f57a53f57, deps_resolved=True, gates_pass=True |
+| `custom_module_manifests` | `pass` | all expected custom manifests exist |
+| `live_module_install_state` | `pass` | account and Armenia modules installed |
+| `custom_module_version_alignment` | `pass` | live versions match custom manifests |
+| `custom_tables_and_views` | `pass` | all expected custom tables/views exist |
+| `chart_development_template_files` | `pass` | draft file accounts=92, groups=24, tax groups=4, taxes=4, fiscal positions=2 |
+| `chart_development_integrity` | `pass` | duplicate_codes=0, non_digit=0, non_4_digit=0, required_accounts=10/10, required_taxes=2/2, required_families=6/6, group_overlaps=0, tax_country_mismatches=0, fiscal_positions=2 |
+| `chart_accountant_approval_gate` | `blocked` | 0 accountant-approved validated chart source(s) |
+| `chart_load_proof_gate` | `pass` | proofs=1, latest=passed, chart=am, accounts=101, taxes=4, missing_required=0, rollback_confirmed=true, pos_receivable=1310 |
+| `tax_report_mapping_catalog` | `pass` | mappings=11, active=11, vat=6, profit_tax=4, employee_income_tax=1, metadata_only=11, tax_template_id_rows=7, account_code_rows=11 |
+| `tax_report_cpa_approval_gate` | `blocked` | required=11, approved=0, needs_review=11, account_report_implemented=0, blocks_production=11 |
+| `tax_return_audit_only_gate` | `pass` | return_models=1, line_models=1, safety_fields=3, filed_state_options=0, returns=0, reviewed=0, unblocked=0, filing_attempted=0, report_actions=3, report_templates=3, wizard_actions=3, wizard_views=3 |
+| `einvoice_local_generator_gate` | `pass` | documents=0, operator_upload_rows=0, document_models=1, line_models=1, ubl_models=1, safety_fields=6, unblocked=0, src_attempted=0, pki_attempted=0, provider_upload_attempted=0, wizard_actions=1, wizard_views=1, safe_access_rules=1 |
+| `ai_rag_activation_gate` | `blocked` | sources ready=0, embedding ready=0, generation ready=0, model calls allowed=0 |
+| `ai_copilot_request_gate` | `pass` | requests=1, blocked=1, ready=0, latest=blocked, latest ready sources=0, embedding=0, generation=0, model_call=false, crawl=false, index=false, accounting_mutation=false, journal_posting=false, filing=false |
+| `ai_provider_policy_gate` | `pass` | policies=1, blocked=1, metadata_ready=0, activation_ready=0, latest=blocked, source_policy=blocked, backend_policy=blocked, ready sources=0, embedding=0, generation=0, enterprise=0, crawl=false, index=false, model_call=false, credentials_stored=false, accounting_mutation_allowed=false, journal_posting_allowed=false, filing_allowed=false |
+| `external_finance_source_intake_gate` | `blocked` | intakes=0, ready_for_profile=0, profile_created=0, missing_answers=0 |
+| `external_finance_source_question_gate` | `pass` | questions=17, active=17, required=13, blocking=13, all_family=13, family_specific_families=4, required_keys=13, required_fields=13 |
+| `external_finance_answer_template_gate` | `pass` | templates=4, active=4, families=4, both_mode=4, min_questions=14, min_required=13, min_blocking=13, min_family_guidance=1 |
+| `external_finance_answer_import_wizard_gate` | `pass` | models=1, views=1, actions=1, safe_access_rules=1 |
+| `external_finance_sample_pipeline_proof_gate` | `pass` | proofs=1, latest=passed, cleanup=true, journal_posting=false, temp_profiles=2, temp_runs=3, temp_batches=3, temp_lines=20, tb_reports=14, gl_reports=6, summary=19, ready=2, balance_sheet=8, p_l=4, analysis=20, ratios=6, trends=30, cleanup_deltas_clean=True |
+| `bank_statement_import_lane` | `pass` | profiles=3, active=3, camt=1, mt940=1, csv=1, runs=0, lines=0, matches=0 |
+| `external_finance_source_of_record_lane` | `pass` | profiles=4, column maps=393, runs=0, confirmed batches=0, journal posting enabled=0 |
+| `external_finance_freshness_gate` | `blocked` | source-of-record profiles=4, current=0, missing=4, stale=0 |
+| `external_finance_reporting_readiness_gate` | `blocked` | rows=4, ready=0, missing_source=4, stale_source=0, missing_summary=0 |
+| `external_finance_statement_consumer_gate` | `blocked` | reporting_ready=0, balance_sheet_rows=0, profit_loss_rows=0 |
+| `external_finance_balance_sheet_presentation_gate` | `blocked` | reporting_ready=0, balance_sheet_presentation_rows=0 |
+| `external_finance_analysis_metric_gate` | `blocked` | reporting_ready=0, financial_analysis_metric_rows=0 |
+| `external_finance_ratio_gate` | `blocked` | reporting_ready=0, financial_ratio_rows=0 |
+| `external_finance_trend_gate` | `blocked` | reporting_ready=0, financial_trend_rows=0 |
+| `external_finance_dashboard_cron_gate` | `pass` | source-of-record profiles=4, dashboard_rows=4, freshness_cron_rows=1 |
+
+## Upstream
+
+- Local branch: `19.0`
+- Local head: `a3da9339068feed08b4cc7f2171a8b0f57a53f57`
+- Remote `origin/19.0`: `a3da9339068feed08b4cc7f2171a8b0f57a53f57`
+- Synchronized: `true`
+- Upstream add-ons: `626` total, `221` `l10n_*`
+- Module catalog: `650` upstream modules, `221` `l10n_*`, `207` accounting localizations, generated `2026-07-03T19:17:11.729975+00:00`
+
+## Live Modules
+
+| Module | State | Version |
+| --- | --- | --- |
+| `account` | `installed` | `19.0.1.4` |
+| `l10n_am` | `installed` | `19.0.0.2.3` |
+| `l10n_am_ai` | `installed` | `19.0.0.4.0` |
+| `l10n_am_bank_import` | `installed` | `19.0.0.1.1` |
+| `l10n_am_einvoice` | `installed` | `19.0.0.1.1` |
+| `l10n_am_external_finance` | `installed` | `19.0.0.6.0` |
+| `l10n_am_tax` | `installed` | `19.0.0.1.1` |
+
+## Gates
+
+- Chart development template files: `92` accounts, `24` groups, `4` tax groups, `4` taxes, `2` fiscal positions.
+- Chart development integrity: duplicate code groups `0`, non-digit codes `0`, non-4-digit codes `0`, required accounts `10/10`, required taxes `2/2`, required families `6/6`, group overlaps `0`, tax-country mismatches `0`.
+- Chart source candidates: `0` total, `0` accountant-approved validated.
+- Chart load proof: `1` proof records, latest `passed`, chart `am`, accounts `101`, taxes `4`, missing required codes `0`, rollback confirmed `true`.
+- Tax report mappings: `11` total, `6` VAT, `4` profit tax, `1` employee withholding, `11` needs CPA review, `0` approved, native account reports implemented `0`.
+- Tax return audit-only module: return models `1`, line models `1`, safety fields `3`, filed state options `0`, report actions `3`, report templates `3`, wizard actions `3`, wizard views `3`, unblocked rows `0`, filing attempted rows `0`.
+- E-invoice local generator: document models `1`, UBL generator models `1`, safety fields `6`, documents `0`, operator-upload rows `0`, unblocked rows `0`, SRC attempts `0`, PKI attempts `0`, provider-upload attempts `0`, wizard actions `1`, safe access rules `1`.
+- AI sources: `4` total, `0` ready, crawl allowed `0`, index allowed `0`.
+- AI backends: `10` total, `0` ready, model calls allowed `0`.
+- AI copilot requests: `1` total, latest `blocked`, ready sources `0`, embedding `0`, generation `0`, model call attempted `false`, crawl attempted `false`, index attempted `false`, accounting mutation attempted `false`, journal posting attempted `false`, filing attempted `false`.
+- AI provider policies: `1` total, latest `blocked`, source policy `blocked`, backend policy `blocked`, ready sources `0`, embedding `0`, generation `0`, enterprise `0`, crawl attempted `false`, index attempted `false`, model call attempted `false`, credentials stored `false`, accounting mutation allowed `false`, journal posting allowed `false`, filing allowed `false`.
+- External source intake: `0` intake packets, `0` ready for profile, `0` profile created, `0` missing answers.
+- External source questions: `17` total, `13` required, `13` blocking, family-specific coverage `4` families.
+- External answer templates: `4` total, `4` active, source-family coverage `4`, minimum questions `14`, minimum required `13`.
+- External answer import wizard: models `1`, views `1`, actions `1`, safe access rules `1`.
+- External sample pipeline proof: `1` proof records, latest `passed`, cleanup `true`, journal posting attempted `false`, TB report rows `14`, GL report rows `6`, statement summary rows `19`, reporting-ready rows `2`, Balance Sheet rows `8`, Profit and Loss rows `4`, analysis rows `20`, ratio rows `6`, trend rows `30`.
+- Bank statement import: `3` profiles, `3` active, CAMT.052 `1`, MT940 `1`, CSV `1`, runs `0`, lines `0`, matches `0`.
+- External finance: `4` source profiles, `393` column maps, `0` confirmed batches.
+- External freshness: `4` source-of-record profiles, `0` current, `4` missing, `0` stale.
+- External reporting readiness: `4` rows, `0` ready, `4` missing source, `0` stale source, `0` missing summary.
+- External statement consumers: `0` balance-sheet rows, `0` profit-and-loss rows.
+- External balance-sheet presentation: `0` presentation rows.
+- External financial analysis: `0` metric rows.
+- External financial ratios: `0` ratio rows.
+- External financial trends: `0` trend rows.
+- External finance dashboard/cron: `4` dashboard rows, `1` freshness cron rows.
+
+## Safety
+
+- This checker is read-only.
+- It does not load charts, create accounts, post journals, crawl sources, index content, call models, stage files, or commit.
+- `blocked` means the implementation is intentionally waiting on owner/accountant/legal approval, not that the dev stack is broken.

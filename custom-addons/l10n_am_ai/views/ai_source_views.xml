@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="ai_source_list" model="ir.ui.view">
+            <field name="name">l10n_am.ai.source.list</field>
+            <field name="model">l10n_am.ai.source</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="authority_rank"/>
+                    <field name="name"/>
+                    <field name="url"/>
+                    <field name="source_type"/>
+                    <field name="crawl_allowed"/>
+                    <field name="index_allowed"/>
+                    <field name="approval_status"/>
+                    <field name="robots_review_status"/>
+                    <field name="storage_policy"/>
+                    <field name="readiness_status"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ai_source_form" model="ir.ui.view">
+            <field name="name">l10n_am.ai.source.form</field>
+            <field name="model">l10n_am.ai.source</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="active"/>
+                            <field name="url"/>
+                            <field name="source_type"/>
+                            <field name="authority_rank"/>
+                            <field name="crawl_allowed"/>
+                            <field name="index_allowed"/>
+                            <field name="approval_status"/>
+                            <field name="robots_review_status"/>
+                            <field name="storage_policy"/>
+                            <field name="last_reviewed_on"/>
+                            <field name="readiness_status"/>
+                            <field name="readiness_message"/>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_source_approval_packet_list" model="ir.ui.view">
+            <field name="name">l10n_am.ai.source.approval.packet.list</field>
+            <field name="model">l10n_am.ai.source.approval.packet</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="source_authority_rank"/>
+                    <field name="name"/>
+                    <field name="source_id"/>
+                    <field name="owner_approval_status"/>
+                    <field name="legal_review_status"/>
+                    <field name="robots_review_status"/>
+                    <field name="storage_policy"/>
+                    <field name="crawl_policy"/>
+                    <field name="index_policy"/>
+                    <field name="state"/>
+                    <field name="source_write_applied"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ai_source_approval_packet_form" model="ir.ui.view">
+            <field name="name">l10n_am.ai.source.approval.packet.form</field>
+            <field name="model">l10n_am.ai.source.approval.packet</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_evaluate_packet" type="object" string="Evaluate Packet" class="oe_highlight"/>
+                        <button name="action_apply_to_source" type="object" string="Apply Metadata to Source"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,blocked,ready_for_source_update,applied_to_source,rejected"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="source_id"/>
+                                <field name="source_url"/>
+                                <field name="source_type"/>
+                                <field name="source_authority_rank"/>
+                            </group>
+                            <group>
+                                <field name="owner_approval_status"/>
+                                <field name="legal_review_status"/>
+                                <field name="robots_review_status"/>
+                                <field name="pii_policy_status"/>
+                                <field name="copyright_policy_status"/>
+                            </group>
+                        </group>
+                        <group string="Ingestion Policy">
+                            <group>
+                                <field name="storage_policy"/>
+                                <field name="crawl_policy"/>
+                                <field name="index_policy"/>
+                                <field name="content_scope"/>
+                            </group>
+                            <group>
+                                <field name="max_pages"/>
+                                <field name="max_depth"/>
+                                <field name="retention_days"/>
+                                <field name="source_write_applied"/>
+                            </group>
+                        </group>
+                        <group string="Scope">
+                            <field name="allowed_url_patterns"/>
+                            <field name="excluded_url_patterns"/>
+                        </group>
+                        <group string="Safety">
+                            <field name="crawl_attempted"/>
+                            <field name="index_attempted"/>
+                            <field name="model_calls_attempted"/>
+                            <field name="credentials_stored"/>
+                            <field name="accounting_record_mutation_allowed"/>
+                            <field name="journal_posting_allowed"/>
+                            <field name="filing_submission_allowed"/>
+                        </group>
+                        <group>
+                            <field name="last_evaluated_at"/>
+                            <field name="applied_at"/>
+                            <field name="approval_blockers"/>
+                            <field name="result_message"/>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_source_approval_packet_search" model="ir.ui.view">
+            <field name="name">l10n_am.ai.source.approval.packet.search</field>
+            <field name="model">l10n_am.ai.source.approval.packet</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="source_id"/>
+                    <field name="state"/>
+                    <field name="owner_approval_status"/>
+                    <field name="legal_review_status"/>
+                    <filter name="blocked" string="Blocked" domain="[('state', '=', 'blocked')]"/>
+                    <filter name="ready_for_source_update" string="Ready for Source Update" domain="[('state', '=', 'ready_for_source_update')]"/>
+                    <filter name="applied_to_source" string="Applied" domain="[('state', '=', 'applied_to_source')]"/>
+                    <group name="groupby">
+                        <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                        <filter name="group_source" string="Source" context="{'group_by': 'source_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="ai_memory_reference_list" model="ir.ui.view">
+            <field name="name">l10n_am.ai.memory.reference.list</field>
+            <field name="model">l10n_am.ai.memory.reference</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="memory_system"/>
+                    <field name="reference_key"/>
+                    <field name="approved_for_rag"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ai_memory_reference_form" model="ir.ui.view">
+            <field name="name">l10n_am.ai.memory.reference.form</field>
+            <field name="model">l10n_am.ai.memory.reference</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="memory_system"/>
+                            <field name="reference_key"/>
+                            <field name="approved_for_rag"/>
+                            <field name="summary"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_backend_list" model="ir.ui.view">
+            <field name="name">l10n_am.ai.backend.list</field>
+            <field name="model">l10n_am.ai.backend</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="backend_type"/>
+                    <field name="role"/>
+                    <field name="model_id"/>
+                    <field name="approval_status"/>
+                    <field name="model_calls_allowed"/>
+                    <field name="network_allowed"/>
+                    <field name="readiness_status"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ai_backend_form" model="ir.ui.view">
+            <field name="name">l10n_am.ai.backend.form</field>
+            <field name="model">l10n_am.ai.backend</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="sequence"/>
+                                <field name="backend_type"/>
+                                <field name="role"/>
+                                <field name="model_id"/>
+                                <field name="endpoint_url"/>
+                            </group>
+                            <group>
+                                <field name="approval_status"/>
+                                <field name="local_only"/>
+                                <field name="network_allowed"/>
+                                <field name="model_calls_allowed"/>
+                                <field name="credentials_reference"/>
+                                <field name="readiness_status"/>
+                                <field name="readiness_message"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_backend_search" model="ir.ui.view">
+            <field name="name">l10n_am.ai.backend.search</field>
+            <field name="model">l10n_am.ai.backend</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="backend_type"/>
+                    <field name="role"/>
+                    <field name="model_id"/>
+                    <field name="approval_status"/>
+                    <field name="readiness_status"/>
+                    <filter name="ready" string="Ready" domain="[('readiness_status', '=', 'ready')]"/>
+                    <filter name="blocked" string="Blocked" domain="[('readiness_status', '=', 'blocked')]"/>
+                    <group name="groupby">
+                        <filter name="group_backend_type" string="Backend Type" context="{'group_by': 'backend_type'}"/>
+                        <filter name="group_role" string="Role" context="{'group_by': 'role'}"/>
+                        <filter name="group_readiness" string="Readiness" context="{'group_by': 'readiness_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="ai_readiness_check_list" model="ir.ui.view">
+            <field name="name">l10n_am.ai.readiness.check.list</field>
+            <field name="model">l10n_am.ai.readiness.check</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="create_date"/>
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="requested_language"/>
+                    <field name="source_count"/>
+                    <field name="ready_source_count"/>
+                    <field name="backend_count"/>
+                    <field name="ready_generation_backend_count"/>
+                    <field name="ready_embedding_backend_count"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ai_readiness_check_form" model="ir.ui.view">
+            <field name="name">l10n_am.ai.readiness.check.form</field>
+            <field name="model">l10n_am.ai.readiness.check</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_check_readiness" type="object" string="Check Readiness" class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,blocked,ready"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="company_id"/>
+                                <field name="requested_language"/>
+                                <field name="question_preview"/>
+                            </group>
+                            <group>
+                                <field name="retrieval_allowed"/>
+                                <field name="generation_allowed"/>
+                                <field name="model_calls_attempted"/>
+                                <field name="crawl_attempted"/>
+                                <field name="index_attempted"/>
+                            </group>
+                        </group>
+                        <group string="Counts">
+                            <field name="source_count"/>
+                            <field name="ready_source_count"/>
+                            <field name="backend_count"/>
+                            <field name="ready_generation_backend_count"/>
+                            <field name="ready_embedding_backend_count"/>
+                            <field name="ready_translation_backend_count"/>
+                        </group>
+                        <group>
+                            <field name="result_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_readiness_check_search" model="ir.ui.view">
+            <field name="name">l10n_am.ai.readiness.check.search</field>
+            <field name="model">l10n_am.ai.readiness.check</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="requested_language"/>
+                    <field name="state"/>
+                    <filter name="ready" string="Ready" domain="[('state', '=', 'ready')]"/>
+                    <filter name="blocked" string="Blocked" domain="[('state', '=', 'blocked')]"/>
+                    <group name="groupby">
+                        <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                        <filter name="group_language" string="Language" context="{'group_by': 'requested_language'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="ai_provider_policy_list" model="ir.ui.view">
+            <field name="name">l10n_am.ai.provider.policy.list</field>
+            <field name="model">l10n_am.ai.provider.policy</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="provider_kind"/>
+                    <field name="state"/>
+                    <field name="source_policy_status"/>
+                    <field name="backend_policy_status"/>
+                    <field name="ready_source_count"/>
+                    <field name="ready_embedding_backend_count"/>
+                    <field name="ready_generation_backend_count"/>
+                    <field name="ready_enterprise_backend_count"/>
+                    <field name="model_calls_attempted"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ai_provider_policy_form" model="ir.ui.view">
+            <field name="name">l10n_am.ai.provider.policy.form</field>
+            <field name="model">l10n_am.ai.provider.policy</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_evaluate_policy" type="object" string="Evaluate Policy" class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,blocked,ready_metadata_only,ready_for_activation"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="sequence"/>
+                                <field name="provider_kind"/>
+                                <field name="source_policy_status"/>
+                                <field name="backend_policy_status"/>
+                                <field name="last_evaluated_at"/>
+                            </group>
+                            <group string="Safety">
+                                <field name="crawl_attempted"/>
+                                <field name="index_attempted"/>
+                                <field name="model_calls_attempted"/>
+                                <field name="credentials_stored"/>
+                                <field name="accounting_record_mutation_allowed"/>
+                                <field name="journal_posting_allowed"/>
+                                <field name="filing_submission_allowed"/>
+                            </group>
+                        </group>
+                        <group string="Source Counts">
+                            <field name="source_count"/>
+                            <field name="approved_source_count"/>
+                            <field name="ready_source_count"/>
+                            <field name="crawl_allowed_count"/>
+                            <field name="index_allowed_count"/>
+                        </group>
+                        <group string="Backend Counts">
+                            <field name="backend_count"/>
+                            <field name="approved_embedding_backend_count"/>
+                            <field name="approved_generation_backend_count"/>
+                            <field name="approved_enterprise_backend_count"/>
+                            <field name="ready_embedding_backend_count"/>
+                            <field name="ready_generation_backend_count"/>
+                            <field name="ready_enterprise_backend_count"/>
+                            <field name="model_calls_allowed_count"/>
+                            <field name="network_allowed_count"/>
+                            <field name="credentials_reference_count"/>
+                        </group>
+                        <group string="Selected Candidates">
+                            <field name="selected_embedding_backend_id"/>
+                            <field name="selected_generation_backend_id"/>
+                            <field name="selected_enterprise_backend_id"/>
+                            <field name="selected_source_summary"/>
+                            <field name="selected_backend_summary"/>
+                        </group>
+                        <group>
+                            <field name="readiness_message"/>
+                            <field name="action_next_step"/>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_provider_policy_search" model="ir.ui.view">
+            <field name="name">l10n_am.ai.provider.policy.search</field>
+            <field name="model">l10n_am.ai.provider.policy</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="provider_kind"/>
+                    <field name="state"/>
+                    <field name="source_policy_status"/>
+                    <field name="backend_policy_status"/>
+                    <filter name="ready_for_activation" string="Ready for Activation" domain="[('state', '=', 'ready_for_activation')]"/>
+                    <filter name="blocked" string="Blocked" domain="[('state', '=', 'blocked')]"/>
+                    <group name="groupby">
+                        <filter name="group_provider_kind" string="Provider Kind" context="{'group_by': 'provider_kind'}"/>
+                        <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="ai_copilot_request_list" model="ir.ui.view">
+            <field name="name">l10n_am.ai.copilot.request.list</field>
+            <field name="model">l10n_am.ai.copilot.request</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="create_date"/>
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="requested_language"/>
+                    <field name="topic"/>
+                    <field name="ready_source_count"/>
+                    <field name="ready_embedding_backend_count"/>
+                    <field name="ready_generation_backend_count"/>
+                    <field name="state"/>
+                    <field name="model_calls_attempted"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ai_copilot_request_form" model="ir.ui.view">
+            <field name="name">l10n_am.ai.copilot.request.form</field>
+            <field name="model">l10n_am.ai.copilot.request</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_prepare_policy_packet" type="object" string="Prepare Policy Packet" class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,blocked,ready"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="company_id"/>
+                                <field name="requested_language"/>
+                                <field name="topic"/>
+                                <field name="question"/>
+                            </group>
+                            <group>
+                                <field name="retrieval_allowed"/>
+                                <field name="generation_allowed"/>
+                                <field name="translation_available"/>
+                                <field name="model_calls_attempted"/>
+                                <field name="crawl_attempted"/>
+                                <field name="index_attempted"/>
+                                <field name="accounting_record_mutation_attempted"/>
+                                <field name="journal_posting_attempted"/>
+                                <field name="filing_submission_attempted"/>
+                            </group>
+                        </group>
+                        <group string="Counts">
+                            <field name="source_count"/>
+                            <field name="ready_source_count"/>
+                            <field name="memory_reference_count"/>
+                            <field name="approved_memory_reference_count"/>
+                            <field name="backend_count"/>
+                            <field name="ready_generation_backend_count"/>
+                            <field name="ready_embedding_backend_count"/>
+                            <field name="ready_translation_backend_count"/>
+                        </group>
+                        <group string="Policy">
+                            <field name="policy_message"/>
+                            <field name="response_preview"/>
+                        </group>
+                        <group string="Selected Context">
+                            <field name="selected_source_summary"/>
+                            <field name="selected_backend_summary"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_copilot_request_search" model="ir.ui.view">
+            <field name="name">l10n_am.ai.copilot.request.search</field>
+            <field name="model">l10n_am.ai.copilot.request</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="requested_language"/>
+                    <field name="topic"/>
+                    <field name="state"/>
+                    <filter name="ready" string="Ready" domain="[('state', '=', 'ready')]"/>
+                    <filter name="blocked" string="Blocked" domain="[('state', '=', 'blocked')]"/>
+                    <group name="groupby">
+                        <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                        <filter name="group_language" string="Language" context="{'group_by': 'requested_language'}"/>
+                        <filter name="group_topic" string="Topic" context="{'group_by': 'topic'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="ai_source_action" model="ir.actions.act_window">
+            <field name="name">Armenia AI Sources</field>
+            <field name="res_model">l10n_am.ai.source</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="ai_source_approval_packet_action" model="ir.actions.act_window">
+            <field name="name">Armenia AI RAG Source Approvals</field>
+            <field name="res_model">l10n_am.ai.source.approval.packet</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="ai_source_approval_packet_search"/>
+        </record>
+
+        <record id="ai_source_approval_packet_generate_action" model="ir.actions.server">
+            <field name="name">Generate Missing RAG Source Approval Packets</field>
+            <field name="model_id" ref="model_l10n_am_ai_source_approval_packet"/>
+            <field name="state">code</field>
+            <field name="code">action = env['l10n_am.ai.source.approval.packet'].action_generate_source_approval_packets()</field>
+        </record>
+
+        <record id="ai_backend_action" model="ir.actions.act_window">
+            <field name="name">Armenia AI Backends</field>
+            <field name="res_model">l10n_am.ai.backend</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="ai_backend_search"/>
+        </record>
+
+        <record id="ai_readiness_check_action" model="ir.actions.act_window">
+            <field name="name">Armenia AI Readiness Checks</field>
+            <field name="res_model">l10n_am.ai.readiness.check</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="ai_readiness_check_search"/>
+        </record>
+
+        <record id="ai_memory_reference_action" model="ir.actions.act_window">
+            <field name="name">Armenia AI Memory References</field>
+            <field name="res_model">l10n_am.ai.memory.reference</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="ai_copilot_request_action" model="ir.actions.act_window">
+            <field name="name">Armenia AI Copilot Requests</field>
+            <field name="res_model">l10n_am.ai.copilot.request</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="ai_copilot_request_search"/>
+        </record>
+
+        <record id="ai_provider_policy_action" model="ir.actions.act_window">
+            <field name="name">Armenia AI Provider Policies</field>
+            <field name="res_model">l10n_am.ai.provider.policy</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="ai_provider_policy_search"/>
+        </record>
+
+        <menuitem id="ai_copilot_menu"
+                  name="Armenia AI"
+                  parent="account.menu_finance_configuration"
+                  groups="account.group_account_manager"
+                  sequence="90"/>
+        <menuitem id="ai_provider_policy_menu"
+                  name="Provider Policies"
+                  parent="ai_copilot_menu"
+                  action="ai_provider_policy_action"
+                  groups="account.group_account_manager"
+                  sequence="5"/>
+        <menuitem id="ai_source_menu"
+                  name="Source Registry"
+                  parent="ai_copilot_menu"
+                  action="ai_source_action"
+                  groups="account.group_account_manager"
+                  sequence="10"/>
+        <menuitem id="ai_source_approval_packet_generate_menu"
+                  name="Generate Source Approval Packets"
+                  parent="ai_copilot_menu"
+                  action="ai_source_approval_packet_generate_action"
+                  groups="account.group_account_manager"
+                  sequence="11"/>
+        <menuitem id="ai_source_approval_packet_menu"
+                  name="RAG Source Approvals"
+                  parent="ai_copilot_menu"
+                  action="ai_source_approval_packet_action"
+                  groups="account.group_account_manager"
+                  sequence="12"/>
+        <menuitem id="ai_backend_menu"
+                  name="Backend Candidates"
+                  parent="ai_copilot_menu"
+                  action="ai_backend_action"
+                  groups="account.group_account_manager"
+                  sequence="15"/>
+        <menuitem id="ai_memory_reference_menu"
+                  name="Memory References"
+                  parent="ai_copilot_menu"
+                  action="ai_memory_reference_action"
+                  groups="account.group_account_manager"
+                  sequence="20"/>
+        <menuitem id="ai_copilot_request_menu"
+                  name="Copilot Requests"
+                  parent="ai_copilot_menu"
+                  action="ai_copilot_request_action"
+                  groups="account.group_account_manager"
+                  sequence="25"/>
+        <menuitem id="ai_readiness_check_menu"
+                  name="Readiness Checks"
+                  parent="ai_copilot_menu"
+                  action="ai_readiness_check_action"
+                  groups="account.group_account_manager"
+                  sequence="30"/>
+    </data>
+</odoo>

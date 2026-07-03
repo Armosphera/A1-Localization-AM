@@ -1,0 +1,178 @@
+# Armenia Accounting Localization (`l10n_am`)
+
+Odoo Community 19.0 module. Country-localizes the chart of accounts,
+taxes, tax groups, fiscal positions, and account-grouping hierarchy for
+Armenia.
+
+This module is **part of the Odoo Arm project** at
+`/Users/samvelstepanyan/Documents/Odoo Arm/`. The bigger picture lives in
+the design doc at
+`~/.agent_vault/outputs/odoo-armenia-deep-design-and-research-20260703.md`.
+
+## Status (DRAFT)
+
+The included chart, taxes, fiscal positions, and translations are a
+**working development DRAFT**. Each item must be reviewed by an
+Armenian CPA before being relied on for production filings.
+
+The existing `chart_source` review-lane model
+(`Armenia Chart Review > Import Chart Source`) remains the official
+entry point for accountant-supplied chart CSVs. Once you have a
+CPA-approved chart, use:
+
+1. **Import** the accountant CSV through `l10n_am_chart_source`.
+2. **Validate** — validator checks codes, account types, family coverage.
+3. **Replace** — once validated, the production chart CSV at
+   `data/template/account.account-am.csv` should be regenerated
+   (Sam-managed).
+
+## Chart-template payload
+
+| Element | Count | Status |
+|---|---|---|
+| `account.chart.template` (the `am` template) | 1 | wired via `@template('am')` decorator |
+| `account.account-am.csv` | 92 | DRAFT - CPA review needed |
+| `account.group-am.csv` | 24 | DRAFT |
+| `account.tax-am.csv` | 4 | DRAFT (VAT 20% sale/purchase, VAT 0% export, profit tax) |
+| `account.tax.group-am.csv` | 4 | DRAFT |
+| `account.fiscal.position-am.csv` | 2 | DRAFT (Domestic, Foreign) |
+| `l10n_am.tax.report.mapping` | 11 | DRAFT metadata-only VAT/profit/withholding mapping catalog |
+
+These CSV files are intentionally **not** listed in `__manifest__.py`
+as ordinary module data. Odoo's chart loader reads them from
+`data/template/` when it loads chart `am` for an Armenia company,
+then creates real `account.account`, `account.tax`, `account.group`,
+and fiscal-position records scoped to that company.
+
+## Country-localization behavior
+
+* Module declares `countries: ['am']`, `auto_install: ['account']` so
+  any Armenian-flagged company auto-installs this module when
+  Accounting is enabled.
+* The chart template is registered via the abstract
+  `account.chart.template` model — `l10n_am/models/template_am.py`
+  declares the `@template('am')` overrides including
+  `property_account_receivable_id`, `property_account_payable_id`,
+  `bank_account_code_prefix`, `cash_account_code_prefix`, and default
+  sale/purchase taxes.
+
+## File layout
+
+```
+l10n_am/
+├── __init__.py
+├── __manifest__.py
+├── README.md                     (this file)
+├── data/
+│   ├── account_data.xml          (sets country VAT label)
+│   ├── tax_report_mappings.xml   (metadata-only tax report mapping candidates)
+│   └── template/
+│       ├── account.account-am.csv
+│       ├── account.group-am.csv
+│       ├── account.tax-am.csv
+│       ├── account.tax.group-am.csv
+│       └── account.fiscal.position-am.csv
+├── models/
+│   ├── __init__.py
+│   ├── chart_load_proof.py       (rollback-only chart-loader proof)
+│   ├── chart_source.py           (preserved review-lane validator)
+│   ├── tax_report_mapping.py     (CPA-reviewable tax report mapping catalog)
+│   └── template_am.py            (chart template registration)
+├── wizard/
+│   ├── __init__.py
+│   ├── chart_source_import_wizard.py
+│   └── chart_source_import_wizard_views.xml
+├── views/
+│   └── chart_source_views.xml
+├── security/
+│   └── ir.model.access.csv
+└── tests/
+    ├── __init__.py
+    └── test_chart_template.py
+```
+
+## Install / upgrade
+
+```bash
+cd "/Users/samvelstepanyan/Documents/Odoo Arm"
+docker compose exec -T odoo odoo \
+  -d odoo_armenia_dev \
+  -u l10n_am \
+  --stop-after-init \
+  --no-http
+```
+
+Verify state:
+
+```bash
+docker compose exec -T db psql -U odoo -d odoo_armenia_dev -c "
+  SELECT name, state, latest_version
+  FROM ir_module_module
+  WHERE name = 'l10n_am'
+  ORDER BY name;
+"
+
+./tools/odoo_armenia_sync_check.py \
+  --json-out docs/odoo-armenia-sync-check-latest.json \
+  --markdown-out docs/odoo-armenia-sync-check-latest.md
+```
+
+UI-backed rollback-only chart-load proof:
+
+```bash
+docker compose exec -T odoo odoo shell -d odoo_armenia_dev --no-http <<'PY'
+import json
+proof = env['l10n_am.chart.load.proof'].create({'name': 'Manual rollback chart-load proof'})
+proof.action_run_rollback_proof()
+env.cr.commit()
+print(json.dumps({
+    'id': proof.id,
+    'state': proof.state,
+    'chart_template_code': proof.chart_template_code,
+    'account_count': proof.account_count,
+    'tax_count': proof.tax_count,
+    'missing_required_code_count': proof.missing_required_code_count,
+    'pos_receivable_code': proof.pos_receivable_code,
+    'rollback_confirmed': proof.rollback_confirmed,
+    'journal_posting_attempted': proof.journal_posting_attempted,
+}, sort_keys=True))
+PY
+```
+
+The same proof can be run from Accounting configuration:
+`Armenia Chart Review > Run Chart Load Proof`. Saved proof rows are
+visible under `Armenia Chart Review > Chart Load Proofs`.
+
+Expected after upgrade:
+
+* `l10n_am` row in `ir_module_module` shows version `0.2.3`, state
+  `installed`, `latest_version` matches.
+* Sync checker reports 92 accounts, 24 groups, 4 tax groups, 4 taxes,
+  and 2 fiscal positions in `data/template/`.
+* Chart-load proof reports chart template `am`, country/fiscal country
+  `AM`, required codes present, POS receivable `1310`, default sale
+  and purchase VAT, rollback confirmed, and no journal posting attempted.
+* Tax report mapping catalog shows 11 metadata-only rows across VAT,
+  profit tax, and employee income-tax withholding. All rows remain
+  `needs_cpa_review`, `metadata_only`, and block production.
+
+## Owner follow-ups
+
+1. Confirm VAT rate (currently 20%; verify with current Armenian Tax
+   Code).
+2. Confirm profit-tax rate (currently 18%; was 20% historically,
+   dropped to 18% in 2026 budget — verify).
+3. Confirm employee income-tax withheld rate (currently omitted; needs
+   flat-rate or graduated decision).
+4. Approve or replace the draft VAT/profit/withholding box mappings
+   before promoting them into native Odoo `account.report` records.
+4. CPA review of account codes against real Armenian practice.
+5. CPA review of Armenian account-name translations (`name@hy`).
+6. Decide on social-security / military-levy handling (currently
+   minimal; modeled as separate payable accounts).
+
+## Related modules
+
+* `l10n_am_ai` — Armenian-aware AI/RAG copilot.
+* `l10n_am_external_finance` — Source-of-record importer.
+* Future: `l10n_am_tax`, `l10n_am_einvoice`, `l10n_am_bank_import`.

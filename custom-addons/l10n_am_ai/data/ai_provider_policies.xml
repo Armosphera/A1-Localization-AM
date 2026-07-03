@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ai_provider_policy_hybrid" model="l10n_am.ai.provider.policy">
+            <field name="sequence">10</field>
+            <field name="name">Armenia AI Copilot Provider Policy</field>
+            <field name="provider_kind">hybrid_review</field>
+            <field name="state">blocked</field>
+            <field name="notes">Read-only provider facade for Odoo Enterprise AI or community RAG fallback. Evaluation records readiness only; it does not crawl, index, call models, store credentials, post journals, submit filings, or mutate accounting records.</field>
+        </record>
+    </data>
+</odoo>

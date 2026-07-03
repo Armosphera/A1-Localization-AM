@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_l10n_am_bank_statement_profile_user,l10n_am.bank.statement.profile user,model_l10n_am_bank_statement_profile,account.group_account_user,1,1,1,0
+access_l10n_am_bank_statement_run_user,l10n_am.bank.statement.run user,model_l10n_am_bank_statement_run,account.group_account_user,1,1,1,0
+access_l10n_am_bank_statement_line_user,l10n_am.bank.statement.line user,model_l10n_am_bank_statement_line,account.group_account_user,1,1,1,0
+access_l10n_am_bank_statement_match_user,l10n_am.bank.statement.match user,model_l10n_am_bank_statement_match,account.group_account_user,1,1,1,0
+access_l10n_am_bank_statement_import_wizard_user,l10n_am.bank.statement.import.wizard user,model_l10n_am_bank_statement_import_wizard,account.group_account_user,1,1,1,0

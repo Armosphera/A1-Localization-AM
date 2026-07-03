@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="chart_source_list" model="ir.ui.view">
+            <field name="name">l10n_am.chart.source.list</field>
+            <field name="model">l10n_am.chart.source</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="source_kind"/>
+                    <field name="source_file_name"/>
+                    <field name="chart_template_code"/>
+                    <field name="code_digits"/>
+                    <field name="row_count"/>
+                    <field name="valid_line_count"/>
+                    <field name="warning_line_count"/>
+                    <field name="invalid_line_count"/>
+                    <field name="missing_required_count"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="chart_source_form" model="ir.ui.view">
+            <field name="name">l10n_am.chart.source.form</field>
+            <field name="model">l10n_am.chart.source</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_validate" type="object" string="Validate" class="oe_highlight"/>
+                        <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state == 'draft'"/>
+                        <button name="action_open_lines" type="object" string="Open Lines"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,validated,invalid"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="source_kind"/>
+                                <field name="approval_reference"/>
+                                <field name="source_file_name"/>
+                                <field name="source_checksum"/>
+                            </group>
+                            <group>
+                                <field name="chart_template_code"/>
+                                <field name="code_digits"/>
+                                <field name="row_count"/>
+                                <field name="validation_message"/>
+                            </group>
+                        </group>
+                        <group string="Coverage">
+                            <field name="has_receivable"/>
+                            <field name="has_payable"/>
+                            <field name="has_income"/>
+                            <field name="has_expense"/>
+                            <field name="has_equity"/>
+                        </group>
+                        <group string="Counters">
+                            <field name="valid_line_count"/>
+                            <field name="warning_line_count"/>
+                            <field name="invalid_line_count"/>
+                            <field name="duplicate_code_count"/>
+                            <field name="missing_required_count"/>
+                            <field name="unsupported_type_count"/>
+                        </group>
+                        <notebook>
+                            <page string="Lines">
+                                <field name="line_ids">
+                                    <list>
+                                        <field name="sequence"/>
+                                        <field name="template_xml_id"/>
+                                        <field name="code"/>
+                                        <field name="name"/>
+                                        <field name="name_hy"/>
+                                        <field name="account_type"/>
+                                        <field name="reconcile"/>
+                                        <field name="non_trade"/>
+                                        <field name="validation_status"/>
+                                        <field name="validation_message"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="chart_source_search" model="ir.ui.view">
+            <field name="name">l10n_am.chart.source.search</field>
+            <field name="model">l10n_am.chart.source</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="source_file_name"/>
+                    <field name="source_kind"/>
+                    <field name="state"/>
+                    <filter name="validated" string="Validated" domain="[('state', '=', 'validated')]"/>
+                    <filter name="invalid" string="Invalid" domain="[('state', '=', 'invalid')]"/>
+                    <group name="groupby">
+                        <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                        <filter name="group_kind" string="Source Kind" context="{'group_by': 'source_kind'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="chart_source_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.chart.source.line.list</field>
+            <field name="model">l10n_am.chart.source.line</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="source_id"/>
+                    <field name="sequence"/>
+                    <field name="template_xml_id"/>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="name_hy"/>
+                    <field name="account_type"/>
+                    <field name="reconcile"/>
+                    <field name="validation_status"/>
+                    <field name="validation_message"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="chart_source_line_form" model="ir.ui.view">
+            <field name="name">l10n_am.chart.source.line.form</field>
+            <field name="model">l10n_am.chart.source.line</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="source_id"/>
+                                <field name="sequence"/>
+                                <field name="template_xml_id"/>
+                                <field name="code"/>
+                                <field name="account_type"/>
+                            </group>
+                            <group>
+                                <field name="name"/>
+                                <field name="name_hy"/>
+                                <field name="reconcile"/>
+                                <field name="non_trade"/>
+                                <field name="tag_ids_text"/>
+                                <field name="tax_ids_text"/>
+                            </group>
+                        </group>
+                        <group string="Validation">
+                            <field name="validation_status"/>
+                            <field name="validation_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="chart_load_proof_list" model="ir.ui.view">
+            <field name="name">l10n_am.chart.load.proof.list</field>
+            <field name="model">l10n_am.chart.load.proof</field>
+            <field name="arch" type="xml">
+                <list create="1" edit="0" delete="0">
+                    <field name="run_at"/>
+                    <field name="state"/>
+                    <field name="chart_template_code"/>
+                    <field name="module_version"/>
+                    <field name="account_count"/>
+                    <field name="tax_count"/>
+                    <field name="missing_required_code_count"/>
+                    <field name="pos_receivable_code"/>
+                    <field name="rollback_confirmed"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="chart_load_proof_form" model="ir.ui.view">
+            <field name="name">l10n_am.chart.load.proof.form</field>
+            <field name="model">l10n_am.chart.load.proof</field>
+            <field name="arch" type="xml">
+                <form delete="0">
+                    <header>
+                        <button name="action_run_rollback_proof" type="object" string="Run Rollback Proof" class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,passed,failed"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="chart_template_code"/>
+                                <field name="run_at"/>
+                                <field name="module_version"/>
+                                <field name="smoke_company_name"/>
+                            </group>
+                            <group>
+                                <field name="country_code"/>
+                                <field name="fiscal_country_code"/>
+                                <field name="account_count"/>
+                                <field name="tax_count"/>
+                                <field name="rollback_confirmed"/>
+                                <field name="rollback_company_count_after"/>
+                            </group>
+                        </group>
+                        <group string="Required Codes">
+                            <field name="required_codes_present"/>
+                            <field name="required_codes_missing"/>
+                            <field name="missing_required_code_count"/>
+                        </group>
+                        <group string="Defaults">
+                            <field name="pos_receivable_code"/>
+                            <field name="sale_tax_name"/>
+                            <field name="purchase_tax_name"/>
+                        </group>
+                        <group string="Safety">
+                            <field name="journal_posting_attempted"/>
+                            <field name="proof_message"/>
+                            <field name="error_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="chart_load_proof_search" model="ir.ui.view">
+            <field name="name">l10n_am.chart.load.proof.search</field>
+            <field name="model">l10n_am.chart.load.proof</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="state"/>
+                    <field name="chart_template_code"/>
+                    <filter name="passed" string="Passed" domain="[('state', '=', 'passed')]"/>
+                    <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                    <group name="groupby">
+                        <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="tax_report_mapping_list" model="ir.ui.view">
+            <field name="name">l10n_am.tax.report.mapping.list</field>
+            <field name="model">l10n_am.tax.report.mapping</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="sequence" widget="handle"/>
+                    <field name="report_kind"/>
+                    <field name="report_code"/>
+                    <field name="box_code"/>
+                    <field name="box_name"/>
+                    <field name="metric_kind"/>
+                    <field name="mapping_basis"/>
+                    <field name="review_status"/>
+                    <field name="implementation_state"/>
+                    <field name="blocks_production"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tax_report_mapping_form" model="ir.ui.view">
+            <field name="name">l10n_am.tax.report.mapping.form</field>
+            <field name="model">l10n_am.tax.report.mapping</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="active"/>
+                                <field name="sequence"/>
+                                <field name="report_kind"/>
+                                <field name="report_code"/>
+                                <field name="box_code"/>
+                            </group>
+                            <group>
+                                <field name="box_name"/>
+                                <field name="box_name_hy"/>
+                                <field name="metric_kind"/>
+                                <field name="mapping_basis"/>
+                            </group>
+                        </group>
+                        <group string="Mapping Candidate">
+                            <field name="mapped_tax_template_ids"/>
+                            <field name="mapped_account_codes"/>
+                            <field name="formula_note"/>
+                        </group>
+                        <group string="Legal / CPA Review">
+                            <field name="legal_source_domain"/>
+                            <field name="legal_source_reference"/>
+                            <field name="review_status"/>
+                            <field name="implementation_state"/>
+                            <field name="required_for_certification"/>
+                            <field name="blocks_production"/>
+                            <field name="safety_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="tax_report_mapping_search" model="ir.ui.view">
+            <field name="name">l10n_am.tax.report.mapping.search</field>
+            <field name="model">l10n_am.tax.report.mapping</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="report_code"/>
+                    <field name="box_code"/>
+                    <field name="box_name"/>
+                    <field name="mapped_tax_template_ids"/>
+                    <field name="mapped_account_codes"/>
+                    <filter name="needs_review" string="Needs CPA Review" domain="[('review_status', '=', 'needs_cpa_review')]"/>
+                    <filter name="metadata_only" string="Metadata Only" domain="[('implementation_state', '=', 'metadata_only')]"/>
+                    <filter name="blocks_production" string="Blocks Production" domain="[('blocks_production', '=', True)]"/>
+                    <group name="groupby">
+                        <filter name="group_report_kind" string="Report Kind" context="{'group_by': 'report_kind'}"/>
+                        <filter name="group_review_status" string="Review Status" context="{'group_by': 'review_status'}"/>
+                        <filter name="group_mapping_basis" string="Mapping Basis" context="{'group_by': 'mapping_basis'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="chart_source_action" model="ir.actions.act_window">
+            <field name="name">Armenia Chart Sources</field>
+            <field name="res_model">l10n_am.chart.source</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="chart_source_search"/>
+        </record>
+
+        <record id="chart_source_line_action" model="ir.actions.act_window">
+            <field name="name">Armenia Chart Source Lines</field>
+            <field name="res_model">l10n_am.chart.source.line</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="chart_load_proof_action" model="ir.actions.act_window">
+            <field name="name">Armenia Chart Load Proofs</field>
+            <field name="res_model">l10n_am.chart.load.proof</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="chart_load_proof_search"/>
+            <field name="context">{'default_chart_template_code': 'am'}</field>
+        </record>
+
+        <record id="tax_report_mapping_action" model="ir.actions.act_window">
+            <field name="name">Armenia Tax Report Mappings</field>
+            <field name="res_model">l10n_am.tax.report.mapping</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="tax_report_mapping_search"/>
+        </record>
+
+        <record id="chart_load_proof_run_action" model="ir.actions.server">
+            <field name="name">Run Armenia Chart Load Proof</field>
+            <field name="model_id" ref="model_l10n_am_chart_load_proof"/>
+            <field name="state">code</field>
+            <field name="code">action = env['l10n_am.chart.load.proof'].action_create_and_run()</field>
+        </record>
+
+        <menuitem id="l10n_am_chart_menu"
+                  name="Armenia Chart Review"
+                  parent="account.account_account_menu"
+                  groups="account.group_account_manager"
+                  sequence="90"/>
+        <menuitem id="chart_source_menu"
+                  name="Chart Sources"
+                  parent="l10n_am_chart_menu"
+                  action="chart_source_action"
+                  groups="account.group_account_manager"
+                  sequence="10"/>
+        <menuitem id="chart_source_line_menu"
+                  name="Chart Source Lines"
+                  parent="l10n_am_chart_menu"
+                  action="chart_source_line_action"
+                  groups="account.group_account_manager"
+                  sequence="20"/>
+        <menuitem id="chart_load_proof_run_menu"
+                  name="Run Chart Load Proof"
+                  parent="l10n_am_chart_menu"
+                  action="chart_load_proof_run_action"
+                  groups="account.group_account_manager"
+                  sequence="30"/>
+        <menuitem id="chart_load_proof_menu"
+                  name="Chart Load Proofs"
+                  parent="l10n_am_chart_menu"
+                  action="chart_load_proof_action"
+                  groups="account.group_account_manager"
+                  sequence="40"/>
+        <menuitem id="tax_report_mapping_menu"
+                  name="Tax Report Mappings"
+                  parent="l10n_am_chart_menu"
+                  action="tax_report_mapping_action"
+                  groups="account.group_account_manager"
+                  sequence="50"/>
+    </data>
+</odoo>

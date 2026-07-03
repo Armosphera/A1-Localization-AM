@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="trial_balance_import_wizard_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.trial.balance.import.wizard.form</field>
+            <field name="model">l10n_am.external.trial.balance.import.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Import External Trial Balance">
+                    <group>
+                        <field name="profile_id"/>
+                        <field name="period_start"/>
+                        <field name="period_end"/>
+                        <field name="delimiter"/>
+                        <field name="source_file_name" invisible="1"/>
+                        <field name="source_file" filename="source_file_name"/>
+                    </group>
+                    <footer>
+                        <button name="action_import_trial_balance" type="object" string="Import for Review" class="oe_highlight"/>
+                        <button string="Cancel" class="btn btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="trial_balance_import_wizard_action" model="ir.actions.act_window">
+            <field name="name">Import External Trial Balance</field>
+            <field name="res_model">l10n_am.external.trial.balance.import.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="trial_balance_import_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>
+

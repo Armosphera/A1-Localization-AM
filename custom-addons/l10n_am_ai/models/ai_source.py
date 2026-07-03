@@ -1,0 +1,803 @@
+import hashlib
+import re
+
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
+
+
+ARMENIAN_RE = re.compile(r"[԰-֏]")
+CYRILLIC_RE = re.compile(r"[Ѐ-ӿ]")
+
+
+def detect_language(text):
+    """Best-effort language guess for Armenian / Russian / English.
+
+    Used by the copilot controller to route to a per-language backend.
+    Keeps the rule simple: Armenian if Armenian characters dominate,
+    Russian if Cyrillic is dominant, otherwise English.
+    """
+    if not text:
+        return "en"
+    armenian = len(ARMENIAN_RE.findall(text))
+    cyrillic = len(CYRILLIC_RE.findall(text))
+    other_alpha = sum(1 for ch in text if ch.isalpha() and not (
+        0x0530 <= ord(ch) <= 0x058F or 0x0400 <= ord(ch) <= 0x04FF
+    ))
+    total = armenian + cyrillic + other_alpha
+    if total == 0:
+        return "en"
+    if armenian / total >= 0.4:
+        return "hy"
+    if cyrillic / total >= 0.3:
+        return "ru"
+    return "en"
+
+
+class ArmeniaAISource(models.Model):
+    _name = "l10n_am.ai.source"
+    _description = "Armenia AI Source"
+    _order = "authority_rank, name"
+
+    name = fields.Char(required=True)
+    url = fields.Char(required=True)
+    source_type = fields.Selection(
+        [
+            ("law", "Law or regulation"),
+            ("tax_authority", "Tax authority guidance"),
+            ("court", "Court or practice material"),
+            ("commentary", "Professional commentary"),
+            ("memory", "Approved internal memory"),
+        ],
+        required=True,
+    )
+    authority_rank = fields.Integer(required=True, default=100)
+    crawl_allowed = fields.Boolean(default=False)
+    index_allowed = fields.Boolean(default=False)
+    approval_status = fields.Selection(
+        [
+            ("pending", "Pending owner approval"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        required=True,
+        default="pending",
+    )
+    robots_review_status = fields.Selection(
+        [
+            ("pending", "Pending review"),
+            ("allowed", "Allowed"),
+            ("blocked", "Blocked"),
+            ("not_required", "Not required"),
+        ],
+        required=True,
+        default="pending",
+    )
+    storage_policy = fields.Selection(
+        [
+            ("metadata_only", "Metadata only"),
+            ("snippets", "Approved snippets"),
+            ("full_text", "Approved full text"),
+        ],
+        required=True,
+        default="metadata_only",
+    )
+    readiness_status = fields.Selection(
+        [
+            ("blocked", "Blocked"),
+            ("ready", "Ready for RAG"),
+        ],
+        compute="_compute_readiness",
+        store=True,
+    )
+    readiness_message = fields.Text(compute="_compute_readiness", store=True)
+    last_reviewed_on = fields.Date()
+    active = fields.Boolean(default=True)
+    notes = fields.Text()
+
+    @api.depends("active", "approval_status", "robots_review_status", "storage_policy", "crawl_allowed", "index_allowed")
+    def _compute_readiness(self):
+        for source in self:
+            blockers = []
+            if not source.active:
+                blockers.append(_("inactive"))
+            if source.approval_status != "approved":
+                blockers.append(_("owner approval pending"))
+            if not source.crawl_allowed:
+                blockers.append(_("crawling disabled"))
+            if not source.index_allowed:
+                blockers.append(_("indexing disabled"))
+            if source.robots_review_status not in ("allowed", "not_required"):
+                blockers.append(_("robots/source policy review pending"))
+            if source.storage_policy == "metadata_only":
+                blockers.append(_("content storage policy is metadata-only"))
+
+            source.readiness_status = "blocked" if blockers else "ready"
+            source.readiness_message = ", ".join(blockers) if blockers else _("Ready for gated RAG ingestion.")
+
+
+class ArmeniaAISourceApprovalPacket(models.Model):
+    _name = "l10n_am.ai.source.approval.packet"
+    _description = "Armenia AI RAG Source Approval Packet"
+    _order = "source_authority_rank, source_id, id"
+
+    name = fields.Char(required=True, default=lambda self: _("Armenia AI RAG source approval packet"))
+    source_id = fields.Many2one("l10n_am.ai.source", required=True, ondelete="cascade")
+    source_url = fields.Char(related="source_id.url", readonly=True)
+    source_type = fields.Selection(related="source_id.source_type", readonly=True)
+    source_authority_rank = fields.Integer(related="source_id.authority_rank", store=True, readonly=True)
+    state = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("blocked", "Blocked"),
+            ("ready_for_source_update", "Ready for Source Update"),
+            ("applied_to_source", "Applied to Source"),
+            ("rejected", "Rejected"),
+        ],
+        required=True,
+        default="draft",
+        readonly=True,
+    )
+    owner_approval_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        required=True,
+        default="pending",
+    )
+    legal_review_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        required=True,
+        default="pending",
+    )
+    robots_review_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("allowed", "Allowed"),
+            ("blocked", "Blocked"),
+            ("not_required", "Not required"),
+        ],
+        required=True,
+        default="pending",
+    )
+    storage_policy = fields.Selection(
+        [
+            ("metadata_only", "Metadata only"),
+            ("snippets", "Approved snippets"),
+            ("full_text", "Approved full text"),
+        ],
+        required=True,
+        default="metadata_only",
+    )
+    crawl_policy = fields.Selection(
+        [
+            ("disabled", "Disabled"),
+            ("approved_limited", "Approved limited scope"),
+            ("approved_full_domain", "Approved full domain"),
+        ],
+        required=True,
+        default="disabled",
+    )
+    index_policy = fields.Selection(
+        [
+            ("disabled", "Disabled"),
+            ("approved", "Approved"),
+        ],
+        required=True,
+        default="disabled",
+    )
+    content_scope = fields.Selection(
+        [
+            ("accounting_tax_only", "Accounting and tax only"),
+            ("selected_urls_only", "Selected URLs only"),
+            ("official_domain", "Official domain"),
+        ],
+        required=True,
+        default="accounting_tax_only",
+    )
+    allowed_url_patterns = fields.Text()
+    excluded_url_patterns = fields.Text()
+    max_pages = fields.Integer(default=0)
+    max_depth = fields.Integer(default=0)
+    retention_days = fields.Integer(default=0)
+    pii_policy_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        required=True,
+        default="pending",
+    )
+    copyright_policy_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        required=True,
+        default="pending",
+    )
+    source_write_applied = fields.Boolean(readonly=True, default=False)
+    last_evaluated_at = fields.Datetime(readonly=True)
+    applied_at = fields.Datetime(readonly=True)
+    approval_blockers = fields.Text(readonly=True)
+    result_message = fields.Text(readonly=True)
+    crawl_attempted = fields.Boolean(readonly=True, default=False)
+    index_attempted = fields.Boolean(readonly=True, default=False)
+    model_calls_attempted = fields.Boolean(readonly=True, default=False)
+    credentials_stored = fields.Boolean(readonly=True, default=False)
+    accounting_record_mutation_allowed = fields.Boolean(readonly=True, default=False)
+    journal_posting_allowed = fields.Boolean(readonly=True, default=False)
+    filing_submission_allowed = fields.Boolean(readonly=True, default=False)
+    notes = fields.Text()
+
+    _source_unique = models.Constraint(
+        "UNIQUE(source_id)",
+        "Only one Armenia AI source approval packet is allowed per source.",
+    )
+
+    @api.model
+    def action_generate_source_approval_packets(self):
+        packets = self.browse()
+        existing_source_ids = set(self.search([]).mapped("source_id").ids)
+        for source in self.env["l10n_am.ai.source"].search([("active", "=", True)]):
+            if source.id in existing_source_ids:
+                continue
+            packet = self.create({
+                "name": _("RAG source approval - %(source)s", source=source.name),
+                "source_id": source.id,
+                "robots_review_status": source.robots_review_status,
+                "storage_policy": source.storage_policy,
+                "crawl_policy": "approved_limited" if source.crawl_allowed else "disabled",
+                "index_policy": "approved" if source.index_allowed else "disabled",
+            })
+            packet.action_evaluate_packet()
+            packets |= packet
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Armenia AI RAG Source Approval Packets"),
+            "res_model": self._name,
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+    def action_evaluate_packet(self):
+        for packet in self:
+            blockers = packet._get_approval_blockers()
+            rejected = any(status == "rejected" for status in (
+                packet.owner_approval_status,
+                packet.legal_review_status,
+                packet.pii_policy_status,
+                packet.copyright_policy_status,
+            )) or packet.robots_review_status == "blocked"
+            if rejected:
+                state = "rejected"
+            elif blockers:
+                state = "blocked"
+            else:
+                state = "ready_for_source_update"
+            packet.write({
+                "state": state,
+                "approval_blockers": "\n".join(blockers),
+                "result_message": packet._format_result_message(state, blockers),
+                "last_evaluated_at": fields.Datetime.now(),
+                "crawl_attempted": False,
+                "index_attempted": False,
+                "model_calls_attempted": False,
+                "credentials_stored": False,
+                "accounting_record_mutation_allowed": False,
+                "journal_posting_allowed": False,
+                "filing_submission_allowed": False,
+            })
+        return True
+
+    def action_apply_to_source(self):
+        for packet in self:
+            packet.action_evaluate_packet()
+            if packet.state != "ready_for_source_update":
+                raise UserError(_("Source approval packet is not ready for source metadata update."))
+            packet.source_id.write({
+                "approval_status": "approved",
+                "robots_review_status": packet.robots_review_status,
+                "storage_policy": packet.storage_policy,
+                "crawl_allowed": packet.crawl_policy in ("approved_limited", "approved_full_domain"),
+                "index_allowed": packet.index_policy == "approved",
+                "last_reviewed_on": fields.Date.context_today(packet),
+                "notes": packet._format_source_notes(),
+            })
+            packet.write({
+                "state": "applied_to_source",
+                "source_write_applied": True,
+                "applied_at": fields.Datetime.now(),
+                "result_message": _(
+                    "Approved metadata was applied to the AI source. No crawl, indexing, model call, credential storage, "
+                    "accounting mutation, journal posting, or filing submission was performed."
+                ),
+                "crawl_attempted": False,
+                "index_attempted": False,
+                "model_calls_attempted": False,
+                "credentials_stored": False,
+                "accounting_record_mutation_allowed": False,
+                "journal_posting_allowed": False,
+                "filing_submission_allowed": False,
+            })
+        return True
+
+    def _get_approval_blockers(self):
+        self.ensure_one()
+        blockers = []
+        if self.owner_approval_status != "approved":
+            blockers.append(_("owner approval is not approved"))
+        if self.legal_review_status != "approved":
+            blockers.append(_("legal review is not approved"))
+        if self.robots_review_status not in ("allowed", "not_required"):
+            blockers.append(_("robots/source policy is not allowed"))
+        if self.storage_policy == "metadata_only":
+            blockers.append(_("storage policy remains metadata-only"))
+        if self.crawl_policy == "disabled":
+            blockers.append(_("crawl policy is disabled"))
+        if self.index_policy == "disabled":
+            blockers.append(_("index policy is disabled"))
+        if self.pii_policy_status != "approved":
+            blockers.append(_("PII/data-retention policy is not approved"))
+        if self.copyright_policy_status != "approved":
+            blockers.append(_("copyright/content policy is not approved"))
+        if self.crawl_policy != "disabled" and (self.max_pages <= 0 or self.max_depth <= 0):
+            blockers.append(_("approved crawl policy requires max pages and max depth"))
+        if self.storage_policy != "metadata_only" and self.retention_days <= 0:
+            blockers.append(_("approved content storage requires a positive retention period"))
+        return blockers
+
+    def _format_result_message(self, state, blockers):
+        if state == "ready_for_source_update":
+            return _(
+                "Source policy is ready to apply as metadata. This did not crawl, index, call a model, "
+                "store credentials, mutate accounting records, post journals, or submit filings."
+            )
+        if state == "rejected":
+            return _("Source policy is rejected or explicitly blocked: %(blockers)s", blockers=", ".join(blockers))
+        return _("Source policy is blocked: %(blockers)s", blockers=", ".join(blockers))
+
+    def _format_source_notes(self):
+        self.ensure_one()
+        return "\n".join(filter(None, [
+            _("Approved through RAG source approval packet %(packet)s.", packet=self.display_name),
+            _("Content scope: %(scope)s", scope=self.content_scope),
+            _("Allowed URL patterns: %(patterns)s", patterns=self.allowed_url_patterns or ""),
+            _("Excluded URL patterns: %(patterns)s", patterns=self.excluded_url_patterns or ""),
+            _("Retention days: %(days)s", days=self.retention_days),
+            self.notes or "",
+        ]))
+
+
+class ArmeniaAIMemoryReference(models.Model):
+    _name = "l10n_am.ai.memory.reference"
+    _description = "Armenia AI Memory Reference"
+    _order = "write_date desc, id desc"
+
+    name = fields.Char(required=True)
+    memory_system = fields.Selection(
+        [
+            ("vault", "Agent Vault"),
+            ("odoo", "Odoo"),
+            ("other", "Other"),
+        ],
+        required=True,
+        default="vault",
+    )
+    reference_key = fields.Char(required=True)
+    summary = fields.Text()
+    approved_for_rag = fields.Boolean(default=False)
+
+
+class ArmeniaAIBackend(models.Model):
+    _name = "l10n_am.ai.backend"
+    _description = "Armenia AI Backend Candidate"
+    _order = "sequence, name"
+
+    sequence = fields.Integer(default=100)
+    name = fields.Char(required=True)
+    backend_type = fields.Selection(
+        [
+            ("odoo_enterprise", "Odoo Enterprise AI"),
+            ("local_model", "Local open-source model"),
+            ("huggingface_inference", "Hugging Face inference endpoint"),
+            ("translation_bridge", "Translation bridge"),
+        ],
+        required=True,
+    )
+    role = fields.Selection(
+        [
+            ("enterprise_agent", "Enterprise AI agent"),
+            ("generation", "Generation"),
+            ("fallback_generation", "Fallback generation"),
+            ("embedding", "Embedding"),
+            ("translation", "Translation"),
+        ],
+        required=True,
+    )
+    model_id = fields.Char(required=True)
+    endpoint_url = fields.Char()
+    active = fields.Boolean(default=True)
+    local_only = fields.Boolean(default=True)
+    network_allowed = fields.Boolean(default=False)
+    model_calls_allowed = fields.Boolean(default=False)
+    approval_status = fields.Selection(
+        [
+            ("pending", "Pending owner approval"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        required=True,
+        default="pending",
+    )
+    readiness_status = fields.Selection(
+        [
+            ("blocked", "Blocked"),
+            ("ready", "Ready"),
+        ],
+        compute="_compute_readiness",
+        store=True,
+    )
+    readiness_message = fields.Text(compute="_compute_readiness", store=True)
+    credentials_reference = fields.Char()
+    notes = fields.Text()
+
+    @api.depends("active", "backend_type", "approval_status", "model_calls_allowed", "network_allowed")
+    def _compute_readiness(self):
+        for backend in self:
+            blockers = []
+            if not backend.active:
+                blockers.append(_("inactive"))
+            if backend.approval_status != "approved":
+                blockers.append(_("owner approval pending"))
+            if not backend.model_calls_allowed:
+                blockers.append(_("model calls disabled"))
+            if backend.backend_type in ("odoo_enterprise", "huggingface_inference") and not backend.network_allowed:
+                blockers.append(_("network calls disabled"))
+
+            backend.readiness_status = "blocked" if blockers else "ready"
+            backend.readiness_message = ", ".join(blockers) if blockers else _("Ready for gated copilot use.")
+
+
+class ArmeniaAIReadinessCheck(models.Model):
+    _name = "l10n_am.ai.readiness.check"
+    _description = "Armenia AI Copilot Readiness Check"
+    _order = "create_date desc, id desc"
+
+    name = fields.Char(required=True, default="Armenia AI readiness check")
+    company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company)
+    requested_language = fields.Selection(
+        [
+            ("auto", "Auto"),
+            ("hy", "Armenian"),
+            ("ru", "Russian"),
+            ("en", "English"),
+        ],
+        required=True,
+        default="auto",
+    )
+    question_preview = fields.Text()
+    state = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("blocked", "Blocked"),
+            ("ready", "Ready"),
+        ],
+        required=True,
+        default="draft",
+    )
+    source_count = fields.Integer(readonly=True)
+    ready_source_count = fields.Integer(readonly=True)
+    backend_count = fields.Integer(readonly=True)
+    ready_generation_backend_count = fields.Integer(readonly=True)
+    ready_embedding_backend_count = fields.Integer(readonly=True)
+    ready_translation_backend_count = fields.Integer(readonly=True)
+    retrieval_allowed = fields.Boolean(readonly=True)
+    generation_allowed = fields.Boolean(readonly=True)
+    model_calls_attempted = fields.Boolean(readonly=True, default=False)
+    crawl_attempted = fields.Boolean(readonly=True, default=False)
+    index_attempted = fields.Boolean(readonly=True, default=False)
+    result_message = fields.Text(readonly=True)
+
+    def action_check_readiness(self):
+        Source = self.env["l10n_am.ai.source"]
+        Backend = self.env["l10n_am.ai.backend"]
+        for check in self:
+            active_sources = Source.search([("active", "=", True)])
+            ready_sources = active_sources.filtered(lambda source: source.readiness_status == "ready")
+            active_backends = Backend.search([("active", "=", True)])
+            ready_backends = active_backends.filtered(lambda backend: backend.readiness_status == "ready")
+            ready_generation = ready_backends.filtered(lambda backend: backend.role in ("enterprise_agent", "generation", "fallback_generation"))
+            ready_embedding = ready_backends.filtered(lambda backend: backend.role == "embedding")
+            ready_translation = ready_backends.filtered(lambda backend: backend.role == "translation")
+
+            retrieval_allowed = bool(ready_sources and ready_embedding)
+            generation_allowed = bool(ready_generation)
+            blockers = []
+            if not ready_sources:
+                blockers.append(_("no approved RAG sources"))
+            if not ready_embedding:
+                blockers.append(_("no approved embedding backend"))
+            if not ready_generation:
+                blockers.append(_("no approved generation backend"))
+
+            check.write({
+                "source_count": len(active_sources),
+                "ready_source_count": len(ready_sources),
+                "backend_count": len(active_backends),
+                "ready_generation_backend_count": len(ready_generation),
+                "ready_embedding_backend_count": len(ready_embedding),
+                "ready_translation_backend_count": len(ready_translation),
+                "retrieval_allowed": retrieval_allowed,
+                "generation_allowed": generation_allowed,
+                "state": "ready" if retrieval_allowed and generation_allowed else "blocked",
+                "result_message": ", ".join(blockers) if blockers else _("Copilot prerequisites are ready. No model call was made."),
+                "model_calls_attempted": False,
+                "crawl_attempted": False,
+                "index_attempted": False,
+            })
+        return True
+
+
+class ArmeniaAICopilotRequest(models.Model):
+    _name = "l10n_am.ai.copilot.request"
+    _description = "Armenia AI Copilot Request"
+    _order = "create_date desc, id desc"
+
+    name = fields.Char(required=True, default="Armenia AI copilot request")
+    company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company)
+    requested_language = fields.Selection(
+        [
+            ("auto", "Auto"),
+            ("hy", "Armenian"),
+            ("ru", "Russian"),
+            ("en", "English"),
+        ],
+        required=True,
+        default="auto",
+    )
+    topic = fields.Selection(
+        [
+            ("accounting", "Accounting"),
+            ("tax", "Tax"),
+            ("chart", "Chart of accounts"),
+            ("external_finance", "External finance import"),
+            ("other", "Other"),
+        ],
+        required=True,
+        default="accounting",
+    )
+    question = fields.Text(required=True)
+    state = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("blocked", "Blocked"),
+            ("ready", "Ready for approved execution"),
+        ],
+        required=True,
+        default="draft",
+        readonly=True,
+    )
+
+    # Phase 3 additions: provider-routing fields + audit
+    detected_language = fields.Selection(
+        [
+            ("hy", "Armenian"),
+            ("ru", "Russian"),
+            ("en", "English"),
+        ],
+        readonly=True,
+    )
+    question_hash = fields.Char(readonly=True, index=True)
+    requested_role = fields.Selection(
+        [
+            ("generation", "Generation"),
+            ("embedding", "Embedding"),
+            ("translation", "Translation"),
+        ],
+        default="generation",
+        required=True,
+    )
+    selected_backend_id = fields.Many2one(
+        "l10n_am.ai.backend", readonly=True, ondelete="set null",
+    )
+    provider_used = fields.Char(readonly=True)
+    model_id_used = fields.Char(readonly=True)
+    fallback_used = fields.Boolean(default=False, readonly=True)
+    network_used = fields.Boolean(
+        default=False, readonly=True,
+        help="Set if any provider execute() required a network round-trip.",
+    )
+    started_at = fields.Datetime(default=fields.Datetime.now, required=True)
+    finished_at = fields.Datetime(readonly=True)
+    latency_ms = fields.Integer(readonly=True)
+    response_id = fields.Many2one(
+        "l10n_am.ai.copilot.response", readonly=True,
+    )
+
+    source_count = fields.Integer(readonly=True)
+    ready_source_count = fields.Integer(readonly=True)
+    memory_reference_count = fields.Integer(readonly=True)
+    approved_memory_reference_count = fields.Integer(readonly=True)
+    backend_count = fields.Integer(readonly=True)
+    ready_generation_backend_count = fields.Integer(readonly=True)
+    ready_embedding_backend_count = fields.Integer(readonly=True)
+    ready_translation_backend_count = fields.Integer(readonly=True)
+    retrieval_allowed = fields.Boolean(readonly=True)
+    generation_allowed = fields.Boolean(readonly=True)
+    translation_available = fields.Boolean(readonly=True)
+    selected_source_summary = fields.Text(readonly=True)
+    selected_backend_summary = fields.Text(readonly=True)
+    policy_message = fields.Text(readonly=True)
+    response_preview = fields.Text(readonly=True)
+    block_reason = fields.Text(readonly=True)
+    result_message = fields.Text(readonly=True)
+    retrieved_source_ids = fields.Many2many("l10n_am.ai.source", readonly=True)
+    model_calls_attempted = fields.Boolean(readonly=True, default=False)
+    crawl_attempted = fields.Boolean(readonly=True, default=False)
+    index_attempted = fields.Boolean(readonly=True, default=False)
+    accounting_record_mutation_attempted = fields.Boolean(readonly=True, default=False)
+    journal_posting_attempted = fields.Boolean(readonly=True, default=False)
+    filing_submission_attempted = fields.Boolean(readonly=True, default=False)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            compat_question = vals.pop("question_text", "")
+            compat_language = vals.pop("language", "")
+            question = vals.get("question") or compat_question
+            if question and not vals.get("question"):
+                vals["question"] = question
+            requested_language = vals.get("requested_language") or compat_language or "auto"
+            if requested_language not in ("auto", "hy", "ru", "en"):
+                requested_language = "auto"
+            vals.setdefault("requested_language", requested_language)
+            if question and not vals.get("question_hash"):
+                vals["question_hash"] = hashlib.sha256(question.encode("utf-8")).hexdigest()
+            if not vals.get("detected_language"):
+                vals["detected_language"] = detect_language(question) if requested_language == "auto" else requested_language
+        return super().create(vals_list)
+
+    def action_prepare_policy_packet(self):
+        Source = self.env["l10n_am.ai.source"]
+        Backend = self.env["l10n_am.ai.backend"]
+        Memory = self.env["l10n_am.ai.memory.reference"]
+        for request in self:
+            active_sources = Source.search([("active", "=", True)])
+            ready_sources = active_sources.filtered(lambda source: source.readiness_status == "ready")
+            active_backends = Backend.search([("active", "=", True)])
+            ready_backends = active_backends.filtered(lambda backend: backend.readiness_status == "ready")
+            ready_generation = ready_backends.filtered(
+                lambda backend: backend.role in ("enterprise_agent", "generation", "fallback_generation")
+            )
+            ready_embedding = ready_backends.filtered(lambda backend: backend.role == "embedding")
+            ready_translation = ready_backends.filtered(lambda backend: backend.role == "translation")
+            memory_refs = Memory.search([])
+            approved_memory = memory_refs.filtered("approved_for_rag")
+
+            blockers = []
+            if not ready_sources:
+                blockers.append(_("no approved RAG sources"))
+            if not ready_embedding:
+                blockers.append(_("no approved embedding backend"))
+            if not ready_generation:
+                blockers.append(_("no approved generation backend"))
+
+            retrieval_allowed = bool(ready_sources and ready_embedding)
+            generation_allowed = bool(ready_generation)
+            ready = retrieval_allowed and generation_allowed
+            source_summary = self._format_source_summary(ready_sources or active_sources)
+            backend_summary = self._format_backend_summary(ready_embedding, ready_generation, ready_translation)
+
+            if ready:
+                response_preview = _(
+                    "Copilot prerequisites are ready. This request is prepared for an explicitly approved "
+                    "RAG/model execution step. No crawl, indexing, model call, accounting mutation, journal posting, "
+                    "or filing submission was performed by this preparation action."
+                )
+                policy_message = _(
+                    "Use approved sources and backends only. Return advisory, source-cited output. "
+                    "Do not create Odoo records, post journals, submit filings, or approve transactions."
+                )
+                state = "ready"
+            else:
+                response_preview = _(
+                    "Copilot execution is blocked: %(blockers)s. This request captured the question and "
+                    "policy context only; no crawl, indexing, model call, accounting mutation, journal posting, "
+                    "or filing submission was attempted."
+                ) % {"blockers": ", ".join(blockers)}
+                policy_message = _("Blocked until owner-approved sources plus embedding and generation backends are ready.")
+                state = "blocked"
+
+            request.write({
+                "source_count": len(active_sources),
+                "ready_source_count": len(ready_sources),
+                "memory_reference_count": len(memory_refs),
+                "approved_memory_reference_count": len(approved_memory),
+                "backend_count": len(active_backends),
+                "ready_generation_backend_count": len(ready_generation),
+                "ready_embedding_backend_count": len(ready_embedding),
+                "ready_translation_backend_count": len(ready_translation),
+                "retrieval_allowed": retrieval_allowed,
+                "generation_allowed": generation_allowed,
+                "translation_available": bool(ready_translation),
+                "selected_source_summary": source_summary,
+                "selected_backend_summary": backend_summary,
+                "policy_message": policy_message,
+                "response_preview": response_preview,
+                "state": state,
+                "model_calls_attempted": False,
+                "crawl_attempted": False,
+                "index_attempted": False,
+                "accounting_record_mutation_attempted": False,
+                "journal_posting_attempted": False,
+                "filing_submission_attempted": False,
+            })
+        return True
+
+    def _format_source_summary(self, sources):
+        if not sources:
+            return ""
+        return "\n".join(
+            "%s | %s | %s | %s"
+            % (source.authority_rank, source.name, source.url, source.readiness_status)
+            for source in sources.sorted(lambda source: (source.authority_rank, source.name))
+        )
+
+    def _format_backend_summary(self, embeddings, generations, translations):
+        parts = []
+        if embeddings:
+            parts.append(_("Embedding: %s") % ", ".join(embeddings.mapped("model_id")))
+        if generations:
+            parts.append(_("Generation: %s") % ", ".join(generations.mapped("model_id")))
+        if translations:
+            parts.append(_("Translation: %s") % ", ".join(translations.mapped("model_id")))
+        return "\n".join(parts)
+
+
+class ArmeniaAICopilotResponse(models.Model):
+    _name = "l10n_am.ai.copilot.response"
+    _description = "Armenia AI Copilot Response"
+    _order = "id desc"
+
+    request_id = fields.Many2one(
+        "l10n_am.ai.copilot.request", required=True, ondelete="cascade", index=True,
+    )
+    text = fields.Text()
+    raw_response = fields.Json()
+    retrieved_chunk_count = fields.Integer(default=0)
+    retrieved_source_ids = fields.Many2many("l10n_am.ai.source")
+    latency_ms = fields.Integer()
+    model_id = fields.Char()
+    finish_reason = fields.Char()
+
+
+class ArmeniaAIToolCall(models.Model):
+    _name = "l10n_am.ai.copilot.tool.call"
+    _description = "Armenia AI Copilot Tool Call Audit"
+    _order = "id desc"
+
+    request_id = fields.Many2one(
+        "l10n_am.ai.copilot.request", required=True, ondelete="cascade", index=True,
+    )
+    sequence = fields.Integer(default=10)
+    tool_name = fields.Char(required=True)
+    tool_input = fields.Json()
+    tool_output = fields.Json()
+    started_at = fields.Datetime()
+    finished_at = fields.Datetime()
+    state = fields.Selection(
+        [
+            ("ok", "OK"),
+            ("blocked", "Blocked by policy"),
+            ("failed", "Failed"),
+        ],
+    )
+    failure_reason = fields.Char()

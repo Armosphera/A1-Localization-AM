@@ -1,0 +1,5 @@
+"id","name","type_tax_use","amount","amount_type","description","invoice_label","tax_group_id","country_id","tax_scope","description@hy","active","price_include_override"
+"am_vat_20_sale","VAT 20%","sale","20.0","percent","Value Added Tax","VAT 20%","am_tax_group_vat","base.am","","","True",""
+"am_vat_20_purchase","VAT 20%","purchase","20.0","percent","Value Added Tax (Recoverable)","VAT 20%","am_tax_group_vat","base.am","","","True",""
+"am_vat_0_export","VAT 0%","sale","0.0","percent","Zero-rated export of goods or services","VAT 0%","am_tax_group_vat_zero","base.am","","","True",""
+"am_profit_tax_18","Profit Tax 18%","sale","18.0","percent","Corporate profit tax annual accrual","Profit Tax","am_tax_group_profit","base.am","","","True",""

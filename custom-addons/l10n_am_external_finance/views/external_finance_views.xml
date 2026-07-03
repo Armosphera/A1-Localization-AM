@@ -1,0 +1,1728 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="external_source_profile_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.profile.list</field>
+            <field name="model">l10n_am.external.source.profile</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="source_of_record_role"/>
+                    <field name="freshness_status"/>
+                    <field name="latest_published_period_end"/>
+                    <field name="next_expected_import_date"/>
+                    <field name="allow_odoo_journal_posting"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_source_profile_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.profile.form</field>
+            <field name="model">l10n_am.external.source.profile</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_prepare_column_mappings" type="object" string="Prepare Column Maps"/>
+                        <button name="action_open_latest_published_run"
+                                type="object"
+                                string="Open Latest Published Run"
+                                invisible="not latest_published_run_id"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="company_id"/>
+                                <field name="source_family"/>
+                                <field name="import_mode"/>
+                                <field name="allow_odoo_journal_posting"/>
+                            </group>
+                            <group>
+                                <field name="source_of_record_role"/>
+                                <field name="expected_import_frequency"/>
+                                <field name="freshness_tolerance_days"/>
+                                <field name="freshness_status"/>
+                                <field name="source_of_record_ready"/>
+                            </group>
+                        </group>
+                        <group string="Freshness Gate">
+                            <group>
+                                <field name="latest_published_run_id" readonly="1"/>
+                                <field name="latest_published_period_end" readonly="1"/>
+                                <field name="latest_published_at" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="next_expected_import_date" readonly="1"/>
+                                <field name="freshness_message" readonly="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="notes"/>
+                        </group>
+                        <notebook>
+                            <page string="Column Mappings">
+                                <field name="column_mapping_ids"
+                                       context="{'default_profile_id': id}">
+                                    <list>
+                                        <field name="import_kind"/>
+                                        <field name="normalized_field"/>
+                                        <field name="source_header"/>
+                                        <field name="required"/>
+                                        <field name="active"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Account Mappings">
+                                <field name="account_mapping_ids"
+                                       context="{'default_profile_id': id}">
+                                    <list>
+                                        <field name="external_account_code"/>
+                                        <field name="external_account_name"/>
+                                        <field name="mapping_status"/>
+                                        <field name="account_id"/>
+                                        <field name="statement_section"/>
+                                        <field name="normal_balance"/>
+                                        <field name="active"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Import Runs">
+                                <field name="import_run_ids" readonly="1">
+                                    <list>
+                                        <field name="started_at"/>
+                                        <field name="import_kind"/>
+                                        <field name="period_start"/>
+                                        <field name="period_end"/>
+                                        <field name="state"/>
+                                        <field name="report_publication_status"/>
+                                        <field name="batch_id"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_source_intake_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.intake.list</field>
+            <field name="model">l10n_am.external.source.intake</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="source_family"/>
+                    <field name="software_name"/>
+                    <field name="import_mode"/>
+                    <field name="file_format"/>
+                    <field name="expected_import_frequency"/>
+                    <field name="approval_status"/>
+                    <field name="readiness_status"/>
+                    <field name="missing_answer_count"/>
+                    <field name="profile_id"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_source_intake_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.intake.form</field>
+            <field name="model">l10n_am.external.source.intake</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_create_source_profile"
+                                type="object"
+                                string="Create Source Profile"
+                                class="oe_highlight"
+                                invisible="not profile_creation_allowed or profile_id"/>
+                        <button name="action_open_source_profile"
+                                type="object"
+                                string="Open Source Profile"
+                                invisible="not profile_id"/>
+                        <field name="approval_status" widget="statusbar" statusbar_visible="draft,answers_collected,owner_approved,blocked"/>
+                    </header>
+                    <sheet>
+                        <field name="profile_creation_allowed" invisible="1"/>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="company_id"/>
+                                <field name="source_family"/>
+                                <field name="vendor_name"/>
+                                <field name="software_name"/>
+                                <field name="software_version"/>
+                                <field name="operator_role"/>
+                            </group>
+                            <group>
+                                <field name="readiness_status"/>
+                                <field name="missing_answer_count"/>
+                                <field name="missing_answer_summary"/>
+                                <field name="profile_id"/>
+                            </group>
+                        </group>
+                        <group string="Export Contract">
+                            <group>
+                                <field name="import_mode"/>
+                                <field name="expected_import_frequency"/>
+                                <field name="freshness_tolerance_days"/>
+                                <field name="delivery_method"/>
+                                <field name="file_format"/>
+                                <field name="encoding"/>
+                                <field name="delimiter" invisible="file_format != 'csv'"/>
+                                <field name="date_format"/>
+                                <field name="language"/>
+                            </group>
+                            <group>
+                                <field name="has_sample_file"/>
+                                <field name="sample_file_name"/>
+                                <field name="sample_file_checksum"/>
+                                <field name="header_row_status"/>
+                                <field name="account_code_sample"/>
+                                <field name="account_code_pattern"/>
+                                <field name="currency_source"/>
+                                <field name="chart_alignment_status"/>
+                            </group>
+                        </group>
+                        <group string="Headers">
+                            <field name="trial_balance_headers" invisible="import_mode == 'general_ledger'"/>
+                            <field name="general_ledger_headers" invisible="import_mode == 'trial_balance'"/>
+                        </group>
+                        <group>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_source_intake_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.intake.search</field>
+            <field name="model">l10n_am.external.source.intake</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="software_name"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="readiness_status"/>
+                    <filter name="ready_for_profile" string="Ready For Profile" domain="[('readiness_status', '=', 'ready_for_profile')]"/>
+                    <filter name="missing_answers" string="Missing Answers" domain="[('readiness_status', '=', 'missing_answers')]"/>
+                    <filter name="profile_created" string="Profile Created" domain="[('readiness_status', '=', 'profile_created')]"/>
+                    <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                    <group name="groupby">
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                        <filter name="group_kind" string="Import Mode" context="{'group_by': 'import_mode'}"/>
+                        <filter name="group_readiness" string="Readiness" context="{'group_by': 'readiness_status'}"/>
+                        <filter name="group_approval" string="Approval" context="{'group_by': 'approval_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_source_question_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.question.list</field>
+            <field name="model">l10n_am.external.source.question</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="sequence" widget="handle"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="question_key"/>
+                    <field name="target_field"/>
+                    <field name="answer_kind"/>
+                    <field name="required_for_profile"/>
+                    <field name="blocks_profile_creation"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_source_question_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.question.form</field>
+            <field name="model">l10n_am.external.source.question</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="sequence"/>
+                                <field name="active"/>
+                                <field name="source_family"/>
+                                <field name="import_mode"/>
+                                <field name="question_key"/>
+                                <field name="target_field"/>
+                                <field name="answer_kind"/>
+                            </group>
+                            <group>
+                                <field name="required_for_profile"/>
+                                <field name="blocks_profile_creation"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="question"/>
+                            <field name="guidance"/>
+                            <field name="example_answer"/>
+                            <field name="safety_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_source_question_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.question.search</field>
+            <field name="model">l10n_am.external.source.question</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="question_key"/>
+                    <field name="target_field"/>
+                    <field name="question"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <filter name="required" string="Required" domain="[('required_for_profile', '=', True)]"/>
+                    <filter name="blocks_profile" string="Blocks Profile" domain="[('blocks_profile_creation', '=', True)]"/>
+                    <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                    <group name="groupby">
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                        <filter name="group_import_mode" string="Import Mode" context="{'group_by': 'import_mode'}"/>
+                        <filter name="group_answer_kind" string="Answer Kind" context="{'group_by': 'answer_kind'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_source_answer_template_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.answer.template.list</field>
+            <field name="model">l10n_am.external.source.answer.template</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="name"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="question_count"/>
+                    <field name="required_question_count"/>
+                    <field name="blocking_question_count"/>
+                    <field name="family_guidance_count"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_source_answer_template_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.answer.template.form</field>
+            <field name="model">l10n_am.external.source.answer.template</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_open_questions"
+                                type="object"
+                                string="Open Questions"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="source_family"/>
+                                <field name="import_mode"/>
+                                <field name="schema_version"/>
+                            </group>
+                            <group>
+                                <field name="question_count"/>
+                                <field name="required_question_count"/>
+                                <field name="blocking_question_count"/>
+                                <field name="family_guidance_count"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="safety_message"/>
+                            <field name="notes"/>
+                        </group>
+                        <group string="Blank JSON Answer Template">
+                            <field name="template_json" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_source_answer_template_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.answer.template.search</field>
+            <field name="model">l10n_am.external.source.answer.template</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                    <group name="groupby">
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                        <filter name="group_import_mode" string="Import Mode" context="{'group_by': 'import_mode'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_column_map_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.column.map.list</field>
+            <field name="model">l10n_am.external.column.map</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="profile_id"/>
+                    <field name="company_id"/>
+                    <field name="import_kind"/>
+                    <field name="normalized_field"/>
+                    <field name="source_header"/>
+                    <field name="source_header_norm"/>
+                    <field name="required"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_column_map_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.column.map.form</field>
+            <field name="model">l10n_am.external.column.map</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="profile_id"/>
+                                <field name="company_id"/>
+                                <field name="active"/>
+                                <field name="import_kind"/>
+                                <field name="normalized_field"/>
+                            </group>
+                            <group>
+                                <field name="source_header"/>
+                                <field name="source_header_norm"/>
+                                <field name="required"/>
+                                <field name="notes"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_column_map_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.column.map.search</field>
+            <field name="model">l10n_am.external.column.map</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="import_kind"/>
+                    <field name="normalized_field"/>
+                    <field name="source_header"/>
+                    <filter name="required" string="Required" domain="[('required', '=', True)]"/>
+                    <filter name="inactive" string="Inactive" domain="[('active', '=', False)]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_kind" string="Import Kind" context="{'group_by': 'import_kind'}"/>
+                        <filter name="group_field" string="Normalized Field" context="{'group_by': 'normalized_field'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_account_map_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.account.map.list</field>
+            <field name="model">l10n_am.external.account.map</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="profile_id"/>
+                    <field name="company_id"/>
+                    <field name="external_account_code"/>
+                    <field name="external_account_name"/>
+                    <field name="mapping_status"/>
+                    <field name="account_id"/>
+                    <field name="statement_section"/>
+                    <field name="statement_subsection"/>
+                    <field name="normal_balance"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_account_map_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.account.map.form</field>
+            <field name="model">l10n_am.external.account.map</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="profile_id"/>
+                                <field name="company_id"/>
+                                <field name="active"/>
+                                <field name="external_account_code"/>
+                                <field name="external_account_name"/>
+                            </group>
+                            <group>
+                                <field name="mapping_status"/>
+                                <field name="account_id"
+                                       invisible="mapping_status != 'mapped'"
+                                       required="mapping_status == 'mapped'"
+                                       domain="[('company_ids', 'in', [company_id])]"/>
+                                <field name="statement_section"/>
+                                <field name="statement_subsection"/>
+                                <field name="normal_balance"/>
+                                <field name="notes"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_import_run_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.import.run.list</field>
+            <field name="model">l10n_am.external.import.run</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="started_at"/>
+                    <field name="finished_at"/>
+                    <field name="name"/>
+                    <field name="import_kind"/>
+                    <field name="run_type"/>
+                    <field name="profile_id"/>
+                    <field name="company_id"/>
+                    <field name="period_start"/>
+                    <field name="period_end"/>
+                    <field name="state"/>
+                    <field name="report_publication_status"/>
+                    <field name="validation_status"/>
+                    <field name="mapping_coverage_status"/>
+                    <field name="classification_coverage_status"/>
+                    <field name="gl_document_balance_status"/>
+                    <field name="row_count"/>
+                    <field name="batch_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_import_run_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.import.run.form</field>
+            <field name="model">l10n_am.external.import.run</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_open_batch" type="object" string="Open Batch" class="oe_highlight" invisible="not batch_id"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,parsed,failed"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="profile_id"/>
+                                <field name="company_id"/>
+                                <field name="import_kind"/>
+                                <field name="run_type"/>
+                            </group>
+                            <group>
+                                <field name="period_start"/>
+                                <field name="period_end"/>
+                                <field name="started_at"/>
+                                <field name="finished_at"/>
+                            </group>
+                        </group>
+                        <group string="Source File">
+                            <field name="source_file_name"/>
+                            <field name="source_checksum"/>
+                            <field name="batch_id"/>
+                        </group>
+                        <group string="Outcome">
+                            <field name="report_publication_status"/>
+                            <field name="batch_state"/>
+                            <field name="validation_status"/>
+                            <field name="mapping_coverage_status"/>
+                            <field name="classification_coverage_status"/>
+                            <field name="gl_document_balance_status"/>
+                            <field name="row_count"/>
+                            <field name="total_debit"/>
+                            <field name="total_credit"/>
+                            <field name="balance_difference"/>
+                            <field name="result_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_import_run_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.import.run.search</field>
+            <field name="model">l10n_am.external.import.run</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="profile_id"/>
+                    <field name="import_kind"/>
+                    <field name="state"/>
+                    <field name="report_publication_status"/>
+                    <field name="validation_status"/>
+                    <filter name="parsed" string="Parsed" domain="[('state', '=', 'parsed')]"/>
+                    <filter name="published" string="Published" domain="[('report_publication_status', '=', 'published')]"/>
+                    <filter name="blocked" string="Blocked" domain="[('report_publication_status', '=', 'blocked')]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_kind" string="Import Kind" context="{'group_by': 'import_kind'}"/>
+                        <filter name="group_state" string="Run State" context="{'group_by': 'state'}"/>
+                        <filter name="group_publication" string="Publication" context="{'group_by': 'report_publication_status'}"/>
+                        <filter name="group_period" string="Period End" context="{'group_by': 'period_end'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_import_batch_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.import.batch.list</field>
+            <field name="model">l10n_am.external.import.batch</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="run_id"/>
+                    <field name="import_kind"/>
+                    <field name="profile_id"/>
+                    <field name="company_id"/>
+                    <field name="period_start"/>
+                    <field name="period_end"/>
+                    <field name="row_count"/>
+                    <field name="total_debit"/>
+                    <field name="total_credit"/>
+                    <field name="balance_difference"/>
+                    <field name="gl_document_balance_status"/>
+                    <field name="gl_unbalanced_document_count"/>
+                    <field name="mapping_coverage_status"/>
+                    <field name="unmapped_line_count"/>
+                    <field name="classification_coverage_status"/>
+                    <field name="unclassified_line_count"/>
+                    <field name="validation_status"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_import_batch_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.import.batch.form</field>
+            <field name="model">l10n_am.external.import.batch</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_recompute_validation" type="object" string="Recompute Validation"/>
+                        <button name="action_prepare_account_mappings" type="object" string="Prepare Mappings" invisible="state == 'rejected'"/>
+                        <button name="action_mark_reviewed" type="object" string="Mark Reviewed" class="oe_highlight" invisible="state != 'draft'"/>
+                        <button name="action_confirm_read_only" type="object" string="Confirm Read-Only" class="oe_highlight" invisible="state != 'reviewed'"/>
+                        <button name="action_reject" type="object" string="Reject" invisible="state == 'rejected'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,reviewed,confirmed,rejected"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="run_id"/>
+                                <field name="import_kind"/>
+                                <field name="profile_id"/>
+                                <field name="company_id"/>
+                                <field name="currency_id"/>
+                            </group>
+                            <group>
+                                <field name="period_start"/>
+                                <field name="period_end"/>
+                                <field name="source_file_name"/>
+                                <field name="source_checksum"/>
+                            </group>
+                        </group>
+                        <group string="Validation">
+                            <field name="row_count"/>
+                            <field name="total_debit"/>
+                            <field name="total_credit"/>
+                            <field name="balance_difference"/>
+                            <field name="validation_status"/>
+                            <field name="validation_basis"/>
+                            <field name="validation_message"/>
+                        </group>
+                        <group string="GL Document Diagnostics">
+                            <field name="gl_document_balance_status"/>
+                            <field name="gl_document_count"/>
+                            <field name="gl_unbalanced_document_count"/>
+                        </group>
+                        <group string="Mapping Coverage">
+                            <field name="mapping_coverage_status"/>
+                            <field name="mapped_line_count"/>
+                            <field name="unmapped_line_count"/>
+                            <field name="ignored_line_count"/>
+                            <field name="synthetic_line_count"/>
+                        </group>
+                        <group string="Statement Classification">
+                            <field name="classification_coverage_status"/>
+                            <field name="classified_line_count"/>
+                            <field name="unclassified_line_count"/>
+                        </group>
+                        <notebook>
+                            <page string="Lines">
+                                <field name="line_ids" readonly="1">
+                                    <list>
+                                        <field name="source_sequence"/>
+                                        <field name="posting_date"/>
+                                        <field name="document_ref"/>
+                                        <field name="partner_ref"/>
+                                        <field name="account_code"/>
+                                        <field name="account_name"/>
+                                        <field name="mapping_status"/>
+                                        <field name="mapped_account_id"/>
+                                        <field name="statement_section"/>
+                                        <field name="statement_subsection"/>
+                                        <field name="normal_balance"/>
+                                        <field name="opening_debit"/>
+                                        <field name="opening_credit"/>
+                                        <field name="period_debit"/>
+                                        <field name="period_credit"/>
+                                        <field name="closing_debit"/>
+                                        <field name="closing_credit"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_import_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.import.line.list</field>
+            <field name="model">l10n_am.external.import.line</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="batch_id"/>
+                    <field name="source_sequence"/>
+                    <field name="posting_date"/>
+                    <field name="entry_ref"/>
+                    <field name="journal_ref"/>
+                    <field name="document_ref"/>
+                    <field name="partner_ref"/>
+                    <field name="line_label"/>
+                    <field name="account_code"/>
+                    <field name="account_name"/>
+                    <field name="mapping_status"/>
+                    <field name="mapped_account_id"/>
+                    <field name="statement_section"/>
+                    <field name="statement_subsection"/>
+                    <field name="normal_balance"/>
+                    <field name="period_debit"/>
+                    <field name="period_credit"/>
+                    <field name="closing_debit"/>
+                    <field name="closing_credit"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_general_ledger_report_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.general.ledger.report.line.list</field>
+            <field name="model">l10n_am.external.general.ledger.report.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="posting_date"/>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="entry_ref"/>
+                    <field name="journal_ref"/>
+                    <field name="document_ref"/>
+                    <field name="partner_ref"/>
+                    <field name="account_code"/>
+                    <field name="account_name"/>
+                    <field name="mapping_status"/>
+                    <field name="statement_section"/>
+                    <field name="statement_subsection"/>
+                    <field name="normal_balance"/>
+                    <field name="debit"/>
+                    <field name="credit"/>
+                    <field name="balance"/>
+                    <field name="line_label"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_general_ledger_report_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.general.ledger.report.line.search</field>
+            <field name="model">l10n_am.external.general.ledger.report.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="posting_date"/>
+                    <field name="document_ref"/>
+                    <field name="partner_ref"/>
+                    <field name="account_code"/>
+                    <field name="account_name"/>
+                    <field name="mapping_status"/>
+                    <field name="statement_section"/>
+                    <field name="line_label"/>
+                    <filter name="mapped" string="Mapped" domain="[('mapping_status', '=', 'mapped')]"/>
+                    <filter name="synthetic" string="Synthetic" domain="[('mapping_status', '=', 'synthetic')]"/>
+                    <filter name="unmapped" string="Unmapped" domain="[('mapping_status', '=', 'unmapped')]"/>
+                    <filter name="classified" string="Classified" domain="[('statement_section', '!=', 'unclassified')]"/>
+                    <filter name="unclassified" string="Unclassified" domain="[('statement_section', '=', 'unclassified')]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_posting_date" string="Posting Date" context="{'group_by': 'posting_date'}"/>
+                        <filter name="group_document" string="Document" context="{'group_by': 'document_ref'}"/>
+                        <filter name="group_partner" string="Partner" context="{'group_by': 'partner_ref'}"/>
+                        <filter name="group_account" string="Account" context="{'group_by': 'account_code'}"/>
+                        <filter name="group_statement_section" string="Statement Section" context="{'group_by': 'statement_section'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_general_ledger_document_diagnostic_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.general.ledger.document.diagnostic.list</field>
+            <field name="model">l10n_am.external.general.ledger.document.diagnostic</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="posting_date"/>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="entry_ref"/>
+                    <field name="document_ref"/>
+                    <field name="partner_ref"/>
+                    <field name="line_count"/>
+                    <field name="debit"/>
+                    <field name="credit"/>
+                    <field name="balance"/>
+                    <field name="document_balance_status"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_general_ledger_document_diagnostic_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.general.ledger.document.diagnostic.search</field>
+            <field name="model">l10n_am.external.general.ledger.document.diagnostic</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="posting_date"/>
+                    <field name="entry_ref"/>
+                    <field name="document_ref"/>
+                    <field name="partner_ref"/>
+                    <field name="document_balance_status"/>
+                    <filter name="balanced" string="Balanced" domain="[('document_balance_status', '=', 'balanced')]"/>
+                    <filter name="unbalanced" string="Unbalanced" domain="[('document_balance_status', '=', 'unbalanced')]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_posting_date" string="Posting Date" context="{'group_by': 'posting_date'}"/>
+                        <filter name="group_partner" string="Partner" context="{'group_by': 'partner_ref'}"/>
+                        <filter name="group_status" string="Status" context="{'group_by': 'document_balance_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_financial_statement_summary_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.financial.statement.summary.line.list</field>
+            <field name="model">l10n_am.external.financial.statement.summary.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="period_end"/>
+                    <field name="import_kind"/>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="statement_section"/>
+                    <field name="statement_subsection"/>
+                    <field name="normal_balance"/>
+                    <field name="line_count"/>
+                    <field name="opening_balance"/>
+                    <field name="natural_opening_balance"/>
+                    <field name="period_balance"/>
+                    <field name="natural_period_balance"/>
+                    <field name="closing_balance"/>
+                    <field name="natural_closing_balance"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_financial_statement_summary_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.financial.statement.summary.line.search</field>
+            <field name="model">l10n_am.external.financial.statement.summary.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="import_kind"/>
+                    <field name="statement_section"/>
+                    <field name="statement_subsection"/>
+                    <field name="normal_balance"/>
+                    <filter name="trial_balance" string="Trial Balance" domain="[('import_kind', '=', 'trial_balance')]"/>
+                    <filter name="general_ledger" string="General Ledger" domain="[('import_kind', '=', 'general_ledger')]"/>
+                    <filter name="balance_sheet" string="Balance Sheet" domain="[('statement_section', 'in', ['asset_current', 'asset_non_current', 'liability_current', 'liability_non_current', 'equity'])]"/>
+                    <filter name="profit_loss" string="Profit and Loss" domain="[('statement_section', 'in', ['income', 'cost_of_sales', 'expense', 'tax_vat'])]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_batch" string="Batch" context="{'group_by': 'batch_id'}"/>
+                        <filter name="group_kind" string="Import Kind" context="{'group_by': 'import_kind'}"/>
+                        <filter name="group_period" string="Period End" context="{'group_by': 'period_end'}"/>
+                        <filter name="group_statement_section" string="Statement Section" context="{'group_by': 'statement_section'}"/>
+                        <filter name="group_subsection" string="Subsection" context="{'group_by': 'statement_subsection'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_reporting_readiness_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.reporting.readiness.line.list</field>
+            <field name="model">l10n_am.external.reporting.readiness.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="profile_id"/>
+                    <field name="source_family"/>
+                    <field name="source_of_record_role"/>
+                    <field name="expected_import_frequency"/>
+                    <field name="freshness_status"/>
+                    <field name="reporting_readiness_status"/>
+                    <field name="source_of_record_ready"/>
+                    <field name="reporting_ready"/>
+                    <field name="latest_published_period_end"/>
+                    <field name="next_expected_import_date"/>
+                    <field name="statement_summary_line_count"/>
+                    <field name="trial_balance_report_row_count"/>
+                    <field name="general_ledger_report_row_count"/>
+                    <field name="statement_summary_balance"/>
+                    <field name="readiness_message"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_reporting_readiness_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.reporting.readiness.line.search</field>
+            <field name="model">l10n_am.external.reporting.readiness.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="source_family"/>
+                    <field name="freshness_status"/>
+                    <field name="reporting_readiness_status"/>
+                    <filter name="ready" string="Ready" domain="[('reporting_ready', '=', True)]"/>
+                    <filter name="not_ready" string="Not Ready" domain="[('reporting_ready', '=', False)]"/>
+                    <filter name="missing_source_data" string="Missing Source Data" domain="[('reporting_readiness_status', '=', 'missing_source_data')]"/>
+                    <filter name="stale_source_data" string="Stale Source Data" domain="[('reporting_readiness_status', '=', 'stale_source_data')]"/>
+                    <filter name="missing_summary" string="Missing Summary" domain="[('reporting_readiness_status', '=', 'missing_statement_summary')]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                        <filter name="group_freshness" string="Freshness" context="{'group_by': 'freshness_status'}"/>
+                        <filter name="group_status" string="Readiness" context="{'group_by': 'reporting_readiness_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_balance_sheet_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.balance.sheet.line.list</field>
+            <field name="model">l10n_am.external.balance.sheet.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="period_end"/>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="statement_section"/>
+                    <field name="statement_subsection"/>
+                    <field name="normal_balance"/>
+                    <field name="line_count"/>
+                    <field name="natural_opening_balance"/>
+                    <field name="natural_period_balance"/>
+                    <field name="natural_closing_balance"/>
+                    <field name="closing_balance"/>
+                    <field name="reporting_readiness_status"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_balance_sheet_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.balance.sheet.line.search</field>
+            <field name="model">l10n_am.external.balance.sheet.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="statement_section"/>
+                    <field name="statement_subsection"/>
+                    <field name="normal_balance"/>
+                    <filter name="assets" string="Assets" domain="[('statement_section', 'in', ['asset_current', 'asset_non_current'])]"/>
+                    <filter name="liabilities_equity" string="Liabilities and Equity" domain="[('statement_section', 'in', ['liability_current', 'liability_non_current', 'equity'])]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_period" string="Period End" context="{'group_by': 'period_end'}"/>
+                        <filter name="group_statement_section" string="Statement Section" context="{'group_by': 'statement_section'}"/>
+                        <filter name="group_subsection" string="Subsection" context="{'group_by': 'statement_subsection'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_balance_sheet_presentation_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.balance.sheet.presentation.line.list</field>
+            <field name="model">l10n_am.external.balance.sheet.presentation.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="period_end"/>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="line_group"/>
+                    <field name="line_type"/>
+                    <field name="line_label"/>
+                    <field name="amount_value"/>
+                    <field name="comparison_amount"/>
+                    <field name="line_status"/>
+                    <field name="line_message"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_balance_sheet_presentation_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.balance.sheet.presentation.line.search</field>
+            <field name="model">l10n_am.external.balance.sheet.presentation.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="line_group"/>
+                    <field name="line_type"/>
+                    <field name="line_code"/>
+                    <field name="line_label"/>
+                    <filter name="assets" string="Assets" domain="[('line_group', '=', 'asset')]"/>
+                    <filter name="liabilities_equity" string="Liabilities and Equity" domain="[('line_group', 'in', ['liability', 'equity'])]"/>
+                    <filter name="reconciliation" string="Reconciliation" domain="[('line_group', '=', 'reconciliation')]"/>
+                    <filter name="out_of_balance" string="Out of Balance" domain="[('line_status', '=', 'out_of_balance')]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_period" string="Period End" context="{'group_by': 'period_end'}"/>
+                        <filter name="group_line_group" string="Line Group" context="{'group_by': 'line_group'}"/>
+                        <filter name="group_line_type" string="Line Type" context="{'group_by': 'line_type'}"/>
+                        <filter name="group_status" string="Status" context="{'group_by': 'line_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_profit_loss_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.profit.loss.line.list</field>
+            <field name="model">l10n_am.external.profit.loss.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="period_end"/>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="statement_section"/>
+                    <field name="statement_subsection"/>
+                    <field name="normal_balance"/>
+                    <field name="line_count"/>
+                    <field name="period_debit"/>
+                    <field name="period_credit"/>
+                    <field name="period_balance"/>
+                    <field name="natural_period_balance"/>
+                    <field name="reporting_readiness_status"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_profit_loss_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.profit.loss.line.search</field>
+            <field name="model">l10n_am.external.profit.loss.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="statement_section"/>
+                    <field name="statement_subsection"/>
+                    <field name="normal_balance"/>
+                    <filter name="income" string="Income" domain="[('statement_section', '=', 'income')]"/>
+                    <filter name="expense" string="Expenses" domain="[('statement_section', 'in', ['cost_of_sales', 'expense', 'tax_vat'])]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_period" string="Period End" context="{'group_by': 'period_end'}"/>
+                        <filter name="group_statement_section" string="Statement Section" context="{'group_by': 'statement_section'}"/>
+                        <filter name="group_subsection" string="Subsection" context="{'group_by': 'statement_subsection'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_financial_analysis_metric_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.financial.analysis.metric.list</field>
+            <field name="model">l10n_am.external.financial.analysis.metric</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="period_end"/>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="metric_group"/>
+                    <field name="metric_label"/>
+                    <field name="value_type"/>
+                    <field name="amount_value"/>
+                    <field name="ratio_value"/>
+                    <field name="numerator"/>
+                    <field name="denominator"/>
+                    <field name="metric_status"/>
+                    <field name="metric_message"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_financial_analysis_metric_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.financial.analysis.metric.search</field>
+            <field name="model">l10n_am.external.financial.analysis.metric</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="metric_group"/>
+                    <field name="metric_code"/>
+                    <field name="metric_label"/>
+                    <filter name="amounts" string="Amounts" domain="[('value_type', '=', 'amount')]"/>
+                    <filter name="ratios" string="Ratios" domain="[('value_type', '=', 'ratio')]"/>
+                    <filter name="liquidity" string="Liquidity" domain="[('metric_group', '=', 'liquidity')]"/>
+                    <filter name="leverage" string="Leverage" domain="[('metric_group', '=', 'leverage')]"/>
+                    <filter name="profitability" string="Profitability" domain="[('metric_group', '=', 'profitability')]"/>
+                    <filter name="needs_denominator" string="Missing Denominator" domain="[('metric_status', '=', 'missing_denominator')]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_period" string="Period End" context="{'group_by': 'period_end'}"/>
+                        <filter name="group_metric_group" string="Metric Group" context="{'group_by': 'metric_group'}"/>
+                        <filter name="group_status" string="Metric Status" context="{'group_by': 'metric_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_financial_trend_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.financial.trend.line.list</field>
+            <field name="model">l10n_am.external.financial.trend.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="period_end"/>
+                    <field name="previous_period_end"/>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="metric_group"/>
+                    <field name="metric_label"/>
+                    <field name="value_type"/>
+                    <field name="amount_value"/>
+                    <field name="previous_amount_value"/>
+                    <field name="delta_amount"/>
+                    <field name="ratio_value"/>
+                    <field name="previous_ratio_value"/>
+                    <field name="delta_ratio"/>
+                    <field name="percent_change"/>
+                    <field name="trend_status"/>
+                    <field name="trend_message"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_financial_trend_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.financial.trend.line.search</field>
+            <field name="model">l10n_am.external.financial.trend.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="metric_group"/>
+                    <field name="metric_code"/>
+                    <field name="metric_label"/>
+                    <field name="trend_status"/>
+                    <filter name="amounts" string="Amounts" domain="[('value_type', '=', 'amount')]"/>
+                    <filter name="ratios" string="Ratios" domain="[('value_type', '=', 'ratio')]"/>
+                    <filter name="baseline" string="Baseline" domain="[('trend_status', '=', 'baseline')]"/>
+                    <filter name="up" string="Up" domain="[('trend_status', '=', 'up')]"/>
+                    <filter name="down" string="Down" domain="[('trend_status', '=', 'down')]"/>
+                    <filter name="reconciliation" string="Reconciliation" domain="[('metric_group', '=', 'reconciliation')]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_period" string="Period End" context="{'group_by': 'period_end'}"/>
+                        <filter name="group_metric_group" string="Metric Group" context="{'group_by': 'metric_group'}"/>
+                        <filter name="group_metric" string="Metric" context="{'group_by': 'metric_code'}"/>
+                        <filter name="group_trend_status" string="Trend Status" context="{'group_by': 'trend_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_trial_balance_report_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.trial.balance.report.line.list</field>
+            <field name="model">l10n_am.external.trial.balance.report.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="period_end"/>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="account_code"/>
+                    <field name="account_name"/>
+                    <field name="mapping_status"/>
+                    <field name="account_id"/>
+                    <field name="statement_section"/>
+                    <field name="statement_subsection"/>
+                    <field name="normal_balance"/>
+                    <field name="period_debit"/>
+                    <field name="period_credit"/>
+                    <field name="period_balance"/>
+                    <field name="closing_debit"/>
+                    <field name="closing_credit"/>
+                    <field name="closing_balance"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_trial_balance_report_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.trial.balance.report.line.search</field>
+            <field name="model">l10n_am.external.trial.balance.report.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="batch_id"/>
+                    <field name="account_code"/>
+                    <field name="account_name"/>
+                    <field name="mapping_status"/>
+                    <field name="statement_section"/>
+                    <field name="statement_subsection"/>
+                    <field name="normal_balance"/>
+                    <filter name="mapped" string="Mapped" domain="[('mapping_status', '=', 'mapped')]"/>
+                    <filter name="synthetic" string="Synthetic" domain="[('mapping_status', '=', 'synthetic')]"/>
+                    <filter name="unmapped" string="Unmapped" domain="[('mapping_status', '=', 'unmapped')]"/>
+                    <filter name="classified" string="Classified" domain="[('statement_section', '!=', 'unclassified')]"/>
+                    <filter name="unclassified" string="Unclassified" domain="[('statement_section', '=', 'unclassified')]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_period" string="Period End" context="{'group_by': 'period_end'}"/>
+                        <filter name="group_mapping_status" string="Mapping Status" context="{'group_by': 'mapping_status'}"/>
+                        <filter name="group_statement_section" string="Statement Section" context="{'group_by': 'statement_section'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_source_profile_action" model="ir.actions.act_window">
+            <field name="name">External Source Profiles</field>
+            <field name="res_model">l10n_am.external.source.profile</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="external_source_intake_action" model="ir.actions.act_window">
+            <field name="name">External Source Intake</field>
+            <field name="res_model">l10n_am.external.source.intake</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_source_intake_search"/>
+        </record>
+
+        <record id="external_source_question_action" model="ir.actions.act_window">
+            <field name="name">External Source Intake Questions</field>
+            <field name="res_model">l10n_am.external.source.question</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_source_question_search"/>
+        </record>
+
+        <record id="external_source_answer_template_action" model="ir.actions.act_window">
+            <field name="name">External Source Answer Templates</field>
+            <field name="res_model">l10n_am.external.source.answer.template</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_source_answer_template_search"/>
+        </record>
+
+        <record id="external_account_map_action" model="ir.actions.act_window">
+            <field name="name">External Account Mappings</field>
+            <field name="res_model">l10n_am.external.account.map</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="external_column_map_action" model="ir.actions.act_window">
+            <field name="name">External Column Mappings</field>
+            <field name="res_model">l10n_am.external.column.map</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_column_map_search"/>
+        </record>
+
+        <record id="external_import_run_action" model="ir.actions.act_window">
+            <field name="name">External Import Runs</field>
+            <field name="res_model">l10n_am.external.import.run</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_import_run_search"/>
+        </record>
+
+        <record id="external_import_batch_action" model="ir.actions.act_window">
+            <field name="name">External Import Batches</field>
+            <field name="res_model">l10n_am.external.import.batch</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="external_import_line_action" model="ir.actions.act_window">
+            <field name="name">External Import Lines</field>
+            <field name="res_model">l10n_am.external.import.line</field>
+            <field name="view_mode">list</field>
+        </record>
+
+        <record id="external_trial_balance_report_line_action" model="ir.actions.act_window">
+            <field name="name">Trial Balance Reporting Lines</field>
+            <field name="res_model">l10n_am.external.trial.balance.report.line</field>
+            <field name="view_mode">list</field>
+            <field name="search_view_id" ref="external_trial_balance_report_line_search"/>
+        </record>
+
+        <record id="external_general_ledger_report_line_action" model="ir.actions.act_window">
+            <field name="name">General Ledger Reporting Lines</field>
+            <field name="res_model">l10n_am.external.general.ledger.report.line</field>
+            <field name="view_mode">list</field>
+            <field name="search_view_id" ref="external_general_ledger_report_line_search"/>
+        </record>
+
+        <record id="external_general_ledger_document_diagnostic_action" model="ir.actions.act_window">
+            <field name="name">GL Document Diagnostics</field>
+            <field name="res_model">l10n_am.external.general.ledger.document.diagnostic</field>
+            <field name="view_mode">list</field>
+            <field name="search_view_id" ref="external_general_ledger_document_diagnostic_search"/>
+        </record>
+
+        <record id="external_financial_statement_summary_line_action" model="ir.actions.act_window">
+            <field name="name">Financial Statement Summary</field>
+            <field name="res_model">l10n_am.external.financial.statement.summary.line</field>
+            <field name="view_mode">list</field>
+            <field name="search_view_id" ref="external_financial_statement_summary_line_search"/>
+        </record>
+
+        <record id="external_reporting_readiness_line_action" model="ir.actions.act_window">
+            <field name="name">Reporting Readiness</field>
+            <field name="res_model">l10n_am.external.reporting.readiness.line</field>
+            <field name="view_mode">list</field>
+            <field name="search_view_id" ref="external_reporting_readiness_line_search"/>
+        </record>
+
+        <record id="external_balance_sheet_line_action" model="ir.actions.act_window">
+            <field name="name">External Balance Sheet</field>
+            <field name="res_model">l10n_am.external.balance.sheet.line</field>
+            <field name="view_mode">list</field>
+            <field name="search_view_id" ref="external_balance_sheet_line_search"/>
+        </record>
+
+        <record id="external_balance_sheet_presentation_line_action" model="ir.actions.act_window">
+            <field name="name">External Balance Sheet Presentation</field>
+            <field name="res_model">l10n_am.external.balance.sheet.presentation.line</field>
+            <field name="view_mode">list</field>
+            <field name="search_view_id" ref="external_balance_sheet_presentation_line_search"/>
+        </record>
+
+        <record id="external_profit_loss_line_action" model="ir.actions.act_window">
+            <field name="name">External Profit and Loss</field>
+            <field name="res_model">l10n_am.external.profit.loss.line</field>
+            <field name="view_mode">list</field>
+            <field name="search_view_id" ref="external_profit_loss_line_search"/>
+        </record>
+
+        <record id="external_financial_analysis_metric_action" model="ir.actions.act_window">
+            <field name="name">External Financial Analysis</field>
+            <field name="res_model">l10n_am.external.financial.analysis.metric</field>
+            <field name="view_mode">list</field>
+            <field name="search_view_id" ref="external_financial_analysis_metric_search"/>
+        </record>
+
+        <record id="external_financial_trend_line_action" model="ir.actions.act_window">
+            <field name="name">External Financial Trends</field>
+            <field name="res_model">l10n_am.external.financial.trend.line</field>
+            <field name="view_mode">list</field>
+            <field name="search_view_id" ref="external_financial_trend_line_search"/>
+        </record>
+
+        <menuitem id="external_finance_menu"
+                  name="External Finance"
+                  parent="account.menu_finance_entries"
+                  groups="account.group_account_readonly"
+                  sequence="80"/>
+        <menuitem id="external_source_question_menu"
+                  name="Source Intake Questions"
+                  parent="external_finance_menu"
+                  action="external_source_question_action"
+                  groups="account.group_account_readonly"
+                  sequence="6"/>
+        <menuitem id="external_source_answer_template_menu"
+                  name="Source Answer Templates"
+                  parent="external_finance_menu"
+                  action="external_source_answer_template_action"
+                  groups="account.group_account_readonly"
+                  sequence="7"/>
+        <menuitem id="external_source_answer_import_wizard_menu"
+                  name="Import Answer Template"
+                  parent="external_finance_menu"
+                  action="source_answer_import_wizard_action"
+                  groups="account.group_account_readonly"
+                  sequence="8"/>
+        <menuitem id="external_source_intake_menu"
+                  name="Source Intake"
+                  parent="external_finance_menu"
+                  action="external_source_intake_action"
+                  groups="account.group_account_readonly"
+                  sequence="9"/>
+        <menuitem id="external_source_profile_menu"
+                  name="Source Profiles"
+                  parent="external_finance_menu"
+                  action="external_source_profile_action"
+                  groups="account.group_account_readonly"
+                  sequence="10"/>
+        <menuitem id="external_column_map_menu"
+                  name="Column Mappings"
+                  parent="external_finance_menu"
+                  action="external_column_map_action"
+                  groups="account.group_account_readonly"
+                  sequence="12"/>
+        <menuitem id="external_account_map_menu"
+                  name="Account Mappings"
+                  parent="external_finance_menu"
+                  action="external_account_map_action"
+                  groups="account.group_account_readonly"
+                  sequence="15"/>
+        <menuitem id="external_import_run_menu"
+                  name="Import Runs"
+                  parent="external_finance_menu"
+                  action="external_import_run_action"
+                  groups="account.group_account_readonly"
+                  sequence="18"/>
+        <menuitem id="trial_balance_import_menu"
+                  name="Import Trial Balance"
+                  parent="external_finance_menu"
+                  action="trial_balance_import_wizard_action"
+                  groups="account.group_account_readonly"
+                  sequence="20"/>
+        <menuitem id="general_ledger_import_menu"
+                  name="Import General Ledger"
+                  parent="external_finance_menu"
+                  action="general_ledger_import_wizard_action"
+                  groups="account.group_account_readonly"
+                  sequence="25"/>
+        <menuitem id="external_import_batch_menu"
+                  name="Import Batches"
+                  parent="external_finance_menu"
+                  action="external_import_batch_action"
+                  groups="account.group_account_readonly"
+                  sequence="30"/>
+        <menuitem id="external_import_line_menu"
+                  name="Import Lines"
+                  parent="external_finance_menu"
+                  action="external_import_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="40"/>
+        <menuitem id="external_financial_statement_summary_line_menu"
+                  name="Financial Statement Summary"
+                  parent="external_finance_menu"
+                  action="external_financial_statement_summary_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="45"/>
+        <menuitem id="external_reporting_readiness_line_menu"
+                  name="Reporting Readiness"
+                  parent="external_finance_menu"
+                  action="external_reporting_readiness_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="43"/>
+        <menuitem id="external_balance_sheet_line_menu"
+                  name="Balance Sheet"
+                  parent="external_finance_menu"
+                  action="external_balance_sheet_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="46"/>
+        <menuitem id="external_balance_sheet_presentation_line_menu"
+                  name="Balance Sheet Presentation"
+                  parent="external_finance_menu"
+                  action="external_balance_sheet_presentation_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="47"/>
+        <menuitem id="external_profit_loss_line_menu"
+                  name="Profit and Loss"
+                  parent="external_finance_menu"
+                  action="external_profit_loss_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="48"/>
+        <menuitem id="external_financial_analysis_metric_menu"
+                  name="Financial Analysis"
+                  parent="external_finance_menu"
+                  action="external_financial_analysis_metric_action"
+                  groups="account.group_account_readonly"
+                  sequence="49"/>
+        <menuitem id="external_financial_trend_line_menu"
+                  name="Financial Trends"
+                  parent="external_finance_menu"
+                  action="external_financial_trend_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="50"/>
+        <menuitem id="external_trial_balance_report_line_menu"
+                  name="Trial Balance Report"
+                  parent="external_finance_menu"
+                  action="external_trial_balance_report_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="55"/>
+        <menuitem id="external_general_ledger_report_line_menu"
+                  name="General Ledger Report"
+                  parent="external_finance_menu"
+                  action="external_general_ledger_report_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="60"/>
+        <menuitem id="external_general_ledger_document_diagnostic_menu"
+                  name="GL Document Diagnostics"
+                  parent="external_finance_menu"
+                  action="external_general_ledger_document_diagnostic_action"
+                  groups="account.group_account_readonly"
+                  sequence="70"/>
+
+        <record id="external_pipeline_proof_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.pipeline.proof.list</field>
+            <field name="model">l10n_am.external.pipeline.proof</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="run_at"/>
+                    <field name="state"/>
+                    <field name="company_id"/>
+                    <field name="period_end"/>
+                    <field name="trial_balance_batches_confirmed"/>
+                    <field name="general_ledger_batches_confirmed"/>
+                    <field name="statement_summary_rows"/>
+                    <field name="reporting_ready_rows"/>
+                    <field name="balance_sheet_rows"/>
+                    <field name="profit_loss_rows"/>
+                    <field name="financial_analysis_metric_rows"/>
+                    <field name="financial_ratio_rows"/>
+                    <field name="financial_trend_rows"/>
+                    <field name="cleanup_confirmed"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_pipeline_proof_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.pipeline.proof.form</field>
+            <field name="model">l10n_am.external.pipeline.proof</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_run_again"
+                                type="object"
+                                string="Run Sample Proof"
+                                class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,passed,failed"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="run_at"/>
+                                <field name="company_id"/>
+                                <field name="currency_id"/>
+                                <field name="period_start"/>
+                                <field name="period_end"/>
+                                <field name="previous_period_end"/>
+                            </group>
+                            <group>
+                                <field name="cleanup_confirmed"/>
+                                <field name="journal_posting_attempted"/>
+                                <field name="account_move_count_delta"/>
+                                <field name="account_move_line_count_delta"/>
+                            </group>
+                        </group>
+                        <group string="Temporary Records Created">
+                            <field name="temporary_profiles_created"/>
+                            <field name="temporary_runs_created"/>
+                            <field name="temporary_batches_created"/>
+                            <field name="temporary_lines_created"/>
+                            <field name="temporary_mappings_created"/>
+                        </group>
+                        <group string="Cleanup Deltas">
+                            <field name="profile_count_delta"/>
+                            <field name="run_count_delta"/>
+                            <field name="batch_count_delta"/>
+                            <field name="line_count_delta"/>
+                            <field name="mapping_count_delta"/>
+                        </group>
+                        <group string="Pipeline Evidence">
+                            <field name="trial_balance_batches_confirmed"/>
+                            <field name="general_ledger_batches_confirmed"/>
+                            <field name="trial_balance_report_rows"/>
+                            <field name="general_ledger_report_rows"/>
+                            <field name="gl_document_groups"/>
+                            <field name="gl_unbalanced_document_groups"/>
+                            <field name="statement_summary_rows"/>
+                            <field name="reporting_ready_rows"/>
+                            <field name="balance_sheet_rows"/>
+                            <field name="balance_sheet_presentation_rows"/>
+                            <field name="profit_loss_rows"/>
+                            <field name="financial_analysis_metric_rows"/>
+                            <field name="financial_ratio_rows"/>
+                            <field name="financial_trend_rows"/>
+                        </group>
+                        <group>
+                            <field name="result_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_pipeline_proof_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.pipeline.proof.search</field>
+            <field name="model">l10n_am.external.pipeline.proof</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="state"/>
+                    <field name="run_at"/>
+                    <filter name="passed" string="Passed" domain="[('state', '=', 'passed')]"/>
+                    <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_pipeline_proof_action" model="ir.actions.act_window">
+            <field name="name">Pipeline Proofs</field>
+            <field name="res_model">l10n_am.external.pipeline.proof</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_pipeline_proof_search"/>
+        </record>
+
+        <record id="external_pipeline_proof_run_action" model="ir.actions.server">
+            <field name="name">Run Sample Pipeline Proof</field>
+            <field name="model_id" ref="model_l10n_am_external_pipeline_proof"/>
+            <field name="state">code</field>
+            <field name="code">action = env['l10n_am.external.pipeline.proof'].action_run_sample_pipeline_proof()</field>
+        </record>
+
+        <menuitem id="external_pipeline_proof_run_menu"
+                  name="Run Sample Pipeline Proof"
+                  parent="external_finance_menu"
+                  action="external_pipeline_proof_run_action"
+                  groups="account.group_account_readonly"
+                  sequence="76"/>
+
+        <menuitem id="external_pipeline_proof_menu"
+                  name="Pipeline Proofs"
+                  parent="external_finance_menu"
+                  action="external_pipeline_proof_action"
+                  groups="account.group_account_readonly"
+                  sequence="77"/>
+
+        <!-- Phase 2: financial ratio snapshot view -->
+        <record id="external_financial_ratio_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.financial.ratio.list</field>
+            <field name="model">l10n_am.external.financial.ratio</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="profile_id"/>
+                    <field name="period_end"/>
+                    <field name="ratio_group"/>
+                    <field name="ratio_code"/>
+                    <field name="ratio_label"/>
+                    <field name="ratio_value"/>
+                    <field name="metric_status"/>
+                    <field name="metric_message"/>
+                    <field name="reporting_ready"/>
+                    <field name="reporting_readiness_status"/>
+                    <field name="currency_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_financial_ratio_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.financial.ratio.search</field>
+            <field name="model">l10n_am.external.financial.ratio</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="period_end"/>
+                    <field name="ratio_group"/>
+                    <field name="ratio_code"/>
+                    <filter name="missing_denominator" string="Missing Denominator" domain="[('metric_status', '=', 'missing_denominator')]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_period" string="Period End" context="{'group_by': 'period_end'}"/>
+                        <filter name="group_group" string="Ratio Group" context="{'group_by': 'ratio_group'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_financial_ratio_action" model="ir.actions.act_window">
+            <field name="name">Financial Ratios</field>
+            <field name="res_model">l10n_am.external.financial.ratio</field>
+            <field name="view_mode">list</field>
+            <field name="search_view_id" ref="external_financial_ratio_search"/>
+        </record>
+
+        <menuitem id="external_financial_ratio_menu"
+                  name="Financial Ratios"
+                  parent="external_finance_menu"
+                  action="external_financial_ratio_action"
+                  groups="account.group_account_readonly"
+                  sequence="44"/>
+
+        <!-- Phase 2: finance dashboard view (1 row per primary profile) -->
+        <record id="external_finance_dashboard_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.finance.dashboard.list</field>
+            <field name="model">l10n_am.external.finance.dashboard</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="profile_id"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="expected_import_frequency"/>
+                    <field name="freshness_status"/>
+                    <field name="latest_published_period_end"/>
+                    <field name="next_expected_import_date"/>
+                    <field name="reporting_ready"/>
+                    <field name="reporting_readiness_status"/>
+                    <field name="total_assets"/>
+                    <field name="total_liabilities"/>
+                    <field name="total_equity"/>
+                    <field name="working_capital"/>
+                    <field name="net_profit"/>
+                    <field name="current_ratio"/>
+                    <field name="debt_to_equity"/>
+                    <field name="net_profit_margin"/>
+                    <field name="currency_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_finance_dashboard_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.finance.dashboard.search</field>
+            <field name="model">l10n_am.external.finance.dashboard</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="source_family"/>
+                    <field name="freshness_status"/>
+                    <field name="reporting_readiness_status"/>
+                    <filter name="ready" string="Reporting Ready" domain="[('reporting_ready', '=', True)]"/>
+                    <filter name="stale" string="Stale" domain="[('freshness_status', '=', 'stale')]"/>
+                    <group name="groupby">
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                        <filter name="group_freshness" string="Freshness" context="{'group_by': 'freshness_status'}"/>
+                        <filter name="group_readiness" string="Readiness" context="{'group_by': 'reporting_readiness_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_finance_dashboard_action" model="ir.actions.act_window">
+            <field name="name">Finance Dashboard</field>
+            <field name="res_model">l10n_am.external.finance.dashboard</field>
+            <field name="view_mode">list</field>
+            <field name="search_view_id" ref="external_finance_dashboard_search"/>
+        </record>
+
+        <menuitem id="external_finance_dashboard_menu"
+                  name="Finance Dashboard"
+                  parent="external_finance_menu"
+                  action="external_finance_dashboard_action"
+                  groups="account.group_account_readonly"
+                  sequence="42"/>
+    </data>
+</odoo>

@@ -1,0 +1,3845 @@
+import json
+import re
+from datetime import timedelta
+
+from odoo import _, api, fields, models, tools
+from odoo.exceptions import UserError, ValidationError
+from odoo.tools.float_utils import float_is_zero
+
+
+def _normalize_account_code(code):
+    return "".join(str(code or "").split()).upper()
+
+
+def _normalize_column_header(header):
+    normalized = re.sub(r"[^\w]+", "_", str(header or "").strip().casefold(), flags=re.UNICODE)
+    return normalized.strip("_")
+
+
+COLUMN_FIELD_SELECTION = [
+    ("account_code", "Account code"),
+    ("account_name", "Account name"),
+    ("opening_debit", "Opening debit"),
+    ("opening_credit", "Opening credit"),
+    ("period_debit", "Period debit"),
+    ("period_credit", "Period credit"),
+    ("closing_debit", "Closing debit"),
+    ("closing_credit", "Closing credit"),
+    ("posting_date", "Posting date"),
+    ("entry_ref", "Entry reference"),
+    ("journal_ref", "Journal reference"),
+    ("document_ref", "Document reference"),
+    ("partner_ref", "Partner reference"),
+    ("line_label", "Line label"),
+    ("debit", "Debit"),
+    ("credit", "Credit"),
+]
+
+
+BASE_COLUMN_ALIASES = {
+    "trial_balance": {
+        "account_code": ["account_code", "code", "account", "account no", "account number"],
+        "account_name": ["account_name", "name", "description", "account name"],
+        "opening_debit": ["opening_debit", "beginning_debit", "opening debit"],
+        "opening_credit": ["opening_credit", "beginning_credit", "opening credit"],
+        "period_debit": ["period_debit", "debit", "turnover_debit", "debit turnover"],
+        "period_credit": ["period_credit", "credit", "turnover_credit", "credit turnover"],
+        "closing_debit": ["closing_debit", "ending_debit", "closing debit"],
+        "closing_credit": ["closing_credit", "ending_credit", "closing credit"],
+    },
+    "general_ledger": {
+        "posting_date": ["posting_date", "date", "transaction_date", "operation_date"],
+        "entry_ref": ["entry_ref", "entry", "journal_entry", "move_ref", "transaction_ref"],
+        "journal_ref": ["journal_ref", "journal", "journal_code", "register"],
+        "document_ref": ["document_ref", "doc_ref", "document", "voucher", "voucher_no", "reference", "ref"],
+        "partner_ref": ["partner_ref", "partner", "customer_supplier", "counterparty"],
+        "account_code": ["account_code", "code", "account", "account no", "account number"],
+        "account_name": ["account_name", "name", "description", "account name"],
+        "line_label": ["line_label", "label", "description", "memo", "narration"],
+        "debit": ["debit", "period_debit", "amount_debit"],
+        "credit": ["credit", "period_credit", "amount_credit"],
+    },
+}
+
+
+SOURCE_FAMILY_COLUMN_ALIASES = {
+    "armenian_software": {
+        "trial_balance": {
+            "account_code": ["հաշիվ", "հաշվի կոդ", "հաշվեհամար"],
+            "account_name": ["հաշվի անվանում", "անվանում", "նկարագրություն"],
+            "opening_debit": ["սկզբնական դեբետ", "սկզբնական մնացորդ դեբետ"],
+            "opening_credit": ["սկզբնական կրեդիտ", "սկզբնական մնացորդ կրեդիտ"],
+            "period_debit": ["դեբետ", "շրջանառություն դեբետ", "դեբետ շրջանառություն"],
+            "period_credit": ["կրեդիտ", "շրջանառություն կրեդիտ", "կրեդիտ շրջանառություն"],
+            "closing_debit": ["վերջնական դեբետ", "վերջնական մնացորդ դեբետ"],
+            "closing_credit": ["վերջնական կրեդիտ", "վերջնական մնացորդ կրեդիտ"],
+        },
+        "general_ledger": {
+            "posting_date": ["ամսաթիվ", "գործարքի ամսաթիվ", "գործառնության ամսաթիվ"],
+            "entry_ref": ["գրանցում", "մուտքագրում", "գործարք"],
+            "journal_ref": ["մատյան", "ռեգիստր"],
+            "document_ref": ["փաստաթուղթ", "փաստաթղթի համար", "հղում"],
+            "partner_ref": ["գործընկեր", "կոնտրագենտ", "հաճախորդ մատակարար"],
+            "account_code": ["հաշիվ", "հաշվի կոդ", "հաշվեհամար"],
+            "account_name": ["հաշվի անվանում", "անվանում", "նկարագրություն"],
+            "line_label": ["նկարագրություն", "մեկնաբանություն", "տող"],
+            "debit": ["դեբետ", "գումար դեբետ"],
+            "credit": ["կրեդիտ", "գումար կրեդիտ"],
+        },
+    },
+    "one_c": {
+        "trial_balance": {
+            "account_code": ["Счет", "Код счета", "Счет учета"],
+            "account_name": ["Наименование счета", "Наименование", "Описание"],
+            "opening_debit": ["Сальдо начальное Дт", "Начальное сальдо Дт", "Начальный дебет"],
+            "opening_credit": ["Сальдо начальное Кт", "Начальное сальдо Кт", "Начальный кредит"],
+            "period_debit": ["Оборот Дт", "Обороты Дт", "Дебетовый оборот"],
+            "period_credit": ["Оборот Кт", "Обороты Кт", "Кредитовый оборот"],
+            "closing_debit": ["Сальдо конечное Дт", "Конечное сальдо Дт", "Конечный дебет"],
+            "closing_credit": ["Сальдо конечное Кт", "Конечное сальдо Кт", "Конечный кредит"],
+        },
+        "general_ledger": {
+            "posting_date": ["Дата", "Дата операции", "Дата проводки"],
+            "entry_ref": ["Регистратор", "Операция", "Проводка"],
+            "journal_ref": ["Журнал", "Регистр"],
+            "document_ref": ["Документ", "Номер документа", "Ссылка"],
+            "partner_ref": ["Контрагент", "Партнер", "Покупатель поставщик"],
+            "account_code": ["Счет", "Код счета", "Счет учета"],
+            "account_name": ["Наименование счета", "Наименование", "Описание"],
+            "line_label": ["Содержание", "Комментарий", "Описание"],
+            "debit": ["Дебет", "Сумма Дт", "Дт"],
+            "credit": ["Кредит", "Сумма Кт", "Кт"],
+        },
+    },
+    "uae": {
+        "trial_balance": {
+            "account_code": ["account code", "gl code", "ledger code"],
+            "account_name": ["account name", "ledger name"],
+            "opening_debit": ["opening dr", "opening debit"],
+            "opening_credit": ["opening cr", "opening credit"],
+            "period_debit": ["debit", "period dr", "movement dr"],
+            "period_credit": ["credit", "period cr", "movement cr"],
+            "closing_debit": ["closing dr", "closing debit"],
+            "closing_credit": ["closing cr", "closing credit"],
+        },
+        "general_ledger": {
+            "posting_date": ["posting date", "transaction date", "voucher date"],
+            "entry_ref": ["journal no", "entry no", "transaction no"],
+            "journal_ref": ["journal", "book", "register"],
+            "document_ref": ["voucher no", "document no", "reference"],
+            "partner_ref": ["customer supplier", "party", "counterparty"],
+            "account_code": ["account code", "gl code", "ledger code"],
+            "account_name": ["account name", "ledger name"],
+            "line_label": ["description", "narration", "memo"],
+            "debit": ["debit", "dr", "amount dr"],
+            "credit": ["credit", "cr", "amount cr"],
+        },
+    },
+}
+
+
+class ArmeniaExternalSourceQuestion(models.Model):
+    _name = "l10n_am.external.source.question"
+    _description = "Armenia External Finance Source Intake Question"
+    _order = "source_family, import_mode, sequence, question_key"
+
+    sequence = fields.Integer(default=100, required=True)
+    active = fields.Boolean(default=True)
+    source_family = fields.Selection(
+        [
+            ("all", "All source families"),
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        required=True,
+        default="all",
+    )
+    import_mode = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        required=True,
+        default="both",
+    )
+    question_key = fields.Char(required=True, index=True)
+    target_field = fields.Char(required=True)
+    answer_kind = fields.Selection(
+        [
+            ("text", "Text"),
+            ("selection", "Selection"),
+            ("boolean", "Yes/No"),
+            ("file_metadata", "File metadata"),
+            ("headers", "Headers"),
+        ],
+        required=True,
+        default="text",
+    )
+    required_for_profile = fields.Boolean(default=True)
+    blocks_profile_creation = fields.Boolean(default=True)
+    question = fields.Text(required=True)
+    guidance = fields.Text()
+    example_answer = fields.Text()
+    safety_message = fields.Text(
+        default=lambda self: _(
+            "Answer capture only. Do not upload source rows, create mappings, confirm imports, "
+            "post journals, or treat this as owner approval."
+        )
+    )
+
+
+class ArmeniaExternalSourceAnswerTemplate(models.Model):
+    _name = "l10n_am.external.source.answer.template"
+    _description = "Armenia External Finance Source Intake Answer Template"
+    _order = "source_family, import_mode, name"
+
+    name = fields.Char(required=True)
+    active = fields.Boolean(default=True)
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        required=True,
+        default="generic",
+    )
+    import_mode = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        required=True,
+        default="both",
+    )
+    schema_version = fields.Char(
+        default="odoo_armenia_external_source_intake_answers.v1",
+        readonly=True,
+    )
+    question_count = fields.Integer(compute="_compute_template_payload", readonly=True)
+    required_question_count = fields.Integer(compute="_compute_template_payload", readonly=True)
+    blocking_question_count = fields.Integer(compute="_compute_template_payload", readonly=True)
+    family_guidance_count = fields.Integer(compute="_compute_template_payload", readonly=True)
+    template_json = fields.Text(compute="_compute_template_payload", readonly=True)
+    safety_message = fields.Text(
+        default=lambda self: _(
+            "Template only. Leave answer values blank until the operator fills them. "
+            "Do not upload source rows, create source profiles, create mappings, confirm imports, "
+            "publish reports, post journals, or treat this template as owner approval."
+        )
+    )
+    notes = fields.Text()
+
+    def _selection_label(self, field_name, value):
+        selection = dict(self._fields[field_name].selection)
+        return selection.get(value, value or "")
+
+    def _get_template_questions(self):
+        self.ensure_one()
+        if self.import_mode == "both":
+            import_modes = ("both", "trial_balance", "general_ledger")
+        else:
+            import_modes = ("both", self.import_mode)
+        return self.env["l10n_am.external.source.question"].search([
+            ("active", "=", True),
+            ("source_family", "in", ("all", self.source_family)),
+            ("import_mode", "in", import_modes),
+        ])
+
+    @api.depends("source_family", "import_mode", "schema_version", "safety_message")
+    def _compute_template_payload(self):
+        for template in self:
+            questions = template._get_template_questions()
+            required_questions = questions.filtered("required_for_profile")
+            blocking_questions = questions.filtered("blocks_profile_creation")
+            family_questions = questions.filtered(lambda question: question.source_family != "all")
+            payload = {
+                "schema": template.schema_version,
+                "source_family": template.source_family,
+                "source_family_label": template._selection_label("source_family", template.source_family),
+                "import_mode": template.import_mode,
+                "import_mode_label": template._selection_label("import_mode", template.import_mode),
+                "safety": {
+                    "status": "template_only",
+                    "message": template.safety_message or "",
+                    "creates_source_profile": False,
+                    "imports_source_rows": False,
+                    "creates_mappings": False,
+                    "confirms_batches": False,
+                    "publishes_reports": False,
+                    "posts_journals": False,
+                    "owner_approval": False,
+                },
+                "counts": {
+                    "questions": len(questions),
+                    "required_questions": len(required_questions),
+                    "blocking_questions": len(blocking_questions),
+                    "family_guidance_questions": len(family_questions),
+                },
+                "answers": [
+                    {
+                        "question_key": question.question_key,
+                        "source_family": question.source_family,
+                        "import_mode": question.import_mode,
+                        "target_field": question.target_field,
+                        "answer_kind": question.answer_kind,
+                        "required_for_profile": bool(question.required_for_profile),
+                        "blocks_profile_creation": bool(question.blocks_profile_creation),
+                        "question": question.question,
+                        "guidance": question.guidance or "",
+                        "example_answer": question.example_answer or "",
+                        "answer": None,
+                    }
+                    for question in questions
+                ],
+            }
+            template.question_count = len(questions)
+            template.required_question_count = len(required_questions)
+            template.blocking_question_count = len(blocking_questions)
+            template.family_guidance_count = len(family_questions)
+            template.template_json = json.dumps(payload, ensure_ascii=False, indent=2)
+
+    def action_open_questions(self):
+        self.ensure_one()
+        if self.import_mode == "both":
+            import_modes = ("both", "trial_balance", "general_ledger")
+        else:
+            import_modes = ("both", self.import_mode)
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Source Intake Questions"),
+            "res_model": "l10n_am.external.source.question",
+            "view_mode": "list,form",
+            "domain": [
+                ("active", "=", True),
+                ("source_family", "in", ("all", self.source_family)),
+                ("import_mode", "in", import_modes),
+            ],
+            "target": "current",
+        }
+
+
+class ArmeniaExternalSourceProfile(models.Model):
+    _name = "l10n_am.external.source.profile"
+    _description = "Armenia External Finance Source Profile"
+
+    BUILTIN_PROFILE_XML_IDS = (
+        "l10n_am_external_finance.external_source_profile_generic_csv_excel",
+        "l10n_am_external_finance.external_source_profile_armenian_software",
+        "l10n_am_external_finance.external_source_profile_one_c",
+        "l10n_am_external_finance.external_source_profile_uae",
+    )
+
+    name = fields.Char(required=True)
+    active = fields.Boolean(default=True)
+    company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company)
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        required=True,
+        default="generic",
+    )
+    import_mode = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        required=True,
+        default="trial_balance",
+    )
+    source_of_record_role = fields.Selection(
+        [
+            ("primary_external", "Primary external source of record"),
+            ("parallel_reference", "Parallel reference source"),
+            ("not_source", "Not a source of record"),
+        ],
+        required=True,
+        default="primary_external",
+    )
+    expected_import_frequency = fields.Selection(
+        [
+            ("daily", "Daily"),
+            ("weekly", "Weekly"),
+            ("monthly", "Monthly"),
+            ("on_demand", "On demand"),
+        ],
+        required=True,
+        default="daily",
+    )
+    freshness_tolerance_days = fields.Integer(default=1)
+    allow_odoo_journal_posting = fields.Boolean(
+        default=False,
+        help="Must remain disabled until a separate owner/accountant approval gate enables posting.",
+    )
+    latest_published_run_id = fields.Many2one(
+        "l10n_am.external.import.run",
+        compute="_compute_latest_published_import",
+        store=True,
+        readonly=True,
+    )
+    latest_published_period_end = fields.Date(
+        compute="_compute_latest_published_import",
+        store=True,
+        readonly=True,
+    )
+    latest_published_at = fields.Datetime(
+        compute="_compute_latest_published_import",
+        store=True,
+        readonly=True,
+    )
+    next_expected_import_date = fields.Date(compute="_compute_freshness", readonly=True)
+    freshness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing", "Missing"),
+            ("current", "Current"),
+            ("stale", "Stale"),
+        ],
+        compute="_compute_freshness",
+        readonly=True,
+    )
+    source_of_record_ready = fields.Boolean(compute="_compute_freshness", readonly=True)
+    freshness_message = fields.Text(compute="_compute_freshness", readonly=True)
+    account_mapping_ids = fields.One2many("l10n_am.external.account.map", "profile_id")
+    column_mapping_ids = fields.One2many("l10n_am.external.column.map", "profile_id")
+    import_run_ids = fields.One2many("l10n_am.external.import.run", "profile_id")
+    notes = fields.Text()
+
+    @api.depends(
+        "import_run_ids.report_publication_status",
+        "import_run_ids.period_end",
+        "import_run_ids.finished_at",
+    )
+    def _compute_latest_published_import(self):
+        ImportRun = self.env["l10n_am.external.import.run"]
+        for profile in self:
+            latest_run = ImportRun.search(
+                [
+                    ("profile_id", "=", profile.id),
+                    ("report_publication_status", "=", "published"),
+                ],
+                order="period_end desc, finished_at desc, id desc",
+                limit=1,
+            )
+            profile.latest_published_run_id = latest_run
+            profile.latest_published_period_end = latest_run.period_end if latest_run else False
+            profile.latest_published_at = latest_run.finished_at if latest_run else False
+
+    @api.depends(
+        "source_of_record_role",
+        "expected_import_frequency",
+        "freshness_tolerance_days",
+        "latest_published_period_end",
+    )
+    def _compute_freshness(self):
+        for profile in self:
+            if profile.source_of_record_role != "primary_external" or profile.expected_import_frequency == "on_demand":
+                profile.freshness_status = "not_required"
+                profile.source_of_record_ready = True
+                profile.next_expected_import_date = False
+                profile.freshness_message = _("Freshness gate is not required for this source profile.")
+                continue
+
+            if not profile.latest_published_period_end:
+                profile.freshness_status = "missing"
+                profile.source_of_record_ready = False
+                profile.next_expected_import_date = False
+                profile.freshness_message = _("No confirmed external dataset has been published for this source profile.")
+                continue
+
+            tolerance_days = max(profile.freshness_tolerance_days or 0, 0)
+            latest_period_end = fields.Date.to_date(profile.latest_published_period_end)
+            current_until = latest_period_end + timedelta(days=tolerance_days)
+            today = fields.Date.context_today(profile)
+            profile.next_expected_import_date = latest_period_end + timedelta(days=tolerance_days + 1)
+            if current_until >= today:
+                profile.freshness_status = "current"
+                profile.source_of_record_ready = True
+                profile.freshness_message = _("Latest confirmed external dataset is current for reporting.")
+            else:
+                profile.freshness_status = "stale"
+                profile.source_of_record_ready = False
+                profile.freshness_message = _(
+                    "Latest confirmed external dataset is stale. Latest period end: %(date)s.",
+                    date=profile.latest_published_period_end,
+                )
+
+    @api.constrains("freshness_tolerance_days")
+    def _check_freshness_tolerance_days(self):
+        for profile in self:
+            if profile.freshness_tolerance_days < 0:
+                raise ValidationError(_("Freshness tolerance days cannot be negative."))
+
+    def _get_import_kinds_for_column_maps(self):
+        self.ensure_one()
+        if self.import_mode == "both":
+            return ["trial_balance", "general_ledger"]
+        return [self.import_mode]
+
+    @api.model
+    def action_prepare_builtin_profiles(self):
+        profiles = self.browse()
+        for xml_id in self.BUILTIN_PROFILE_XML_IDS:
+            profile = self.env.ref(xml_id, raise_if_not_found=False)
+            if profile:
+                profiles |= profile
+        if profiles:
+            profiles.action_prepare_column_mappings()
+        return True
+
+    def _get_default_column_aliases(self, import_kind):
+        self.ensure_one()
+        aliases_by_field = {}
+        sources = [
+            BASE_COLUMN_ALIASES.get(import_kind, {}),
+            SOURCE_FAMILY_COLUMN_ALIASES.get(self.source_family, {}).get(import_kind, {}),
+        ]
+        for source in sources:
+            for normalized_field, aliases in source.items():
+                field_aliases = aliases_by_field.setdefault(normalized_field, [])
+                seen = {_normalize_column_header(alias) for alias in field_aliases}
+                for alias in aliases:
+                    normalized_alias = _normalize_column_header(alias)
+                    if normalized_alias and normalized_alias not in seen:
+                        field_aliases.append(alias)
+                        seen.add(normalized_alias)
+        return aliases_by_field
+
+    def _get_column_aliases(self, import_kind, normalized_fields):
+        self.ensure_one()
+        normalized_fields = [field for field in normalized_fields if field]
+        if not normalized_fields:
+            return []
+        mappings = self.env["l10n_am.external.column.map"].search([
+            ("profile_id", "=", self.id),
+            ("import_kind", "=", import_kind),
+            ("normalized_field", "in", normalized_fields),
+            ("active", "=", True),
+        ])
+        return mappings.mapped("source_header")
+
+    def action_prepare_column_mappings(self):
+        ColumnMap = self.env["l10n_am.external.column.map"]
+        for profile in self:
+            existing = ColumnMap.search([("profile_id", "=", profile.id)])
+            existing_keys = {
+                (mapping.import_kind, mapping.normalized_field, mapping.source_header_norm)
+                for mapping in existing
+            }
+            for import_kind in profile._get_import_kinds_for_column_maps():
+                for normalized_field, aliases in profile._get_default_column_aliases(import_kind).items():
+                    for alias in aliases:
+                        normalized_alias = _normalize_column_header(alias)
+                        key = (import_kind, normalized_field, normalized_alias)
+                        if not normalized_alias or key in existing_keys:
+                            continue
+                        ColumnMap.create({
+                            "profile_id": profile.id,
+                            "import_kind": import_kind,
+                            "normalized_field": normalized_field,
+                            "source_header": alias,
+                            "required": normalized_field in ("account_code", "posting_date", "document_ref"),
+                        })
+                        existing_keys.add(key)
+
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Column Mappings"),
+            "res_model": "l10n_am.external.column.map",
+            "view_mode": "list,form",
+            "domain": [("profile_id", "in", self.ids)],
+            "context": {"default_profile_id": self[:1].id},
+            "target": "current",
+        }
+
+    def action_open_latest_published_run(self):
+        self.ensure_one()
+        if not self.latest_published_run_id:
+            raise UserError(_("This source profile does not have a published import run yet."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Latest Published Import Run"),
+            "res_model": "l10n_am.external.import.run",
+            "res_id": self.latest_published_run_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    @api.model
+    def _cron_check_stale_profiles(self):
+        """Daily cron entrypoint: re-evaluate freshness on every primary profile.
+
+        Note: this method does NOT fetch source files, call external APIs,
+        post journals, or copy report rows. It only invalidates the ORM cache
+        on each primary profile so the next read of ``freshness_status``,
+        ``source_of_record_ready``, ``next_expected_import_date``, and
+        ``freshness_message`` is recomputed from the latest published run
+        state.
+        """
+        profiles = self.search([
+            ("source_of_record_role", "=", "primary_external"),
+            ("active", "=", True),
+        ])
+        if profiles:
+            profiles.invalidate_recordset()
+        return True
+
+
+class ArmeniaExternalSourceIntake(models.Model):
+    _name = "l10n_am.external.source.intake"
+    _description = "Armenia External Finance Source Intake"
+    _order = "readiness_status, source_family, name"
+
+    name = fields.Char(required=True, default=lambda self: _("External finance source intake"))
+    active = fields.Boolean(default=True)
+    company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True, copy=False)
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        required=True,
+        default="armenian_software",
+    )
+    vendor_name = fields.Char()
+    software_name = fields.Char()
+    software_version = fields.Char()
+    operator_role = fields.Char()
+    import_mode = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        required=True,
+        default="trial_balance",
+    )
+    expected_import_frequency = fields.Selection(
+        [
+            ("daily", "Daily"),
+            ("weekly", "Weekly"),
+            ("monthly", "Monthly"),
+            ("on_demand", "On demand"),
+        ],
+        required=True,
+        default="daily",
+    )
+    freshness_tolerance_days = fields.Integer(default=1)
+    delivery_method = fields.Selection(
+        [
+            ("manual_upload", "Manual upload"),
+            ("shared_folder", "Shared folder"),
+            ("sftp", "SFTP"),
+            ("api", "API"),
+            ("email", "Email"),
+            ("unknown", "Unknown"),
+        ],
+        required=True,
+        default="unknown",
+    )
+    file_format = fields.Selection(
+        [
+            ("csv", "CSV"),
+            ("xlsx", "Excel"),
+            ("xml", "XML"),
+            ("json", "JSON"),
+            ("api", "API response"),
+            ("unknown", "Unknown"),
+        ],
+        required=True,
+        default="unknown",
+    )
+    encoding = fields.Char(default="utf-8")
+    delimiter = fields.Char()
+    date_format = fields.Char()
+    language = fields.Selection(
+        [
+            ("hy", "Armenian"),
+            ("ru", "Russian"),
+            ("en", "English"),
+            ("mixed", "Mixed"),
+            ("unknown", "Unknown"),
+        ],
+        required=True,
+        default="unknown",
+    )
+    has_sample_file = fields.Boolean()
+    sample_file_name = fields.Char()
+    sample_file_checksum = fields.Char()
+    header_row_status = fields.Selection(
+        [
+            ("yes", "Yes"),
+            ("no", "No"),
+            ("unknown", "Unknown"),
+        ],
+        required=True,
+        default="unknown",
+    )
+    account_code_sample = fields.Char()
+    account_code_pattern = fields.Char()
+    currency_source = fields.Selection(
+        [
+            ("single_company_currency", "Single company currency"),
+            ("per_row", "Per row"),
+            ("unknown", "Unknown"),
+        ],
+        required=True,
+        default="unknown",
+    )
+    chart_alignment_status = fields.Selection(
+        [
+            ("unknown", "Unknown"),
+            ("needs_mapping", "Needs mapping"),
+            ("odoo_equivalent", "Odoo equivalent"),
+            ("synthetic_reporting", "Synthetic reporting"),
+        ],
+        required=True,
+        default="unknown",
+    )
+    trial_balance_headers = fields.Text()
+    general_ledger_headers = fields.Text()
+    approval_status = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("answers_collected", "Answers collected"),
+            ("owner_approved", "Owner approved"),
+            ("blocked", "Blocked"),
+        ],
+        required=True,
+        default="draft",
+    )
+    readiness_status = fields.Selection(
+        [
+            ("profile_created", "Profile created"),
+            ("ready_for_profile", "Ready for profile"),
+            ("needs_owner_review", "Needs owner review"),
+            ("missing_answers", "Missing answers"),
+            ("blocked_by_owner", "Blocked by owner"),
+        ],
+        compute="_compute_readiness",
+        store=True,
+        readonly=True,
+    )
+    missing_answer_count = fields.Integer(compute="_compute_readiness", store=True, readonly=True)
+    missing_answer_summary = fields.Text(compute="_compute_readiness", store=True, readonly=True)
+    profile_creation_allowed = fields.Boolean(compute="_compute_readiness", store=True, readonly=True)
+    notes = fields.Text()
+
+    @api.depends(
+        "profile_id",
+        "software_name",
+        "import_mode",
+        "expected_import_frequency",
+        "freshness_tolerance_days",
+        "delivery_method",
+        "file_format",
+        "delimiter",
+        "language",
+        "has_sample_file",
+        "header_row_status",
+        "account_code_sample",
+        "currency_source",
+        "chart_alignment_status",
+        "trial_balance_headers",
+        "general_ledger_headers",
+        "approval_status",
+    )
+    def _compute_readiness(self):
+        for intake in self:
+            missing = []
+            if not intake.software_name:
+                missing.append(_("software name"))
+            if intake.delivery_method == "unknown":
+                missing.append(_("delivery method"))
+            if intake.file_format == "unknown":
+                missing.append(_("file format"))
+            if intake.file_format == "csv" and not intake.delimiter:
+                missing.append(_("CSV delimiter"))
+            if intake.language == "unknown":
+                missing.append(_("export language"))
+            if not intake.has_sample_file:
+                missing.append(_("sample export file"))
+            if intake.header_row_status == "unknown":
+                missing.append(_("header-row answer"))
+            if not intake.account_code_sample:
+                missing.append(_("sample account code"))
+            if intake.currency_source == "unknown":
+                missing.append(_("currency source"))
+            if intake.chart_alignment_status == "unknown":
+                missing.append(_("chart alignment answer"))
+            if intake.import_mode in ("trial_balance", "both") and not intake.trial_balance_headers:
+                missing.append(_("trial-balance headers"))
+            if intake.import_mode in ("general_ledger", "both") and not intake.general_ledger_headers:
+                missing.append(_("general-ledger headers"))
+            if intake.expected_import_frequency != "on_demand" and intake.freshness_tolerance_days < 0:
+                missing.append(_("non-negative freshness tolerance"))
+
+            intake.missing_answer_count = len(missing)
+            intake.missing_answer_summary = ", ".join(str(item) for item in missing)
+            if intake.profile_id:
+                intake.readiness_status = "profile_created"
+            elif intake.approval_status == "blocked":
+                intake.readiness_status = "blocked_by_owner"
+            elif missing:
+                intake.readiness_status = "missing_answers"
+            elif intake.approval_status == "owner_approved":
+                intake.readiness_status = "ready_for_profile"
+            else:
+                intake.readiness_status = "needs_owner_review"
+            intake.profile_creation_allowed = intake.readiness_status == "ready_for_profile"
+
+    @api.constrains("freshness_tolerance_days")
+    def _check_freshness_tolerance_days(self):
+        for intake in self:
+            if intake.freshness_tolerance_days < 0:
+                raise ValidationError(_("Freshness tolerance days cannot be negative."))
+
+    def action_create_source_profile(self):
+        self.ensure_one()
+        if not self.profile_creation_allowed:
+            raise UserError(_("Source profile creation requires all required answers and owner approval."))
+        profile = self.env["l10n_am.external.source.profile"].create({
+            "name": self.software_name or self.name,
+            "company_id": self.company_id.id,
+            "source_family": self.source_family,
+            "import_mode": self.import_mode,
+            "source_of_record_role": "primary_external",
+            "expected_import_frequency": self.expected_import_frequency,
+            "freshness_tolerance_days": self.freshness_tolerance_days,
+            "allow_odoo_journal_posting": False,
+            "notes": "\n".join(filter(None, [
+                _("Created from source intake: %(name)s", name=self.display_name),
+                _("Vendor: %(vendor)s", vendor=self.vendor_name or ""),
+                _("Software version: %(version)s", version=self.software_version or ""),
+                _("Delivery method: %(method)s", method=self.delivery_method),
+                _("File format: %(format)s", format=self.file_format),
+                _("Sample file: %(file)s", file=self.sample_file_name or ""),
+                self.notes or "",
+            ])),
+        })
+        self.profile_id = profile.id
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Source Profile"),
+            "res_model": "l10n_am.external.source.profile",
+            "res_id": profile.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_source_profile(self):
+        self.ensure_one()
+        if not self.profile_id:
+            raise UserError(_("No source profile has been created from this intake yet."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Source Profile"),
+            "res_model": "l10n_am.external.source.profile",
+            "res_id": self.profile_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+
+class ArmeniaExternalColumnMap(models.Model):
+    _name = "l10n_am.external.column.map"
+    _description = "Armenia External Finance Column Mapping"
+    _order = "profile_id, import_kind, normalized_field, source_header"
+    _rec_name = "source_header"
+
+    active = fields.Boolean(default=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", required=True, ondelete="cascade")
+    company_id = fields.Many2one(related="profile_id.company_id", store=True, readonly=True)
+    import_kind = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+        ],
+        required=True,
+        default="trial_balance",
+    )
+    normalized_field = fields.Selection(COLUMN_FIELD_SELECTION, required=True)
+    source_header = fields.Char(required=True)
+    source_header_norm = fields.Char(compute="_compute_source_header_norm", store=True, index=True)
+    required = fields.Boolean()
+    notes = fields.Text()
+
+    _column_header_unique = models.Constraint(
+        "UNIQUE(profile_id, import_kind, normalized_field, source_header_norm)",
+        "Each source header can only be mapped once per normalized field and import kind.",
+    )
+
+    @api.depends("source_header")
+    def _compute_source_header_norm(self):
+        for mapping in self:
+            mapping.source_header_norm = _normalize_column_header(mapping.source_header)
+
+    @api.constrains("source_header")
+    def _check_source_header(self):
+        for mapping in self:
+            if not _normalize_column_header(mapping.source_header):
+                raise ValidationError(_("Source header is required."))
+
+
+class ArmeniaExternalAccountMap(models.Model):
+    _name = "l10n_am.external.account.map"
+    _description = "Armenia External Finance Account Mapping"
+    _order = "profile_id, external_account_code"
+    _rec_name = "external_account_code"
+
+    active = fields.Boolean(default=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", required=True, ondelete="cascade")
+    company_id = fields.Many2one(related="profile_id.company_id", store=True, readonly=True)
+    external_account_code = fields.Char(required=True, index=True)
+    external_account_code_norm = fields.Char(compute="_compute_external_account_code_norm", store=True, index=True)
+    external_account_name = fields.Char()
+    mapping_status = fields.Selection(
+        [
+            ("unmapped", "Unmapped"),
+            ("mapped", "Mapped to Odoo account"),
+            ("ignored", "Ignored for reporting"),
+            ("synthetic", "Synthetic reporting account"),
+        ],
+        required=True,
+        default="unmapped",
+    )
+    account_id = fields.Many2one("account.account")
+    statement_section = fields.Selection(
+        [
+            ("unclassified", "Unclassified"),
+            ("asset_current", "Current assets"),
+            ("asset_non_current", "Non-current assets"),
+            ("liability_current", "Current liabilities"),
+            ("liability_non_current", "Non-current liabilities"),
+            ("equity", "Equity"),
+            ("income", "Income"),
+            ("cost_of_sales", "Cost of sales"),
+            ("expense", "Expenses"),
+            ("tax_vat", "VAT and tax"),
+            ("off_balance", "Off-balance"),
+        ],
+        required=True,
+        default="unclassified",
+    )
+    statement_subsection = fields.Char()
+    normal_balance = fields.Selection(
+        [
+            ("not_applicable", "Not applicable"),
+            ("debit", "Debit"),
+            ("credit", "Credit"),
+        ],
+        required=True,
+        default="not_applicable",
+    )
+    notes = fields.Text()
+
+    _external_account_code_unique = models.Constraint(
+        "UNIQUE(profile_id, external_account_code_norm)",
+        "Each external account code can only be mapped once per source profile.",
+    )
+
+    @api.depends("external_account_code")
+    def _compute_external_account_code_norm(self):
+        for mapping in self:
+            mapping.external_account_code_norm = _normalize_account_code(mapping.external_account_code)
+
+    @api.constrains("external_account_code")
+    def _check_external_account_code(self):
+        for mapping in self:
+            if not _normalize_account_code(mapping.external_account_code):
+                raise ValidationError(_("External account code is required."))
+
+    @api.constrains("mapping_status", "account_id")
+    def _check_mapping_status(self):
+        for mapping in self:
+            if mapping.mapping_status == "mapped" and not mapping.account_id:
+                raise ValidationError(_("Mapped external accounts must point to an Odoo account."))
+            if mapping.mapping_status != "mapped" and mapping.account_id:
+                raise ValidationError(_("Only mapped external accounts can point to an Odoo account."))
+
+
+class ArmeniaExternalImportRun(models.Model):
+    _name = "l10n_am.external.import.run"
+    _description = "Armenia External Finance Import Run"
+    _order = "started_at desc, id desc"
+
+    name = fields.Char(required=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", required=True, ondelete="cascade")
+    company_id = fields.Many2one(related="profile_id.company_id", store=True, readonly=True)
+    import_kind = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+        ],
+        required=True,
+    )
+    run_type = fields.Selection(
+        [
+            ("manual_upload", "Manual upload"),
+            ("scheduled_placeholder", "Scheduled placeholder"),
+            ("api_placeholder", "API placeholder"),
+        ],
+        required=True,
+        default="manual_upload",
+    )
+    state = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("parsed", "Parsed"),
+            ("failed", "Failed"),
+        ],
+        string="Run State",
+        required=True,
+        default="draft",
+    )
+    period_start = fields.Date(required=True)
+    period_end = fields.Date(required=True)
+    started_at = fields.Datetime(required=True, default=fields.Datetime.now)
+    finished_at = fields.Datetime(readonly=True)
+    source_file_name = fields.Char()
+    source_checksum = fields.Char(index=True)
+    batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True, ondelete="set null")
+    batch_state = fields.Selection(related="batch_id.state", string="Batch State", readonly=True)
+    validation_status = fields.Selection(related="batch_id.validation_status", readonly=True)
+    mapping_coverage_status = fields.Selection(related="batch_id.mapping_coverage_status", readonly=True)
+    classification_coverage_status = fields.Selection(related="batch_id.classification_coverage_status", readonly=True)
+    gl_document_balance_status = fields.Selection(related="batch_id.gl_document_balance_status", readonly=True)
+    row_count = fields.Integer(related="batch_id.row_count", readonly=True)
+    currency_id = fields.Many2one(related="batch_id.currency_id", readonly=True)
+    total_debit = fields.Monetary(related="batch_id.total_debit", currency_field="currency_id", readonly=True)
+    total_credit = fields.Monetary(related="batch_id.total_credit", currency_field="currency_id", readonly=True)
+    balance_difference = fields.Monetary(
+        related="batch_id.balance_difference",
+        currency_field="currency_id",
+        readonly=True,
+    )
+    report_publication_status = fields.Selection(
+        [
+            ("pending", "Pending batch"),
+            ("blocked", "Blocked"),
+            ("published", "Published to reports"),
+        ],
+        compute="_compute_report_publication_status",
+        store=True,
+    )
+    result_message = fields.Text(related="batch_id.validation_message", readonly=True)
+
+    @api.depends("state", "batch_id", "batch_id.state")
+    def _compute_report_publication_status(self):
+        for run in self:
+            if not run.batch_id:
+                run.report_publication_status = "blocked" if run.state == "failed" else "pending"
+            elif run.batch_id.state == "confirmed":
+                run.report_publication_status = "published"
+            else:
+                run.report_publication_status = "blocked"
+
+    def action_open_batch(self):
+        self.ensure_one()
+        if not self.batch_id:
+            raise UserError(_("This import run does not have a parsed batch yet."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Import Batch"),
+            "res_model": "l10n_am.external.import.batch",
+            "res_id": self.batch_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+
+class ArmeniaExternalImportBatch(models.Model):
+    _name = "l10n_am.external.import.batch"
+    _description = "Armenia External Finance Import Batch"
+    _order = "import_date desc, id desc"
+
+    name = fields.Char(required=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", required=True, ondelete="restrict")
+    run_id = fields.Many2one("l10n_am.external.import.run", readonly=True, ondelete="set null")
+    company_id = fields.Many2one(related="profile_id.company_id", store=True, readonly=True)
+    import_date = fields.Date(required=True, default=fields.Date.context_today)
+    period_start = fields.Date(required=True)
+    period_end = fields.Date(required=True)
+    state = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("reviewed", "Reviewed"),
+            ("confirmed", "Confirmed read-only"),
+            ("rejected", "Rejected"),
+        ],
+        required=True,
+        default="draft",
+    )
+    import_kind = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+        ],
+        required=True,
+        default="trial_balance",
+    )
+    source_file_name = fields.Char()
+    source_checksum = fields.Char(index=True)
+    row_count = fields.Integer(readonly=True)
+    total_debit = fields.Monetary(currency_field="currency_id", readonly=True)
+    total_credit = fields.Monetary(currency_field="currency_id", readonly=True)
+    balance_difference = fields.Monetary(currency_field="currency_id", readonly=True)
+    gl_document_count = fields.Integer(readonly=True)
+    gl_unbalanced_document_count = fields.Integer(readonly=True)
+    gl_document_balance_status = fields.Selection(
+        [
+            ("not_applicable", "Not applicable"),
+            ("pending", "Pending"),
+            ("complete", "Complete"),
+            ("incomplete", "Incomplete"),
+        ],
+        required=True,
+        default="not_applicable",
+        readonly=True,
+    )
+    mapped_line_count = fields.Integer(readonly=True)
+    unmapped_line_count = fields.Integer(readonly=True)
+    ignored_line_count = fields.Integer(readonly=True)
+    synthetic_line_count = fields.Integer(readonly=True)
+    classified_line_count = fields.Integer(readonly=True)
+    unclassified_line_count = fields.Integer(readonly=True)
+    classification_coverage_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("complete", "Complete"),
+            ("incomplete", "Incomplete"),
+        ],
+        required=True,
+        default="pending",
+        readonly=True,
+    )
+    mapping_coverage_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("complete", "Complete"),
+            ("incomplete", "Incomplete"),
+        ],
+        required=True,
+        default="pending",
+        readonly=True,
+    )
+    validation_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("balanced", "Balanced"),
+            ("unbalanced", "Unbalanced"),
+            ("error", "Error"),
+        ],
+        required=True,
+        default="pending",
+        readonly=True,
+    )
+    validation_basis = fields.Char(readonly=True)
+    validation_message = fields.Text(readonly=True)
+    currency_id = fields.Many2one("res.currency", required=True, default=lambda self: self.env.company.currency_id)
+    line_ids = fields.One2many("l10n_am.external.import.line", "batch_id")
+
+    _source_checksum_unique = models.Constraint(
+        "UNIQUE(profile_id, period_start, period_end, source_checksum)",
+        "This source file checksum was already imported for the same profile and period.",
+    )
+
+    @api.constrains("period_start", "period_end")
+    def _check_period(self):
+        for batch in self:
+            if batch.period_start and batch.period_end and batch.period_start > batch.period_end:
+                raise ValidationError(_("The period start must be on or before the period end."))
+
+    def _get_amount_basis(self, line):
+        self.ensure_one()
+        if self.import_kind == "general_ledger":
+            return line.period_debit or 0.0, line.period_credit or 0.0, "general_ledger"
+        if line.period_debit or line.period_credit:
+            return line.period_debit or 0.0, line.period_credit or 0.0, "period"
+        return line.closing_debit or 0.0, line.closing_credit or 0.0, "closing"
+
+    def _get_account_mappings_by_code(self, account_codes):
+        self.ensure_one()
+        normalized_codes = [_normalize_account_code(code) for code in account_codes]
+        normalized_codes = [code for code in normalized_codes if code]
+        if not normalized_codes:
+            return {}
+
+        mappings = self.env["l10n_am.external.account.map"].search([
+            ("profile_id", "=", self.profile_id.id),
+            ("external_account_code_norm", "in", list(set(normalized_codes))),
+        ])
+        return {mapping.external_account_code_norm: mapping for mapping in mappings}
+
+    def _get_mapping_summary(self):
+        self.ensure_one()
+        summary = {
+            "mapped": 0,
+            "unmapped": 0,
+            "ignored": 0,
+            "synthetic": 0,
+            "classified": 0,
+            "unclassified": 0,
+        }
+        mappings_by_code = self._get_account_mappings_by_code(self.line_ids.mapped("account_code"))
+        for line in self.line_ids:
+            mapping = mappings_by_code.get(_normalize_account_code(line.account_code))
+            status = mapping.mapping_status if mapping else "unmapped"
+            summary[status] += 1
+            if mapping and mapping.statement_section != "unclassified":
+                summary["classified"] += 1
+            else:
+                summary["unclassified"] += 1
+        return summary
+
+    def _get_gl_document_summary(self):
+        self.ensure_one()
+        if self.import_kind != "general_ledger":
+            return {
+                "document_count": 0,
+                "unbalanced_document_count": 0,
+                "status": "not_applicable",
+            }
+
+        precision = self.currency_id.rounding or 0.01
+        groups = {}
+        for line in self.line_ids:
+            key = (
+                line.entry_ref or line.document_ref or "",
+                line.document_ref or "",
+                line.posting_date or False,
+                line.partner_ref or "",
+            )
+            if key not in groups:
+                groups[key] = {"debit": 0.0, "credit": 0.0}
+            groups[key]["debit"] += line.period_debit or 0.0
+            groups[key]["credit"] += line.period_credit or 0.0
+
+        unbalanced_count = sum(
+            1
+            for amounts in groups.values()
+            if not float_is_zero(amounts["debit"] - amounts["credit"], precision_rounding=precision)
+        )
+        if not groups:
+            status = "pending"
+        elif unbalanced_count:
+            status = "incomplete"
+        else:
+            status = "complete"
+
+        return {
+            "document_count": len(groups),
+            "unbalanced_document_count": unbalanced_count,
+            "status": status,
+        }
+
+    def action_recompute_validation(self):
+        for batch in self:
+            total_debit = total_credit = 0.0
+            basis_seen = set()
+            for line in batch.line_ids:
+                debit, credit, basis = batch._get_amount_basis(line)
+                total_debit += debit
+                total_credit += credit
+                basis_seen.add(basis)
+
+            difference = total_debit - total_credit
+            precision = batch.currency_id.rounding or 0.01
+            if not batch.line_ids:
+                status = "error"
+                message = _("No import lines were parsed.")
+            elif batch.import_kind == "general_ledger" and any(not line.posting_date or not line.document_ref for line in batch.line_ids):
+                status = "error"
+                missing_date_count = len(batch.line_ids.filtered(lambda line: not line.posting_date))
+                missing_document_count = len(batch.line_ids.filtered(lambda line: not line.document_ref))
+                message = _(
+                    "General ledger imports require date and document traceability. Missing dates: %(dates)s. Missing document references: %(documents)s.",
+                    dates=missing_date_count,
+                    documents=missing_document_count,
+                )
+            elif float_is_zero(difference, precision_rounding=precision):
+                status = "balanced"
+                if batch.import_kind == "general_ledger":
+                    message = _("The imported general ledger balances and has required traceability.")
+                else:
+                    message = _("The imported trial balance balances.")
+            else:
+                status = "unbalanced"
+                if batch.import_kind == "general_ledger":
+                    message = _("The imported general ledger does not balance. Review the source export or traceability.")
+                else:
+                    message = _("The imported trial balance does not balance. Review the source export or account mapping.")
+
+            mapping_summary = batch._get_mapping_summary()
+            if not batch.line_ids:
+                mapping_coverage_status = "pending"
+            elif mapping_summary["unmapped"]:
+                mapping_coverage_status = "incomplete"
+                message = _(
+                    "%(message)s Mapping is incomplete: %(count)s imported line(s) are unmapped.",
+                    message=message,
+                    count=mapping_summary["unmapped"],
+                )
+            else:
+                mapping_coverage_status = "complete"
+
+            if not batch.line_ids:
+                classification_coverage_status = "pending"
+            elif mapping_summary["unclassified"]:
+                classification_coverage_status = "incomplete"
+                message = _(
+                    "%(message)s Statement classification is incomplete: %(count)s imported line(s) are unclassified.",
+                    message=message,
+                    count=mapping_summary["unclassified"],
+                )
+            else:
+                classification_coverage_status = "complete"
+
+            gl_document_summary = batch._get_gl_document_summary()
+            if batch.import_kind == "general_ledger" and gl_document_summary["unbalanced_document_count"]:
+                status = "unbalanced"
+                message = _(
+                    "%(message)s GL document diagnostics found %(count)s unbalanced document group(s).",
+                    message=message,
+                    count=gl_document_summary["unbalanced_document_count"],
+                )
+
+            batch.write({
+                "row_count": len(batch.line_ids),
+                "total_debit": total_debit,
+                "total_credit": total_credit,
+                "balance_difference": difference,
+                "gl_document_count": gl_document_summary["document_count"],
+                "gl_unbalanced_document_count": gl_document_summary["unbalanced_document_count"],
+                "gl_document_balance_status": gl_document_summary["status"],
+                "mapped_line_count": mapping_summary["mapped"],
+                "unmapped_line_count": mapping_summary["unmapped"],
+                "ignored_line_count": mapping_summary["ignored"],
+                "synthetic_line_count": mapping_summary["synthetic"],
+                "classified_line_count": mapping_summary["classified"],
+                "unclassified_line_count": mapping_summary["unclassified"],
+                "classification_coverage_status": classification_coverage_status,
+                "mapping_coverage_status": mapping_coverage_status,
+                "validation_status": status,
+                "validation_basis": ", ".join(sorted(basis_seen)) or False,
+                "validation_message": message,
+            })
+        return True
+
+    def action_prepare_account_mappings(self):
+        self.ensure_one()
+        mappings_by_code = self._get_account_mappings_by_code(self.line_ids.mapped("account_code"))
+        created_codes = set()
+        for line in self.line_ids:
+            normalized_code = _normalize_account_code(line.account_code)
+            if not normalized_code or normalized_code in mappings_by_code or normalized_code in created_codes:
+                continue
+            self.env["l10n_am.external.account.map"].create({
+                "profile_id": self.profile_id.id,
+                "external_account_code": line.account_code,
+                "external_account_name": line.account_name,
+                "mapping_status": "unmapped",
+            })
+            created_codes.add(normalized_code)
+
+        self.action_recompute_validation()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Account Mappings"),
+            "res_model": "l10n_am.external.account.map",
+            "view_mode": "list,form",
+            "domain": [("profile_id", "=", self.profile_id.id)],
+            "context": {"default_profile_id": self.profile_id.id},
+            "target": "current",
+        }
+
+    def action_mark_reviewed(self):
+        for batch in self:
+            batch.action_recompute_validation()
+            if batch.validation_status != "balanced":
+                raise UserError(_("Only balanced external import batches can be marked as reviewed."))
+            if batch.mapping_coverage_status != "complete":
+                raise UserError(_("Only fully mapped external import batches can be marked as reviewed."))
+            if batch.classification_coverage_status != "complete":
+                raise UserError(_("Only fully classified external import batches can be marked as reviewed."))
+            if batch.import_kind == "general_ledger" and batch.gl_document_balance_status != "complete":
+                raise UserError(_("Only general-ledger batches with balanced document diagnostics can be marked as reviewed."))
+            batch.state = "reviewed"
+        return True
+
+    def action_confirm_read_only(self):
+        for batch in self:
+            batch.action_recompute_validation()
+            if batch.validation_status != "balanced":
+                raise UserError(_("Only balanced external import batches can be confirmed."))
+            if batch.mapping_coverage_status != "complete":
+                raise UserError(_("Only fully mapped external import batches can be confirmed."))
+            if batch.classification_coverage_status != "complete":
+                raise UserError(_("Only fully classified external import batches can be confirmed."))
+            if batch.import_kind == "general_ledger" and batch.gl_document_balance_status != "complete":
+                raise UserError(_("Only general-ledger batches with balanced document diagnostics can be confirmed."))
+            if batch.profile_id.allow_odoo_journal_posting:
+                raise UserError(_("Read-only confirmation is blocked while Odoo journal posting is enabled on the source profile."))
+            batch.state = "confirmed"
+        return True
+
+    def action_reject(self):
+        self.write({"state": "rejected"})
+        return True
+
+
+class ArmeniaExternalImportLine(models.Model):
+    _name = "l10n_am.external.import.line"
+    _description = "Armenia External Finance Import Line"
+    _order = "batch_id, source_sequence, id"
+
+    batch_id = fields.Many2one("l10n_am.external.import.batch", required=True, ondelete="cascade")
+    source_sequence = fields.Integer()
+    account_code = fields.Char(required=True, index=True)
+    account_name = fields.Char()
+    entry_ref = fields.Char()
+    journal_ref = fields.Char()
+    line_label = fields.Char()
+    partner_ref = fields.Char()
+    document_ref = fields.Char()
+    posting_date = fields.Date()
+    opening_debit = fields.Monetary(currency_field="currency_id")
+    opening_credit = fields.Monetary(currency_field="currency_id")
+    period_debit = fields.Monetary(currency_field="currency_id")
+    period_credit = fields.Monetary(currency_field="currency_id")
+    closing_debit = fields.Monetary(currency_field="currency_id")
+    closing_credit = fields.Monetary(currency_field="currency_id")
+    currency_id = fields.Many2one(related="batch_id.currency_id", store=True, readonly=True)
+    raw_payload = fields.Json()
+    mapping_id = fields.Many2one("l10n_am.external.account.map", compute="_compute_mapping")
+    mapping_status = fields.Selection(
+        [
+            ("unmapped", "Unmapped"),
+            ("mapped", "Mapped to Odoo account"),
+            ("ignored", "Ignored for reporting"),
+            ("synthetic", "Synthetic reporting account"),
+        ],
+        compute="_compute_mapping",
+        string="Mapping Status",
+    )
+    mapped_account_id = fields.Many2one(
+        "account.account",
+        compute="_compute_mapping",
+        string="Mapped Odoo Account",
+    )
+    statement_section = fields.Selection(
+        [
+            ("unclassified", "Unclassified"),
+            ("asset_current", "Current assets"),
+            ("asset_non_current", "Non-current assets"),
+            ("liability_current", "Current liabilities"),
+            ("liability_non_current", "Non-current liabilities"),
+            ("equity", "Equity"),
+            ("income", "Income"),
+            ("cost_of_sales", "Cost of sales"),
+            ("expense", "Expenses"),
+            ("tax_vat", "VAT and tax"),
+            ("off_balance", "Off-balance"),
+        ],
+        compute="_compute_mapping",
+        string="Statement Section",
+    )
+    statement_subsection = fields.Char(compute="_compute_mapping", string="Statement Subsection")
+    normal_balance = fields.Selection(
+        [
+            ("not_applicable", "Not applicable"),
+            ("debit", "Debit"),
+            ("credit", "Credit"),
+        ],
+        compute="_compute_mapping",
+        string="Normal Balance",
+    )
+
+    @api.depends("batch_id.profile_id", "account_code")
+    def _compute_mapping(self):
+        batches = self.mapped("batch_id")
+        mapping_cache = {}
+        for batch in batches:
+            mapping_cache[batch.id] = batch._get_account_mappings_by_code(
+                self.filtered(lambda line: line.batch_id == batch).mapped("account_code")
+            )
+
+        for line in self:
+            mapping = mapping_cache.get(line.batch_id.id, {}).get(_normalize_account_code(line.account_code))
+            line.mapping_id = mapping
+            line.mapping_status = mapping.mapping_status if mapping else "unmapped"
+            line.mapped_account_id = mapping.account_id if mapping and mapping.mapping_status == "mapped" else False
+            line.statement_section = mapping.statement_section if mapping else "unclassified"
+            line.statement_subsection = mapping.statement_subsection if mapping else False
+            line.normal_balance = mapping.normal_balance if mapping else "not_applicable"
+
+
+class ArmeniaExternalPipelineProof(models.Model):
+    _name = "l10n_am.external.pipeline.proof"
+    _description = "Armenia External Finance Sample Pipeline Proof"
+    _order = "run_at desc, id desc"
+
+    name = fields.Char(required=True, default=lambda self: _("External finance sample pipeline proof"))
+    run_at = fields.Datetime(required=True, default=fields.Datetime.now, readonly=True)
+    company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company, readonly=True)
+    state = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("passed", "Passed"),
+            ("failed", "Failed"),
+        ],
+        required=True,
+        default="draft",
+        readonly=True,
+    )
+    currency_id = fields.Many2one("res.currency", readonly=True)
+    period_start = fields.Date(readonly=True)
+    period_end = fields.Date(readonly=True)
+    previous_period_end = fields.Date(readonly=True)
+    temporary_profiles_created = fields.Integer(readonly=True)
+    temporary_runs_created = fields.Integer(readonly=True)
+    temporary_batches_created = fields.Integer(readonly=True)
+    temporary_lines_created = fields.Integer(readonly=True)
+    temporary_mappings_created = fields.Integer(readonly=True)
+    cleanup_confirmed = fields.Boolean(readonly=True)
+    profile_count_delta = fields.Integer(readonly=True)
+    run_count_delta = fields.Integer(readonly=True)
+    batch_count_delta = fields.Integer(readonly=True)
+    line_count_delta = fields.Integer(readonly=True)
+    mapping_count_delta = fields.Integer(readonly=True)
+    account_move_count_delta = fields.Integer(readonly=True)
+    account_move_line_count_delta = fields.Integer(readonly=True)
+    journal_posting_attempted = fields.Boolean(readonly=True, default=False)
+    trial_balance_batches_confirmed = fields.Integer(readonly=True)
+    general_ledger_batches_confirmed = fields.Integer(readonly=True)
+    trial_balance_report_rows = fields.Integer(readonly=True)
+    general_ledger_report_rows = fields.Integer(readonly=True)
+    gl_document_groups = fields.Integer(readonly=True)
+    gl_unbalanced_document_groups = fields.Integer(readonly=True)
+    statement_summary_rows = fields.Integer(readonly=True)
+    reporting_ready_rows = fields.Integer(readonly=True)
+    balance_sheet_rows = fields.Integer(readonly=True)
+    balance_sheet_presentation_rows = fields.Integer(readonly=True)
+    profit_loss_rows = fields.Integer(readonly=True)
+    financial_analysis_metric_rows = fields.Integer(readonly=True)
+    financial_ratio_rows = fields.Integer(readonly=True)
+    financial_trend_rows = fields.Integer(readonly=True)
+    result_message = fields.Text(readonly=True)
+
+    @api.model
+    def action_run_sample_pipeline_proof(self):
+        proof = self.sudo().create({
+            "name": _("External finance sample pipeline proof %(date)s", date=fields.Datetime.now()),
+            "run_at": fields.Datetime.now(),
+            "company_id": self.env.company.id,
+            "currency_id": self.env.company.currency_id.id,
+        })
+        try:
+            proof._execute_sample_pipeline_proof()
+        except Exception as exc:
+            proof.write({
+                "state": "failed",
+                "result_message": _("Sample pipeline proof failed: %(error)s", error=str(exc)),
+            })
+            raise
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Finance Pipeline Proof"),
+            "res_model": proof._name,
+            "res_id": proof.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_run_again(self):
+        return self.env[self._name].action_run_sample_pipeline_proof()
+
+    def _execute_sample_pipeline_proof(self):
+        self.ensure_one()
+        before = self._snapshot_counts()
+        temp_profiles = self.env["l10n_am.external.source.profile"].sudo().browse()
+        temp_mappings = self.env["l10n_am.external.account.map"].sudo().browse()
+        temp_runs = self.env["l10n_am.external.import.run"].sudo().browse()
+        temp_batches = self.env["l10n_am.external.import.batch"].sudo().browse()
+
+        current_period_end = fields.Date.context_today(self)
+        previous_period_end = current_period_end - timedelta(days=1)
+        try:
+            tb_profile = self._create_temp_profile("trial_balance")
+            gl_profile = self._create_temp_profile("general_ledger")
+            temp_profiles |= tb_profile | gl_profile
+
+            temp_mappings |= self._create_sample_mappings(tb_profile)
+            temp_mappings |= self._create_sample_mappings(gl_profile)
+
+            previous_run, previous_batch = self._create_sample_batch(
+                tb_profile,
+                "trial_balance",
+                previous_period_end,
+                previous_period_end,
+                "previous",
+                self._trial_balance_lines("previous"),
+            )
+            current_run, current_batch = self._create_sample_batch(
+                tb_profile,
+                "trial_balance",
+                current_period_end,
+                current_period_end,
+                "current",
+                self._trial_balance_lines("current"),
+            )
+            gl_run, gl_batch = self._create_sample_batch(
+                gl_profile,
+                "general_ledger",
+                current_period_end,
+                current_period_end,
+                "current",
+                self._general_ledger_lines(current_period_end),
+            )
+            temp_runs |= previous_run | current_run | gl_run
+            temp_batches |= previous_batch | current_batch | gl_batch
+
+            self.env.flush_all()
+            profile_ids = temp_profiles.ids
+            view_counts = self._collect_view_counts(profile_ids)
+            gl_diagnostics = self.env["l10n_am.external.general.ledger.document.diagnostic"].sudo().search([
+                ("profile_id", "in", profile_ids),
+            ])
+            write_values = {
+                "period_start": current_period_end,
+                "period_end": current_period_end,
+                "previous_period_end": previous_period_end,
+                "temporary_profiles_created": len(temp_profiles),
+                "temporary_runs_created": len(temp_runs),
+                "temporary_batches_created": len(temp_batches),
+                "temporary_lines_created": len(temp_batches.mapped("line_ids")),
+                "temporary_mappings_created": len(temp_mappings),
+                "trial_balance_batches_confirmed": len(
+                    temp_batches.filtered(lambda batch: batch.import_kind == "trial_balance" and batch.state == "confirmed")
+                ),
+                "general_ledger_batches_confirmed": len(
+                    temp_batches.filtered(lambda batch: batch.import_kind == "general_ledger" and batch.state == "confirmed")
+                ),
+                "gl_document_groups": len(gl_diagnostics),
+                "gl_unbalanced_document_groups": len(
+                    gl_diagnostics.filtered(lambda row: row.document_balance_status != "balanced")
+                ),
+                **view_counts,
+            }
+        finally:
+            temp_batches.unlink()
+            temp_runs.unlink()
+            temp_mappings.unlink()
+            temp_profiles.unlink()
+
+        after = self._snapshot_counts()
+        cleanup_deltas = {
+            "profile_count_delta": after["profiles"] - before["profiles"],
+            "run_count_delta": after["runs"] - before["runs"],
+            "batch_count_delta": after["batches"] - before["batches"],
+            "line_count_delta": after["lines"] - before["lines"],
+            "mapping_count_delta": after["mappings"] - before["mappings"],
+            "account_move_count_delta": after["account_moves"] - before["account_moves"],
+            "account_move_line_count_delta": after["account_move_lines"] - before["account_move_lines"],
+        }
+        cleanup_confirmed = all(delta == 0 for delta in cleanup_deltas.values())
+        proof_ok = (
+            cleanup_confirmed
+            and write_values["trial_balance_batches_confirmed"] >= 2
+            and write_values["general_ledger_batches_confirmed"] >= 1
+            and write_values["trial_balance_report_rows"] > 0
+            and write_values["general_ledger_report_rows"] > 0
+            and write_values["statement_summary_rows"] > 0
+            and write_values["reporting_ready_rows"] >= 2
+            and write_values["balance_sheet_rows"] > 0
+            and write_values["profit_loss_rows"] > 0
+            and write_values["financial_analysis_metric_rows"] > 0
+            and write_values["financial_ratio_rows"] > 0
+            and write_values["financial_trend_rows"] > 0
+            and write_values["gl_unbalanced_document_groups"] == 0
+        )
+        self.write({
+            **write_values,
+            **cleanup_deltas,
+            "cleanup_confirmed": cleanup_confirmed,
+            "journal_posting_attempted": False,
+            "state": "passed" if proof_ok else "failed",
+            "result_message": _(
+                "Sample external TB/GL pipeline proof %(state)s. Temporary records were deleted: %(cleanup)s.",
+                state="passed" if proof_ok else "failed",
+                cleanup=cleanup_confirmed,
+            ),
+        })
+        if not proof_ok:
+            raise UserError(_("External finance sample pipeline proof failed. Open the proof record for counters."))
+        return True
+
+    def _snapshot_counts(self):
+        return {
+            "profiles": self.env["l10n_am.external.source.profile"].sudo().search_count([]),
+            "runs": self.env["l10n_am.external.import.run"].sudo().search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].sudo().search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].sudo().search_count([]),
+            "mappings": self.env["l10n_am.external.account.map"].sudo().search_count([]),
+            "account_moves": self.env["account.move"].sudo().search_count([]),
+            "account_move_lines": self.env["account.move.line"].sudo().search_count([]),
+        }
+
+    def _create_temp_profile(self, import_mode):
+        label = "TB" if import_mode == "trial_balance" else "GL"
+        return self.env["l10n_am.external.source.profile"].sudo().create({
+            "name": "TEMP pipeline proof %s %s" % (self.id, label),
+            "company_id": self.company_id.id,
+            "source_family": "generic",
+            "import_mode": import_mode,
+            "source_of_record_role": "primary_external",
+            "expected_import_frequency": "daily",
+            "freshness_tolerance_days": 1,
+            "allow_odoo_journal_posting": False,
+            "notes": "Temporary sample-pipeline proof profile. Must be deleted by the proof action.",
+        })
+
+    def _create_sample_mappings(self, profile):
+        AccountMap = self.env["l10n_am.external.account.map"].sudo()
+        rows = [
+            ("1110", "Cash", "asset_current", "Cash and bank", "debit"),
+            ("1210", "Receivables", "asset_current", "Trade receivables", "debit"),
+            ("1510", "Equipment", "asset_non_current", "Property and equipment", "debit"),
+            ("5210", "Trade payables", "liability_current", "Trade payables", "credit"),
+            ("3110", "Equity", "equity", "Owner equity", "credit"),
+            ("6110", "Revenue", "income", "Revenue", "credit"),
+            ("7110", "Operating expenses", "expense", "Operating expenses", "debit"),
+        ]
+        mappings = AccountMap.browse()
+        for code, name, section, subsection, normal_balance in rows:
+            mappings |= AccountMap.create({
+                "profile_id": profile.id,
+                "external_account_code": code,
+                "external_account_name": name,
+                "mapping_status": "synthetic",
+                "statement_section": section,
+                "statement_subsection": subsection,
+                "normal_balance": normal_balance,
+                "notes": "Temporary sample-pipeline proof mapping.",
+            })
+        return mappings
+
+    def _create_sample_batch(self, profile, import_kind, period_start, period_end, suffix, line_values):
+        started_at = fields.Datetime.now()
+        Run = self.env["l10n_am.external.import.run"].sudo()
+        Batch = self.env["l10n_am.external.import.batch"].sudo()
+        run = Run.create({
+            "name": "TEMP %s proof run %s %s" % (import_kind, suffix, self.id),
+            "profile_id": profile.id,
+            "import_kind": import_kind,
+            "run_type": "manual_upload",
+            "state": "draft",
+            "period_start": period_start,
+            "period_end": period_end,
+            "started_at": started_at,
+            "source_file_name": "sample_%s_%s.csv" % (import_kind, suffix),
+            "source_checksum": "proof-%s-%s-%s" % (self.id, import_kind, suffix),
+        })
+        batch = Batch.create({
+            "name": "TEMP %s proof batch %s %s" % (import_kind, suffix, self.id),
+            "profile_id": profile.id,
+            "run_id": run.id,
+            "import_kind": import_kind,
+            "period_start": period_start,
+            "period_end": period_end,
+            "source_file_name": run.source_file_name,
+            "source_checksum": run.source_checksum,
+            "currency_id": self.company_id.currency_id.id,
+            "state": "draft",
+            "line_ids": [(0, 0, values) for values in line_values],
+        })
+        batch.action_recompute_validation()
+        batch.action_confirm_read_only()
+        run.write({
+            "batch_id": batch.id,
+            "state": "parsed",
+            "finished_at": fields.Datetime.now(),
+        })
+        return run, batch
+
+    def _trial_balance_lines(self, period):
+        if period == "previous":
+            rows = [
+                ("1110", "Cash", 4000.0, 0.0),
+                ("1210", "Receivables", 1500.0, 0.0),
+                ("1510", "Equipment", 2500.0, 0.0),
+                ("5210", "Trade payables", 0.0, 1200.0),
+                ("3110", "Equity", 0.0, 5300.0),
+                ("6110", "Revenue", 0.0, 2000.0),
+                ("7110", "Operating expenses", 500.0, 0.0),
+            ]
+        else:
+            rows = [
+                ("1110", "Cash", 5000.0, 0.0),
+                ("1210", "Receivables", 2000.0, 0.0),
+                ("1510", "Equipment", 3000.0, 0.0),
+                ("5210", "Trade payables", 0.0, 1500.0),
+                ("3110", "Equity", 0.0, 6000.0),
+                ("6110", "Revenue", 0.0, 3000.0),
+                ("7110", "Operating expenses", 500.0, 0.0),
+            ]
+        return [
+            {
+                "source_sequence": index,
+                "account_code": code,
+                "account_name": name,
+                "period_debit": debit,
+                "period_credit": credit,
+                "closing_debit": debit,
+                "closing_credit": credit,
+                "raw_payload": {"proof": True, "period": period},
+            }
+            for index, (code, name, debit, credit) in enumerate(rows, start=1)
+        ]
+
+    def _general_ledger_lines(self, posting_date):
+        rows = [
+            ("GL-001", "1210", "Receivables", 3000.0, 0.0, "Customer invoice"),
+            ("GL-001", "6110", "Revenue", 0.0, 3000.0, "Customer invoice"),
+            ("GL-002", "7110", "Operating expenses", 500.0, 0.0, "Vendor bill"),
+            ("GL-002", "5210", "Trade payables", 0.0, 500.0, "Vendor bill"),
+            ("GL-003", "1110", "Cash", 2000.0, 0.0, "Customer receipt"),
+            ("GL-003", "1210", "Receivables", 0.0, 2000.0, "Customer receipt"),
+        ]
+        return [
+            {
+                "source_sequence": index,
+                "posting_date": posting_date,
+                "entry_ref": document_ref,
+                "document_ref": document_ref,
+                "journal_ref": "TEMP",
+                "partner_ref": "Sample counterparty",
+                "account_code": code,
+                "account_name": name,
+                "period_debit": debit,
+                "period_credit": credit,
+                "line_label": label,
+                "raw_payload": {"proof": True},
+            }
+            for index, (document_ref, code, name, debit, credit, label) in enumerate(rows, start=1)
+        ]
+
+    def _collect_view_counts(self, profile_ids):
+        domain = [("profile_id", "in", profile_ids)]
+        return {
+            "trial_balance_report_rows": self.env["l10n_am.external.trial.balance.report.line"].sudo().search_count(domain),
+            "general_ledger_report_rows": self.env["l10n_am.external.general.ledger.report.line"].sudo().search_count(domain),
+            "statement_summary_rows": self.env["l10n_am.external.financial.statement.summary.line"].sudo().search_count(domain),
+            "reporting_ready_rows": self.env["l10n_am.external.reporting.readiness.line"].sudo().search_count(
+                domain + [("reporting_ready", "=", True)]
+            ),
+            "balance_sheet_rows": self.env["l10n_am.external.balance.sheet.line"].sudo().search_count(domain),
+            "balance_sheet_presentation_rows": self.env["l10n_am.external.balance.sheet.presentation.line"].sudo().search_count(domain),
+            "profit_loss_rows": self.env["l10n_am.external.profit.loss.line"].sudo().search_count(domain),
+            "financial_analysis_metric_rows": self.env["l10n_am.external.financial.analysis.metric"].sudo().search_count(domain),
+            "financial_ratio_rows": self.env["l10n_am.external.financial.ratio"].sudo().search_count(domain),
+            "financial_trend_rows": self.env["l10n_am.external.financial.trend.line"].sudo().search_count(domain),
+        }
+
+
+class ArmeniaExternalTrialBalanceReportLine(models.Model):
+    _name = "l10n_am.external.trial.balance.report.line"
+    _description = "Armenia External Trial Balance Reporting Line"
+    _auto = False
+    _order = "period_end desc, account_code"
+
+    batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    period_start = fields.Date(readonly=True)
+    period_end = fields.Date(readonly=True)
+    currency_id = fields.Many2one("res.currency", readonly=True)
+    account_code = fields.Char(readonly=True)
+    account_name = fields.Char(readonly=True)
+    mapping_status = fields.Selection(
+        [
+            ("unmapped", "Unmapped"),
+            ("mapped", "Mapped to Odoo account"),
+            ("ignored", "Ignored for reporting"),
+            ("synthetic", "Synthetic reporting account"),
+        ],
+        readonly=True,
+    )
+    account_id = fields.Many2one("account.account", readonly=True)
+    statement_section = fields.Selection(
+        [
+            ("unclassified", "Unclassified"),
+            ("asset_current", "Current assets"),
+            ("asset_non_current", "Non-current assets"),
+            ("liability_current", "Current liabilities"),
+            ("liability_non_current", "Non-current liabilities"),
+            ("equity", "Equity"),
+            ("income", "Income"),
+            ("cost_of_sales", "Cost of sales"),
+            ("expense", "Expenses"),
+            ("tax_vat", "VAT and tax"),
+            ("off_balance", "Off-balance"),
+        ],
+        readonly=True,
+    )
+    statement_subsection = fields.Char(readonly=True)
+    normal_balance = fields.Selection(
+        [
+            ("not_applicable", "Not applicable"),
+            ("debit", "Debit"),
+            ("credit", "Credit"),
+        ],
+        readonly=True,
+    )
+    opening_debit = fields.Monetary(currency_field="currency_id", readonly=True)
+    opening_credit = fields.Monetary(currency_field="currency_id", readonly=True)
+    period_debit = fields.Monetary(currency_field="currency_id", readonly=True)
+    period_credit = fields.Monetary(currency_field="currency_id", readonly=True)
+    period_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    closing_debit = fields.Monetary(currency_field="currency_id", readonly=True)
+    closing_credit = fields.Monetary(currency_field="currency_id", readonly=True)
+    closing_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_trial_balance_report_line AS (
+                SELECT
+                    line.id AS id,
+                    line.batch_id AS batch_id,
+                    batch.profile_id AS profile_id,
+                    batch.company_id AS company_id,
+                    batch.period_start AS period_start,
+                    batch.period_end AS period_end,
+                    batch.currency_id AS currency_id,
+                    line.account_code AS account_code,
+                    line.account_name AS account_name,
+                    COALESCE(mapping.mapping_status, 'unmapped') AS mapping_status,
+                    CASE
+                        WHEN mapping.mapping_status = 'mapped' THEN mapping.account_id
+                        ELSE NULL
+                    END AS account_id,
+                    COALESCE(mapping.statement_section, 'unclassified') AS statement_section,
+                    mapping.statement_subsection AS statement_subsection,
+                    COALESCE(mapping.normal_balance, 'not_applicable') AS normal_balance,
+                    line.opening_debit AS opening_debit,
+                    line.opening_credit AS opening_credit,
+                    line.period_debit AS period_debit,
+                    line.period_credit AS period_credit,
+                    COALESCE(line.period_debit, 0) - COALESCE(line.period_credit, 0) AS period_balance,
+                    line.closing_debit AS closing_debit,
+                    line.closing_credit AS closing_credit,
+                    COALESCE(line.closing_debit, 0) - COALESCE(line.closing_credit, 0) AS closing_balance
+                FROM l10n_am_external_import_line line
+                JOIN l10n_am_external_import_batch batch ON batch.id = line.batch_id
+                LEFT JOIN l10n_am_external_account_map mapping
+                    ON mapping.profile_id = batch.profile_id
+                    AND mapping.external_account_code_norm = regexp_replace(upper(coalesce(line.account_code, '')), '\s+', '', 'g')
+                WHERE batch.state = 'confirmed'
+                    AND batch.import_kind = 'trial_balance'
+            )
+        """)
+
+
+class ArmeniaExternalGeneralLedgerReportLine(models.Model):
+    _name = "l10n_am.external.general.ledger.report.line"
+    _description = "Armenia External General Ledger Reporting Line"
+    _auto = False
+    _order = "posting_date desc, document_ref, id"
+
+    batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    period_start = fields.Date(readonly=True)
+    period_end = fields.Date(readonly=True)
+    posting_date = fields.Date(readonly=True)
+    currency_id = fields.Many2one("res.currency", readonly=True)
+    entry_ref = fields.Char(readonly=True)
+    journal_ref = fields.Char(readonly=True)
+    document_ref = fields.Char(readonly=True)
+    partner_ref = fields.Char(readonly=True)
+    line_label = fields.Char(readonly=True)
+    account_code = fields.Char(readonly=True)
+    account_name = fields.Char(readonly=True)
+    mapping_status = fields.Selection(
+        [
+            ("unmapped", "Unmapped"),
+            ("mapped", "Mapped to Odoo account"),
+            ("ignored", "Ignored for reporting"),
+            ("synthetic", "Synthetic reporting account"),
+        ],
+        readonly=True,
+    )
+    account_id = fields.Many2one("account.account", readonly=True)
+    statement_section = fields.Selection(
+        [
+            ("unclassified", "Unclassified"),
+            ("asset_current", "Current assets"),
+            ("asset_non_current", "Non-current assets"),
+            ("liability_current", "Current liabilities"),
+            ("liability_non_current", "Non-current liabilities"),
+            ("equity", "Equity"),
+            ("income", "Income"),
+            ("cost_of_sales", "Cost of sales"),
+            ("expense", "Expenses"),
+            ("tax_vat", "VAT and tax"),
+            ("off_balance", "Off-balance"),
+        ],
+        readonly=True,
+    )
+    statement_subsection = fields.Char(readonly=True)
+    normal_balance = fields.Selection(
+        [
+            ("not_applicable", "Not applicable"),
+            ("debit", "Debit"),
+            ("credit", "Credit"),
+        ],
+        readonly=True,
+    )
+    debit = fields.Monetary(currency_field="currency_id", readonly=True)
+    credit = fields.Monetary(currency_field="currency_id", readonly=True)
+    balance = fields.Monetary(currency_field="currency_id", readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_general_ledger_report_line AS (
+                SELECT
+                    line.id AS id,
+                    line.batch_id AS batch_id,
+                    batch.profile_id AS profile_id,
+                    batch.company_id AS company_id,
+                    batch.period_start AS period_start,
+                    batch.period_end AS period_end,
+                    line.posting_date AS posting_date,
+                    batch.currency_id AS currency_id,
+                    line.entry_ref AS entry_ref,
+                    line.journal_ref AS journal_ref,
+                    line.document_ref AS document_ref,
+                    line.partner_ref AS partner_ref,
+                    line.line_label AS line_label,
+                    line.account_code AS account_code,
+                    line.account_name AS account_name,
+                    COALESCE(mapping.mapping_status, 'unmapped') AS mapping_status,
+                    CASE
+                        WHEN mapping.mapping_status = 'mapped' THEN mapping.account_id
+                        ELSE NULL
+                    END AS account_id,
+                    COALESCE(mapping.statement_section, 'unclassified') AS statement_section,
+                    mapping.statement_subsection AS statement_subsection,
+                    COALESCE(mapping.normal_balance, 'not_applicable') AS normal_balance,
+                    line.period_debit AS debit,
+                    line.period_credit AS credit,
+                    COALESCE(line.period_debit, 0) - COALESCE(line.period_credit, 0) AS balance
+                FROM l10n_am_external_import_line line
+                JOIN l10n_am_external_import_batch batch ON batch.id = line.batch_id
+                LEFT JOIN l10n_am_external_account_map mapping
+                    ON mapping.profile_id = batch.profile_id
+                    AND mapping.external_account_code_norm = regexp_replace(upper(coalesce(line.account_code, '')), '\s+', '', 'g')
+                WHERE batch.state = 'confirmed'
+                    AND batch.import_kind = 'general_ledger'
+            )
+        """)
+
+
+class ArmeniaExternalFinancialStatementSummaryLine(models.Model):
+    _name = "l10n_am.external.financial.statement.summary.line"
+    _description = "Armenia External Financial Statement Summary Line"
+    _auto = False
+    _order = "period_end desc, import_kind, statement_section, statement_subsection"
+
+    batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    period_start = fields.Date(readonly=True)
+    period_end = fields.Date(readonly=True)
+    import_kind = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+        ],
+        readonly=True,
+    )
+    currency_id = fields.Many2one("res.currency", readonly=True)
+    statement_section = fields.Selection(
+        [
+            ("unclassified", "Unclassified"),
+            ("asset_current", "Current assets"),
+            ("asset_non_current", "Non-current assets"),
+            ("liability_current", "Current liabilities"),
+            ("liability_non_current", "Non-current liabilities"),
+            ("equity", "Equity"),
+            ("income", "Income"),
+            ("cost_of_sales", "Cost of sales"),
+            ("expense", "Expenses"),
+            ("tax_vat", "VAT and tax"),
+            ("off_balance", "Off-balance"),
+        ],
+        readonly=True,
+    )
+    statement_subsection = fields.Char(readonly=True)
+    normal_balance = fields.Selection(
+        [
+            ("not_applicable", "Not applicable"),
+            ("debit", "Debit"),
+            ("credit", "Credit"),
+        ],
+        readonly=True,
+    )
+    line_count = fields.Integer(readonly=True)
+    opening_debit = fields.Monetary(currency_field="currency_id", readonly=True)
+    opening_credit = fields.Monetary(currency_field="currency_id", readonly=True)
+    opening_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    natural_opening_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    period_debit = fields.Monetary(currency_field="currency_id", readonly=True)
+    period_credit = fields.Monetary(currency_field="currency_id", readonly=True)
+    period_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    natural_period_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    closing_debit = fields.Monetary(currency_field="currency_id", readonly=True)
+    closing_credit = fields.Monetary(currency_field="currency_id", readonly=True)
+    closing_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    natural_closing_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_financial_statement_summary_line AS (
+                WITH summary AS (
+                    SELECT
+                        min(line.id) AS id,
+                        line.batch_id AS batch_id,
+                        batch.profile_id AS profile_id,
+                        batch.company_id AS company_id,
+                        batch.period_start AS period_start,
+                        batch.period_end AS period_end,
+                        batch.import_kind AS import_kind,
+                        batch.currency_id AS currency_id,
+                        COALESCE(mapping.statement_section, 'unclassified') AS statement_section,
+                        mapping.statement_subsection AS statement_subsection,
+                        COALESCE(mapping.normal_balance, 'not_applicable') AS normal_balance,
+                        count(line.id)::integer AS line_count,
+                        sum(CASE
+                            WHEN batch.import_kind = 'general_ledger' THEN 0
+                            ELSE COALESCE(line.opening_debit, 0)
+                        END) AS opening_debit,
+                        sum(CASE
+                            WHEN batch.import_kind = 'general_ledger' THEN 0
+                            ELSE COALESCE(line.opening_credit, 0)
+                        END) AS opening_credit,
+                        sum(COALESCE(line.period_debit, 0)) AS period_debit,
+                        sum(COALESCE(line.period_credit, 0)) AS period_credit,
+                        sum(CASE
+                            WHEN batch.import_kind = 'general_ledger' THEN COALESCE(line.period_debit, 0)
+                            ELSE COALESCE(line.closing_debit, 0)
+                        END) AS closing_debit,
+                        sum(CASE
+                            WHEN batch.import_kind = 'general_ledger' THEN COALESCE(line.period_credit, 0)
+                            ELSE COALESCE(line.closing_credit, 0)
+                        END) AS closing_credit
+                    FROM l10n_am_external_import_line line
+                    JOIN l10n_am_external_import_batch batch ON batch.id = line.batch_id
+                    LEFT JOIN l10n_am_external_account_map mapping
+                        ON mapping.profile_id = batch.profile_id
+                        AND mapping.external_account_code_norm = regexp_replace(upper(coalesce(line.account_code, '')), '\s+', '', 'g')
+                    WHERE batch.state = 'confirmed'
+                        AND COALESCE(mapping.mapping_status, 'unmapped') != 'ignored'
+                    GROUP BY
+                        line.batch_id,
+                        batch.profile_id,
+                        batch.company_id,
+                        batch.period_start,
+                        batch.period_end,
+                        batch.import_kind,
+                        batch.currency_id,
+                        COALESCE(mapping.statement_section, 'unclassified'),
+                        mapping.statement_subsection,
+                        COALESCE(mapping.normal_balance, 'not_applicable')
+                )
+                SELECT
+                    id,
+                    batch_id,
+                    profile_id,
+                    company_id,
+                    period_start,
+                    period_end,
+                    import_kind,
+                    currency_id,
+                    statement_section,
+                    statement_subsection,
+                    normal_balance,
+                    line_count,
+                    opening_debit,
+                    opening_credit,
+                    opening_debit - opening_credit AS opening_balance,
+                    CASE
+                        WHEN normal_balance = 'credit' THEN opening_credit - opening_debit
+                        ELSE opening_debit - opening_credit
+                    END AS natural_opening_balance,
+                    period_debit,
+                    period_credit,
+                    period_debit - period_credit AS period_balance,
+                    CASE
+                        WHEN normal_balance = 'credit' THEN period_credit - period_debit
+                        ELSE period_debit - period_credit
+                    END AS natural_period_balance,
+                    closing_debit,
+                    closing_credit,
+                    closing_debit - closing_credit AS closing_balance,
+                    CASE
+                        WHEN normal_balance = 'credit' THEN closing_credit - closing_debit
+                        ELSE closing_debit - closing_credit
+                    END AS natural_closing_balance
+                FROM summary
+            )
+        """)
+
+
+class ArmeniaExternalReportingReadinessLine(models.Model):
+    _name = "l10n_am.external.reporting.readiness.line"
+    _description = "Armenia External Reporting Readiness Line"
+    _auto = False
+    _order = "source_of_record_ready, reporting_ready, profile_id"
+
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        readonly=True,
+    )
+    import_mode = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        readonly=True,
+    )
+    source_of_record_role = fields.Selection(
+        [
+            ("primary_external", "Primary external source of record"),
+            ("parallel_reference", "Parallel reference source"),
+            ("not_source", "Not a source of record"),
+        ],
+        readonly=True,
+    )
+    expected_import_frequency = fields.Selection(
+        [
+            ("daily", "Daily"),
+            ("weekly", "Weekly"),
+            ("monthly", "Monthly"),
+            ("on_demand", "On demand"),
+        ],
+        readonly=True,
+    )
+    freshness_tolerance_days = fields.Integer(readonly=True)
+    latest_published_run_id = fields.Many2one("l10n_am.external.import.run", readonly=True)
+    latest_published_batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True)
+    latest_published_period_end = fields.Date(readonly=True)
+    latest_published_at = fields.Datetime(readonly=True)
+    next_expected_import_date = fields.Date(readonly=True)
+    freshness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing", "Missing"),
+            ("current", "Current"),
+            ("stale", "Stale"),
+        ],
+        readonly=True,
+    )
+    source_of_record_ready = fields.Boolean(readonly=True)
+    statement_summary_line_count = fields.Integer(readonly=True)
+    trial_balance_report_row_count = fields.Integer(readonly=True)
+    general_ledger_report_row_count = fields.Integer(readonly=True)
+    statement_summary_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    currency_id = fields.Many2one("res.currency", readonly=True)
+    reporting_readiness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing_source_data", "Missing source data"),
+            ("stale_source_data", "Stale source data"),
+            ("missing_statement_summary", "Missing statement summary"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    reporting_ready = fields.Boolean(readonly=True)
+    readiness_message = fields.Char(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_reporting_readiness_line AS (
+                WITH profile_status AS (
+                    SELECT
+                        profile.id,
+                        profile.id AS profile_id,
+                        profile.company_id,
+                        profile.source_family,
+                        profile.import_mode,
+                        profile.source_of_record_role,
+                        profile.expected_import_frequency,
+                        greatest(coalesce(profile.freshness_tolerance_days, 0), 0)::integer AS freshness_tolerance_days,
+                        latest_run.id AS latest_published_run_id,
+                        latest_run.batch_id AS latest_published_batch_id,
+                        latest_run.period_end AS latest_published_period_end,
+                        latest_run.finished_at AS latest_published_at,
+                        CASE
+                            WHEN profile.source_of_record_role != 'primary_external'
+                                OR profile.expected_import_frequency = 'on_demand'
+                                OR latest_run.period_end IS NULL
+                            THEN NULL
+                            ELSE latest_run.period_end + (greatest(coalesce(profile.freshness_tolerance_days, 0), 0)::integer + 1)
+                        END AS next_expected_import_date,
+                        CASE
+                            WHEN profile.source_of_record_role != 'primary_external'
+                                OR profile.expected_import_frequency = 'on_demand'
+                            THEN 'not_required'
+                            WHEN latest_run.period_end IS NULL
+                            THEN 'missing'
+                            WHEN latest_run.period_end >= (
+                                current_date - greatest(coalesce(profile.freshness_tolerance_days, 0), 0)::integer
+                            )
+                            THEN 'current'
+                            ELSE 'stale'
+                        END AS freshness_status,
+                        CASE
+                            WHEN profile.source_of_record_role != 'primary_external'
+                                OR profile.expected_import_frequency = 'on_demand'
+                            THEN true
+                            WHEN latest_run.period_end IS NULL
+                            THEN false
+                            ELSE latest_run.period_end >= (
+                                current_date - greatest(coalesce(profile.freshness_tolerance_days, 0), 0)::integer
+                            )
+                        END AS source_of_record_ready
+                    FROM l10n_am_external_source_profile profile
+                    LEFT JOIN LATERAL (
+                        SELECT
+                            run.id,
+                            run.batch_id,
+                            run.period_end,
+                            run.finished_at
+                        FROM l10n_am_external_import_run run
+                        JOIN l10n_am_external_import_batch batch ON batch.id = run.batch_id
+                        WHERE run.profile_id = profile.id
+                            AND run.state = 'parsed'
+                            AND batch.state = 'confirmed'
+                        ORDER BY run.period_end DESC, run.finished_at DESC, run.id DESC
+                        LIMIT 1
+                    ) latest_run ON true
+                ),
+                summary_counts AS (
+                    SELECT
+                        batch_id,
+                        count(id)::integer AS statement_summary_line_count,
+                        coalesce(sum(closing_balance), 0.0) AS statement_summary_balance,
+                        max(currency_id) AS currency_id
+                    FROM l10n_am_external_financial_statement_summary_line
+                    GROUP BY batch_id
+                ),
+                tb_counts AS (
+                    SELECT
+                        batch_id,
+                        count(id)::integer AS trial_balance_report_row_count,
+                        max(currency_id) AS currency_id
+                    FROM l10n_am_external_trial_balance_report_line
+                    GROUP BY batch_id
+                ),
+                gl_counts AS (
+                    SELECT
+                        batch_id,
+                        count(id)::integer AS general_ledger_report_row_count,
+                        max(currency_id) AS currency_id
+                    FROM l10n_am_external_general_ledger_report_line
+                    GROUP BY batch_id
+                ),
+                report_counts AS (
+                    SELECT
+                        status.id,
+                        coalesce(summary.statement_summary_line_count, 0)::integer AS statement_summary_line_count,
+                        coalesce(summary.statement_summary_balance, 0.0) AS statement_summary_balance,
+                        coalesce(tb.trial_balance_report_row_count, 0)::integer AS trial_balance_report_row_count,
+                        coalesce(gl.general_ledger_report_row_count, 0)::integer AS general_ledger_report_row_count,
+                        coalesce(summary.currency_id, tb.currency_id, gl.currency_id, company.currency_id) AS currency_id
+                    FROM profile_status status
+                    JOIN res_company company ON company.id = status.company_id
+                    LEFT JOIN summary_counts summary ON summary.batch_id = status.latest_published_batch_id
+                    LEFT JOIN tb_counts tb ON tb.batch_id = status.latest_published_batch_id
+                    LEFT JOIN gl_counts gl ON gl.batch_id = status.latest_published_batch_id
+                )
+                SELECT
+                    status.id,
+                    status.profile_id,
+                    status.company_id,
+                    status.source_family,
+                    status.import_mode,
+                    status.source_of_record_role,
+                    status.expected_import_frequency,
+                    status.freshness_tolerance_days,
+                    status.latest_published_run_id,
+                    status.latest_published_batch_id,
+                    status.latest_published_period_end,
+                    status.latest_published_at,
+                    status.next_expected_import_date,
+                    status.freshness_status,
+                    status.source_of_record_ready,
+                    counts.statement_summary_line_count,
+                    counts.trial_balance_report_row_count,
+                    counts.general_ledger_report_row_count,
+                    counts.statement_summary_balance,
+                    counts.currency_id,
+                    CASE
+                        WHEN status.freshness_status = 'not_required' THEN 'not_required'
+                        WHEN status.freshness_status = 'missing' THEN 'missing_source_data'
+                        WHEN status.freshness_status = 'stale' THEN 'stale_source_data'
+                        WHEN counts.statement_summary_line_count = 0 THEN 'missing_statement_summary'
+                        ELSE 'ready'
+                    END AS reporting_readiness_status,
+                    CASE
+                        WHEN status.freshness_status = 'not_required' THEN true
+                        WHEN status.source_of_record_ready AND counts.statement_summary_line_count > 0 THEN true
+                        ELSE false
+                    END AS reporting_ready,
+                    CASE
+                        WHEN status.freshness_status = 'not_required' THEN 'Freshness gate is not required for this source profile.'
+                        WHEN status.freshness_status = 'missing' THEN 'No confirmed external dataset has been published for this source profile.'
+                        WHEN status.freshness_status = 'stale' THEN 'Latest confirmed external dataset is stale for reporting.'
+                        WHEN counts.statement_summary_line_count = 0 THEN 'Latest confirmed dataset has no financial statement summary rows.'
+                        ELSE 'External source data is current and statement summary rows are available.'
+                    END AS readiness_message
+                FROM profile_status status
+                JOIN report_counts counts ON counts.id = status.id
+            )
+        """)
+
+
+class ArmeniaExternalBalanceSheetLine(models.Model):
+    _name = "l10n_am.external.balance.sheet.line"
+    _description = "Armenia External Balance Sheet Line"
+    _auto = False
+    _order = "period_end desc, statement_section, statement_subsection, id"
+
+    readiness_id = fields.Many2one("l10n_am.external.reporting.readiness.line", readonly=True)
+    batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    period_start = fields.Date(readonly=True)
+    period_end = fields.Date(readonly=True)
+    import_kind = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+        ],
+        readonly=True,
+    )
+    currency_id = fields.Many2one("res.currency", readonly=True)
+    statement_section = fields.Selection(
+        [
+            ("asset_current", "Current assets"),
+            ("asset_non_current", "Non-current assets"),
+            ("liability_current", "Current liabilities"),
+            ("liability_non_current", "Non-current liabilities"),
+            ("equity", "Equity"),
+        ],
+        readonly=True,
+    )
+    statement_subsection = fields.Char(readonly=True)
+    normal_balance = fields.Selection(
+        [
+            ("not_applicable", "Not applicable"),
+            ("debit", "Debit"),
+            ("credit", "Credit"),
+        ],
+        readonly=True,
+    )
+    line_count = fields.Integer(readonly=True)
+    opening_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    natural_opening_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    period_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    natural_period_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    closing_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    natural_closing_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    reporting_readiness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing_source_data", "Missing source data"),
+            ("stale_source_data", "Stale source data"),
+            ("missing_statement_summary", "Missing statement summary"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    reporting_ready = fields.Boolean(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_balance_sheet_line AS (
+                SELECT
+                    summary.id AS id,
+                    readiness.id AS readiness_id,
+                    summary.batch_id AS batch_id,
+                    summary.profile_id AS profile_id,
+                    summary.company_id AS company_id,
+                    summary.period_start AS period_start,
+                    summary.period_end AS period_end,
+                    summary.import_kind AS import_kind,
+                    summary.currency_id AS currency_id,
+                    summary.statement_section AS statement_section,
+                    summary.statement_subsection AS statement_subsection,
+                    summary.normal_balance AS normal_balance,
+                    summary.line_count AS line_count,
+                    summary.opening_balance AS opening_balance,
+                    summary.natural_opening_balance AS natural_opening_balance,
+                    summary.period_balance AS period_balance,
+                    summary.natural_period_balance AS natural_period_balance,
+                    summary.closing_balance AS closing_balance,
+                    summary.natural_closing_balance AS natural_closing_balance,
+                    readiness.reporting_readiness_status AS reporting_readiness_status,
+                    readiness.reporting_ready AS reporting_ready
+                FROM l10n_am_external_financial_statement_summary_line summary
+                JOIN l10n_am_external_reporting_readiness_line readiness
+                    ON readiness.profile_id = summary.profile_id
+                    AND readiness.latest_published_batch_id = summary.batch_id
+                    AND readiness.reporting_ready
+                WHERE summary.statement_section IN (
+                    'asset_current',
+                    'asset_non_current',
+                    'liability_current',
+                    'liability_non_current',
+                    'equity'
+                )
+            )
+        """)
+
+
+class ArmeniaExternalProfitLossLine(models.Model):
+    _name = "l10n_am.external.profit.loss.line"
+    _description = "Armenia External Profit and Loss Line"
+    _auto = False
+    _order = "period_end desc, statement_section, statement_subsection, id"
+
+    readiness_id = fields.Many2one("l10n_am.external.reporting.readiness.line", readonly=True)
+    batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    period_start = fields.Date(readonly=True)
+    period_end = fields.Date(readonly=True)
+    import_kind = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+        ],
+        readonly=True,
+    )
+    currency_id = fields.Many2one("res.currency", readonly=True)
+    statement_section = fields.Selection(
+        [
+            ("income", "Income"),
+            ("cost_of_sales", "Cost of sales"),
+            ("expense", "Expenses"),
+            ("tax_vat", "VAT and tax"),
+        ],
+        readonly=True,
+    )
+    statement_subsection = fields.Char(readonly=True)
+    normal_balance = fields.Selection(
+        [
+            ("not_applicable", "Not applicable"),
+            ("debit", "Debit"),
+            ("credit", "Credit"),
+        ],
+        readonly=True,
+    )
+    line_count = fields.Integer(readonly=True)
+    period_debit = fields.Monetary(currency_field="currency_id", readonly=True)
+    period_credit = fields.Monetary(currency_field="currency_id", readonly=True)
+    period_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    natural_period_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    reporting_readiness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing_source_data", "Missing source data"),
+            ("stale_source_data", "Stale source data"),
+            ("missing_statement_summary", "Missing statement summary"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    reporting_ready = fields.Boolean(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_profit_loss_line AS (
+                SELECT
+                    summary.id AS id,
+                    readiness.id AS readiness_id,
+                    summary.batch_id AS batch_id,
+                    summary.profile_id AS profile_id,
+                    summary.company_id AS company_id,
+                    summary.period_start AS period_start,
+                    summary.period_end AS period_end,
+                    summary.import_kind AS import_kind,
+                    summary.currency_id AS currency_id,
+                    summary.statement_section AS statement_section,
+                    summary.statement_subsection AS statement_subsection,
+                    summary.normal_balance AS normal_balance,
+                    summary.line_count AS line_count,
+                    summary.period_debit AS period_debit,
+                    summary.period_credit AS period_credit,
+                    summary.period_balance AS period_balance,
+                    summary.natural_period_balance AS natural_period_balance,
+                    readiness.reporting_readiness_status AS reporting_readiness_status,
+                    readiness.reporting_ready AS reporting_ready
+                FROM l10n_am_external_financial_statement_summary_line summary
+                JOIN l10n_am_external_reporting_readiness_line readiness
+                    ON readiness.profile_id = summary.profile_id
+                    AND readiness.latest_published_batch_id = summary.batch_id
+                    AND readiness.reporting_ready
+                WHERE summary.statement_section IN (
+                    'income',
+                    'cost_of_sales',
+                    'expense',
+                    'tax_vat'
+                )
+            )
+        """)
+
+
+class ArmeniaExternalFinancialAnalysisMetric(models.Model):
+    _name = "l10n_am.external.financial.analysis.metric"
+    _description = "Armenia External Financial Analysis Metric"
+    _auto = False
+    _order = "period_end desc, sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    readiness_id = fields.Many2one("l10n_am.external.reporting.readiness.line", readonly=True)
+    batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    period_start = fields.Date(readonly=True)
+    period_end = fields.Date(readonly=True)
+    import_kind = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+        ],
+        readonly=True,
+    )
+    currency_id = fields.Many2one("res.currency", readonly=True)
+    metric_group = fields.Selection(
+        [
+            ("scale", "Scale"),
+            ("liquidity", "Liquidity"),
+            ("leverage", "Leverage"),
+            ("profitability", "Profitability"),
+            ("reconciliation", "Reconciliation"),
+        ],
+        readonly=True,
+    )
+    metric_code = fields.Char(readonly=True)
+    metric_label = fields.Char(readonly=True)
+    value_type = fields.Selection(
+        [
+            ("amount", "Amount"),
+            ("ratio", "Ratio"),
+        ],
+        readonly=True,
+    )
+    amount_value = fields.Monetary(currency_field="currency_id", readonly=True)
+    ratio_value = fields.Float(readonly=True)
+    numerator = fields.Monetary(currency_field="currency_id", readonly=True)
+    denominator = fields.Monetary(currency_field="currency_id", readonly=True)
+    metric_status = fields.Selection(
+        [
+            ("ok", "OK"),
+            ("missing_denominator", "Missing denominator"),
+        ],
+        readonly=True,
+    )
+    metric_message = fields.Char(readonly=True)
+    reporting_readiness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing_source_data", "Missing source data"),
+            ("stale_source_data", "Stale source data"),
+            ("missing_statement_summary", "Missing statement summary"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    reporting_ready = fields.Boolean(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_financial_analysis_metric AS (
+                WITH ready_summary AS (
+                    SELECT
+                        readiness.id AS readiness_id,
+                        summary.batch_id,
+                        summary.profile_id,
+                        summary.company_id,
+                        summary.period_start,
+                        summary.period_end,
+                        summary.import_kind,
+                        summary.currency_id,
+                        summary.statement_section,
+                        summary.natural_closing_balance,
+                        summary.natural_period_balance,
+                        readiness.reporting_readiness_status,
+                        readiness.reporting_ready
+                    FROM l10n_am_external_financial_statement_summary_line summary
+                    JOIN l10n_am_external_reporting_readiness_line readiness
+                        ON readiness.profile_id = summary.profile_id
+                        AND readiness.latest_published_batch_id = summary.batch_id
+                        AND readiness.reporting_ready
+                ),
+                aggregates AS (
+                    SELECT
+                        readiness_id,
+                        batch_id,
+                        profile_id,
+                        company_id,
+                        period_start,
+                        period_end,
+                        import_kind,
+                        currency_id,
+                        reporting_readiness_status,
+                        reporting_ready,
+                        sum(CASE WHEN statement_section = 'asset_current' THEN natural_closing_balance ELSE 0 END) AS current_assets,
+                        sum(CASE WHEN statement_section = 'asset_non_current' THEN natural_closing_balance ELSE 0 END) AS non_current_assets,
+                        sum(CASE WHEN statement_section IN ('asset_current', 'asset_non_current') THEN natural_closing_balance ELSE 0 END) AS total_assets,
+                        sum(CASE WHEN statement_section = 'liability_current' THEN natural_closing_balance ELSE 0 END) AS current_liabilities,
+                        sum(CASE WHEN statement_section = 'liability_non_current' THEN natural_closing_balance ELSE 0 END) AS non_current_liabilities,
+                        sum(CASE WHEN statement_section IN ('liability_current', 'liability_non_current') THEN natural_closing_balance ELSE 0 END) AS total_liabilities,
+                        sum(CASE WHEN statement_section = 'equity' THEN natural_closing_balance ELSE 0 END) AS total_equity,
+                        sum(CASE WHEN statement_section = 'income' THEN natural_period_balance ELSE 0 END) AS total_income,
+                        sum(CASE WHEN statement_section = 'cost_of_sales' THEN natural_period_balance ELSE 0 END) AS total_cost_of_sales,
+                        sum(CASE WHEN statement_section = 'expense' THEN natural_period_balance ELSE 0 END) AS total_expenses,
+                        sum(CASE WHEN statement_section = 'tax_vat' THEN natural_period_balance ELSE 0 END) AS total_tax_vat
+                    FROM ready_summary
+                    GROUP BY
+                        readiness_id,
+                        batch_id,
+                        profile_id,
+                        company_id,
+                        period_start,
+                        period_end,
+                        import_kind,
+                        currency_id,
+                        reporting_readiness_status,
+                        reporting_ready
+                ),
+                prepared AS (
+                    SELECT
+                        *,
+                        total_income - total_cost_of_sales - total_expenses - total_tax_vat AS net_profit,
+                        current_assets - current_liabilities AS working_capital,
+                        total_equity + total_income - total_cost_of_sales - total_expenses - total_tax_vat AS equity_with_current_result,
+                        total_liabilities + total_equity + total_income - total_cost_of_sales - total_expenses - total_tax_vat AS liabilities_equity_with_current_result,
+                        total_assets - (
+                            total_liabilities + total_equity + total_income - total_cost_of_sales - total_expenses - total_tax_vat
+                        ) AS balance_gap_after_current_result
+                    FROM aggregates
+                )
+                SELECT
+                    readiness_id * 100 + sequence AS id,
+                    sequence,
+                    readiness_id,
+                    batch_id,
+                    profile_id,
+                    company_id,
+                    period_start,
+                    period_end,
+                    import_kind,
+                    currency_id,
+                    metric_group,
+                    metric_code,
+                    metric_label,
+                    value_type,
+                    amount_value,
+                    ratio_value,
+                    numerator,
+                    denominator,
+                    metric_status,
+                    metric_message,
+                    reporting_readiness_status,
+                    reporting_ready
+                FROM (
+                    SELECT
+                        10 AS sequence,
+                        readiness_id,
+                        batch_id,
+                        profile_id,
+                        company_id,
+                        period_start,
+                        period_end,
+                        import_kind,
+                        currency_id,
+                        'scale' AS metric_group,
+                        'total_assets' AS metric_code,
+                        'Total assets' AS metric_label,
+                        'amount' AS value_type,
+                        total_assets AS amount_value,
+                        NULL::numeric AS ratio_value,
+                        total_assets AS numerator,
+                        NULL::numeric AS denominator,
+                        'ok' AS metric_status,
+                        'Total report-ready current and non-current assets.' AS metric_message,
+                        reporting_readiness_status,
+                        reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        20, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'scale', 'total_liabilities', 'Total liabilities', 'amount',
+                        total_liabilities, NULL::numeric, total_liabilities, NULL::numeric, 'ok',
+                        'Total report-ready current and non-current liabilities.',
+                        reporting_readiness_status, reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        30, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'scale', 'total_equity', 'Equity before current result', 'amount',
+                        total_equity, NULL::numeric, total_equity, NULL::numeric, 'ok',
+                        'Equity sections before adding the current-period result.',
+                        reporting_readiness_status, reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        40, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'profitability', 'current_period_result', 'Current-period result', 'amount',
+                        net_profit, NULL::numeric, net_profit, NULL::numeric, 'ok',
+                        'Income less cost of sales, expenses, and VAT/tax sections.',
+                        reporting_readiness_status, reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        50, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'scale', 'equity_with_current_result', 'Equity including current result', 'amount',
+                        equity_with_current_result, NULL::numeric, equity_with_current_result, NULL::numeric, 'ok',
+                        'Equity plus current-period result for balance-sheet bridge checks.',
+                        reporting_readiness_status, reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        60, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'liquidity', 'working_capital', 'Working capital', 'amount',
+                        working_capital, NULL::numeric, current_assets, current_liabilities, 'ok',
+                        'Current assets less current liabilities.',
+                        reporting_readiness_status, reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        70, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'liquidity', 'current_ratio', 'Current ratio', 'ratio',
+                        NULL::numeric,
+                        CASE WHEN current_liabilities = 0 THEN NULL::numeric ELSE current_assets / current_liabilities END,
+                        current_assets,
+                        current_liabilities,
+                        CASE WHEN current_liabilities = 0 THEN 'missing_denominator' ELSE 'ok' END,
+                        CASE WHEN current_liabilities = 0 THEN 'Current liabilities are zero; ratio is not available.' ELSE 'Current assets divided by current liabilities.' END,
+                        reporting_readiness_status,
+                        reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        80, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'leverage', 'debt_to_equity', 'Debt to equity', 'ratio',
+                        NULL::numeric,
+                        CASE WHEN equity_with_current_result = 0 THEN NULL::numeric ELSE total_liabilities / equity_with_current_result END,
+                        total_liabilities,
+                        equity_with_current_result,
+                        CASE WHEN equity_with_current_result = 0 THEN 'missing_denominator' ELSE 'ok' END,
+                        CASE WHEN equity_with_current_result = 0 THEN 'Equity including current result is zero; ratio is not available.' ELSE 'Total liabilities divided by equity including current-period result.' END,
+                        reporting_readiness_status,
+                        reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        90, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'profitability', 'net_profit_margin', 'Net profit margin', 'ratio',
+                        NULL::numeric,
+                        CASE WHEN total_income = 0 THEN NULL::numeric ELSE net_profit / total_income END,
+                        net_profit,
+                        total_income,
+                        CASE WHEN total_income = 0 THEN 'missing_denominator' ELSE 'ok' END,
+                        CASE WHEN total_income = 0 THEN 'Income is zero; margin is not available.' ELSE 'Current-period result divided by income.' END,
+                        reporting_readiness_status,
+                        reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        100, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'reconciliation', 'balance_gap_after_current_result', 'Balance gap after current result', 'amount',
+                        balance_gap_after_current_result,
+                        NULL::numeric,
+                        total_assets,
+                        liabilities_equity_with_current_result,
+                        'ok',
+                        'Assets less liabilities, equity, and current-period result.',
+                        reporting_readiness_status,
+                        reporting_ready
+                    FROM prepared
+                ) metrics
+            )
+        """)
+
+
+class ArmeniaExternalFinancialTrendLine(models.Model):
+    _name = "l10n_am.external.financial.trend.line"
+    _description = "Armenia External Financial Trend Line"
+    _auto = False
+    _order = "period_end desc, sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    readiness_id = fields.Many2one("l10n_am.external.reporting.readiness.line", readonly=True)
+    batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    period_start = fields.Date(readonly=True)
+    period_end = fields.Date(readonly=True)
+    previous_period_end = fields.Date(readonly=True)
+    import_kind = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+        ],
+        readonly=True,
+    )
+    currency_id = fields.Many2one("res.currency", readonly=True)
+    metric_group = fields.Selection(
+        [
+            ("scale", "Scale"),
+            ("liquidity", "Liquidity"),
+            ("leverage", "Leverage"),
+            ("profitability", "Profitability"),
+            ("reconciliation", "Reconciliation"),
+        ],
+        readonly=True,
+    )
+    metric_code = fields.Char(readonly=True)
+    metric_label = fields.Char(readonly=True)
+    value_type = fields.Selection(
+        [
+            ("amount", "Amount"),
+            ("ratio", "Ratio"),
+        ],
+        readonly=True,
+    )
+    amount_value = fields.Monetary(currency_field="currency_id", readonly=True)
+    previous_amount_value = fields.Monetary(currency_field="currency_id", readonly=True)
+    delta_amount = fields.Monetary(currency_field="currency_id", readonly=True)
+    ratio_value = fields.Float(readonly=True)
+    previous_ratio_value = fields.Float(readonly=True)
+    delta_ratio = fields.Float(readonly=True)
+    percent_change = fields.Float(readonly=True)
+    metric_status = fields.Selection(
+        [
+            ("ok", "OK"),
+            ("missing_denominator", "Missing denominator"),
+        ],
+        readonly=True,
+    )
+    trend_status = fields.Selection(
+        [
+            ("baseline", "Baseline"),
+            ("up", "Up"),
+            ("down", "Down"),
+            ("flat", "Flat"),
+            ("not_available", "Not available"),
+        ],
+        readonly=True,
+    )
+    trend_message = fields.Char(readonly=True)
+    reporting_readiness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing_source_data", "Missing source data"),
+            ("stale_source_data", "Stale source data"),
+            ("missing_statement_summary", "Missing statement summary"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    reporting_ready = fields.Boolean(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_financial_trend_line AS (
+                WITH ready_historical_summary AS (
+                    SELECT
+                        readiness.id AS readiness_id,
+                        readiness.latest_published_period_end,
+                        summary.batch_id,
+                        summary.profile_id,
+                        summary.company_id,
+                        summary.period_start,
+                        summary.period_end,
+                        summary.import_kind,
+                        summary.currency_id,
+                        summary.statement_section,
+                        summary.natural_closing_balance,
+                        summary.natural_period_balance,
+                        readiness.reporting_readiness_status,
+                        readiness.reporting_ready
+                    FROM l10n_am_external_financial_statement_summary_line summary
+                    JOIN l10n_am_external_reporting_readiness_line readiness
+                        ON readiness.profile_id = summary.profile_id
+                        AND readiness.reporting_ready
+                        AND summary.period_end <= readiness.latest_published_period_end
+                ),
+                aggregates AS (
+                    SELECT
+                        readiness_id,
+                        batch_id,
+                        profile_id,
+                        company_id,
+                        period_start,
+                        period_end,
+                        import_kind,
+                        currency_id,
+                        reporting_readiness_status,
+                        reporting_ready,
+                        sum(CASE WHEN statement_section = 'asset_current' THEN natural_closing_balance ELSE 0 END) AS current_assets,
+                        sum(CASE WHEN statement_section = 'asset_non_current' THEN natural_closing_balance ELSE 0 END) AS non_current_assets,
+                        sum(CASE WHEN statement_section IN ('asset_current', 'asset_non_current') THEN natural_closing_balance ELSE 0 END) AS total_assets,
+                        sum(CASE WHEN statement_section = 'liability_current' THEN natural_closing_balance ELSE 0 END) AS current_liabilities,
+                        sum(CASE WHEN statement_section = 'liability_non_current' THEN natural_closing_balance ELSE 0 END) AS non_current_liabilities,
+                        sum(CASE WHEN statement_section IN ('liability_current', 'liability_non_current') THEN natural_closing_balance ELSE 0 END) AS total_liabilities,
+                        sum(CASE WHEN statement_section = 'equity' THEN natural_closing_balance ELSE 0 END) AS total_equity,
+                        sum(CASE WHEN statement_section = 'income' THEN natural_period_balance ELSE 0 END) AS total_income,
+                        sum(CASE WHEN statement_section = 'cost_of_sales' THEN natural_period_balance ELSE 0 END) AS total_cost_of_sales,
+                        sum(CASE WHEN statement_section = 'expense' THEN natural_period_balance ELSE 0 END) AS total_expenses,
+                        sum(CASE WHEN statement_section = 'tax_vat' THEN natural_period_balance ELSE 0 END) AS total_tax_vat
+                    FROM ready_historical_summary
+                    GROUP BY
+                        readiness_id,
+                        batch_id,
+                        profile_id,
+                        company_id,
+                        period_start,
+                        period_end,
+                        import_kind,
+                        currency_id,
+                        reporting_readiness_status,
+                        reporting_ready
+                ),
+                prepared AS (
+                    SELECT
+                        *,
+                        total_income - total_cost_of_sales - total_expenses - total_tax_vat AS net_profit,
+                        current_assets - current_liabilities AS working_capital,
+                        total_equity + total_income - total_cost_of_sales - total_expenses - total_tax_vat AS equity_with_current_result,
+                        total_liabilities + total_equity + total_income - total_cost_of_sales - total_expenses - total_tax_vat AS liabilities_equity_with_current_result,
+                        total_assets - (
+                            total_liabilities + total_equity + total_income - total_cost_of_sales - total_expenses - total_tax_vat
+                        ) AS balance_gap_after_current_result
+                    FROM aggregates
+                ),
+                metrics AS (
+                    SELECT
+                        10 AS sequence,
+                        readiness_id,
+                        batch_id,
+                        profile_id,
+                        company_id,
+                        period_start,
+                        period_end,
+                        import_kind,
+                        currency_id,
+                        'scale' AS metric_group,
+                        'total_assets' AS metric_code,
+                        'Total assets' AS metric_label,
+                        'amount' AS value_type,
+                        total_assets AS amount_value,
+                        NULL::numeric AS ratio_value,
+                        'ok' AS metric_status,
+                        reporting_readiness_status,
+                        reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        20, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'scale', 'total_liabilities', 'Total liabilities', 'amount',
+                        total_liabilities, NULL::numeric, 'ok', reporting_readiness_status, reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        30, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'scale', 'total_equity', 'Equity before current result', 'amount',
+                        total_equity, NULL::numeric, 'ok', reporting_readiness_status, reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        40, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'profitability', 'current_period_result', 'Current-period result', 'amount',
+                        net_profit, NULL::numeric, 'ok', reporting_readiness_status, reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        50, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'scale', 'equity_with_current_result', 'Equity including current result', 'amount',
+                        equity_with_current_result, NULL::numeric, 'ok', reporting_readiness_status, reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        60, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'liquidity', 'working_capital', 'Working capital', 'amount',
+                        working_capital, NULL::numeric, 'ok', reporting_readiness_status, reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        70, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'liquidity', 'current_ratio', 'Current ratio', 'ratio',
+                        NULL::numeric,
+                        CASE WHEN current_liabilities = 0 THEN NULL::numeric ELSE current_assets / current_liabilities END,
+                        CASE WHEN current_liabilities = 0 THEN 'missing_denominator' ELSE 'ok' END,
+                        reporting_readiness_status,
+                        reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        80, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'leverage', 'debt_to_equity', 'Debt to equity', 'ratio',
+                        NULL::numeric,
+                        CASE WHEN equity_with_current_result = 0 THEN NULL::numeric ELSE total_liabilities / equity_with_current_result END,
+                        CASE WHEN equity_with_current_result = 0 THEN 'missing_denominator' ELSE 'ok' END,
+                        reporting_readiness_status,
+                        reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        90, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'profitability', 'net_profit_margin', 'Net profit margin', 'ratio',
+                        NULL::numeric,
+                        CASE WHEN total_income = 0 THEN NULL::numeric ELSE net_profit / total_income END,
+                        CASE WHEN total_income = 0 THEN 'missing_denominator' ELSE 'ok' END,
+                        reporting_readiness_status,
+                        reporting_ready
+                    FROM prepared
+                    UNION ALL
+                    SELECT
+                        100, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                        'reconciliation', 'balance_gap_after_current_result', 'Balance gap after current result', 'amount',
+                        balance_gap_after_current_result, NULL::numeric, 'ok', reporting_readiness_status, reporting_ready
+                    FROM prepared
+                ),
+                windowed AS (
+                    SELECT
+                        metrics.*,
+                        lag(period_end) OVER trend_window AS previous_period_end,
+                        lag(amount_value) OVER trend_window AS previous_amount_value,
+                        lag(ratio_value) OVER trend_window AS previous_ratio_value
+                    FROM metrics
+                    WINDOW trend_window AS (
+                        PARTITION BY profile_id, import_kind, metric_code
+                        ORDER BY period_end, batch_id
+                    )
+                )
+                SELECT
+                    row_number() OVER (
+                        ORDER BY profile_id, import_kind, metric_code, period_end, batch_id
+                    )::integer AS id,
+                    sequence,
+                    readiness_id,
+                    batch_id,
+                    profile_id,
+                    company_id,
+                    period_start,
+                    period_end,
+                    previous_period_end,
+                    import_kind,
+                    currency_id,
+                    metric_group,
+                    metric_code,
+                    metric_label,
+                    value_type,
+                    amount_value,
+                    previous_amount_value,
+                    CASE
+                        WHEN value_type = 'amount' AND previous_amount_value IS NOT NULL THEN amount_value - previous_amount_value
+                        ELSE NULL::numeric
+                    END AS delta_amount,
+                    ratio_value,
+                    previous_ratio_value,
+                    CASE
+                        WHEN value_type = 'ratio' AND previous_ratio_value IS NOT NULL THEN ratio_value - previous_ratio_value
+                        ELSE NULL::numeric
+                    END AS delta_ratio,
+                    CASE
+                        WHEN value_type = 'amount' AND previous_amount_value IS NOT NULL AND previous_amount_value != 0
+                        THEN (amount_value - previous_amount_value) / abs(previous_amount_value)
+                        WHEN value_type = 'ratio' AND previous_ratio_value IS NOT NULL AND previous_ratio_value != 0
+                        THEN (ratio_value - previous_ratio_value) / abs(previous_ratio_value)
+                        ELSE NULL::numeric
+                    END AS percent_change,
+                    metric_status,
+                    CASE
+                        WHEN previous_period_end IS NULL THEN 'baseline'
+                        WHEN metric_status = 'missing_denominator' THEN 'not_available'
+                        WHEN value_type = 'amount' AND amount_value - previous_amount_value > 0 THEN 'up'
+                        WHEN value_type = 'amount' AND amount_value - previous_amount_value < 0 THEN 'down'
+                        WHEN value_type = 'ratio' AND ratio_value - previous_ratio_value > 0 THEN 'up'
+                        WHEN value_type = 'ratio' AND ratio_value - previous_ratio_value < 0 THEN 'down'
+                        ELSE 'flat'
+                    END AS trend_status,
+                    CASE
+                        WHEN previous_period_end IS NULL THEN 'Baseline period for this metric.'
+                        WHEN metric_status = 'missing_denominator' THEN 'Metric value is unavailable because the denominator is missing.'
+                        ELSE 'Compared with the previous confirmed period for the same source profile and import kind.'
+                    END AS trend_message,
+                    reporting_readiness_status,
+                    reporting_ready
+                FROM windowed
+            )
+        """)
+
+
+class ArmeniaExternalBalanceSheetPresentationLine(models.Model):
+    _name = "l10n_am.external.balance.sheet.presentation.line"
+    _description = "Armenia External Balance Sheet Presentation Line"
+    _auto = False
+    _order = "period_end desc, sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    readiness_id = fields.Many2one("l10n_am.external.reporting.readiness.line", readonly=True)
+    batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    period_start = fields.Date(readonly=True)
+    period_end = fields.Date(readonly=True)
+    import_kind = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+        ],
+        readonly=True,
+    )
+    currency_id = fields.Many2one("res.currency", readonly=True)
+    line_group = fields.Selection(
+        [
+            ("asset", "Assets"),
+            ("liability", "Liabilities"),
+            ("equity", "Equity"),
+            ("reconciliation", "Reconciliation"),
+        ],
+        readonly=True,
+    )
+    line_type = fields.Selection(
+        [
+            ("source_section", "Source section"),
+            ("subtotal", "Subtotal"),
+            ("current_period_result", "Current-period result"),
+            ("balance_check", "Balance check"),
+        ],
+        readonly=True,
+    )
+    line_code = fields.Char(readonly=True)
+    line_label = fields.Char(readonly=True)
+    statement_section = fields.Selection(
+        [
+            ("asset_current", "Current assets"),
+            ("asset_non_current", "Non-current assets"),
+            ("liability_current", "Current liabilities"),
+            ("liability_non_current", "Non-current liabilities"),
+            ("equity", "Equity"),
+        ],
+        readonly=True,
+    )
+    statement_subsection = fields.Char(readonly=True)
+    amount_value = fields.Monetary(currency_field="currency_id", readonly=True)
+    comparison_amount = fields.Monetary(currency_field="currency_id", readonly=True)
+    line_status = fields.Selection(
+        [
+            ("ok", "OK"),
+            ("out_of_balance", "Out of balance"),
+        ],
+        readonly=True,
+    )
+    line_message = fields.Char(readonly=True)
+    reporting_readiness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing_source_data", "Missing source data"),
+            ("stale_source_data", "Stale source data"),
+            ("missing_statement_summary", "Missing statement summary"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    reporting_ready = fields.Boolean(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_balance_sheet_presentation_line AS (
+                WITH ready_summary AS (
+                    SELECT
+                        summary.id AS source_id,
+                        readiness.id AS readiness_id,
+                        summary.batch_id,
+                        summary.profile_id,
+                        summary.company_id,
+                        summary.period_start,
+                        summary.period_end,
+                        summary.import_kind,
+                        summary.currency_id,
+                        summary.statement_section,
+                        summary.statement_subsection,
+                        summary.natural_closing_balance,
+                        summary.natural_period_balance,
+                        readiness.reporting_readiness_status,
+                        readiness.reporting_ready
+                    FROM l10n_am_external_financial_statement_summary_line summary
+                    JOIN l10n_am_external_reporting_readiness_line readiness
+                        ON readiness.profile_id = summary.profile_id
+                        AND readiness.latest_published_batch_id = summary.batch_id
+                        AND readiness.reporting_ready
+                ),
+                balance_sheet_source AS (
+                    SELECT
+                        source_id,
+                        CASE
+                            WHEN statement_section = 'asset_current' THEN 1100
+                            WHEN statement_section = 'asset_non_current' THEN 1200
+                            WHEN statement_section = 'liability_current' THEN 2100
+                            WHEN statement_section = 'liability_non_current' THEN 2200
+                            ELSE 3100
+                        END AS sequence,
+                        readiness_id,
+                        batch_id,
+                        profile_id,
+                        company_id,
+                        period_start,
+                        period_end,
+                        import_kind,
+                        currency_id,
+                        CASE
+                            WHEN statement_section IN ('asset_current', 'asset_non_current') THEN 'asset'
+                            WHEN statement_section IN ('liability_current', 'liability_non_current') THEN 'liability'
+                            ELSE 'equity'
+                        END AS line_group,
+                        'source_section' AS line_type,
+                        statement_section || ':' || coalesce(statement_subsection, '') AS line_code,
+                        CASE statement_section
+                            WHEN 'asset_current' THEN 'Current assets'
+                            WHEN 'asset_non_current' THEN 'Non-current assets'
+                            WHEN 'liability_current' THEN 'Current liabilities'
+                            WHEN 'liability_non_current' THEN 'Non-current liabilities'
+                            ELSE 'Equity'
+                        END || CASE
+                            WHEN statement_subsection IS NULL OR statement_subsection = '' THEN ''
+                            ELSE ' - ' || statement_subsection
+                        END AS line_label,
+                        statement_section,
+                        statement_subsection,
+                        natural_closing_balance AS amount_value,
+                        NULL::numeric AS comparison_amount,
+                        'ok' AS line_status,
+                        'Report-ready source statement row.' AS line_message,
+                        reporting_readiness_status,
+                        reporting_ready
+                    FROM ready_summary
+                    WHERE statement_section IN (
+                        'asset_current',
+                        'asset_non_current',
+                        'liability_current',
+                        'liability_non_current',
+                        'equity'
+                    )
+                ),
+                aggregates AS (
+                    SELECT
+                        readiness_id,
+                        batch_id,
+                        profile_id,
+                        company_id,
+                        period_start,
+                        period_end,
+                        import_kind,
+                        currency_id,
+                        reporting_readiness_status,
+                        reporting_ready,
+                        sum(CASE WHEN statement_section IN ('asset_current', 'asset_non_current') THEN natural_closing_balance ELSE 0 END) AS total_assets,
+                        sum(CASE WHEN statement_section IN ('liability_current', 'liability_non_current') THEN natural_closing_balance ELSE 0 END) AS total_liabilities,
+                        sum(CASE WHEN statement_section = 'equity' THEN natural_closing_balance ELSE 0 END) AS total_equity,
+                        sum(CASE WHEN statement_section = 'income' THEN natural_period_balance ELSE 0 END)
+                            - sum(CASE WHEN statement_section = 'cost_of_sales' THEN natural_period_balance ELSE 0 END)
+                            - sum(CASE WHEN statement_section = 'expense' THEN natural_period_balance ELSE 0 END)
+                            - sum(CASE WHEN statement_section = 'tax_vat' THEN natural_period_balance ELSE 0 END) AS current_period_result
+                    FROM ready_summary
+                    GROUP BY
+                        readiness_id,
+                        batch_id,
+                        profile_id,
+                        company_id,
+                        period_start,
+                        period_end,
+                        import_kind,
+                        currency_id,
+                        reporting_readiness_status,
+                        reporting_ready
+                ),
+                prepared AS (
+                    SELECT
+                        *,
+                        total_equity + current_period_result AS equity_with_current_result,
+                        total_liabilities + total_equity + current_period_result AS liabilities_equity_with_current_result,
+                        total_assets - (total_liabilities + total_equity + current_period_result) AS balance_gap_after_current_result
+                    FROM aggregates
+                ),
+                synthetic_lines AS (
+                    SELECT
+                        NULL::integer AS source_id,
+                        sequence,
+                        readiness_id,
+                        batch_id,
+                        profile_id,
+                        company_id,
+                        period_start,
+                        period_end,
+                        import_kind,
+                        currency_id,
+                        line_group,
+                        line_type,
+                        line_code,
+                        line_label,
+                        NULL::varchar AS statement_section,
+                        NULL::varchar AS statement_subsection,
+                        amount_value,
+                        comparison_amount,
+                        line_status,
+                        line_message,
+                        reporting_readiness_status,
+                        reporting_ready
+                    FROM (
+                        SELECT
+                            1990 AS sequence,
+                            readiness_id,
+                            batch_id,
+                            profile_id,
+                            company_id,
+                            period_start,
+                            period_end,
+                            import_kind,
+                            currency_id,
+                            'asset' AS line_group,
+                            'subtotal' AS line_type,
+                            'total_assets' AS line_code,
+                            'Total assets' AS line_label,
+                            total_assets AS amount_value,
+                            NULL::numeric AS comparison_amount,
+                            'ok' AS line_status,
+                            'Subtotal of current and non-current assets.' AS line_message,
+                            reporting_readiness_status,
+                            reporting_ready
+                        FROM prepared
+                        UNION ALL
+                        SELECT
+                            2990, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                            'liability', 'subtotal', 'total_liabilities', 'Total liabilities',
+                            total_liabilities, NULL::numeric, 'ok',
+                            'Subtotal of current and non-current liabilities.',
+                            reporting_readiness_status, reporting_ready
+                        FROM prepared
+                        UNION ALL
+                        SELECT
+                            3190, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                            'equity', 'subtotal', 'equity_before_current_result', 'Equity before current result',
+                            total_equity, NULL::numeric, 'ok',
+                            'Equity source sections before adding current-period result.',
+                            reporting_readiness_status, reporting_ready
+                        FROM prepared
+                        UNION ALL
+                        SELECT
+                            3200, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                            'equity', 'current_period_result', 'current_period_result', 'Current-period result',
+                            current_period_result, NULL::numeric, 'ok',
+                            'Income less cost of sales, expenses, and VAT/tax sections; shown until retained-earnings mapping is approved.',
+                            reporting_readiness_status, reporting_ready
+                        FROM prepared
+                        UNION ALL
+                        SELECT
+                            3290, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                            'equity', 'subtotal', 'equity_including_current_result', 'Equity including current result',
+                            equity_with_current_result, NULL::numeric, 'ok',
+                            'Equity plus current-period result.',
+                            reporting_readiness_status, reporting_ready
+                        FROM prepared
+                        UNION ALL
+                        SELECT
+                            3990, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                            'reconciliation', 'subtotal', 'liabilities_equity_including_current_result', 'Liabilities and equity including current result',
+                            liabilities_equity_with_current_result, NULL::numeric, 'ok',
+                            'Liabilities plus equity including current-period result.',
+                            reporting_readiness_status, reporting_ready
+                        FROM prepared
+                        UNION ALL
+                        SELECT
+                            9000, readiness_id, batch_id, profile_id, company_id, period_start, period_end, import_kind, currency_id,
+                            'reconciliation', 'balance_check', 'balance_gap_after_current_result', 'Balance gap after current result',
+                            balance_gap_after_current_result, liabilities_equity_with_current_result,
+                            CASE WHEN abs(balance_gap_after_current_result) < 0.00001 THEN 'ok' ELSE 'out_of_balance' END,
+                            'Assets less liabilities, equity, and current-period result.',
+                            reporting_readiness_status, reporting_ready
+                        FROM prepared
+                    ) lines
+                ),
+                presentation_lines AS (
+                    SELECT * FROM balance_sheet_source
+                    UNION ALL
+                    SELECT * FROM synthetic_lines
+                )
+                SELECT
+                    row_number() OVER (
+                        ORDER BY readiness_id, batch_id, sequence, source_id NULLS LAST, line_code
+                    )::integer AS id,
+                    sequence,
+                    readiness_id,
+                    batch_id,
+                    profile_id,
+                    company_id,
+                    period_start,
+                    period_end,
+                    import_kind,
+                    currency_id,
+                    line_group,
+                    line_type,
+                    line_code,
+                    line_label,
+                    statement_section,
+                    statement_subsection,
+                    amount_value,
+                    comparison_amount,
+                    line_status,
+                    line_message,
+                    reporting_readiness_status,
+                    reporting_ready
+                FROM presentation_lines
+            )
+        """)
+
+
+class ArmeniaExternalGeneralLedgerDocumentDiagnostic(models.Model):
+    _name = "l10n_am.external.general.ledger.document.diagnostic"
+    _description = "Armenia External General Ledger Document Diagnostic"
+    _auto = False
+    _order = "posting_date desc, document_ref"
+
+    batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    period_start = fields.Date(readonly=True)
+    period_end = fields.Date(readonly=True)
+    posting_date = fields.Date(readonly=True)
+    currency_id = fields.Many2one("res.currency", readonly=True)
+    entry_ref = fields.Char(readonly=True)
+    document_ref = fields.Char(readonly=True)
+    partner_ref = fields.Char(readonly=True)
+    line_count = fields.Integer(readonly=True)
+    debit = fields.Monetary(currency_field="currency_id", readonly=True)
+    credit = fields.Monetary(currency_field="currency_id", readonly=True)
+    balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    document_balance_status = fields.Selection(
+        [
+            ("balanced", "Balanced"),
+            ("unbalanced", "Unbalanced"),
+        ],
+        readonly=True,
+    )
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_general_ledger_document_diagnostic AS (
+                SELECT
+                    min(line.id) AS id,
+                    line.batch_id AS batch_id,
+                    batch.profile_id AS profile_id,
+                    batch.company_id AS company_id,
+                    batch.period_start AS period_start,
+                    batch.period_end AS period_end,
+                    line.posting_date AS posting_date,
+                    batch.currency_id AS currency_id,
+                    COALESCE(NULLIF(line.entry_ref, ''), NULLIF(line.document_ref, '')) AS entry_ref,
+                    line.document_ref AS document_ref,
+                    line.partner_ref AS partner_ref,
+                    count(line.id)::integer AS line_count,
+                    sum(COALESCE(line.period_debit, 0)) AS debit,
+                    sum(COALESCE(line.period_credit, 0)) AS credit,
+                    sum(COALESCE(line.period_debit, 0) - COALESCE(line.period_credit, 0)) AS balance,
+                    CASE
+                        WHEN sum(COALESCE(line.period_debit, 0) - COALESCE(line.period_credit, 0)) = 0 THEN 'balanced'
+                        ELSE 'unbalanced'
+                    END AS document_balance_status
+                FROM l10n_am_external_import_line line
+                JOIN l10n_am_external_import_batch batch ON batch.id = line.batch_id
+                WHERE batch.import_kind = 'general_ledger'
+                GROUP BY
+                    line.batch_id,
+                    batch.profile_id,
+                    batch.company_id,
+                    batch.period_start,
+                    batch.period_end,
+                    line.posting_date,
+                    batch.currency_id,
+                    COALESCE(NULLIF(line.entry_ref, ''), NULLIF(line.document_ref, '')),
+                    line.document_ref,
+                    line.partner_ref
+            )
+        """)
+
+
+class ArmeniaExternalFinancialRatio(models.Model):
+    _name = "l10n_am.external.financial.ratio"
+    _description = "Armenia External Finance Financial Ratio (Dashboard Snapshot)"
+    _auto = False
+    _order = "batch_id, ratio_code"
+
+    batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    period_start = fields.Date(readonly=True)
+    period_end = fields.Date(readonly=True)
+    currency_id = fields.Many2one("res.currency", readonly=True)
+    ratio_group = fields.Selection(
+        [
+            ("liquidity", "Liquidity"),
+            ("leverage", "Leverage"),
+            ("profitability", "Profitability"),
+            ("efficiency", "Efficiency"),
+            ("structure", "Capital structure"),
+        ],
+        readonly=True,
+    )
+    ratio_code = fields.Char(readonly=True)
+    ratio_label = fields.Char(readonly=True)
+    ratio_value = fields.Float(readonly=True)
+    numerator = fields.Monetary(currency_field="currency_id", readonly=True)
+    denominator = fields.Monetary(currency_field="currency_id", readonly=True)
+    metric_status = fields.Selection(
+        [
+            ("ok", "OK"),
+            ("missing_denominator", "Missing denominator"),
+        ],
+        readonly=True,
+    )
+    metric_message = fields.Char(readonly=True)
+    reporting_readiness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing_source_data", "Missing source data"),
+            ("stale_source_data", "Stale source data"),
+            ("missing_statement_summary", "Missing statement summary"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    reporting_ready = fields.Boolean(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_financial_ratio AS (
+                SELECT
+                    row_number() OVER (
+                        ORDER BY batch_id, metric_code, id
+                    )::integer AS id,
+                    metric_code AS ratio_code,
+                    metric_label AS ratio_label,
+                    CASE metric_code
+                        WHEN 'current_ratio' THEN 'liquidity'
+                        WHEN 'working_capital_ratio' THEN 'liquidity'
+                        WHEN 'debt_to_equity' THEN 'leverage'
+                        WHEN 'equity_to_assets' THEN 'structure'
+                        WHEN 'net_profit_margin' THEN 'profitability'
+                        WHEN 'return_on_assets' THEN 'profitability'
+                        ELSE 'efficiency'
+                    END AS ratio_group,
+                    ratio_value,
+                    numerator,
+                    denominator,
+                    metric_status,
+                    metric_message,
+                    reporting_readiness_status,
+                    reporting_ready,
+                    batch_id,
+                    profile_id,
+                    company_id,
+                    period_start,
+                    period_end,
+                    currency_id
+                FROM l10n_am_external_financial_analysis_metric
+                WHERE value_type = 'ratio'
+                    AND reporting_ready = true
+            )
+        """)
+
+
+class ArmeniaExternalFinanceDashboard(models.Model):
+    _name = "l10n_am.external.finance.dashboard"
+    _description = "Armenia External Finance Dashboard Snapshot"
+    _auto = False
+    _order = "profile_id"
+
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        readonly=True,
+    )
+    import_mode = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        readonly=True,
+    )
+    expected_import_frequency = fields.Selection(
+        [
+            ("daily", "Daily"),
+            ("weekly", "Weekly"),
+            ("monthly", "Monthly"),
+            ("on_demand", "On demand"),
+        ],
+        readonly=True,
+    )
+    freshness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing", "Missing"),
+            ("current", "Current"),
+            ("stale", "Stale"),
+        ],
+        readonly=True,
+    )
+    freshness_tolerance_days = fields.Integer(readonly=True)
+    next_expected_import_date = fields.Date(readonly=True)
+    source_of_record_ready = fields.Boolean(readonly=True)
+    latest_published_period_end = fields.Date(readonly=True)
+    latest_published_at = fields.Datetime(readonly=True)
+    latest_published_batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True)
+    statement_summary_line_count = fields.Integer(readonly=True)
+    statement_summary_balance = fields.Monetary(currency_field="currency_id", readonly=True)
+    currency_id = fields.Many2one("res.currency", readonly=True)
+    reporting_readiness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing_source_data", "Missing source data"),
+            ("stale_source_data", "Stale source data"),
+            ("missing_statement_summary", "Missing statement summary"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    reporting_ready = fields.Boolean(readonly=True)
+    current_ratio = fields.Float(readonly=True)
+    debt_to_equity = fields.Float(readonly=True)
+    net_profit_margin = fields.Float(readonly=True)
+    working_capital = fields.Monetary(currency_field="currency_id", readonly=True)
+    total_assets = fields.Monetary(currency_field="currency_id", readonly=True)
+    total_liabilities = fields.Monetary(currency_field="currency_id", readonly=True)
+    total_equity = fields.Monetary(currency_field="currency_id", readonly=True)
+    net_profit = fields.Monetary(currency_field="currency_id", readonly=True)
+    allow_odoo_journal_posting = fields.Boolean(readonly=True)
+    readiness_message = fields.Char(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_finance_dashboard AS (
+                WITH
+                primary_profiles AS (
+                    SELECT profile.*
+                    FROM l10n_am_external_source_profile profile
+                    WHERE profile.source_of_record_role = 'primary_external'
+                      AND profile.active = true
+                ),
+                latest_ratios AS (
+                    SELECT
+                        am.batch_id,
+                        am.profile_id,
+                        am.company_id,
+                        am.period_end,
+                        am.currency_id,
+                        max(CASE WHEN am.metric_code = 'current_ratio' THEN am.ratio_value END) AS current_ratio,
+                        max(CASE WHEN am.metric_code = 'debt_to_equity' THEN am.ratio_value END) AS debt_to_equity,
+                        max(CASE WHEN am.metric_code = 'net_profit_margin' THEN am.ratio_value END) AS net_profit_margin,
+                        max(CASE WHEN am.metric_code = 'total_assets' THEN am.amount_value END) AS total_assets,
+                        max(CASE WHEN am.metric_code = 'total_liabilities' THEN am.amount_value END) AS total_liabilities,
+                        max(CASE WHEN am.metric_code = 'equity_with_current_result' THEN am.amount_value END) AS total_equity,
+                        max(CASE WHEN am.metric_code = 'working_capital' THEN am.amount_value END) AS working_capital,
+                        max(CASE WHEN am.metric_code = 'current_period_result' THEN am.amount_value END) AS net_profit
+                    FROM l10n_am_external_financial_analysis_metric am
+                    WHERE am.reporting_ready = true
+                    GROUP BY
+                        am.batch_id, am.profile_id, am.company_id,
+                        am.period_end, am.currency_id
+                )
+                SELECT
+                    profile.id AS id,
+                    profile.id AS profile_id,
+                    profile.company_id,
+                    profile.source_family,
+                    profile.import_mode,
+                    profile.expected_import_frequency,
+                    profile.freshness_tolerance_days,
+                    profile.allow_odoo_journal_posting,
+                    -- Freshness fields come from the readiness view; profile.* counterparts
+                    -- are non-stored computed fields and cannot be selected directly in SQL.
+                    readiness.freshness_status,
+                    readiness.source_of_record_ready,
+                    readiness.latest_published_period_end,
+                    readiness.latest_published_at,
+                    readiness.next_expected_import_date,
+                    readiness.reporting_readiness_status,
+                    readiness.reporting_ready,
+                    readiness.readiness_message,
+                    readiness.latest_published_batch_id,
+                    readiness.statement_summary_line_count,
+                    readiness.statement_summary_balance,
+                    readiness.currency_id,
+                    ratios.current_ratio,
+                    ratios.debt_to_equity,
+                    ratios.net_profit_margin,
+                    ratios.total_assets,
+                    ratios.total_liabilities,
+                    ratios.total_equity,
+                    ratios.working_capital,
+                    ratios.net_profit
+                FROM primary_profiles profile
+                LEFT JOIN l10n_am_external_reporting_readiness_line readiness
+                    ON readiness.profile_id = profile.id
+                LEFT JOIN latest_ratios ratios
+                    ON ratios.profile_id = profile.id
+                    AND ratios.batch_id = readiness.latest_published_batch_id
+            )
+        """)
