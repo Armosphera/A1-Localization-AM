@@ -12,9 +12,9 @@
         "status": "pass"
       },
       {
-        "detail": "modules=650, l10n=221, accounting_l10n=207, custom=6/6, catalog_head=a3da9339068feed08b4cc7f2171a8b0f57a53f57, checker_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, deps_resolved=True, gates_pass=True",
+        "detail": "modules=650, l10n=221, accounting_l10n=207, custom=6/6, catalog_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, checker_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, deps_resolved=True, gates_pass=True",
         "name": "odoo_module_catalog_gate",
-        "status": "fail"
+        "status": "pass"
       },
       {
         "detail": "all expected custom manifests exist",
@@ -27,9 +27,9 @@
         "status": "pass"
       },
       {
-        "detail": "l10n_am manifest=0.2.3 live=19.0.0.2.4 expected=19.0.0.2.3; l10n_am_ai manifest=0.4.0 live=19.0.0.5.0 expected=19.0.0.4.0",
+        "detail": "live versions match custom manifests",
         "name": "custom_module_version_alignment",
-        "status": "fail"
+        "status": "pass"
       },
       {
         "detail": "all expected custom tables/views exist",
@@ -57,6 +57,11 @@
         "status": "pass"
       },
       {
+        "detail": "packets=1, blocked=1, ready=0, applied=0, accountant_approved=0, cpa_approved=0, tax_mapping_approved=0, accounts=92, taxes=4, missing_required=0, non_digit=0, non_4_digit=0, duplicate=0, account_delta=0, tax_delta=0, journal_posting=false",
+        "name": "chart_accountant_approval_packet_gate",
+        "status": "pass"
+      },
+      {
         "detail": "mappings=11, active=11, vat=6, profit_tax=4, employee_income_tax=1, metadata_only=11, tax_template_id_rows=7, account_code_rows=11",
         "name": "tax_report_mapping_catalog",
         "status": "pass"
@@ -77,6 +82,11 @@
         "status": "pass"
       },
       {
+        "detail": "packets=4, sources=4, blocked=4, ready_for_source_update=0, applied=0, owner_approved=0, legal_approved=0, robots_allowed=0, storage_enabled=0, crawl_policy_enabled=0, index_policy_enabled=0, source_write_applied=0, crawl_attempted=0, index_attempted=0, model_calls_attempted=0",
+        "name": "ai_rag_source_approval_packet_gate",
+        "status": "pass"
+      },
+      {
         "detail": "sources ready=0, embedding ready=0, generation ready=0, model calls allowed=0",
         "name": "ai_rag_activation_gate",
         "status": "blocked"
@@ -89,6 +99,11 @@
       {
         "detail": "policies=1, blocked=1, metadata_ready=0, activation_ready=0, latest=blocked, source_policy=blocked, backend_policy=blocked, ready sources=0, embedding=0, generation=0, enterprise=0, crawl=false, index=false, model_call=false, credentials_stored=false, accounting_mutation_allowed=false, journal_posting_allowed=false, filing_allowed=false",
         "name": "ai_provider_policy_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "proofs=2, passed=2, latest_id=5, latest=passed, embedding=Metric-AI/armenian-text-embeddings-2-base, generation=Tweeties/tweety-7b-armenian-v24a, temp_sources=3, temp_backends=2, temp_snippets=3, retrieved=3, request_ready=true, official_first=true, cleanup=true, deltas_clean=True, safety_clean=True, persistent_snippets=0",
+        "name": "ai_rag_sample_pipeline_proof_gate",
         "status": "pass"
       },
       {
@@ -167,7 +182,7 @@
         "status": "pass"
       }
     ],
-    "overall": "failed"
+    "overall": "development_ready_blocked_by_owner_gates"
   },
   "filesystem": {
     "chart_template_files": {
@@ -196,6 +211,7 @@
         "data": [
           "data/account_data.xml",
           "data/tax_report_mappings.xml",
+          "data/chart_approval_packets.xml",
           "security/ir.model.access.csv",
           "views/chart_source_views.xml",
           "wizard/chart_source_import_wizard_views.xml"
@@ -206,7 +222,7 @@
         "exists": true,
         "installable": true,
         "name": "Armenia - Accounting",
-        "version": "0.2.3"
+        "version": "0.2.4"
       },
       "l10n_am_ai": {
         "application": false,
@@ -226,7 +242,7 @@
         "exists": true,
         "installable": true,
         "name": "Armenia - Accounting and Tax AI",
-        "version": "0.4.0"
+        "version": "0.5.0"
       },
       "l10n_am_bank_import": {
         "application": false,
@@ -329,9 +345,9 @@
         "upstream_module_inventory": "pass",
         "upstream_worktree_clean": "pass"
       },
-      "generated_at": "2026-07-03T19:17:11.729975+00:00",
-      "git_local_head": "a3da9339068feed08b4cc7f2171a8b0f57a53f57",
-      "git_remote_19_head": "a3da9339068feed08b4cc7f2171a8b0f57a53f57",
+      "generated_at": "2026-07-03T19:42:56.481173+00:00",
+      "git_local_head": "b3b8e0fdba75554d9a550d876b199b81d4de46fe",
+      "git_remote_19_head": "b3b8e0fdba75554d9a550d876b199b81d4de46fe",
       "missing_dependencies": [],
       "missing_expected_modules": [],
       "path": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-module-catalog-latest.json",
@@ -348,7 +364,7 @@
     "upstream_addons_path_exists": true,
     "upstream_l10n_addon_count": 221
   },
-  "generated_at": "2026-07-03T19:32:20.523867+00:00",
+  "generated_at": "2026-07-03T19:45:37.788783+00:00",
   "git": {
     "errors": {
       "local_head": "",
@@ -408,6 +424,62 @@
       "ready_metadata_only": "0",
       "total": "1"
     },
+    "ai_rag_pipeline_proof": {
+      "latest_account_move_count_delta": "0",
+      "latest_account_move_line_count_delta": "0",
+      "latest_accounting_record_mutation_attempted": "false",
+      "latest_backend_count_delta": "0",
+      "latest_cleanup_confirmed": "true",
+      "latest_crawl_attempted": "false",
+      "latest_embedding_model_call_attempted": "false",
+      "latest_embedding_model_id": "Metric-AI/armenian-text-embeddings-2-base",
+      "latest_filing_submission_attempted": "false",
+      "latest_generation_model_call_attempted": "false",
+      "latest_generation_model_id": "Tweeties/tweety-7b-armenian-v24a",
+      "latest_id": "5",
+      "latest_index_attempted": "false",
+      "latest_journal_posting_attempted": "false",
+      "latest_official_source_first": "true",
+      "latest_request_count_delta": "0",
+      "latest_request_ready": "true",
+      "latest_response_count_delta": "0",
+      "latest_retrieval_executed": "true",
+      "latest_retrieved_snippet_count": "3",
+      "latest_snippet_count_delta": "0",
+      "latest_source_count_delta": "0",
+      "latest_state": "passed",
+      "latest_temporary_backends_created": "2",
+      "latest_temporary_requests_created": "1",
+      "latest_temporary_snippets_created": "3",
+      "latest_temporary_sources_created": "3",
+      "latest_tool_call_count_delta": "0",
+      "passed": "2",
+      "query_ok": true,
+      "snippet_rows": "0",
+      "total": "2"
+    },
+    "ai_source_approval_packets": {
+      "accounting_record_mutation_allowed": "0",
+      "applied_to_source": "0",
+      "blocked": "4",
+      "crawl_attempted": "0",
+      "crawl_policy_enabled": "0",
+      "credentials_stored": "0",
+      "distinct_sources": "4",
+      "filing_submission_allowed": "0",
+      "index_attempted": "0",
+      "index_policy_enabled": "0",
+      "journal_posting_allowed": "0",
+      "legal_approved": "0",
+      "model_calls_attempted": "0",
+      "owner_approved": "0",
+      "query_ok": true,
+      "ready_for_source_update": "0",
+      "robots_allowed": "0",
+      "source_write_applied": "0",
+      "storage_enabled": "0",
+      "total": "4"
+    },
     "ai_sources": {
       "approved": "0",
       "crawl_allowed": "0",
@@ -426,6 +498,27 @@
       "profiles": "3",
       "query_ok": true,
       "runs": "0"
+    },
+    "chart_approval_packets": {
+      "accountant_approved": "0",
+      "applied_to_source": "0",
+      "blocked": "1",
+      "cpa_approved": "0",
+      "latest_account_account_count_delta": "0",
+      "latest_account_tax_count_delta": "0",
+      "latest_account_template_rows": "92",
+      "latest_duplicate_code_count": "0",
+      "latest_journal_posting_attempted": "false",
+      "latest_missing_required_code_count": "0",
+      "latest_non_4_digit_code_count": "0",
+      "latest_non_digit_code_count": "0",
+      "latest_state": "blocked",
+      "latest_tax_template_rows": "4",
+      "query_ok": true,
+      "ready_for_source_apply": "0",
+      "source_write_applied": "0",
+      "tax_mapping_approved": "0",
+      "total": "1"
     },
     "chart_load_proof": {
       "latest_account_count": "101",
@@ -466,8 +559,11 @@
       "ai_backends": "",
       "ai_copilot_requests": "",
       "ai_provider_policies": "",
+      "ai_rag_pipeline_proof": "",
+      "ai_source_approval_packets": "",
       "ai_sources": "",
       "bank_statement_import": "",
+      "chart_approval_packets": "",
       "chart_load_proof": "",
       "chart_sources": "",
       "einvoice_module": "",
@@ -489,6 +585,8 @@
       "l10n_am_ai_memory_reference",
       "l10n_am_ai_provider_config",
       "l10n_am_ai_provider_policy",
+      "l10n_am_ai_rag_pipeline_proof",
+      "l10n_am_ai_rag_snippet",
       "l10n_am_ai_readiness_check",
       "l10n_am_ai_source",
       "l10n_am_ai_source_approval_packet",
@@ -496,6 +594,7 @@
       "l10n_am_bank_statement_match",
       "l10n_am_bank_statement_profile",
       "l10n_am_bank_statement_run",
+      "l10n_am_chart_approval_packet",
       "l10n_am_chart_load_proof",
       "l10n_am_chart_source",
       "l10n_am_chart_source_line",

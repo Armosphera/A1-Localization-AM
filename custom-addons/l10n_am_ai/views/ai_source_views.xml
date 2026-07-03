@@ -186,6 +186,163 @@
             </field>
         </record>
 
+        <record id="ai_rag_snippet_list" model="ir.ui.view">
+            <field name="name">l10n_am.ai.rag.snippet.list</field>
+            <field name="model">l10n_am.ai.rag.snippet</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="source_authority_rank"/>
+                    <field name="name"/>
+                    <field name="source_id"/>
+                    <field name="title"/>
+                    <field name="language"/>
+                    <field name="topic"/>
+                    <field name="approved_for_rag"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ai_rag_snippet_form" model="ir.ui.view">
+            <field name="name">l10n_am.ai.rag.snippet.form</field>
+            <field name="model">l10n_am.ai.rag.snippet</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="source_id"/>
+                                <field name="source_authority_rank"/>
+                                <field name="source_url"/>
+                            </group>
+                            <group>
+                                <field name="title"/>
+                                <field name="language"/>
+                                <field name="topic"/>
+                                <field name="approved_for_rag"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="body"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_rag_snippet_search" model="ir.ui.view">
+            <field name="name">l10n_am.ai.rag.snippet.search</field>
+            <field name="model">l10n_am.ai.rag.snippet</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="source_id"/>
+                    <field name="title"/>
+                    <field name="language"/>
+                    <field name="topic"/>
+                    <filter name="approved" string="Approved" domain="[('approved_for_rag', '=', True)]"/>
+                    <group name="groupby">
+                        <filter name="group_source" string="Source" context="{'group_by': 'source_id'}"/>
+                        <filter name="group_topic" string="Topic" context="{'group_by': 'topic'}"/>
+                        <filter name="group_language" string="Language" context="{'group_by': 'language'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="ai_rag_pipeline_proof_list" model="ir.ui.view">
+            <field name="name">l10n_am.ai.rag.pipeline.proof.list</field>
+            <field name="model">l10n_am.ai.rag.pipeline.proof</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="run_at"/>
+                    <field name="name"/>
+                    <field name="state"/>
+                    <field name="retrieved_snippet_count"/>
+                    <field name="request_ready"/>
+                    <field name="official_source_first"/>
+                    <field name="cleanup_confirmed"/>
+                    <field name="embedding_model_id"/>
+                    <field name="generation_model_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ai_rag_pipeline_proof_form" model="ir.ui.view">
+            <field name="name">l10n_am.ai.rag.pipeline.proof.form</field>
+            <field name="model">l10n_am.ai.rag.pipeline.proof</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="run_at"/>
+                                <field name="state"/>
+                                <field name="question"/>
+                            </group>
+                            <group>
+                                <field name="embedding_model_id"/>
+                                <field name="generation_model_id"/>
+                                <field name="request_ready"/>
+                                <field name="retrieval_executed"/>
+                                <field name="official_source_first"/>
+                                <field name="cleanup_confirmed"/>
+                            </group>
+                        </group>
+                        <group string="Temporary Records">
+                            <field name="temporary_sources_created"/>
+                            <field name="temporary_backends_created"/>
+                            <field name="temporary_snippets_created"/>
+                            <field name="temporary_requests_created"/>
+                            <field name="retrieved_snippet_count"/>
+                        </group>
+                        <group string="Cleanup Deltas">
+                            <field name="source_count_delta"/>
+                            <field name="backend_count_delta"/>
+                            <field name="snippet_count_delta"/>
+                            <field name="request_count_delta"/>
+                            <field name="response_count_delta"/>
+                            <field name="tool_call_count_delta"/>
+                            <field name="account_move_count_delta"/>
+                            <field name="account_move_line_count_delta"/>
+                        </group>
+                        <group string="Safety">
+                            <field name="crawl_attempted"/>
+                            <field name="index_attempted"/>
+                            <field name="embedding_model_call_attempted"/>
+                            <field name="generation_model_call_attempted"/>
+                            <field name="accounting_record_mutation_attempted"/>
+                            <field name="journal_posting_attempted"/>
+                            <field name="filing_submission_attempted"/>
+                        </group>
+                        <group>
+                            <field name="retrieved_source_summary"/>
+                            <field name="result_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_rag_pipeline_proof_search" model="ir.ui.view">
+            <field name="name">l10n_am.ai.rag.pipeline.proof.search</field>
+            <field name="model">l10n_am.ai.rag.pipeline.proof</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="state"/>
+                    <field name="embedding_model_id"/>
+                    <field name="generation_model_id"/>
+                    <filter name="passed" string="Passed" domain="[('state', '=', 'passed')]"/>
+                    <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                    <group name="groupby">
+                        <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
         <record id="ai_backend_list" model="ir.ui.view">
             <field name="name">l10n_am.ai.backend.list</field>
             <field name="model">l10n_am.ai.backend</field>
@@ -578,6 +735,27 @@
             <field name="view_mode">list,form</field>
         </record>
 
+        <record id="ai_rag_snippet_action" model="ir.actions.act_window">
+            <field name="name">Armenia AI RAG Snippets</field>
+            <field name="res_model">l10n_am.ai.rag.snippet</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="ai_rag_snippet_search"/>
+        </record>
+
+        <record id="ai_rag_pipeline_proof_action" model="ir.actions.act_window">
+            <field name="name">Armenia AI RAG Pipeline Proofs</field>
+            <field name="res_model">l10n_am.ai.rag.pipeline.proof</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="ai_rag_pipeline_proof_search"/>
+        </record>
+
+        <record id="ai_rag_pipeline_proof_run_action" model="ir.actions.server">
+            <field name="name">Run Sample RAG Proof</field>
+            <field name="model_id" ref="model_l10n_am_ai_rag_pipeline_proof"/>
+            <field name="state">code</field>
+            <field name="code">action = env['l10n_am.ai.rag.pipeline.proof'].action_run_sample_rag_pipeline_proof()</field>
+        </record>
+
         <record id="ai_copilot_request_action" model="ir.actions.act_window">
             <field name="name">Armenia AI Copilot Requests</field>
             <field name="res_model">l10n_am.ai.copilot.request</field>
@@ -633,6 +811,24 @@
                   action="ai_memory_reference_action"
                   groups="account.group_account_manager"
                   sequence="20"/>
+        <menuitem id="ai_rag_snippet_menu"
+                  name="RAG Snippets"
+                  parent="ai_copilot_menu"
+                  action="ai_rag_snippet_action"
+                  groups="account.group_account_manager"
+                  sequence="21"/>
+        <menuitem id="ai_rag_pipeline_proof_run_menu"
+                  name="Run Sample RAG Proof"
+                  parent="ai_copilot_menu"
+                  action="ai_rag_pipeline_proof_run_action"
+                  groups="account.group_account_manager"
+                  sequence="22"/>
+        <menuitem id="ai_rag_pipeline_proof_menu"
+                  name="RAG Pipeline Proofs"
+                  parent="ai_copilot_menu"
+                  action="ai_rag_pipeline_proof_action"
+                  groups="account.group_account_manager"
+                  sequence="23"/>
         <menuitem id="ai_copilot_request_menu"
                   name="Copilot Requests"
                   parent="ai_copilot_menu"

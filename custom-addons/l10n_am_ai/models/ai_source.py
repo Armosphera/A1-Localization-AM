@@ -33,6 +33,10 @@ def detect_language(text):
     return "en"
 
 
+def _tokenize(text):
+    return re.findall(r"[\w԰-֏]+", (text or "").lower(), flags=re.UNICODE)
+
+
 class ArmeniaAISource(models.Model):
     _name = "l10n_am.ai.source"
     _description = "Armenia AI Source"
@@ -394,6 +398,333 @@ class ArmeniaAIMemoryReference(models.Model):
     reference_key = fields.Char(required=True)
     summary = fields.Text()
     approved_for_rag = fields.Boolean(default=False)
+
+
+class ArmeniaAIRAGSnippet(models.Model):
+    _name = "l10n_am.ai.rag.snippet"
+    _description = "Armenia AI RAG Snippet"
+    _order = "source_authority_rank, title, id"
+
+    name = fields.Char(required=True)
+    source_id = fields.Many2one("l10n_am.ai.source", required=True, ondelete="cascade", index=True)
+    source_authority_rank = fields.Integer(related="source_id.authority_rank", store=True, readonly=True)
+    source_url = fields.Char(related="source_id.url", readonly=True)
+    title = fields.Char(required=True)
+    language = fields.Selection(
+        [
+            ("hy", "Armenian"),
+            ("ru", "Russian"),
+            ("en", "English"),
+        ],
+        required=True,
+        default="hy",
+    )
+    topic = fields.Selection(
+        [
+            ("accounting", "Accounting"),
+            ("tax", "Tax"),
+            ("chart", "Chart of accounts"),
+            ("external_finance", "External finance import"),
+            ("other", "Other"),
+        ],
+        required=True,
+        default="tax",
+    )
+    body = fields.Text(required=True)
+    approved_for_rag = fields.Boolean(default=False)
+    temporary_proof_token = fields.Char(index=True, readonly=True)
+
+    @api.model
+    def _retrieve_sample_snippets(self, question, temporary_proof_token, limit=3):
+        question_tokens = set(_tokenize(question))
+        snippets = self.search([
+            ("temporary_proof_token", "=", temporary_proof_token),
+            ("approved_for_rag", "=", True),
+        ])
+        scored = []
+        for snippet in snippets:
+            haystack = " ".join(filter(None, [
+                snippet.name,
+                snippet.title,
+                snippet.topic,
+                snippet.body,
+                snippet.source_id.name,
+            ]))
+            score = len(question_tokens.intersection(_tokenize(haystack)))
+            if score:
+                scored.append((score, snippet.source_id.authority_rank or 9999, snippet.title or "", snippet.id))
+        scored.sort(key=lambda row: (-row[0], row[1], row[2], row[3]))
+        return self.browse([snippet_id for _score, _rank, _title, snippet_id in scored[:limit]])
+
+
+class ArmeniaAIRAGPipelineProof(models.Model):
+    _name = "l10n_am.ai.rag.pipeline.proof"
+    _description = "Armenia AI RAG Pipeline Proof"
+    _order = "run_at desc, id desc"
+
+    name = fields.Char(required=True, default=lambda self: _("Armenia AI sample RAG proof"))
+    run_at = fields.Datetime(required=True, default=fields.Datetime.now, readonly=True)
+    state = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("passed", "Passed"),
+            ("failed", "Failed"),
+        ],
+        required=True,
+        default="draft",
+        readonly=True,
+    )
+    question = fields.Text(readonly=True)
+    embedding_model_id = fields.Char(readonly=True)
+    generation_model_id = fields.Char(readonly=True)
+    temporary_sources_created = fields.Integer(readonly=True)
+    temporary_backends_created = fields.Integer(readonly=True)
+    temporary_snippets_created = fields.Integer(readonly=True)
+    temporary_requests_created = fields.Integer(readonly=True)
+    retrieved_snippet_count = fields.Integer(readonly=True)
+    retrieved_source_summary = fields.Text(readonly=True)
+    request_ready = fields.Boolean(readonly=True)
+    retrieval_executed = fields.Boolean(readonly=True)
+    official_source_first = fields.Boolean(readonly=True)
+    cleanup_confirmed = fields.Boolean(readonly=True)
+    source_count_delta = fields.Integer(readonly=True)
+    backend_count_delta = fields.Integer(readonly=True)
+    snippet_count_delta = fields.Integer(readonly=True)
+    request_count_delta = fields.Integer(readonly=True)
+    response_count_delta = fields.Integer(readonly=True)
+    tool_call_count_delta = fields.Integer(readonly=True)
+    account_move_count_delta = fields.Integer(readonly=True)
+    account_move_line_count_delta = fields.Integer(readonly=True)
+    crawl_attempted = fields.Boolean(readonly=True, default=False)
+    index_attempted = fields.Boolean(readonly=True, default=False)
+    embedding_model_call_attempted = fields.Boolean(readonly=True, default=False)
+    generation_model_call_attempted = fields.Boolean(readonly=True, default=False)
+    accounting_record_mutation_attempted = fields.Boolean(readonly=True, default=False)
+    journal_posting_attempted = fields.Boolean(readonly=True, default=False)
+    filing_submission_attempted = fields.Boolean(readonly=True, default=False)
+    result_message = fields.Text(readonly=True)
+
+    _COUNT_MODELS = {
+        "source": "l10n_am.ai.source",
+        "backend": "l10n_am.ai.backend",
+        "snippet": "l10n_am.ai.rag.snippet",
+        "request": "l10n_am.ai.copilot.request",
+        "response": "l10n_am.ai.copilot.response",
+        "tool_call": "l10n_am.ai.copilot.tool.call",
+        "account_move": "account.move",
+        "account_move_line": "account.move.line",
+    }
+
+    @api.model
+    def action_run_sample_rag_pipeline_proof(self):
+        proof = self.create({
+            "name": _("Armenia AI sample RAG proof"),
+            "run_at": fields.Datetime.now(),
+        })
+        proof._run_sample_rag_pipeline_proof()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Armenia AI Sample RAG Proof"),
+            "res_model": self._name,
+            "res_id": proof.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def _run_sample_rag_pipeline_proof(self):
+        self.ensure_one()
+        Source = self.env["l10n_am.ai.source"].sudo()
+        Backend = self.env["l10n_am.ai.backend"].sudo()
+        Snippet = self.env["l10n_am.ai.rag.snippet"].sudo()
+        Request = self.env["l10n_am.ai.copilot.request"].sudo()
+
+        embedding_model = "Metric-AI/armenian-text-embeddings-2-base"
+        generation_model = "Tweeties/tweety-7b-armenian-v24a"
+        question = "Ինչպես ստուգել ԱԱՀ շահութահարկ հաշվապահական հաշվետվությունները"
+        proof_token = f"sample-rag-proof-{self.id}"
+        before_counts = self._collect_counts()
+        temp_sources = Source.browse()
+        temp_backends = Backend.browse()
+        temp_snippets = Snippet.browse()
+        temp_request = Request.browse()
+        retrieved = Snippet.browse()
+        request_ready = False
+        retrieved_summary = ""
+        official_source_first = False
+        error_message = ""
+
+        try:
+            temp_sources = Source.create([
+                {
+                    "name": "synthetic official tax source",
+                    "url": "urn:l10n-am-ai-proof:official-tax",
+                    "source_type": "tax_authority",
+                    "authority_rank": 1,
+                    "crawl_allowed": True,
+                    "index_allowed": True,
+                    "approval_status": "approved",
+                    "robots_review_status": "not_required",
+                    "storage_policy": "snippets",
+                    "notes": "Temporary synthetic source for the self-cleaning RAG proof.",
+                },
+                {
+                    "name": "synthetic official law source",
+                    "url": "urn:l10n-am-ai-proof:official-law",
+                    "source_type": "law",
+                    "authority_rank": 2,
+                    "crawl_allowed": True,
+                    "index_allowed": True,
+                    "approval_status": "approved",
+                    "robots_review_status": "not_required",
+                    "storage_policy": "snippets",
+                    "notes": "Temporary synthetic source for the self-cleaning RAG proof.",
+                },
+                {
+                    "name": "synthetic accounting commentary",
+                    "url": "urn:l10n-am-ai-proof:commentary",
+                    "source_type": "commentary",
+                    "authority_rank": 50,
+                    "crawl_allowed": True,
+                    "index_allowed": True,
+                    "approval_status": "approved",
+                    "robots_review_status": "not_required",
+                    "storage_policy": "snippets",
+                    "notes": "Temporary synthetic source for the self-cleaning RAG proof.",
+                },
+            ])
+            temp_backends = Backend.create([
+                {
+                    "name": "Synthetic ATE-2 embedding backend",
+                    "backend_type": "local_model",
+                    "role": "embedding",
+                    "model_id": embedding_model,
+                    "approval_status": "approved",
+                    "local_only": True,
+                    "network_allowed": False,
+                    "model_calls_allowed": True,
+                    "notes": "Temporary backend metadata only; no embedding call is executed.",
+                },
+                {
+                    "name": "Synthetic Tweeties generation backend",
+                    "backend_type": "local_model",
+                    "role": "generation",
+                    "model_id": generation_model,
+                    "approval_status": "approved",
+                    "local_only": True,
+                    "network_allowed": False,
+                    "model_calls_allowed": True,
+                    "notes": "Temporary backend metadata only; no generation call is executed.",
+                },
+            ])
+            temp_snippets = Snippet.create([
+                {
+                    "name": "Synthetic official VAT snippet",
+                    "source_id": temp_sources[0].id,
+                    "title": "ԱԱՀ ստուգման կարգ",
+                    "language": "hy",
+                    "topic": "tax",
+                    "body": "ԱԱՀ հաշվարկի ստուգումը կապվում է հաշվապահական տվյալների եւ հարկային հաշվետվությունների համադրման հետ:",
+                    "approved_for_rag": True,
+                    "temporary_proof_token": proof_token,
+                },
+                {
+                    "name": "Synthetic official profit tax snippet",
+                    "source_id": temp_sources[1].id,
+                    "title": "Շահութահարկի տվյալներ",
+                    "language": "hy",
+                    "topic": "tax",
+                    "body": "Շահութահարկ հաշվարկելիս պետք է համադրել ծախսերի, եկամուտների եւ հաշվապահական գրանցումների հիմքերը:",
+                    "approved_for_rag": True,
+                    "temporary_proof_token": proof_token,
+                },
+                {
+                    "name": "Synthetic accounting reconciliation snippet",
+                    "source_id": temp_sources[2].id,
+                    "title": "Հաշվապահական համադրում",
+                    "language": "hy",
+                    "topic": "accounting",
+                    "body": "Ֆինանսական վերլուծության համար փորձնական մնացորդը եւ գլխավոր գիրքը պետք է համադրվեն առանց Odoo-ում գրանցումներ ստեղծելու:",
+                    "approved_for_rag": True,
+                    "temporary_proof_token": proof_token,
+                },
+            ])
+            temp_request = Request.create({
+                "name": "Synthetic RAG proof request",
+                "requested_language": "hy",
+                "topic": "tax",
+                "question": question,
+            })
+            temp_request.action_prepare_policy_packet()
+            request_ready = temp_request.state == "ready"
+            retrieved = Snippet._retrieve_sample_snippets(question, proof_token, limit=3)
+            retrieved_summary = "\n".join(
+                f"{snippet.source_id.authority_rank} | {snippet.source_id.name} | {snippet.title}"
+                for snippet in retrieved
+            )
+            official_source_first = bool(retrieved and retrieved[0].source_id.authority_rank == 1)
+        except Exception as exc:  # pragma: no cover - failure path is recorded for the operator.
+            error_message = str(exc)
+        finally:
+            for records in (temp_request, temp_snippets, temp_backends, temp_sources):
+                if records:
+                    records.exists().unlink()
+
+        after_counts = self._collect_counts()
+        deltas = {key: after_counts[key] - before_counts[key] for key in before_counts}
+        cleanup_confirmed = all(delta == 0 for delta in deltas.values())
+        proof_passed = (
+            not error_message
+            and request_ready
+            and bool(retrieved)
+            and len(retrieved) >= 2
+            and official_source_first
+            and cleanup_confirmed
+        )
+        self.write({
+            "state": "passed" if proof_passed else "failed",
+            "question": question,
+            "embedding_model_id": embedding_model,
+            "generation_model_id": generation_model,
+            "temporary_sources_created": len(temp_sources),
+            "temporary_backends_created": len(temp_backends),
+            "temporary_snippets_created": len(temp_snippets),
+            "temporary_requests_created": 1 if temp_request else 0,
+            "retrieved_snippet_count": len(retrieved),
+            "retrieved_source_summary": retrieved_summary,
+            "request_ready": request_ready,
+            "retrieval_executed": bool(retrieved),
+            "official_source_first": official_source_first,
+            "cleanup_confirmed": cleanup_confirmed,
+            "source_count_delta": deltas["source"],
+            "backend_count_delta": deltas["backend"],
+            "snippet_count_delta": deltas["snippet"],
+            "request_count_delta": deltas["request"],
+            "response_count_delta": deltas["response"],
+            "tool_call_count_delta": deltas["tool_call"],
+            "account_move_count_delta": deltas["account_move"],
+            "account_move_line_count_delta": deltas["account_move_line"],
+            "crawl_attempted": False,
+            "index_attempted": False,
+            "embedding_model_call_attempted": False,
+            "generation_model_call_attempted": False,
+            "accounting_record_mutation_attempted": False,
+            "journal_posting_attempted": False,
+            "filing_submission_attempted": False,
+            "result_message": (
+                _(
+                    "Synthetic RAG proof passed. Temporary sources, backends, snippets, and request were deleted. "
+                    "No crawl, indexing, model call, accounting mutation, journal posting, or filing submission occurred."
+                )
+                if proof_passed else
+                _("Synthetic RAG proof failed: %(error)s", error=error_message or _("proof conditions were not met"))
+            ),
+        })
+
+    def _collect_counts(self):
+        return {
+            key: self.env[model_name].sudo().search_count([])
+            for key, model_name in self._COUNT_MODELS.items()
+        }
 
 
 class ArmeniaAIBackend(models.Model):

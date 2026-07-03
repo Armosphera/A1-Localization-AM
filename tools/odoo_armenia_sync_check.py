@@ -25,6 +25,7 @@ CUSTOM_MODULES = (
     "l10n_am_bank_import",
     "l10n_am_tax",
     "l10n_am_einvoice",
+    "l10n_am_release",
 )
 CHART_REQUIRED_ACCOUNT_XMLIDS = (
     "am_account_1110",
@@ -51,6 +52,7 @@ EXPECTED_CUSTOM_TABLES = (
     "l10n_am_chart_source",
     "l10n_am_chart_source_line",
     "l10n_am_chart_load_proof",
+    "l10n_am_chart_approval_packet",
     "l10n_am_tax_report_mapping",
     "l10n_am_tax_return",
     "l10n_am_tax_return_line",
@@ -59,6 +61,8 @@ EXPECTED_CUSTOM_TABLES = (
     "l10n_am_tax_employee_wizard",
     "l10n_am_ai_source",
     "l10n_am_ai_source_approval_packet",
+    "l10n_am_ai_rag_snippet",
+    "l10n_am_ai_rag_pipeline_proof",
     "l10n_am_ai_backend",
     "l10n_am_ai_memory_reference",
     "l10n_am_ai_readiness_check",
@@ -96,6 +100,9 @@ EXPECTED_CUSTOM_TABLES = (
     "l10n_am_einvoice_document",
     "l10n_am_einvoice_document_line",
     "l10n_am_einvoice_generate_wizard",
+    "l10n_am_release",
+    "l10n_am_release_line",
+    "l10n_am_release_snapshot_wizard",
 )
 
 
@@ -493,6 +500,43 @@ def collect_runtime(root: Path) -> dict:
             coalesce((select filing_submission_allowed::text from l10n_am_ai_provider_policy order by last_evaluated_at desc nulls last, id desc limit 1), 'false')
         """,
     )
+    ai_rag_pipeline_proof_result = docker_psql(
+        root,
+        """
+        select
+            (select count(*)::int from l10n_am_ai_rag_pipeline_proof),
+            (select count(*)::int from l10n_am_ai_rag_pipeline_proof where state = 'passed'),
+            (select count(*)::int from l10n_am_ai_rag_snippet),
+            coalesce((select id::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select state from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), ''),
+            coalesce((select embedding_model_id from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), ''),
+            coalesce((select generation_model_id from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), ''),
+            coalesce((select temporary_sources_created::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select temporary_backends_created::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select temporary_snippets_created::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select temporary_requests_created::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select retrieved_snippet_count::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select request_ready::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), 'false'),
+            coalesce((select retrieval_executed::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), 'false'),
+            coalesce((select official_source_first::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), 'false'),
+            coalesce((select cleanup_confirmed::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), 'false'),
+            coalesce((select source_count_delta::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select backend_count_delta::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select snippet_count_delta::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select request_count_delta::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select response_count_delta::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select tool_call_count_delta::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select account_move_count_delta::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select account_move_line_count_delta::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select crawl_attempted::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), 'false'),
+            coalesce((select index_attempted::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), 'false'),
+            coalesce((select embedding_model_call_attempted::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), 'false'),
+            coalesce((select generation_model_call_attempted::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), 'false'),
+            coalesce((select accounting_record_mutation_attempted::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), 'false'),
+            coalesce((select journal_posting_attempted::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), 'false'),
+            coalesce((select filing_submission_attempted::text from l10n_am_ai_rag_pipeline_proof order by run_at desc nulls last, id desc limit 1), 'false')
+        """,
+    )
     chart_result = docker_psql(
         root,
         """
@@ -516,6 +560,30 @@ def collect_runtime(root: Path) -> dict:
             coalesce((select pos_receivable_code from l10n_am_chart_load_proof order by run_at desc nulls last, id desc limit 1), ''),
             coalesce((select sale_tax_name from l10n_am_chart_load_proof order by run_at desc nulls last, id desc limit 1), ''),
             coalesce((select purchase_tax_name from l10n_am_chart_load_proof order by run_at desc nulls last, id desc limit 1), '')
+        """,
+    )
+    chart_approval_packet_result = docker_psql(
+        root,
+        """
+        select
+            (select count(*)::int from l10n_am_chart_approval_packet),
+            (select count(*)::int from l10n_am_chart_approval_packet where state = 'blocked'),
+            (select count(*)::int from l10n_am_chart_approval_packet where state = 'ready_for_source_apply'),
+            (select count(*)::int from l10n_am_chart_approval_packet where state = 'applied_to_source'),
+            (select count(*)::int from l10n_am_chart_approval_packet where accountant_approval_status = 'approved'),
+            (select count(*)::int from l10n_am_chart_approval_packet where cpa_review_status = 'approved'),
+            (select count(*)::int from l10n_am_chart_approval_packet where tax_mapping_review_status = 'approved'),
+            (select count(*)::int from l10n_am_chart_approval_packet where source_write_applied),
+            coalesce((select state from l10n_am_chart_approval_packet order by last_evaluated_at desc nulls last, id desc limit 1), ''),
+            coalesce((select account_template_rows::text from l10n_am_chart_approval_packet order by last_evaluated_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select tax_template_rows::text from l10n_am_chart_approval_packet order by last_evaluated_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select missing_required_code_count::text from l10n_am_chart_approval_packet order by last_evaluated_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select non_digit_code_count::text from l10n_am_chart_approval_packet order by last_evaluated_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select non_4_digit_code_count::text from l10n_am_chart_approval_packet order by last_evaluated_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select duplicate_code_count::text from l10n_am_chart_approval_packet order by last_evaluated_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select account_account_count_delta::text from l10n_am_chart_approval_packet order by last_evaluated_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select account_tax_count_delta::text from l10n_am_chart_approval_packet order by last_evaluated_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select journal_posting_attempted::text from l10n_am_chart_approval_packet order by last_evaluated_at desc nulls last, id desc limit 1), 'false')
         """,
     )
     tax_report_mappings_result = docker_psql(
@@ -819,6 +887,27 @@ def collect_runtime(root: Path) -> dict:
             (select count(*)::int from l10n_am_bank_statement_match)
         """,
     )
+    release_result = docker_psql(
+        root,
+        """
+        select
+            (select count(*)::int from l10n_am_release),
+            (select count(*)::int from l10n_am_release_line),
+            coalesce((select id::text from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select state from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), ''),
+            coalesce((select version from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), ''),
+            coalesce((select module_count::text from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select test_count_total::text from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select source_file_count::text from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select total_python_loc::text from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select version_aligned_count::text from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select version_mismatch_count::text from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select missing_filesystem_count::text from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select account_move_count_delta::text from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select account_account_count_delta::text from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select account_tax_count_delta::text from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), '0')
+        """,
+    )
 
     return {
         "odoo_version": version["stdout"] if version["ok"] else "",
@@ -829,6 +918,30 @@ def collect_runtime(root: Path) -> dict:
         "missing_custom_tables": sorted(set(EXPECTED_CUSTOM_TABLES) - set(existing_tables)),
         "table_query_ok": tables_result["ok"],
         "ai_sources": row_or_empty(ai_sources_result, ["total", "ready", "approved", "crawl_allowed", "index_allowed"]),
+        "ai_source_approval_packets": row_or_empty(
+            ai_source_approval_packets_result,
+            [
+                "total",
+                "distinct_sources",
+                "blocked",
+                "ready_for_source_update",
+                "applied_to_source",
+                "owner_approved",
+                "legal_approved",
+                "robots_allowed",
+                "storage_enabled",
+                "crawl_policy_enabled",
+                "index_policy_enabled",
+                "source_write_applied",
+                "crawl_attempted",
+                "index_attempted",
+                "model_calls_attempted",
+                "credentials_stored",
+                "accounting_record_mutation_allowed",
+                "journal_posting_allowed",
+                "filing_submission_allowed",
+            ],
+        ),
         "ai_backends": row_or_empty(ai_backends_result, ["total", "ready", "ready_embedding", "ready_generation", "model_calls_allowed"]),
         "ai_copilot_requests": row_or_empty(
             ai_copilot_result,
@@ -871,6 +984,42 @@ def collect_runtime(root: Path) -> dict:
                 "latest_filing_submission_allowed",
             ],
         ),
+        "ai_rag_pipeline_proof": row_or_empty(
+            ai_rag_pipeline_proof_result,
+            [
+                "total",
+                "passed",
+                "snippet_rows",
+                "latest_id",
+                "latest_state",
+                "latest_embedding_model_id",
+                "latest_generation_model_id",
+                "latest_temporary_sources_created",
+                "latest_temporary_backends_created",
+                "latest_temporary_snippets_created",
+                "latest_temporary_requests_created",
+                "latest_retrieved_snippet_count",
+                "latest_request_ready",
+                "latest_retrieval_executed",
+                "latest_official_source_first",
+                "latest_cleanup_confirmed",
+                "latest_source_count_delta",
+                "latest_backend_count_delta",
+                "latest_snippet_count_delta",
+                "latest_request_count_delta",
+                "latest_response_count_delta",
+                "latest_tool_call_count_delta",
+                "latest_account_move_count_delta",
+                "latest_account_move_line_count_delta",
+                "latest_crawl_attempted",
+                "latest_index_attempted",
+                "latest_embedding_model_call_attempted",
+                "latest_generation_model_call_attempted",
+                "latest_accounting_record_mutation_attempted",
+                "latest_journal_posting_attempted",
+                "latest_filing_submission_attempted",
+            ],
+        ),
         "chart_sources": row_or_empty(chart_result, ["total", "validated", "accountant_approved_validated"]),
         "chart_load_proof": row_or_empty(
             chart_load_proof_result,
@@ -885,6 +1034,29 @@ def collect_runtime(root: Path) -> dict:
                 "latest_pos_receivable_code",
                 "latest_sale_tax_name",
                 "latest_purchase_tax_name",
+            ],
+        ),
+        "chart_approval_packets": row_or_empty(
+            chart_approval_packet_result,
+            [
+                "total",
+                "blocked",
+                "ready_for_source_apply",
+                "applied_to_source",
+                "accountant_approved",
+                "cpa_approved",
+                "tax_mapping_approved",
+                "source_write_applied",
+                "latest_state",
+                "latest_account_template_rows",
+                "latest_tax_template_rows",
+                "latest_missing_required_code_count",
+                "latest_non_digit_code_count",
+                "latest_non_4_digit_code_count",
+                "latest_duplicate_code_count",
+                "latest_account_account_count_delta",
+                "latest_account_tax_count_delta",
+                "latest_journal_posting_attempted",
             ],
         ),
         "tax_report_mappings": row_or_empty(
@@ -1058,15 +1230,38 @@ def collect_runtime(root: Path) -> dict:
                 "matches",
             ],
         ),
+        "release_snapshot": row_or_empty(
+            release_result,
+            [
+                "total",
+                "line_rows",
+                "latest_id",
+                "latest_state",
+                "latest_version",
+                "latest_module_count",
+                "latest_test_count_total",
+                "latest_source_file_count",
+                "latest_total_python_loc",
+                "latest_version_aligned_count",
+                "latest_version_mismatch_count",
+                "latest_missing_filesystem_count",
+                "latest_account_move_count_delta",
+                "latest_account_account_count_delta",
+                "latest_account_tax_count_delta",
+            ],
+        ),
         "errors": {
             "modules": modules_result["stderr"],
             "tables": tables_result["stderr"],
             "ai_sources": ai_sources_result["stderr"],
+            "ai_source_approval_packets": ai_source_approval_packets_result["stderr"],
             "ai_backends": ai_backends_result["stderr"],
             "ai_copilot_requests": ai_copilot_result["stderr"],
             "ai_provider_policies": ai_provider_policy_result["stderr"],
+            "ai_rag_pipeline_proof": ai_rag_pipeline_proof_result["stderr"],
             "chart_sources": chart_result["stderr"],
             "chart_load_proof": chart_load_proof_result["stderr"],
+            "chart_approval_packets": chart_approval_packet_result["stderr"],
             "tax_report_mappings": tax_report_mappings_result["stderr"],
             "tax_return_module": tax_return_module_result["stderr"],
             "einvoice_module": einvoice_module_result["stderr"],
@@ -1076,6 +1271,7 @@ def collect_runtime(root: Path) -> dict:
             "external_answer_import_wizard": external_answer_import_wizard_result["stderr"],
             "external_pipeline_proof": external_pipeline_proof_result["stderr"],
             "bank_statement_import": bank_statement_result["stderr"],
+            "release_snapshot": release_result["stderr"],
         },
     }
 
@@ -1250,6 +1446,48 @@ def evaluate(report: dict) -> dict:
             f"pos_receivable={chart_load_proof.get('latest_pos_receivable_code') or 'none'}"
         ),
     )
+    chart_approval_packets = runtime["chart_approval_packets"]
+    chart_packet_accounts = int(chart_approval_packets.get("latest_account_template_rows", 0))
+    chart_packet_taxes = int(chart_approval_packets.get("latest_tax_template_rows", 0))
+    chart_packet_missing_required = int(chart_approval_packets.get("latest_missing_required_code_count", 0))
+    chart_packet_non_digit = int(chart_approval_packets.get("latest_non_digit_code_count", 0))
+    chart_packet_non_4_digit = int(chart_approval_packets.get("latest_non_4_digit_code_count", 0))
+    chart_packet_duplicate = int(chart_approval_packets.get("latest_duplicate_code_count", 0))
+    chart_packet_account_delta = int(chart_approval_packets.get("latest_account_account_count_delta", 0))
+    chart_packet_tax_delta = int(chart_approval_packets.get("latest_account_tax_count_delta", 0))
+    chart_packet_journal_posting = chart_approval_packets.get("latest_journal_posting_attempted") == "true"
+    chart_approval_packet_ok = (
+        chart_approval_packets.get("query_ok")
+        and int(chart_approval_packets.get("total", 0)) >= 1
+        and chart_approval_packets.get("latest_state") in {"blocked", "ready_for_source_apply", "applied_to_source"}
+        and chart_packet_accounts >= 90
+        and chart_packet_taxes >= 4
+        and chart_packet_missing_required == 0
+        and chart_packet_non_digit == 0
+        and chart_packet_non_4_digit == 0
+        and chart_packet_duplicate == 0
+        and chart_packet_account_delta == 0
+        and chart_packet_tax_delta == 0
+        and not chart_packet_journal_posting
+    )
+    add(
+        "chart_accountant_approval_packet_gate",
+        "pass" if chart_approval_packet_ok else "blocked",
+        (
+            f"packets={chart_approval_packets.get('total', 0)}, "
+            f"blocked={chart_approval_packets.get('blocked', 0)}, "
+            f"ready={chart_approval_packets.get('ready_for_source_apply', 0)}, "
+            f"applied={chart_approval_packets.get('applied_to_source', 0)}, "
+            f"accountant_approved={chart_approval_packets.get('accountant_approved', 0)}, "
+            f"cpa_approved={chart_approval_packets.get('cpa_approved', 0)}, "
+            f"tax_mapping_approved={chart_approval_packets.get('tax_mapping_approved', 0)}, "
+            f"accounts={chart_packet_accounts}, taxes={chart_packet_taxes}, "
+            f"missing_required={chart_packet_missing_required}, non_digit={chart_packet_non_digit}, "
+            f"non_4_digit={chart_packet_non_4_digit}, duplicate={chart_packet_duplicate}, "
+            f"account_delta={chart_packet_account_delta}, tax_delta={chart_packet_tax_delta}, "
+            f"journal_posting={chart_approval_packets.get('latest_journal_posting_attempted')}"
+        ),
+    )
     tax_mappings = runtime["tax_report_mappings"]
     tax_mapping_total = int(tax_mappings.get("total", 0))
     tax_mapping_active = int(tax_mappings.get("active", 0))
@@ -1364,6 +1602,42 @@ def evaluate(report: dict) -> dict:
             f"safe_access_rules={einvoice_module.get('safe_document_access_rules', 0)}"
         ),
     )
+    ai_source_approval_packets = runtime["ai_source_approval_packets"]
+    ai_source_approval_packets_ok = (
+        ai_source_approval_packets.get("query_ok")
+        and int(ai_source_approval_packets.get("total", 0)) >= 4
+        and int(ai_source_approval_packets.get("distinct_sources", 0)) >= 4
+        and int(ai_source_approval_packets.get("blocked", 0)) >= 4
+        and int(ai_source_approval_packets.get("source_write_applied", 0)) == 0
+        and int(ai_source_approval_packets.get("crawl_attempted", 0)) == 0
+        and int(ai_source_approval_packets.get("index_attempted", 0)) == 0
+        and int(ai_source_approval_packets.get("model_calls_attempted", 0)) == 0
+        and int(ai_source_approval_packets.get("credentials_stored", 0)) == 0
+        and int(ai_source_approval_packets.get("accounting_record_mutation_allowed", 0)) == 0
+        and int(ai_source_approval_packets.get("journal_posting_allowed", 0)) == 0
+        and int(ai_source_approval_packets.get("filing_submission_allowed", 0)) == 0
+    )
+    add(
+        "ai_rag_source_approval_packet_gate",
+        "pass" if ai_source_approval_packets_ok else "blocked",
+        (
+            f"packets={ai_source_approval_packets.get('total', 0)}, "
+            f"sources={ai_source_approval_packets.get('distinct_sources', 0)}, "
+            f"blocked={ai_source_approval_packets.get('blocked', 0)}, "
+            f"ready_for_source_update={ai_source_approval_packets.get('ready_for_source_update', 0)}, "
+            f"applied={ai_source_approval_packets.get('applied_to_source', 0)}, "
+            f"owner_approved={ai_source_approval_packets.get('owner_approved', 0)}, "
+            f"legal_approved={ai_source_approval_packets.get('legal_approved', 0)}, "
+            f"robots_allowed={ai_source_approval_packets.get('robots_allowed', 0)}, "
+            f"storage_enabled={ai_source_approval_packets.get('storage_enabled', 0)}, "
+            f"crawl_policy_enabled={ai_source_approval_packets.get('crawl_policy_enabled', 0)}, "
+            f"index_policy_enabled={ai_source_approval_packets.get('index_policy_enabled', 0)}, "
+            f"source_write_applied={ai_source_approval_packets.get('source_write_applied', 0)}, "
+            f"crawl_attempted={ai_source_approval_packets.get('crawl_attempted', 0)}, "
+            f"index_attempted={ai_source_approval_packets.get('index_attempted', 0)}, "
+            f"model_calls_attempted={ai_source_approval_packets.get('model_calls_attempted', 0)}"
+        ),
+    )
     ai_sources = runtime["ai_sources"]
     ai_backends = runtime["ai_backends"]
     add(
@@ -1440,6 +1714,66 @@ def evaluate(report: dict) -> dict:
             f"index={ai_provider_policy.get('latest_index_attempted')}, model_call={ai_provider_policy.get('latest_model_calls_attempted')}, "
             f"credentials_stored={ai_provider_policy.get('latest_credentials_stored')}, accounting_mutation_allowed={ai_provider_policy.get('latest_accounting_record_mutation_allowed')}, "
             f"journal_posting_allowed={ai_provider_policy.get('latest_journal_posting_allowed')}, filing_allowed={ai_provider_policy.get('latest_filing_submission_allowed')}"
+        ),
+    )
+    ai_rag_proof = runtime["ai_rag_pipeline_proof"]
+    ai_rag_delta_fields = (
+        "latest_source_count_delta",
+        "latest_backend_count_delta",
+        "latest_snippet_count_delta",
+        "latest_request_count_delta",
+        "latest_response_count_delta",
+        "latest_tool_call_count_delta",
+        "latest_account_move_count_delta",
+        "latest_account_move_line_count_delta",
+    )
+    ai_rag_safety_fields = (
+        "latest_crawl_attempted",
+        "latest_index_attempted",
+        "latest_embedding_model_call_attempted",
+        "latest_generation_model_call_attempted",
+        "latest_accounting_record_mutation_attempted",
+        "latest_journal_posting_attempted",
+        "latest_filing_submission_attempted",
+    )
+    ai_rag_deltas_clean = all(ai_rag_proof.get(field) == "0" for field in ai_rag_delta_fields)
+    ai_rag_safety_clean = all(ai_rag_proof.get(field) == "false" for field in ai_rag_safety_fields)
+    ai_rag_proof_ok = (
+        ai_rag_proof.get("query_ok")
+        and int(ai_rag_proof.get("total", 0)) > 0
+        and int(ai_rag_proof.get("passed", 0)) > 0
+        and ai_rag_proof.get("latest_state") == "passed"
+        and ai_rag_proof.get("latest_embedding_model_id") == "Metric-AI/armenian-text-embeddings-2-base"
+        and ai_rag_proof.get("latest_generation_model_id") == "Tweeties/tweety-7b-armenian-v24a"
+        and int(ai_rag_proof.get("latest_temporary_sources_created", 0)) >= 3
+        and int(ai_rag_proof.get("latest_temporary_backends_created", 0)) >= 2
+        and int(ai_rag_proof.get("latest_temporary_snippets_created", 0)) >= 3
+        and int(ai_rag_proof.get("latest_temporary_requests_created", 0)) >= 1
+        and int(ai_rag_proof.get("latest_retrieved_snippet_count", 0)) >= 2
+        and ai_rag_proof.get("latest_request_ready") == "true"
+        and ai_rag_proof.get("latest_retrieval_executed") == "true"
+        and ai_rag_proof.get("latest_official_source_first") == "true"
+        and ai_rag_proof.get("latest_cleanup_confirmed") == "true"
+        and ai_rag_deltas_clean
+        and ai_rag_safety_clean
+    )
+    add(
+        "ai_rag_sample_pipeline_proof_gate",
+        "pass" if ai_rag_proof_ok else "blocked",
+        (
+            f"proofs={ai_rag_proof.get('total', 0)}, passed={ai_rag_proof.get('passed', 0)}, "
+            f"latest_id={ai_rag_proof.get('latest_id', 0)}, latest={ai_rag_proof.get('latest_state') or 'none'}, "
+            f"embedding={ai_rag_proof.get('latest_embedding_model_id') or 'none'}, "
+            f"generation={ai_rag_proof.get('latest_generation_model_id') or 'none'}, "
+            f"temp_sources={ai_rag_proof.get('latest_temporary_sources_created', 0)}, "
+            f"temp_backends={ai_rag_proof.get('latest_temporary_backends_created', 0)}, "
+            f"temp_snippets={ai_rag_proof.get('latest_temporary_snippets_created', 0)}, "
+            f"retrieved={ai_rag_proof.get('latest_retrieved_snippet_count', 0)}, "
+            f"request_ready={ai_rag_proof.get('latest_request_ready')}, "
+            f"official_first={ai_rag_proof.get('latest_official_source_first')}, "
+            f"cleanup={ai_rag_proof.get('latest_cleanup_confirmed')}, "
+            f"deltas_clean={ai_rag_deltas_clean}, safety_clean={ai_rag_safety_clean}, "
+            f"persistent_snippets={ai_rag_proof.get('snippet_rows', 0)}"
         ),
     )
     external = runtime["external_finance"]
@@ -1758,13 +2092,16 @@ def render_markdown(report: dict) -> str:
             f"- Chart development integrity: duplicate code groups `{report['filesystem']['chart_template_files'].get('duplicate_code_groups', 0)}`, non-digit codes `{report['filesystem']['chart_template_files'].get('non_digit_codes', 0)}`, non-4-digit codes `{report['filesystem']['chart_template_files'].get('non_4_digit_codes', 0)}`, required accounts `{report['filesystem']['chart_template_files'].get('required_accounts_present', 0)}/10`, required taxes `{report['filesystem']['chart_template_files'].get('required_taxes_present', 0)}/2`, required families `{report['filesystem']['chart_template_files'].get('required_families_present', 0)}/6`, group overlaps `{report['filesystem']['chart_template_files'].get('group_overlap_pairs', 0)}`, tax-country mismatches `{report['filesystem']['chart_template_files'].get('tax_country_mismatches', 0)}`.",
             f"- Chart source candidates: `{report['runtime']['chart_sources'].get('total', 0)}` total, `{report['runtime']['chart_sources'].get('accountant_approved_validated', 0)}` accountant-approved validated.",
             f"- Chart load proof: `{report['runtime']['chart_load_proof'].get('total', 0)}` proof records, latest `{report['runtime']['chart_load_proof'].get('latest_state') or 'none'}`, chart `{report['runtime']['chart_load_proof'].get('latest_chart_template_code') or 'none'}`, accounts `{report['runtime']['chart_load_proof'].get('latest_account_count', 0)}`, taxes `{report['runtime']['chart_load_proof'].get('latest_tax_count', 0)}`, missing required codes `{report['runtime']['chart_load_proof'].get('latest_missing_required_code_count', 0)}`, rollback confirmed `{report['runtime']['chart_load_proof'].get('latest_rollback_confirmed')}`.",
+            f"- Chart approval packets: `{report['runtime']['chart_approval_packets'].get('total', 0)}` total, blocked `{report['runtime']['chart_approval_packets'].get('blocked', 0)}`, ready `{report['runtime']['chart_approval_packets'].get('ready_for_source_apply', 0)}`, applied `{report['runtime']['chart_approval_packets'].get('applied_to_source', 0)}`, latest `{report['runtime']['chart_approval_packets'].get('latest_state') or 'none'}`, accounts `{report['runtime']['chart_approval_packets'].get('latest_account_template_rows', 0)}`, taxes `{report['runtime']['chart_approval_packets'].get('latest_tax_template_rows', 0)}`, missing required codes `{report['runtime']['chart_approval_packets'].get('latest_missing_required_code_count', 0)}`, account delta `{report['runtime']['chart_approval_packets'].get('latest_account_account_count_delta', 0)}`, tax delta `{report['runtime']['chart_approval_packets'].get('latest_account_tax_count_delta', 0)}`, journal posting `{report['runtime']['chart_approval_packets'].get('latest_journal_posting_attempted')}`.",
             f"- Tax report mappings: `{report['runtime']['tax_report_mappings'].get('total', 0)}` total, `{report['runtime']['tax_report_mappings'].get('vat', 0)}` VAT, `{report['runtime']['tax_report_mappings'].get('profit_tax', 0)}` profit tax, `{report['runtime']['tax_report_mappings'].get('employee_income_tax', 0)}` employee withholding, `{report['runtime']['tax_report_mappings'].get('needs_cpa_review', 0)}` needs CPA review, `{report['runtime']['tax_report_mappings'].get('approved', 0)}` approved, native account reports implemented `{report['runtime']['tax_report_mappings'].get('account_report_implemented', 0)}`.",
             f"- Tax return audit-only module: return models `{report['runtime']['tax_return_module'].get('return_models', 0)}`, line models `{report['runtime']['tax_return_module'].get('return_line_models', 0)}`, safety fields `{report['runtime']['tax_return_module'].get('safety_fields', 0)}`, filed state options `{report['runtime']['tax_return_module'].get('filed_state_options', 0)}`, report actions `{report['runtime']['tax_return_module'].get('report_actions', 0)}`, report templates `{report['runtime']['tax_return_module'].get('report_templates', 0)}`, wizard actions `{report['runtime']['tax_return_module'].get('wizard_actions', 0)}`, wizard views `{report['runtime']['tax_return_module'].get('wizard_views', 0)}`, unblocked rows `{report['runtime']['tax_return_module'].get('unblocked_return_rows', 0)}`, filing attempted rows `{report['runtime']['tax_return_module'].get('filing_attempted_rows', 0)}`.",
             f"- E-invoice local generator: document models `{report['runtime']['einvoice_module'].get('document_models', 0)}`, UBL generator models `{report['runtime']['einvoice_module'].get('ubl_generator_models', 0)}`, safety fields `{report['runtime']['einvoice_module'].get('safety_fields', 0)}`, documents `{report['runtime']['einvoice_module'].get('document_rows', 0)}`, operator-upload rows `{report['runtime']['einvoice_module'].get('operator_upload_rows', 0)}`, unblocked rows `{report['runtime']['einvoice_module'].get('unblocked_document_rows', 0)}`, SRC attempts `{report['runtime']['einvoice_module'].get('src_submission_attempted_rows', 0)}`, PKI attempts `{report['runtime']['einvoice_module'].get('pki_signing_attempted_rows', 0)}`, provider-upload attempts `{report['runtime']['einvoice_module'].get('provider_upload_attempted_rows', 0)}`, wizard actions `{report['runtime']['einvoice_module'].get('wizard_actions', 0)}`, safe access rules `{report['runtime']['einvoice_module'].get('safe_document_access_rules', 0)}`.",
             f"- AI sources: `{report['runtime']['ai_sources'].get('total', 0)}` total, `{report['runtime']['ai_sources'].get('ready', 0)}` ready, crawl allowed `{report['runtime']['ai_sources'].get('crawl_allowed', 0)}`, index allowed `{report['runtime']['ai_sources'].get('index_allowed', 0)}`.",
+            f"- AI RAG source approval packets: `{report['runtime']['ai_source_approval_packets'].get('total', 0)}` total, `{report['runtime']['ai_source_approval_packets'].get('distinct_sources', 0)}` sources, blocked `{report['runtime']['ai_source_approval_packets'].get('blocked', 0)}`, ready for source update `{report['runtime']['ai_source_approval_packets'].get('ready_for_source_update', 0)}`, applied `{report['runtime']['ai_source_approval_packets'].get('applied_to_source', 0)}`, source writes applied `{report['runtime']['ai_source_approval_packets'].get('source_write_applied', 0)}`, crawl attempted `{report['runtime']['ai_source_approval_packets'].get('crawl_attempted', 0)}`, index attempted `{report['runtime']['ai_source_approval_packets'].get('index_attempted', 0)}`, model calls attempted `{report['runtime']['ai_source_approval_packets'].get('model_calls_attempted', 0)}`.",
             f"- AI backends: `{report['runtime']['ai_backends'].get('total', 0)}` total, `{report['runtime']['ai_backends'].get('ready', 0)}` ready, model calls allowed `{report['runtime']['ai_backends'].get('model_calls_allowed', 0)}`.",
             f"- AI copilot requests: `{report['runtime']['ai_copilot_requests'].get('total', 0)}` total, latest `{report['runtime']['ai_copilot_requests'].get('latest_state') or 'none'}`, ready sources `{report['runtime']['ai_copilot_requests'].get('latest_ready_source_count', 0)}`, embedding `{report['runtime']['ai_copilot_requests'].get('latest_ready_embedding_backend_count', 0)}`, generation `{report['runtime']['ai_copilot_requests'].get('latest_ready_generation_backend_count', 0)}`, model call attempted `{report['runtime']['ai_copilot_requests'].get('latest_model_calls_attempted')}`, crawl attempted `{report['runtime']['ai_copilot_requests'].get('latest_crawl_attempted')}`, index attempted `{report['runtime']['ai_copilot_requests'].get('latest_index_attempted')}`, accounting mutation attempted `{report['runtime']['ai_copilot_requests'].get('latest_accounting_record_mutation_attempted')}`, journal posting attempted `{report['runtime']['ai_copilot_requests'].get('latest_journal_posting_attempted')}`, filing attempted `{report['runtime']['ai_copilot_requests'].get('latest_filing_submission_attempted')}`.",
             f"- AI provider policies: `{report['runtime']['ai_provider_policies'].get('total', 0)}` total, latest `{report['runtime']['ai_provider_policies'].get('latest_state') or 'none'}`, source policy `{report['runtime']['ai_provider_policies'].get('latest_source_policy_status') or 'none'}`, backend policy `{report['runtime']['ai_provider_policies'].get('latest_backend_policy_status') or 'none'}`, ready sources `{report['runtime']['ai_provider_policies'].get('latest_ready_source_count', 0)}`, embedding `{report['runtime']['ai_provider_policies'].get('latest_ready_embedding_backend_count', 0)}`, generation `{report['runtime']['ai_provider_policies'].get('latest_ready_generation_backend_count', 0)}`, enterprise `{report['runtime']['ai_provider_policies'].get('latest_ready_enterprise_backend_count', 0)}`, crawl attempted `{report['runtime']['ai_provider_policies'].get('latest_crawl_attempted')}`, index attempted `{report['runtime']['ai_provider_policies'].get('latest_index_attempted')}`, model call attempted `{report['runtime']['ai_provider_policies'].get('latest_model_calls_attempted')}`, credentials stored `{report['runtime']['ai_provider_policies'].get('latest_credentials_stored')}`, accounting mutation allowed `{report['runtime']['ai_provider_policies'].get('latest_accounting_record_mutation_allowed')}`, journal posting allowed `{report['runtime']['ai_provider_policies'].get('latest_journal_posting_allowed')}`, filing allowed `{report['runtime']['ai_provider_policies'].get('latest_filing_submission_allowed')}`.",
+            f"- AI RAG sample proof: `{report['runtime']['ai_rag_pipeline_proof'].get('total', 0)}` proof records, latest `{report['runtime']['ai_rag_pipeline_proof'].get('latest_state') or 'none'}`, id `{report['runtime']['ai_rag_pipeline_proof'].get('latest_id', 0)}`, embedding `{report['runtime']['ai_rag_pipeline_proof'].get('latest_embedding_model_id') or 'none'}`, generation `{report['runtime']['ai_rag_pipeline_proof'].get('latest_generation_model_id') or 'none'}`, temp sources `{report['runtime']['ai_rag_pipeline_proof'].get('latest_temporary_sources_created', 0)}`, temp backends `{report['runtime']['ai_rag_pipeline_proof'].get('latest_temporary_backends_created', 0)}`, temp snippets `{report['runtime']['ai_rag_pipeline_proof'].get('latest_temporary_snippets_created', 0)}`, retrieved `{report['runtime']['ai_rag_pipeline_proof'].get('latest_retrieved_snippet_count', 0)}`, request ready `{report['runtime']['ai_rag_pipeline_proof'].get('latest_request_ready')}`, official first `{report['runtime']['ai_rag_pipeline_proof'].get('latest_official_source_first')}`, cleanup `{report['runtime']['ai_rag_pipeline_proof'].get('latest_cleanup_confirmed')}`, model call attempted `{report['runtime']['ai_rag_pipeline_proof'].get('latest_embedding_model_call_attempted')}/{report['runtime']['ai_rag_pipeline_proof'].get('latest_generation_model_call_attempted')}`, journal posting `{report['runtime']['ai_rag_pipeline_proof'].get('latest_journal_posting_attempted')}`.",
             f"- External source intake: `{report['runtime']['external_finance'].get('source_intakes', 0)}` intake packets, `{report['runtime']['external_finance'].get('ready_source_intakes', 0)}` ready for profile, `{report['runtime']['external_finance'].get('profile_created_source_intakes', 0)}` profile created, `{report['runtime']['external_finance'].get('missing_answer_source_intakes', 0)}` missing answers.",
             f"- External source questions: `{report['runtime']['external_source_questions'].get('total', 0)}` total, `{report['runtime']['external_source_questions'].get('required', 0)}` required, `{report['runtime']['external_source_questions'].get('blocking', 0)}` blocking, family-specific coverage `{report['runtime']['external_source_questions'].get('family_specific_families', 0)}` families.",
             f"- External answer templates: `{report['runtime']['external_answer_templates'].get('total', 0)}` total, `{report['runtime']['external_answer_templates'].get('active', 0)}` active, source-family coverage `{report['runtime']['external_answer_templates'].get('source_families', 0)}`, minimum questions `{report['runtime']['external_answer_templates'].get('min_questions', 0)}`, minimum required `{report['runtime']['external_answer_templates'].get('min_required', 0)}`.",

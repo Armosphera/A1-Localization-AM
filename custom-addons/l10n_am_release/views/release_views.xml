@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="release_list" model="ir.ui.view">
+            <field name="name">l10n_am.release.list</field>
+            <field name="model">l10n_am.release</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="version"/>
+                    <field name="snapshot_at"/>
+                    <field name="state"/>
+                    <field name="module_count"/>
+                    <field name="version_aligned_count"/>
+                    <field name="version_mismatch_count"/>
+                    <field name="test_count_total"/>
+                    <field name="source_file_count"/>
+                    <field name="total_python_loc"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="release_form" model="ir.ui.view">
+            <field name="name">l10n_am.release.form</field>
+            <field name="model">l10n_am.release</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_recompute" type="object"
+                                string="Recompute Snapshot"
+                                class="oe_highlight"/>
+                        <button name="action_mark_ready" type="object"
+                                string="Mark Ready for Review"
+                                invisible="state != 'draft'"/>
+                        <button name="action_mark_shipped" type="object"
+                                string="Mark Shipped"
+                                invisible="state not in ('draft','ready_for_review')"/>
+                        <button name="action_mark_blocked" type="object"
+                                string="Mark Blocked"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,ready_for_review,shipped,blocked"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="version"/>
+                                <field name="snapshot_at"/>
+                            </group>
+                            <group>
+                                <field name="module_count"/>
+                                <field name="version_aligned_count"/>
+                                <field name="version_mismatch_count"/>
+                                <field name="missing_filesystem_count"/>
+                                <field name="test_count_total"/>
+                                <field name="source_file_count"/>
+                                <field name="total_python_loc"/>
+                            </group>
+                        </group>
+                        <group string="Non-Mutation Check">
+                            <field name="account_move_count_delta"/>
+                            <field name="account_account_count_delta"/>
+                            <field name="account_tax_count_delta"/>
+                        </group>
+                        <group string="Summary">
+                            <field name="summary" readonly="1" nolabel="1"/>
+                        </group>
+                        <notebook>
+                            <page string="Module Lines">
+                                <field name="line_ids" readonly="1">
+                                    <list>
+                                        <field name="module_name"/>
+                                        <field name="module_version"/>
+                                        <field name="manifest_version"/>
+                                        <field name="state"/>
+                                        <field name="file_count"/>
+                                        <field name="python_loc"/>
+                                        <field name="test_count"/>
+                                        <field name="notes"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Release Notes">
+                                <field name="notes" nolabel="1"
+                                       placeholder="Operator release notes - include CPA signoff date, SRC spec version, blocking items, and the changelog URL or commit hash."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="release_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.release.line.list</field>
+            <field name="model">l10n_am.release.line</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="release_id"/>
+                    <field name="module_name"/>
+                    <field name="module_version"/>
+                    <field name="manifest_version"/>
+                    <field name="state"/>
+                    <field name="file_count"/>
+                    <field name="python_loc"/>
+                    <field name="test_count"/>
+                    <field name="notes"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="release_action" model="ir.actions.act_window">
+            <field name="name">Project Releases</field>
+            <field name="res_model">l10n_am.release</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="release_line_action" model="ir.actions.act_window">
+            <field name="name">Release Lines</field>
+            <field name="res_model">l10n_am.release.line</field>
+            <field name="view_mode">list</field>
+        </record>
+
+        <menuitem id="l10n_am_release_menu_root"
+                  name="Release &amp; Health"
+                  parent="account.menu_finance_entries"
+                  groups="base.group_user"
+                  sequence="90"/>
+        <menuitem id="l10n_am_release_menu"
+                  name="Releases"
+                  parent="l10n_am_release_menu_root"
+                  action="release_action"
+                  groups="base.group_user"
+                  sequence="10"/>
+        <menuitem id="l10n_am_release_line_menu"
+                  name="Lines"
+                  parent="l10n_am_release_menu_root"
+                  action="release_line_action"
+                  groups="base.group_user"
+                  sequence="20"/>
+    </data>
+</odoo>

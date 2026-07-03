@@ -1,12 +1,12 @@
 # Odoo Armenia Module Catalog
 
-Generated: 2026-07-03T19:17:11.729975+00:00
+Generated: 2026-07-03T19:42:56.481173+00:00
 
 ## Upstream Snapshot
 
 - Branch: `19.0`
-- Local head: `a3da9339068feed08b4cc7f2171a8b0f57a53f57`
-- Remote `origin/19.0`: `a3da9339068feed08b4cc7f2171a8b0f57a53f57`
+- Local head: `b3b8e0fdba75554d9a550d876b199b81d4de46fe`
+- Remote `origin/19.0`: `b3b8e0fdba75554d9a550d876b199b81d4de46fe`
 - Synchronized with remote 19.0: `true`
 - Upstream worktree clean: `true`
 
@@ -62,8 +62,8 @@ Generated: 2026-07-03T19:17:11.729975+00:00
 
 | Module | Version | Depends | Dependency Status | Tests | Path |
 | --- | --- | --- | --- | ---: | --- |
-| `l10n_am` | `0.2.3` | account | resolved | 2 | `custom-addons/l10n_am` |
-| `l10n_am_ai` | `0.4.0` | l10n_am, mail | resolved | 4 | `custom-addons/l10n_am_ai` |
+| `l10n_am` | `0.2.4` | account | resolved | 2 | `custom-addons/l10n_am` |
+| `l10n_am_ai` | `0.5.0` | l10n_am, mail | resolved | 6 | `custom-addons/l10n_am_ai` |
 | `l10n_am_external_finance` | `0.6.0` | l10n_am, base_import, account | resolved | 6 | `custom-addons/l10n_am_external_finance` |
 | `l10n_am_bank_import` | `0.1.1` | l10n_am, l10n_am_external_finance, account | resolved | 3 | `custom-addons/l10n_am_bank_import` |
 | `l10n_am_tax` | `0.1.1` | l10n_am, l10n_am_external_finance, account | resolved | 3 | `custom-addons/l10n_am_tax` |

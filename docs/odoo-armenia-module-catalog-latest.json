@@ -11,7 +11,7 @@
       "countries": [
         "am"
       ],
-      "data_file_count": 5,
+      "data_file_count": 6,
       "demo_file_count": 0,
       "depends": [
         "account"
@@ -36,7 +36,7 @@
       "summary": "Armenian numbered chart of accounts, taxes, fiscal positions.",
       "template_file_count": 6,
       "test_file_count": 2,
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "addon_root": "custom-addons",
@@ -70,8 +70,8 @@
       "source": "custom",
       "summary": "Armenian accounting and tax copilot facade with multi-provider RAG.",
       "template_file_count": 0,
-      "test_file_count": 4,
-      "version": "0.4.0"
+      "test_file_count": 6,
+      "version": "0.5.0"
     },
     {
       "addon_root": "custom-addons",
@@ -233,7 +233,7 @@
     "upstream_module_inventory": "pass",
     "upstream_worktree_clean": "pass"
   },
-  "generated_at": "2026-07-03T19:17:11.729975+00:00",
+  "generated_at": "2026-07-03T19:42:56.481173+00:00",
   "git": {
     "errors": {
       "dirty": "",
@@ -241,9 +241,9 @@
       "remote_head": ""
     },
     "local_branch": "19.0",
-    "local_commit": "a3da9339068feed08b4cc7f2171a8b0f57a53f57\t2026-07-03T14:29:42Z\t[FIX] mrp_account: branch MO validation with main company component",
-    "local_head": "a3da9339068feed08b4cc7f2171a8b0f57a53f57",
-    "remote_19_head": "a3da9339068feed08b4cc7f2171a8b0f57a53f57",
+    "local_commit": "b3b8e0fdba75554d9a550d876b199b81d4de46fe\t2026-07-03T17:01:56Z\t[CLA] Sign Odoo Individual CLA for Adrien Didot (Adridot)",
+    "local_head": "b3b8e0fdba75554d9a550d876b199b81d4de46fe",
+    "remote_19_head": "b3b8e0fdba75554d9a550d876b199b81d4de46fe",
     "remote_check_ok": true,
     "synchronized_with_remote_19": true,
     "upstream_dirty_paths": [],
@@ -994,7 +994,7 @@
       },
       "tax_report_data_count": 90,
       "template_dir_count": 125,
-      "test_count": 413
+      "test_count": 414
     }
   },
   "upstream_modules": [
@@ -8254,7 +8254,7 @@
       "has_tax_report_data": false,
       "has_tax_template_csv": false,
       "has_template_dir": false,
-      "has_tests": false,
+      "has_tests": true,
       "has_wizard_dir": false,
       "installable": true,
       "is_accounting_localization": true,
@@ -8266,7 +8266,7 @@
       "source": "upstream",
       "summary": "PDP Flux 10 e-reporting for POS",
       "template_file_count": 0,
-      "test_file_count": 0,
+      "test_file_count": 1,
       "version": "1.0"
     },
     {

@@ -5,7 +5,7 @@ Date: 2026-07-03
 ## Current Evidence Snapshot
 
 - Odoo Community upstream was downloaded into `upstream/odoo` from the official `odoo/odoo` GitHub repository on branch `19.0`.
-- Current upstream checkout: `a3da9339068feed08b4cc7f2171a8b0f57a53f57`, dated 2026-07-03 14:29:42 UTC.
+- Current upstream checkout: `b3b8e0fdba75554d9a550d876b199b81d4de46fe`, dated 2026-07-03 17:01:56 UTC.
 - Latest read-only upstream/custom module catalog was refreshed against `origin/19.0`:
   - 650 upstream open-source add-on manifests scanned;
   - 648 installable upstream modules;
@@ -30,8 +30,8 @@ Date: 2026-07-03
   - `l10n_am_einvoice`
 - Installed module versions:
   - `account`: `19.0.1.4`
-  - `l10n_am`: `19.0.0.2.3`
-  - `l10n_am_ai`: `19.0.0.4.0`
+  - `l10n_am`: `19.0.0.2.4`
+  - `l10n_am_ai`: `19.0.0.5.0`
   - `l10n_am_external_finance`: `19.0.0.6.0`
   - `l10n_am_bank_import`: `19.0.0.1.1`
   - `l10n_am_tax`: `19.0.0.1.1`
@@ -40,6 +40,7 @@ Date: 2026-07-03
   - `l10n_am_chart_source`
   - `l10n_am_chart_source_line`
   - `l10n_am_chart_load_proof`
+  - `l10n_am_chart_approval_packet`
   - `l10n_am_tax_report_mapping`
   - `l10n_am_tax_return`
   - `l10n_am_tax_return_line`
@@ -47,6 +48,9 @@ Date: 2026-07-03
   - `l10n_am_tax_profit_wizard`
   - `l10n_am_tax_employee_wizard`
   - `l10n_am_ai_source`
+  - `l10n_am_ai_source_approval_packet`
+  - `l10n_am_ai_rag_snippet`
+  - `l10n_am_ai_rag_pipeline_proof`
   - `l10n_am_ai_backend`
   - `l10n_am_ai_memory_reference`
   - `l10n_am_ai_readiness_check`
@@ -98,6 +102,9 @@ Date: 2026-07-03
   - tax CSV intentionally defines header tax records without custom repartition-line rows while CPA-approved tax mapping remains pending;
   - UI-visible chart-load proof records are available under `Armenia Chart Review > Run Chart Load Proof` and `Chart Load Proofs`;
   - latest committed chart-load proof passed for a temporary Armenia company: chart template `am`, country/fiscal country `AM`, 101 generated accounts, 4 taxes, required codes `1110`, `1210`, `1310`, `3110`, `6110`, and `7110`, POS receivable `1310`, sale/purchase VAT defaults, journal posting not attempted, and no smoke company left after rollback;
+  - chart approval packet records are available under `Armenia Chart Review > Chart Approval Packets`;
+  - the seeded `am` packet links accountant approval, CPA review, tax-mapping review, source references, template evidence, latest rollback proof, and safety deltas before an accountant-approved source candidate can be created;
+  - latest live packet is blocked pending accountant/CPA/tax-mapping approvals and source references, with 92 account template rows, 4 tax rows, 0 missing required codes, 0 non-numeric/non-4-digit/duplicate code findings, 0 `account.account` delta, 0 `account.tax` delta, and no journal posting attempt;
   - this is a working development draft, not a production-certified Armenian chart.
 - Armenia tax-report mapping catalog is installed:
   - 11 metadata-only mapping rows cover VAT, profit tax, and employee income-tax withholding starting points;
@@ -411,12 +418,27 @@ Date: 2026-07-03
   - real Odoo `account.account` count remained unchanged before and after import;
   - invalid temporary chart candidate reported duplicate account codes, unsupported account type, and missing required families without creating accounts;
   - smoke records were deleted after validation.
+- Armenia chart approval packet tests passed:
+  - focused `l10n_am` post-install run executed 10 post-tests with 0 failures and 0 errors;
+  - seeded `am` packet evaluates to `blocked` while accountant/CPA/tax mapping approvals and source references are missing;
+  - blocked packet cannot create a source candidate and leaves `l10n_am.chart.source`, `account.account`, and `account.tax` counts unchanged;
+  - a temporary fully approved packet can create only a validated `l10n_am.chart.source` candidate from `account.account-am.csv`;
+  - the approved temporary path still leaves live `account.account`, `account.tax`, journal entries, and postings unchanged.
 - AI source registry records are installed as metadata only:
   - `arlis.am`, source type `law`, rank `10`;
   - `petekamutner.am`, source type `tax_authority`, rank `20`;
   - `datalex.am`, source type `court`, rank `30`;
   - `accountant.am`, source type `commentary`, rank `40`;
   - all have `crawl_allowed = false`, `index_allowed = false`, `approval_status = pending`, and readiness `blocked`.
+- AI RAG source approval packets are installed:
+  - four packets cover `arlis.am`, `petekamutner.am`, `datalex.am`, and `accountant.am`;
+  - all four remain blocked until owner approval, legal review, robots/storage policy, and crawl/index policy are explicitly approved;
+  - current gate shows 0 source writes applied, 0 crawl attempts, 0 index attempts, 0 model-call attempts, and 0 credential/accounting/posting/filing allowances.
+- AI sample RAG proof records are installed:
+  - latest proof id `5` passed with synthetic official-law/tax/commentary snippets, `Metric-AI/armenian-text-embeddings-2-base` as the embedding candidate, and `Tweeties/tweety-7b-armenian-v24a` as the generation candidate;
+  - current database has 2 passed proof records and 0 persistent real-snippet rows;
+  - proof cleanup leaves 0 persistent snippets and 0 source/backend/snippet/request/response/tool-call/accounting deltas;
+  - proof safety flags show no crawl, index, embedding call, generation call, accounting mutation, journal posting, or filing submission attempt.
 - AI copilot readiness gate slice is installed:
   - source records now carry approval status, robots review status, storage policy, readiness status, and last-reviewed date;
   - backend candidates are seeded for Odoo Enterprise AI, local Armenian generation, Gemma fallback routes, Armenian embeddings, multilingual fallback generation, and translation bridge roles;
@@ -433,6 +455,7 @@ Date: 2026-07-03
   - provider candidates remain blocked until source policy, backend approval, credentials, and network/model-call flags are explicitly approved;
   - the `/l10n_am_ai/ask` controller is wired to the same read-only request/response audit tables and provider gate.
 - AI readiness and copilot request smoke tests passed:
+  - focused `l10n_am_ai` post-install run executed 26 post-tests / 38 test methods with 0 failures and 0 errors;
   - seeded state showed 4 source records and 10 backend candidates, all blocked;
   - default readiness check stayed blocked with no approved RAG source, no approved embedding backend, and no approved generation backend;
   - a temporary approved local source plus approved local embedding and generation backends produced a ready check;
@@ -447,13 +470,16 @@ Date: 2026-07-03
 - Repeatable sync/readiness checker is installed:
   - command: `./tools/odoo_armenia_sync_check.py --json-out docs/odoo-armenia-sync-check-latest.json --markdown-out docs/odoo-armenia-sync-check-latest.md`;
   - latest checker status: `development_ready_blocked_by_owner_gates`;
-  - passes upstream Odoo 19 synchronization, upstream add-on inventory, module-catalog sync, custom manifests, live module install state, custom module version alignment, custom tables/views, development chart-template files, development chart integrity, chart-load proof, tax-report mapping catalog, tax-return audit-only module, e-invoice local generator, external-finance source questions, external-finance answer templates, external-finance sample pipeline proof, bank-statement import, and external-finance source-of-record lane;
+  - passes upstream Odoo 19 synchronization, upstream add-on inventory, module-catalog sync, custom manifests, live module install state, custom module version alignment, custom tables/views, development chart-template files, development chart integrity, chart-load proof, chart accountant approval packet, tax-report mapping catalog, tax-return audit-only module, e-invoice local generator, AI RAG source approval packets, AI RAG sample pipeline proof, external-finance source questions, external-finance answer templates, external-finance sample pipeline proof, bank-statement import, and external-finance source-of-record lane;
   - includes a development chart-template file check showing 92 accounts, 24 groups, 4 tax groups, 4 taxes, and 2 fiscal positions;
   - includes a development chart-integrity check showing duplicate codes `0`, non-digit codes `0`, non-4-digit codes `0`, required accounts `10/10`, required taxes `2/2`, required families `6/6`, group overlaps `0`, and tax-country mismatches `0`;
   - includes a chart-load proof gate showing 1 proof record, latest `passed`, chart `am`, 101 accounts, 4 taxes, 0 missing required codes, rollback confirmed `true`, and POS receivable `1310`;
+  - includes a chart accountant approval packet gate showing 1 packet, blocked `1`, ready `0`, applied `0`, 92 account template rows, 4 tax template rows, 0 missing required codes, 0 non-digit/non-4-digit/duplicate findings, 0 account/tax deltas, and journal posting `false`;
   - includes a tax-report mapping catalog gate showing 11 active metadata-only mappings across VAT, profit tax, and employee withholding, plus a separate CPA approval/account-report implementation gate that remains blocked;
   - includes a tax-return audit-only gate showing 1 return model, 1 line model, 3 safety fields, 0 filed state options, 3 report actions, 3 report templates, 3 wizard actions, 3 wizard views, 0 unblocked returns, and 0 filing attempts;
   - includes an e-invoice local generator gate showing installed document/line/UBL models, 6 safety fields, 1 wizard action, 1 wizard view, safe access rules, 0 steady-state documents, 0 unblocked documents, 0 SRC attempts, 0 PKI attempts, and 0 provider-upload attempts;
+  - includes an AI RAG source approval packet gate showing 4 packets across 4 sources, all blocked, with 0 source writes, 0 crawl attempts, 0 index attempts, and 0 model-call attempts;
+  - includes an AI RAG sample pipeline proof gate showing 2 persisted proof records, latest id `5`, latest `passed`, ATE-2 embedding, Tweeties generation, 3 temporary sources, 2 temporary backends, 3 temporary snippets, 3 retrieved snippets, request ready `true`, official source first `true`, cleanup `true`, 0 persistent snippets, clean cleanup deltas, and no crawl/index/model/accounting/posting/filing attempts;
   - includes an external-finance source-intake gate showing 0 intake packets, 0 ready for profile, 0 profile created, and 0 missing answers in steady state;
   - includes an external-finance source-question gate showing 17 active questions, 13 required/blocking profile-gate questions, and family-specific coverage for 4 source families;
   - includes an external-finance answer-template gate showing 4 active blank templates, 4 source families, at least 14 questions per template, and at least 13 required/blocking questions per template;
@@ -563,6 +589,8 @@ Important design decision: "replace the standard chart" should be implemented as
 Current gate: a development draft Armenian chart template is now installed, file-integrity checked, and proven through a persisted rollback-only Armenia company chart-load proof record, but it is not production-certified. The next chart step is to replace the draft with an accountant-approved Armenian numbered chart source, then repeat the same chart-load proof against that approved source.
 
 Installed chart-source gate: `l10n_am` can now import and validate an accountant/owner-provided chart source as a review packet before it becomes an Odoo `data/template/account.account-am.csv` file. This gate intentionally does not create `account.account` records, does not set company defaults, and does not mark the Armenia chart production-ready.
+
+Installed chart approval packet gate: `l10n_am` now stores a seeded `am` accountant approval packet that compares the current template CSVs, latest rollback-only chart-load proof, accountant/CPA/tax-mapping approvals, source references, and zero-side-effect counters before creating any accountant-approved `l10n_am.chart.source` candidate. The seeded packet is blocked by design until approvals and references are supplied.
 
 Installed tax-report mapping gate: `l10n_am` now exposes metadata-only tax report mapping candidates under `Armenia Chart Review > Tax Report Mappings`. These rows connect the draft chart/tax template IDs to VAT, profit-tax, and employee withholding report starting points, but they do not create native Odoo `account.report` records, report lines, filing adapters, or submissions. The next tax-report step is CPA/legal approval of the box definitions and formulas, then promotion into a native `account.report` XML payload.
 
@@ -830,6 +858,18 @@ PY
 ```
 
 The same proof is available in the Odoo UI at Accounting > Armenia Chart Review > Run Chart Load Proof, with saved history under Chart Load Proofs.
+
+Evaluate the review-only chart approval packet:
+
+```bash
+docker compose exec -T odoo odoo shell -d odoo_armenia_dev --no-http <<'PY'
+packets = env['l10n_am.chart.approval.packet'].search([])
+packets.action_evaluate_packet()
+env.cr.commit()
+for packet in packets:
+    print(packet.chart_template_code, packet.state, packet.account_template_rows, packet.tax_template_rows, packet.missing_required_code_count, packet.account_account_count_delta, packet.account_tax_count_delta, packet.journal_posting_attempted)
+PY
+```
 
 Check Armenia AI source registry:
 

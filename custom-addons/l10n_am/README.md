@@ -17,8 +17,11 @@ Armenian CPA before being relied on for production filings.
 
 The existing `chart_source` review-lane model
 (`Armenia Chart Review > Import Chart Source`) remains the official
-entry point for accountant-supplied chart CSVs. Once you have a
-CPA-approved chart, use:
+entry point for accountant-supplied chart CSVs. The seeded
+`Chart Approval Packets` review gate records accountant approval, CPA
+review, tax-mapping review, source references, template evidence, and
+zero-side-effect counters before an accountant-approved source
+candidate can be created. Once you have a CPA-approved chart, use:
 
 1. **Import** the accountant CSV through `l10n_am_chart_source`.
 2. **Validate** — validator checks codes, account types, family coverage.
@@ -65,6 +68,7 @@ l10n_am/
 ├── README.md                     (this file)
 ├── data/
 │   ├── account_data.xml          (sets country VAT label)
+│   ├── chart_approval_packets.xml (seeded review-only approval packet)
 │   ├── tax_report_mappings.xml   (metadata-only tax report mapping candidates)
 │   └── template/
 │       ├── account.account-am.csv
@@ -74,6 +78,7 @@ l10n_am/
 │       └── account.fiscal.position-am.csv
 ├── models/
 │   ├── __init__.py
+│   ├── chart_approval_packet.py  (accountant approval gate)
 │   ├── chart_load_proof.py       (rollback-only chart-loader proof)
 │   ├── chart_source.py           (preserved review-lane validator)
 │   ├── tax_report_mapping.py     (CPA-reviewable tax report mapping catalog)
@@ -143,15 +148,33 @@ The same proof can be run from Accounting configuration:
 `Armenia Chart Review > Run Chart Load Proof`. Saved proof rows are
 visible under `Armenia Chart Review > Chart Load Proofs`.
 
+Review-only chart approval packet:
+
+```bash
+docker compose exec -T odoo odoo shell -d odoo_armenia_dev --no-http <<'PY'
+packet = env.ref('l10n_am.chart_approval_packet_am_draft')
+packet.action_evaluate_packet()
+env.cr.commit()
+print(packet.chart_template_code, packet.state, packet.account_template_rows, packet.tax_template_rows, packet.missing_required_code_count, packet.account_account_count_delta, packet.account_tax_count_delta, packet.journal_posting_attempted)
+PY
+```
+
+The same packet is visible under
+`Armenia Chart Review > Chart Approval Packets`.
+
 Expected after upgrade:
 
-* `l10n_am` row in `ir_module_module` shows version `0.2.3`, state
+* `l10n_am` row in `ir_module_module` shows version `0.2.4`, state
   `installed`, `latest_version` matches.
 * Sync checker reports 92 accounts, 24 groups, 4 tax groups, 4 taxes,
   and 2 fiscal positions in `data/template/`.
 * Chart-load proof reports chart template `am`, country/fiscal country
   `AM`, required codes present, POS receivable `1310`, default sale
   and purchase VAT, rollback confirmed, and no journal posting attempted.
+* Chart approval packet reports 92 account template rows, 4 tax
+  template rows, 0 missing required codes, 0 account/tax deltas, and
+  no journal posting attempted while remaining blocked until approvals
+  and source references are supplied.
 * Tax report mapping catalog shows 11 metadata-only rows across VAT,
   profit tax, and employee income-tax withholding. All rows remain
   `needs_cpa_review`, `metadata_only`, and block production.
