@@ -238,6 +238,108 @@
             </field>
         </record>
 
+        <record id="chart_approval_packet_list" model="ir.ui.view">
+            <field name="name">l10n_am.chart.approval.packet.list</field>
+            <field name="model">l10n_am.chart.approval.packet</field>
+            <field name="arch" type="xml">
+                <list create="1" delete="0">
+                    <field name="name"/>
+                    <field name="chart_template_code"/>
+                    <field name="state"/>
+                    <field name="accountant_approval_status"/>
+                    <field name="cpa_review_status"/>
+                    <field name="tax_mapping_review_status"/>
+                    <field name="account_template_rows"/>
+                    <field name="tax_template_rows"/>
+                    <field name="missing_required_code_count"/>
+                    <field name="source_write_applied"/>
+                    <field name="account_account_count_delta"/>
+                    <field name="account_tax_count_delta"/>
+                    <field name="journal_posting_attempted"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="chart_approval_packet_form" model="ir.ui.view">
+            <field name="name">l10n_am.chart.approval.packet.form</field>
+            <field name="model">l10n_am.chart.approval.packet</field>
+            <field name="arch" type="xml">
+                <form delete="0">
+                    <header>
+                        <button name="action_evaluate_packet" type="object" string="Evaluate Packet" class="oe_highlight"/>
+                        <button name="action_apply_to_source" type="object" string="Create Source Candidate"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,blocked,ready_for_source_apply,applied_to_source,rejected"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="chart_template_code"/>
+                                <field name="source_document_reference"/>
+                                <field name="approval_reference"/>
+                            </group>
+                            <group>
+                                <field name="accountant_approval_status"/>
+                                <field name="cpa_review_status"/>
+                                <field name="tax_mapping_review_status"/>
+                                <field name="last_evaluated_at"/>
+                                <field name="applied_at"/>
+                            </group>
+                        </group>
+                        <group string="Template Evidence">
+                            <field name="account_template_rows"/>
+                            <field name="account_group_rows"/>
+                            <field name="tax_group_rows"/>
+                            <field name="tax_template_rows"/>
+                            <field name="fiscal_position_rows"/>
+                            <field name="source_checksum"/>
+                        </group>
+                        <group string="Required Codes">
+                            <field name="required_codes_present"/>
+                            <field name="required_codes_missing"/>
+                            <field name="missing_required_code_count"/>
+                            <field name="non_digit_code_count"/>
+                            <field name="non_4_digit_code_count"/>
+                            <field name="duplicate_code_count"/>
+                        </group>
+                        <group string="Safety">
+                            <field name="chart_load_proof_id"/>
+                            <field name="chart_source_id"/>
+                            <field name="source_write_applied"/>
+                            <field name="account_account_count_delta"/>
+                            <field name="account_tax_count_delta"/>
+                            <field name="journal_posting_attempted"/>
+                        </group>
+                        <group string="Review Result">
+                            <field name="approval_blockers"/>
+                            <field name="result_message"/>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="chart_approval_packet_search" model="ir.ui.view">
+            <field name="name">l10n_am.chart.approval.packet.search</field>
+            <field name="model">l10n_am.chart.approval.packet</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="chart_template_code"/>
+                    <field name="state"/>
+                    <field name="approval_reference"/>
+                    <filter name="blocked" string="Blocked" domain="[('state', '=', 'blocked')]"/>
+                    <filter name="ready" string="Ready for Source Apply" domain="[('state', '=', 'ready_for_source_apply')]"/>
+                    <filter name="applied" string="Applied to Source" domain="[('state', '=', 'applied_to_source')]"/>
+                    <group name="groupby">
+                        <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                        <filter name="group_chart" string="Chart Template" context="{'group_by': 'chart_template_code'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
         <record id="tax_report_mapping_list" model="ir.ui.view">
             <field name="name">l10n_am.tax.report.mapping.list</field>
             <field name="model">l10n_am.tax.report.mapping</field>
@@ -340,6 +442,14 @@
             <field name="context">{'default_chart_template_code': 'am'}</field>
         </record>
 
+        <record id="chart_approval_packet_action" model="ir.actions.act_window">
+            <field name="name">Armenia Chart Approval Packets</field>
+            <field name="res_model">l10n_am.chart.approval.packet</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="chart_approval_packet_search"/>
+            <field name="context">{'default_chart_template_code': 'am'}</field>
+        </record>
+
         <record id="tax_report_mapping_action" model="ir.actions.act_window">
             <field name="name">Armenia Tax Report Mappings</field>
             <field name="res_model">l10n_am.tax.report.mapping</field>
@@ -383,6 +493,12 @@
                   action="chart_load_proof_action"
                   groups="account.group_account_manager"
                   sequence="40"/>
+        <menuitem id="chart_approval_packet_menu"
+                  name="Chart Approval Packets"
+                  parent="l10n_am_chart_menu"
+                  action="chart_approval_packet_action"
+                  groups="account.group_account_manager"
+                  sequence="45"/>
         <menuitem id="tax_report_mapping_menu"
                   name="Tax Report Mappings"
                   parent="l10n_am_chart_menu"

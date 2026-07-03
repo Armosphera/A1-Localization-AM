@@ -1,18 +1,18 @@
 # Odoo Armenia Sync Check
 
-Generated: 2026-07-03T19:18:09.354923+00:00
-Overall status: `development_ready_blocked_by_owner_gates`
+Generated: 2026-07-03T19:32:20.523867+00:00
+Overall status: `failed`
 
 ## Checks
 
 | Check | Status | Detail |
 | --- | --- | --- |
-| `upstream_odoo_19_sync` | `pass` | local=a3da9339068feed08b4cc7f2171a8b0f57a53f57 remote=a3da9339068feed08b4cc7f2171a8b0f57a53f57 |
+| `upstream_odoo_19_sync` | `pass` | local=b3b8e0fdba75554d9a550d876b199b81d4de46fe remote=b3b8e0fdba75554d9a550d876b199b81d4de46fe |
 | `upstream_addons_inventory` | `pass` | 626 add-ons; 221 l10n_* add-ons |
-| `odoo_module_catalog_gate` | `pass` | modules=650, l10n=221, accounting_l10n=207, custom=6/6, catalog_head=a3da9339068feed08b4cc7f2171a8b0f57a53f57, checker_head=a3da9339068feed08b4cc7f2171a8b0f57a53f57, deps_resolved=True, gates_pass=True |
+| `odoo_module_catalog_gate` | `fail` | modules=650, l10n=221, accounting_l10n=207, custom=6/6, catalog_head=a3da9339068feed08b4cc7f2171a8b0f57a53f57, checker_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, deps_resolved=True, gates_pass=True |
 | `custom_module_manifests` | `pass` | all expected custom manifests exist |
 | `live_module_install_state` | `pass` | account and Armenia modules installed |
-| `custom_module_version_alignment` | `pass` | live versions match custom manifests |
+| `custom_module_version_alignment` | `fail` | l10n_am manifest=0.2.3 live=19.0.0.2.4 expected=19.0.0.2.3; l10n_am_ai manifest=0.4.0 live=19.0.0.5.0 expected=19.0.0.4.0 |
 | `custom_tables_and_views` | `pass` | all expected custom tables/views exist |
 | `chart_development_template_files` | `pass` | draft file accounts=92, groups=24, tax groups=4, taxes=4, fiscal positions=2 |
 | `chart_development_integrity` | `pass` | duplicate_codes=0, non_digit=0, non_4_digit=0, required_accounts=10/10, required_taxes=2/2, required_families=6/6, group_overlaps=0, tax_country_mismatches=0, fiscal_positions=2 |
@@ -44,8 +44,8 @@ Overall status: `development_ready_blocked_by_owner_gates`
 ## Upstream
 
 - Local branch: `19.0`
-- Local head: `a3da9339068feed08b4cc7f2171a8b0f57a53f57`
-- Remote `origin/19.0`: `a3da9339068feed08b4cc7f2171a8b0f57a53f57`
+- Local head: `b3b8e0fdba75554d9a550d876b199b81d4de46fe`
+- Remote `origin/19.0`: `b3b8e0fdba75554d9a550d876b199b81d4de46fe`
 - Synchronized: `true`
 - Upstream add-ons: `626` total, `221` `l10n_*`
 - Module catalog: `650` upstream modules, `221` `l10n_*`, `207` accounting localizations, generated `2026-07-03T19:17:11.729975+00:00`
@@ -55,8 +55,8 @@ Overall status: `development_ready_blocked_by_owner_gates`
 | Module | State | Version |
 | --- | --- | --- |
 | `account` | `installed` | `19.0.1.4` |
-| `l10n_am` | `installed` | `19.0.0.2.3` |
-| `l10n_am_ai` | `installed` | `19.0.0.4.0` |
+| `l10n_am` | `installed` | `19.0.0.2.4` |
+| `l10n_am_ai` | `installed` | `19.0.0.5.0` |
 | `l10n_am_bank_import` | `installed` | `19.0.0.1.1` |
 | `l10n_am_einvoice` | `installed` | `19.0.0.1.1` |
 | `l10n_am_external_finance` | `installed` | `19.0.0.6.0` |

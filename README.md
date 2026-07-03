@@ -28,6 +28,8 @@ Development database: `odoo_armenia_dev`
 
 `l10n_am_ai` includes a gated AI copilot readiness lane. It records Armenian legal/tax source candidates, backend/model candidates, provider policies, and copilot request packets, but all seeded sources and backends start pending/blocked. Readiness checks, Provider Policies, and Copilot Requests can prove whether approved source and model prerequisites exist without crawling, indexing, calling a model, storing credentials, filing, posting journals, or mutating accounting records.
 
+AI now also includes `RAG Snippets`, `Run Sample RAG Proof`, and `RAG Pipeline Proofs`. The proof uses synthetic temporary sources/snippets plus temporary approved ATE-2 and Tweeties backend candidates to prove deterministic retrieval, source authority ordering, and copilot request readiness. It deletes all temporary source/backend/snippet/request rows and persists only proof counters; it does not crawl, index, call an embedding model, call a generation model, post journals, file returns, or mutate accounting records.
+
 The first read-only external finance slice is available from Accounting after installing `l10n_am_external_finance`. A balanced sample file for manual trial-balance testing is in `docs/external-trial-balance-sample.csv`.
 
 External Finance includes a `Source Intake` menu for the real first-source questionnaire. It captures software name/version, export cadence, file format, delivery method, sample-file status, header rows, account-code pattern, currency source, chart-alignment answer, and TB/GL headers. Creating a real source profile from intake is blocked until all required answers are present and the intake is owner-approved; the created profile keeps Odoo journal posting disabled.

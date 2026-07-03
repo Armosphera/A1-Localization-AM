@@ -14,12 +14,12 @@ Reviewer: Claude Code (ultracode + autonomous-loops + ai-first-engineering)
 
 | Module | Version | Purpose |
 |---|---|---|
-| `l10n_am` | 0.2.3 | Armenian chart of accounts + taxes + fiscal positions |
-| `l10n_am_external_finance` | 0.5.0 | Source-of-record trial balance / GL import (read-only) |
-| `l10n_am_ai` | 0.3.0 | Armenian copilot facade (Tweeties / Gemma 4 E2B / Aya / Odoo Online) |
+| `l10n_am` | 0.2.4 | Armenian chart of accounts + taxes + fiscal positions |
+| `l10n_am_external_finance` | 0.6.0 | Source-of-record trial balance / GL import (read-only) |
+| `l10n_am_ai` | 0.5.0 | Armenian copilot facade (Tweeties / Gemma 4 E2B / Aya / Odoo Online) |
 | `l10n_am_bank_import` | 0.1.1 | CAMT.052 / MT940 / Armenian bank CSV import |
 | `l10n_am_tax` | 0.1.1 | VAT / profit / employee withholding declarations (DRAFT) |
-| `l10n_am_einvoice` | 0.1.0 | UBL 2.1 e-invoice generator (DRAFT) |
+| `l10n_am_einvoice` | 0.1.1 | UBL 2.1 e-invoice generator (DRAFT) |
 
 ## Module dependency graph
 
@@ -46,7 +46,7 @@ l10n_am                ← base (chart + taxes + fiscal positions)
 |---|---|---|---|
 | `l10n_am` | 12 | Fixed dates; deterministic | No live `ir.model.data` lookup regressions |
 | `l10n_am_external_finance` | 23 | Fixed dates; uses real `_compute_freshness` | Idempotency under same-checksum not tested at SQL level |
-| `l10n_am_ai` | 31 | Stubbed providers (no network) | `OdooOnlineProvider` HTTP test not present |
+| `l10n_am_ai` | 38 | Stubbed providers and synthetic RAG proof (no network/model calls) | `OdooOnlineProvider` HTTP test not present |
 | `l10n_am_bank_import` | 23 | Fixed sample fixtures | MT940 edge cases (reversal, multi-line) partially tested |
 | `l10n_am_tax` | 15 | Hard-coded rates | Tax-tag-driven account selection not implemented |
 | `l10n_am_einvoice` | 10 | Local-only XML | `OdooOnlineProvider` reuses — irrelevant here, no fetch |

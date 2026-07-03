@@ -2,7 +2,7 @@
   "evaluation": {
     "checks": [
       {
-        "detail": "local=a3da9339068feed08b4cc7f2171a8b0f57a53f57 remote=a3da9339068feed08b4cc7f2171a8b0f57a53f57",
+        "detail": "local=b3b8e0fdba75554d9a550d876b199b81d4de46fe remote=b3b8e0fdba75554d9a550d876b199b81d4de46fe",
         "name": "upstream_odoo_19_sync",
         "status": "pass"
       },
@@ -12,9 +12,9 @@
         "status": "pass"
       },
       {
-        "detail": "modules=650, l10n=221, accounting_l10n=207, custom=6/6, catalog_head=a3da9339068feed08b4cc7f2171a8b0f57a53f57, checker_head=a3da9339068feed08b4cc7f2171a8b0f57a53f57, deps_resolved=True, gates_pass=True",
+        "detail": "modules=650, l10n=221, accounting_l10n=207, custom=6/6, catalog_head=a3da9339068feed08b4cc7f2171a8b0f57a53f57, checker_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, deps_resolved=True, gates_pass=True",
         "name": "odoo_module_catalog_gate",
-        "status": "pass"
+        "status": "fail"
       },
       {
         "detail": "all expected custom manifests exist",
@@ -27,9 +27,9 @@
         "status": "pass"
       },
       {
-        "detail": "live versions match custom manifests",
+        "detail": "l10n_am manifest=0.2.3 live=19.0.0.2.4 expected=19.0.0.2.3; l10n_am_ai manifest=0.4.0 live=19.0.0.5.0 expected=19.0.0.4.0",
         "name": "custom_module_version_alignment",
-        "status": "pass"
+        "status": "fail"
       },
       {
         "detail": "all expected custom tables/views exist",
@@ -167,7 +167,7 @@
         "status": "pass"
       }
     ],
-    "overall": "development_ready_blocked_by_owner_gates"
+    "overall": "failed"
   },
   "filesystem": {
     "chart_template_files": {
@@ -348,16 +348,16 @@
     "upstream_addons_path_exists": true,
     "upstream_l10n_addon_count": 221
   },
-  "generated_at": "2026-07-03T19:18:09.354923+00:00",
+  "generated_at": "2026-07-03T19:32:20.523867+00:00",
   "git": {
     "errors": {
       "local_head": "",
       "remote_head": ""
     },
     "local_branch": "19.0",
-    "local_commit": "a3da9339068feed08b4cc7f2171a8b0f57a53f57\t2026-07-03T14:29:42Z\t[FIX] mrp_account: branch MO validation with main company component",
-    "local_head": "a3da9339068feed08b4cc7f2171a8b0f57a53f57",
-    "remote_19_head": "a3da9339068feed08b4cc7f2171a8b0f57a53f57",
+    "local_commit": "b3b8e0fdba75554d9a550d876b199b81d4de46fe\t2026-07-03T17:01:56Z\t[CLA] Sign Odoo Individual CLA for Adrien Didot (Adridot)",
+    "local_head": "b3b8e0fdba75554d9a550d876b199b81d4de46fe",
+    "remote_19_head": "b3b8e0fdba75554d9a550d876b199b81d4de46fe",
     "remote_check_ok": true,
     "synchronized_with_remote_19": true
   },
@@ -635,12 +635,12 @@
         "state": "installed"
       },
       {
-        "latest_version": "19.0.0.2.3",
+        "latest_version": "19.0.0.2.4",
         "name": "l10n_am",
         "state": "installed"
       },
       {
-        "latest_version": "19.0.0.4.0",
+        "latest_version": "19.0.0.5.0",
         "name": "l10n_am_ai",
         "state": "installed"
       },

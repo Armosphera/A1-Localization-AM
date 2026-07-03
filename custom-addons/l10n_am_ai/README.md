@@ -20,11 +20,27 @@ Candidate source families:
 Installed gates:
 
 - `AI Sources` records source approval, robots review, storage policy, crawl permission, index permission, and readiness.
+- `RAG Source Approvals` records the owner/legal/robots/storage/crawl/index checklist before any source can be promoted from metadata-only to ingestion-ready.
 - `Backend Candidates` records Enterprise, local, Hugging Face inference, embedding, and translation candidates.
 - `Readiness Checks` verify that at least one approved RAG source, one approved embedding backend, and one approved generation backend exist before activation.
 - `Copilot Requests` capture advisory questions and prepare blocked/ready policy packets from approved source/backend/memory state.
 - `Provider Policies` evaluate Enterprise bridge and Community RAG activation readiness without storing credentials or executing calls.
-- Readiness checks, copilot requests, and provider policies do not crawl, index, call models, post journals, create filings, store credentials, or mutate Odoo accounting records.
+- `RAG Snippets` records approved snippets for future retrieval. It remains empty for real sources until owner/legal/source policy approvals are complete.
+- `RAG Pipeline Proofs` records self-cleaning synthetic retrieval proofs over temporary snippets and temporary ATE-2/Tweeties backends.
+- Source approval packets, readiness checks, copilot requests, provider policies, and sample RAG proofs do not crawl, index real content, call models, post journals, create filings, store credentials, or mutate Odoo accounting records.
+
+Approval packet behavior:
+
+- Four metadata-only approval packets are seeded for `arlis.am`, `petekamutner.am`, `datalex.am`, and `accountant.am`.
+- Seeded packets remain blocked until owner approval, legal review, robots/source policy, content storage, crawl scope, index policy, PII/data-retention policy, and copyright/content policy are all approved.
+- Applying an approved packet updates only the `AI Sources` metadata flags; it does not fetch content, build embeddings, call a model, or enable accounting-side actions.
+
+Sample RAG proof behavior:
+
+- `Run Sample RAG Proof` creates temporary synthetic sources, snippets, one copilot request, and temporary approved local backend candidates for `Metric-AI/armenian-text-embeddings-2-base` and `Tweeties/tweety-7b-armenian-v24a`.
+- The proof performs deterministic keyword retrieval over synthetic snippets only and checks that official-source authority rank wins.
+- The proof deletes all temporary source/backend/snippet/request rows and persists only counters/provenance.
+- The proof does not crawl real domains, build a real index, call ATE-2, call a generation model, store credentials, mutate accounting records, post journals, or submit filings.
 
 Seeded backend candidates:
 
