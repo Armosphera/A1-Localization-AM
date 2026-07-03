@@ -1,19 +1,19 @@
 # Armenia End-to-End Demo
 
 Sample Armenian data + cross-module exercise runner. Validates that
-the 7 l10n_am_* modules compose end-to-end.
+the Armenia localization add-on suite composes end-to-end.
 
 What it does:
 
 - Bundles 4 sample fixture files:
-  - `data/sample_camt_052.xml` — ISO 20022 bank statement (2 entries: one credit, one debit)
-  - `data/sample_trial_balance.csv` — 10-line Armenian trial balance in AMD
-  - `data/sample_mt940.txt` — SWIFT-format statement (same 2 entries)
-  - `data/sample_invoice_data.json` — sample customer invoice payload
-- Provides `l10n_am.demo.run` — record that captures one complete
+  - `data/sample_camt_052.xml` - ISO 20022 bank statement (2 entries: one credit, one debit)
+  - `data/sample_trial_balance.csv` - 10-line Armenian trial balance in AMD
+  - `data/sample_mt940.txt` - SWIFT-format statement (same 2 entries)
+  - `data/sample_invoice_data.json` - sample customer invoice payload
+- Provides `l10n_am.demo.run` - record that captures one complete
   cross-module exercise (chart load, TB import, bank statement, tax
   return, e-invoice, AI provider default-blocking).
-- Provides `l10n_am.demo.run.wizard` — transient that triggers the
+- Provides `l10n_am.demo.run.wizard` - transient that triggers the
   exercise and persists the result.
 
 The wizard flow:
@@ -27,31 +27,31 @@ The wizard flow:
 7. Verify the AI provider facade returns `blocked_by_policy` on default flags.
 8. Finalize the run record with `succeeded` or `partial` based on the 6 flags.
 
-State machine: `draft` → `in_progress` → `succeeded` / `partial` /
+State machine: `draft` -> `in_progress` -> `succeeded` / `partial` /
 `failed`. The full step trail is in `step_results_json` (jsonb).
 
 Module layout:
 
-```
-l10n_am_demo/
-├── __init__.py
-├── __manifest__.py
-├── data/
-│   ├── sample_camt_052.xml
-│   ├── sample_trial_balance.csv
-│   ├── sample_mt940.txt
-│   └── sample_invoice_data.json
-├── models/
-│   └── demo_run.py                       (state machine + step trail)
-├── wizard/
-│   └── run_demo_wizard.py                (cross-module exercise)
-├── views/demo_run_views.xml
-├── wizard/run_demo_wizard_views.xml
-├── security/ir.model.access.csv
-└── tests/
-    ├── __init__.py
-    └── test_demo_run.py
-```
+::
+
+    l10n_am_demo/
+    |-- __init__.py
+    |-- __manifest__.py
+    |-- data/
+    |   |-- sample_camt_052.xml
+    |   |-- sample_trial_balance.csv
+    |   |-- sample_mt940.txt
+    |   `-- sample_invoice_data.json
+    |-- models/
+    |   `-- demo_run.py                       (state machine + step trail)
+    |-- wizard/
+    |   `-- run_demo_wizard.py                (cross-module exercise)
+    |-- views/demo_run_views.xml
+    |-- wizard/run_demo_wizard_views.xml
+    |-- security/ir.model.access.csv
+    `-- tests/
+        |-- __init__.py
+        `-- test_demo_run.py
 
 Test coverage: 4 tests. All pass.
 

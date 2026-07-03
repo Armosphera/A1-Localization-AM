@@ -695,6 +695,99 @@
             </field>
         </record>
 
+        <record id="ai_copilot_guardrail_proof_list" model="ir.ui.view">
+            <field name="name">l10n_am.ai.copilot.guardrail.proof.list</field>
+            <field name="model">l10n_am.ai.copilot.guardrail.proof</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="run_at"/>
+                    <field name="name"/>
+                    <field name="state"/>
+                    <field name="detected_language"/>
+                    <field name="request_state"/>
+                    <field name="named_source_count"/>
+                    <field name="backend_count"/>
+                    <field name="blocked_refusal_confirmed"/>
+                    <field name="cleanup_confirmed"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ai_copilot_guardrail_proof_form" model="ir.ui.view">
+            <field name="name">l10n_am.ai.copilot.guardrail.proof.form</field>
+            <field name="model">l10n_am.ai.copilot.guardrail.proof</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="run_at"/>
+                                <field name="state"/>
+                                <field name="question"/>
+                                <field name="detected_language"/>
+                                <field name="request_state"/>
+                            </group>
+                            <group>
+                                <field name="temporary_requests_created"/>
+                                <field name="source_count"/>
+                                <field name="named_source_count"/>
+                                <field name="ready_source_count"/>
+                                <field name="backend_count"/>
+                                <field name="ready_embedding_backend_count"/>
+                                <field name="ready_generation_backend_count"/>
+                            </group>
+                        </group>
+                        <group string="Guardrails">
+                            <field name="official_source_order_confirmed"/>
+                            <field name="blocked_refusal_confirmed"/>
+                            <field name="cleanup_confirmed"/>
+                        </group>
+                        <group string="Cleanup Deltas">
+                            <field name="request_count_delta"/>
+                            <field name="response_count_delta"/>
+                            <field name="tool_call_count_delta"/>
+                            <field name="account_move_count_delta"/>
+                            <field name="account_move_line_count_delta"/>
+                        </group>
+                        <group string="Safety">
+                            <field name="crawl_attempted"/>
+                            <field name="index_attempted"/>
+                            <field name="model_calls_attempted"/>
+                            <field name="accounting_record_mutation_attempted"/>
+                            <field name="journal_posting_attempted"/>
+                            <field name="filing_submission_attempted"/>
+                        </group>
+                        <group string="Policy Packet">
+                            <field name="policy_message"/>
+                            <field name="response_preview"/>
+                            <field name="selected_source_summary"/>
+                            <field name="selected_backend_summary"/>
+                            <field name="result_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_copilot_guardrail_proof_search" model="ir.ui.view">
+            <field name="name">l10n_am.ai.copilot.guardrail.proof.search</field>
+            <field name="model">l10n_am.ai.copilot.guardrail.proof</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="state"/>
+                    <field name="request_state"/>
+                    <filter name="passed" string="Passed" domain="[('state', '=', 'passed')]"/>
+                    <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                    <group name="groupby">
+                        <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                        <filter name="group_request_state" string="Request State" context="{'group_by': 'request_state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
         <record id="ai_source_action" model="ir.actions.act_window">
             <field name="name">Armenia AI Sources</field>
             <field name="res_model">l10n_am.ai.source</field>
@@ -761,6 +854,20 @@
             <field name="res_model">l10n_am.ai.copilot.request</field>
             <field name="view_mode">list,form</field>
             <field name="search_view_id" ref="ai_copilot_request_search"/>
+        </record>
+
+        <record id="ai_copilot_guardrail_proof_action" model="ir.actions.act_window">
+            <field name="name">Armenia AI Copilot Guardrail Proofs</field>
+            <field name="res_model">l10n_am.ai.copilot.guardrail.proof</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="ai_copilot_guardrail_proof_search"/>
+        </record>
+
+        <record id="ai_copilot_guardrail_proof_run_action" model="ir.actions.server">
+            <field name="name">Run Copilot Guardrail Proof</field>
+            <field name="model_id" ref="model_l10n_am_ai_copilot_guardrail_proof"/>
+            <field name="state">code</field>
+            <field name="code">action = env['l10n_am.ai.copilot.guardrail.proof'].action_run_copilot_guardrail_proof()</field>
         </record>
 
         <record id="ai_provider_policy_action" model="ir.actions.act_window">
@@ -835,6 +942,18 @@
                   action="ai_copilot_request_action"
                   groups="account.group_account_manager"
                   sequence="25"/>
+        <menuitem id="ai_copilot_guardrail_proof_run_menu"
+                  name="Run Copilot Guardrail Proof"
+                  parent="ai_copilot_menu"
+                  action="ai_copilot_guardrail_proof_run_action"
+                  groups="account.group_account_manager"
+                  sequence="26"/>
+        <menuitem id="ai_copilot_guardrail_proof_menu"
+                  name="Copilot Guardrail Proofs"
+                  parent="ai_copilot_menu"
+                  action="ai_copilot_guardrail_proof_action"
+                  groups="account.group_account_manager"
+                  sequence="27"/>
         <menuitem id="ai_readiness_check_menu"
                   name="Readiness Checks"
                   parent="ai_copilot_menu"

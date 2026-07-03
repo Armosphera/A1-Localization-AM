@@ -2,6 +2,8 @@
 
 This add-on is the open-source fallback when Odoo Enterprise AI is unavailable.
 
+Status: 0.7.0. Adds mocked Odoo Online/Enterprise proxy-path coverage proving the paid-product bridge sends only the Armenia copilot prompt/system payload with tool execution disabled. Real source ingestion, credentials, live proxy calls, and model calls remain approval-blocked.
+
 Initial policy:
 
 - read-only advisory copilot;
@@ -25,9 +27,12 @@ Installed gates:
 - `Readiness Checks` verify that at least one approved RAG source, one approved embedding backend, and one approved generation backend exist before activation.
 - `Copilot Requests` capture advisory questions and prepare blocked/ready policy packets from approved source/backend/memory state.
 - `Provider Policies` evaluate Enterprise bridge and Community RAG activation readiness without storing credentials or executing calls.
+- `Copilot Guardrail Proofs` create a temporary Armenian copilot request, prove it blocks before source/backend approval, confirm official source ordering, then delete the request.
+- `Odoo Online Provider` proxy tests exercise the Enterprise bridge payload with `tools_enabled = false` and `sources = l10n_am_ai` through a mocked HTTP call only.
 - `RAG Snippets` records approved snippets for future retrieval. It remains empty for real sources until owner/legal/source policy approvals are complete.
 - `RAG Pipeline Proofs` records self-cleaning synthetic retrieval proofs over temporary snippets and temporary ATE-2/Tweeties backends.
 - Source approval packets, readiness checks, copilot requests, provider policies, and sample RAG proofs do not crawl, index real content, call models, post journals, create filings, store credentials, or mutate Odoo accounting records.
+- Copilot guardrail proofs do not crawl, index real content, call models, create responses/tool calls, post journals, create filings, store credentials, or mutate Odoo accounting records.
 
 Approval packet behavior:
 

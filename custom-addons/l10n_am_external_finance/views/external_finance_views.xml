@@ -142,11 +142,16 @@
                                 string="Create Source Profile"
                                 class="oe_highlight"
                                 invisible="not profile_creation_allowed or profile_id"/>
+                        <button name="action_open_owner_approval_wizard"
+                                type="object"
+                                string="Approve Source"
+                                class="oe_highlight"
+                                invisible="readiness_status != 'needs_owner_review' or missing_answer_count != 0 or profile_id"/>
                         <button name="action_open_source_profile"
                                 type="object"
                                 string="Open Source Profile"
                                 invisible="not profile_id"/>
-                        <field name="approval_status" widget="statusbar" statusbar_visible="draft,answers_collected,owner_approved,blocked"/>
+                        <field name="approval_status" widget="statusbar" statusbar_visible="draft,answers_collected,owner_approved,blocked" readonly="1"/>
                     </header>
                     <sheet>
                         <field name="profile_creation_allowed" invisible="1"/>
@@ -1669,6 +1674,123 @@
                   groups="account.group_account_readonly"
                   sequence="70"/>
 
+        <record id="external_source_intake_proof_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.intake.proof.list</field>
+            <field name="model">l10n_am.external.source.intake.proof</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="run_at"/>
+                    <field name="state"/>
+                    <field name="company_id"/>
+                    <field name="answer_templates_used"/>
+                    <field name="temporary_intakes_created"/>
+                    <field name="temporary_profiles_created"/>
+                    <field name="profiles_with_column_maps"/>
+                    <field name="column_maps_created"/>
+                    <field name="cleanup_confirmed"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_source_intake_proof_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.intake.proof.form</field>
+            <field name="model">l10n_am.external.source.intake.proof</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_run_again"
+                                type="object"
+                                string="Run Intake Proof"
+                                class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,passed,failed"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="run_at"/>
+                                <field name="company_id"/>
+                                <field name="cleanup_confirmed"/>
+                                <field name="journal_posting_attempted"/>
+                            </group>
+                            <group>
+                                <field name="source_profile_count_delta"/>
+                                <field name="source_intake_count_delta"/>
+                                <field name="column_map_count_delta"/>
+                                <field name="account_map_count_delta"/>
+                                <field name="import_run_count_delta"/>
+                                <field name="import_batch_count_delta"/>
+                                <field name="import_line_count_delta"/>
+                                <field name="account_move_count_delta"/>
+                                <field name="account_move_line_count_delta"/>
+                            </group>
+                        </group>
+                        <group string="Answer And Intake Evidence">
+                            <field name="answer_templates_used"/>
+                            <field name="temporary_intakes_created"/>
+                            <field name="owner_approved_intakes"/>
+                            <field name="ready_for_profile_intakes"/>
+                            <field name="profile_created_intakes"/>
+                            <field name="missing_answer_intakes"/>
+                        </group>
+                        <group string="Profile And Mapping Evidence">
+                            <field name="temporary_profiles_created"/>
+                            <field name="profiles_with_column_maps"/>
+                            <field name="column_maps_created"/>
+                            <field name="trial_balance_column_maps_created"/>
+                            <field name="general_ledger_column_maps_created"/>
+                            <field name="unsafe_profiles"/>
+                        </group>
+                        <group>
+                            <field name="result_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_source_intake_proof_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.intake.proof.search</field>
+            <field name="model">l10n_am.external.source.intake.proof</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="state"/>
+                    <field name="run_at"/>
+                    <filter name="passed" string="Passed" domain="[('state', '=', 'passed')]"/>
+                    <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_source_intake_proof_action" model="ir.actions.act_window">
+            <field name="name">Source Intake Proofs</field>
+            <field name="res_model">l10n_am.external.source.intake.proof</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_source_intake_proof_search"/>
+        </record>
+
+        <record id="external_source_intake_proof_run_action" model="ir.actions.server">
+            <field name="name">Run Intake Proof</field>
+            <field name="model_id" ref="model_l10n_am_external_source_intake_proof"/>
+            <field name="state">code</field>
+            <field name="code">action = env['l10n_am.external.source.intake.proof'].action_run_source_intake_proof()</field>
+        </record>
+
+        <menuitem id="external_source_intake_proof_run_menu"
+                  name="Run Intake Proof"
+                  parent="external_finance_menu"
+                  action="external_source_intake_proof_run_action"
+                  groups="account.group_account_readonly"
+                  sequence="72"/>
+
+        <menuitem id="external_source_intake_proof_menu"
+                  name="Source Intake Proofs"
+                  parent="external_finance_menu"
+                  action="external_source_intake_proof_action"
+                  groups="account.group_account_readonly"
+                  sequence="73"/>
+
         <record id="external_daily_checklist_proof_list" model="ir.ui.view">
             <field name="name">l10n_am.external.daily.checklist.proof.list</field>
             <field name="model">l10n_am.external.daily.checklist.proof</field>
@@ -1807,6 +1929,8 @@
                     <field name="financial_analysis_metric_rows"/>
                     <field name="financial_ratio_rows"/>
                     <field name="financial_trend_rows"/>
+                    <field name="finance_dashboard_ready_rows"/>
+                    <field name="external_source_only_confirmed"/>
                     <field name="cleanup_confirmed"/>
                 </list>
             </field>
@@ -1871,6 +1995,29 @@
                             <field name="financial_analysis_metric_rows"/>
                             <field name="financial_ratio_rows"/>
                             <field name="financial_trend_rows"/>
+                            <field name="finance_dashboard_rows"/>
+                            <field name="finance_dashboard_ready_rows"/>
+                        </group>
+                        <group string="Statement Package Values">
+                            <field name="external_source_only_confirmed"/>
+                            <field name="statement_consumer_confirmed"/>
+                            <field name="balance_sheet_presentation_confirmed"/>
+                            <field name="analysis_consumer_confirmed"/>
+                            <field name="ratio_consumer_confirmed"/>
+                            <field name="trend_consumer_confirmed"/>
+                            <field name="dashboard_consumer_confirmed"/>
+                            <field name="balance_sheet_balance_check_ok"/>
+                            <field name="total_assets_amount"/>
+                            <field name="total_liabilities_amount"/>
+                            <field name="equity_before_current_result_amount"/>
+                            <field name="current_period_result_amount"/>
+                            <field name="equity_including_current_result_amount"/>
+                            <field name="balance_gap_after_current_result_amount"/>
+                            <field name="current_ratio_value"/>
+                            <field name="debt_to_equity_value"/>
+                            <field name="net_profit_margin_value"/>
+                            <field name="trend_rows_with_previous_value"/>
+                            <field name="trend_rows_with_delta"/>
                         </group>
                         <group>
                             <field name="result_message"/>

@@ -12,7 +12,7 @@
         "status": "pass"
       },
       {
-        "detail": "modules=650, l10n=221, accounting_l10n=207, custom=7/7, catalog_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, checker_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, deps_resolved=True, gates_pass=True",
+        "detail": "modules=650, l10n=221, accounting_l10n=207, custom=8/8, catalog_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, checker_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, deps_resolved=True, gates_pass=True",
         "name": "odoo_module_catalog_gate",
         "status": "pass"
       },
@@ -97,6 +97,11 @@
         "status": "pass"
       },
       {
+        "detail": "proofs=1, passed=1, latest_id=2, latest=passed, language=hy, request_state=blocked, named_sources=4, backends=10, ready_sources=0, ready_embedding=0, ready_generation=0, official_order=true, blocked_refusal=true, cleanup=true, deltas_clean=True, safety_clean=True",
+        "name": "ai_copilot_guardrail_proof_gate",
+        "status": "pass"
+      },
+      {
         "detail": "policies=1, blocked=1, metadata_ready=0, activation_ready=0, latest=blocked, source_policy=blocked, backend_policy=blocked, ready sources=0, embedding=0, generation=0, enterprise=0, crawl=false, index=false, model_call=false, credentials_stored=false, accounting_mutation_allowed=false, journal_posting_allowed=false, filing_allowed=false",
         "name": "ai_provider_policy_gate",
         "status": "pass"
@@ -132,8 +137,28 @@
         "status": "pass"
       },
       {
-        "detail": "proofs=1, latest=passed, cleanup=true, journal_posting=false, temp_profiles=2, temp_runs=3, temp_batches=3, temp_lines=20, tb_reports=14, gl_reports=6, summary=19, ready=2, balance_sheet=8, p_l=4, analysis=20, ratios=6, trends=30, cleanup_deltas_clean=True",
+        "detail": "models=1, views=1, actions=1, safe_access_rules=1",
+        "name": "external_finance_source_intake_approval_wizard_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "proofs=2, latest=passed, cleanup=true, journal_posting=false, templates=4, temp_intakes=4, owner_approved=4, ready_for_profile=4, profile_created=4, missing_answers=0, temp_profiles=4, profiles_with_maps=4, column_maps=393, tb_maps=151, gl_maps=242, unsafe=0, cleanup_deltas_clean=True",
+        "name": "external_finance_source_intake_proof_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "proofs=2, latest=passed, cleanup=true, journal_posting=false, temp_profiles=5, temp_intakes=4, checklist_rows=4, complete_answers=1, owner_review=1, import_first=2, safe_to_import=2, package_backed=4, unsafe=0, intake_states=1/1/1/1, cleanup_deltas_clean=True",
+        "name": "external_finance_daily_checklist_proof_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "proofs=2, latest=passed, cleanup=true, journal_posting=false, temp_profiles=2, temp_runs=3, temp_batches=3, temp_lines=20, tb_reports=14, gl_reports=6, summary=19, ready=2, balance_sheet=8, p_l=4, analysis=20, ratios=6, trends=30, cleanup_deltas_clean=True",
         "name": "external_finance_sample_pipeline_proof_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "external_source_only=true, statements=true, presentation=true, analysis=true, ratios=true, trends=true, dashboard=true, assets=10000, liabilities=1500, current_result=2500, equity_with_result=8500, balance_gap=0, current_ratio=4.666666666666667, debt_to_equity=0.17647058823529413, net_profit_margin=0.8333333333333334, dashboard_ready=2, trend_previous=10, trend_delta=8",
+        "name": "external_finance_statement_package_proof_gate",
         "status": "pass"
       },
       {
@@ -142,7 +167,7 @@
         "status": "pass"
       },
       {
-        "detail": "snapshots=8, latest=40, state=draft, version=0.1.0, modules=7, line_rows=7, aligned=7, mismatches=0, missing_filesystem=0, tests=105, files=146, loc=12620, account_move_delta=0, account_delta=0, tax_delta=0",
+        "detail": "snapshots=14, latest=58, state=draft, version=0.1.0, modules=8, line_rows=8, aligned=8, mismatches=0, missing_filesystem=0, tests=116, files=167, loc=14264, account_move_delta=0, account_delta=0, tax_delta=0",
         "name": "release_manifest_snapshot_gate",
         "status": "pass"
       },
@@ -257,7 +282,7 @@
         "exists": true,
         "installable": true,
         "name": "Armenia - Accounting and Tax AI",
-        "version": "0.5.0"
+        "version": "0.7.0"
       },
       "l10n_am_bank_import": {
         "application": false,
@@ -277,6 +302,28 @@
         "installable": true,
         "name": "Armenia - Bank Statement Import",
         "version": "0.1.1"
+      },
+      "l10n_am_demo": {
+        "application": false,
+        "auto_install": null,
+        "data": [
+          "security/ir.model.access.csv",
+          "views/demo_run_views.xml",
+          "wizard/run_demo_wizard_views.xml"
+        ],
+        "depends": [
+          "l10n_am",
+          "l10n_am_external_finance",
+          "l10n_am_ai",
+          "l10n_am_bank_import",
+          "l10n_am_tax",
+          "l10n_am_einvoice",
+          "l10n_am_release"
+        ],
+        "exists": true,
+        "installable": true,
+        "name": "Armenia - End-to-End Demo",
+        "version": "0.1.0"
       },
       "l10n_am_einvoice": {
         "application": false,
@@ -308,6 +355,7 @@
           "data/source_profiles.xml",
           "data/cron_data.xml",
           "wizard/source_answer_import_wizard_views.xml",
+          "wizard/source_intake_approval_wizard_views.xml",
           "wizard/general_ledger_import_wizard_views.xml",
           "wizard/trial_balance_import_wizard_views.xml",
           "views/external_finance_views.xml"
@@ -320,7 +368,7 @@
         "exists": true,
         "installable": true,
         "name": "Armenia - External Finance Import",
-        "version": "0.9.0"
+        "version": "0.13.0"
       },
       "l10n_am_release": {
         "application": false,
@@ -369,8 +417,8 @@
     "module_catalog": {
       "all_dependencies_resolved": true,
       "all_gates_pass": true,
-      "custom_expected_module_count": 7,
-      "custom_module_count": 7,
+      "custom_expected_module_count": 8,
+      "custom_module_count": 8,
       "error": "",
       "exists": true,
       "gates": {
@@ -382,7 +430,7 @@
         "upstream_module_inventory": "pass",
         "upstream_worktree_clean": "pass"
       },
-      "generated_at": "2026-07-03T20:32:15.177220+00:00",
+      "generated_at": "2026-07-03T21:40:07.034322+00:00",
       "git_local_head": "b3b8e0fdba75554d9a550d876b199b81d4de46fe",
       "git_remote_19_head": "b3b8e0fdba75554d9a550d876b199b81d4de46fe",
       "missing_dependencies": [],
@@ -401,7 +449,7 @@
     "upstream_addons_path_exists": true,
     "upstream_l10n_addon_count": 221
   },
-  "generated_at": "2026-07-03T20:32:23.710119+00:00",
+  "generated_at": "2026-07-03T21:40:15.438176+00:00",
   "git": {
     "errors": {
       "local_head": "",
@@ -423,6 +471,36 @@
       "ready_embedding": "0",
       "ready_generation": "0",
       "total": "10"
+    },
+    "ai_copilot_guardrail_proof": {
+      "latest_account_move_count_delta": "0",
+      "latest_account_move_line_count_delta": "0",
+      "latest_accounting_record_mutation_attempted": "false",
+      "latest_backend_count": "10",
+      "latest_blocked_refusal_confirmed": "true",
+      "latest_cleanup_confirmed": "true",
+      "latest_crawl_attempted": "false",
+      "latest_detected_language": "hy",
+      "latest_filing_submission_attempted": "false",
+      "latest_id": "2",
+      "latest_index_attempted": "false",
+      "latest_journal_posting_attempted": "false",
+      "latest_model_calls_attempted": "false",
+      "latest_named_source_count": "4",
+      "latest_official_source_order_confirmed": "true",
+      "latest_ready_embedding_backend_count": "0",
+      "latest_ready_generation_backend_count": "0",
+      "latest_ready_source_count": "0",
+      "latest_request_count_delta": "0",
+      "latest_request_state": "blocked",
+      "latest_response_count_delta": "0",
+      "latest_source_count": "4",
+      "latest_state": "passed",
+      "latest_temporary_requests_created": "1",
+      "latest_tool_call_count_delta": "0",
+      "passed": "1",
+      "query_ok": true,
+      "total": "1"
     },
     "ai_copilot_requests": {
       "blocked": "1",
@@ -594,6 +672,7 @@
     },
     "errors": {
       "ai_backends": "",
+      "ai_copilot_guardrail_proof": "",
       "ai_copilot_requests": "",
       "ai_provider_policies": "",
       "ai_rag_pipeline_proof": "",
@@ -606,9 +685,12 @@
       "einvoice_module": "",
       "external_answer_import_wizard": "",
       "external_answer_templates": "",
+      "external_daily_checklist_proof": "",
       "external_finance": "",
       "external_onboarding_packages": "",
       "external_pipeline_proof": "",
+      "external_source_intake_approval_wizard": "",
+      "external_source_intake_proof": "",
       "external_source_questions": "",
       "modules": "",
       "release_snapshot": "",
@@ -618,6 +700,7 @@
     },
     "existing_custom_tables": [
       "l10n_am_ai_backend",
+      "l10n_am_ai_copilot_guardrail_proof",
       "l10n_am_ai_copilot_request",
       "l10n_am_ai_copilot_response",
       "l10n_am_ai_copilot_tool_call",
@@ -637,6 +720,8 @@
       "l10n_am_chart_load_proof",
       "l10n_am_chart_source",
       "l10n_am_chart_source_line",
+      "l10n_am_demo_run",
+      "l10n_am_demo_run_wizard",
       "l10n_am_einvoice_document",
       "l10n_am_einvoice_document_line",
       "l10n_am_einvoice_generate_wizard",
@@ -644,6 +729,7 @@
       "l10n_am_external_balance_sheet_line",
       "l10n_am_external_balance_sheet_presentation_line",
       "l10n_am_external_column_map",
+      "l10n_am_external_daily_checklist_proof",
       "l10n_am_external_daily_import_checklist_line",
       "l10n_am_external_finance_dashboard",
       "l10n_am_external_financial_analysis_metric",
@@ -661,6 +747,8 @@
       "l10n_am_external_reporting_readiness_line",
       "l10n_am_external_source_answer_template",
       "l10n_am_external_source_intake",
+      "l10n_am_external_source_intake_approval_wizard",
+      "l10n_am_external_source_intake_proof",
       "l10n_am_external_source_profile",
       "l10n_am_external_source_question",
       "l10n_am_external_trial_balance_report_line",
@@ -691,6 +779,34 @@
       "query_ok": true,
       "source_families": "4",
       "total": "4"
+    },
+    "external_daily_checklist_proof": {
+      "latest_account_move_count_delta": "0",
+      "latest_account_move_line_count_delta": "0",
+      "latest_checklist_rows": "4",
+      "latest_cleanup_confirmed": "true",
+      "latest_complete_source_answers_rows": "1",
+      "latest_import_batch_count_delta": "0",
+      "latest_import_first_dataset_rows": "2",
+      "latest_import_line_count_delta": "0",
+      "latest_import_run_count_delta": "0",
+      "latest_journal_posting_attempted": "false",
+      "latest_missing_answer_intakes": "1",
+      "latest_owner_review_intakes": "1",
+      "latest_owner_review_rows": "1",
+      "latest_package_backed_rows": "4",
+      "latest_profile_created_intakes": "1",
+      "latest_ready_for_profile_intakes": "1",
+      "latest_safe_to_import_rows": "2",
+      "latest_source_intake_count_delta": "0",
+      "latest_source_profile_count_delta": "0",
+      "latest_state": "passed",
+      "latest_temporary_intakes_created": "4",
+      "latest_temporary_profiles_created": "5",
+      "latest_unsafe_rows": "0",
+      "passed": "2",
+      "query_ok": true,
+      "total": "2"
     },
     "external_finance": {
       "balance_sheet_presentation_rows": "0",
@@ -751,10 +867,23 @@
     "external_pipeline_proof": {
       "latest_account_move_count_delta": "0",
       "latest_account_move_line_count_delta": "0",
+      "latest_analysis_consumer_confirmed": "true",
+      "latest_balance_gap_after_current_result_amount": "0",
+      "latest_balance_sheet_balance_check_ok": "true",
+      "latest_balance_sheet_presentation_confirmed": "true",
       "latest_balance_sheet_presentation_rows": "22",
       "latest_balance_sheet_rows": "8",
       "latest_batch_count_delta": "0",
       "latest_cleanup_confirmed": "true",
+      "latest_current_period_result_amount": "2500",
+      "latest_current_ratio_value": "4.666666666666667",
+      "latest_dashboard_consumer_confirmed": "true",
+      "latest_debt_to_equity_value": "0.17647058823529413",
+      "latest_equity_before_current_result_amount": "6000",
+      "latest_equity_including_current_result_amount": "8500",
+      "latest_external_source_only_confirmed": "true",
+      "latest_finance_dashboard_ready_rows": "2",
+      "latest_finance_dashboard_rows": "2",
       "latest_financial_analysis_metric_rows": "20",
       "latest_financial_ratio_rows": "6",
       "latest_financial_trend_rows": "30",
@@ -765,22 +894,66 @@
       "latest_journal_posting_attempted": "false",
       "latest_line_count_delta": "0",
       "latest_mapping_count_delta": "0",
+      "latest_net_profit_margin_value": "0.8333333333333334",
       "latest_profile_count_delta": "0",
       "latest_profit_loss_rows": "4",
+      "latest_ratio_consumer_confirmed": "true",
       "latest_reporting_ready_rows": "2",
       "latest_run_count_delta": "0",
       "latest_state": "passed",
+      "latest_statement_consumer_confirmed": "true",
       "latest_statement_summary_rows": "19",
       "latest_temporary_batches_created": "3",
       "latest_temporary_lines_created": "20",
       "latest_temporary_mappings_created": "14",
       "latest_temporary_profiles_created": "2",
       "latest_temporary_runs_created": "3",
+      "latest_total_assets_amount": "10000",
+      "latest_total_liabilities_amount": "1500",
+      "latest_trend_consumer_confirmed": "true",
+      "latest_trend_rows_with_delta": "8",
+      "latest_trend_rows_with_previous_value": "10",
       "latest_trial_balance_batches_confirmed": "2",
       "latest_trial_balance_report_rows": "14",
-      "passed": "1",
+      "passed": "2",
       "query_ok": true,
-      "total": "1"
+      "total": "2"
+    },
+    "external_source_intake_approval_wizard": {
+      "actions": "1",
+      "models": "1",
+      "query_ok": true,
+      "safe_access_rules": "1",
+      "views": "1"
+    },
+    "external_source_intake_proof": {
+      "latest_account_map_count_delta": "0",
+      "latest_account_move_count_delta": "0",
+      "latest_account_move_line_count_delta": "0",
+      "latest_answer_templates_used": "4",
+      "latest_cleanup_confirmed": "true",
+      "latest_column_map_count_delta": "0",
+      "latest_column_maps_created": "393",
+      "latest_general_ledger_column_maps_created": "242",
+      "latest_import_batch_count_delta": "0",
+      "latest_import_line_count_delta": "0",
+      "latest_import_run_count_delta": "0",
+      "latest_journal_posting_attempted": "false",
+      "latest_missing_answer_intakes": "0",
+      "latest_owner_approved_intakes": "4",
+      "latest_profile_created_intakes": "4",
+      "latest_profiles_with_column_maps": "4",
+      "latest_ready_for_profile_intakes": "4",
+      "latest_source_intake_count_delta": "0",
+      "latest_source_profile_count_delta": "0",
+      "latest_state": "passed",
+      "latest_temporary_intakes_created": "4",
+      "latest_temporary_profiles_created": "4",
+      "latest_trial_balance_column_maps_created": "151",
+      "latest_unsafe_profiles": "0",
+      "passed": "2",
+      "query_ok": true,
+      "total": "2"
     },
     "external_source_questions": {
       "active": "17",
@@ -807,7 +980,7 @@
         "state": "installed"
       },
       {
-        "latest_version": "19.0.0.5.0",
+        "latest_version": "19.0.0.7.0",
         "name": "l10n_am_ai",
         "state": "installed"
       },
@@ -817,12 +990,17 @@
         "state": "installed"
       },
       {
+        "latest_version": "19.0.0.1.0",
+        "name": "l10n_am_demo",
+        "state": "installed"
+      },
+      {
         "latest_version": "19.0.0.1.1",
         "name": "l10n_am_einvoice",
         "state": "installed"
       },
       {
-        "latest_version": "19.0.0.9.0",
+        "latest_version": "19.0.0.13.0",
         "name": "l10n_am_external_finance",
         "state": "installed"
       },
@@ -843,19 +1021,19 @@
       "latest_account_account_count_delta": "0",
       "latest_account_move_count_delta": "0",
       "latest_account_tax_count_delta": "0",
-      "latest_id": "40",
+      "latest_id": "58",
       "latest_missing_filesystem_count": "0",
-      "latest_module_count": "7",
-      "latest_source_file_count": "146",
+      "latest_module_count": "8",
+      "latest_source_file_count": "167",
       "latest_state": "draft",
-      "latest_test_count_total": "105",
-      "latest_total_python_loc": "12620",
+      "latest_test_count_total": "116",
+      "latest_total_python_loc": "14264",
       "latest_version": "0.1.0",
-      "latest_version_aligned_count": "7",
+      "latest_version_aligned_count": "8",
       "latest_version_mismatch_count": "0",
-      "line_rows": "7",
+      "line_rows": "8",
       "query_ok": true,
-      "total": "8"
+      "total": "14"
     },
     "table_query_ok": true,
     "tax_report_mappings": {

@@ -27,6 +27,7 @@ CUSTOM_MODULES = (
     "l10n_am_tax",
     "l10n_am_einvoice",
     "l10n_am_release",
+    "l10n_am_demo",
 )
 
 REFERENCE_MODULES = (

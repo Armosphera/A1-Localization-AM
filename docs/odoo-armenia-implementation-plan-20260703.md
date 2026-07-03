@@ -17,7 +17,7 @@ Date: 2026-07-03
   - 98 localizations with account-template CSVs;
   - 90 localizations with tax-report data;
   - reference localizations `l10n_de`, `l10n_fr`, `l10n_sa`, `l10n_sa_edi`, `l10n_sa_withholding_tax`, and `l10n_gcc_invoice` are present;
-  - all seven Armenia custom modules remain outside `upstream/odoo` and all custom dependency chains resolve to upstream or custom add-ons.
+  - all eight Armenia custom modules remain outside `upstream/odoo` and all custom dependency chains resolve to upstream or custom add-ons.
 - Docker development stack is installed and running with `odoo:19.0` and `postgres:17`.
 - Running Odoo reports `Odoo Server 19.0-20260630`.
 - Local database `odoo_armenia_dev` exists.
@@ -29,15 +29,17 @@ Date: 2026-07-03
   - `l10n_am_tax`
   - `l10n_am_einvoice`
   - `l10n_am_release`
+  - `l10n_am_demo`
 - Installed module versions:
   - `account`: `19.0.1.4`
   - `l10n_am`: `19.0.0.2.4`
-  - `l10n_am_ai`: `19.0.0.5.0`
-  - `l10n_am_external_finance`: `19.0.0.9.0`
+  - `l10n_am_ai`: `19.0.0.7.0`
+  - `l10n_am_external_finance`: `19.0.0.13.0`
   - `l10n_am_bank_import`: `19.0.0.1.1`
   - `l10n_am_tax`: `19.0.0.1.1`
   - `l10n_am_einvoice`: `19.0.0.1.1`
   - `l10n_am_release`: `19.0.0.1.0`
+  - `l10n_am_demo`: `19.0.0.1.0`
 - Verified custom tables:
   - `l10n_am_chart_source`
   - `l10n_am_chart_source_line`
@@ -57,6 +59,7 @@ Date: 2026-07-03
   - `l10n_am_ai_memory_reference`
   - `l10n_am_ai_readiness_check`
   - `l10n_am_ai_copilot_request`
+  - `l10n_am_ai_copilot_guardrail_proof`
   - `l10n_am_ai_copilot_response`
   - `l10n_am_ai_copilot_tool_call`
   - `l10n_am_ai_provider_config`
@@ -68,7 +71,10 @@ Date: 2026-07-03
   - `l10n_am_external_source_answer_template`
   - `l10n_am_external_onboarding_package`
   - `l10n_am_external_source_intake`
+  - `l10n_am_external_source_intake_approval_wizard`
+  - `l10n_am_external_source_intake_proof`
   - `l10n_am_external_pipeline_proof`
+  - `l10n_am_external_daily_checklist_proof`
   - `l10n_am_external_import_run`
   - `l10n_am_external_import_batch`
   - `l10n_am_external_import_line`
@@ -95,6 +101,8 @@ Date: 2026-07-03
   - `l10n_am_release`
   - `l10n_am_release_line`
   - `l10n_am_release_snapshot_wizard`
+  - `l10n_am_demo_run`
+  - `l10n_am_demo_run_wizard`
 - Armenia chart source review slice is installed:
   - read-only/accountant-review lane for chart source candidates inside `l10n_am`;
   - CSV wizard accepts Odoo-style account template fields such as `id`, `code`, `name`, `account_type`, `reconcile`, `non_trade`, and translated names such as `name@hy`;
@@ -138,14 +146,14 @@ Date: 2026-07-03
   - steady state has 0 persisted e-invoice documents, 0 operator-upload rows, 0 unblocked documents, 0 SRC attempts, 0 PKI attempts, and 0 provider-upload attempts.
 - Armenia release manifest/project-health module is installed:
   - `l10n_am_release` adds a read-only `Release & Health` snapshot lane for updateability checks across the separate Armenia add-ons;
-  - latest live snapshot id `40` covers 7 installed Armenia modules, 7 manifest/live version alignments, 0 version mismatches, and 0 missing filesystem modules;
-  - latest snapshot records 105 custom-module test methods, 146 source files, 12620 Python LOC, and 0 account-move/account/account-tax deltas;
+  - latest live snapshot id `58` covers 8 installed Armenia modules, 8 manifest/live version alignments, 0 version mismatches, and 0 missing filesystem modules;
+  - latest snapshot records 116 custom-module test methods, 167 source files, 14264 Python LOC, and 0 account-move/account/account-tax deltas;
   - focused release-module post-install run executed 6 post-tests / 8 test methods with 0 failures and 0 errors;
   - the snapshot proves coordination state only and does not load charts, create accounts, create taxes, post journals, crawl sources, call models, file returns, or submit e-invoices.
 - First external-finance implementation slice is installed:
   - read-only trial-balance CSV upload wizard;
-  - source answer template, source intake, source profile, import batch, and import line views;
-  - finance menus for Source Intake Questions, Source Answer Templates, Import Answer Template, Source Intake, Source Profiles, Import Trial Balance, Import Batches, Import Lines, Run Sample Pipeline Proof, and Pipeline Proofs;
+  - source answer template, guarded source-intake approval wizard, source intake, source profile, import batch, and import line views;
+  - finance menus for Source Intake Questions, Source Answer Templates, Import Answer Template, Source Intake, Source Profiles, Import Trial Balance, Import Batches, Import Lines, Run Checklist Proof, Checklist Proofs, Run Sample Pipeline Proof, and Pipeline Proofs;
   - checksum duplicate guard using Odoo 19 `models.Constraint`;
   - validation fields for row count, total debit, total credit, balance difference, validation basis, and status.
 - First-source operator intake slice is installed:
@@ -160,12 +168,16 @@ Date: 2026-07-03
   - each onboarding package carries header-only starter CSVs for trial balance and general ledger, with 8 TB headers, 10 GL headers, and Armenian/Cyrillic/UAE/generic source-family header choices;
   - the read-only `Daily Import Checklist` menu emits one operator row per active primary external source profile, links the matching onboarding package, and keeps all starter rows at `collect_first_source_answers` until source-intake packets exist;
   - the checklist currently shows 4 package-backed rows, 4 answer-needed rows, 0 import-needed rows, 0 safe-to-import rows, 0 owner-review rows, and 0 unsafe rows;
+  - `Run Checklist Proof` creates temporary source-answer/profile states covering missing answers, owner review, ready for profile, and profile created, queries the real checklist transitions, deletes the temporary rows, and persists only proof counters;
+  - latest persisted checklist proof id `6` passed with 5 temporary profiles, 4 temporary intakes, 4 checklist rows, 1 complete-answer row, 1 owner-review row, 2 import-first rows, 2 safe-to-import rows, cleanup confirmed, and 0 source/intake/import/accounting deltas;
+  - latest persisted source-intake proof id `5` passed with 4 templates, 4 temporary intakes, 4 owner-approved intakes, 4 profile-created intakes, 4 temporary profiles, 393 column maps, cleanup confirmed, and 0 source/intake/mapping/import/accounting deltas;
   - `Import Answer Template` validates filled JSON and creates only a source-intake packet with `approval_status = answers_collected`;
-  - imported intake packets stay in owner-review state until explicitly owner-approved;
+  - imported intake packets stay in owner-review state until explicitly owner-approved through the `Approve Source Intake` wizard;
   - the import wizard does not create source profiles, import source rows, create mappings, confirm batches, publish reports, post journals, or approve a source;
+  - owner approval requires the exact phrase `I approve this external source intake` plus the safety acknowledgement, and direct creates or writes to `approval_status = owner_approved` are blocked;
   - editable source-intake packets capture software identity, software version, operator role, source family, TB/GL scope, cadence, freshness tolerance, delivery method, file format, encoding, delimiter, date format, language, sample-file status, header-row status, account-code sample/pattern, currency source, chart-alignment answer, and TB/GL headers;
   - readiness statuses distinguish missing answers, needs owner review, ready for profile, profile created, and blocked by owner;
-  - creating a source profile from an intake is blocked until all required answers are present and the intake is owner-approved;
+  - creating a source profile from an intake is blocked until all required answers are present and the intake is owner-approved through the guarded wizard;
   - created source profiles keep `allow_odoo_journal_posting = false`;
   - the intake action does not import files, create account mappings, confirm batches, publish reports, or post Odoo journals.
 - Source-family column mapping slice is installed:
@@ -261,8 +273,9 @@ Date: 2026-07-03
   - `Run Sample Pipeline Proof` creates temporary synthetic trial-balance and general-ledger source profiles, synthetic mappings, import runs, import batches, and import lines;
   - it confirms two trial-balance batches and one balanced general-ledger batch, then queries Trial Balance Report, General Ledger Report, GL Document Diagnostics, Financial Statement Summary, Reporting Readiness, Balance Sheet, Balance Sheet Presentation, Profit and Loss, Financial Analysis, Financial Ratios, and Financial Trends;
   - it deletes all temporary profiles, mappings, runs, batches, and lines before persisting the proof record;
-  - the persisted `Pipeline Proofs` record stores counters and cleanup deltas only;
-  - latest persisted proof passed with 2 temporary profiles, 3 runs, 3 batches, 20 lines, 14 mappings, 14 TB report rows, 6 GL report rows, 19 statement-summary rows, 2 reporting-ready rows, 8 Balance Sheet rows, 4 Profit and Loss rows, 20 analysis rows, 6 ratio rows, 30 trend rows, 0 unbalanced GL document groups, 0 cleanup deltas, 0 `account.move` delta, 0 `account.move.line` delta, and no journal posting attempt.
+  - the persisted `Pipeline Proofs` record stores counters, explicit statement package values, and cleanup deltas only;
+  - latest persisted proof id `20` passed with 2 temporary profiles, 3 runs, 3 batches, 20 lines, 14 mappings, 14 TB report rows, 6 GL report rows, 19 statement-summary rows, 2 reporting-ready rows, 8 Balance Sheet rows, 4 Profit and Loss rows, 20 analysis rows, 6 ratio rows, 30 trend rows, 2 dashboard-ready rows, 0 unbalanced GL document groups, 0 cleanup deltas, 0 `account.move` delta, 0 `account.move.line` delta, and no journal posting attempt;
+  - statement package values from the latest proof are total assets `10000`, total liabilities `1500`, current-period result `2500`, equity including current result `8500`, balance gap `0`, current ratio `4.666666666666667`, debt-to-equity `0.17647058823529413`, net profit margin `0.8333333333333334`, 10 trend rows with previous values, and 8 trend rows with deltas.
 - Bank statement import slice is installed:
   - read-only CAMT.052, MT940, and generic Armenian-bank CSV parser lane;
   - three active starter bank-statement profiles are installed for Ameriabank CAMT.052, Ameriabank MT940, and generic Armenian-bank CSV;
@@ -393,10 +406,15 @@ Date: 2026-07-03
   - the checklist returns one row per active primary external source profile and includes all 4 starter profiles;
   - every row is backed by a source onboarding package with at least 8 TB headers, 10 GL headers, and starter CSVs;
   - with no source-intake packets, every row stays at `collect_first_source_answers`, requires answers, and keeps import/safe-to-import false.
+- Daily checklist proof tests passed:
+  - the proof creates temporary source-answer/profile states for missing answers, owner review, ready-for-profile, and profile-created;
+  - it produces checklist rows for complete answers, owner review, first import, and safe-to-import transitions;
+  - it deletes temporary source-intake/profile rows and leaves source profile, source intake, import run, import batch, import line, account move, and account move line counts unchanged.
 - External-finance focused post-install tests passed:
-  - focused post-install run executed 29 post-tests / 53 Odoo-reported tests with 0 failures and 0 errors;
+  - focused post-install run executed 34 post-tests / 64 Odoo-reported tests with 0 failures and 0 errors;
   - the sample pipeline proof test created temporary profiles, runs, batches, mappings, and import lines, then deleted them and left only the proof counters;
-  - the focused suite also covered source questions, answer templates, onboarding packages, answer import, dashboards, reporting views, bank/e-invoice/tax/AI/release integration safety, and the no-journal-posting contract;
+  - the daily checklist proof test created temporary source-answer/profile states, then deleted them and left only the proof counters;
+  - the focused suite also covered source questions, answer templates, onboarding packages, answer import, guarded source-intake owner approval, dashboards, reporting views, bank/e-invoice/tax/AI/release integration safety, and the no-journal-posting contract;
   - one chart-specific integration test skipped because this deployment has not activated the Armenian chart in company settings.
 - Source-question catalog tests passed:
   - the seeded catalog has 17 active questions;
@@ -473,19 +491,27 @@ Date: 2026-07-03
   - `Prepare Policy Packet` resolves approved source/backend/memory readiness into a blocked or ready state;
   - seeded state stays blocked because no source, embedding backend, or generation backend is owner-approved;
   - request records explicitly prove no crawling, indexing, model calls, accounting-record mutations, journal posting, or filing submission happened.
+- AI copilot guardrail proof slice is installed:
+  - `Run Copilot Guardrail Proof` creates one temporary Armenian copilot request over the seeded `arlis.am`, `petekamutner.am`, `datalex.am`, and `accountant.am` metadata;
+  - the proof confirms the request blocks before source/backend approval, detects Armenian, keeps ARLIS first by official-source authority order, and leaves all real sources/backends metadata-only;
+  - the proof deletes the temporary request and persists only counters;
+  - latest proof id `2` passed with 4 named sources, 10 backend candidates, blocked refusal confirmed, cleanup confirmed, and 0 request/response/tool/accounting deltas;
+  - proof safety flags show no crawl, index, model call, accounting mutation, journal posting, or filing submission attempt.
 - AI provider facade and policy slice is installed:
   - provider policy records evaluate Enterprise bridge versus Community RAG readiness without storing credentials or executing calls;
   - provider candidates remain blocked until source policy, backend approval, credentials, and network/model-call flags are explicitly approved;
+  - `OdooOnlineProvider` has a mocked proxy-path test proving the Enterprise bridge sends a read-only Armenia copilot payload with `tools_enabled = false` and `sources = l10n_am_ai`;
   - the `/l10n_am_ai/ask` controller is wired to the same read-only request/response audit tables and provider gate.
 - AI readiness and copilot request smoke tests passed:
-  - focused `l10n_am_ai` post-install run executed 26 post-tests / 38 test methods with 0 failures and 0 errors;
+  - focused `l10n_am_ai` post-install run executed 28 post-tests / 42 Odoo-reported tests with 0 failures and 0 errors;
   - seeded state showed 4 source records and 10 backend candidates, all blocked;
   - default readiness check stayed blocked with no approved RAG source, no approved embedding backend, and no approved generation backend;
   - a temporary approved local source plus approved local embedding and generation backends produced a ready check;
   - both blocked and ready checks recorded `crawl_attempted = false`, `index_attempted = false`, and `model_calls_attempted = false`;
   - seeded copilot request preparation produced a blocked policy packet with the same no-side-effect flags;
+  - the copilot guardrail proof produced a blocked Armenian request over the four named source domains, then deleted it with clean request/response/tool/accounting deltas;
   - a temporary approved local source plus approved embedding/generation backends produced a ready request packet without executing a model;
-  - provider facade, provider policy, and language-aware router tests passed without making network/model calls;
+  - provider facade, mocked Odoo Online proxy payload, provider policy, and language-aware router tests passed without making real network/model calls;
   - temporary smoke records were deleted after validation.
 - Sample file for manual import testing: `docs/external-trial-balance-sample.csv`.
 - Sample file for manual GL testing: `docs/external-general-ledger-sample.csv`.
@@ -493,7 +519,7 @@ Date: 2026-07-03
 - Repeatable sync/readiness checker is installed:
   - command: `./tools/odoo_armenia_sync_check.py --json-out docs/odoo-armenia-sync-check-latest.json --markdown-out docs/odoo-armenia-sync-check-latest.md`;
   - latest checker status: `development_ready_blocked_by_owner_gates`;
-  - passes upstream Odoo 19 synchronization, upstream add-on inventory, module-catalog sync, custom manifests, live module install state, custom module version alignment, custom tables/views, development chart-template files, development chart integrity, chart-load proof, chart accountant approval packet, tax-report mapping catalog, tax-return audit-only module, e-invoice local generator, AI RAG source approval packets, AI RAG sample pipeline proof, external-finance source questions, external-finance answer templates, external-finance onboarding packages, external-finance daily import checklist, external-finance sample pipeline proof, bank-statement import, release manifest snapshot, and external-finance source-of-record lane;
+  - passes upstream Odoo 19 synchronization, upstream add-on inventory, module-catalog sync, custom manifests, live module install state, custom module version alignment, custom tables/views, development chart-template files, development chart integrity, chart-load proof, chart accountant approval packet, tax-report mapping catalog, tax-return audit-only module, e-invoice local generator, AI RAG source approval packets, AI copilot guardrail proof, AI RAG sample pipeline proof, external-finance source questions, external-finance answer templates, external-finance onboarding packages, external-finance daily import checklist, external-finance daily checklist proof, external-finance sample pipeline proof, external-finance statement package proof, bank-statement import, release manifest snapshot, and external-finance source-of-record lane;
   - includes a development chart-template file check showing 92 accounts, 24 groups, 4 tax groups, 4 taxes, and 2 fiscal positions;
   - includes a development chart-integrity check showing duplicate codes `0`, non-digit codes `0`, non-4-digit codes `0`, required accounts `10/10`, required taxes `2/2`, required families `6/6`, group overlaps `0`, and tax-country mismatches `0`;
   - includes a chart-load proof gate showing 1 proof record, latest `passed`, chart `am`, 101 accounts, 4 taxes, 0 missing required codes, rollback confirmed `true`, and POS receivable `1310`;
@@ -502,6 +528,7 @@ Date: 2026-07-03
   - includes a tax-return audit-only gate showing 1 return model, 1 line model, 3 safety fields, 0 filed state options, 3 report actions, 3 report templates, 3 wizard actions, 3 wizard views, 0 unblocked returns, and 0 filing attempts;
   - includes an e-invoice local generator gate showing installed document/line/UBL models, 6 safety fields, 1 wizard action, 1 wizard view, safe access rules, 0 steady-state documents, 0 unblocked documents, 0 SRC attempts, 0 PKI attempts, and 0 provider-upload attempts;
   - includes an AI RAG source approval packet gate showing 4 packets across 4 sources, all blocked, with 0 source writes, 0 crawl attempts, 0 index attempts, and 0 model-call attempts;
+  - includes an AI copilot guardrail proof gate showing 1 persisted proof, latest id `2`, latest `passed`, language `hy`, request state `blocked`, 4 named sources, 10 backends, 0 ready sources, 0 ready embedding/generation backends, official source order `true`, blocked refusal `true`, cleanup `true`, clean deltas, and no crawl/index/model/accounting/posting/filing attempts;
   - includes an AI RAG sample pipeline proof gate showing 2 persisted proof records, latest id `5`, latest `passed`, ATE-2 embedding, Tweeties generation, 3 temporary sources, 2 temporary backends, 3 temporary snippets, 3 retrieved snippets, request ready `true`, official source first `true`, cleanup `true`, 0 persistent snippets, clean cleanup deltas, and no crawl/index/model/accounting/posting/filing attempts;
   - includes an external-finance source-intake gate showing 0 intake packets, 0 ready for profile, 0 profile created, and 0 missing answers in steady state;
   - includes an external-finance source-question gate showing 17 active questions, 13 required/blocking profile-gate questions, and family-specific coverage for 4 source families;
@@ -509,9 +536,13 @@ Date: 2026-07-03
   - includes an external-finance onboarding-package gate showing 4 active packages, all ready for operator use, 4 source families, at least 14 questions, at least 13 required/blocking questions, 8 TB starter headers, 10 GL starter headers, 4 starter CSV packages, and 0 unsafe package flags;
   - includes an external-finance daily import checklist gate showing 4 source-of-record profiles, 4 checklist rows, 4 collect-first-answer rows, 4 answer-needed rows, 0 import-needed rows, 0 safe-to-import rows, 0 owner-review rows, 0 unsafe rows, and 4 package-backed rows;
   - includes an external-finance answer-import wizard gate showing the transient model, view, action, and safe access rule are installed;
-  - includes an external-finance sample pipeline proof gate showing 1 persisted proof, latest `passed`, cleanup `true`, journal posting `false`, 2 temporary profiles, 3 temporary runs, 3 temporary batches, 20 temporary lines, 14 TB report rows, 6 GL report rows, 19 statement-summary rows, 2 reporting-ready rows, 8 Balance Sheet rows, 4 Profit and Loss rows, 20 analysis rows, 6 ratio rows, 30 trend rows, and clean cleanup/accounting deltas;
+  - includes an external-finance source-intake approval wizard gate showing the transient model, view, action, and safe access rule are installed;
+  - includes an external-finance source-intake proof gate showing 2 persisted proofs, latest `passed`, cleanup `true`, journal posting `false`, 4 templates, 4 temporary intakes, 4 owner-approved intakes, 4 ready-for-profile intakes, 4 profile-created intakes, 0 missing-answer intakes, 4 temporary profiles, 4 profiles with maps, 393 column maps, 151 TB maps, 242 GL maps, 0 unsafe profiles, and clean cleanup deltas;
+  - includes an external-finance daily checklist proof gate showing 2 persisted proofs, latest `passed`, cleanup `true`, journal posting `false`, 5 temporary profiles, 4 temporary intakes, 4 checklist rows, 1 complete-answer row, 1 owner-review row, 2 import-first rows, 2 safe-to-import rows, 4 package-backed rows, 0 unsafe rows, intake states `1/1/1/1`, and clean cleanup deltas;
+  - includes an external-finance sample pipeline proof gate showing 2 persisted proofs, latest `passed`, cleanup `true`, journal posting `false`, 2 temporary profiles, 3 temporary runs, 3 temporary batches, 20 temporary lines, 14 TB report rows, 6 GL report rows, 19 statement-summary rows, 2 reporting-ready rows, 8 Balance Sheet rows, 4 Profit and Loss rows, 20 analysis rows, 6 ratio rows, 30 trend rows, and clean cleanup/accounting deltas;
+  - includes an external-finance statement package proof gate showing external-source-only `true`, statements `true`, presentation `true`, analysis `true`, ratios `true`, trends `true`, dashboard `true`, assets `10000`, liabilities `1500`, current result `2500`, equity with result `8500`, balance gap `0`, current ratio `4.666666666666667`, debt-to-equity `0.17647058823529413`, net profit margin `0.8333333333333334`, 2 dashboard-ready rows, 10 trend rows with previous values, and 8 trend rows with deltas;
   - includes a bank-statement import gate showing 3 active profiles across CAMT.052, MT940, and CSV, with 0 steady-state runs, lines, and matches;
-  - includes a release manifest snapshot gate showing 8 snapshots, latest id `40`, state `draft`, version `0.1.0`, 7 installed Armenia modules, 7 latest release lines, 7 version-aligned modules, 0 version mismatches, 0 missing filesystem paths, 105 test methods, 146 source files, 12620 Python LOC, and 0 `account.move`/`account.account`/`account.tax` deltas;
+  - includes a release manifest snapshot gate showing 14 snapshots, latest id `58`, state `draft`, version `0.1.0`, 8 installed Armenia modules, 8 latest release lines, 8 version-aligned modules, 0 version mismatches, 0 missing filesystem paths, 116 test methods, 167 source files, 14264 Python LOC, and 0 `account.move`/`account.account`/`account.tax` deltas;
   - includes an external-finance freshness gate showing 4 source-of-record profiles, 0 current, 4 missing, and 0 stale in steady state;
   - includes an external-finance reporting readiness gate showing 4 rows, 0 ready, 4 missing source, 0 stale source, and 0 missing summary in steady state;
   - includes an external-finance statement consumer gate showing 0 reporting-ready rows, 0 Balance Sheet rows, and 0 Profit and Loss rows in steady state;
@@ -575,6 +606,7 @@ Odoo Arm/
     l10n_am_einvoice/           # local draft e-invoice XML generator/review lane
     l10n_am_ai/                 # Armenian accounting/tax AI fallback
     l10n_am_release/            # release/updateability snapshot lane
+    l10n_am_demo/               # bundled local cross-module demo runner
   tools/
     odoo_armenia_sync_check.py  # read-only upstream/install/readiness checker
   config/
@@ -664,6 +696,7 @@ Initial implementation is read-only and now has a working trial-balance CSV inta
 - validate filled answer-template JSON and create owner-review source-intake packets without creating profiles/imports/reports/journals;
 - expose read-only onboarding packages with blank answer templates, question packets, and header-only TB/GL starter CSVs;
 - expose a read-only daily import checklist that blocks source-of-record profiles at first source answers until intake exists;
+- expose a self-cleaning daily checklist proof that exercises source-answer/checklist transitions without leaving source rows behind;
 - define source profiles for Armenian software, 1C, UAE software, or generic CSV/Excel;
 - prepare and edit source-family column/header mappings for trial-balance and general-ledger exports;
 - track each successful manual upload as an import run with timestamps, source checksum, linked batch, and report publication outcome;
@@ -691,6 +724,7 @@ Initial implementation is read-only and now has a working trial-balance CSV inta
 - expose financial trend rows only when reporting readiness is true for the latest confirmed external dataset.
 - expose finance dashboard rows over source profiles/readiness/headline metrics without fetching, importing, posting, or copying source data.
 - expose daily checklist rows over source profiles/onboarding packages/readiness without fetching, importing, posting, or copying source data.
+- expose daily checklist proof rows over temporary source-answer/profile states without leaving source profiles, source intakes, import rows, or accounting deltas behind.
 
 Planned import flow:
 
@@ -773,7 +807,20 @@ Implemented payload:
 - zero-delta safety counters for `account.move`, `account.account`, and `account.tax`;
 - state flow from draft to ready for review or shipped, with shipped treated as terminal.
 
-Current gate: installed and tested as a read-only updateability proof. Latest snapshot id `40` shows 7 installed Armenia modules, 7 aligned manifest/live versions, 0 version mismatches, 0 missing filesystem paths, 105 test methods, 146 source files, 12620 Python LOC, and 0 accounting deltas.
+Current gate: installed and tested as a read-only updateability proof. Latest snapshot id `58` shows 8 installed Armenia modules, 8 aligned manifest/live versions, 0 version mismatches, 0 missing filesystem paths, 116 test methods, 167 source files, 14264 Python LOC, and 0 accounting deltas.
+
+### `l10n_am_demo`
+
+Purpose: local sample-fixture end-to-end demo runner for the Armenia add-on suite.
+
+Implemented payload:
+
+- bundled CAMT.052, MT940, trial-balance CSV, and invoice JSON sample files;
+- demo run model and wizard under `Armenia Demo`;
+- local cross-module exercise over chart proof posture, bank parsing, trial-balance fixture readback, draft VAT return, local e-invoice generator importability, and AI default blocking;
+- result trail persisted on demo-run records only.
+
+Current gate: installed as a local sample/demo runner. It does not certify production, post journals, call external APIs, crawl sources, or submit filings.
 
 ### `l10n_am_ai`
 
@@ -826,7 +873,7 @@ For every upstream Odoo update:
 4. Rebuild or pull the matching Odoo runtime image.
 5. Start the dev stack.
 6. Update module list in `odoo_armenia_dev`.
-7. Upgrade `l10n_am`, `l10n_am_tax`, `l10n_am_external_finance`, `l10n_am_bank_import`, `l10n_am_einvoice`, `l10n_am_ai`, and `l10n_am_release`.
+7. Upgrade `l10n_am`, `l10n_am_tax`, `l10n_am_external_finance`, `l10n_am_bank_import`, `l10n_am_einvoice`, `l10n_am_ai`, `l10n_am_release`, and `l10n_am_demo`.
 8. Verify installed state and custom tables.
 9. Run chart-template file integrity validation and the UI-backed rollback-only Armenia company chart-load proof once chart data changes.
 10. Run import parser tests once parsers exist.
@@ -857,13 +904,13 @@ odoo_armenia_dev
 Reinstall or upgrade Armenia modules:
 
 ```bash
-docker compose exec -T odoo odoo -d odoo_armenia_dev -u l10n_am,l10n_am_tax,l10n_am_external_finance,l10n_am_bank_import,l10n_am_einvoice,l10n_am_ai,l10n_am_release --stop-after-init --no-http
+docker compose exec -T odoo odoo -d odoo_armenia_dev -u l10n_am,l10n_am_tax,l10n_am_external_finance,l10n_am_bank_import,l10n_am_einvoice,l10n_am_ai,l10n_am_release,l10n_am_demo --stop-after-init --no-http
 ```
 
 Check module state:
 
 ```bash
-docker compose exec -T db psql -U odoo -d odoo_armenia_dev -c "select name, state from ir_module_module where name in ('account','l10n_am','l10n_am_tax','l10n_am_ai','l10n_am_external_finance','l10n_am_bank_import','l10n_am_einvoice','l10n_am_release') order by name;"
+docker compose exec -T db psql -U odoo -d odoo_armenia_dev -c "select name, state from ir_module_module where name in ('account','l10n_am','l10n_am_tax','l10n_am_ai','l10n_am_external_finance','l10n_am_bank_import','l10n_am_einvoice','l10n_am_release','l10n_am_demo') order by name;"
 ```
 
 Check draft Armenia chart-template files and readiness gates:
@@ -996,6 +1043,12 @@ Check Armenia AI copilot request packets:
 docker compose exec -T db psql -U odoo -d odoo_armenia_dev -c "select name, state, ready_source_count, ready_embedding_backend_count, ready_generation_backend_count, crawl_attempted, index_attempted, model_calls_attempted, accounting_record_mutation_attempted, journal_posting_attempted, filing_submission_attempted from l10n_am_ai_copilot_request order by id desc limit 10;"
 ```
 
+Check Armenia AI copilot guardrail proof:
+
+```bash
+docker compose exec -T db psql -U odoo -d odoo_armenia_dev -c "select id, state, detected_language, request_state, named_source_count, backend_count, blocked_refusal_confirmed, cleanup_confirmed, request_count_delta, response_count_delta, tool_call_count_delta, account_move_count_delta, account_move_line_count_delta from l10n_am_ai_copilot_guardrail_proof order by id desc limit 5;"
+```
+
 Check Armenia AI provider policies:
 
 ```bash
@@ -1032,6 +1085,12 @@ Check external source answer import wizard registration:
 docker compose exec -T db psql -U odoo -d odoo_armenia_dev -c "select model from ir_model where model = 'l10n_am.external.source.answer.import.wizard';"
 ```
 
+Check external source-intake approval wizard registration:
+
+```bash
+docker compose exec -T db psql -U odoo -d odoo_armenia_dev -c "select model from ir_model where model = 'l10n_am.external.source.intake.approval.wizard';"
+```
+
 Run the external sample pipeline proof:
 
 ```bash
@@ -1044,7 +1103,7 @@ PY
 Check latest external sample pipeline proof:
 
 ```bash
-docker compose exec -T db psql -U odoo -d odoo_armenia_dev -c "select state, cleanup_confirmed, journal_posting_attempted, trial_balance_report_rows, general_ledger_report_rows, statement_summary_rows, reporting_ready_rows, balance_sheet_rows, profit_loss_rows, financial_analysis_metric_rows, financial_ratio_rows, financial_trend_rows, profile_count_delta, run_count_delta, batch_count_delta, line_count_delta, mapping_count_delta, account_move_count_delta, account_move_line_count_delta from l10n_am_external_pipeline_proof order by run_at desc, id desc limit 1;"
+docker compose exec -T db psql -U odoo -d odoo_armenia_dev -c "select state, cleanup_confirmed, journal_posting_attempted, external_source_only_confirmed, statement_consumer_confirmed, balance_sheet_presentation_confirmed, analysis_consumer_confirmed, ratio_consumer_confirmed, trend_consumer_confirmed, dashboard_consumer_confirmed, total_assets_amount, total_liabilities_amount, current_period_result_amount, balance_gap_after_current_result_amount, current_ratio_value, debt_to_equity_value, net_profit_margin_value, trend_rows_with_previous_value, trend_rows_with_delta, profile_count_delta, run_count_delta, batch_count_delta, line_count_delta, mapping_count_delta, account_move_count_delta, account_move_line_count_delta from l10n_am_external_pipeline_proof order by run_at desc, id desc limit 1;"
 ```
 
 Check confirmed trial-balance report view:
@@ -1114,7 +1173,7 @@ Recommended next slice:
 1. Replace the development draft chart with an accountant-approved Armenian numbered chart and Armenian/English names.
 2. Keep downstream handoff artifacts tied to persisted `l10n_am.chart.load.proof` and `l10n_am.ai.copilot.request` records instead of shell-only smoke output.
 3. Repeat the chart-template file integrity checker and chart-load proof against the approved chart.
-4. Use `Source Answer Templates`, fill one template, import it through `Import Answer Template`, then owner-approve the resulting first real `Source Intake` packet for the chosen Armenian accounting software or 1C/UAE/generic export.
+4. Use `Source Answer Templates`, fill one template, import it through `Import Answer Template`, then owner-approve the resulting first real `Source Intake` packet through `Approve Source Intake` for the chosen Armenian accounting software or 1C/UAE/generic export.
 5. Convert the approved source intake into the first real source profile and import a real sample trial balance/general ledger.
 6. Add approved retained-earnings account mapping and prior-period roll-forward rules.
 7. Add export/print layouts for read-only external financial statement packages once real source data exists.

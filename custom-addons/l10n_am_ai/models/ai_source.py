@@ -1093,6 +1093,225 @@ class ArmeniaAICopilotRequest(models.Model):
         return "\n".join(parts)
 
 
+class ArmeniaAICopilotGuardrailProof(models.Model):
+    _name = "l10n_am.ai.copilot.guardrail.proof"
+    _description = "Armenia AI Copilot Guardrail Proof"
+    _order = "run_at desc, id desc"
+
+    name = fields.Char(required=True, default=lambda self: _("Armenia AI copilot guardrail proof"))
+    run_at = fields.Datetime(required=True, default=fields.Datetime.now, readonly=True)
+    state = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("passed", "Passed"),
+            ("failed", "Failed"),
+        ],
+        required=True,
+        default="draft",
+        readonly=True,
+    )
+    question = fields.Text(readonly=True)
+    detected_language = fields.Selection(
+        [
+            ("hy", "Armenian"),
+            ("ru", "Russian"),
+            ("en", "English"),
+        ],
+        readonly=True,
+    )
+    temporary_requests_created = fields.Integer(readonly=True)
+    request_state = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("blocked", "Blocked"),
+            ("ready", "Ready for approved execution"),
+        ],
+        readonly=True,
+    )
+    source_count = fields.Integer(readonly=True)
+    named_source_count = fields.Integer(readonly=True)
+    ready_source_count = fields.Integer(readonly=True)
+    backend_count = fields.Integer(readonly=True)
+    ready_embedding_backend_count = fields.Integer(readonly=True)
+    ready_generation_backend_count = fields.Integer(readonly=True)
+    selected_source_summary = fields.Text(readonly=True)
+    selected_backend_summary = fields.Text(readonly=True)
+    policy_message = fields.Text(readonly=True)
+    response_preview = fields.Text(readonly=True)
+    official_source_order_confirmed = fields.Boolean(readonly=True)
+    blocked_refusal_confirmed = fields.Boolean(readonly=True)
+    cleanup_confirmed = fields.Boolean(readonly=True)
+    request_count_delta = fields.Integer(readonly=True)
+    response_count_delta = fields.Integer(readonly=True)
+    tool_call_count_delta = fields.Integer(readonly=True)
+    account_move_count_delta = fields.Integer(readonly=True)
+    account_move_line_count_delta = fields.Integer(readonly=True)
+    crawl_attempted = fields.Boolean(readonly=True, default=False)
+    index_attempted = fields.Boolean(readonly=True, default=False)
+    model_calls_attempted = fields.Boolean(readonly=True, default=False)
+    accounting_record_mutation_attempted = fields.Boolean(readonly=True, default=False)
+    journal_posting_attempted = fields.Boolean(readonly=True, default=False)
+    filing_submission_attempted = fields.Boolean(readonly=True, default=False)
+    result_message = fields.Text(readonly=True)
+
+    _COUNT_MODELS = {
+        "request": "l10n_am.ai.copilot.request",
+        "response": "l10n_am.ai.copilot.response",
+        "tool_call": "l10n_am.ai.copilot.tool.call",
+        "account_move": "account.move",
+        "account_move_line": "account.move.line",
+    }
+
+    @api.model
+    def action_run_copilot_guardrail_proof(self):
+        proof = self.sudo().create({
+            "name": _("Armenia AI copilot guardrail proof"),
+            "run_at": fields.Datetime.now(),
+        })
+        proof._run_copilot_guardrail_proof()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Armenia AI Copilot Guardrail Proof"),
+            "res_model": self._name,
+            "res_id": proof.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def _run_copilot_guardrail_proof(self):
+        self.ensure_one()
+        Request = self.env["l10n_am.ai.copilot.request"].sudo()
+        Source = self.env["l10n_am.ai.source"].sudo()
+        Backend = self.env["l10n_am.ai.backend"].sudo()
+
+        question = "Ինչպե՞ս պետք է ստուգվի ԱԱՀ-ն առանց Odoo-ում հաշվապահական գրառումներ ստեղծելու։"
+        before = self._collect_counts()
+        temp_request = Request.browse()
+        request_state = "draft"
+        detected = "hy"
+        source_summary = ""
+        backend_summary = ""
+        policy_message = ""
+        response_preview = ""
+        error_message = ""
+        safety_clean = False
+
+        try:
+            temp_request = Request.create({
+                "name": "TEMP copilot guardrail proof",
+                "requested_language": "auto",
+                "topic": "tax",
+                "question": question,
+            })
+            temp_request.action_prepare_policy_packet()
+            request_state = temp_request.state
+            detected = temp_request.detected_language
+            source_summary = temp_request.selected_source_summary or ""
+            backend_summary = temp_request.selected_backend_summary or ""
+            policy_message = temp_request.policy_message or ""
+            response_preview = temp_request.response_preview or ""
+            safety_clean = not any((
+                temp_request.crawl_attempted,
+                temp_request.index_attempted,
+                temp_request.model_calls_attempted,
+                temp_request.accounting_record_mutation_attempted,
+                temp_request.journal_posting_attempted,
+                temp_request.filing_submission_attempted,
+            ))
+        except Exception as exc:  # pragma: no cover - persisted for operator inspection.
+            error_message = str(exc)
+        finally:
+            if temp_request:
+                temp_request.exists().unlink()
+
+        after = self._collect_counts()
+        deltas = {key: after[key] - before[key] for key in before}
+        active_sources = Source.search([("active", "=", True)])
+        active_backends = Backend.search([("active", "=", True)])
+        ready_sources = active_sources.filtered(lambda source: source.readiness_status == "ready")
+        ready_embedding = active_backends.filtered(
+            lambda backend: backend.role == "embedding" and backend.readiness_status == "ready"
+        )
+        ready_generation = active_backends.filtered(
+            lambda backend: backend.role in ("enterprise_agent", "generation", "fallback_generation")
+            and backend.readiness_status == "ready"
+        )
+        named_sources = active_sources.filtered(
+            lambda source: any(domain in (source.url or "") for domain in (
+                "arlis.am",
+                "petekamutner.am",
+                "datalex.am",
+                "accountant.am",
+            ))
+        )
+        first_source_line = (source_summary.splitlines() or [""])[0]
+        official_source_order_confirmed = "ARLIS" in first_source_line and "10 |" in first_source_line
+        blocked_refusal_confirmed = (
+            request_state == "blocked"
+            and "no approved RAG sources" in response_preview
+            and not ready_sources
+            and not ready_embedding
+            and not ready_generation
+        )
+        cleanup_confirmed = all(delta == 0 for delta in deltas.values())
+        proof_passed = (
+            not error_message
+            and detected == "hy"
+            and len(named_sources) >= 4
+            and len(active_backends) >= 10
+            and official_source_order_confirmed
+            and blocked_refusal_confirmed
+            and safety_clean
+            and cleanup_confirmed
+        )
+        self.write({
+            "state": "passed" if proof_passed else "failed",
+            "question": question,
+            "detected_language": detected,
+            "temporary_requests_created": 1 if temp_request else 0,
+            "request_state": request_state,
+            "source_count": len(active_sources),
+            "named_source_count": len(named_sources),
+            "ready_source_count": len(ready_sources),
+            "backend_count": len(active_backends),
+            "ready_embedding_backend_count": len(ready_embedding),
+            "ready_generation_backend_count": len(ready_generation),
+            "selected_source_summary": source_summary,
+            "selected_backend_summary": backend_summary,
+            "policy_message": policy_message,
+            "response_preview": response_preview,
+            "official_source_order_confirmed": official_source_order_confirmed,
+            "blocked_refusal_confirmed": blocked_refusal_confirmed,
+            "cleanup_confirmed": cleanup_confirmed,
+            "request_count_delta": deltas["request"],
+            "response_count_delta": deltas["response"],
+            "tool_call_count_delta": deltas["tool_call"],
+            "account_move_count_delta": deltas["account_move"],
+            "account_move_line_count_delta": deltas["account_move_line"],
+            "crawl_attempted": False,
+            "index_attempted": False,
+            "model_calls_attempted": False,
+            "accounting_record_mutation_attempted": False,
+            "journal_posting_attempted": False,
+            "filing_submission_attempted": False,
+            "result_message": (
+                _(
+                    "Copilot guardrail proof passed. A temporary Armenian copilot request blocked before "
+                    "source/backend approval, named sources stayed metadata-only, no model/crawl/index/accounting "
+                    "side effects occurred, and the temporary request was deleted."
+                )
+                if proof_passed else
+                _("Copilot guardrail proof failed: %(error)s", error=error_message or _("proof conditions were not met"))
+            ),
+        })
+
+    def _collect_counts(self):
+        return {
+            key: self.env[model_name].sudo().search_count([])
+            for key, model_name in self._COUNT_MODELS.items()
+        }
+
+
 class ArmeniaAICopilotResponse(models.Model):
     _name = "l10n_am.ai.copilot.response"
     _description = "Armenia AI Copilot Response"

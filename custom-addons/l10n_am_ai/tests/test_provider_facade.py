@@ -2,7 +2,7 @@
 #
 # Phase 3 tests for the AI provider facade and safety policy.
 
-import hashlib
+from unittest.mock import patch
 
 from odoo.tests import TransactionCase, tagged
 
@@ -13,6 +13,16 @@ from odoo.addons.l10n_am_ai.models.ai_provider import (
     get_provider,
 )
 from odoo.addons.l10n_am_ai.models.ai_source import detect_language
+
+
+class _FakeJSONResponse:
+    def __init__(self, status_code=200, payload=None, text=""):
+        self.status_code = status_code
+        self._payload = payload or {}
+        self.text = text
+
+    def json(self):
+        return self._payload
 
 
 @tagged("post_install", "-at_install", "l10n_am_ai")
@@ -94,6 +104,54 @@ class TestProviderFacade(TransactionCase):
         provider = OdooOnlineProvider(self.env)
         response = provider.complete(backend, prompt="VAT?")
         self.assertEqual(response.status, "no_proxy_configured")
+
+    def test_odoo_online_provider_proxy_payload_is_read_only(self):
+        backend = self._get_backend_by_xml_id("l10n_am_ai.ai_backend_odoo_enterprise")
+        backend.write({
+            "network_allowed": True,
+            "model_calls_allowed": True,
+            "approval_status": "approved",
+        })
+        self.env["ir.config_parameter"].sudo().set_param(
+            "l10n_am_ai.odoo_online_proxy_url",
+            "https://odoo-ai.example.test/proxy",
+        )
+        provider = OdooOnlineProvider(self.env)
+        fake_response = _FakeJSONResponse(
+            payload={
+                "text": "Enterprise bridge answer",
+                "finish_reason": "stop",
+            },
+        )
+        with patch(
+            "odoo.addons.l10n_am_ai.models.ai_provider.requests.post",
+            return_value=fake_response,
+        ) as post:
+            response = provider.complete(
+                backend,
+                prompt="VAT?",
+                system="Use approved Armenia sources only.",
+                max_tokens=123,
+                temperature=0.1,
+            )
+
+        self.assertEqual(response.status, "succeeded")
+        self.assertEqual(response.provider, "odoo_online")
+        self.assertEqual(response.model_id, "odoo_enterprise_ai")
+        self.assertEqual(response.text, "Enterprise bridge answer")
+        self.assertEqual(response.finish_reason, "stop")
+        post.assert_called_once()
+        args, kwargs = post.call_args
+        self.assertEqual(args[0], "https://odoo-ai.example.test/proxy")
+        self.assertEqual(kwargs["timeout"], 60)
+        payload = kwargs["json"]
+        self.assertEqual(payload["agent"], "l10n_am.copilot")
+        self.assertEqual(payload["prompt"], "VAT?")
+        self.assertEqual(payload["system"], "Use approved Armenia sources only.")
+        self.assertEqual(payload["max_tokens"], 123)
+        self.assertEqual(payload["temperature"], 0.1)
+        self.assertFalse(payload["tools_enabled"])
+        self.assertEqual(payload["sources"], "l10n_am_ai")
 
     # --- provider routing -----------------------------------------------------
 

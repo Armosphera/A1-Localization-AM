@@ -1,6 +1,6 @@
 {
     "name": "Armenia - Accounting and Tax AI",
-    "version": "0.5.0",
+    "version": "0.7.0",
     "category": "Accounting/Localizations",
     "summary": "Armenian accounting and tax copilot facade with multi-provider RAG.",
     "depends": [

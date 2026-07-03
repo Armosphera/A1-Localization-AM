@@ -141,6 +141,10 @@ SOURCE_FAMILY_COLUMN_ALIASES = {
 }
 
 
+SOURCE_INTAKE_OWNER_APPROVAL_CONTEXT_KEY = "l10n_am_external_source_intake_owner_approval"
+SOURCE_INTAKE_OWNER_APPROVAL_PHRASE = "I approve this external source intake"
+
+
 class ArmeniaExternalSourceQuestion(models.Model):
     _name = "l10n_am.external.source.question"
     _description = "Armenia External Finance Source Intake Question"
@@ -1001,6 +1005,22 @@ class ArmeniaExternalSourceIntake(models.Model):
     profile_creation_allowed = fields.Boolean(compute="_compute_readiness", store=True, readonly=True)
     notes = fields.Text()
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.context.get(SOURCE_INTAKE_OWNER_APPROVAL_CONTEXT_KEY):
+            for vals in vals_list:
+                if vals.get("approval_status") == "owner_approved":
+                    raise UserError(_("Use the owner approval wizard to approve a source intake."))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if (
+            vals.get("approval_status") == "owner_approved"
+            and not self.env.context.get(SOURCE_INTAKE_OWNER_APPROVAL_CONTEXT_KEY)
+        ):
+            raise UserError(_("Use the owner approval wizard to approve a source intake."))
+        return super().write(vals)
+
     @api.depends(
         "profile_id",
         "software_name",
@@ -1103,6 +1123,47 @@ class ArmeniaExternalSourceIntake(models.Model):
             "target": "current",
         }
 
+    def action_open_owner_approval_wizard(self):
+        self.ensure_one()
+        if self.profile_id:
+            raise UserError(_("This intake already has a source profile."))
+        if self.missing_answer_count:
+            raise UserError(_("Owner approval requires all required source answers first."))
+        if self.approval_status == "blocked":
+            raise UserError(_("Blocked source intakes cannot be owner-approved."))
+        if self.approval_status == "owner_approved":
+            raise UserError(_("This source intake is already owner-approved."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Approve Source Intake"),
+            "res_model": "l10n_am.external.source.intake.approval.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_intake_id": self.id,
+            },
+        }
+
+    def _approve_from_wizard(self, reviewer_name, decision_notes=None):
+        self.ensure_one()
+        if self.profile_id:
+            raise UserError(_("This intake already has a source profile."))
+        if self.missing_answer_count:
+            raise UserError(_("Owner approval requires all required source answers first."))
+        if self.approval_status == "blocked":
+            raise UserError(_("Blocked source intakes cannot be owner-approved."))
+        if self.approval_status == "owner_approved":
+            return True
+        approval_note = _("Owner-approved source intake by %(reviewer)s.", reviewer=reviewer_name)
+        if decision_notes:
+            approval_note = "%s\n%s" % (approval_note, decision_notes)
+        notes = "\n".join(filter(None, [self.notes or "", approval_note]))
+        self.with_context(**{SOURCE_INTAKE_OWNER_APPROVAL_CONTEXT_KEY: True}).write({
+            "approval_status": "owner_approved",
+            "notes": notes,
+        })
+        return True
+
     def action_open_source_profile(self):
         self.ensure_one()
         if not self.profile_id:
@@ -1115,6 +1176,280 @@ class ArmeniaExternalSourceIntake(models.Model):
             "view_mode": "form",
             "target": "current",
         }
+
+
+class ArmeniaExternalSourceIntakeProof(models.Model):
+    _name = "l10n_am.external.source.intake.proof"
+    _description = "Armenia External Finance Source Intake Proof"
+    _order = "run_at desc, id desc"
+
+    name = fields.Char(required=True, default=lambda self: _("External source intake proof"))
+    run_at = fields.Datetime(required=True, default=fields.Datetime.now, readonly=True)
+    company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company, readonly=True)
+    state = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("passed", "Passed"),
+            ("failed", "Failed"),
+        ],
+        required=True,
+        default="draft",
+        readonly=True,
+    )
+    answer_templates_used = fields.Integer(readonly=True)
+    temporary_intakes_created = fields.Integer(readonly=True)
+    owner_approved_intakes = fields.Integer(readonly=True)
+    ready_for_profile_intakes = fields.Integer(readonly=True)
+    profile_created_intakes = fields.Integer(readonly=True)
+    missing_answer_intakes = fields.Integer(readonly=True)
+    temporary_profiles_created = fields.Integer(readonly=True)
+    profiles_with_column_maps = fields.Integer(readonly=True)
+    column_maps_created = fields.Integer(readonly=True)
+    trial_balance_column_maps_created = fields.Integer(readonly=True)
+    general_ledger_column_maps_created = fields.Integer(readonly=True)
+    unsafe_profiles = fields.Integer(readonly=True)
+    cleanup_confirmed = fields.Boolean(readonly=True)
+    source_profile_count_delta = fields.Integer(readonly=True)
+    source_intake_count_delta = fields.Integer(readonly=True)
+    column_map_count_delta = fields.Integer(readonly=True)
+    account_map_count_delta = fields.Integer(readonly=True)
+    import_run_count_delta = fields.Integer(readonly=True)
+    import_batch_count_delta = fields.Integer(readonly=True)
+    import_line_count_delta = fields.Integer(readonly=True)
+    account_move_count_delta = fields.Integer(readonly=True)
+    account_move_line_count_delta = fields.Integer(readonly=True)
+    journal_posting_attempted = fields.Boolean(readonly=True, default=False)
+    result_message = fields.Text(readonly=True)
+
+    @api.model
+    def action_run_source_intake_proof(self):
+        proof = self.sudo().create({
+            "name": _("External source intake proof %(date)s", date=fields.Datetime.now()),
+            "run_at": fields.Datetime.now(),
+            "company_id": self.env.company.id,
+        })
+        try:
+            proof._execute_source_intake_proof()
+        except Exception as exc:
+            proof.write({
+                "state": "failed",
+                "result_message": _("Source intake proof failed: %(error)s", error=str(exc)),
+            })
+            raise
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Source Intake Proof"),
+            "res_model": proof._name,
+            "res_id": proof.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_run_again(self):
+        return self.env[self._name].action_run_source_intake_proof()
+
+    def _execute_source_intake_proof(self):
+        self.ensure_one()
+        before = self._snapshot_counts()
+        temp_intakes = self.env["l10n_am.external.source.intake"].sudo().browse()
+        temp_profiles = self.env["l10n_am.external.source.profile"].sudo().browse()
+        templates_used = self.env["l10n_am.external.source.answer.template"].sudo().browse()
+
+        try:
+            for template_xml_id in (
+                "l10n_am_external_finance.source_answer_template_armenian_software",
+                "l10n_am_external_finance.source_answer_template_one_c",
+                "l10n_am_external_finance.source_answer_template_uae",
+                "l10n_am_external_finance.source_answer_template_generic",
+            ):
+                template = self.env.ref(template_xml_id)
+                templates_used |= template
+                wizard = self.env["l10n_am.external.source.answer.import.wizard"].sudo().create({
+                    "template_id": template.id,
+                    "answer_template_json": self._filled_template_payload(template),
+                })
+                action = wizard.action_create_source_intake()
+                intake = self.env["l10n_am.external.source.intake"].sudo().browse(action["res_id"])
+                temp_intakes |= intake
+                self.env["l10n_am.external.source.intake.approval.wizard"].sudo().create({
+                    "intake_id": intake.id,
+                    "reviewer_name": "TEMP source intake proof",
+                    "approval_phrase": SOURCE_INTAKE_OWNER_APPROVAL_PHRASE,
+                    "safety_acknowledged": True,
+                    "decision_notes": "Temporary proof approval. Must not be treated as real owner approval.",
+                }).action_approve_source_intake()
+                intake.action_create_source_profile()
+                temp_profiles |= intake.profile_id
+                intake.profile_id.action_prepare_column_mappings()
+
+            self.env.flush_all()
+            column_maps = self.env["l10n_am.external.column.map"].sudo().search([
+                ("profile_id", "in", temp_profiles.ids),
+            ])
+            write_values = {
+                "answer_templates_used": len(templates_used),
+                "temporary_intakes_created": len(temp_intakes),
+                "owner_approved_intakes": len(
+                    temp_intakes.filtered(lambda intake: intake.approval_status == "owner_approved")
+                ),
+                "ready_for_profile_intakes": len(
+                    temp_intakes.filtered(
+                        lambda intake: intake.approval_status == "owner_approved"
+                        and not intake.missing_answer_count
+                    )
+                ),
+                "profile_created_intakes": len(
+                    temp_intakes.filtered(lambda intake: intake.readiness_status == "profile_created")
+                ),
+                "missing_answer_intakes": len(
+                    temp_intakes.filtered(lambda intake: intake.missing_answer_count)
+                ),
+                "temporary_profiles_created": len(temp_profiles),
+                "profiles_with_column_maps": len(
+                    temp_profiles.filtered(lambda profile: bool(profile.column_mapping_ids))
+                ),
+                "column_maps_created": len(column_maps),
+                "trial_balance_column_maps_created": len(
+                    column_maps.filtered(lambda mapping: mapping.import_kind == "trial_balance")
+                ),
+                "general_ledger_column_maps_created": len(
+                    column_maps.filtered(lambda mapping: mapping.import_kind == "general_ledger")
+                ),
+                "unsafe_profiles": len(
+                    temp_profiles.filtered(lambda profile: profile.allow_odoo_journal_posting)
+                ),
+            }
+        finally:
+            temp_intakes.unlink()
+            temp_profiles.unlink()
+
+        after = self._snapshot_counts()
+        cleanup_deltas = {
+            "source_profile_count_delta": after["source_profiles"] - before["source_profiles"],
+            "source_intake_count_delta": after["source_intakes"] - before["source_intakes"],
+            "column_map_count_delta": after["column_maps"] - before["column_maps"],
+            "account_map_count_delta": after["account_maps"] - before["account_maps"],
+            "import_run_count_delta": after["import_runs"] - before["import_runs"],
+            "import_batch_count_delta": after["import_batches"] - before["import_batches"],
+            "import_line_count_delta": after["import_lines"] - before["import_lines"],
+            "account_move_count_delta": after["account_moves"] - before["account_moves"],
+            "account_move_line_count_delta": after["account_move_lines"] - before["account_move_lines"],
+        }
+        cleanup_confirmed = all(delta == 0 for delta in cleanup_deltas.values())
+        proof_ok = (
+            cleanup_confirmed
+            and write_values["answer_templates_used"] >= 4
+            and write_values["temporary_intakes_created"] >= 4
+            and write_values["owner_approved_intakes"] >= 4
+            and write_values["profile_created_intakes"] >= 4
+            and write_values["missing_answer_intakes"] == 0
+            and write_values["temporary_profiles_created"] >= 4
+            and write_values["profiles_with_column_maps"] >= 4
+            and write_values["column_maps_created"] >= 200
+            and write_values["trial_balance_column_maps_created"] >= 80
+            and write_values["general_ledger_column_maps_created"] >= 100
+            and write_values["unsafe_profiles"] == 0
+        )
+        self.write({
+            **write_values,
+            **cleanup_deltas,
+            "cleanup_confirmed": cleanup_confirmed,
+            "journal_posting_attempted": False,
+            "state": "passed" if proof_ok else "failed",
+            "result_message": _(
+                "Source intake proof %(state)s. Temporary intakes, profiles, and column maps were deleted: %(cleanup)s.",
+                state="passed" if proof_ok else "failed",
+                cleanup=cleanup_confirmed,
+            ),
+        })
+        if not proof_ok:
+            raise UserError(_("External source intake proof failed. Open the proof record for counters."))
+        return True
+
+    def _snapshot_counts(self):
+        return {
+            "source_profiles": self.env["l10n_am.external.source.profile"].sudo().search_count([]),
+            "source_intakes": self.env["l10n_am.external.source.intake"].sudo().search_count([]),
+            "column_maps": self.env["l10n_am.external.column.map"].sudo().search_count([]),
+            "account_maps": self.env["l10n_am.external.account.map"].sudo().search_count([]),
+            "import_runs": self.env["l10n_am.external.import.run"].sudo().search_count([]),
+            "import_batches": self.env["l10n_am.external.import.batch"].sudo().search_count([]),
+            "import_lines": self.env["l10n_am.external.import.line"].sudo().search_count([]),
+            "account_moves": self.env["account.move"].sudo().search_count([]),
+            "account_move_lines": self.env["account.move.line"].sudo().search_count([]),
+        }
+
+    def _filled_template_payload(self, template):
+        payload = json.loads(template.template_json)
+        answers = self._proof_answers(template.source_family)
+        for row in payload.get("answers", []):
+            row["answer"] = answers.get(row.get("question_key"))
+        return json.dumps(payload, ensure_ascii=False)
+
+    def _proof_answers(self, source_family):
+        language = {
+            "armenian_software": "hy",
+            "one_c": "ru",
+            "uae": "en",
+            "generic": "mixed",
+        }.get(source_family, "mixed")
+        account_code = {
+            "one_c": "01.01",
+            "uae": "1000",
+        }.get(source_family, "1110")
+        tb_headers, gl_headers = self._proof_headers(source_family)
+        answers = {
+            "software_name": "TEMP intake proof %s" % source_family,
+            "delivery_method": "manual_upload",
+            "file_format": "csv",
+            "csv_delimiter": ",",
+            "export_language": language,
+            "sample_export_file": {
+                "provided": True,
+                "file_name": "temp_%s_export.csv" % source_family,
+                "checksum": "temp-source-intake-proof-%s-%s" % (self.id, source_family),
+            },
+            "header_row_status": "yes",
+            "account_code_sample": account_code,
+            "currency_source": "single_company_currency",
+            "chart_alignment_status": "needs_mapping",
+            "trial_balance_headers": tb_headers,
+            "general_ledger_headers": gl_headers,
+            "freshness_tolerance_days": 1,
+            "armenian_software_export_menu": "TEMP proof trial balance and general ledger export",
+            "one_c_report_name": "TEMP proof оборотно-сальдовая ведомость and карточка счета",
+            "uae_tax_currency_columns": "TEMP proof VAT code and company-currency columns only",
+            "generic_workbook_sheet": "TEMP proof Trial Balance and General Ledger sheets",
+        }
+        return answers
+
+    def _proof_headers(self, source_family):
+        if source_family == "armenian_software":
+            return (
+                "հաշիվ, հաշվի անվանում, սկզբնական դեբետ, սկզբնական կրեդիտ, "
+                "դեբետ, կրեդիտ, վերջնական դեբետ, վերջնական կրեդիտ",
+                "ամսաթիվ, փաստաթուղթ, մատյան, գործընկեր, հաշիվ, հաշվի անվանում, "
+                "նկարագրություն, դեբետ, կրեդիտ",
+            )
+        if source_family == "one_c":
+            return (
+                "Счет, Наименование счета, Сальдо начальное Дт, Сальдо начальное Кт, "
+                "Оборот Дт, Оборот Кт, Сальдо конечное Дт, Сальдо конечное Кт",
+                "Дата, Документ, Журнал, Контрагент, Счет, Наименование счета, "
+                "Содержание, Дебет, Кредит",
+            )
+        if source_family == "uae":
+            return (
+                "Account Code, Account Name, Opening Dr, Opening Cr, Movement Dr, "
+                "Movement Cr, Closing Dr, Closing Cr",
+                "Posting Date, Voucher No, Journal, Party, GL Code, Account Name, "
+                "Narration, Debit, Credit",
+            )
+        return (
+            "Account Code, Account Name, Opening Debit, Opening Credit, Period Debit, "
+            "Period Credit, Closing Debit, Closing Credit",
+            "Date, Document, Journal, Partner, Account Code, Account Name, Label, Debit, Credit",
+        )
 
 
 class ArmeniaExternalColumnMap(models.Model):
@@ -1800,6 +2135,27 @@ class ArmeniaExternalPipelineProof(models.Model):
     financial_analysis_metric_rows = fields.Integer(readonly=True)
     financial_ratio_rows = fields.Integer(readonly=True)
     financial_trend_rows = fields.Integer(readonly=True)
+    finance_dashboard_rows = fields.Integer(readonly=True)
+    finance_dashboard_ready_rows = fields.Integer(readonly=True)
+    external_source_only_confirmed = fields.Boolean(readonly=True)
+    statement_consumer_confirmed = fields.Boolean(readonly=True)
+    balance_sheet_presentation_confirmed = fields.Boolean(readonly=True)
+    analysis_consumer_confirmed = fields.Boolean(readonly=True)
+    ratio_consumer_confirmed = fields.Boolean(readonly=True)
+    trend_consumer_confirmed = fields.Boolean(readonly=True)
+    dashboard_consumer_confirmed = fields.Boolean(readonly=True)
+    total_assets_amount = fields.Float(readonly=True)
+    total_liabilities_amount = fields.Float(readonly=True)
+    equity_before_current_result_amount = fields.Float(readonly=True)
+    current_period_result_amount = fields.Float(readonly=True)
+    equity_including_current_result_amount = fields.Float(readonly=True)
+    balance_gap_after_current_result_amount = fields.Float(readonly=True)
+    current_ratio_value = fields.Float(readonly=True)
+    debt_to_equity_value = fields.Float(readonly=True)
+    net_profit_margin_value = fields.Float(readonly=True)
+    trend_rows_with_previous_value = fields.Integer(readonly=True)
+    trend_rows_with_delta = fields.Integer(readonly=True)
+    balance_sheet_balance_check_ok = fields.Boolean(readonly=True)
     result_message = fields.Text(readonly=True)
 
     @api.model
@@ -1878,6 +2234,7 @@ class ArmeniaExternalPipelineProof(models.Model):
             self.env.flush_all()
             profile_ids = temp_profiles.ids
             view_counts = self._collect_view_counts(profile_ids)
+            statement_package = self._collect_statement_package_metrics(current_batch, profile_ids)
             gl_diagnostics = self.env["l10n_am.external.general.ledger.document.diagnostic"].sudo().search([
                 ("profile_id", "in", profile_ids),
             ])
@@ -1901,6 +2258,7 @@ class ArmeniaExternalPipelineProof(models.Model):
                     gl_diagnostics.filtered(lambda row: row.document_balance_status != "balanced")
                 ),
                 **view_counts,
+                **statement_package,
             }
         finally:
             temp_batches.unlink()
@@ -1919,8 +2277,15 @@ class ArmeniaExternalPipelineProof(models.Model):
             "account_move_line_count_delta": after["account_move_lines"] - before["account_move_lines"],
         }
         cleanup_confirmed = all(delta == 0 for delta in cleanup_deltas.values())
+        external_source_only_confirmed = (
+            cleanup_confirmed
+            and cleanup_deltas["account_move_count_delta"] == 0
+            and cleanup_deltas["account_move_line_count_delta"] == 0
+            and not self.journal_posting_attempted
+        )
         proof_ok = (
             cleanup_confirmed
+            and external_source_only_confirmed
             and write_values["trial_balance_batches_confirmed"] >= 2
             and write_values["general_ledger_batches_confirmed"] >= 1
             and write_values["trial_balance_report_rows"] > 0
@@ -1932,16 +2297,32 @@ class ArmeniaExternalPipelineProof(models.Model):
             and write_values["financial_analysis_metric_rows"] > 0
             and write_values["financial_ratio_rows"] > 0
             and write_values["financial_trend_rows"] > 0
+            and write_values["finance_dashboard_rows"] >= 2
+            and write_values["finance_dashboard_ready_rows"] > 0
+            and write_values["statement_consumer_confirmed"]
+            and write_values["balance_sheet_presentation_confirmed"]
+            and write_values["analysis_consumer_confirmed"]
+            and write_values["ratio_consumer_confirmed"]
+            and write_values["trend_consumer_confirmed"]
+            and write_values["dashboard_consumer_confirmed"]
+            and write_values["balance_sheet_balance_check_ok"]
+            and float_is_zero(write_values["balance_gap_after_current_result_amount"], precision_digits=2)
+            and write_values["total_assets_amount"] > 0
+            and write_values["current_period_result_amount"] > 0
+            and write_values["current_ratio_value"] > 0
+            and write_values["trend_rows_with_previous_value"] > 0
+            and write_values["trend_rows_with_delta"] > 0
             and write_values["gl_unbalanced_document_groups"] == 0
         )
         self.write({
             **write_values,
             **cleanup_deltas,
             "cleanup_confirmed": cleanup_confirmed,
+            "external_source_only_confirmed": external_source_only_confirmed,
             "journal_posting_attempted": False,
             "state": "passed" if proof_ok else "failed",
             "result_message": _(
-                "Sample external TB/GL pipeline proof %(state)s. Temporary records were deleted: %(cleanup)s.",
+                "Sample external TB/GL statement package proof %(state)s. Temporary records were deleted: %(cleanup)s.",
                 state="passed" if proof_ok else "failed",
                 cleanup=cleanup_confirmed,
             ),
@@ -2115,6 +2496,71 @@ class ArmeniaExternalPipelineProof(models.Model):
             "financial_analysis_metric_rows": self.env["l10n_am.external.financial.analysis.metric"].sudo().search_count(domain),
             "financial_ratio_rows": self.env["l10n_am.external.financial.ratio"].sudo().search_count(domain),
             "financial_trend_rows": self.env["l10n_am.external.financial.trend.line"].sudo().search_count(domain),
+        }
+
+    def _collect_statement_package_metrics(self, current_batch, profile_ids):
+        presentation_domain = [("batch_id", "=", current_batch.id)]
+        analysis_domain = [("batch_id", "=", current_batch.id)]
+        balance_sheet_rows = self.env["l10n_am.external.balance.sheet.line"].sudo().search_count(presentation_domain)
+        profit_loss_rows = self.env["l10n_am.external.profit.loss.line"].sudo().search_count(presentation_domain)
+        presentation_rows = self.env["l10n_am.external.balance.sheet.presentation.line"].sudo().search(presentation_domain)
+        analysis_rows = self.env["l10n_am.external.financial.analysis.metric"].sudo().search(analysis_domain)
+        ratio_rows = self.env["l10n_am.external.financial.ratio"].sudo().search(analysis_domain)
+        trend_rows = self.env["l10n_am.external.financial.trend.line"].sudo().search([
+            ("profile_id", "=", current_batch.profile_id.id),
+            ("import_kind", "=", current_batch.import_kind),
+        ])
+        dashboard_rows = self.env["l10n_am.external.finance.dashboard"].sudo().search([
+            ("profile_id", "in", profile_ids),
+        ])
+
+        presentation_by_code = {row.line_code: row for row in presentation_rows}
+        analysis_by_code = {row.metric_code: row for row in analysis_rows}
+
+        def metric_amount(code):
+            row = analysis_by_code.get(code)
+            return row.amount_value if row else 0.0
+
+        def metric_ratio(code):
+            row = analysis_by_code.get(code)
+            return row.ratio_value if row else 0.0
+
+        balance_check = presentation_by_code.get("balance_gap_after_current_result")
+        trend_with_previous = trend_rows.filtered(lambda row: row.previous_period_end)
+        trend_with_delta = trend_with_previous.filtered(
+            lambda row: row.delta_amount or row.delta_ratio
+        )
+        ready_dashboard_rows = dashboard_rows.filtered(lambda row: row.reporting_ready)
+
+        return {
+            "finance_dashboard_rows": len(dashboard_rows),
+            "finance_dashboard_ready_rows": len(ready_dashboard_rows),
+            "statement_consumer_confirmed": balance_sheet_rows > 0 and profit_loss_rows > 0,
+            "balance_sheet_presentation_confirmed": bool(
+                presentation_rows
+                and balance_check
+                and balance_check.line_status == "ok"
+            ),
+            "analysis_consumer_confirmed": len(analysis_rows) >= 10,
+            "ratio_consumer_confirmed": len(ratio_rows) >= 3,
+            "trend_consumer_confirmed": len(trend_with_previous) >= 10,
+            "dashboard_consumer_confirmed": len(ready_dashboard_rows) > 0,
+            "total_assets_amount": metric_amount("total_assets"),
+            "total_liabilities_amount": metric_amount("total_liabilities"),
+            "equity_before_current_result_amount": metric_amount("total_equity"),
+            "current_period_result_amount": metric_amount("current_period_result"),
+            "equity_including_current_result_amount": metric_amount("equity_with_current_result"),
+            "balance_gap_after_current_result_amount": metric_amount("balance_gap_after_current_result"),
+            "current_ratio_value": metric_ratio("current_ratio"),
+            "debt_to_equity_value": metric_ratio("debt_to_equity"),
+            "net_profit_margin_value": metric_ratio("net_profit_margin"),
+            "trend_rows_with_previous_value": len(trend_with_previous),
+            "trend_rows_with_delta": len(trend_with_delta),
+            "balance_sheet_balance_check_ok": bool(
+                balance_check
+                and balance_check.line_status == "ok"
+                and float_is_zero(balance_check.amount_value, precision_digits=2)
+            ),
         }
 
 
@@ -2332,9 +2778,16 @@ class ArmeniaExternalDailyChecklistProof(models.Model):
         }
         if target_state != "missing_answers":
             values.update(self._complete_intake_answers(source_family))
+        intake = self.env["l10n_am.external.source.intake"].sudo().create(values)
         if target_state in ("ready_for_profile", "profile_created"):
-            values["approval_status"] = "owner_approved"
-        return self.env["l10n_am.external.source.intake"].sudo().create(values)
+            self.env["l10n_am.external.source.intake.approval.wizard"].sudo().create({
+                "intake_id": intake.id,
+                "reviewer_name": "TEMP daily checklist proof",
+                "approval_phrase": SOURCE_INTAKE_OWNER_APPROVAL_PHRASE,
+                "safety_acknowledged": True,
+                "decision_notes": "Temporary proof approval. Must not be treated as real owner approval.",
+            }).action_approve_source_intake()
+        return intake
 
     def _complete_intake_answers(self, source_family):
         language = {

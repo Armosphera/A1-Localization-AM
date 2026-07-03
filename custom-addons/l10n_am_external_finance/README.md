@@ -2,7 +2,7 @@
 
 This add-on is the optional path for companies that keep another accounting system as source of record.
 
-Status: 0.9.0. Adds a read-only daily import checklist over source-of-record profiles, source onboarding packages with starter TB/GL CSV headers for Armenian software, 1C, UAE tools, and generic CSV/Excel, plus the guarded answer-template import wizard and prior pipeline/dashboard/ratio/freshness slices.
+Status: 0.13.0. Strengthens the self-cleaning sample pipeline proof with explicit external-source-only statement package values, including Balance Sheet, Profit and Loss, presentation bridge, analysis, ratios, trends, and dashboard-ready counters. Keeps the guarded source-intake owner approval wizard, source-intake proof, daily checklist proof, read-only daily import checklist, source onboarding packages with starter TB/GL CSV headers for Armenian software, 1C, UAE tools, and generic CSV/Excel, plus the guarded answer-template import wizard and prior dashboard/ratio/freshness slices.
 
 The first implementation lane is read-only:
 
@@ -10,7 +10,9 @@ The first implementation lane is read-only:
 - expose the first-source question packet before any real source profile is created;
 - expose blank JSON answer templates for operator handoff before any real intake answers are entered;
 - validate filled answer-template JSON and create a source-intake packet for owner review;
+- run a synthetic source-intake proof that exercises answer import, owner approval, source-profile creation, and column-map preparation, then deletes all temporary rows;
 - show a daily operator checklist for each primary external source profile before import;
+- run a synthetic daily checklist proof that records transition counters and deletes temporary source-answer/profile rows;
 - run a synthetic sample pipeline proof that records counters and deletes temporary source rows;
 - capture first-source operator answers before creating a real source profile;
 - normalize rows into review tables;
@@ -42,11 +44,13 @@ Source intake:
 - The `Import Answer Template` wizard validates a filled JSON template and creates only a `Source Intake` record with `approval_status = answers_collected`.
 - Imported intake packets remain in owner-review state until the owner explicitly approves them.
 - The import wizard does not create source profiles, import source rows, create mappings, confirm batches, publish reports, post journals, or approve a source.
+- Owner approval must use the `Approve Source Intake` wizard, the exact phrase `I approve this external source intake`, and the safety acknowledgement. Direct creates or writes to `approval_status = owner_approved` are blocked.
 - The `Source Intake` menu records the real software/export contract before adapters are built.
 - Required answers cover software identity, cadence, delivery method, file format, sample-file availability, header-row status, sample account code, currency source, chart-alignment status, and TB/GL headers.
 - Readiness statuses distinguish missing answers, owner review, ready-for-profile, profile-created, and blocked-by-owner.
 - Creating a source profile from intake requires all required answers plus owner approval.
 - The created source profile keeps Odoo journal posting disabled and does not import files, create account mappings, post journals, or publish reports.
+- `Run Intake Proof` creates temporary filled source-answer packets through the real answer-import wizard, owner-approves them through the guarded approval wizard, creates source profiles, prepares TB/GL column maps, then deletes all temporary intakes, profiles, and column maps while persisting proof counters only.
 
 Daily import checklist:
 
@@ -54,6 +58,7 @@ Daily import checklist:
 - Each row links the matching source onboarding package and starter CSV header coverage.
 - With no source-intake packets, all starter rows stay at `collect_first_source_answers`, with `answer_needed = true`, `import_needed = false`, and `safe_to_import = false`.
 - Rows can move later to owner review, first import, stale import, statement-summary review, or ready, but never mark import safe while Odoo journal posting is enabled or the onboarding package/starter CSV contract is missing.
+- `Run Checklist Proof` creates temporary source-intake/profile records to exercise complete-answers, owner-review, import-first-dataset, and safe-to-import checklist states, then deletes all temporary rows and persists only proof counters.
 
 Freshness gate:
 
@@ -103,4 +108,5 @@ Sample pipeline proof:
 - The `Run Sample Pipeline Proof` menu creates temporary trial-balance and general-ledger source profiles, mappings, runs, batches, and lines.
 - It confirms two trial-balance batches and one balanced general-ledger batch, queries the reporting, statement, analysis, ratio, trend, and dashboard-adjacent views, then deletes all temporary source rows.
 - The persisted `Pipeline Proofs` record keeps only counters and cleanup deltas.
-- The proof fails unless temporary profile/run/batch/line/mapping counts return to their starting values, account.move/account.move.line counts stay unchanged, journal posting is not attempted, GL document groups are balanced, and downstream statement/report rows are produced.
+- The proof records explicit statement package values: total assets, total liabilities, equity before/current result, current-period result, equity including current result, balance gap, current ratio, debt-to-equity, net profit margin, trend rows with prior values, and dashboard-ready rows.
+- The proof fails unless temporary profile/run/batch/line/mapping counts return to their starting values, account.move/account.move.line counts stay unchanged, journal posting is not attempted, GL document groups are balanced, downstream statement/report rows are produced, and the external-source-only statement package values reconcile.
