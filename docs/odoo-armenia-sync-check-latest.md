@@ -1,6 +1,6 @@
 # Odoo Armenia Sync Check
 
-Generated: 2026-07-03T19:45:37.788783+00:00
+Generated: 2026-07-03T20:32:23.710119+00:00
 Overall status: `development_ready_blocked_by_owner_gates`
 
 ## Checks
@@ -9,7 +9,7 @@ Overall status: `development_ready_blocked_by_owner_gates`
 | --- | --- | --- |
 | `upstream_odoo_19_sync` | `pass` | local=b3b8e0fdba75554d9a550d876b199b81d4de46fe remote=b3b8e0fdba75554d9a550d876b199b81d4de46fe |
 | `upstream_addons_inventory` | `pass` | 626 add-ons; 221 l10n_* add-ons |
-| `odoo_module_catalog_gate` | `pass` | modules=650, l10n=221, accounting_l10n=207, custom=6/6, catalog_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, checker_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, deps_resolved=True, gates_pass=True |
+| `odoo_module_catalog_gate` | `pass` | modules=650, l10n=221, accounting_l10n=207, custom=7/7, catalog_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, checker_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, deps_resolved=True, gates_pass=True |
 | `custom_module_manifests` | `pass` | all expected custom manifests exist |
 | `live_module_install_state` | `pass` | account and Armenia modules installed |
 | `custom_module_version_alignment` | `pass` | live versions match custom manifests |
@@ -31,9 +31,11 @@ Overall status: `development_ready_blocked_by_owner_gates`
 | `external_finance_source_intake_gate` | `blocked` | intakes=0, ready_for_profile=0, profile_created=0, missing_answers=0 |
 | `external_finance_source_question_gate` | `pass` | questions=17, active=17, required=13, blocking=13, all_family=13, family_specific_families=4, required_keys=13, required_fields=13 |
 | `external_finance_answer_template_gate` | `pass` | templates=4, active=4, families=4, both_mode=4, min_questions=14, min_required=13, min_blocking=13, min_family_guidance=1 |
+| `external_finance_onboarding_package_gate` | `pass` | packages=4, active=4, families=4, both_mode=4, ready=4, min_questions=14, min_required=13, min_blocking=13, min_family_guidance=1, min_tb_headers=8, min_gl_headers=10, starter_csv=4, unsafe_packages=0 |
 | `external_finance_answer_import_wizard_gate` | `pass` | models=1, views=1, actions=1, safe_access_rules=1 |
 | `external_finance_sample_pipeline_proof_gate` | `pass` | proofs=1, latest=passed, cleanup=true, journal_posting=false, temp_profiles=2, temp_runs=3, temp_batches=3, temp_lines=20, tb_reports=14, gl_reports=6, summary=19, ready=2, balance_sheet=8, p_l=4, analysis=20, ratios=6, trends=30, cleanup_deltas_clean=True |
 | `bank_statement_import_lane` | `pass` | profiles=3, active=3, camt=1, mt940=1, csv=1, runs=0, lines=0, matches=0 |
+| `release_manifest_snapshot_gate` | `pass` | snapshots=8, latest=40, state=draft, version=0.1.0, modules=7, line_rows=7, aligned=7, mismatches=0, missing_filesystem=0, tests=105, files=146, loc=12620, account_move_delta=0, account_delta=0, tax_delta=0 |
 | `external_finance_source_of_record_lane` | `pass` | profiles=4, column maps=393, runs=0, confirmed batches=0, journal posting enabled=0 |
 | `external_finance_freshness_gate` | `blocked` | source-of-record profiles=4, current=0, missing=4, stale=0 |
 | `external_finance_reporting_readiness_gate` | `blocked` | rows=4, ready=0, missing_source=4, stale_source=0, missing_summary=0 |
@@ -43,6 +45,7 @@ Overall status: `development_ready_blocked_by_owner_gates`
 | `external_finance_ratio_gate` | `blocked` | reporting_ready=0, financial_ratio_rows=0 |
 | `external_finance_trend_gate` | `blocked` | reporting_ready=0, financial_trend_rows=0 |
 | `external_finance_dashboard_cron_gate` | `pass` | source-of-record profiles=4, dashboard_rows=4, freshness_cron_rows=1 |
+| `external_finance_daily_import_checklist_gate` | `pass` | source-of-record profiles=4, rows=4, collect_answers=4, answer_needed=4, import_needed=0, safe_to_import=0, owner_review=0, unsafe=0, packaged=4, source_intakes=0 |
 
 ## Upstream
 
@@ -51,7 +54,7 @@ Overall status: `development_ready_blocked_by_owner_gates`
 - Remote `origin/19.0`: `b3b8e0fdba75554d9a550d876b199b81d4de46fe`
 - Synchronized: `true`
 - Upstream add-ons: `626` total, `221` `l10n_*`
-- Module catalog: `650` upstream modules, `221` `l10n_*`, `207` accounting localizations, generated `2026-07-03T19:42:56.481173+00:00`
+- Module catalog: `650` upstream modules, `221` `l10n_*`, `207` accounting localizations, generated `2026-07-03T20:32:15.177220+00:00`
 
 ## Live Modules
 
@@ -62,7 +65,8 @@ Overall status: `development_ready_blocked_by_owner_gates`
 | `l10n_am_ai` | `installed` | `19.0.0.5.0` |
 | `l10n_am_bank_import` | `installed` | `19.0.0.1.1` |
 | `l10n_am_einvoice` | `installed` | `19.0.0.1.1` |
-| `l10n_am_external_finance` | `installed` | `19.0.0.6.0` |
+| `l10n_am_external_finance` | `installed` | `19.0.0.9.0` |
+| `l10n_am_release` | `installed` | `19.0.0.1.0` |
 | `l10n_am_tax` | `installed` | `19.0.0.1.1` |
 
 ## Gates
@@ -84,9 +88,12 @@ Overall status: `development_ready_blocked_by_owner_gates`
 - External source intake: `0` intake packets, `0` ready for profile, `0` profile created, `0` missing answers.
 - External source questions: `17` total, `13` required, `13` blocking, family-specific coverage `4` families.
 - External answer templates: `4` total, `4` active, source-family coverage `4`, minimum questions `14`, minimum required `13`.
+- External onboarding packages: `4` total, `4` active, ready `4`, source-family coverage `4`, minimum questions `14`, minimum required `13`, TB headers `8`, GL headers `10`, starter CSV packages `4`, unsafe packages `0`.
+- External daily import checklist: `4` rows, collect-first-answers `4`, answer needed `4`, import needed `0`, safe to import `0`, owner review `0`, package-backed `4`, unsafe `0`.
 - External answer import wizard: models `1`, views `1`, actions `1`, safe access rules `1`.
 - External sample pipeline proof: `1` proof records, latest `passed`, cleanup `true`, journal posting attempted `false`, TB report rows `14`, GL report rows `6`, statement summary rows `19`, reporting-ready rows `2`, Balance Sheet rows `8`, Profit and Loss rows `4`, analysis rows `20`, ratio rows `6`, trend rows `30`.
 - Bank statement import: `3` profiles, `3` active, CAMT.052 `1`, MT940 `1`, CSV `1`, runs `0`, lines `0`, matches `0`.
+- Release manifest snapshot: `8` snapshots, latest `draft`, version `0.1.0`, modules `7`, lines `7`, aligned `7`, mismatches `0`, missing filesystem `0`, tests `105`, files `146`, LOC `12620`, accounting deltas `0/0/0`.
 - External finance: `4` source profiles, `393` column maps, `0` confirmed batches.
 - External freshness: `4` source-of-record profiles, `0` current, `4` missing, `0` stale.
 - External reporting readiness: `4` rows, `0` ready, `4` missing source, `0` stale source, `0` missing summary.

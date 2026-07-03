@@ -2,7 +2,7 @@
 
 This add-on is the optional path for companies that keep another accounting system as source of record.
 
-Status: 0.6.0. Adds a self-cleaning sample pipeline proof over the read-only trial-balance/general-ledger reporting path, plus the guarded answer-template import wizard and prior dashboard/ratio/freshness slices.
+Status: 0.9.0. Adds a read-only daily import checklist over source-of-record profiles, source onboarding packages with starter TB/GL CSV headers for Armenian software, 1C, UAE tools, and generic CSV/Excel, plus the guarded answer-template import wizard and prior pipeline/dashboard/ratio/freshness slices.
 
 The first implementation lane is read-only:
 
@@ -10,6 +10,7 @@ The first implementation lane is read-only:
 - expose the first-source question packet before any real source profile is created;
 - expose blank JSON answer templates for operator handoff before any real intake answers are entered;
 - validate filled answer-template JSON and create a source-intake packet for owner review;
+- show a daily operator checklist for each primary external source profile before import;
 - run a synthetic sample pipeline proof that records counters and deletes temporary source rows;
 - capture first-source operator answers before creating a real source profile;
 - normalize rows into review tables;
@@ -35,6 +36,9 @@ Source intake:
 - The `Source Answer Templates` menu is read-only and exposes four blank JSON templates, one per source family.
 - Template payloads include the 13 required/blocking common questions plus one family-specific guidance question, with every `answer` value left blank.
 - Answer templates do not fill intake packets, create profiles, import files, create mappings, confirm batches, publish reports, post journals, or approve a source.
+- The `Source Onboarding Packages` menu is read-only and exposes one operator package per source family.
+- Each package carries header-only starter CSVs for trial balance and general ledger, using Armenian, Cyrillic/1C, UAE-style, or generic headers as appropriate.
+- Starter CSVs contain headers only; they do not import source rows, create profiles, create mappings, confirm batches, publish reports, post journals, or approve a source.
 - The `Import Answer Template` wizard validates a filled JSON template and creates only a `Source Intake` record with `approval_status = answers_collected`.
 - Imported intake packets remain in owner-review state until the owner explicitly approves them.
 - The import wizard does not create source profiles, import source rows, create mappings, confirm batches, publish reports, post journals, or approve a source.
@@ -43,6 +47,13 @@ Source intake:
 - Readiness statuses distinguish missing answers, owner review, ready-for-profile, profile-created, and blocked-by-owner.
 - Creating a source profile from intake requires all required answers plus owner approval.
 - The created source profile keeps Odoo journal posting disabled and does not import files, create account mappings, post journals, or publish reports.
+
+Daily import checklist:
+
+- The `Daily Import Checklist` menu is read-only and emits one row per active primary external source profile.
+- Each row links the matching source onboarding package and starter CSV header coverage.
+- With no source-intake packets, all starter rows stay at `collect_first_source_answers`, with `answer_needed = true`, `import_needed = false`, and `safe_to_import = false`.
+- Rows can move later to owner review, first import, stale import, statement-summary review, or ready, but never mark import safe while Odoo journal posting is enabled or the onboarding package/starter CSV contract is missing.
 
 Freshness gate:
 

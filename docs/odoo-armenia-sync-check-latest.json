@@ -12,7 +12,7 @@
         "status": "pass"
       },
       {
-        "detail": "modules=650, l10n=221, accounting_l10n=207, custom=6/6, catalog_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, checker_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, deps_resolved=True, gates_pass=True",
+        "detail": "modules=650, l10n=221, accounting_l10n=207, custom=7/7, catalog_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, checker_head=b3b8e0fdba75554d9a550d876b199b81d4de46fe, deps_resolved=True, gates_pass=True",
         "name": "odoo_module_catalog_gate",
         "status": "pass"
       },
@@ -122,6 +122,11 @@
         "status": "pass"
       },
       {
+        "detail": "packages=4, active=4, families=4, both_mode=4, ready=4, min_questions=14, min_required=13, min_blocking=13, min_family_guidance=1, min_tb_headers=8, min_gl_headers=10, starter_csv=4, unsafe_packages=0",
+        "name": "external_finance_onboarding_package_gate",
+        "status": "pass"
+      },
+      {
         "detail": "models=1, views=1, actions=1, safe_access_rules=1",
         "name": "external_finance_answer_import_wizard_gate",
         "status": "pass"
@@ -134,6 +139,11 @@
       {
         "detail": "profiles=3, active=3, camt=1, mt940=1, csv=1, runs=0, lines=0, matches=0",
         "name": "bank_statement_import_lane",
+        "status": "pass"
+      },
+      {
+        "detail": "snapshots=8, latest=40, state=draft, version=0.1.0, modules=7, line_rows=7, aligned=7, mismatches=0, missing_filesystem=0, tests=105, files=146, loc=12620, account_move_delta=0, account_delta=0, tax_delta=0",
+        "name": "release_manifest_snapshot_gate",
         "status": "pass"
       },
       {
@@ -179,6 +189,11 @@
       {
         "detail": "source-of-record profiles=4, dashboard_rows=4, freshness_cron_rows=1",
         "name": "external_finance_dashboard_cron_gate",
+        "status": "pass"
+      },
+      {
+        "detail": "source-of-record profiles=4, rows=4, collect_answers=4, answer_needed=4, import_needed=0, safe_to_import=0, owner_review=0, unsafe=0, packaged=4, source_intakes=0",
+        "name": "external_finance_daily_import_checklist_gate",
         "status": "pass"
       }
     ],
@@ -289,6 +304,7 @@
           "security/ir.model.access.csv",
           "data/source_intake_questions.xml",
           "data/source_answer_templates.xml",
+          "data/source_onboarding_packages.xml",
           "data/source_profiles.xml",
           "data/cron_data.xml",
           "wizard/source_answer_import_wizard_views.xml",
@@ -304,7 +320,28 @@
         "exists": true,
         "installable": true,
         "name": "Armenia - External Finance Import",
-        "version": "0.6.0"
+        "version": "0.9.0"
+      },
+      "l10n_am_release": {
+        "application": false,
+        "auto_install": null,
+        "data": [
+          "security/ir.model.access.csv",
+          "views/release_views.xml",
+          "wizard/release_snapshot_wizard_views.xml"
+        ],
+        "depends": [
+          "l10n_am",
+          "l10n_am_external_finance",
+          "l10n_am_ai",
+          "l10n_am_bank_import",
+          "l10n_am_tax",
+          "l10n_am_einvoice"
+        ],
+        "exists": true,
+        "installable": true,
+        "name": "Armenia - Release Manifest & Project Health",
+        "version": "0.1.0"
       },
       "l10n_am_tax": {
         "application": false,
@@ -332,8 +369,8 @@
     "module_catalog": {
       "all_dependencies_resolved": true,
       "all_gates_pass": true,
-      "custom_expected_module_count": 6,
-      "custom_module_count": 6,
+      "custom_expected_module_count": 7,
+      "custom_module_count": 7,
       "error": "",
       "exists": true,
       "gates": {
@@ -345,7 +382,7 @@
         "upstream_module_inventory": "pass",
         "upstream_worktree_clean": "pass"
       },
-      "generated_at": "2026-07-03T19:42:56.481173+00:00",
+      "generated_at": "2026-07-03T20:32:15.177220+00:00",
       "git_local_head": "b3b8e0fdba75554d9a550d876b199b81d4de46fe",
       "git_remote_19_head": "b3b8e0fdba75554d9a550d876b199b81d4de46fe",
       "missing_dependencies": [],
@@ -364,7 +401,7 @@
     "upstream_addons_path_exists": true,
     "upstream_l10n_addon_count": 221
   },
-  "generated_at": "2026-07-03T19:45:37.788783+00:00",
+  "generated_at": "2026-07-03T20:32:23.710119+00:00",
   "git": {
     "errors": {
       "local_head": "",
@@ -570,9 +607,11 @@
       "external_answer_import_wizard": "",
       "external_answer_templates": "",
       "external_finance": "",
+      "external_onboarding_packages": "",
       "external_pipeline_proof": "",
       "external_source_questions": "",
       "modules": "",
+      "release_snapshot": "",
       "tables": "",
       "tax_report_mappings": "",
       "tax_return_module": ""
@@ -605,6 +644,7 @@
       "l10n_am_external_balance_sheet_line",
       "l10n_am_external_balance_sheet_presentation_line",
       "l10n_am_external_column_map",
+      "l10n_am_external_daily_import_checklist_line",
       "l10n_am_external_finance_dashboard",
       "l10n_am_external_financial_analysis_metric",
       "l10n_am_external_financial_ratio",
@@ -615,6 +655,7 @@
       "l10n_am_external_import_batch",
       "l10n_am_external_import_line",
       "l10n_am_external_import_run",
+      "l10n_am_external_onboarding_package",
       "l10n_am_external_pipeline_proof",
       "l10n_am_external_profit_loss_line",
       "l10n_am_external_reporting_readiness_line",
@@ -623,6 +664,9 @@
       "l10n_am_external_source_profile",
       "l10n_am_external_source_question",
       "l10n_am_external_trial_balance_report_line",
+      "l10n_am_release",
+      "l10n_am_release_line",
+      "l10n_am_release_snapshot_wizard",
       "l10n_am_tax_employee_wizard",
       "l10n_am_tax_profit_wizard",
       "l10n_am_tax_report_mapping",
@@ -654,6 +698,14 @@
       "column_maps": "393",
       "confirmed_batches": "0",
       "current_source_record_profiles": "0",
+      "daily_checklist_answer_needed": "4",
+      "daily_checklist_collect_answers": "4",
+      "daily_checklist_import_needed": "0",
+      "daily_checklist_owner_review": "0",
+      "daily_checklist_packaged": "4",
+      "daily_checklist_rows": "4",
+      "daily_checklist_safe_to_import": "0",
+      "daily_checklist_unsafe": "0",
       "finance_dashboard_rows": "4",
       "financial_analysis_metric_rows": "0",
       "financial_ratio_rows": "0",
@@ -679,6 +731,22 @@
       "source_record_profiles": "4",
       "stale_source_record_profiles": "0",
       "trial_balance_report_rows": "0"
+    },
+    "external_onboarding_packages": {
+      "active": "4",
+      "both_mode": "4",
+      "min_blocking": "13",
+      "min_family_guidance": "1",
+      "min_general_ledger_headers": "10",
+      "min_questions": "14",
+      "min_required": "13",
+      "min_trial_balance_headers": "8",
+      "packages_with_starter_csv": "4",
+      "query_ok": true,
+      "ready_for_operator": "4",
+      "source_families": "4",
+      "total": "4",
+      "unsafe_packages": "0"
     },
     "external_pipeline_proof": {
       "latest_account_move_count_delta": "0",
@@ -754,8 +822,13 @@
         "state": "installed"
       },
       {
-        "latest_version": "19.0.0.6.0",
+        "latest_version": "19.0.0.9.0",
         "name": "l10n_am_external_finance",
+        "state": "installed"
+      },
+      {
+        "latest_version": "19.0.0.1.0",
+        "name": "l10n_am_release",
         "state": "installed"
       },
       {
@@ -764,8 +837,26 @@
         "state": "installed"
       }
     ],
-    "odoo_version": "Odoo Server 19.0-20260630",
-    "odoo_version_error": "",
+    "odoo_version": "",
+    "odoo_version_error": "service \"odoo\" is not running",
+    "release_snapshot": {
+      "latest_account_account_count_delta": "0",
+      "latest_account_move_count_delta": "0",
+      "latest_account_tax_count_delta": "0",
+      "latest_id": "40",
+      "latest_missing_filesystem_count": "0",
+      "latest_module_count": "7",
+      "latest_source_file_count": "146",
+      "latest_state": "draft",
+      "latest_test_count_total": "105",
+      "latest_total_python_loc": "12620",
+      "latest_version": "0.1.0",
+      "latest_version_aligned_count": "7",
+      "latest_version_mismatch_count": "0",
+      "line_rows": "7",
+      "query_ok": true,
+      "total": "8"
+    },
     "table_query_ok": true,
     "tax_report_mappings": {
       "account_report_implemented": "0",

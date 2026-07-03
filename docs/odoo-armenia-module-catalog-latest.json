@@ -80,7 +80,7 @@
       "auto_install": false,
       "category": "Accounting/Localizations",
       "countries": [],
-      "data_file_count": 9,
+      "data_file_count": 10,
       "demo_file_count": 0,
       "depends": [
         "l10n_am",
@@ -106,8 +106,8 @@
       "source": "custom",
       "summary": "Read-only source-of-record import lane for external trial balance and general ledger data.",
       "template_file_count": 0,
-      "test_file_count": 6,
-      "version": "0.6.0"
+      "test_file_count": 7,
+      "version": "0.9.0"
     },
     {
       "addon_root": "custom-addons",
@@ -216,6 +216,45 @@
       "template_file_count": 0,
       "test_file_count": 2,
       "version": "0.1.1"
+    },
+    {
+      "addon_root": "custom-addons",
+      "application": false,
+      "asset_bundle_count": 0,
+      "auto_install": false,
+      "category": "Accounting/Localizations",
+      "countries": [],
+      "data_file_count": 3,
+      "demo_file_count": 0,
+      "depends": [
+        "l10n_am",
+        "l10n_am_external_finance",
+        "l10n_am_ai",
+        "l10n_am_bank_import",
+        "l10n_am_tax",
+        "l10n_am_einvoice"
+      ],
+      "display_name": "Armenia - Release Manifest & Project Health",
+      "has_account_template_csv": false,
+      "has_country_metadata": false,
+      "has_report_files": false,
+      "has_tax_report_data": false,
+      "has_tax_template_csv": false,
+      "has_template_dir": false,
+      "has_tests": true,
+      "has_wizard_dir": true,
+      "installable": true,
+      "is_accounting_localization": true,
+      "is_l10n": true,
+      "manifest": "custom-addons/l10n_am_release/__manifest__.py",
+      "manifest_error": "",
+      "module": "l10n_am_release",
+      "path": "custom-addons/l10n_am_release",
+      "source": "custom",
+      "summary": "Per-module version manifest, project health rollup, and release-tracking records for the Odoo Arm project.",
+      "template_file_count": 0,
+      "test_file_count": 1,
+      "version": "0.1.0"
     }
   ],
   "design_implications": [
@@ -233,7 +272,7 @@
     "upstream_module_inventory": "pass",
     "upstream_worktree_clean": "pass"
   },
-  "generated_at": "2026-07-03T19:42:56.481173+00:00",
+  "generated_at": "2026-07-03T20:32:15.177220+00:00",
   "git": {
     "errors": {
       "dirty": "",
@@ -506,6 +545,44 @@
           "depends": [
             "l10n_am",
             "l10n_am_external_finance",
+            "l10n_am_ai",
+            "l10n_am_bank_import",
+            "l10n_am_tax",
+            "l10n_am_einvoice"
+          ],
+          "missing": [],
+          "module": "l10n_am_release",
+          "resolved": [
+            {
+              "module": "l10n_am",
+              "source": "custom"
+            },
+            {
+              "module": "l10n_am_external_finance",
+              "source": "custom"
+            },
+            {
+              "module": "l10n_am_ai",
+              "source": "custom"
+            },
+            {
+              "module": "l10n_am_bank_import",
+              "source": "custom"
+            },
+            {
+              "module": "l10n_am_tax",
+              "source": "custom"
+            },
+            {
+              "module": "l10n_am_einvoice",
+              "source": "custom"
+            }
+          ]
+        },
+        {
+          "depends": [
+            "l10n_am",
+            "l10n_am_external_finance",
             "account"
           ],
           "missing": [],
@@ -526,10 +603,10 @@
           ]
         }
       ],
-      "expected_module_count": 6,
+      "expected_module_count": 7,
       "missing_dependencies": [],
       "missing_expected_modules": [],
-      "module_count": 6
+      "module_count": 7
     },
     "upstream": {
       "account_template_csv_count": 98,

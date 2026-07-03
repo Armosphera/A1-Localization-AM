@@ -371,6 +371,112 @@
             </field>
         </record>
 
+        <record id="external_onboarding_package_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.onboarding.package.list</field>
+            <field name="model">l10n_am.external.onboarding.package</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="name"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="onboarding_status"/>
+                    <field name="question_count"/>
+                    <field name="required_question_count"/>
+                    <field name="blocking_question_count"/>
+                    <field name="family_guidance_count"/>
+                    <field name="trial_balance_template_header_count"/>
+                    <field name="general_ledger_template_header_count"/>
+                    <field name="posts_journals"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_onboarding_package_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.onboarding.package.form</field>
+            <field name="model">l10n_am.external.onboarding.package</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_open_answer_template"
+                                type="object"
+                                string="Open Template"/>
+                        <button name="action_open_questions"
+                                type="object"
+                                string="Open Questions"/>
+                        <button name="action_import_answer_template"
+                                type="object"
+                                string="Import Filled Template"/>
+                        <button name="action_open_trial_balance_template_csv"
+                                type="object"
+                                string="TB Starter CSV"/>
+                        <button name="action_open_general_ledger_template_csv"
+                                type="object"
+                                string="GL Starter CSV"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="source_family"/>
+                                <field name="import_mode"/>
+                                <field name="answer_template_id"/>
+                                <field name="onboarding_status"/>
+                            </group>
+                            <group>
+                                <field name="question_count"/>
+                                <field name="required_question_count"/>
+                                <field name="blocking_question_count"/>
+                                <field name="family_guidance_count"/>
+                                <field name="trial_balance_template_header_count"/>
+                                <field name="general_ledger_template_header_count"/>
+                            </group>
+                        </group>
+                        <group string="Safety">
+                            <field name="creates_source_profile"/>
+                            <field name="imports_source_rows"/>
+                            <field name="creates_mappings"/>
+                            <field name="confirms_batches"/>
+                            <field name="publishes_reports"/>
+                            <field name="posts_journals"/>
+                            <field name="owner_approval"/>
+                        </group>
+                        <group>
+                            <field name="notes"/>
+                        </group>
+                        <group string="Starter CSV Headers">
+                            <field name="trial_balance_template_csv" nolabel="1"/>
+                            <field name="general_ledger_template_csv" nolabel="1"/>
+                        </group>
+                        <group string="Operator Package JSON">
+                            <field name="package_json" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_onboarding_package_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.onboarding.package.search</field>
+            <field name="model">l10n_am.external.onboarding.package</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="onboarding_status"/>
+                    <filter name="ready" string="Ready" domain="[('onboarding_status', '=', 'ready_for_operator')]"/>
+                    <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                    <group name="groupby">
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                        <filter name="group_import_mode" string="Import Mode" context="{'group_by': 'import_mode'}"/>
+                        <filter name="group_status" string="Status" context="{'group_by': 'onboarding_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
         <record id="external_column_map_list" model="ir.ui.view">
             <field name="name">l10n_am.external.column.map.list</field>
             <field name="model">l10n_am.external.column.map</field>
@@ -925,6 +1031,67 @@
             </field>
         </record>
 
+        <record id="external_daily_import_checklist_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.import.checklist.line.list</field>
+            <field name="model">l10n_am.external.daily.import.checklist.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="profile_id"/>
+                    <field name="company_id"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="action_status"/>
+                    <field name="answer_needed"/>
+                    <field name="owner_review_needed"/>
+                    <field name="import_needed"/>
+                    <field name="safe_to_import"/>
+                    <field name="allow_odoo_journal_posting"/>
+                    <field name="freshness_status"/>
+                    <field name="reporting_readiness_status"/>
+                    <field name="onboarding_package_id"/>
+                    <field name="trial_balance_template_header_count"/>
+                    <field name="general_ledger_template_header_count"/>
+                    <field name="source_intake_count"/>
+                    <field name="ready_source_intake_count"/>
+                    <field name="profile_created_source_intake_count"/>
+                    <field name="missing_answer_source_intake_count"/>
+                    <field name="latest_published_period_end"/>
+                    <field name="next_expected_import_date"/>
+                    <field name="action_message"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_daily_import_checklist_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.import.checklist.line.search</field>
+            <field name="model">l10n_am.external.daily.import.checklist.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="action_status"/>
+                    <field name="freshness_status"/>
+                    <field name="reporting_readiness_status"/>
+                    <field name="onboarding_package_id"/>
+                    <filter name="answers_needed" string="Answers Needed" domain="[('answer_needed', '=', True)]"/>
+                    <filter name="owner_review_needed" string="Owner Review Needed" domain="[('owner_review_needed', '=', True)]"/>
+                    <filter name="import_needed" string="Import Needed" domain="[('import_needed', '=', True)]"/>
+                    <filter name="safe_to_import" string="Safe to Import" domain="[('safe_to_import', '=', True)]"/>
+                    <filter name="unsafe_configuration" string="Unsafe Configuration" domain="[('action_status', '=', 'unsafe_configuration')]"/>
+                    <filter name="missing_package" string="Missing Package" domain="[('action_status', '=', 'missing_onboarding_package')]"/>
+                    <filter name="ready" string="Ready" domain="[('action_status', '=', 'ready')]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                        <filter name="group_import_mode" string="Import Mode" context="{'group_by': 'import_mode'}"/>
+                        <filter name="group_action_status" string="Action Status" context="{'group_by': 'action_status'}"/>
+                        <filter name="group_freshness" string="Freshness" context="{'group_by': 'freshness_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
         <record id="external_balance_sheet_line_list" model="ir.ui.view">
             <field name="name">l10n_am.external.balance.sheet.line.list</field>
             <field name="model">l10n_am.external.balance.sheet.line</field>
@@ -1236,6 +1403,13 @@
             <field name="search_view_id" ref="external_source_answer_template_search"/>
         </record>
 
+        <record id="external_onboarding_package_action" model="ir.actions.act_window">
+            <field name="name">External Source Onboarding Packages</field>
+            <field name="res_model">l10n_am.external.onboarding.package</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_onboarding_package_search"/>
+        </record>
+
         <record id="external_account_map_action" model="ir.actions.act_window">
             <field name="name">External Account Mappings</field>
             <field name="res_model">l10n_am.external.account.map</field>
@@ -1303,6 +1477,13 @@
             <field name="search_view_id" ref="external_reporting_readiness_line_search"/>
         </record>
 
+        <record id="external_daily_import_checklist_line_action" model="ir.actions.act_window">
+            <field name="name">Daily Import Checklist</field>
+            <field name="res_model">l10n_am.external.daily.import.checklist.line</field>
+            <field name="view_mode">list</field>
+            <field name="search_view_id" ref="external_daily_import_checklist_line_search"/>
+        </record>
+
         <record id="external_balance_sheet_line_action" model="ir.actions.act_window">
             <field name="name">External Balance Sheet</field>
             <field name="res_model">l10n_am.external.balance.sheet.line</field>
@@ -1355,24 +1536,30 @@
                   action="external_source_answer_template_action"
                   groups="account.group_account_readonly"
                   sequence="7"/>
+        <menuitem id="external_onboarding_package_menu"
+                  name="Source Onboarding Packages"
+                  parent="external_finance_menu"
+                  action="external_onboarding_package_action"
+                  groups="account.group_account_readonly"
+                  sequence="8"/>
         <menuitem id="external_source_answer_import_wizard_menu"
                   name="Import Answer Template"
                   parent="external_finance_menu"
                   action="source_answer_import_wizard_action"
                   groups="account.group_account_readonly"
-                  sequence="8"/>
+                  sequence="9"/>
         <menuitem id="external_source_intake_menu"
                   name="Source Intake"
                   parent="external_finance_menu"
                   action="external_source_intake_action"
                   groups="account.group_account_readonly"
-                  sequence="9"/>
+                  sequence="10"/>
         <menuitem id="external_source_profile_menu"
                   name="Source Profiles"
                   parent="external_finance_menu"
                   action="external_source_profile_action"
                   groups="account.group_account_readonly"
-                  sequence="10"/>
+                  sequence="11"/>
         <menuitem id="external_column_map_menu"
                   name="Column Mappings"
                   parent="external_finance_menu"
@@ -1427,6 +1614,12 @@
                   action="external_reporting_readiness_line_action"
                   groups="account.group_account_readonly"
                   sequence="43"/>
+        <menuitem id="external_daily_import_checklist_line_menu"
+                  name="Daily Import Checklist"
+                  parent="external_finance_menu"
+                  action="external_daily_import_checklist_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="44"/>
         <menuitem id="external_balance_sheet_line_menu"
                   name="Balance Sheet"
                   parent="external_finance_menu"
@@ -1475,6 +1668,126 @@
                   action="external_general_ledger_document_diagnostic_action"
                   groups="account.group_account_readonly"
                   sequence="70"/>
+
+        <record id="external_daily_checklist_proof_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.checklist.proof.list</field>
+            <field name="model">l10n_am.external.daily.checklist.proof</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="run_at"/>
+                    <field name="state"/>
+                    <field name="company_id"/>
+                    <field name="temporary_profiles_created"/>
+                    <field name="temporary_intakes_created"/>
+                    <field name="checklist_rows"/>
+                    <field name="complete_source_answers_rows"/>
+                    <field name="owner_review_rows"/>
+                    <field name="import_first_dataset_rows"/>
+                    <field name="safe_to_import_rows"/>
+                    <field name="cleanup_confirmed"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_daily_checklist_proof_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.checklist.proof.form</field>
+            <field name="model">l10n_am.external.daily.checklist.proof</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_run_again"
+                                type="object"
+                                string="Run Checklist Proof"
+                                class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,passed,failed"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="run_at"/>
+                                <field name="company_id"/>
+                                <field name="cleanup_confirmed"/>
+                                <field name="journal_posting_attempted"/>
+                            </group>
+                            <group>
+                                <field name="source_profile_count_delta"/>
+                                <field name="source_intake_count_delta"/>
+                                <field name="import_run_count_delta"/>
+                                <field name="import_batch_count_delta"/>
+                                <field name="import_line_count_delta"/>
+                                <field name="account_move_count_delta"/>
+                                <field name="account_move_line_count_delta"/>
+                            </group>
+                        </group>
+                        <group string="Temporary Records Created">
+                            <field name="temporary_profiles_created"/>
+                            <field name="temporary_intakes_created"/>
+                        </group>
+                        <group string="Checklist Evidence">
+                            <field name="checklist_rows"/>
+                            <field name="complete_source_answers_rows"/>
+                            <field name="owner_review_rows"/>
+                            <field name="import_first_dataset_rows"/>
+                            <field name="safe_to_import_rows"/>
+                            <field name="package_backed_rows"/>
+                            <field name="unsafe_rows"/>
+                        </group>
+                        <group string="Source Intake Evidence">
+                            <field name="missing_answer_intakes"/>
+                            <field name="owner_review_intakes"/>
+                            <field name="ready_for_profile_intakes"/>
+                            <field name="profile_created_intakes"/>
+                        </group>
+                        <group>
+                            <field name="result_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_daily_checklist_proof_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.checklist.proof.search</field>
+            <field name="model">l10n_am.external.daily.checklist.proof</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="state"/>
+                    <field name="run_at"/>
+                    <filter name="passed" string="Passed" domain="[('state', '=', 'passed')]"/>
+                    <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_daily_checklist_proof_action" model="ir.actions.act_window">
+            <field name="name">Checklist Proofs</field>
+            <field name="res_model">l10n_am.external.daily.checklist.proof</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_daily_checklist_proof_search"/>
+        </record>
+
+        <record id="external_daily_checklist_proof_run_action" model="ir.actions.server">
+            <field name="name">Run Checklist Proof</field>
+            <field name="model_id" ref="model_l10n_am_external_daily_checklist_proof"/>
+            <field name="state">code</field>
+            <field name="code">action = env['l10n_am.external.daily.checklist.proof'].action_run_daily_checklist_proof()</field>
+        </record>
+
+        <menuitem id="external_daily_checklist_proof_run_menu"
+                  name="Run Checklist Proof"
+                  parent="external_finance_menu"
+                  action="external_daily_checklist_proof_run_action"
+                  groups="account.group_account_readonly"
+                  sequence="74"/>
+
+        <menuitem id="external_daily_checklist_proof_menu"
+                  name="Checklist Proofs"
+                  parent="external_finance_menu"
+                  action="external_daily_checklist_proof_action"
+                  groups="account.group_account_readonly"
+                  sequence="75"/>
 
         <record id="external_pipeline_proof_list" model="ir.ui.view">
             <field name="name">l10n_am.external.pipeline.proof.list</field>

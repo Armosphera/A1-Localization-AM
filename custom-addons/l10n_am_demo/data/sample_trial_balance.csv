@@ -1,0 +1,11 @@
+account_code,account_name,debit,credit,period
+1310,Trade receivables (customers),500000.00,,2026-06
+1910,VAT recoverable (input VAT),100000.00,,2026-06
+2110,Land,1500000.00,,2026-06
+3110,Trade payables (suppliers),,300000.00,2026-06
+5110,Authorized capital,,1000000.00,2026-06
+6110,Sales - domestic (subject to VAT 20%),,500000.00,2026-06
+7210,Salaries expense,200000.00,,2026-06
+7310,Bank charges,5000.00,,2026-06
+3130,VAT payable (output VAT),,100000.00,2026-06
+3140,Profit tax payable,0.00,0.00,2026-06

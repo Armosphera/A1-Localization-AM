@@ -2,9 +2,9 @@
 #
 # Cross-module integration tests.
 #
-# These tests exercise the wiring between the 6 modules of the
+# These tests exercise the wiring between the 7 modules of the
 # Odoo Arm project. They are *integration* tests, not unit tests:
-# they assume all 6 modules are installed and verify the end-to-end
+# they assume all 7 modules are installed and verify the end-to-end
 # import + report flow that the project promises.
 #
 # If a peer module is not present in the deployment, the
@@ -19,6 +19,7 @@
 #   4. l10n_am_einvoice          → wizard → UBL 2.1 XML → no account.move mutation
 #   5. l10n_am_ai                → provider facade → blocked_by_policy on default flags
 #   6. l10n_am (chart)           → Armenian chart loaded with all key accounts
+#   7. l10n_am_release           → release snapshot → module alignment + no accounting mutation
 
 from datetime import date
 from io import StringIO
@@ -203,3 +204,39 @@ class TestAIIntegration(TransactionCase):
         )
         self.assertEqual(response.status, "blocked_by_policy")
         self.assertIsNone(response.text)
+
+
+@tagged("post_install", "-at_install", "l10n_am_external_finance")
+class TestReleaseIntegration(TransactionCase):
+    """Integration tests for the release/updateability snapshot."""
+
+    def test_release_snapshot_covers_installed_armenia_modules(self):
+        if "l10n_am.release" not in self.env:
+            self.skipTest("l10n_am_release not installed in this deployment")
+        before_moves = self.env["account.move"].search_count([])
+        before_accounts = self.env["account.account"].search_count([])
+        before_taxes = self.env["account.tax"].search_count([])
+
+        release = self.env["l10n_am.release"].create({
+            "name": "Integration release snapshot",
+            "version": "0.1.0",
+        })
+        release.action_recompute()
+        installed_l10n_am = set(
+            self.env["ir.module.module"].search([
+                ("name", "=like", "l10n_am%"),
+                ("state", "=", "installed"),
+            ]).mapped("name")
+        )
+        line_modules = set(release.line_ids.mapped("module_name"))
+
+        self.assertTrue(installed_l10n_am)
+        self.assertFalse(installed_l10n_am - line_modules)
+        self.assertEqual(release.version_mismatch_count, 0)
+        self.assertEqual(release.missing_filesystem_count, 0)
+        self.assertEqual(release.account_move_count_delta, 0)
+        self.assertEqual(release.account_account_count_delta, 0)
+        self.assertEqual(release.account_tax_count_delta, 0)
+        self.assertEqual(self.env["account.move"].search_count([]), before_moves)
+        self.assertEqual(self.env["account.account"].search_count([]), before_accounts)
+        self.assertEqual(self.env["account.tax"].search_count([]), before_taxes)

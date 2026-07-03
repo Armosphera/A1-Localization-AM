@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="run_demo_wizard_form" model="ir.ui.view">
+            <field name="name">l10n_am.demo.run.wizard.form</field>
+            <field name="model">l10n_am.demo.run.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Run End-to-End Demo">
+                    <sheet>
+                        <div class="alert alert-info" role="alert">
+                            The wizard triggers an end-to-end exercise of the
+                            7 l10n_am_* modules against the bundled sample
+                            data. It does NOT mutate any data outside the
+                            new <code>l10n_am.demo.run</code> record.
+                        </div>
+                        <group>
+                            <field name="name" default_focus="1"/>
+                        </group>
+                        <field name="notes" nolabel="1"
+                               placeholder="Optional notes about this run — operator / environment / observed deviations."/>
+                    </sheet>
+                    <footer>
+                        <button name="action_run" type="object"
+                                string="Run End-to-End Demo"
+                                class="oe_highlight"/>
+                        <button string="Cancel" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="run_demo_wizard_action" model="ir.actions.act_window">
+            <field name="name">Run End-to-End Demo</field>
+            <field name="res_model">l10n_am.demo.run.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="l10n_am_demo_run_wizard_menu"
+                  name="Run End-to-End Demo"
+                  parent="l10n_am_demo_menu_root"
+                  action="run_demo_wizard_action"
+                  groups="base.group_user"
+                  sequence="20"/>
+    </data>
+</odoo>

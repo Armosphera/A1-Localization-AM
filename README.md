@@ -9,6 +9,7 @@ This workspace keeps upstream Odoo Community and Armenia-specific add-ons separa
 - `custom-addons/l10n_am_tax/` is the DRAFT audit-only tax return/report lane.
 - `custom-addons/l10n_am_einvoice/` is the DRAFT local UBL 2.1 e-invoice generator lane.
 - `custom-addons/l10n_am_ai/` is the open-source AI/RAG fallback shell for Armenian accounting and tax assistance.
+- `custom-addons/l10n_am_release/` is the release/updateability snapshot lane for the Armenia add-on suite.
 - `docs/` contains implementation plans and research notes.
 - `tools/odoo_module_catalog.py` scans the current upstream Odoo add-on catalog plus the separate Armenia add-ons so upstream/updateability drift is visible.
 
@@ -37,6 +38,10 @@ External Finance includes a `Source Intake` menu for the real first-source quest
 External Finance also includes a read-only `Source Intake Questions` menu. It lists the exact first-source questions needed for Armenian software, 1C, UAE tools, or generic CSV/Excel before a real intake packet is filled. The question registry does not create profiles, import files, confirm batches, publish reports, or post journals.
 
 External Finance also includes read-only `Source Answer Templates`. These render the current question packet as blank JSON templates for Armenian software, 1C, UAE tools, and generic CSV/Excel. They are operator handoff templates only; they do not fill intake answers, create profiles, import files, publish reports, or post journals.
+
+External Finance also includes read-only `Source Onboarding Packages`. Each package opens the matching question packet, blank answer template, and header-only starter CSV files for trial balance and general ledger. The starter CSVs are handoff templates only; they contain no source data and do not create source profiles, import rows, create mappings, confirm batches, publish reports, or post journals.
+
+External Finance also includes a read-only `Daily Import Checklist`. It shows one operator row per primary external source profile, links the matching onboarding package, and keeps the current no-intake state at `collect_first_source_answers`; it does not mark any profile safe to import until source answers and owner review exist.
 
 Use `Import Answer Template` only after an operator fills one of those JSON templates. The wizard validates required answers and creates a `Source Intake` packet in owner-review state; it does not create source profiles, import source rows, create mappings, confirm batches, publish reports, or post journals.
 
@@ -75,6 +80,8 @@ External Finance also includes read-only `Financial Ratios` and `Finance Dashboa
 External Finance also includes `Run Sample Pipeline Proof` and `Pipeline Proofs`. The proof action creates synthetic trial-balance/general-ledger source profiles, mappings, import runs, batches, and lines, confirms read-only batches, queries the reporting/statement/analysis/ratio/trend views, deletes all temporary source rows, and persists only proof counters. It fails unless temporary record counts and Odoo `account.move`/`account.move.line` counts return to their starting values and no journal posting is attempted.
 
 `l10n_am_bank_import` adds a separate read-only bank statement import lane. It seeds CAMT.052, MT940, and generic Armenian-bank CSV profiles, parses uploaded files into bank statement run/line review tables, and can create match proposals for accountant review. It does not create `account.move`, `account.move.line`, `account.payment`, journal entries, live bank API calls, scheduled imports, or postings.
+
+`l10n_am_release` adds `Armenia Releases > Release Snapshots`. A snapshot reads installed `l10n_am*` modules, compares live Odoo versions with on-disk manifests, counts source files, Python LOC, and test methods, and records zero-delta checks for `account.move`, `account.account`, and `account.tax`. It never upgrades modules, edits manifests, creates accounts, posts journals, crawls sources, or mutates accounting data.
 
 Run the read-only sync/readiness checker after upstream Odoo updates or module upgrades:
 

@@ -3,6 +3,7 @@
 # Phase 2 tests:
 #   - financial_ratio view (1 row per (batch_id, ratio_code), reporting-ready only)
 #   - finance_dashboard view (1 row per primary source profile)
+#   - daily import checklist view (1 operator row per source-of-record profile)
 #   - daily freshness-check cron entrypoint
 #
 # These tests assert structural correctness against the ready Odoo views
@@ -26,12 +27,14 @@ class TestPhase2Views(TransactionCase):
             WHERE table_schema = 'public'
               AND table_name IN (
                 'l10n_am_external_financial_ratio',
-                'l10n_am_external_finance_dashboard'
+                'l10n_am_external_finance_dashboard',
+                'l10n_am_external_daily_import_checklist_line'
               )
         """)
         existing = {row[0] for row in cls.cr.fetchall()}
         cls.ratio_view_exists = "l10n_am_external_financial_ratio" in existing
         cls.dashboard_view_exists = "l10n_am_external_finance_dashboard" in existing
+        cls.daily_checklist_view_exists = "l10n_am_external_daily_import_checklist_line" in existing
 
     def test_financial_ratio_view_present(self):
         self.assertTrue(
@@ -43,6 +46,12 @@ class TestPhase2Views(TransactionCase):
         self.assertTrue(
             self.dashboard_view_exists,
             "l10n_am_external_finance_dashboard SQL view should exist after upgrade",
+        )
+
+    def test_daily_import_checklist_view_present(self):
+        self.assertTrue(
+            self.daily_checklist_view_exists,
+            "l10n_am_external_daily_import_checklist_line SQL view should exist after upgrade",
         )
 
     def test_dashboard_returns_one_row_per_primary_profile(self):
@@ -106,6 +115,58 @@ class TestPhase2Views(TransactionCase):
                 expected, dashboard_profile_ids,
                 "Dashboard missing profile %s; got %s" % (expected, sorted(dashboard_profile_ids)),
             )
+
+    def test_daily_import_checklist_returns_one_row_per_primary_profile(self):
+        """Checklist emits one operator action row per primary source profile."""
+        if not self.daily_checklist_view_exists:
+            self.skipTest("daily checklist view not present")
+        primary_count = self.env["l10n_am.external.source.profile"].search_count(
+            [("source_of_record_role", "=", "primary_external"), ("active", "=", True)]
+        )
+        checklist_rows = self.env["l10n_am.external.daily.import.checklist.line"].search([])
+        self.assertEqual(
+            len(checklist_rows),
+            primary_count,
+            "Checklist row count should equal primary profile count; got %d (expected %d)"
+            % (len(checklist_rows), primary_count),
+        )
+        for row in checklist_rows:
+            self.assertTrue(
+                row.onboarding_package_id,
+                "Checklist row for %s should link to a source onboarding package" % row.profile_id.name,
+            )
+            self.assertTrue(
+                row.has_starter_csv,
+                "Checklist row for %s should be backed by starter CSV headers" % row.profile_id.name,
+            )
+            self.assertGreaterEqual(
+                row.trial_balance_template_header_count,
+                8,
+                "TB header count should cover the starter contract for %s" % row.profile_id.name,
+            )
+            self.assertGreaterEqual(
+                row.general_ledger_template_header_count,
+                10,
+                "GL header count should cover the starter contract for %s" % row.profile_id.name,
+            )
+
+    def test_daily_import_checklist_blocks_until_source_answers_exist(self):
+        """With no source intake packets, the checklist asks for answers only."""
+        if not self.daily_checklist_view_exists:
+            self.skipTest("daily checklist view not present")
+        source_intakes = self.env["l10n_am.external.source.intake"].search_count([])
+        if source_intakes:
+            self.skipTest("source intake packets already exist")
+        checklist_rows = self.env["l10n_am.external.daily.import.checklist.line"].search([])
+        self.assertTrue(checklist_rows, "Checklist should expose source-of-record rows")
+        for row in checklist_rows:
+            self.assertEqual(row.action_status, "collect_first_source_answers")
+            self.assertTrue(row.answer_needed)
+            self.assertFalse(row.owner_review_needed)
+            self.assertFalse(row.import_needed)
+            self.assertFalse(row.safe_to_import)
+            self.assertFalse(row.allow_odoo_journal_posting)
+            self.assertIn("source answer template", row.action_message)
 
     def test_cron_entrypoint_runs_without_error(self):
         """The cron entrypoint method exists and runs cleanly without external calls."""

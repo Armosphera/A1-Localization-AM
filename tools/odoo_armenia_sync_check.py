@@ -77,7 +77,9 @@ EXPECTED_CUSTOM_TABLES = (
     "l10n_am_external_source_intake",
     "l10n_am_external_source_question",
     "l10n_am_external_source_answer_template",
+    "l10n_am_external_onboarding_package",
     "l10n_am_external_pipeline_proof",
+    "l10n_am_external_daily_checklist_proof",
     "l10n_am_external_import_run",
     "l10n_am_external_import_batch",
     "l10n_am_external_import_line",
@@ -86,6 +88,7 @@ EXPECTED_CUSTOM_TABLES = (
     "l10n_am_external_general_ledger_document_diagnostic",
     "l10n_am_external_financial_statement_summary_line",
     "l10n_am_external_reporting_readiness_line",
+    "l10n_am_external_daily_import_checklist_line",
     "l10n_am_external_balance_sheet_line",
     "l10n_am_external_balance_sheet_presentation_line",
     "l10n_am_external_profit_loss_line",
@@ -762,6 +765,27 @@ def collect_runtime(root: Path) -> dict:
             (select count(*)::int from l10n_am_external_reporting_readiness_line where reporting_readiness_status = 'missing_source_data'),
             (select count(*)::int from l10n_am_external_reporting_readiness_line where reporting_readiness_status = 'stale_source_data'),
             (select count(*)::int from l10n_am_external_reporting_readiness_line where reporting_readiness_status = 'missing_statement_summary'),
+            (select count(*)::int from l10n_am_external_daily_import_checklist_line),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_checklist_line
+                where action_status = 'collect_first_source_answers'
+            ),
+            (select count(*)::int from l10n_am_external_daily_import_checklist_line where answer_needed),
+            (select count(*)::int from l10n_am_external_daily_import_checklist_line where import_needed),
+            (select count(*)::int from l10n_am_external_daily_import_checklist_line where safe_to_import),
+            (select count(*)::int from l10n_am_external_daily_import_checklist_line where owner_review_needed),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_checklist_line
+                where action_status = 'unsafe_configuration'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_checklist_line
+                where onboarding_package_id is not null
+                  and has_starter_csv
+            ),
             (
                 select count(*)::int
                 from ir_cron cron
@@ -816,6 +840,41 @@ def collect_runtime(root: Path) -> dict:
             coalesce(min(blocking_count), 0)::int,
             coalesce(min(family_guidance_count), 0)::int
         from template_question_counts
+        """,
+    )
+    external_onboarding_packages_result = docker_psql(
+        root,
+        """
+        select
+            count(*)::int,
+            count(*) filter (where active)::int,
+            count(distinct source_family) filter (where active)::int,
+            count(*) filter (where active and import_mode = 'both')::int,
+            count(*) filter (where active and onboarding_status = 'ready_for_operator')::int,
+            coalesce(min(question_count) filter (where active), 0)::int,
+            coalesce(min(required_question_count) filter (where active), 0)::int,
+            coalesce(min(blocking_question_count) filter (where active), 0)::int,
+            coalesce(min(family_guidance_count) filter (where active), 0)::int,
+            coalesce(min(trial_balance_template_header_count) filter (where active), 0)::int,
+            coalesce(min(general_ledger_template_header_count) filter (where active), 0)::int,
+            count(*) filter (
+                where active
+                  and coalesce(trial_balance_template_csv, '') <> ''
+                  and coalesce(general_ledger_template_csv, '') <> ''
+            )::int,
+            count(*) filter (
+                where active
+                  and (
+                    creates_source_profile
+                    or imports_source_rows
+                    or creates_mappings
+                    or confirms_batches
+                    or publishes_reports
+                    or posts_journals
+                    or owner_approval
+                  )
+            )::int
+        from l10n_am_external_onboarding_package
         """,
     )
     external_answer_import_wizard_result = docker_psql(
@@ -873,6 +932,37 @@ def collect_runtime(root: Path) -> dict:
             coalesce((select financial_trend_rows::text from l10n_am_external_pipeline_proof order by run_at desc nulls last, id desc limit 1), '0')
         """,
     )
+    external_daily_checklist_proof_result = docker_psql(
+        root,
+        """
+        select
+            (select count(*)::int from l10n_am_external_daily_checklist_proof),
+            (select count(*)::int from l10n_am_external_daily_checklist_proof where state = 'passed'),
+            coalesce((select state from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), ''),
+            coalesce((select cleanup_confirmed::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), 'false'),
+            coalesce((select journal_posting_attempted::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), 'false'),
+            coalesce((select temporary_profiles_created::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select temporary_intakes_created::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select checklist_rows::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select complete_source_answers_rows::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select owner_review_rows::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select import_first_dataset_rows::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select safe_to_import_rows::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select package_backed_rows::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select unsafe_rows::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select missing_answer_intakes::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select owner_review_intakes::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select ready_for_profile_intakes::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select profile_created_intakes::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select source_profile_count_delta::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select source_intake_count_delta::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select import_run_count_delta::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select import_batch_count_delta::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select import_line_count_delta::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select account_move_count_delta::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0'),
+            coalesce((select account_move_line_count_delta::text from l10n_am_external_daily_checklist_proof order by run_at desc nulls last, id desc limit 1), '0')
+        """,
+    )
     bank_statement_result = docker_psql(
         root,
         """
@@ -892,7 +982,14 @@ def collect_runtime(root: Path) -> dict:
         """
         select
             (select count(*)::int from l10n_am_release),
-            (select count(*)::int from l10n_am_release_line),
+            coalesce((
+                select count(*)::text
+                from l10n_am_release_line
+                where release_id = (
+                    select id from l10n_am_release
+                    order by snapshot_at desc nulls last, id desc limit 1
+                )
+            ), '0'),
             coalesce((select id::text from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), '0'),
             coalesce((select state from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), ''),
             coalesce((select version from l10n_am_release order by snapshot_at desc nulls last, id desc limit 1), ''),
@@ -1143,6 +1240,14 @@ def collect_runtime(root: Path) -> dict:
                 "reporting_missing_source_rows",
                 "reporting_stale_source_rows",
                 "reporting_missing_summary_rows",
+                "daily_checklist_rows",
+                "daily_checklist_collect_answers",
+                "daily_checklist_answer_needed",
+                "daily_checklist_import_needed",
+                "daily_checklist_safe_to_import",
+                "daily_checklist_owner_review",
+                "daily_checklist_unsafe",
+                "daily_checklist_packaged",
                 "freshness_cron_rows",
             ],
         ),
@@ -1170,6 +1275,24 @@ def collect_runtime(root: Path) -> dict:
                 "min_required",
                 "min_blocking",
                 "min_family_guidance",
+            ],
+        ),
+        "external_onboarding_packages": row_or_empty(
+            external_onboarding_packages_result,
+            [
+                "total",
+                "active",
+                "source_families",
+                "both_mode",
+                "ready_for_operator",
+                "min_questions",
+                "min_required",
+                "min_blocking",
+                "min_family_guidance",
+                "min_trial_balance_headers",
+                "min_general_ledger_headers",
+                "packages_with_starter_csv",
+                "unsafe_packages",
             ],
         ),
         "external_answer_import_wizard": row_or_empty(
@@ -1215,6 +1338,36 @@ def collect_runtime(root: Path) -> dict:
                 "latest_financial_analysis_metric_rows",
                 "latest_financial_ratio_rows",
                 "latest_financial_trend_rows",
+            ],
+        ),
+        "external_daily_checklist_proof": row_or_empty(
+            external_daily_checklist_proof_result,
+            [
+                "total",
+                "passed",
+                "latest_state",
+                "latest_cleanup_confirmed",
+                "latest_journal_posting_attempted",
+                "latest_temporary_profiles_created",
+                "latest_temporary_intakes_created",
+                "latest_checklist_rows",
+                "latest_complete_source_answers_rows",
+                "latest_owner_review_rows",
+                "latest_import_first_dataset_rows",
+                "latest_safe_to_import_rows",
+                "latest_package_backed_rows",
+                "latest_unsafe_rows",
+                "latest_missing_answer_intakes",
+                "latest_owner_review_intakes",
+                "latest_ready_for_profile_intakes",
+                "latest_profile_created_intakes",
+                "latest_source_profile_count_delta",
+                "latest_source_intake_count_delta",
+                "latest_import_run_count_delta",
+                "latest_import_batch_count_delta",
+                "latest_import_line_count_delta",
+                "latest_account_move_count_delta",
+                "latest_account_move_line_count_delta",
             ],
         ),
         "bank_statement_import": row_or_empty(
@@ -1268,8 +1421,10 @@ def collect_runtime(root: Path) -> dict:
             "external_finance": external_result["stderr"],
             "external_source_questions": external_questions_result["stderr"],
             "external_answer_templates": external_answer_templates_result["stderr"],
+            "external_onboarding_packages": external_onboarding_packages_result["stderr"],
             "external_answer_import_wizard": external_answer_import_wizard_result["stderr"],
             "external_pipeline_proof": external_pipeline_proof_result["stderr"],
+            "external_daily_checklist_proof": external_daily_checklist_proof_result["stderr"],
             "bank_statement_import": bank_statement_result["stderr"],
             "release_snapshot": release_result["stderr"],
         },
@@ -1843,6 +1998,51 @@ def evaluate(report: dict) -> dict:
             f"min_blocking={external_templates.get('min_blocking', 0)}, min_family_guidance={external_templates.get('min_family_guidance', 0)}"
         ),
     )
+    external_onboarding_packages = runtime["external_onboarding_packages"]
+    external_onboarding_total = int(external_onboarding_packages.get("total", 0))
+    external_onboarding_active = int(external_onboarding_packages.get("active", 0))
+    external_onboarding_families = int(external_onboarding_packages.get("source_families", 0))
+    external_onboarding_both = int(external_onboarding_packages.get("both_mode", 0))
+    external_onboarding_ready = int(external_onboarding_packages.get("ready_for_operator", 0))
+    external_onboarding_min_questions = int(external_onboarding_packages.get("min_questions", 0))
+    external_onboarding_min_required = int(external_onboarding_packages.get("min_required", 0))
+    external_onboarding_min_blocking = int(external_onboarding_packages.get("min_blocking", 0))
+    external_onboarding_min_family_guidance = int(external_onboarding_packages.get("min_family_guidance", 0))
+    external_onboarding_min_tb_headers = int(external_onboarding_packages.get("min_trial_balance_headers", 0))
+    external_onboarding_min_gl_headers = int(external_onboarding_packages.get("min_general_ledger_headers", 0))
+    external_onboarding_starter_csv = int(external_onboarding_packages.get("packages_with_starter_csv", 0))
+    external_onboarding_unsafe = int(external_onboarding_packages.get("unsafe_packages", 0))
+    add(
+        "external_finance_onboarding_package_gate",
+        (
+            "pass"
+            if external_onboarding_total >= 4
+            and external_onboarding_active >= 4
+            and external_onboarding_families >= 4
+            and external_onboarding_both >= 4
+            and external_onboarding_ready >= 4
+            and external_onboarding_min_questions >= 14
+            and external_onboarding_min_required >= 13
+            and external_onboarding_min_blocking >= 13
+            and external_onboarding_min_family_guidance >= 1
+            and external_onboarding_min_tb_headers >= 8
+            and external_onboarding_min_gl_headers >= 10
+            and external_onboarding_starter_csv >= 4
+            and external_onboarding_unsafe == 0
+            else "fail"
+        ),
+        (
+            f"packages={external_onboarding_packages.get('total', 0)}, active={external_onboarding_packages.get('active', 0)}, "
+            f"families={external_onboarding_packages.get('source_families', 0)}, both_mode={external_onboarding_packages.get('both_mode', 0)}, "
+            f"ready={external_onboarding_packages.get('ready_for_operator', 0)}, "
+            f"min_questions={external_onboarding_packages.get('min_questions', 0)}, min_required={external_onboarding_packages.get('min_required', 0)}, "
+            f"min_blocking={external_onboarding_packages.get('min_blocking', 0)}, min_family_guidance={external_onboarding_packages.get('min_family_guidance', 0)}, "
+            f"min_tb_headers={external_onboarding_packages.get('min_trial_balance_headers', 0)}, "
+            f"min_gl_headers={external_onboarding_packages.get('min_general_ledger_headers', 0)}, "
+            f"starter_csv={external_onboarding_packages.get('packages_with_starter_csv', 0)}, "
+            f"unsafe_packages={external_onboarding_packages.get('unsafe_packages', 0)}"
+        ),
+    )
     external_answer_import_wizard = runtime["external_answer_import_wizard"]
     external_answer_import_wizard_models = int(external_answer_import_wizard.get("models", 0))
     external_answer_import_wizard_views = int(external_answer_import_wizard.get("views", 0))
@@ -1863,6 +2063,64 @@ def evaluate(report: dict) -> dict:
             f"views={external_answer_import_wizard.get('views', 0)}, "
             f"actions={external_answer_import_wizard.get('actions', 0)}, "
             f"safe_access_rules={external_answer_import_wizard.get('safe_access_rules', 0)}"
+        ),
+    )
+    external_daily_checklist_proof = runtime["external_daily_checklist_proof"]
+    external_daily_checklist_cleanup_deltas = (
+        "latest_source_profile_count_delta",
+        "latest_source_intake_count_delta",
+        "latest_import_run_count_delta",
+        "latest_import_batch_count_delta",
+        "latest_import_line_count_delta",
+        "latest_account_move_count_delta",
+        "latest_account_move_line_count_delta",
+    )
+    external_daily_checklist_cleanup_clean = all(
+        int(external_daily_checklist_proof.get(field, 0)) == 0
+        for field in external_daily_checklist_cleanup_deltas
+    )
+    external_daily_checklist_proof_ok = (
+        external_daily_checklist_proof.get("query_ok")
+        and int(external_daily_checklist_proof.get("total", 0)) > 0
+        and external_daily_checklist_proof.get("latest_state") == "passed"
+        and external_daily_checklist_proof.get("latest_cleanup_confirmed") == "true"
+        and external_daily_checklist_proof.get("latest_journal_posting_attempted") == "false"
+        and external_daily_checklist_cleanup_clean
+        and int(external_daily_checklist_proof.get("latest_temporary_profiles_created", 0)) >= 5
+        and int(external_daily_checklist_proof.get("latest_temporary_intakes_created", 0)) >= 4
+        and int(external_daily_checklist_proof.get("latest_checklist_rows", 0)) >= 4
+        and int(external_daily_checklist_proof.get("latest_complete_source_answers_rows", 0)) >= 1
+        and int(external_daily_checklist_proof.get("latest_owner_review_rows", 0)) >= 1
+        and int(external_daily_checklist_proof.get("latest_import_first_dataset_rows", 0)) >= 2
+        and int(external_daily_checklist_proof.get("latest_safe_to_import_rows", 0)) >= 2
+        and int(external_daily_checklist_proof.get("latest_package_backed_rows", 0)) >= 4
+        and int(external_daily_checklist_proof.get("latest_unsafe_rows", 0)) == 0
+        and int(external_daily_checklist_proof.get("latest_missing_answer_intakes", 0)) >= 1
+        and int(external_daily_checklist_proof.get("latest_owner_review_intakes", 0)) >= 1
+        and int(external_daily_checklist_proof.get("latest_ready_for_profile_intakes", 0)) >= 1
+        and int(external_daily_checklist_proof.get("latest_profile_created_intakes", 0)) >= 1
+    )
+    add(
+        "external_finance_daily_checklist_proof_gate",
+        "pass" if external_daily_checklist_proof_ok else "blocked",
+        (
+            f"proofs={external_daily_checklist_proof.get('total', 0)}, latest={external_daily_checklist_proof.get('latest_state') or 'none'}, "
+            f"cleanup={external_daily_checklist_proof.get('latest_cleanup_confirmed')}, "
+            f"journal_posting={external_daily_checklist_proof.get('latest_journal_posting_attempted')}, "
+            f"temp_profiles={external_daily_checklist_proof.get('latest_temporary_profiles_created', 0)}, "
+            f"temp_intakes={external_daily_checklist_proof.get('latest_temporary_intakes_created', 0)}, "
+            f"checklist_rows={external_daily_checklist_proof.get('latest_checklist_rows', 0)}, "
+            f"complete_answers={external_daily_checklist_proof.get('latest_complete_source_answers_rows', 0)}, "
+            f"owner_review={external_daily_checklist_proof.get('latest_owner_review_rows', 0)}, "
+            f"import_first={external_daily_checklist_proof.get('latest_import_first_dataset_rows', 0)}, "
+            f"safe_to_import={external_daily_checklist_proof.get('latest_safe_to_import_rows', 0)}, "
+            f"package_backed={external_daily_checklist_proof.get('latest_package_backed_rows', 0)}, "
+            f"unsafe={external_daily_checklist_proof.get('latest_unsafe_rows', 0)}, "
+            f"intake_states={external_daily_checklist_proof.get('latest_missing_answer_intakes', 0)}/"
+            f"{external_daily_checklist_proof.get('latest_owner_review_intakes', 0)}/"
+            f"{external_daily_checklist_proof.get('latest_ready_for_profile_intakes', 0)}/"
+            f"{external_daily_checklist_proof.get('latest_profile_created_intakes', 0)}, "
+            f"cleanup_deltas_clean={external_daily_checklist_cleanup_clean}"
         ),
     )
     external_pipeline_proof = runtime["external_pipeline_proof"]
@@ -1954,6 +2212,43 @@ def evaluate(report: dict) -> dict:
             f"lines={bank_statement.get('lines', 0)}, matches={bank_statement.get('matches', 0)}"
         ),
     )
+    release_snapshot = runtime["release_snapshot"]
+    release_module_count = int(release_snapshot.get("latest_module_count", 0))
+    release_line_rows = int(release_snapshot.get("line_rows", 0))
+    release_aligned = int(release_snapshot.get("latest_version_aligned_count", 0))
+    release_mismatch = int(release_snapshot.get("latest_version_mismatch_count", 0))
+    release_missing = int(release_snapshot.get("latest_missing_filesystem_count", 0))
+    release_move_delta = int(release_snapshot.get("latest_account_move_count_delta", 0))
+    release_account_delta = int(release_snapshot.get("latest_account_account_count_delta", 0))
+    release_tax_delta = int(release_snapshot.get("latest_account_tax_count_delta", 0))
+    release_snapshot_ok = (
+        release_snapshot.get("query_ok")
+        and int(release_snapshot.get("total", 0)) >= 1
+        and release_module_count >= len(CUSTOM_MODULES)
+        and release_line_rows >= len(CUSTOM_MODULES)
+        and release_aligned >= len(CUSTOM_MODULES)
+        and release_mismatch == 0
+        and release_missing == 0
+        and int(release_snapshot.get("latest_test_count_total", 0)) > 0
+        and int(release_snapshot.get("latest_source_file_count", 0)) > 0
+        and int(release_snapshot.get("latest_total_python_loc", 0)) > 0
+        and release_move_delta == 0
+        and release_account_delta == 0
+        and release_tax_delta == 0
+    )
+    add(
+        "release_manifest_snapshot_gate",
+        "pass" if release_snapshot_ok else "blocked",
+        (
+            f"snapshots={release_snapshot.get('total', 0)}, latest={release_snapshot.get('latest_id', 0)}, "
+            f"state={release_snapshot.get('latest_state') or 'none'}, version={release_snapshot.get('latest_version') or 'none'}, "
+            f"modules={release_module_count}, line_rows={release_line_rows}, aligned={release_aligned}, "
+            f"mismatches={release_mismatch}, missing_filesystem={release_missing}, "
+            f"tests={release_snapshot.get('latest_test_count_total', 0)}, "
+            f"files={release_snapshot.get('latest_source_file_count', 0)}, loc={release_snapshot.get('latest_total_python_loc', 0)}, "
+            f"account_move_delta={release_move_delta}, account_delta={release_account_delta}, tax_delta={release_tax_delta}"
+        ),
+    )
     external_profile_count = int(external.get("source_profiles", 0))
     external_column_map_count = int(external.get("column_maps", 0))
     journal_posting_enabled_count = int(external.get("journal_posting_enabled_profiles", 0))
@@ -2036,6 +2331,42 @@ def evaluate(report: dict) -> dict:
             f"freshness_cron_rows={freshness_cron_rows}"
         ),
     )
+    daily_checklist_rows = int(external.get("daily_checklist_rows", 0))
+    daily_checklist_collect_answers = int(external.get("daily_checklist_collect_answers", 0))
+    daily_checklist_answer_needed = int(external.get("daily_checklist_answer_needed", 0))
+    daily_checklist_import_needed = int(external.get("daily_checklist_import_needed", 0))
+    daily_checklist_safe_to_import = int(external.get("daily_checklist_safe_to_import", 0))
+    daily_checklist_owner_review = int(external.get("daily_checklist_owner_review", 0))
+    daily_checklist_unsafe = int(external.get("daily_checklist_unsafe", 0))
+    daily_checklist_packaged = int(external.get("daily_checklist_packaged", 0))
+    no_intake_posture_ok = True
+    if source_record_profiles and source_intakes == 0:
+        no_intake_posture_ok = (
+            daily_checklist_collect_answers >= source_record_profiles
+            and daily_checklist_answer_needed >= source_record_profiles
+            and daily_checklist_import_needed == 0
+            and daily_checklist_safe_to_import == 0
+        )
+    daily_checklist_ok = (
+        source_record_profiles > 0
+        and daily_checklist_rows >= source_record_profiles
+        and daily_checklist_packaged >= source_record_profiles
+        and daily_checklist_unsafe == 0
+        and daily_checklist_safe_to_import <= daily_checklist_import_needed <= daily_checklist_rows
+        and daily_checklist_owner_review <= daily_checklist_rows
+        and no_intake_posture_ok
+    )
+    add(
+        "external_finance_daily_import_checklist_gate",
+        "pass" if daily_checklist_ok else "fail",
+        (
+            f"source-of-record profiles={source_record_profiles}, rows={daily_checklist_rows}, "
+            f"collect_answers={daily_checklist_collect_answers}, answer_needed={daily_checklist_answer_needed}, "
+            f"import_needed={daily_checklist_import_needed}, safe_to_import={daily_checklist_safe_to_import}, "
+            f"owner_review={daily_checklist_owner_review}, unsafe={daily_checklist_unsafe}, "
+            f"packaged={daily_checklist_packaged}, source_intakes={source_intakes}"
+        ),
+    )
 
     hard_failures = [check for check in checks if check["status"] == "fail"]
     blockers = [check for check in checks if check["status"] == "blocked"]
@@ -2105,9 +2436,13 @@ def render_markdown(report: dict) -> str:
             f"- External source intake: `{report['runtime']['external_finance'].get('source_intakes', 0)}` intake packets, `{report['runtime']['external_finance'].get('ready_source_intakes', 0)}` ready for profile, `{report['runtime']['external_finance'].get('profile_created_source_intakes', 0)}` profile created, `{report['runtime']['external_finance'].get('missing_answer_source_intakes', 0)}` missing answers.",
             f"- External source questions: `{report['runtime']['external_source_questions'].get('total', 0)}` total, `{report['runtime']['external_source_questions'].get('required', 0)}` required, `{report['runtime']['external_source_questions'].get('blocking', 0)}` blocking, family-specific coverage `{report['runtime']['external_source_questions'].get('family_specific_families', 0)}` families.",
             f"- External answer templates: `{report['runtime']['external_answer_templates'].get('total', 0)}` total, `{report['runtime']['external_answer_templates'].get('active', 0)}` active, source-family coverage `{report['runtime']['external_answer_templates'].get('source_families', 0)}`, minimum questions `{report['runtime']['external_answer_templates'].get('min_questions', 0)}`, minimum required `{report['runtime']['external_answer_templates'].get('min_required', 0)}`.",
+            f"- External onboarding packages: `{report['runtime']['external_onboarding_packages'].get('total', 0)}` total, `{report['runtime']['external_onboarding_packages'].get('active', 0)}` active, ready `{report['runtime']['external_onboarding_packages'].get('ready_for_operator', 0)}`, source-family coverage `{report['runtime']['external_onboarding_packages'].get('source_families', 0)}`, minimum questions `{report['runtime']['external_onboarding_packages'].get('min_questions', 0)}`, minimum required `{report['runtime']['external_onboarding_packages'].get('min_required', 0)}`, TB headers `{report['runtime']['external_onboarding_packages'].get('min_trial_balance_headers', 0)}`, GL headers `{report['runtime']['external_onboarding_packages'].get('min_general_ledger_headers', 0)}`, starter CSV packages `{report['runtime']['external_onboarding_packages'].get('packages_with_starter_csv', 0)}`, unsafe packages `{report['runtime']['external_onboarding_packages'].get('unsafe_packages', 0)}`.",
+            f"- External daily import checklist: `{report['runtime']['external_finance'].get('daily_checklist_rows', 0)}` rows, collect-first-answers `{report['runtime']['external_finance'].get('daily_checklist_collect_answers', 0)}`, answer needed `{report['runtime']['external_finance'].get('daily_checklist_answer_needed', 0)}`, import needed `{report['runtime']['external_finance'].get('daily_checklist_import_needed', 0)}`, safe to import `{report['runtime']['external_finance'].get('daily_checklist_safe_to_import', 0)}`, owner review `{report['runtime']['external_finance'].get('daily_checklist_owner_review', 0)}`, package-backed `{report['runtime']['external_finance'].get('daily_checklist_packaged', 0)}`, unsafe `{report['runtime']['external_finance'].get('daily_checklist_unsafe', 0)}`.",
             f"- External answer import wizard: models `{report['runtime']['external_answer_import_wizard'].get('models', 0)}`, views `{report['runtime']['external_answer_import_wizard'].get('views', 0)}`, actions `{report['runtime']['external_answer_import_wizard'].get('actions', 0)}`, safe access rules `{report['runtime']['external_answer_import_wizard'].get('safe_access_rules', 0)}`.",
+            f"- External daily checklist proof: `{report['runtime']['external_daily_checklist_proof'].get('total', 0)}` proof records, latest `{report['runtime']['external_daily_checklist_proof'].get('latest_state') or 'none'}`, cleanup `{report['runtime']['external_daily_checklist_proof'].get('latest_cleanup_confirmed')}`, journal posting attempted `{report['runtime']['external_daily_checklist_proof'].get('latest_journal_posting_attempted')}`, temp profiles `{report['runtime']['external_daily_checklist_proof'].get('latest_temporary_profiles_created', 0)}`, temp intakes `{report['runtime']['external_daily_checklist_proof'].get('latest_temporary_intakes_created', 0)}`, checklist rows `{report['runtime']['external_daily_checklist_proof'].get('latest_checklist_rows', 0)}`, complete-answer rows `{report['runtime']['external_daily_checklist_proof'].get('latest_complete_source_answers_rows', 0)}`, owner-review rows `{report['runtime']['external_daily_checklist_proof'].get('latest_owner_review_rows', 0)}`, import-first rows `{report['runtime']['external_daily_checklist_proof'].get('latest_import_first_dataset_rows', 0)}`, safe-to-import rows `{report['runtime']['external_daily_checklist_proof'].get('latest_safe_to_import_rows', 0)}`.",
             f"- External sample pipeline proof: `{report['runtime']['external_pipeline_proof'].get('total', 0)}` proof records, latest `{report['runtime']['external_pipeline_proof'].get('latest_state') or 'none'}`, cleanup `{report['runtime']['external_pipeline_proof'].get('latest_cleanup_confirmed')}`, journal posting attempted `{report['runtime']['external_pipeline_proof'].get('latest_journal_posting_attempted')}`, TB report rows `{report['runtime']['external_pipeline_proof'].get('latest_trial_balance_report_rows', 0)}`, GL report rows `{report['runtime']['external_pipeline_proof'].get('latest_general_ledger_report_rows', 0)}`, statement summary rows `{report['runtime']['external_pipeline_proof'].get('latest_statement_summary_rows', 0)}`, reporting-ready rows `{report['runtime']['external_pipeline_proof'].get('latest_reporting_ready_rows', 0)}`, Balance Sheet rows `{report['runtime']['external_pipeline_proof'].get('latest_balance_sheet_rows', 0)}`, Profit and Loss rows `{report['runtime']['external_pipeline_proof'].get('latest_profit_loss_rows', 0)}`, analysis rows `{report['runtime']['external_pipeline_proof'].get('latest_financial_analysis_metric_rows', 0)}`, ratio rows `{report['runtime']['external_pipeline_proof'].get('latest_financial_ratio_rows', 0)}`, trend rows `{report['runtime']['external_pipeline_proof'].get('latest_financial_trend_rows', 0)}`.",
             f"- Bank statement import: `{report['runtime']['bank_statement_import'].get('profiles', 0)}` profiles, `{report['runtime']['bank_statement_import'].get('active_profiles', 0)}` active, CAMT.052 `{report['runtime']['bank_statement_import'].get('camt_profiles', 0)}`, MT940 `{report['runtime']['bank_statement_import'].get('mt940_profiles', 0)}`, CSV `{report['runtime']['bank_statement_import'].get('csv_profiles', 0)}`, runs `{report['runtime']['bank_statement_import'].get('runs', 0)}`, lines `{report['runtime']['bank_statement_import'].get('lines', 0)}`, matches `{report['runtime']['bank_statement_import'].get('matches', 0)}`.",
+            f"- Release manifest snapshot: `{report['runtime']['release_snapshot'].get('total', 0)}` snapshots, latest `{report['runtime']['release_snapshot'].get('latest_state') or 'none'}`, version `{report['runtime']['release_snapshot'].get('latest_version') or 'none'}`, modules `{report['runtime']['release_snapshot'].get('latest_module_count', 0)}`, lines `{report['runtime']['release_snapshot'].get('line_rows', 0)}`, aligned `{report['runtime']['release_snapshot'].get('latest_version_aligned_count', 0)}`, mismatches `{report['runtime']['release_snapshot'].get('latest_version_mismatch_count', 0)}`, missing filesystem `{report['runtime']['release_snapshot'].get('latest_missing_filesystem_count', 0)}`, tests `{report['runtime']['release_snapshot'].get('latest_test_count_total', 0)}`, files `{report['runtime']['release_snapshot'].get('latest_source_file_count', 0)}`, LOC `{report['runtime']['release_snapshot'].get('latest_total_python_loc', 0)}`, accounting deltas `{report['runtime']['release_snapshot'].get('latest_account_move_count_delta', 0)}/{report['runtime']['release_snapshot'].get('latest_account_account_count_delta', 0)}/{report['runtime']['release_snapshot'].get('latest_account_tax_count_delta', 0)}`.",
             f"- External finance: `{report['runtime']['external_finance'].get('source_profiles', 0)}` source profiles, `{report['runtime']['external_finance'].get('column_maps', 0)}` column maps, `{report['runtime']['external_finance'].get('confirmed_batches', 0)}` confirmed batches.",
             f"- External freshness: `{report['runtime']['external_finance'].get('source_record_profiles', 0)}` source-of-record profiles, `{report['runtime']['external_finance'].get('current_source_record_profiles', 0)}` current, `{report['runtime']['external_finance'].get('missing_source_record_profiles', 0)}` missing, `{report['runtime']['external_finance'].get('stale_source_record_profiles', 0)}` stale.",
             f"- External reporting readiness: `{report['runtime']['external_finance'].get('reporting_readiness_rows', 0)}` rows, `{report['runtime']['external_finance'].get('reporting_ready_rows', 0)}` ready, `{report['runtime']['external_finance'].get('reporting_missing_source_rows', 0)}` missing source, `{report['runtime']['external_finance'].get('reporting_stale_source_rows', 0)}` stale source, `{report['runtime']['external_finance'].get('reporting_missing_summary_rows', 0)}` missing summary.",
