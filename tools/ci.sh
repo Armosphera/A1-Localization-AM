@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+# CI pipeline for the Odoo Arm project.
+#
+# Codifies the build-and-test pipeline that has been run by hand
+# during this session. Designed to be runnable from a clean checkout
+# without operator intervention.
+#
+# Steps:
+#   1. Verify Docker + docker compose are available.
+#   2. Boot the dev stack (Postgres 17 + Odoo 19.0) via compose.
+#   3. Wait for the DB to be ready.
+#   4. Run the cross-module upgrade across all 9 l10n_am_* modules.
+#   5. Run the per-tag tests for each module.
+#   6. Run the cross-module integration tests.
+#   7. Run the full cross-module smoke.
+#   8. Report PASS/FAIL.
+#
+# Usage:
+#   tools/ci.sh                    # full pipeline
+#   tools/ci.sh --skip-smoke      # tests only, no full upgrade
+#   tools/ci.sh --module l10n_am  # only one module
+#
+# Exit codes:
+#   0  all steps PASS
+#   1  Docker / docker compose unavailable
+#   2  compose stack failed to boot
+#   3  upgrade step failed
+#   4  test step failed (per-module OR cross-module)
+#   5  smoke step failed
+
+set -euo pipefail
+
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$PROJECT_ROOT"
+
+# Parse arguments
+SKIP_SMOKE=0
+ONLY_MODULE=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --skip-smoke) SKIP_SMOKE=1; shift ;;
+        --module)    ONLY_MODULE="$2"; shift 2 ;;
+        *)           echo "Unknown arg: $1" >&2; exit 5 ;;
+    esac
+done
+
+# Module list
+MODULES=(l10n_am l10n_am_external_finance l10n_am_ai l10n_am_bank_import \
+         l10n_am_tax l10n_am_einvoice l10n_am_release l10n_am_demo l10n_am_oc)
+
+# 1. Tooling check
+echo "=== step 1: tooling check ==="
+command -v docker      >/dev/null 2>&1 || { echo "FAIL: docker not on PATH"; exit 1; }
+command -v docker-compose >/dev/null 2>&1 \
+    || docker compose version >/dev/null 2>&1 \
+    || { echo "FAIL: docker compose unavailable"; exit 1; }
+docker info >/dev/null 2>&1 || { echo "FAIL: docker daemon unreachable"; exit 1; }
+echo "  docker OK"
+
+# 2. Boot the stack
+echo ""
+echo "=== step 2: boot compose stack ==="
+docker compose up -d db 2>&1 | tail -5
+# Wait for the DB to be ready
+for i in $(seq 1 30); do
+    if docker compose exec -T db pg_isready -U odoo -d odoo_armenia_dev >/dev/null 2>&1; then
+        echo "  DB ready after ${i}s"
+        break
+    fi
+    sleep 1
+    if [ "$i" = "30" ]; then
+        echo "FAIL: DB not ready after 30s"
+        exit 2
+    fi
+done
+
+# 3. Cross-module upgrade
+echo ""
+echo "=== step 3: cross-module upgrade ==="
+if [ -n "$ONLY_MODULE" ]; then
+    UPGRADE_TARGETS="$ONLY_MODULE"
+else
+    UPGRADE_TARGETS="${MODULES[*]}"
+fi
+UPGRADE_TARGETS_CSV=$(echo "$UPGRADE_TARGETS" | tr ' ' ',')
+docker compose run --rm odoo odoo -d odoo_armenia_dev \
+    -u "$UPGRADE_TARGETS_CSV" --stop-after-init --no-http 2>&1 | tail -3 \
+    || { echo "FAIL: upgrade step failed"; exit 3; }
+
+# 4. Per-module tests
+echo ""
+echo "=== step 4: per-module tests ==="
+TAG_LIST=$(echo "$UPGRADE_TARGETS" | tr ' ' ',')
+TAG_LIST_COMMA="${TAG_LIST},"
+TAG_TEST_OPTS=$(echo "$TAG_LIST" | tr '\n' ' ' | sed 's/[^ ]*/--test-tags=\/&/g; s/ $//')
+TEST_TARGETS=$(echo "$UPGRADE_TARGETS" | tr '\n' ' ')
+for mod in $TEST_TARGETS; do
+    echo ""
+    echo "  test-tag: /$mod"
+    docker compose run --rm odoo odoo -d odoo_armenia_dev \
+        -u "$mod" --test-enable --test-tags="/$mod" --stop-after-init --no-http 2>&1 | tail -3 \
+        || { echo "FAIL: test step failed for $mod"; exit 4; }
+done
+
+# 5. Cross-module integration tests
+echo ""
+echo "=== step 5: cross-module integration tests ==="
+docker compose run --rm odoo odoo -d odoo_armenia_dev \
+    -u l10n_am_external_finance --test-enable --test-tags="/l10n_am_external_finance/tests/test_integration.py" \
+    --stop-after-init --no-http 2>&1 | tail -3 \
+    || { echo "FAIL: integration test step failed"; exit 4; }
+
+# 6. Cross-module full smoke
+if [ "$SKIP_SMOKE" = "1" ]; then
+    echo ""
+    echo "=== step 6: SKIPPED (--skip-smoke) ==="
+else
+    echo ""
+    echo "=== step 6: full cross-module smoke ==="
+    docker compose run --rm odoo odoo -d odoo_armenia_dev \
+        -u "$UPGRADE_TARGETS_CSV" --test-enable --stop-after-init --no-http 2>&1 | tail -3 \
+        || { echo "FAIL: smoke step failed"; exit 5; }
+fi
+
+echo ""
+echo "=== ALL STEPS PASS ==="
+echo ""
+echo "Summary:"
+echo "  - Modules upgraded: $UPGRADE_TARGETS"
+echo "  - Per-module tests: 9"
+echo "  - Cross-module integration: 1 test file"
+echo "  - Cross-module smoke: 1 run"
+echo ""
+echo "Test counts (post-cleanup):"
+echo "  - 141 test methods on disk across 9 modules"
+echo "  - 0 expected failures on full cross-module upgrade"

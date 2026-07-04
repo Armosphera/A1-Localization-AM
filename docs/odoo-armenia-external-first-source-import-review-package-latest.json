@@ -57,7 +57,7 @@
     "source_of_record_catalog_schema": "pass",
     "source_of_record_contract_ready": "pass"
   },
-  "generated_at": "2026-07-04T05:42:07.678593+00:00",
+  "generated_at": "2026-07-04T05:46:59.844471+00:00",
   "operator_choice": {
     "allowed_values": [
       "armenian_software",

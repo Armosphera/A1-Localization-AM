@@ -19,6 +19,7 @@ This workspace keeps upstream Odoo Community and Armenia-specific add-ons separa
 - `tools/odoo_reference_localization_catalog.py` compares Armenia against Odoo France, Germany, Saudi, Saudi EDI, and GCC invoice localization patterns.
 - `tools/odoo_chart_replacement_review_package.py` renders the current Armenia chart-template CSVs as a no-write accountant review package.
 - `tools/odoo_external_source_adapter_catalog.py` proves the optional external-finance source adapters cover Armenian software, 1C, UAE, and generic TB/GL lanes with no-posting defaults.
+- `tools/odoo_external_first_source_import_review_package.py` renders the no-write first external source choice/import-readiness package for Armenian software, 1C, UAE, and generic lanes.
 - `tools/odoo_external_source_of_record_catalog.py` proves the optional external-finance lane can act as the reporting source of record without using Odoo accounting postings.
 - `tools/odoo_ai_bridge_fallback_catalog.py` proves the paid-Odoo-AI bridge and Community Armenian RAG fallback stay synchronized, read-only, and owner-gated.
 - `tools/odoo_rag_source_approval_review_package.py` renders the Armenian RAG source approval matrix as a no-crawl owner/legal review package.
@@ -66,6 +67,8 @@ External Finance also includes read-only `Source Onboarding Packages`. Each pack
 External Finance also includes read-only `First Source Requests`. This view gives the operator one current answer request per primary external source lane, with the required answer keys, package/template links, starter-header counts, and no-posting safety flags in one place. Opening templates, packages, or questions from this view is a handoff action only; it does not create source intakes, profiles, import files, mappings, batches, reports, journals, or approvals.
 
 External Finance also includes a read-only `Daily Import Checklist`. It shows one operator row per primary external source profile, links the matching onboarding package, and keeps the current no-intake state at `collect_first_source_answers`; it does not mark any profile safe to import until source answers and owner review exist.
+
+The external first-source import review package gives the operator a filesystem-only choice matrix for the first pilot source. It shows Armenian software, 1C, UAE, and generic lanes are all TB/GL header-ready and no-posting, recommends `armenian_software` as the default first pilot, and keeps real intake/import/reporting blocked until the first-source answers, private sample reference, owner approval, and first real TB/GL import exist.
 
 External Finance also includes `Run Intake Proof` and `Source Intake Proofs`. The proof action creates temporary filled source-answer packets through the real answer-import wizard, owner-approves them through the guarded approval wizard, creates temporary source profiles, prepares TB/GL column maps, deletes all temporary records, and persists only proof counters with zero source/intake/mapping/import/accounting deltas.
 
@@ -257,6 +260,12 @@ Project the focused first-source packet onto the External Finance source-answer 
 
 ```bash
 ./tools/odoo_first_source_intake_projection.py --payload docs/odoo-armenia-first-source-answer-packet-latest.json --json-out docs/odoo-armenia-first-source-intake-projection-latest.json --markdown-out docs/odoo-armenia-first-source-intake-projection-latest.md
+```
+
+Refresh the no-write external first-source import review package for choosing the first pilot source family:
+
+```bash
+./tools/odoo_external_first_source_import_review_package.py --json-out docs/odoo-armenia-external-first-source-import-review-package-latest.json --markdown-out docs/odoo-armenia-external-first-source-import-review-package-latest.md
 ```
 
 Refresh the external file header preflight proving starter TB/GL headers remain parser-compatible:

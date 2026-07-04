@@ -51,6 +51,8 @@ This folder holds the Odoo Armenia implementation plan, current research notes, 
 - `odoo-armenia-first-source-bundle-bridge-latest.json` is the same bridge metadata in machine-readable form.
 - `odoo-armenia-first-source-intake-projection-latest.md` is the redacted projection from the first-source packet to the External Finance source-answer import payload shape.
 - `odoo-armenia-first-source-intake-projection-latest.json` is the same projection metadata in machine-readable form.
+- `odoo-armenia-external-first-source-import-review-package-latest.md` is the no-write first external source choice and import-readiness package.
+- `odoo-armenia-external-first-source-import-review-package-latest.json` is the same first-source import review package in machine-readable form.
 - `odoo-armenia-external-source-adapter-catalog-latest.md` is the metadata-only adapter contract proving Armenian software, 1C, UAE, and generic source lanes have safe profile/template/package/TB/GL alias coverage.
 - `odoo-armenia-external-source-adapter-catalog-latest.json` is the same adapter catalog in machine-readable form.
 - `odoo-armenia-external-source-of-record-catalog-latest.md` is the filesystem-only proof that the external-finance lane can serve as the no-posting reporting source of record.

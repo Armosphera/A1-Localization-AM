@@ -1,6 +1,6 @@
 # Odoo Armenia Sync Check
 
-Generated: 2026-07-04T05:37:32.042298+00:00
+Generated: 2026-07-04T05:47:04.826676+00:00
 Overall status: `development_ready_blocked_by_owner_gates`
 
 ## Checks
@@ -94,6 +94,7 @@ Overall status: `development_ready_blocked_by_owner_gates`
 | `focused_owner_answer_packet_coverage_gate` | `pass` | exists=True, disk_matches_shape=True, coverage_complete=True, covered_decisions=6/6, matched_keys=60/60, missing_decisions=0, missing_keys=0, extra_keys=0, side_effects=0/0, operator_bundle_ready=False, production_ready=False, path=odoo-armenia-focused-owner-answer-packet-coverage-latest.json |
 | `first_source_bundle_bridge_gate` | `pass` | exists=True, disk_matches_shape=True, status=missing_answers, matched=20/20, missing_from_bundle=0, extra_bundle_keys=0, source_intake_answered=0/13, can_populate=True, bundle_item_ready=False, full_bundle_ready=False, path=odoo-armenia-first-source-bundle-bridge-latest.json |
 | `first_source_intake_projection_gate` | `pass` | exists=True, disk_matches_shape=True, status=missing_answers, schema=odoo_armenia_external_source_intake_answers.v1, source_intake_answered=0/13, target_fields=13, candidate_templates=4, candidate_shape_ready=True, required_projection_ready=True, selected_payload_ready=False, source_intake_creation_ready=False, path=odoo-armenia-first-source-intake-projection-latest.json |
+| `external_first_source_import_review_package_gate` | `pass` | exists=True, disk_matches_shape=True, schema=odoo_armenia_external_first_source_import_review_package.v1, review=pass, production=blocked_pending_first_source_answers_and_owner_approval, families=4/4, trial_balance=4/4, general_ledger=4/4, no_posting=4/4, source_of_record=pass, answers=0/20, source_intake=0/13, projection=True, selected_ready=False, blockers=6, safety=True, path=odoo-armenia-external-first-source-import-review-package-latest.json |
 | `external_finance_source_adapter_catalog_gate` | `pass` | exists=True, disk_matches_shape=True, schema=odoo_armenia_external_source_adapter_catalog.v1, families=4/4, trial_balance=4/4, general_ledger=4/4, unsafe_profiles=0, safety=True, path=odoo-armenia-external-source-adapter-catalog-latest.json |
 | `external_finance_source_of_record_catalog_gate` | `pass` | exists=True, disk_matches_shape=True, schema=odoo_armenia_external_source_of_record_catalog.v1, status=pass, profiles=4/4, adapter=4/4, trial_balance=4/4, general_ledger=4/4, questions=11/11, views=12/12, menus=13/13, tests=4/4, unsafe_profiles=0, safety=True, path=odoo-armenia-external-source-of-record-catalog-latest.json |
 | `external_finance_file_header_preflight_gate` | `pass` | exists=True, disk_matches_shape=True, schema=odoo_armenia_external_file_header_preflight.v1, packages=4, starter_ready=8/8, negative_blocked=2/2, all_starter_headers_ready=True, safety=True, path=odoo-armenia-external-file-header-preflight-latest.json |
@@ -199,6 +200,7 @@ Overall status: `development_ready_blocked_by_owner_gates`
 - Focused owner answer packet coverage: covered decisions `6` / `6`, matched keys `60` / `60`, missing decisions `0`, missing keys `0`, extra keys `0`, coverage complete `True`, operator bundle ready `False`, production ready `False`, disk shape matches `True`, path `odoo-armenia-focused-owner-answer-packet-coverage-latest.json`.
 - First-source bundle bridge: status `missing_answers`, matched keys `20` / `20`, missing from bundle `0`, extra bundle keys `0`, can populate bundle item `True`, bundle item ready `False`, full bundle ready `False`, disk shape matches `True`, path `odoo-armenia-first-source-bundle-bridge-latest.json`.
 - First-source intake projection: status `missing_answers`, schema `odoo_armenia_external_source_intake_answers.v1`, source-intake answered `0` / `13`, target fields `13`, candidate templates `4`, candidate shape ready `True`, required projection ready `True`, selected payload ready `False`, source-intake creation ready `False`, disk shape matches `True`, path `odoo-armenia-first-source-intake-projection-latest.json`.
+- External first-source import review package: review `pass`, production `blocked_pending_first_source_answers_and_owner_approval`, source families `4` / `4`, TB/GL `4` / `4`, no-posting `4` / `4`, first-source answers `0` / `20`, source-intake answers `0` / `13`, projection `True`, selected ready `False`, blockers `6`, safety `True`, disk shape matches `True`, path `odoo-armenia-external-first-source-import-review-package-latest.json`.
 - External finance: `4` source profiles, `393` column maps, `0` confirmed batches.
 - External freshness: `4` source-of-record profiles, `0` current, `4` missing, `0` stale.
 - External reporting readiness: `4` rows, `0` ready, `4` missing source, `0` stale source, `0` missing summary.
