@@ -1,7 +1,7 @@
 {
   "coverage_complete": true,
-  "covered_decision_count": 6,
-  "decision_count": 6,
+  "covered_decision_count": 7,
+  "decision_count": 7,
   "decisions": [
     {
       "blocked_gates": [
@@ -181,6 +181,39 @@
       "validation_status": "missing_answers"
     },
     {
+      "blocked_gates": [],
+      "covered": true,
+      "decision_id": "hayhashvapah_mcp_connector_contract",
+      "extra_packet_key_count": 0,
+      "extra_packet_keys": [],
+      "label": "HayHashvapah MCP connector contract",
+      "matched_answer_key_count": 13,
+      "missing_packet_key_count": 0,
+      "missing_packet_keys": [],
+      "owner_answer_key_count": 13,
+      "packet_answer_key_count": 13,
+      "packet_decision_id": "hayhashvapah_mcp_connector_contract",
+      "packet_decision_id_matches": true,
+      "packet_error": "",
+      "packet_exists": true,
+      "packet_filled_answer_count": 0,
+      "packet_path": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-hayhashvapah-mcp-answer-packet-latest.json",
+      "packet_shape_matches": true,
+      "packet_side_effect_flags": [],
+      "packet_source_kind": "operator_supplied",
+      "status": "ready_for_owner_answer",
+      "title": "Approve HayHashvapah MCP connector contract",
+      "validation_answered_key_count": 0,
+      "validation_error": "",
+      "validation_exists": true,
+      "validation_missing_key_count": 13,
+      "validation_path": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-hayhashvapah-mcp-answer-validation-latest.json",
+      "validation_ready_for_production_use": false,
+      "validation_shape_matches": true,
+      "validation_side_effect_flags": [],
+      "validation_status": "missing_answers"
+    },
+    {
       "blocked_gates": [
         "operator_answer_bundle_operator_evidence_gate"
       ],
@@ -216,17 +249,17 @@
       "validation_status": "missing_answers"
     }
   ],
-  "expected_focused_packet_count": 6,
+  "expected_focused_packet_count": 7,
   "extra_packet_key_count_total": 0,
-  "focused_answer_key_count": 60,
-  "generated_at": "2026-07-04T04:03:48.902601+00:00",
-  "matched_answer_key_count": 60,
+  "focused_answer_key_count": 73,
+  "generated_at": "2026-07-04T06:54:42.966026+00:00",
+  "matched_answer_key_count": 73,
   "missing_decision_count": 0,
   "missing_decisions": [],
   "missing_packet_key_count_total": 0,
   "overall_status": "development_ready_blocked_by_owner_gates",
-  "owner_answer_key_count": 60,
-  "packet_artifact_count": 6,
+  "owner_answer_key_count": 73,
+  "packet_artifact_count": 7,
   "packet_side_effect_flag_count": 0,
   "packet_side_effect_flags": [],
   "ready_for_operator_bundle_preview": false,
@@ -243,11 +276,11 @@
     "runs_model_calls": false,
     "stores_filled_answer_bodies": false
   },
-  "source_owner_decision_packet_generated_at": "2026-07-04T04:03:48.901468+00:00",
-  "source_sync_check_generated_at": "2026-07-04T04:03:30.319303+00:00",
+  "source_owner_decision_packet_generated_at": "2026-07-04T06:54:42.964748+00:00",
+  "source_sync_check_generated_at": "2026-07-04T06:48:59.958190+00:00",
   "unexpected_decision_count": 0,
   "unexpected_decisions": [],
-  "validation_artifact_count": 6,
+  "validation_artifact_count": 7,
   "validation_side_effect_flag_count": 0,
   "validation_side_effect_flags": []
 }

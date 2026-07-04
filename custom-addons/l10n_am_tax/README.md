@@ -25,6 +25,9 @@ What it does:
 - Every return record carries read-only certification/submission safety
   fields. ``action_mark_filed`` is intentionally blocked and raises a
   user-facing error if called by server action, RPC, or test code.
+- The generated `docs/odoo-armenia-tax-einvoice-review-package-latest.md`
+  handoff consolidates the draft tax mappings, audit-only return posture,
+  local-only e-invoice posture, CPA/SRC answer gaps, and production blockers.
 
 DRAFT rates (subject to CPA verification):
 

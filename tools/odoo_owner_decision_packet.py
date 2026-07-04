@@ -196,6 +196,50 @@ DECISIONS = [
         ),
     },
     {
+        "id": "hayhashvapah_mcp_connector_contract",
+        "title": "Approve HayHashvapah MCP connector contract",
+        "question": (
+            "What exact HayHashvapah MCP repo, transport, tool contract, Tax Service "
+            "sandbox access, credential/certificate policy, SRC schema mapping, signing "
+            "workflow, pilot scope, and live-submission approval should the disabled "
+            "Odoo connector use?"
+        ),
+        "recommended_default": "keep_connector_disabled_until_exact_mcp_taxservice_contract_is_supplied",
+        "answer_keys": [
+            "exact_mcp_repo_url",
+            "mcp_transport",
+            "mcp_server_ref",
+            "mcp_tool_contract_review",
+            "dry_run_payload_validation_scope",
+            "taxservice_sandbox_credentials",
+            "credentials_custody_policy",
+            "certificate_custody_policy",
+            "src_einvoice_schema_mapping",
+            "signature_workflow_policy",
+            "pilot_company_scope",
+            "live_submission_approval_status",
+            "approval_status",
+        ],
+        "gate_names": [
+            "einvoice_hayhashvapah_mcp_contract_gate",
+            "hayhashvapah_mcp_connector_catalog_gate",
+            "hayhashvapah_mcp_answer_packet_gate",
+            "hayhashvapah_mcp_answer_validation_gate",
+            "tax_einvoice_review_package_gate",
+        ],
+        "required_evidence": (
+            "Exact MCP repository/transport/server reference, reviewed tool contract, "
+            "Tax Service sandbox/private evidence reference, credential and certificate "
+            "custody decisions, SRC schema mapping, signature workflow, pilot company "
+            "scope, and live-submission approval status. Current Odoo evidence is a "
+            "disabled/no-call connector contract plus blank owner/SRC/security answers."
+        ),
+        "safe_next_action": (
+            "Keep the connector disabled and prepare local review payloads only until "
+            "the focused HayHashvapah MCP answer packet is filled and privately approved."
+        ),
+    },
+    {
         "id": "answer_body_storage",
         "title": "Decide answer-body storage policy",
         "question": (

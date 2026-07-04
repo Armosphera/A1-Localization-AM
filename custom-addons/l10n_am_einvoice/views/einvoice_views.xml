@@ -42,6 +42,9 @@
                         <button name="action_reset_to_draft" type="object"
                                 string="Reset to Draft"
                                 invisible="state in ('draft', 'archived')"/>
+                        <button name="action_prepare_hayhashvapah_mcp_payload" type="object"
+                                string="Prepare HayHashvapah Payload (NO CALL)"
+                                invisible="state == 'draft'"/>
                         <field name="state" widget="statusbar"
                                statusbar_visible="draft,generated,signed_off,ready_for_upload,archived"/>
                     </header>
@@ -60,6 +63,7 @@
                             <group>
                                 <field name="issue_date"/>
                                 <field name="due_date"/>
+                                <field name="src_transaction_type"/>
                                 <field name="currency_id" readonly="1"/>
                                 <field name="xml_checksum" readonly="1"/>
                             </group>
@@ -145,6 +149,159 @@
             <field name="view_mode">list</field>
         </record>
 
+        <record id="einvoice_mcp_profile_list" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.mcp.profile.list</field>
+            <field name="model">l10n_am.einvoice.mcp.profile</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="mode"/>
+                    <field name="contract_status"/>
+                    <field name="mcp_server_ref"/>
+                    <field name="exact_mcp_repo_url"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="einvoice_mcp_profile_form" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.mcp.profile.form</field>
+            <field name="model">l10n_am.einvoice.mcp.profile</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <div class="alert alert-warning" role="alert">
+                            <strong>NO TAX SERVICE CALLS.</strong>
+                            <p>This profile records a disabled/dry-run connector contract only. Odoo does not store credentials or private keys, start MCP, sign, submit, cancel, or poll taxservice.am.</p>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="mode"/>
+                                <field name="contract_status"/>
+                            </group>
+                            <group>
+                                <field name="exact_mcp_repo_url"/>
+                                <field name="mcp_server_ref"/>
+                                <field name="credentials_policy"/>
+                                <field name="certificate_policy"/>
+                            </group>
+                        </group>
+                        <group string="Tool Contract">
+                            <group>
+                                <field name="validate_tool_name"/>
+                                <field name="prepare_tool_name"/>
+                                <field name="signature_verify_tool_name"/>
+                            </group>
+                            <group>
+                                <field name="submit_tool_name"/>
+                                <field name="status_tool_name"/>
+                                <field name="cancel_tool_name"/>
+                            </group>
+                        </group>
+                        <group string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="einvoice_mcp_request_list" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.mcp.request.list</field>
+            <field name="model">l10n_am.einvoice.mcp.request</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="document_id"/>
+                    <field name="profile_id"/>
+                    <field name="request_kind"/>
+                    <field name="tool_name"/>
+                    <field name="state"/>
+                    <field name="payload_checksum"/>
+                    <field name="mcp_call_blocked"/>
+                    <field name="taxservice_submission_blocked"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="einvoice_mcp_request_form" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.mcp.request.form</field>
+            <field name="model">l10n_am.einvoice.mcp.request</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_prepare_payload" type="object"
+                                string="Prepare Payload Locally"
+                                class="oe_highlight"
+                                invisible="request_kind not in ('validate', 'prepare')"/>
+                        <button name="action_call_mcp" type="object"
+                                string="Call MCP (Blocked)"/>
+                        <button name="action_submit_to_taxservice" type="object"
+                                string="Submit to Tax Service (Blocked)"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,prepared,blocked"/>
+                    </header>
+                    <sheet>
+                        <div class="alert alert-warning" role="alert">
+                            <strong>NO MCP OR TAXSERVICE CALL.</strong>
+                            <p>Prepared payloads are local review artifacts only. Credentials, private keys, signing, submission, status polling, and cancellation are disabled.</p>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="document_id"/>
+                                <field name="profile_id"/>
+                                <field name="request_kind"/>
+                                <field name="tool_name"/>
+                            </group>
+                            <group>
+                                <field name="company_id"/>
+                                <field name="move_id"/>
+                                <field name="payload_checksum"/>
+                            </group>
+                        </group>
+                        <group string="Safety">
+                            <group>
+                                <field name="mcp_call_blocked"/>
+                                <field name="mcp_call_attempted"/>
+                                <field name="taxservice_submission_blocked"/>
+                                <field name="taxservice_submission_attempted"/>
+                            </group>
+                            <group>
+                                <field name="credentials_stored"/>
+                                <field name="private_key_stored"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Payload JSON">
+                                <field name="payload_json" widget="code" options="{'lang': 'json'}"/>
+                            </page>
+                            <page string="Blocked Reason">
+                                <field name="blocked_reason" nolabel="1"/>
+                            </page>
+                            <page string="Response Metadata">
+                                <field name="response_metadata_json" widget="code" options="{'lang': 'json'}"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="einvoice_mcp_profile_action" model="ir.actions.act_window">
+            <field name="name">HayHashvapah MCP Profiles</field>
+            <field name="res_model">l10n_am.einvoice.mcp.profile</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="einvoice_mcp_request_action" model="ir.actions.act_window">
+            <field name="name">HayHashvapah MCP Requests</field>
+            <field name="res_model">l10n_am.einvoice.mcp.request</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
         <menuitem id="einvoice_menu"
                   name="E-Invoice"
                   parent="account.menu_finance_entries"
@@ -162,5 +319,17 @@
                   action="einvoice_document_line_action"
                   groups="account.group_account_user"
                   sequence="20"/>
+        <menuitem id="einvoice_mcp_request_menu"
+                  name="HayHashvapah MCP Requests"
+                  parent="einvoice_menu"
+                  action="einvoice_mcp_request_action"
+                  groups="account.group_account_user"
+                  sequence="30"/>
+        <menuitem id="einvoice_mcp_profile_menu"
+                  name="HayHashvapah MCP Profiles"
+                  parent="einvoice_menu"
+                  action="einvoice_mcp_profile_action"
+                  groups="account.group_account_user"
+                  sequence="40"/>
     </data>
 </odoo>

@@ -1,9 +1,9 @@
 # Odoo Armenia Owner Decision Packet
 
-Generated: `2026-07-04T03:04:11.017505+00:00`
-Sync check generated: `2026-07-04T03:04:00.606331+00:00`
+Generated: `2026-07-04T06:57:41.839374+00:00`
+Sync check generated: `2026-07-04T06:55:33.301889+00:00`
 Overall status: `development_ready_blocked_by_owner_gates`
-Decisions: `6` total, `6` blocked by current gates.
+Decisions: `7` total, `6` blocked by current gates.
 
 ## Decisions
 
@@ -14,6 +14,7 @@ Decisions: `6` total, `6` blocked by current gates.
 | Choose Enterprise AI bridge or Community RAG fallback | `blocked` | `community_rag_fallback_until_enterprise_contract_confirmed` | `ai_rag_activation_gate` |
 | Approve legal/tax source policy for RAG | `blocked` | `no_crawl_no_index_until_owner_legal_approval` | `ai_rag_activation_gate` |
 | Approve tax mappings and e-invoice submission scope | `blocked` | `keep_tax_and_einvoice_audit_only_until_cpa_src_review` | `tax_report_cpa_approval_gate` |
+| Approve HayHashvapah MCP connector contract | `ready_for_owner_answer` | `keep_connector_disabled_until_exact_mcp_taxservice_contract_is_supplied` | - |
 | Decide answer-body storage policy | `blocked` | `metadata_only_until_private_encrypted_storage_is_approved` | `operator_answer_bundle_operator_evidence_gate` |
 
 ## Questions
@@ -159,6 +160,38 @@ Gate status:
 - `tax_report_cpa_approval_gate`: `blocked` — required=11, approved=0, needs_review=11, account_report_implemented=0, blocks_production=11
 - `tax_return_audit_only_gate`: `pass` — return_models=1, line_models=1, safety_fields=3, filed_state_options=0, returns=0, reviewed=0, unblocked=0, filing_attempted=0, report_actions=3, report_templates=3, wizard_actions=3, wizard_views=3
 - `einvoice_local_generator_gate`: `pass` — documents=0, operator_upload_rows=0, document_models=1, line_models=1, ubl_models=1, safety_fields=6, unblocked=0, src_attempted=0, pki_attempted=0, provider_upload_attempted=0, wizard_actions=1, wizard_views=1, safe_access_rules=1
+
+### Approve HayHashvapah MCP connector contract
+
+Question: What exact HayHashvapah MCP repo, transport, tool contract, Tax Service sandbox access, credential/certificate policy, SRC schema mapping, signing workflow, pilot scope, and live-submission approval should the disabled Odoo connector use?
+
+Recommended default: `keep_connector_disabled_until_exact_mcp_taxservice_contract_is_supplied`
+
+Required evidence: Exact MCP repository/transport/server reference, reviewed tool contract, Tax Service sandbox/private evidence reference, credential and certificate custody decisions, SRC schema mapping, signature workflow, pilot company scope, and live-submission approval status. Current Odoo evidence is a disabled/no-call connector contract plus blank owner/SRC/security answers.
+
+Safe next action: Keep the connector disabled and prepare local review payloads only until the focused HayHashvapah MCP answer packet is filled and privately approved.
+
+Answer keys:
+- `exact_mcp_repo_url`
+- `mcp_transport`
+- `mcp_server_ref`
+- `mcp_tool_contract_review`
+- `dry_run_payload_validation_scope`
+- `taxservice_sandbox_credentials`
+- `credentials_custody_policy`
+- `certificate_custody_policy`
+- `src_einvoice_schema_mapping`
+- `signature_workflow_policy`
+- `pilot_company_scope`
+- `live_submission_approval_status`
+- `approval_status`
+
+Gate status:
+- `einvoice_hayhashvapah_mcp_contract_gate`: `pass` — profile_models=1, request_models=1, request_safety_fields=6, profiles=1, active_profiles=1, disabled_or_dry_run_profiles=1, unsafe_profiles=0, requests=0, prepared_requests=0, payload_rows=0, unblocked_requests=0, attempted_or_secret_requests=0, actions=2, views=4, safe_access_rules=2
+- `hayhashvapah_mcp_connector_catalog_gate`: `pass` — exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_contract, references=5, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, payload_contract=True, focused_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json
+- `hayhashvapah_mcp_answer_packet_gate`: `pass` — exists=True, disk_matches_shape=True, answer_keys=13, blocking_gates=4, filled_answers=0, source_kind=operator_supplied, path=odoo-armenia-hayhashvapah-mcp-answer-packet-latest.json
+- `hayhashvapah_mcp_answer_validation_gate`: `pass` — exists=True, disk_matches_shape=True, status=missing_answers, answered=0/13, mcp_contract_answered=0/6, taxservice_answered=0/5, security_answered=0/4, evidence_present=False, contract_ready=False, dry_run_ready=False, sandbox_ready=False, live_ready=False, production_ready=False, path=odoo-armenia-hayhashvapah-mcp-answer-validation-latest.json
+- `tax_einvoice_review_package_gate`: `pass` — exists=True, disk_matches_shape=True, safety=True, review=pass, production=blocked_pending_cpa_src_review, mappings=11, vat/profit/employee=6/4/1, metadata_only=11, needs_review=11, tax_return_audit_only=True, einvoice_local_only=True, answers=0/9, blockers=6, path=odoo-armenia-tax-einvoice-review-package-latest.json
 
 ### Decide answer-body storage policy
 

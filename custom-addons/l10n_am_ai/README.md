@@ -25,6 +25,7 @@ Installed gates:
 - `RAG Source Approvals` records the owner/legal/robots/storage/crawl/index checklist before any source can be promoted from metadata-only to ingestion-ready.
 - `Backend Candidates` records Enterprise, local, Hugging Face inference, embedding, and translation candidates.
 - `tools/odoo_ai_hf_model_catalog.py` builds a metadata-only catalog for the seeded Hugging Face fallback candidates and verifies ATE-2/Tweeties model-card metadata without downloading weights or calling inference.
+- `tools/odoo_ai_copilot_path_review_package.py` renders the no-activation owner/provider choice package across Enterprise bridge, Community ATE-2/Tweeties RAG fallback, and hybrid review.
 - `Readiness Checks` verify that at least one approved RAG source, one approved embedding backend, and one approved generation backend exist before activation.
 - `Copilot Requests` capture advisory questions and prepare blocked/ready policy packets from approved source/backend/memory state.
 - `Provider Policies` evaluate Enterprise bridge and Community RAG activation readiness without storing credentials or executing calls.

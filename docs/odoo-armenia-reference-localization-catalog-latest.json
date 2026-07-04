@@ -1,6 +1,6 @@
 {
   "schema": "odoo_armenia_reference_localization_catalog.v1",
-  "generated_at": "2026-07-04T04:47:02.690986+00:00",
+  "generated_at": "2026-07-04T06:35:59.642568+00:00",
   "summary": {
     "reference_module_count": 6,
     "reference_modules_present": 6,
@@ -707,7 +707,7 @@
         "error": "",
         "name": "Armenia - E-Invoice (UBL 2.1)",
         "countries": [],
-        "version": "0.1.1",
+        "version": "0.1.2",
         "category": "Accounting/Localizations",
         "depends": [
           "l10n_am",
@@ -717,6 +717,7 @@
         "auto_install": false,
         "data": [
           "security/ir.model.access.csv",
+          "data/hayhashvapah_mcp_profile.xml",
           "reports/einvoice_report_views.xml",
           "views/einvoice_views.xml",
           "wizard/einvoice_generate_wizard_views.xml"
@@ -727,7 +728,7 @@
       "template_csv_files": {},
       "template_csv_count": 0,
       "template_methods": [],
-      "test_file_count": 2
+      "test_file_count": 3
     },
     "l10n_am_external_finance": {
       "module": "l10n_am_external_finance",

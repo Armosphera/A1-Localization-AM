@@ -1,6 +1,6 @@
 # Odoo Armenia AI Copilot Path Review Package
 
-Generated: `2026-07-04T05:53:09.729269+00:00`
+Generated: `2026-07-04T05:57:59.757895+00:00`
 Schema: `odoo_armenia_ai_copilot_path_review_package.v1`
 Review status: `pass`
 Production status: `blocked_pending_owner_provider_ai_path_and_source_policy`

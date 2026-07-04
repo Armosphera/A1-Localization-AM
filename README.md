@@ -22,7 +22,11 @@ This workspace keeps upstream Odoo Community and Armenia-specific add-ons separa
 - `tools/odoo_external_first_source_import_review_package.py` renders the no-write first external source choice/import-readiness package for Armenian software, 1C, UAE, and generic lanes.
 - `tools/odoo_external_source_of_record_catalog.py` proves the optional external-finance lane can act as the reporting source of record without using Odoo accounting postings.
 - `tools/odoo_ai_bridge_fallback_catalog.py` proves the paid-Odoo-AI bridge and Community Armenian RAG fallback stay synchronized, read-only, and owner-gated.
+- `tools/odoo_ai_copilot_path_review_package.py` renders the no-activation AI copilot path choice package across Enterprise bridge, Community RAG fallback, and hybrid review.
 - `tools/odoo_rag_source_approval_review_package.py` renders the Armenian RAG source approval matrix as a no-crawl owner/legal review package.
+- `tools/odoo_tax_einvoice_review_package.py` renders the no-filing CPA/SRC tax and e-invoice review package.
+- `tools/odoo_hayhashvapah_mcp_connector_catalog.py` renders the no-call HayHashvapah MCP / taxservice.am connector catalog.
+- `tools/odoo_hayhashvapah_mcp_answer_packet.py` renders the blank owner/SRC/security answer packet for HayHashvapah MCP connector activation review.
 
 Use `docker compose up -d` from this directory to run a local Odoo 19.0 development instance with the custom add-ons mounted at `/mnt/extra-addons`.
 
@@ -40,11 +44,19 @@ Development database: `odoo_armenia_dev`
 
 `l10n_am_einvoice` adds a local DRAFT UBL 2.1 XML generator for posted customer invoices. It does not sign, upload, call SRC, or mutate Odoo accounting records beyond its own e-invoice document tables; safety fields and blocked server actions prove PKI signing, provider upload, and SRC submission remain outside Odoo.
 
+The tax/e-invoice lane also has a no-filing review package. It consolidates the 11 draft tax mapping rows, audit-only tax returns, local-only e-invoice generator, blank CPA/SRC answer validation, production blockers, and safety flags into one CPA/SRC handoff without filing returns, signing invoices, uploading to providers, calling SRC, posting journals, or mutating accounting records.
+
+The e-invoice lane also has a no-call HayHashvapah MCP connector catalog plus a disabled Odoo-side connector contract. It records the public A1/HayHashvapah fiscal-engine references, seeds disabled profile/request models, prepares deterministic local payload JSON/checksums for validation or prepare review, records the expected MCP tools for validation, prepare, submit, status, cancel, and signature verification, and proves the current Odoo safety evidence. It keeps MCP calls and `taxservice.am` integration blocked until the exact MCP repo/transport, tool contract, sandbox credentials, certificate policy, SRC schema mapping, CPA/SRC approval, and live submission approval are supplied.
+
+The HayHashvapah MCP lane also has a focused blank answer packet and no-body validator. They ask for the exact MCP repo URL, transport, server reference, tool-contract review, dry-run scope, Tax Service sandbox evidence, credential/certificate custody, SRC schema mapping, signing workflow, pilot company scope, live submission status, and approval status while keeping all answers outside git/Odoo until an explicit private storage policy exists.
+
 `l10n_am_ai` includes a gated AI copilot readiness lane. It records Armenian legal/tax source candidates, backend/model candidates, provider policies, copilot request packets, and copilot guardrail proofs, but all seeded sources and backends start pending/blocked. Readiness checks, Provider Policies, Copilot Requests, and Guardrail Proofs can prove whether approved source and model prerequisites exist without crawling, indexing, calling a model, storing credentials, filing, posting journals, or mutating accounting records.
 
 The AI lane also has a metadata-only Hugging Face model catalog for the community fallback. It verifies that ATE-2 (`Metric-AI/armenian-text-embeddings-2-base`) is seeded for Armenian embeddings and `Tweeties/tweety-7b-armenian-v24a` is seeded for Armenian generation, while keeping every seeded backend blocked by default. The catalog may read public Hugging Face model-card/API metadata, but it does not download weights, call inference, read credentials, enable providers, crawl sources, index content, create snippets, or mutate accounting records.
 
 The AI lane also has a filesystem-only bridge/fallback catalog. It records official Odoo 19 AI/agent/API/source-install references, verifies the `OdooOnlineProvider` proxy path keeps `tools_enabled = false` and `sources = l10n_am_ai`, verifies the Enterprise backend plus ATE-2/Tweeties fallback pair are seeded, and confirms the four requested RAG source domains and approval packets remain crawl/index/model-call blocked.
+
+The AI lane also has a no-activation copilot path review package. It compares the seeded Enterprise bridge, Community ATE-2/Tweeties RAG fallback, and hybrid review paths in one owner/provider package. It keeps activation blocked until the primary path, lawful Enterprise access or explicit fallback decision, credential policy, fallback model confirmation, RAG source policy, and AI provider activation approval are supplied.
 
 The AI lane also has a no-crawl RAG source approval review package. It renders `arlis.am`, `petekamutner.am`, `datalex.am`, and `accountant.am` into an owner/legal matrix with source type, authority rank, approval packet, robots/storage/crawl/index policy, answer-packet evidence, and production blockers. It reads only local XML and generated JSON evidence, and it does not fetch robots.txt, crawl websites, index content, store source text, create snippets, call models, approve sources, or update source policy.
 
@@ -172,6 +184,12 @@ Generate the read-only AI bridge/fallback catalog for lawful Odoo Enterprise/Odo
 ./tools/odoo_ai_bridge_fallback_catalog.py --json-out docs/odoo-armenia-ai-bridge-fallback-catalog-latest.json --markdown-out docs/odoo-armenia-ai-bridge-fallback-catalog-latest.md
 ```
 
+Generate the no-activation AI copilot path review package for choosing Enterprise bridge, Community RAG fallback, or hybrid review:
+
+```bash
+./tools/odoo_ai_copilot_path_review_package.py --json-out docs/odoo-armenia-ai-copilot-path-review-package-latest.json --markdown-out docs/odoo-armenia-ai-copilot-path-review-package-latest.md
+```
+
 Generate the focused AI copilot path answer packet for choosing lawful Odoo Enterprise/Odoo Online AI access versus the Community Armenian RAG fallback:
 
 ```bash
@@ -232,6 +250,30 @@ Validate a blank or privately filled tax/e-invoice packet without storing answer
 ./tools/odoo_tax_einvoice_answer_validate.py --payload docs/odoo-armenia-tax-einvoice-answer-packet-latest.json --json-out docs/odoo-armenia-tax-einvoice-answer-validation-latest.json --markdown-out docs/odoo-armenia-tax-einvoice-answer-validation-latest.md
 ```
 
+Generate the no-filing tax/e-invoice review package for CPA/SRC handoff:
+
+```bash
+./tools/odoo_tax_einvoice_review_package.py --json-out docs/odoo-armenia-tax-einvoice-review-package-latest.json --markdown-out docs/odoo-armenia-tax-einvoice-review-package-latest.md
+```
+
+Generate the no-call HayHashvapah MCP / taxservice.am connector catalog:
+
+```bash
+./tools/odoo_hayhashvapah_mcp_connector_catalog.py --json-out docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json --markdown-out docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.md
+```
+
+Generate the focused HayHashvapah MCP connector answer packet:
+
+```bash
+./tools/odoo_hayhashvapah_mcp_answer_packet.py --json-out docs/odoo-armenia-hayhashvapah-mcp-answer-packet-latest.json --markdown-out docs/odoo-armenia-hayhashvapah-mcp-answer-packet-latest.md
+```
+
+Validate a blank or privately filled HayHashvapah MCP connector packet without storing answers or enabling connector calls:
+
+```bash
+./tools/odoo_hayhashvapah_mcp_answer_validate.py --payload docs/odoo-armenia-hayhashvapah-mcp-answer-packet-latest.json --json-out docs/odoo-armenia-hayhashvapah-mcp-answer-validation-latest.json --markdown-out docs/odoo-armenia-hayhashvapah-mcp-answer-validation-latest.md
+```
+
 Generate the focused answer-body storage policy packet for deciding whether filled owner/operator answers stay outside Odoo or can later use private encrypted storage:
 
 ```bash
@@ -244,7 +286,7 @@ Validate a blank or privately filled answer-body storage policy packet without s
 ./tools/odoo_answer_body_storage_policy_answer_validate.py --payload docs/odoo-armenia-answer-body-storage-policy-answer-packet-latest.json --json-out docs/odoo-armenia-answer-body-storage-policy-answer-validation-latest.json --markdown-out docs/odoo-armenia-answer-body-storage-policy-answer-validation-latest.md
 ```
 
-Check that all focused owner-answer packets cover the current six owner decisions and 60 answer keys:
+Check that all focused owner-answer packets cover the current seven repo-level owner decisions and 73 answer keys:
 
 ```bash
 ./tools/odoo_focused_owner_answer_packet_coverage.py --json-out docs/odoo-armenia-focused-owner-answer-packet-coverage-latest.json --markdown-out docs/odoo-armenia-focused-owner-answer-packet-coverage-latest.md

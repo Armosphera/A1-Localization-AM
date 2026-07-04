@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="hayhashvapah_mcp_profile_disabled" model="l10n_am.einvoice.mcp.profile">
+            <field name="name">HayHashvapah MCP (disabled)</field>
+            <field name="active">1</field>
+            <field name="mode">disabled</field>
+            <field name="contract_status">missing_exact_repo</field>
+            <field name="mcp_server_ref">owner-supplied</field>
+            <field name="validate_tool_name">hayhashvapah.einvoice.validate</field>
+            <field name="prepare_tool_name">hayhashvapah.einvoice.prepare</field>
+            <field name="submit_tool_name">hayhashvapah.taxservice.submit</field>
+            <field name="status_tool_name">hayhashvapah.taxservice.status</field>
+            <field name="cancel_tool_name">hayhashvapah.taxservice.cancel</field>
+            <field name="signature_verify_tool_name">hayhashvapah.signature.verify</field>
+            <field name="credentials_policy">not_stored</field>
+            <field name="certificate_policy">not_stored</field>
+            <field name="notes">Seed profile for the planned HayHashvapah MCP / taxservice.am connector. No MCP calls, credentials, private keys, signing, status polling, cancellation, or submission are enabled.</field>
+        </record>
+    </data>
+</odoo>

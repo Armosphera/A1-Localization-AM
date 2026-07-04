@@ -60,6 +60,13 @@ class ArmeniaEInvoiceDocument(models.Model):
     )
     issue_date = fields.Date(required=True, default=fields.Date.context_today)
     due_date = fields.Date()
+    src_transaction_type = fields.Char(
+        string="SRC Transaction Type",
+        help=(
+            "DRAFT HayHashvapah/SRC transaction type. Required by the "
+            "official e-invoice process before any approved external submission."
+        ),
+    )
     currency_id = fields.Many2one(
         "res.currency", required=True,
         default=lambda self: self.env.company.currency_id,
@@ -245,6 +252,32 @@ class ArmeniaEInvoiceDocument(models.Model):
             "SRC submission is intentionally disabled in Odoo for Armenia e-invoices. "
             "Validate/sign/upload through the official external process."
         ))
+
+    def action_prepare_hayhashvapah_mcp_payload(self):
+        self.ensure_one()
+        profile = self.env["l10n_am.einvoice.mcp.profile"].search(
+            [("active", "=", True)], limit=1
+        )
+        if not profile:
+            raise UserError(_(
+                "No HayHashvapah MCP connector profile is configured. "
+                "Create a disabled/dry-run profile before preparing a payload."
+            ))
+        request = self.env["l10n_am.einvoice.mcp.request"].create({
+            "name": "%s HayHashvapah MCP payload" % (self.name or self.move_id.name),
+            "profile_id": profile.id,
+            "document_id": self.id,
+            "request_kind": "prepare",
+        })
+        request.action_prepare_payload()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah MCP Payload"),
+            "res_model": "l10n_am.einvoice.mcp.request",
+            "view_mode": "form",
+            "res_id": request.id,
+            "target": "current",
+        }
 
     def action_reset_to_draft(self):
         for record in self:

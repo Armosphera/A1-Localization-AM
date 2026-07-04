@@ -1,6 +1,6 @@
 # Armenia E-Invoice (UBL 2.1)
 
-Status: **0.1.1 (Phase 6) — DRAFT / local review only**
+Status: **0.1.2 (Phase 6) — DRAFT / local review only**
 
 Local UBL 2.1 e-invoice generator for Armenian compliance.
 
@@ -29,6 +29,19 @@ What it does:
   schema certification, PKI signing, provider upload, or SRC submission.
 - Tracks document state through
   ``draft → generated → signed_off → ready_for_upload → archived``.
+- The generated `docs/odoo-armenia-tax-einvoice-review-package-latest.md`
+  handoff keeps this local-only generator tied to the tax mapping and
+  CPA/SRC approval gates before any future connector is enabled.
+- The generated
+  `docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.md`
+  catalog records the planned HayHashvapah MCP / taxservice.am connector
+  contract while keeping every MCP, credential, signing, and submission
+  path disabled by default.
+- A disabled Odoo-side HayHashvapah MCP profile/request contract can
+  prepare deterministic local payload JSON and SHA-256 checksums for
+  reviewer handoff. It does not call an MCP server, store credentials,
+  store private keys, sign, submit, poll, or cancel Tax Service
+  documents.
 
 State machine:
 
@@ -45,18 +58,24 @@ State machine:
 What it does NOT do (deferred to follow-up work):
 
 - PKI signing inside Odoo.
-- Direct upload to the SRC e-invoice platform.
+- MCP calls or direct upload to the SRC e-invoice platform.
 - Upload to a commercial e-invoice provider inside Odoo.
+- HayHashvapah/taxservice.am production submission, status polling,
+  cancellation, or signature verification inside Odoo.
 - Schema validation against the SRC-published UBL 2.1 overlay.
 - Armenian-specific extension elements (e.g.,
   ``cac:AdditionalAttributes`` carrying SRC-specific codes).
 
-Test coverage: 8 tests across two files; all pass.
+Test coverage: 14 post-install checks across three files; the focused
+Odoo module run reports 20 test methods with 0 failures and 0 errors.
 
 Implementation modules:
 
 - ``models/einvoice_document.py``: state machine and party/total fields.
+- ``models/hayhashvapah_mcp.py``: disabled HayHashvapah MCP profile,
+  local payload request, payload schema, and blocked external actions.
 - ``models/ubl_generator.py``: DRAFT UBL 2.1 XML emitter.
+- ``data/hayhashvapah_mcp_profile.xml``: disabled seed connector profile.
 - ``wizard/einvoice_generate_wizard.py``: operator-triggered generation flow.
 - ``reports/einvoice_report.py`` and ``reports/einvoice_report_views.xml``:
   report registration stubs.

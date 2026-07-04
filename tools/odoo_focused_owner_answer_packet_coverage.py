@@ -54,6 +54,13 @@ FOCUSED_ARTIFACTS = {
         "packet_decision_id": "tax_einvoice_review",
         "owner_decision_id_required": True,
     },
+    "hayhashvapah_mcp_connector_contract": {
+        "label": "HayHashvapah MCP connector contract",
+        "packet": "docs/odoo-armenia-hayhashvapah-mcp-answer-packet-latest.json",
+        "validation": "docs/odoo-armenia-hayhashvapah-mcp-answer-validation-latest.json",
+        "packet_decision_id": "hayhashvapah_mcp_connector_contract",
+        "owner_decision_id_required": True,
+    },
     "answer_body_storage": {
         "label": "Answer-body storage policy",
         "packet": "docs/odoo-armenia-answer-body-storage-policy-answer-packet-latest.json",
@@ -89,6 +96,17 @@ SIDE_EFFECT_FLAGS = (
     "writes_attachments",
     "writes_private_storage",
     "changes_access_policy",
+    "enables_mcp_calls",
+    "starts_mcp_server",
+    "connects_to_mcp",
+    "connects_to_taxservice",
+    "reads_credentials",
+    "stores_certificates",
+    "stores_private_keys",
+    "signs_einvoices",
+    "polls_taxservice_status",
+    "cancels_einvoices",
+    "mutates_accounting_records",
 )
 
 

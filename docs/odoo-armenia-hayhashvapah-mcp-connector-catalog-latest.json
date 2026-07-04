@@ -1,0 +1,212 @@
+{
+  "schema": "odoo_armenia_hayhashvapah_mcp_connector_catalog.v1",
+  "generated_at": "2026-07-04T06:36:16.561765+00:00",
+  "root": "/Users/samvelstepanyan/Documents/Odoo Arm",
+  "catalog_status": "pass",
+  "integration_status": "blocked_pending_exact_mcp_contract",
+  "source_files": {
+    "einvoice_document": "/Users/samvelstepanyan/Documents/Odoo Arm/custom-addons/l10n_am_einvoice/models/einvoice_document.py",
+    "ubl_generator": "/Users/samvelstepanyan/Documents/Odoo Arm/custom-addons/l10n_am_einvoice/models/ubl_generator.py",
+    "mcp_connector": "/Users/samvelstepanyan/Documents/Odoo Arm/custom-addons/l10n_am_einvoice/models/hayhashvapah_mcp.py",
+    "mcp_connector_data": "/Users/samvelstepanyan/Documents/Odoo Arm/custom-addons/l10n_am_einvoice/data/hayhashvapah_mcp_profile.xml",
+    "mcp_connector_test": "/Users/samvelstepanyan/Documents/Odoo Arm/custom-addons/l10n_am_einvoice/tests/test_hayhashvapah_mcp.py",
+    "einvoice_readme": "/Users/samvelstepanyan/Documents/Odoo Arm/custom-addons/l10n_am_einvoice/README.md",
+    "tax_einvoice_review_json": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-tax-einvoice-review-package-latest.json"
+  },
+  "public_references": [
+    {
+      "id": "a1_localization_am",
+      "title": "A1-Localization-AM fiscal engine",
+      "url": "https://github.com/SamStep74/A1-Localization-AM",
+      "observed_role": "Reusable Armenian fiscal engine shared by A1 Suite and HayHashvapah; contains chart, VAT return, payroll, and e-invoice export logic."
+    },
+    {
+      "id": "a1_localization_am_einvoice",
+      "title": "A1-Localization-AM e-invoice export engine",
+      "url": "https://github.com/SamStep74/A1-Localization-AM/blob/main/src/einvoice.js",
+      "observed_role": "HayHashvapah-lineage e-invoice structural export and validation namespace urn:hayhashvapah:einvoice:1."
+    },
+    {
+      "id": "a1_suite_src_state_integration",
+      "title": "A1 Suite SRC state integration stub",
+      "url": "https://github.com/SamStep74/A1-Suite-Local-ANT/blob/main/server/stateIntegrations/src.js",
+      "observed_role": "Reference prepare/send/status/cancel/signature-verification shape for SRC VAT return and e-invoice integration, with production send blocked."
+    },
+    {
+      "id": "taxservice_einvoice_home",
+      "title": "Armenian Tax Service e-invoice portal",
+      "url": "https://e-invoice.taxservice.am/invoice-homepage/",
+      "observed_role": "Official external e-invoice portal target; live use requires client account/certificate."
+    },
+    {
+      "id": "taxservice_user_guide",
+      "title": "Armenian Tax Service e-invoice user guide",
+      "url": "https://e-invoice.taxservice.am/help/eInvoicingUserGuide.pdf",
+      "observed_role": "Field and operator-process reference before any production connector contract is approved."
+    }
+  ],
+  "mcp_contract": {
+    "target_owner": "SamStep74",
+    "exact_repo_url_required": true,
+    "expected_transport": "owner_supplied_mcp_transport",
+    "required_tools": [
+      {
+        "name": "hayhashvapah.einvoice.validate",
+        "phase": "dry_run",
+        "purpose": "Validate Odoo invoice payload against HayHashvapah/SRC structural rules.",
+        "enabled_by_default": false
+      },
+      {
+        "name": "hayhashvapah.einvoice.prepare",
+        "phase": "dry_run",
+        "purpose": "Prepare deterministic export payload and checksum without signing or submission.",
+        "enabled_by_default": false
+      },
+      {
+        "name": "hayhashvapah.taxservice.submit",
+        "phase": "production_only",
+        "purpose": "Submit an approved signed e-invoice package to taxservice.am.",
+        "enabled_by_default": false
+      },
+      {
+        "name": "hayhashvapah.taxservice.status",
+        "phase": "production_only",
+        "purpose": "Fetch official Tax Service status for a previously submitted package.",
+        "enabled_by_default": false
+      },
+      {
+        "name": "hayhashvapah.taxservice.cancel",
+        "phase": "production_only",
+        "purpose": "Cancel or void a submitted package when the approved Tax Service flow allows it.",
+        "enabled_by_default": false
+      },
+      {
+        "name": "hayhashvapah.signature.verify",
+        "phase": "review",
+        "purpose": "Verify detached signature/certificate evidence without storing private keys.",
+        "enabled_by_default": false
+      }
+    ],
+    "tool_count": 6,
+    "disabled_by_default_tool_count": 6,
+    "design_default": "dry_run_validation_only_until_owner_cpa_src_approval"
+  },
+  "odoo_payload_contract": {
+    "source_model": "l10n_am.einvoice.document",
+    "source_invoice_model": "account.move",
+    "draft_generator": "l10n_am.einvoice.ubl",
+    "adapter_shape": "odoo_ubl_to_hayhashvapah_einvoice_export",
+    "required_invoice_fields": [
+      "number",
+      "issue_date",
+      "transaction_type",
+      "supplier_hvhh",
+      "buyer_hvhh_or_passport",
+      "line_description",
+      "quantity",
+      "unit_price",
+      "net_amount",
+      "vat_rate",
+      "vat_amount",
+      "line_total",
+      "total_amount"
+    ],
+    "amount_policy": "integer_amd_whole_dram",
+    "allowed_issued_vat_rates": [
+      0,
+      20
+    ],
+    "checksum_policy": "store_payload_hash_and_mcp_response_hash_only"
+  },
+  "current_odoo_evidence": {
+    "files_present": {
+      "einvoice_document": true,
+      "ubl_generator": true,
+      "mcp_connector": true,
+      "mcp_connector_data": true,
+      "mcp_connector_test": true,
+      "readme": true
+    },
+    "blocked_methods": {
+      "sign_in_odoo": true,
+      "upload_to_provider": true,
+      "submit_to_src": true
+    },
+    "blocked_method_count": 3,
+    "safety_fields": {
+      "schema_validation_status": true,
+      "official_submission_status": true,
+      "src_submission_blocked": true,
+      "src_submission_attempted": true,
+      "pki_signing_attempted": true,
+      "provider_upload_attempted": true
+    },
+    "safety_field_count": 6,
+    "has_oasis_ubl_generator": true,
+    "has_connector_profile_model": true,
+    "has_connector_request_model": true,
+    "has_payload_schema": "odoo_armenia_hayhashvapah_einvoice_payload.v1",
+    "has_payload_builder": true,
+    "has_disabled_seed_profile": true,
+    "has_required_tool_names": true,
+    "has_blocked_mcp_action": true,
+    "has_blocked_taxservice_action": true,
+    "has_focused_connector_tests": true,
+    "has_external_validation_notice": true,
+    "has_taxservice_connector_note": true,
+    "network_pattern_hits": [],
+    "network_pattern_hit_count": 0,
+    "submit_method_raises_user_error": true
+  },
+  "tax_einvoice_review_summary": {
+    "review_status": "pass",
+    "production_status": "blocked_pending_cpa_src_review",
+    "mapping_count": 11,
+    "tax_return_audit_only_ready": true,
+    "einvoice_local_only_ready": true,
+    "answered_key_count": 0,
+    "expected_answer_key_count": 9
+  },
+  "production_blockers": [
+    "exact_hayhashvapah_mcp_repo_url_not_pinned",
+    "mcp_tool_contract_review_missing",
+    "taxservice_sandbox_credentials_missing",
+    "qualified_signature_certificate_policy_missing",
+    "src_schema_mapping_and_validation_missing",
+    "cpa_src_connector_approval_missing",
+    "live_submission_approval_missing"
+  ],
+  "gates": {
+    "public_reference_urls_recorded": "pass",
+    "hayhashvapah_export_reference_recorded": "pass",
+    "taxservice_reference_recorded": "pass",
+    "mcp_tool_contract_seeded": "pass",
+    "current_odoo_einvoice_safety_present": "pass",
+    "odoo_mcp_connector_models_present": "pass",
+    "odoo_mcp_payload_contract_present": "pass",
+    "odoo_mcp_external_actions_blocked": "pass",
+    "odoo_mcp_focused_tests_present": "pass",
+    "current_odoo_einvoice_has_no_network_client": "pass",
+    "tax_einvoice_review_package_present": "pass",
+    "live_taxservice_submission_blocked": "pass"
+  },
+  "safety": {
+    "read_only": true,
+    "filesystem_only": true,
+    "connects_to_mcp": false,
+    "starts_mcp_server": false,
+    "connects_to_taxservice": false,
+    "reads_credentials": false,
+    "stores_credentials": false,
+    "stores_private_keys": false,
+    "signs_einvoices": false,
+    "submits_einvoices": false,
+    "cancels_einvoices": false,
+    "polls_taxservice_status": false,
+    "creates_odoo_records": false,
+    "mutates_odoo_records": false,
+    "posts_journals": false,
+    "files_tax_returns": false,
+    "calls_external_services": false
+  }
+}

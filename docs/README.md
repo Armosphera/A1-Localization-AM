@@ -23,6 +23,8 @@ This folder holds the Odoo Armenia implementation plan, current research notes, 
 - `odoo-armenia-ai-copilot-path-answer-validation-latest.json` is the same validation metadata in machine-readable form.
 - `odoo-armenia-ai-bridge-fallback-catalog-latest.md` is the filesystem-only proof that the Odoo Enterprise AI bridge and Community Armenian RAG fallback are both seeded, read-only, and owner-gated.
 - `odoo-armenia-ai-bridge-fallback-catalog-latest.json` is the same AI bridge/fallback catalog in machine-readable form.
+- `odoo-armenia-ai-copilot-path-review-package-latest.md` is the no-activation AI path choice package for Enterprise bridge, Community RAG fallback, or hybrid review.
+- `odoo-armenia-ai-copilot-path-review-package-latest.json` is the same AI path review package in machine-readable form.
 - `odoo-armenia-ai-hf-model-catalog-latest.md` is the metadata-only Hugging Face model catalog for the ATE-2/Tweeties open-source copilot fallback.
 - `odoo-armenia-ai-hf-model-catalog-latest.json` is the same AI model catalog in machine-readable form.
 - `odoo-armenia-rag-source-policy-answer-packet-latest.md` is the focused blank owner/legal RAG source-policy packet.
@@ -41,6 +43,14 @@ This folder holds the Odoo Armenia implementation plan, current research notes, 
 - `odoo-armenia-tax-einvoice-answer-packet-latest.json` is the same tax/e-invoice packet in machine-readable form.
 - `odoo-armenia-tax-einvoice-answer-validation-latest.md` is the no-body validation summary for the focused tax/e-invoice packet.
 - `odoo-armenia-tax-einvoice-answer-validation-latest.json` is the same validation metadata in machine-readable form.
+- `odoo-armenia-tax-einvoice-review-package-latest.md` is the no-filing CPA/SRC review package for draft tax mappings, audit-only returns, and local-only e-invoice evidence.
+- `odoo-armenia-tax-einvoice-review-package-latest.json` is the same tax/e-invoice review package in machine-readable form.
+- `odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.md` is the no-call HayHashvapah MCP / taxservice.am connector catalog.
+- `odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json` is the same connector catalog in machine-readable form.
+- `odoo-armenia-hayhashvapah-mcp-answer-packet-latest.md` is the focused blank owner/SRC/security packet for the HayHashvapah MCP connector contract.
+- `odoo-armenia-hayhashvapah-mcp-answer-packet-latest.json` is the same HayHashvapah MCP connector answer packet in machine-readable form.
+- `odoo-armenia-hayhashvapah-mcp-answer-validation-latest.md` is the no-body validation summary for the focused HayHashvapah MCP connector packet.
+- `odoo-armenia-hayhashvapah-mcp-answer-validation-latest.json` is the same connector answer validation metadata in machine-readable form.
 - `odoo-armenia-answer-body-storage-policy-answer-packet-latest.md` is the focused blank answer-body storage policy packet.
 - `odoo-armenia-answer-body-storage-policy-answer-packet-latest.json` is the same answer-body storage policy packet in machine-readable form.
 - `odoo-armenia-answer-body-storage-policy-answer-validation-latest.md` is the no-body validation summary for the focused answer-body storage policy packet.

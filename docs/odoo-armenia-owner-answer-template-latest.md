@@ -1,10 +1,10 @@
 # Odoo Armenia Owner Answer Template
 
-Generated: `2026-07-04T03:04:13.705146+00:00`
-Source decision packet generated: `2026-07-04T03:04:11.017505+00:00`
-Source sync check generated: `2026-07-04T03:04:00.606331+00:00`
+Generated: `2026-07-04T06:54:38.102034+00:00`
+Source decision packet generated: `2026-07-04T06:54:33.468081+00:00`
+Source sync check generated: `2026-07-04T06:48:59.958190+00:00`
 Overall status: `development_ready_blocked_by_owner_gates`
-Decisions: `6`; answer keys: `60`; filled answers: `0`.
+Decisions: `7`; answer keys: `73`; filled answers: `0`.
 
 Fill the blank values in the JSON artifact, not this Markdown summary.
 
@@ -120,6 +120,31 @@ Blank answer keys:
 - `approved_mapping_rows`
 - `src_schema_version`
 - `provider_contract_status`
+- `approval_status`
+- `evidence_reference`
+- `owner_notes`
+
+### Approve HayHashvapah MCP connector contract
+
+Question: What exact HayHashvapah MCP repo, transport, tool contract, Tax Service sandbox access, credential/certificate policy, SRC schema mapping, signing workflow, pilot scope, and live-submission approval should the disabled Odoo connector use?
+
+Recommended default: `keep_connector_disabled_until_exact_mcp_taxservice_contract_is_supplied`
+
+Required evidence: Exact MCP repository/transport/server reference, reviewed tool contract, Tax Service sandbox/private evidence reference, credential and certificate custody decisions, SRC schema mapping, signature workflow, pilot company scope, and live-submission approval status. Current Odoo evidence is a disabled/no-call connector contract plus blank owner/SRC/security answers.
+
+Blank answer keys:
+- `exact_mcp_repo_url`
+- `mcp_transport`
+- `mcp_server_ref`
+- `mcp_tool_contract_review`
+- `dry_run_payload_validation_scope`
+- `taxservice_sandbox_credentials`
+- `credentials_custody_policy`
+- `certificate_custody_policy`
+- `src_einvoice_schema_mapping`
+- `signature_workflow_policy`
+- `pilot_company_scope`
+- `live_submission_approval_status`
 - `approval_status`
 - `evidence_reference`
 - `owner_notes`

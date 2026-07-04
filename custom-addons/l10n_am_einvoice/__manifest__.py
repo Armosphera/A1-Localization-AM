@@ -1,6 +1,6 @@
 {
     "name": "Armenia - E-Invoice (UBL 2.1)",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "category": "Accounting/Localizations",
     "summary": "DRAFT UBL 2.1 e-invoice generator for Armenian compliance.",
     "depends": [
@@ -10,6 +10,7 @@
     ],
     "data": [
         "security/ir.model.access.csv",
+        "data/hayhashvapah_mcp_profile.xml",
         "reports/einvoice_report_views.xml",
         "views/einvoice_views.xml",
         "wizard/einvoice_generate_wizard_views.xml",
