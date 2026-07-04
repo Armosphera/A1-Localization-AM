@@ -1,0 +1,180 @@
+{
+  "answer_body_filled": false,
+  "answer_key_count": 60,
+  "blocked_decision_count": 6,
+  "decision_count": 6,
+  "decisions": [
+    {
+      "answers": {
+        "account_code_sample": "",
+        "approval_phrase": "",
+        "chart_alignment_status": "",
+        "csv_delimiter": "",
+        "currency_source": "",
+        "delivery_method": "",
+        "export_cadence": "",
+        "export_language": "",
+        "file_format": "",
+        "freshness_tolerance_days": "",
+        "general_ledger_headers": "",
+        "header_row_status": "",
+        "import_scope": "",
+        "operator_role": "",
+        "sample_export_file": "",
+        "sample_file_status": "",
+        "software_name": "",
+        "software_version": "",
+        "source_family": "",
+        "trial_balance_headers": ""
+      },
+      "blocked_gates": [
+        "external_finance_source_intake_gate",
+        "external_finance_freshness_gate",
+        "external_finance_reporting_readiness_gate"
+      ],
+      "evidence_reference": "",
+      "id": "first_external_source",
+      "owner_notes": "",
+      "question": "Which source should be the first daily source-of-record pilot: Armenian accounting software, 1C, UAE accounting software, or generic CSV/Excel?",
+      "recommended_default": "armenian_accounting_software_trial_balance_first",
+      "required_evidence": "A filled source answer template and owner-approved source intake. The current first-source request and daily checklist rows show the source-family lanes, required answer keys, starter headers, and no-import safety posture. A real daily TB and/or GL export is needed before freshness and reporting gates can clear.",
+      "safe_next_action": "Fill the matching Source Answer Template, then use Import Answer Template and Approve Source Intake in Odoo.",
+      "status": "blocked",
+      "title": "Choose the first external accounting source"
+    },
+    {
+      "answers": {
+        "accountant_name": "",
+        "approval_date": "",
+        "approval_phrase": "",
+        "approval_status": "",
+        "approved_chart_version": "",
+        "exceptions_or_required_changes": "",
+        "source_references": ""
+      },
+      "blocked_gates": [
+        "chart_accountant_approval_gate"
+      ],
+      "evidence_reference": "",
+      "id": "armenian_chart_approval",
+      "owner_notes": "",
+      "question": "Do we have an accountant/CPA-approved Armenian numbered chart source now, or should the installed chart remain draft-only?",
+      "recommended_default": "keep_draft_until_accountant_approved_source_exists",
+      "required_evidence": "Accountant-approved chart CSV/source references and a repeat chart-load proof against the approved source. Current development evidence is surfaced by the chart replacement checklist, which does not certify the chart for production.",
+      "safe_next_action": "Keep the current chart as development draft unless an approved source is provided.",
+      "status": "blocked",
+      "title": "Approve or defer the Armenian numbered chart"
+    },
+    {
+      "answers": {
+        "approval_status": "",
+        "credentials_storage_policy": "",
+        "enterprise_ai_access": "",
+        "fallback_embedding_model": "",
+        "fallback_generation_model": "",
+        "odoo_online_database": "",
+        "primary_copilot_path": "",
+        "proxy_contract_status": ""
+      },
+      "blocked_gates": [
+        "ai_rag_activation_gate"
+      ],
+      "evidence_reference": "",
+      "id": "ai_copilot_path",
+      "owner_notes": "",
+      "question": "Do we have lawful Odoo Enterprise/Odoo Online AI access for this project, or should the open-source Armenian RAG fallback stay primary?",
+      "recommended_default": "community_rag_fallback_until_enterprise_contract_confirmed",
+      "required_evidence": "Provider policy approval, credential policy, and either Enterprise bridge access or approved local/open-source embedding and generation backends.",
+      "safe_next_action": "Leave model calls blocked until owner/provider policy approval is recorded.",
+      "status": "blocked",
+      "title": "Choose Enterprise AI bridge or Community RAG fallback"
+    },
+    {
+      "answers": {
+        "accountant_am_approval": "",
+        "arlis_am_approval": "",
+        "crawl_policy_status": "",
+        "datalex_am_approval": "",
+        "exceptions_or_required_changes": "",
+        "index_policy_status": "",
+        "petekamutner_am_approval": "",
+        "reviewer_name": "",
+        "robots_policy_status": "",
+        "storage_policy_status": ""
+      },
+      "blocked_gates": [
+        "ai_rag_activation_gate"
+      ],
+      "evidence_reference": "",
+      "id": "rag_source_policy",
+      "owner_notes": "",
+      "question": "May the project crawl, store, and index accountant.am, arlis.am, datalex.am, and petekamutner.am content for Armenian accounting/tax RAG?",
+      "recommended_default": "no_crawl_no_index_until_owner_legal_approval",
+      "required_evidence": "Owner/legal approval for source use, robots posture, storage policy, crawl policy, and index policy before real ingestion. Current source approval packets and the RAG ingestion checklist show the four requested domains, blocked owner/legal/source-policy state, and no crawl/index/model-call safety posture.",
+      "safe_next_action": "Use only synthetic/sample proof packets until source policy is approved.",
+      "status": "blocked",
+      "title": "Approve legal/tax source policy for RAG"
+    },
+    {
+      "answers": {
+        "approval_status": "",
+        "approved_mapping_rows": "",
+        "employee_withholding_rate_confirmed": "",
+        "profit_tax_rate_confirmed": "",
+        "provider_contract_status": "",
+        "reviewer_name": "",
+        "src_reference_urls": "",
+        "src_schema_version": "",
+        "vat_rate_confirmed": ""
+      },
+      "blocked_gates": [
+        "tax_report_cpa_approval_gate"
+      ],
+      "evidence_reference": "",
+      "id": "tax_einvoice_review",
+      "owner_notes": "",
+      "question": "Who will approve VAT/profit/withholding mappings and SRC e-invoice schema/provider requirements before any production filing or submission path?",
+      "recommended_default": "keep_tax_and_einvoice_audit_only_until_cpa_src_review",
+      "required_evidence": "CPA/legal approval for the current VAT/profit/withholding mapping rows plus SRC schema/provider validation before official use. Current evidence is surfaced in the Owner Decision Board with tax-return and e-invoice counters, audit-only return posture, local review-only e-invoice generation, and no filing/submission attempts.",
+      "safe_next_action": "Keep tax returns audit-only and e-invoice generation local review-only.",
+      "status": "blocked",
+      "title": "Approve tax mappings and e-invoice submission scope"
+    },
+    {
+      "answers": {
+        "allowed_storage_location": "",
+        "approval_status": "",
+        "encryption_required": "",
+        "operator_access_policy": "",
+        "retention_policy": "",
+        "storage_policy": ""
+      },
+      "blocked_gates": [
+        "operator_answer_bundle_operator_evidence_gate"
+      ],
+      "evidence_reference": "",
+      "id": "answer_body_storage",
+      "owner_notes": "",
+      "question": "Should filled owner/operator answer bodies remain outside Odoo permanently, or should we later add a private encrypted attachment/storage path?",
+      "recommended_default": "metadata_only_until_private_encrypted_storage_is_approved",
+      "required_evidence": "Owner decision on whether Odoo may store filled answer bodies. Current previews store only hashes, counters, statuses, and key names.",
+      "safe_next_action": "Keep no-body previews as the only supported path until storage policy is approved.",
+      "status": "blocked",
+      "title": "Decide answer-body storage policy"
+    }
+  ],
+  "filled_answer_count": 0,
+  "generated_at": "2026-07-04T03:04:13.705146+00:00",
+  "overall_status": "development_ready_blocked_by_owner_gates",
+  "safety": {
+    "blank_template": true,
+    "calls_external_services": false,
+    "creates_odoo_records": false,
+    "posts_journals": false,
+    "read_only": true,
+    "runs_model_calls": false,
+    "stores_filled_answer_bodies": false
+  },
+  "source_decision_packet_generated_at": "2026-07-04T03:04:11.017505+00:00",
+  "source_sync_check_generated_at": "2026-07-04T03:04:00.606331+00:00"
+}

@@ -1,0 +1,1691 @@
+{
+  "ai_gap": {
+    "community_native_ai_named_module_count": 0,
+    "community_native_ai_named_modules": [],
+    "custom_ai_module_present": true,
+    "enterprise_ai_not_in_community_catalog": true,
+    "fallback_custom_module": "l10n_am_ai",
+    "fallback_embedding_model": "Metric-AI/armenian-text-embeddings-2-base",
+    "fallback_generation_model": "Tweeties/tweety-7b-armenian-v24a",
+    "fallback_required_when_enterprise_ai_unavailable": true,
+    "mail_present": true,
+    "rag_source_domains": [
+      "accountant.am",
+      "arlis.am",
+      "datalex.am",
+      "petekamutner.am"
+    ]
+  },
+  "application_modules": [
+    {
+      "application": true,
+      "category": "Accounting/Accounting",
+      "depends": [
+        "base_setup",
+        "onboarding",
+        "product",
+        "analytic",
+        "portal",
+        "digest"
+      ],
+      "display_name": "Invoicing",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "account",
+      "path": "upstream/odoo/addons/account",
+      "summary": "Invoices & Payments"
+    },
+    {
+      "application": true,
+      "category": "Human Resources/Attendances",
+      "depends": [
+        "hr",
+        "barcodes",
+        "base_geolocalize"
+      ],
+      "display_name": "Attendances",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "hr_attendance",
+      "path": "upstream/odoo/addons/hr_attendance",
+      "summary": "Track employee attendance"
+    },
+    {
+      "application": true,
+      "category": "Human Resources/Employees",
+      "depends": [
+        "base_setup",
+        "digest",
+        "phone_validation",
+        "resource_mail",
+        "web"
+      ],
+      "display_name": "Employees",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "hr",
+      "path": "upstream/odoo/addons/hr",
+      "summary": "Centralize employee information"
+    },
+    {
+      "application": true,
+      "category": "Human Resources/Employees",
+      "depends": [
+        "hr"
+      ],
+      "display_name": "Skills Management",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "hr_skills",
+      "path": "upstream/odoo/addons/hr_skills",
+      "summary": "Manage skills, knowledge and resume of your employees"
+    },
+    {
+      "application": true,
+      "category": "Human Resources/Expenses",
+      "depends": [
+        "account",
+        "web_tour",
+        "hr"
+      ],
+      "display_name": "Expenses",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "hr_expense",
+      "path": "upstream/odoo/addons/hr_expense",
+      "summary": "Submit, validate and reinvoice employee expenses"
+    },
+    {
+      "application": true,
+      "category": "Human Resources/Fleet",
+      "depends": [
+        "base",
+        "mail"
+      ],
+      "display_name": "Fleet",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "fleet",
+      "path": "upstream/odoo/addons/fleet",
+      "summary": "Manage your fleet and track car costs"
+    },
+    {
+      "application": true,
+      "category": "Human Resources/Lunch",
+      "depends": [
+        "mail"
+      ],
+      "display_name": "Lunch",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "lunch",
+      "path": "upstream/odoo/addons/lunch",
+      "summary": "Handle lunch orders of your employees"
+    },
+    {
+      "application": true,
+      "category": "Human Resources/Recruitment",
+      "depends": [
+        "hr",
+        "calendar",
+        "utm",
+        "attachment_indexation",
+        "web_tour",
+        "digest"
+      ],
+      "display_name": "Recruitment",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "hr_recruitment",
+      "path": "upstream/odoo/addons/hr_recruitment",
+      "summary": "Track your recruitment pipeline"
+    },
+    {
+      "application": true,
+      "category": "Human Resources/Time Off",
+      "depends": [
+        "hr",
+        "calendar",
+        "resource"
+      ],
+      "display_name": "Time Off",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "hr_holidays",
+      "path": "upstream/odoo/addons/hr_holidays",
+      "summary": "Allocate time off and follow leave requests"
+    },
+    {
+      "application": true,
+      "category": "Marketing/Email Marketing",
+      "depends": [
+        "contacts",
+        "mail",
+        "html_builder",
+        "utm",
+        "link_tracker",
+        "social_media",
+        "web_tour",
+        "digest"
+      ],
+      "display_name": "Email Marketing",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "mass_mailing",
+      "path": "upstream/odoo/addons/mass_mailing",
+      "summary": "Design, send and track emails"
+    },
+    {
+      "application": true,
+      "category": "Marketing/Email Marketing",
+      "depends": [
+        "portal",
+        "mass_mailing",
+        "sms"
+      ],
+      "display_name": "SMS Marketing",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "mass_mailing_sms",
+      "path": "upstream/odoo/addons/mass_mailing_sms",
+      "summary": "Design, send and track SMS"
+    },
+    {
+      "application": true,
+      "category": "Marketing/Events",
+      "depends": [
+        "event",
+        "website",
+        "website_partner",
+        "website_mail",
+        "html_builder"
+      ],
+      "display_name": "Events",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "website_event",
+      "path": "upstream/odoo/addons/website_event",
+      "summary": "Publish events, sell tickets"
+    },
+    {
+      "application": true,
+      "category": "Marketing/Marketing Card",
+      "depends": [
+        "link_tracker",
+        "mass_mailing",
+        "website"
+      ],
+      "display_name": "Marketing Card",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "marketing_card",
+      "path": "upstream/odoo/addons/marketing_card",
+      "summary": "Generate dynamic shareable cards"
+    },
+    {
+      "application": true,
+      "category": "Marketing/Surveys",
+      "depends": [
+        "auth_signup",
+        "http_routing",
+        "mail",
+        "web_tour",
+        "gamification"
+      ],
+      "display_name": "Surveys",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "survey",
+      "path": "upstream/odoo/addons/survey",
+      "summary": "Send your surveys or share them live."
+    },
+    {
+      "application": true,
+      "category": "Productivity/Calendar",
+      "depends": [
+        "base",
+        "mail"
+      ],
+      "display_name": "Calendar",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "calendar",
+      "path": "upstream/odoo/addons/calendar",
+      "summary": "Schedule employees' meetings"
+    },
+    {
+      "application": true,
+      "category": "Productivity/Data Cleaning",
+      "depends": [
+        "mail"
+      ],
+      "display_name": "Data Recycle",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "data_recycle",
+      "path": "upstream/odoo/addons/data_recycle",
+      "summary": "Find old records and archive/delete them"
+    },
+    {
+      "application": true,
+      "category": "Productivity/Discuss",
+      "depends": [
+        "base",
+        "base_setup",
+        "bus",
+        "web_tour",
+        "html_editor"
+      ],
+      "display_name": "Discuss",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "mail",
+      "path": "upstream/odoo/addons/mail",
+      "summary": "Chat, mail gateway and private channels"
+    },
+    {
+      "application": true,
+      "category": "Productivity/To-Do",
+      "depends": [
+        "project"
+      ],
+      "display_name": "To-Do",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "project_todo",
+      "path": "upstream/odoo/addons/project_todo",
+      "summary": "Organize your work with memos and to-do lists"
+    },
+    {
+      "application": true,
+      "category": "Sales/CRM",
+      "depends": [
+        "base",
+        "mail"
+      ],
+      "display_name": "Contacts",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "contacts",
+      "path": "upstream/odoo/addons/contacts",
+      "summary": "Centralize your address book"
+    },
+    {
+      "application": true,
+      "category": "Sales/CRM",
+      "depends": [
+        "base_setup",
+        "sales_team",
+        "mail",
+        "calendar",
+        "resource",
+        "utm",
+        "web_tour",
+        "contacts",
+        "digest",
+        "phone_validation"
+      ],
+      "display_name": "CRM",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "crm",
+      "path": "upstream/odoo/addons/crm",
+      "summary": "Track leads and close opportunities"
+    },
+    {
+      "application": true,
+      "category": "Sales/Point of Sale",
+      "depends": [
+        "resource",
+        "stock_account",
+        "barcodes",
+        "html_editor",
+        "digest",
+        "phone_validation",
+        "partner_autocomplete",
+        "iot_base",
+        "google_address_autocomplete"
+      ],
+      "display_name": "Point of Sale",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "point_of_sale",
+      "path": "upstream/odoo/addons/point_of_sale",
+      "summary": "Handle checkouts and payments for shops and restaurants."
+    },
+    {
+      "application": true,
+      "category": "Sales/Point of Sale",
+      "depends": [
+        "point_of_sale"
+      ],
+      "display_name": "Restaurant",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "pos_restaurant",
+      "path": "upstream/odoo/addons/pos_restaurant",
+      "summary": "Restaurant extensions for the Point of Sale "
+    },
+    {
+      "application": true,
+      "category": "Sales/Sales",
+      "depends": [
+        "sale",
+        "digest"
+      ],
+      "display_name": "Sales",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "sale_management",
+      "path": "upstream/odoo/addons/sale_management",
+      "summary": "From quotations to invoices"
+    },
+    {
+      "application": true,
+      "category": "Services/Project",
+      "depends": [
+        "analytic",
+        "base_setup",
+        "mail",
+        "portal",
+        "rating",
+        "resource",
+        "web",
+        "web_tour",
+        "digest"
+      ],
+      "display_name": "Project",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "project",
+      "path": "upstream/odoo/addons/project",
+      "summary": "Organize and plan your projects"
+    },
+    {
+      "application": true,
+      "category": "Supply Chain/Inventory",
+      "depends": [
+        "sale_stock",
+        "sale_management"
+      ],
+      "display_name": "Repairs",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "repair",
+      "path": "upstream/odoo/addons/repair",
+      "summary": "Repair damaged products"
+    },
+    {
+      "application": true,
+      "category": "Supply Chain/Inventory",
+      "depends": [
+        "product",
+        "barcodes_gs1_nomenclature",
+        "digest"
+      ],
+      "display_name": "Inventory",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "stock",
+      "path": "upstream/odoo/addons/stock",
+      "summary": "Manage your stock and logistics activities"
+    },
+    {
+      "application": true,
+      "category": "Supply Chain/Maintenance",
+      "depends": [
+        "mail"
+      ],
+      "display_name": "Maintenance",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "maintenance",
+      "path": "upstream/odoo/addons/maintenance",
+      "summary": "Track equipment and manage maintenance requests"
+    },
+    {
+      "application": true,
+      "category": "Supply Chain/Manufacturing",
+      "depends": [
+        "product",
+        "stock",
+        "resource"
+      ],
+      "display_name": "Manufacturing",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "mrp",
+      "path": "upstream/odoo/addons/mrp",
+      "summary": "Manufacturing Orders & BOMs"
+    },
+    {
+      "application": true,
+      "category": "Supply Chain/Purchase",
+      "depends": [
+        "account"
+      ],
+      "display_name": "Purchase",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "purchase",
+      "path": "upstream/odoo/addons/purchase",
+      "summary": "Purchase orders, tenders and agreements"
+    },
+    {
+      "application": true,
+      "category": "Website/Live Chat",
+      "depends": [
+        "mail",
+        "rating",
+        "digest",
+        "utm"
+      ],
+      "display_name": "Live Chat",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "im_livechat",
+      "path": "upstream/odoo/addons/im_livechat",
+      "summary": "Chat with your website visitors"
+    },
+    {
+      "application": true,
+      "category": "Website/Website",
+      "depends": [
+        "digest",
+        "web",
+        "html_editor",
+        "http_routing",
+        "portal",
+        "social_media",
+        "auth_signup",
+        "mail",
+        "google_recaptcha",
+        "utm",
+        "html_builder"
+      ],
+      "display_name": "Website",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "website",
+      "path": "upstream/odoo/addons/website",
+      "summary": "Enterprise website builder"
+    },
+    {
+      "application": true,
+      "category": "Website/Website",
+      "depends": [
+        "hr_recruitment",
+        "website_mail"
+      ],
+      "display_name": "Online Jobs",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "website_hr_recruitment",
+      "path": "upstream/odoo/addons/website_hr_recruitment",
+      "summary": "Manage your online hiring process"
+    },
+    {
+      "application": true,
+      "category": "Website/Website",
+      "depends": [
+        "website",
+        "sale",
+        "website_payment",
+        "website_mail",
+        "portal_rating",
+        "digest",
+        "delivery",
+        "html_builder"
+      ],
+      "display_name": "eCommerce",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "website_sale",
+      "path": "upstream/odoo/addons/website_sale",
+      "summary": "Sell your products online"
+    },
+    {
+      "application": true,
+      "category": "Website/eLearning",
+      "depends": [
+        "portal_rating",
+        "website",
+        "website_mail",
+        "website_profile"
+      ],
+      "display_name": "eLearning",
+      "installable": true,
+      "is_accounting_localization": false,
+      "is_l10n": false,
+      "module": "website_slides",
+      "path": "upstream/odoo/addons/website_slides",
+      "summary": "Manage and publish an eLearning platform"
+    }
+  ],
+  "business_domains": [
+    {
+      "accounting_localization_count": 205,
+      "application_count": 1,
+      "domain": "Accounting",
+      "installable_count": 254,
+      "localization_count": 208,
+      "module_count": 254,
+      "sample_modules": [
+        "account",
+        "account_add_gln",
+        "account_check_printing",
+        "account_debit_note",
+        "account_edi",
+        "account_edi_proxy_client",
+        "account_edi_ubl_cii",
+        "account_fleet",
+        "account_payment",
+        "account_peppol",
+        "account_peppol_advanced_fields",
+        "account_peppol_response"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 0,
+      "domain": "Extra Tools",
+      "installable_count": 3,
+      "localization_count": 0,
+      "module_count": 3,
+      "sample_modules": [
+        "auth_totp",
+        "auth_totp_mail",
+        "rpc"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 0,
+      "domain": "Hidden",
+      "installable_count": 87,
+      "localization_count": 1,
+      "module_count": 89,
+      "sample_modules": [
+        "api_doc",
+        "attachment_indexation",
+        "auth_ldap",
+        "auth_oauth",
+        "auth_passkey",
+        "auth_passkey_portal",
+        "auth_password_policy",
+        "auth_password_policy_signup",
+        "auth_signup",
+        "auth_timeout",
+        "auth_totp_portal",
+        "base"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 8,
+      "domain": "Human Resources",
+      "installable_count": 31,
+      "localization_count": 2,
+      "module_count": 31,
+      "sample_modules": [
+        "fleet",
+        "gamification",
+        "hr",
+        "hr_attendance",
+        "hr_calendar",
+        "hr_expense",
+        "hr_fleet",
+        "hr_gamification",
+        "hr_holidays",
+        "hr_holidays_attendance",
+        "hr_holidays_homeworking",
+        "hr_homeworking"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 5,
+      "domain": "Marketing",
+      "installable_count": 38,
+      "localization_count": 0,
+      "module_count": 38,
+      "sample_modules": [
+        "digest",
+        "event",
+        "event_booth",
+        "event_booth_sale",
+        "event_crm",
+        "event_crm_sale",
+        "event_product",
+        "event_sale",
+        "event_sms",
+        "link_tracker",
+        "marketing_card",
+        "mass_mailing"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 0,
+      "domain": "Point of Sale",
+      "installable_count": 2,
+      "localization_count": 0,
+      "module_count": 2,
+      "sample_modules": [
+        "pos_restaurant_adyen",
+        "pos_restaurant_stripe"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 4,
+      "domain": "Productivity",
+      "installable_count": 26,
+      "localization_count": 0,
+      "module_count": 26,
+      "sample_modules": [
+        "board",
+        "calendar",
+        "calendar_sms",
+        "data_recycle",
+        "google_calendar",
+        "mail",
+        "mail_bot",
+        "mail_bot_hr",
+        "microsoft_calendar",
+        "project_todo",
+        "rating",
+        "spreadsheet"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 5,
+      "domain": "Sales",
+      "installable_count": 90,
+      "localization_count": 6,
+      "module_count": 90,
+      "sample_modules": [
+        "base_address_extended",
+        "base_automation",
+        "base_geolocalize",
+        "contacts",
+        "crm",
+        "crm_iap_enrich",
+        "crm_iap_mine",
+        "crm_livechat",
+        "crm_mail_plugin",
+        "crm_sms",
+        "delivery",
+        "gamification_sale_crm"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 0,
+      "domain": "Send sms to customer for order confirmation",
+      "installable_count": 1,
+      "localization_count": 0,
+      "module_count": 1,
+      "sample_modules": [
+        "pos_sms"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 1,
+      "domain": "Services",
+      "installable_count": 17,
+      "localization_count": 0,
+      "module_count": 17,
+      "sample_modules": [
+        "hr_hourly_cost",
+        "hr_timesheet",
+        "portal_rating",
+        "project",
+        "project_hr_expense",
+        "project_hr_skills",
+        "project_mail_plugin",
+        "project_mrp",
+        "project_mrp_account",
+        "project_mrp_sale",
+        "project_purchase",
+        "project_purchase_stock"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 0,
+      "domain": "Shipping Connectors",
+      "installable_count": 2,
+      "localization_count": 0,
+      "module_count": 2,
+      "sample_modules": [
+        "delivery_mondialrelay",
+        "stock_delivery"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 5,
+      "domain": "Supply Chain",
+      "installable_count": 35,
+      "localization_count": 0,
+      "module_count": 35,
+      "sample_modules": [
+        "barcodes",
+        "barcodes_gs1_nomenclature",
+        "delivery_stock_picking_batch",
+        "maintenance",
+        "mrp",
+        "mrp_account",
+        "mrp_landed_costs",
+        "mrp_product_expiry",
+        "mrp_repair",
+        "mrp_subcontracting",
+        "mrp_subcontracting_account",
+        "mrp_subcontracting_dropshipping"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 0,
+      "domain": "Technical",
+      "installable_count": 3,
+      "localization_count": 0,
+      "module_count": 3,
+      "sample_modules": [
+        "pos_event",
+        "pos_event_sale",
+        "pos_repair"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 0,
+      "domain": "Technical Settings",
+      "installable_count": 4,
+      "localization_count": 0,
+      "module_count": 4,
+      "sample_modules": [
+        "cloud_storage",
+        "cloud_storage_azure",
+        "cloud_storage_google",
+        "cloud_storage_migration"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 0,
+      "domain": "Theme",
+      "installable_count": 1,
+      "localization_count": 0,
+      "module_count": 1,
+      "sample_modules": [
+        "theme_default"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 0,
+      "domain": "Tools",
+      "installable_count": 1,
+      "localization_count": 0,
+      "module_count": 1,
+      "sample_modules": [
+        "auth_password_policy_portal"
+      ]
+    },
+    {
+      "accounting_localization_count": 1,
+      "application_count": 0,
+      "domain": "Uncategorized",
+      "installable_count": 7,
+      "localization_count": 2,
+      "module_count": 7,
+      "sample_modules": [
+        "html_builder",
+        "l10n_fr_hr_work_entry_holidays",
+        "l10n_pl_bank_verification",
+        "mail_group",
+        "pos_online_payment",
+        "stock_fleet",
+        "website_mail_group"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 5,
+      "domain": "Website",
+      "installable_count": 44,
+      "localization_count": 0,
+      "module_count": 44,
+      "sample_modules": [
+        "im_livechat",
+        "website",
+        "website_blog",
+        "website_cf_turnstile",
+        "website_crm",
+        "website_crm_livechat",
+        "website_crm_partner_assign",
+        "website_crm_sms",
+        "website_customer",
+        "website_event_crm",
+        "website_event_sale",
+        "website_forum"
+      ]
+    },
+    {
+      "accounting_localization_count": 0,
+      "application_count": 0,
+      "domain": "Website Sale",
+      "installable_count": 1,
+      "localization_count": 1,
+      "module_count": 1,
+      "sample_modules": [
+        "l10n_tw_edi_ecpay_website_sale"
+      ]
+    },
+    {
+      "accounting_localization_count": 1,
+      "application_count": 0,
+      "domain": "account",
+      "installable_count": 1,
+      "localization_count": 1,
+      "module_count": 1,
+      "sample_modules": [
+        "l10n_eg_edi_eta"
+      ]
+    }
+  ],
+  "catalog_status": "pass",
+  "gates": {
+    "accounting_anchor_map_present": "pass",
+    "accounting_localization_inventory_present": "pass",
+    "ai_community_gap_recorded": "pass",
+    "application_inventory_present": "pass",
+    "armenia_custom_surface_present": "pass",
+    "armenia_product_areas_ready": "pass",
+    "critical_upstream_anchors_present": "pass",
+    "domain_inventory_present": "pass",
+    "localization_inventory_present": "pass",
+    "module_catalog_gates_pass": "pass",
+    "module_catalog_present": "pass"
+  },
+  "generated_at": "2026-07-04T05:19:42.781408+00:00",
+  "module_catalog_path": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-module-catalog-latest.json",
+  "product_areas": [
+    {
+      "armenia_scope": "Armenian numbered chart template, tax groups, fiscal positions, chart-load proof, and accountant approval packet.",
+      "custom_modules": [
+        {
+          "application": false,
+          "category": "Accounting/Localizations/Account Charts",
+          "depends": [
+            "account"
+          ],
+          "display_name": "Armenia - Accounting",
+          "installable": true,
+          "is_accounting_localization": true,
+          "is_l10n": true,
+          "module": "l10n_am",
+          "path": "custom-addons/l10n_am",
+          "summary": "Armenian numbered chart of accounts, taxes, fiscal positions."
+        }
+      ],
+      "implementation_state": "development_ready_accountant_blocked",
+      "key": "accounting_localization",
+      "label": "Accounting localization and Armenian chart",
+      "missing_custom_modules": [],
+      "missing_upstream_modules": [],
+      "ready": true,
+      "upstream_modules": [
+        {
+          "application": true,
+          "category": "Accounting/Accounting",
+          "depends": [
+            "base_setup",
+            "onboarding",
+            "product",
+            "analytic",
+            "portal",
+            "digest"
+          ],
+          "display_name": "Invoicing",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "account",
+          "path": "upstream/odoo/addons/account",
+          "summary": "Invoices & Payments"
+        }
+      ]
+    },
+    {
+      "armenia_scope": "VAT, profit tax, and employee withholding mappings plus blocked audit-only return reports.",
+      "custom_modules": [
+        {
+          "application": false,
+          "category": "Accounting/Localizations",
+          "depends": [
+            "l10n_am",
+            "l10n_am_external_finance",
+            "account"
+          ],
+          "display_name": "Armenia - Tax Reports",
+          "installable": true,
+          "is_accounting_localization": true,
+          "is_l10n": true,
+          "module": "l10n_am_tax",
+          "path": "custom-addons/l10n_am_tax",
+          "summary": "Armenian VAT, profit tax, and employee income withholding declarations (DRAFT)."
+        }
+      ],
+      "implementation_state": "metadata_ready_cpa_blocked",
+      "key": "tax_reporting",
+      "label": "Tax reporting and audit-only returns",
+      "missing_custom_modules": [],
+      "missing_upstream_modules": [],
+      "ready": true,
+      "upstream_modules": [
+        {
+          "application": true,
+          "category": "Accounting/Accounting",
+          "depends": [
+            "base_setup",
+            "onboarding",
+            "product",
+            "analytic",
+            "portal",
+            "digest"
+          ],
+          "display_name": "Invoicing",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "account",
+          "path": "upstream/odoo/addons/account",
+          "summary": "Invoices & Payments"
+        }
+      ]
+    },
+    {
+      "armenia_scope": "UBL/local XML generator and operator-upload lane with SRC/PKI/provider submission blocked.",
+      "custom_modules": [
+        {
+          "application": false,
+          "category": "Accounting/Localizations",
+          "depends": [
+            "l10n_am",
+            "l10n_am_external_finance",
+            "account"
+          ],
+          "display_name": "Armenia - E-Invoice (UBL 2.1)",
+          "installable": true,
+          "is_accounting_localization": true,
+          "is_l10n": true,
+          "module": "l10n_am_einvoice",
+          "path": "custom-addons/l10n_am_einvoice",
+          "summary": "DRAFT UBL 2.1 e-invoice generator for Armenian compliance."
+        }
+      ],
+      "implementation_state": "local_generator_ready_src_blocked",
+      "key": "einvoice",
+      "label": "Local e-invoice generation",
+      "missing_custom_modules": [],
+      "missing_upstream_modules": [],
+      "ready": true,
+      "upstream_modules": [
+        {
+          "application": true,
+          "category": "Accounting/Accounting",
+          "depends": [
+            "base_setup",
+            "onboarding",
+            "product",
+            "analytic",
+            "portal",
+            "digest"
+          ],
+          "display_name": "Invoicing",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "account",
+          "path": "upstream/odoo/addons/account",
+          "summary": "Invoices & Payments"
+        }
+      ]
+    },
+    {
+      "armenia_scope": "Daily TB/GL imports from Armenian software, 1C, UAE systems, or generic CSV/Excel without Odoo journal posting.",
+      "custom_modules": [
+        {
+          "application": false,
+          "category": "Accounting/Localizations",
+          "depends": [
+            "l10n_am",
+            "base_import",
+            "account"
+          ],
+          "display_name": "Armenia - External Finance Import",
+          "installable": true,
+          "is_accounting_localization": true,
+          "is_l10n": true,
+          "module": "l10n_am_external_finance",
+          "path": "custom-addons/l10n_am_external_finance",
+          "summary": "Read-only source-of-record import lane for external trial balance and general ledger data."
+        }
+      ],
+      "implementation_state": "development_ready_operator_blocked",
+      "key": "external_source_of_record",
+      "label": "External finance source of record",
+      "missing_custom_modules": [],
+      "missing_upstream_modules": [],
+      "ready": true,
+      "upstream_modules": [
+        {
+          "application": true,
+          "category": "Accounting/Accounting",
+          "depends": [
+            "base_setup",
+            "onboarding",
+            "product",
+            "analytic",
+            "portal",
+            "digest"
+          ],
+          "display_name": "Invoicing",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "account",
+          "path": "upstream/odoo/addons/account",
+          "summary": "Invoices & Payments"
+        },
+        {
+          "application": false,
+          "category": "Hidden/Tools",
+          "depends": [
+            "web"
+          ],
+          "display_name": "Base import",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "base_import",
+          "path": "upstream/odoo/addons/base_import",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "armenia_scope": "CAMT.052, MT940, and CSV starter profiles aligned with the external-finance source-of-record model.",
+      "custom_modules": [
+        {
+          "application": false,
+          "category": "Accounting/Localizations",
+          "depends": [
+            "l10n_am",
+            "l10n_am_external_finance",
+            "account"
+          ],
+          "display_name": "Armenia - Bank Statement Import",
+          "installable": true,
+          "is_accounting_localization": true,
+          "is_l10n": true,
+          "module": "l10n_am_bank_import",
+          "path": "custom-addons/l10n_am_bank_import",
+          "summary": "Read-only CAMT.052 / MT940 / Armenian bank CSV import lane for Armenian accounting."
+        }
+      ],
+      "implementation_state": "starter_profiles_ready",
+      "key": "bank_import",
+      "label": "Bank statement import lane",
+      "missing_custom_modules": [],
+      "missing_upstream_modules": [],
+      "ready": true,
+      "upstream_modules": [
+        {
+          "application": true,
+          "category": "Accounting/Accounting",
+          "depends": [
+            "base_setup",
+            "onboarding",
+            "product",
+            "analytic",
+            "portal",
+            "digest"
+          ],
+          "display_name": "Invoicing",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "account",
+          "path": "upstream/odoo/addons/account",
+          "summary": "Invoices & Payments"
+        }
+      ]
+    },
+    {
+      "armenia_scope": "Odoo paid-AI bridge metadata plus Community ATE-2/Tweeties Armenian RAG fallback, source approvals, and guardrail proofs.",
+      "custom_modules": [
+        {
+          "application": false,
+          "category": "Accounting/Localizations",
+          "depends": [
+            "l10n_am",
+            "mail"
+          ],
+          "display_name": "Armenia - Accounting and Tax AI",
+          "installable": true,
+          "is_accounting_localization": true,
+          "is_l10n": true,
+          "module": "l10n_am_ai",
+          "path": "custom-addons/l10n_am_ai",
+          "summary": "Armenian accounting and tax copilot facade with multi-provider RAG."
+        }
+      ],
+      "implementation_state": "metadata_ready_owner_legal_blocked",
+      "key": "ai_copilot",
+      "label": "AI copilot and Armenian RAG fallback",
+      "missing_custom_modules": [],
+      "missing_upstream_modules": [],
+      "ready": true,
+      "upstream_modules": [
+        {
+          "application": true,
+          "category": "Productivity/Discuss",
+          "depends": [
+            "base",
+            "base_setup",
+            "bus",
+            "web_tour",
+            "html_editor"
+          ],
+          "display_name": "Discuss",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "mail",
+          "path": "upstream/odoo/addons/mail",
+          "summary": "Chat, mail gateway and private channels"
+        }
+      ]
+    },
+    {
+      "armenia_scope": "Owner decision board, answer bundles, evidence handoff, and no-body/no-write readiness dashboards.",
+      "custom_modules": [
+        {
+          "application": false,
+          "category": "Accounting/Localizations",
+          "depends": [
+            "l10n_am"
+          ],
+          "display_name": "Armenia - Operator Checklist",
+          "installable": true,
+          "is_accounting_localization": true,
+          "is_l10n": true,
+          "module": "l10n_am_oc",
+          "path": "custom-addons/l10n_am_oc",
+          "summary": "Runtime tracker for owner-action items across the Odoo Arm project."
+        }
+      ],
+      "implementation_state": "template_ready_operator_evidence_blocked",
+      "key": "operator_readiness",
+      "label": "Operator and owner evidence workflow",
+      "missing_custom_modules": [],
+      "missing_upstream_modules": [],
+      "ready": true,
+      "upstream_modules": [
+        {
+          "application": true,
+          "category": "Productivity/Discuss",
+          "depends": [
+            "base",
+            "base_setup",
+            "bus",
+            "web_tour",
+            "html_editor"
+          ],
+          "display_name": "Discuss",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "mail",
+          "path": "upstream/odoo/addons/mail",
+          "summary": "Chat, mail gateway and private channels"
+        }
+      ]
+    },
+    {
+      "armenia_scope": "Release manifest snapshots and cross-module demo runner kept separate from upstream Odoo.",
+      "custom_modules": [
+        {
+          "application": false,
+          "category": "Accounting/Localizations",
+          "depends": [
+            "l10n_am",
+            "l10n_am_external_finance",
+            "l10n_am_ai",
+            "l10n_am_bank_import",
+            "l10n_am_tax",
+            "l10n_am_einvoice"
+          ],
+          "display_name": "Armenia - Release Manifest & Project Health",
+          "installable": true,
+          "is_accounting_localization": true,
+          "is_l10n": true,
+          "module": "l10n_am_release",
+          "path": "custom-addons/l10n_am_release",
+          "summary": "Per-module version manifest, project health rollup, and release-tracking records for the Odoo Arm project."
+        },
+        {
+          "application": false,
+          "category": "Accounting/Localizations",
+          "depends": [
+            "l10n_am",
+            "l10n_am_external_finance",
+            "l10n_am_ai",
+            "l10n_am_bank_import",
+            "l10n_am_tax",
+            "l10n_am_einvoice",
+            "l10n_am_release"
+          ],
+          "display_name": "Armenia - End-to-End Demo",
+          "installable": true,
+          "is_accounting_localization": true,
+          "is_l10n": true,
+          "module": "l10n_am_demo",
+          "path": "custom-addons/l10n_am_demo",
+          "summary": "Sample Armenian data + cross-module end-to-end demo run."
+        }
+      ],
+      "implementation_state": "snapshot_ready",
+      "key": "release_updateability",
+      "label": "Release/updateability and demo proof",
+      "missing_custom_modules": [],
+      "missing_upstream_modules": [],
+      "ready": true,
+      "upstream_modules": [
+        {
+          "application": false,
+          "category": "Hidden",
+          "depends": [],
+          "display_name": "Base",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "base",
+          "path": "upstream/odoo/odoo/addons/base",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "armenia_scope": "Upstream Community apps are cataloged; Armenia hooks currently flow through accounting/tax/external-finance surfaces.",
+      "custom_modules": [],
+      "implementation_state": "upstream_cataloged_no_custom_hook",
+      "key": "sales_pos_inventory_purchase_mrp",
+      "label": "Sales, POS, inventory, purchase, and manufacturing",
+      "missing_custom_modules": [],
+      "missing_upstream_modules": [],
+      "ready": true,
+      "upstream_modules": [
+        {
+          "application": true,
+          "category": "Sales/Sales",
+          "depends": [
+            "sale",
+            "digest"
+          ],
+          "display_name": "Sales",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "sale_management",
+          "path": "upstream/odoo/addons/sale_management",
+          "summary": "From quotations to invoices"
+        },
+        {
+          "application": true,
+          "category": "Sales/Point of Sale",
+          "depends": [
+            "resource",
+            "stock_account",
+            "barcodes",
+            "html_editor",
+            "digest",
+            "phone_validation",
+            "partner_autocomplete",
+            "iot_base",
+            "google_address_autocomplete"
+          ],
+          "display_name": "Point of Sale",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "point_of_sale",
+          "path": "upstream/odoo/addons/point_of_sale",
+          "summary": "Handle checkouts and payments for shops and restaurants."
+        },
+        {
+          "application": true,
+          "category": "Supply Chain/Inventory",
+          "depends": [
+            "product",
+            "barcodes_gs1_nomenclature",
+            "digest"
+          ],
+          "display_name": "Inventory",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "stock",
+          "path": "upstream/odoo/addons/stock",
+          "summary": "Manage your stock and logistics activities"
+        },
+        {
+          "application": true,
+          "category": "Supply Chain/Purchase",
+          "depends": [
+            "account"
+          ],
+          "display_name": "Purchase",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "purchase",
+          "path": "upstream/odoo/addons/purchase",
+          "summary": "Purchase orders, tenders and agreements"
+        },
+        {
+          "application": true,
+          "category": "Supply Chain/Manufacturing",
+          "depends": [
+            "product",
+            "stock",
+            "resource"
+          ],
+          "display_name": "Manufacturing",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "mrp",
+          "path": "upstream/odoo/addons/mrp",
+          "summary": "Manufacturing Orders & BOMs"
+        }
+      ]
+    },
+    {
+      "armenia_scope": "Upstream Community apps are cataloged for later localization impact review; no Armenia-specific module yet.",
+      "custom_modules": [],
+      "implementation_state": "upstream_cataloged_no_custom_hook",
+      "key": "website_ecommerce",
+      "label": "Website, eCommerce, events, and eLearning",
+      "missing_custom_modules": [],
+      "missing_upstream_modules": [],
+      "ready": true,
+      "upstream_modules": [
+        {
+          "application": true,
+          "category": "Website/Website",
+          "depends": [
+            "digest",
+            "web",
+            "html_editor",
+            "http_routing",
+            "portal",
+            "social_media",
+            "auth_signup",
+            "mail",
+            "google_recaptcha",
+            "utm",
+            "html_builder"
+          ],
+          "display_name": "Website",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "website",
+          "path": "upstream/odoo/addons/website",
+          "summary": "Enterprise website builder"
+        },
+        {
+          "application": true,
+          "category": "Website/Website",
+          "depends": [
+            "website",
+            "sale",
+            "website_payment",
+            "website_mail",
+            "portal_rating",
+            "digest",
+            "delivery",
+            "html_builder"
+          ],
+          "display_name": "eCommerce",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "website_sale",
+          "path": "upstream/odoo/addons/website_sale",
+          "summary": "Sell your products online"
+        },
+        {
+          "application": true,
+          "category": "Marketing/Events",
+          "depends": [
+            "event",
+            "website",
+            "website_partner",
+            "website_mail",
+            "html_builder"
+          ],
+          "display_name": "Events",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "website_event",
+          "path": "upstream/odoo/addons/website_event",
+          "summary": "Publish events, sell tickets"
+        },
+        {
+          "application": true,
+          "category": "Website/eLearning",
+          "depends": [
+            "portal_rating",
+            "website",
+            "website_mail",
+            "website_profile"
+          ],
+          "display_name": "eLearning",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "website_slides",
+          "path": "upstream/odoo/addons/website_slides",
+          "summary": "Manage and publish an eLearning platform"
+        }
+      ]
+    },
+    {
+      "armenia_scope": "Upstream Community apps are cataloged; payroll/HR statutory localization is outside the current implemented Odoo slice.",
+      "custom_modules": [],
+      "implementation_state": "upstream_cataloged_no_custom_hook",
+      "key": "hr_productivity",
+      "label": "HR and productivity",
+      "missing_custom_modules": [],
+      "missing_upstream_modules": [],
+      "ready": true,
+      "upstream_modules": [
+        {
+          "application": true,
+          "category": "Human Resources/Employees",
+          "depends": [
+            "base_setup",
+            "digest",
+            "phone_validation",
+            "resource_mail",
+            "web"
+          ],
+          "display_name": "Employees",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "hr",
+          "path": "upstream/odoo/addons/hr",
+          "summary": "Centralize employee information"
+        },
+        {
+          "application": true,
+          "category": "Human Resources/Expenses",
+          "depends": [
+            "account",
+            "web_tour",
+            "hr"
+          ],
+          "display_name": "Expenses",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "hr_expense",
+          "path": "upstream/odoo/addons/hr_expense",
+          "summary": "Submit, validate and reinvoice employee expenses"
+        },
+        {
+          "application": true,
+          "category": "Productivity/Calendar",
+          "depends": [
+            "base",
+            "mail"
+          ],
+          "display_name": "Calendar",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "calendar",
+          "path": "upstream/odoo/addons/calendar",
+          "summary": "Schedule employees' meetings"
+        },
+        {
+          "application": true,
+          "category": "Services/Project",
+          "depends": [
+            "analytic",
+            "base_setup",
+            "mail",
+            "portal",
+            "rating",
+            "resource",
+            "web",
+            "web_tour",
+            "digest"
+          ],
+          "display_name": "Project",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "project",
+          "path": "upstream/odoo/addons/project",
+          "summary": "Organize and plan your projects"
+        },
+        {
+          "application": true,
+          "category": "Productivity/Discuss",
+          "depends": [
+            "base",
+            "base_setup",
+            "bus",
+            "web_tour",
+            "html_editor"
+          ],
+          "display_name": "Discuss",
+          "installable": true,
+          "is_accounting_localization": false,
+          "is_l10n": false,
+          "module": "mail",
+          "path": "upstream/odoo/addons/mail",
+          "summary": "Chat, mail gateway and private channels"
+        }
+      ]
+    }
+  ],
+  "root": "/Users/samvelstepanyan/Documents/Odoo Arm",
+  "safety": {
+    "database_mutation": false,
+    "journal_posting": false,
+    "model_call": false,
+    "module_install_or_upgrade": false,
+    "network_call": false,
+    "read_only": true,
+    "source_row_read": false
+  },
+  "schema": "odoo_armenia_product_surface_catalog.v1",
+  "source_git": {
+    "errors": {
+      "dirty": "",
+      "local_head": "",
+      "remote_head": ""
+    },
+    "local_branch": "19.0",
+    "local_commit": "8ee78c39f48b2f501a45cdfffca76b23d8656a51\t2026-07-03T19:25:43Z\t[FIX] base: user can set defaults for writeable fields",
+    "local_head": "8ee78c39f48b2f501a45cdfffca76b23d8656a51",
+    "remote_19_head": "8ee78c39f48b2f501a45cdfffca76b23d8656a51",
+    "remote_check_ok": true,
+    "synchronized_with_remote_19": true,
+    "upstream_dirty_paths": [],
+    "upstream_worktree_clean": true
+  },
+  "source_module_catalog_generated_at": "2026-07-04T04:13:35.357399+00:00",
+  "summary": {
+    "accounting_anchor_area_count": 5,
+    "business_domain_count": 20,
+    "community_native_ai_named_module_count": 0,
+    "custom_expected_module_count": 9,
+    "custom_module_count": 9,
+    "custom_product_area_count": 8,
+    "product_area_count": 11,
+    "ready_custom_product_area_count": 8,
+    "upstream_account_template_csv_count": 98,
+    "upstream_accounting_localization_count": 207,
+    "upstream_application_count": 34,
+    "upstream_installable_count": 648,
+    "upstream_localization_count": 221,
+    "upstream_module_count": 650,
+    "upstream_tax_report_data_count": 90
+  }
+}

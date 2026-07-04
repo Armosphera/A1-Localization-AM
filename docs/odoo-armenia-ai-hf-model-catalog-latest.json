@@ -1,0 +1,637 @@
+{
+  "schema": "odoo_armenia_ai_hf_model_catalog.v1",
+  "generated_at": "2026-07-04T04:26:57.566717+00:00",
+  "catalog_status": "pass",
+  "sources": {
+    "backend_xml": "custom-addons/l10n_am_ai/data/ai_backends.xml",
+    "hf_api": "https://huggingface.co/api/models/{model_id}",
+    "hf_model_cards": "https://huggingface.co/{model_id}"
+  },
+  "summary": {
+    "backend_count": 10,
+    "hf_candidate_count": 8,
+    "required_model_ids": [
+      "Metric-AI/armenian-text-embeddings-2-base",
+      "Tweeties/tweety-7b-armenian-v24a"
+    ],
+    "required_model_count": 2,
+    "required_model_ids_present": [
+      "Metric-AI/armenian-text-embeddings-2-base",
+      "Tweeties/tweety-7b-armenian-v24a"
+    ],
+    "required_model_ids_missing": [],
+    "required_model_ids_live_found": [
+      "Metric-AI/armenian-text-embeddings-2-base",
+      "Tweeties/tweety-7b-armenian-v24a"
+    ],
+    "required_model_ids_live_found_count": 2,
+    "live_check_performed": true,
+    "role_counts": {
+      "embedding": 1,
+      "enterprise_agent": 1,
+      "fallback_generation": 4,
+      "generation": 3,
+      "translation": 1
+    },
+    "backend_type_counts": {
+      "huggingface_inference": 4,
+      "local_model": 5,
+      "odoo_enterprise": 1
+    },
+    "network_enabled_count": 0,
+    "model_calls_enabled_count": 0,
+    "approved_backend_count": 0,
+    "unsafe_backend_count": 0,
+    "embedding_candidate_present": true,
+    "generation_candidate_present": true
+  },
+  "backends": [
+    {
+      "xml_id": "ai_backend_odoo_enterprise",
+      "sequence": 10,
+      "name": "Odoo Enterprise AI agent",
+      "backend_type": "odoo_enterprise",
+      "role": "enterprise_agent",
+      "model_id": "odoo_enterprise_ai",
+      "local_only": false,
+      "network_allowed": false,
+      "model_calls_allowed": false,
+      "approval_status": "pending",
+      "notes": "Use only if lawful Odoo Enterprise AI access is confirmed.",
+      "model_card_url": ""
+    },
+    {
+      "xml_id": "ai_backend_local_armenian_llm",
+      "sequence": 20,
+      "name": "Local Armenian generation candidate",
+      "backend_type": "local_model",
+      "role": "generation",
+      "model_id": "Tweeties/tweety-7b-armenian-v24a",
+      "local_only": true,
+      "network_allowed": false,
+      "model_calls_allowed": false,
+      "approval_status": "pending",
+      "notes": "Metadata-only candidate for local Armenian generation. No model is downloaded or called by this module.",
+      "model_card_url": "https://huggingface.co/Tweeties/tweety-7b-armenian-v24a"
+    },
+    {
+      "xml_id": "ai_backend_gemma4_e2b_local",
+      "sequence": 25,
+      "name": "Gemma 4 E2B (local OpenAI-compatible server)",
+      "backend_type": "local_model",
+      "role": "generation",
+      "model_id": "google/gemma-4-E2B-it",
+      "local_only": true,
+      "network_allowed": false,
+      "model_calls_allowed": false,
+      "approval_status": "pending",
+      "notes": "Local Gemma 4 E2B candidate; serve via vLLM, SGLang, or llama.cpp with an OpenAI-compatible endpoint. Air-gapped. Multilingual output; Armenian support best-effort.",
+      "model_card_url": "https://huggingface.co/google/gemma-4-E2B-it"
+    },
+    {
+      "xml_id": "ai_backend_gemma4_e2b_huggingface",
+      "sequence": 26,
+      "name": "Gemma 4 E2B (Hugging Face Inference)",
+      "backend_type": "huggingface_inference",
+      "role": "generation",
+      "model_id": "google/gemma-4-E2B-it",
+      "local_only": false,
+      "network_allowed": false,
+      "model_calls_allowed": false,
+      "approval_status": "pending",
+      "notes": "Hosted Gemma 4 E2B candidate via Hugging Face Inference API. Requires HF token system parameter l10n_am_ai.huggingface_inference_token and explicit owner approval of network calls.",
+      "model_card_url": "https://huggingface.co/google/gemma-4-E2B-it"
+    },
+    {
+      "xml_id": "ai_backend_gemma4_e4b_huggingface",
+      "sequence": 27,
+      "name": "Gemma 4 E4B (Hugging Face Inference)",
+      "backend_type": "huggingface_inference",
+      "role": "fallback_generation",
+      "model_id": "google/gemma-4-E4B-it",
+      "local_only": false,
+      "network_allowed": false,
+      "model_calls_allowed": false,
+      "approval_status": "pending",
+      "notes": "Gemma 4 E4B fallback for slightly larger context windows or better math/reasoning. Multilingual. Requires owner approval.",
+      "model_card_url": "https://huggingface.co/google/gemma-4-E4B-it"
+    },
+    {
+      "xml_id": "ai_backend_gemma4_31b_huggingface",
+      "sequence": 28,
+      "name": "Gemma 4 31B (Hugging Face Inference)",
+      "backend_type": "huggingface_inference",
+      "role": "fallback_generation",
+      "model_id": "google/gemma-4-31B-it",
+      "local_only": false,
+      "network_allowed": false,
+      "model_calls_allowed": false,
+      "approval_status": "pending",
+      "notes": "Heaviest Gemma 4 candidate; best quality but slowest and most expensive. Multilingual. Use as last-resort fallback for non-Armenian questions.",
+      "model_card_url": "https://huggingface.co/google/gemma-4-31B-it"
+    },
+    {
+      "xml_id": "ai_backend_gemma4_e2b_gguf_local",
+      "sequence": 29,
+      "name": "Gemma 4 E2B Q4 GGUF (llama.cpp local)",
+      "backend_type": "local_model",
+      "role": "fallback_generation",
+      "model_id": "google/gemma-4-E2B-it-qat-q4_0-gguf",
+      "local_only": true,
+      "network_allowed": false,
+      "model_calls_allowed": false,
+      "approval_status": "pending",
+      "notes": "Quantized Gemma 4 E2B GGUF variant for CPU-only or low-RAM llama.cpp deployments. Air-gapped.",
+      "model_card_url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf"
+    },
+    {
+      "xml_id": "ai_backend_ate2_embeddings",
+      "sequence": 30,
+      "name": "ATE-2 Armenian embeddings candidate",
+      "backend_type": "local_model",
+      "role": "embedding",
+      "model_id": "Metric-AI/armenian-text-embeddings-2-base",
+      "local_only": true,
+      "network_allowed": false,
+      "model_calls_allowed": false,
+      "approval_status": "pending",
+      "notes": "Metadata-only ATE-2 embedding candidate. No model is downloaded or called by this module.",
+      "model_card_url": "https://huggingface.co/Metric-AI/armenian-text-embeddings-2-base"
+    },
+    {
+      "xml_id": "ai_backend_aya_fallback",
+      "sequence": 40,
+      "name": "Aya Expanse Russian/English fallback candidate",
+      "backend_type": "huggingface_inference",
+      "role": "fallback_generation",
+      "model_id": "CohereLabs/aya-expanse-8b",
+      "local_only": false,
+      "network_allowed": false,
+      "model_calls_allowed": false,
+      "approval_status": "pending",
+      "notes": "Fallback candidate for Russian/English answers only; not Armenian-native. Requires network and credentials approval.",
+      "model_card_url": "https://huggingface.co/CohereLabs/aya-expanse-8b"
+    },
+    {
+      "xml_id": "ai_backend_nllb_translation",
+      "sequence": 50,
+      "name": "NLLB Armenian translation bridge candidate",
+      "backend_type": "local_model",
+      "role": "translation",
+      "model_id": "facebook/nllb-200-distilled-600M",
+      "local_only": true,
+      "network_allowed": false,
+      "model_calls_allowed": false,
+      "approval_status": "pending",
+      "notes": "Metadata-only translation bridge candidate. No model is downloaded or called by this module.",
+      "model_card_url": "https://huggingface.co/facebook/nllb-200-distilled-600M"
+    }
+  ],
+  "models": [
+    {
+      "model_id": "CohereLabs/aya-expanse-8b",
+      "required": false,
+      "reference": true,
+      "seeded_backend_count": 1,
+      "seeded_backend_xml_ids": [
+        "ai_backend_aya_fallback"
+      ],
+      "roles": [
+        "fallback_generation"
+      ],
+      "backend_types": [
+        "huggingface_inference"
+      ],
+      "all_seeded_backends_blocked": true,
+      "metadata": {
+        "model_id": "CohereLabs/aya-expanse-8b",
+        "lookup_status": "found",
+        "http_status": 200,
+        "sha": "5062468bf9bc0c6035fd64e06274333ec127d980",
+        "last_modified": "2026-01-09T23:07:58.000Z",
+        "pipeline_tag": "text-generation",
+        "library_name": "transformers",
+        "private": false,
+        "gated": "auto",
+        "disabled": false,
+        "downloads": 25757,
+        "likes": 437,
+        "tag_count": 37,
+        "tags": [
+          "ar",
+          "arxiv:2406.18682",
+          "arxiv:2407.02552",
+          "arxiv:2408.14960",
+          "arxiv:2410.10801",
+          "arxiv:2412.04261",
+          "cohere",
+          "conversational",
+          "cs",
+          "de",
+          "el",
+          "en",
+          "es",
+          "eval-results",
+          "fa",
+          "fr",
+          "he",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "license:cc-by-nc-4.0",
+          "nl",
+          "pl",
+          "pt",
+          "region:us",
+          "ro",
+          "ru",
+          "safetensors",
+          "text-generation",
+          "text-generation-inference",
+          "tr",
+          "transformers",
+          "uk",
+          "vi",
+          "zh"
+        ],
+        "model_card_url": "https://huggingface.co/CohereLabs/aya-expanse-8b",
+        "api_url": "https://huggingface.co/api/models/CohereLabs/aya-expanse-8b"
+      }
+    },
+    {
+      "model_id": "Metric-AI/armenian-text-embeddings-2-base",
+      "required": true,
+      "reference": false,
+      "seeded_backend_count": 1,
+      "seeded_backend_xml_ids": [
+        "ai_backend_ate2_embeddings"
+      ],
+      "roles": [
+        "embedding"
+      ],
+      "backend_types": [
+        "local_model"
+      ],
+      "all_seeded_backends_blocked": true,
+      "metadata": {
+        "model_id": "Metric-AI/armenian-text-embeddings-2-base",
+        "lookup_status": "found",
+        "http_status": 200,
+        "sha": "353072cad8fe3400feb2d78891a465763a959e13",
+        "last_modified": "2026-03-25T06:21:45.000Z",
+        "pipeline_tag": "feature-extraction",
+        "library_name": "transformers",
+        "private": false,
+        "gated": false,
+        "disabled": false,
+        "downloads": 62,
+        "likes": 3,
+        "tag_count": 16,
+        "tags": [
+          "ArmBench-TextEmbed",
+          "arxiv:2603.22290",
+          "base_model:finetune:intfloat/multilingual-e5-base",
+          "base_model:intfloat/multilingual-e5-base",
+          "dataset:Metric-AI/reddit_10K_hye",
+          "en",
+          "endpoints_compatible",
+          "feature-extraction",
+          "hy",
+          "license:mit",
+          "region:us",
+          "safetensors",
+          "sentence-transformers",
+          "text-embeddings-inference",
+          "transformers",
+          "xlm-roberta"
+        ],
+        "model_card_url": "https://huggingface.co/Metric-AI/armenian-text-embeddings-2-base",
+        "api_url": "https://huggingface.co/api/models/Metric-AI/armenian-text-embeddings-2-base"
+      }
+    },
+    {
+      "model_id": "Tweeties/tweety-7b-armenian-v24a",
+      "required": true,
+      "reference": false,
+      "seeded_backend_count": 1,
+      "seeded_backend_xml_ids": [
+        "ai_backend_local_armenian_llm"
+      ],
+      "roles": [
+        "generation"
+      ],
+      "backend_types": [
+        "local_model"
+      ],
+      "all_seeded_backends_blocked": true,
+      "metadata": {
+        "model_id": "Tweeties/tweety-7b-armenian-v24a",
+        "lookup_status": "found",
+        "http_status": 200,
+        "sha": "9cf08ff2c8a8185b02c33ebe5f7ef9c508f15500",
+        "last_modified": "2024-05-27T12:04:06.000Z",
+        "pipeline_tag": "text-generation",
+        "library_name": "transformers",
+        "private": false,
+        "gated": false,
+        "disabled": false,
+        "downloads": 6,
+        "likes": 1,
+        "tag_count": 7,
+        "tags": [
+          "endpoints_compatible",
+          "mistral",
+          "region:us",
+          "safetensors",
+          "text-generation",
+          "text-generation-inference",
+          "transformers"
+        ],
+        "model_card_url": "https://huggingface.co/Tweeties/tweety-7b-armenian-v24a",
+        "api_url": "https://huggingface.co/api/models/Tweeties/tweety-7b-armenian-v24a"
+      }
+    },
+    {
+      "model_id": "facebook/nllb-200-distilled-600M",
+      "required": false,
+      "reference": true,
+      "seeded_backend_count": 1,
+      "seeded_backend_xml_ids": [
+        "ai_backend_nllb_translation"
+      ],
+      "roles": [
+        "translation"
+      ],
+      "backend_types": [
+        "local_model"
+      ],
+      "all_seeded_backends_blocked": true,
+      "metadata": {
+        "model_id": "facebook/nllb-200-distilled-600M",
+        "lookup_status": "found",
+        "http_status": 200,
+        "sha": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+        "last_modified": "2024-02-14T17:18:36.000Z",
+        "pipeline_tag": "translation",
+        "library_name": "transformers",
+        "private": false,
+        "gated": false,
+        "disabled": false,
+        "downloads": 1721914,
+        "likes": 929,
+        "tag_count": 206,
+        "tags": [
+          "ace",
+          "acm",
+          "acq",
+          "aeb",
+          "af",
+          "ajp",
+          "ak",
+          "als",
+          "am",
+          "apc",
+          "ar",
+          "ars",
+          "ary",
+          "arz",
+          "as",
+          "ast",
+          "awa",
+          "ayr",
+          "azb",
+          "azj",
+          "ba",
+          "ban",
+          "be",
+          "bem",
+          "bg",
+          "bho",
+          "bjn",
+          "bm",
+          "bn",
+          "bo",
+          "bs",
+          "bug",
+          "ca",
+          "ceb",
+          "cjk",
+          "ckb",
+          "crh",
+          "cs",
+          "cy",
+          "da"
+        ],
+        "model_card_url": "https://huggingface.co/facebook/nllb-200-distilled-600M",
+        "api_url": "https://huggingface.co/api/models/facebook/nllb-200-distilled-600M"
+      }
+    },
+    {
+      "model_id": "google/gemma-4-31B-it",
+      "required": false,
+      "reference": true,
+      "seeded_backend_count": 1,
+      "seeded_backend_xml_ids": [
+        "ai_backend_gemma4_31b_huggingface"
+      ],
+      "roles": [
+        "fallback_generation"
+      ],
+      "backend_types": [
+        "huggingface_inference"
+      ],
+      "all_seeded_backends_blocked": true,
+      "metadata": {
+        "model_id": "google/gemma-4-31B-it",
+        "lookup_status": "found",
+        "http_status": 200,
+        "sha": "3548789868c5356dbf307c98e6f609007b82b3eb",
+        "last_modified": "2026-06-03T08:50:40.000Z",
+        "pipeline_tag": "image-text-to-text",
+        "library_name": "transformers",
+        "private": false,
+        "gated": false,
+        "disabled": false,
+        "downloads": 11203982,
+        "likes": 3119,
+        "tag_count": 12,
+        "tags": [
+          "base_model:finetune:google/gemma-4-31B",
+          "base_model:google/gemma-4-31B",
+          "conversational",
+          "deploy:azure",
+          "endpoints_compatible",
+          "eval-results",
+          "gemma4",
+          "image-text-to-text",
+          "license:apache-2.0",
+          "region:us",
+          "safetensors",
+          "transformers"
+        ],
+        "model_card_url": "https://huggingface.co/google/gemma-4-31B-it",
+        "api_url": "https://huggingface.co/api/models/google/gemma-4-31B-it"
+      }
+    },
+    {
+      "model_id": "google/gemma-4-E2B-it",
+      "required": false,
+      "reference": true,
+      "seeded_backend_count": 2,
+      "seeded_backend_xml_ids": [
+        "ai_backend_gemma4_e2b_local",
+        "ai_backend_gemma4_e2b_huggingface"
+      ],
+      "roles": [
+        "generation"
+      ],
+      "backend_types": [
+        "huggingface_inference",
+        "local_model"
+      ],
+      "all_seeded_backends_blocked": true,
+      "metadata": {
+        "model_id": "google/gemma-4-E2B-it",
+        "lookup_status": "found",
+        "http_status": 200,
+        "sha": "70af34e20bd4b7a91f0de6b22675850c43922a03",
+        "last_modified": "2026-06-03T08:47:10.000Z",
+        "pipeline_tag": "any-to-any",
+        "library_name": "transformers",
+        "private": false,
+        "gated": false,
+        "disabled": false,
+        "downloads": 2327385,
+        "likes": 796,
+        "tag_count": 12,
+        "tags": [
+          "any-to-any",
+          "base_model:finetune:google/gemma-4-E2B",
+          "base_model:google/gemma-4-E2B",
+          "deploy:azure",
+          "endpoints_compatible",
+          "eval-results",
+          "gemma4",
+          "image-text-to-text",
+          "license:apache-2.0",
+          "region:us",
+          "safetensors",
+          "transformers"
+        ],
+        "model_card_url": "https://huggingface.co/google/gemma-4-E2B-it",
+        "api_url": "https://huggingface.co/api/models/google/gemma-4-E2B-it"
+      }
+    },
+    {
+      "model_id": "google/gemma-4-E2B-it-qat-q4_0-gguf",
+      "required": false,
+      "reference": true,
+      "seeded_backend_count": 1,
+      "seeded_backend_xml_ids": [
+        "ai_backend_gemma4_e2b_gguf_local"
+      ],
+      "roles": [
+        "fallback_generation"
+      ],
+      "backend_types": [
+        "local_model"
+      ],
+      "all_seeded_backends_blocked": true,
+      "metadata": {
+        "model_id": "google/gemma-4-E2B-it-qat-q4_0-gguf",
+        "lookup_status": "found",
+        "http_status": 200,
+        "sha": "1894d1fc0a19d86697abd40483f5983c867df03f",
+        "last_modified": "2026-06-05T15:48:49.000Z",
+        "pipeline_tag": "any-to-any",
+        "library_name": "transformers",
+        "private": false,
+        "gated": false,
+        "disabled": false,
+        "downloads": 338401,
+        "likes": 70,
+        "tag_count": 9,
+        "tags": [
+          "any-to-any",
+          "base_model:google/gemma-4-E2B-it-qat-q4_0-unquantized",
+          "base_model:quantized:google/gemma-4-E2B-it-qat-q4_0-unquantized",
+          "conversational",
+          "endpoints_compatible",
+          "gguf",
+          "license:apache-2.0",
+          "region:us",
+          "transformers"
+        ],
+        "model_card_url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf",
+        "api_url": "https://huggingface.co/api/models/google/gemma-4-E2B-it-qat-q4_0-gguf"
+      }
+    },
+    {
+      "model_id": "google/gemma-4-E4B-it",
+      "required": false,
+      "reference": true,
+      "seeded_backend_count": 1,
+      "seeded_backend_xml_ids": [
+        "ai_backend_gemma4_e4b_huggingface"
+      ],
+      "roles": [
+        "fallback_generation"
+      ],
+      "backend_types": [
+        "huggingface_inference"
+      ],
+      "all_seeded_backends_blocked": true,
+      "metadata": {
+        "model_id": "google/gemma-4-E4B-it",
+        "lookup_status": "found",
+        "http_status": 200,
+        "sha": "fee6332c1abaafb77f6f9624236c63aa2f1d0187",
+        "last_modified": "2026-06-03T08:48:25.000Z",
+        "pipeline_tag": "any-to-any",
+        "library_name": "transformers",
+        "private": false,
+        "gated": false,
+        "disabled": false,
+        "downloads": 5414633,
+        "likes": 1332,
+        "tag_count": 12,
+        "tags": [
+          "any-to-any",
+          "base_model:finetune:google/gemma-4-E4B",
+          "base_model:google/gemma-4-E4B",
+          "deploy:azure",
+          "endpoints_compatible",
+          "eval-results",
+          "gemma4",
+          "image-text-to-text",
+          "license:apache-2.0",
+          "region:us",
+          "safetensors",
+          "transformers"
+        ],
+        "model_card_url": "https://huggingface.co/google/gemma-4-E4B-it",
+        "api_url": "https://huggingface.co/api/models/google/gemma-4-E4B-it"
+      }
+    }
+  ],
+  "safety": {
+    "metadata_only": true,
+    "hf_model_card_api_only": true,
+    "downloads_model_files": false,
+    "calls_inference_api": false,
+    "runs_model_calls": false,
+    "reads_credentials": false,
+    "stores_credentials": false,
+    "activates_ai_backends": false,
+    "approves_ai_provider_policy": false,
+    "creates_odoo_records": false,
+    "writes_odoo_database": false,
+    "crawls_sources": false,
+    "indexes_sources": false,
+    "creates_rag_snippets": false,
+    "posts_journals": false,
+    "files_submissions": false
+  }
+}

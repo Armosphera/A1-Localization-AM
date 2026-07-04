@@ -1,0 +1,175 @@
+{
+  "answer_body_filled": false,
+  "answer_key_count": 9,
+  "answer_template": {
+    "answers": {
+      "approval_status": "",
+      "approved_mapping_rows": "",
+      "employee_withholding_rate_confirmed": "",
+      "profit_tax_rate_confirmed": "",
+      "provider_contract_status": "",
+      "reviewer_name": "",
+      "src_reference_urls": "",
+      "src_schema_version": "",
+      "vat_rate_confirmed": ""
+    },
+    "blocking_gates": [
+      "tax_report_cpa_approval_gate"
+    ],
+    "decision_id": "tax_einvoice_review",
+    "evidence": "",
+    "owner_notes": "",
+    "source_kind": "operator_supplied",
+    "title": "Approve tax mappings and e-invoice submission scope"
+  },
+  "blocking_gates": [
+    "tax_report_cpa_approval_gate"
+  ],
+  "decision_id": "tax_einvoice_review",
+  "filled_answer_count": 0,
+  "gate_names": [
+    "tax_report_cpa_approval_gate",
+    "tax_return_audit_only_gate",
+    "einvoice_local_generator_gate"
+  ],
+  "generated_at": "2026-07-04T03:14:04.812565+00:00",
+  "live_evidence": {
+    "decision_board_summary": "Tax mappings: 11; active: 11; required/approved/needs review: 11/0/11; VAT/profit/withholding: 6/4/1; metadata/account reports/blocks production: 11/0/11; tax returns: 0; reviewed/unblocked/filing attempted: 0/0/0; filed state options: 0; return report actions/templates/wizards: 3/3/3; e-invoice documents: 0; operator uploads: 0; unblocked/SRC/PKI/provider attempts: 0/0/0/0; e-invoice models/wizard/safety fields: 1/1/1/1/6; next: cpa_src_review",
+    "einvoice": {},
+    "tax_report_mappings": {
+      "account_report_implemented": "0",
+      "active": "11",
+      "approved": "0",
+      "blocks_production": "11",
+      "employee_income_tax": "1",
+      "metadata_only": "11",
+      "needs_cpa_review": "11",
+      "profit_tax": "4",
+      "query_ok": true,
+      "required_for_certification": "11",
+      "total": "11",
+      "vat": "6",
+      "with_account_codes": "11",
+      "with_tax_template_ids": "7"
+    },
+    "tax_returns": {}
+  },
+  "overall_status": "development_ready_blocked_by_owner_gates",
+  "question": "Who will approve VAT/profit/withholding mappings and SRC e-invoice schema/provider requirements before any production filing or submission path?",
+  "questions": [
+    {
+      "answer_kind": "text",
+      "example_answer": "CPA reviewer / Armenian tax counsel",
+      "guidance": "Capture role/name metadata only; avoid personal contact details in this packet.",
+      "key": "reviewer_name",
+      "question": "Who is the CPA/legal/SRC reviewer for the tax and e-invoice gate?",
+      "required_for_src_review": true,
+      "required_for_tax_review": true,
+      "sequence": 10
+    },
+    {
+      "answer_kind": "boolean_or_text",
+      "example_answer": "yes - evidence reference only",
+      "guidance": "Reference the reviewed mapping rows and current Armenian tax-law source.",
+      "key": "vat_rate_confirmed",
+      "question": "Has the VAT mapping and rate basis been confirmed?",
+      "required_for_src_review": false,
+      "required_for_tax_review": true,
+      "sequence": 11
+    },
+    {
+      "answer_kind": "boolean_or_text",
+      "example_answer": "yes - evidence reference only",
+      "guidance": "Reference the reviewed mapping rows and current Armenian tax-law source.",
+      "key": "profit_tax_rate_confirmed",
+      "question": "Has the profit-tax mapping and rate basis been confirmed?",
+      "required_for_src_review": false,
+      "required_for_tax_review": true,
+      "sequence": 12
+    },
+    {
+      "answer_kind": "boolean_or_text",
+      "example_answer": "yes - evidence reference only",
+      "guidance": "Reference the reviewed mapping rows and current Armenian tax-law source.",
+      "key": "employee_withholding_rate_confirmed",
+      "question": "Has the employee withholding mapping and rate basis been confirmed?",
+      "required_for_src_review": false,
+      "required_for_tax_review": true,
+      "sequence": 13
+    },
+    {
+      "answer_kind": "reference_list",
+      "example_answer": "arlis.am/...; petekamutner.am/...",
+      "guidance": "Use URLs or private evidence references; do not paste copyrighted source text.",
+      "key": "src_reference_urls",
+      "question": "Which SRC/legal references support the approved tax return and e-invoice scope?",
+      "required_for_src_review": true,
+      "required_for_tax_review": true,
+      "sequence": 14
+    },
+    {
+      "answer_kind": "reference_list",
+      "example_answer": "all 11 current rows reviewed in private packet",
+      "guidance": "List mapping identifiers or a private review artifact reference.",
+      "key": "approved_mapping_rows",
+      "question": "Which tax mapping rows are approved for pilot review?",
+      "required_for_src_review": false,
+      "required_for_tax_review": true,
+      "sequence": 15
+    },
+    {
+      "answer_kind": "text",
+      "example_answer": "deferred until provider contract",
+      "guidance": "Record the schema/provider version or mark it explicitly deferred.",
+      "key": "src_schema_version",
+      "question": "Which SRC e-invoice schema/provider version was reviewed?",
+      "required_for_src_review": true,
+      "required_for_tax_review": true,
+      "sequence": 16
+    },
+    {
+      "answer_kind": "selection",
+      "example_answer": "under_review",
+      "guidance": "Use not_started, under_review, approved_for_pilot, or deferred.",
+      "key": "provider_contract_status",
+      "question": "What is the e-invoice provider/SRC integration contract status?",
+      "required_for_src_review": true,
+      "required_for_tax_review": true,
+      "sequence": 17
+    },
+    {
+      "answer_kind": "selection",
+      "example_answer": "blocked",
+      "guidance": "Use blocked, approved_for_review, approved_for_pilot, or rejected_with_changes.",
+      "key": "approval_status",
+      "question": "What is the approval status for this tax/e-invoice gate?",
+      "required_for_src_review": true,
+      "required_for_tax_review": true,
+      "sequence": 18
+    }
+  ],
+  "recommended_default": "keep_tax_and_einvoice_audit_only_until_cpa_src_review",
+  "required_evidence": "CPA/legal approval for the current VAT/profit/withholding mapping rows plus SRC schema/provider validation before official use. Current evidence is surfaced in the Owner Decision Board with tax-return and e-invoice counters, audit-only return posture, local review-only e-invoice generation, and no filing/submission attempts.",
+  "safe_next_action": "Keep tax returns audit-only and e-invoice generation local review-only.",
+  "safety": {
+    "approves_tax_mappings": false,
+    "blank_template": true,
+    "calls_external_services": false,
+    "clears_owner_gates": false,
+    "creates_odoo_records": false,
+    "files_tax_returns": false,
+    "generates_official_einvoice": false,
+    "implements_account_reports": false,
+    "posts_journals": false,
+    "read_only": true,
+    "runs_model_calls": false,
+    "signs_einvoices": false,
+    "stores_filled_answer_bodies": false,
+    "submits_einvoices": false,
+    "unblocks_tax_returns": false
+  },
+  "source_kind": "operator_supplied",
+  "source_owner_decision_packet_generated_at": "2026-07-04T03:14:04.812381+00:00",
+  "source_sync_check_generated_at": "2026-07-04T03:13:49.797906+00:00",
+  "title": "Approve tax mappings and e-invoice submission scope"
+}

@@ -1,0 +1,1142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="operator_checklist_list" model="ir.ui.view">
+            <field name="name">l10n_am_oc.item.list</field>
+            <field name="model">l10n_am_oc.item</field>
+            <field name="arch" type="xml">
+                <list decoration-danger="state == 'blocked'" decoration-muted="state == 'done'" decoration-success="state == 'in_progress'">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="category"/>
+                    <field name="target_module"/>
+                    <field name="state"/>
+                    <field name="priority" widget="priority"/>
+                    <field name="answer_key_count"/>
+                    <field name="blocking_gate"/>
+                    <field name="due_date"/>
+                    <field name="owner"/>
+                    <field name="opened_at"/>
+                    <field name="closed_at"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="operator_checklist_form" model="ir.ui.view">
+            <field name="name">l10n_am_oc.item.form</field>
+            <field name="model">l10n_am_oc.item</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_open_answer_intake_wizard" type="object"
+                                string="Import Answer Preview"
+                                invisible="not answer_key_text"/>
+                        <button name="action_start" type="object"
+                                string="Start"
+                                invisible="state in ('in_progress', 'done')"/>
+                        <button name="action_block" type="object"
+                                string="Block"
+                                invisible="state == 'done'"/>
+                        <button name="action_done" type="object"
+                                string="Mark Done"
+                                class="oe_highlight"
+                                invisible="state == 'done'"/>
+                        <button name="action_reopen" type="object"
+                                string="Reopen"
+                                invisible="state == 'open'"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="open,in_progress,blocked,done"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="category"/>
+                                <field name="target_module"/>
+                                <field name="blocking_gate"/>
+                                <field name="priority" widget="priority"/>
+                            </group>
+                            <group>
+                                <field name="owner"/>
+                                <field name="due_date"/>
+                                <field name="opened_at" readonly="1"/>
+                                <field name="closed_at" readonly="1"/>
+                                <field name="answer_key_count" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Description">
+                                <field name="description" nolabel="1"
+                                       placeholder="Detail the action item, what blocks it, and what's needed to unblock."/>
+                            </page>
+                            <page string="Answer Request">
+                                <group>
+                                    <field name="answer_key_text"
+                                           placeholder="One required answer key per line."/>
+                                    <field name="evidence_required"/>
+                                    <field name="completion_criteria"/>
+                                    <field name="safety_notes"/>
+                                </group>
+                            </page>
+                            <page string="Blank Template">
+                                <field name="answer_template_json" nolabel="1" readonly="1"/>
+                            </page>
+                            <page string="Safety Flags">
+                                <group>
+                                    <field name="accounting_mutation_allowed"/>
+                                    <field name="external_service_call_allowed"/>
+                                    <field name="production_action_allowed"/>
+                                </group>
+                            </page>
+                            <page string="Notes">
+                                <field name="notes" nolabel="1"
+                                       placeholder="Free-form tracking notes — what changed since the item was opened, who's working on it, etc."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="operator_checklist_search" model="ir.ui.view">
+            <field name="name">l10n_am_oc.item.search</field>
+            <field name="model">l10n_am_oc.item</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="target_module"/>
+                    <field name="blocking_gate"/>
+                    <filter name="open" string="Open"
+                            domain="[('state', '=', 'open')]"/>
+                    <filter name="in_progress" string="In progress"
+                            domain="[('state', '=', 'in_progress')]"/>
+                    <filter name="blocked" string="Blocked"
+                            domain="[('state', '=', 'blocked')]"/>
+                    <filter name="done" string="Done"
+                            domain="[('state', '=', 'done')]"/>
+                    <filter name="cat_chart" string="Chart" domain="[('category', '=', 'chart')]"/>
+                    <filter name="cat_tax" string="Tax" domain="[('category', '=', 'tax')]"/>
+                    <filter name="cat_einvoice" string="E-invoice" domain="[('category', '=', 'e_invoice')]"/>
+                    <filter name="cat_external_finance" string="External Finance" domain="[('category', '=', 'external_finance')]"/>
+                    <filter name="cat_ai" string="AI" domain="[('category', '=', 'ai')]"/>
+                    <filter name="cat_oca" string="OCA" domain="[('category', '=', 'oca')]"/>
+                    <filter name="cat_payroll" string="Payroll" domain="[('category', '=', 'payroll')]"/>
+                    <filter name="pri_high" string="High priority" domain="[('priority', '=', '2')]"/>
+                    <filter name="has_answer_keys" string="Has answer keys" domain="[('answer_key_text', '!=', False)]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="operator_checklist_action" model="ir.actions.act_window">
+            <field name="name">Operator Checklist</field>
+            <field name="res_model">l10n_am_oc.item</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="operator_checklist_search"/>
+        </record>
+
+        <record id="operator_answer_request_action" model="ir.actions.act_window">
+            <field name="name">Current Answer Requests</field>
+            <field name="res_model">l10n_am_oc.item</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('state', '!=', 'done'), ('answer_key_text', '!=', False)]</field>
+            <field name="search_view_id" ref="operator_checklist_search"/>
+            <field name="context">{'search_default_open': 1, 'search_default_has_answer_keys': 1}</field>
+        </record>
+
+        <record id="operator_dashboard_list" model="ir.ui.view">
+            <field name="name">l10n_am_oc.dashboard.list</field>
+            <field name="model">l10n_am_oc.dashboard</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0">
+                    <field name="name"/>
+                    <field name="readiness_status"/>
+                    <field name="current_answer_request_count"/>
+                    <field name="answer_key_count_total"/>
+                    <field name="bundle_count"/>
+                    <field name="ready_bundle_preview_count"/>
+                    <field name="operator_ready_bundle_preview_count"/>
+                    <field name="synthetic_ready_bundle_preview_count"/>
+                    <field name="owner_evidence_ready"/>
+                    <field name="unsafe_intake_preview_count"/>
+                    <field name="snapshot_at"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="operator_dashboard_form" model="ir.ui.view">
+            <field name="name">l10n_am_oc.dashboard.form</field>
+            <field name="model">l10n_am_oc.dashboard</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_current_answer_requests" type="object"
+                                string="Open Answer Requests"/>
+                        <button name="action_open_answer_bundles" type="object"
+                                string="Open Answer Bundles"/>
+                        <button name="action_open_bundle_intake_previews" type="object"
+                                string="Open Bundle Previews"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="snapshot_at"/>
+                                <field name="readiness_status"/>
+                                <field name="owner_evidence_ready"/>
+                                <field name="next_action"/>
+                            </group>
+                            <group>
+                                <field name="item_count"/>
+                                <field name="open_item_count"/>
+                                <field name="in_progress_item_count"/>
+                                <field name="blocked_item_count"/>
+                                <field name="done_item_count"/>
+                                <field name="high_priority_count"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Answer Requests">
+                                <group>
+                                    <field name="current_answer_request_count"/>
+                                    <field name="answer_key_count_total"/>
+                                    <field name="evidence_request_count"/>
+                                    <field name="blocking_gate_count"/>
+                                    <field name="external_first_source_request_count"/>
+                                    <field name="unsafe_answer_request_count"/>
+                                </group>
+                            </page>
+                            <page string="Bundles">
+                                <group>
+                                    <field name="bundle_count"/>
+                                    <field name="latest_bundle_id"/>
+                                    <field name="latest_bundle_item_count"/>
+                                    <field name="latest_bundle_answer_key_count_total"/>
+                                </group>
+                            </page>
+                            <page string="Previews">
+                                <group>
+                                    <field name="single_intake_preview_count"/>
+                                    <field name="ready_single_intake_preview_count"/>
+                                    <field name="bundle_intake_preview_count"/>
+                                    <field name="ready_bundle_preview_count"/>
+                                    <field name="operator_ready_bundle_preview_count"/>
+                                    <field name="synthetic_ready_bundle_preview_count"/>
+                                    <field name="latest_bundle_intake_id"/>
+                                    <field name="latest_bundle_intake_source_kind"/>
+                                </group>
+                            </page>
+                            <page string="Safety">
+                                <group>
+                                    <field name="answer_body_stored"/>
+                                    <field name="accounting_mutation_allowed"/>
+                                    <field name="accounting_mutation_attempted"/>
+                                    <field name="external_service_call_attempted"/>
+                                    <field name="production_action_attempted"/>
+                                    <field name="unsafe_intake_preview_count"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="operator_dashboard_search" model="ir.ui.view">
+            <field name="name">l10n_am_oc.dashboard.search</field>
+            <field name="model">l10n_am_oc.dashboard</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <filter name="operator_answers_ready" string="Operator answers ready"
+                            domain="[('readiness_status', '=', 'operator_answers_ready')]"/>
+                    <filter name="synthetic_proof_only" string="Synthetic proof only"
+                            domain="[('readiness_status', '=', 'synthetic_proof_only')]"/>
+                    <filter name="bundle_generated" string="Bundle generated"
+                            domain="[('readiness_status', '=', 'bundle_generated')]"/>
+                    <filter name="collect_answers" string="Collect answers"
+                            domain="[('readiness_status', '=', 'collect_answers')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="operator_dashboard_action" model="ir.actions.act_window">
+            <field name="name">Owner Readiness Dashboard</field>
+            <field name="res_model">l10n_am_oc.dashboard</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="operator_dashboard_search"/>
+        </record>
+
+        <record id="operator_notification_rollup_list" model="ir.ui.view">
+            <field name="name">l10n_am_oc.notification.rollup.list</field>
+            <field name="model">l10n_am_oc.notification.rollup</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0"
+                      decoration-danger="notification_status == 'overdue'"
+                      decoration-warning="notification_status in ('due_soon', 'collect_answers')">
+                    <field name="name"/>
+                    <field name="notification_status"/>
+                    <field name="open_item_count"/>
+                    <field name="high_priority_open_count"/>
+                    <field name="overdue_item_count"/>
+                    <field name="due_soon_item_count"/>
+                    <field name="no_due_date_item_count"/>
+                    <field name="current_answer_request_count"/>
+                    <field name="external_first_source_request_count"/>
+                    <field name="unsafe_answer_request_count"/>
+                    <field name="snapshot_at"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="operator_notification_rollup_form" model="ir.ui.view">
+            <field name="name">l10n_am_oc.notification.rollup.form</field>
+            <field name="model">l10n_am_oc.notification.rollup</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_overdue_items" type="object"
+                                string="Open Overdue"/>
+                        <button name="action_open_due_soon_items" type="object"
+                                string="Open Due Soon"/>
+                        <button name="action_open_answer_requests" type="object"
+                                string="Open Answer Requests"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="snapshot_at"/>
+                                <field name="today"/>
+                                <field name="notification_status"/>
+                                <field name="next_action"/>
+                            </group>
+                            <group>
+                                <field name="open_item_count"/>
+                                <field name="high_priority_open_count"/>
+                                <field name="overdue_item_count"/>
+                                <field name="due_soon_item_count"/>
+                                <field name="no_due_date_item_count"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Answer Requests">
+                                <group>
+                                    <field name="current_answer_request_count"/>
+                                    <field name="external_first_source_request_count"/>
+                                    <field name="blocking_gate_count"/>
+                                </group>
+                            </page>
+                            <page string="Safety">
+                                <group>
+                                    <field name="sends_email"/>
+                                    <field name="creates_activity"/>
+                                    <field name="clears_owner_gate"/>
+                                    <field name="accounting_mutation_allowed"/>
+                                    <field name="external_service_call_allowed"/>
+                                    <field name="production_action_allowed"/>
+                                    <field name="unsafe_answer_request_count"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="operator_notification_rollup_search" model="ir.ui.view">
+            <field name="name">l10n_am_oc.notification.rollup.search</field>
+            <field name="model">l10n_am_oc.notification.rollup</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <filter name="overdue" string="Overdue"
+                            domain="[('notification_status', '=', 'overdue')]"/>
+                    <filter name="due_soon" string="Due soon"
+                            domain="[('notification_status', '=', 'due_soon')]"/>
+                    <filter name="collect_answers" string="Collect answers"
+                            domain="[('notification_status', '=', 'collect_answers')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="operator_notification_rollup_action" model="ir.actions.act_window">
+            <field name="name">Notification Rollup</field>
+            <field name="res_model">l10n_am_oc.notification.rollup</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="operator_notification_rollup_search"/>
+        </record>
+
+        <record id="operator_evidence_handoff_list" model="ir.ui.view">
+            <field name="name">l10n_am_oc.evidence.handoff.list</field>
+            <field name="model">l10n_am_oc.evidence.handoff</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0"
+                      decoration-warning="handoff_status in ('needs_bundle', 'needs_operator_bundle')"
+                      decoration-success="handoff_status in ('single_preview_ready', 'operator_bundle_ready')">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="category"/>
+                    <field name="handoff_status"/>
+                    <field name="answer_key_count"/>
+                    <field name="requires_private_reference"/>
+                    <field name="latest_bundle_contains_item"/>
+                    <field name="operator_ready_bundle_preview_count"/>
+                    <field name="synthetic_ready_bundle_preview_count"/>
+                    <field name="snapshot_at"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="operator_evidence_handoff_form" model="ir.ui.view">
+            <field name="name">l10n_am_oc.evidence.handoff.form</field>
+            <field name="model">l10n_am_oc.evidence.handoff</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_item" type="object"
+                                string="Open Item"/>
+                        <button name="action_open_latest_bundle" type="object"
+                                string="Open Bundle"/>
+                        <button name="action_open_single_previews" type="object"
+                                string="Open Single Previews"/>
+                        <button name="action_open_bundle_previews" type="object"
+                                string="Open Bundle Previews"/>
+                        <field name="handoff_status" widget="statusbar"
+                               statusbar_visible="needs_bundle,needs_operator_bundle,single_preview_ready,operator_bundle_ready"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="sequence"/>
+                                <field name="item_id"/>
+                                <field name="name"/>
+                                <field name="category"/>
+                                <field name="target_module"/>
+                                <field name="item_state"/>
+                                <field name="priority" widget="priority"/>
+                                <field name="blocking_gate"/>
+                            </group>
+                            <group>
+                                <field name="answer_key_count"/>
+                                <field name="requires_private_reference"/>
+                                <field name="latest_bundle_id"/>
+                                <field name="latest_bundle_line_id"/>
+                                <field name="latest_bundle_contains_item"/>
+                                <field name="latest_single_preview_id"/>
+                                <field name="latest_single_preview_status"/>
+                                <field name="snapshot_at"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Collection">
+                                <group>
+                                    <field name="safe_collection_instruction"/>
+                                    <field name="evidence_required"/>
+                                    <field name="completion_criteria"/>
+                                </group>
+                            </page>
+                            <page string="Preview Evidence">
+                                <group>
+                                    <field name="latest_bundle_payload_hash"/>
+                                    <field name="latest_single_preview_hash"/>
+                                    <field name="operator_ready_bundle_preview_count"/>
+                                    <field name="synthetic_ready_bundle_preview_count"/>
+                                </group>
+                            </page>
+                            <page string="Safety">
+                                <group>
+                                    <field name="stores_answer_body"/>
+                                    <field name="creates_odoo_record"/>
+                                    <field name="clears_owner_gate"/>
+                                    <field name="accounting_mutation_allowed"/>
+                                    <field name="external_service_call_allowed"/>
+                                    <field name="production_action_allowed"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="operator_evidence_handoff_search" model="ir.ui.view">
+            <field name="name">l10n_am_oc.evidence.handoff.search</field>
+            <field name="model">l10n_am_oc.evidence.handoff</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="category"/>
+                    <field name="blocking_gate"/>
+                    <filter name="needs_bundle" string="Needs bundle"
+                            domain="[('handoff_status', '=', 'needs_bundle')]"/>
+                    <filter name="needs_operator_bundle" string="Needs operator bundle"
+                            domain="[('handoff_status', '=', 'needs_operator_bundle')]"/>
+                    <filter name="ready" string="Ready"
+                            domain="[('handoff_status', 'in', ('single_preview_ready', 'operator_bundle_ready'))]"/>
+                    <filter name="private_reference" string="Private reference"
+                            domain="[('requires_private_reference', '=', True)]"/>
+                    <filter name="external_finance" string="External Finance"
+                            domain="[('category', '=', 'external_finance')]"/>
+                    <filter name="ai" string="AI"
+                            domain="[('category', '=', 'ai')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="operator_evidence_handoff_action" model="ir.actions.act_window">
+            <field name="name">Evidence Handoff Queue</field>
+            <field name="res_model">l10n_am_oc.evidence.handoff</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="operator_evidence_handoff_search"/>
+        </record>
+
+        <record id="operator_decision_board_list" model="ir.ui.view">
+            <field name="name">l10n_am_oc.decision.board.list</field>
+            <field name="model">l10n_am_oc.decision.board</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0"
+                      decoration-danger="status == 'blocked'"
+                      decoration-success="status == 'ready_for_review'">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="status"/>
+                    <field name="answer_key_count"/>
+                    <field name="blocked_gate_count"/>
+                    <field name="open_related_item_count"/>
+                    <field name="related_preview_count"/>
+                    <field name="evidence_ready"/>
+                    <field name="evidence_summary" optional="hide"/>
+                    <field name="snapshot_at"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="operator_decision_board_form" model="ir.ui.view">
+            <field name="name">l10n_am_oc.decision.board.form</field>
+            <field name="model">l10n_am_oc.decision.board</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_related_items" type="object"
+                                string="Open Related Evidence"/>
+                        <field name="status" widget="statusbar"
+                               statusbar_visible="blocked,ready_for_review"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="sequence"/>
+                                <field name="decision_key"/>
+                                <field name="name"/>
+                                <field name="recommended_default"/>
+                                <field name="snapshot_at"/>
+                            </group>
+                            <group>
+                                <field name="answer_key_count"/>
+                                <field name="blocked_gate_count"/>
+                                <field name="related_item_count"/>
+                                <field name="open_related_item_count"/>
+                                <field name="related_preview_count"/>
+                                <field name="evidence_ready"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Question">
+                                <field name="question" nolabel="1"/>
+                            </page>
+                            <page string="Evidence">
+                                <group>
+                                    <field name="required_evidence"/>
+                                    <field name="safe_next_action"/>
+                                    <field name="evidence_summary"/>
+                                    <field name="blocking_gate_text"/>
+                                </group>
+                            </page>
+                            <page string="Answer Keys">
+                                <field name="answer_key_text" nolabel="1"/>
+                            </page>
+                            <page string="Safety">
+                                <group>
+                                    <field name="stores_answer_body"/>
+                                    <field name="creates_odoo_record"/>
+                                    <field name="clears_owner_gate"/>
+                                    <field name="accounting_mutation_allowed"/>
+                                    <field name="external_service_call_allowed"/>
+                                    <field name="production_action_allowed"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="operator_decision_board_search" model="ir.ui.view">
+            <field name="name">l10n_am_oc.decision.board.search</field>
+            <field name="model">l10n_am_oc.decision.board</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="decision_key"/>
+                    <field name="blocking_gate_text"/>
+                    <filter name="blocked" string="Blocked"
+                            domain="[('status', '=', 'blocked')]"/>
+                    <filter name="ready_for_review" string="Ready for review"
+                            domain="[('status', '=', 'ready_for_review')]"/>
+                    <filter name="evidence_ready" string="Evidence ready"
+                            domain="[('evidence_ready', '=', True)]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="operator_decision_board_action" model="ir.actions.act_window">
+            <field name="name">Owner Decision Board</field>
+            <field name="res_model">l10n_am_oc.decision.board</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="operator_decision_board_search"/>
+        </record>
+
+        <record id="operator_answer_intake_list" model="ir.ui.view">
+            <field name="name">l10n_am_oc.answer.intake.list</field>
+            <field name="model">l10n_am_oc.answer.intake</field>
+            <field name="arch" type="xml">
+                <list decoration-danger="validation_status == 'invalid_json'"
+                      decoration-warning="validation_status in ('missing_answers', 'missing_evidence')"
+                      decoration-success="validation_status == 'ready_for_review'"
+                      create="0" edit="0">
+                    <field name="received_at"/>
+                    <field name="item_id"/>
+                    <field name="category"/>
+                    <field name="target_module"/>
+                    <field name="validation_status"/>
+                    <field name="answer_key_count"/>
+                    <field name="answered_key_count"/>
+                    <field name="missing_key_count"/>
+                    <field name="unknown_key_count"/>
+                    <field name="evidence_present"/>
+                    <field name="payload_hash"/>
+                    <field name="received_by"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="operator_answer_intake_form" model="ir.ui.view">
+            <field name="name">l10n_am_oc.answer.intake.form</field>
+            <field name="model">l10n_am_oc.answer.intake</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_item" type="object" string="Open Checklist Item"/>
+                        <field name="validation_status" widget="statusbar"
+                               statusbar_visible="invalid_json,missing_answers,missing_evidence,ready_for_review"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="item_id"/>
+                                <field name="category"/>
+                                <field name="target_module"/>
+                                <field name="blocking_gate"/>
+                            </group>
+                            <group>
+                                <field name="received_at"/>
+                                <field name="received_by"/>
+                                <field name="payload_hash"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="answer_key_count"/>
+                            <field name="answered_key_count"/>
+                            <field name="missing_key_count"/>
+                            <field name="unknown_key_count"/>
+                            <field name="evidence_present"/>
+                            <field name="owner_notes_present"/>
+                        </group>
+                        <notebook>
+                            <page string="Missing Keys">
+                                <field name="missing_keys" nolabel="1"/>
+                            </page>
+                            <page string="Unknown Keys">
+                                <field name="unknown_keys" nolabel="1"/>
+                            </page>
+                            <page string="Safety Flags">
+                                <group>
+                                    <field name="payload_stored"/>
+                                    <field name="answer_body_stored"/>
+                                    <field name="accounting_mutation_attempted"/>
+                                    <field name="external_service_call_attempted"/>
+                                    <field name="production_action_attempted"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="operator_answer_intake_search" model="ir.ui.view">
+            <field name="name">l10n_am_oc.answer.intake.search</field>
+            <field name="model">l10n_am_oc.answer.intake</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="item_id"/>
+                    <field name="target_module"/>
+                    <field name="blocking_gate"/>
+                    <field name="payload_hash"/>
+                    <filter name="ready_for_review" string="Ready for review"
+                            domain="[('validation_status', '=', 'ready_for_review')]"/>
+                    <filter name="missing_answers" string="Missing answers"
+                            domain="[('validation_status', '=', 'missing_answers')]"/>
+                    <filter name="missing_evidence" string="Missing evidence"
+                            domain="[('validation_status', '=', 'missing_evidence')]"/>
+                    <filter name="invalid_json" string="Invalid JSON"
+                            domain="[('validation_status', '=', 'invalid_json')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="operator_answer_intake_action" model="ir.actions.act_window">
+            <field name="name">Answer Intake Previews</field>
+            <field name="res_model">l10n_am_oc.answer.intake</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="operator_answer_intake_search"/>
+        </record>
+
+        <record id="operator_answer_intake_wizard_form" model="ir.ui.view">
+            <field name="name">l10n_am_oc.answer.intake.wizard.form</field>
+            <field name="model">l10n_am_oc.answer.intake.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="item_id"/>
+                            <field name="answer_payload"
+                                   placeholder="Paste a filled Current Answer Requests JSON template here."/>
+                        </group>
+                        <footer>
+                            <button name="action_create_preview" type="object"
+                                    string="Create Preview" class="oe_highlight"/>
+                            <button string="Cancel" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="operator_answer_intake_wizard_action" model="ir.actions.act_window">
+            <field name="name">Import Answer Preview</field>
+            <field name="res_model">l10n_am_oc.answer.intake.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="operator_answer_bundle_line_list" model="ir.ui.view">
+            <field name="name">l10n_am_oc.answer.bundle.line.list</field>
+            <field name="model">l10n_am_oc.answer.bundle.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0">
+                    <field name="name"/>
+                    <field name="category"/>
+                    <field name="target_module"/>
+                    <field name="state"/>
+                    <field name="priority" widget="priority"/>
+                    <field name="answer_key_count"/>
+                    <field name="blocking_gate"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="operator_answer_bundle_line_form" model="ir.ui.view">
+            <field name="name">l10n_am_oc.answer.bundle.line.form</field>
+            <field name="model">l10n_am_oc.answer.bundle.line</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_item" type="object" string="Open Checklist Item"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="item_id"/>
+                                <field name="category"/>
+                                <field name="target_module"/>
+                                <field name="state"/>
+                            </group>
+                            <group>
+                                <field name="priority" widget="priority"/>
+                                <field name="answer_key_count"/>
+                                <field name="blocking_gate"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Answer Keys">
+                                <field name="answer_key_text" nolabel="1"/>
+                            </page>
+                            <page string="Evidence">
+                                <field name="evidence_required" nolabel="1"/>
+                            </page>
+                            <page string="Completion">
+                                <field name="completion_criteria" nolabel="1"/>
+                            </page>
+                            <page string="Safety">
+                                <field name="safety_notes" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="operator_answer_bundle_list" model="ir.ui.view">
+            <field name="name">l10n_am_oc.answer.bundle.list</field>
+            <field name="model">l10n_am_oc.answer.bundle</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0">
+                    <field name="generated_at"/>
+                    <field name="name"/>
+                    <field name="item_count"/>
+                    <field name="open_item_count"/>
+                    <field name="high_priority_count"/>
+                    <field name="answer_key_count_total"/>
+                    <field name="blocking_gate_count"/>
+                    <field name="payload_hash"/>
+                    <field name="generated_by"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="operator_answer_bundle_form" model="ir.ui.view">
+            <field name="name">l10n_am_oc.answer.bundle.form</field>
+            <field name="model">l10n_am_oc.answer.bundle</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_bundle_intake_wizard" type="object"
+                                string="Import Bundle Preview"/>
+                        <button name="action_open_lines" type="object" string="Open Lines"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="generated_at"/>
+                                <field name="generated_by"/>
+                                <field name="payload_hash"/>
+                            </group>
+                            <group>
+                                <field name="include_done"/>
+                                <field name="high_priority_only"/>
+                                <field name="item_count"/>
+                                <field name="open_item_count"/>
+                                <field name="high_priority_count"/>
+                                <field name="answer_key_count_total"/>
+                                <field name="evidence_request_count"/>
+                                <field name="blocking_gate_count"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Lines">
+                                <field name="line_ids" nolabel="1"/>
+                            </page>
+                            <page string="Categories">
+                                <field name="category_summary" nolabel="1"/>
+                            </page>
+                            <page string="Blocking Gates">
+                                <field name="blocking_gate_summary" nolabel="1"/>
+                            </page>
+                            <page string="Blank Bundle JSON">
+                                <field name="bundle_payload_json" nolabel="1"/>
+                            </page>
+                            <page string="Safety Flags">
+                                <group>
+                                    <field name="template_payload_stored"/>
+                                    <field name="filled_answer_body_stored"/>
+                                    <field name="accounting_mutation_attempted"/>
+                                    <field name="external_service_call_attempted"/>
+                                    <field name="production_action_attempted"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="operator_answer_bundle_search" model="ir.ui.view">
+            <field name="name">l10n_am_oc.answer.bundle.search</field>
+            <field name="model">l10n_am_oc.answer.bundle</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="payload_hash"/>
+                    <filter name="high_priority_only" string="High priority only"
+                            domain="[('high_priority_only', '=', True)]"/>
+                    <filter name="include_done" string="Includes done"
+                            domain="[('include_done', '=', True)]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="operator_answer_bundle_action" model="ir.actions.act_window">
+            <field name="name">Answer Bundles</field>
+            <field name="res_model">l10n_am_oc.answer.bundle</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="operator_answer_bundle_search"/>
+        </record>
+
+        <record id="operator_answer_bundle_wizard_form" model="ir.ui.view">
+            <field name="name">l10n_am_oc.answer.bundle.wizard.form</field>
+            <field name="model">l10n_am_oc.answer.bundle.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="include_done"/>
+                            <field name="high_priority_only"/>
+                        </group>
+                        <footer>
+                            <button name="action_create_bundle" type="object"
+                                    string="Generate Bundle" class="oe_highlight"/>
+                            <button string="Cancel" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="operator_answer_bundle_wizard_action" model="ir.actions.act_window">
+            <field name="name">Generate Answer Bundle</field>
+            <field name="res_model">l10n_am_oc.answer.bundle.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="operator_answer_bundle_intake_list" model="ir.ui.view">
+            <field name="name">l10n_am_oc.answer.bundle.intake.list</field>
+            <field name="model">l10n_am_oc.answer.bundle.intake</field>
+            <field name="arch" type="xml">
+                <list decoration-danger="validation_status == 'invalid_json'"
+                      decoration-warning="validation_status in ('missing_items', 'missing_answers', 'missing_evidence')"
+                      decoration-success="validation_status == 'ready_for_review'"
+                      create="0" edit="0">
+                    <field name="received_at"/>
+                    <field name="bundle_id"/>
+                    <field name="source_kind"/>
+                    <field name="validation_status"/>
+                    <field name="expected_item_count"/>
+                    <field name="matched_item_count"/>
+                    <field name="missing_item_count"/>
+                    <field name="answer_key_count_total"/>
+                    <field name="answered_key_count_total"/>
+                    <field name="missing_key_count_total"/>
+                    <field name="evidence_present_count"/>
+                    <field name="payload_hash"/>
+                    <field name="received_by"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="operator_answer_bundle_intake_form" model="ir.ui.view">
+            <field name="name">l10n_am_oc.answer.bundle.intake.form</field>
+            <field name="model">l10n_am_oc.answer.bundle.intake</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_bundle" type="object" string="Open Answer Bundle"/>
+                        <field name="validation_status" widget="statusbar"
+                               statusbar_visible="invalid_json,missing_items,missing_answers,missing_evidence,ready_for_review"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="bundle_id"/>
+                                <field name="source_kind"/>
+                                <field name="received_at"/>
+                                <field name="received_by"/>
+                            </group>
+                            <group>
+                                <field name="payload_hash"/>
+                                <field name="source_bundle_hash"/>
+                                <field name="expected_item_count"/>
+                                <field name="matched_item_count"/>
+                                <field name="missing_item_count"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="answer_key_count_total"/>
+                            <field name="answered_key_count_total"/>
+                            <field name="missing_key_count_total"/>
+                            <field name="unknown_key_count_total"/>
+                            <field name="evidence_present_count"/>
+                            <field name="owner_notes_present_count"/>
+                        </group>
+                        <notebook>
+                            <page string="Missing Items">
+                                <field name="missing_items" nolabel="1"/>
+                            </page>
+                            <page string="Missing Keys">
+                                <field name="missing_keys" nolabel="1"/>
+                            </page>
+                            <page string="Unknown Keys">
+                                <field name="unknown_keys" nolabel="1"/>
+                            </page>
+                            <page string="Safety Flags">
+                                <group>
+                                    <field name="payload_stored"/>
+                                    <field name="answer_body_stored"/>
+                                    <field name="accounting_mutation_attempted"/>
+                                    <field name="external_service_call_attempted"/>
+                                    <field name="production_action_attempted"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="operator_answer_bundle_intake_search" model="ir.ui.view">
+            <field name="name">l10n_am_oc.answer.bundle.intake.search</field>
+            <field name="model">l10n_am_oc.answer.bundle.intake</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="bundle_id"/>
+                    <field name="source_kind"/>
+                    <field name="payload_hash"/>
+                    <filter name="operator_supplied" string="Operator supplied"
+                            domain="[('source_kind', '=', 'operator_supplied')]"/>
+                    <filter name="synthetic_proof" string="Synthetic proof"
+                            domain="[('source_kind', '=', 'synthetic_proof')]"/>
+                    <filter name="ready_for_review" string="Ready for review"
+                            domain="[('validation_status', '=', 'ready_for_review')]"/>
+                    <filter name="missing_items" string="Missing items"
+                            domain="[('validation_status', '=', 'missing_items')]"/>
+                    <filter name="missing_answers" string="Missing answers"
+                            domain="[('validation_status', '=', 'missing_answers')]"/>
+                    <filter name="missing_evidence" string="Missing evidence"
+                            domain="[('validation_status', '=', 'missing_evidence')]"/>
+                    <filter name="invalid_json" string="Invalid JSON"
+                            domain="[('validation_status', '=', 'invalid_json')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="operator_answer_bundle_intake_action" model="ir.actions.act_window">
+            <field name="name">Bundle Intake Previews</field>
+            <field name="res_model">l10n_am_oc.answer.bundle.intake</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="operator_answer_bundle_intake_search"/>
+        </record>
+
+        <record id="operator_answer_bundle_intake_wizard_form" model="ir.ui.view">
+            <field name="name">l10n_am_oc.answer.bundle.intake.wizard.form</field>
+            <field name="model">l10n_am_oc.answer.bundle.intake.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="bundle_id"/>
+                            <field name="source_kind"/>
+                            <field name="bundle_payload"
+                                   placeholder="Paste a filled Answer Bundles JSON payload here."/>
+                        </group>
+                        <footer>
+                            <button name="action_create_preview" type="object"
+                                    string="Create Preview" class="oe_highlight"/>
+                            <button string="Cancel" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="operator_answer_bundle_intake_wizard_action" model="ir.actions.act_window">
+            <field name="name">Import Bundle Preview</field>
+            <field name="res_model">l10n_am_oc.answer.bundle.intake.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="l10n_am_oc_menu_root"
+                  name="Operator Checklist"
+                  parent="account.menu_finance_entries"
+                  groups="base.group_user"
+                  sequence="100"/>
+        <menuitem id="l10n_am_oc_dashboard_menu"
+                  name="Owner Readiness Dashboard"
+                  parent="l10n_am_oc_menu_root"
+                  action="operator_dashboard_action"
+                  groups="base.group_user"
+                  sequence="5"/>
+        <menuitem id="l10n_am_oc_notification_rollup_menu"
+                  name="Notification Rollup"
+                  parent="l10n_am_oc_menu_root"
+                  action="operator_notification_rollup_action"
+                  groups="base.group_user"
+                  sequence="7"/>
+        <menuitem id="l10n_am_oc_decision_board_menu"
+                  name="Owner Decision Board"
+                  parent="l10n_am_oc_menu_root"
+                  action="operator_decision_board_action"
+                  groups="base.group_user"
+                  sequence="8"/>
+        <menuitem id="l10n_am_oc_evidence_handoff_menu"
+                  name="Evidence Handoff Queue"
+                  parent="l10n_am_oc_menu_root"
+                  action="operator_evidence_handoff_action"
+                  groups="base.group_user"
+                  sequence="9"/>
+        <menuitem id="l10n_am_oc_items_menu"
+                  name="Checklist Items"
+                  parent="l10n_am_oc_menu_root"
+                  action="operator_checklist_action"
+                  groups="base.group_user"
+                  sequence="10"/>
+        <menuitem id="l10n_am_oc_answer_requests_menu"
+                  name="Current Answer Requests"
+                  parent="l10n_am_oc_menu_root"
+                  action="operator_answer_request_action"
+                  groups="base.group_user"
+                  sequence="20"/>
+        <menuitem id="l10n_am_oc_answer_intake_wizard_menu"
+                  name="Import Answer Preview"
+                  parent="l10n_am_oc_menu_root"
+                  action="operator_answer_intake_wizard_action"
+                  groups="base.group_user"
+                  sequence="30"/>
+        <menuitem id="l10n_am_oc_answer_intake_menu"
+                  name="Answer Intake Previews"
+                  parent="l10n_am_oc_menu_root"
+                  action="operator_answer_intake_action"
+                  groups="base.group_user"
+                  sequence="40"/>
+        <menuitem id="l10n_am_oc_answer_bundle_wizard_menu"
+                  name="Generate Answer Bundle"
+                  parent="l10n_am_oc_menu_root"
+                  action="operator_answer_bundle_wizard_action"
+                  groups="base.group_user"
+                  sequence="50"/>
+        <menuitem id="l10n_am_oc_answer_bundle_menu"
+                  name="Answer Bundles"
+                  parent="l10n_am_oc_menu_root"
+                  action="operator_answer_bundle_action"
+                  groups="base.group_user"
+                  sequence="60"/>
+        <menuitem id="l10n_am_oc_answer_bundle_intake_wizard_menu"
+                  name="Import Bundle Preview"
+                  parent="l10n_am_oc_menu_root"
+                  action="operator_answer_bundle_intake_wizard_action"
+                  groups="base.group_user"
+                  sequence="70"/>
+        <menuitem id="l10n_am_oc_answer_bundle_intake_menu"
+                  name="Bundle Intake Previews"
+                  parent="l10n_am_oc_menu_root"
+                  action="operator_answer_bundle_intake_action"
+                  groups="base.group_user"
+                  sequence="80"/>
+    </data>
+</odoo>

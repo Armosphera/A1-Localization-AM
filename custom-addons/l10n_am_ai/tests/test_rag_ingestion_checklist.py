@@ -1,0 +1,101 @@
+from odoo.exceptions import UserError
+from odoo.tests import TransactionCase, tagged
+
+
+@tagged("post_install", "-at_install", "l10n_am_ai")
+class TestArmeniaAIRAGIngestionChecklist(TransactionCase):
+    """Verify the RAG ingestion checklist is read-only and approval-driven."""
+
+    def test_seeded_sources_are_blocked_without_side_effects(self):
+        source_urls = {
+            "https://www.arlis.am",
+            "https://www.petekamutner.am",
+            "https://www.datalex.am",
+            "https://www.accountant.am",
+        }
+        packets = self.env["l10n_am.ai.source.approval.packet"].search([
+            ("source_id.url", "in", list(source_urls)),
+        ])
+        packets.action_evaluate_packet()
+        self.env.flush_all()
+
+        rows = self.env["l10n_am.ai.rag.ingestion.checklist.line"].search([
+            ("url", "in", list(source_urls)),
+        ])
+
+        self.assertEqual(len(rows), 4)
+        for row in rows:
+            self.assertFalse(row.safe_to_ingest)
+            self.assertEqual(row.packet_state, "blocked")
+            self.assertEqual(row.next_action, "owner_approval")
+            self.assertGreater(row.blocker_count, 0)
+            self.assertFalse(row.source_write_applied)
+            self.assertFalse(row.crawl_allowed)
+            self.assertFalse(row.index_allowed)
+            self.assertFalse(row.crawl_attempted)
+            self.assertFalse(row.index_attempted)
+            self.assertFalse(row.model_calls_attempted)
+            self.assertFalse(row.credentials_stored)
+            self.assertFalse(row.accounting_record_mutation_allowed)
+            self.assertFalse(row.journal_posting_allowed)
+            self.assertFalse(row.filing_submission_allowed)
+
+    def test_ready_packet_creates_safe_metadata_only_checklist_row(self):
+        source = self.env["l10n_am.ai.source"].create({
+            "name": "Temporary checklist approved RAG source",
+            "url": "https://example.test/checklist-approved-rag-source",
+            "source_type": "law",
+            "authority_rank": 1,
+        })
+        packet = self.env["l10n_am.ai.source.approval.packet"].create({
+            "name": "Temporary checklist source approval",
+            "source_id": source.id,
+            "owner_approval_status": "approved",
+            "legal_review_status": "approved",
+            "robots_review_status": "not_required",
+            "storage_policy": "snippets",
+            "crawl_policy": "approved_limited",
+            "index_policy": "approved",
+            "max_pages": 25,
+            "max_depth": 2,
+            "retention_days": 30,
+            "pii_policy_status": "approved",
+            "copyright_policy_status": "approved",
+            "allowed_url_patterns": "https://example.test/checklist-approved-rag-source/*",
+        })
+
+        packet.action_evaluate_packet()
+        packet.action_apply_to_source()
+        self.env.flush_all()
+
+        row = self.env["l10n_am.ai.rag.ingestion.checklist.line"].search([
+            ("source_id", "=", source.id),
+        ])
+
+        self.assertEqual(len(row), 1)
+        self.assertTrue(row.safe_to_ingest)
+        self.assertEqual(row.packet_state, "applied_to_source")
+        self.assertEqual(row.next_action, "ready_for_ingestion")
+        self.assertEqual(row.blocker_count, 0)
+        self.assertTrue(row.source_write_applied)
+        self.assertTrue(row.crawl_allowed)
+        self.assertTrue(row.index_allowed)
+        self.assertFalse(row.crawl_attempted)
+        self.assertFalse(row.index_attempted)
+        self.assertFalse(row.model_calls_attempted)
+        self.assertFalse(row.accounting_record_mutation_allowed)
+        self.assertFalse(row.journal_posting_allowed)
+        self.assertFalse(row.filing_submission_allowed)
+
+    def test_checklist_lines_are_read_only(self):
+        row = self.env["l10n_am.ai.rag.ingestion.checklist.line"].search([], limit=1)
+        self.assertTrue(row)
+
+        with self.assertRaises(UserError):
+            row.write({"name": "Changed"})
+        with self.assertRaises(UserError):
+            row.unlink()
+        with self.assertRaises(UserError):
+            self.env["l10n_am.ai.rag.ingestion.checklist.line"].create({
+                "name": "Manual checklist line",
+            })

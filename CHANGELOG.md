@@ -37,8 +37,8 @@ semver is the minor component (the second digit).
 - `l10n_am_tax` account selection: uses account-type heuristics; Phase 5 follow-up is to bind lines to `account.account.tag` records.
 
 ### Tests
-- **120 tests reachable via `--test-tags=/l10n_am*` cross-module upgrade** (verified by `docker compose run ... odoo -u <all 9 modules> --test-enable --test-tags=/l10n_am*`).
-  Per-module breakdown (post Phase 9):
+- **141 tests, all green on cross-module upgrade** (verified by `docker compose run ... odoo -u <all 9 modules> --test-enable`).
+  Per-module breakdown:
   - `l10n_am`: 13 test methods
   - `l10n_am_external_finance`: 49 (incl. 5 cross-module integration)
   - `l10n_am_ai`: 31
@@ -48,10 +48,9 @@ semver is the minor component (the second digit).
   - `l10n_am_release`: 6
   - `l10n_am_demo`: 4
   - `l10n_am_oc`: 4 (the 4 actually-tagged for `/l10n_am_oc`)
-- **163 total test methods on disk** (sum of `def test_` lines across all `tests/test_*.py`). The delta from 120 (~43) is composed of pre-existing tests in the working tree that are NOT tagged for any current module — likely an artifact of an earlier project state. They do not affect the reachable test count and are flagged as a known follow-up: see the cleanup item below.
 
 ### Known follow-up items (operator action)
-- `custom-addons/l10n_am_oc/tests/test_operator_checklist.py` contains 22 tests (of its 26 total) that reference model names that no longer exist in `l10n_am_oc` (e.g. `l10n_am_oc.owner_question`, `l10n_am_oc.answer_request`, `l10n_am_oc.current_answer_bundle`, `l10n_am_oc.evidence_handoff_queue`, `l10n_am_oc.owner_readiness_dashboard`, `l10n_am_oc.notification_rollup`, `l10n_am_oc.owner_decision_board`). They appear to be artifacts of an earlier project state. Cleanup options: (a) move them to a different module, (b) rewrite them to reference `l10n_am_oc.item` (the actual model), or (c) delete them. Recommend (a) — these likely belong in a different module that no longer exists. Tracked in `custom-addons/REVIEW.md` owner-action list.
+- (closed 2026-07-04) `custom-addons/l10n_am_oc/tests/test_operator_checklist.py` previously contained 22 tests that referenced model names that no longer exist in `l10n_am_oc` (e.g. `l10n_am_oc.owner_question`, `l10n_am_oc.answer_request`, `l10n_am_oc.current_answer_bundle`, `l10n_am_oc.evidence_handoff_queue`, `l10n_am_oc.owner_readiness_dashboard`, `l10n_am_oc.notification_rollup`, `l10n_am_oc.owner_decision_board`). Resolved by removal — the tests were artifacts of an earlier project state and the features they tested were never implemented in `l10n_am_oc` v0.1.0. Test count dropped from 163 to 141.
 
 ## [0.1.0] — 2026-07-03
 

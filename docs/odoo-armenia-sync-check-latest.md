@@ -1,6 +1,6 @@
 # Odoo Armenia Sync Check
 
-Generated: 2026-07-04T05:10:10.889258+00:00
+Generated: 2026-07-04T05:37:32.042298+00:00
 Overall status: `development_ready_blocked_by_owner_gates`
 
 ## Checks
@@ -70,6 +70,7 @@ Overall status: `development_ready_blocked_by_owner_gates`
 | `external_finance_daily_import_checklist_gate` | `pass` | source-of-record profiles=4, rows=4, collect_answers=4, answer_needed=4, import_needed=0, safe_to_import=0, owner_review=0, unsafe=0, packaged=4, source_intakes=0 |
 | `odoo_upstream_release_channel_gate` | `pass` | exists=True, disk_matches_shape=True, status=pass, tracked=19.0, synced=True, latest_release_note=19.3, latest_saas=saas-19.4, saas_watch=True, source_docs=True, safety=True, path=odoo-armenia-upstream-release-channel-latest.json |
 | `reference_localization_catalog_gate` | `pass` | exists=True, disk_matches_shape=True, schema=odoo_armenia_reference_localization_catalog.v1, references=6/6, armenia=5/5, alignment=14/14, safety=True, path=odoo-armenia-reference-localization-catalog-latest.json |
+| `odoo_product_surface_catalog_gate` | `pass` | exists=True, disk_matches_shape=True, schema=odoo_armenia_product_surface_catalog.v1, status=pass, modules=650, installable=648, apps=34, domains=20, l10n=221, accounting_l10n=207, custom_areas=8/8, native_ai=0, safety=True, path=odoo-armenia-product-surface-catalog-latest.json |
 | `owner_decision_packet_gate` | `pass` | exists=True, disk_matches_shape=True, generated_decisions=6, generated_blocked=6, disk_decisions=6, disk_blocked=6, missing_gate_decisions=0, path=odoo-armenia-owner-decision-packet-latest.json |
 | `owner_answer_template_gate` | `pass` | exists=True, disk_matches_shape=True, generated_decisions=6, generated_answer_keys=60, disk_decisions=6, disk_answer_keys=60, filled_answers=0, path=odoo-armenia-owner-answer-template-latest.json |
 | `operator_evidence_bundle_template_gate` | `pass` | exists=True, disk_matches_shape=True, generated_items=8, generated_answer_keys=79, disk_items=8, disk_answer_keys=79, filled_answers=0, source_kind=operator_supplied, path=odoo-armenia-operator-evidence-bundle-template-latest.json |
@@ -82,6 +83,8 @@ Overall status: `development_ready_blocked_by_owner_gates`
 | `ai_copilot_path_answer_validation_gate` | `pass` | exists=True, disk_matches_shape=True, status=missing_answers, answered=0/8, enterprise_answered=0/6, community_answered=0/5, fallback_models=0/2, evidence_present=False, owner_provider_ready=False, enterprise_ready=False, community_ready=False, activation_ready=False, production_ready=False, path=odoo-armenia-ai-copilot-path-answer-validation-latest.json |
 | `rag_source_policy_answer_packet_gate` | `pass` | exists=True, disk_matches_shape=True, answer_keys=10, blocking_gates=1, filled_answers=0, source_kind=operator_supplied, path=odoo-armenia-rag-source-policy-answer-packet-latest.json |
 | `rag_source_policy_answer_validation_gate` | `pass` | exists=True, disk_matches_shape=True, status=missing_answers, answered=0/10, source_approval_answered=0/5, rag_policy_answered=0/8, named_sources=0/4, policy_statuses=0/4, evidence_present=False, owner_legal_ready=False, activation_ready=False, production_ready=False, path=odoo-armenia-rag-source-policy-answer-validation-latest.json |
+| `rag_source_approval_review_package_gate` | `pass` | exists=True, disk_matches_shape=True, schema=odoo_armenia_rag_source_approval_review_package.v1, review=pass, production=blocked_pending_owner_legal_source_policy, sources=4/4, packets=4, owner_pending=4, legal_pending=4, robots_pending=4, metadata_only=4, crawl_index_disabled=4/4, crawl_index_allowed=0/0, unsafe=0, validation=missing_answers, blockers=7, safety=True, path=odoo-armenia-rag-source-approval-review-package-latest.json |
+| `chart_replacement_review_package_gate` | `pass` | exists=True, disk_matches_shape=True, schema=odoo_armenia_chart_replacement_review_package.v1, review=pass, production=blocked_pending_accountant_review, accounts=92, groups=24, tax_groups=4, taxes=4, fiscal_positions=2, required_accounts=10/10, required_taxes=2/2, hy_names=0/92, blockers=5, safety=True, path=odoo-armenia-chart-replacement-review-package-latest.json |
 | `chart_approval_answer_packet_gate` | `pass` | exists=True, disk_matches_shape=True, answer_keys=7, blocking_gates=1, filled_answers=0, source_kind=operator_supplied, path=odoo-armenia-chart-approval-answer-packet-latest.json |
 | `chart_approval_answer_validation_gate` | `pass` | exists=True, disk_matches_shape=True, status=missing_answers, answered=0/7, chart_review_answered=0/7, source_reference_answered=0/5, evidence_present=False, accountant_ready=False, production_ready=False, path=odoo-armenia-chart-approval-answer-validation-latest.json |
 | `tax_einvoice_answer_packet_gate` | `pass` | exists=True, disk_matches_shape=True, answer_keys=9, blocking_gates=1, filled_answers=0, source_kind=operator_supplied, path=odoo-armenia-tax-einvoice-answer-packet-latest.json |
@@ -105,6 +108,7 @@ Overall status: `development_ready_blocked_by_owner_gates`
 - Module catalog: `650` upstream modules, `221` `l10n_*`, `207` accounting localizations, generated `2026-07-04T04:13:35.357399+00:00`
 - Release channel proof: status `pass`, tracked `19.0`, synced `True`, latest release-note page `19.3`, latest SaaS branch `saas-19.4`, SaaS watch `True`, disk shape matches `True`, path `odoo-armenia-upstream-release-channel-latest.json`
 - Reference localization catalog: references `6` / `6`, Armenia modules `5` / `5`, alignment `14` / `14`, safety `True`, disk shape matches `True`, path `odoo-armenia-reference-localization-catalog-latest.json`
+- Product surface catalog: status `pass`, modules `650`, installable `648`, apps `34`, domains `20`, localizations `221`, accounting localizations `207`, Armenia areas `8` / `8`, Community native AI modules `0`, safety `True`, disk shape matches `True`, path `odoo-armenia-product-surface-catalog-latest.json`
 
 ## Live Modules
 
@@ -129,6 +133,7 @@ Overall status: `development_ready_blocked_by_owner_gates`
 - Chart load proof: `1` proof records, latest `passed`, chart `am`, accounts `101`, taxes `4`, missing required codes `0`, rollback confirmed `true`.
 - Chart approval packets: `1` total, blocked `1`, ready `0`, applied `0`, latest `blocked`, accounts `92`, taxes `4`, missing required codes `0`, account delta `0`, tax delta `0`, journal posting `false`.
 - Chart replacement checklist: `1` rows, development proven `1`, production ready `0`, proof `passed`, packet `blocked`, accounts/taxes `101`/`4`, POS receivable `1310`, rollback `true`, accounting deltas `0`/`0`, next `accountant_approval`.
+- Chart replacement review package: review `pass`, production `blocked_pending_accountant_review`, accounts `92`, groups `24`, taxes `4`, required accounts `10` / `10`, required taxes `2` / `2`, Armenian account names `0` / `92`, blockers `5`, safety `True`, disk shape matches `True`, path `odoo-armenia-chart-replacement-review-package-latest.json`.
 - Tax report mappings: `11` total, `6` VAT, `4` profit tax, `1` employee withholding, `11` needs CPA review, `0` approved, native account reports implemented `0`.
 - Tax return audit-only module: return models `1`, line models `1`, safety fields `3`, filed state options `0`, report actions `3`, report templates `3`, wizard actions `3`, wizard views `3`, unblocked rows `0`, filing attempted rows `0`.
 - E-invoice local generator: document models `1`, UBL generator models `1`, safety fields `6`, documents `0`, operator-upload rows `0`, unblocked rows `0`, SRC attempts `0`, PKI attempts `0`, provider-upload attempts `0`, wizard actions `1`, safe access rules `1`.
@@ -138,6 +143,7 @@ Overall status: `development_ready_blocked_by_owner_gates`
 - AI backends: `10` total, `0` ready, model calls allowed `0`.
 - AI Hugging Face model catalog: status `pass`, required present `2` / `2`, live verified `2` / `2`, live check `True`, unsafe backends `0`, disk shape matches `True`, path `odoo-armenia-ai-hf-model-catalog-latest.json`.
 - AI bridge/fallback catalog: status `pass`, Enterprise backend `True`, ATE-2 `True`, Armenian generation `True`, source domains `4` / `4`, unsafe backends `0`, code ready `True`, safety `True`, disk shape matches `True`, path `odoo-armenia-ai-bridge-fallback-catalog-latest.json`.
+- RAG source approval review package: review `pass`, production `blocked_pending_owner_legal_source_policy`, sources `4` / `4`, packets `4`, owner/legal pending `4` / `4`, robots pending `4`, metadata-only `4`, crawl/index disabled `4` / `4`, unsafe `0`, validation `missing_answers`, blockers `7`, safety `True`, disk shape matches `True`, path `odoo-armenia-rag-source-approval-review-package-latest.json`.
 - AI copilot requests: `1` total, latest `blocked`, ready sources `0`, embedding `0`, generation `0`, model call attempted `false`, crawl attempted `false`, index attempted `false`, accounting mutation attempted `false`, journal posting attempted `false`, filing attempted `false`.
 - AI copilot guardrail proof: `1` proof records, latest `passed`, id `2`, language `hy`, request state `blocked`, named sources `4`, backends `10`, official source order `true`, blocked refusal `true`, cleanup `true`, model call attempted `false`, journal posting `false`.
 - AI provider policies: `1` total, latest `blocked`, source policy `blocked`, backend policy `blocked`, ready sources `0`, embedding `0`, generation `0`, enterprise `0`, crawl attempted `false`, index attempted `false`, model call attempted `false`, credentials stored `false`, accounting mutation allowed `false`, journal posting allowed `false`, filing allowed `false`.

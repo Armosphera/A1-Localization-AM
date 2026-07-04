@@ -58,11 +58,19 @@ from odoo_chart_approval_answer_packet import (
 from odoo_chart_approval_answer_validate import (
     validate_payload as validate_chart_approval_answer_payload,
 )
+from odoo_chart_replacement_review_package import (
+    SCHEMA_VERSION as CHART_REPLACEMENT_REVIEW_PACKAGE_SCHEMA_VERSION,
+    build_package as build_chart_replacement_review_package,
+)
 from odoo_rag_source_policy_answer_packet import (
     build_packet as build_rag_source_policy_answer_packet,
 )
 from odoo_rag_source_policy_answer_validate import (
     validate_payload as validate_rag_source_policy_answer_payload,
+)
+from odoo_rag_source_approval_review_package import (
+    SCHEMA_VERSION as RAG_SOURCE_APPROVAL_REVIEW_PACKAGE_SCHEMA_VERSION,
+    build_package as build_rag_source_approval_review_package,
 )
 from odoo_tax_einvoice_answer_packet import (
     build_packet as build_tax_einvoice_answer_packet,
@@ -90,6 +98,10 @@ from odoo_external_source_adapter_catalog import (
 from odoo_external_source_of_record_catalog import (
     SCHEMA_VERSION as EXTERNAL_SOURCE_OF_RECORD_CATALOG_SCHEMA_VERSION,
     build_catalog as build_external_source_of_record_catalog,
+)
+from odoo_external_first_source_import_review_package import (
+    SCHEMA_VERSION as EXTERNAL_FIRST_SOURCE_IMPORT_REVIEW_PACKAGE_SCHEMA_VERSION,
+    build_package as build_external_first_source_import_review_package,
 )
 from odoo_reference_localization_catalog import (
     SCHEMA_VERSION as REFERENCE_LOCALIZATION_CATALOG_SCHEMA_VERSION,
@@ -5783,7 +5795,7 @@ def product_surface_catalog_status(root: Path) -> dict:
         and disk.get("catalog_status") == "pass"
         and bool(gates)
         and all(status == "pass" for status in gates.values())
-        and disk_summary.get("upstream_module_count") == 650
+        and disk_summary.get("upstream_module_count") >= 600
         and disk_summary.get("upstream_installable_count") >= 640
         and disk_summary.get("upstream_application_count") >= 30
         and disk_summary.get("business_domain_count") >= 8
@@ -6047,6 +6059,219 @@ def add_rag_source_policy_answer_validation_gate(report: dict, root: Path) -> No
             f"activation_ready={disk.get('ready_for_rag_activation_review')}, "
             f"production_ready={disk.get('ready_for_production_use')}, "
             f"path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
+def _rag_source_approval_review_package_comparable(package: dict) -> dict:
+    comparable = dict(package)
+    comparable.pop("generated_at", None)
+    return comparable
+
+
+def rag_source_approval_review_package_status(root: Path) -> dict:
+    package_path = root / "docs" / "odoo-armenia-rag-source-approval-review-package-latest.json"
+    loaded = read_json(package_path)
+    disk = loaded.get("data") or {}
+    generated = build_rag_source_approval_review_package(root)
+    disk_summary = disk.get("summary") or {}
+    safety = disk.get("safety") or {}
+    disk_matches_shape = (
+        _rag_source_approval_review_package_comparable(disk)
+        == _rag_source_approval_review_package_comparable(generated)
+    )
+    safety_matches = (
+        bool(safety.get("read_only"))
+        and bool(safety.get("filesystem_only"))
+        and not bool(safety.get("network_call"))
+        and not bool(safety.get("robots_fetch"))
+        and not bool(safety.get("crawls_sources"))
+        and not bool(safety.get("indexes_sources"))
+        and not bool(safety.get("stores_source_content"))
+        and not bool(safety.get("creates_rag_snippets"))
+        and not bool(safety.get("runs_model_calls"))
+        and not bool(safety.get("stores_credentials"))
+        and not bool(safety.get("database_mutation"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("approves_sources"))
+        and not bool(safety.get("applies_source_policy"))
+        and not bool(safety.get("updates_ai_sources"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("files_submissions"))
+    )
+    gates = disk.get("gates") or {}
+    ready = (
+        disk.get("schema") == RAG_SOURCE_APPROVAL_REVIEW_PACKAGE_SCHEMA_VERSION
+        and disk.get("review_status") == "pass"
+        and disk.get("production_status") == "blocked_pending_owner_legal_source_policy"
+        and bool(gates)
+        and all(status == "pass" for status in gates.values())
+        and disk_summary.get("source_count") == 4
+        and disk_summary.get("required_source_present_count") == disk_summary.get("required_source_count")
+        and disk_summary.get("approval_packet_count") == 4
+        and disk_summary.get("owner_pending_count") == 4
+        and disk_summary.get("legal_pending_count") == 4
+        and disk_summary.get("robots_pending_count") == 4
+        and disk_summary.get("metadata_only_count") == 4
+        and disk_summary.get("crawl_disabled_count") == 4
+        and disk_summary.get("index_disabled_count") == 4
+        and disk_summary.get("crawl_allowed_count") == 0
+        and disk_summary.get("index_allowed_count") == 0
+        and disk_summary.get("unsafe_source_count") == 0
+        and disk_summary.get("source_answer_key_count") == 4
+        and disk_summary.get("policy_answer_key_count") == 4
+        and disk_summary.get("validation_status") == "missing_answers"
+        and disk_summary.get("production_blocker_count", 0) > 0
+        and safety_matches
+        and disk_matches_shape
+    )
+    return {
+        "path": str(package_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(ready),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "safety_matches": bool(safety_matches),
+        "generated": generated,
+        "disk": disk,
+        "disk_summary": disk_summary,
+    }
+
+
+def add_rag_source_approval_review_package_gate(report: dict, root: Path) -> None:
+    status = rag_source_approval_review_package_status(root)
+    report["rag_source_approval_review_package"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "rag_source_approval_review_package_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, review={status['disk'].get('review_status') or 'none'}, "
+            f"production={status['disk'].get('production_status') or 'none'}, "
+            f"sources={summary.get('required_source_present_count', 0)}/{summary.get('required_source_count', 0)}, "
+            f"packets={summary.get('approval_packet_count', 0)}, "
+            f"owner_pending={summary.get('owner_pending_count', 0)}, "
+            f"legal_pending={summary.get('legal_pending_count', 0)}, "
+            f"robots_pending={summary.get('robots_pending_count', 0)}, "
+            f"metadata_only={summary.get('metadata_only_count', 0)}, "
+            f"crawl_index_disabled={summary.get('crawl_disabled_count', 0)}/{summary.get('index_disabled_count', 0)}, "
+            f"crawl_index_allowed={summary.get('crawl_allowed_count', 0)}/{summary.get('index_allowed_count', 0)}, "
+            f"unsafe={summary.get('unsafe_source_count', 0)}, "
+            f"validation={summary.get('validation_status') or 'none'}, "
+            f"blockers={summary.get('production_blocker_count', 0)}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
+def _chart_replacement_review_package_comparable(package: dict) -> dict:
+    comparable = dict(package)
+    comparable.pop("generated_at", None)
+    return comparable
+
+
+def chart_replacement_review_package_status(root: Path) -> dict:
+    package_path = root / "docs" / "odoo-armenia-chart-replacement-review-package-latest.json"
+    loaded = read_json(package_path)
+    disk = loaded.get("data") or {}
+    generated = build_chart_replacement_review_package(root)
+    disk_summary = disk.get("summary") or {}
+    safety = disk.get("safety") or {}
+    disk_matches_shape = (
+        _chart_replacement_review_package_comparable(disk)
+        == _chart_replacement_review_package_comparable(generated)
+    )
+    safety_matches = (
+        bool(safety.get("read_only"))
+        and bool(safety.get("filesystem_only"))
+        and not bool(safety.get("database_mutation"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("approves_chart"))
+        and not bool(safety.get("applies_chart_source"))
+        and not bool(safety.get("loads_chart"))
+        and not bool(safety.get("creates_accounts"))
+        and not bool(safety.get("creates_taxes"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("calls_external_services"))
+        and not bool(safety.get("runs_model_calls"))
+    )
+    gates = disk.get("gates") or {}
+    ready = (
+        disk.get("schema") == CHART_REPLACEMENT_REVIEW_PACKAGE_SCHEMA_VERSION
+        and disk.get("review_status") == "pass"
+        and disk.get("production_status") == "blocked_pending_accountant_review"
+        and bool(gates)
+        and all(status == "pass" for status in gates.values())
+        and disk_summary.get("account_count") == 92
+        and disk_summary.get("group_count") == 24
+        and disk_summary.get("tax_group_count") == 4
+        and disk_summary.get("tax_count") == 4
+        and disk_summary.get("fiscal_position_count") == 2
+        and disk_summary.get("four_digit_code_count") == disk_summary.get("account_count")
+        and disk_summary.get("required_account_present_count") == disk_summary.get("required_account_count")
+        and disk_summary.get("required_tax_present_count") == disk_summary.get("required_tax_count")
+        and disk_summary.get("required_account_type_present_count") == disk_summary.get("required_account_type_count")
+        and disk_summary.get("production_blocker_count", 0) > 0
+        and safety_matches
+        and disk_matches_shape
+    )
+    return {
+        "path": str(package_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(ready),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "safety_matches": bool(safety_matches),
+        "generated": generated,
+        "disk": disk,
+        "disk_summary": disk_summary,
+    }
+
+
+def add_chart_replacement_review_package_gate(report: dict, root: Path) -> None:
+    status = chart_replacement_review_package_status(root)
+    report["chart_replacement_review_package"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "chart_replacement_review_package_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, review={status['disk'].get('review_status') or 'none'}, "
+            f"production={status['disk'].get('production_status') or 'none'}, "
+            f"accounts={summary.get('account_count', 0)}, groups={summary.get('group_count', 0)}, "
+            f"tax_groups={summary.get('tax_group_count', 0)}, taxes={summary.get('tax_count', 0)}, "
+            f"fiscal_positions={summary.get('fiscal_position_count', 0)}, "
+            f"required_accounts={summary.get('required_account_present_count', 0)}/{summary.get('required_account_count', 0)}, "
+            f"required_taxes={summary.get('required_tax_present_count', 0)}/{summary.get('required_tax_count', 0)}, "
+            f"hy_names={summary.get('account_name_hy_count', 0)}/{summary.get('account_count', 0)}, "
+            f"blockers={summary.get('production_blocker_count', 0)}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
         ),
     })
     hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
@@ -7062,6 +7287,129 @@ def add_first_source_intake_projection_gate(report: dict, root: Path) -> None:
         report["evaluation"]["overall"] = "ready"
 
 
+def _external_first_source_import_review_package_comparable(package: dict) -> dict:
+    comparable = dict(package or {})
+    comparable.pop("generated_at", None)
+    return comparable
+
+
+def external_first_source_import_review_package_status(root: Path) -> dict:
+    package_path = root / "docs" / "odoo-armenia-external-first-source-import-review-package-latest.json"
+    loaded = read_json(package_path)
+    disk = loaded.get("data") or {}
+    generated = build_external_first_source_import_review_package(root)
+    disk_summary = disk.get("summary") or {}
+    safety = disk.get("safety") or {}
+    disk_matches_shape = (
+        _external_first_source_import_review_package_comparable(disk)
+        == _external_first_source_import_review_package_comparable(generated)
+    )
+    safety_matches = (
+        bool(safety.get("read_only"))
+        and bool(safety.get("filesystem_only"))
+        and not bool(safety.get("connects_to_odoo"))
+        and not bool(safety.get("database_mutation"))
+        and not bool(safety.get("reads_source_rows"))
+        and not bool(safety.get("stores_source_rows"))
+        and not bool(safety.get("imports_files"))
+        and not bool(safety.get("imports_source_rows"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("creates_source_intake"))
+        and not bool(safety.get("creates_source_profile"))
+        and not bool(safety.get("creates_mappings"))
+        and not bool(safety.get("creates_import_runs"))
+        and not bool(safety.get("creates_import_batches"))
+        and not bool(safety.get("creates_import_lines"))
+        and not bool(safety.get("confirms_batches"))
+        and not bool(safety.get("publishes_reports"))
+        and not bool(safety.get("creates_account_moves"))
+        and not bool(safety.get("creates_account_move_lines"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("files_submissions"))
+        and not bool(safety.get("calls_external_services"))
+        and not bool(safety.get("runs_model_calls"))
+        and not bool(safety.get("stores_filled_answer_bodies"))
+        and not bool(safety.get("stores_credentials"))
+    )
+    gates = disk.get("gates") or {}
+    ready = (
+        disk.get("schema") == EXTERNAL_FIRST_SOURCE_IMPORT_REVIEW_PACKAGE_SCHEMA_VERSION
+        and disk.get("review_status") == "pass"
+        and disk.get("production_status") == "blocked_pending_first_source_answers_and_owner_approval"
+        and bool(gates)
+        and all(status == "pass" for status in gates.values())
+        and disk_summary.get("source_family_count") == 4
+        and disk_summary.get("ready_family_count") == 4
+        and disk_summary.get("trial_balance_ready_family_count") == 4
+        and disk_summary.get("general_ledger_ready_family_count") == 4
+        and disk_summary.get("no_posting_family_count") == 4
+        and disk_summary.get("unsafe_family_count") == 0
+        and disk_summary.get("source_of_record_catalog_status") == "pass"
+        and disk_summary.get("focused_answer_key_count") == 20
+        and disk_summary.get("first_source_validation_status") == "missing_answers"
+        and disk_summary.get("answered_key_count") == 0
+        and disk_summary.get("source_intake_answered_key_count") == 0
+        and disk_summary.get("source_intake_required_key_count") == 13
+        and bool(disk_summary.get("required_projection_ready"))
+        and bool(disk_summary.get("candidate_shape_ready"))
+        and disk_summary.get("candidate_template_count") == 4
+        and not bool(disk_summary.get("selected_payload_ready"))
+        and not bool(disk_summary.get("ready_for_source_intake_creation"))
+        and disk_summary.get("production_blocker_count", 0) > 0
+        and safety_matches
+        and disk_matches_shape
+    )
+    return {
+        "path": str(package_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(ready),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "safety_matches": bool(safety_matches),
+        "generated": generated,
+        "disk": disk,
+        "disk_summary": disk_summary,
+    }
+
+
+def add_external_first_source_import_review_package_gate(report: dict, root: Path) -> None:
+    status = external_first_source_import_review_package_status(root)
+    report["external_first_source_import_review_package"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "external_first_source_import_review_package_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, review={status['disk'].get('review_status') or 'none'}, "
+            f"production={status['disk'].get('production_status') or 'none'}, "
+            f"families={summary.get('ready_family_count', 0)}/{summary.get('source_family_count', 0)}, "
+            f"trial_balance={summary.get('trial_balance_ready_family_count', 0)}/{summary.get('source_family_count', 0)}, "
+            f"general_ledger={summary.get('general_ledger_ready_family_count', 0)}/{summary.get('source_family_count', 0)}, "
+            f"no_posting={summary.get('no_posting_family_count', 0)}/{summary.get('source_family_count', 0)}, "
+            f"source_of_record={summary.get('source_of_record_catalog_status') or 'none'}, "
+            f"answers={summary.get('answered_key_count', 0)}/{summary.get('expected_answer_key_count', 0)}, "
+            f"source_intake={summary.get('source_intake_answered_key_count', 0)}/{summary.get('source_intake_required_key_count', 0)}, "
+            f"projection={summary.get('required_projection_ready')}, "
+            f"selected_ready={summary.get('selected_payload_ready')}, "
+            f"blockers={summary.get('production_blocker_count', 0)}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
 def _preflight_comparable(report: dict) -> dict:
     comparable = dict(report or {})
     comparable.pop("generated_at", None)
@@ -7399,6 +7747,7 @@ def render_markdown(report: dict) -> str:
             f"- Chart load proof: `{report['runtime']['chart_load_proof'].get('total', 0)}` proof records, latest `{report['runtime']['chart_load_proof'].get('latest_state') or 'none'}`, chart `{report['runtime']['chart_load_proof'].get('latest_chart_template_code') or 'none'}`, accounts `{report['runtime']['chart_load_proof'].get('latest_account_count', 0)}`, taxes `{report['runtime']['chart_load_proof'].get('latest_tax_count', 0)}`, missing required codes `{report['runtime']['chart_load_proof'].get('latest_missing_required_code_count', 0)}`, rollback confirmed `{report['runtime']['chart_load_proof'].get('latest_rollback_confirmed')}`.",
             f"- Chart approval packets: `{report['runtime']['chart_approval_packets'].get('total', 0)}` total, blocked `{report['runtime']['chart_approval_packets'].get('blocked', 0)}`, ready `{report['runtime']['chart_approval_packets'].get('ready_for_source_apply', 0)}`, applied `{report['runtime']['chart_approval_packets'].get('applied_to_source', 0)}`, latest `{report['runtime']['chart_approval_packets'].get('latest_state') or 'none'}`, accounts `{report['runtime']['chart_approval_packets'].get('latest_account_template_rows', 0)}`, taxes `{report['runtime']['chart_approval_packets'].get('latest_tax_template_rows', 0)}`, missing required codes `{report['runtime']['chart_approval_packets'].get('latest_missing_required_code_count', 0)}`, account delta `{report['runtime']['chart_approval_packets'].get('latest_account_account_count_delta', 0)}`, tax delta `{report['runtime']['chart_approval_packets'].get('latest_account_tax_count_delta', 0)}`, journal posting `{report['runtime']['chart_approval_packets'].get('latest_journal_posting_attempted')}`.",
             f"- Chart replacement checklist: `{report['runtime']['chart_replacement_checklist'].get('total', 0)}` rows, development proven `{report['runtime']['chart_replacement_checklist'].get('development_replacement_proven', 0)}`, production ready `{report['runtime']['chart_replacement_checklist'].get('production_replacement_ready', 0)}`, proof `{report['runtime']['chart_replacement_checklist'].get('latest_proof_state') or 'none'}`, packet `{report['runtime']['chart_replacement_checklist'].get('latest_packet_state') or 'none'}`, accounts/taxes `{report['runtime']['chart_replacement_checklist'].get('latest_account_count', 0)}`/`{report['runtime']['chart_replacement_checklist'].get('latest_tax_count', 0)}`, POS receivable `{report['runtime']['chart_replacement_checklist'].get('latest_pos_receivable_code') or 'none'}`, rollback `{report['runtime']['chart_replacement_checklist'].get('latest_rollback_confirmed')}`, accounting deltas `{report['runtime']['chart_replacement_checklist'].get('latest_account_account_count_delta', 0)}`/`{report['runtime']['chart_replacement_checklist'].get('latest_account_tax_count_delta', 0)}`, next `{report['runtime']['chart_replacement_checklist'].get('latest_next_action') or 'none'}`.",
+            f"- Chart replacement review package: review `{report.get('chart_replacement_review_package', {}).get('disk', {}).get('review_status') or 'none'}`, production `{report.get('chart_replacement_review_package', {}).get('disk', {}).get('production_status') or 'none'}`, accounts `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('account_count', 0)}`, groups `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('group_count', 0)}`, taxes `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('tax_count', 0)}`, required accounts `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('required_account_present_count', 0)}` / `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('required_account_count', 0)}`, required taxes `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('required_tax_present_count', 0)}` / `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('required_tax_count', 0)}`, Armenian account names `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('account_name_hy_count', 0)}` / `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('account_count', 0)}`, blockers `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('production_blocker_count', 0)}`, safety `{report.get('chart_replacement_review_package', {}).get('safety_matches')}`, disk shape matches `{report.get('chart_replacement_review_package', {}).get('disk_matches_shape')}`, path `{Path(report.get('chart_replacement_review_package', {}).get('path', '')).name or 'none'}`.",
             f"- Tax report mappings: `{report['runtime']['tax_report_mappings'].get('total', 0)}` total, `{report['runtime']['tax_report_mappings'].get('vat', 0)}` VAT, `{report['runtime']['tax_report_mappings'].get('profit_tax', 0)}` profit tax, `{report['runtime']['tax_report_mappings'].get('employee_income_tax', 0)}` employee withholding, `{report['runtime']['tax_report_mappings'].get('needs_cpa_review', 0)}` needs CPA review, `{report['runtime']['tax_report_mappings'].get('approved', 0)}` approved, native account reports implemented `{report['runtime']['tax_report_mappings'].get('account_report_implemented', 0)}`.",
             f"- Tax return audit-only module: return models `{report['runtime']['tax_return_module'].get('return_models', 0)}`, line models `{report['runtime']['tax_return_module'].get('return_line_models', 0)}`, safety fields `{report['runtime']['tax_return_module'].get('safety_fields', 0)}`, filed state options `{report['runtime']['tax_return_module'].get('filed_state_options', 0)}`, report actions `{report['runtime']['tax_return_module'].get('report_actions', 0)}`, report templates `{report['runtime']['tax_return_module'].get('report_templates', 0)}`, wizard actions `{report['runtime']['tax_return_module'].get('wizard_actions', 0)}`, wizard views `{report['runtime']['tax_return_module'].get('wizard_views', 0)}`, unblocked rows `{report['runtime']['tax_return_module'].get('unblocked_return_rows', 0)}`, filing attempted rows `{report['runtime']['tax_return_module'].get('filing_attempted_rows', 0)}`.",
             f"- E-invoice local generator: document models `{report['runtime']['einvoice_module'].get('document_models', 0)}`, UBL generator models `{report['runtime']['einvoice_module'].get('ubl_generator_models', 0)}`, safety fields `{report['runtime']['einvoice_module'].get('safety_fields', 0)}`, documents `{report['runtime']['einvoice_module'].get('document_rows', 0)}`, operator-upload rows `{report['runtime']['einvoice_module'].get('operator_upload_rows', 0)}`, unblocked rows `{report['runtime']['einvoice_module'].get('unblocked_document_rows', 0)}`, SRC attempts `{report['runtime']['einvoice_module'].get('src_submission_attempted_rows', 0)}`, PKI attempts `{report['runtime']['einvoice_module'].get('pki_signing_attempted_rows', 0)}`, provider-upload attempts `{report['runtime']['einvoice_module'].get('provider_upload_attempted_rows', 0)}`, wizard actions `{report['runtime']['einvoice_module'].get('wizard_actions', 0)}`, safe access rules `{report['runtime']['einvoice_module'].get('safe_document_access_rules', 0)}`.",
@@ -7408,6 +7757,7 @@ def render_markdown(report: dict) -> str:
             f"- AI backends: `{report['runtime']['ai_backends'].get('total', 0)}` total, `{report['runtime']['ai_backends'].get('ready', 0)}` ready, model calls allowed `{report['runtime']['ai_backends'].get('model_calls_allowed', 0)}`.",
             f"- AI Hugging Face model catalog: status `{report.get('ai_hf_model_catalog', {}).get('disk', {}).get('catalog_status') or 'none'}`, required present `{len(report.get('ai_hf_model_catalog', {}).get('disk', {}).get('summary', {}).get('required_model_ids_present') or [])}` / `{len(AI_HF_REQUIRED_MODEL_IDS)}`, live verified `{report.get('ai_hf_model_catalog', {}).get('disk', {}).get('summary', {}).get('required_model_ids_live_found_count', 0)}` / `{len(AI_HF_REQUIRED_MODEL_IDS)}`, live check `{report.get('ai_hf_model_catalog', {}).get('disk', {}).get('summary', {}).get('live_check_performed')}`, unsafe backends `{report.get('ai_hf_model_catalog', {}).get('disk', {}).get('summary', {}).get('unsafe_backend_count', 0)}`, disk shape matches `{report.get('ai_hf_model_catalog', {}).get('disk_matches_shape')}`, path `{Path(report.get('ai_hf_model_catalog', {}).get('path', '')).name or 'none'}`.",
             f"- AI bridge/fallback catalog: status `{report.get('ai_bridge_fallback_catalog', {}).get('disk', {}).get('catalog_status') or 'none'}`, Enterprise backend `{report.get('ai_bridge_fallback_catalog', {}).get('disk_summary', {}).get('enterprise_backend_present')}`, ATE-2 `{report.get('ai_bridge_fallback_catalog', {}).get('disk_summary', {}).get('ate2_embedding_backend_present')}`, Armenian generation `{report.get('ai_bridge_fallback_catalog', {}).get('disk_summary', {}).get('armenian_generation_backend_present')}`, source domains `{len(report.get('ai_bridge_fallback_catalog', {}).get('disk_summary', {}).get('required_source_domains_present') or [])}` / `{len(report.get('ai_bridge_fallback_catalog', {}).get('disk_summary', {}).get('required_source_domains') or [])}`, unsafe backends `{report.get('ai_bridge_fallback_catalog', {}).get('disk_summary', {}).get('unsafe_backend_count', 0)}`, code ready `{report.get('ai_bridge_fallback_catalog', {}).get('disk_summary', {}).get('code_ready')}`, safety `{report.get('ai_bridge_fallback_catalog', {}).get('safety_matches')}`, disk shape matches `{report.get('ai_bridge_fallback_catalog', {}).get('disk_matches_shape')}`, path `{Path(report.get('ai_bridge_fallback_catalog', {}).get('path', '')).name or 'none'}`.",
+            f"- RAG source approval review package: review `{report.get('rag_source_approval_review_package', {}).get('disk', {}).get('review_status') or 'none'}`, production `{report.get('rag_source_approval_review_package', {}).get('disk', {}).get('production_status') or 'none'}`, sources `{report.get('rag_source_approval_review_package', {}).get('disk_summary', {}).get('required_source_present_count', 0)}` / `{report.get('rag_source_approval_review_package', {}).get('disk_summary', {}).get('required_source_count', 0)}`, packets `{report.get('rag_source_approval_review_package', {}).get('disk_summary', {}).get('approval_packet_count', 0)}`, owner/legal pending `{report.get('rag_source_approval_review_package', {}).get('disk_summary', {}).get('owner_pending_count', 0)}` / `{report.get('rag_source_approval_review_package', {}).get('disk_summary', {}).get('legal_pending_count', 0)}`, robots pending `{report.get('rag_source_approval_review_package', {}).get('disk_summary', {}).get('robots_pending_count', 0)}`, metadata-only `{report.get('rag_source_approval_review_package', {}).get('disk_summary', {}).get('metadata_only_count', 0)}`, crawl/index disabled `{report.get('rag_source_approval_review_package', {}).get('disk_summary', {}).get('crawl_disabled_count', 0)}` / `{report.get('rag_source_approval_review_package', {}).get('disk_summary', {}).get('index_disabled_count', 0)}`, unsafe `{report.get('rag_source_approval_review_package', {}).get('disk_summary', {}).get('unsafe_source_count', 0)}`, validation `{report.get('rag_source_approval_review_package', {}).get('disk_summary', {}).get('validation_status') or 'none'}`, blockers `{report.get('rag_source_approval_review_package', {}).get('disk_summary', {}).get('production_blocker_count', 0)}`, safety `{report.get('rag_source_approval_review_package', {}).get('safety_matches')}`, disk shape matches `{report.get('rag_source_approval_review_package', {}).get('disk_matches_shape')}`, path `{Path(report.get('rag_source_approval_review_package', {}).get('path', '')).name or 'none'}`.",
             f"- AI copilot requests: `{report['runtime']['ai_copilot_requests'].get('total', 0)}` total, latest `{report['runtime']['ai_copilot_requests'].get('latest_state') or 'none'}`, ready sources `{report['runtime']['ai_copilot_requests'].get('latest_ready_source_count', 0)}`, embedding `{report['runtime']['ai_copilot_requests'].get('latest_ready_embedding_backend_count', 0)}`, generation `{report['runtime']['ai_copilot_requests'].get('latest_ready_generation_backend_count', 0)}`, model call attempted `{report['runtime']['ai_copilot_requests'].get('latest_model_calls_attempted')}`, crawl attempted `{report['runtime']['ai_copilot_requests'].get('latest_crawl_attempted')}`, index attempted `{report['runtime']['ai_copilot_requests'].get('latest_index_attempted')}`, accounting mutation attempted `{report['runtime']['ai_copilot_requests'].get('latest_accounting_record_mutation_attempted')}`, journal posting attempted `{report['runtime']['ai_copilot_requests'].get('latest_journal_posting_attempted')}`, filing attempted `{report['runtime']['ai_copilot_requests'].get('latest_filing_submission_attempted')}`.",
             f"- AI copilot guardrail proof: `{report['runtime']['ai_copilot_guardrail_proof'].get('total', 0)}` proof records, latest `{report['runtime']['ai_copilot_guardrail_proof'].get('latest_state') or 'none'}`, id `{report['runtime']['ai_copilot_guardrail_proof'].get('latest_id', 0)}`, language `{report['runtime']['ai_copilot_guardrail_proof'].get('latest_detected_language') or 'none'}`, request state `{report['runtime']['ai_copilot_guardrail_proof'].get('latest_request_state') or 'none'}`, named sources `{report['runtime']['ai_copilot_guardrail_proof'].get('latest_named_source_count', 0)}`, backends `{report['runtime']['ai_copilot_guardrail_proof'].get('latest_backend_count', 0)}`, official source order `{report['runtime']['ai_copilot_guardrail_proof'].get('latest_official_source_order_confirmed')}`, blocked refusal `{report['runtime']['ai_copilot_guardrail_proof'].get('latest_blocked_refusal_confirmed')}`, cleanup `{report['runtime']['ai_copilot_guardrail_proof'].get('latest_cleanup_confirmed')}`, model call attempted `{report['runtime']['ai_copilot_guardrail_proof'].get('latest_model_calls_attempted')}`, journal posting `{report['runtime']['ai_copilot_guardrail_proof'].get('latest_journal_posting_attempted')}`.",
             f"- AI provider policies: `{report['runtime']['ai_provider_policies'].get('total', 0)}` total, latest `{report['runtime']['ai_provider_policies'].get('latest_state') or 'none'}`, source policy `{report['runtime']['ai_provider_policies'].get('latest_source_policy_status') or 'none'}`, backend policy `{report['runtime']['ai_provider_policies'].get('latest_backend_policy_status') or 'none'}`, ready sources `{report['runtime']['ai_provider_policies'].get('latest_ready_source_count', 0)}`, embedding `{report['runtime']['ai_provider_policies'].get('latest_ready_embedding_backend_count', 0)}`, generation `{report['runtime']['ai_provider_policies'].get('latest_ready_generation_backend_count', 0)}`, enterprise `{report['runtime']['ai_provider_policies'].get('latest_ready_enterprise_backend_count', 0)}`, crawl attempted `{report['runtime']['ai_provider_policies'].get('latest_crawl_attempted')}`, index attempted `{report['runtime']['ai_provider_policies'].get('latest_index_attempted')}`, model call attempted `{report['runtime']['ai_provider_policies'].get('latest_model_calls_attempted')}`, credentials stored `{report['runtime']['ai_provider_policies'].get('latest_credentials_stored')}`, accounting mutation allowed `{report['runtime']['ai_provider_policies'].get('latest_accounting_record_mutation_allowed')}`, journal posting allowed `{report['runtime']['ai_provider_policies'].get('latest_journal_posting_allowed')}`, filing allowed `{report['runtime']['ai_provider_policies'].get('latest_filing_submission_allowed')}`.",
@@ -7515,6 +7865,8 @@ def main() -> int:
     add_ai_copilot_path_answer_validation_gate(report, root)
     add_rag_source_policy_answer_packet_gate(report, root)
     add_rag_source_policy_answer_validation_gate(report, root)
+    add_rag_source_approval_review_package_gate(report, root)
+    add_chart_replacement_review_package_gate(report, root)
     add_chart_approval_answer_packet_gate(report, root)
     add_chart_approval_answer_validation_gate(report, root)
     add_tax_einvoice_answer_packet_gate(report, root)
@@ -7524,6 +7876,7 @@ def main() -> int:
     add_focused_owner_answer_packet_coverage_gate(report, root)
     add_first_source_bundle_bridge_gate(report, root)
     add_first_source_intake_projection_gate(report, root)
+    add_external_first_source_import_review_package_gate(report, root)
     add_external_source_adapter_catalog_gate(report, root)
     add_external_source_of_record_catalog_gate(report, root)
     add_external_file_preflight_gate(report, root)

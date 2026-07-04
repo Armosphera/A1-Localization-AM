@@ -1,0 +1,909 @@
+{
+  "schema": "odoo_armenia_reference_localization_catalog.v1",
+  "generated_at": "2026-07-04T04:47:02.690986+00:00",
+  "summary": {
+    "reference_module_count": 6,
+    "reference_modules_present": 6,
+    "reference_manifests_present": 6,
+    "accounting_reference_count": 4,
+    "reference_template_module_count": 3,
+    "armenia_module_count": 5,
+    "armenia_modules_present": 5,
+    "alignment_passed_check_count": 14,
+    "alignment_check_count": 14,
+    "ready": true
+  },
+  "reference_modules": {
+    "l10n_fr": {
+      "module": "l10n_fr",
+      "path": "upstream/odoo/addons/l10n_fr",
+      "exists": true,
+      "source": "upstream",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "France - Localizations",
+        "countries": [
+          "fr"
+        ],
+        "version": "2.1",
+        "category": "Accounting/Localizations/Account Charts",
+        "depends": [
+          "base"
+        ],
+        "auto_install": false,
+        "data": [
+          "data/res_country_data.xml",
+          "views/res_company_views.xml",
+          "views/res_partner_views.xml"
+        ],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "test_file_count": 0
+    },
+    "l10n_de": {
+      "module": "l10n_de",
+      "path": "upstream/odoo/addons/l10n_de",
+      "exists": true,
+      "source": "upstream",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Germany - Accounting",
+        "countries": [
+          "de"
+        ],
+        "version": "3.0",
+        "category": "Accounting/Localizations/Account Charts",
+        "depends": [
+          "base_iban",
+          "base_vat",
+          "l10n_din5008",
+          "account",
+          "account_edi_ubl_cii"
+        ],
+        "auto_install": [
+          "account"
+        ],
+        "data": [
+          "data/account_account_tags_data.xml",
+          "views/account_view.xml",
+          "views/res_company_views.xml",
+          "wizard/account_secure_entries_wizard.xml"
+        ],
+        "post_init_hook": "_post_init_hook",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {
+        "account.account-de_skr03.csv": {
+          "exists": true,
+          "row_count": 1274,
+          "headers": [
+            "id",
+            "code",
+            "name",
+            "tag_ids",
+            "account_type",
+            "reconcile",
+            "non_trade",
+            "tax_ids",
+            "name@de"
+          ]
+        },
+        "account.account-de_skr04.csv": {
+          "exists": true,
+          "row_count": 1192,
+          "headers": [
+            "id",
+            "code",
+            "name",
+            "tag_ids",
+            "account_type",
+            "reconcile",
+            "non_trade",
+            "tax_ids",
+            "name@de"
+          ]
+        },
+        "account.fiscal.position-de_skr03.csv": {
+          "exists": true,
+          "row_count": 30,
+          "headers": [
+            "id",
+            "sequence",
+            "name",
+            "auto_apply",
+            "country_id",
+            "country_group_id",
+            "vat_required",
+            "account_ids/account_src_id",
+            "account_ids/account_dest_id",
+            "name@de"
+          ]
+        },
+        "account.fiscal.position-de_skr04.csv": {
+          "exists": true,
+          "row_count": 30,
+          "headers": [
+            "id",
+            "sequence",
+            "name",
+            "auto_apply",
+            "country_id",
+            "country_group_id",
+            "vat_required",
+            "account_ids/account_src_id",
+            "account_ids/account_dest_id",
+            "name@de"
+          ]
+        },
+        "account.tax-de_skr03.csv": {
+          "exists": true,
+          "row_count": 242,
+          "headers": [
+            "id",
+            "sequence",
+            "name",
+            "description",
+            "invoice_label",
+            "amount_type",
+            "amount",
+            "type_tax_use",
+            "active",
+            "tax_group_id",
+            "l10n_de_datev_code",
+            "repartition_line_ids/repartition_type",
+            "repartition_line_ids/document_type",
+            "repartition_line_ids/tag_ids",
+            "repartition_line_ids/factor_percent",
+            "repartition_line_ids/account_id",
+            "description@de",
+            "invoice_label@de",
+            "fiscal_position_ids",
+            "original_tax_ids"
+          ]
+        },
+        "account.tax-de_skr04.csv": {
+          "exists": true,
+          "row_count": 242,
+          "headers": [
+            "id",
+            "sequence",
+            "name",
+            "description",
+            "invoice_label",
+            "amount_type",
+            "amount",
+            "type_tax_use",
+            "active",
+            "tax_group_id",
+            "l10n_de_datev_code",
+            "repartition_line_ids/repartition_type",
+            "repartition_line_ids/document_type",
+            "repartition_line_ids/tag_ids",
+            "repartition_line_ids/factor_percent",
+            "repartition_line_ids/account_id",
+            "description@de",
+            "invoice_label@de",
+            "fiscal_position_ids",
+            "original_tax_ids"
+          ]
+        },
+        "account.tax.group-de_skr03.csv": {
+          "exists": true,
+          "row_count": 6,
+          "headers": [
+            "id",
+            "name",
+            "country_id",
+            "tax_receivable_account_id",
+            "tax_payable_account_id",
+            "advance_tax_payment_account_id",
+            "name@de"
+          ]
+        },
+        "account.tax.group-de_skr04.csv": {
+          "exists": true,
+          "row_count": 6,
+          "headers": [
+            "id",
+            "name",
+            "country_id",
+            "tax_receivable_account_id",
+            "tax_payable_account_id",
+            "advance_tax_payment_account_id",
+            "name@de"
+          ]
+        }
+      },
+      "template_csv_count": 8,
+      "template_methods": [
+        {
+          "file": "models/chart_template.py",
+          "method": "_get_de_res_company",
+          "template_code": "de_skr03",
+          "target_model": "res.company"
+        },
+        {
+          "file": "models/chart_template.py",
+          "method": "_get_de_res_company",
+          "template_code": "de_skr04",
+          "target_model": "res.company"
+        },
+        {
+          "file": "models/template_de_skr03.py",
+          "method": "_get_de_skr03_template_data",
+          "template_code": "de_skr03",
+          "target_model": "template_data"
+        },
+        {
+          "file": "models/template_de_skr03.py",
+          "method": "_get_de_skr03_res_company",
+          "template_code": "de_skr03",
+          "target_model": "res.company"
+        },
+        {
+          "file": "models/template_de_skr03.py",
+          "method": "_get_de_skr03_reconcile_model",
+          "template_code": "de_skr03",
+          "target_model": "account.reconcile.model"
+        },
+        {
+          "file": "models/template_de_skr03.py",
+          "method": "_get_de_skr03_account_account",
+          "template_code": "de_skr03",
+          "target_model": "account.account"
+        },
+        {
+          "file": "models/template_de_skr04.py",
+          "method": "_get_de_skr04_template_data",
+          "template_code": "de_skr04",
+          "target_model": "template_data"
+        },
+        {
+          "file": "models/template_de_skr04.py",
+          "method": "_get_de_skr04_res_company",
+          "template_code": "de_skr04",
+          "target_model": "res.company"
+        },
+        {
+          "file": "models/template_de_skr04.py",
+          "method": "_get_de_skr04_reconcile_model",
+          "template_code": "de_skr04",
+          "target_model": "account.reconcile.model"
+        },
+        {
+          "file": "models/template_de_skr04.py",
+          "method": "_get_de_skr04_account_account",
+          "template_code": "de_skr04",
+          "target_model": "account.account"
+        }
+      ],
+      "test_file_count": 2
+    },
+    "l10n_sa": {
+      "module": "l10n_sa",
+      "path": "upstream/odoo/addons/l10n_sa",
+      "exists": true,
+      "source": "upstream",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Saudi Arabia - Accounting",
+        "countries": [
+          "sa"
+        ],
+        "version": "2.2",
+        "category": "Accounting/Localizations/Account Charts",
+        "depends": [
+          "l10n_gcc_invoice",
+          "account",
+          "account_debit_note"
+        ],
+        "auto_install": [
+          "account"
+        ],
+        "data": [
+          "data/account_data.xml",
+          "data/account_tax_report_data.xml",
+          "data/account_tax_report_withholding_data.xml",
+          "data/report_paperformat_data.xml",
+          "views/account_move_views.xml",
+          "views/report_invoice.xml",
+          "wizard/account_debit_note.xml",
+          "wizard/account_move_reversal_views.xml",
+          "views/report_templates_views.xml"
+        ],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {
+        "account.account-sa.csv": {
+          "exists": true,
+          "row_count": 169,
+          "headers": [
+            "id",
+            "name",
+            "code",
+            "account_type",
+            "reconcile",
+            "non_trade",
+            "name@ar"
+          ]
+        },
+        "account.fiscal.position-sa.csv": {
+          "exists": true,
+          "row_count": 2,
+          "headers": [
+            "id",
+            "name",
+            "auto_apply",
+            "sequence",
+            "country_id",
+            "country_group_id"
+          ]
+        },
+        "account.tax-sa.csv": {
+          "exists": true,
+          "row_count": 174,
+          "headers": [
+            "id",
+            "name",
+            "type_tax_use",
+            "amount",
+            "amount_type",
+            "description",
+            "invoice_label",
+            "tax_group_id",
+            "tax_scope",
+            "repartition_line_ids/repartition_type",
+            "repartition_line_ids/document_type",
+            "repartition_line_ids/tag_ids",
+            "repartition_line_ids/account_id",
+            "repartition_line_ids/factor_percent",
+            "description@ar",
+            "fiscal_position_ids",
+            "original_tax_ids",
+            "active",
+            "tax_exigibility",
+            "repartition_line_ids/use_in_tax_closing",
+            "price_include_override",
+            "include_base_amount",
+            "cash_basis_transition_account_id",
+            "is_withholding_tax_on_payment",
+            "invoice_legal_notes"
+          ]
+        },
+        "account.tax.group-sa.csv": {
+          "exists": true,
+          "row_count": 5,
+          "headers": [
+            "id",
+            "name",
+            "country_id",
+            "tax_receivable_account_id",
+            "tax_payable_account_id",
+            "name@ar"
+          ]
+        }
+      },
+      "template_csv_count": 4,
+      "template_methods": [
+        {
+          "file": "models/template_sa.py",
+          "method": "_get_sa_template_data",
+          "template_code": "sa",
+          "target_model": "template_data"
+        },
+        {
+          "file": "models/template_sa.py",
+          "method": "_get_sa_res_company",
+          "template_code": "sa",
+          "target_model": "res.company"
+        },
+        {
+          "file": "models/template_sa.py",
+          "method": "_get_sa_account_journal",
+          "template_code": "sa",
+          "target_model": "account.journal"
+        },
+        {
+          "file": "models/template_sa.py",
+          "method": "_get_sa_account_account",
+          "template_code": "sa",
+          "target_model": "account.account"
+        }
+      ],
+      "test_file_count": 1
+    },
+    "l10n_sa_edi": {
+      "module": "l10n_sa_edi",
+      "path": "upstream/odoo/addons/l10n_sa_edi",
+      "exists": true,
+      "source": "upstream",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Saudi Arabia - E-invoicing",
+        "countries": [
+          "sa"
+        ],
+        "version": "0.3",
+        "category": "Accounting/Localizations/EDI",
+        "depends": [
+          "account_edi",
+          "account_edi_ubl_cii",
+          "l10n_sa",
+          "base_vat",
+          "certificate"
+        ],
+        "auto_install": false,
+        "data": [
+          "security/ir.model.access.csv",
+          "data/account_edi_format.xml",
+          "data/ubl_21_zatca.xml",
+          "data/res_country_data.xml",
+          "wizard/l10n_sa_edi_otp_wizard.xml",
+          "views/account_tax_views.xml",
+          "views/account_journal_views.xml",
+          "views/res_partner_views.xml",
+          "views/res_company_views.xml",
+          "views/res_config_settings_view.xml",
+          "views/report_invoice.xml",
+          "views/report_templates.xml"
+        ],
+        "post_init_hook": "_l10n_sa_edi_post_init",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {
+        "account.tax-sa.csv": {
+          "exists": true,
+          "row_count": 15,
+          "headers": [
+            "id",
+            "l10n_sa_exemption_reason_code"
+          ]
+        }
+      },
+      "template_csv_count": 1,
+      "template_methods": [
+        {
+          "file": "models/account_chart_template.py",
+          "method": "_get_sa_edi_account_tax",
+          "template_code": "sa",
+          "target_model": "account.tax"
+        }
+      ],
+      "test_file_count": 2
+    },
+    "l10n_sa_withholding_tax": {
+      "module": "l10n_sa_withholding_tax",
+      "path": "upstream/odoo/addons/l10n_sa_withholding_tax",
+      "exists": true,
+      "source": "upstream",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Saudi Arabia - Withholding Tax",
+        "countries": [],
+        "version": "",
+        "category": "Accounting/Localizations/Account Charts",
+        "depends": [
+          "l10n_account_withholding_tax",
+          "l10n_sa"
+        ],
+        "auto_install": [
+          "l10n_sa"
+        ],
+        "data": [],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "test_file_count": 0
+    },
+    "l10n_gcc_invoice": {
+      "module": "l10n_gcc_invoice",
+      "path": "upstream/odoo/addons/l10n_gcc_invoice",
+      "exists": true,
+      "source": "upstream",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Gulf Cooperation Council - Invoice",
+        "countries": [],
+        "version": "1.0.1",
+        "category": "Accounting/Localizations",
+        "depends": [
+          "account"
+        ],
+        "auto_install": false,
+        "data": [
+          "views/report_invoice.xml",
+          "views/res_config_settings_views.xml"
+        ],
+        "post_init_hook": "_l10n_gcc_invoice_post_init",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "test_file_count": 1
+    }
+  },
+  "armenia_modules": {
+    "l10n_am": {
+      "module": "l10n_am",
+      "path": "custom-addons/l10n_am",
+      "exists": true,
+      "source": "custom",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Armenia - Accounting",
+        "countries": [
+          "am"
+        ],
+        "version": "0.2.5",
+        "category": "Accounting/Localizations/Account Charts",
+        "depends": [
+          "account"
+        ],
+        "auto_install": [
+          "account"
+        ],
+        "data": [
+          "data/account_data.xml",
+          "data/tax_report_mappings.xml",
+          "data/chart_approval_packets.xml",
+          "security/ir.model.access.csv",
+          "views/chart_source_views.xml",
+          "wizard/chart_source_import_wizard_views.xml"
+        ],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {
+        "account.account-am.csv": {
+          "exists": true,
+          "row_count": 92,
+          "headers": [
+            "id",
+            "name",
+            "code",
+            "account_type",
+            "reconcile",
+            "non_trade",
+            "name@hy",
+            "tag_ids"
+          ]
+        },
+        "account.fiscal.position-am.csv": {
+          "exists": true,
+          "row_count": 2,
+          "headers": [
+            "id",
+            "name",
+            "auto_apply",
+            "sequence",
+            "country_id",
+            "country_group_id"
+          ]
+        },
+        "account.group-am.csv": {
+          "exists": true,
+          "row_count": 24,
+          "headers": [
+            "id",
+            "code_prefix_start",
+            "code_prefix_end",
+            "name",
+            "name@hy"
+          ]
+        },
+        "account.tax-am.csv": {
+          "exists": true,
+          "row_count": 4,
+          "headers": [
+            "id",
+            "name",
+            "type_tax_use",
+            "amount",
+            "amount_type",
+            "description",
+            "invoice_label",
+            "tax_group_id",
+            "country_id",
+            "tax_scope",
+            "description@hy",
+            "active",
+            "price_include_override"
+          ]
+        },
+        "account.tax.group-am.csv": {
+          "exists": true,
+          "row_count": 4,
+          "headers": [
+            "id",
+            "name",
+            "country_id",
+            "tax_receivable_account_id",
+            "tax_payable_account_id",
+            "name@hy"
+          ]
+        }
+      },
+      "template_csv_count": 5,
+      "template_methods": [
+        {
+          "file": "models/template_am.py",
+          "method": "_get_am_template_data",
+          "template_code": "am",
+          "target_model": "template_data"
+        },
+        {
+          "file": "models/template_am.py",
+          "method": "_get_am_res_company",
+          "template_code": "am",
+          "target_model": "res.company"
+        },
+        {
+          "file": "models/template_am.py",
+          "method": "_get_am_account_journal",
+          "template_code": "am",
+          "target_model": "account.journal"
+        }
+      ],
+      "test_file_count": 3
+    },
+    "l10n_am_tax": {
+      "module": "l10n_am_tax",
+      "path": "custom-addons/l10n_am_tax",
+      "exists": true,
+      "source": "custom",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Armenia - Tax Reports",
+        "countries": [],
+        "version": "0.1.1",
+        "category": "Accounting/Localizations",
+        "depends": [
+          "l10n_am",
+          "l10n_am_external_finance",
+          "account"
+        ],
+        "auto_install": false,
+        "data": [
+          "security/ir.model.access.csv",
+          "reports/templates/tax_return_templates.xml",
+          "reports/tax_return_report_views.xml",
+          "views/tax_return_views.xml",
+          "wizard/vat_return_wizard_views.xml",
+          "wizard/profit_tax_wizard_views.xml",
+          "wizard/employee_withholding_wizard_views.xml"
+        ],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "test_file_count": 3
+    },
+    "l10n_am_einvoice": {
+      "module": "l10n_am_einvoice",
+      "path": "custom-addons/l10n_am_einvoice",
+      "exists": true,
+      "source": "custom",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Armenia - E-Invoice (UBL 2.1)",
+        "countries": [],
+        "version": "0.1.1",
+        "category": "Accounting/Localizations",
+        "depends": [
+          "l10n_am",
+          "l10n_am_external_finance",
+          "account"
+        ],
+        "auto_install": false,
+        "data": [
+          "security/ir.model.access.csv",
+          "reports/einvoice_report_views.xml",
+          "views/einvoice_views.xml",
+          "wizard/einvoice_generate_wizard_views.xml"
+        ],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "test_file_count": 2
+    },
+    "l10n_am_external_finance": {
+      "module": "l10n_am_external_finance",
+      "path": "custom-addons/l10n_am_external_finance",
+      "exists": true,
+      "source": "custom",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Armenia - External Finance Import",
+        "countries": [],
+        "version": "0.18.1",
+        "category": "Accounting/Localizations",
+        "depends": [
+          "l10n_am",
+          "base_import",
+          "account"
+        ],
+        "auto_install": false,
+        "data": [
+          "security/ir.model.access.csv",
+          "data/source_intake_questions.xml",
+          "data/source_answer_templates.xml",
+          "data/source_onboarding_packages.xml",
+          "data/source_profiles.xml",
+          "data/cron_data.xml",
+          "wizard/source_answer_import_wizard_views.xml",
+          "wizard/source_intake_approval_wizard_views.xml",
+          "wizard/file_header_preflight_wizard_views.xml",
+          "wizard/file_sample_preflight_wizard_views.xml",
+          "wizard/general_ledger_import_wizard_views.xml",
+          "wizard/trial_balance_import_wizard_views.xml",
+          "views/external_finance_views.xml"
+        ],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "test_file_count": 15
+    },
+    "l10n_am_ai": {
+      "module": "l10n_am_ai",
+      "path": "custom-addons/l10n_am_ai",
+      "exists": true,
+      "source": "custom",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Armenia - Accounting and Tax AI",
+        "countries": [],
+        "version": "0.8.0",
+        "category": "Accounting/Localizations",
+        "depends": [
+          "l10n_am",
+          "mail"
+        ],
+        "auto_install": false,
+        "data": [
+          "security/ir.model.access.csv",
+          "data/ai_sources.xml",
+          "data/ai_source_approval_packets.xml",
+          "data/ai_backends.xml",
+          "data/ai_provider_policies.xml",
+          "views/ai_source_views.xml"
+        ],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "test_file_count": 8
+    }
+  },
+  "alignment": {
+    "checks": [
+      {
+        "name": "separate_custom_addon",
+        "status": "pass",
+        "passed": true,
+        "detail": "Armenia localization lives in custom-addons and upstream Odoo has no l10n_am module."
+      },
+      {
+        "name": "country_metadata",
+        "status": "pass",
+        "passed": true,
+        "detail": "countries=['am']"
+      },
+      {
+        "name": "account_chart_category",
+        "status": "pass",
+        "passed": true,
+        "detail": "category=Accounting/Localizations/Account Charts"
+      },
+      {
+        "name": "account_dependency",
+        "status": "pass",
+        "passed": true,
+        "detail": "depends=['account']"
+      },
+      {
+        "name": "account_auto_install",
+        "status": "pass",
+        "passed": true,
+        "detail": "auto_install=['account']"
+      },
+      {
+        "name": "chart_template_decorator",
+        "status": "pass",
+        "passed": true,
+        "detail": "template_codes=['am'], template_targets=['account.journal', 'res.company', 'template_data']"
+      },
+      {
+        "name": "account_csv_shape",
+        "status": "pass",
+        "passed": true,
+        "detail": "rows=92, missing=[]"
+      },
+      {
+        "name": "tax_csv_shape",
+        "status": "pass",
+        "passed": true,
+        "detail": "rows=4, missing=[]"
+      },
+      {
+        "name": "tax_group_csv_shape",
+        "status": "pass",
+        "passed": true,
+        "detail": "rows=4, missing=[]"
+      },
+      {
+        "name": "fiscal_position_csv_shape",
+        "status": "pass",
+        "passed": true,
+        "detail": "rows=2, missing=[]"
+      },
+      {
+        "name": "account_group_csv_shape",
+        "status": "pass",
+        "passed": true,
+        "detail": "rows=24, missing=[]"
+      },
+      {
+        "name": "edi_split_from_accounting",
+        "status": "pass",
+        "passed": true,
+        "detail": "Armenian e-invoice lane is separate from base accounting localization."
+      },
+      {
+        "name": "external_finance_split_from_accounting",
+        "status": "pass",
+        "passed": true,
+        "detail": "External source-of-record import lane is separate from base accounting localization."
+      },
+      {
+        "name": "ai_split_from_accounting",
+        "status": "pass",
+        "passed": true,
+        "detail": "AI/RAG copilot lane is separate from base accounting localization."
+      }
+    ],
+    "passed_check_count": 14,
+    "check_count": 14,
+    "ready": true
+  },
+  "safety": {
+    "filesystem_only": true,
+    "mutates_upstream": false,
+    "mutates_custom_addons": false,
+    "loads_charts": false,
+    "creates_accounts": false,
+    "creates_taxes": false,
+    "posts_journals": false,
+    "calls_external_services": false,
+    "calls_ai_models": false
+  }
+}

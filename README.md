@@ -15,10 +15,13 @@ This workspace keeps upstream Odoo Community and Armenia-specific add-ons separa
 - `docs/` contains implementation plans and research notes.
 - `tools/odoo_upstream_release_channel.py` records the current public Odoo release-channel split: Community `19.0` for source installs plus SaaS 19.x branches/release notes to watch.
 - `tools/odoo_module_catalog.py` scans the current upstream Odoo add-on catalog plus the separate Armenia add-ons so upstream/updateability drift is visible.
+- `tools/odoo_product_surface_catalog.py` maps the upstream add-on inventory into Odoo product domains, application modules, and Armenia integration areas.
 - `tools/odoo_reference_localization_catalog.py` compares Armenia against Odoo France, Germany, Saudi, Saudi EDI, and GCC invoice localization patterns.
+- `tools/odoo_chart_replacement_review_package.py` renders the current Armenia chart-template CSVs as a no-write accountant review package.
 - `tools/odoo_external_source_adapter_catalog.py` proves the optional external-finance source adapters cover Armenian software, 1C, UAE, and generic TB/GL lanes with no-posting defaults.
 - `tools/odoo_external_source_of_record_catalog.py` proves the optional external-finance lane can act as the reporting source of record without using Odoo accounting postings.
 - `tools/odoo_ai_bridge_fallback_catalog.py` proves the paid-Odoo-AI bridge and Community Armenian RAG fallback stay synchronized, read-only, and owner-gated.
+- `tools/odoo_rag_source_approval_review_package.py` renders the Armenian RAG source approval matrix as a no-crawl owner/legal review package.
 
 Use `docker compose up -d` from this directory to run a local Odoo 19.0 development instance with the custom add-ons mounted at `/mnt/extra-addons`.
 
@@ -41,6 +44,8 @@ Development database: `odoo_armenia_dev`
 The AI lane also has a metadata-only Hugging Face model catalog for the community fallback. It verifies that ATE-2 (`Metric-AI/armenian-text-embeddings-2-base`) is seeded for Armenian embeddings and `Tweeties/tweety-7b-armenian-v24a` is seeded for Armenian generation, while keeping every seeded backend blocked by default. The catalog may read public Hugging Face model-card/API metadata, but it does not download weights, call inference, read credentials, enable providers, crawl sources, index content, create snippets, or mutate accounting records.
 
 The AI lane also has a filesystem-only bridge/fallback catalog. It records official Odoo 19 AI/agent/API/source-install references, verifies the `OdooOnlineProvider` proxy path keeps `tools_enabled = false` and `sources = l10n_am_ai`, verifies the Enterprise backend plus ATE-2/Tweeties fallback pair are seeded, and confirms the four requested RAG source domains and approval packets remain crawl/index/model-call blocked.
+
+The AI lane also has a no-crawl RAG source approval review package. It renders `arlis.am`, `petekamutner.am`, `datalex.am`, and `accountant.am` into an owner/legal matrix with source type, authority rank, approval packet, robots/storage/crawl/index policy, answer-packet evidence, and production blockers. It reads only local XML and generated JSON evidence, and it does not fetch robots.txt, crawl websites, index content, store source text, create snippets, call models, approve sources, or update source policy.
 
 AI also includes a read-only `RAG Ingestion Checklist` over the four requested source domains (`arlis.am`, `petekamutner.am`, `datalex.am`, and `accountant.am`). It shows the linked approval packet, next blocking review step, safe-to-ingest status, and safety flags; the current seeded state is blocked at owner/legal/source-policy approval and performs no crawl, indexing, model call, credential storage, filing, journal posting, or accounting mutation.
 
@@ -182,6 +187,12 @@ Generate the focused RAG source-policy packet for owner/legal review of accounta
 ./tools/odoo_rag_source_policy_answer_packet.py --json-out docs/odoo-armenia-rag-source-policy-answer-packet-latest.json --markdown-out docs/odoo-armenia-rag-source-policy-answer-packet-latest.md
 ```
 
+Generate the no-crawl RAG source approval review package for the four Armenian legal/tax source domains:
+
+```bash
+./tools/odoo_rag_source_approval_review_package.py --json-out docs/odoo-armenia-rag-source-approval-review-package-latest.json --markdown-out docs/odoo-armenia-rag-source-approval-review-package-latest.md
+```
+
 Validate a blank or privately filled RAG source-policy packet without storing answer bodies, crawling, indexing, or calling models:
 
 ```bash
@@ -192,6 +203,12 @@ Generate the focused Armenian chart approval packet for accountant/CPA source re
 
 ```bash
 ./tools/odoo_chart_approval_answer_packet.py --json-out docs/odoo-armenia-chart-approval-answer-packet-latest.json --markdown-out docs/odoo-armenia-chart-approval-answer-packet-latest.md
+```
+
+Generate the current chart replacement review package for accountant/CPA review of the draft numbered chart:
+
+```bash
+./tools/odoo_chart_replacement_review_package.py --json-out docs/odoo-armenia-chart-replacement-review-package-latest.json --markdown-out docs/odoo-armenia-chart-replacement-review-package-latest.md
 ```
 
 Validate a blank or privately filled chart approval packet without storing answer bodies or applying the chart:
@@ -264,6 +281,12 @@ Refresh the read-only upstream/custom module catalog before the sync checker aft
 
 ```bash
 ./tools/odoo_module_catalog.py --json-out docs/odoo-armenia-module-catalog-latest.json --markdown-out docs/odoo-armenia-module-catalog-latest.md
+```
+
+Refresh the product-surface catalog that maps the upstream Community module inventory to Armenia integration areas:
+
+```bash
+./tools/odoo_product_surface_catalog.py --json-out docs/odoo-armenia-product-surface-catalog-latest.json --markdown-out docs/odoo-armenia-product-surface-catalog-latest.md
 ```
 
 Refresh the upstream release-channel proof before the sync checker when Odoo publishes a new release note or branch:

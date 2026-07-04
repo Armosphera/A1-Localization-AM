@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_l10n_am_oc_item_user,l10n_am_oc.item user,model_l10n_am_oc_item,base.group_user,1,1,1,0
+access_l10n_am_oc_answer_intake_user,l10n_am_oc.answer.intake user,model_l10n_am_oc_answer_intake,base.group_user,1,0,1,0
+access_l10n_am_oc_answer_intake_wizard_user,l10n_am_oc.answer.intake.wizard user,model_l10n_am_oc_answer_intake_wizard,base.group_user,1,1,1,0
+access_l10n_am_oc_answer_bundle_user,l10n_am_oc.answer.bundle user,model_l10n_am_oc_answer_bundle,base.group_user,1,0,1,0
+access_l10n_am_oc_answer_bundle_line_user,l10n_am_oc.answer.bundle.line user,model_l10n_am_oc_answer_bundle_line,base.group_user,1,0,1,0
+access_l10n_am_oc_answer_bundle_wizard_user,l10n_am_oc.answer.bundle.wizard user,model_l10n_am_oc_answer_bundle_wizard,base.group_user,1,1,1,0
+access_l10n_am_oc_answer_bundle_intake_user,l10n_am_oc.answer.bundle.intake user,model_l10n_am_oc_answer_bundle_intake,base.group_user,1,0,1,0
+access_l10n_am_oc_answer_bundle_intake_wizard_user,l10n_am_oc.answer.bundle.intake.wizard user,model_l10n_am_oc_answer_bundle_intake_wizard,base.group_user,1,1,1,0
+access_l10n_am_oc_dashboard_user,l10n_am_oc.dashboard user,model_l10n_am_oc_dashboard,base.group_user,1,0,0,0
+access_l10n_am_oc_notification_rollup_user,l10n_am_oc.notification.rollup user,model_l10n_am_oc_notification_rollup,base.group_user,1,0,0,0
+access_l10n_am_oc_decision_board_user,l10n_am_oc.decision.board user,model_l10n_am_oc_decision_board,base.group_user,1,0,0,0
+access_l10n_am_oc_evidence_handoff_user,l10n_am_oc.evidence.handoff user,model_l10n_am_oc_evidence_handoff,base.group_user,1,0,0,0

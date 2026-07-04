@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="file_header_preflight_wizard_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.file.header.preflight.wizard.form</field>
+            <field name="model">l10n_am.external.file.header.preflight.wizard</field>
+            <field name="arch" type="xml">
+                <form string="External File Header Preflight">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="profile_id" readonly="preflight_status != 'draft'"/>
+                                <field name="import_kind" readonly="preflight_status != 'draft'"/>
+                                <field name="delimiter" readonly="preflight_status != 'draft'"/>
+                                <field name="source_file_name" invisible="1"/>
+                                <field name="source_file"
+                                       filename="source_file_name"
+                                       invisible="preflight_status != 'draft'"/>
+                            </group>
+                            <group>
+                                <field name="preflight_status"/>
+                                <field name="wizard_parse_ready"/>
+                                <field name="full_statement_ready"/>
+                                <field name="header_count"/>
+                                <field name="matched_field_count"/>
+                                <field name="expected_field_count"/>
+                            </group>
+                        </group>
+                        <group string="Result" invisible="preflight_status == 'draft'">
+                            <field name="matched_summary" readonly="1"/>
+                            <field name="missing_required_summary" readonly="1"/>
+                            <field name="missing_field_summary" readonly="1"/>
+                            <field name="unknown_header_summary" readonly="1"/>
+                        </group>
+                        <group string="Safety" invisible="preflight_status == 'draft'">
+                            <field name="safety_message" readonly="1"/>
+                            <field name="result_json" readonly="1"/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="action_run_header_preflight"
+                                type="object"
+                                string="Run Header Preflight"
+                                class="oe_highlight"
+                                invisible="preflight_status != 'draft'"/>
+                        <button string="Close" class="btn btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="file_header_preflight_wizard_action" model="ir.actions.act_window">
+            <field name="name">External File Header Preflight</field>
+            <field name="res_model">l10n_am.external.file.header.preflight.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="file_header_preflight_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

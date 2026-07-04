@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="source_intake_approval_wizard_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.intake.approval.wizard.form</field>
+            <field name="model">l10n_am.external.source.intake.approval.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Approve Source Intake">
+                    <group>
+                        <field name="intake_id"/>
+                        <field name="reviewer_name"/>
+                        <field name="approval_phrase_required"/>
+                        <field name="approval_phrase" placeholder="Type the required approval phrase exactly."/>
+                    </group>
+                    <group string="Safety">
+                        <field name="safety_message"/>
+                        <field name="safety_acknowledged"/>
+                        <field name="decision_notes"/>
+                    </group>
+                    <footer>
+                        <button name="action_approve_source_intake"
+                                type="object"
+                                string="Approve Source Intake"
+                                class="oe_highlight"/>
+                        <button string="Cancel" class="btn btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="source_intake_approval_wizard_action" model="ir.actions.act_window">
+            <field name="name">Approve Source Intake</field>
+            <field name="res_model">l10n_am.external.source.intake.approval.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="source_intake_approval_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>
