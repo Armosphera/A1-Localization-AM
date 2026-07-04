@@ -2,15 +2,9 @@
 #
 # Operator checklist tests.
 #
-# Note: a prior version of this file contained 22 additional tests
-# that referenced models which no longer exist in the l10n_am_oc
-# module (e.g. l10n_am_oc.answer.bundle, l10n_am_oc.decision.board,
-# l10n_am_oc.dashboard, l10n_am_oc.evidence.handoff,
-# l10n_am_oc.notification.rollup, l10n_am_oc.answer.intake).
-# Those tests were artifacts of an earlier project state and have
-# been removed; the features they tested never shipped in
-# l10n_am_oc v0.1.0. If a future version re-introduces them, the
-# corresponding models and wizards must be built first.
+# The checklist module also exposes read-only rollups such as the owner
+# decision board. Keep tests focused on invariants that must remain true even
+# while owner evidence is still intentionally missing.
 
 from odoo.tests import TransactionCase, tagged
 
@@ -87,3 +81,33 @@ class TestOperatorChecklist(TransactionCase):
             ("name", "=", "Done item"),
         ])
         self.assertEqual(done_items.state, "done")
+
+    def test_decision_board_exposes_hayhashvapah_mcp_gate(self):
+        board = self.env["l10n_am_oc.decision.board"].search([])
+        self.assertEqual(len(board), 7)
+        self.assertEqual(sum(board.mapped("answer_key_count")), 73)
+
+        decision = board.filtered(
+            lambda row: row.decision_key == "hayhashvapah_mcp_connector_contract"
+        )
+        self.assertEqual(len(decision), 1)
+        self.assertEqual(decision.sequence, 55)
+        self.assertEqual(decision.answer_key_count, 13)
+        self.assertEqual(decision.blocked_gate_count, 5)
+        self.assertEqual(decision.status, "blocked")
+        self.assertFalse(decision.evidence_ready)
+        self.assertIn("exact_mcp_repo_url", decision.answer_key_text)
+        self.assertIn("taxservice_sandbox_credentials", decision.answer_key_text)
+        self.assertIn("disabled/dry-run profiles:", decision.evidence_summary)
+        self.assertIn("fiscal source repo rows: 1", decision.evidence_summary)
+        self.assertIn("exact repo rows: 0", decision.evidence_summary)
+        self.assertIn("tool contracts: 6", decision.evidence_summary)
+        self.assertIn("disabled/schema-backed/unsafe: 6/6/0", decision.evidence_summary)
+        self.assertIn("answer preview models: 1", decision.evidence_summary)
+        self.assertIn("answer previews:", decision.evidence_summary)
+        self.assertIn("preview rejected/unsafe/stored-body:", decision.evidence_summary)
+        self.assertIn("next: fill_hayhashvapah_mcp_answer_packet", decision.evidence_summary)
+        self.assertFalse(decision.stores_answer_body)
+        self.assertFalse(decision.creates_odoo_record)
+        self.assertFalse(decision.external_service_call_allowed)
+        self.assertFalse(decision.production_action_allowed)

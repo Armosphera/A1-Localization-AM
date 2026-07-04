@@ -17,5 +17,74 @@
             <field name="certificate_policy">not_stored</field>
             <field name="notes">Seed profile for the planned HayHashvapah MCP / taxservice.am connector. No MCP calls, credentials, private keys, signing, status polling, cancellation, or submission are enabled.</field>
         </record>
+
+        <record id="hayhashvapah_tool_validate" model="l10n_am.einvoice.mcp.tool.contract">
+            <field name="sequence">10</field>
+            <field name="name">Validate e-invoice payload</field>
+            <field name="tool_name">hayhashvapah.einvoice.validate</field>
+            <field name="phase">dry_run</field>
+            <field name="purpose">Validate local Odoo HayHashvapah payload shape without signing or submitting.</field>
+            <field name="input_schema_json"><![CDATA[{"type":"object","required":["schema","invoice","safety"],"properties":{"schema":{"type":"string","const":"odoo_armenia_hayhashvapah_einvoice_payload.v1"},"invoice":{"type":"object"},"safety":{"type":"object"}},"additionalProperties":true}]]></field>
+            <field name="output_schema_json"><![CDATA[{"type":"object","required":["valid","errors","warnings","payloadChecksum"],"properties":{"valid":{"type":"boolean"},"errors":{"type":"array","items":{"type":"string"}},"warnings":{"type":"array","items":{"type":"string"}},"payloadChecksum":{"type":"string"}},"additionalProperties":false}]]></field>
+            <field name="notes">Dry-run validation contract only. No MCP call is enabled by this row.</field>
+        </record>
+
+        <record id="hayhashvapah_tool_prepare" model="l10n_am.einvoice.mcp.tool.contract">
+            <field name="sequence">20</field>
+            <field name="name">Prepare e-invoice package</field>
+            <field name="tool_name">hayhashvapah.einvoice.prepare</field>
+            <field name="phase">dry_run</field>
+            <field name="purpose">Prepare deterministic package metadata for review without credentials, signing, or Tax Service submission.</field>
+            <field name="input_schema_json"><![CDATA[{"type":"object","required":["payload","payloadChecksum"],"properties":{"payload":{"type":"object"},"payloadChecksum":{"type":"string"},"dryRun":{"type":"boolean"}},"additionalProperties":false}]]></field>
+            <field name="output_schema_json"><![CDATA[{"type":"object","required":["packageReady","packageChecksum","nextAction"],"properties":{"packageReady":{"type":"boolean"},"packageChecksum":{"type":"string"},"nextAction":{"type":"string"}},"additionalProperties":false}]]></field>
+            <field name="notes">Dry-run package preparation contract only. No package is transmitted.</field>
+        </record>
+
+        <record id="hayhashvapah_tool_submit" model="l10n_am.einvoice.mcp.tool.contract">
+            <field name="sequence">30</field>
+            <field name="name">Submit to Tax Service</field>
+            <field name="tool_name">hayhashvapah.taxservice.submit</field>
+            <field name="phase">production_only</field>
+            <field name="purpose">Future live submission contract; blocked until owner/SRC/security approvals exist.</field>
+            <field name="connects_to_taxservice">1</field>
+            <field name="input_schema_json"><![CDATA[{"type":"object","required":["signedPackageReference","pilotCompanyReference","approvalReference"],"properties":{"signedPackageReference":{"type":"string"},"pilotCompanyReference":{"type":"string"},"approvalReference":{"type":"string"}},"additionalProperties":false}]]></field>
+            <field name="output_schema_json"><![CDATA[{"type":"object","required":["submitted","taxserviceDocumentId","status","responseChecksum"],"properties":{"submitted":{"type":"boolean"},"taxserviceDocumentId":{"type":"string"},"status":{"type":"string"},"responseChecksum":{"type":"string"}},"additionalProperties":false}]]></field>
+            <field name="notes">Production-only contract. The row describes the reviewed shape but remains blocked by Odoo safety constraints.</field>
+        </record>
+
+        <record id="hayhashvapah_tool_status" model="l10n_am.einvoice.mcp.tool.contract">
+            <field name="sequence">40</field>
+            <field name="name">Fetch Tax Service status</field>
+            <field name="tool_name">hayhashvapah.taxservice.status</field>
+            <field name="phase">production_only</field>
+            <field name="purpose">Future Tax Service status polling contract; blocked until approved live connector exists.</field>
+            <field name="connects_to_taxservice">1</field>
+            <field name="input_schema_json"><![CDATA[{"type":"object","required":["taxserviceDocumentId","approvalReference"],"properties":{"taxserviceDocumentId":{"type":"string"},"approvalReference":{"type":"string"}},"additionalProperties":false}]]></field>
+            <field name="output_schema_json"><![CDATA[{"type":"object","required":["status","officialStatusAt","responseChecksum"],"properties":{"status":{"type":"string"},"officialStatusAt":{"type":"string"},"responseChecksum":{"type":"string"}},"additionalProperties":false}]]></field>
+            <field name="notes">Production-only status contract. No polling is enabled by this row.</field>
+        </record>
+
+        <record id="hayhashvapah_tool_cancel" model="l10n_am.einvoice.mcp.tool.contract">
+            <field name="sequence">50</field>
+            <field name="name">Cancel Tax Service document</field>
+            <field name="tool_name">hayhashvapah.taxservice.cancel</field>
+            <field name="phase">production_only</field>
+            <field name="purpose">Future cancellation contract; blocked until approved cancellation policy exists.</field>
+            <field name="connects_to_taxservice">1</field>
+            <field name="input_schema_json"><![CDATA[{"type":"object","required":["taxserviceDocumentId","cancelReason","approvalReference"],"properties":{"taxserviceDocumentId":{"type":"string"},"cancelReason":{"type":"string"},"approvalReference":{"type":"string"}},"additionalProperties":false}]]></field>
+            <field name="output_schema_json"><![CDATA[{"type":"object","required":["cancelled","status","responseChecksum"],"properties":{"cancelled":{"type":"boolean"},"status":{"type":"string"},"responseChecksum":{"type":"string"}},"additionalProperties":false}]]></field>
+            <field name="notes">Production-only cancellation contract. No cancellation is enabled by this row.</field>
+        </record>
+
+        <record id="hayhashvapah_tool_signature_verify" model="l10n_am.einvoice.mcp.tool.contract">
+            <field name="sequence">60</field>
+            <field name="name">Verify signature evidence</field>
+            <field name="tool_name">hayhashvapah.signature.verify</field>
+            <field name="phase">review</field>
+            <field name="purpose">Verify detached signature/certificate evidence by reference without storing private keys.</field>
+            <field name="input_schema_json"><![CDATA[{"type":"object","required":["signedPackageReference","certificateEvidenceReference"],"properties":{"signedPackageReference":{"type":"string"},"certificateEvidenceReference":{"type":"string"},"signaturePolicy":{"type":"string"}},"additionalProperties":false}]]></field>
+            <field name="output_schema_json"><![CDATA[{"type":"object","required":["verified","errors","certificateFingerprint"],"properties":{"verified":{"type":"boolean"},"errors":{"type":"array","items":{"type":"string"}},"certificateFingerprint":{"type":"string"}},"additionalProperties":false}]]></field>
+            <field name="notes">Review-only signature evidence contract. Odoo still stores no certificates or private keys.</field>
+        </record>
     </data>
 </odoo>

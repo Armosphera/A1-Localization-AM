@@ -1,6 +1,6 @@
 {
-  "validated_at": "2026-07-04T06:48:59.817669+00:00",
-  "payload_hash": "cdf5d235adf31f739ab84613946071659add5ec1d8a0caa4098d3ac23392882d",
+  "validated_at": "2026-07-04T08:27:36.804802+00:00",
+  "payload_hash": "d9eef3159b569481a79bb682473ea7188c5605df727dd3e1fe7fb836a8b660b9",
   "payload_path": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-hayhashvapah-mcp-answer-packet-latest.json",
   "decision_id": "hayhashvapah_mcp_connector_contract",
   "title": "Approve HayHashvapah MCP connector contract for Armenian e-invoicing",

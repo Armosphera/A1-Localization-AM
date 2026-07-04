@@ -1472,6 +1472,28 @@ approval_status$$,
                             'tax_report_cpa_approval_gate,einvoice_local_generator_gate'
                         ),
                         (
+                            7, 55, 'hayhashvapah_mcp_connector_contract',
+                            'Approve HayHashvapah MCP connector contract',
+                            $$Which exact HayHashvapah MCP server, transport, tool contract, Tax Service sandbox, credential custody, certificate custody, SRC schema mapping, signature workflow, and pilot-company approval should Odoo use before any MCP or taxservice.am call is enabled?$$,
+                            'keep_hayhashvapah_mcp_disabled_until_contract_security_and_src_approval',
+                            $$Exact MCP repo/transport review, dry-run payload validation scope, Tax Service sandbox credential custody, certificate/signature custody, SRC e-invoice schema mapping, and owner/SRC/security approvals.$$,
+                            $$Keep the Odoo connector disabled/dry-run only; prepare local payloads only after owner-approved contract details are supplied.$$,
+                            $$exact_mcp_repo_url
+mcp_transport
+mcp_server_ref
+mcp_tool_contract_review
+dry_run_payload_validation_scope
+taxservice_sandbox_credentials
+credentials_custody_policy
+certificate_custody_policy
+src_einvoice_schema_mapping
+signature_workflow_policy
+pilot_company_scope
+live_submission_approval_status
+approval_status$$,
+                            'einvoice_hayhashvapah_mcp_contract_gate,hayhashvapah_mcp_connector_catalog_gate,hayhashvapah_mcp_answer_packet_gate,hayhashvapah_mcp_answer_validation_gate,tax_einvoice_review_package_gate'
+                        ),
+                        (
                             6, 60, 'answer_body_storage',
                             'Decide answer-body storage policy',
                             $$Should filled owner/operator answer bodies remain outside Odoo permanently, or should we later add a private encrypted attachment/storage path?$$,
@@ -1780,6 +1802,136 @@ approval_status$$,
                                 )
                                 FROM mappings, tax_returns, einvoice
                             ), 'No tax/e-invoice evidence rows found; run the l10n_am_tax and l10n_am_einvoice gates.')
+                            WHEN 'hayhashvapah_mcp_connector_contract' THEN coalesce((
+                                WITH profile AS (
+                                    SELECT
+                                        (select count(*)::integer from ir_model where model = 'l10n_am.einvoice.mcp.profile') AS profile_models,
+                                        (select count(*)::integer from ir_model where model = 'l10n_am.einvoice.mcp.request') AS request_models,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_profile) AS profiles,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_profile where active) AS active_profiles,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_profile where mode in ('disabled', 'dry_run')) AS disabled_or_dry_run_profiles,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_profile where mode not in ('disabled', 'dry_run')) AS unsafe_profiles,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_profile where coalesce(fiscal_engine_source_repo_url, '') = 'https://github.com/SamStep74/A1-Localization-AM') AS fiscal_source_repo_rows,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_profile where coalesce(exact_mcp_repo_url, '') <> '') AS exact_repo_rows,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_profile where credentials_policy != 'not_stored' or certificate_policy != 'not_stored') AS unsafe_custody_rows
+                                ),
+                                tool_contract AS (
+                                    SELECT
+                                        (select count(*)::integer from ir_model where model = 'l10n_am.einvoice.mcp.tool.contract') AS models,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_tool_contract) AS total,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_tool_contract where active) AS active,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_tool_contract where not enabled_by_default) AS disabled,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_tool_contract where phase = 'production_only') AS production_only,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_tool_contract where connects_to_taxservice) AS taxservice_domain,
+                                        (
+                                            select count(*)::integer
+                                            from l10n_am_einvoice_mcp_tool_contract
+                                            where coalesce(input_schema_json, '') <> ''
+                                              and coalesce(output_schema_json, '') <> ''
+                                              and coalesce(schema_checksum, '') <> ''
+                                        ) AS schema_backed,
+                                        (
+                                            select count(*)::integer
+                                            from l10n_am_einvoice_mcp_tool_contract
+                                            where enabled_by_default
+                                               or network_call_allowed
+                                               or starts_mcp_server
+                                               or stores_credentials
+                                               or stores_private_keys
+                                               or signs_einvoices
+                                               or submits_einvoices
+                                               or posts_journals
+                                        ) AS unsafe_rows
+                                ),
+                                request AS (
+                                    SELECT
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_request) AS requests,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_request where state = 'prepared') AS prepared_requests,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_request where not mcp_call_blocked) AS unblocked_mcp_requests,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_request where mcp_call_attempted) AS mcp_attempted,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_request where not taxservice_submission_blocked) AS unblocked_taxservice_requests,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_request where taxservice_submission_attempted) AS taxservice_attempted,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_request where credentials_stored or private_key_stored) AS secret_storage_rows,
+                                        (
+                                            select count(*)::integer
+                                            from ir_model_fields
+                                            where model = 'l10n_am.einvoice.mcp.request'
+                                              and name in (
+                                                  'mcp_call_blocked',
+                                                  'mcp_call_attempted',
+                                                  'taxservice_submission_blocked',
+                                                  'taxservice_submission_attempted',
+                                                  'credentials_stored',
+                                                  'private_key_stored'
+                                              )
+                                        ) AS safety_fields,
+                                        (select count(*)::integer from ir_act_window where res_model in ('l10n_am.einvoice.mcp.profile', 'l10n_am.einvoice.mcp.request')) AS actions,
+                                        (select count(*)::integer from ir_ui_view where model in ('l10n_am.einvoice.mcp.profile', 'l10n_am.einvoice.mcp.request')) AS views
+                                ),
+                                preview AS (
+                                    SELECT
+                                        (select count(*)::integer from ir_model where model = 'l10n_am.einvoice.mcp.answer.preview') AS models,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_answer_preview) AS total,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_answer_preview where validation_status = 'ready_for_contract_review') AS contract_ready,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_answer_preview where validation_status = 'ready_for_dry_run_review') AS dry_run_ready,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_answer_preview where validation_status = 'ready_for_sandbox_review') AS sandbox_ready,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_answer_preview where validation_status = 'ready_for_live_review') AS live_ready,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_answer_preview where validation_status in ('invalid_json', 'invalid_values', 'unsafe_payload')) AS rejected,
+                                        (select count(*)::integer from l10n_am_einvoice_mcp_answer_preview where answer_body_stored or payload_stored) AS stored_body_or_payload,
+                                        (
+                                            select count(*)::integer
+                                            from l10n_am_einvoice_mcp_answer_preview
+                                            where enables_mcp_calls
+                                               or starts_mcp_server
+                                               or connects_to_mcp
+                                               or connects_to_taxservice
+                                               or reads_credentials
+                                               or stores_credentials
+                                               or stores_certificates
+                                               or stores_private_keys
+                                               or signs_einvoices
+                                               or submits_einvoices
+                                               or polls_taxservice_status
+                                               or cancels_einvoices
+                                               or mutates_accounting_records
+                                               or posts_journals
+                                               or files_tax_returns
+                                               or runs_model_calls
+                                        ) AS unsafe_payloads,
+                                        (select count(*)::integer from ir_act_window where res_model in ('l10n_am.einvoice.mcp.answer.preview', 'l10n_am.einvoice.mcp.answer.preview.wizard')) AS actions,
+                                        (select count(*)::integer from ir_ui_view where model in ('l10n_am.einvoice.mcp.answer.preview', 'l10n_am.einvoice.mcp.answer.preview.wizard')) AS views
+                                )
+                                SELECT concat(
+                                    'HayHashvapah MCP profiles: ', profile.profiles::text,
+                                    '; active: ', profile.active_profiles::text,
+                                    '; disabled/dry-run profiles: ', profile.disabled_or_dry_run_profiles::text,
+                                    '; unsafe profiles: ', profile.unsafe_profiles::text,
+                                    '; fiscal source repo rows: ', profile.fiscal_source_repo_rows::text,
+                                    '; exact repo rows: ', profile.exact_repo_rows::text,
+                                    '; unsafe custody rows: ', profile.unsafe_custody_rows::text,
+                                    '; MCP models: ', profile.profile_models::text, '/', profile.request_models::text,
+                                    '; tool contract models: ', tool_contract.models::text,
+                                    '; tool contracts: ', tool_contract.total::text,
+                                    '; disabled/schema-backed/unsafe: ', tool_contract.disabled::text, '/', tool_contract.schema_backed::text, '/', tool_contract.unsafe_rows::text,
+                                    '; production/taxservice-domain contracts: ', tool_contract.production_only::text, '/', tool_contract.taxservice_domain::text,
+                                    '; requests: ', request.requests::text,
+                                    '; prepared requests: ', request.prepared_requests::text,
+                                    '; unblocked requests: ', request.unblocked_mcp_requests::text,
+                                    '; MCP attempts: ', request.mcp_attempted::text,
+                                    '; unblocked Tax Service requests: ', request.unblocked_taxservice_requests::text,
+                                    '; Tax Service attempts: ', request.taxservice_attempted::text,
+                                    '; secret storage rows: ', request.secret_storage_rows::text,
+                                    '; request safety fields: ', request.safety_fields::text,
+                                    '; views/actions: ', request.views::text, '/', request.actions::text,
+                                    '; answer preview models: ', preview.models::text,
+                                    '; answer previews: ', preview.total::text,
+                                    '; preview contract/dry-run/sandbox/live ready: ', preview.contract_ready::text, '/', preview.dry_run_ready::text, '/', preview.sandbox_ready::text, '/', preview.live_ready::text,
+                                    '; preview rejected/unsafe/stored-body: ', preview.rejected::text, '/', preview.unsafe_payloads::text, '/', preview.stored_body_or_payload::text,
+                                    '; preview views/actions: ', preview.views::text, '/', preview.actions::text,
+                                    '; next: fill_hayhashvapah_mcp_answer_packet'
+                                )
+                                FROM profile, tool_contract, request, preview
+                            ), 'No HayHashvapah MCP connector evidence found; install/update l10n_am_einvoice and keep external calls blocked.')
                             ELSE decisions.required_evidence
                         END AS evidence_summary,
                         CASE decisions.decision_key
@@ -1835,6 +1987,7 @@ approval_status$$,
                                       AND state = 'done'
                                 )
                             )
+                            WHEN 'hayhashvapah_mcp_connector_contract' THEN false
                             WHEN 'answer_body_storage' THEN EXISTS (
                                 SELECT 1
                                 FROM l10n_am_oc_answer_bundle_intake

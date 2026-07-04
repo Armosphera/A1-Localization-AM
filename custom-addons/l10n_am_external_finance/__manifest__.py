@@ -1,6 +1,6 @@
 {
     "name": "Armenia - External Finance Import",
-    "version": "0.18.1",
+    "version": "0.20.0",
     "category": "Accounting/Localizations",
     "summary": "Read-only source-of-record import lane for external trial balance and general ledger data.",
     "depends": [

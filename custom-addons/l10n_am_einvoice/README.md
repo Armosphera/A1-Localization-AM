@@ -1,6 +1,6 @@
 # Armenia E-Invoice (UBL 2.1)
 
-Status: **0.1.2 (Phase 6) — DRAFT / local review only**
+Status: **0.1.5 (Phase 6) — DRAFT / local review only**
 
 Local UBL 2.1 e-invoice generator for Armenian compliance.
 
@@ -42,6 +42,22 @@ What it does:
   reviewer handoff. It does not call an MCP server, store credentials,
   store private keys, sign, submit, poll, or cancel Tax Service
   documents.
+- The `HayHashvapah MCP Tool Contracts` menu seeds the six expected MCP
+  tools with JSON input/output schemas, checksums, disabled-by-default
+  flags, and no-call/no-secret/no-posting safety guards.
+- The `Import HayHashvapah Answer Preview` menu accepts the blank or
+  privately filled connector answer-packet JSON and stores only validation
+  metadata: payload hash, answer/evidence counts, readiness flags, missing or
+  invalid key names, and unsafe-attempt flags. It does not store answer
+  bodies, payload text, credentials, certificates, or private keys.
+- The `HayHashvapah Answer Previews` menu gives reviewers a no-body status
+  register for connector-contract, dry-run, sandbox, and live-review
+  readiness while every MCP/taxservice action remains blocked.
+- The disabled profile pins the discovered public fiscal-engine source
+  repository, `https://github.com/SamStep74/A1-Localization-AM`, as
+  review lineage only. This does **not** satisfy the exact MCP server
+  repository, transport, tool-contract, credential, certificate, or SRC
+  approval gates.
 
 State machine:
 
@@ -66,14 +82,16 @@ What it does NOT do (deferred to follow-up work):
 - Armenian-specific extension elements (e.g.,
   ``cac:AdditionalAttributes`` carrying SRC-specific codes).
 
-Test coverage: 14 post-install checks across three files; the focused
-Odoo module run reports 20 test methods with 0 failures and 0 errors.
+Test coverage: the focused Odoo module run reports 27 `l10n_am_einvoice`
+tests with 0 failures and 0 errors.
 
 Implementation modules:
 
 - ``models/einvoice_document.py``: state machine and party/total fields.
 - ``models/hayhashvapah_mcp.py``: disabled HayHashvapah MCP profile,
-  local payload request, payload schema, and blocked external actions.
+  public fiscal-engine source lineage, disabled tool-contract schemas,
+  local payload request, payload schema, no-body answer-preview intake, and
+  blocked external actions.
 - ``models/ubl_generator.py``: DRAFT UBL 2.1 XML emitter.
 - ``data/hayhashvapah_mcp_profile.xml``: disabled seed connector profile.
 - ``wizard/einvoice_generate_wizard.py``: operator-triggered generation flow.

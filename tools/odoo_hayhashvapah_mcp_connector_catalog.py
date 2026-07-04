@@ -26,12 +26,14 @@ MCP_CONNECTOR_DATA = "custom-addons/l10n_am_einvoice/data/hayhashvapah_mcp_profi
 MCP_CONNECTOR_TEST = "custom-addons/l10n_am_einvoice/tests/test_hayhashvapah_mcp.py"
 EINVOICE_README = "custom-addons/l10n_am_einvoice/README.md"
 TAX_EINVOICE_REVIEW_JSON = "docs/odoo-armenia-tax-einvoice-review-package-latest.json"
+FISCAL_ENGINE_SOURCE_REPO_URL = "https://github.com/SamStep74/A1-Localization-AM"
+FISCAL_ENGINE_SOURCE_REF = "SamStep74/A1-Localization-AM@main"
 
 PUBLIC_REFERENCES = (
     {
         "id": "a1_localization_am",
         "title": "A1-Localization-AM fiscal engine",
-        "url": "https://github.com/SamStep74/A1-Localization-AM",
+        "url": FISCAL_ENGINE_SOURCE_REPO_URL,
         "observed_role": (
             "Reusable Armenian fiscal engine shared by A1 Suite and HayHashvapah; "
             "contains chart, VAT return, payroll, and e-invoice export logic."
@@ -68,6 +70,34 @@ PUBLIC_REFERENCES = (
         "observed_role": "Field and operator-process reference before any production connector contract is approved.",
     },
 )
+
+GITHUB_DISCOVERY = {
+    "owner": "SamStep74",
+    "observed_at": "2026-07-04",
+    "method": "authenticated_gh_repo_list_and_search",
+    "fiscal_engine_repo_discovered": True,
+    "fiscal_engine_repo_url": FISCAL_ENGINE_SOURCE_REPO_URL,
+    "fiscal_engine_repo_ref": FISCAL_ENGINE_SOURCE_REF,
+    "fiscal_engine_repo_description": (
+        "Armenian (RA) localization + fiscal engines — ՀՎՀՀ/AMD, chart of accounts, "
+        "SRC e-invoice, VAT return, payroll. Shared by A1 Suite & HayHashvapah."
+    ),
+    "fiscal_engine_relevant_paths": [
+        "src/einvoice.js",
+        "src/localization.js",
+        "src/vatReturn.js",
+        "src/armeniaChartOfAccounts.js",
+        "test/einvoice.test.js",
+        "test/einvoice-validate.test.js",
+        "test/einvoice-line-consistency.test.js",
+    ],
+    "mcp_server_repo_discovered": False,
+    "mcp_server_repo_url": "",
+    "conclusion": (
+        "The public SamStep74 repository evidence pins the HayHashvapah-lineage fiscal/e-invoice "
+        "source engine, but does not identify a runnable MCP server repository, transport, or tool contract."
+    ),
+}
 
 REQUIRED_MCP_TOOLS = (
     {
@@ -164,6 +194,26 @@ def code_evidence(root: Path) -> dict:
         "pki_signing_attempted": "pki_signing_attempted" in document_code,
         "provider_upload_attempted": "provider_upload_attempted" in document_code,
     }
+    answer_preview_safety_fields = {
+        "payload_stored": "payload_stored" in connector_code,
+        "answer_body_stored": "answer_body_stored" in connector_code,
+        "enables_mcp_calls": "enables_mcp_calls" in connector_code,
+        "starts_mcp_server": "starts_mcp_server" in connector_code,
+        "connects_to_mcp": "connects_to_mcp" in connector_code,
+        "connects_to_taxservice": "connects_to_taxservice" in connector_code,
+        "reads_credentials": "reads_credentials" in connector_code,
+        "stores_credentials": "stores_credentials" in connector_code,
+        "stores_certificates": "stores_certificates" in connector_code,
+        "stores_private_keys": "stores_private_keys" in connector_code,
+        "signs_einvoices": "signs_einvoices" in connector_code,
+        "submits_einvoices": "submits_einvoices" in connector_code,
+        "polls_taxservice_status": "polls_taxservice_status" in connector_code,
+        "cancels_einvoices": "cancels_einvoices" in connector_code,
+        "mutates_accounting_records": "mutates_accounting_records" in connector_code,
+        "posts_journals": "posts_journals" in connector_code,
+        "files_tax_returns": "files_tax_returns" in connector_code,
+        "runs_model_calls": "runs_model_calls" in connector_code,
+    }
     return {
         "files_present": {
             "einvoice_document": bool(document_code),
@@ -179,10 +229,54 @@ def code_evidence(root: Path) -> dict:
         "safety_field_count": sum(1 for value in safety_fields.values() if value),
         "has_oasis_ubl_generator": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" in generator_code,
         "has_connector_profile_model": "class ArmeniaEInvoiceMCPProfile" in connector_code,
+        "has_tool_contract_model": "class ArmeniaEInvoiceMCPToolContract" in connector_code,
         "has_connector_request_model": "class ArmeniaEInvoiceMCPRequest" in connector_code,
+        "has_answer_preview_model": "class ArmeniaEInvoiceMCPAnswerPreview" in connector_code,
+        "has_answer_preview_wizard": "class ArmeniaEInvoiceMCPAnswerPreviewWizard" in connector_code,
+        "answer_preview_safety_fields": answer_preview_safety_fields,
+        "answer_preview_safety_field_count": sum(1 for value in answer_preview_safety_fields.values() if value),
+        "has_answer_preview_no_body_guard": (
+            "payload_stored" in connector_code
+            and "answer_body_stored" in connector_code
+            and "MCP_UNSAFE_PAYLOAD_FLAGS" in connector_code
+            and "payload_hash" in connector_code
+            and '"payload_stored": False' in connector_code
+            and '"answer_body_stored": False' in connector_code
+        ),
+        "has_answer_preview_allowed_values": "MCP_ALLOWED_VALUES" in connector_code,
+        "has_request_tool_contract_link": "tool_contract_id" in connector_code,
+        "has_tool_contract_schema_validation": (
+            "_check_tool_contract_is_review_only" in connector_code
+            and "input_schema_json" in connector_code
+            and "output_schema_json" in connector_code
+            and "schema_checksum" in connector_code
+        ),
+        "has_fiscal_engine_source_fields": (
+            "fiscal_engine_source_repo_url" in connector_code
+            and "fiscal_engine_source_ref" in connector_code
+            and "fiscal_engine_source_role" in connector_code
+        ),
+        "has_fiscal_engine_source_constants": (
+            FISCAL_ENGINE_SOURCE_REPO_URL in connector_code
+            and FISCAL_ENGINE_SOURCE_REF in connector_code
+        ),
         "has_payload_schema": PAYLOAD_SCHEMA if "PAYLOAD_SCHEMA" in connector_code else "",
         "has_payload_builder": "def _build_payload" in connector_code and "transactionType" in connector_code,
+        "has_payload_tool_contract_reference": (
+            "\"toolContract\"" in connector_code
+            and "schemaChecksum" in connector_code
+            and "networkCallAllowed" in connector_code
+        ),
+        "has_payload_source_lineage": (
+            "fiscalEngineSourceRepoUrl" in connector_code
+            and "fiscalEngineSourceRef" in connector_code
+            and "exactMcpServerRepoUrl" in connector_code
+        ),
         "has_disabled_seed_profile": "hayhashvapah_mcp_profile_disabled" in connector_data,
+        "seeded_tool_contract_count": sum(
+            1 for tool in REQUIRED_MCP_TOOLS
+            if f">{tool['name']}<" in connector_data
+        ),
         "has_required_tool_names": all(tool["name"] in connector_code or tool["name"] in connector_data for tool in REQUIRED_MCP_TOOLS),
         "has_blocked_mcp_action": "def action_call_mcp" in connector_code and "blocked" in connector_code,
         "has_blocked_taxservice_action": "def action_submit_to_taxservice" in connector_code and "blocked" in connector_code,
@@ -190,6 +284,14 @@ def code_evidence(root: Path) -> dict:
             "class TestHayHashvapahMCP" in connector_test
             and "test_prepare_payload_from_document_without_external_call" in connector_test
             and "test_external_mcp_and_taxservice_actions_are_blocked" in connector_test
+            and "test_seed_tool_contracts_are_disabled_and_schema_backed" in connector_test
+            and "test_tool_contract_blocks_unsafe_edits" in connector_test
+        ),
+        "has_answer_preview_tests": (
+            "test_answer_preview_blank_packet_stores_only_metadata" in connector_test
+            and "test_answer_preview_dry_run_scope_can_be_review_ready" in connector_test
+            and "test_answer_preview_rejects_unsafe_activation_flags" in connector_test
+            and "test_answer_preview_flags_invalid_policy_values" in connector_test
         ),
         "has_external_validation_notice": "external_validation_required" in document_code,
         "has_taxservice_connector_note": "taxservice.am" in readme or "connector" in readme.lower(),
@@ -212,10 +314,34 @@ def build_catalog(root: Path) -> dict:
         "hayhashvapah_export_reference_recorded": (
             "pass" if any(ref["id"] == "a1_localization_am_einvoice" for ref in PUBLIC_REFERENCES) else "fail"
         ),
+        "github_fiscal_engine_source_pinned": (
+            "pass"
+            if GITHUB_DISCOVERY["fiscal_engine_repo_discovered"]
+            and evidence["has_fiscal_engine_source_fields"]
+            and evidence["has_fiscal_engine_source_constants"]
+            and evidence["has_payload_source_lineage"]
+            else "fail"
+        ),
+        "mcp_server_repo_still_requires_owner_contract": (
+            "pass" if not GITHUB_DISCOVERY["mcp_server_repo_discovered"] else "fail"
+        ),
         "taxservice_reference_recorded": (
             "pass" if any("taxservice" in ref["url"] for ref in PUBLIC_REFERENCES) else "fail"
         ),
         "mcp_tool_contract_seeded": "pass" if tool_count >= 6 and disabled_tool_count == tool_count else "fail",
+        "odoo_mcp_tool_contract_register_present": (
+            "pass"
+            if evidence["has_tool_contract_model"]
+            and evidence["has_request_tool_contract_link"]
+            and evidence["seeded_tool_contract_count"] == tool_count
+            else "fail"
+        ),
+        "odoo_mcp_tool_contract_schema_guard_present": (
+            "pass"
+            if evidence["has_tool_contract_schema_validation"]
+            and evidence["has_payload_tool_contract_reference"]
+            else "fail"
+        ),
         "current_odoo_einvoice_safety_present": (
             "pass"
             if evidence["blocked_method_count"] == 3
@@ -227,7 +353,22 @@ def build_catalog(root: Path) -> dict:
             "pass"
             if evidence["has_connector_profile_model"]
             and evidence["has_connector_request_model"]
+            and evidence["has_tool_contract_model"]
             and evidence["has_disabled_seed_profile"]
+            else "fail"
+        ),
+        "odoo_mcp_answer_preview_present": (
+            "pass"
+            if evidence["has_answer_preview_model"]
+            and evidence["has_answer_preview_wizard"]
+            and evidence["answer_preview_safety_field_count"] >= 18
+            else "fail"
+        ),
+        "odoo_mcp_answer_preview_no_body_guard_present": (
+            "pass"
+            if evidence["has_answer_preview_no_body_guard"]
+            and evidence["has_answer_preview_allowed_values"]
+            and evidence["has_answer_preview_tests"]
             else "fail"
         ),
         "odoo_mcp_payload_contract_present": (
@@ -272,9 +413,13 @@ def build_catalog(root: Path) -> dict:
             "tax_einvoice_review_json": str(root / TAX_EINVOICE_REVIEW_JSON),
         },
         "public_references": list(PUBLIC_REFERENCES),
+        "github_discovery": dict(GITHUB_DISCOVERY),
         "mcp_contract": {
             "target_owner": "SamStep74",
             "exact_repo_url_required": True,
+            "exact_mcp_server_repo_url_required": True,
+            "known_fiscal_engine_source_repo_url": FISCAL_ENGINE_SOURCE_REPO_URL,
+            "known_fiscal_engine_source_ref": FISCAL_ENGINE_SOURCE_REF,
             "expected_transport": "owner_supplied_mcp_transport",
             "required_tools": list(REQUIRED_MCP_TOOLS),
             "tool_count": tool_count,
@@ -354,12 +499,25 @@ def render_markdown(catalog: dict) -> str:
         "## Summary",
         "",
         f"- Public references recorded: `{len(catalog['public_references'])}`",
+        f"- Fiscal engine source repo pinned: `{str(catalog['github_discovery']['fiscal_engine_repo_discovered']).lower()}`",
+        f"- Fiscal engine source repo: `{catalog['github_discovery']['fiscal_engine_repo_url']}`",
+        f"- MCP server repo discovered: `{str(catalog['github_discovery']['mcp_server_repo_discovered']).lower()}`",
         f"- Required MCP tools: `{contract['tool_count']}`",
         f"- Disabled-by-default MCP tools: `{contract['disabled_by_default_tool_count']}`",
         f"- Exact MCP repo URL required: `{str(contract['exact_repo_url_required']).lower()}`",
         f"- Odoo blocked methods: `{evidence['blocked_method_count']}` / `3`",
         f"- Odoo safety fields: `{evidence['safety_field_count']}`",
         f"- Odoo MCP connector models present: `{str(evidence['has_connector_profile_model'] and evidence['has_connector_request_model']).lower()}`",
+        f"- Odoo MCP tool contract model present: `{str(evidence['has_tool_contract_model']).lower()}`",
+        f"- Odoo MCP answer preview model/wizard present: `{str(evidence['has_answer_preview_model'] and evidence['has_answer_preview_wizard']).lower()}`",
+        f"- Odoo MCP answer preview safety fields: `{evidence['answer_preview_safety_field_count']}`",
+        f"- Odoo MCP answer preview no-body guard present: `{str(evidence['has_answer_preview_no_body_guard']).lower()}`",
+        f"- Odoo MCP answer preview tests present: `{str(evidence['has_answer_preview_tests']).lower()}`",
+        f"- Seeded MCP tool contracts: `{evidence['seeded_tool_contract_count']}`",
+        f"- Odoo MCP tool schema guard present: `{str(evidence['has_tool_contract_schema_validation']).lower()}`",
+        f"- Odoo payload tool contract reference present: `{str(evidence['has_payload_tool_contract_reference']).lower()}`",
+        f"- Odoo fiscal source fields present: `{str(evidence['has_fiscal_engine_source_fields']).lower()}`",
+        f"- Odoo payload source lineage present: `{str(evidence['has_payload_source_lineage']).lower()}`",
         f"- Odoo MCP payload schema: `{evidence['has_payload_schema'] or 'none'}`",
         f"- Odoo MCP focused tests present: `{str(evidence['has_focused_connector_tests']).lower()}`",
         f"- Odoo network-client hits: `{evidence['network_pattern_hit_count']}`",
@@ -383,6 +541,23 @@ def render_markdown(catalog: dict) -> str:
     ])
     for ref in catalog["public_references"]:
         lines.append(f"- [{ref['title']}]({ref['url']}): {ref['observed_role']}")
+    discovery = catalog["github_discovery"]
+    lines.extend([
+        "",
+        "## GitHub Discovery",
+        "",
+        f"- Owner searched: `{discovery['owner']}`",
+        f"- Observed at: `{discovery['observed_at']}`",
+        f"- Method: `{discovery['method']}`",
+        f"- Fiscal engine repo discovered: `{str(discovery['fiscal_engine_repo_discovered']).lower()}`",
+        f"- Fiscal engine repo: [{discovery['fiscal_engine_repo_ref']}]({discovery['fiscal_engine_repo_url']})",
+        f"- MCP server repo discovered: `{str(discovery['mcp_server_repo_discovered']).lower()}`",
+        f"- Conclusion: {discovery['conclusion']}",
+        "",
+        "Relevant paths:",
+        "",
+    ])
+    lines.extend(f"- `{path}`" for path in discovery["fiscal_engine_relevant_paths"])
     lines.extend([
         "",
         "## Production Blockers",

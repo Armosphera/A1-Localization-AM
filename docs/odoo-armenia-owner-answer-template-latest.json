@@ -191,7 +191,7 @@
     }
   ],
   "filled_answer_count": 0,
-  "generated_at": "2026-07-04T06:54:38.102034+00:00",
+  "generated_at": "2026-07-04T06:57:46.525286+00:00",
   "overall_status": "development_ready_blocked_by_owner_gates",
   "safety": {
     "blank_template": true,
@@ -202,6 +202,6 @@
     "runs_model_calls": false,
     "stores_filled_answer_bodies": false
   },
-  "source_decision_packet_generated_at": "2026-07-04T06:54:33.468081+00:00",
-  "source_sync_check_generated_at": "2026-07-04T06:48:59.958190+00:00"
+  "source_decision_packet_generated_at": "2026-07-04T06:57:41.839374+00:00",
+  "source_sync_check_generated_at": "2026-07-04T06:55:33.301889+00:00"
 }

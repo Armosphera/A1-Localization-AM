@@ -24,12 +24,13 @@ What it does:
   current answer-request items, with no email, activity, or owner-gate
   clearing side effects.
 - Provides ``l10n_am_oc.decision.board``: a read-only SQL-view board for
-  the six current owner/accountant/legal decisions, 60 answer keys,
+  the seven current owner/accountant/legal/security decisions, 73 answer keys,
   recommended defaults, related blocker counts, first-source request/daily
   checklist evidence on the first-source row, RAG source-policy evidence on
   the RAG source row, chart replacement evidence on the chart approval row,
-  tax/e-invoice scope evidence on the tax/SRC review row, and no-body/no-write
-  safety flags.
+  tax/e-invoice scope evidence on the tax/SRC review row, HayHashvapah MCP
+  no-call connector plus no-body answer-preview evidence on the
+  connector-contract row, and no-body/no-write safety flags.
 - Provides ``l10n_am_oc.evidence.handoff``: a read-only SQL-view queue
   with one row per current answer request, latest bundle/preview pointers,
   private-reference requirements, handoff status, and no-body/no-write

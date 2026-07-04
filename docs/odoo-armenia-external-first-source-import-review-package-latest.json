@@ -57,7 +57,7 @@
     "source_of_record_catalog_schema": "pass",
     "source_of_record_contract_ready": "pass"
   },
-  "generated_at": "2026-07-04T05:46:59.844471+00:00",
+  "generated_at": "2026-07-04T07:37:14.044694+00:00",
   "operator_choice": {
     "allowed_values": [
       "armenian_software",
@@ -239,8 +239,8 @@
     "no_posting_family_count": 4,
     "production_blocker_count": 6,
     "profile_ready_family_count": 4,
-    "read_only_sql_view_model_count": 12,
-    "read_only_sql_view_model_present_count": 12,
+    "read_only_sql_view_model_count": 14,
+    "read_only_sql_view_model_present_count": 14,
     "ready_family_count": 4,
     "ready_for_source_intake_creation": false,
     "required_projection_ready": true,
@@ -249,8 +249,8 @@
     "source_intake_answered_key_count": 0,
     "source_intake_required_key_count": 13,
     "source_of_record_catalog_status": "pass",
-    "test_file_count": 4,
-    "test_file_ready_count": 4,
+    "test_file_count": 5,
+    "test_file_ready_count": 5,
     "trial_balance_ready_family_count": 4,
     "unsafe_family_count": 0
   }

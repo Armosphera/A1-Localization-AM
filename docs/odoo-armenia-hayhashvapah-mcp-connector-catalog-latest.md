@@ -1,6 +1,6 @@
 # Odoo Armenia HayHashvapah MCP Connector Catalog
 
-Generated: `2026-07-04T06:36:16.561765+00:00`
+Generated: `2026-07-04T08:26:30.026541+00:00`
 Schema: `odoo_armenia_hayhashvapah_mcp_connector_catalog.v1`
 Catalog status: `pass`
 Integration status: `blocked_pending_exact_mcp_contract`
@@ -8,12 +8,25 @@ Integration status: `blocked_pending_exact_mcp_contract`
 ## Summary
 
 - Public references recorded: `5`
+- Fiscal engine source repo pinned: `true`
+- Fiscal engine source repo: `https://github.com/SamStep74/A1-Localization-AM`
+- MCP server repo discovered: `false`
 - Required MCP tools: `6`
 - Disabled-by-default MCP tools: `6`
 - Exact MCP repo URL required: `true`
 - Odoo blocked methods: `3` / `3`
 - Odoo safety fields: `6`
 - Odoo MCP connector models present: `true`
+- Odoo MCP tool contract model present: `true`
+- Odoo MCP answer preview model/wizard present: `true`
+- Odoo MCP answer preview safety fields: `18`
+- Odoo MCP answer preview no-body guard present: `true`
+- Odoo MCP answer preview tests present: `true`
+- Seeded MCP tool contracts: `6`
+- Odoo MCP tool schema guard present: `true`
+- Odoo payload tool contract reference present: `true`
+- Odoo fiscal source fields present: `true`
+- Odoo payload source lineage present: `true`
 - Odoo MCP payload schema: `odoo_armenia_hayhashvapah_einvoice_payload.v1`
 - Odoo MCP focused tests present: `true`
 - Odoo network-client hits: `0`
@@ -40,6 +53,26 @@ Integration status: `blocked_pending_exact_mcp_contract`
 - [Armenian Tax Service e-invoice portal](https://e-invoice.taxservice.am/invoice-homepage/): Official external e-invoice portal target; live use requires client account/certificate.
 - [Armenian Tax Service e-invoice user guide](https://e-invoice.taxservice.am/help/eInvoicingUserGuide.pdf): Field and operator-process reference before any production connector contract is approved.
 
+## GitHub Discovery
+
+- Owner searched: `SamStep74`
+- Observed at: `2026-07-04`
+- Method: `authenticated_gh_repo_list_and_search`
+- Fiscal engine repo discovered: `true`
+- Fiscal engine repo: [SamStep74/A1-Localization-AM@main](https://github.com/SamStep74/A1-Localization-AM)
+- MCP server repo discovered: `false`
+- Conclusion: The public SamStep74 repository evidence pins the HayHashvapah-lineage fiscal/e-invoice source engine, but does not identify a runnable MCP server repository, transport, or tool contract.
+
+Relevant paths:
+
+- `src/einvoice.js`
+- `src/localization.js`
+- `src/vatReturn.js`
+- `src/armeniaChartOfAccounts.js`
+- `test/einvoice.test.js`
+- `test/einvoice-validate.test.js`
+- `test/einvoice-line-consistency.test.js`
+
 ## Production Blockers
 
 - `exact_hayhashvapah_mcp_repo_url_not_pinned`
@@ -56,13 +89,19 @@ Integration status: `blocked_pending_exact_mcp_contract`
 | --- | --- |
 | `current_odoo_einvoice_has_no_network_client` | `pass` |
 | `current_odoo_einvoice_safety_present` | `pass` |
+| `github_fiscal_engine_source_pinned` | `pass` |
 | `hayhashvapah_export_reference_recorded` | `pass` |
 | `live_taxservice_submission_blocked` | `pass` |
+| `mcp_server_repo_still_requires_owner_contract` | `pass` |
 | `mcp_tool_contract_seeded` | `pass` |
+| `odoo_mcp_answer_preview_no_body_guard_present` | `pass` |
+| `odoo_mcp_answer_preview_present` | `pass` |
 | `odoo_mcp_connector_models_present` | `pass` |
 | `odoo_mcp_external_actions_blocked` | `pass` |
 | `odoo_mcp_focused_tests_present` | `pass` |
 | `odoo_mcp_payload_contract_present` | `pass` |
+| `odoo_mcp_tool_contract_register_present` | `pass` |
+| `odoo_mcp_tool_contract_schema_guard_present` | `pass` |
 | `public_reference_urls_recorded` | `pass` |
 | `tax_einvoice_review_package_present` | `pass` |
 | `taxservice_reference_recorded` | `pass` |

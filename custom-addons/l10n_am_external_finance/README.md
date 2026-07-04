@@ -2,7 +2,7 @@
 
 This add-on is the optional path for companies that keep another accounting system as source of record.
 
-Status: 0.18.1. Strengthens the guarded manual import path so approved trial-balance/general-ledger uploads use the same built-in Armenian, 1C/Russian, UAE, and generic aliases as preflight, even before editable column maps are prepared. Keeps the metadata-only source-adapter catalog proof, self-cleaning sample pipeline proof, guarded source-intake owner approval wizard, source-intake proof, daily checklist proof, read-only daily import checklist, source onboarding packages with starter TB/GL CSV headers, guarded answer-template import wizard, and dashboard/ratio/freshness slices.
+Status: 0.20.0. Adds a read-only Daily Import Adapter Queue that expands each primary source profile into expected trial-balance/general-ledger daily dataset rows and records whether the future lane is still waiting for source answers, ready for guarded manual upload, or waiting on a connector contract. Keeps the Daily Import Runbook, guarded manual import path, source-family aliases for Armenian, 1C/Russian, UAE, and generic files, metadata-only source-adapter catalog proof, self-cleaning sample pipeline proof, guarded source-intake owner approval wizard, source-intake proof, daily checklist proof, read-only daily import checklist, source onboarding packages with starter TB/GL CSV headers, guarded answer-template import wizard, and dashboard/ratio/freshness slices.
 
 The first implementation lane is read-only:
 
@@ -13,6 +13,8 @@ The first implementation lane is read-only:
 - run a synthetic source-intake proof that exercises answer import, owner approval, source-profile creation, and column-map preparation, then deletes all temporary rows;
 - show a daily operator checklist for each primary external source profile before import;
 - run a synthetic daily checklist proof that records transition counters and deletes temporary source-answer/profile rows;
+- show a daily import runbook that combines answer intake, freshness, reporting readiness, and no-posting safety before operators import source files;
+- show a daily import adapter queue with one expected dataset row per source/import kind before any automatic fetch is enabled;
 - run a synthetic sample pipeline proof that records counters and deletes temporary source rows;
 - capture first-source operator answers before creating a real source profile;
 - normalize rows into review tables using source-family aliases or editable column maps;
@@ -61,6 +63,23 @@ Daily import checklist:
 - With no source-intake packets, all starter rows stay at `collect_first_source_answers`, with `answer_needed = true`, `import_needed = false`, and `safe_to_import = false`.
 - Rows can move later to owner review, first import, stale import, statement-summary review, or ready, but never mark import safe while Odoo journal posting is enabled or the onboarding package/starter CSV contract is missing.
 - `Run Checklist Proof` creates temporary source-intake/profile records to exercise complete-answers, owner-review, import-first-dataset, and safe-to-import checklist states, then deletes all temporary rows and persists only proof counters.
+
+Daily import runbook:
+
+- The `Daily Import Runbook` menu is read-only and emits one row per active primary external source profile.
+- Each row joins the daily checklist, first-source request, onboarding package/template coverage, source-intake counters, freshness state, reporting readiness state, latest published run, and report-row counters.
+- In the current no-intake state every starter row stays at `collect_first_source_answers`, with no safe imports, no reporting-ready rows, and no refresh actions.
+- The safety flags stay explicit: `external_source_only = true`, `creates_odoo_accounting_records = false`, `posts_journals = false`, and `confirms_batches = false`.
+- Later daily operation can use `next_action_code` to distinguish answer collection, owner review, first import, stale-dataset refresh, statement-summary review, and ready states without using Odoo Accounting as the source ledger.
+
+Daily import adapter queue:
+
+- The `Daily Import Adapter Queue` menu is read-only and emits one row per active primary external source profile and expected import kind.
+- The four starter profiles are `both` mode, so the queue emits eight rows: trial balance and general ledger for Armenian software, 1C, UAE software, and generic CSV/Excel.
+- Each row names the guarded import wizard model, suggested daily period, delivery method, file format, next action, onboarding package coverage, freshness, and safety flags.
+- With no source-intake packets, every row stays at `collect_source_answers`, with `adapter_kind = pending_source_answers`, `safe_to_prepare_file = false`, `connector_contract_required = false`, and `automatic_fetch_enabled = false`.
+- The queue never fetches files, calls SFTP/API/email/shared-folder connectors, creates import runs/batches, stores credentials, or posts journals.
+- The `Open Import Wizard` action is only available when a row is safe for guarded manual upload; it pre-fills profile and period defaults but does not parse a file by itself.
 
 Freshness gate:
 

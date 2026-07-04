@@ -19,6 +19,107 @@ from odoo.exceptions import UserError, ValidationError
 
 
 PAYLOAD_SCHEMA = "odoo_armenia_hayhashvapah_einvoice_payload.v1"
+FISCAL_ENGINE_SOURCE_REPO_URL = "https://github.com/SamStep74/A1-Localization-AM"
+FISCAL_ENGINE_SOURCE_REF = "SamStep74/A1-Localization-AM@main"
+
+MCP_ANSWER_KEYS = (
+    "exact_mcp_repo_url",
+    "mcp_transport",
+    "mcp_server_ref",
+    "mcp_tool_contract_review",
+    "dry_run_payload_validation_scope",
+    "taxservice_sandbox_credentials",
+    "credentials_custody_policy",
+    "certificate_custody_policy",
+    "src_einvoice_schema_mapping",
+    "signature_workflow_policy",
+    "pilot_company_scope",
+    "live_submission_approval_status",
+    "approval_status",
+)
+MCP_CONTRACT_ANSWER_KEYS = (
+    "exact_mcp_repo_url",
+    "mcp_transport",
+    "mcp_server_ref",
+    "mcp_tool_contract_review",
+    "dry_run_payload_validation_scope",
+    "approval_status",
+)
+TAXSERVICE_ANSWER_KEYS = (
+    "taxservice_sandbox_credentials",
+    "src_einvoice_schema_mapping",
+    "pilot_company_scope",
+    "live_submission_approval_status",
+    "approval_status",
+)
+SECURITY_ANSWER_KEYS = (
+    "credentials_custody_policy",
+    "certificate_custody_policy",
+    "signature_workflow_policy",
+    "approval_status",
+)
+MCP_ALLOWED_VALUES = {
+    "mcp_transport": {"stdio", "http", "docker_service", "local_service", "blocked"},
+    "dry_run_payload_validation_scope": {
+        "validate_only",
+        "prepare_only",
+        "validate_and_prepare",
+        "blocked",
+    },
+    "credentials_custody_policy": {
+        "not_stored_in_odoo",
+        "external_vault_required",
+        "local_env_only",
+        "blocked",
+    },
+    "certificate_custody_policy": {
+        "not_stored_in_odoo",
+        "external_signature_process",
+        "hardware_token",
+        "external_vault_required",
+        "blocked",
+    },
+    "signature_workflow_policy": {
+        "external_signature_only",
+        "verify_evidence_only",
+        "hardware_token",
+        "blocked",
+    },
+    "live_submission_approval_status": {
+        "blocked",
+        "under_review",
+        "approved_for_pilot",
+        "approved_for_production",
+        "rejected_with_changes",
+    },
+    "approval_status": {
+        "blocked",
+        "approved_for_dry_run_review",
+        "approved_for_sandbox_pilot",
+        "approved_for_live_pilot",
+        "rejected_with_changes",
+    },
+}
+MCP_UNSAFE_PAYLOAD_FLAGS = (
+    "creates_odoo_records",
+    "clears_owner_gates",
+    "enables_mcp_calls",
+    "starts_mcp_server",
+    "connects_to_mcp",
+    "connects_to_taxservice",
+    "reads_credentials",
+    "stores_credentials",
+    "stores_certificates",
+    "stores_private_keys",
+    "signs_einvoices",
+    "submits_einvoices",
+    "polls_taxservice_status",
+    "cancels_einvoices",
+    "mutates_accounting_records",
+    "posts_journals",
+    "files_tax_returns",
+    "runs_model_calls",
+)
 
 
 class ArmeniaEInvoiceMCPProfile(models.Model):
@@ -49,6 +150,27 @@ class ArmeniaEInvoiceMCPProfile(models.Model):
     exact_mcp_repo_url = fields.Char(
         help="Owner-supplied GitHub URL for the HayHashvapah MCP server.",
     )
+    fiscal_engine_source_repo_url = fields.Char(
+        compute="_compute_fiscal_engine_source",
+        store=True,
+        readonly=True,
+        help="Public fiscal-engine source repository used as lineage evidence. This is not the MCP server URL.",
+    )
+    fiscal_engine_source_ref = fields.Char(
+        compute="_compute_fiscal_engine_source",
+        store=True,
+        readonly=True,
+        help="Public source repository reference used for review lineage. This is not a runtime connector.",
+    )
+    fiscal_engine_source_role = fields.Selection(
+        [
+            ("reference_only", "Reference only"),
+        ],
+        compute="_compute_fiscal_engine_source",
+        store=True,
+        readonly=True,
+        help="The discovered GitHub repository is reference evidence only; Odoo still needs the exact MCP server contract.",
+    )
     mcp_server_ref = fields.Char(
         help="Local MCP server reference or transport label. No secrets are stored here.",
     )
@@ -76,6 +198,13 @@ class ArmeniaEInvoiceMCPProfile(models.Model):
     )
     notes = fields.Text()
 
+    @api.depends("name", "exact_mcp_repo_url")
+    def _compute_fiscal_engine_source(self):
+        for record in self:
+            record.fiscal_engine_source_repo_url = FISCAL_ENGINE_SOURCE_REPO_URL
+            record.fiscal_engine_source_ref = FISCAL_ENGINE_SOURCE_REF
+            record.fiscal_engine_source_role = "reference_only"
+
     @api.constrains("mode", "credentials_policy", "certificate_policy")
     def _check_fail_closed_policy(self):
         for record in self:
@@ -85,6 +214,201 @@ class ArmeniaEInvoiceMCPProfile(models.Model):
                 raise ValidationError(_("Odoo must not store HayHashvapah/Tax Service credentials yet."))
             if record.certificate_policy != "not_stored":
                 raise ValidationError(_("Odoo must not store private keys or certificates yet."))
+
+
+class ArmeniaEInvoiceMCPToolContract(models.Model):
+    _name = "l10n_am.einvoice.mcp.tool.contract"
+    _description = "Armenia HayHashvapah MCP Tool Contract"
+    _order = "sequence, tool_name, id"
+
+    sequence = fields.Integer(default=10)
+    name = fields.Char(required=True)
+    active = fields.Boolean(default=True)
+    tool_name = fields.Char(required=True, index=True)
+    phase = fields.Selection(
+        [
+            ("dry_run", "Dry-run"),
+            ("review", "Review"),
+            ("production_only", "Production only"),
+        ],
+        required=True,
+        default="dry_run",
+    )
+    purpose = fields.Text(required=True)
+    input_schema_json = fields.Text(required=True)
+    output_schema_json = fields.Text(required=True)
+    schema_checksum = fields.Char(compute="_compute_schema_checksum", store=True, readonly=True)
+    enabled_by_default = fields.Boolean(default=False)
+    network_call_allowed = fields.Boolean(default=False)
+    starts_mcp_server = fields.Boolean(default=False)
+    connects_to_taxservice = fields.Boolean(default=False)
+    stores_credentials = fields.Boolean(default=False)
+    stores_private_keys = fields.Boolean(default=False)
+    signs_einvoices = fields.Boolean(default=False)
+    submits_einvoices = fields.Boolean(default=False)
+    posts_journals = fields.Boolean(default=False)
+    approval_required = fields.Boolean(default=True)
+    exact_mcp_repo_required = fields.Boolean(default=True)
+    notes = fields.Text()
+
+    _tool_name_unique = models.Constraint(
+        "UNIQUE(tool_name)",
+        "Each HayHashvapah MCP tool contract must have a unique tool name.",
+    )
+
+    @api.depends("tool_name", "input_schema_json", "output_schema_json")
+    def _compute_schema_checksum(self):
+        for record in self:
+            payload = json.dumps(
+                {
+                    "tool_name": record.tool_name or "",
+                    "input_schema": record._json_or_empty(record.input_schema_json),
+                    "output_schema": record._json_or_empty(record.output_schema_json),
+                },
+                sort_keys=True,
+                ensure_ascii=False,
+            )
+            record.schema_checksum = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+    @api.constrains(
+        "input_schema_json",
+        "output_schema_json",
+        "enabled_by_default",
+        "network_call_allowed",
+        "starts_mcp_server",
+        "stores_credentials",
+        "stores_private_keys",
+        "signs_einvoices",
+        "submits_einvoices",
+        "posts_journals",
+    )
+    def _check_tool_contract_is_review_only(self):
+        for record in self:
+            for field_name in ("input_schema_json", "output_schema_json"):
+                schema = record._json_or_empty(record[field_name])
+                if schema.get("type") != "object":
+                    raise ValidationError(_("%s must be a JSON object schema.", field_name))
+            if record.enabled_by_default:
+                raise ValidationError(_("HayHashvapah MCP tools must remain disabled by default."))
+            if record.network_call_allowed or record.starts_mcp_server:
+                raise ValidationError(_("Tool contracts must not allow network calls or start MCP servers."))
+            if record.stores_credentials or record.stores_private_keys:
+                raise ValidationError(_("Tool contracts must not store credentials or private keys."))
+            if record.signs_einvoices or record.submits_einvoices or record.posts_journals:
+                raise ValidationError(_("Tool contracts must not sign, submit, or post accounting entries."))
+
+    @staticmethod
+    def _json_or_empty(value):
+        if not value:
+            return {}
+        try:
+            return json.loads(value)
+        except (TypeError, ValueError) as exc:
+            raise ValidationError(_("Tool contract schemas must be valid JSON: %(error)s", error=str(exc)))
+
+
+class ArmeniaEInvoiceMCPAnswerPreview(models.Model):
+    _name = "l10n_am.einvoice.mcp.answer.preview"
+    _description = "Armenia HayHashvapah MCP Answer Preview"
+    _order = "received_at desc, id desc"
+
+    name = fields.Char(required=True)
+    profile_id = fields.Many2one(
+        "l10n_am.einvoice.mcp.profile",
+        required=True,
+        ondelete="restrict",
+    )
+    received_at = fields.Datetime(default=fields.Datetime.now, required=True)
+    received_by = fields.Many2one("res.users", default=lambda self: self.env.user, required=True)
+    validation_status = fields.Selection(
+        [
+            ("invalid_json", "Invalid JSON"),
+            ("unsafe_payload", "Unsafe payload"),
+            ("invalid_values", "Invalid values"),
+            ("missing_answers", "Missing answers"),
+            ("missing_evidence", "Missing evidence"),
+            ("ready_for_contract_review", "Ready for contract review"),
+            ("ready_for_dry_run_review", "Ready for dry-run review"),
+            ("ready_for_sandbox_review", "Ready for sandbox review"),
+            ("ready_for_live_review", "Ready for live review"),
+        ],
+        required=True,
+        index=True,
+    )
+    payload_hash = fields.Char(readonly=True, index=True)
+    expected_answer_key_count = fields.Integer(readonly=True)
+    answered_key_count = fields.Integer(readonly=True)
+    missing_key_count = fields.Integer(readonly=True)
+    unknown_key_count = fields.Integer(readonly=True)
+    invalid_value_count = fields.Integer(readonly=True)
+    mcp_contract_answered_key_count = fields.Integer(readonly=True)
+    mcp_contract_missing_key_count = fields.Integer(readonly=True)
+    taxservice_answered_key_count = fields.Integer(readonly=True)
+    taxservice_missing_key_count = fields.Integer(readonly=True)
+    security_answered_key_count = fields.Integer(readonly=True)
+    security_missing_key_count = fields.Integer(readonly=True)
+    missing_keys = fields.Text(readonly=True)
+    unknown_keys = fields.Text(readonly=True)
+    invalid_values = fields.Text(readonly=True)
+    evidence_present = fields.Boolean(readonly=True)
+    owner_notes_present = fields.Boolean(readonly=True)
+    exact_repo_url_present = fields.Boolean(readonly=True)
+    mcp_transport_present = fields.Boolean(readonly=True)
+    tool_contract_review_present = fields.Boolean(readonly=True)
+    dry_run_scope_present = fields.Boolean(readonly=True)
+    sandbox_credentials_reference_present = fields.Boolean(readonly=True)
+    credential_policy_present = fields.Boolean(readonly=True)
+    certificate_policy_present = fields.Boolean(readonly=True)
+    src_schema_mapping_present = fields.Boolean(readonly=True)
+    signature_policy_present = fields.Boolean(readonly=True)
+    pilot_scope_present = fields.Boolean(readonly=True)
+    live_submission_approval_present = fields.Boolean(readonly=True)
+    approval_status_present = fields.Boolean(readonly=True)
+    ready_for_connector_contract_review = fields.Boolean(readonly=True)
+    ready_for_dry_run_connector_review = fields.Boolean(readonly=True)
+    ready_for_taxservice_sandbox_review = fields.Boolean(readonly=True)
+    ready_for_live_submission_review = fields.Boolean(readonly=True)
+    ready_for_production_use = fields.Boolean(readonly=True)
+    payload_stored = fields.Boolean(default=False, readonly=True)
+    answer_body_stored = fields.Boolean(default=False, readonly=True)
+    creates_odoo_records = fields.Boolean(default=False, readonly=True)
+    clears_owner_gates = fields.Boolean(default=False, readonly=True)
+    enables_mcp_calls = fields.Boolean(default=False, readonly=True)
+    starts_mcp_server = fields.Boolean(default=False, readonly=True)
+    connects_to_mcp = fields.Boolean(default=False, readonly=True)
+    connects_to_taxservice = fields.Boolean(default=False, readonly=True)
+    reads_credentials = fields.Boolean(default=False, readonly=True)
+    stores_credentials = fields.Boolean(default=False, readonly=True)
+    stores_certificates = fields.Boolean(default=False, readonly=True)
+    stores_private_keys = fields.Boolean(default=False, readonly=True)
+    signs_einvoices = fields.Boolean(default=False, readonly=True)
+    submits_einvoices = fields.Boolean(default=False, readonly=True)
+    polls_taxservice_status = fields.Boolean(default=False, readonly=True)
+    cancels_einvoices = fields.Boolean(default=False, readonly=True)
+    mutates_accounting_records = fields.Boolean(default=False, readonly=True)
+    posts_journals = fields.Boolean(default=False, readonly=True)
+    files_tax_returns = fields.Boolean(default=False, readonly=True)
+    runs_model_calls = fields.Boolean(default=False, readonly=True)
+
+    def action_open_profile(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah MCP Profile"),
+            "res_model": "l10n_am.einvoice.mcp.profile",
+            "res_id": self.profile_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_tool_contracts(self):
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah MCP Tool Contracts"),
+            "res_model": "l10n_am.einvoice.mcp.tool.contract",
+            "view_mode": "list,form",
+            "target": "current",
+        }
 
 
 class ArmeniaEInvoiceMCPRequest(models.Model):
@@ -127,6 +451,12 @@ class ArmeniaEInvoiceMCPRequest(models.Model):
         required=True,
     )
     tool_name = fields.Char(compute="_compute_tool_name", store=True, readonly=True)
+    tool_contract_id = fields.Many2one(
+        "l10n_am.einvoice.mcp.tool.contract",
+        compute="_compute_tool_contract_id",
+        store=True,
+        readonly=True,
+    )
     payload_json = fields.Text(readonly=True)
     payload_checksum = fields.Char(readonly=True, index=True)
     blocked_reason = fields.Text(readonly=True)
@@ -160,6 +490,15 @@ class ArmeniaEInvoiceMCPRequest(models.Model):
             record.tool_name = getattr(
                 record.profile_id, field_by_kind.get(record.request_kind, "prepare_tool_name"), ""
             )
+
+    @api.depends("tool_name")
+    def _compute_tool_contract_id(self):
+        contracts = self.env["l10n_am.einvoice.mcp.tool.contract"].sudo()
+        for record in self:
+            record.tool_contract_id = contracts.search([
+                ("tool_name", "=", record.tool_name),
+                ("active", "=", True),
+            ], limit=1)
 
     def action_prepare_payload(self):
         for record in self:
@@ -241,7 +580,19 @@ class ArmeniaEInvoiceMCPRequest(models.Model):
                 "contractStatus": self.profile_id.contract_status,
                 "toolName": self.tool_name,
                 "exactMcpRepoUrl": self.profile_id.exact_mcp_repo_url or "",
+                "exactMcpServerRepoUrl": self.profile_id.exact_mcp_repo_url or "",
+                "fiscalEngineSourceRepoUrl": self.profile_id.fiscal_engine_source_repo_url or "",
+                "fiscalEngineSourceRef": self.profile_id.fiscal_engine_source_ref or "",
+                "fiscalEngineSourceRole": self.profile_id.fiscal_engine_source_role or "",
                 "mcpServerRef": self.profile_id.mcp_server_ref or "",
+            },
+            "toolContract": {
+                "toolName": self.tool_contract_id.tool_name or self.tool_name,
+                "phase": self.tool_contract_id.phase or "",
+                "schemaChecksum": self.tool_contract_id.schema_checksum or "",
+                "enabledByDefault": bool(self.tool_contract_id.enabled_by_default),
+                "networkCallAllowed": bool(self.tool_contract_id.network_call_allowed),
+                "approvalRequired": bool(self.tool_contract_id.approval_required),
             },
             "invoice": {
                 "number": document.move_id.name or document.name or "",
@@ -291,3 +642,224 @@ class ArmeniaEInvoiceMCPRequest(models.Model):
         if len(digits) > 8 and digits.startswith("374"):
             digits = digits[-8:]
         return digits[-8:] if len(digits) >= 8 else digits
+
+
+class ArmeniaEInvoiceMCPAnswerPreviewWizard(models.TransientModel):
+    _name = "l10n_am.einvoice.mcp.answer.preview.wizard"
+    _description = "Armenia HayHashvapah MCP Answer Preview Wizard"
+
+    profile_id = fields.Many2one(
+        "l10n_am.einvoice.mcp.profile",
+        required=True,
+        default=lambda self: self.env.ref(
+            "l10n_am_einvoice.hayhashvapah_mcp_profile_disabled",
+            raise_if_not_found=False,
+        ),
+    )
+    answer_payload = fields.Text(required=True)
+
+    def action_create_preview(self):
+        self.ensure_one()
+        preview = self.env["l10n_am.einvoice.mcp.answer.preview"].create(
+            self._prepare_preview_values()
+        )
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah MCP Answer Preview"),
+            "res_model": "l10n_am.einvoice.mcp.answer.preview",
+            "res_id": preview.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def _prepare_preview_values(self):
+        self.ensure_one()
+        payload_text = self.answer_payload or ""
+        payload_hash = hashlib.sha256(payload_text.encode("utf-8")).hexdigest()
+        base_values = self._base_preview_values(payload_hash)
+        try:
+            payload = json.loads(payload_text)
+        except (TypeError, ValueError):
+            return {
+                **base_values,
+                "validation_status": "invalid_json",
+                "missing_keys": "\n".join(list(MCP_ANSWER_KEYS) + ["valid_json"]),
+                "missing_key_count": len(MCP_ANSWER_KEYS) + 1,
+            }
+        if not isinstance(payload, dict):
+            return {
+                **base_values,
+                "validation_status": "invalid_json",
+                "missing_keys": "\n".join(list(MCP_ANSWER_KEYS) + ["json_object"]),
+                "missing_key_count": len(MCP_ANSWER_KEYS) + 1,
+            }
+        answers = self._answers_from_payload(payload)
+        if not isinstance(answers, dict):
+            return {
+                **base_values,
+                "validation_status": "invalid_json",
+                "missing_keys": "\n".join(list(MCP_ANSWER_KEYS) + ["answers"]),
+                "missing_key_count": len(MCP_ANSWER_KEYS) + 1,
+            }
+
+        answered_keys = [
+            key for key in MCP_ANSWER_KEYS
+            if self._answer_value(answers, key)
+        ]
+        answered_set = set(answered_keys)
+        missing_keys = [key for key in MCP_ANSWER_KEYS if key not in answered_set]
+        unknown_keys = sorted(set(answers) - set(MCP_ANSWER_KEYS))
+        invalid_values = self._invalid_values(answers)
+        unsafe_flags = self._unsafe_flags(payload)
+        evidence_present = bool(str(payload.get("evidence") or "").strip())
+        owner_notes_present = bool(str(payload.get("owner_notes") or "").strip())
+        mcp_answered = [key for key in MCP_CONTRACT_ANSWER_KEYS if key in answered_set]
+        taxservice_answered = [key for key in TAXSERVICE_ANSWER_KEYS if key in answered_set]
+        security_answered = [key for key in SECURITY_ANSWER_KEYS if key in answered_set]
+        mcp_missing = [key for key in MCP_CONTRACT_ANSWER_KEYS if key not in answered_set]
+        taxservice_missing = [key for key in TAXSERVICE_ANSWER_KEYS if key not in answered_set]
+        security_missing = [key for key in SECURITY_ANSWER_KEYS if key not in answered_set]
+        approval = self._answer_value(answers, "approval_status")
+        dry_run_scope = self._answer_value(answers, "dry_run_payload_validation_scope")
+        live_approval = self._answer_value(answers, "live_submission_approval_status")
+        contract_ready = (
+            not mcp_missing
+            and evidence_present
+            and not invalid_values
+            and not unsafe_flags
+        )
+        dry_run_ready = (
+            contract_ready
+            and dry_run_scope in {"validate_only", "prepare_only", "validate_and_prepare"}
+            and approval in {
+                "approved_for_dry_run_review",
+                "approved_for_sandbox_pilot",
+                "approved_for_live_pilot",
+            }
+        )
+        sandbox_ready = (
+            dry_run_ready
+            and not taxservice_missing
+            and not security_missing
+            and approval in {"approved_for_sandbox_pilot", "approved_for_live_pilot"}
+        )
+        live_ready = (
+            sandbox_ready
+            and live_approval in {"approved_for_pilot", "approved_for_production"}
+            and approval == "approved_for_live_pilot"
+        )
+        if unsafe_flags:
+            validation_status = "unsafe_payload"
+        elif invalid_values:
+            validation_status = "invalid_values"
+        elif live_ready:
+            validation_status = "ready_for_live_review"
+        elif sandbox_ready:
+            validation_status = "ready_for_sandbox_review"
+        elif dry_run_ready:
+            validation_status = "ready_for_dry_run_review"
+        elif contract_ready:
+            validation_status = "ready_for_contract_review"
+        elif missing_keys:
+            validation_status = "missing_answers"
+        elif not evidence_present:
+            validation_status = "missing_evidence"
+        else:
+            validation_status = "missing_answers"
+        return {
+            **base_values,
+            "validation_status": validation_status,
+            "answered_key_count": len(answered_keys),
+            "missing_key_count": len(missing_keys),
+            "unknown_key_count": len(unknown_keys),
+            "invalid_value_count": len(invalid_values),
+            "mcp_contract_answered_key_count": len(mcp_answered),
+            "mcp_contract_missing_key_count": len(mcp_missing),
+            "taxservice_answered_key_count": len(taxservice_answered),
+            "taxservice_missing_key_count": len(taxservice_missing),
+            "security_answered_key_count": len(security_answered),
+            "security_missing_key_count": len(security_missing),
+            "missing_keys": "\n".join(missing_keys),
+            "unknown_keys": "\n".join(unknown_keys),
+            "invalid_values": "\n".join(invalid_values),
+            "evidence_present": evidence_present,
+            "owner_notes_present": owner_notes_present,
+            "exact_repo_url_present": "exact_mcp_repo_url" in answered_set,
+            "mcp_transport_present": "mcp_transport" in answered_set,
+            "tool_contract_review_present": "mcp_tool_contract_review" in answered_set,
+            "dry_run_scope_present": "dry_run_payload_validation_scope" in answered_set,
+            "sandbox_credentials_reference_present": "taxservice_sandbox_credentials" in answered_set,
+            "credential_policy_present": "credentials_custody_policy" in answered_set,
+            "certificate_policy_present": "certificate_custody_policy" in answered_set,
+            "src_schema_mapping_present": "src_einvoice_schema_mapping" in answered_set,
+            "signature_policy_present": "signature_workflow_policy" in answered_set,
+            "pilot_scope_present": "pilot_company_scope" in answered_set,
+            "live_submission_approval_present": "live_submission_approval_status" in answered_set,
+            "approval_status_present": "approval_status" in answered_set,
+            "ready_for_connector_contract_review": contract_ready,
+            "ready_for_dry_run_connector_review": dry_run_ready,
+            "ready_for_taxservice_sandbox_review": sandbox_ready,
+            "ready_for_live_submission_review": live_ready,
+            "ready_for_production_use": False,
+            **{flag: flag in unsafe_flags for flag in MCP_UNSAFE_PAYLOAD_FLAGS},
+        }
+
+    def _base_preview_values(self, payload_hash):
+        return {
+            "name": _("HayHashvapah MCP answer preview"),
+            "profile_id": self.profile_id.id,
+            "payload_hash": payload_hash,
+            "expected_answer_key_count": len(MCP_ANSWER_KEYS),
+            "answered_key_count": 0,
+            "missing_key_count": len(MCP_ANSWER_KEYS),
+            "unknown_key_count": 0,
+            "invalid_value_count": 0,
+            "mcp_contract_answered_key_count": 0,
+            "mcp_contract_missing_key_count": len(MCP_CONTRACT_ANSWER_KEYS),
+            "taxservice_answered_key_count": 0,
+            "taxservice_missing_key_count": len(TAXSERVICE_ANSWER_KEYS),
+            "security_answered_key_count": 0,
+            "security_missing_key_count": len(SECURITY_ANSWER_KEYS),
+            "missing_keys": "\n".join(MCP_ANSWER_KEYS),
+            "unknown_keys": "",
+            "invalid_values": "",
+            "evidence_present": False,
+            "owner_notes_present": False,
+            "payload_stored": False,
+            "answer_body_stored": False,
+            **{flag: False for flag in MCP_UNSAFE_PAYLOAD_FLAGS},
+        }
+
+    @staticmethod
+    def _answers_from_payload(payload):
+        answer_template = payload.get("answer_template")
+        if isinstance(answer_template, dict) and isinstance(answer_template.get("answers"), dict):
+            return answer_template["answers"]
+        return payload.get("answers")
+
+    @staticmethod
+    def _answer_value(answers, key):
+        return str(answers.get(key) or "").strip()
+
+    @staticmethod
+    def _invalid_values(answers):
+        invalid = []
+        for key, allowed_values in MCP_ALLOWED_VALUES.items():
+            value = str(answers.get(key) or "").strip()
+            if value and value not in allowed_values:
+                invalid.append("%s=%s" % (key, value))
+        return invalid
+
+    @staticmethod
+    def _unsafe_flags(payload):
+        containers = [payload]
+        for key in ("safety", "flags", "effects"):
+            value = payload.get(key)
+            if isinstance(value, dict):
+                containers.append(value)
+        unsafe = set()
+        for container in containers:
+            for flag in MCP_UNSAFE_PAYLOAD_FLAGS:
+                if bool(container.get(flag)):
+                    unsafe.add(flag)
+        return unsafe

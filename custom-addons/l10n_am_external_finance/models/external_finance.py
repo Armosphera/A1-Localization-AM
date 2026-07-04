@@ -4129,6 +4129,536 @@ class ArmeniaExternalFirstSourceRequestLine(models.Model):
         return self.onboarding_package_id.action_import_answer_template()
 
 
+class ArmeniaExternalDailyImportRunbookLine(models.Model):
+    _name = "l10n_am.external.daily.import.runbook.line"
+    _description = "Armenia External Daily Import Runbook Line"
+    _auto = False
+    _order = "safe_to_import, next_action_code, source_family, profile_id"
+
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    source_name = fields.Char(readonly=True)
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        readonly=True,
+    )
+    import_mode = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        readonly=True,
+    )
+    source_of_record_role = fields.Selection(
+        [
+            ("primary_external", "Primary external source of record"),
+            ("parallel_reference", "Parallel reference source"),
+            ("not_source", "Not a source of record"),
+        ],
+        readonly=True,
+    )
+    expected_import_frequency = fields.Selection(
+        [
+            ("daily", "Daily"),
+            ("weekly", "Weekly"),
+            ("monthly", "Monthly"),
+            ("on_demand", "On demand"),
+        ],
+        readonly=True,
+    )
+    freshness_tolerance_days = fields.Integer(readonly=True)
+    checklist_action_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("unsafe_configuration", "Unsafe configuration"),
+            ("missing_onboarding_package", "Missing onboarding package"),
+            ("collect_first_source_answers", "Collect first source answers"),
+            ("complete_source_answers", "Complete source answers"),
+            ("owner_review_source_intake", "Owner review source intake"),
+            ("import_first_dataset", "Import first dataset"),
+            ("import_due", "Import due"),
+            ("review_statement_summary", "Review statement summary"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    checklist_action_message = fields.Char(readonly=True)
+    checklist_safe_to_import = fields.Boolean(readonly=True)
+    checklist_answer_needed = fields.Boolean(readonly=True)
+    checklist_owner_review_needed = fields.Boolean(readonly=True)
+    checklist_import_needed = fields.Boolean(readonly=True)
+    first_source_request_status = fields.Selection(
+        [
+            ("collect_answers", "Collect answers"),
+            ("complete_answers", "Complete answers"),
+            ("owner_review", "Owner review"),
+            ("import_ready", "Import ready"),
+            ("not_ready", "Not ready"),
+            ("not_required", "Not required"),
+        ],
+        readonly=True,
+    )
+    first_source_request_message = fields.Char(readonly=True)
+    first_source_safe_to_import = fields.Boolean(readonly=True)
+    source_intake_count = fields.Integer(readonly=True)
+    ready_source_intake_count = fields.Integer(readonly=True)
+    profile_created_source_intake_count = fields.Integer(readonly=True)
+    missing_answer_source_intake_count = fields.Integer(readonly=True)
+    onboarding_package_id = fields.Many2one("l10n_am.external.onboarding.package", readonly=True)
+    package_status = fields.Selection(
+        [
+            ("ready_for_operator", "Ready for operator"),
+            ("missing_template", "Missing template"),
+        ],
+        readonly=True,
+    )
+    answer_template_id = fields.Many2one("l10n_am.external.source.answer.template", readonly=True)
+    has_answer_template = fields.Boolean(readonly=True)
+    has_starter_csv = fields.Boolean(readonly=True)
+    trial_balance_template_header_count = fields.Integer(readonly=True)
+    general_ledger_template_header_count = fields.Integer(readonly=True)
+    latest_published_run_id = fields.Many2one("l10n_am.external.import.run", readonly=True)
+    latest_published_period_end = fields.Date(readonly=True)
+    latest_published_at = fields.Datetime(readonly=True)
+    next_expected_import_date = fields.Date(readonly=True)
+    freshness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing", "Missing"),
+            ("current", "Current"),
+            ("stale", "Stale"),
+        ],
+        readonly=True,
+    )
+    source_of_record_ready = fields.Boolean(readonly=True)
+    reporting_readiness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing_source_data", "Missing source data"),
+            ("stale_source_data", "Stale source data"),
+            ("missing_statement_summary", "Missing statement summary"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    reporting_ready = fields.Boolean(readonly=True)
+    statement_summary_line_count = fields.Integer(readonly=True)
+    trial_balance_report_row_count = fields.Integer(readonly=True)
+    general_ledger_report_row_count = fields.Integer(readonly=True)
+    allow_odoo_journal_posting = fields.Boolean(readonly=True)
+    external_source_only = fields.Boolean(readonly=True)
+    safe_to_import = fields.Boolean(readonly=True)
+    creates_odoo_accounting_records = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    confirms_batches = fields.Boolean(readonly=True)
+    next_action_code = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("unsafe_configuration", "Unsafe configuration"),
+            ("missing_onboarding_package", "Missing onboarding package"),
+            ("collect_first_source_answers", "Collect first source answers"),
+            ("complete_source_answers", "Complete source answers"),
+            ("owner_review_source_intake", "Owner review source intake"),
+            ("import_first_dataset", "Import first dataset"),
+            ("refresh_stale_dataset", "Refresh stale dataset"),
+            ("review_statement_summary", "Review statement summary"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    next_action_message = fields.Char(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_daily_import_runbook_line AS (
+                SELECT
+                    checklist.profile_id AS id,
+                    checklist.profile_id,
+                    checklist.company_id,
+                    profile.name AS source_name,
+                    checklist.source_family,
+                    checklist.import_mode,
+                    checklist.source_of_record_role,
+                    checklist.expected_import_frequency,
+                    greatest(coalesce(profile.freshness_tolerance_days, 0), 0)::integer AS freshness_tolerance_days,
+                    checklist.action_status AS checklist_action_status,
+                    checklist.action_message AS checklist_action_message,
+                    checklist.safe_to_import AS checklist_safe_to_import,
+                    checklist.answer_needed AS checklist_answer_needed,
+                    checklist.owner_review_needed AS checklist_owner_review_needed,
+                    checklist.import_needed AS checklist_import_needed,
+                    request.request_status AS first_source_request_status,
+                    request.request_message AS first_source_request_message,
+                    coalesce(request.safe_to_import, false) AS first_source_safe_to_import,
+                    checklist.source_intake_count,
+                    checklist.ready_source_intake_count,
+                    checklist.profile_created_source_intake_count,
+                    checklist.missing_answer_source_intake_count,
+                    checklist.onboarding_package_id,
+                    checklist.onboarding_status AS package_status,
+                    request.answer_template_id,
+                    coalesce(request.has_answer_template, false) AS has_answer_template,
+                    checklist.has_starter_csv,
+                    checklist.trial_balance_template_header_count,
+                    checklist.general_ledger_template_header_count,
+                    readiness.latest_published_run_id,
+                    readiness.latest_published_period_end,
+                    readiness.latest_published_at,
+                    readiness.next_expected_import_date,
+                    checklist.freshness_status,
+                    coalesce(readiness.source_of_record_ready, false) AS source_of_record_ready,
+                    checklist.reporting_readiness_status,
+                    checklist.reporting_ready,
+                    coalesce(readiness.statement_summary_line_count, 0)::integer AS statement_summary_line_count,
+                    coalesce(readiness.trial_balance_report_row_count, 0)::integer AS trial_balance_report_row_count,
+                    coalesce(readiness.general_ledger_report_row_count, 0)::integer AS general_ledger_report_row_count,
+                    checklist.allow_odoo_journal_posting,
+                    true AS external_source_only,
+                    (
+                        checklist.safe_to_import
+                        AND coalesce(request.safe_to_import, false)
+                        AND checklist.action_status IN ('import_first_dataset', 'import_due')
+                        AND NOT checklist.allow_odoo_journal_posting
+                    ) AS safe_to_import,
+                    false AS creates_odoo_accounting_records,
+                    false AS posts_journals,
+                    false AS confirms_batches,
+                    CASE
+                        WHEN checklist.action_status = 'import_due'
+                        THEN 'refresh_stale_dataset'
+                        ELSE checklist.action_status
+                    END AS next_action_code,
+                    CASE
+                        WHEN checklist.action_status = 'not_required'
+                        THEN 'No daily external-source import is required for this profile.'
+                        WHEN checklist.action_status = 'unsafe_configuration'
+                        THEN 'Disable Odoo journal posting before any external-source operation.'
+                        WHEN checklist.action_status = 'missing_onboarding_package'
+                        THEN 'Restore the source onboarding package and starter CSV templates.'
+                        WHEN checklist.action_status = 'collect_first_source_answers'
+                        THEN 'Collect the first filled source-answer JSON before any daily import attempt.'
+                        WHEN checklist.action_status = 'complete_source_answers'
+                        THEN 'Complete the missing source answers before owner review.'
+                        WHEN checklist.action_status = 'owner_review_source_intake'
+                        THEN 'Owner approval is required before this source can be used for daily imports.'
+                        WHEN checklist.action_status = 'import_first_dataset'
+                        THEN 'Safe to parse the first approved TB/GL export into external import review rows; Odoo journal posting remains blocked.'
+                        WHEN checklist.action_status = 'import_due'
+                        THEN 'Import a fresh external dataset because the latest confirmed source data is stale.'
+                        WHEN checklist.action_status = 'review_statement_summary'
+                        THEN 'Review mappings/classifications so confirmed source data can feed statements.'
+                        ELSE 'External source data is current and reporting-ready.'
+                    END AS next_action_message
+                FROM l10n_am_external_daily_import_checklist_line checklist
+                JOIN l10n_am_external_source_profile profile
+                    ON profile.id = checklist.profile_id
+                LEFT JOIN l10n_am_external_first_source_request_line request
+                    ON request.profile_id = checklist.profile_id
+                LEFT JOIN l10n_am_external_reporting_readiness_line readiness
+                    ON readiness.profile_id = checklist.profile_id
+                WHERE checklist.source_of_record_role = 'primary_external'
+            )
+        """)
+
+
+class ArmeniaExternalDailyImportAdapterLine(models.Model):
+    _name = "l10n_am.external.daily.import.adapter.line"
+    _description = "Armenia External Daily Import Adapter Line"
+    _auto = False
+    _order = "next_action_code, source_family, import_kind, profile_id"
+
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    source_name = fields.Char(readonly=True)
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        readonly=True,
+    )
+    import_kind = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+        ],
+        readonly=True,
+    )
+    import_mode = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        readonly=True,
+    )
+    import_wizard_model = fields.Char(readonly=True)
+    source_of_record_role = fields.Selection(
+        [
+            ("primary_external", "Primary external source of record"),
+            ("parallel_reference", "Parallel reference source"),
+            ("not_source", "Not a source of record"),
+        ],
+        readonly=True,
+    )
+    expected_import_frequency = fields.Selection(
+        [
+            ("daily", "Daily"),
+            ("weekly", "Weekly"),
+            ("monthly", "Monthly"),
+            ("on_demand", "On demand"),
+        ],
+        readonly=True,
+    )
+    suggested_period_start = fields.Date(readonly=True)
+    suggested_period_end = fields.Date(readonly=True)
+    delivery_method = fields.Selection(
+        [
+            ("manual_upload", "Manual upload"),
+            ("shared_folder", "Shared folder"),
+            ("sftp", "SFTP"),
+            ("api", "API"),
+            ("email", "Email"),
+            ("unknown", "Unknown"),
+        ],
+        readonly=True,
+    )
+    file_format = fields.Selection(
+        [
+            ("csv", "CSV"),
+            ("xlsx", "Excel"),
+            ("xml", "XML"),
+            ("json", "JSON"),
+            ("api", "API response"),
+            ("unknown", "Unknown"),
+        ],
+        readonly=True,
+    )
+    adapter_kind = fields.Selection(
+        [
+            ("pending_source_answers", "Pending source answers"),
+            ("manual_upload", "Manual upload"),
+            ("shared_folder", "Shared folder"),
+            ("sftp", "SFTP"),
+            ("api", "API"),
+            ("email", "Email"),
+        ],
+        readonly=True,
+    )
+    checklist_action_status = fields.Char(readonly=True)
+    runbook_next_action_code = fields.Char(readonly=True)
+    next_action_code = fields.Selection(
+        [
+            ("collect_source_answers", "Collect source answers"),
+            ("complete_source_answers", "Complete source answers"),
+            ("owner_review_source_intake", "Owner review source intake"),
+            ("manual_upload_ready", "Manual upload ready"),
+            ("connector_contract_required", "Connector contract required"),
+            ("review_statement_summary", "Review statement summary"),
+            ("ready", "Ready"),
+            ("not_required", "Not required"),
+            ("unsafe_configuration", "Unsafe configuration"),
+        ],
+        readonly=True,
+    )
+    next_action_message = fields.Char(readonly=True)
+    onboarding_package_id = fields.Many2one("l10n_am.external.onboarding.package", readonly=True)
+    has_answer_template = fields.Boolean(readonly=True)
+    has_starter_csv = fields.Boolean(readonly=True)
+    source_intake_count = fields.Integer(readonly=True)
+    ready_source_intake_count = fields.Integer(readonly=True)
+    profile_created_source_intake_count = fields.Integer(readonly=True)
+    latest_published_period_end = fields.Date(readonly=True)
+    freshness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing", "Missing"),
+            ("current", "Current"),
+            ("stale", "Stale"),
+        ],
+        readonly=True,
+    )
+    reporting_ready = fields.Boolean(readonly=True)
+    safe_to_prepare_file = fields.Boolean(readonly=True)
+    connector_contract_required = fields.Boolean(readonly=True)
+    automatic_fetch_enabled = fields.Boolean(readonly=True)
+    network_fetch_attempted = fields.Boolean(readonly=True)
+    creates_import_run = fields.Boolean(readonly=True)
+    creates_import_batch = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_daily_import_adapter_line AS (
+                WITH import_kind_rows AS (
+                    SELECT 'trial_balance'::varchar AS import_kind, 1::integer AS ordinal
+                    UNION ALL
+                    SELECT 'general_ledger'::varchar AS import_kind, 2::integer AS ordinal
+                ),
+                profile_rows AS (
+                    SELECT
+                        profile.*,
+                        kind.import_kind,
+                        kind.ordinal
+                    FROM l10n_am_external_source_profile profile
+                    JOIN import_kind_rows kind
+                      ON profile.import_mode = 'both'
+                      OR profile.import_mode = kind.import_kind
+                    WHERE profile.active
+                      AND profile.source_of_record_role = 'primary_external'
+                )
+                SELECT
+                    (profile.id * 10 + profile.ordinal) AS id,
+                    profile.id AS profile_id,
+                    profile.company_id,
+                    profile.name AS source_name,
+                    profile.source_family,
+                    profile.import_kind,
+                    profile.import_mode,
+                    CASE
+                        WHEN profile.import_kind = 'trial_balance'
+                        THEN 'l10n_am.external.trial.balance.import.wizard'
+                        ELSE 'l10n_am.external.general.ledger.import.wizard'
+                    END AS import_wizard_model,
+                    profile.source_of_record_role,
+                    profile.expected_import_frequency,
+                    CASE
+                        WHEN profile.expected_import_frequency = 'daily'
+                        THEN current_date - 1
+                        ELSE current_date
+                    END AS suggested_period_start,
+                    CASE
+                        WHEN profile.expected_import_frequency = 'daily'
+                        THEN current_date - 1
+                        ELSE current_date
+                    END AS suggested_period_end,
+                    coalesce(intake.delivery_method, 'unknown') AS delivery_method,
+                    coalesce(intake.file_format, 'unknown') AS file_format,
+                    CASE
+                        WHEN coalesce(runbook.source_intake_count, 0) = 0
+                        THEN 'pending_source_answers'
+                        WHEN coalesce(intake.delivery_method, 'unknown') IN ('manual_upload', 'shared_folder', 'sftp', 'api', 'email')
+                        THEN intake.delivery_method
+                        ELSE 'pending_source_answers'
+                    END AS adapter_kind,
+                    runbook.checklist_action_status,
+                    runbook.next_action_code AS runbook_next_action_code,
+                    CASE
+                        WHEN runbook.next_action_code = 'unsafe_configuration'
+                        THEN 'unsafe_configuration'
+                        WHEN runbook.next_action_code = 'not_required'
+                        THEN 'not_required'
+                        WHEN coalesce(runbook.source_intake_count, 0) = 0
+                            OR runbook.next_action_code = 'collect_first_source_answers'
+                        THEN 'collect_source_answers'
+                        WHEN runbook.next_action_code = 'complete_source_answers'
+                        THEN 'complete_source_answers'
+                        WHEN runbook.next_action_code = 'owner_review_source_intake'
+                        THEN 'owner_review_source_intake'
+                        WHEN runbook.next_action_code = 'review_statement_summary'
+                        THEN 'review_statement_summary'
+                        WHEN runbook.next_action_code = 'ready'
+                        THEN 'ready'
+                        WHEN runbook.safe_to_import
+                            AND coalesce(intake.delivery_method, 'unknown') = 'manual_upload'
+                        THEN 'manual_upload_ready'
+                        WHEN runbook.safe_to_import
+                            AND coalesce(intake.delivery_method, 'unknown') IN ('shared_folder', 'sftp', 'api', 'email')
+                        THEN 'connector_contract_required'
+                        ELSE 'collect_source_answers'
+                    END AS next_action_code,
+                    CASE
+                        WHEN runbook.next_action_code = 'unsafe_configuration'
+                        THEN 'Disable Odoo journal posting before configuring a daily import adapter.'
+                        WHEN runbook.next_action_code = 'not_required'
+                        THEN 'No daily adapter row is required for this source profile.'
+                        WHEN coalesce(runbook.source_intake_count, 0) = 0
+                            OR runbook.next_action_code = 'collect_first_source_answers'
+                        THEN 'Collect first-source answers before preparing a daily TB/GL adapter.'
+                        WHEN runbook.next_action_code = 'complete_source_answers'
+                        THEN 'Complete the missing source answers before adapter setup.'
+                        WHEN runbook.next_action_code = 'owner_review_source_intake'
+                        THEN 'Owner approval is required before this source can feed daily imports.'
+                        WHEN runbook.next_action_code = 'review_statement_summary'
+                        THEN 'Review statement mappings before relying on this dataset for reporting.'
+                        WHEN runbook.next_action_code = 'ready'
+                        THEN 'The latest external data is reporting-ready.'
+                        WHEN runbook.safe_to_import
+                            AND coalesce(intake.delivery_method, 'unknown') = 'manual_upload'
+                        THEN 'Manual upload can open the guarded import wizard; it still creates only external review rows.'
+                        WHEN runbook.safe_to_import
+                            AND coalesce(intake.delivery_method, 'unknown') IN ('shared_folder', 'sftp', 'api', 'email')
+                        THEN 'A connector contract is required before automatic fetch is enabled.'
+                        ELSE 'Collect first-source answers before preparing a daily TB/GL adapter.'
+                    END AS next_action_message,
+                    runbook.onboarding_package_id,
+                    runbook.has_answer_template,
+                    runbook.has_starter_csv,
+                    runbook.source_intake_count,
+                    runbook.ready_source_intake_count,
+                    runbook.profile_created_source_intake_count,
+                    runbook.latest_published_period_end,
+                    runbook.freshness_status,
+                    runbook.reporting_ready,
+                    (
+                        runbook.safe_to_import
+                        AND coalesce(intake.delivery_method, 'unknown') = 'manual_upload'
+                    ) AS safe_to_prepare_file,
+                    (
+                        runbook.safe_to_import
+                        AND coalesce(intake.delivery_method, 'unknown') IN ('shared_folder', 'sftp', 'api', 'email')
+                    ) AS connector_contract_required,
+                    false AS automatic_fetch_enabled,
+                    false AS network_fetch_attempted,
+                    false AS creates_import_run,
+                    false AS creates_import_batch,
+                    false AS posts_journals,
+                    false AS stores_credentials
+                FROM profile_rows profile
+                JOIN l10n_am_external_daily_import_runbook_line runbook
+                    ON runbook.profile_id = profile.id
+                LEFT JOIN LATERAL (
+                    SELECT intake.*
+                    FROM l10n_am_external_source_intake intake
+                    WHERE intake.profile_id = profile.id
+                    ORDER BY intake.id DESC
+                    LIMIT 1
+                ) intake ON true
+            )
+        """)
+
+    def action_open_manual_import_wizard(self):
+        self.ensure_one()
+        if not self.safe_to_prepare_file:
+            raise UserError(_(
+                "This daily import adapter is not ready for manual upload yet: %(message)s",
+                message=self.next_action_message or _("review the adapter queue"),
+            ))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Daily Import"),
+            "res_model": self.import_wizard_model,
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_profile_id": self.profile_id.id,
+                "default_period_start": self.suggested_period_start,
+                "default_period_end": self.suggested_period_end,
+            },
+        }
+
+
 class ArmeniaExternalBalanceSheetLine(models.Model):
     _name = "l10n_am.external.balance.sheet.line"
     _description = "Armenia External Balance Sheet Line"

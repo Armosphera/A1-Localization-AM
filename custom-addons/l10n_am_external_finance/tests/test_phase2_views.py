@@ -4,6 +4,8 @@
 #   - financial_ratio view (1 row per (batch_id, ratio_code), reporting-ready only)
 #   - finance_dashboard view (1 row per primary source profile)
 #   - daily import checklist view (1 operator row per source-of-record profile)
+#   - daily import runbook view (one no-posting operational row per source-of-record profile)
+#   - daily import adapter queue view (one expected dataset row per source/import kind)
 #   - daily freshness-check cron entrypoint
 #
 # These tests assert structural correctness against the ready Odoo views
@@ -11,6 +13,7 @@
 # already has 4 starter source profiles loaded from source_profiles.xml,
 # which is enough to validate the dashboard shape).
 
+from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -28,13 +31,17 @@ class TestPhase2Views(TransactionCase):
               AND table_name IN (
                 'l10n_am_external_financial_ratio',
                 'l10n_am_external_finance_dashboard',
-                'l10n_am_external_daily_import_checklist_line'
+                'l10n_am_external_daily_import_checklist_line',
+                'l10n_am_external_daily_import_runbook_line',
+                'l10n_am_external_daily_import_adapter_line'
               )
         """)
         existing = {row[0] for row in cls.cr.fetchall()}
         cls.ratio_view_exists = "l10n_am_external_financial_ratio" in existing
         cls.dashboard_view_exists = "l10n_am_external_finance_dashboard" in existing
         cls.daily_checklist_view_exists = "l10n_am_external_daily_import_checklist_line" in existing
+        cls.daily_runbook_view_exists = "l10n_am_external_daily_import_runbook_line" in existing
+        cls.daily_adapter_view_exists = "l10n_am_external_daily_import_adapter_line" in existing
 
     def test_financial_ratio_view_present(self):
         self.assertTrue(
@@ -52,6 +59,18 @@ class TestPhase2Views(TransactionCase):
         self.assertTrue(
             self.daily_checklist_view_exists,
             "l10n_am_external_daily_import_checklist_line SQL view should exist after upgrade",
+        )
+
+    def test_daily_import_runbook_view_present(self):
+        self.assertTrue(
+            self.daily_runbook_view_exists,
+            "l10n_am_external_daily_import_runbook_line SQL view should exist after upgrade",
+        )
+
+    def test_daily_import_adapter_view_present(self):
+        self.assertTrue(
+            self.daily_adapter_view_exists,
+            "l10n_am_external_daily_import_adapter_line SQL view should exist after upgrade",
         )
 
     def test_dashboard_returns_one_row_per_primary_profile(self):
@@ -167,6 +186,155 @@ class TestPhase2Views(TransactionCase):
             self.assertFalse(row.safe_to_import)
             self.assertFalse(row.allow_odoo_journal_posting)
             self.assertIn("source answer template", row.action_message)
+
+    def test_daily_import_runbook_returns_one_row_per_primary_profile(self):
+        """Runbook joins first-source, checklist, freshness, and reporting posture."""
+        if not self.daily_runbook_view_exists:
+            self.skipTest("daily runbook view not present")
+        primary_count = self.env["l10n_am.external.source.profile"].search_count(
+            [("source_of_record_role", "=", "primary_external"), ("active", "=", True)]
+        )
+        runbook_rows = self.env["l10n_am.external.daily.import.runbook.line"].search([])
+        self.assertEqual(
+            len(runbook_rows),
+            primary_count,
+            "Runbook row count should equal primary profile count; got %d (expected %d)"
+            % (len(runbook_rows), primary_count),
+        )
+        for row in runbook_rows:
+            self.assertTrue(row.profile_id)
+            self.assertTrue(row.onboarding_package_id)
+            self.assertTrue(row.has_answer_template)
+            self.assertTrue(row.has_starter_csv)
+            self.assertTrue(row.external_source_only)
+            self.assertFalse(row.allow_odoo_journal_posting)
+            self.assertFalse(row.creates_odoo_accounting_records)
+            self.assertFalse(row.posts_journals)
+            self.assertFalse(row.confirms_batches)
+
+    def test_daily_import_runbook_blocks_until_source_answers_exist(self):
+        """With no source intake packets, the runbook exposes answer collection as next action."""
+        if not self.daily_runbook_view_exists:
+            self.skipTest("daily runbook view not present")
+        source_intakes = self.env["l10n_am.external.source.intake"].search_count([])
+        if source_intakes:
+            self.skipTest("source intake packets already exist")
+        runbook_rows = self.env["l10n_am.external.daily.import.runbook.line"].search([])
+        self.assertTrue(runbook_rows, "Runbook should expose source-of-record rows")
+        for row in runbook_rows:
+            self.assertEqual(row.next_action_code, "collect_first_source_answers")
+            self.assertEqual(row.checklist_action_status, "collect_first_source_answers")
+            self.assertEqual(row.first_source_request_status, "collect_answers")
+            self.assertTrue(row.checklist_answer_needed)
+            self.assertFalse(row.checklist_owner_review_needed)
+            self.assertFalse(row.checklist_import_needed)
+            self.assertFalse(row.checklist_safe_to_import)
+            self.assertFalse(row.first_source_safe_to_import)
+            self.assertFalse(row.safe_to_import)
+            self.assertEqual(row.freshness_status, "missing")
+            self.assertEqual(row.reporting_readiness_status, "missing_source_data")
+            self.assertFalse(row.reporting_ready)
+            self.assertIn("first filled source-answer JSON", row.next_action_message)
+
+    def test_daily_import_runbook_query_has_no_accounting_side_effects(self):
+        """Reading the runbook does not create source data or accounting records."""
+        if not self.daily_runbook_view_exists:
+            self.skipTest("daily runbook view not present")
+        before = {
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        self.env["l10n_am.external.daily.import.runbook.line"].search([]).mapped("next_action_code")
+        after = {
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        self.assertEqual(after, before)
+
+    def test_daily_import_adapter_returns_dataset_rows_per_primary_profile(self):
+        """Adapter queue expands each primary profile into expected TB/GL daily datasets."""
+        if not self.daily_adapter_view_exists:
+            self.skipTest("daily adapter view not present")
+        profiles = self.env["l10n_am.external.source.profile"].search([
+            ("source_of_record_role", "=", "primary_external"),
+            ("active", "=", True),
+        ])
+        expected_rows = sum(2 if profile.import_mode == "both" else 1 for profile in profiles)
+        adapter_rows = self.env["l10n_am.external.daily.import.adapter.line"].search([])
+        self.assertEqual(
+            len(adapter_rows),
+            expected_rows,
+            "Adapter queue should emit one row per expected dataset; got %d (expected %d)"
+            % (len(adapter_rows), expected_rows),
+        )
+        self.assertEqual(set(adapter_rows.mapped("import_kind")), {"trial_balance", "general_ledger"})
+        for row in adapter_rows:
+            self.assertIn(row.import_wizard_model, (
+                "l10n_am.external.trial.balance.import.wizard",
+                "l10n_am.external.general.ledger.import.wizard",
+            ))
+            self.assertTrue(row.onboarding_package_id)
+            self.assertTrue(row.has_answer_template)
+            self.assertTrue(row.has_starter_csv)
+
+    def test_daily_import_adapter_blocks_until_source_answers_exist(self):
+        """No-intake steady state never enables fetches or upload preparation."""
+        if not self.daily_adapter_view_exists:
+            self.skipTest("daily adapter view not present")
+        source_intakes = self.env["l10n_am.external.source.intake"].search_count([])
+        if source_intakes:
+            self.skipTest("source intake packets already exist")
+        adapter_rows = self.env["l10n_am.external.daily.import.adapter.line"].search([])
+        self.assertTrue(adapter_rows, "Adapter queue should expose expected dataset rows")
+        for row in adapter_rows:
+            self.assertEqual(row.adapter_kind, "pending_source_answers")
+            self.assertEqual(row.next_action_code, "collect_source_answers")
+            self.assertEqual(row.delivery_method, "unknown")
+            self.assertFalse(row.safe_to_prepare_file)
+            self.assertFalse(row.connector_contract_required)
+            self.assertFalse(row.automatic_fetch_enabled)
+            self.assertFalse(row.network_fetch_attempted)
+            self.assertFalse(row.creates_import_run)
+            self.assertFalse(row.creates_import_batch)
+            self.assertFalse(row.posts_journals)
+            self.assertFalse(row.stores_credentials)
+            self.assertIn("Collect first-source answers", row.next_action_message)
+
+    def test_daily_import_adapter_open_wizard_blocks_until_safe(self):
+        """Adapter action does not open import wizards before source answers and approval."""
+        if not self.daily_adapter_view_exists:
+            self.skipTest("daily adapter view not present")
+        row = self.env["l10n_am.external.daily.import.adapter.line"].search([], limit=1)
+        self.assertTrue(row)
+        with self.assertRaisesRegex(UserError, "not ready for manual upload"):
+            row.action_open_manual_import_wizard()
+
+    def test_daily_import_adapter_query_has_no_accounting_side_effects(self):
+        """Reading adapter rows does not create imports, source rows, or accounting records."""
+        if not self.daily_adapter_view_exists:
+            self.skipTest("daily adapter view not present")
+        before = {
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        self.env["l10n_am.external.daily.import.adapter.line"].search([]).mapped("next_action_code")
+        after = {
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        self.assertEqual(after, before)
 
     def test_cron_entrypoint_runs_without_error(self):
         """The cron entrypoint method exists and runs cleanly without external calls."""

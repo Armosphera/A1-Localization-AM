@@ -227,6 +227,8 @@ EXPECTED_CUSTOM_TABLES = (
     "l10n_am_external_financial_statement_summary_line",
     "l10n_am_external_reporting_readiness_line",
     "l10n_am_external_daily_import_checklist_line",
+    "l10n_am_external_daily_import_runbook_line",
+    "l10n_am_external_daily_import_adapter_line",
     "l10n_am_external_balance_sheet_line",
     "l10n_am_external_balance_sheet_presentation_line",
     "l10n_am_external_profit_loss_line",
@@ -242,6 +244,9 @@ EXPECTED_CUSTOM_TABLES = (
     "l10n_am_einvoice_document_line",
     "l10n_am_einvoice_generate_wizard",
     "l10n_am_einvoice_mcp_profile",
+    "l10n_am_einvoice_mcp_tool_contract",
+    "l10n_am_einvoice_mcp_answer_preview",
+    "l10n_am_einvoice_mcp_answer_preview_wizard",
     "l10n_am_einvoice_mcp_request",
     "l10n_am_oc_item",
     "l10n_am_oc_answer_intake",
@@ -1076,7 +1081,10 @@ def collect_runtime(root: Path) -> dict:
             (select count(*)::int from ir_model where model = 'l10n_am.einvoice.document.line'),
             (select count(*)::int from ir_model where model = 'l10n_am.einvoice.ubl'),
             (select count(*)::int from ir_model where model = 'l10n_am.einvoice.mcp.profile'),
+            (select count(*)::int from ir_model where model = 'l10n_am.einvoice.mcp.tool.contract'),
             (select count(*)::int from ir_model where model = 'l10n_am.einvoice.mcp.request'),
+            (select count(*)::int from ir_model where model = 'l10n_am.einvoice.mcp.answer.preview'),
+            (select count(*)::int from ir_model where model = 'l10n_am.einvoice.mcp.answer.preview.wizard'),
             (
                 select count(*)::int
                 from ir_model_fields
@@ -1103,6 +1111,31 @@ def collect_runtime(root: Path) -> dict:
                     'private_key_stored'
                   )
             ),
+            (
+                select count(*)::int
+                from ir_model_fields
+                where model = 'l10n_am.einvoice.mcp.answer.preview'
+                  and name in (
+                    'payload_stored',
+                    'answer_body_stored',
+                    'enables_mcp_calls',
+                    'starts_mcp_server',
+                    'connects_to_mcp',
+                    'connects_to_taxservice',
+                    'reads_credentials',
+                    'stores_credentials',
+                    'stores_certificates',
+                    'stores_private_keys',
+                    'signs_einvoices',
+                    'submits_einvoices',
+                    'polls_taxservice_status',
+                    'cancels_einvoices',
+                    'mutates_accounting_records',
+                    'posts_journals',
+                    'files_tax_returns',
+                    'runs_model_calls'
+                  )
+            ),
             (select count(*)::int from l10n_am_einvoice_document),
             (select count(*)::int from l10n_am_einvoice_document where state in ('ready_for_upload', 'archived')),
             (select count(*)::int from l10n_am_einvoice_document where not src_submission_blocked),
@@ -1117,6 +1150,74 @@ def collect_runtime(root: Path) -> dict:
                 from l10n_am_einvoice_mcp_profile
                 where credentials_policy != 'not_stored'
                    or certificate_policy != 'not_stored'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_mcp_profile
+                where coalesce(fiscal_engine_source_repo_url, '') = 'https://github.com/SamStep74/A1-Localization-AM'
+                  and coalesce(fiscal_engine_source_ref, '') = 'SamStep74/A1-Localization-AM@main'
+                  and fiscal_engine_source_role = 'reference_only'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_mcp_profile
+                where coalesce(exact_mcp_repo_url, '') <> ''
+            ),
+            (select count(*)::int from l10n_am_einvoice_mcp_tool_contract),
+            (select count(*)::int from l10n_am_einvoice_mcp_tool_contract where active),
+            (select count(*)::int from l10n_am_einvoice_mcp_tool_contract where not enabled_by_default),
+            (select count(*)::int from l10n_am_einvoice_mcp_tool_contract where phase = 'production_only'),
+            (select count(*)::int from l10n_am_einvoice_mcp_tool_contract where connects_to_taxservice),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_mcp_tool_contract
+                where coalesce(input_schema_json, '') <> ''
+                  and coalesce(output_schema_json, '') <> ''
+                  and coalesce(schema_checksum, '') <> ''
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_mcp_tool_contract
+                where enabled_by_default
+                   or network_call_allowed
+                   or starts_mcp_server
+                   or stores_credentials
+                   or stores_private_keys
+                   or signs_einvoices
+                   or submits_einvoices
+                   or posts_journals
+            ),
+            (select count(*)::int from l10n_am_einvoice_mcp_answer_preview),
+            (select count(*)::int from l10n_am_einvoice_mcp_answer_preview where validation_status = 'ready_for_contract_review'),
+            (select count(*)::int from l10n_am_einvoice_mcp_answer_preview where validation_status = 'ready_for_dry_run_review'),
+            (select count(*)::int from l10n_am_einvoice_mcp_answer_preview where validation_status = 'ready_for_sandbox_review'),
+            (select count(*)::int from l10n_am_einvoice_mcp_answer_preview where validation_status = 'ready_for_live_review'),
+            (select count(*)::int from l10n_am_einvoice_mcp_answer_preview where validation_status in ('invalid_json', 'invalid_values', 'unsafe_payload')),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_mcp_answer_preview
+                where payload_stored
+                   or answer_body_stored
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_mcp_answer_preview
+                where enables_mcp_calls
+                   or starts_mcp_server
+                   or connects_to_mcp
+                   or connects_to_taxservice
+                   or reads_credentials
+                   or stores_credentials
+                   or stores_certificates
+                   or stores_private_keys
+                   or signs_einvoices
+                   or submits_einvoices
+                   or polls_taxservice_status
+                   or cancels_einvoices
+                   or mutates_accounting_records
+                   or posts_journals
+                   or files_tax_returns
+                   or runs_model_calls
             ),
             (select count(*)::int from l10n_am_einvoice_mcp_request),
             (select count(*)::int from l10n_am_einvoice_mcp_request where state = 'prepared'),
@@ -1142,6 +1243,9 @@ def collect_runtime(root: Path) -> dict:
                 from ir_act_window
                 where res_model in (
                     'l10n_am.einvoice.mcp.profile',
+                    'l10n_am.einvoice.mcp.tool.contract',
+                    'l10n_am.einvoice.mcp.answer.preview',
+                    'l10n_am.einvoice.mcp.answer.preview.wizard',
                     'l10n_am.einvoice.mcp.request'
                 )
             ),
@@ -1150,6 +1254,9 @@ def collect_runtime(root: Path) -> dict:
                 from ir_ui_view
                 where model in (
                     'l10n_am.einvoice.mcp.profile',
+                    'l10n_am.einvoice.mcp.tool.contract',
+                    'l10n_am.einvoice.mcp.answer.preview',
+                    'l10n_am.einvoice.mcp.answer.preview.wizard',
                     'l10n_am.einvoice.mcp.request'
                 )
             ),
@@ -1168,10 +1275,23 @@ def collect_runtime(root: Path) -> dict:
                 join ir_model model on model.id = access.model_id
                 where model.model in (
                     'l10n_am.einvoice.mcp.profile',
+                    'l10n_am.einvoice.mcp.tool.contract',
                     'l10n_am.einvoice.mcp.request'
                 )
                   and access.perm_create
                   and access.perm_write
+                  and not access.perm_unlink
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model in (
+                    'l10n_am.einvoice.mcp.answer.preview',
+                    'l10n_am.einvoice.mcp.answer.preview.wizard'
+                )
+                  and access.perm_read
+                  and access.perm_create
                   and not access.perm_unlink
             )
         """,
@@ -1249,6 +1369,95 @@ def collect_runtime(root: Path) -> dict:
                 from l10n_am_external_daily_import_checklist_line
                 where onboarding_package_id is not null
                   and has_starter_csv
+            ),
+            (select count(*)::int from l10n_am_external_daily_import_runbook_line),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_runbook_line
+                where next_action_code = 'collect_first_source_answers'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_runbook_line
+                where next_action_code = 'refresh_stale_dataset'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_runbook_line
+                where next_action_code = 'ready'
+            ),
+            (select count(*)::int from l10n_am_external_daily_import_runbook_line where safe_to_import),
+            (select count(*)::int from l10n_am_external_daily_import_runbook_line where external_source_only),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_runbook_line
+                where allow_odoo_journal_posting
+                   or creates_odoo_accounting_records
+                   or posts_journals
+                   or confirms_batches
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_runbook_line
+                where onboarding_package_id is not null
+                  and has_starter_csv
+                  and has_answer_template
+            ),
+            (select count(*)::int from l10n_am_external_daily_import_runbook_line where reporting_ready),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_runbook_line
+                where first_source_request_status = 'collect_answers'
+            ),
+            (select count(*)::int from l10n_am_external_daily_import_adapter_line),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_adapter_line
+                where import_kind = 'trial_balance'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_adapter_line
+                where import_kind = 'general_ledger'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_adapter_line
+                where adapter_kind = 'pending_source_answers'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_adapter_line
+                where next_action_code = 'collect_source_answers'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_adapter_line
+                where next_action_code = 'manual_upload_ready'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_adapter_line
+                where connector_contract_required
+                   or next_action_code = 'connector_contract_required'
+            ),
+            (select count(*)::int from l10n_am_external_daily_import_adapter_line where safe_to_prepare_file),
+            (select count(*)::int from l10n_am_external_daily_import_adapter_line where automatic_fetch_enabled),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_adapter_line
+                where network_fetch_attempted
+                   or creates_import_run
+                   or creates_import_batch
+                   or posts_journals
+                   or stores_credentials
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_adapter_line
+                where onboarding_package_id is not null
+                  and has_starter_csv
+                  and has_answer_template
             ),
             (select count(*)::int from l10n_am_external_first_source_request_line),
             (
@@ -2106,12 +2315,29 @@ def collect_runtime(root: Path) -> dict:
             (
                 select count(*)::int
                 from l10n_am_oc_decision_board
+                where decision_key = 'hayhashvapah_mcp_connector_contract'
+                  and coalesce(evidence_summary, '') like '%%HayHashvapah MCP profiles:%%'
+                  and coalesce(evidence_summary, '') like '%%disabled/dry-run profiles:%%'
+                  and coalesce(evidence_summary, '') like '%%unblocked requests:%%'
+                  and coalesce(evidence_summary, '') like '%%Tax Service attempts:%%'
+                  and coalesce(evidence_summary, '') like '%%next: fill_hayhashvapah_mcp_answer_packet%%'
+            ),
+            coalesce((
+                select evidence_summary
+                from l10n_am_oc_decision_board
+                where decision_key = 'hayhashvapah_mcp_connector_contract'
+                limit 1
+            ), ''),
+            (
+                select count(*)::int
+                from l10n_am_oc_decision_board
                 where decision_key in (
                     'first_external_source',
                     'chart_approval',
                     'enterprise_ai_path',
                     'rag_source_policy',
                     'tax_einvoice_scope',
+                    'hayhashvapah_mcp_connector_contract',
                     'answer_body_storage'
                 )
             ),
@@ -2453,9 +2679,13 @@ def collect_runtime(root: Path) -> dict:
                 "document_line_models",
                 "ubl_generator_models",
                 "mcp_profile_models",
+                "mcp_tool_contract_models",
                 "mcp_request_models",
+                "mcp_answer_preview_models",
+                "mcp_answer_preview_wizard_models",
                 "safety_fields",
                 "mcp_request_safety_fields",
+                "mcp_answer_preview_safety_fields",
                 "document_rows",
                 "operator_upload_rows",
                 "unblocked_document_rows",
@@ -2466,6 +2696,23 @@ def collect_runtime(root: Path) -> dict:
                 "active_mcp_profile_rows",
                 "disabled_or_dry_run_mcp_profile_rows",
                 "unsafe_mcp_profile_rows",
+                "fiscal_source_repo_mcp_profile_rows",
+                "exact_repo_mcp_profile_rows",
+                "mcp_tool_contract_rows",
+                "active_mcp_tool_contract_rows",
+                "disabled_mcp_tool_contract_rows",
+                "production_only_mcp_tool_contract_rows",
+                "taxservice_domain_mcp_tool_contract_rows",
+                "schema_backed_mcp_tool_contract_rows",
+                "unsafe_mcp_tool_contract_rows",
+                "mcp_answer_preview_rows",
+                "contract_ready_mcp_answer_preview_rows",
+                "dry_run_ready_mcp_answer_preview_rows",
+                "sandbox_ready_mcp_answer_preview_rows",
+                "live_ready_mcp_answer_preview_rows",
+                "rejected_mcp_answer_preview_rows",
+                "stored_body_mcp_answer_preview_rows",
+                "unsafe_mcp_answer_preview_rows",
                 "mcp_request_rows",
                 "prepared_mcp_request_rows",
                 "unblocked_mcp_request_rows",
@@ -2477,6 +2724,7 @@ def collect_runtime(root: Path) -> dict:
                 "mcp_views",
                 "safe_document_access_rules",
                 "safe_mcp_access_rules",
+                "safe_mcp_answer_preview_access_rules",
             ],
         ),
         "external_finance": row_or_empty(
@@ -2518,6 +2766,27 @@ def collect_runtime(root: Path) -> dict:
                 "daily_checklist_owner_review",
                 "daily_checklist_unsafe",
                 "daily_checklist_packaged",
+                "daily_runbook_rows",
+                "daily_runbook_collect_answers",
+                "daily_runbook_refresh_needed",
+                "daily_runbook_ready",
+                "daily_runbook_safe_to_import",
+                "daily_runbook_external_source_only",
+                "daily_runbook_unsafe",
+                "daily_runbook_packaged",
+                "daily_runbook_reporting_ready",
+                "daily_runbook_first_source_collect_answers",
+                "daily_adapter_rows",
+                "daily_adapter_trial_balance_rows",
+                "daily_adapter_general_ledger_rows",
+                "daily_adapter_pending_answers",
+                "daily_adapter_collect_answers",
+                "daily_adapter_manual_ready",
+                "daily_adapter_connector_contract",
+                "daily_adapter_safe_to_prepare",
+                "daily_adapter_automatic_fetch",
+                "daily_adapter_unsafe",
+                "daily_adapter_packaged",
                 "first_source_request_rows",
                 "first_source_request_collect_answers",
                 "first_source_request_complete_answers",
@@ -2982,6 +3251,8 @@ def collect_runtime(root: Path) -> dict:
                 "rag_policy_evidence_summary",
                 "tax_einvoice_evidence_rows",
                 "tax_einvoice_evidence_summary",
+                "hayhashvapah_mcp_evidence_rows",
+                "hayhashvapah_mcp_evidence_summary",
                 "expected_decision_key_count",
                 "unsafe_decision_count",
                 "decision_status_summary",
@@ -3422,29 +3693,64 @@ def evaluate(report: dict) -> dict:
     einvoice_hayhashvapah_mcp_ok = (
         einvoice_module.get("query_ok")
         and int(einvoice_module.get("mcp_profile_models", 0)) >= 1
+        and int(einvoice_module.get("mcp_tool_contract_models", 0)) >= 1
         and int(einvoice_module.get("mcp_request_models", 0)) >= 1
+        and int(einvoice_module.get("mcp_answer_preview_models", 0)) >= 1
+        and int(einvoice_module.get("mcp_answer_preview_wizard_models", 0)) >= 1
         and int(einvoice_module.get("mcp_request_safety_fields", 0)) >= 6
+        and int(einvoice_module.get("mcp_answer_preview_safety_fields", 0)) >= 18
         and int(einvoice_module.get("mcp_profile_rows", 0)) >= 1
         and int(einvoice_module.get("active_mcp_profile_rows", 0)) >= 1
         and int(einvoice_module.get("disabled_or_dry_run_mcp_profile_rows", 0)) >= 1
         and int(einvoice_module.get("unsafe_mcp_profile_rows", 0)) == 0
+        and int(einvoice_module.get("fiscal_source_repo_mcp_profile_rows", 0)) >= 1
+        and int(einvoice_module.get("exact_repo_mcp_profile_rows", 0)) == 0
+        and int(einvoice_module.get("mcp_tool_contract_rows", 0)) == 6
+        and int(einvoice_module.get("active_mcp_tool_contract_rows", 0)) == 6
+        and int(einvoice_module.get("disabled_mcp_tool_contract_rows", 0)) == 6
+        and int(einvoice_module.get("schema_backed_mcp_tool_contract_rows", 0)) == 6
+        and int(einvoice_module.get("unsafe_mcp_tool_contract_rows", 0)) == 0
+        and int(einvoice_module.get("stored_body_mcp_answer_preview_rows", 0)) == 0
+        and int(einvoice_module.get("unsafe_mcp_answer_preview_rows", 0)) == 0
         and int(einvoice_module.get("unblocked_mcp_request_rows", 0)) == 0
         and int(einvoice_module.get("attempted_or_secret_mcp_request_rows", 0)) == 0
-        and int(einvoice_module.get("mcp_actions", 0)) >= 2
-        and int(einvoice_module.get("mcp_views", 0)) >= 4
-        and int(einvoice_module.get("safe_mcp_access_rules", 0)) >= 2
+        and int(einvoice_module.get("mcp_actions", 0)) >= 5
+        and int(einvoice_module.get("mcp_views", 0)) >= 10
+        and int(einvoice_module.get("safe_mcp_access_rules", 0)) >= 3
+        and int(einvoice_module.get("safe_mcp_answer_preview_access_rules", 0)) >= 2
     )
     add(
         "einvoice_hayhashvapah_mcp_contract_gate",
         "pass" if einvoice_hayhashvapah_mcp_ok else "fail",
         (
             f"profile_models={einvoice_module.get('mcp_profile_models', 0)}, "
+            f"tool_contract_models={einvoice_module.get('mcp_tool_contract_models', 0)}, "
             f"request_models={einvoice_module.get('mcp_request_models', 0)}, "
+            f"answer_preview_models={einvoice_module.get('mcp_answer_preview_models', 0)}, "
+            f"answer_preview_wizard_models={einvoice_module.get('mcp_answer_preview_wizard_models', 0)}, "
             f"request_safety_fields={einvoice_module.get('mcp_request_safety_fields', 0)}, "
+            f"answer_preview_safety_fields={einvoice_module.get('mcp_answer_preview_safety_fields', 0)}, "
             f"profiles={einvoice_module.get('mcp_profile_rows', 0)}, "
             f"active_profiles={einvoice_module.get('active_mcp_profile_rows', 0)}, "
             f"disabled_or_dry_run_profiles={einvoice_module.get('disabled_or_dry_run_mcp_profile_rows', 0)}, "
             f"unsafe_profiles={einvoice_module.get('unsafe_mcp_profile_rows', 0)}, "
+            f"fiscal_source_repo_profiles={einvoice_module.get('fiscal_source_repo_mcp_profile_rows', 0)}, "
+            f"exact_repo_profiles={einvoice_module.get('exact_repo_mcp_profile_rows', 0)}, "
+            f"tool_contracts={einvoice_module.get('mcp_tool_contract_rows', 0)}, "
+            f"active_tool_contracts={einvoice_module.get('active_mcp_tool_contract_rows', 0)}, "
+            f"disabled_tool_contracts={einvoice_module.get('disabled_mcp_tool_contract_rows', 0)}, "
+            f"production_only_tool_contracts={einvoice_module.get('production_only_mcp_tool_contract_rows', 0)}, "
+            f"taxservice_domain_tool_contracts={einvoice_module.get('taxservice_domain_mcp_tool_contract_rows', 0)}, "
+            f"schema_backed_tool_contracts={einvoice_module.get('schema_backed_mcp_tool_contract_rows', 0)}, "
+            f"unsafe_tool_contracts={einvoice_module.get('unsafe_mcp_tool_contract_rows', 0)}, "
+            f"answer_previews={einvoice_module.get('mcp_answer_preview_rows', 0)}, "
+            f"contract_ready_previews={einvoice_module.get('contract_ready_mcp_answer_preview_rows', 0)}, "
+            f"dry_run_ready_previews={einvoice_module.get('dry_run_ready_mcp_answer_preview_rows', 0)}, "
+            f"sandbox_ready_previews={einvoice_module.get('sandbox_ready_mcp_answer_preview_rows', 0)}, "
+            f"live_ready_previews={einvoice_module.get('live_ready_mcp_answer_preview_rows', 0)}, "
+            f"rejected_previews={einvoice_module.get('rejected_mcp_answer_preview_rows', 0)}, "
+            f"stored_body_previews={einvoice_module.get('stored_body_mcp_answer_preview_rows', 0)}, "
+            f"unsafe_previews={einvoice_module.get('unsafe_mcp_answer_preview_rows', 0)}, "
             f"requests={einvoice_module.get('mcp_request_rows', 0)}, "
             f"prepared_requests={einvoice_module.get('prepared_mcp_request_rows', 0)}, "
             f"payload_rows={einvoice_module.get('mcp_request_payload_rows', 0)}, "
@@ -3452,7 +3758,8 @@ def evaluate(report: dict) -> dict:
             f"attempted_or_secret_requests={einvoice_module.get('attempted_or_secret_mcp_request_rows', 0)}, "
             f"actions={einvoice_module.get('mcp_actions', 0)}, "
             f"views={einvoice_module.get('mcp_views', 0)}, "
-            f"safe_access_rules={einvoice_module.get('safe_mcp_access_rules', 0)}"
+            f"safe_access_rules={einvoice_module.get('safe_mcp_access_rules', 0)}, "
+            f"preview_safe_access_rules={einvoice_module.get('safe_mcp_answer_preview_access_rules', 0)}"
         ),
     )
     ai_source_approval_packets = runtime["ai_source_approval_packets"]
@@ -4594,16 +4901,17 @@ def evaluate(report: dict) -> dict:
         and int(operator_decision_board.get("views", 0)) >= 3
         and int(operator_decision_board.get("actions", 0)) >= 1
         and int(operator_decision_board.get("read_only_access_rules", 0)) >= 1
-        and int(operator_decision_board.get("rows", 0)) == 6
-        and int(operator_decision_board.get("blocked_rows", 0)) == 6
+        and int(operator_decision_board.get("rows", 0)) == 7
+        and int(operator_decision_board.get("blocked_rows", 0)) == 7
         and int(operator_decision_board.get("evidence_ready_rows", 0)) == 0
-        and int(operator_decision_board.get("answer_key_count_total", 0)) == 60
-        and int(operator_decision_board.get("blocked_gate_count_total", 0)) >= 9
+        and int(operator_decision_board.get("answer_key_count_total", 0)) == 73
+        and int(operator_decision_board.get("blocked_gate_count_total", 0)) >= 15
         and int(operator_decision_board.get("first_source_evidence_rows", 0)) == 1
         and int(operator_decision_board.get("chart_replacement_evidence_rows", 0)) == 1
         and int(operator_decision_board.get("rag_policy_evidence_rows", 0)) == 1
         and int(operator_decision_board.get("tax_einvoice_evidence_rows", 0)) == 1
-        and int(operator_decision_board.get("expected_decision_key_count", 0)) == 6
+        and int(operator_decision_board.get("hayhashvapah_mcp_evidence_rows", 0)) == 1
+        and int(operator_decision_board.get("expected_decision_key_count", 0)) == 7
         and int(operator_decision_board.get("unsafe_decision_count", 0)) == 0
     )
     add(
@@ -4622,6 +4930,7 @@ def evaluate(report: dict) -> dict:
             f"chart_replacement_evidence={operator_decision_board.get('chart_replacement_evidence_rows', 0)}, "
             f"rag_policy_evidence={operator_decision_board.get('rag_policy_evidence_rows', 0)}, "
             f"tax_einvoice_evidence={operator_decision_board.get('tax_einvoice_evidence_rows', 0)}, "
+            f"hayhashvapah_mcp_evidence={operator_decision_board.get('hayhashvapah_mcp_evidence_rows', 0)}, "
             f"expected_keys={operator_decision_board.get('expected_decision_key_count', 0)}, "
             f"unsafe={operator_decision_board.get('unsafe_decision_count', 0)}, "
             f"statuses={operator_decision_board.get('decision_status_summary') or 'none'}"
@@ -4816,6 +5125,94 @@ def evaluate(report: dict) -> dict:
             f"import_needed={daily_checklist_import_needed}, safe_to_import={daily_checklist_safe_to_import}, "
             f"owner_review={daily_checklist_owner_review}, unsafe={daily_checklist_unsafe}, "
             f"packaged={daily_checklist_packaged}, source_intakes={source_intakes}"
+        ),
+    )
+    daily_runbook_rows = int(external.get("daily_runbook_rows", 0))
+    daily_runbook_collect_answers = int(external.get("daily_runbook_collect_answers", 0))
+    daily_runbook_refresh_needed = int(external.get("daily_runbook_refresh_needed", 0))
+    daily_runbook_ready = int(external.get("daily_runbook_ready", 0))
+    daily_runbook_safe_to_import = int(external.get("daily_runbook_safe_to_import", 0))
+    daily_runbook_external_source_only = int(external.get("daily_runbook_external_source_only", 0))
+    daily_runbook_unsafe = int(external.get("daily_runbook_unsafe", 0))
+    daily_runbook_packaged = int(external.get("daily_runbook_packaged", 0))
+    daily_runbook_reporting_ready = int(external.get("daily_runbook_reporting_ready", 0))
+    daily_runbook_first_source_collect_answers = int(external.get("daily_runbook_first_source_collect_answers", 0))
+    no_intake_runbook_posture_ok = True
+    if source_record_profiles and source_intakes == 0:
+        no_intake_runbook_posture_ok = (
+            daily_runbook_collect_answers >= source_record_profiles
+            and daily_runbook_first_source_collect_answers >= source_record_profiles
+            and daily_runbook_safe_to_import == 0
+            and daily_runbook_reporting_ready == 0
+            and daily_runbook_refresh_needed == 0
+            and daily_runbook_ready == 0
+        )
+    daily_runbook_ok = (
+        source_record_profiles > 0
+        and daily_runbook_rows >= source_record_profiles
+        and daily_runbook_external_source_only == daily_runbook_rows
+        and daily_runbook_packaged >= source_record_profiles
+        and daily_runbook_unsafe == 0
+        and daily_runbook_safe_to_import <= daily_runbook_rows
+        and no_intake_runbook_posture_ok
+    )
+    add(
+        "external_finance_daily_import_runbook_gate",
+        "pass" if daily_runbook_ok else "fail",
+        (
+            f"source-of-record profiles={source_record_profiles}, rows={daily_runbook_rows}, "
+            f"collect_answers={daily_runbook_collect_answers}, "
+            f"first_source_collect={daily_runbook_first_source_collect_answers}, "
+            f"refresh_needed={daily_runbook_refresh_needed}, ready={daily_runbook_ready}, "
+            f"safe_to_import={daily_runbook_safe_to_import}, "
+            f"external_source_only={daily_runbook_external_source_only}, "
+            f"packaged={daily_runbook_packaged}, reporting_ready={daily_runbook_reporting_ready}, "
+            f"unsafe={daily_runbook_unsafe}, source_intakes={source_intakes}"
+        ),
+    )
+    daily_adapter_rows = int(external.get("daily_adapter_rows", 0))
+    daily_adapter_trial_balance_rows = int(external.get("daily_adapter_trial_balance_rows", 0))
+    daily_adapter_general_ledger_rows = int(external.get("daily_adapter_general_ledger_rows", 0))
+    daily_adapter_pending_answers = int(external.get("daily_adapter_pending_answers", 0))
+    daily_adapter_collect_answers = int(external.get("daily_adapter_collect_answers", 0))
+    daily_adapter_manual_ready = int(external.get("daily_adapter_manual_ready", 0))
+    daily_adapter_connector_contract = int(external.get("daily_adapter_connector_contract", 0))
+    daily_adapter_safe_to_prepare = int(external.get("daily_adapter_safe_to_prepare", 0))
+    daily_adapter_automatic_fetch = int(external.get("daily_adapter_automatic_fetch", 0))
+    daily_adapter_unsafe = int(external.get("daily_adapter_unsafe", 0))
+    daily_adapter_packaged = int(external.get("daily_adapter_packaged", 0))
+    expected_daily_adapter_rows = source_record_profiles * 2
+    no_intake_adapter_posture_ok = True
+    if source_record_profiles and source_intakes == 0:
+        no_intake_adapter_posture_ok = (
+            daily_adapter_pending_answers == daily_adapter_rows
+            and daily_adapter_collect_answers == daily_adapter_rows
+            and daily_adapter_manual_ready == 0
+            and daily_adapter_connector_contract == 0
+            and daily_adapter_safe_to_prepare == 0
+            and daily_adapter_automatic_fetch == 0
+            and daily_adapter_unsafe == 0
+        )
+    daily_adapter_ok = (
+        source_record_profiles > 0
+        and daily_adapter_rows >= expected_daily_adapter_rows
+        and daily_adapter_trial_balance_rows >= source_record_profiles
+        and daily_adapter_general_ledger_rows >= source_record_profiles
+        and daily_adapter_packaged >= daily_adapter_rows
+        and daily_adapter_automatic_fetch == 0
+        and daily_adapter_unsafe == 0
+        and no_intake_adapter_posture_ok
+    )
+    add(
+        "external_finance_daily_import_adapter_queue_gate",
+        "pass" if daily_adapter_ok else "fail",
+        (
+            f"source-of-record profiles={source_record_profiles}, rows={daily_adapter_rows}, "
+            f"tb={daily_adapter_trial_balance_rows}, gl={daily_adapter_general_ledger_rows}, "
+            f"pending_answers={daily_adapter_pending_answers}, collect_answers={daily_adapter_collect_answers}, "
+            f"manual_ready={daily_adapter_manual_ready}, connector_contract={daily_adapter_connector_contract}, "
+            f"safe_to_prepare={daily_adapter_safe_to_prepare}, automatic_fetch={daily_adapter_automatic_fetch}, "
+            f"unsafe={daily_adapter_unsafe}, packaged={daily_adapter_packaged}, source_intakes={source_intakes}"
         ),
     )
 
@@ -7101,6 +7498,7 @@ def hayhashvapah_mcp_connector_catalog_status(root: Path) -> dict:
     disk_catalog = loaded.get("data") or {}
     disk_contract = disk_catalog.get("mcp_contract") or {}
     disk_evidence = disk_catalog.get("current_odoo_evidence") or {}
+    disk_github = disk_catalog.get("github_discovery") or {}
     disk_review = disk_catalog.get("tax_einvoice_review_summary") or {}
     disk_gates = disk_catalog.get("gates") or {}
     disk_safety = disk_catalog.get("safety") or {}
@@ -7137,10 +7535,27 @@ def hayhashvapah_mcp_connector_catalog_status(root: Path) -> dict:
         and int(disk_contract.get("tool_count") or 0) >= 6
         and int(disk_contract.get("disabled_by_default_tool_count") or 0) == int(disk_contract.get("tool_count") or 0)
         and bool(disk_contract.get("exact_repo_url_required"))
+        and bool(disk_contract.get("exact_mcp_server_repo_url_required"))
+        and disk_contract.get("known_fiscal_engine_source_repo_url") == "https://github.com/SamStep74/A1-Localization-AM"
+        and bool(disk_github.get("fiscal_engine_repo_discovered"))
+        and disk_github.get("fiscal_engine_repo_url") == "https://github.com/SamStep74/A1-Localization-AM"
+        and not bool(disk_github.get("mcp_server_repo_discovered"))
         and int(disk_evidence.get("blocked_method_count") or 0) == 3
         and int(disk_evidence.get("safety_field_count") or 0) >= 6
         and bool(disk_evidence.get("has_connector_profile_model"))
+        and bool(disk_evidence.get("has_tool_contract_model"))
         and bool(disk_evidence.get("has_connector_request_model"))
+        and bool(disk_evidence.get("has_answer_preview_model"))
+        and bool(disk_evidence.get("has_answer_preview_wizard"))
+        and int(disk_evidence.get("answer_preview_safety_field_count") or 0) >= 18
+        and bool(disk_evidence.get("has_answer_preview_no_body_guard"))
+        and bool(disk_evidence.get("has_request_tool_contract_link"))
+        and bool(disk_evidence.get("has_tool_contract_schema_validation"))
+        and bool(disk_evidence.get("has_payload_tool_contract_reference"))
+        and int(disk_evidence.get("seeded_tool_contract_count") or 0) == int(disk_contract.get("tool_count") or 0)
+        and bool(disk_evidence.get("has_fiscal_engine_source_fields"))
+        and bool(disk_evidence.get("has_fiscal_engine_source_constants"))
+        and bool(disk_evidence.get("has_payload_source_lineage"))
         and disk_evidence.get("has_payload_schema") == "odoo_armenia_hayhashvapah_einvoice_payload.v1"
         and bool(disk_evidence.get("has_payload_builder"))
         and bool(disk_evidence.get("has_disabled_seed_profile"))
@@ -7148,6 +7563,7 @@ def hayhashvapah_mcp_connector_catalog_status(root: Path) -> dict:
         and bool(disk_evidence.get("has_blocked_mcp_action"))
         and bool(disk_evidence.get("has_blocked_taxservice_action"))
         and bool(disk_evidence.get("has_focused_connector_tests"))
+        and bool(disk_evidence.get("has_answer_preview_tests"))
         and int(disk_evidence.get("network_pattern_hit_count") or 0) == 0
         and disk_review.get("review_status") == "pass"
         and disk_review.get("production_status") == "blocked_pending_cpa_src_review"
@@ -7172,6 +7588,9 @@ def hayhashvapah_mcp_connector_catalog_status(root: Path) -> dict:
         "disk": disk_catalog,
         "disk_summary": {
             "public_reference_count": len(disk_catalog.get("public_references") or []),
+            "fiscal_engine_repo_discovered": bool(disk_github.get("fiscal_engine_repo_discovered")),
+            "mcp_server_repo_discovered": bool(disk_github.get("mcp_server_repo_discovered")),
+            "known_fiscal_engine_source_repo_url": disk_github.get("fiscal_engine_repo_url", ""),
             "tool_count": int(disk_contract.get("tool_count") or 0),
             "disabled_tool_count": int(disk_contract.get("disabled_by_default_tool_count") or 0),
             "blocked_method_count": int(disk_evidence.get("blocked_method_count") or 0),
@@ -7180,11 +7599,22 @@ def hayhashvapah_mcp_connector_catalog_status(root: Path) -> dict:
                 disk_evidence.get("has_connector_profile_model")
                 and disk_evidence.get("has_connector_request_model")
             ),
+            "tool_contract_model_present": bool(disk_evidence.get("has_tool_contract_model")),
+            "tool_contract_schema_guard_present": bool(disk_evidence.get("has_tool_contract_schema_validation")),
+            "payload_tool_contract_reference_present": bool(disk_evidence.get("has_payload_tool_contract_reference")),
+            "seeded_tool_contract_count": int(disk_evidence.get("seeded_tool_contract_count") or 0),
+            "answer_preview_model_present": bool(disk_evidence.get("has_answer_preview_model")),
+            "answer_preview_wizard_present": bool(disk_evidence.get("has_answer_preview_wizard")),
+            "answer_preview_safety_field_count": int(disk_evidence.get("answer_preview_safety_field_count") or 0),
+            "answer_preview_no_body_guard_present": bool(disk_evidence.get("has_answer_preview_no_body_guard")),
+            "answer_preview_tests_present": bool(disk_evidence.get("has_answer_preview_tests")),
             "payload_contract_present": bool(
                 disk_evidence.get("has_payload_schema") == "odoo_armenia_hayhashvapah_einvoice_payload.v1"
                 and disk_evidence.get("has_payload_builder")
             ),
             "focused_tests_present": bool(disk_evidence.get("has_focused_connector_tests")),
+            "fiscal_source_fields_present": bool(disk_evidence.get("has_fiscal_engine_source_fields")),
+            "payload_source_lineage_present": bool(disk_evidence.get("has_payload_source_lineage")),
             "network_pattern_hit_count": int(disk_evidence.get("network_pattern_hit_count") or 0),
             "production_blocker_count": len(disk_catalog.get("production_blockers") or []),
             "answered_key_count": int(disk_review.get("answered_key_count") or 0),
@@ -7210,12 +7640,25 @@ def add_hayhashvapah_mcp_connector_catalog_gate(report: dict, root: Path) -> Non
             f"safety={status['safety_matches']}, catalog={disk.get('catalog_status') or 'none'}, "
             f"integration={disk.get('integration_status') or 'none'}, "
             f"references={summary.get('public_reference_count', 0)}, "
+            f"fiscal_source_repo={summary.get('fiscal_engine_repo_discovered')}, "
+            f"mcp_server_repo={summary.get('mcp_server_repo_discovered')}, "
             f"tools={summary.get('disabled_tool_count', 0)}/{summary.get('tool_count', 0)} disabled, "
             f"blocked_methods={summary.get('blocked_method_count', 0)}, "
             f"safety_fields={summary.get('safety_field_count', 0)}, "
             f"connector_models={summary.get('connector_model_present')}, "
+            f"tool_contract_model={summary.get('tool_contract_model_present')}, "
+            f"seeded_tool_contracts={summary.get('seeded_tool_contract_count', 0)}, "
+            f"answer_preview_model={summary.get('answer_preview_model_present')}, "
+            f"answer_preview_wizard={summary.get('answer_preview_wizard_present')}, "
+            f"answer_preview_safety_fields={summary.get('answer_preview_safety_field_count', 0)}, "
+            f"answer_preview_no_body_guard={summary.get('answer_preview_no_body_guard_present')}, "
+            f"tool_schema_guard={summary.get('tool_contract_schema_guard_present')}, "
+            f"payload_tool_contract={summary.get('payload_tool_contract_reference_present')}, "
+            f"source_fields={summary.get('fiscal_source_fields_present')}, "
+            f"payload_source_lineage={summary.get('payload_source_lineage_present')}, "
             f"payload_contract={summary.get('payload_contract_present')}, "
             f"focused_tests={summary.get('focused_tests_present')}, "
+            f"answer_preview_tests={summary.get('answer_preview_tests_present')}, "
             f"network_hits={summary.get('network_pattern_hit_count', 0)}, "
             f"answers={summary.get('answered_key_count', 0)}/{summary.get('expected_answer_key_count', 0)}, "
             f"blockers={summary.get('production_blocker_count', 0)}, "
@@ -8528,7 +8971,7 @@ def render_markdown(report: dict) -> str:
             f"- Tax report mappings: `{report['runtime']['tax_report_mappings'].get('total', 0)}` total, `{report['runtime']['tax_report_mappings'].get('vat', 0)}` VAT, `{report['runtime']['tax_report_mappings'].get('profit_tax', 0)}` profit tax, `{report['runtime']['tax_report_mappings'].get('employee_income_tax', 0)}` employee withholding, `{report['runtime']['tax_report_mappings'].get('needs_cpa_review', 0)}` needs CPA review, `{report['runtime']['tax_report_mappings'].get('approved', 0)}` approved, native account reports implemented `{report['runtime']['tax_report_mappings'].get('account_report_implemented', 0)}`.",
             f"- Tax return audit-only module: return models `{report['runtime']['tax_return_module'].get('return_models', 0)}`, line models `{report['runtime']['tax_return_module'].get('return_line_models', 0)}`, safety fields `{report['runtime']['tax_return_module'].get('safety_fields', 0)}`, filed state options `{report['runtime']['tax_return_module'].get('filed_state_options', 0)}`, report actions `{report['runtime']['tax_return_module'].get('report_actions', 0)}`, report templates `{report['runtime']['tax_return_module'].get('report_templates', 0)}`, wizard actions `{report['runtime']['tax_return_module'].get('wizard_actions', 0)}`, wizard views `{report['runtime']['tax_return_module'].get('wizard_views', 0)}`, unblocked rows `{report['runtime']['tax_return_module'].get('unblocked_return_rows', 0)}`, filing attempted rows `{report['runtime']['tax_return_module'].get('filing_attempted_rows', 0)}`.",
             f"- E-invoice local generator: document models `{report['runtime']['einvoice_module'].get('document_models', 0)}`, UBL generator models `{report['runtime']['einvoice_module'].get('ubl_generator_models', 0)}`, safety fields `{report['runtime']['einvoice_module'].get('safety_fields', 0)}`, documents `{report['runtime']['einvoice_module'].get('document_rows', 0)}`, operator-upload rows `{report['runtime']['einvoice_module'].get('operator_upload_rows', 0)}`, unblocked rows `{report['runtime']['einvoice_module'].get('unblocked_document_rows', 0)}`, SRC attempts `{report['runtime']['einvoice_module'].get('src_submission_attempted_rows', 0)}`, PKI attempts `{report['runtime']['einvoice_module'].get('pki_signing_attempted_rows', 0)}`, provider-upload attempts `{report['runtime']['einvoice_module'].get('provider_upload_attempted_rows', 0)}`, wizard actions `{report['runtime']['einvoice_module'].get('wizard_actions', 0)}`, safe access rules `{report['runtime']['einvoice_module'].get('safe_document_access_rules', 0)}`.",
-            f"- HayHashvapah MCP connector contract: profile models `{report['runtime']['einvoice_module'].get('mcp_profile_models', 0)}`, request models `{report['runtime']['einvoice_module'].get('mcp_request_models', 0)}`, request safety fields `{report['runtime']['einvoice_module'].get('mcp_request_safety_fields', 0)}`, profiles `{report['runtime']['einvoice_module'].get('mcp_profile_rows', 0)}`, active `{report['runtime']['einvoice_module'].get('active_mcp_profile_rows', 0)}`, disabled/dry-run `{report['runtime']['einvoice_module'].get('disabled_or_dry_run_mcp_profile_rows', 0)}`, unsafe profiles `{report['runtime']['einvoice_module'].get('unsafe_mcp_profile_rows', 0)}`, requests `{report['runtime']['einvoice_module'].get('mcp_request_rows', 0)}`, prepared `{report['runtime']['einvoice_module'].get('prepared_mcp_request_rows', 0)}`, payload rows `{report['runtime']['einvoice_module'].get('mcp_request_payload_rows', 0)}`, unblocked requests `{report['runtime']['einvoice_module'].get('unblocked_mcp_request_rows', 0)}`, attempted/secret requests `{report['runtime']['einvoice_module'].get('attempted_or_secret_mcp_request_rows', 0)}`, actions `{report['runtime']['einvoice_module'].get('mcp_actions', 0)}`, views `{report['runtime']['einvoice_module'].get('mcp_views', 0)}`, safe access rules `{report['runtime']['einvoice_module'].get('safe_mcp_access_rules', 0)}`.",
+            f"- HayHashvapah MCP connector contract: profile models `{report['runtime']['einvoice_module'].get('mcp_profile_models', 0)}`, tool contract models `{report['runtime']['einvoice_module'].get('mcp_tool_contract_models', 0)}`, request models `{report['runtime']['einvoice_module'].get('mcp_request_models', 0)}`, answer preview models `{report['runtime']['einvoice_module'].get('mcp_answer_preview_models', 0)}`, answer preview wizards `{report['runtime']['einvoice_module'].get('mcp_answer_preview_wizard_models', 0)}`, request safety fields `{report['runtime']['einvoice_module'].get('mcp_request_safety_fields', 0)}`, answer preview safety fields `{report['runtime']['einvoice_module'].get('mcp_answer_preview_safety_fields', 0)}`, profiles `{report['runtime']['einvoice_module'].get('mcp_profile_rows', 0)}`, active `{report['runtime']['einvoice_module'].get('active_mcp_profile_rows', 0)}`, disabled/dry-run `{report['runtime']['einvoice_module'].get('disabled_or_dry_run_mcp_profile_rows', 0)}`, unsafe profiles `{report['runtime']['einvoice_module'].get('unsafe_mcp_profile_rows', 0)}`, fiscal source repo profiles `{report['runtime']['einvoice_module'].get('fiscal_source_repo_mcp_profile_rows', 0)}`, exact MCP repo profiles `{report['runtime']['einvoice_module'].get('exact_repo_mcp_profile_rows', 0)}`, tool contracts `{report['runtime']['einvoice_module'].get('mcp_tool_contract_rows', 0)}`, disabled tool contracts `{report['runtime']['einvoice_module'].get('disabled_mcp_tool_contract_rows', 0)}`, schema-backed tool contracts `{report['runtime']['einvoice_module'].get('schema_backed_mcp_tool_contract_rows', 0)}`, unsafe tool contracts `{report['runtime']['einvoice_module'].get('unsafe_mcp_tool_contract_rows', 0)}`, answer previews `{report['runtime']['einvoice_module'].get('mcp_answer_preview_rows', 0)}`, contract/dry-run/sandbox/live ready previews `{report['runtime']['einvoice_module'].get('contract_ready_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('dry_run_ready_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('sandbox_ready_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('live_ready_mcp_answer_preview_rows', 0)}`, rejected/stored-body/unsafe previews `{report['runtime']['einvoice_module'].get('rejected_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('stored_body_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('unsafe_mcp_answer_preview_rows', 0)}`, requests `{report['runtime']['einvoice_module'].get('mcp_request_rows', 0)}`, prepared `{report['runtime']['einvoice_module'].get('prepared_mcp_request_rows', 0)}`, payload rows `{report['runtime']['einvoice_module'].get('mcp_request_payload_rows', 0)}`, unblocked requests `{report['runtime']['einvoice_module'].get('unblocked_mcp_request_rows', 0)}`, attempted/secret requests `{report['runtime']['einvoice_module'].get('attempted_or_secret_mcp_request_rows', 0)}`, actions `{report['runtime']['einvoice_module'].get('mcp_actions', 0)}`, views `{report['runtime']['einvoice_module'].get('mcp_views', 0)}`, safe access rules `{report['runtime']['einvoice_module'].get('safe_mcp_access_rules', 0)}`, preview safe access rules `{report['runtime']['einvoice_module'].get('safe_mcp_answer_preview_access_rules', 0)}`.",
             f"- AI sources: `{report['runtime']['ai_sources'].get('total', 0)}` total, `{report['runtime']['ai_sources'].get('ready', 0)}` ready, crawl allowed `{report['runtime']['ai_sources'].get('crawl_allowed', 0)}`, index allowed `{report['runtime']['ai_sources'].get('index_allowed', 0)}`.",
             f"- AI RAG source approval packets: `{report['runtime']['ai_source_approval_packets'].get('total', 0)}` total, `{report['runtime']['ai_source_approval_packets'].get('distinct_sources', 0)}` sources, blocked `{report['runtime']['ai_source_approval_packets'].get('blocked', 0)}`, ready for source update `{report['runtime']['ai_source_approval_packets'].get('ready_for_source_update', 0)}`, applied `{report['runtime']['ai_source_approval_packets'].get('applied_to_source', 0)}`, source writes applied `{report['runtime']['ai_source_approval_packets'].get('source_write_applied', 0)}`, crawl attempted `{report['runtime']['ai_source_approval_packets'].get('crawl_attempted', 0)}`, index attempted `{report['runtime']['ai_source_approval_packets'].get('index_attempted', 0)}`, model calls attempted `{report['runtime']['ai_source_approval_packets'].get('model_calls_attempted', 0)}`.",
             f"- AI RAG ingestion checklist: `{report['runtime']['ai_rag_ingestion_checklist'].get('total', 0)}` rows, `{report['runtime']['ai_rag_ingestion_checklist'].get('distinct_sources', 0)}` sources, packet rows `{report['runtime']['ai_rag_ingestion_checklist'].get('packet_rows', 0)}`, safe `{report['runtime']['ai_rag_ingestion_checklist'].get('safe_to_ingest', 0)}`, blocked `{report['runtime']['ai_rag_ingestion_checklist'].get('blocked', 0)}`, owner next `{report['runtime']['ai_rag_ingestion_checklist'].get('owner_approval_next', 0)}`, crawl/index allowed `{report['runtime']['ai_rag_ingestion_checklist'].get('crawl_allowed', 0)}`/`{report['runtime']['ai_rag_ingestion_checklist'].get('index_allowed', 0)}`, model calls attempted `{report['runtime']['ai_rag_ingestion_checklist'].get('model_calls_attempted', 0)}`, journal posting `{report['runtime']['ai_rag_ingestion_checklist'].get('journal_posting_allowed', 0)}`.",
@@ -8550,6 +8993,8 @@ def render_markdown(report: dict) -> str:
             f"- External file header preflight: schema `{report.get('external_file_header_preflight', {}).get('disk', {}).get('schema') or 'none'}`, packages `{report.get('external_file_header_preflight', {}).get('disk_summary', {}).get('package_count', 0)}`, starter headers ready `{report.get('external_file_header_preflight', {}).get('disk_summary', {}).get('starter_pass_count', 0)}` / `{report.get('external_file_header_preflight', {}).get('disk_summary', {}).get('starter_case_count', 0)}`, negative controls blocked `{report.get('external_file_header_preflight', {}).get('disk_summary', {}).get('negative_blocked_count', 0)}` / `{report.get('external_file_header_preflight', {}).get('disk_summary', {}).get('negative_case_count', 0)}`, all starter headers ready `{report.get('external_file_header_preflight', {}).get('disk_summary', {}).get('all_starter_headers_ready')}`, safety `{report.get('external_file_header_preflight', {}).get('safety_matches')}`, disk shape matches `{report.get('external_file_header_preflight', {}).get('disk_matches_shape')}`, path `{Path(report.get('external_file_header_preflight', {}).get('path', '')).name or 'none'}`.",
             f"- External first source requests: `{report['runtime']['external_finance'].get('first_source_request_rows', 0)}` rows, collect-answer `{report['runtime']['external_finance'].get('first_source_request_collect_answers', 0)}`, complete-answer `{report['runtime']['external_finance'].get('first_source_request_complete_answers', 0)}`, owner-review `{report['runtime']['external_finance'].get('first_source_request_owner_review', 0)}`, import-ready `{report['runtime']['external_finance'].get('first_source_request_import_ready', 0)}`, package-backed `{report['runtime']['external_finance'].get('first_source_request_packaged', 0)}`, template-backed `{report['runtime']['external_finance'].get('first_source_request_template_backed', 0)}`, unsafe `{report['runtime']['external_finance'].get('first_source_request_unsafe', 0)}`, min required `{report['runtime']['external_finance'].get('first_source_request_min_required', 0)}`, min TB/GL headers `{report['runtime']['external_finance'].get('first_source_request_min_tb_headers', 0)}`/`{report['runtime']['external_finance'].get('first_source_request_min_gl_headers', 0)}`.",
             f"- External daily import checklist: `{report['runtime']['external_finance'].get('daily_checklist_rows', 0)}` rows, collect-first-answers `{report['runtime']['external_finance'].get('daily_checklist_collect_answers', 0)}`, answer needed `{report['runtime']['external_finance'].get('daily_checklist_answer_needed', 0)}`, import needed `{report['runtime']['external_finance'].get('daily_checklist_import_needed', 0)}`, safe to import `{report['runtime']['external_finance'].get('daily_checklist_safe_to_import', 0)}`, owner review `{report['runtime']['external_finance'].get('daily_checklist_owner_review', 0)}`, package-backed `{report['runtime']['external_finance'].get('daily_checklist_packaged', 0)}`, unsafe `{report['runtime']['external_finance'].get('daily_checklist_unsafe', 0)}`.",
+            f"- External daily import runbook: `{report['runtime']['external_finance'].get('daily_runbook_rows', 0)}` rows, collect-answer `{report['runtime']['external_finance'].get('daily_runbook_collect_answers', 0)}`, first-source collect `{report['runtime']['external_finance'].get('daily_runbook_first_source_collect_answers', 0)}`, refresh needed `{report['runtime']['external_finance'].get('daily_runbook_refresh_needed', 0)}`, ready `{report['runtime']['external_finance'].get('daily_runbook_ready', 0)}`, safe to import `{report['runtime']['external_finance'].get('daily_runbook_safe_to_import', 0)}`, external-only `{report['runtime']['external_finance'].get('daily_runbook_external_source_only', 0)}`, package-backed `{report['runtime']['external_finance'].get('daily_runbook_packaged', 0)}`, unsafe `{report['runtime']['external_finance'].get('daily_runbook_unsafe', 0)}`.",
+            f"- External daily import adapter queue: `{report['runtime']['external_finance'].get('daily_adapter_rows', 0)}` rows, TB/GL `{report['runtime']['external_finance'].get('daily_adapter_trial_balance_rows', 0)}`/`{report['runtime']['external_finance'].get('daily_adapter_general_ledger_rows', 0)}`, pending answers `{report['runtime']['external_finance'].get('daily_adapter_pending_answers', 0)}`, collect answers `{report['runtime']['external_finance'].get('daily_adapter_collect_answers', 0)}`, manual ready `{report['runtime']['external_finance'].get('daily_adapter_manual_ready', 0)}`, connector contract `{report['runtime']['external_finance'].get('daily_adapter_connector_contract', 0)}`, safe to prepare `{report['runtime']['external_finance'].get('daily_adapter_safe_to_prepare', 0)}`, automatic fetch `{report['runtime']['external_finance'].get('daily_adapter_automatic_fetch', 0)}`, unsafe `{report['runtime']['external_finance'].get('daily_adapter_unsafe', 0)}`.",
             f"- External answer import wizard: models `{report['runtime']['external_answer_import_wizard'].get('models', 0)}`, views `{report['runtime']['external_answer_import_wizard'].get('views', 0)}`, actions `{report['runtime']['external_answer_import_wizard'].get('actions', 0)}`, safe access rules `{report['runtime']['external_answer_import_wizard'].get('safe_access_rules', 0)}`.",
             f"- External file header preflight wizard: models `{report['runtime']['external_file_header_preflight_wizard'].get('models', 0)}`, views `{report['runtime']['external_file_header_preflight_wizard'].get('views', 0)}`, actions `{report['runtime']['external_file_header_preflight_wizard'].get('actions', 0)}`, safe access rules `{report['runtime']['external_file_header_preflight_wizard'].get('safe_access_rules', 0)}`.",
             f"- External file sample preflight wizard: models `{report['runtime']['external_file_sample_preflight_wizard'].get('models', 0)}`, views `{report['runtime']['external_file_sample_preflight_wizard'].get('views', 0)}`, actions `{report['runtime']['external_file_sample_preflight_wizard'].get('actions', 0)}`, safe access rules `{report['runtime']['external_file_sample_preflight_wizard'].get('safe_access_rules', 0)}`.",
@@ -8570,7 +9015,7 @@ def render_markdown(report: dict) -> str:
             f"- Operator bundle owner evidence: operator-ready `{report['runtime']['operator_answer_bundle_intake'].get('operator_ready_for_review', 0)}`, synthetic-ready `{report['runtime']['operator_answer_bundle_intake'].get('synthetic_ready_for_review', 0)}`, latest source `{report['runtime']['operator_answer_bundle_intake'].get('latest_source_kind') or 'none'}`; this stays blocked until a ready `operator_supplied` bundle preview exists.",
             f"- Operator dashboard rollup: rows `{report['runtime']['operator_dashboard'].get('rows', 0)}`, answer requests `{report['runtime']['operator_dashboard'].get('current_answer_request_count', 0)}`, answer keys `{report['runtime']['operator_dashboard'].get('answer_key_count_total', 0)}`, bundles `{report['runtime']['operator_dashboard'].get('bundle_count', 0)}`, operator-ready previews `{report['runtime']['operator_dashboard'].get('operator_ready_bundle_preview_count', 0)}`, synthetic-ready previews `{report['runtime']['operator_dashboard'].get('synthetic_ready_bundle_preview_count', 0)}`, readiness `{report['runtime']['operator_dashboard'].get('readiness_status') or 'none'}`, owner evidence ready `{report['runtime']['operator_dashboard'].get('owner_evidence_ready')}`, unsafe `{report['runtime']['operator_dashboard'].get('unsafe_answer_request_count', 0)}/{report['runtime']['operator_dashboard'].get('unsafe_intake_preview_count', 0)}`, answer bodies stored `{report['runtime']['operator_dashboard'].get('answer_body_stored')}`.",
             f"- Operator notification rollup: rows `{report['runtime']['operator_notification_rollup'].get('rows', 0)}`, open `{report['runtime']['operator_notification_rollup'].get('open_item_count', 0)}`, overdue `{report['runtime']['operator_notification_rollup'].get('overdue_item_count', 0)}`, due soon `{report['runtime']['operator_notification_rollup'].get('due_soon_item_count', 0)}`, no due `{report['runtime']['operator_notification_rollup'].get('no_due_date_item_count', 0)}`, answer requests `{report['runtime']['operator_notification_rollup'].get('current_answer_request_count', 0)}`, status `{report['runtime']['operator_notification_rollup'].get('notification_status') or 'none'}`, sends email `{report['runtime']['operator_notification_rollup'].get('sends_email')}`, creates activities `{report['runtime']['operator_notification_rollup'].get('creates_activity')}`, clears owner gate `{report['runtime']['operator_notification_rollup'].get('clears_owner_gate')}`, unsafe `{report['runtime']['operator_notification_rollup'].get('unsafe_answer_request_count', 0)}`.",
-            f"- Operator decision board: rows `{report['runtime']['operator_decision_board'].get('rows', 0)}`, blocked `{report['runtime']['operator_decision_board'].get('blocked_rows', 0)}`, evidence ready `{report['runtime']['operator_decision_board'].get('evidence_ready_rows', 0)}`, answer keys `{report['runtime']['operator_decision_board'].get('answer_key_count_total', 0)}`, blocked gates `{report['runtime']['operator_decision_board'].get('blocked_gate_count_total', 0)}`, open related items `{report['runtime']['operator_decision_board'].get('open_related_item_count_total', 0)}`, first-source evidence `{report['runtime']['operator_decision_board'].get('first_source_evidence_rows', 0)}`, chart replacement evidence `{report['runtime']['operator_decision_board'].get('chart_replacement_evidence_rows', 0)}`, RAG policy evidence `{report['runtime']['operator_decision_board'].get('rag_policy_evidence_rows', 0)}`, tax/e-invoice evidence `{report['runtime']['operator_decision_board'].get('tax_einvoice_evidence_rows', 0)}`, unsafe `{report['runtime']['operator_decision_board'].get('unsafe_decision_count', 0)}`, statuses `{report['runtime']['operator_decision_board'].get('decision_status_summary') or 'none'}`.",
+            f"- Operator decision board: rows `{report['runtime']['operator_decision_board'].get('rows', 0)}`, blocked `{report['runtime']['operator_decision_board'].get('blocked_rows', 0)}`, evidence ready `{report['runtime']['operator_decision_board'].get('evidence_ready_rows', 0)}`, answer keys `{report['runtime']['operator_decision_board'].get('answer_key_count_total', 0)}`, blocked gates `{report['runtime']['operator_decision_board'].get('blocked_gate_count_total', 0)}`, open related items `{report['runtime']['operator_decision_board'].get('open_related_item_count_total', 0)}`, first-source evidence `{report['runtime']['operator_decision_board'].get('first_source_evidence_rows', 0)}`, chart replacement evidence `{report['runtime']['operator_decision_board'].get('chart_replacement_evidence_rows', 0)}`, RAG policy evidence `{report['runtime']['operator_decision_board'].get('rag_policy_evidence_rows', 0)}`, tax/e-invoice evidence `{report['runtime']['operator_decision_board'].get('tax_einvoice_evidence_rows', 0)}`, HayHashvapah MCP evidence `{report['runtime']['operator_decision_board'].get('hayhashvapah_mcp_evidence_rows', 0)}`, unsafe `{report['runtime']['operator_decision_board'].get('unsafe_decision_count', 0)}`, statuses `{report['runtime']['operator_decision_board'].get('decision_status_summary') or 'none'}`.",
             f"- Operator evidence handoff queue: rows `{report['runtime']['operator_evidence_handoff'].get('rows', 0)}`, answer keys `{report['runtime']['operator_evidence_handoff'].get('answer_key_count_total', 0)}`, private references `{report['runtime']['operator_evidence_handoff'].get('private_reference_rows', 0)}`, latest bundle rows `{report['runtime']['operator_evidence_handoff'].get('latest_bundle_contains_item_rows', 0)}`, operator-ready previews `{report['runtime']['operator_evidence_handoff'].get('operator_ready_bundle_preview_count', 0)}`, synthetic-ready previews `{report['runtime']['operator_evidence_handoff'].get('synthetic_ready_bundle_preview_count', 0)}`, unsafe `{report['runtime']['operator_evidence_handoff'].get('unsafe_handoff_rows', 0)}`, statuses `{report['runtime']['operator_evidence_handoff'].get('handoff_status_summary') or 'none'}`.",
             f"- Owner decision packet: generated decisions `{report.get('owner_decision_packet', {}).get('generated', {}).get('decision_count', 0)}`, blocked `{report.get('owner_decision_packet', {}).get('generated', {}).get('blocked_decision_count', 0)}`, disk shape matches `{report.get('owner_decision_packet', {}).get('disk_matches_shape')}`, path `{Path(report.get('owner_decision_packet', {}).get('path', '')).name or 'none'}`.",
             f"- Owner answer template: generated decisions `{report.get('owner_answer_template', {}).get('generated', {}).get('decision_count', 0)}`, answer keys `{report.get('owner_answer_template', {}).get('generated', {}).get('answer_key_count', 0)}`, filled answers `{report.get('owner_answer_template', {}).get('filled_answer_count', 0)}`, disk shape matches `{report.get('owner_answer_template', {}).get('disk_matches_shape')}`, path `{Path(report.get('owner_answer_template', {}).get('path', '')).name or 'none'}`.",
@@ -8588,7 +9033,7 @@ def render_markdown(report: dict) -> str:
             f"- Tax/e-invoice answer packet: answer keys `{report.get('tax_einvoice_answer_packet', {}).get('generated', {}).get('answer_key_count', 0)}`, blocking gates `{len(report.get('tax_einvoice_answer_packet', {}).get('generated', {}).get('blocking_gates') or [])}`, filled answers `{report.get('tax_einvoice_answer_packet', {}).get('filled_answer_count', 0)}`, disk shape matches `{report.get('tax_einvoice_answer_packet', {}).get('disk_matches_shape')}`, path `{Path(report.get('tax_einvoice_answer_packet', {}).get('path', '')).name or 'none'}`.",
             f"- Tax/e-invoice answer validation: status `{report.get('tax_einvoice_answer_validation', {}).get('disk', {}).get('validation_status') or 'none'}`, answered `{report.get('tax_einvoice_answer_validation', {}).get('disk', {}).get('answered_key_count', 0)}` / `{report.get('tax_einvoice_answer_validation', {}).get('generated', {}).get('expected_answer_key_count', 0)}`, tax mapping answered `{report.get('tax_einvoice_answer_validation', {}).get('disk', {}).get('tax_mapping_answered_key_count', 0)}` / `{report.get('tax_einvoice_answer_validation', {}).get('generated', {}).get('tax_mapping_required_key_count', 0)}`, SRC answered `{report.get('tax_einvoice_answer_validation', {}).get('disk', {}).get('src_review_answered_key_count', 0)}` / `{report.get('tax_einvoice_answer_validation', {}).get('generated', {}).get('src_review_required_key_count', 0)}`, evidence present `{report.get('tax_einvoice_answer_validation', {}).get('disk', {}).get('evidence_present')}`, CPA/SRC ready `{report.get('tax_einvoice_answer_validation', {}).get('disk', {}).get('ready_for_cpa_src_review')}`, production ready `{report.get('tax_einvoice_answer_validation', {}).get('disk', {}).get('ready_for_production_use')}`, disk shape matches `{report.get('tax_einvoice_answer_validation', {}).get('disk_matches_shape')}`, path `{Path(report.get('tax_einvoice_answer_validation', {}).get('path', '')).name or 'none'}`.",
             f"- Tax/e-invoice review package: review `{report.get('tax_einvoice_review_package', {}).get('disk', {}).get('review_status') or 'none'}`, production `{report.get('tax_einvoice_review_package', {}).get('disk', {}).get('production_status') or 'none'}`, mappings `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('mapping_count', 0)}`, VAT/profit/employee `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('vat_mapping_count', 0)}` / `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('profit_tax_mapping_count', 0)}` / `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('employee_income_tax_mapping_count', 0)}`, metadata-only `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('metadata_only_mapping_count', 0)}`, needs review `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('needs_cpa_review_count', 0)}`, tax-return audit-only `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('tax_return_audit_only_ready')}`, e-invoice local-only `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('einvoice_local_only_ready')}`, answers `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('answered_key_count', 0)}` / `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('expected_answer_key_count', 0)}`, blockers `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('production_blocker_count', 0)}`, safety `{report.get('tax_einvoice_review_package', {}).get('safety_matches')}`, disk shape matches `{report.get('tax_einvoice_review_package', {}).get('disk_matches_shape')}`, path `{Path(report.get('tax_einvoice_review_package', {}).get('path', '')).name or 'none'}`.",
-            f"- HayHashvapah MCP connector catalog: catalog `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk', {}).get('catalog_status') or 'none'}`, integration `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk', {}).get('integration_status') or 'none'}`, references `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('public_reference_count', 0)}`, disabled tools `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('disabled_tool_count', 0)}` / `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('tool_count', 0)}`, blocked methods `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('blocked_method_count', 0)}`, safety fields `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('safety_field_count', 0)}`, connector models `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('connector_model_present')}`, payload contract `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('payload_contract_present')}`, focused tests `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('focused_tests_present')}`, network hits `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('network_pattern_hit_count', 0)}`, answers `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('answered_key_count', 0)}` / `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('expected_answer_key_count', 0)}`, blockers `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('production_blocker_count', 0)}`, safety `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('safety_matches')}`, disk shape matches `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_matches_shape')}`, path `{Path(report.get('hayhashvapah_mcp_connector_catalog', {}).get('path', '')).name or 'none'}`.",
+            f"- HayHashvapah MCP connector catalog: catalog `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk', {}).get('catalog_status') or 'none'}`, integration `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk', {}).get('integration_status') or 'none'}`, references `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('public_reference_count', 0)}`, fiscal source repo `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('fiscal_engine_repo_discovered')}`, MCP server repo `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('mcp_server_repo_discovered')}`, source fields `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('fiscal_source_fields_present')}`, payload source lineage `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('payload_source_lineage_present')}`, disabled tools `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('disabled_tool_count', 0)}` / `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('tool_count', 0)}`, blocked methods `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('blocked_method_count', 0)}`, safety fields `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('safety_field_count', 0)}`, connector models `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('connector_model_present')}`, answer preview model/wizard `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('answer_preview_model_present')}` / `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('answer_preview_wizard_present')}`, answer preview safety fields `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('answer_preview_safety_field_count', 0)}`, answer preview no-body guard `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('answer_preview_no_body_guard_present')}`, payload contract `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('payload_contract_present')}`, focused tests `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('focused_tests_present')}`, answer preview tests `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('answer_preview_tests_present')}`, network hits `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('network_pattern_hit_count', 0)}`, answers `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('answered_key_count', 0)}` / `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('expected_answer_key_count', 0)}`, blockers `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('production_blocker_count', 0)}`, safety `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('safety_matches')}`, disk shape matches `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_matches_shape')}`, path `{Path(report.get('hayhashvapah_mcp_connector_catalog', {}).get('path', '')).name or 'none'}`.",
             f"- HayHashvapah MCP answer packet: answer keys `{report.get('hayhashvapah_mcp_answer_packet', {}).get('generated', {}).get('answer_key_count', 0)}`, blocking gates `{len(report.get('hayhashvapah_mcp_answer_packet', {}).get('generated', {}).get('blocking_gates') or [])}`, filled answers `{report.get('hayhashvapah_mcp_answer_packet', {}).get('filled_answer_count', 0)}`, disk shape matches `{report.get('hayhashvapah_mcp_answer_packet', {}).get('disk_matches_shape')}`, path `{Path(report.get('hayhashvapah_mcp_answer_packet', {}).get('path', '')).name or 'none'}`.",
             f"- HayHashvapah MCP answer validation: status `{report.get('hayhashvapah_mcp_answer_validation', {}).get('disk', {}).get('validation_status') or 'none'}`, answered `{report.get('hayhashvapah_mcp_answer_validation', {}).get('disk', {}).get('answered_key_count', 0)}` / `{report.get('hayhashvapah_mcp_answer_validation', {}).get('generated', {}).get('expected_answer_key_count', 0)}`, MCP contract answered `{report.get('hayhashvapah_mcp_answer_validation', {}).get('disk', {}).get('mcp_contract_answered_key_count', 0)}` / `{report.get('hayhashvapah_mcp_answer_validation', {}).get('generated', {}).get('mcp_contract_required_key_count', 0)}`, Tax Service answered `{report.get('hayhashvapah_mcp_answer_validation', {}).get('disk', {}).get('taxservice_answered_key_count', 0)}` / `{report.get('hayhashvapah_mcp_answer_validation', {}).get('generated', {}).get('taxservice_required_key_count', 0)}`, security answered `{report.get('hayhashvapah_mcp_answer_validation', {}).get('disk', {}).get('security_policy_answered_key_count', 0)}` / `{report.get('hayhashvapah_mcp_answer_validation', {}).get('generated', {}).get('security_policy_required_key_count', 0)}`, evidence present `{report.get('hayhashvapah_mcp_answer_validation', {}).get('disk', {}).get('evidence_present')}`, contract ready `{report.get('hayhashvapah_mcp_answer_validation', {}).get('disk', {}).get('ready_for_connector_contract_review')}`, dry-run ready `{report.get('hayhashvapah_mcp_answer_validation', {}).get('disk', {}).get('ready_for_dry_run_connector_review')}`, sandbox ready `{report.get('hayhashvapah_mcp_answer_validation', {}).get('disk', {}).get('ready_for_taxservice_sandbox_review')}`, live ready `{report.get('hayhashvapah_mcp_answer_validation', {}).get('disk', {}).get('ready_for_live_submission_review')}`, production ready `{report.get('hayhashvapah_mcp_answer_validation', {}).get('disk', {}).get('ready_for_production_use')}`, disk shape matches `{report.get('hayhashvapah_mcp_answer_validation', {}).get('disk_matches_shape')}`, path `{Path(report.get('hayhashvapah_mcp_answer_validation', {}).get('path', '')).name or 'none'}`.",
             f"- Answer-body storage policy answer packet: answer keys `{report.get('answer_body_storage_policy_answer_packet', {}).get('generated', {}).get('answer_key_count', 0)}`, blocking gates `{len(report.get('answer_body_storage_policy_answer_packet', {}).get('generated', {}).get('blocking_gates') or [])}`, filled answers `{report.get('answer_body_storage_policy_answer_packet', {}).get('filled_answer_count', 0)}`, disk shape matches `{report.get('answer_body_storage_policy_answer_packet', {}).get('disk_matches_shape')}`, path `{Path(report.get('answer_body_storage_policy_answer_packet', {}).get('path', '')).name or 'none'}`.",

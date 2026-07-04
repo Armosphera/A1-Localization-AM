@@ -23,6 +23,50 @@ from odoo_hayhashvapah_mcp_answer_packet import (
 from odoo_owner_decision_packet import load_sync_check
 
 
+MCP_ALLOWED_VALUES = {
+    "mcp_transport": {"stdio", "http", "docker_service", "local_service", "blocked"},
+    "dry_run_payload_validation_scope": {
+        "validate_only",
+        "prepare_only",
+        "validate_and_prepare",
+        "blocked",
+    },
+    "credentials_custody_policy": {
+        "not_stored_in_odoo",
+        "external_vault_required",
+        "local_env_only",
+        "blocked",
+    },
+    "certificate_custody_policy": {
+        "not_stored_in_odoo",
+        "external_signature_process",
+        "hardware_token",
+        "external_vault_required",
+        "blocked",
+    },
+    "signature_workflow_policy": {
+        "external_signature_only",
+        "verify_evidence_only",
+        "hardware_token",
+        "blocked",
+    },
+    "live_submission_approval_status": {
+        "blocked",
+        "under_review",
+        "approved_for_pilot",
+        "approved_for_production",
+        "rejected_with_changes",
+    },
+    "approval_status": {
+        "blocked",
+        "approved_for_dry_run_review",
+        "approved_for_sandbox_pilot",
+        "approved_for_live_pilot",
+        "rejected_with_changes",
+    },
+}
+
+
 def _value_present(value) -> bool:
     if value is None:
         return False
@@ -67,6 +111,15 @@ def _header_errors(answer_template: dict, expected_packet: dict) -> list[str]:
 
 def _present_count(answers: dict, keys: set[str]) -> int:
     return sum(1 for key in keys if _value_present(answers.get(key)))
+
+
+def _invalid_values(answers: dict) -> list[str]:
+    invalid = []
+    for key, allowed_values in MCP_ALLOWED_VALUES.items():
+        value = _text(answers.get(key))
+        if value and value not in allowed_values:
+            invalid.append(f"{key}={value}")
+    return invalid
 
 
 def validate_payload(payload_text: str, expected_packet: dict) -> dict:
@@ -119,6 +172,8 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         "owner_notes_present": False,
         "header_error_count": 0,
         "header_errors": [],
+        "invalid_value_count": 0,
+        "invalid_values": [],
         "ready_for_connector_contract_review": False,
         "ready_for_dry_run_connector_review": False,
         "ready_for_taxservice_sandbox_review": False,
@@ -188,6 +243,7 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
     evidence_present = _value_present(answer_template.get("evidence"))
     owner_notes_present = _value_present(answer_template.get("owner_notes"))
     header_errors = _header_errors(answer_template, expected_packet)
+    invalid_values = _invalid_values(answers)
 
     exact_repo_url_present = _value_present(answers.get("exact_mcp_repo_url"))
     mcp_transport_present = _value_present(answers.get("mcp_transport"))
@@ -212,8 +268,14 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         },
     )
 
+    approval_status = _text(answers.get("approval_status"))
+    dry_run_scope = _text(answers.get("dry_run_payload_validation_scope"))
+    live_submission_status = _text(answers.get("live_submission_approval_status"))
+
     if header_errors:
         validation_status = "header_mismatch"
+    elif invalid_values:
+        validation_status = "invalid_values"
     elif missing_keys:
         validation_status = "missing_answers"
     elif not evidence_present:
@@ -230,6 +292,12 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         and tool_contract_review_present
         and dry_run_scope_present
         and approval_status_present
+        and dry_run_scope in {"validate_only", "prepare_only", "validate_and_prepare"}
+        and approval_status in {
+            "approved_for_dry_run_review",
+            "approved_for_sandbox_pilot",
+            "approved_for_live_pilot",
+        }
     )
     ready_for_taxservice_sandbox_review = (
         ready_for_connector_contract_review
@@ -242,11 +310,14 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         and src_schema_mapping_present
         and signature_policy_present
         and pilot_scope_present
+        and approval_status in {"approved_for_sandbox_pilot", "approved_for_live_pilot"}
     )
     ready_for_live_submission_review = (
         ready_for_taxservice_sandbox_review
         and live_submission_approval_present
         and approval_status_present
+        and live_submission_status in {"approved_for_pilot", "approved_for_production"}
+        and approval_status == "approved_for_live_pilot"
     )
 
     return {
@@ -283,6 +354,8 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         "owner_notes_present": owner_notes_present,
         "header_error_count": len(header_errors),
         "header_errors": header_errors,
+        "invalid_value_count": len(invalid_values),
+        "invalid_values": invalid_values,
         "ready_for_connector_contract_review": ready_for_connector_contract_review,
         "ready_for_dry_run_connector_review": ready_for_dry_run_connector_review,
         "ready_for_taxservice_sandbox_review": ready_for_taxservice_sandbox_review,

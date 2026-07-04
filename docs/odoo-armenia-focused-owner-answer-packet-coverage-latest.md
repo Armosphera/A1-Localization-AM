@@ -1,8 +1,8 @@
 # Odoo Armenia Focused Owner Answer Packet Coverage
 
-Generated: `2026-07-04T06:54:42.966026+00:00`
-Source owner decision packet generated: `2026-07-04T06:54:42.964748+00:00`
-Source sync check generated: `2026-07-04T06:48:59.958190+00:00`
+Generated: `2026-07-04T06:57:49.937201+00:00`
+Source owner decision packet generated: `2026-07-04T06:57:49.935798+00:00`
+Source sync check generated: `2026-07-04T06:55:33.301889+00:00`
 Overall status: `development_ready_blocked_by_owner_gates`
 Covered decisions: `7` / `7`; matched answer keys: `73` / `73`.
 Coverage complete: `true`

@@ -157,6 +157,7 @@
                     <field name="name"/>
                     <field name="mode"/>
                     <field name="contract_status"/>
+                    <field name="fiscal_engine_source_ref"/>
                     <field name="mcp_server_ref"/>
                     <field name="exact_mcp_repo_url"/>
                     <field name="active"/>
@@ -188,6 +189,11 @@
                                 <field name="certificate_policy"/>
                             </group>
                         </group>
+                        <group string="Public Source Lineage">
+                            <field name="fiscal_engine_source_repo_url" readonly="1"/>
+                            <field name="fiscal_engine_source_ref" readonly="1"/>
+                            <field name="fiscal_engine_source_role" readonly="1"/>
+                        </group>
                         <group string="Tool Contract">
                             <group>
                                 <field name="validate_tool_name"/>
@@ -218,6 +224,7 @@
                     <field name="profile_id"/>
                     <field name="request_kind"/>
                     <field name="tool_name"/>
+                    <field name="tool_contract_id"/>
                     <field name="state"/>
                     <field name="payload_checksum"/>
                     <field name="mcp_call_blocked"/>
@@ -255,6 +262,7 @@
                                 <field name="profile_id"/>
                                 <field name="request_kind"/>
                                 <field name="tool_name"/>
+                                <field name="tool_contract_id"/>
                             </group>
                             <group>
                                 <field name="company_id"/>
@@ -290,6 +298,271 @@
             </field>
         </record>
 
+        <record id="einvoice_mcp_tool_contract_list" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.mcp.tool.contract.list</field>
+            <field name="model">l10n_am.einvoice.mcp.tool.contract</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="sequence"/>
+                    <field name="tool_name"/>
+                    <field name="phase"/>
+                    <field name="enabled_by_default"/>
+                    <field name="connects_to_taxservice"/>
+                    <field name="network_call_allowed"/>
+                    <field name="schema_checksum"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="einvoice_mcp_tool_contract_form" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.mcp.tool.contract.form</field>
+            <field name="model">l10n_am.einvoice.mcp.tool.contract</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <div class="alert alert-warning" role="alert">
+                            <strong>NO TOOL EXECUTION.</strong>
+                            <p>These rows describe the reviewed MCP tool schemas only. They do not start or call MCP, connect to taxservice.am, store secrets, sign, submit, cancel, poll, or post journals.</p>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="sequence"/>
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="tool_name"/>
+                                <field name="phase"/>
+                                <field name="schema_checksum"/>
+                            </group>
+                            <group>
+                                <field name="enabled_by_default"/>
+                                <field name="approval_required"/>
+                                <field name="exact_mcp_repo_required"/>
+                                <field name="connects_to_taxservice"/>
+                                <field name="network_call_allowed"/>
+                                <field name="starts_mcp_server"/>
+                            </group>
+                        </group>
+                        <group string="Safety">
+                            <group>
+                                <field name="stores_credentials"/>
+                                <field name="stores_private_keys"/>
+                                <field name="signs_einvoices"/>
+                            </group>
+                            <group>
+                                <field name="submits_einvoices"/>
+                                <field name="posts_journals"/>
+                            </group>
+                        </group>
+                        <group string="Purpose">
+                            <field name="purpose" nolabel="1"/>
+                        </group>
+                        <notebook>
+                            <page string="Input Schema">
+                                <field name="input_schema_json" widget="code" options="{'lang': 'json'}"/>
+                            </page>
+                            <page string="Output Schema">
+                                <field name="output_schema_json" widget="code" options="{'lang': 'json'}"/>
+                            </page>
+                            <page string="Notes">
+                                <field name="notes" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="einvoice_mcp_answer_preview_list" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.mcp.answer.preview.list</field>
+            <field name="model">l10n_am.einvoice.mcp.answer.preview</field>
+            <field name="arch" type="xml">
+                <list decoration-danger="validation_status in ('invalid_json', 'unsafe_payload', 'invalid_values')"
+                      decoration-warning="validation_status in ('missing_answers', 'missing_evidence')"
+                      decoration-success="validation_status in ('ready_for_contract_review', 'ready_for_dry_run_review', 'ready_for_sandbox_review', 'ready_for_live_review')"
+                      create="0" edit="0">
+                    <field name="received_at"/>
+                    <field name="profile_id"/>
+                    <field name="validation_status"/>
+                    <field name="expected_answer_key_count"/>
+                    <field name="answered_key_count"/>
+                    <field name="missing_key_count"/>
+                    <field name="invalid_value_count"/>
+                    <field name="evidence_present"/>
+                    <field name="ready_for_dry_run_connector_review"/>
+                    <field name="ready_for_taxservice_sandbox_review"/>
+                    <field name="ready_for_live_submission_review"/>
+                    <field name="payload_hash"/>
+                    <field name="received_by"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="einvoice_mcp_answer_preview_form" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.mcp.answer.preview.form</field>
+            <field name="model">l10n_am.einvoice.mcp.answer.preview</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_profile" type="object" string="Open Profile"/>
+                        <button name="action_open_tool_contracts" type="object" string="Open Tool Contracts"/>
+                        <field name="validation_status" widget="statusbar"
+                               statusbar_visible="invalid_json,unsafe_payload,invalid_values,missing_answers,missing_evidence,ready_for_contract_review,ready_for_dry_run_review,ready_for_sandbox_review,ready_for_live_review"/>
+                    </header>
+                    <sheet>
+                        <div class="alert alert-warning" role="alert">
+                            <strong>NO ANSWER BODY STORAGE.</strong>
+                            <p>This preview stores only hashes, counts, readiness flags, and missing/invalid key names. It does not enable MCP calls, start servers, connect to taxservice.am, store credentials, or clear owner gates.</p>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="profile_id"/>
+                                <field name="received_at"/>
+                                <field name="received_by"/>
+                                <field name="payload_hash"/>
+                            </group>
+                            <group>
+                                <field name="expected_answer_key_count"/>
+                                <field name="answered_key_count"/>
+                                <field name="missing_key_count"/>
+                                <field name="unknown_key_count"/>
+                                <field name="invalid_value_count"/>
+                            </group>
+                        </group>
+                        <group string="Answer Groups">
+                            <group>
+                                <field name="mcp_contract_answered_key_count"/>
+                                <field name="mcp_contract_missing_key_count"/>
+                                <field name="taxservice_answered_key_count"/>
+                                <field name="taxservice_missing_key_count"/>
+                            </group>
+                            <group>
+                                <field name="security_answered_key_count"/>
+                                <field name="security_missing_key_count"/>
+                                <field name="evidence_present"/>
+                                <field name="owner_notes_present"/>
+                            </group>
+                        </group>
+                        <group string="Readiness">
+                            <group>
+                                <field name="ready_for_connector_contract_review"/>
+                                <field name="ready_for_dry_run_connector_review"/>
+                                <field name="ready_for_taxservice_sandbox_review"/>
+                            </group>
+                            <group>
+                                <field name="ready_for_live_submission_review"/>
+                                <field name="ready_for_production_use"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Presence Flags">
+                                <group>
+                                    <group>
+                                        <field name="exact_repo_url_present"/>
+                                        <field name="mcp_transport_present"/>
+                                        <field name="tool_contract_review_present"/>
+                                        <field name="dry_run_scope_present"/>
+                                        <field name="approval_status_present"/>
+                                    </group>
+                                    <group>
+                                        <field name="sandbox_credentials_reference_present"/>
+                                        <field name="credential_policy_present"/>
+                                        <field name="certificate_policy_present"/>
+                                        <field name="src_schema_mapping_present"/>
+                                        <field name="signature_policy_present"/>
+                                        <field name="pilot_scope_present"/>
+                                        <field name="live_submission_approval_present"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Missing Keys">
+                                <field name="missing_keys" nolabel="1"/>
+                            </page>
+                            <page string="Invalid Or Unknown Keys">
+                                <group>
+                                    <field name="invalid_values"/>
+                                    <field name="unknown_keys"/>
+                                </group>
+                            </page>
+                            <page string="Safety Flags">
+                                <group>
+                                    <group>
+                                        <field name="payload_stored"/>
+                                        <field name="answer_body_stored"/>
+                                        <field name="creates_odoo_records"/>
+                                        <field name="clears_owner_gates"/>
+                                        <field name="enables_mcp_calls"/>
+                                        <field name="starts_mcp_server"/>
+                                        <field name="connects_to_mcp"/>
+                                        <field name="connects_to_taxservice"/>
+                                        <field name="reads_credentials"/>
+                                        <field name="stores_credentials"/>
+                                    </group>
+                                    <group>
+                                        <field name="stores_certificates"/>
+                                        <field name="stores_private_keys"/>
+                                        <field name="signs_einvoices"/>
+                                        <field name="submits_einvoices"/>
+                                        <field name="polls_taxservice_status"/>
+                                        <field name="cancels_einvoices"/>
+                                        <field name="mutates_accounting_records"/>
+                                        <field name="posts_journals"/>
+                                        <field name="files_tax_returns"/>
+                                        <field name="runs_model_calls"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="einvoice_mcp_answer_preview_search" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.mcp.answer.preview.search</field>
+            <field name="model">l10n_am.einvoice.mcp.answer.preview</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="payload_hash"/>
+                    <filter name="ready_for_contract_review" string="Contract review ready"
+                            domain="[('ready_for_connector_contract_review', '=', True)]"/>
+                    <filter name="ready_for_dry_run_review" string="Dry-run ready"
+                            domain="[('ready_for_dry_run_connector_review', '=', True)]"/>
+                    <filter name="ready_for_sandbox_review" string="Sandbox ready"
+                            domain="[('ready_for_taxservice_sandbox_review', '=', True)]"/>
+                    <filter name="unsafe_payload" string="Unsafe payload"
+                            domain="[('validation_status', '=', 'unsafe_payload')]"/>
+                    <filter name="missing_answers" string="Missing answers"
+                            domain="[('validation_status', '=', 'missing_answers')]"/>
+                    <filter name="invalid_values" string="Invalid values"
+                            domain="[('validation_status', '=', 'invalid_values')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="einvoice_mcp_answer_preview_wizard_form" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.mcp.answer.preview.wizard.form</field>
+            <field name="model">l10n_am.einvoice.mcp.answer.preview.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="profile_id"/>
+                            <field name="answer_payload"
+                                   placeholder="Paste a filled HayHashvapah MCP connector answer packet. Values are validated and discarded; only hash/count/status metadata is stored."/>
+                        </group>
+                        <footer>
+                            <button name="action_create_preview" type="object"
+                                    string="Create Preview" class="oe_highlight"/>
+                            <button string="Cancel" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
         <record id="einvoice_mcp_profile_action" model="ir.actions.act_window">
             <field name="name">HayHashvapah MCP Profiles</field>
             <field name="res_model">l10n_am.einvoice.mcp.profile</field>
@@ -300,6 +573,26 @@
             <field name="name">HayHashvapah MCP Requests</field>
             <field name="res_model">l10n_am.einvoice.mcp.request</field>
             <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="einvoice_mcp_tool_contract_action" model="ir.actions.act_window">
+            <field name="name">HayHashvapah MCP Tool Contracts</field>
+            <field name="res_model">l10n_am.einvoice.mcp.tool.contract</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="einvoice_mcp_answer_preview_action" model="ir.actions.act_window">
+            <field name="name">HayHashvapah Answer Previews</field>
+            <field name="res_model">l10n_am.einvoice.mcp.answer.preview</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="einvoice_mcp_answer_preview_search"/>
+        </record>
+
+        <record id="einvoice_mcp_answer_preview_wizard_action" model="ir.actions.act_window">
+            <field name="name">Import HayHashvapah Answer Preview</field>
+            <field name="res_model">l10n_am.einvoice.mcp.answer.preview.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
         </record>
 
         <menuitem id="einvoice_menu"
@@ -325,6 +618,24 @@
                   action="einvoice_mcp_request_action"
                   groups="account.group_account_user"
                   sequence="30"/>
+        <menuitem id="einvoice_mcp_tool_contract_menu"
+                  name="HayHashvapah MCP Tool Contracts"
+                  parent="einvoice_menu"
+                  action="einvoice_mcp_tool_contract_action"
+                  groups="account.group_account_user"
+                  sequence="35"/>
+        <menuitem id="einvoice_mcp_answer_preview_import_menu"
+                  name="Import HayHashvapah Answer Preview"
+                  parent="einvoice_menu"
+                  action="einvoice_mcp_answer_preview_wizard_action"
+                  groups="account.group_account_user"
+                  sequence="37"/>
+        <menuitem id="einvoice_mcp_answer_preview_menu"
+                  name="HayHashvapah Answer Previews"
+                  parent="einvoice_menu"
+                  action="einvoice_mcp_answer_preview_action"
+                  groups="account.group_account_user"
+                  sequence="38"/>
         <menuitem id="einvoice_mcp_profile_menu"
                   name="HayHashvapah MCP Profiles"
                   parent="einvoice_menu"

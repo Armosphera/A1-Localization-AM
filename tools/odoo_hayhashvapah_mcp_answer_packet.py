@@ -160,8 +160,20 @@ def _runtime_evidence(sync_check: dict, catalog: dict) -> dict:
         review = catalog.get("tax_einvoice_review_summary") or {}
         catalog_summary = {
             "public_reference_count": len(catalog.get("public_references") or []),
+            "fiscal_engine_repo_discovered": bool((catalog.get("github_discovery") or {}).get("fiscal_engine_repo_discovered")),
+            "mcp_server_repo_discovered": bool((catalog.get("github_discovery") or {}).get("mcp_server_repo_discovered")),
+            "known_fiscal_engine_source_repo_url": (catalog.get("github_discovery") or {}).get("fiscal_engine_repo_url", ""),
             "tool_count": int(contract.get("tool_count") or 0),
             "disabled_tool_count": int(contract.get("disabled_by_default_tool_count") or 0),
+            "seeded_tool_contract_count": int(evidence.get("seeded_tool_contract_count") or 0),
+            "tool_contract_model_present": bool(evidence.get("has_tool_contract_model")),
+            "tool_contract_schema_guard_present": bool(evidence.get("has_tool_contract_schema_validation")),
+            "payload_tool_contract_reference_present": bool(evidence.get("has_payload_tool_contract_reference")),
+            "answer_preview_model_present": bool(evidence.get("has_answer_preview_model")),
+            "answer_preview_wizard_present": bool(evidence.get("has_answer_preview_wizard")),
+            "answer_preview_no_body_guard_present": bool(evidence.get("has_answer_preview_no_body_guard")),
+            "answer_preview_tests_present": bool(evidence.get("has_answer_preview_tests")),
+            "answer_preview_safety_field_count": int(evidence.get("answer_preview_safety_field_count") or 0),
             "connector_model_present": bool(
                 evidence.get("has_connector_profile_model") and evidence.get("has_connector_request_model")
             ),
@@ -176,18 +188,37 @@ def _runtime_evidence(sync_check: dict, catalog: dict) -> dict:
         "overall_status": sync_check.get("evaluation", {}).get("overall", "unknown"),
         "einvoice_mcp_runtime": {
             "profile_models": int(einvoice.get("mcp_profile_models") or 0),
+            "tool_contract_models": int(einvoice.get("mcp_tool_contract_models") or 0),
             "request_models": int(einvoice.get("mcp_request_models") or 0),
+            "answer_preview_models": int(einvoice.get("mcp_answer_preview_models") or 0),
+            "answer_preview_wizard_models": int(einvoice.get("mcp_answer_preview_wizard_models") or 0),
             "request_safety_fields": int(einvoice.get("mcp_request_safety_fields") or 0),
+            "answer_preview_safety_fields": int(einvoice.get("mcp_answer_preview_safety_fields") or 0),
             "profiles": int(einvoice.get("mcp_profile_rows") or 0),
             "active_profiles": int(einvoice.get("active_mcp_profile_rows") or 0),
             "disabled_or_dry_run_profiles": int(einvoice.get("disabled_or_dry_run_mcp_profile_rows") or 0),
             "unsafe_profiles": int(einvoice.get("unsafe_mcp_profile_rows") or 0),
+            "fiscal_source_repo_profiles": int(einvoice.get("fiscal_source_repo_mcp_profile_rows") or 0),
+            "exact_repo_profiles": int(einvoice.get("exact_repo_mcp_profile_rows") or 0),
+            "tool_contracts": int(einvoice.get("mcp_tool_contract_rows") or 0),
+            "disabled_tool_contracts": int(einvoice.get("disabled_mcp_tool_contract_rows") or 0),
+            "schema_backed_tool_contracts": int(einvoice.get("schema_backed_mcp_tool_contract_rows") or 0),
+            "unsafe_tool_contracts": int(einvoice.get("unsafe_mcp_tool_contract_rows") or 0),
+            "answer_previews": int(einvoice.get("mcp_answer_preview_rows") or 0),
+            "contract_ready_previews": int(einvoice.get("contract_ready_mcp_answer_preview_rows") or 0),
+            "dry_run_ready_previews": int(einvoice.get("dry_run_ready_mcp_answer_preview_rows") or 0),
+            "sandbox_ready_previews": int(einvoice.get("sandbox_ready_mcp_answer_preview_rows") or 0),
+            "live_ready_previews": int(einvoice.get("live_ready_mcp_answer_preview_rows") or 0),
+            "rejected_previews": int(einvoice.get("rejected_mcp_answer_preview_rows") or 0),
+            "stored_body_previews": int(einvoice.get("stored_body_mcp_answer_preview_rows") or 0),
+            "unsafe_previews": int(einvoice.get("unsafe_mcp_answer_preview_rows") or 0),
             "requests": int(einvoice.get("mcp_request_rows") or 0),
             "unblocked_requests": int(einvoice.get("unblocked_mcp_request_rows") or 0),
             "attempted_or_secret_requests": int(einvoice.get("attempted_or_secret_mcp_request_rows") or 0),
             "actions": int(einvoice.get("mcp_actions") or 0),
             "views": int(einvoice.get("mcp_views") or 0),
             "safe_access_rules": int(einvoice.get("safe_mcp_access_rules") or 0),
+            "preview_safe_access_rules": int(einvoice.get("safe_mcp_answer_preview_access_rules") or 0),
         },
         "connector_catalog_summary": catalog_summary,
         "production_blockers": list(catalog.get("production_blockers") or []),
@@ -195,15 +226,35 @@ def _runtime_evidence(sync_check: dict, catalog: dict) -> dict:
     }
     runtime_evidence = evidence["einvoice_mcp_runtime"]
     evidence["summary"] = (
-        f"HayHashvapah MCP Odoo contract: profile/request models="
-        f"{runtime_evidence['profile_models']}/{runtime_evidence['request_models']}; "
-        f"safety fields={runtime_evidence['request_safety_fields']}; profiles={runtime_evidence['profiles']}; "
+        f"HayHashvapah MCP Odoo contract: profile/tool/request models="
+        f"{runtime_evidence['profile_models']}/{runtime_evidence['tool_contract_models']}/{runtime_evidence['request_models']}; "
+        f"answer preview model/wizard={runtime_evidence['answer_preview_models']}/"
+        f"{runtime_evidence['answer_preview_wizard_models']}; "
+        f"safety fields={runtime_evidence['request_safety_fields']}; "
+        f"answer preview safety fields={runtime_evidence['answer_preview_safety_fields']}; "
+        f"profiles={runtime_evidence['profiles']}; "
         f"disabled/dry-run profiles={runtime_evidence['disabled_or_dry_run_profiles']}; "
-        f"unsafe profiles={runtime_evidence['unsafe_profiles']}; requests={runtime_evidence['requests']}; "
+        f"unsafe profiles={runtime_evidence['unsafe_profiles']}; "
+        f"fiscal source repo profiles={runtime_evidence['fiscal_source_repo_profiles']}; "
+        f"exact repo profiles={runtime_evidence['exact_repo_profiles']}; "
+        f"tool contracts={runtime_evidence['tool_contracts']}; "
+        f"disabled/schema-backed/unsafe tool contracts={runtime_evidence['disabled_tool_contracts']}/"
+        f"{runtime_evidence['schema_backed_tool_contracts']}/{runtime_evidence['unsafe_tool_contracts']}; "
+        f"answer previews={runtime_evidence['answer_previews']}; "
+        f"contract/dry-run/sandbox/live ready previews={runtime_evidence['contract_ready_previews']}/"
+        f"{runtime_evidence['dry_run_ready_previews']}/{runtime_evidence['sandbox_ready_previews']}/"
+        f"{runtime_evidence['live_ready_previews']}; "
+        f"rejected/stored-body/unsafe previews={runtime_evidence['rejected_previews']}/"
+        f"{runtime_evidence['stored_body_previews']}/{runtime_evidence['unsafe_previews']}; "
+        f"requests={runtime_evidence['requests']}; "
         f"unblocked requests={runtime_evidence['unblocked_requests']}; attempted/secret requests="
         f"{runtime_evidence['attempted_or_secret_requests']}; connector catalog="
         f"{catalog.get('catalog_status') or 'none'}; integration={catalog.get('integration_status') or 'none'}; "
+        f"fiscal source repo discovered={catalog_summary.get('fiscal_engine_repo_discovered')}; "
+        f"MCP server repo discovered={catalog_summary.get('mcp_server_repo_discovered')}; "
         f"tools={catalog_summary.get('disabled_tool_count', 0)}/{catalog_summary.get('tool_count', 0)} disabled; "
+        f"seeded tool contracts={catalog_summary.get('seeded_tool_contract_count', 0)}; "
+        f"tool schema guard={catalog_summary.get('tool_contract_schema_guard_present')}; "
         f"payload contract={catalog_summary.get('payload_contract_present')}; "
         f"focused tests={catalog_summary.get('focused_tests_present')}; "
         f"network hits={catalog_summary.get('network_pattern_hit_count', 0)}; "

@@ -1213,6 +1213,268 @@
             </field>
         </record>
 
+        <record id="external_daily_import_runbook_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.import.runbook.line.list</field>
+            <field name="model">l10n_am.external.daily.import.runbook.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="profile_id"/>
+                    <field name="company_id"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="next_action_code"/>
+                    <field name="safe_to_import"/>
+                    <field name="external_source_only"/>
+                    <field name="freshness_status"/>
+                    <field name="reporting_readiness_status"/>
+                    <field name="reporting_ready"/>
+                    <field name="first_source_request_status"/>
+                    <field name="source_intake_count"/>
+                    <field name="ready_source_intake_count"/>
+                    <field name="onboarding_package_id"/>
+                    <field name="has_answer_template"/>
+                    <field name="has_starter_csv"/>
+                    <field name="latest_published_period_end"/>
+                    <field name="next_expected_import_date"/>
+                    <field name="allow_odoo_journal_posting"/>
+                    <field name="posts_journals"/>
+                    <field name="next_action_message"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_daily_import_runbook_line_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.import.runbook.line.form</field>
+            <field name="model">l10n_am.external.daily.import.runbook.line</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="profile_id"/>
+                                <field name="source_name"/>
+                                <field name="company_id"/>
+                                <field name="source_family"/>
+                                <field name="import_mode"/>
+                                <field name="source_of_record_role"/>
+                                <field name="expected_import_frequency"/>
+                                <field name="freshness_tolerance_days"/>
+                            </group>
+                            <group>
+                                <field name="next_action_code"/>
+                                <field name="next_action_message"/>
+                                <field name="safe_to_import"/>
+                                <field name="external_source_only"/>
+                                <field name="allow_odoo_journal_posting"/>
+                            </group>
+                        </group>
+                        <group string="Checklist And First Source">
+                            <group>
+                                <field name="checklist_action_status"/>
+                                <field name="checklist_action_message"/>
+                                <field name="checklist_answer_needed"/>
+                                <field name="checklist_owner_review_needed"/>
+                                <field name="checklist_import_needed"/>
+                                <field name="checklist_safe_to_import"/>
+                            </group>
+                            <group>
+                                <field name="first_source_request_status"/>
+                                <field name="first_source_request_message"/>
+                                <field name="first_source_safe_to_import"/>
+                                <field name="source_intake_count"/>
+                                <field name="ready_source_intake_count"/>
+                                <field name="profile_created_source_intake_count"/>
+                                <field name="missing_answer_source_intake_count"/>
+                            </group>
+                        </group>
+                        <group string="Onboarding Package">
+                            <field name="onboarding_package_id"/>
+                            <field name="package_status"/>
+                            <field name="answer_template_id"/>
+                            <field name="has_answer_template"/>
+                            <field name="has_starter_csv"/>
+                            <field name="trial_balance_template_header_count"/>
+                            <field name="general_ledger_template_header_count"/>
+                        </group>
+                        <group string="Freshness And Reporting">
+                            <group>
+                                <field name="latest_published_run_id"/>
+                                <field name="latest_published_period_end"/>
+                                <field name="latest_published_at"/>
+                                <field name="next_expected_import_date"/>
+                                <field name="freshness_status"/>
+                                <field name="source_of_record_ready"/>
+                            </group>
+                            <group>
+                                <field name="reporting_readiness_status"/>
+                                <field name="reporting_ready"/>
+                                <field name="statement_summary_line_count"/>
+                                <field name="trial_balance_report_row_count"/>
+                                <field name="general_ledger_report_row_count"/>
+                            </group>
+                        </group>
+                        <group string="Safety">
+                            <field name="external_source_only"/>
+                            <field name="creates_odoo_accounting_records"/>
+                            <field name="posts_journals"/>
+                            <field name="confirms_batches"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_daily_import_runbook_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.import.runbook.line.search</field>
+            <field name="model">l10n_am.external.daily.import.runbook.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="next_action_code"/>
+                    <field name="freshness_status"/>
+                    <field name="reporting_readiness_status"/>
+                    <filter name="safe_to_import" string="Safe to Import" domain="[('safe_to_import', '=', True)]"/>
+                    <filter name="answers_needed" string="Answers Needed" domain="[('next_action_code', 'in', ['collect_first_source_answers', 'complete_source_answers'])]"/>
+                    <filter name="owner_review" string="Owner Review" domain="[('next_action_code', '=', 'owner_review_source_intake')]"/>
+                    <filter name="refresh_needed" string="Refresh Needed" domain="[('next_action_code', 'in', ['import_first_dataset', 'refresh_stale_dataset'])]"/>
+                    <filter name="reporting_ready" string="Reporting Ready" domain="[('reporting_ready', '=', True)]"/>
+                    <filter name="unsafe_configuration" string="Unsafe Configuration" domain="[('next_action_code', '=', 'unsafe_configuration')]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                        <filter name="group_action" string="Next Action" context="{'group_by': 'next_action_code'}"/>
+                        <filter name="group_freshness" string="Freshness" context="{'group_by': 'freshness_status'}"/>
+                        <filter name="group_reporting" string="Reporting Readiness" context="{'group_by': 'reporting_readiness_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_daily_import_adapter_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.import.adapter.line.list</field>
+            <field name="model">l10n_am.external.daily.import.adapter.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="profile_id"/>
+                    <field name="company_id"/>
+                    <field name="source_family"/>
+                    <field name="import_kind"/>
+                    <field name="adapter_kind"/>
+                    <field name="delivery_method"/>
+                    <field name="file_format"/>
+                    <field name="next_action_code"/>
+                    <field name="safe_to_prepare_file"/>
+                    <field name="connector_contract_required"/>
+                    <field name="automatic_fetch_enabled"/>
+                    <field name="network_fetch_attempted"/>
+                    <field name="creates_import_run"/>
+                    <field name="posts_journals"/>
+                    <field name="suggested_period_start"/>
+                    <field name="suggested_period_end"/>
+                    <field name="freshness_status"/>
+                    <field name="reporting_ready"/>
+                    <field name="next_action_message"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_daily_import_adapter_line_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.import.adapter.line.form</field>
+            <field name="model">l10n_am.external.daily.import.adapter.line</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_open_manual_import_wizard"
+                                type="object"
+                                string="Open Import Wizard"
+                                class="oe_highlight"
+                                invisible="not safe_to_prepare_file"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="profile_id"/>
+                                <field name="source_name"/>
+                                <field name="company_id"/>
+                                <field name="source_family"/>
+                                <field name="import_kind"/>
+                                <field name="import_wizard_model"/>
+                            </group>
+                            <group>
+                                <field name="adapter_kind"/>
+                                <field name="delivery_method"/>
+                                <field name="file_format"/>
+                                <field name="expected_import_frequency"/>
+                                <field name="suggested_period_start"/>
+                                <field name="suggested_period_end"/>
+                            </group>
+                        </group>
+                        <group string="Next Action">
+                            <field name="next_action_code"/>
+                            <field name="next_action_message"/>
+                            <field name="checklist_action_status"/>
+                            <field name="runbook_next_action_code"/>
+                        </group>
+                        <group string="Source And Package Coverage">
+                            <group>
+                                <field name="onboarding_package_id"/>
+                                <field name="has_answer_template"/>
+                                <field name="has_starter_csv"/>
+                                <field name="source_intake_count"/>
+                                <field name="ready_source_intake_count"/>
+                                <field name="profile_created_source_intake_count"/>
+                            </group>
+                            <group>
+                                <field name="latest_published_period_end"/>
+                                <field name="freshness_status"/>
+                                <field name="reporting_ready"/>
+                            </group>
+                        </group>
+                        <group string="Safety">
+                            <field name="safe_to_prepare_file"/>
+                            <field name="connector_contract_required"/>
+                            <field name="automatic_fetch_enabled"/>
+                            <field name="network_fetch_attempted"/>
+                            <field name="creates_import_run"/>
+                            <field name="creates_import_batch"/>
+                            <field name="posts_journals"/>
+                            <field name="stores_credentials"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_daily_import_adapter_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.import.adapter.line.search</field>
+            <field name="model">l10n_am.external.daily.import.adapter.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="source_family"/>
+                    <field name="import_kind"/>
+                    <field name="adapter_kind"/>
+                    <field name="next_action_code"/>
+                    <field name="freshness_status"/>
+                    <filter name="collect_answers" string="Collect Answers" domain="[('next_action_code', '=', 'collect_source_answers')]"/>
+                    <filter name="manual_ready" string="Manual Upload Ready" domain="[('next_action_code', '=', 'manual_upload_ready')]"/>
+                    <filter name="connector_contract" string="Connector Contract" domain="[('connector_contract_required', '=', True)]"/>
+                    <filter name="safe_to_prepare" string="Safe to Prepare" domain="[('safe_to_prepare_file', '=', True)]"/>
+                    <filter name="automatic_fetch_enabled" string="Automatic Fetch Enabled" domain="[('automatic_fetch_enabled', '=', True)]"/>
+                    <filter name="unsafe" string="Unsafe" domain="[('next_action_code', '=', 'unsafe_configuration')]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                        <filter name="group_import_kind" string="Import Kind" context="{'group_by': 'import_kind'}"/>
+                        <filter name="group_adapter_kind" string="Adapter Kind" context="{'group_by': 'adapter_kind'}"/>
+                        <filter name="group_next_action" string="Next Action" context="{'group_by': 'next_action_code'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
         <record id="external_balance_sheet_line_list" model="ir.ui.view">
             <field name="name">l10n_am.external.balance.sheet.line.list</field>
             <field name="model">l10n_am.external.balance.sheet.line</field>
@@ -1612,6 +1874,20 @@
             <field name="search_view_id" ref="external_daily_import_checklist_line_search"/>
         </record>
 
+        <record id="external_daily_import_runbook_line_action" model="ir.actions.act_window">
+            <field name="name">Daily Import Runbook</field>
+            <field name="res_model">l10n_am.external.daily.import.runbook.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_daily_import_runbook_line_search"/>
+        </record>
+
+        <record id="external_daily_import_adapter_line_action" model="ir.actions.act_window">
+            <field name="name">Daily Import Adapter Queue</field>
+            <field name="res_model">l10n_am.external.daily.import.adapter.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_daily_import_adapter_line_search"/>
+        </record>
+
         <record id="external_balance_sheet_line_action" model="ir.actions.act_window">
             <field name="name">External Balance Sheet</field>
             <field name="res_model">l10n_am.external.balance.sheet.line</field>
@@ -1748,12 +2024,24 @@
                   action="external_reporting_readiness_line_action"
                   groups="account.group_account_readonly"
                   sequence="43"/>
+        <menuitem id="external_daily_import_runbook_line_menu"
+                  name="Daily Import Runbook"
+                  parent="external_finance_menu"
+                  action="external_daily_import_runbook_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="44"/>
+        <menuitem id="external_daily_import_adapter_line_menu"
+                  name="Daily Import Adapter Queue"
+                  parent="external_finance_menu"
+                  action="external_daily_import_adapter_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="45"/>
         <menuitem id="external_daily_import_checklist_line_menu"
                   name="Daily Import Checklist"
                   parent="external_finance_menu"
                   action="external_daily_import_checklist_line_action"
                   groups="account.group_account_readonly"
-                  sequence="44"/>
+                  sequence="46"/>
         <menuitem id="external_balance_sheet_line_menu"
                   name="Balance Sheet"
                   parent="external_finance_menu"
