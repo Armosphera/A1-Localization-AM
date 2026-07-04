@@ -2,7 +2,7 @@
 
 This add-on is the optional path for companies that keep another accounting system as source of record.
 
-Status: 0.13.0. Strengthens the self-cleaning sample pipeline proof with explicit external-source-only statement package values, including Balance Sheet, Profit and Loss, presentation bridge, analysis, ratios, trends, and dashboard-ready counters. Keeps the guarded source-intake owner approval wizard, source-intake proof, daily checklist proof, read-only daily import checklist, source onboarding packages with starter TB/GL CSV headers for Armenian software, 1C, UAE tools, and generic CSV/Excel, plus the guarded answer-template import wizard and prior dashboard/ratio/freshness slices.
+Status: 0.18.1. Strengthens the guarded manual import path so approved trial-balance/general-ledger uploads use the same built-in Armenian, 1C/Russian, UAE, and generic aliases as preflight, even before editable column maps are prepared. Keeps the metadata-only source-adapter catalog proof, self-cleaning sample pipeline proof, guarded source-intake owner approval wizard, source-intake proof, daily checklist proof, read-only daily import checklist, source onboarding packages with starter TB/GL CSV headers, guarded answer-template import wizard, and dashboard/ratio/freshness slices.
 
 The first implementation lane is read-only:
 
@@ -15,7 +15,7 @@ The first implementation lane is read-only:
 - run a synthetic daily checklist proof that records transition counters and deletes temporary source-answer/profile rows;
 - run a synthetic sample pipeline proof that records counters and deletes temporary source rows;
 - capture first-source operator answers before creating a real source profile;
-- normalize rows into review tables;
+- normalize rows into review tables using source-family aliases or editable column maps;
 - validate period, company, currency, debit/credit balance, date/document/account traceability, account mapping, statement classification, and freshness;
 - expose reporting-ready trial-balance, general-ledger, GL document-diagnostic, Balance Sheet, Balance Sheet Presentation, Profit and Loss, financial-analysis, financial-trend, financial-ratio, and finance-dashboard SQL views for financial statement generation and analysis;
 - do not create Odoo journal entries unless a later explicit approval gate enables posting.
@@ -28,6 +28,8 @@ Starter profiles:
 - UAE accounting software daily finance source.
 
 Each starter profile is configured for both trial balance and general ledger, prepares editable column aliases, and keeps Odoo journal posting disabled.
+
+The actual manual import wizards reuse the same source-family alias vocabulary as the preflight tools. Approved 1C trial-balance exports and Armenian general-ledger exports can therefore import through the no-posting lane even before profile-specific column-map rows are prepared; focused tests cover both cases and prove no `account.move` or `account.move.line` rows are created.
 
 Source intake:
 

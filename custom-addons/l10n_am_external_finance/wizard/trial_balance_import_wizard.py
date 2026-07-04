@@ -31,8 +31,7 @@ class ArmeniaTrialBalanceImportWizard(models.TransientModel):
 
     def action_import_trial_balance(self):
         self.ensure_one()
-        if self.profile_id.allow_odoo_journal_posting:
-            raise UserError(_("This read-only import wizard cannot run while Odoo journal posting is enabled on the source profile."))
+        self.profile_id._ensure_manual_import_allowed("trial_balance")
 
         content = base64.b64decode(self.source_file)
         text = self._decode_content(content)
@@ -152,7 +151,11 @@ class ArmeniaTrialBalanceImportWizard(models.TransientModel):
 
     def _get_value(self, row, *names):
         normalized = {self._normalize_header(key): value for key, value in row.items()}
-        candidate_names = list(names) + self.profile_id._get_column_aliases("trial_balance", names)
+        candidate_names = list(names)
+        default_aliases = self.profile_id._get_default_column_aliases("trial_balance")
+        for name in names:
+            candidate_names.extend(default_aliases.get(name, []))
+        candidate_names.extend(self.profile_id._get_column_aliases("trial_balance", names))
         seen = set()
         for name in candidate_names:
             normalized_name = self._normalize_header(name)

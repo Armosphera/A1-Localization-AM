@@ -340,6 +340,124 @@
             </field>
         </record>
 
+        <record id="chart_replacement_checklist_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.chart.replacement.checklist.line.list</field>
+            <field name="model">l10n_am.chart.replacement.checklist.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="chart_template_code"/>
+                    <field name="proof_state"/>
+                    <field name="packet_state"/>
+                    <field name="development_replacement_proven"/>
+                    <field name="production_replacement_ready"/>
+                    <field name="account_count"/>
+                    <field name="tax_count"/>
+                    <field name="account_template_rows"/>
+                    <field name="tax_template_rows"/>
+                    <field name="pos_receivable_code"/>
+                    <field name="blocker_count"/>
+                    <field name="next_action"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="chart_replacement_checklist_line_form" model="ir.ui.view">
+            <field name="name">l10n_am.chart.replacement.checklist.line.form</field>
+            <field name="model">l10n_am.chart.replacement.checklist.line</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="chart_template_code"/>
+                                <field name="latest_proof_id"/>
+                                <field name="approval_packet_id"/>
+                                <field name="chart_source_id"/>
+                                <field name="proof_state"/>
+                                <field name="packet_state"/>
+                            </group>
+                            <group>
+                                <field name="development_replacement_proven"/>
+                                <field name="production_replacement_ready"/>
+                                <field name="blocker_count"/>
+                                <field name="next_action"/>
+                            </group>
+                        </group>
+                        <group string="Chart Load Evidence">
+                            <group>
+                                <field name="country_code"/>
+                                <field name="fiscal_country_code"/>
+                                <field name="account_count"/>
+                                <field name="tax_count"/>
+                                <field name="pos_receivable_code"/>
+                            </group>
+                            <group>
+                                <field name="sale_tax_name"/>
+                                <field name="purchase_tax_name"/>
+                                <field name="rollback_confirmed"/>
+                                <field name="journal_posting_attempted"/>
+                            </group>
+                        </group>
+                        <group string="Template Evidence">
+                            <group>
+                                <field name="account_template_rows"/>
+                                <field name="account_group_rows"/>
+                                <field name="tax_group_rows"/>
+                                <field name="tax_template_rows"/>
+                                <field name="fiscal_position_rows"/>
+                            </group>
+                            <group>
+                                <field name="required_codes_present"/>
+                                <field name="required_codes_missing"/>
+                                <field name="missing_required_code_count"/>
+                                <field name="non_digit_code_count"/>
+                                <field name="non_4_digit_code_count"/>
+                                <field name="duplicate_code_count"/>
+                            </group>
+                        </group>
+                        <group string="Approval">
+                            <group>
+                                <field name="accountant_approval_status"/>
+                                <field name="cpa_review_status"/>
+                                <field name="tax_mapping_review_status"/>
+                                <field name="source_document_reference"/>
+                                <field name="approval_reference"/>
+                            </group>
+                            <group>
+                                <field name="source_write_applied"/>
+                                <field name="account_account_count_delta"/>
+                                <field name="account_tax_count_delta"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="action_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="chart_replacement_checklist_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.chart.replacement.checklist.line.search</field>
+            <field name="model">l10n_am.chart.replacement.checklist.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="chart_template_code"/>
+                    <field name="proof_state"/>
+                    <field name="packet_state"/>
+                    <field name="next_action"/>
+                    <filter name="development_proven" string="Development Proven" domain="[('development_replacement_proven', '=', True)]"/>
+                    <filter name="production_ready" string="Production Ready" domain="[('production_replacement_ready', '=', True)]"/>
+                    <filter name="blocked" string="Blocked" domain="[('production_replacement_ready', '=', False)]"/>
+                    <group name="groupby">
+                        <filter name="group_next_action" string="Next Action" context="{'group_by': 'next_action'}"/>
+                        <filter name="group_proof_state" string="Proof State" context="{'group_by': 'proof_state'}"/>
+                        <filter name="group_packet_state" string="Packet State" context="{'group_by': 'packet_state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
         <record id="tax_report_mapping_list" model="ir.ui.view">
             <field name="name">l10n_am.tax.report.mapping.list</field>
             <field name="model">l10n_am.tax.report.mapping</field>
@@ -450,6 +568,13 @@
             <field name="context">{'default_chart_template_code': 'am'}</field>
         </record>
 
+        <record id="chart_replacement_checklist_line_action" model="ir.actions.act_window">
+            <field name="name">Armenia Chart Replacement Checklist</field>
+            <field name="res_model">l10n_am.chart.replacement.checklist.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="chart_replacement_checklist_line_search"/>
+        </record>
+
         <record id="tax_report_mapping_action" model="ir.actions.act_window">
             <field name="name">Armenia Tax Report Mappings</field>
             <field name="res_model">l10n_am.tax.report.mapping</field>
@@ -499,6 +624,12 @@
                   action="chart_approval_packet_action"
                   groups="account.group_account_manager"
                   sequence="45"/>
+        <menuitem id="chart_replacement_checklist_line_menu"
+                  name="Chart Replacement Checklist"
+                  parent="l10n_am_chart_menu"
+                  action="chart_replacement_checklist_line_action"
+                  groups="account.group_account_manager"
+                  sequence="46"/>
         <menuitem id="tax_report_mapping_menu"
                   name="Tax Report Mappings"
                   parent="l10n_am_chart_menu"

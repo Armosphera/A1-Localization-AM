@@ -2,7 +2,7 @@
     "name": "Armenia - Accounting",
     "icon": "/account/static/description/l10n.png",
     "countries": ["am"],
-    "version": "0.2.4",
+    "version": "0.2.5",
     "category": "Accounting/Localizations/Account Charts",
     "summary": "Armenian numbered chart of accounts, taxes, fiscal positions.",
     "description": """

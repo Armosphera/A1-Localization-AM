@@ -31,6 +31,12 @@
                                 type="object"
                                 string="Open Latest Published Run"
                                 invisible="not latest_published_run_id"/>
+                        <button name="action_open_header_preflight_wizard"
+                                type="object"
+                                string="Preflight File Headers"/>
+                        <button name="action_open_sample_preflight_wizard"
+                                type="object"
+                                string="Preflight Sample Rows"/>
                     </header>
                     <sheet>
                         <group>
@@ -477,6 +483,116 @@
                         <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
                         <filter name="group_import_mode" string="Import Mode" context="{'group_by': 'import_mode'}"/>
                         <filter name="group_status" string="Status" context="{'group_by': 'onboarding_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_first_source_request_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.first.source.request.line.list</field>
+            <field name="model">l10n_am.external.first.source.request.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="profile_id"/>
+                    <field name="company_id"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="request_status"/>
+                    <field name="question_count"/>
+                    <field name="required_question_count"/>
+                    <field name="blocking_question_count"/>
+                    <field name="has_answer_template"/>
+                    <field name="has_starter_csv"/>
+                    <field name="answer_needed"/>
+                    <field name="safe_to_import"/>
+                    <field name="posts_journals"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_first_source_request_line_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.first.source.request.line.form</field>
+            <field name="model">l10n_am.external.first.source.request.line</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_open_onboarding_package"
+                                type="object"
+                                string="Open Package"/>
+                        <button name="action_open_answer_template"
+                                type="object"
+                                string="Open Template"/>
+                        <button name="action_open_questions"
+                                type="object"
+                                string="Open Questions"/>
+                        <button name="action_import_answer_template"
+                                type="object"
+                                string="Import Filled Template"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="profile_id"/>
+                                <field name="company_id"/>
+                                <field name="source_family"/>
+                                <field name="import_mode"/>
+                                <field name="expected_import_frequency"/>
+                                <field name="action_status"/>
+                                <field name="request_status"/>
+                            </group>
+                            <group>
+                                <field name="onboarding_package_id"/>
+                                <field name="answer_template_id"/>
+                                <field name="has_answer_template"/>
+                                <field name="has_starter_csv"/>
+                            </group>
+                        </group>
+                        <group string="Request">
+                            <field name="request_message"/>
+                            <field name="required_answer_fields"/>
+                        </group>
+                        <group string="Question And Starter Template Counts">
+                            <field name="question_count"/>
+                            <field name="required_question_count"/>
+                            <field name="blocking_question_count"/>
+                            <field name="family_guidance_count"/>
+                            <field name="trial_balance_template_header_count"/>
+                            <field name="general_ledger_template_header_count"/>
+                        </group>
+                        <group string="Current Gate Flags">
+                            <field name="answer_needed"/>
+                            <field name="owner_review_needed"/>
+                            <field name="import_needed"/>
+                            <field name="safe_to_import"/>
+                        </group>
+                        <group string="Safety">
+                            <field name="creates_source_profile"/>
+                            <field name="imports_source_rows"/>
+                            <field name="creates_mappings"/>
+                            <field name="confirms_batches"/>
+                            <field name="publishes_reports"/>
+                            <field name="posts_journals"/>
+                            <field name="owner_approval"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_first_source_request_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.first.source.request.line.search</field>
+            <field name="model">l10n_am.external.first.source.request.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="source_family"/>
+                    <field name="request_status"/>
+                    <filter name="collect_answers" string="Collect Answers" domain="[('request_status', '=', 'collect_answers')]"/>
+                    <filter name="answer_needed" string="Answer Needed" domain="[('answer_needed', '=', True)]"/>
+                    <filter name="safe_to_import" string="Safe To Import" domain="[('safe_to_import', '=', True)]"/>
+                    <group name="groupby">
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                        <filter name="group_request_status" string="Request Status" context="{'group_by': 'request_status'}"/>
                     </group>
                 </search>
             </field>
@@ -1415,6 +1531,13 @@
             <field name="search_view_id" ref="external_onboarding_package_search"/>
         </record>
 
+        <record id="external_first_source_request_line_action" model="ir.actions.act_window">
+            <field name="name">External First Source Requests</field>
+            <field name="res_model">l10n_am.external.first.source.request.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_first_source_request_line_search"/>
+        </record>
+
         <record id="external_account_map_action" model="ir.actions.act_window">
             <field name="name">External Account Mappings</field>
             <field name="res_model">l10n_am.external.account.map</field>
@@ -1547,24 +1670,30 @@
                   action="external_onboarding_package_action"
                   groups="account.group_account_readonly"
                   sequence="8"/>
+        <menuitem id="external_first_source_request_line_menu"
+                  name="First Source Requests"
+                  parent="external_finance_menu"
+                  action="external_first_source_request_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="9"/>
         <menuitem id="external_source_answer_import_wizard_menu"
                   name="Import Answer Template"
                   parent="external_finance_menu"
                   action="source_answer_import_wizard_action"
                   groups="account.group_account_readonly"
-                  sequence="9"/>
+                  sequence="10"/>
         <menuitem id="external_source_intake_menu"
                   name="Source Intake"
                   parent="external_finance_menu"
                   action="external_source_intake_action"
                   groups="account.group_account_readonly"
-                  sequence="10"/>
+                  sequence="11"/>
         <menuitem id="external_source_profile_menu"
                   name="Source Profiles"
                   parent="external_finance_menu"
                   action="external_source_profile_action"
                   groups="account.group_account_readonly"
-                  sequence="11"/>
+                  sequence="12"/>
         <menuitem id="external_column_map_menu"
                   name="Column Mappings"
                   parent="external_finance_menu"
@@ -1910,6 +2039,139 @@
                   action="external_daily_checklist_proof_action"
                   groups="account.group_account_readonly"
                   sequence="75"/>
+
+        <record id="external_source_record_blocker_proof_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.record.blocker.proof.list</field>
+            <field name="model">l10n_am.external.source.record.blocker.proof</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="run_at"/>
+                    <field name="state"/>
+                    <field name="company_id"/>
+                    <field name="primary_source_profile_rows"/>
+                    <field name="checklist_rows"/>
+                    <field name="collect_first_source_answers_rows"/>
+                    <field name="owner_review_rows"/>
+                    <field name="import_first_dataset_rows"/>
+                    <field name="safe_to_import_rows"/>
+                    <field name="package_backed_rows"/>
+                    <field name="cleanup_confirmed"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_source_record_blocker_proof_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.record.blocker.proof.form</field>
+            <field name="model">l10n_am.external.source.record.blocker.proof</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_run_again"
+                                type="object"
+                                string="Run Source Record Proof"
+                                class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,passed,failed"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="run_at"/>
+                                <field name="company_id"/>
+                                <field name="cleanup_confirmed"/>
+                                <field name="journal_posting_attempted"/>
+                            </group>
+                            <group>
+                                <field name="source_profile_count_delta"/>
+                                <field name="source_intake_count_delta"/>
+                                <field name="import_run_count_delta"/>
+                                <field name="import_batch_count_delta"/>
+                                <field name="import_line_count_delta"/>
+                                <field name="account_move_count_delta"/>
+                                <field name="account_move_line_count_delta"/>
+                            </group>
+                        </group>
+                        <group string="Current Source Record Rows">
+                            <field name="primary_source_profile_rows"/>
+                            <field name="checklist_rows"/>
+                            <field name="operator_action_rows"/>
+                            <field name="not_operator_action_rows"/>
+                            <field name="package_backed_rows"/>
+                            <field name="unsafe_rows"/>
+                        </group>
+                        <group string="Current Blockers">
+                            <field name="collect_first_source_answers_rows"/>
+                            <field name="complete_source_answers_rows"/>
+                            <field name="owner_review_rows"/>
+                            <field name="import_first_dataset_rows"/>
+                            <field name="import_due_rows"/>
+                            <field name="review_statement_summary_rows"/>
+                            <field name="ready_rows"/>
+                        </group>
+                        <group string="Action Flags">
+                            <field name="answer_needed_rows"/>
+                            <field name="import_needed_rows"/>
+                            <field name="safe_to_import_rows"/>
+                            <field name="freshness_missing_rows"/>
+                            <field name="freshness_stale_rows"/>
+                            <field name="freshness_current_rows"/>
+                            <field name="reporting_ready_rows"/>
+                        </group>
+                        <group string="Current Source Intakes">
+                            <field name="source_intake_rows"/>
+                            <field name="missing_answer_source_intake_rows"/>
+                            <field name="ready_source_intake_rows"/>
+                            <field name="profile_created_source_intake_rows"/>
+                        </group>
+                        <group>
+                            <field name="result_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_source_record_blocker_proof_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.source.record.blocker.proof.search</field>
+            <field name="model">l10n_am.external.source.record.blocker.proof</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="state"/>
+                    <field name="run_at"/>
+                    <filter name="passed" string="Passed" domain="[('state', '=', 'passed')]"/>
+                    <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_source_record_blocker_proof_action" model="ir.actions.act_window">
+            <field name="name">Source Record Proofs</field>
+            <field name="res_model">l10n_am.external.source.record.blocker.proof</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_source_record_blocker_proof_search"/>
+        </record>
+
+        <record id="external_source_record_blocker_proof_run_action" model="ir.actions.server">
+            <field name="name">Run Source Record Proof</field>
+            <field name="model_id" ref="model_l10n_am_external_source_record_blocker_proof"/>
+            <field name="state">code</field>
+            <field name="code">action = env['l10n_am.external.source.record.blocker.proof'].action_run_source_record_blocker_proof()</field>
+        </record>
+
+        <menuitem id="external_source_record_blocker_proof_run_menu"
+                  name="Run Source Record Proof"
+                  parent="external_finance_menu"
+                  action="external_source_record_blocker_proof_run_action"
+                  groups="account.group_account_readonly"
+                  sequence="76"/>
+
+        <menuitem id="external_source_record_blocker_proof_menu"
+                  name="Source Record Proofs"
+                  parent="external_finance_menu"
+                  action="external_source_record_blocker_proof_action"
+                  groups="account.group_account_readonly"
+                  sequence="77"/>
 
         <record id="external_pipeline_proof_list" model="ir.ui.view">
             <field name="name">l10n_am.external.pipeline.proof.list</field>

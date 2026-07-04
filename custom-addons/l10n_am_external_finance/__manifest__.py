@@ -1,6 +1,6 @@
 {
     "name": "Armenia - External Finance Import",
-    "version": "0.13.0",
+    "version": "0.18.1",
     "category": "Accounting/Localizations",
     "summary": "Read-only source-of-record import lane for external trial balance and general ledger data.",
     "depends": [
@@ -17,6 +17,8 @@
         "data/cron_data.xml",
         "wizard/source_answer_import_wizard_views.xml",
         "wizard/source_intake_approval_wizard_views.xml",
+        "wizard/file_header_preflight_wizard_views.xml",
+        "wizard/file_sample_preflight_wizard_views.xml",
         "wizard/general_ledger_import_wizard_views.xml",
         "wizard/trial_balance_import_wizard_views.xml",
         "views/external_finance_views.xml",

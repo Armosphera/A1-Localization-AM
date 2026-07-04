@@ -2,7 +2,7 @@
 
 This add-on is the open-source fallback when Odoo Enterprise AI is unavailable.
 
-Status: 0.7.0. Adds mocked Odoo Online/Enterprise proxy-path coverage proving the paid-product bridge sends only the Armenia copilot prompt/system payload with tool execution disabled. Real source ingestion, credentials, live proxy calls, and model calls remain approval-blocked.
+Status: 0.8.0. Adds mocked Odoo Online/Enterprise proxy-path coverage proving the paid-product bridge sends only the Armenia copilot prompt/system payload with tool execution disabled. Real source ingestion, credentials, live proxy calls, and model calls remain approval-blocked.
 
 Initial policy:
 
@@ -24,6 +24,7 @@ Installed gates:
 - `AI Sources` records source approval, robots review, storage policy, crawl permission, index permission, and readiness.
 - `RAG Source Approvals` records the owner/legal/robots/storage/crawl/index checklist before any source can be promoted from metadata-only to ingestion-ready.
 - `Backend Candidates` records Enterprise, local, Hugging Face inference, embedding, and translation candidates.
+- `tools/odoo_ai_hf_model_catalog.py` builds a metadata-only catalog for the seeded Hugging Face fallback candidates and verifies ATE-2/Tweeties model-card metadata without downloading weights or calling inference.
 - `Readiness Checks` verify that at least one approved RAG source, one approved embedding backend, and one approved generation backend exist before activation.
 - `Copilot Requests` capture advisory questions and prepare blocked/ready policy packets from approved source/backend/memory state.
 - `Provider Policies` evaluate Enterprise bridge and Community RAG activation readiness without storing credentials or executing calls.

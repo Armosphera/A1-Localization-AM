@@ -5,7 +5,8 @@ Date: 2026-07-03
 ## Current Evidence Snapshot
 
 - Odoo Community upstream was downloaded into `upstream/odoo` from the official `odoo/odoo` GitHub repository on branch `19.0`.
-- Current upstream checkout: `b3b8e0fdba75554d9a550d876b199b81d4de46fe`, dated 2026-07-03 17:01:56 UTC.
+- Current upstream checkout: `8ee78c39f48b2f501a45cdfffca76b23d8656a51`, synchronized with remote `origin/19.0`.
+- Upstream release-channel proof now distinguishes the open-source Community source branch from SaaS minor channels: tracked Community branch `19.0` is synchronized, latest public release-note page is `19.3`, latest upstream SaaS branch is `saas-19.4`, and the SaaS branch stays a watch item rather than an automatic checkout target.
 - Latest read-only upstream/custom module catalog was refreshed against `origin/19.0`:
   - 650 upstream open-source add-on manifests scanned;
   - 648 installable upstream modules;
@@ -17,9 +18,19 @@ Date: 2026-07-03
   - 98 localizations with account-template CSVs;
   - 90 localizations with tax-report data;
   - reference localizations `l10n_de`, `l10n_fr`, `l10n_sa`, `l10n_sa_edi`, `l10n_sa_withholding_tax`, and `l10n_gcc_invoice` are present;
-  - all eight Armenia custom modules remain outside `upstream/odoo` and all custom dependency chains resolve to upstream or custom add-ons.
+  - all nine Armenia custom modules remain outside `upstream/odoo` and all custom dependency chains resolve to upstream or custom add-ons.
+- Latest read-only reference-localization catalog compares Armenia against Odoo France, Germany, Saudi Arabia, Saudi EDI, Saudi withholding-tax, and GCC invoice modules:
+  - all 6 reference modules are present in the upstream `19.0` checkout;
+  - all 5 Armenia design modules are present in `custom-addons`;
+  - Armenia passes 14/14 alignment checks for separate custom add-on posture, country metadata, account-chart category, `account` dependency and `auto_install`, `@template("am")` chart-template registration, account/tax/tax-group/fiscal-position/account-group CSV shapes, and separate e-invoice, external-finance, and AI lanes;
+  - the catalog is filesystem-only and is checked by `reference_localization_catalog_gate`.
+- Latest read-only AI bridge/fallback catalog records the current paid-AI versus Community-RAG integration posture:
+  - official Odoo 19 AI, AI agents, AI API key, source-install, Community-to-Enterprise, and external API references are captured as public reference URLs;
+  - the Enterprise path is represented by the seeded `Odoo Enterprise AI agent` backend and `OdooOnlineProvider` proxy facade only, with `network_allowed=false`, `model_calls_allowed=false`, `approval_status=pending`, `tools_enabled=false`, and `sources=l10n_am_ai`;
+  - the Community fallback has the required ATE-2 embedding candidate, Tweeties Armenian generation candidate, all four requested source domains (`arlis.am`, `petekamutner.am`, `datalex.am`, `accountant.am`), and four metadata-only source approval packets;
+  - the catalog has 0 unsafe seeded backends, 0 unsafe source policies, 0 unsafe approval packets, code/test bridge evidence ready, and is checked by `ai_bridge_fallback_catalog_gate`.
 - Docker development stack is installed and running with `odoo:19.0` and `postgres:17`.
-- Running Odoo reports `Odoo Server 19.0-20260630`.
+- Running Odoo reports `Odoo Server 19.0-20260630`; `docker compose pull odoo` was run after the upstream refresh and did not change the local `odoo:19.0` image ID.
 - Local database `odoo_armenia_dev` exists.
 - Installed Armenia development modules:
   - `l10n_am`
@@ -28,16 +39,18 @@ Date: 2026-07-03
   - `l10n_am_bank_import`
   - `l10n_am_tax`
   - `l10n_am_einvoice`
+  - `l10n_am_oc`
   - `l10n_am_release`
   - `l10n_am_demo`
 - Installed module versions:
   - `account`: `19.0.1.4`
-  - `l10n_am`: `19.0.0.2.4`
-  - `l10n_am_ai`: `19.0.0.7.0`
-  - `l10n_am_external_finance`: `19.0.0.13.0`
+  - `l10n_am`: `19.0.0.2.5`
+  - `l10n_am_ai`: `19.0.0.8.0`
+  - `l10n_am_external_finance`: `19.0.0.18.1`
   - `l10n_am_bank_import`: `19.0.0.1.1`
   - `l10n_am_tax`: `19.0.0.1.1`
   - `l10n_am_einvoice`: `19.0.0.1.1`
+  - `l10n_am_oc`: `19.0.0.15.0`
   - `l10n_am_release`: `19.0.0.1.0`
   - `l10n_am_demo`: `19.0.0.1.0`
 - Verified custom tables:
@@ -45,6 +58,7 @@ Date: 2026-07-03
   - `l10n_am_chart_source_line`
   - `l10n_am_chart_load_proof`
   - `l10n_am_chart_approval_packet`
+  - `l10n_am_chart_replacement_checklist_line`
   - `l10n_am_tax_report_mapping`
   - `l10n_am_tax_return`
   - `l10n_am_tax_return_line`
@@ -53,6 +67,7 @@ Date: 2026-07-03
   - `l10n_am_tax_employee_wizard`
   - `l10n_am_ai_source`
   - `l10n_am_ai_source_approval_packet`
+  - `l10n_am_ai_rag_ingestion_checklist_line`
   - `l10n_am_ai_rag_snippet`
   - `l10n_am_ai_rag_pipeline_proof`
   - `l10n_am_ai_backend`
@@ -98,6 +113,18 @@ Date: 2026-07-03
   - `l10n_am_einvoice_document`
   - `l10n_am_einvoice_document_line`
   - `l10n_am_einvoice_generate_wizard`
+  - `l10n_am_oc_item`
+  - `l10n_am_oc_answer_intake`
+  - `l10n_am_oc_answer_intake_wizard`
+  - `l10n_am_oc_answer_bundle`
+  - `l10n_am_oc_answer_bundle_line`
+  - `l10n_am_oc_answer_bundle_wizard`
+  - `l10n_am_oc_answer_bundle_intake`
+  - `l10n_am_oc_answer_bundle_intake_wizard`
+  - `l10n_am_oc_dashboard`
+  - `l10n_am_oc_notification_rollup`
+  - `l10n_am_oc_decision_board`
+  - `l10n_am_oc_evidence_handoff`
   - `l10n_am_release`
   - `l10n_am_release_line`
   - `l10n_am_release_snapshot_wizard`
@@ -120,6 +147,8 @@ Date: 2026-07-03
   - chart approval packet records are available under `Armenia Chart Review > Chart Approval Packets`;
   - the seeded `am` packet links accountant approval, CPA review, tax-mapping review, source references, template evidence, latest rollback proof, and safety deltas before an accountant-approved source candidate can be created;
   - latest live packet is blocked pending accountant/CPA/tax-mapping approvals and source references, with 92 account template rows, 4 tax rows, 0 missing required codes, 0 non-numeric/non-4-digit/duplicate code findings, 0 `account.account` delta, 0 `account.tax` delta, and no journal posting attempt;
+  - chart replacement checklist rows are available under `Armenia Chart Review > Chart Replacement Checklist`;
+  - latest checklist row proves development chart replacement for `am` with latest proof `passed`, packet `blocked`, 101 proof-loaded accounts, 4 proof-loaded taxes, 92 account template rows, 4 tax template rows, 0 missing required codes, POS receivable `1310`, rollback `true`, 0 account/tax deltas, no journal posting, production replacement `false`, and next action `accountant_approval`;
   - this is a working development draft, not a production-certified Armenian chart.
 - Armenia tax-report mapping catalog is installed:
   - 11 metadata-only mapping rows cover VAT, profit tax, and employee income-tax withholding starting points;
@@ -146,14 +175,33 @@ Date: 2026-07-03
   - steady state has 0 persisted e-invoice documents, 0 operator-upload rows, 0 unblocked documents, 0 SRC attempts, 0 PKI attempts, and 0 provider-upload attempts.
 - Armenia release manifest/project-health module is installed:
   - `l10n_am_release` adds a read-only `Release & Health` snapshot lane for updateability checks across the separate Armenia add-ons;
-  - latest live snapshot id `58` covers 8 installed Armenia modules, 8 manifest/live version alignments, 0 version mismatches, and 0 missing filesystem modules;
-  - latest snapshot records 116 custom-module test methods, 167 source files, 14264 Python LOC, and 0 account-move/account/account-tax deltas;
+  - latest live snapshot id `94` covers 9 installed Armenia modules, 9 manifest/live version alignments, 0 version mismatches, and 0 missing filesystem modules;
+  - latest snapshot records 163 custom-module test methods, 189 source files, 19271 Python LOC, and 0 account-move/account/account-tax deltas;
   - focused release-module post-install run executed 6 post-tests / 8 test methods with 0 failures and 0 errors;
   - the snapshot proves coordination state only and does not load charts, create accounts, create taxes, post journals, crawl sources, call models, file returns, or submit e-invoices.
+- Armenia operator checklist module is installed:
+  - `l10n_am_oc` adds an in-Odoo `Operator Checklist` menu for owner/accountant/legal action questions that block production readiness;
+  - 8 seeded action items cover chart CPA signoff, tax review, SRC e-invoice validation, first external source approval, real daily TB/GL sample, AI RAG source approval, Odoo Enterprise AI access decision, and OCA submission prep;
+  - the `Current Answer Requests` menu renders those blockers as blank JSON answer templates with required answer keys, evidence expectations, completion criteria, safety notes, and linked checker gates;
+  - the `Owner Readiness Dashboard` menu exposes a read-only SQL-view rollup over current answer requests, answer keys, bundles, bundle previews, operator evidence readiness, and safety counters;
+  - the `Notification Rollup` menu exposes a read-only SQL-view rollup over open, high-priority, overdue, due-soon, no-due-date, and current answer-request items with no email, activity, or owner-gate-clearing side effects;
+  - the `Owner Decision Board` menu exposes the six current owner/accountant/legal questions in Odoo with 60 answer keys, recommended defaults, evidence requirements, related blocker counts, first-source request/daily-checklist evidence on the first-source row, RAG source-policy evidence on the RAG source row, chart replacement evidence on the chart approval row, and no-body/no-write safety flags;
+  - the `Evidence Handoff Queue` menu exposes one read-only SQL-view row per current answer request with private-reference requirements, latest bundle/preview pointers, handoff status, and no-body/no-write safety flags;
+  - current seeded answer requests show 8 template-backed items, 8 gate-backed items, minimum 8 answer keys, 1 external first-source request, 1 menu action, and 0 unsafe accounting/service/production flags;
+  - the `Generate Answer Bundle` wizard creates a current owner-answer bundle with blank templates, line metadata, category/gate summaries, payload hash, and no filled answer bodies;
+  - current answer bundle gate shows 3 models, 6 views, 2 actions, 3 safe access rules, 3 generated bundles, 24 lines, 79 latest answer keys, 8 evidence rows, 8 gate rows, and 0 unsafe bundle flags;
+  - the `Import Bundle Preview` wizard validates a filled owner-answer bundle in one pass and persists only no-body preview metadata: payload hash, validation status, item counts, answer-key counts, evidence counts, missing/unknown names, and safety flags;
+  - current bundle intake preview gate shows 2 models, 4 views, 2 actions, 2 safe access rules, 2 ready previews, 0 operator-ready previews, 2 synthetic-ready parser proofs, 0 legacy-ready previews, 0 unclassified previews, 8 matched items, 79 answered keys, 0 missing keys, 8 evidence rows, and 0 unsafe preview flags;
+  - the separate operator bundle owner-evidence gate is blocked until a ready `operator_supplied` bundle preview exists, so the current synthetic parser proof cannot clear owner/operator evidence requirements;
+  - the `Import Answer Preview` wizard validates filled owner-answer JSON and persists only no-body preview metadata: payload hash, validation status, answer-key counts, missing/unknown keys, evidence flags, and safety flags;
+  - current answer intake preview gate shows 2 models, 4 views, 2 actions, 2 safe access rules, 0 steady-state preview rows, and 0 unsafe preview flags;
+  - current seeded state is 8 open items, 7 high-priority items, with chart/tax/e-invoice coverage 1/1/1, external-finance coverage 2, AI coverage 2, and OCA coverage 1;
+  - focused `l10n_am_oc` post-install run executed 26 post-tests / 28 Odoo-reported tests with 0 failures and 0 errors;
+  - checklist workflows, answer-template reads, dashboard reads, notification-rollup reads, decision-board reads, answer-bundle generation, bundle-intake previews, and no-body intake previews do not create accounts, taxes, moves, filings, model calls, source crawls, notifications, approval clearing, answer-body storage, or journal postings.
 - First external-finance implementation slice is installed:
   - read-only trial-balance CSV upload wizard;
-  - source answer template, guarded source-intake approval wizard, source intake, source profile, import batch, and import line views;
-  - finance menus for Source Intake Questions, Source Answer Templates, Import Answer Template, Source Intake, Source Profiles, Import Trial Balance, Import Batches, Import Lines, Run Checklist Proof, Checklist Proofs, Run Sample Pipeline Proof, and Pipeline Proofs;
+  - source answer template, first-source request, guarded source-intake approval wizard, source intake, source profile, import batch, and import line views;
+  - finance menus for Source Intake Questions, Source Answer Templates, Source Onboarding Packages, First Source Requests, Import Answer Template, Source Intake, Source Profiles, Import Trial Balance, Import Batches, Import Lines, Run Checklist Proof, Checklist Proofs, Run Source Record Proof, Source Record Proofs, Run Sample Pipeline Proof, and Pipeline Proofs;
   - checksum duplicate guard using Odoo 19 `models.Constraint`;
   - validation fields for row count, total debit, total credit, balance difference, validation basis, and status.
 - First-source operator intake slice is installed:
@@ -166,11 +214,15 @@ Date: 2026-07-03
   - four read-only source onboarding packages are seeded under `Source Onboarding Packages`, one each for Armenian software, 1C, UAE accounting software, and generic CSV/Excel;
   - each onboarding package opens the matching blank template, opens the matching question packet, or pre-fills the import wizard without creating source profiles, importing rows, creating mappings, confirming batches, publishing reports, posting journals, or approving a source;
   - each onboarding package carries header-only starter CSVs for trial balance and general ledger, with 8 TB headers, 10 GL headers, and Armenian/Cyrillic/UAE/generic source-family header choices;
+  - the read-only `First Source Requests` menu emits one current operator answer request per active primary external source profile, links the matching onboarding package and blank answer template, and shows required answer fields plus TB/GL starter-header counts;
+  - first-source request handoff actions open answer templates, onboarding packages, source questions, or the import-answer wizard only; they do not create source intakes, source profiles, import rows, mappings, batches, reports, journals, or approvals;
   - the read-only `Daily Import Checklist` menu emits one operator row per active primary external source profile, links the matching onboarding package, and keeps all starter rows at `collect_first_source_answers` until source-intake packets exist;
   - the checklist currently shows 4 package-backed rows, 4 answer-needed rows, 0 import-needed rows, 0 safe-to-import rows, 0 owner-review rows, and 0 unsafe rows;
   - `Run Checklist Proof` creates temporary source-answer/profile states covering missing answers, owner review, ready for profile, and profile created, queries the real checklist transitions, deletes the temporary rows, and persists only proof counters;
   - latest persisted checklist proof id `6` passed with 5 temporary profiles, 4 temporary intakes, 4 checklist rows, 1 complete-answer row, 1 owner-review row, 2 import-first rows, 2 safe-to-import rows, cleanup confirmed, and 0 source/intake/import/accounting deltas;
   - latest persisted source-intake proof id `5` passed with 4 templates, 4 temporary intakes, 4 owner-approved intakes, 4 profile-created intakes, 4 temporary profiles, 393 column maps, cleanup confirmed, and 0 source/intake/mapping/import/accounting deltas;
+  - the filesystem-only source-of-record catalog is generated by `./tools/odoo_external_source_of_record_catalog.py --json-out docs/odoo-armenia-external-source-of-record-catalog-latest.json --markdown-out docs/odoo-armenia-external-source-of-record-catalog-latest.md`;
+  - latest source-of-record catalog status is `pass` with 4/4 daily primary external source families, 4/4 adapter-ready families, 4/4 TB and GL coverage, 11/11 required intake questions, 12/12 read-only SQL view models, 13/13 menus, 4/4 proof test files, 0 unsafe profiles, and no Odoo accounting mutation permissions;
   - `Import Answer Template` validates filled JSON and creates only a source-intake packet with `approval_status = answers_collected`;
   - imported intake packets stay in owner-review state until explicitly owner-approved through the `Approve Source Intake` wizard;
   - the import wizard does not create source profiles, import source rows, create mappings, confirm batches, publish reports, post journals, or approve a source;
@@ -188,7 +240,7 @@ Date: 2026-07-03
   - default alias templates for generic CSV/Excel, Armenian accounting software, 1C/Russian exports, and UAE-style exports;
   - Unicode-aware header normalization so Armenian and Cyrillic headers survive matching;
   - source profiles expose a `Prepare Column Maps` action;
-  - trial-balance and general-ledger wizards consult profile column mappings before falling back to built-in aliases.
+  - trial-balance and general-ledger wizards use built-in source-family aliases plus editable profile column mappings, while still accepting built-in English headers.
 - External account mapping slice is installed:
   - profile-scoped mapping registry for imported account codes;
   - normalized duplicate guard per source profile and external account code;
@@ -410,11 +462,21 @@ Date: 2026-07-03
   - the proof creates temporary source-answer/profile states for missing answers, owner review, ready-for-profile, and profile-created;
   - it produces checklist rows for complete answers, owner review, first import, and safe-to-import transitions;
   - it deletes temporary source-intake/profile rows and leaves source profile, source intake, import run, import batch, import line, account move, and account move line counts unchanged.
+- Source-record blocker proof tests passed:
+  - the proof reads the current real primary external source profiles and daily checklist rows;
+  - it persists the current blocker mix without creating source profiles, source intakes, import runs, batches, lines, account moves, or account move lines;
+  - live proof id `2` passed with 4 primary source profiles, 4 checklist rows, 4 collect-first-answer rows, 4 package-backed rows, 0 unsafe rows, and cleanup confirmed.
+- First-source request tests passed:
+  - the read-only first-source request SQL view exists and returns one row per active primary external source profile;
+  - current live rows cover Armenian software, 1C, UAE, and generic source families, all at `collect_answers`;
+  - each row links an onboarding package and blank answer template, exposes 14 questions with 13 required/blocking answers, and includes at least 8 TB starter headers and 10 GL starter headers;
+  - handoff actions open the existing answer template, onboarding package, source-question list, or import-answer wizard only;
+  - the test confirms no source intake, source profile, import run, import batch, account move, or account move line rows are created by those handoff actions.
 - External-finance focused post-install tests passed:
-  - focused post-install run executed 34 post-tests / 64 Odoo-reported tests with 0 failures and 0 errors;
+  - focused post-install run executed 49 post-tests / 89 Odoo-reported tests with 0 failures and 0 errors;
   - the sample pipeline proof test created temporary profiles, runs, batches, mappings, and import lines, then deleted them and left only the proof counters;
   - the daily checklist proof test created temporary source-answer/profile states, then deleted them and left only the proof counters;
-  - the focused suite also covered source questions, answer templates, onboarding packages, answer import, guarded source-intake owner approval, dashboards, reporting views, bank/e-invoice/tax/AI/release integration safety, and the no-journal-posting contract;
+  - the focused suite also covered source questions, answer templates, onboarding packages, first-source requests, answer import, guarded source-intake owner approval, dashboards, reporting views, bank/e-invoice/tax/AI/release integration safety, and the no-journal-posting contract;
   - one chart-specific integration test skipped because this deployment has not activated the Armenian chart in company settings.
 - Source-question catalog tests passed:
   - the seeded catalog has 17 active questions;
@@ -475,6 +537,10 @@ Date: 2026-07-03
   - four packets cover `arlis.am`, `petekamutner.am`, `datalex.am`, and `accountant.am`;
   - all four remain blocked until owner approval, legal review, robots/storage policy, and crawl/index policy are explicitly approved;
   - current gate shows 0 source writes applied, 0 crawl attempts, 0 index attempts, 0 model-call attempts, and 0 credential/accounting/posting/filing allowances.
+- AI RAG ingestion checklist is installed:
+  - read-only SQL view `l10n_am.ai.rag.ingestion.checklist.line` gives one row per source with linked approval packet, packet state, next action, safe-to-ingest status, blocker count, and safety flags;
+  - current gate shows 4 rows, 4 sources, 4 approval-packet rows, 0 missing packets, 0 safe-to-ingest rows, 4 blocked rows, and owner approval as the next action for all four seeded source domains;
+  - checklist lines cannot be created, edited, or deleted from Odoo and perform no crawl, indexing, model call, credential storage, accounting mutation, journal posting, or filing submission.
 - AI sample RAG proof records are installed:
   - latest proof id `5` passed with synthetic official-law/tax/commentary snippets, `Metric-AI/armenian-text-embeddings-2-base` as the embedding candidate, and `Tweeties/tweety-7b-armenian-v24a` as the generation candidate;
   - current database has 2 passed proof records and 0 persistent real-snippet rows;
@@ -502,14 +568,19 @@ Date: 2026-07-03
   - provider candidates remain blocked until source policy, backend approval, credentials, and network/model-call flags are explicitly approved;
   - `OdooOnlineProvider` has a mocked proxy-path test proving the Enterprise bridge sends a read-only Armenia copilot payload with `tools_enabled = false` and `sources = l10n_am_ai`;
   - the `/l10n_am_ai/ask` controller is wired to the same read-only request/response audit tables and provider gate.
+- AI bridge/fallback catalog slice is installed:
+  - `./tools/odoo_ai_bridge_fallback_catalog.py --json-out docs/odoo-armenia-ai-bridge-fallback-catalog-latest.json --markdown-out docs/odoo-armenia-ai-bridge-fallback-catalog-latest.md` generates a filesystem-only bridge/fallback proof;
+  - latest catalog status is `pass` with 10 backend candidates, Enterprise backend present, ATE-2 embedding present, Armenian generation present, 4/4 source domains present, 4 approval packets, 0 unsafe seeded backends, and code/test bridge evidence ready;
+  - it is checked by `ai_bridge_fallback_catalog_gate` and does not call Odoo AI, Hugging Face inference, local model servers, crawl/index sources, store credentials, approve providers, or mutate accounting records.
 - AI readiness and copilot request smoke tests passed:
-  - focused `l10n_am_ai` post-install run executed 28 post-tests / 42 Odoo-reported tests with 0 failures and 0 errors;
+  - full `l10n_am_ai` post-install run executed 31 post-tests / 47 Odoo-reported tests with 0 failures and 0 errors;
   - seeded state showed 4 source records and 10 backend candidates, all blocked;
   - default readiness check stayed blocked with no approved RAG source, no approved embedding backend, and no approved generation backend;
   - a temporary approved local source plus approved local embedding and generation backends produced a ready check;
   - both blocked and ready checks recorded `crawl_attempted = false`, `index_attempted = false`, and `model_calls_attempted = false`;
   - seeded copilot request preparation produced a blocked policy packet with the same no-side-effect flags;
   - the copilot guardrail proof produced a blocked Armenian request over the four named source domains, then deleted it with clean request/response/tool/accounting deltas;
+  - RAG ingestion checklist tests proved the four seeded source-domain rows stay blocked and side-effect free, and a temporary fully approved packet can produce a safe-to-ingest checklist row without executing ingestion;
   - a temporary approved local source plus approved embedding/generation backends produced a ready request packet without executing a model;
   - provider facade, mocked Odoo Online proxy payload, provider policy, and language-aware router tests passed without making real network/model calls;
   - temporary smoke records were deleted after validation.
@@ -519,15 +590,69 @@ Date: 2026-07-03
 - Repeatable sync/readiness checker is installed:
   - command: `./tools/odoo_armenia_sync_check.py --json-out docs/odoo-armenia-sync-check-latest.json --markdown-out docs/odoo-armenia-sync-check-latest.md`;
   - latest checker status: `development_ready_blocked_by_owner_gates`;
-  - passes upstream Odoo 19 synchronization, upstream add-on inventory, module-catalog sync, custom manifests, live module install state, custom module version alignment, custom tables/views, development chart-template files, development chart integrity, chart-load proof, chart accountant approval packet, tax-report mapping catalog, tax-return audit-only module, e-invoice local generator, AI RAG source approval packets, AI copilot guardrail proof, AI RAG sample pipeline proof, external-finance source questions, external-finance answer templates, external-finance onboarding packages, external-finance daily import checklist, external-finance daily checklist proof, external-finance sample pipeline proof, external-finance statement package proof, bank-statement import, release manifest snapshot, and external-finance source-of-record lane;
+  - passes upstream Odoo 19 synchronization and module-catalog gate at local/remote head `8ee78c39f48b2f501a45cdfffca76b23d8656a51`;
+  - passes upstream add-on inventory, reference-localization catalog gate, custom manifests, live module install state, custom module version alignment, custom tables/views, development chart-template files, development chart integrity, chart-load proof, chart accountant approval packet, chart replacement checklist, tax-report mapping catalog, tax-return audit-only module, e-invoice local generator, AI RAG source approval packets, AI RAG ingestion checklist, AI copilot guardrail proof, AI RAG sample pipeline proof, AI bridge/fallback catalog gate, external-finance source questions, external-finance answer templates, external-finance onboarding packages, external-finance daily import checklist, external-finance first-source request gate, external-finance source-adapter catalog, external-finance file-header preflight, external-finance file-header preflight wizard, external-finance file-sample preflight wizard, external-finance import-wizard guard, external-finance daily checklist proof, external-finance source-record blocker proof, external-finance sample pipeline proof, external-finance statement package proof, bank-statement import, release manifest snapshot, operator checklist owner-question gate, operator checklist answer-request gate, operator answer-intake preview gate, operator answer-bundle gate, operator bundle-intake preview gate, operator dashboard rollup gate, operator notification rollup gate, operator decision board gate, operator evidence handoff gate, owner decision packet gate, owner answer template gate, operator evidence bundle template gate, operator evidence bundle validation gate, first-source answer packet gate, first-source answer validation gate, AI copilot path answer packet gate, AI copilot path answer validation gate, RAG source-policy answer packet gate, RAG source-policy answer validation gate, chart approval answer packet gate, chart approval answer validation gate, tax/e-invoice answer packet gate, tax/e-invoice answer validation gate, answer-body storage policy answer packet gate, answer-body storage policy answer validation gate, focused owner answer packet coverage gate, first-source bundle bridge gate, first-source intake projection gate, and external-finance source-of-record lane;
   - includes a development chart-template file check showing 92 accounts, 24 groups, 4 tax groups, 4 taxes, and 2 fiscal positions;
   - includes a development chart-integrity check showing duplicate codes `0`, non-digit codes `0`, non-4-digit codes `0`, required accounts `10/10`, required taxes `2/2`, required families `6/6`, group overlaps `0`, and tax-country mismatches `0`;
   - includes a chart-load proof gate showing 1 proof record, latest `passed`, chart `am`, 101 accounts, 4 taxes, 0 missing required codes, rollback confirmed `true`, and POS receivable `1310`;
   - includes a chart accountant approval packet gate showing 1 packet, blocked `1`, ready `0`, applied `0`, 92 account template rows, 4 tax template rows, 0 missing required codes, 0 non-digit/non-4-digit/duplicate findings, 0 account/tax deltas, and journal posting `false`;
+  - includes a chart replacement checklist gate showing 1 read-only row, development replacement proven `1`, production ready `0`, proof `passed`, packet `blocked`, 101 proof-loaded accounts, 4 taxes, 92 account template rows, 4 tax template rows, 0 missing required codes, POS receivable `1310`, rollback `true`, 0 account/tax deltas, journal posting `false`, and next action `accountant_approval`;
   - includes a tax-report mapping catalog gate showing 11 active metadata-only mappings across VAT, profit tax, and employee withholding, plus a separate CPA approval/account-report implementation gate that remains blocked;
+  - the companion owner decision packet is generated by `./tools/odoo_owner_decision_packet.py --json-out docs/odoo-armenia-owner-decision-packet-latest.json --markdown-out docs/odoo-armenia-owner-decision-packet-latest.md`;
+  - latest owner decision packet has 6 blocked decisions tied to current gates: first external accounting source, Armenian numbered chart approval, Enterprise AI versus Community RAG path, legal/tax RAG source policy, tax/e-invoice approval scope, and answer-body storage policy;
+  - the owner decision packet is read-only and does not create Odoo records, store answer bodies, call services/models, post journals, or file returns;
+  - the companion blank owner-answer template is generated by `./tools/odoo_owner_answer_template.py --json-out docs/odoo-armenia-owner-answer-template-latest.json --markdown-out docs/odoo-armenia-owner-answer-template-latest.md`;
+  - latest owner-answer template mirrors the 6 blocked decisions and 60 answer keys, keeps 0 filled answers, stores no answer bodies, and is checked by `owner_answer_template_gate`;
+  - the companion blank operator evidence bundle template is generated by `./tools/odoo_operator_evidence_bundle_template.py --json-out docs/odoo-armenia-operator-evidence-bundle-template-latest.json --markdown-out docs/odoo-armenia-operator-evidence-bundle-template-latest.md`;
+  - latest operator evidence bundle template mirrors the 8 current owner-action requests and 79 answer keys, keeps `source_kind=operator_supplied`, keeps 0 filled answers, stores no answer bodies, and is checked by `operator_evidence_bundle_template_gate`;
+  - the companion no-body operator evidence bundle validator is generated by `./tools/odoo_operator_evidence_bundle_validate.py --payload docs/odoo-armenia-operator-evidence-bundle-template-latest.json --json-out docs/odoo-armenia-operator-evidence-bundle-validation-latest.json --markdown-out docs/odoo-armenia-operator-evidence-bundle-validation-latest.md`;
+  - latest operator evidence validation dry-run matches 8 items, sees 0 of 79 answer keys filled, reports 79 missing keys, keeps 0 evidence rows, and stays `operator_evidence_ready=false`; this is checked by `operator_evidence_bundle_validation_gate`;
+  - latest first-source validation bridge reads the External Finance source-intake question XML, shows 0/20 operator first-source keys answered, 0/13 source-intake keys answered, 13 direct-overlap keys, and no detailed source-intake keys absent from the operator bundle template;
+  - the focused first-source answer packet is generated by `./tools/odoo_first_source_answer_packet.py --json-out docs/odoo-armenia-first-source-answer-packet-latest.json --markdown-out docs/odoo-armenia-first-source-answer-packet-latest.md`;
+  - latest first-source answer packet exposes the 20 first-source questions, 13 required source-intake keys, 13 direct-overlap keys, 0 missing source-intake keys, 0 filled answers, and is checked by `first_source_answer_packet_gate`;
+  - the focused first-source answer validator is generated by `./tools/odoo_first_source_answer_validate.py --payload docs/odoo-armenia-first-source-answer-packet-latest.json --json-out docs/odoo-armenia-first-source-answer-validation-latest.json --markdown-out docs/odoo-armenia-first-source-answer-validation-latest.md`;
+  - latest first-source answer validation dry-run is intentionally `missing_answers`, sees 0/20 packet keys answered, 0/13 source-intake keys answered, no evidence, no approval phrase, no source readiness, no owner-review readiness, no profile-creation readiness, and is checked by `first_source_answer_validation_gate`;
+  - the focused AI copilot path answer packet is generated by `./tools/odoo_ai_copilot_path_answer_packet.py --json-out docs/odoo-armenia-ai-copilot-path-answer-packet-latest.json --markdown-out docs/odoo-armenia-ai-copilot-path-answer-packet-latest.md`;
+  - latest AI copilot path answer packet exposes 8 owner/provider path-decision keys, includes live provider-policy, copilot-request, guardrail, and fallback model evidence, keeps 0 filled answers, and is checked by `ai_copilot_path_answer_packet_gate`;
+  - the focused AI copilot path answer validator is generated by `./tools/odoo_ai_copilot_path_answer_validate.py --payload docs/odoo-armenia-ai-copilot-path-answer-packet-latest.json --json-out docs/odoo-armenia-ai-copilot-path-answer-validation-latest.json --markdown-out docs/odoo-armenia-ai-copilot-path-answer-validation-latest.md`;
+  - latest AI copilot path validation dry-run is intentionally `missing_answers`, sees 0/8 packet keys answered, 0/6 Enterprise bridge keys answered, 0/5 Community RAG keys answered, 0/2 fallback models, no evidence, no owner/provider readiness, no Enterprise readiness, no Community readiness, no activation readiness, no production readiness, and is checked by `ai_copilot_path_answer_validation_gate`;
+  - the focused RAG source-policy answer packet is generated by `./tools/odoo_rag_source_policy_answer_packet.py --json-out docs/odoo-armenia-rag-source-policy-answer-packet-latest.json --markdown-out docs/odoo-armenia-rag-source-policy-answer-packet-latest.md`;
+  - latest RAG source-policy answer packet exposes 10 owner/legal source-policy keys for accountant.am, arlis.am, datalex.am, and petekamutner.am, includes the live RAG policy evidence summary, keeps 0 filled answers, and is checked by `rag_source_policy_answer_packet_gate`;
+  - the focused RAG source-policy answer validator is generated by `./tools/odoo_rag_source_policy_answer_validate.py --payload docs/odoo-armenia-rag-source-policy-answer-packet-latest.json --json-out docs/odoo-armenia-rag-source-policy-answer-validation-latest.json --markdown-out docs/odoo-armenia-rag-source-policy-answer-validation-latest.md`;
+  - latest RAG source-policy validation dry-run is intentionally `missing_answers`, sees 0/10 packet keys answered, 0/5 source-approval keys answered, 0/8 RAG-policy keys answered, 0/4 named-source approvals, 0/4 policy statuses, no evidence, no owner/legal readiness, no activation readiness, no production readiness, and is checked by `rag_source_policy_answer_validation_gate`;
+  - the focused chart approval answer packet is generated by `./tools/odoo_chart_approval_answer_packet.py --json-out docs/odoo-armenia-chart-approval-answer-packet-latest.json --markdown-out docs/odoo-armenia-chart-approval-answer-packet-latest.md`;
+  - latest chart approval answer packet exposes 7 accountant/CPA source-review keys, includes the live chart replacement evidence summary, keeps 0 filled answers, and is checked by `chart_approval_answer_packet_gate`;
+  - the focused chart approval answer validator is generated by `./tools/odoo_chart_approval_answer_validate.py --payload docs/odoo-armenia-chart-approval-answer-packet-latest.json --json-out docs/odoo-armenia-chart-approval-answer-validation-latest.json --markdown-out docs/odoo-armenia-chart-approval-answer-validation-latest.md`;
+  - latest chart approval validation dry-run is intentionally `missing_answers`, sees 0/7 packet keys answered, 0/7 chart-review keys answered, 0/5 source-reference keys answered, no evidence, no accountant readiness, no chart-source readiness, no production readiness, and is checked by `chart_approval_answer_validation_gate`;
+  - the focused tax/e-invoice CPA/SRC review packet is generated by `./tools/odoo_tax_einvoice_answer_packet.py --json-out docs/odoo-armenia-tax-einvoice-answer-packet-latest.json --markdown-out docs/odoo-armenia-tax-einvoice-answer-packet-latest.md`;
+  - latest tax/e-invoice answer packet exposes 9 CPA/SRC review keys, includes the live tax/e-invoice decision-board evidence summary, keeps 0 filled answers, and is checked by `tax_einvoice_answer_packet_gate`;
+  - the focused tax/e-invoice answer validator is generated by `./tools/odoo_tax_einvoice_answer_validate.py --payload docs/odoo-armenia-tax-einvoice-answer-packet-latest.json --json-out docs/odoo-armenia-tax-einvoice-answer-validation-latest.json --markdown-out docs/odoo-armenia-tax-einvoice-answer-validation-latest.md`;
+  - latest tax/e-invoice validation dry-run is intentionally `missing_answers`, sees 0/9 packet keys answered, 0/7 tax-mapping review keys answered, 0/5 SRC review keys answered, no evidence, no CPA/SRC readiness, no production readiness, and is checked by `tax_einvoice_answer_validation_gate`;
+  - the focused answer-body storage policy packet is generated by `./tools/odoo_answer_body_storage_policy_answer_packet.py --json-out docs/odoo-armenia-answer-body-storage-policy-answer-packet-latest.json --markdown-out docs/odoo-armenia-answer-body-storage-policy-answer-packet-latest.md`;
+  - latest answer-body storage policy packet exposes 6 owner storage-policy keys, includes live no-body operator intake/dashboard/handoff evidence, keeps 0 filled answers, and is checked by `answer_body_storage_policy_answer_packet_gate`;
+  - the focused answer-body storage policy validator is generated by `./tools/odoo_answer_body_storage_policy_answer_validate.py --payload docs/odoo-armenia-answer-body-storage-policy-answer-packet-latest.json --json-out docs/odoo-armenia-answer-body-storage-policy-answer-validation-latest.json --markdown-out docs/odoo-armenia-answer-body-storage-policy-answer-validation-latest.md`;
+  - latest answer-body storage policy validation dry-run is intentionally `missing_answers`, sees 0/6 packet keys answered, 0/6 storage-policy keys answered, 0/6 private-storage keys answered, no evidence, no storage-policy readiness, no private-storage readiness, no operator-evidence readiness, no production readiness, and is checked by `answer_body_storage_policy_answer_validation_gate`;
+  - the focused owner answer packet coverage proof is generated by `./tools/odoo_focused_owner_answer_packet_coverage.py --json-out docs/odoo-armenia-focused-owner-answer-packet-coverage-latest.json --markdown-out docs/odoo-armenia-focused-owner-answer-packet-coverage-latest.md`;
+  - latest focused owner answer packet coverage proves 6/6 current owner decisions have focused packet and validation artifacts, 60/60 owner-decision answer keys are matched, 0 decisions are missing, 0 keys are missing, 0 keys are extra, no packet/validation side-effect flags are present, operator-bundle readiness remains false, production readiness remains false, and this is checked by `focused_owner_answer_packet_coverage_gate`;
+  - the redacted first-source bundle bridge is generated by `./tools/odoo_first_source_bundle_bridge.py --payload docs/odoo-armenia-first-source-answer-packet-latest.json --json-out docs/odoo-armenia-first-source-bundle-bridge-latest.json --markdown-out docs/odoo-armenia-first-source-bundle-bridge-latest.md`;
+  - latest first-source bundle bridge maps 20/20 focused packet keys to the full operator evidence bundle item, has 0 missing bundle keys, 0 extra bundle keys, keeps answer/evidence/owner-note values excluded, keeps the blank packet not ready for bundle item preview, and is checked by `first_source_bundle_bridge_gate`;
+  - the redacted first-source intake projection is generated by `./tools/odoo_first_source_intake_projection.py --payload docs/odoo-armenia-first-source-answer-packet-latest.json --json-out docs/odoo-armenia-first-source-intake-projection-latest.json --markdown-out docs/odoo-armenia-first-source-intake-projection-latest.md`;
+  - latest first-source intake projection covers schema `odoo_armenia_external_source_intake_answers.v1`, maps the 13 source-intake keys to 13 target fields, finds 4 candidate source-answer templates with 13 required questions each, keeps answer/source-family/import-mode values excluded, keeps required projection ready, keeps selected payload readiness false, keeps source-intake creation readiness false, and is checked by `first_source_intake_projection_gate`;
+  - the metadata-only external source-adapter catalog is generated by `./tools/odoo_external_source_adapter_catalog.py --json-out docs/odoo-armenia-external-source-adapter-catalog-latest.json --markdown-out docs/odoo-armenia-external-source-adapter-catalog-latest.md`;
+  - latest external source-adapter catalog covers 4 source families, 4/4 ready starter profiles/templates/onboarding packages, 4/4 trial-balance coverage, 4/4 general-ledger coverage, 0 unsafe profiles with Odoo journal posting enabled, no source-row reads/storage, no source profiles/mappings/imports, no external/model calls, no journal posting, and is checked by `external_finance_source_adapter_catalog_gate`;
+  - the metadata-only external file header preflight is generated by `./tools/odoo_external_file_preflight.py --json-out docs/odoo-armenia-external-file-header-preflight-latest.json --markdown-out docs/odoo-armenia-external-file-header-preflight-latest.md`;
+  - latest external file header preflight covers 4 onboarding packages, 8 starter TB/GL header cases, 8/8 starter cases ready, 2/2 missing-required-header negative controls blocked, no source-row reads/storage, no import runs/batches/lines, no source profiles, no external/model calls, no journal posting, and is checked by `external_finance_file_header_preflight_gate`;
+  - installed Odoo file-header preflight wizard `l10n_am.external.file.header.preflight.wizard` is loaded at `19.0.0.18.1`, has model/view/action/safe access metadata, is opened from source profiles through `Preflight File Headers`, clears uploaded file binaries after header extraction, stores only header/match metadata, creates no source/intake/import/accounting rows, and is checked by `external_finance_file_header_preflight_wizard_gate`;
+  - focused Odoo wizard run passed with `docker compose exec -T odoo odoo -d odoo_armenia_dev -u l10n_am_external_finance --stop-after-init --http-port=8071 --test-tags /l10n_am_external_finance:TestFileHeaderPreflightWizard`, 3 post-tests, 0 failures, and 0 errors;
+  - installed Odoo file-sample preflight wizard `l10n_am.external.file.sample.preflight.wizard` is loaded at `19.0.0.18.1`, has model/view/action/safe access metadata, is opened from source profiles through `Preflight Sample Rows`, inspects bounded non-empty CSV data rows in memory, clears uploaded file binaries after analysis, stores only aggregate counts, warnings, errors, and safety metadata, creates no source/intake/import/mapping/accounting rows, and is checked by `external_finance_file_sample_preflight_wizard_gate`;
+  - focused Odoo sample-preflight run passed with `docker compose exec -T odoo odoo -d odoo_armenia_dev -u l10n_am_external_finance --stop-after-init --http-port=8071 --test-tags /l10n_am_external_finance:TestFileSamplePreflightWizard`, 3 post-tests, 0 failures, and 0 errors;
+  - installed external-finance manual import guard is loaded at `19.0.0.18.1`: both TB and GL upload wizards call the source-profile `_ensure_manual_import_allowed` check, flush before reading the daily checklist SQL view, block unsafe starter-profile imports before decoding/parsing file rows, use the built-in source-family alias vocabulary from preflight, and allow import only after approved source-intake/profile-created state; it is checked by `external_finance_import_wizard_guard_gate`;
+  - focused Odoo import-guard run passed with `docker compose exec -T odoo odoo -d odoo_armenia_dev -u l10n_am_external_finance --stop-after-init --http-port=8071 --test-tags /l10n_am_external_finance:TestImportWizardGuard`, 5 post-tests / 7 Odoo-reported tests, 0 failures, and 0 errors;
   - includes a tax-return audit-only gate showing 1 return model, 1 line model, 3 safety fields, 0 filed state options, 3 report actions, 3 report templates, 3 wizard actions, 3 wizard views, 0 unblocked returns, and 0 filing attempts;
   - includes an e-invoice local generator gate showing installed document/line/UBL models, 6 safety fields, 1 wizard action, 1 wizard view, safe access rules, 0 steady-state documents, 0 unblocked documents, 0 SRC attempts, 0 PKI attempts, and 0 provider-upload attempts;
   - includes an AI RAG source approval packet gate showing 4 packets across 4 sources, all blocked, with 0 source writes, 0 crawl attempts, 0 index attempts, and 0 model-call attempts;
+  - includes an AI RAG ingestion checklist gate showing 4 rows across 4 sources, 4 approval-packet rows, 0 missing packets, 0 safe-to-ingest rows, 4 blocked rows, owner approval as the next action for all four, and clean unsafe-attempt flags;
+  - includes an AI bridge/fallback catalog gate showing Enterprise backend present, ATE-2 present, Armenian generation present, 4/4 source domains present, 0 unsafe seeded backends, 0 unsafe source policies, 0 unsafe approval packets, code/test evidence ready, and filesystem-only safety true;
   - includes an AI copilot guardrail proof gate showing 1 persisted proof, latest id `2`, latest `passed`, language `hy`, request state `blocked`, 4 named sources, 10 backends, 0 ready sources, 0 ready embedding/generation backends, official source order `true`, blocked refusal `true`, cleanup `true`, clean deltas, and no crawl/index/model/accounting/posting/filing attempts;
   - includes an AI RAG sample pipeline proof gate showing 2 persisted proof records, latest id `5`, latest `passed`, ATE-2 embedding, Tweeties generation, 3 temporary sources, 2 temporary backends, 3 temporary snippets, 3 retrieved snippets, request ready `true`, official source first `true`, cleanup `true`, 0 persistent snippets, clean cleanup deltas, and no crawl/index/model/accounting/posting/filing attempts;
   - includes an external-finance source-intake gate showing 0 intake packets, 0 ready for profile, 0 profile created, and 0 missing answers in steady state;
@@ -535,14 +660,39 @@ Date: 2026-07-03
   - includes an external-finance answer-template gate showing 4 active blank templates, 4 source families, at least 14 questions per template, and at least 13 required/blocking questions per template;
   - includes an external-finance onboarding-package gate showing 4 active packages, all ready for operator use, 4 source families, at least 14 questions, at least 13 required/blocking questions, 8 TB starter headers, 10 GL starter headers, 4 starter CSV packages, and 0 unsafe package flags;
   - includes an external-finance daily import checklist gate showing 4 source-of-record profiles, 4 checklist rows, 4 collect-first-answer rows, 4 answer-needed rows, 0 import-needed rows, 0 safe-to-import rows, 0 owner-review rows, 0 unsafe rows, and 4 package-backed rows;
+  - includes an external-finance first-source request gate showing 4 source-of-record profiles, 4 current request rows, 4 collect-answer rows, 0 complete-answer rows, 0 owner-review rows, 0 import-ready rows, 4 package-backed rows, 4 template-backed rows, 0 unsafe rows, at least 13 required answers, at least 13 blocking answers, at least 8 TB starter headers, at least 10 GL starter headers, and 0 source intakes;
   - includes an external-finance answer-import wizard gate showing the transient model, view, action, and safe access rule are installed;
   - includes an external-finance source-intake approval wizard gate showing the transient model, view, action, and safe access rule are installed;
   - includes an external-finance source-intake proof gate showing 2 persisted proofs, latest `passed`, cleanup `true`, journal posting `false`, 4 templates, 4 temporary intakes, 4 owner-approved intakes, 4 ready-for-profile intakes, 4 profile-created intakes, 0 missing-answer intakes, 4 temporary profiles, 4 profiles with maps, 393 column maps, 151 TB maps, 242 GL maps, 0 unsafe profiles, and clean cleanup deltas;
   - includes an external-finance daily checklist proof gate showing 2 persisted proofs, latest `passed`, cleanup `true`, journal posting `false`, 5 temporary profiles, 4 temporary intakes, 4 checklist rows, 1 complete-answer row, 1 owner-review row, 2 import-first rows, 2 safe-to-import rows, 4 package-backed rows, 0 unsafe rows, intake states `1/1/1/1`, and clean cleanup deltas;
+  - includes an external-finance source-record blocker proof gate showing 1 persisted proof, latest `passed`, cleanup `true`, journal posting `false`, 4 primary source profiles, 4 checklist rows, 4 collect-first-answer rows, 0 owner-review rows, 0 import-first rows, 4 operator-action rows, 4 package-backed rows, 0 unsafe rows, 0 source intakes, freshness `4/0/0`, and clean cleanup deltas;
   - includes an external-finance sample pipeline proof gate showing 2 persisted proofs, latest `passed`, cleanup `true`, journal posting `false`, 2 temporary profiles, 3 temporary runs, 3 temporary batches, 20 temporary lines, 14 TB report rows, 6 GL report rows, 19 statement-summary rows, 2 reporting-ready rows, 8 Balance Sheet rows, 4 Profit and Loss rows, 20 analysis rows, 6 ratio rows, 30 trend rows, and clean cleanup/accounting deltas;
   - includes an external-finance statement package proof gate showing external-source-only `true`, statements `true`, presentation `true`, analysis `true`, ratios `true`, trends `true`, dashboard `true`, assets `10000`, liabilities `1500`, current result `2500`, equity with result `8500`, balance gap `0`, current ratio `4.666666666666667`, debt-to-equity `0.17647058823529413`, net profit margin `0.8333333333333334`, 2 dashboard-ready rows, 10 trend rows with previous values, and 8 trend rows with deltas;
   - includes a bank-statement import gate showing 3 active profiles across CAMT.052, MT940, and CSV, with 0 steady-state runs, lines, and matches;
-  - includes a release manifest snapshot gate showing 14 snapshots, latest id `58`, state `draft`, version `0.1.0`, 8 installed Armenia modules, 8 latest release lines, 8 version-aligned modules, 0 version mismatches, 0 missing filesystem paths, 116 test methods, 167 source files, 14264 Python LOC, and 0 `account.move`/`account.account`/`account.tax` deltas;
+  - includes a release manifest snapshot gate showing 36 snapshots, latest id `94`, state `draft`, version `0.1.0`, 9 installed Armenia modules, 9 latest release lines, 9 version-aligned modules, 0 version mismatches, 0 missing filesystem paths, 163 test methods, 189 source files, 19271 Python LOC, and 0 `account.move`/`account.account`/`account.tax` deltas;
+  - includes an operator checklist owner-question gate showing 8 seeded owner-action items, 8 open items, 0 in-progress/blocked/done items, 7 high-priority items, chart/tax/e-invoice coverage `1/1/1`, external-finance coverage `2`, AI coverage `2`, OCA coverage `1`, and 8 items tied to `l10n_am*` modules;
+  - includes an operator checklist answer-request gate showing 8 template-backed items, 8 gate-backed items, 8 evidence-backed items, 8 completion-backed items, minimum 8 answer keys, 0 unsafe flags, 1 external first-source request, and 1 menu action;
+  - includes an operator answer-intake preview gate showing 2 models, 4 views, 2 actions, 2 safe access rules, 0 steady-state previews, 0 ready/missing/invalid rows, and 0 unsafe preview flags;
+  - includes an operator answer-bundle gate showing 3 models, 6 views, 2 actions, 3 safe access rules, 3 generated bundles, 24 bundle lines, 8 latest items, 79 latest answer keys, 8 evidence rows, 8 gate rows, stored blank templates, no filled answer bodies, and 0 unsafe bundle flags;
+  - includes an operator bundle-intake preview gate showing 2 models, 4 views, 2 actions, 2 safe access rules, 2 ready previews, 0 operator-ready previews, 2 synthetic-ready parser proofs, 0 legacy-ready previews, 0 unclassified previews, 8 latest items, 8 matched items, 79 latest answer keys, 79 answered keys, 0 missing keys, 8 evidence rows, and 0 unsafe preview flags;
+  - includes a separate blocked operator bundle owner-evidence gate requiring a ready `operator_supplied` bundle preview before owner answers are treated as present;
+  - includes an operator dashboard rollup gate showing 1 read-only dashboard row, 8 answer requests, 79 answer keys, 3 bundles, 2 synthetic-ready previews, 0 operator-ready previews, readiness `synthetic_proof_only`, owner evidence ready `false`, 0 unsafe rows, and no stored answer bodies;
+  - includes an operator notification rollup gate showing 1 read-only notification row, 8 open items, 7 high-priority open items, 0 overdue items, 0 due-soon items, 8 no-due-date items, 8 answer requests, 1 external first-source request, 8 blocking gates, status `collect_answers`, 0 unsafe rows, no emails, no activities, and no owner-gate clearing;
+  - includes an operator decision board gate showing 6 read-only decision rows, 6 blocked rows, 0 evidence-ready rows, 60 answer keys, 10 blocked-gate links, 8 related open owner items, 1 first-source evidence row, 1 chart replacement evidence row, 1 RAG source-policy evidence row, 1 tax/e-invoice evidence row, 6 expected decision keys, 0 unsafe rows, and blocked statuses for first source, chart, Enterprise AI/RAG path, RAG source policy, tax/e-invoice scope, and answer-body storage;
+  - includes an operator evidence handoff gate showing 8 read-only handoff rows, 79 answer keys, 8 private-reference rows, 8 latest-bundle rows, 0 operator-ready previews, 1 synthetic-ready parser proof, 0 unsafe rows, and status `needs_operator_bundle:8`;
+  - includes an operator evidence bundle template gate showing the disk blank bundle exists, mirrors 8 items and 79 answer keys, has 0 filled answers, uses `source_kind=operator_supplied`, and matches generated shape;
+  - includes a first-source answer packet gate showing the disk blank packet exists, mirrors 20 answer keys and 13 required source-intake keys, has 13 direct-overlap keys, has 0 filled answers, uses `source_kind=operator_supplied`, and matches generated shape;
+  - includes a first-source answer validation gate showing the blank packet validation artifact exists, reports `missing_answers`, mirrors 0/20 answered packet keys and 0/13 answered source-intake keys, has no evidence or approval phrase, stays not ready for source import or owner review, and matches generated metadata shape;
+  - includes a chart approval answer packet gate showing the disk blank packet exists, mirrors 7 accountant/CPA chart review keys, has 0 filled answers, uses `source_kind=operator_supplied`, includes current live chart replacement evidence, and matches generated shape;
+  - includes a chart approval answer validation gate showing the blank packet validation artifact exists, reports `missing_answers`, mirrors 0/7 answered keys, 0/7 chart-review keys, 0/5 source-reference keys, has no evidence, stays not ready for accountant review or production use, and matches generated metadata shape;
+  - includes a tax/e-invoice answer packet gate showing the disk blank packet exists, mirrors 9 CPA/SRC review answer keys, has 0 filled answers, uses `source_kind=operator_supplied`, includes current live evidence, and matches generated shape;
+  - includes a tax/e-invoice answer validation gate showing the blank packet validation artifact exists, reports `missing_answers`, mirrors 0/9 answered keys, 0/7 tax-mapping keys, 0/5 SRC-review keys, has no evidence, stays not ready for CPA/SRC review or production use, and matches generated metadata shape;
+  - includes an answer-body storage policy answer packet gate showing the disk blank packet exists, mirrors 6 owner storage-policy keys, has 0 filled answers, uses `source_kind=operator_supplied`, includes current no-body operator intake/dashboard/handoff evidence, and matches generated shape;
+  - includes an answer-body storage policy answer validation gate showing the blank packet validation artifact exists, reports `missing_answers`, mirrors 0/6 answered keys, 0/6 storage-policy keys, 0/6 private-storage keys, has no evidence, stays not ready for storage-policy review, private-storage review, operator-evidence review, or production use, and matches generated metadata shape;
+  - includes a focused owner answer packet coverage gate showing 6/6 focused owner-decision packets covered, 60/60 owner-decision answer keys matched, 0 missing decisions, 0 missing keys, 0 extra keys, 0 packet/validation side-effect flags, operator-bundle readiness `false`, production readiness `false`, and disk shape matched;
+  - includes a first-source bundle bridge gate showing the focused packet maps 20/20 keys into the external-finance operator bundle item, has 0 missing or extra bundle keys, can populate the bundle item once privately filled, keeps the current blank packet not bundle-ready, keeps the full bundle not ready, and stores only redacted metadata;
+  - includes a first-source intake projection gate showing the focused packet maps to Odoo source-answer schema `odoo_armenia_external_source_intake_answers.v1`, covers 13 target fields and 4 candidate templates, has required projection ready, keeps selected payload readiness false, keeps source-intake creation readiness false, and stores only redacted metadata;
+  - includes an external-finance source-of-record catalog gate showing 4/4 daily primary external profiles, 4/4 adapter-ready families, 4/4 TB and GL family coverage, 11/11 required source-intake questions, 12/12 read-only SQL view models, 13/13 menus, 4/4 proof test files, 0 unsafe profiles, and filesystem-only/no-posting safety;
   - includes an external-finance freshness gate showing 4 source-of-record profiles, 0 current, 4 missing, and 0 stale in steady state;
   - includes an external-finance reporting readiness gate showing 4 rows, 0 ready, 4 missing source, 0 stale source, and 0 missing summary in steady state;
   - includes an external-finance statement consumer gate showing 0 reporting-ready rows, 0 Balance Sheet rows, and 0 Profit and Loss rows in steady state;
@@ -605,6 +755,7 @@ Odoo Arm/
     l10n_am_bank_import/        # optional read-only bank statement import/review lane
     l10n_am_einvoice/           # local draft e-invoice XML generator/review lane
     l10n_am_ai/                 # Armenian accounting/tax AI fallback
+    l10n_am_oc/                 # seeded operator/owner action checklist and rollups
     l10n_am_release/            # release/updateability snapshot lane
     l10n_am_demo/               # bundled local cross-module demo runner
   tools/
@@ -645,11 +796,13 @@ Planned payload:
 
 Important design decision: "replace the standard chart" should be implemented as Armenia's default chart for Armenia companies through Odoo localization templates, not by editing Odoo's base chart or core account module. That preserves all non-Armenia companies and keeps upstream updates clean.
 
-Current gate: a development draft Armenian chart template is now installed, file-integrity checked, and proven through a persisted rollback-only Armenia company chart-load proof record, but it is not production-certified. The next chart step is to replace the draft with an accountant-approved Armenian numbered chart source, then repeat the same chart-load proof against that approved source.
+Current gate: a development draft Armenian chart template is now installed, file-integrity checked, proven through a persisted rollback-only Armenia company chart-load proof record, and surfaced through a read-only chart replacement checklist. It is not production-certified. The next chart step is accountant/CPA/tax-mapping approval plus source references for the Armenian numbered chart source, then replacing the draft template under the same proof path.
 
 Installed chart-source gate: `l10n_am` can now import and validate an accountant/owner-provided chart source as a review packet before it becomes an Odoo `data/template/account.account-am.csv` file. This gate intentionally does not create `account.account` records, does not set company defaults, and does not mark the Armenia chart production-ready.
 
 Installed chart approval packet gate: `l10n_am` now stores a seeded `am` accountant approval packet that compares the current template CSVs, latest rollback-only chart-load proof, accountant/CPA/tax-mapping approvals, source references, and zero-side-effect counters before creating any accountant-approved `l10n_am.chart.source` candidate. The seeded packet is blocked by design until approvals and references are supplied.
+
+Installed chart replacement checklist gate: `l10n_am` now exposes a read-only SQL checklist that joins the latest chart-load proof and chart approval packet. The current row proves development chart replacement with 101 loaded accounts, 4 taxes, POS receivable `1310`, rollback confirmed, and zero account/tax/journal-posting deltas, while production replacement remains blocked with next action `accountant_approval`.
 
 Installed tax-report mapping gate: `l10n_am` now exposes metadata-only tax report mapping candidates under `Armenia Chart Review > Tax Report Mappings`. These rows connect the draft chart/tax template IDs to VAT, profit-tax, and employee withholding report starting points, but they do not create native Odoo `account.report` records, report lines, filing adapters, or submissions. The next tax-report step is CPA/legal approval of the box definitions and formulas, then promotion into a native `account.report` XML payload.
 
@@ -699,6 +852,8 @@ Initial implementation is read-only and now has a working trial-balance CSV inta
 - expose a self-cleaning daily checklist proof that exercises source-answer/checklist transitions without leaving source rows behind;
 - define source profiles for Armenian software, 1C, UAE software, or generic CSV/Excel;
 - prepare and edit source-family column/header mappings for trial-balance and general-ledger exports;
+- preflight uploaded trial-balance or general-ledger CSV headers from a source profile without retaining the uploaded file or creating import/source/accounting rows;
+- preflight bounded uploaded trial-balance or general-ledger CSV sample rows from a source profile without retaining row values or creating import/source/accounting rows;
 - track each successful manual upload as an import run with timestamps, source checksum, linked batch, and report publication outcome;
 - import trial balance and general-ledger rows from CSV;
 - normalize data into review tables;
@@ -717,6 +872,7 @@ Initial implementation is read-only and now has a working trial-balance CSV inta
 - expose GL document-level diagnostics before read-only confirmation.
 - expose source-of-record freshness status before financial statement consumers rely on a dataset.
 - expose reporting-readiness rows before financial statements and analysis rely on a dataset.
+- expose a source-of-record substitution catalog proving the external-finance lane is complete enough to stand beside Odoo Accounting as a no-posting reporting source.
 - expose Balance Sheet and Profit and Loss rows only when reporting readiness is true for the latest confirmed external dataset.
 - expose Balance Sheet Presentation rows only when reporting readiness is true for the latest confirmed external dataset.
 - expose financial analysis metrics only when reporting readiness is true for the latest confirmed external dataset.
@@ -731,24 +887,26 @@ Planned import flow:
 1. Source questions, blank answer templates, filled-template import, and intake. The read-only question registry, blank JSON answer templates, and filled-template import wizard are implemented; required operator answers and owner approval are implemented before creating a real source profile.
 2. Source profile setup.
 3. Column/header mapping setup. Source-family alias templates are implemented and editable per profile.
-4. Import run tracking. Manual upload runs are implemented; scheduled/API adapters are placeholders only.
-5. File/API intake. CSV trial-balance and general-ledger uploads are implemented first.
-6. Parser normalization. Unicode-aware header matching is implemented for profile mappings and built-in aliases.
-7. Validation packet.
-8. Mapping review. Draft mapping creation and coverage counters are implemented.
-9. Statement classification review. Coverage counters and report fields are implemented.
-10. GL document diagnostics. Document-level balance counters and diagnostic rows are implemented for GL batches.
-11. Read-only confirmation.
-12. Reporting dataset publication. Confirmed trial-balance and general-ledger reporting lines are implemented.
-13. Financial statement aggregation. Confirmed trial-balance and general-ledger batches now feed a read-only statement summary.
-14. Source-of-record freshness gate. Source profiles now expose missing/current/stale readiness over latest published runs.
-15. Reporting readiness gate. A read-only derived view now blocks financial statement consumers until source freshness and summary rows exist.
-16. Statement consumer views. Read-only Balance Sheet and Profit and Loss rows now consume only report-ready statement summaries.
-17. Balance Sheet presentation. Read-only subtotal/current-result/reconciliation rows now consume only report-ready statement summaries.
-18. Financial analysis metrics. Read-only management and ratio metrics now consume only report-ready statement summaries.
-19. Financial trend/delta rows. Read-only prior-period comparisons now consume confirmed historical statement summaries for the same reporting-ready source profile.
-20. Financial ratios and finance dashboard. Read-only ratio rows consume only report-ready metric rows; dashboard rows summarize active primary source profiles and headline metrics without copying or mutating source data.
-21. Optional future journal posting only after a separate owner/accountant approval gate.
+4. Header preflight. Source profiles expose a transient uploaded-file wizard that reads only the CSV header row, matches TB/GL aliases, clears the binary, and stores only header/match metadata.
+5. Sample-row preflight. Source profiles expose a transient uploaded-file wizard that inspects bounded non-empty CSV data rows in memory, reports row-number-only parser/period/amount/balance/GL-document issues, clears the binary, and stores only aggregate metadata.
+6. Import run tracking. Manual upload runs are implemented; scheduled/API adapters are placeholders only.
+7. File/API intake. CSV trial-balance and general-ledger uploads are implemented first.
+8. Parser normalization. Unicode-aware header matching is implemented for profile mappings and built-in aliases.
+9. Validation packet.
+10. Mapping review. Draft mapping creation and coverage counters are implemented.
+11. Statement classification review. Coverage counters and report fields are implemented.
+12. GL document diagnostics. Document-level balance counters and diagnostic rows are implemented for GL batches.
+13. Read-only confirmation.
+14. Reporting dataset publication. Confirmed trial-balance and general-ledger reporting lines are implemented.
+15. Financial statement aggregation. Confirmed trial-balance and general-ledger batches now feed a read-only statement summary.
+16. Source-of-record freshness gate. Source profiles now expose missing/current/stale readiness over latest published runs.
+17. Reporting readiness gate. A read-only derived view now blocks financial statement consumers until source freshness and summary rows exist.
+18. Statement consumer views. Read-only Balance Sheet and Profit and Loss rows now consume only report-ready statement summaries.
+19. Balance Sheet presentation. Read-only subtotal/current-result/reconciliation rows now consume only report-ready statement summaries.
+20. Financial analysis metrics. Read-only management and ratio metrics now consume only report-ready statement summaries.
+21. Financial trend/delta rows. Read-only prior-period comparisons now consume confirmed historical statement summaries for the same reporting-ready source profile.
+22. Financial ratios and finance dashboard. Read-only ratio rows consume only report-ready metric rows; dashboard rows summarize active primary source profiles and headline metrics without copying or mutating source data.
+23. Optional future journal posting only after a separate owner/accountant approval gate.
 
 Validation rules:
 
@@ -763,6 +921,8 @@ Validation rules:
 - general ledger document groups must balance before read-only confirmation;
 - account mapping must distinguish mapped, unmapped, ignored, and synthetic accounts;
 - source column mappings must remain profile-scoped and editable because vendor exports vary;
+- header preflight must read only column headers, clear the uploaded file binary after analysis, and avoid creating import runs, batches, lines, source profiles, source intakes, mappings, journals, or accounting records;
+- sample-row preflight must inspect bounded rows in memory only, clear the uploaded file binary after analysis, store no source row values, and avoid creating import runs, batches, lines, source profiles, source intakes, mappings, journals, or accounting records;
 - report classification must distinguish classified and unclassified rows;
 - duplicate imports must be detected by checksum and period;
 - duplicate external account mappings must be blocked per source profile;
@@ -807,7 +967,34 @@ Implemented payload:
 - zero-delta safety counters for `account.move`, `account.account`, and `account.tax`;
 - state flow from draft to ready for review or shipped, with shipped treated as terminal.
 
-Current gate: installed and tested as a read-only updateability proof. Latest snapshot id `58` shows 8 installed Armenia modules, 8 aligned manifest/live versions, 0 version mismatches, 0 missing filesystem paths, 116 test methods, 167 source files, 14264 Python LOC, and 0 accounting deltas.
+Current gate: installed and tested as a read-only updateability proof. Latest snapshot id `94` shows 9 installed Armenia modules, 9 aligned manifest/live versions, 0 version mismatches, 0 missing filesystem paths, 163 test methods, 189 source files, 19271 Python LOC, and 0 accounting deltas.
+
+### `l10n_am_oc`
+
+Purpose: owner/operator action checklist for the Armenia rollout.
+
+Implemented payload:
+
+- `l10n_am_oc.item` records exposed under `Operator Checklist`;
+- `l10n_am_oc.dashboard` read-only SQL view exposed under `Owner Readiness Dashboard`;
+- `l10n_am_oc.notification.rollup` read-only SQL view exposed under `Notification Rollup`;
+- `l10n_am_oc.decision.board` read-only SQL view exposed under `Owner Decision Board`;
+- `l10n_am_oc.evidence.handoff` read-only SQL view exposed under `Evidence Handoff Queue`;
+- `Current Answer Requests` action over open answer-key-backed items;
+- `Import Answer Preview` wizard and no-body `Answer Intake Previews` records;
+- `Generate Answer Bundle` wizard and read-only `Answer Bundles` records;
+- `Import Bundle Preview` wizard and no-body `Bundle Intake Previews` records;
+- seeded owner/action questions for CPA chart signoff, tax review, SRC e-invoice validation, first external source approval, real daily TB/GL sample, AI RAG source approval, Odoo Enterprise AI access decision, and OCA submission prep;
+- required answer keys, blank JSON answer templates, evidence requirements, completion criteria, safety notes, and linked checker gates for each seeded blocker;
+- current answer bundles with blank templates, item lines, category/gate summaries, payload hash, evidence counters, and no filled answer bodies;
+- bundle-intake previews with source-bundle hash, filled-payload hash, source-kind provenance, item counts, matched/missing items, answer-key counts, missing/unknown names, evidence counts, validation status, and no filled answer bodies;
+- payload hash, validation status, answer counts, missing/unknown key names, evidence flags, and no-operation safety flags for filled-template previews without persistent answer bodies;
+- notification counters for open, high-priority, overdue, due-soon, no-due-date, current answer-request, external first-source, and blocking-gate items, with explicit no-email/no-activity/no-owner-gate-clearing flags;
+- decision-board rows for the six current owner/accountant/legal questions, with 60 answer keys, recommended defaults, required evidence, safe next actions, related blocker counts, first-source request/daily-checklist evidence on the first-source row, RAG source-policy evidence on the RAG source row, chart replacement evidence on the chart approval row, tax/e-invoice scope evidence on the tax/SRC review row, and explicit no-body/no-write/no-service safety flags;
+- workflow actions for open, in progress, blocked, done, and reopen states;
+- focused tests proving seeded question presence, answer-template coverage, external first-source answer keys, current answer-bundle generation/filtering, complete/missing-item/missing-answer/missing-evidence/invalid bundle previews, synthetic-proof provenance, dashboard rollup readiness, notification rollup due/action counters, owner decision-board questions, evidence handoff queue state, complete/missing/missing-evidence/invalid single-item intake previews, non-operational safety flags, and no `account.move`, `account.account`, or `account.tax` mutation during checklist workflows, dashboard reads, notification-rollup reads, decision-board reads, evidence-handoff reads, bundle generation, bundle-intake previews, or intake previews.
+
+Current gate: installed at `19.0.0.15.0`, 8 seeded open items, 7 high-priority items, 8 template-backed current answer requests, 1 read-only dashboard row, 79 dashboard answer keys, dashboard readiness `synthetic_proof_only`, owner evidence ready `false`, 1 read-only notification row, notification status `collect_answers`, 8 open notification items, 0 overdue items, 0 due-soon items, 8 no-due-date items, 0 notification email/activity/gate-clearing flags, 6 read-only decision-board rows, 6 blocked decision rows, 60 decision answer keys, 0 decision evidence-ready rows, 10 decision blocker links, 8 open related owner items, 1 first-source evidence row, 1 chart replacement evidence row, 1 RAG source-policy evidence row, 1 tax/e-invoice evidence row, 0 decision unsafe flags, 8 read-only evidence-handoff rows, 79 evidence-handoff answer keys, 8 private-reference rows, 8 latest-bundle rows, evidence-handoff status `needs_operator_bundle:8`, 2 intake-preview models, 4 intake views, 2 intake actions, 0 single-item preview rows, 3 answer-bundle models, 6 answer-bundle views, 2 answer-bundle actions, 3 generated bundles, 24 bundle lines, 79 latest answer keys, 2 bundle-intake models, 4 bundle-intake views, 2 bundle-intake actions, 2 ready bundle-intake previews, 0 operator-ready previews, 2 synthetic-ready parser proofs, 0 legacy-ready previews, 0 unclassified previews, 8 matched items, 79 answered keys, 0 missing keys, 8 evidence rows, 0 unsafe flags, checker gates `operator_checklist_owner_question_gate`, `operator_checklist_answer_request_gate`, `operator_answer_intake_preview_gate`, `operator_answer_bundle_gate`, `operator_answer_bundle_intake_preview_gate`, `operator_dashboard_rollup_gate`, `operator_notification_rollup_gate`, `operator_decision_board_gate`, and `operator_evidence_handoff_gate` passing, `owner_answer_template_gate` proving the disk blank owner-answer template mirrors 6 decisions and 60 answer keys, `operator_evidence_bundle_template_gate` proving the disk blank operator bundle mirrors 8 items and 79 answer keys with 0 filled answers, `operator_evidence_bundle_validation_gate` proving the no-body validator dry-run sees 8 matched items, 0 answered keys, 79 missing keys, 0 evidence rows, `operator_evidence_ready=false`, a first-source bridge of 0/20 operator keys, 0/13 source-intake keys, 13 direct-overlap keys, and no detailed source-intake keys absent from the operator template, `first_source_answer_packet_gate` proving the blank first-source packet mirrors 20 answer keys, 13 required source-intake keys, 13 direct-overlap keys, 0 missing source-intake keys, and 0 filled answers, `first_source_answer_validation_gate` proving the blank packet validation reports `missing_answers`, 0/20 packet keys answered, 0/13 source-intake keys answered, no evidence, no approval phrase, source-ready false, and owner-review-ready false, `ai_copilot_path_answer_packet_gate` proving the blank owner/provider AI copilot path packet mirrors 8 answer keys, keeps 0 filled answers, includes current provider-policy and fallback-model evidence, and stays operator-supplied, `ai_copilot_path_answer_validation_gate` proving the blank packet validation reports `missing_answers`, 0/8 packet keys answered, 0/6 Enterprise bridge keys answered, 0/5 Community RAG keys answered, 0/2 fallback models, no evidence, owner/provider-ready false, Enterprise-ready false, Community-ready false, activation-ready false, and production-ready false, `rag_source_policy_answer_packet_gate` proving the blank owner/legal RAG source-policy packet mirrors 10 answer keys for accountant.am, arlis.am, datalex.am, and petekamutner.am, keeps 0 filled answers, includes current RAG policy evidence, and stays operator-supplied, `rag_source_policy_answer_validation_gate` proving the blank packet validation reports `missing_answers`, 0/10 packet keys answered, 0/5 source-approval keys answered, 0/8 RAG-policy keys answered, 0/4 named-source approvals, 0/4 policy statuses, no evidence, owner/legal-ready false, activation-ready false, and production-ready false, `chart_approval_answer_packet_gate` proving the blank accountant/CPA packet mirrors 7 chart approval answer keys, keeps 0 filled answers, includes current chart replacement evidence, and stays operator-supplied, `chart_approval_answer_validation_gate` proving the blank packet validation reports `missing_answers`, 0/7 packet keys answered, 0/7 chart-review keys answered, 0/5 source-reference keys answered, no evidence, accountant-ready false, and production-ready false, `tax_einvoice_answer_packet_gate` proving the blank CPA/SRC packet mirrors 9 tax/e-invoice answer keys, keeps 0 filled answers, includes current live evidence, and stays operator-supplied, `tax_einvoice_answer_validation_gate` proving the blank packet validation reports `missing_answers`, 0/9 packet keys answered, 0/7 tax-mapping keys answered, 0/5 SRC keys answered, no evidence, CPA/SRC-ready false, and production-ready false, `answer_body_storage_policy_answer_packet_gate` proving the blank storage-policy packet mirrors 6 owner answer keys, keeps 0 filled answers, includes no-body operator intake/dashboard/handoff evidence, and stays operator-supplied, `answer_body_storage_policy_answer_validation_gate` proving the blank packet validation reports `missing_answers`, 0/6 packet keys answered, 0/6 storage-policy keys answered, 0/6 private-storage keys answered, no evidence, storage-policy-ready false, private-storage-ready false, operator-evidence-ready false, and production-ready false, `focused_owner_answer_packet_coverage_gate` proving 6/6 focused owner decisions covered, 60/60 owner-decision answer keys matched, 0 missing decisions, 0 missing keys, 0 extra keys, 0 side-effect flags, operator-bundle-ready false, and production-ready false, `first_source_bundle_bridge_gate` proving the focused packet maps 20/20 keys into the full operator bundle item with 0 missing or extra bundle keys, redacted values, bundle-item-ready false, and full-bundle-ready false, `first_source_intake_projection_gate` proving the focused packet projects to source-answer schema `odoo_armenia_external_source_intake_answers.v1` with 13 target fields, 4 candidate templates, required-projection-ready true, selected-payload-ready false, and source-intake-creation-ready false, `external_finance_file_header_preflight_gate` proving 4 packages, 8/8 starter TB/GL header cases ready, 2/2 negative controls blocked, metadata-only safety true, and disk shape matched, `external_finance_file_header_preflight_wizard_gate` proving the installed transient header wizard model/view/action/safe access rule are present, `external_finance_file_sample_preflight_wizard_gate` proving the installed transient sample-row wizard model/view/action/safe access rule are present, and `operator_answer_bundle_operator_evidence_gate` blocked until a ready `operator_supplied` bundle preview exists.
 
 ### `l10n_am_demo`
 
@@ -873,7 +1060,7 @@ For every upstream Odoo update:
 4. Rebuild or pull the matching Odoo runtime image.
 5. Start the dev stack.
 6. Update module list in `odoo_armenia_dev`.
-7. Upgrade `l10n_am`, `l10n_am_tax`, `l10n_am_external_finance`, `l10n_am_bank_import`, `l10n_am_einvoice`, `l10n_am_ai`, `l10n_am_release`, and `l10n_am_demo`.
+7. Upgrade `l10n_am`, `l10n_am_tax`, `l10n_am_external_finance`, `l10n_am_bank_import`, `l10n_am_einvoice`, `l10n_am_ai`, `l10n_am_oc`, `l10n_am_release`, and `l10n_am_demo`.
 8. Verify installed state and custom tables.
 9. Run chart-template file integrity validation and the UI-backed rollback-only Armenia company chart-load proof once chart data changes.
 10. Run import parser tests once parsers exist.
@@ -904,18 +1091,19 @@ odoo_armenia_dev
 Reinstall or upgrade Armenia modules:
 
 ```bash
-docker compose exec -T odoo odoo -d odoo_armenia_dev -u l10n_am,l10n_am_tax,l10n_am_external_finance,l10n_am_bank_import,l10n_am_einvoice,l10n_am_ai,l10n_am_release,l10n_am_demo --stop-after-init --no-http
+docker compose exec -T odoo odoo -d odoo_armenia_dev -u l10n_am,l10n_am_tax,l10n_am_external_finance,l10n_am_bank_import,l10n_am_einvoice,l10n_am_ai,l10n_am_oc,l10n_am_release,l10n_am_demo --stop-after-init --no-http
 ```
 
 Check module state:
 
 ```bash
-docker compose exec -T db psql -U odoo -d odoo_armenia_dev -c "select name, state from ir_module_module where name in ('account','l10n_am','l10n_am_tax','l10n_am_ai','l10n_am_external_finance','l10n_am_bank_import','l10n_am_einvoice','l10n_am_release','l10n_am_demo') order by name;"
+docker compose exec -T db psql -U odoo -d odoo_armenia_dev -c "select name, state from ir_module_module where name in ('account','l10n_am','l10n_am_tax','l10n_am_ai','l10n_am_external_finance','l10n_am_bank_import','l10n_am_einvoice','l10n_am_oc','l10n_am_release','l10n_am_demo') order by name;"
 ```
 
 Check draft Armenia chart-template files and readiness gates:
 
 ```bash
+./tools/odoo_upstream_release_channel.py --json-out docs/odoo-armenia-upstream-release-channel-latest.json --markdown-out docs/odoo-armenia-upstream-release-channel-latest.md
 ./tools/odoo_module_catalog.py --json-out docs/odoo-armenia-module-catalog-latest.json --markdown-out docs/odoo-armenia-module-catalog-latest.md
 ./tools/odoo_armenia_sync_check.py --json-out docs/odoo-armenia-sync-check-latest.json --markdown-out docs/odoo-armenia-sync-check-latest.md
 ```
@@ -960,6 +1148,12 @@ env.cr.commit()
 for packet in packets:
     print(packet.chart_template_code, packet.state, packet.account_template_rows, packet.tax_template_rows, packet.missing_required_code_count, packet.account_account_count_delta, packet.account_tax_count_delta, packet.journal_posting_attempted)
 PY
+```
+
+Check the read-only chart replacement checklist:
+
+```bash
+docker compose exec -T db psql -U odoo -d odoo_armenia_dev -c "select chart_template_code, proof_state, packet_state, development_replacement_proven, production_replacement_ready, account_count, tax_count, pos_receivable_code, rollback_confirmed, next_action from l10n_am_chart_replacement_checklist_line;"
 ```
 
 Check Armenia AI source registry:

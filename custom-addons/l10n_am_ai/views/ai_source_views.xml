@@ -155,6 +155,112 @@
             </field>
         </record>
 
+        <record id="ai_rag_ingestion_checklist_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.ai.rag.ingestion.checklist.line.list</field>
+            <field name="model">l10n_am.ai.rag.ingestion.checklist.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="authority_rank"/>
+                    <field name="name"/>
+                    <field name="url"/>
+                    <field name="packet_state"/>
+                    <field name="owner_approval_status"/>
+                    <field name="legal_review_status"/>
+                    <field name="robots_review_status"/>
+                    <field name="storage_policy"/>
+                    <field name="crawl_policy"/>
+                    <field name="index_policy"/>
+                    <field name="source_readiness_status"/>
+                    <field name="blocker_count"/>
+                    <field name="next_action"/>
+                    <field name="safe_to_ingest"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ai_rag_ingestion_checklist_line_form" model="ir.ui.view">
+            <field name="name">l10n_am.ai.rag.ingestion.checklist.line.form</field>
+            <field name="model">l10n_am.ai.rag.ingestion.checklist.line</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="source_id"/>
+                                <field name="packet_id"/>
+                                <field name="name"/>
+                                <field name="url"/>
+                                <field name="source_type"/>
+                                <field name="authority_rank"/>
+                            </group>
+                            <group>
+                                <field name="active"/>
+                                <field name="source_readiness_status"/>
+                                <field name="approval_status"/>
+                                <field name="packet_state"/>
+                                <field name="blocker_count"/>
+                                <field name="safe_to_ingest"/>
+                            </group>
+                        </group>
+                        <group string="Approval Policy">
+                            <group>
+                                <field name="owner_approval_status"/>
+                                <field name="legal_review_status"/>
+                                <field name="robots_review_status"/>
+                                <field name="pii_policy_status"/>
+                                <field name="copyright_policy_status"/>
+                            </group>
+                            <group>
+                                <field name="storage_policy"/>
+                                <field name="crawl_policy"/>
+                                <field name="index_policy"/>
+                                <field name="source_write_applied"/>
+                                <field name="crawl_allowed"/>
+                                <field name="index_allowed"/>
+                            </group>
+                        </group>
+                        <group string="Safety">
+                            <field name="crawl_attempted"/>
+                            <field name="index_attempted"/>
+                            <field name="model_calls_attempted"/>
+                            <field name="credentials_stored"/>
+                            <field name="accounting_record_mutation_allowed"/>
+                            <field name="journal_posting_allowed"/>
+                            <field name="filing_submission_allowed"/>
+                        </group>
+                        <group>
+                            <field name="next_action"/>
+                            <field name="action_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_rag_ingestion_checklist_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.ai.rag.ingestion.checklist.line.search</field>
+            <field name="model">l10n_am.ai.rag.ingestion.checklist.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="url"/>
+                    <field name="source_type"/>
+                    <field name="packet_state"/>
+                    <field name="next_action"/>
+                    <filter name="blocked" string="Blocked" domain="[('safe_to_ingest', '=', False)]"/>
+                    <filter name="safe_to_ingest" string="Safe to Ingest" domain="[('safe_to_ingest', '=', True)]"/>
+                    <filter name="missing_packet" string="Missing Packet" domain="[('packet_state', '=', 'missing_packet')]"/>
+                    <filter name="owner_approval" string="Owner Approval" domain="[('next_action', '=', 'owner_approval')]"/>
+                    <filter name="legal_review" string="Legal Review" domain="[('next_action', '=', 'legal_review')]"/>
+                    <group name="groupby">
+                        <filter name="group_source_type" string="Source Type" context="{'group_by': 'source_type'}"/>
+                        <filter name="group_next_action" string="Next Action" context="{'group_by': 'next_action'}"/>
+                        <filter name="group_packet_state" string="Packet State" context="{'group_by': 'packet_state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
         <record id="ai_memory_reference_list" model="ir.ui.view">
             <field name="name">l10n_am.ai.memory.reference.list</field>
             <field name="model">l10n_am.ai.memory.reference</field>
@@ -808,6 +914,13 @@
             <field name="code">action = env['l10n_am.ai.source.approval.packet'].action_generate_source_approval_packets()</field>
         </record>
 
+        <record id="ai_rag_ingestion_checklist_line_action" model="ir.actions.act_window">
+            <field name="name">Armenia AI RAG Ingestion Checklist</field>
+            <field name="res_model">l10n_am.ai.rag.ingestion.checklist.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="ai_rag_ingestion_checklist_line_search"/>
+        </record>
+
         <record id="ai_backend_action" model="ir.actions.act_window">
             <field name="name">Armenia AI Backends</field>
             <field name="res_model">l10n_am.ai.backend</field>
@@ -906,6 +1019,12 @@
                   action="ai_source_approval_packet_action"
                   groups="account.group_account_manager"
                   sequence="12"/>
+        <menuitem id="ai_rag_ingestion_checklist_line_menu"
+                  name="RAG Ingestion Checklist"
+                  parent="ai_copilot_menu"
+                  action="ai_rag_ingestion_checklist_line_action"
+                  groups="account.group_account_manager"
+                  sequence="13"/>
         <menuitem id="ai_backend_menu"
                   name="Backend Candidates"
                   parent="ai_copilot_menu"

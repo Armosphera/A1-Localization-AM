@@ -35,8 +35,8 @@
       "source": "custom",
       "summary": "Armenian numbered chart of accounts, taxes, fiscal positions.",
       "template_file_count": 6,
-      "test_file_count": 2,
-      "version": "0.2.4"
+      "test_file_count": 3,
+      "version": "0.2.5"
     },
     {
       "addon_root": "custom-addons",
@@ -70,8 +70,8 @@
       "source": "custom",
       "summary": "Armenian accounting and tax copilot facade with multi-provider RAG.",
       "template_file_count": 0,
-      "test_file_count": 7,
-      "version": "0.7.0"
+      "test_file_count": 8,
+      "version": "0.8.0"
     },
     {
       "addon_root": "custom-addons",
@@ -80,7 +80,7 @@
       "auto_install": false,
       "category": "Accounting/Localizations",
       "countries": [],
-      "data_file_count": 11,
+      "data_file_count": 13,
       "demo_file_count": 0,
       "depends": [
         "l10n_am",
@@ -106,8 +106,8 @@
       "source": "custom",
       "summary": "Read-only source-of-record import lane for external trial balance and general ledger data.",
       "template_file_count": 0,
-      "test_file_count": 10,
-      "version": "0.13.0"
+      "test_file_count": 15,
+      "version": "0.18.1"
     },
     {
       "addon_root": "custom-addons",
@@ -227,6 +227,40 @@
       "data_file_count": 3,
       "demo_file_count": 0,
       "depends": [
+        "l10n_am"
+      ],
+      "display_name": "Armenia - Operator Checklist",
+      "has_account_template_csv": false,
+      "has_country_metadata": false,
+      "has_report_files": false,
+      "has_tax_report_data": false,
+      "has_tax_template_csv": false,
+      "has_template_dir": false,
+      "has_tests": true,
+      "has_wizard_dir": false,
+      "installable": true,
+      "is_accounting_localization": true,
+      "is_l10n": true,
+      "manifest": "custom-addons/l10n_am_oc/__manifest__.py",
+      "manifest_error": "",
+      "module": "l10n_am_oc",
+      "path": "custom-addons/l10n_am_oc",
+      "source": "custom",
+      "summary": "Runtime tracker for owner-action items across the Odoo Arm project.",
+      "template_file_count": 0,
+      "test_file_count": 1,
+      "version": "0.15.0"
+    },
+    {
+      "addon_root": "custom-addons",
+      "application": false,
+      "asset_bundle_count": 0,
+      "auto_install": false,
+      "category": "Accounting/Localizations",
+      "countries": [],
+      "data_file_count": 3,
+      "demo_file_count": 0,
+      "depends": [
         "l10n_am",
         "l10n_am_external_finance",
         "l10n_am_ai",
@@ -312,7 +346,7 @@
     "upstream_module_inventory": "pass",
     "upstream_worktree_clean": "pass"
   },
-  "generated_at": "2026-07-03T21:40:07.034322+00:00",
+  "generated_at": "2026-07-04T04:13:35.357399+00:00",
   "git": {
     "errors": {
       "dirty": "",
@@ -320,9 +354,9 @@
       "remote_head": ""
     },
     "local_branch": "19.0",
-    "local_commit": "b3b8e0fdba75554d9a550d876b199b81d4de46fe\t2026-07-03T17:01:56Z\t[CLA] Sign Odoo Individual CLA for Adrien Didot (Adridot)",
-    "local_head": "b3b8e0fdba75554d9a550d876b199b81d4de46fe",
-    "remote_19_head": "b3b8e0fdba75554d9a550d876b199b81d4de46fe",
+    "local_commit": "8ee78c39f48b2f501a45cdfffca76b23d8656a51\t2026-07-03T19:25:43Z\t[FIX] base: user can set defaults for writeable fields",
+    "local_head": "8ee78c39f48b2f501a45cdfffca76b23d8656a51",
+    "remote_19_head": "8ee78c39f48b2f501a45cdfffca76b23d8656a51",
     "remote_check_ok": true,
     "synchronized_with_remote_19": true,
     "upstream_dirty_paths": [],
@@ -626,6 +660,19 @@
         },
         {
           "depends": [
+            "l10n_am"
+          ],
+          "missing": [],
+          "module": "l10n_am_oc",
+          "resolved": [
+            {
+              "module": "l10n_am",
+              "source": "custom"
+            }
+          ]
+        },
+        {
+          "depends": [
             "l10n_am",
             "l10n_am_external_finance",
             "l10n_am_ai",
@@ -686,10 +733,10 @@
           ]
         }
       ],
-      "expected_module_count": 8,
+      "expected_module_count": 9,
       "missing_dependencies": [],
       "missing_expected_modules": [],
-      "module_count": 8
+      "module_count": 9
     },
     "upstream": {
       "account_template_csv_count": 98,

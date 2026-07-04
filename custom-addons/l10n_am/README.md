@@ -29,6 +29,12 @@ candidate can be created. Once you have a CPA-approved chart, use:
    `data/template/account.account-am.csv` should be regenerated
    (Sam-managed).
 
+The read-only `Chart Replacement Checklist` combines the latest
+chart-load proof and approval packet. In the current development state
+it proves the `am` template loads as Armenia's replacement chart, while
+production replacement stays blocked until accountant, CPA, tax-mapping,
+and source-reference approvals are supplied.
+
 ## Chart-template payload
 
 | Element | Count | Status |
@@ -80,6 +86,7 @@ l10n_am/
 │   ├── __init__.py
 │   ├── chart_approval_packet.py  (accountant approval gate)
 │   ├── chart_load_proof.py       (rollback-only chart-loader proof)
+│   ├── chart_replacement_checklist.py (read-only replacement evidence)
 │   ├── chart_source.py           (preserved review-lane validator)
 │   ├── tax_report_mapping.py     (CPA-reviewable tax report mapping catalog)
 │   └── template_am.py            (chart template registration)
@@ -93,6 +100,7 @@ l10n_am/
 │   └── ir.model.access.csv
 └── tests/
     ├── __init__.py
+    ├── test_chart_replacement_checklist.py
     └── test_chart_template.py
 ```
 
@@ -162,9 +170,24 @@ PY
 The same packet is visible under
 `Armenia Chart Review > Chart Approval Packets`.
 
+Read-only chart replacement checklist:
+
+```bash
+docker compose exec -T db psql -U odoo -d odoo_armenia_dev -c "
+  SELECT chart_template_code, proof_state, packet_state,
+         development_replacement_proven, production_replacement_ready,
+         account_count, tax_count, pos_receivable_code,
+         rollback_confirmed, next_action
+  FROM l10n_am_chart_replacement_checklist_line;
+"
+```
+
+The same checklist is visible under
+`Armenia Chart Review > Chart Replacement Checklist`.
+
 Expected after upgrade:
 
-* `l10n_am` row in `ir_module_module` shows version `0.2.4`, state
+* `l10n_am` row in `ir_module_module` shows version `0.2.5`, state
   `installed`, `latest_version` matches.
 * Sync checker reports 92 accounts, 24 groups, 4 tax groups, 4 taxes,
   and 2 fiscal positions in `data/template/`.
@@ -175,6 +198,10 @@ Expected after upgrade:
   template rows, 0 missing required codes, 0 account/tax deltas, and
   no journal posting attempted while remaining blocked until approvals
   and source references are supplied.
+* Chart replacement checklist reports 1 row, development replacement
+  proven, production replacement not ready, 101 proof-loaded accounts,
+  4 taxes, POS receivable `1310`, rollback confirmed, zero accounting
+  deltas, and next action `accountant_approval`.
 * Tax report mapping catalog shows 11 metadata-only rows across VAT,
   profit tax, and employee income-tax withholding. All rows remain
   `needs_cpa_review`, `metadata_only`, and block production.
@@ -198,4 +225,5 @@ Expected after upgrade:
 
 * `l10n_am_ai` — Armenian-aware AI/RAG copilot.
 * `l10n_am_external_finance` — Source-of-record importer.
-* Future: `l10n_am_tax`, `l10n_am_einvoice`, `l10n_am_bank_import`.
+* `l10n_am_tax`, `l10n_am_einvoice`, `l10n_am_bank_import` —
+  installed draft/review lanes for tax, e-invoicing, and bank import.

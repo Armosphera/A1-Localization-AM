@@ -5,6 +5,50 @@ This folder holds the Odoo Armenia implementation plan, current research notes, 
 - `odoo-armenia-implementation-plan-20260703.md` is the main design and evidence snapshot.
 - `odoo-armenia-module-catalog-latest.md` is the latest read-only upstream/custom Odoo module catalog.
 - `odoo-armenia-module-catalog-latest.json` is the same catalog in machine-readable form.
+- `odoo-armenia-upstream-release-channel-latest.md` is the latest read-only proof of Odoo Community `19.0` tracking plus SaaS 19.x release/branch watch status.
+- `odoo-armenia-upstream-release-channel-latest.json` is the same release-channel proof in machine-readable form.
+- `odoo-armenia-reference-localization-catalog-latest.md` is the read-only catalog comparing Armenia against Odoo France, Germany, Saudi, Saudi EDI, and GCC invoice localization patterns.
+- `odoo-armenia-reference-localization-catalog-latest.json` is the same reference-localization catalog in machine-readable form.
 - `odoo-armenia-sync-check-latest.md` is the latest human-readable upstream/install/readiness check.
 - `odoo-armenia-sync-check-latest.json` is the same check in machine-readable form.
+- `odoo-armenia-first-source-answer-packet-latest.md` is the focused blank first-source operator question packet.
+- `odoo-armenia-first-source-answer-packet-latest.json` is the same first-source packet in machine-readable form.
+- `odoo-armenia-first-source-answer-validation-latest.md` is the no-body validation summary for the focused first-source packet.
+- `odoo-armenia-first-source-answer-validation-latest.json` is the same validation metadata in machine-readable form.
+- `odoo-armenia-ai-copilot-path-answer-packet-latest.md` is the focused blank owner/provider AI copilot path packet.
+- `odoo-armenia-ai-copilot-path-answer-packet-latest.json` is the same AI copilot path packet in machine-readable form.
+- `odoo-armenia-ai-copilot-path-answer-validation-latest.md` is the no-body validation summary for the focused AI copilot path packet.
+- `odoo-armenia-ai-copilot-path-answer-validation-latest.json` is the same validation metadata in machine-readable form.
+- `odoo-armenia-ai-bridge-fallback-catalog-latest.md` is the filesystem-only proof that the Odoo Enterprise AI bridge and Community Armenian RAG fallback are both seeded, read-only, and owner-gated.
+- `odoo-armenia-ai-bridge-fallback-catalog-latest.json` is the same AI bridge/fallback catalog in machine-readable form.
+- `odoo-armenia-ai-hf-model-catalog-latest.md` is the metadata-only Hugging Face model catalog for the ATE-2/Tweeties open-source copilot fallback.
+- `odoo-armenia-ai-hf-model-catalog-latest.json` is the same AI model catalog in machine-readable form.
+- `odoo-armenia-rag-source-policy-answer-packet-latest.md` is the focused blank owner/legal RAG source-policy packet.
+- `odoo-armenia-rag-source-policy-answer-packet-latest.json` is the same RAG source-policy packet in machine-readable form.
+- `odoo-armenia-rag-source-policy-answer-validation-latest.md` is the no-body validation summary for the focused RAG source-policy packet.
+- `odoo-armenia-rag-source-policy-answer-validation-latest.json` is the same validation metadata in machine-readable form.
+- `odoo-armenia-chart-approval-answer-packet-latest.md` is the focused blank accountant/CPA Armenian chart approval packet.
+- `odoo-armenia-chart-approval-answer-packet-latest.json` is the same chart approval packet in machine-readable form.
+- `odoo-armenia-chart-approval-answer-validation-latest.md` is the no-body validation summary for the focused chart approval packet.
+- `odoo-armenia-chart-approval-answer-validation-latest.json` is the same validation metadata in machine-readable form.
+- `odoo-armenia-tax-einvoice-answer-packet-latest.md` is the focused blank CPA/SRC tax and e-invoice review packet.
+- `odoo-armenia-tax-einvoice-answer-packet-latest.json` is the same tax/e-invoice packet in machine-readable form.
+- `odoo-armenia-tax-einvoice-answer-validation-latest.md` is the no-body validation summary for the focused tax/e-invoice packet.
+- `odoo-armenia-tax-einvoice-answer-validation-latest.json` is the same validation metadata in machine-readable form.
+- `odoo-armenia-answer-body-storage-policy-answer-packet-latest.md` is the focused blank answer-body storage policy packet.
+- `odoo-armenia-answer-body-storage-policy-answer-packet-latest.json` is the same answer-body storage policy packet in machine-readable form.
+- `odoo-armenia-answer-body-storage-policy-answer-validation-latest.md` is the no-body validation summary for the focused answer-body storage policy packet.
+- `odoo-armenia-answer-body-storage-policy-answer-validation-latest.json` is the same validation metadata in machine-readable form.
+- `odoo-armenia-focused-owner-answer-packet-coverage-latest.md` is the metadata-only coverage proof across all focused owner-answer packets.
+- `odoo-armenia-focused-owner-answer-packet-coverage-latest.json` is the same focused packet coverage proof in machine-readable form.
+- `odoo-armenia-first-source-bundle-bridge-latest.md` is the redacted first-source packet to operator-bundle bridge summary.
+- `odoo-armenia-first-source-bundle-bridge-latest.json` is the same bridge metadata in machine-readable form.
+- `odoo-armenia-first-source-intake-projection-latest.md` is the redacted projection from the first-source packet to the External Finance source-answer import payload shape.
+- `odoo-armenia-first-source-intake-projection-latest.json` is the same projection metadata in machine-readable form.
+- `odoo-armenia-external-source-adapter-catalog-latest.md` is the metadata-only adapter contract proving Armenian software, 1C, UAE, and generic source lanes have safe profile/template/package/TB/GL alias coverage.
+- `odoo-armenia-external-source-adapter-catalog-latest.json` is the same adapter catalog in machine-readable form.
+- `odoo-armenia-external-source-of-record-catalog-latest.md` is the filesystem-only proof that the external-finance lane can serve as the no-posting reporting source of record.
+- `odoo-armenia-external-source-of-record-catalog-latest.json` is the same source-of-record catalog in machine-readable form.
+- `odoo-armenia-external-file-header-preflight-latest.md` is the metadata-only TB/GL header preflight for Armenian software, 1C, UAE, and generic starter exports.
+- `odoo-armenia-external-file-header-preflight-latest.json` is the same header preflight in machine-readable form.
 - `external-trial-balance-sample.csv` and `external-general-ledger-sample.csv` are balanced manual import samples.

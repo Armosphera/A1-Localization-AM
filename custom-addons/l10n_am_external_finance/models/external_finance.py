@@ -842,6 +842,69 @@ class ArmeniaExternalSourceProfile(models.Model):
             "target": "current",
         }
 
+    def action_open_header_preflight_wizard(self):
+        self.ensure_one()
+        default_import_kind = self.import_mode if self.import_mode != "both" else "trial_balance"
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External File Header Preflight"),
+            "res_model": "l10n_am.external.file.header.preflight.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_profile_id": self.id,
+                "default_import_kind": default_import_kind,
+            },
+        }
+
+    def action_open_sample_preflight_wizard(self):
+        self.ensure_one()
+        default_import_kind = self.import_mode if self.import_mode != "both" else "trial_balance"
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External File Sample Preflight"),
+            "res_model": "l10n_am.external.file.sample.preflight.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_profile_id": self.id,
+                "default_import_kind": default_import_kind,
+            },
+        }
+
+    def _ensure_manual_import_allowed(self, import_kind):
+        self.ensure_one()
+        if import_kind not in self._get_import_kinds_for_column_maps():
+            import_labels = dict(self._fields["import_mode"].selection)
+            raise UserError(_(
+                "This source profile is configured for %(profile_mode)s, not %(import_kind)s imports.",
+                profile_mode=import_labels.get(self.import_mode, self.import_mode),
+                import_kind=import_labels.get(import_kind, import_kind),
+            ))
+        if self.allow_odoo_journal_posting:
+            raise UserError(_(
+                "This read-only import wizard cannot run while Odoo journal posting is enabled on the source profile."
+            ))
+
+        if self.source_of_record_role != "primary_external" or self.expected_import_frequency == "on_demand":
+            return True
+
+        self.env.flush_all()
+        checklist = self.env["l10n_am.external.daily.import.checklist.line"].sudo().search([
+            ("profile_id", "=", self.id),
+        ], limit=1)
+        if not checklist:
+            raise UserError(_(
+                "Daily import is not safe for this source profile yet: no daily import checklist row is available."
+            ))
+        if not checklist.safe_to_import:
+            raise UserError(_(
+                "Daily import is not safe for this source profile yet (%(status)s): %(message)s",
+                status=checklist.action_status or _("unknown"),
+                message=checklist.action_message or _("Review the daily import checklist before importing."),
+            ))
+        return True
+
     @api.model
     def _cron_check_stale_profiles(self):
         """Daily cron entrypoint: re-evaluate freshness on every primary profile.
@@ -2819,6 +2882,213 @@ class ArmeniaExternalDailyChecklistProof(models.Model):
         }
 
 
+class ArmeniaExternalSourceRecordBlockerProof(models.Model):
+    _name = "l10n_am.external.source.record.blocker.proof"
+    _description = "Armenia External Source Record Blocker Proof"
+    _order = "run_at desc, id desc"
+
+    name = fields.Char(required=True, default=lambda self: _("External source record blocker proof"))
+    run_at = fields.Datetime(required=True, default=fields.Datetime.now, readonly=True)
+    company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company, readonly=True)
+    state = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("passed", "Passed"),
+            ("failed", "Failed"),
+        ],
+        required=True,
+        default="draft",
+        readonly=True,
+    )
+    primary_source_profile_rows = fields.Integer(readonly=True)
+    checklist_rows = fields.Integer(readonly=True)
+    collect_first_source_answers_rows = fields.Integer(readonly=True)
+    complete_source_answers_rows = fields.Integer(readonly=True)
+    owner_review_rows = fields.Integer(readonly=True)
+    import_first_dataset_rows = fields.Integer(readonly=True)
+    import_due_rows = fields.Integer(readonly=True)
+    review_statement_summary_rows = fields.Integer(readonly=True)
+    ready_rows = fields.Integer(readonly=True)
+    operator_action_rows = fields.Integer(readonly=True)
+    not_operator_action_rows = fields.Integer(readonly=True)
+    answer_needed_rows = fields.Integer(readonly=True)
+    import_needed_rows = fields.Integer(readonly=True)
+    safe_to_import_rows = fields.Integer(readonly=True)
+    package_backed_rows = fields.Integer(readonly=True)
+    unsafe_rows = fields.Integer(readonly=True)
+    source_intake_rows = fields.Integer(readonly=True)
+    ready_source_intake_rows = fields.Integer(readonly=True)
+    profile_created_source_intake_rows = fields.Integer(readonly=True)
+    missing_answer_source_intake_rows = fields.Integer(readonly=True)
+    freshness_missing_rows = fields.Integer(readonly=True)
+    freshness_stale_rows = fields.Integer(readonly=True)
+    freshness_current_rows = fields.Integer(readonly=True)
+    reporting_ready_rows = fields.Integer(readonly=True)
+    source_profile_count_delta = fields.Integer(readonly=True)
+    source_intake_count_delta = fields.Integer(readonly=True)
+    import_run_count_delta = fields.Integer(readonly=True)
+    import_batch_count_delta = fields.Integer(readonly=True)
+    import_line_count_delta = fields.Integer(readonly=True)
+    account_move_count_delta = fields.Integer(readonly=True)
+    account_move_line_count_delta = fields.Integer(readonly=True)
+    cleanup_confirmed = fields.Boolean(readonly=True)
+    journal_posting_attempted = fields.Boolean(readonly=True, default=False)
+    result_message = fields.Text(readonly=True)
+
+    @api.model
+    def action_run_source_record_blocker_proof(self):
+        proof = self.sudo().create({
+            "name": _("External source record blocker proof %(date)s", date=fields.Datetime.now()),
+            "run_at": fields.Datetime.now(),
+            "company_id": self.env.company.id,
+        })
+        try:
+            proof._execute_source_record_blocker_proof()
+        except Exception as exc:
+            proof.write({
+                "state": "failed",
+                "result_message": _("Source record blocker proof failed: %(error)s", error=str(exc)),
+            })
+            raise
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Source Record Blocker Proof"),
+            "res_model": proof._name,
+            "res_id": proof.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_run_again(self):
+        return self.env[self._name].action_run_source_record_blocker_proof()
+
+    def _execute_source_record_blocker_proof(self):
+        self.ensure_one()
+        before = self._snapshot_counts()
+        company_domain = [("company_id", "=", self.company_id.id)]
+        primary_domain = company_domain + [
+            ("source_of_record_role", "=", "primary_external"),
+            ("active", "=", True),
+        ]
+        profiles = self.env["l10n_am.external.source.profile"].sudo().search(primary_domain)
+        checklist_rows = self.env["l10n_am.external.daily.import.checklist.line"].sudo().search([
+            ("company_id", "=", self.company_id.id),
+            ("source_of_record_role", "=", "primary_external"),
+        ])
+        source_intakes = self.env["l10n_am.external.source.intake"].sudo().search(company_domain)
+        operator_action_statuses = {
+            "collect_first_source_answers",
+            "complete_source_answers",
+            "owner_review_source_intake",
+            "import_first_dataset",
+            "import_due",
+            "review_statement_summary",
+            "ready",
+        }
+        operator_action_rows = checklist_rows.filtered(
+            lambda row: row.action_status in operator_action_statuses
+        )
+        unsafe_rows = checklist_rows.filtered(
+            lambda row: row.action_status == "unsafe_configuration" or row.allow_odoo_journal_posting
+        )
+        write_values = {
+            "primary_source_profile_rows": len(profiles),
+            "checklist_rows": len(checklist_rows),
+            "collect_first_source_answers_rows": len(
+                checklist_rows.filtered(lambda row: row.action_status == "collect_first_source_answers")
+            ),
+            "complete_source_answers_rows": len(
+                checklist_rows.filtered(lambda row: row.action_status == "complete_source_answers")
+            ),
+            "owner_review_rows": len(
+                checklist_rows.filtered(lambda row: row.action_status == "owner_review_source_intake")
+            ),
+            "import_first_dataset_rows": len(
+                checklist_rows.filtered(lambda row: row.action_status == "import_first_dataset")
+            ),
+            "import_due_rows": len(checklist_rows.filtered(lambda row: row.action_status == "import_due")),
+            "review_statement_summary_rows": len(
+                checklist_rows.filtered(lambda row: row.action_status == "review_statement_summary")
+            ),
+            "ready_rows": len(checklist_rows.filtered(lambda row: row.action_status == "ready")),
+            "operator_action_rows": len(operator_action_rows),
+            "not_operator_action_rows": len(checklist_rows - operator_action_rows),
+            "answer_needed_rows": len(checklist_rows.filtered("answer_needed")),
+            "import_needed_rows": len(checklist_rows.filtered("import_needed")),
+            "safe_to_import_rows": len(checklist_rows.filtered("safe_to_import")),
+            "package_backed_rows": len(
+                checklist_rows.filtered(lambda row: row.onboarding_package_id and row.has_starter_csv)
+            ),
+            "unsafe_rows": len(unsafe_rows),
+            "source_intake_rows": len(source_intakes),
+            "ready_source_intake_rows": len(
+                source_intakes.filtered(lambda intake: intake.readiness_status == "ready_for_profile")
+            ),
+            "profile_created_source_intake_rows": len(
+                source_intakes.filtered(lambda intake: intake.readiness_status == "profile_created")
+            ),
+            "missing_answer_source_intake_rows": len(
+                source_intakes.filtered(lambda intake: intake.readiness_status == "missing_answers")
+            ),
+            "freshness_missing_rows": len(
+                checklist_rows.filtered(lambda row: row.freshness_status == "missing")
+            ),
+            "freshness_stale_rows": len(
+                checklist_rows.filtered(lambda row: row.freshness_status == "stale")
+            ),
+            "freshness_current_rows": len(
+                checklist_rows.filtered(lambda row: row.freshness_status == "current")
+            ),
+            "reporting_ready_rows": len(checklist_rows.filtered("reporting_ready")),
+        }
+        after = self._snapshot_counts()
+        cleanup_deltas = {
+            "source_profile_count_delta": after["source_profiles"] - before["source_profiles"],
+            "source_intake_count_delta": after["source_intakes"] - before["source_intakes"],
+            "import_run_count_delta": after["import_runs"] - before["import_runs"],
+            "import_batch_count_delta": after["import_batches"] - before["import_batches"],
+            "import_line_count_delta": after["import_lines"] - before["import_lines"],
+            "account_move_count_delta": after["account_moves"] - before["account_moves"],
+            "account_move_line_count_delta": after["account_move_lines"] - before["account_move_lines"],
+        }
+        cleanup_confirmed = all(delta == 0 for delta in cleanup_deltas.values())
+        proof_ok = (
+            cleanup_confirmed
+            and write_values["primary_source_profile_rows"] > 0
+            and write_values["checklist_rows"] >= write_values["primary_source_profile_rows"]
+            and write_values["package_backed_rows"] >= write_values["primary_source_profile_rows"]
+            and write_values["operator_action_rows"] == write_values["checklist_rows"]
+            and write_values["not_operator_action_rows"] == 0
+            and write_values["unsafe_rows"] == 0
+        )
+        self.write({
+            **write_values,
+            **cleanup_deltas,
+            "cleanup_confirmed": cleanup_confirmed,
+            "journal_posting_attempted": False,
+            "state": "passed" if proof_ok else "failed",
+            "result_message": _(
+                "Source record blocker proof %(state)s. Current external-source rows are explicit, package-backed, and read-only: %(cleanup)s.",
+                state="passed" if proof_ok else "failed",
+                cleanup=cleanup_confirmed,
+            ),
+        })
+        if not proof_ok:
+            raise UserError(_("External source record blocker proof failed. Open the proof record for counters."))
+        return True
+
+    def _snapshot_counts(self):
+        return {
+            "source_profiles": self.env["l10n_am.external.source.profile"].sudo().search_count([]),
+            "source_intakes": self.env["l10n_am.external.source.intake"].sudo().search_count([]),
+            "import_runs": self.env["l10n_am.external.import.run"].sudo().search_count([]),
+            "import_batches": self.env["l10n_am.external.import.batch"].sudo().search_count([]),
+            "import_lines": self.env["l10n_am.external.import.line"].sudo().search_count([]),
+            "account_moves": self.env["account.move"].sudo().search_count([]),
+            "account_move_lines": self.env["account.move.line"].sudo().search_count([]),
+        }
+
+
 class ArmeniaExternalTrialBalanceReportLine(models.Model):
     _name = "l10n_am.external.trial.balance.report.line"
     _description = "Armenia External Trial Balance Reporting Line"
@@ -3638,6 +3908,225 @@ class ArmeniaExternalDailyImportChecklistLine(models.Model):
                 FROM checklist
             )
         """)
+
+
+class ArmeniaExternalFirstSourceRequestLine(models.Model):
+    _name = "l10n_am.external.first.source.request.line"
+    _description = "Armenia External First Source Answer Request"
+    _auto = False
+    _order = "request_status, source_family, profile_id"
+
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        readonly=True,
+    )
+    import_mode = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        readonly=True,
+    )
+    expected_import_frequency = fields.Selection(
+        [
+            ("daily", "Daily"),
+            ("weekly", "Weekly"),
+            ("monthly", "Monthly"),
+            ("on_demand", "On demand"),
+        ],
+        readonly=True,
+    )
+    action_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("unsafe_configuration", "Unsafe configuration"),
+            ("missing_onboarding_package", "Missing onboarding package"),
+            ("collect_first_source_answers", "Collect first source answers"),
+            ("complete_source_answers", "Complete source answers"),
+            ("owner_review_source_intake", "Owner review source intake"),
+            ("import_first_dataset", "Import first dataset"),
+            ("import_due", "Import due"),
+            ("review_statement_summary", "Review statement summary"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    request_status = fields.Selection(
+        [
+            ("collect_answers", "Collect answers"),
+            ("complete_answers", "Complete answers"),
+            ("owner_review", "Owner review"),
+            ("import_ready", "Import ready"),
+            ("not_ready", "Not ready"),
+            ("not_required", "Not required"),
+        ],
+        readonly=True,
+    )
+    request_message = fields.Char(readonly=True)
+    onboarding_package_id = fields.Many2one("l10n_am.external.onboarding.package", readonly=True)
+    answer_template_id = fields.Many2one("l10n_am.external.source.answer.template", readonly=True)
+    question_count = fields.Integer(readonly=True)
+    required_question_count = fields.Integer(readonly=True)
+    blocking_question_count = fields.Integer(readonly=True)
+    family_guidance_count = fields.Integer(readonly=True)
+    trial_balance_template_header_count = fields.Integer(readonly=True)
+    general_ledger_template_header_count = fields.Integer(readonly=True)
+    required_answer_fields = fields.Text(readonly=True)
+    has_answer_template = fields.Boolean(readonly=True)
+    has_starter_csv = fields.Boolean(readonly=True)
+    answer_needed = fields.Boolean(readonly=True)
+    owner_review_needed = fields.Boolean(readonly=True)
+    import_needed = fields.Boolean(readonly=True)
+    safe_to_import = fields.Boolean(readonly=True)
+    creates_source_profile = fields.Boolean(readonly=True)
+    imports_source_rows = fields.Boolean(readonly=True)
+    creates_mappings = fields.Boolean(readonly=True)
+    confirms_batches = fields.Boolean(readonly=True)
+    publishes_reports = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    owner_approval = fields.Boolean(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_first_source_request_line AS (
+                WITH question_fields AS (
+                    SELECT
+                        checklist.profile_id,
+                        string_agg(question.target_field, ', ' ORDER BY question.sequence, question.question_key) AS required_answer_fields
+                    FROM l10n_am_external_daily_import_checklist_line checklist
+                    JOIN l10n_am_external_source_question question
+                        ON question.active
+                       AND question.required_for_profile
+                       AND question.source_family IN ('all', checklist.source_family)
+                       AND (
+                            (
+                                checklist.import_mode = 'both'
+                                AND question.import_mode IN ('both', 'trial_balance', 'general_ledger')
+                            )
+                            OR (
+                                checklist.import_mode != 'both'
+                                AND question.import_mode IN ('both', checklist.import_mode)
+                            )
+                       )
+                    GROUP BY checklist.profile_id
+                )
+                SELECT
+                    checklist.profile_id AS id,
+                    checklist.profile_id,
+                    checklist.company_id,
+                    checklist.source_family,
+                    checklist.import_mode,
+                    checklist.expected_import_frequency,
+                    checklist.action_status,
+                    CASE
+                        WHEN checklist.action_status = 'collect_first_source_answers'
+                        THEN 'collect_answers'
+                        WHEN checklist.action_status = 'complete_source_answers'
+                        THEN 'complete_answers'
+                        WHEN checklist.action_status = 'owner_review_source_intake'
+                        THEN 'owner_review'
+                        WHEN checklist.action_status IN ('import_first_dataset', 'import_due', 'review_statement_summary', 'ready')
+                        THEN 'import_ready'
+                        WHEN checklist.action_status = 'not_required'
+                        THEN 'not_required'
+                        ELSE 'not_ready'
+                    END AS request_status,
+                    CASE
+                        WHEN checklist.action_status = 'collect_first_source_answers'
+                        THEN 'Collect the first filled source-answer JSON before creating a source-intake packet.'
+                        WHEN checklist.action_status = 'complete_source_answers'
+                        THEN 'Complete the missing required answers before owner review.'
+                        WHEN checklist.action_status = 'owner_review_source_intake'
+                        THEN 'Review and approve the filled source-intake packet with the guarded approval wizard.'
+                        WHEN checklist.action_status IN ('import_first_dataset', 'import_due')
+                        THEN 'Approved source metadata exists; collect the first safe TB/GL source export.'
+                        WHEN checklist.action_status = 'review_statement_summary'
+                        THEN 'Confirmed source data exists; review statement classifications before reporting.'
+                        WHEN checklist.action_status = 'ready'
+                        THEN 'The external source is current and reporting-ready.'
+                        WHEN checklist.action_status = 'missing_onboarding_package'
+                        THEN 'Restore the onboarding package before requesting operator answers.'
+                        WHEN checklist.action_status = 'unsafe_configuration'
+                        THEN 'Disable Odoo journal posting before using this external source lane.'
+                        ELSE 'No first-source answer request is required.'
+                    END AS request_message,
+                    checklist.onboarding_package_id,
+                    package.answer_template_id,
+                    coalesce(package.question_count, 0)::integer AS question_count,
+                    coalesce(package.required_question_count, 0)::integer AS required_question_count,
+                    coalesce(package.blocking_question_count, 0)::integer AS blocking_question_count,
+                    coalesce(package.family_guidance_count, 0)::integer AS family_guidance_count,
+                    checklist.trial_balance_template_header_count,
+                    checklist.general_ledger_template_header_count,
+                    coalesce(question_fields.required_answer_fields, '') AS required_answer_fields,
+                    package.answer_template_id IS NOT NULL AS has_answer_template,
+                    checklist.has_starter_csv,
+                    checklist.answer_needed,
+                    checklist.owner_review_needed,
+                    checklist.import_needed,
+                    checklist.safe_to_import,
+                    false AS creates_source_profile,
+                    false AS imports_source_rows,
+                    false AS creates_mappings,
+                    false AS confirms_batches,
+                    false AS publishes_reports,
+                    false AS posts_journals,
+                    false AS owner_approval
+                FROM l10n_am_external_daily_import_checklist_line checklist
+                LEFT JOIN l10n_am_external_onboarding_package package
+                    ON package.id = checklist.onboarding_package_id
+                LEFT JOIN question_fields
+                    ON question_fields.profile_id = checklist.profile_id
+                WHERE checklist.source_of_record_role = 'primary_external'
+            )
+        """)
+
+    def action_open_answer_template(self):
+        self.ensure_one()
+        if not self.answer_template_id:
+            raise UserError(_("No source answer template is linked to this request."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Source Answer Template"),
+            "res_model": "l10n_am.external.source.answer.template",
+            "res_id": self.answer_template_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_onboarding_package(self):
+        self.ensure_one()
+        if not self.onboarding_package_id:
+            raise UserError(_("No onboarding package is linked to this request."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Source Onboarding Package"),
+            "res_model": "l10n_am.external.onboarding.package",
+            "res_id": self.onboarding_package_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_questions(self):
+        self.ensure_one()
+        if not self.answer_template_id:
+            raise UserError(_("No source answer template is linked to this request."))
+        return self.answer_template_id.action_open_questions()
+
+    def action_import_answer_template(self):
+        self.ensure_one()
+        if not self.onboarding_package_id:
+            raise UserError(_("No onboarding package is linked to this request."))
+        return self.onboarding_package_id.action_import_answer_template()
 
 
 class ArmeniaExternalBalanceSheetLine(models.Model):

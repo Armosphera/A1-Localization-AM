@@ -1,7 +1,7 @@
 import hashlib
 import re
 
-from odoo import _, api, fields, models
+from odoo import _, api, fields, models, tools
 from odoo.exceptions import UserError
 
 
@@ -378,6 +378,307 @@ class ArmeniaAISourceApprovalPacket(models.Model):
             _("Retention days: %(days)s", days=self.retention_days),
             self.notes or "",
         ]))
+
+
+class ArmeniaAIRAGIngestionChecklistLine(models.Model):
+    _name = "l10n_am.ai.rag.ingestion.checklist.line"
+    _description = "Armenia AI RAG Ingestion Checklist Line"
+    _auto = False
+    _order = "authority_rank, name, id"
+
+    source_id = fields.Many2one("l10n_am.ai.source", readonly=True)
+    packet_id = fields.Many2one("l10n_am.ai.source.approval.packet", readonly=True)
+    name = fields.Char(readonly=True)
+    url = fields.Char(readonly=True)
+    source_type = fields.Selection(
+        [
+            ("law", "Law or regulation"),
+            ("tax_authority", "Tax authority guidance"),
+            ("court", "Court or practice material"),
+            ("commentary", "Professional commentary"),
+            ("memory", "Approved internal memory"),
+        ],
+        readonly=True,
+    )
+    authority_rank = fields.Integer(readonly=True)
+    active = fields.Boolean(readonly=True)
+    source_readiness_status = fields.Selection(
+        [
+            ("blocked", "Blocked"),
+            ("ready", "Ready for RAG"),
+        ],
+        readonly=True,
+    )
+    approval_status = fields.Selection(
+        [
+            ("pending", "Pending owner approval"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        readonly=True,
+    )
+    packet_state = fields.Selection(
+        [
+            ("missing_packet", "Missing Approval Packet"),
+            ("draft", "Draft"),
+            ("blocked", "Blocked"),
+            ("ready_for_source_update", "Ready for Source Update"),
+            ("applied_to_source", "Applied to Source"),
+            ("rejected", "Rejected"),
+        ],
+        readonly=True,
+    )
+    owner_approval_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        readonly=True,
+    )
+    legal_review_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        readonly=True,
+    )
+    robots_review_status = fields.Selection(
+        [
+            ("pending", "Pending review"),
+            ("allowed", "Allowed"),
+            ("blocked", "Blocked"),
+            ("not_required", "Not required"),
+        ],
+        readonly=True,
+    )
+    storage_policy = fields.Selection(
+        [
+            ("metadata_only", "Metadata only"),
+            ("snippets", "Approved snippets"),
+            ("full_text", "Approved full text"),
+        ],
+        readonly=True,
+    )
+    crawl_policy = fields.Selection(
+        [
+            ("disabled", "Disabled"),
+            ("approved_limited", "Approved limited scope"),
+            ("approved_full_domain", "Approved full domain"),
+        ],
+        readonly=True,
+    )
+    index_policy = fields.Selection(
+        [
+            ("disabled", "Disabled"),
+            ("approved", "Approved"),
+        ],
+        readonly=True,
+    )
+    pii_policy_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        readonly=True,
+    )
+    copyright_policy_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        readonly=True,
+    )
+    source_write_applied = fields.Boolean(readonly=True)
+    crawl_allowed = fields.Boolean(readonly=True)
+    index_allowed = fields.Boolean(readonly=True)
+    crawl_attempted = fields.Boolean(readonly=True)
+    index_attempted = fields.Boolean(readonly=True)
+    model_calls_attempted = fields.Boolean(readonly=True)
+    credentials_stored = fields.Boolean(readonly=True)
+    accounting_record_mutation_allowed = fields.Boolean(readonly=True)
+    journal_posting_allowed = fields.Boolean(readonly=True)
+    filing_submission_allowed = fields.Boolean(readonly=True)
+    safe_to_ingest = fields.Boolean(readonly=True)
+    blocker_count = fields.Integer(readonly=True)
+    next_action = fields.Selection(
+        [
+            ("missing_packet", "Generate approval packet"),
+            ("safety_review", "Review safety flags"),
+            ("owner_approval", "Owner approval"),
+            ("legal_review", "Legal review"),
+            ("robots_review", "Robots/source review"),
+            ("pii_review", "PII policy review"),
+            ("copyright_review", "Copyright policy review"),
+            ("storage_policy", "Storage policy"),
+            ("crawl_policy", "Crawl policy"),
+            ("index_policy", "Index policy"),
+            ("apply_packet", "Apply approved metadata"),
+            ("ready_for_ingestion", "Ready for gated ingestion"),
+        ],
+        readonly=True,
+    )
+    action_message = fields.Text(readonly=True)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        raise UserError(_("RAG ingestion checklist lines are read-only."))
+
+    def write(self, vals):
+        raise UserError(_("RAG ingestion checklist lines are read-only."))
+
+    def unlink(self):
+        raise UserError(_("RAG ingestion checklist lines are read-only."))
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(
+            f"""
+            create or replace view {self._table} as (
+                select
+                    source.id as id,
+                    source.id as source_id,
+                    packet.id as packet_id,
+                    source.name as name,
+                    source.url as url,
+                    source.source_type as source_type,
+                    source.authority_rank as authority_rank,
+                    source.active as active,
+                    source.readiness_status as source_readiness_status,
+                    source.approval_status as approval_status,
+                    coalesce(packet.state, 'missing_packet') as packet_state,
+                    coalesce(packet.owner_approval_status, 'pending') as owner_approval_status,
+                    coalesce(packet.legal_review_status, 'pending') as legal_review_status,
+                    coalesce(packet.robots_review_status, source.robots_review_status) as robots_review_status,
+                    coalesce(packet.storage_policy, source.storage_policy) as storage_policy,
+                    coalesce(
+                        packet.crawl_policy,
+                        case when source.crawl_allowed then 'approved_limited' else 'disabled' end
+                    ) as crawl_policy,
+                    coalesce(
+                        packet.index_policy,
+                        case when source.index_allowed then 'approved' else 'disabled' end
+                    ) as index_policy,
+                    coalesce(packet.pii_policy_status, 'pending') as pii_policy_status,
+                    coalesce(packet.copyright_policy_status, 'pending') as copyright_policy_status,
+                    coalesce(packet.source_write_applied, false) as source_write_applied,
+                    source.crawl_allowed as crawl_allowed,
+                    source.index_allowed as index_allowed,
+                    coalesce(packet.crawl_attempted, false) as crawl_attempted,
+                    coalesce(packet.index_attempted, false) as index_attempted,
+                    coalesce(packet.model_calls_attempted, false) as model_calls_attempted,
+                    coalesce(packet.credentials_stored, false) as credentials_stored,
+                    coalesce(packet.accounting_record_mutation_allowed, false) as accounting_record_mutation_allowed,
+                    coalesce(packet.journal_posting_allowed, false) as journal_posting_allowed,
+                    coalesce(packet.filing_submission_allowed, false) as filing_submission_allowed,
+                    coalesce((
+                        source.active
+                        and source.readiness_status = 'ready'
+                        and source.approval_status = 'approved'
+                        and source.robots_review_status in ('allowed', 'not_required')
+                        and source.storage_policy <> 'metadata_only'
+                        and source.crawl_allowed
+                        and source.index_allowed
+                        and packet.state = 'applied_to_source'
+                        and packet.owner_approval_status = 'approved'
+                        and packet.legal_review_status = 'approved'
+                        and packet.robots_review_status in ('allowed', 'not_required')
+                        and packet.storage_policy <> 'metadata_only'
+                        and packet.crawl_policy <> 'disabled'
+                        and packet.index_policy = 'approved'
+                        and packet.pii_policy_status = 'approved'
+                        and packet.copyright_policy_status = 'approved'
+                        and packet.source_write_applied
+                        and not packet.crawl_attempted
+                        and not packet.index_attempted
+                        and not packet.model_calls_attempted
+                        and not packet.credentials_stored
+                        and not packet.accounting_record_mutation_allowed
+                        and not packet.journal_posting_allowed
+                        and not packet.filing_submission_allowed
+                    ), false) as safe_to_ingest,
+                    (
+                        case when packet.id is null then 1 else 0 end
+                        + case when not source.active then 1 else 0 end
+                        + case when source.readiness_status <> 'ready' then 1 else 0 end
+                        + case when source.approval_status <> 'approved' then 1 else 0 end
+                        + case when source.robots_review_status not in ('allowed', 'not_required') then 1 else 0 end
+                        + case when source.storage_policy = 'metadata_only' then 1 else 0 end
+                        + case when not source.crawl_allowed then 1 else 0 end
+                        + case when not source.index_allowed then 1 else 0 end
+                        + case when coalesce(packet.state, 'missing_packet') <> 'applied_to_source' then 1 else 0 end
+                        + case when coalesce(packet.owner_approval_status, 'pending') <> 'approved' then 1 else 0 end
+                        + case when coalesce(packet.legal_review_status, 'pending') <> 'approved' then 1 else 0 end
+                        + case when coalesce(packet.robots_review_status, 'pending') not in ('allowed', 'not_required') then 1 else 0 end
+                        + case when coalesce(packet.storage_policy, 'metadata_only') = 'metadata_only' then 1 else 0 end
+                        + case when coalesce(packet.crawl_policy, 'disabled') = 'disabled' then 1 else 0 end
+                        + case when coalesce(packet.index_policy, 'disabled') = 'disabled' then 1 else 0 end
+                        + case when coalesce(packet.pii_policy_status, 'pending') <> 'approved' then 1 else 0 end
+                        + case when coalesce(packet.copyright_policy_status, 'pending') <> 'approved' then 1 else 0 end
+                        + case when coalesce(packet.crawl_attempted, false) then 1 else 0 end
+                        + case when coalesce(packet.index_attempted, false) then 1 else 0 end
+                        + case when coalesce(packet.model_calls_attempted, false) then 1 else 0 end
+                        + case when coalesce(packet.credentials_stored, false) then 1 else 0 end
+                        + case when coalesce(packet.accounting_record_mutation_allowed, false) then 1 else 0 end
+                        + case when coalesce(packet.journal_posting_allowed, false) then 1 else 0 end
+                        + case when coalesce(packet.filing_submission_allowed, false) then 1 else 0 end
+                    ) as blocker_count,
+                    case
+                        when packet.id is null then 'missing_packet'
+                        when coalesce(packet.crawl_attempted, false)
+                            or coalesce(packet.index_attempted, false)
+                            or coalesce(packet.model_calls_attempted, false)
+                            or coalesce(packet.credentials_stored, false)
+                            or coalesce(packet.accounting_record_mutation_allowed, false)
+                            or coalesce(packet.journal_posting_allowed, false)
+                            or coalesce(packet.filing_submission_allowed, false)
+                            then 'safety_review'
+                        when coalesce(packet.owner_approval_status, 'pending') <> 'approved' then 'owner_approval'
+                        when coalesce(packet.legal_review_status, 'pending') <> 'approved' then 'legal_review'
+                        when coalesce(packet.robots_review_status, 'pending') not in ('allowed', 'not_required') then 'robots_review'
+                        when coalesce(packet.pii_policy_status, 'pending') <> 'approved' then 'pii_review'
+                        when coalesce(packet.copyright_policy_status, 'pending') <> 'approved' then 'copyright_review'
+                        when coalesce(packet.storage_policy, 'metadata_only') = 'metadata_only' then 'storage_policy'
+                        when coalesce(packet.crawl_policy, 'disabled') = 'disabled' then 'crawl_policy'
+                        when coalesce(packet.index_policy, 'disabled') = 'disabled' then 'index_policy'
+                        when coalesce(packet.state, 'missing_packet') <> 'applied_to_source'
+                            or not coalesce(packet.source_write_applied, false)
+                            or source.readiness_status <> 'ready'
+                            then 'apply_packet'
+                        else 'ready_for_ingestion'
+                    end as next_action,
+                    case
+                        when packet.id is null then 'Generate a RAG source approval packet before ingestion.'
+                        when coalesce(packet.crawl_attempted, false)
+                            or coalesce(packet.index_attempted, false)
+                            or coalesce(packet.model_calls_attempted, false)
+                            or coalesce(packet.credentials_stored, false)
+                            or coalesce(packet.accounting_record_mutation_allowed, false)
+                            or coalesce(packet.journal_posting_allowed, false)
+                            or coalesce(packet.filing_submission_allowed, false)
+                            then 'A safety flag is set; review the packet before any ingestion work.'
+                        when coalesce(packet.owner_approval_status, 'pending') <> 'approved' then 'Owner approval is required for this source.'
+                        when coalesce(packet.legal_review_status, 'pending') <> 'approved' then 'Legal review must approve use of this source.'
+                        when coalesce(packet.robots_review_status, 'pending') not in ('allowed', 'not_required') then 'Robots and source policy review must allow this source.'
+                        when coalesce(packet.pii_policy_status, 'pending') <> 'approved' then 'PII and retention policy must be approved.'
+                        when coalesce(packet.copyright_policy_status, 'pending') <> 'approved' then 'Copyright and content policy must be approved.'
+                        when coalesce(packet.storage_policy, 'metadata_only') = 'metadata_only' then 'Storage policy is metadata-only; no snippets or full text can be indexed.'
+                        when coalesce(packet.crawl_policy, 'disabled') = 'disabled' then 'Crawl policy is disabled.'
+                        when coalesce(packet.index_policy, 'disabled') = 'disabled' then 'Index policy is disabled.'
+                        when coalesce(packet.state, 'missing_packet') <> 'applied_to_source'
+                            or not coalesce(packet.source_write_applied, false)
+                            or source.readiness_status <> 'ready'
+                            then 'Approved packet metadata must be applied to the source before ingestion.'
+                        else 'Source is ready for gated RAG ingestion; this checklist did not crawl, index, call a model, or mutate accounting records.'
+                    end as action_message
+                from l10n_am_ai_source source
+                left join l10n_am_ai_source_approval_packet packet on packet.source_id = source.id
+            )
+            """
+        )
 
 
 class ArmeniaAIMemoryReference(models.Model):
