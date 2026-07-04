@@ -1,6 +1,6 @@
 {
   "schema": "odoo_armenia_external_file_header_preflight.v1",
-  "generated_at": "2026-07-04T01:50:47.844456+00:00",
+  "generated_at": "2026-07-04T18:59:41.827135+00:00",
   "sources": {
     "model_py": "custom-addons/l10n_am_external_finance/models/external_finance.py",
     "onboarding_package_xml": "custom-addons/l10n_am_external_finance/data/source_onboarding_packages.xml"
@@ -15,8 +15,8 @@
     ],
     "starter_case_count": 8,
     "starter_pass_count": 8,
-    "negative_case_count": 2,
-    "negative_blocked_count": 2,
+    "negative_case_count": 3,
+    "negative_blocked_count": 3,
     "all_starter_headers_ready": true,
     "negative_controls_blocked": true
   },
@@ -1053,6 +1053,123 @@
         "account_code",
         "account_name",
         "line_label",
+        "debit",
+        "credit"
+      ]
+    },
+    {
+      "source_family": "generic",
+      "import_kind": "general_ledger",
+      "header_count": 9,
+      "expected_field_count": 10,
+      "matched_field_count": 10,
+      "missing_fields": [],
+      "missing_required_fields": [],
+      "amount_group_fields": [
+        "debit",
+        "credit"
+      ],
+      "amount_group_matched": true,
+      "unknown_headers": [],
+      "alias_ambiguous_headers": [
+        {
+          "header": "description",
+          "matched_fields": [
+            "account_name",
+            "line_label"
+          ]
+        }
+      ],
+      "ambiguous_headers": [
+        {
+          "header": "description",
+          "matched_fields": [
+            "account_name",
+            "line_label"
+          ]
+        }
+      ],
+      "header_matches": [
+        {
+          "header": "posting_date",
+          "normalized": "posting_date",
+          "matched_fields": [
+            "posting_date"
+          ]
+        },
+        {
+          "header": "entry_ref",
+          "normalized": "entry_ref",
+          "matched_fields": [
+            "entry_ref"
+          ]
+        },
+        {
+          "header": "journal_ref",
+          "normalized": "journal_ref",
+          "matched_fields": [
+            "journal_ref"
+          ]
+        },
+        {
+          "header": "document_ref",
+          "normalized": "document_ref",
+          "matched_fields": [
+            "document_ref"
+          ]
+        },
+        {
+          "header": "partner_ref",
+          "normalized": "partner_ref",
+          "matched_fields": [
+            "partner_ref"
+          ]
+        },
+        {
+          "header": "account_code",
+          "normalized": "account_code",
+          "matched_fields": [
+            "account_code"
+          ]
+        },
+        {
+          "header": "description",
+          "normalized": "description",
+          "matched_fields": [
+            "account_name",
+            "line_label"
+          ]
+        },
+        {
+          "header": "debit",
+          "normalized": "debit",
+          "matched_fields": [
+            "debit"
+          ]
+        },
+        {
+          "header": "credit",
+          "normalized": "credit",
+          "matched_fields": [
+            "credit"
+          ]
+        }
+      ],
+      "wizard_parse_ready": false,
+      "full_statement_ready": false,
+      "status": "blocked",
+      "case_id": "generic_general_ledger_ambiguous_description",
+      "sample_kind": "negative_ambiguous_selected_header",
+      "scenario": "single_description_header_selected_for_account_name_and_line_label",
+      "removed_field": "",
+      "headers": [
+        "posting_date",
+        "entry_ref",
+        "journal_ref",
+        "document_ref",
+        "partner_ref",
+        "account_code",
+        "description",
         "debit",
         "credit"
       ]

@@ -30,6 +30,10 @@ PRIVATE_HAYHASHVAPAH_APP_PATHS = "\n".join((
     "README.md",
     "src/server.ts",
     "src/app.ts",
+    "src/config/env.ts",
+    "src/lib/egress.ts",
+    "src/modules/tax/routes.ts",
+    "src/modules/invoices/routes.ts",
     "src/modules/ai/routes.ts",
     "src/lib/rag.ts",
     ".env.example",
@@ -57,12 +61,63 @@ GITHUB_DISCOVERY_DIRECT_MCP_PROBES = "\n".join((
 ))
 GITHUB_DISCOVERY_CODE_SEARCH_SUMMARY = "\n".join((
     "hayhashvapah mcp owner:SamStep74 owner:Armosphera: 0 exact MCP hits",
+    "broad mcp owner:SamStep74 owner:Armosphera: generic agent/Chrome/project notes only; 0 HayHashvapah MCP server hits",
     "mcp repo:Armosphera/A1-SMB-HH-HY-MAX: 0 explicit MCP hits",
-    "Armosphera/A1-SMB-HH-HY-MAX tree read: API app paths visible; no MCP server path",
+    "Armosphera/A1-SMB-HH-HY-MAX tree read: 302 blob paths; 0 MCP paths",
+    "Armosphera/A1-SMB-HH-HY-MAX direct file read: env exposes mock/tiknik/signum provider config and egress guard",
     "Armosphera/A1-Suite-Local-MAX tree read: apps/hayhashvapah product integration paths visible; no MCP server path",
+    "Armosphera/A1-SMB-CRM-HY-MAX tree read: 214 blob paths; 56 integration paths; config-vault/OAuth registry patterns are reference-only",
+    "Armosphera/A1-Platform-MAX tree read: 53 blob paths; 2 integration/product paths; 0 HayHashvapah paths; 0 MCP paths",
 ))
 PRIVATE_HAYHASHVAPAH_APP_TREE_PATH_COUNT = 302
 PRIVATE_HAYHASHVAPAH_APP_MCP_CODE_HIT_COUNT = 0
+PRIVATE_HAYHASHVAPAH_APP_OBSERVED_ROLE = (
+    "Private A1 HayHashvapah MAX Fastify/PostgreSQL accounting and tax application. "
+    "Authenticated discovery found app/API entrypoints, tax/invoice routes, "
+    "AI/RAG routes, egress guard code, and mock/tiknik/signum provider config, "
+    "but no explicit MCP server entrypoint or live taxservice.am connector path."
+)
+CONNECTOR_VAULT_REFERENCE_REPO_URL = "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX"
+CONNECTOR_VAULT_REFERENCE_REF = "Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1"
+CONNECTOR_VAULT_REFERENCE_PATHS = "\n".join((
+    "docs/integrations-admin-ui.md",
+    "src/modules/integrations/config-vault.ts",
+    "src/modules/integrations/oauth/registry.ts",
+    "test/unit/integration-config-vault.test.ts",
+))
+CONNECTOR_VAULT_TREE_PATH_COUNT = 214
+CONNECTOR_VAULT_MCP_PATH_COUNT = 0
+CONNECTOR_VAULT_INTEGRATION_PATH_COUNT = 56
+CONNECTOR_VAULT_TAX_INVOICE_PATH_COUNT = 2
+CONNECTOR_VAULT_OBSERVED_ROLE = (
+    "Private CRM MAX integration-vault/OAuth/provider-registry reference surface. "
+    "Use only as connector-configuration design evidence; Odoo stores no tokens, "
+    "does not start OAuth, and does not perform live calls from this reference."
+)
+PRIVATE_PLATFORM_MAX_REPO_URL = "https://github.com/Armosphera/A1-Platform-MAX"
+PRIVATE_PLATFORM_MAX_REF = "Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531"
+PRIVATE_PLATFORM_MAX_BRANCH = "main"
+PRIVATE_PLATFORM_MAX_HEAD = "b3cb33a128fad2d97aeb8878119360e035f1e531"
+PRIVATE_PLATFORM_MAX_PATHS = "\n".join((
+    "AGENTS.md",
+    "src/app.ts",
+    "src/cli/index.ts",
+    "src/config/env.ts",
+    "src/modules/auth/apikeys.ts",
+    "src/modules/integrations/routes.ts",
+    "src/modules/products/modules.ts",
+    "test/unit/module-state.test.ts",
+))
+PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT = 53
+PRIVATE_PLATFORM_MAX_INTEGRATION_PRODUCT_PATH_COUNT = 2
+PRIVATE_PLATFORM_MAX_MCP_PATH_COUNT = 0
+PRIVATE_PLATFORM_MAX_HAYHASHVAPAH_PATH_COUNT = 0
+PRIVATE_PLATFORM_MAX_OBSERVED_ROLE = (
+    "Private A1 Platform MAX mirror with platform auth, API-key, product-module, "
+    "and integration route surfaces. Authenticated discovery found no explicit "
+    "HayHashvapah product path and no MCP server path; this is reference-only "
+    "platform/router evidence, not a connector runtime."
+)
 
 MCP_ANSWER_KEYS = (
     "exact_mcp_repo_url",
@@ -288,6 +343,56 @@ class ArmeniaEInvoiceMCPProfile(models.Model):
         store=True,
         readonly=True,
     )
+    platform_max_reference_repo_url = fields.Char(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+        help="Private platform MAX mirror used only as metadata evidence for product/integration routing.",
+    )
+    platform_max_reference_ref = fields.Char(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_reference_paths = fields.Text(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_observed_role = fields.Text(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_tree_path_count = fields.Integer(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_integration_product_path_count = fields.Integer(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_mcp_path_count = fields.Integer(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_hayhashvapah_path_count = fields.Integer(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_review_status = fields.Selection(
+        [
+            ("metadata_review_only", "Metadata review only"),
+        ],
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+        default="metadata_review_only",
+    )
     api_adapter_contract_status = fields.Selection(
         [
             ("blocked_pending_review", "Blocked pending API adapter review"),
@@ -354,6 +459,19 @@ class ArmeniaEInvoiceMCPProfile(models.Model):
             record.private_app_tree_path_count = PRIVATE_HAYHASHVAPAH_APP_TREE_PATH_COUNT
             record.private_app_mcp_code_hit_count = PRIVATE_HAYHASHVAPAH_APP_MCP_CODE_HIT_COUNT
 
+    @api.depends("name", "exact_mcp_repo_url")
+    def _compute_platform_max_reference(self):
+        for record in self:
+            record.platform_max_reference_repo_url = PRIVATE_PLATFORM_MAX_REPO_URL
+            record.platform_max_reference_ref = PRIVATE_PLATFORM_MAX_REF
+            record.platform_max_reference_paths = PRIVATE_PLATFORM_MAX_PATHS
+            record.platform_max_observed_role = PRIVATE_PLATFORM_MAX_OBSERVED_ROLE
+            record.platform_max_tree_path_count = PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT
+            record.platform_max_integration_product_path_count = PRIVATE_PLATFORM_MAX_INTEGRATION_PRODUCT_PATH_COUNT
+            record.platform_max_mcp_path_count = PRIVATE_PLATFORM_MAX_MCP_PATH_COUNT
+            record.platform_max_hayhashvapah_path_count = PRIVATE_PLATFORM_MAX_HAYHASHVAPAH_PATH_COUNT
+            record.platform_max_review_status = "metadata_review_only"
+
     @api.constrains("mode", "credentials_policy", "certificate_policy", "api_adapter_contract_status")
     def _check_fail_closed_policy(self):
         for record in self:
@@ -365,6 +483,23 @@ class ArmeniaEInvoiceMCPProfile(models.Model):
                 raise ValidationError(_("Odoo must not store private keys or certificates yet."))
             if record.api_adapter_contract_status == "approved_for_dry_run" and record.mode != "dry_run":
                 raise ValidationError(_("API adapter dry-run approval requires dry-run payload-only mode."))
+
+    @api.model
+    def action_refresh_seed_github_discovery(self):
+        profile = self.env.ref("l10n_am_einvoice.hayhashvapah_mcp_profile_disabled", raise_if_not_found=False)
+        if profile:
+            profile._compute_private_app_source()
+            profile._compute_github_discovery()
+            profile._compute_platform_max_reference()
+        candidate = self.env.ref("l10n_am_einvoice.hayhashvapah_max_api_adapter_candidate", raise_if_not_found=False)
+        if candidate:
+            candidate.write({
+                "entrypoint_paths": PRIVATE_HAYHASHVAPAH_APP_PATHS,
+                "observed_role": PRIVATE_HAYHASHVAPAH_APP_OBSERVED_ROLE,
+            })
+            candidate._compute_github_discovery()
+            candidate._compute_platform_max_reference()
+        return True
 
 
 class ArmeniaEInvoiceAPIAdapterCandidate(models.Model):
@@ -433,6 +568,105 @@ class ArmeniaEInvoiceAPIAdapterCandidate(models.Model):
         compute="_compute_github_discovery",
         store=True,
         readonly=True,
+    )
+    connector_vault_reference_repo_url = fields.Char(
+        compute="_compute_connector_vault_reference",
+        store=True,
+        readonly=True,
+        help="Private integration-vault reference repository used only for adapter configuration review.",
+    )
+    connector_vault_reference_ref = fields.Char(
+        compute="_compute_connector_vault_reference",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_reference_paths = fields.Text(
+        compute="_compute_connector_vault_reference",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_observed_role = fields.Text(
+        compute="_compute_connector_vault_reference",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_tree_path_count = fields.Integer(
+        compute="_compute_connector_vault_reference",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_mcp_path_count = fields.Integer(
+        compute="_compute_connector_vault_reference",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_integration_path_count = fields.Integer(
+        compute="_compute_connector_vault_reference",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_tax_invoice_path_count = fields.Integer(
+        compute="_compute_connector_vault_reference",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_review_status = fields.Selection(
+        [
+            ("metadata_review_only", "Metadata review only"),
+        ],
+        compute="_compute_connector_vault_reference",
+        store=True,
+        readonly=True,
+        default="metadata_review_only",
+    )
+    platform_max_reference_repo_url = fields.Char(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_reference_ref = fields.Char(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_reference_paths = fields.Text(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_observed_role = fields.Text(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_tree_path_count = fields.Integer(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_integration_product_path_count = fields.Integer(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_mcp_path_count = fields.Integer(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_hayhashvapah_path_count = fields.Integer(
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+    )
+    platform_max_review_status = fields.Selection(
+        [
+            ("metadata_review_only", "Metadata review only"),
+        ],
+        compute="_compute_platform_max_reference",
+        store=True,
+        readonly=True,
+        default="metadata_review_only",
     )
     adapter_status = fields.Selection(
         [
@@ -510,6 +744,32 @@ class ArmeniaEInvoiceAPIAdapterCandidate(models.Model):
             record.tree_path_count = PRIVATE_HAYHASHVAPAH_APP_TREE_PATH_COUNT
             record.mcp_code_hit_count = PRIVATE_HAYHASHVAPAH_APP_MCP_CODE_HIT_COUNT
 
+    @api.depends("repo_url", "repo_ref")
+    def _compute_connector_vault_reference(self):
+        for record in self:
+            record.connector_vault_reference_repo_url = CONNECTOR_VAULT_REFERENCE_REPO_URL
+            record.connector_vault_reference_ref = CONNECTOR_VAULT_REFERENCE_REF
+            record.connector_vault_reference_paths = CONNECTOR_VAULT_REFERENCE_PATHS
+            record.connector_vault_observed_role = CONNECTOR_VAULT_OBSERVED_ROLE
+            record.connector_vault_tree_path_count = CONNECTOR_VAULT_TREE_PATH_COUNT
+            record.connector_vault_mcp_path_count = CONNECTOR_VAULT_MCP_PATH_COUNT
+            record.connector_vault_integration_path_count = CONNECTOR_VAULT_INTEGRATION_PATH_COUNT
+            record.connector_vault_tax_invoice_path_count = CONNECTOR_VAULT_TAX_INVOICE_PATH_COUNT
+            record.connector_vault_review_status = "metadata_review_only"
+
+    @api.depends("repo_url", "repo_ref")
+    def _compute_platform_max_reference(self):
+        for record in self:
+            record.platform_max_reference_repo_url = PRIVATE_PLATFORM_MAX_REPO_URL
+            record.platform_max_reference_ref = PRIVATE_PLATFORM_MAX_REF
+            record.platform_max_reference_paths = PRIVATE_PLATFORM_MAX_PATHS
+            record.platform_max_observed_role = PRIVATE_PLATFORM_MAX_OBSERVED_ROLE
+            record.platform_max_tree_path_count = PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT
+            record.platform_max_integration_product_path_count = PRIVATE_PLATFORM_MAX_INTEGRATION_PRODUCT_PATH_COUNT
+            record.platform_max_mcp_path_count = PRIVATE_PLATFORM_MAX_MCP_PATH_COUNT
+            record.platform_max_hayhashvapah_path_count = PRIVATE_PLATFORM_MAX_HAYHASHVAPAH_PATH_COUNT
+            record.platform_max_review_status = "metadata_review_only"
+
     @api.constrains(
         "calls_enabled",
         "connects_to_taxservice",
@@ -524,6 +784,10 @@ class ArmeniaEInvoiceAPIAdapterCandidate(models.Model):
         "proposed_transport",
         "tree_path_count",
         "mcp_code_hit_count",
+        "connector_vault_tree_path_count",
+        "connector_vault_mcp_path_count",
+        "connector_vault_integration_path_count",
+        "connector_vault_tax_invoice_path_count",
     )
     def _check_adapter_candidate_is_no_call(self):
         for record in self:
@@ -544,7 +808,15 @@ class ArmeniaEInvoiceAPIAdapterCandidate(models.Model):
                 raise ValidationError(_("Do not classify the private HayHashvapah MAX app as MCP until a server entrypoint is identified."))
             if record.adapter_status == "approved_for_dry_run" and record.proposed_transport != "http_api":
                 raise ValidationError(_("Dry-run approval is only modeled for the reviewed HTTP/API adapter candidate."))
-            if record.tree_path_count < 0 or record.mcp_code_hit_count < 0:
+            counters = (
+                record.tree_path_count,
+                record.mcp_code_hit_count,
+                record.connector_vault_tree_path_count,
+                record.connector_vault_mcp_path_count,
+                record.connector_vault_integration_path_count,
+                record.connector_vault_tax_invoice_path_count,
+            )
+            if any(counter < 0 for counter in counters):
                 raise ValidationError(_("GitHub discovery counters must not be negative."))
 
 
@@ -1214,6 +1486,96 @@ class ArmeniaEInvoiceAPIAdapterContractReview(models.Model):
         default=PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT,
         readonly=True,
     )
+    connector_vault_reference_repo_url = fields.Char(
+        related="candidate_id.connector_vault_reference_repo_url",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_reference_ref = fields.Char(
+        related="candidate_id.connector_vault_reference_ref",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_reference_paths = fields.Text(
+        related="candidate_id.connector_vault_reference_paths",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_observed_role = fields.Text(
+        related="candidate_id.connector_vault_observed_role",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_tree_path_count = fields.Integer(
+        related="candidate_id.connector_vault_tree_path_count",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_mcp_path_count = fields.Integer(
+        related="candidate_id.connector_vault_mcp_path_count",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_integration_path_count = fields.Integer(
+        related="candidate_id.connector_vault_integration_path_count",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_tax_invoice_path_count = fields.Integer(
+        related="candidate_id.connector_vault_tax_invoice_path_count",
+        store=True,
+        readonly=True,
+    )
+    connector_vault_review_status = fields.Selection(
+        related="candidate_id.connector_vault_review_status",
+        store=True,
+        readonly=True,
+    )
+    platform_max_reference_repo_url = fields.Char(
+        related="candidate_id.platform_max_reference_repo_url",
+        store=True,
+        readonly=True,
+    )
+    platform_max_reference_ref = fields.Char(
+        related="candidate_id.platform_max_reference_ref",
+        store=True,
+        readonly=True,
+    )
+    platform_max_reference_paths = fields.Text(
+        related="candidate_id.platform_max_reference_paths",
+        store=True,
+        readonly=True,
+    )
+    platform_max_observed_role = fields.Text(
+        related="candidate_id.platform_max_observed_role",
+        store=True,
+        readonly=True,
+    )
+    platform_max_tree_path_count = fields.Integer(
+        related="candidate_id.platform_max_tree_path_count",
+        store=True,
+        readonly=True,
+    )
+    platform_max_integration_product_path_count = fields.Integer(
+        related="candidate_id.platform_max_integration_product_path_count",
+        store=True,
+        readonly=True,
+    )
+    platform_max_mcp_path_count = fields.Integer(
+        related="candidate_id.platform_max_mcp_path_count",
+        store=True,
+        readonly=True,
+    )
+    platform_max_hayhashvapah_path_count = fields.Integer(
+        related="candidate_id.platform_max_hayhashvapah_path_count",
+        store=True,
+        readonly=True,
+    )
+    platform_max_review_status = fields.Selection(
+        related="candidate_id.platform_max_review_status",
+        store=True,
+        readonly=True,
+    )
     owner_answer_packet_ref = fields.Char(
         default="odoo-armenia-hayhashvapah-mcp-recommended-answer-packet-latest.json",
         required=True,
@@ -1286,19 +1648,32 @@ class ArmeniaEInvoiceAPIAdapterContractReview(models.Model):
     mutates_accounting_records = fields.Boolean(default=False, readonly=True)
     clears_owner_gates = fields.Boolean(default=False, readonly=True)
     files_tax_returns = fields.Boolean(default=False, readonly=True)
+    connector_vault_config_review_only = fields.Boolean(default=True, readonly=True)
+    connector_vault_oauth_registry_review_only = fields.Boolean(default=True, readonly=True)
+    connector_vault_requires_owner_approval = fields.Boolean(default=True, readonly=True)
+    connector_vault_external_secret_custody_required = fields.Boolean(default=True, readonly=True)
+    connector_vault_reads_credentials = fields.Boolean(default=False, readonly=True)
+    connector_vault_stores_credentials = fields.Boolean(default=False, readonly=True)
+    connector_vault_stores_tokens = fields.Boolean(default=False, readonly=True)
+    connector_vault_oauth_enabled = fields.Boolean(default=False, readonly=True)
+    connector_vault_live_calls_enabled = fields.Boolean(default=False, readonly=True)
+    connector_vault_mutates_provider_registry = fields.Boolean(default=False, readonly=True)
     notes = fields.Text()
 
     @api.model
     def _default_source_evidence_summary(self):
         return _(
             "Authenticated GitHub review evidence: direct private app "
-            "%(direct)s; suite app %(suite)s at %(path)s. No explicit MCP "
-            "server entrypoint was identified; this record is for owner/API "
-            "adapter contract review only."
+            "%(direct)s; suite app %(suite)s at %(path)s; connector-vault "
+            "reference %(vault)s; platform MAX reference %(platform)s. No "
+            "explicit MCP server entrypoint was identified; this record is for "
+            "owner/API adapter contract review only."
         ) % {
             "direct": PRIVATE_HAYHASHVAPAH_APP_REF,
             "suite": PRIVATE_HAYHASHVAPAH_SUITE_APP_REF,
             "path": PRIVATE_HAYHASHVAPAH_SUITE_APP_PATH,
+            "vault": CONNECTOR_VAULT_REFERENCE_REF,
+            "platform": PRIVATE_PLATFORM_MAX_REF,
         }
 
     def action_open_dry_run_review(self):
@@ -1334,6 +1709,12 @@ class ArmeniaEInvoiceAPIAdapterContractReview(models.Model):
         "dry_run_review_id.endpoint_contract_ids.odoo_adapter_use",
         "dry_run_review_id.endpoint_contract_ids.review_status",
         "candidate_id.repo_ref",
+        "candidate_id.connector_vault_reference_ref",
+        "candidate_id.connector_vault_reference_paths",
+        "candidate_id.connector_vault_review_status",
+        "candidate_id.platform_max_reference_ref",
+        "candidate_id.platform_max_reference_paths",
+        "candidate_id.platform_max_review_status",
         "owner_answer_packet_ref",
         "payload_stored",
         "response_body_stored",
@@ -1353,6 +1734,12 @@ class ArmeniaEInvoiceAPIAdapterContractReview(models.Model):
         "mutates_accounting_records",
         "clears_owner_gates",
         "files_tax_returns",
+        "connector_vault_reads_credentials",
+        "connector_vault_stores_credentials",
+        "connector_vault_stores_tokens",
+        "connector_vault_oauth_enabled",
+        "connector_vault_live_calls_enabled",
+        "connector_vault_mutates_provider_registry",
     )
     def _compute_contract_review_status(self):
         for record in self:
@@ -1375,6 +1762,12 @@ class ArmeniaEInvoiceAPIAdapterContractReview(models.Model):
                 "endpoints": endpoint_payload,
                 "suite_app_ref": record.suite_app_repo_ref or "",
                 "suite_app_path": record.suite_app_path or "",
+                "connector_vault_ref": record.connector_vault_reference_ref or "",
+                "connector_vault_paths": record.connector_vault_reference_paths or "",
+                "connector_vault_status": record.connector_vault_review_status or "",
+                "platform_max_ref": record.platform_max_reference_ref or "",
+                "platform_max_paths": record.platform_max_reference_paths or "",
+                "platform_max_status": record.platform_max_review_status or "",
             }
             checksum_text = json.dumps(checksum_payload, sort_keys=True, ensure_ascii=False)
             record.contract_checksum = hashlib.sha256(checksum_text.encode("utf-8")).hexdigest()
@@ -1416,6 +1809,12 @@ class ArmeniaEInvoiceAPIAdapterContractReview(models.Model):
             self.mutates_accounting_records,
             self.clears_owner_gates,
             self.files_tax_returns,
+            self.connector_vault_reads_credentials,
+            self.connector_vault_stores_credentials,
+            self.connector_vault_stores_tokens,
+            self.connector_vault_oauth_enabled,
+            self.connector_vault_live_calls_enabled,
+            self.connector_vault_mutates_provider_registry,
         ))
 
     @api.constrains(
@@ -1438,6 +1837,12 @@ class ArmeniaEInvoiceAPIAdapterContractReview(models.Model):
         "mutates_accounting_records",
         "clears_owner_gates",
         "files_tax_returns",
+        "connector_vault_reads_credentials",
+        "connector_vault_stores_credentials",
+        "connector_vault_stores_tokens",
+        "connector_vault_oauth_enabled",
+        "connector_vault_live_calls_enabled",
+        "connector_vault_mutates_provider_registry",
     )
     def _check_api_adapter_contract_review_is_no_call(self):
         for record in self:
@@ -1857,6 +2262,19 @@ class ArmeniaEInvoiceMCPRequest(models.Model):
                 ],
                 "privateHayhashvapahAppTreePathCount": self.profile_id.private_app_tree_path_count,
                 "privateHayhashvapahAppMcpCodeHitCount": self.profile_id.private_app_mcp_code_hit_count,
+                "platformMaxReferenceRepoUrl": self.profile_id.platform_max_reference_repo_url or "",
+                "platformMaxReferenceRef": self.profile_id.platform_max_reference_ref or "",
+                "platformMaxReferencePaths": [
+                    path for path in (self.profile_id.platform_max_reference_paths or "").splitlines()
+                    if path.strip()
+                ],
+                "platformMaxTreePathCount": self.profile_id.platform_max_tree_path_count,
+                "platformMaxIntegrationProductPathCount": (
+                    self.profile_id.platform_max_integration_product_path_count
+                ),
+                "platformMaxMcpPathCount": self.profile_id.platform_max_mcp_path_count,
+                "platformMaxHayhashvapahPathCount": self.profile_id.platform_max_hayhashvapah_path_count,
+                "platformMaxReviewStatus": self.profile_id.platform_max_review_status or "",
                 "apiAdapterContractStatus": self.profile_id.api_adapter_contract_status,
                 "mcpServerRef": self.profile_id.mcp_server_ref or "",
             },

@@ -1,6 +1,6 @@
 {
   "schema": "odoo_armenia_hayhashvapah_mcp_connector_catalog.v1",
-  "generated_at": "2026-07-04T16:33:00.498912+00:00",
+  "generated_at": "2026-07-04T19:23:59.569519+00:00",
   "root": "/Users/samvelstepanyan/Documents/Odoo Arm",
   "catalog_status": "pass",
   "integration_status": "blocked_pending_exact_mcp_or_api_adapter_contract",
@@ -90,6 +90,10 @@
       "README.md",
       "src/server.ts",
       "src/app.ts",
+      "src/config/env.ts",
+      "src/lib/egress.ts",
+      "src/modules/tax/routes.ts",
+      "src/modules/invoices/routes.ts",
       "src/modules/ai/routes.ts",
       "src/lib/rag.ts",
       ".env.example"
@@ -101,14 +105,50 @@
     "private_hayhashvapah_suite_app_path": "apps/hayhashvapah",
     "private_hayhashvapah_suite_tree_path_count": 1139,
     "private_hayhashvapah_suite_hayhashvapah_path_count": 27,
-    "private_hayhashvapah_app_observed_role": "Private A1 HayHashvapah MAX Fastify/PostgreSQL accounting and tax application. It exposes app/API entrypoints, OpenAPI docs, AI/RAG routes, and tax/e-invoice domain code; it is not confirmed as an MCP server.",
+    "connector_vault_reference_repo_url": "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX",
+    "connector_vault_reference_ref": "Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1",
+    "connector_vault_reference_paths": [
+      "docs/integrations-admin-ui.md",
+      "src/modules/integrations/config-vault.ts",
+      "src/modules/integrations/oauth/registry.ts",
+      "test/unit/integration-config-vault.test.ts"
+    ],
+    "connector_vault_tree_path_count": 214,
+    "connector_vault_mcp_path_count": 0,
+    "connector_vault_integration_path_count": 56,
+    "connector_vault_tax_invoice_path_count": 2,
+    "connector_vault_observed_role": "Private CRM MAX integration-vault/OAuth/provider-registry reference surface. Use only as connector-configuration design evidence; Odoo stores no tokens, does not start OAuth, and does not perform live calls from this reference.",
+    "connector_vault_review_status": "metadata_review_only",
+    "platform_max_reference_repo_url": "https://github.com/Armosphera/A1-Platform-MAX",
+    "platform_max_reference_ref": "Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531",
+    "platform_max_reference_branch": "main",
+    "platform_max_reference_head": "b3cb33a128fad2d97aeb8878119360e035f1e531",
+    "platform_max_reference_paths": [
+      "AGENTS.md",
+      "src/app.ts",
+      "src/cli/index.ts",
+      "src/config/env.ts",
+      "src/modules/auth/apikeys.ts",
+      "src/modules/integrations/routes.ts",
+      "src/modules/products/modules.ts",
+      "test/unit/module-state.test.ts"
+    ],
+    "platform_max_tree_path_count": 53,
+    "platform_max_integration_product_path_count": 2,
+    "platform_max_mcp_path_count": 0,
+    "platform_max_hayhashvapah_path_count": 0,
+    "platform_max_observed_role": "Private A1 Platform MAX mirror with platform auth, API-key, product-module, and integration route surfaces. Authenticated discovery found no explicit HayHashvapah product path and no MCP server path; this is reference-only platform/router evidence, not a connector runtime.",
+    "platform_max_review_status": "metadata_review_only",
+    "private_hayhashvapah_app_observed_role": "Private A1 HayHashvapah MAX Fastify/PostgreSQL accounting and tax application. It exposes app/API entrypoints, OpenAPI docs, AI/RAG routes, tax/invoice route code, egress guard code, and mock/tiknik/signum e-invoice provider configuration; it is not confirmed as an MCP server or live taxservice.am connector.",
     "private_hayhashvapah_app_contains_mcp_server_entrypoint": false,
     "visible_hayhashvapah_public_surfaces": [
       "https://github.com/SamStep74/A1-Localization-AM",
       "https://github.com/SamStep74/A1-Platform",
       "https://github.com/SamStep74/A1-Suite-Local-ANT",
       "https://github.com/Armosphera/A1-SMB-HH-HY-MAX",
-      "https://github.com/Armosphera/A1-Suite-Local-MAX"
+      "https://github.com/Armosphera/A1-Suite-Local-MAX",
+      "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX",
+      "https://github.com/Armosphera/A1-Platform-MAX"
     ],
     "direct_mcp_repo_probe_results": [
       {
@@ -155,6 +195,11 @@
         "result": "no_code_hits_for_exact_mcp_phrase"
       },
       {
+        "query": "mcp owner:SamStep74 owner:Armosphera",
+        "result_count": 20,
+        "result": "generic agent/Chrome/project-note MCP mentions only; no HayHashvapah MCP server hit"
+      },
+      {
         "query": "hayhashvapah",
         "result_count": 20,
         "visible_result": "SamStep74/A1-Localization-AM; SamStep74/A1-Platform; Armosphera/A1-SMB-HH-HY-MAX private repo confirmed separately by tree/API read"
@@ -165,9 +210,29 @@
         "result": "no explicit MCP code-search hits in the private HayHashvapah MAX app"
       },
       {
+        "query": "tree repo:Armosphera/A1-SMB-HH-HY-MAX (?i)mcp",
+        "result_count": 0,
+        "result": "direct recursive tree read found 302 blob paths and 0 MCP paths in the private HayHashvapah MAX app"
+      },
+      {
+        "query": "tree repo:Armosphera/A1-SMB-HH-HY-MAX (?i)(taxservice|tiknik|signum|einvoice|provider)",
+        "result_count": 0,
+        "result": "direct recursive tree read found no provider-specific source paths; README/env still expose mock/tiknik/signum provider config"
+      },
+      {
         "query": "tree repo:Armosphera/A1-Suite-Local-MAX apps/hayhashvapah",
         "result_count": 27,
         "result": "private suite contains a HayHashvapah product app and integration routes, but no explicit MCP server path"
+      },
+      {
+        "query": "tree repo:Armosphera/A1-SMB-CRM-HY-MAX (?i)(integration|config-vault|oauth|provider)",
+        "result_count": 56,
+        "result": "private CRM MAX integration-vault/OAuth/provider-registry patterns are reference-only connector configuration evidence"
+      },
+      {
+        "query": "tree repo:Armosphera/A1-Platform-MAX (?i)(integration|product|hayhashvapah|mcp)",
+        "result_count": 2,
+        "result": "private platform MAX has integration/product module routes, but 0 HayHashvapah paths and 0 MCP paths"
       }
     ],
     "current_auth_can_resolve_exact_mcp_repo": false,
@@ -237,6 +302,10 @@
       "README.md",
       "src/server.ts",
       "src/app.ts",
+      "src/config/env.ts",
+      "src/lib/egress.ts",
+      "src/modules/tax/routes.ts",
+      "src/modules/invoices/routes.ts",
       "src/modules/ai/routes.ts",
       "src/lib/rag.ts",
       ".env.example"
@@ -291,6 +360,11 @@
         "result": "no_code_hits_for_exact_mcp_phrase"
       },
       {
+        "query": "mcp owner:SamStep74 owner:Armosphera",
+        "result_count": 20,
+        "result": "generic agent/Chrome/project-note MCP mentions only; no HayHashvapah MCP server hit"
+      },
+      {
         "query": "hayhashvapah",
         "result_count": 20,
         "visible_result": "SamStep74/A1-Localization-AM; SamStep74/A1-Platform; Armosphera/A1-SMB-HH-HY-MAX private repo confirmed separately by tree/API read"
@@ -301,9 +375,29 @@
         "result": "no explicit MCP code-search hits in the private HayHashvapah MAX app"
       },
       {
+        "query": "tree repo:Armosphera/A1-SMB-HH-HY-MAX (?i)mcp",
+        "result_count": 0,
+        "result": "direct recursive tree read found 302 blob paths and 0 MCP paths in the private HayHashvapah MAX app"
+      },
+      {
+        "query": "tree repo:Armosphera/A1-SMB-HH-HY-MAX (?i)(taxservice|tiknik|signum|einvoice|provider)",
+        "result_count": 0,
+        "result": "direct recursive tree read found no provider-specific source paths; README/env still expose mock/tiknik/signum provider config"
+      },
+      {
         "query": "tree repo:Armosphera/A1-Suite-Local-MAX apps/hayhashvapah",
         "result_count": 27,
         "result": "private suite contains a HayHashvapah product app and integration routes, but no explicit MCP server path"
+      },
+      {
+        "query": "tree repo:Armosphera/A1-SMB-CRM-HY-MAX (?i)(integration|config-vault|oauth|provider)",
+        "result_count": 56,
+        "result": "private CRM MAX integration-vault/OAuth/provider-registry patterns are reference-only connector configuration evidence"
+      },
+      {
+        "query": "tree repo:Armosphera/A1-Platform-MAX (?i)(integration|product|hayhashvapah|mcp)",
+        "result_count": 2,
+        "result": "private platform MAX has integration/product module routes, but 0 HayHashvapah paths and 0 MCP paths"
       }
     ],
     "tree_path_count": 302,
@@ -313,6 +407,40 @@
     "suite_app_path": "apps/hayhashvapah",
     "suite_app_tree_path_count": 1139,
     "suite_hayhashvapah_path_count": 27,
+    "connector_vault_reference_repo_url": "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX",
+    "connector_vault_reference_ref": "Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1",
+    "connector_vault_reference_paths": [
+      "docs/integrations-admin-ui.md",
+      "src/modules/integrations/config-vault.ts",
+      "src/modules/integrations/oauth/registry.ts",
+      "test/unit/integration-config-vault.test.ts"
+    ],
+    "connector_vault_observed_role": "Private CRM MAX integration-vault/OAuth/provider-registry reference surface. Use only as connector-configuration design evidence; Odoo stores no tokens, does not start OAuth, and does not perform live calls from this reference.",
+    "connector_vault_tree_path_count": 214,
+    "connector_vault_mcp_path_count": 0,
+    "connector_vault_integration_path_count": 56,
+    "connector_vault_tax_invoice_path_count": 2,
+    "connector_vault_review_status": "metadata_review_only",
+    "platform_max_reference_repo_url": "https://github.com/Armosphera/A1-Platform-MAX",
+    "platform_max_reference_ref": "Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531",
+    "platform_max_reference_branch": "main",
+    "platform_max_reference_head": "b3cb33a128fad2d97aeb8878119360e035f1e531",
+    "platform_max_reference_paths": [
+      "AGENTS.md",
+      "src/app.ts",
+      "src/cli/index.ts",
+      "src/config/env.ts",
+      "src/modules/auth/apikeys.ts",
+      "src/modules/integrations/routes.ts",
+      "src/modules/products/modules.ts",
+      "test/unit/module-state.test.ts"
+    ],
+    "platform_max_tree_path_count": 53,
+    "platform_max_integration_product_path_count": 2,
+    "platform_max_mcp_path_count": 0,
+    "platform_max_hayhashvapah_path_count": 0,
+    "platform_max_observed_role": "Private A1 Platform MAX mirror with platform auth, API-key, product-module, and integration route surfaces. Authenticated discovery found no explicit HayHashvapah product path and no MCP server path; this is reference-only platform/router evidence, not a connector runtime.",
+    "platform_max_review_status": "metadata_review_only",
     "proposed_transport": "http_api",
     "contains_mcp_server_entrypoint": false,
     "odoo_model": "l10n_am.einvoice.api.adapter.candidate",
@@ -517,6 +645,49 @@
     "suite_app_path": "apps/hayhashvapah",
     "suite_app_tree_path_count": 1139,
     "suite_hayhashvapah_path_count": 27,
+    "connector_vault_reference_repo_url": "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX",
+    "connector_vault_reference_ref": "Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1",
+    "connector_vault_reference_paths": [
+      "docs/integrations-admin-ui.md",
+      "src/modules/integrations/config-vault.ts",
+      "src/modules/integrations/oauth/registry.ts",
+      "test/unit/integration-config-vault.test.ts"
+    ],
+    "connector_vault_tree_path_count": 214,
+    "connector_vault_mcp_path_count": 0,
+    "connector_vault_integration_path_count": 56,
+    "connector_vault_tax_invoice_path_count": 2,
+    "connector_vault_review_status": "metadata_review_only",
+    "connector_vault_config_review_only": true,
+    "connector_vault_oauth_registry_review_only": true,
+    "connector_vault_requires_owner_approval": true,
+    "connector_vault_external_secret_custody_required": true,
+    "connector_vault_reads_credentials": false,
+    "connector_vault_stores_credentials": false,
+    "connector_vault_stores_tokens": false,
+    "connector_vault_oauth_enabled": false,
+    "connector_vault_live_calls_enabled": false,
+    "connector_vault_mutates_provider_registry": false,
+    "platform_max_reference_repo_url": "https://github.com/Armosphera/A1-Platform-MAX",
+    "platform_max_reference_ref": "Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531",
+    "platform_max_reference_branch": "main",
+    "platform_max_reference_head": "b3cb33a128fad2d97aeb8878119360e035f1e531",
+    "platform_max_reference_paths": [
+      "AGENTS.md",
+      "src/app.ts",
+      "src/cli/index.ts",
+      "src/config/env.ts",
+      "src/modules/auth/apikeys.ts",
+      "src/modules/integrations/routes.ts",
+      "src/modules/products/modules.ts",
+      "test/unit/module-state.test.ts"
+    ],
+    "platform_max_tree_path_count": 53,
+    "platform_max_integration_product_path_count": 2,
+    "platform_max_mcp_path_count": 0,
+    "platform_max_hayhashvapah_path_count": 0,
+    "platform_max_observed_role": "Private A1 Platform MAX mirror with platform auth, API-key, product-module, and integration route surfaces. Authenticated discovery found no explicit HayHashvapah product path and no MCP server path; this is reference-only platform/router evidence, not a connector runtime.",
+    "platform_max_review_status": "metadata_review_only",
     "contains_mcp_server_entrypoint": false,
     "payload_stored": false,
     "response_body_stored": false,
@@ -655,9 +826,15 @@
       "creates_odoo_records": true,
       "mutates_accounting_records": true,
       "clears_owner_gates": true,
-      "files_tax_returns": true
+      "files_tax_returns": true,
+      "connector_vault_reads_credentials": true,
+      "connector_vault_stores_credentials": true,
+      "connector_vault_stores_tokens": true,
+      "connector_vault_oauth_enabled": true,
+      "connector_vault_live_calls_enabled": true,
+      "connector_vault_mutates_provider_registry": true
     },
-    "api_adapter_contract_review_safety_field_count": 18,
+    "api_adapter_contract_review_safety_field_count": 24,
     "has_answer_preview_no_body_guard": true,
     "has_answer_preview_allowed_values": true,
     "has_request_tool_contract_link": true,
@@ -666,9 +843,15 @@
     "has_fiscal_engine_source_constants": true,
     "has_private_app_source_fields": true,
     "has_private_app_source_constants": true,
+    "has_connector_vault_reference_constants": true,
+    "has_connector_vault_reference_fields": true,
+    "has_connector_vault_contract_review_fields": true,
+    "has_platform_max_reference_constants": true,
+    "has_platform_max_reference_fields": true,
     "has_github_discovery_profile_fields": true,
     "has_github_discovery_constants": true,
     "has_github_discovery_payload_lineage": true,
+    "has_payload_platform_max_lineage": true,
     "has_github_discovery_views": true,
     "has_github_discovery_tests": true,
     "has_api_adapter_candidate_no_call_guard": true,
@@ -676,6 +859,8 @@
     "has_api_endpoint_contract_views": true,
     "has_api_dry_run_review_views": true,
     "has_api_adapter_contract_review_views": true,
+    "has_connector_vault_reference_views": true,
+    "has_platform_max_reference_views": true,
     "has_payload_schema": "odoo_armenia_hayhashvapah_einvoice_payload.v1",
     "has_payload_builder": true,
     "has_payload_tool_contract_reference": true,
@@ -702,6 +887,8 @@
     "has_api_endpoint_contract_tests": true,
     "has_api_dry_run_review_tests": true,
     "has_api_adapter_contract_review_tests": true,
+    "has_connector_vault_reference_tests": true,
+    "has_platform_max_reference_tests": true,
     "has_external_validation_notice": true,
     "has_taxservice_connector_note": true,
     "network_pattern_hits": [],
@@ -734,6 +921,8 @@
     "owner_reported_mcp_availability_recorded": "pass",
     "github_discovery_snapshot_present": "pass",
     "private_hayhashvapah_api_adapter_candidate_present": "pass",
+    "connector_vault_reference_surface_present": "pass",
+    "platform_max_reference_surface_present": "pass",
     "private_hayhashvapah_api_endpoint_contract_register_present": "pass",
     "private_hayhashvapah_api_endpoint_contract_no_call_guard_present": "pass",
     "private_hayhashvapah_api_dry_run_review_surface_present": "pass",

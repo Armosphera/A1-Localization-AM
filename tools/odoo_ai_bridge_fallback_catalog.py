@@ -226,10 +226,19 @@ def build_catalog(root: Path) -> dict:
         source for source in sources
         if source["crawl_allowed"] or source["index_allowed"]
     ]
+    packet_metadata_owner_approved = [
+        packet for packet in approval_packets
+        if (
+            packet["owner_approval_status"] == "approved"
+            and packet["storage_policy"] == "metadata_only"
+            and packet["crawl_policy"] == "disabled"
+            and packet["index_policy"] == "disabled"
+        )
+    ]
     packet_policy_unsafe = [
         packet for packet in approval_packets
         if (
-            packet["owner_approval_status"] != "pending"
+            packet["owner_approval_status"] not in ("pending", "approved")
             or packet["legal_review_status"] != "pending"
             or packet["robots_review_status"] != "pending"
             or packet["storage_policy"] != "metadata_only"
@@ -316,6 +325,7 @@ def build_catalog(root: Path) -> dict:
             "required_source_domains_missing": missing_source_domains,
             "source_policy_unsafe_count": len(source_policy_unsafe),
             "approval_packet_count": len(approval_packets),
+            "approval_packet_metadata_owner_approved_count": len(packet_metadata_owner_approved),
             "approval_packet_unsafe_count": len(packet_policy_unsafe),
             "seeded_provider_kinds": seeded_provider_kinds,
             "required_provider_kinds": list(REQUIRED_PROVIDER_KINDS),
@@ -401,7 +411,7 @@ def render_markdown(catalog: dict) -> str:
         f"AI backends: `{summary['backend_count']}`",
         f"Unsafe seeded backends: `{summary['unsafe_backend_count']}`",
         f"Required source domains: `{len(summary['required_source_domains_present'])}` / `{len(summary['required_source_domains'])}`",
-        f"Approval packets: `{summary['approval_packet_count']}`; unsafe packets: `{summary['approval_packet_unsafe_count']}`",
+        f"Approval packets: `{summary['approval_packet_count']}`; metadata owner approved: `{summary['approval_packet_metadata_owner_approved_count']}`; unsafe packets: `{summary['approval_packet_unsafe_count']}`",
         f"Code/test bridge evidence ready: `{str(summary['code_ready']).lower()}`",
         "",
         "## Official Odoo References",

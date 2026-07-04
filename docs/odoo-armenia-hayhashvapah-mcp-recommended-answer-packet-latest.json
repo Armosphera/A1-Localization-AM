@@ -1,0 +1,137 @@
+{
+  "schema": "odoo_armenia_hayhashvapah_mcp_recommended_answer_packet.v1",
+  "generated_at": "2026-07-04T10:56:50.321494+00:00",
+  "source_packet_path": "docs/odoo-armenia-hayhashvapah-mcp-answer-packet-latest.json",
+  "source_packet_generated_at": "2026-07-04T10:37:18.347147+00:00",
+  "decision_id": "hayhashvapah_mcp_connector_contract",
+  "title": "Approve HayHashvapah MCP connector contract for Armenian e-invoicing",
+  "recommendation_status": "contract_review_only_runtime_blocked",
+  "answer_key_count": 13,
+  "filled_answer_count": 13,
+  "evidence": "odoo_source_install_19: Odoo source install is the right development/updateability model for separate custom add-ons. (https://www.odoo.com/documentation/19.0/administration/on_premise/source.html); odoo_ai_19: Odoo Ask AI is available across the database; standard Ask AI cannot change database records. (https://www.odoo.com/documentation/19.0/applications/productivity/ai.html); odoo_fiscal_localizations_19: Fiscal localizations are country-specific add-ons; package changes are constrained once entries are posted. (https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations.html); src_einvoice_portal: The official portal/application supports issuing e-invoices, e-books, viewing received/sent invoices, and offline draft preparation. (https://e-invoice.taxservice.am/); src_invoice_wsdl: The public WSDL exposes Armenian invoice SOAP schema/types including TIN, invoice number, invoice type, decimal, and status types. (https://ews.taxservice.am/taxsystem-fe-ws/taxpayer/invoiceService?wsdl); samstep74_a1_localization_am: Public Armenian fiscal/e-invoice source engine; useful as source lineage, not as confirmed runnable MCP server. (https://github.com/SamStep74/A1-Localization-AM); samstep74_a1_platform_hayhashvapah: Public SamStep74 HayHashvapah product/import surface; Sam reports HayHashvapah MCP is available on SamStep74 GitHub, but the exact runnable MCP repo URL and tool contract remain to be pinned. (https://github.com/SamStep74/A1-Platform); samstep74_hayhashvapah_mcp_visibility_probe: Direct gh repo view probes for SamStep74/hayhashvapah-mcp, hayhashvapah_mcp, and hayhashvapah did not resolve with the current GitHub auth; exact URL/access is still required before runtime use. (https://github.com/SamStep74?tab=repositories); armosphere_private_hayhashvapah_max_app: Authenticated GitHub search resolved the private HayHashvapah MAX app repo at https://github.com/Armosphera/A1-SMB-HH-HY-MAX@main (4f1dac9bf4763b267e07ef5a222fdff95a307d6e); app entrypoints include src/server.ts and src/app.ts, but no explicit MCP server entrypoint was found. (https://github.com/Armosphera/A1-SMB-HH-HY-MAX); armosphere_a1_localization_am: Mirror with chart, VAT return, payroll, Armenian phone/region, and e-invoice test surface paths. (https://github.com/Armosphera/A1-Localization-AM); armosphere_frappe_armenia: ERPNext Armenia localization app pattern: separate app with hooks, aligned with the Odoo separate add-on model. (https://github.com/Armosphera/frappe_armenia); armosphere_sboss_erpnext_am: ERPNext localization platform combining Armenia, UAE, and local AI app separation; useful for roadmap structure. (https://github.com/Armosphera/SBOSS-ERPNEXT-AM); armosphere_a1_validator: Reusable validators include Armenian HHVH, e-invoice, chart of accounts, payroll, phone, and region checks. (https://github.com/Armosphera/A1-Validator)",
+  "owner_notes": "Use these as Sam's researched recommended answers for development planning. Sam instructed Codex to search private SamStep74/Armosphera repos. The current GitHub token resolves the private Armosphera HayHashvapah MAX app repo, but no explicit MCP server entrypoint was found there. They intentionally do not approve MCP runtime startup, Tax Service sandbox calls, live submission, credential storage, certificate/private-key storage, signing, journal posting, or production use. The next allowed implementation posture is contract review only: either approve an HTTP/API adapter contract for the private HayHashvapah app, or provide/grant access to a separate MCP server repository.",
+  "research_sources": [
+    {
+      "id": "odoo_source_install_19",
+      "title": "Odoo 19 source install",
+      "url": "https://www.odoo.com/documentation/19.0/administration/on_premise/source.html",
+      "finding": "Odoo source install is the right development/updateability model for separate custom add-ons."
+    },
+    {
+      "id": "odoo_ai_19",
+      "title": "Odoo 19 AI documentation",
+      "url": "https://www.odoo.com/documentation/19.0/applications/productivity/ai.html",
+      "finding": "Odoo Ask AI is available across the database; standard Ask AI cannot change database records."
+    },
+    {
+      "id": "odoo_fiscal_localizations_19",
+      "title": "Odoo 19 fiscal localizations",
+      "url": "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations.html",
+      "finding": "Fiscal localizations are country-specific add-ons; package changes are constrained once entries are posted."
+    },
+    {
+      "id": "src_einvoice_portal",
+      "title": "Armenian Tax Service e-invoice portal",
+      "url": "https://e-invoice.taxservice.am/",
+      "finding": "The official portal/application supports issuing e-invoices, e-books, viewing received/sent invoices, and offline draft preparation."
+    },
+    {
+      "id": "src_invoice_wsdl",
+      "title": "Armenian Tax Service invoiceService WSDL",
+      "url": "https://ews.taxservice.am/taxsystem-fe-ws/taxpayer/invoiceService?wsdl",
+      "finding": "The public WSDL exposes Armenian invoice SOAP schema/types including TIN, invoice number, invoice type, decimal, and status types."
+    },
+    {
+      "id": "samstep74_a1_localization_am",
+      "title": "SamStep74/A1-Localization-AM",
+      "url": "https://github.com/SamStep74/A1-Localization-AM",
+      "finding": "Public Armenian fiscal/e-invoice source engine; useful as source lineage, not as confirmed runnable MCP server."
+    },
+    {
+      "id": "samstep74_a1_platform_hayhashvapah",
+      "title": "SamStep74/A1-Platform HayHashvapah product/import surface",
+      "url": "https://github.com/SamStep74/A1-Platform",
+      "finding": "Public SamStep74 HayHashvapah product/import surface; Sam reports HayHashvapah MCP is available on SamStep74 GitHub, but the exact runnable MCP repo URL and tool contract remain to be pinned."
+    },
+    {
+      "id": "samstep74_hayhashvapah_mcp_visibility_probe",
+      "title": "SamStep74 GitHub HayHashvapah MCP visibility probe",
+      "url": "https://github.com/SamStep74?tab=repositories",
+      "finding": "Direct gh repo view probes for SamStep74/hayhashvapah-mcp, hayhashvapah_mcp, and hayhashvapah did not resolve with the current GitHub auth; exact URL/access is still required before runtime use."
+    },
+    {
+      "id": "armosphere_private_hayhashvapah_max_app",
+      "title": "Armosphera/A1-SMB-HH-HY-MAX private HayHashvapah MAX app",
+      "url": "https://github.com/Armosphera/A1-SMB-HH-HY-MAX",
+      "finding": "Authenticated GitHub search resolved the private HayHashvapah MAX app repo at https://github.com/Armosphera/A1-SMB-HH-HY-MAX@main (4f1dac9bf4763b267e07ef5a222fdff95a307d6e); app entrypoints include src/server.ts and src/app.ts, but no explicit MCP server entrypoint was found."
+    },
+    {
+      "id": "armosphere_a1_localization_am",
+      "title": "Armosphera/A1-Localization-AM",
+      "url": "https://github.com/Armosphera/A1-Localization-AM",
+      "finding": "Mirror with chart, VAT return, payroll, Armenian phone/region, and e-invoice test surface paths."
+    },
+    {
+      "id": "armosphere_frappe_armenia",
+      "title": "Armosphera/frappe_armenia",
+      "url": "https://github.com/Armosphera/frappe_armenia",
+      "finding": "ERPNext Armenia localization app pattern: separate app with hooks, aligned with the Odoo separate add-on model."
+    },
+    {
+      "id": "armosphere_sboss_erpnext_am",
+      "title": "Armosphera/SBOSS-ERPNEXT-AM",
+      "url": "https://github.com/Armosphera/SBOSS-ERPNEXT-AM",
+      "finding": "ERPNext localization platform combining Armenia, UAE, and local AI app separation; useful for roadmap structure."
+    },
+    {
+      "id": "armosphere_a1_validator",
+      "title": "Armosphera/A1-Validator",
+      "url": "https://github.com/Armosphera/A1-Validator",
+      "finding": "Reusable validators include Armenian HHVH, e-invoice, chart of accounts, payroll, phone, and region checks."
+    }
+  ],
+  "answer_template": {
+    "decision_id": "hayhashvapah_mcp_connector_contract",
+    "title": "Approve HayHashvapah MCP connector contract for Armenian e-invoicing",
+    "source_kind": "operator_supplied",
+    "blocking_gates": [
+      "einvoice_hayhashvapah_mcp_contract_gate",
+      "hayhashvapah_mcp_connector_catalog_gate",
+      "tax_einvoice_review_package_gate",
+      "tax_einvoice_answer_validation_gate"
+    ],
+    "answers": {
+      "exact_mcp_repo_url": "https://github.com/Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e; authenticated private HayHashvapah MAX app source found on Armosphera GitHub, but no explicit Model Context Protocol server entrypoint was found in that repo. If this app is the intended integration target, approve an HTTP/API adapter contract; if a separate MCP server exists, provide/grant access to its exact URL, branch/ref, server path, transport, command/container, and tool contract.",
+      "mcp_transport": "blocked",
+      "mcp_server_ref": "private_app_found:https://github.com/Armosphera/A1-SMB-HH-HY-MAX@main; head=4f1dac9bf4763b267e07ef5a222fdff95a307d6e; api_entrypoints=src/server.ts, src/app.ts, src/modules/ai/routes.ts, src/lib/rag.ts; explicit_mcp_server_entrypoint_not_found",
+      "mcp_tool_contract_review": "local_review_only: Odoo seeded six disabled tool contracts (validate, prepare, submit, status, cancel, signature.verify); external MCP contract not approved",
+      "dry_run_payload_validation_scope": "blocked",
+      "taxservice_sandbox_credentials": "blocked_pending_private_taxservice_sandbox_access_reference",
+      "credentials_custody_policy": "external_vault_required",
+      "certificate_custody_policy": "external_signature_process",
+      "src_einvoice_schema_mapping": "blocked_pending_SRC_mapping_review; current research references https://ews.taxservice.am/taxsystem-fe-ws/taxpayer/invoiceService?wsdl and https://e-invoice.taxservice.am/help/eInvoicingUserGuide.pdf",
+      "signature_workflow_policy": "verify_evidence_only",
+      "pilot_company_scope": "blocked_pending_private_pilot_company_reference",
+      "live_submission_approval_status": "blocked",
+      "approval_status": "blocked"
+    },
+    "evidence": "odoo_source_install_19: Odoo source install is the right development/updateability model for separate custom add-ons. (https://www.odoo.com/documentation/19.0/administration/on_premise/source.html); odoo_ai_19: Odoo Ask AI is available across the database; standard Ask AI cannot change database records. (https://www.odoo.com/documentation/19.0/applications/productivity/ai.html); odoo_fiscal_localizations_19: Fiscal localizations are country-specific add-ons; package changes are constrained once entries are posted. (https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations.html); src_einvoice_portal: The official portal/application supports issuing e-invoices, e-books, viewing received/sent invoices, and offline draft preparation. (https://e-invoice.taxservice.am/); src_invoice_wsdl: The public WSDL exposes Armenian invoice SOAP schema/types including TIN, invoice number, invoice type, decimal, and status types. (https://ews.taxservice.am/taxsystem-fe-ws/taxpayer/invoiceService?wsdl); samstep74_a1_localization_am: Public Armenian fiscal/e-invoice source engine; useful as source lineage, not as confirmed runnable MCP server. (https://github.com/SamStep74/A1-Localization-AM); samstep74_a1_platform_hayhashvapah: Public SamStep74 HayHashvapah product/import surface; Sam reports HayHashvapah MCP is available on SamStep74 GitHub, but the exact runnable MCP repo URL and tool contract remain to be pinned. (https://github.com/SamStep74/A1-Platform); samstep74_hayhashvapah_mcp_visibility_probe: Direct gh repo view probes for SamStep74/hayhashvapah-mcp, hayhashvapah_mcp, and hayhashvapah did not resolve with the current GitHub auth; exact URL/access is still required before runtime use. (https://github.com/SamStep74?tab=repositories); armosphere_private_hayhashvapah_max_app: Authenticated GitHub search resolved the private HayHashvapah MAX app repo at https://github.com/Armosphera/A1-SMB-HH-HY-MAX@main (4f1dac9bf4763b267e07ef5a222fdff95a307d6e); app entrypoints include src/server.ts and src/app.ts, but no explicit MCP server entrypoint was found. (https://github.com/Armosphera/A1-SMB-HH-HY-MAX); armosphere_a1_localization_am: Mirror with chart, VAT return, payroll, Armenian phone/region, and e-invoice test surface paths. (https://github.com/Armosphera/A1-Localization-AM); armosphere_frappe_armenia: ERPNext Armenia localization app pattern: separate app with hooks, aligned with the Odoo separate add-on model. (https://github.com/Armosphera/frappe_armenia); armosphere_sboss_erpnext_am: ERPNext localization platform combining Armenia, UAE, and local AI app separation; useful for roadmap structure. (https://github.com/Armosphera/SBOSS-ERPNEXT-AM); armosphere_a1_validator: Reusable validators include Armenian HHVH, e-invoice, chart of accounts, payroll, phone, and region checks. (https://github.com/Armosphera/A1-Validator)",
+    "owner_notes": "Use these as Sam's researched recommended answers for development planning. Sam instructed Codex to search private SamStep74/Armosphera repos. The current GitHub token resolves the private Armosphera HayHashvapah MAX app repo, but no explicit MCP server entrypoint was found there. They intentionally do not approve MCP runtime startup, Tax Service sandbox calls, live submission, credential storage, certificate/private-key storage, signing, journal posting, or production use. The next allowed implementation posture is contract review only: either approve an HTTP/API adapter contract for the private HayHashvapah app, or provide/grant access to a separate MCP server repository."
+  },
+  "safety": {
+    "stores_real_credentials": false,
+    "stores_certificates": false,
+    "stores_private_keys": false,
+    "enables_mcp_calls": false,
+    "starts_mcp_server": false,
+    "connects_to_mcp": false,
+    "connects_to_taxservice": false,
+    "signs_einvoices": false,
+    "submits_einvoices": false,
+    "polls_taxservice_status": false,
+    "cancels_einvoices": false,
+    "posts_journals": false,
+    "files_tax_returns": false,
+    "production_ready": false
+  }
+}

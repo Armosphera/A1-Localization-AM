@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <function model="l10n_am.ai.source.approval.packet" name="action_record_recommended_metadata_only_owner_approval_for_sources"/>
+    </data>
+</odoo>

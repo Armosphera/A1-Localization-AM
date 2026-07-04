@@ -213,6 +213,47 @@ class TestImportWizardGuard(TransactionCase):
         self.assertEqual(after["moves"], before["moves"])
         self.assertEqual(after["move_lines"], before["move_lines"])
 
+    def test_trial_balance_import_blocks_ambiguous_custom_column_maps(self):
+        profile = self._approved_profile_from_intake(
+            "generic",
+            "trial_balance",
+            {
+                "language": "en",
+                "trial_balance_headers": "account_code,account_name,movement,closing_debit,closing_credit",
+            },
+        )
+        self.env["l10n_am.external.column.map"].create([
+            {
+                "profile_id": profile.id,
+                "import_kind": "trial_balance",
+                "normalized_field": "period_debit",
+                "source_header": "movement",
+            },
+            {
+                "profile_id": profile.id,
+                "import_kind": "trial_balance",
+                "normalized_field": "period_credit",
+                "source_header": "movement",
+            },
+        ])
+
+        before = self._snapshot_counts()
+        wizard = self.env["l10n_am.external.trial.balance.import.wizard"].create({
+            "profile_id": profile.id,
+            "period_start": "2026-07-01",
+            "period_end": "2026-07-31",
+            "source_file_name": "ambiguous-tb.csv",
+            "source_file": self._csv_payload(
+                "account_code,account_name,movement,closing_debit,closing_credit\n"
+                "1110,Cash,100.00,100.00,0\n"
+            ),
+        })
+
+        with self.assertRaisesRegex(UserError, "ambiguous source headers.*movement"):
+            wizard.action_import_trial_balance()
+
+        self._assert_counts_unchanged(before)
+
     def test_general_ledger_import_uses_armenian_default_aliases_without_column_maps(self):
         profile = self._approved_profile_from_intake(
             "armenian_software",
@@ -253,3 +294,34 @@ class TestImportWizardGuard(TransactionCase):
         self.assertEqual(after["lines"], before["lines"] + 2)
         self.assertEqual(after["moves"], before["moves"])
         self.assertEqual(after["move_lines"], before["move_lines"])
+
+    def test_general_ledger_import_blocks_ambiguous_default_header(self):
+        profile = self._approved_profile_from_intake(
+            "generic",
+            "general_ledger",
+            {
+                "language": "en",
+                "general_ledger_headers": (
+                    "posting_date,entry_ref,journal_ref,document_ref,partner_ref,"
+                    "account_code,description,debit,credit"
+                ),
+            },
+        )
+
+        before = self._snapshot_counts()
+        wizard = self.env["l10n_am.external.general.ledger.import.wizard"].create({
+            "profile_id": profile.id,
+            "period_start": "2026-07-01",
+            "period_end": "2026-07-31",
+            "source_file_name": "ambiguous-gl.csv",
+            "source_file": self._csv_payload(
+                "posting_date,entry_ref,journal_ref,document_ref,partner_ref,"
+                "account_code,description,debit,credit\n"
+                "2026-07-03,ENTRY-1,SALES,DOC-1,Partner,1110,Private row text,100.00,0\n"
+            ),
+        })
+
+        with self.assertRaisesRegex(UserError, "ambiguous source headers.*description"):
+            wizard.action_import_general_ledger()
+
+        self._assert_counts_unchanged(before)

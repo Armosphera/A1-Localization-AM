@@ -1,6 +1,6 @@
 # Odoo Armenia Chart Replacement Review Package
 
-Generated: `2026-07-04T05:27:13.273474+00:00`
+Generated: `2026-07-04T17:46:40.900696+00:00`
 Schema: `odoo_armenia_chart_replacement_review_package.v1`
 Chart template: `am`
 Review status: `pass`
@@ -17,7 +17,7 @@ Production status: `blocked_pending_accountant_review`
 - Required account XML IDs present: `10` / `10`
 - Required tax XML IDs present: `2` / `2`
 - Required account types present: `6` / `6`
-- Armenian account names present: `0` / `92`
+- Armenian account names present: `92` / `92`
 
 ## Account Classes
 
@@ -75,7 +75,7 @@ Production status: `blocked_pending_accountant_review`
 - Missing required account types: `none`
 - Duplicate account codes: `none`
 - Group overlap count: `0`
-- Production blockers: `accountant_approval_missing, source_references_missing, armenian_account_name_translation_review_needed, armenian_tax_group_translation_review_needed, armenian_group_name_translation_review_needed`
+- Production blockers: `accountant_approval_missing, source_references_missing`
 
 ## Approval Questions
 

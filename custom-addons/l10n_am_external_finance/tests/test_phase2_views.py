@@ -14,6 +14,7 @@
 # already has 4 starter source profiles loaded from source_profiles.xml,
 # which is enough to validate the dashboard shape).
 
+from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
@@ -426,6 +427,19 @@ class TestPhase2Views(TransactionCase):
             self.assertTrue(row.trial_balance_manual_upload_ready)
             self.assertTrue(row.general_ledger_manual_upload_ready)
             self.assertTrue(row.pair_contracts_ready)
+            self.assertIn(
+                row.published_pair_status,
+                {
+                    "missing_pair",
+                    "missing_trial_balance",
+                    "missing_general_ledger",
+                    "period_mismatch",
+                    "ready",
+                },
+            )
+            self.assertLessEqual(row.published_pair_batch_count, 2)
+            if row.published_pair_status != "ready":
+                self.assertFalse(row.published_pair_ready)
             self.assertFalse(row.automatic_fetch_enabled)
             self.assertFalse(row.network_fetch_attempted)
             self.assertFalse(row.stores_credentials)
@@ -455,6 +469,66 @@ class TestPhase2Views(TransactionCase):
             row.action_open_pair_preflight_wizard()
         with self.assertRaisesRegex(UserError, "not ready for guarded import review"):
             row.action_open_pair_import_wizard()
+
+    def test_daily_import_pair_marks_same_period_published_pair_ready(self):
+        """Published pair readiness requires confirmed TB and GL batches for the same period."""
+        if not self.daily_pair_view_exists:
+            self.skipTest("daily pair view not present")
+        row = self.env["l10n_am.external.daily.import.pair.line"].search([], limit=1)
+        self.assertTrue(row, "Need at least one both-mode primary profile for pair readiness")
+        profile = row.profile_id
+        Batch = self.env["l10n_am.external.import.batch"]
+        Run = self.env["l10n_am.external.import.run"]
+        before_moves = self.env["account.move"].search_count([])
+        before_move_lines = self.env["account.move.line"].search_count([])
+        period_start = "2026-06-01"
+        period_end = "2026-06-30"
+
+        def create_confirmed_pair_side(import_kind):
+            batch = Batch.create({
+                "name": "%s published pair test" % import_kind,
+                "profile_id": profile.id,
+                "import_date": period_end,
+                "period_start": period_start,
+                "period_end": period_end,
+                "state": "confirmed",
+                "import_kind": import_kind,
+                "validation_status": "balanced",
+                "mapping_coverage_status": "complete",
+                "classification_coverage_status": "complete",
+                "gl_document_balance_status": (
+                    "complete" if import_kind == "general_ledger" else "not_applicable"
+                ),
+            })
+            run = Run.create({
+                "name": "%s published pair test" % import_kind,
+                "profile_id": profile.id,
+                "import_kind": import_kind,
+                "run_type": "manual_upload",
+                "state": "parsed",
+                "period_start": period_start,
+                "period_end": period_end,
+                "finished_at": fields.Datetime.now(),
+                "batch_id": batch.id,
+            })
+            batch.write({"run_id": run.id})
+            return batch
+
+        trial_balance_batch = create_confirmed_pair_side("trial_balance")
+        general_ledger_batch = create_confirmed_pair_side("general_ledger")
+        self.env.invalidate_all()
+
+        published_row = self.env["l10n_am.external.daily.import.pair.line"].search([
+            ("profile_id", "=", profile.id),
+        ], limit=1)
+        self.assertEqual(published_row.published_pair_status, "ready")
+        self.assertTrue(published_row.published_pair_ready)
+        self.assertEqual(published_row.published_pair_batch_count, 2)
+        self.assertEqual(published_row.published_pair_period_end.isoformat(), period_end)
+        self.assertEqual(published_row.latest_trial_balance_batch_id, trial_balance_batch)
+        self.assertEqual(published_row.latest_general_ledger_batch_id, general_ledger_batch)
+        self.assertEqual(self.env["account.move"].search_count([]), before_moves)
+        self.assertEqual(self.env["account.move.line"].search_count([]), before_move_lines)
 
     def test_daily_import_pair_query_has_no_accounting_side_effects(self):
         """Reading pair readiness does not create receipts, imports, source rows, or journals."""

@@ -215,6 +215,33 @@ def build_report(root: Path) -> dict:
         })
         negative_cases.append(analysis)
 
+    ambiguous_headers = [
+        "posting_date",
+        "entry_ref",
+        "journal_ref",
+        "document_ref",
+        "partner_ref",
+        "account_code",
+        "description",
+        "debit",
+        "credit",
+    ]
+    ambiguous_analysis = analyze_headers(
+        ambiguous_headers,
+        base_aliases,
+        family_aliases,
+        "generic",
+        "general_ledger",
+    )
+    ambiguous_analysis.update({
+        "case_id": "generic_general_ledger_ambiguous_description",
+        "sample_kind": "negative_ambiguous_selected_header",
+        "scenario": "single_description_header_selected_for_account_name_and_line_label",
+        "removed_field": "",
+        "headers": ambiguous_headers,
+    })
+    negative_cases.append(ambiguous_analysis)
+
     cases = starter_cases + negative_cases
     starter_pass = [case for case in starter_cases if case["status"] == "pass"]
     negative_blocked = [case for case in negative_cases if case["status"] == "blocked"]
@@ -290,16 +317,21 @@ def render_markdown(report: dict) -> str:
         "",
         "## Negative Controls",
         "",
-        "| Case | Kind | Removed field | Status | Missing required |",
-        "| --- | --- | --- | --- | --- |",
+        "| Case | Kind | Scenario | Status | Missing required | Ambiguous selected headers |",
+        "| --- | --- | --- | --- | --- | --- |",
     ])
     for case in report["cases"]:
-        if case["sample_kind"] != "negative_missing_required_header":
+        if not case["sample_kind"].startswith("negative_"):
             continue
         missing = ", ".join(case["missing_required_fields"]) or "-"
+        ambiguous = "; ".join(
+            "%s -> %s" % (row["header"], ", ".join(row["matched_fields"]))
+            for row in case.get("ambiguous_headers") or []
+        ) or "-"
+        scenario = case.get("removed_field") or case.get("scenario") or case["sample_kind"]
         lines.append(
             f"| `{case['case_id']}` | `{case['import_kind']}` | "
-            f"`{case['removed_field']}` | `{case['status']}` | {missing} |"
+            f"`{scenario}` | `{case['status']}` | {missing} | {ambiguous} |"
         )
 
     lines.extend([

@@ -1,0 +1,106 @@
+{
+  "schema": "odoo_armenia_tax_einvoice_recommended_answer_packet.v1",
+  "generated_at": "2026-07-04T10:56:50.475790+00:00",
+  "source_packet_path": "docs/odoo-armenia-tax-einvoice-answer-packet-latest.json",
+  "source_packet_generated_at": "2026-07-04T10:12:30.030196+00:00",
+  "decision_id": "tax_einvoice_review",
+  "title": "Approve tax mappings and e-invoice submission scope",
+  "recommendation_status": "development_review_only_cpa_src_approval_blocked",
+  "answer_key_count": 9,
+  "filled_answer_count": 9,
+  "evidence": "arlis_tax_code: Official Armenian tax code source for tax relations, taxes, fees, tax rates, calculation, payment, and liabilities. (https://www.arlis.am/en/acts/205620); taxservice_einvoice_portal: Official e-invoice portal for issuing tax invoices and related electronic books. (https://e-invoice.taxservice.am/); taxservice_invoice_wsdl: Public SOAP WSDL/schema reference for Armenian Tax Service invoice service review. (https://ews.taxservice.am/taxsystem-fe-ws/taxpayer/invoiceService?wsdl); odoo_fiscal_localizations_19: Odoo fiscal localizations are country-specific add-ons related mainly to Accounting and adjacent apps. (https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations.html); local_tax_einvoice_review_package: Local review package has 11 metadata-only mapping rows; all remain CPA/SRC review-gated. (docs/odoo-armenia-tax-einvoice-review-package-latest.md); local_hayhashvapah_catalog: Odoo-side HayHashvapah MCP tool contracts are seeded disabled; private HayHashvapah MAX API app is discovered, but exact MCP/API adapter contract and Tax Service credentials remain blocked. (docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.md); private_hayhashvapah_max_app: Authenticated private HayHashvapah MAX API source was found at ref 4f1dac9bf4763b267e07ef5a222fdff95a307d6e; no explicit MCP server entrypoint was found. (https://github.com/Armosphera/A1-SMB-HH-HY-MAX); samstep74_a1_localization_am: Public SamStep74 Armenian fiscal/e-invoice source lineage for comparison and test coverage, not a production approval source. (https://github.com/SamStep74/A1-Localization-AM)",
+  "owner_notes": "Use these as Sam's researched recommended tax/e-invoice answers for development planning. They intentionally do not approve tax mapping rows, account-report implementation, Tax Service filing, e-invoice signing/submission, provider credentials, or production use. The safe next action is CPA/legal/SRC contract review only.",
+  "research_sources": [
+    {
+      "id": "arlis_tax_code",
+      "title": "Tax Code of the Republic of Armenia",
+      "url": "https://www.arlis.am/en/acts/205620",
+      "finding": "Official Armenian tax code source for tax relations, taxes, fees, tax rates, calculation, payment, and liabilities."
+    },
+    {
+      "id": "taxservice_einvoice_portal",
+      "title": "Armenian Tax Service e-invoice portal",
+      "url": "https://e-invoice.taxservice.am/",
+      "finding": "Official e-invoice portal for issuing tax invoices and related electronic books."
+    },
+    {
+      "id": "taxservice_invoice_wsdl",
+      "title": "Armenian Tax Service invoiceService WSDL",
+      "url": "https://ews.taxservice.am/taxsystem-fe-ws/taxpayer/invoiceService?wsdl",
+      "finding": "Public SOAP WSDL/schema reference for Armenian Tax Service invoice service review."
+    },
+    {
+      "id": "odoo_fiscal_localizations_19",
+      "title": "Odoo 19 fiscal localizations",
+      "url": "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations.html",
+      "finding": "Odoo fiscal localizations are country-specific add-ons related mainly to Accounting and adjacent apps."
+    },
+    {
+      "id": "local_tax_einvoice_review_package",
+      "title": "Local tax/e-invoice review package",
+      "url": "docs/odoo-armenia-tax-einvoice-review-package-latest.md",
+      "finding": "Local review package has 11 metadata-only mapping rows; all remain CPA/SRC review-gated."
+    },
+    {
+      "id": "local_hayhashvapah_catalog",
+      "title": "Local HayHashvapah MCP connector catalog",
+      "url": "docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.md",
+      "finding": "Odoo-side HayHashvapah MCP tool contracts are seeded disabled; private HayHashvapah MAX API app is discovered, but exact MCP/API adapter contract and Tax Service credentials remain blocked."
+    },
+    {
+      "id": "private_hayhashvapah_max_app",
+      "title": "Armosphera/A1-SMB-HH-HY-MAX",
+      "url": "https://github.com/Armosphera/A1-SMB-HH-HY-MAX",
+      "finding": "Authenticated private HayHashvapah MAX API source was found at ref 4f1dac9bf4763b267e07ef5a222fdff95a307d6e; no explicit MCP server entrypoint was found."
+    },
+    {
+      "id": "samstep74_a1_localization_am",
+      "title": "SamStep74/A1-Localization-AM",
+      "url": "https://github.com/SamStep74/A1-Localization-AM",
+      "finding": "Public SamStep74 Armenian fiscal/e-invoice source lineage for comparison and test coverage, not a production approval source."
+    }
+  ],
+  "answer_template": {
+    "answers": {
+      "approval_status": "development_review_only_cpa_src_approval_required",
+      "approved_mapping_rows": "none approved; all 11 current metadata rows remain needs_cpa_review",
+      "employee_withholding_rate_confirmed": "not_officially_confirmed; employee withholding row is selected for CPA review only and remains metadata-only pending ARLIS/SRC review",
+      "profit_tax_rate_confirmed": "not_officially_confirmed; current profit-tax rows are selected for CPA review only and remain metadata-only pending ARLIS/SRC review",
+      "provider_contract_status": "blocked_pending_api_adapter_or_exact_mcp_contract_and_taxservice_credentials",
+      "reviewer_name": "Sam-delegated development research review; CPA/legal/SRC approval still required",
+      "src_reference_urls": [
+        "https://www.arlis.am/en/acts/205620",
+        "https://e-invoice.taxservice.am/",
+        "https://ews.taxservice.am/taxsystem-fe-ws/taxpayer/invoiceService?wsdl",
+        "docs/odoo-armenia-tax-einvoice-review-package-latest.md",
+        "docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.md"
+      ],
+      "src_schema_version": "blocked_pending_hayhashvapah_api_adapter_or_exact_mcp_and_taxservice_contract; private HayHashvapah MAX API app discovered, public WSDL/user-guide references are recorded for review only",
+      "vat_rate_confirmed": "not_officially_confirmed; current VAT rows are selected for CPA review only and remain metadata-only pending ARLIS/SRC review"
+    },
+    "blocking_gates": [
+      "tax_report_cpa_approval_gate"
+    ],
+    "decision_id": "tax_einvoice_review",
+    "evidence": "arlis_tax_code: Official Armenian tax code source for tax relations, taxes, fees, tax rates, calculation, payment, and liabilities. (https://www.arlis.am/en/acts/205620); taxservice_einvoice_portal: Official e-invoice portal for issuing tax invoices and related electronic books. (https://e-invoice.taxservice.am/); taxservice_invoice_wsdl: Public SOAP WSDL/schema reference for Armenian Tax Service invoice service review. (https://ews.taxservice.am/taxsystem-fe-ws/taxpayer/invoiceService?wsdl); odoo_fiscal_localizations_19: Odoo fiscal localizations are country-specific add-ons related mainly to Accounting and adjacent apps. (https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations.html); local_tax_einvoice_review_package: Local review package has 11 metadata-only mapping rows; all remain CPA/SRC review-gated. (docs/odoo-armenia-tax-einvoice-review-package-latest.md); local_hayhashvapah_catalog: Odoo-side HayHashvapah MCP tool contracts are seeded disabled; private HayHashvapah MAX API app is discovered, but exact MCP/API adapter contract and Tax Service credentials remain blocked. (docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.md); private_hayhashvapah_max_app: Authenticated private HayHashvapah MAX API source was found at ref 4f1dac9bf4763b267e07ef5a222fdff95a307d6e; no explicit MCP server entrypoint was found. (https://github.com/Armosphera/A1-SMB-HH-HY-MAX); samstep74_a1_localization_am: Public SamStep74 Armenian fiscal/e-invoice source lineage for comparison and test coverage, not a production approval source. (https://github.com/SamStep74/A1-Localization-AM)",
+    "owner_notes": "Use these as Sam's researched recommended tax/e-invoice answers for development planning. They intentionally do not approve tax mapping rows, account-report implementation, Tax Service filing, e-invoice signing/submission, provider credentials, or production use. The safe next action is CPA/legal/SRC contract review only.",
+    "source_kind": "operator_supplied",
+    "title": "Approve tax mappings and e-invoice submission scope"
+  },
+  "safety": {
+    "stores_filled_answer_bodies": false,
+    "creates_odoo_records": false,
+    "clears_owner_gates": false,
+    "approves_tax_mappings": false,
+    "implements_account_reports": false,
+    "unblocks_tax_returns": false,
+    "files_tax_returns": false,
+    "generates_official_einvoice": false,
+    "signs_einvoices": false,
+    "submits_einvoices": false,
+    "calls_external_services": false,
+    "posts_journals": false,
+    "runs_model_calls": false,
+    "production_ready": false
+  }
+}

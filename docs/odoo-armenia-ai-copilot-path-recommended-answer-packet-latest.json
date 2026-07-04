@@ -1,0 +1,102 @@
+{
+  "schema": "odoo_armenia_ai_copilot_path_recommended_answer_packet.v1",
+  "generated_at": "2026-07-04T18:19:31.502615+00:00",
+  "source_packet_path": "docs/odoo-armenia-ai-copilot-path-answer-packet-latest.json",
+  "source_packet_generated_at": "2026-07-04T12:03:14.143032+00:00",
+  "decision_id": "ai_copilot_path",
+  "title": "Choose Enterprise AI bridge or Community RAG primary path",
+  "recommendation_status": "community_rag_review_provider_activation_blocked",
+  "answer_key_count": 8,
+  "filled_answer_count": 8,
+  "evidence": "odoo_ai_agents_19: Odoo 19 describes AI agents built from prompts, topics, sources, and tools; this maps to an Enterprise bridge only after lawful provider and database access are confirmed. (https://www.odoo.com/documentation/19.0/applications/productivity/ai/agents.html); odoo_ai_api_keys_19: Odoo AI app settings can manage provider credentials and providers; this project keeps credentials out of Odoo until owner/provider policy is approved. (https://www.odoo.com/documentation/19.0/applications/productivity/ai/apikeys.html); ate2_huggingface: ATE-2 base is an Armenian text embedding model suitable as the current Community fallback embedding candidate. (https://huggingface.co/Metric-AI/armenian-text-embeddings-2-base); tweeties_armenian_huggingface: Tweeties Armenian 7B is the current Armenian generation candidate for local fallback planning. (https://huggingface.co/Tweeties/tweety-7b-armenian-v24a); odoo_ai_bridge_fallback_catalog: Local evidence proves Enterprise bridge metadata, ATE-2, Tweeties, requested source domains, and blocked safety posture are all tracked. (docs/odoo-armenia-ai-bridge-fallback-catalog-latest.json); odoo_ai_copilot_review_package: The review package compares Enterprise bridge, Community RAG, and hybrid review while keeping activation-ready choices at zero. (docs/odoo-armenia-ai-copilot-path-review-package-latest.json); odoo_rag_source_approval_review_package: The four Armenian source domains have metadata-only owner approval recorded and remain blocked from crawl/index until legal/source-policy approval. (docs/odoo-armenia-rag-source-approval-review-package-latest.json); owner_answer_community_rag_primary: Sam answered that Odoo Community RAG should remain the primary path instead of Odoo Enterprise/Odoo Online AI access. (conversation://2026-07-04-owner-answers)",
+  "owner_notes": "Use these as Sam's recommended AI copilot path answers for development planning. Sam selected Community Armenian RAG as the primary path. This does not approve AI provider activation, source crawling, indexing, snippet creation, model calls, credentials, accounting mutations, filing, or production use.",
+  "research_sources": [
+    {
+      "id": "odoo_ai_agents_19",
+      "title": "Odoo 19 AI agents documentation",
+      "url": "https://www.odoo.com/documentation/19.0/applications/productivity/ai/agents.html",
+      "finding": "Odoo 19 describes AI agents built from prompts, topics, sources, and tools; this maps to an Enterprise bridge only after lawful provider and database access are confirmed."
+    },
+    {
+      "id": "odoo_ai_api_keys_19",
+      "title": "Odoo 19 AI API keys documentation",
+      "url": "https://www.odoo.com/documentation/19.0/applications/productivity/ai/apikeys.html",
+      "finding": "Odoo AI app settings can manage provider credentials and providers; this project keeps credentials out of Odoo until owner/provider policy is approved."
+    },
+    {
+      "id": "ate2_huggingface",
+      "title": "Metric-AI/armenian-text-embeddings-2-base",
+      "url": "https://huggingface.co/Metric-AI/armenian-text-embeddings-2-base",
+      "finding": "ATE-2 base is an Armenian text embedding model suitable as the current Community fallback embedding candidate."
+    },
+    {
+      "id": "tweeties_armenian_huggingface",
+      "title": "Tweeties/tweety-7b-armenian-v24a",
+      "url": "https://huggingface.co/Tweeties/tweety-7b-armenian-v24a",
+      "finding": "Tweeties Armenian 7B is the current Armenian generation candidate for local fallback planning."
+    },
+    {
+      "id": "odoo_ai_bridge_fallback_catalog",
+      "title": "Odoo Armenia AI bridge/fallback catalog",
+      "path": "docs/odoo-armenia-ai-bridge-fallback-catalog-latest.json",
+      "finding": "Local evidence proves Enterprise bridge metadata, ATE-2, Tweeties, requested source domains, and blocked safety posture are all tracked."
+    },
+    {
+      "id": "odoo_ai_copilot_review_package",
+      "title": "Odoo Armenia AI copilot path review package",
+      "path": "docs/odoo-armenia-ai-copilot-path-review-package-latest.json",
+      "finding": "The review package compares Enterprise bridge, Community RAG, and hybrid review while keeping activation-ready choices at zero."
+    },
+    {
+      "id": "odoo_rag_source_approval_review_package",
+      "title": "Odoo Armenia RAG source approval review package",
+      "path": "docs/odoo-armenia-rag-source-approval-review-package-latest.json",
+      "finding": "The four Armenian source domains have metadata-only owner approval recorded and remain blocked from crawl/index until legal/source-policy approval."
+    },
+    {
+      "id": "owner_answer_community_rag_primary",
+      "title": "Owner answer: Community RAG path",
+      "path": "conversation://2026-07-04-owner-answers",
+      "finding": "Sam answered that Odoo Community RAG should remain the primary path instead of Odoo Enterprise/Odoo Online AI access."
+    }
+  ],
+  "answer_template": {
+    "answers": {
+      "approval_status": "development_review_only_provider_activation_blocked",
+      "credentials_storage_policy": "none",
+      "enterprise_ai_access": "not_available_owner_selected_community_rag_primary",
+      "fallback_embedding_model": "Metric-AI/armenian-text-embeddings-2-base",
+      "fallback_generation_model": "Tweeties/tweety-7b-armenian-v24a",
+      "odoo_online_database": "not_configured",
+      "primary_copilot_path": "community_rag_primary",
+      "proxy_contract_status": "not_applicable_community_rag_primary"
+    },
+    "blocking_gates": [],
+    "decision_id": "ai_copilot_path",
+    "evidence": "odoo_ai_agents_19: Odoo 19 describes AI agents built from prompts, topics, sources, and tools; this maps to an Enterprise bridge only after lawful provider and database access are confirmed. (https://www.odoo.com/documentation/19.0/applications/productivity/ai/agents.html); odoo_ai_api_keys_19: Odoo AI app settings can manage provider credentials and providers; this project keeps credentials out of Odoo until owner/provider policy is approved. (https://www.odoo.com/documentation/19.0/applications/productivity/ai/apikeys.html); ate2_huggingface: ATE-2 base is an Armenian text embedding model suitable as the current Community fallback embedding candidate. (https://huggingface.co/Metric-AI/armenian-text-embeddings-2-base); tweeties_armenian_huggingface: Tweeties Armenian 7B is the current Armenian generation candidate for local fallback planning. (https://huggingface.co/Tweeties/tweety-7b-armenian-v24a); odoo_ai_bridge_fallback_catalog: Local evidence proves Enterprise bridge metadata, ATE-2, Tweeties, requested source domains, and blocked safety posture are all tracked. (docs/odoo-armenia-ai-bridge-fallback-catalog-latest.json); odoo_ai_copilot_review_package: The review package compares Enterprise bridge, Community RAG, and hybrid review while keeping activation-ready choices at zero. (docs/odoo-armenia-ai-copilot-path-review-package-latest.json); odoo_rag_source_approval_review_package: The four Armenian source domains have metadata-only owner approval recorded and remain blocked from crawl/index until legal/source-policy approval. (docs/odoo-armenia-rag-source-approval-review-package-latest.json); owner_answer_community_rag_primary: Sam answered that Odoo Community RAG should remain the primary path instead of Odoo Enterprise/Odoo Online AI access. (conversation://2026-07-04-owner-answers)",
+    "owner_notes": "Use these as Sam's recommended AI copilot path answers for development planning. Sam selected Community Armenian RAG as the primary path. This does not approve AI provider activation, source crawling, indexing, snippet creation, model calls, credentials, accounting mutations, filing, or production use.",
+    "source_kind": "operator_supplied",
+    "title": "Choose Enterprise AI bridge or Community RAG primary path"
+  },
+  "safety": {
+    "contains_recommended_answer_values": true,
+    "stores_real_credentials": false,
+    "stores_credentials": false,
+    "creates_odoo_records": false,
+    "clears_owner_gates": false,
+    "approves_ai_provider_policy": false,
+    "activates_ai_provider": false,
+    "calls_odoo_enterprise_ai": false,
+    "calls_open_source_models": false,
+    "calls_external_services": false,
+    "runs_model_calls": false,
+    "approves_rag_sources": false,
+    "crawls_sources": false,
+    "indexes_sources": false,
+    "creates_rag_snippets": false,
+    "stores_source_content": false,
+    "posts_journals": false,
+    "files_submissions": false,
+    "production_ready": false
+  }
+}

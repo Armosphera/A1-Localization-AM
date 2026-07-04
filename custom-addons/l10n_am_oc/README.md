@@ -30,10 +30,11 @@ What it does:
   the RAG source row, chart replacement evidence on the chart approval row,
   tax/e-invoice scope evidence on the tax/SRC review row, HayHashvapah MCP
   no-call connector plus no-body answer-preview evidence on the
-  connector-contract row, recommended-answer review readiness, separated
-  production evidence readiness, and no-body/no-write safety flags.
+  connector-contract row, answer-body storage metadata-only evidence,
+  recommended-answer review readiness, separated production evidence
+  readiness, and no-body/no-write safety flags.
 - Provides ``l10n_am_oc.recommended.answer.evidence``: a read-only
-  metadata mirror for the six validated recommended-answer packets. It stores
+  metadata mirror for the seven validated recommended-answer packets. It stores
   counts, paths, review status, and safety flags only; it stores no answer
   bodies and cannot approve production, create records, call services, or
   mutate accounting data.

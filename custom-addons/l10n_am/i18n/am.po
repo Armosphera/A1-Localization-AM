@@ -1,5 +1,6 @@
 # Armenia (Armenian) translation for l10n_am module.
-# Empty placeholder — CPA review needed for accurate accounting translations.
+# PO placeholder. Chart-template accounting labels live in the CSV
+# name@hy / description@hy columns and still need CPA review.
 msgid ""
 msgstr ""
 "Project-Id-Version: l10n_am 0.2.0\n"

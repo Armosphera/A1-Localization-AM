@@ -553,6 +553,8 @@
                             <field name="canonical_export_request_path"/>
                             <field name="trial_balance_template_path"/>
                             <field name="general_ledger_template_path"/>
+                            <field name="private_evidence_location"/>
+                            <field name="private_preflight_command_template"/>
                         </group>
                         <group string="Source-System File Contract">
                             <field name="trial_balance_filename_pattern"/>
@@ -725,6 +727,8 @@
                             <field name="canonical_export_request_path"/>
                             <field name="preflight_json_path"/>
                             <field name="preflight_markdown_path"/>
+                            <field name="private_evidence_location"/>
+                            <field name="private_preflight_command_template"/>
                         </group>
                         <group string="Readiness Flags">
                             <field name="can_import_now"/>
@@ -2229,6 +2233,10 @@
                     <field name="private_export_pair_ready"/>
                     <field name="odoo_pair_preflight_ready"/>
                     <field name="private_review_batch_count"/>
+                    <field name="published_pair_status"/>
+                    <field name="published_pair_ready"/>
+                    <field name="published_pair_period_end"/>
+                    <field name="published_pair_batch_count"/>
                     <field name="suggested_period_start"/>
                     <field name="suggested_period_end"/>
                     <field name="freshness_status"/>
@@ -2309,6 +2317,22 @@
                                 <field name="private_review_batch_count"/>
                             </group>
                         </group>
+                        <group string="Published TB/GL Pair">
+                            <group>
+                                <field name="latest_trial_balance_batch_id"/>
+                                <field name="latest_trial_balance_period_end"/>
+                            </group>
+                            <group>
+                                <field name="latest_general_ledger_batch_id"/>
+                                <field name="latest_general_ledger_period_end"/>
+                            </group>
+                            <group>
+                                <field name="published_pair_status"/>
+                                <field name="published_pair_ready"/>
+                                <field name="published_pair_period_end"/>
+                                <field name="published_pair_batch_count"/>
+                            </group>
+                        </group>
                         <group string="Runbook And Reporting">
                             <group>
                                 <field name="runbook_next_action_code"/>
@@ -2343,11 +2367,14 @@
                     <field name="pair_next_action_code"/>
                     <field name="private_receipt_status"/>
                     <field name="private_receipt_next_action_code"/>
+                    <field name="published_pair_status"/>
                     <field name="freshness_status"/>
                     <field name="reporting_readiness_status"/>
                     <filter name="pair_contracts_ready" string="Pair Contracts Ready" domain="[('pair_contracts_ready', '=', True)]"/>
                     <filter name="preflight_ready" string="Can Preflight" domain="[('safe_to_open_pair_preflight', '=', True)]"/>
                     <filter name="import_ready" string="Can Import Review" domain="[('safe_to_open_pair_import', '=', True)]"/>
+                    <filter name="published_pair_ready" string="Published Pair Ready" domain="[('published_pair_ready', '=', True)]"/>
+                    <filter name="published_pair_missing" string="Published Pair Needs Review" domain="[('published_pair_status', '!=', 'ready')]"/>
                     <filter name="private_receipt" string="Has Private Receipt" domain="[('latest_private_export_receipt_id', '!=', False)]"/>
                     <filter name="waiting_private_exports" string="Waiting Private Exports" domain="[('private_receipt_next_action_code', '=', 'export_canonical_pair')]"/>
                     <filter name="run_pair_preflight" string="Run Pair Preflight" domain="[('pair_next_action_code', '=', 'run_pair_preflight')]"/>
@@ -2358,6 +2385,7 @@
                         <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
                         <filter name="group_next_action" string="Pair Next Action" context="{'group_by': 'pair_next_action_code'}"/>
                         <filter name="group_private_receipt" string="Private Receipt Status" context="{'group_by': 'private_receipt_status'}"/>
+                        <filter name="group_published_pair" string="Published Pair Status" context="{'group_by': 'published_pair_status'}"/>
                         <filter name="group_reporting" string="Reporting Readiness" context="{'group_by': 'reporting_readiness_status'}"/>
                     </group>
                 </search>

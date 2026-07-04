@@ -1,6 +1,6 @@
 {
   "schema": "odoo_armenia_ai_copilot_path_review_package.v1",
-  "generated_at": "2026-07-04T10:36:38.699829+00:00",
+  "generated_at": "2026-07-04T18:19:31.461793+00:00",
   "root": "/Users/samvelstepanyan/Documents/Odoo Arm",
   "review_status": "pass",
   "production_status": "blocked_pending_owner_provider_ai_path_and_source_policy",
@@ -25,7 +25,7 @@
     "required_source_count": 4,
     "required_source_present_count": 4,
     "rag_source_review_status": "pass",
-    "rag_source_production_status": "blocked_pending_owner_legal_source_policy",
+    "rag_source_production_status": "blocked_pending_legal_source_policy_and_ingestion_activation",
     "answer_key_count": 8,
     "validation_status": "missing_answers",
     "answered_key_count": 0,

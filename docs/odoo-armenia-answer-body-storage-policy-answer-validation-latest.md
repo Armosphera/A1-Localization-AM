@@ -1,15 +1,16 @@
 # Odoo Armenia Answer-Body Storage Policy Answer Validation
 
-Validated: `2026-07-04T09:33:47.766941+00:00`
+Validated: `2026-07-04T17:19:22.215029+00:00`
 Validation status: `missing_answers`
 Decision: `answer_body_storage`
 Source kind: `operator_supplied`
-Payload hash: `e86486470ba49260916fe03e1ffc2340490a088545c5214665966d3dc0ae372c`
+Payload hash: `6d302c04f36f23b99c84681699b30623b6c9d2728f1da4f692e66d92a6e3ccd0`
 Answered keys: `0` / `6`; storage policy keys: `0` / `6`; private storage keys: `0` / `6`.
 Evidence present: `false`
 Storage policy present: `false`
 Allowed storage location present: `false`
 Approval status present: `false`
+Private storage policy approved: `false`
 Ready for storage policy review: `false`
 Ready for private storage review: `false`
 Ready for operator evidence review: `false`

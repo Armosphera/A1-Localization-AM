@@ -39,6 +39,10 @@ PRIVATE_HAYHASHVAPAH_APP_PATHS = [
     "README.md",
     "src/server.ts",
     "src/app.ts",
+    "src/config/env.ts",
+    "src/lib/egress.ts",
+    "src/modules/tax/routes.ts",
+    "src/modules/invoices/routes.ts",
     "src/modules/ai/routes.ts",
     "src/lib/rag.ts",
     ".env.example",
@@ -101,6 +105,11 @@ GITHUB_DISCOVERY_CODE_SEARCH_RESULTS = [
         "result": "no_code_hits_for_exact_mcp_phrase",
     },
     {
+        "query": "mcp owner:SamStep74 owner:Armosphera",
+        "result_count": 20,
+        "result": "generic agent/Chrome/project-note MCP mentions only; no HayHashvapah MCP server hit",
+    },
+    {
         "query": "hayhashvapah",
         "result_count": 20,
         "visible_result": "SamStep74/A1-Localization-AM; SamStep74/A1-Platform; Armosphera/A1-SMB-HH-HY-MAX private repo confirmed separately by tree/API read",
@@ -111,13 +120,74 @@ GITHUB_DISCOVERY_CODE_SEARCH_RESULTS = [
         "result": "no explicit MCP code-search hits in the private HayHashvapah MAX app",
     },
     {
+        "query": "tree repo:Armosphera/A1-SMB-HH-HY-MAX (?i)mcp",
+        "result_count": 0,
+        "result": "direct recursive tree read found 302 blob paths and 0 MCP paths in the private HayHashvapah MAX app",
+    },
+    {
+        "query": "tree repo:Armosphera/A1-SMB-HH-HY-MAX (?i)(taxservice|tiknik|signum|einvoice|provider)",
+        "result_count": 0,
+        "result": "direct recursive tree read found no provider-specific source paths; README/env still expose mock/tiknik/signum provider config",
+    },
+    {
         "query": "tree repo:Armosphera/A1-Suite-Local-MAX apps/hayhashvapah",
         "result_count": PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT,
         "result": "private suite contains a HayHashvapah product app and integration routes, but no explicit MCP server path",
     },
+    {
+        "query": "tree repo:Armosphera/A1-SMB-CRM-HY-MAX (?i)(integration|config-vault|oauth|provider)",
+        "result_count": 56,
+        "result": "private CRM MAX integration-vault/OAuth/provider-registry patterns are reference-only connector configuration evidence",
+    },
+    {
+        "query": "tree repo:Armosphera/A1-Platform-MAX (?i)(integration|product|hayhashvapah|mcp)",
+        "result_count": 2,
+        "result": "private platform MAX has integration/product module routes, but 0 HayHashvapah paths and 0 MCP paths",
+    },
 ]
 PRIVATE_HAYHASHVAPAH_APP_TREE_PATH_COUNT = 302
 PRIVATE_HAYHASHVAPAH_APP_MCP_CODE_HIT_COUNT = 0
+CONNECTOR_VAULT_REFERENCE_REPO_URL = "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX"
+CONNECTOR_VAULT_REFERENCE_REF = "Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1"
+CONNECTOR_VAULT_REFERENCE_PATHS = [
+    "docs/integrations-admin-ui.md",
+    "src/modules/integrations/config-vault.ts",
+    "src/modules/integrations/oauth/registry.ts",
+    "test/unit/integration-config-vault.test.ts",
+]
+CONNECTOR_VAULT_TREE_PATH_COUNT = 214
+CONNECTOR_VAULT_MCP_PATH_COUNT = 0
+CONNECTOR_VAULT_INTEGRATION_PATH_COUNT = 56
+CONNECTOR_VAULT_TAX_INVOICE_PATH_COUNT = 2
+CONNECTOR_VAULT_OBSERVED_ROLE = (
+    "Private CRM MAX integration-vault/OAuth/provider-registry reference surface. "
+    "Use only as connector-configuration design evidence; Odoo stores no tokens, "
+    "does not start OAuth, and does not perform live calls from this reference."
+)
+PRIVATE_PLATFORM_MAX_REPO_URL = "https://github.com/Armosphera/A1-Platform-MAX"
+PRIVATE_PLATFORM_MAX_REF = "Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531"
+PRIVATE_PLATFORM_MAX_BRANCH = "main"
+PRIVATE_PLATFORM_MAX_HEAD = "b3cb33a128fad2d97aeb8878119360e035f1e531"
+PRIVATE_PLATFORM_MAX_PATHS = [
+    "AGENTS.md",
+    "src/app.ts",
+    "src/cli/index.ts",
+    "src/config/env.ts",
+    "src/modules/auth/apikeys.ts",
+    "src/modules/integrations/routes.ts",
+    "src/modules/products/modules.ts",
+    "test/unit/module-state.test.ts",
+]
+PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT = 53
+PRIVATE_PLATFORM_MAX_INTEGRATION_PRODUCT_PATH_COUNT = 2
+PRIVATE_PLATFORM_MAX_MCP_PATH_COUNT = 0
+PRIVATE_PLATFORM_MAX_HAYHASHVAPAH_PATH_COUNT = 0
+PRIVATE_PLATFORM_MAX_OBSERVED_ROLE = (
+    "Private A1 Platform MAX mirror with platform auth, API-key, product-module, "
+    "and integration route surfaces. Authenticated discovery found no explicit "
+    "HayHashvapah product path and no MCP server path; this is reference-only "
+    "platform/router evidence, not a connector runtime."
+)
 
 PUBLIC_REFERENCES = (
     {
@@ -214,10 +284,31 @@ GITHUB_DISCOVERY = {
     "private_hayhashvapah_suite_app_path": PRIVATE_HAYHASHVAPAH_SUITE_APP_PATH,
     "private_hayhashvapah_suite_tree_path_count": PRIVATE_HAYHASHVAPAH_SUITE_APP_TREE_PATH_COUNT,
     "private_hayhashvapah_suite_hayhashvapah_path_count": PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT,
+    "connector_vault_reference_repo_url": CONNECTOR_VAULT_REFERENCE_REPO_URL,
+    "connector_vault_reference_ref": CONNECTOR_VAULT_REFERENCE_REF,
+    "connector_vault_reference_paths": CONNECTOR_VAULT_REFERENCE_PATHS,
+    "connector_vault_tree_path_count": CONNECTOR_VAULT_TREE_PATH_COUNT,
+    "connector_vault_mcp_path_count": CONNECTOR_VAULT_MCP_PATH_COUNT,
+    "connector_vault_integration_path_count": CONNECTOR_VAULT_INTEGRATION_PATH_COUNT,
+    "connector_vault_tax_invoice_path_count": CONNECTOR_VAULT_TAX_INVOICE_PATH_COUNT,
+    "connector_vault_observed_role": CONNECTOR_VAULT_OBSERVED_ROLE,
+    "connector_vault_review_status": "metadata_review_only",
+    "platform_max_reference_repo_url": PRIVATE_PLATFORM_MAX_REPO_URL,
+    "platform_max_reference_ref": PRIVATE_PLATFORM_MAX_REF,
+    "platform_max_reference_branch": PRIVATE_PLATFORM_MAX_BRANCH,
+    "platform_max_reference_head": PRIVATE_PLATFORM_MAX_HEAD,
+    "platform_max_reference_paths": PRIVATE_PLATFORM_MAX_PATHS,
+    "platform_max_tree_path_count": PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT,
+    "platform_max_integration_product_path_count": PRIVATE_PLATFORM_MAX_INTEGRATION_PRODUCT_PATH_COUNT,
+    "platform_max_mcp_path_count": PRIVATE_PLATFORM_MAX_MCP_PATH_COUNT,
+    "platform_max_hayhashvapah_path_count": PRIVATE_PLATFORM_MAX_HAYHASHVAPAH_PATH_COUNT,
+    "platform_max_observed_role": PRIVATE_PLATFORM_MAX_OBSERVED_ROLE,
+    "platform_max_review_status": "metadata_review_only",
     "private_hayhashvapah_app_observed_role": (
         "Private A1 HayHashvapah MAX Fastify/PostgreSQL accounting and tax application. "
-        "It exposes app/API entrypoints, OpenAPI docs, AI/RAG routes, and tax/e-invoice domain code; "
-        "it is not confirmed as an MCP server."
+        "It exposes app/API entrypoints, OpenAPI docs, AI/RAG routes, tax/invoice route code, "
+        "egress guard code, and mock/tiknik/signum e-invoice provider configuration; it is not "
+        "confirmed as an MCP server or live taxservice.am connector."
     ),
     "private_hayhashvapah_app_contains_mcp_server_entrypoint": False,
     "visible_hayhashvapah_public_surfaces": [
@@ -226,6 +317,8 @@ GITHUB_DISCOVERY = {
         "https://github.com/SamStep74/A1-Suite-Local-ANT",
         PRIVATE_HAYHASHVAPAH_APP_REPO_URL,
         PRIVATE_HAYHASHVAPAH_SUITE_APP_REPO_URL,
+        CONNECTOR_VAULT_REFERENCE_REPO_URL,
+        PRIVATE_PLATFORM_MAX_REPO_URL,
     ],
     "direct_mcp_repo_probe_results": GITHUB_DISCOVERY_DIRECT_MCP_PROBES,
     "github_code_search_results": GITHUB_DISCOVERY_CODE_SEARCH_RESULTS,
@@ -541,6 +634,12 @@ def code_evidence(root: Path) -> dict:
         "mutates_accounting_records": "mutates_accounting_records" in connector_code,
         "clears_owner_gates": "clears_owner_gates" in connector_code,
         "files_tax_returns": "files_tax_returns" in connector_code,
+        "connector_vault_reads_credentials": "connector_vault_reads_credentials" in connector_code,
+        "connector_vault_stores_credentials": "connector_vault_stores_credentials" in connector_code,
+        "connector_vault_stores_tokens": "connector_vault_stores_tokens" in connector_code,
+        "connector_vault_oauth_enabled": "connector_vault_oauth_enabled" in connector_code,
+        "connector_vault_live_calls_enabled": "connector_vault_live_calls_enabled" in connector_code,
+        "connector_vault_mutates_provider_registry": "connector_vault_mutates_provider_registry" in connector_code,
     }
     return {
         "files_present": {
@@ -612,6 +711,46 @@ def code_evidence(root: Path) -> dict:
             and PRIVATE_HAYHASHVAPAH_SUITE_APP_REPO_URL in connector_code
             and PRIVATE_HAYHASHVAPAH_SUITE_APP_REF in connector_code
         ),
+        "has_connector_vault_reference_constants": (
+            CONNECTOR_VAULT_REFERENCE_REPO_URL in connector_code
+            and CONNECTOR_VAULT_REFERENCE_REF in connector_code
+            and "CONNECTOR_VAULT_REFERENCE_PATHS" in connector_code
+            and "CONNECTOR_VAULT_TREE_PATH_COUNT = 214" in connector_code
+            and "CONNECTOR_VAULT_INTEGRATION_PATH_COUNT = 56" in connector_code
+        ),
+        "has_connector_vault_reference_fields": (
+            "connector_vault_reference_repo_url" in connector_code
+            and "connector_vault_reference_ref" in connector_code
+            and "connector_vault_reference_paths" in connector_code
+            and "connector_vault_tree_path_count" in connector_code
+            and "connector_vault_integration_path_count" in connector_code
+            and "connector_vault_review_status" in connector_code
+        ),
+        "has_connector_vault_contract_review_fields": (
+            "connector_vault_config_review_only" in connector_code
+            and "connector_vault_oauth_registry_review_only" in connector_code
+            and "connector_vault_requires_owner_approval" in connector_code
+            and "connector_vault_external_secret_custody_required" in connector_code
+            and "connector_vault_oauth_enabled" in connector_code
+            and "connector_vault_live_calls_enabled" in connector_code
+        ),
+        "has_platform_max_reference_constants": (
+            PRIVATE_PLATFORM_MAX_REPO_URL in connector_code
+            and PRIVATE_PLATFORM_MAX_REF in connector_code
+            and "PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT = 53" in connector_code
+            and "PRIVATE_PLATFORM_MAX_MCP_PATH_COUNT = 0" in connector_code
+            and "PRIVATE_PLATFORM_MAX_HAYHASHVAPAH_PATH_COUNT = 0" in connector_code
+        ),
+        "has_platform_max_reference_fields": (
+            "platform_max_reference_repo_url" in connector_code
+            and "platform_max_reference_ref" in connector_code
+            and "platform_max_reference_paths" in connector_code
+            and "platform_max_tree_path_count" in connector_code
+            and "platform_max_integration_product_path_count" in connector_code
+            and "platform_max_mcp_path_count" in connector_code
+            and "platform_max_hayhashvapah_path_count" in connector_code
+            and "platform_max_review_status" in connector_code
+        ),
         "has_github_discovery_profile_fields": (
             "github_discovery_observed_at" in connector_code
             and "github_discovery_method" in connector_code
@@ -636,6 +775,13 @@ def code_evidence(root: Path) -> dict:
             and "githubDiscoveryDirectMcpRepoProbeResults" in connector_code
             and "privateHayhashvapahAppTreePathCount" in connector_code
             and "privateHayhashvapahAppMcpCodeHitCount" in connector_code
+        ),
+        "has_payload_platform_max_lineage": (
+            "platformMaxReferenceRepoUrl" in connector_code
+            and "platformMaxReferenceRef" in connector_code
+            and "platformMaxTreePathCount" in connector_code
+            and "platformMaxMcpPathCount" in connector_code
+            and "platformMaxHayhashvapahPathCount" in connector_code
         ),
         "has_github_discovery_views": (
             "GitHub Discovery Snapshot" in einvoice_views
@@ -680,6 +826,20 @@ def code_evidence(root: Path) -> dict:
             and "einvoice_api_adapter_contract_review_menu" in einvoice_views
             and "einvoice_api_adapter_contract_review_search" in einvoice_views
             and "action_create_api_adapter_contract_review" in einvoice_views
+        ),
+        "has_connector_vault_reference_views": (
+            "Connector Vault Reference" in einvoice_views
+            and "Connector Vault" in einvoice_views
+            and "connector_vault_reference_repo_url" in einvoice_views
+            and "connector_vault_oauth_registry_review_only" in einvoice_views
+            and "connector_vault_live_calls_enabled" in einvoice_views
+        ),
+        "has_platform_max_reference_views": (
+            "Platform MAX Reference" in einvoice_views
+            and "Platform MAX" in einvoice_views
+            and "platform_max_reference_repo_url" in einvoice_views
+            and "platform_max_mcp_path_count" in einvoice_views
+            and "platform_max_hayhashvapah_path_count" in einvoice_views
         ),
         "has_payload_schema": PAYLOAD_SCHEMA if "PAYLOAD_SCHEMA" in connector_code else "",
         "has_payload_builder": "def _build_payload" in connector_code and "transactionType" in connector_code,
@@ -780,6 +940,20 @@ def code_evidence(root: Path) -> dict:
             and "test_api_adapter_contract_review_requires_ready_dry_run_before_button" in connector_test
             and "test_api_adapter_contract_review_rejects_unsafe_flags" in connector_test
         ),
+        "has_connector_vault_reference_tests": (
+            CONNECTOR_VAULT_REFERENCE_REPO_URL in connector_test
+            and CONNECTOR_VAULT_REFERENCE_REF in connector_test
+            and "connector_vault_oauth_enabled" in connector_test
+            and "connector_vault_live_calls_enabled" in connector_test
+            and "302 blob paths; 0 MCP paths" in connector_test
+        ),
+        "has_platform_max_reference_tests": (
+            PRIVATE_PLATFORM_MAX_REPO_URL in connector_test
+            and PRIVATE_PLATFORM_MAX_REF in connector_test
+            and "platformMaxReferenceRepoUrl" in connector_test
+            and "platform_max_mcp_path_count" in connector_test
+            and "platform_max_hayhashvapah_path_count" in connector_test
+        ),
         "has_external_validation_notice": "external_validation_required" in document_code,
         "has_taxservice_connector_note": "taxservice.am" in readme or "connector" in readme.lower(),
         "network_pattern_hits": network_hits,
@@ -848,6 +1022,37 @@ def build_catalog(root: Path) -> dict:
             and evidence["has_api_adapter_candidate_views"]
             else "fail"
         ),
+        "connector_vault_reference_surface_present": (
+            "pass"
+            if GITHUB_DISCOVERY["connector_vault_reference_repo_url"] == CONNECTOR_VAULT_REFERENCE_REPO_URL
+            and GITHUB_DISCOVERY["connector_vault_reference_ref"] == CONNECTOR_VAULT_REFERENCE_REF
+            and GITHUB_DISCOVERY["connector_vault_tree_path_count"] == 214
+            and GITHUB_DISCOVERY["connector_vault_mcp_path_count"] == 0
+            and GITHUB_DISCOVERY["connector_vault_integration_path_count"] == 56
+            and GITHUB_DISCOVERY["connector_vault_review_status"] == "metadata_review_only"
+            and evidence["has_connector_vault_reference_constants"]
+            and evidence["has_connector_vault_reference_fields"]
+            and evidence["has_connector_vault_contract_review_fields"]
+            and evidence["has_connector_vault_reference_views"]
+            and evidence["has_connector_vault_reference_tests"]
+            else "fail"
+        ),
+        "platform_max_reference_surface_present": (
+            "pass"
+            if GITHUB_DISCOVERY["platform_max_reference_repo_url"] == PRIVATE_PLATFORM_MAX_REPO_URL
+            and GITHUB_DISCOVERY["platform_max_reference_ref"] == PRIVATE_PLATFORM_MAX_REF
+            and GITHUB_DISCOVERY["platform_max_tree_path_count"] == 53
+            and GITHUB_DISCOVERY["platform_max_integration_product_path_count"] == 2
+            and GITHUB_DISCOVERY["platform_max_mcp_path_count"] == 0
+            and GITHUB_DISCOVERY["platform_max_hayhashvapah_path_count"] == 0
+            and GITHUB_DISCOVERY["platform_max_review_status"] == "metadata_review_only"
+            and evidence["has_platform_max_reference_constants"]
+            and evidence["has_platform_max_reference_fields"]
+            and evidence["has_platform_max_reference_views"]
+            and evidence["has_platform_max_reference_tests"]
+            and evidence["has_payload_platform_max_lineage"]
+            else "fail"
+        ),
         "private_hayhashvapah_api_endpoint_contract_register_present": (
             "pass"
             if evidence["has_api_endpoint_contract_model"]
@@ -879,8 +1084,9 @@ def build_catalog(root: Path) -> dict:
             and evidence["has_api_adapter_contract_review_views"]
             and evidence["has_api_adapter_contract_review_access"]
             and evidence["has_api_adapter_contract_review_no_call_guard"]
-            and evidence["api_adapter_contract_review_safety_field_count"] >= 18
+            and evidence["api_adapter_contract_review_safety_field_count"] >= 24
             and evidence["has_api_adapter_contract_review_tests"]
+            and evidence["has_connector_vault_contract_review_fields"]
             else "fail"
         ),
         "private_hayhashvapah_api_adapter_no_call_guard_present": (
@@ -1012,6 +1218,26 @@ def build_catalog(root: Path) -> dict:
             "suite_app_path": PRIVATE_HAYHASHVAPAH_SUITE_APP_PATH,
             "suite_app_tree_path_count": PRIVATE_HAYHASHVAPAH_SUITE_APP_TREE_PATH_COUNT,
             "suite_hayhashvapah_path_count": PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT,
+            "connector_vault_reference_repo_url": CONNECTOR_VAULT_REFERENCE_REPO_URL,
+            "connector_vault_reference_ref": CONNECTOR_VAULT_REFERENCE_REF,
+            "connector_vault_reference_paths": list(CONNECTOR_VAULT_REFERENCE_PATHS),
+            "connector_vault_observed_role": CONNECTOR_VAULT_OBSERVED_ROLE,
+            "connector_vault_tree_path_count": CONNECTOR_VAULT_TREE_PATH_COUNT,
+            "connector_vault_mcp_path_count": CONNECTOR_VAULT_MCP_PATH_COUNT,
+            "connector_vault_integration_path_count": CONNECTOR_VAULT_INTEGRATION_PATH_COUNT,
+            "connector_vault_tax_invoice_path_count": CONNECTOR_VAULT_TAX_INVOICE_PATH_COUNT,
+            "connector_vault_review_status": "metadata_review_only",
+            "platform_max_reference_repo_url": PRIVATE_PLATFORM_MAX_REPO_URL,
+            "platform_max_reference_ref": PRIVATE_PLATFORM_MAX_REF,
+            "platform_max_reference_branch": PRIVATE_PLATFORM_MAX_BRANCH,
+            "platform_max_reference_head": PRIVATE_PLATFORM_MAX_HEAD,
+            "platform_max_reference_paths": list(PRIVATE_PLATFORM_MAX_PATHS),
+            "platform_max_tree_path_count": PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT,
+            "platform_max_integration_product_path_count": PRIVATE_PLATFORM_MAX_INTEGRATION_PRODUCT_PATH_COUNT,
+            "platform_max_mcp_path_count": PRIVATE_PLATFORM_MAX_MCP_PATH_COUNT,
+            "platform_max_hayhashvapah_path_count": PRIVATE_PLATFORM_MAX_HAYHASHVAPAH_PATH_COUNT,
+            "platform_max_observed_role": PRIVATE_PLATFORM_MAX_OBSERVED_ROLE,
+            "platform_max_review_status": "metadata_review_only",
             "proposed_transport": "http_api",
             "contains_mcp_server_entrypoint": False,
             "odoo_model": "l10n_am.einvoice.api.adapter.candidate",
@@ -1084,6 +1310,35 @@ def build_catalog(root: Path) -> dict:
             "suite_app_path": PRIVATE_HAYHASHVAPAH_SUITE_APP_PATH,
             "suite_app_tree_path_count": PRIVATE_HAYHASHVAPAH_SUITE_APP_TREE_PATH_COUNT,
             "suite_hayhashvapah_path_count": PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT,
+            "connector_vault_reference_repo_url": CONNECTOR_VAULT_REFERENCE_REPO_URL,
+            "connector_vault_reference_ref": CONNECTOR_VAULT_REFERENCE_REF,
+            "connector_vault_reference_paths": list(CONNECTOR_VAULT_REFERENCE_PATHS),
+            "connector_vault_tree_path_count": CONNECTOR_VAULT_TREE_PATH_COUNT,
+            "connector_vault_mcp_path_count": CONNECTOR_VAULT_MCP_PATH_COUNT,
+            "connector_vault_integration_path_count": CONNECTOR_VAULT_INTEGRATION_PATH_COUNT,
+            "connector_vault_tax_invoice_path_count": CONNECTOR_VAULT_TAX_INVOICE_PATH_COUNT,
+            "connector_vault_review_status": "metadata_review_only",
+            "connector_vault_config_review_only": True,
+            "connector_vault_oauth_registry_review_only": True,
+            "connector_vault_requires_owner_approval": True,
+            "connector_vault_external_secret_custody_required": True,
+            "connector_vault_reads_credentials": False,
+            "connector_vault_stores_credentials": False,
+            "connector_vault_stores_tokens": False,
+            "connector_vault_oauth_enabled": False,
+            "connector_vault_live_calls_enabled": False,
+            "connector_vault_mutates_provider_registry": False,
+            "platform_max_reference_repo_url": PRIVATE_PLATFORM_MAX_REPO_URL,
+            "platform_max_reference_ref": PRIVATE_PLATFORM_MAX_REF,
+            "platform_max_reference_branch": PRIVATE_PLATFORM_MAX_BRANCH,
+            "platform_max_reference_head": PRIVATE_PLATFORM_MAX_HEAD,
+            "platform_max_reference_paths": list(PRIVATE_PLATFORM_MAX_PATHS),
+            "platform_max_tree_path_count": PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT,
+            "platform_max_integration_product_path_count": PRIVATE_PLATFORM_MAX_INTEGRATION_PRODUCT_PATH_COUNT,
+            "platform_max_mcp_path_count": PRIVATE_PLATFORM_MAX_MCP_PATH_COUNT,
+            "platform_max_hayhashvapah_path_count": PRIVATE_PLATFORM_MAX_HAYHASHVAPAH_PATH_COUNT,
+            "platform_max_observed_role": PRIVATE_PLATFORM_MAX_OBSERVED_ROLE,
+            "platform_max_review_status": "metadata_review_only",
             "contains_mcp_server_entrypoint": False,
             "payload_stored": False,
             "response_body_stored": False,
@@ -1194,6 +1449,11 @@ def render_markdown(catalog: dict) -> str:
         f"- Private suite HayHashvapah app ref: `{catalog['github_discovery']['private_hayhashvapah_suite_app_repo_ref']}`",
         f"- Private suite HayHashvapah app path: `{catalog['github_discovery']['private_hayhashvapah_suite_app_path']}`",
         f"- Private suite HayHashvapah app path count: `{catalog['github_discovery']['private_hayhashvapah_suite_hayhashvapah_path_count']}`",
+        f"- Connector-vault reference ref: `{catalog['github_discovery']['connector_vault_reference_ref']}`",
+        f"- Connector-vault integration/MCP paths: `{catalog['github_discovery']['connector_vault_integration_path_count']}` / `{catalog['github_discovery']['connector_vault_mcp_path_count']}`",
+        f"- Platform MAX reference ref: `{catalog['github_discovery']['platform_max_reference_ref']}`",
+        f"- Platform MAX integration-product/MCP/HayHashvapah paths: `{catalog['github_discovery']['platform_max_integration_product_path_count']}` / `{catalog['github_discovery']['platform_max_mcp_path_count']}` / `{catalog['github_discovery']['platform_max_hayhashvapah_path_count']}`",
+        f"- Platform MAX review status: `{catalog['github_discovery']['platform_max_review_status']}`",
         f"- API adapter candidate status: `{api_candidate['candidate_status']}`",
         f"- API adapter proposed transport: `{api_candidate['proposed_transport']}`",
         f"- API adapter calls enabled: `{str(api_candidate['calls_enabled']).lower()}`",
@@ -1230,6 +1490,9 @@ def render_markdown(catalog: dict) -> str:
         f"- Odoo payload source lineage present: `{str(evidence['has_payload_source_lineage']).lower()}`",
         f"- Odoo private app source fields present: `{str(evidence['has_private_app_source_fields']).lower()}`",
         f"- Odoo private app payload lineage present: `{str(evidence['has_payload_private_app_lineage']).lower()}`",
+        f"- Odoo connector-vault reference fields/views/tests present: `{str(evidence['has_connector_vault_reference_fields']).lower()}` / `{str(evidence['has_connector_vault_reference_views']).lower()}` / `{str(evidence['has_connector_vault_reference_tests']).lower()}`",
+        f"- Odoo Platform MAX reference fields/views/tests present: `{str(evidence['has_platform_max_reference_fields']).lower()}` / `{str(evidence['has_platform_max_reference_views']).lower()}` / `{str(evidence['has_platform_max_reference_tests']).lower()}`",
+        f"- Odoo payload Platform MAX lineage present: `{str(evidence['has_payload_platform_max_lineage']).lower()}`",
         f"- Odoo API adapter candidate model present: `{str(evidence['has_api_adapter_candidate_model']).lower()}`",
         f"- Odoo API adapter candidate views present: `{str(evidence['has_api_adapter_candidate_views']).lower()}`",
         f"- Odoo API adapter candidate seed count: `{evidence['seeded_api_adapter_candidate_count']}`",
@@ -1292,6 +1555,12 @@ def render_markdown(catalog: dict) -> str:
         f"- Connects to taxservice.am: `{str(api_candidate['connects_to_taxservice']).lower()}`",
         f"- Stores credentials/private keys: `{str(api_candidate['stores_credentials']).lower()}` / `{str(api_candidate['stores_private_keys']).lower()}`",
         f"- Signs/submits/posts/creates records: `{str(api_candidate['signs_einvoices']).lower()}` / `{str(api_candidate['submits_einvoices']).lower()}` / `{str(api_candidate['posts_journals']).lower()}` / `{str(api_candidate['creates_odoo_records']).lower()}`",
+        f"- Connector-vault reference: `{api_candidate['connector_vault_reference_ref']}`",
+        f"- Connector-vault paths integration/MCP: `{api_candidate['connector_vault_integration_path_count']}` / `{api_candidate['connector_vault_mcp_path_count']}`",
+        f"- Connector-vault status: `{api_candidate['connector_vault_review_status']}`",
+        f"- Platform MAX reference: `{api_candidate['platform_max_reference_ref']}`",
+        f"- Platform MAX paths integration-product/MCP/HayHashvapah: `{api_candidate['platform_max_integration_product_path_count']}` / `{api_candidate['platform_max_mcp_path_count']}` / `{api_candidate['platform_max_hayhashvapah_path_count']}`",
+        f"- Platform MAX status: `{api_candidate['platform_max_review_status']}`",
         "",
         "Endpoint contracts:",
         "",
@@ -1355,6 +1624,13 @@ def render_markdown(catalog: dict) -> str:
         f"- Private HayHashvapah app contains MCP server entrypoint: `{str(discovery['private_hayhashvapah_app_contains_mcp_server_entrypoint']).lower()}`",
         f"- Private HayHashvapah app tree path count: `{discovery['private_hayhashvapah_app_tree_path_count']}`",
         f"- Private HayHashvapah app MCP code-hit count: `{discovery['private_hayhashvapah_app_mcp_code_hit_count']}`",
+        f"- Connector-vault reference: [{discovery['connector_vault_reference_ref']}]({discovery['connector_vault_reference_repo_url']})",
+        f"- Connector-vault integration/MCP path counts: `{discovery['connector_vault_integration_path_count']}` / `{discovery['connector_vault_mcp_path_count']}`",
+        f"- Connector-vault review status: `{discovery['connector_vault_review_status']}`",
+        f"- Platform MAX reference: [{discovery['platform_max_reference_ref']}]({discovery['platform_max_reference_repo_url']})",
+        f"- Platform MAX integration-product/MCP/HayHashvapah path counts: `{discovery['platform_max_integration_product_path_count']}` / `{discovery['platform_max_mcp_path_count']}` / `{discovery['platform_max_hayhashvapah_path_count']}`",
+        f"- Platform MAX review status: `{discovery['platform_max_review_status']}`",
+        f"- Platform MAX observed role: {discovery['platform_max_observed_role']}",
         f"- Current GitHub auth resolves exact MCP repo: `{str(discovery['current_auth_can_resolve_exact_mcp_repo']).lower()}`",
         f"- Exact MCP repo URL required: `{str(discovery['exact_mcp_repo_url_required']).lower()}`",
         f"- Access follow-up: {discovery['access_follow_up']}",
@@ -1371,6 +1647,18 @@ def render_markdown(catalog: dict) -> str:
         "",
     ])
     lines.extend(f"- `{path}`" for path in discovery["private_hayhashvapah_app_server_paths"])
+    lines.extend([
+        "",
+        "Connector-vault reference paths:",
+        "",
+    ])
+    lines.extend(f"- `{path}`" for path in discovery["connector_vault_reference_paths"])
+    lines.extend([
+        "",
+        "Platform MAX reference paths:",
+        "",
+    ])
+    lines.extend(f"- `{path}`" for path in discovery["platform_max_reference_paths"])
     lines.extend([
         "",
         "Direct MCP repo probes:",

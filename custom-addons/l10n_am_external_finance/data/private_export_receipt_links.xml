@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <function model="l10n_am.external.private.export.receipt" name="write">
+            <function model="l10n_am.external.private.export.receipt" name="search">
+                <value eval="[
+                    ('dataset_owner', '=', 'Armosphera LLC'),
+                    ('source_family', '=', 'armenian_software'),
+                    ('import_mode', '=', 'both'),
+                    ('canonical_export_request_id', '=', False),
+                ]"/>
+            </function>
+            <value eval="{'canonical_export_request_id': ref('external_canonical_export_request_armosphera')}"/>
+        </function>
+        <function model="l10n_am.external.private.export.receipt" name="write">
+            <function model="l10n_am.external.private.export.receipt" name="search">
+                <value eval="[
+                    ('dataset_owner', '=', 'Armosphera LLC'),
+                    ('source_family', '=', 'armenian_software'),
+                    ('import_mode', '=', 'both'),
+                    '|',
+                    ('odoo_pair_preflight_status', '=', False),
+                    ('odoo_pair_preflight_summary', '=', False),
+                ]"/>
+            </function>
+            <value eval="{
+                'odoo_pair_preflight_status': 'waiting_for_odoo_pair_preflight',
+                'odoo_pair_preflight_ready': False,
+                'odoo_pair_preflight_header_ready_count': 0,
+                'odoo_pair_preflight_sample_ready_count': 0,
+                'odoo_pair_preflight_error_count': 0,
+                'odoo_pair_preflight_warning_count': 0,
+                'odoo_pair_preflight_summary': 'Odoo pair preflight has not run yet.',
+            }"/>
+        </function>
+        <function model="l10n_am.external.canonical.export.request" name="write">
+            <function model="l10n_am.external.canonical.export.request" name="search">
+                <value eval="[('dataset_owner', '=', 'Armosphera LLC')]"/>
+            </function>
+            <value eval="{
+                'private_evidence_location': 'private/armosphera-llc-tb-gl/',
+                'private_preflight_command_template': 'python3 tools/odoo_armosphera_private_export_preflight.py --root &quot;$ODOO_ARMENIA_ROOT&quot; --trial-balance-file &quot;$PRIVATE_TB_CSV&quot; --general-ledger-file &quot;$PRIVATE_GL_CSV&quot; --period-start YYYY-MM-DD --period-end YYYY-MM-DD --json-out &quot;private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json&quot; --markdown-out &quot;private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md&quot;',
+            }"/>
+        </function>
+        <function model="l10n_am.external.private.export.receipt" name="write">
+            <function model="l10n_am.external.private.export.receipt" name="search">
+                <value eval="[('dataset_owner', '=', 'Armosphera LLC')]"/>
+            </function>
+            <value eval="{
+                'private_evidence_location': 'private/armosphera-llc-tb-gl/',
+                'private_preflight_command_template': 'python3 tools/odoo_armosphera_private_export_preflight.py --root &quot;$ODOO_ARMENIA_ROOT&quot; --trial-balance-file &quot;$PRIVATE_TB_CSV&quot; --general-ledger-file &quot;$PRIVATE_GL_CSV&quot; --period-start YYYY-MM-DD --period-end YYYY-MM-DD --json-out &quot;private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json&quot; --markdown-out &quot;private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md&quot;',
+            }"/>
+        </function>
+        <function model="l10n_am.external.private.export.receipt" name="action_prepare_armosphera_private_export_receipts"/>
+    </data>
+</odoo>

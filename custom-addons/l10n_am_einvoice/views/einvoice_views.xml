@@ -224,6 +224,20 @@
                                 <field name="github_code_search_summary" readonly="1"/>
                             </group>
                         </group>
+                        <group string="Platform MAX Reference">
+                            <group>
+                                <field name="platform_max_reference_repo_url" readonly="1"/>
+                                <field name="platform_max_reference_ref" readonly="1"/>
+                                <field name="platform_max_review_status" readonly="1"/>
+                                <field name="platform_max_tree_path_count" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="platform_max_integration_product_path_count" readonly="1"/>
+                                <field name="platform_max_mcp_path_count" readonly="1"/>
+                                <field name="platform_max_hayhashvapah_path_count" readonly="1"/>
+                                <field name="platform_max_reference_paths" readonly="1"/>
+                            </group>
+                        </group>
                         <group string="Tool Contract">
                             <group>
                                 <field name="validate_tool_name"/>
@@ -298,6 +312,7 @@
                                 <field name="contains_mcp_server_entrypoint"/>
                                 <field name="tree_path_count"/>
                                 <field name="mcp_code_hit_count"/>
+                                <field name="connector_vault_review_status"/>
                                 <field name="endpoint_contract_count"/>
                             </group>
                         </group>
@@ -324,6 +339,33 @@
                                 <field name="requires_credential_policy"/>
                                 <field name="requires_taxservice_sandbox_approval"/>
                                 <field name="requires_src_schema_mapping"/>
+                            </group>
+                        </group>
+                        <group string="Connector Vault Reference">
+                            <group>
+                                <field name="connector_vault_reference_repo_url"/>
+                                <field name="connector_vault_reference_ref"/>
+                                <field name="connector_vault_tree_path_count"/>
+                                <field name="connector_vault_mcp_path_count"/>
+                            </group>
+                            <group>
+                                <field name="connector_vault_integration_path_count"/>
+                                <field name="connector_vault_tax_invoice_path_count"/>
+                                <field name="connector_vault_reference_paths"/>
+                            </group>
+                        </group>
+                        <group string="Platform MAX Reference">
+                            <group>
+                                <field name="platform_max_reference_repo_url"/>
+                                <field name="platform_max_reference_ref"/>
+                                <field name="platform_max_review_status"/>
+                                <field name="platform_max_tree_path_count"/>
+                            </group>
+                            <group>
+                                <field name="platform_max_integration_product_path_count"/>
+                                <field name="platform_max_mcp_path_count"/>
+                                <field name="platform_max_hayhashvapah_path_count"/>
+                                <field name="platform_max_reference_paths"/>
                             </group>
                         </group>
                         <group string="Safety">
@@ -723,6 +765,58 @@
                                 <group string="Review Evidence">
                                     <field name="owner_answer_packet_ref"/>
                                     <field name="source_evidence_summary" nolabel="1"/>
+                                </group>
+                            </page>
+                            <page string="Connector Vault">
+                                <group>
+                                    <group>
+                                        <field name="connector_vault_reference_repo_url"/>
+                                        <field name="connector_vault_reference_ref"/>
+                                        <field name="connector_vault_review_status"/>
+                                        <field name="connector_vault_tree_path_count"/>
+                                        <field name="connector_vault_mcp_path_count"/>
+                                        <field name="connector_vault_integration_path_count"/>
+                                        <field name="connector_vault_tax_invoice_path_count"/>
+                                    </group>
+                                    <group>
+                                        <field name="connector_vault_config_review_only"/>
+                                        <field name="connector_vault_oauth_registry_review_only"/>
+                                        <field name="connector_vault_requires_owner_approval"/>
+                                        <field name="connector_vault_external_secret_custody_required"/>
+                                        <field name="connector_vault_reads_credentials"/>
+                                        <field name="connector_vault_stores_credentials"/>
+                                        <field name="connector_vault_stores_tokens"/>
+                                        <field name="connector_vault_oauth_enabled"/>
+                                        <field name="connector_vault_live_calls_enabled"/>
+                                        <field name="connector_vault_mutates_provider_registry"/>
+                                    </group>
+                                </group>
+                                <group string="Reference Paths">
+                                    <field name="connector_vault_reference_paths" nolabel="1"/>
+                                </group>
+                                <group string="Observed Role">
+                                    <field name="connector_vault_observed_role" nolabel="1"/>
+                                </group>
+                            </page>
+                            <page string="Platform MAX">
+                                <group>
+                                    <group>
+                                        <field name="platform_max_reference_repo_url"/>
+                                        <field name="platform_max_reference_ref"/>
+                                        <field name="platform_max_review_status"/>
+                                        <field name="platform_max_tree_path_count"/>
+                                    </group>
+                                    <group>
+                                        <field name="platform_max_integration_product_path_count"/>
+                                        <field name="platform_max_mcp_path_count"/>
+                                        <field name="platform_max_hayhashvapah_path_count"/>
+                                    </group>
+                                </group>
+                                <group string="Reference Paths">
+                                    <field name="platform_max_reference_paths" nolabel="1"/>
+                                </group>
+                                <group string="Observed Role">
+                                    <field name="platform_max_observed_role" nolabel="1"/>
                                 </group>
                             </page>
                             <page string="Safety">

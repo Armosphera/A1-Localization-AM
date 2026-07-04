@@ -1,0 +1,89 @@
+{
+  "schema": "odoo_armenia_chart_approval_recommended_answer_packet.v1",
+  "generated_at": "2026-07-04T10:12:40.480256+00:00",
+  "source_packet_path": "docs/odoo-armenia-chart-approval-answer-packet-latest.json",
+  "source_packet_generated_at": "2026-07-04T10:12:29.957049+00:00",
+  "decision_id": "armenian_chart_approval",
+  "title": "Approve or defer the Armenian numbered chart",
+  "recommendation_status": "development_review_only_accountant_approval_blocked",
+  "answer_key_count": 7,
+  "filled_answer_count": 7,
+  "evidence": "odoo_fiscal_localizations_19: Odoo packages country-specific fiscal settings as localization modules. (https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations.html); odoo_accounting_localization_howto_19: Odoo localization data includes chart templates, taxes, tax groups, and fiscal positions in module data files. (https://www.odoo.com/documentation/19.0/developer/howtos/accounting_localization.html); odoo_chart_of_accounts_19: Odoo warns that fiscal localization cannot be modified after journal entries are posted. (https://www.odoo.com/documentation/19.0/applications/finance/accounting/get_started/chart_of_accounts.html); local_chart_review_package: Automated review shows required account/tax coverage and no structural chart integrity blocker, but production remains accountant-gated. (docs/odoo-armenia-chart-replacement-review-package-latest.md); local_chart_load_proof: Development replacement proof passed with rollback and zero journal-posting/accounting deltas. (docs/odoo-armenia-sync-check-latest.md); samstep74_a1_localization_am_chart: Public SamStep74 Armenian fiscal engine contains Armenian chart source lineage useful for development comparison. (https://github.com/SamStep74/A1-Localization-AM)",
+  "owner_notes": "Use these as Sam's researched recommended chart answers for development planning. They do not approve production chart source application. The Armenia numbered chart can remain the development localization default, but production use still requires licensed accountant/CPA review before chart replacement in a live company.",
+  "research_sources": [
+    {
+      "id": "odoo_fiscal_localizations_19",
+      "title": "Odoo 19 fiscal localizations",
+      "url": "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations.html",
+      "finding": "Odoo packages country-specific fiscal settings as localization modules."
+    },
+    {
+      "id": "odoo_accounting_localization_howto_19",
+      "title": "Odoo 19 accounting localization developer guide",
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/accounting_localization.html",
+      "finding": "Odoo localization data includes chart templates, taxes, tax groups, and fiscal positions in module data files."
+    },
+    {
+      "id": "odoo_chart_of_accounts_19",
+      "title": "Odoo 19 chart of accounts",
+      "url": "https://www.odoo.com/documentation/19.0/applications/finance/accounting/get_started/chart_of_accounts.html",
+      "finding": "Odoo warns that fiscal localization cannot be modified after journal entries are posted."
+    },
+    {
+      "id": "local_chart_review_package",
+      "title": "Local Armenian chart replacement review package",
+      "url": "docs/odoo-armenia-chart-replacement-review-package-latest.md",
+      "finding": "Automated review shows required account/tax coverage and no structural chart integrity blocker, but production remains accountant-gated."
+    },
+    {
+      "id": "local_chart_load_proof",
+      "title": "Local Armenian chart load proof",
+      "url": "docs/odoo-armenia-sync-check-latest.md",
+      "finding": "Development replacement proof passed with rollback and zero journal-posting/accounting deltas."
+    },
+    {
+      "id": "samstep74_a1_localization_am_chart",
+      "title": "SamStep74/A1-Localization-AM chart source lineage",
+      "url": "https://github.com/SamStep74/A1-Localization-AM",
+      "finding": "Public SamStep74 Armenian fiscal engine contains Armenian chart source lineage useful for development comparison."
+    }
+  ],
+  "answer_template": {
+    "answers": {
+      "accountant_name": "Sam-delegated development research review; licensed accountant/CPA approval still required",
+      "approval_date": "2026-07-04",
+      "approval_phrase": "I approve this Armenian chart source for development review only; production replacement remains blocked pending licensed accountant/CPA approval.",
+      "approval_status": "development_review_only_accountant_approval_required",
+      "approved_chart_version": "current Odoo Armenia l10n_am chart template CSVs reviewed by local automated package; Odoo 19.0 upstream head c32726699d424dd88459790ceab6f73376ee4b00",
+      "exceptions_or_required_changes": "No automated structural blocker found; require licensed accountant/CPA review before production chart replacement or use with posted entries.",
+      "source_references": [
+        "docs/odoo-armenia-chart-replacement-review-package-latest.md",
+        "docs/odoo-armenia-sync-check-latest.md",
+        "https://www.odoo.com/documentation/19.0/developer/howtos/accounting_localization.html",
+        "https://github.com/SamStep74/A1-Localization-AM"
+      ]
+    },
+    "blocking_gates": [
+      "chart_accountant_approval_gate"
+    ],
+    "decision_id": "armenian_chart_approval",
+    "evidence": "odoo_fiscal_localizations_19: Odoo packages country-specific fiscal settings as localization modules. (https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations.html); odoo_accounting_localization_howto_19: Odoo localization data includes chart templates, taxes, tax groups, and fiscal positions in module data files. (https://www.odoo.com/documentation/19.0/developer/howtos/accounting_localization.html); odoo_chart_of_accounts_19: Odoo warns that fiscal localization cannot be modified after journal entries are posted. (https://www.odoo.com/documentation/19.0/applications/finance/accounting/get_started/chart_of_accounts.html); local_chart_review_package: Automated review shows required account/tax coverage and no structural chart integrity blocker, but production remains accountant-gated. (docs/odoo-armenia-chart-replacement-review-package-latest.md); local_chart_load_proof: Development replacement proof passed with rollback and zero journal-posting/accounting deltas. (docs/odoo-armenia-sync-check-latest.md); samstep74_a1_localization_am_chart: Public SamStep74 Armenian fiscal engine contains Armenian chart source lineage useful for development comparison. (https://github.com/SamStep74/A1-Localization-AM)",
+    "owner_notes": "Use these as Sam's researched recommended chart answers for development planning. They do not approve production chart source application. The Armenia numbered chart can remain the development localization default, but production use still requires licensed accountant/CPA review before chart replacement in a live company.",
+    "source_kind": "operator_supplied",
+    "title": "Approve or defer the Armenian numbered chart"
+  },
+  "safety": {
+    "stores_filled_answer_bodies": false,
+    "creates_odoo_records": false,
+    "clears_owner_gates": false,
+    "approves_chart": false,
+    "applies_chart_source": false,
+    "loads_chart": false,
+    "creates_accounts": false,
+    "creates_taxes": false,
+    "posts_journals": false,
+    "calls_external_services": false,
+    "runs_model_calls": false,
+    "production_ready": false
+  }
+}

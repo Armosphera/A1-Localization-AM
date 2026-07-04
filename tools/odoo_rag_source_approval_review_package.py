@@ -42,7 +42,6 @@ REQUIRED_POLICY_ANSWER_KEYS = (
     "index_policy_status",
 )
 PRODUCTION_BLOCKERS = (
-    "owner_source_approval_missing",
     "legal_source_policy_missing",
     "robots_review_missing",
     "storage_policy_approval_missing",
@@ -159,6 +158,7 @@ def build_source_rows(sources: list[dict], packets: list[dict]) -> list[dict]:
             }.items()
             if bool(value)
         ]
+        owner_approved = packet.get("owner_approval_status") == "approved"
         rows.append({
             "domain": source["domain"],
             "source_xml_id": source["xml_id"],
@@ -180,8 +180,16 @@ def build_source_rows(sources: list[dict], packets: list[dict]) -> list[dict]:
             "crawl_allowed": bool(source.get("crawl_allowed")),
             "index_allowed": bool(source.get("index_allowed")),
             "unsafe_flags": unsafe_flags,
-            "review_status": "blocked_pending_owner_legal_policy",
-            "next_action": "owner_legal_source_policy_approval",
+            "review_status": (
+                "blocked_pending_legal_source_policy"
+                if owner_approved
+                else "blocked_pending_owner_legal_policy"
+            ),
+            "next_action": (
+                "legal_source_policy_approval"
+                if owner_approved
+                else "owner_metadata_approval"
+            ),
         })
     return rows
 
@@ -207,6 +215,7 @@ def build_package(root: Path) -> dict:
     crawl_disabled_count = sum(1 for row in rows if row["crawl_policy"] == "disabled")
     index_disabled_count = sum(1 for row in rows if row["index_policy"] == "disabled")
     robots_pending_count = sum(1 for row in rows if row["robots_review_status"] == "pending")
+    owner_approved_count = sum(1 for row in rows if row["owner_approval_status"] == "approved")
     owner_pending_count = sum(1 for row in rows if row["owner_approval_status"] == "pending")
     legal_pending_count = sum(1 for row in rows if row["legal_review_status"] == "pending")
     approval_packet_count = sum(1 for row in rows if row["approval_packet_xml_id"])
@@ -227,7 +236,12 @@ def build_package(root: Path) -> dict:
             == list(REQUIRED_SOURCE_DOMAINS)
             else "fail"
         ),
-        "owner_approval_pending": "pass" if owner_pending_count == len(REQUIRED_SOURCE_DOMAINS) else "fail",
+        "metadata_owner_approval_recorded": (
+            "pass"
+            if owner_approved_count == len(REQUIRED_SOURCE_DOMAINS)
+            and owner_pending_count == 0
+            else "fail"
+        ),
         "legal_review_pending": "pass" if legal_pending_count == len(REQUIRED_SOURCE_DOMAINS) else "fail",
         "robots_review_pending": "pass" if robots_pending_count == len(REQUIRED_SOURCE_DOMAINS) else "fail",
         "storage_metadata_only": "pass" if metadata_only_count == len(rows) else "fail",
@@ -265,7 +279,7 @@ def build_package(root: Path) -> dict:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "root": str(root),
         "review_status": review_status,
-        "production_status": "blocked_pending_owner_legal_source_policy",
+        "production_status": "blocked_pending_legal_source_policy_and_ingestion_activation",
         "source_files": {
             "ai_sources_xml": str(root / AI_SOURCES_XML),
             "ai_source_approval_packets_xml": str(root / AI_SOURCE_APPROVAL_PACKETS_XML),
@@ -278,6 +292,7 @@ def build_package(root: Path) -> dict:
             "required_source_present_count": len(required_domains_present),
             "required_source_missing_count": len(required_domains_missing),
             "approval_packet_count": approval_packet_count,
+            "owner_approved_count": owner_approved_count,
             "owner_pending_count": owner_pending_count,
             "legal_pending_count": legal_pending_count,
             "robots_pending_count": robots_pending_count,
@@ -365,6 +380,7 @@ def render_markdown(package: dict) -> str:
         "",
         f"- Required sources present: `{summary['required_source_present_count']}` / `{summary['required_source_count']}`",
         f"- Approval packets: `{summary['approval_packet_count']}`",
+        f"- Metadata-only owner approval recorded: `{summary['owner_approved_count']}` / `{summary['required_source_count']}`",
         f"- Owner/legal pending: `{summary['owner_pending_count']}` / `{summary['legal_pending_count']}`",
         f"- Robots pending: `{summary['robots_pending_count']}`",
         f"- Metadata-only storage: `{summary['metadata_only_count']}`",

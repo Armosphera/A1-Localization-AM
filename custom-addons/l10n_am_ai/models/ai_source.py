@@ -37,16 +37,46 @@ def _tokenize(text):
     return re.findall(r"[\w԰-֏]+", (text or "").lower(), flags=re.UNICODE)
 
 
-RECOMMENDED_PUBLIC_SOURCE_URLS = {
+RECOMMENDED_PUBLIC_SOURCE_DOMAINS = {
+    "arlis.am",
+    "petekamutner.am",
+    "datalex.am",
+    "accountant.am",
+}
+
+RECOMMENDED_PUBLIC_SOURCE_URL_VARIANTS = {
     "https://www.arlis.am",
+    "https://arlis.am",
     "https://www.petekamutner.am",
+    "https://petekamutner.am",
     "https://www.datalex.am",
+    "https://datalex.am",
     "https://www.accountant.am",
+    "https://accountant.am",
 }
 
 
 def _source_url_key(url):
     return (url or "").rstrip("/")
+
+
+def _source_domain_key(url):
+    value = _source_url_key(url).lower()
+    for prefix in ("https://", "http://"):
+        if value.startswith(prefix):
+            value = value[len(prefix):]
+            break
+    value = value.split("/", 1)[0].split(":", 1)[0]
+    if value.startswith("www."):
+        value = value[4:]
+    return value
+
+
+def _is_recommended_public_source(url):
+    return (
+        _source_url_key(url).lower() in RECOMMENDED_PUBLIC_SOURCE_URL_VARIANTS
+        or _source_domain_key(url) in RECOMMENDED_PUBLIC_SOURCE_DOMAINS
+    )
 
 
 class ArmeniaAISource(models.Model):
@@ -347,7 +377,7 @@ class ArmeniaAISourceApprovalPacket(models.Model):
 
     def action_record_recommended_metadata_only_owner_approval(self):
         for packet in self:
-            if _source_url_key(packet.source_id.url) not in RECOMMENDED_PUBLIC_SOURCE_URLS:
+            if not _is_recommended_public_source(packet.source_id.url):
                 raise UserError(_(
                     "Recommended metadata-only approval is limited to the four seeded public Armenian RAG sources."
                 ))
@@ -384,15 +414,13 @@ class ArmeniaAISourceApprovalPacket(models.Model):
 
     @api.model
     def action_record_recommended_metadata_only_owner_approval_for_sources(self):
-        packets = self.search([
-            ("source_id.url", "in", sorted(RECOMMENDED_PUBLIC_SOURCE_URLS)),
-        ])
-        found_urls = {_source_url_key(packet.source_id.url) for packet in packets}
-        missing_urls = sorted(RECOMMENDED_PUBLIC_SOURCE_URLS - found_urls)
-        if missing_urls:
+        packets = self.search([]).filtered(lambda packet: _is_recommended_public_source(packet.source_id.url))
+        found_domains = {_source_domain_key(packet.source_id.url) for packet in packets}
+        missing_domains = sorted(RECOMMENDED_PUBLIC_SOURCE_DOMAINS - found_domains)
+        if missing_domains:
             raise UserError(_(
-                "Missing seeded Armenian RAG source approval packets: %(urls)s",
-                urls=", ".join(missing_urls),
+                "Missing seeded Armenian RAG source approval packets: %(domains)s",
+                domains=", ".join(missing_domains),
             ))
         packets.action_record_recommended_metadata_only_owner_approval()
         return {
@@ -574,6 +602,20 @@ class ArmeniaAIRAGIngestionChecklistLine(models.Model):
     journal_posting_allowed = fields.Boolean(readonly=True)
     filing_submission_allowed = fields.Boolean(readonly=True)
     safe_to_ingest = fields.Boolean(readonly=True)
+    recommended_public_source = fields.Boolean(readonly=True)
+    metadata_only_owner_approved = fields.Boolean(readonly=True)
+    recommended_metadata_policy_status = fields.Selection(
+        [
+            ("not_recommended", "Not a recommended public source"),
+            ("missing_packet", "Missing approval packet"),
+            ("owner_pending", "Owner approval pending"),
+            ("metadata_only_approved", "Metadata-only owner approval recorded"),
+            ("activation_review", "Activation review pending"),
+            ("ready_for_ingestion", "Ready for gated ingestion"),
+            ("unsafe_review", "Safety review required"),
+        ],
+        readonly=True,
+    )
     blocker_count = fields.Integer(readonly=True)
     next_action = fields.Selection(
         [
@@ -645,6 +687,88 @@ class ArmeniaAIRAGIngestionChecklistLine(models.Model):
                     coalesce(packet.accounting_record_mutation_allowed, false) as accounting_record_mutation_allowed,
                     coalesce(packet.journal_posting_allowed, false) as journal_posting_allowed,
                     coalesce(packet.filing_submission_allowed, false) as filing_submission_allowed,
+                    rtrim(source.url, '/') in (
+                        'https://arlis.am',
+                        'https://www.arlis.am',
+                        'https://petekamutner.am',
+                        'https://www.petekamutner.am',
+                        'https://datalex.am',
+                        'https://www.datalex.am',
+                        'https://accountant.am',
+                        'https://www.accountant.am'
+                    ) as recommended_public_source,
+                    coalesce((
+                        rtrim(source.url, '/') in (
+                            'https://arlis.am',
+                            'https://www.arlis.am',
+                            'https://petekamutner.am',
+                            'https://www.petekamutner.am',
+                            'https://datalex.am',
+                            'https://www.datalex.am',
+                            'https://accountant.am',
+                            'https://www.accountant.am'
+                        )
+                        and packet.owner_approval_status = 'approved'
+                        and packet.storage_policy = 'metadata_only'
+                        and packet.crawl_policy = 'disabled'
+                        and packet.index_policy = 'disabled'
+                        and not packet.source_write_applied
+                        and not packet.crawl_attempted
+                        and not packet.index_attempted
+                        and not packet.model_calls_attempted
+                        and not packet.credentials_stored
+                        and not packet.accounting_record_mutation_allowed
+                        and not packet.journal_posting_allowed
+                        and not packet.filing_submission_allowed
+                    ), false) as metadata_only_owner_approved,
+                    case
+                        when rtrim(source.url, '/') not in (
+                            'https://arlis.am',
+                            'https://www.arlis.am',
+                            'https://petekamutner.am',
+                            'https://www.petekamutner.am',
+                            'https://datalex.am',
+                            'https://www.datalex.am',
+                            'https://accountant.am',
+                            'https://www.accountant.am'
+                        ) then 'not_recommended'
+                        when packet.id is null then 'missing_packet'
+                        when coalesce(packet.crawl_attempted, false)
+                            or coalesce(packet.index_attempted, false)
+                            or coalesce(packet.model_calls_attempted, false)
+                            or coalesce(packet.credentials_stored, false)
+                            or coalesce(packet.accounting_record_mutation_allowed, false)
+                            or coalesce(packet.journal_posting_allowed, false)
+                            or coalesce(packet.filing_submission_allowed, false)
+                            then 'unsafe_review'
+                        when coalesce(packet.owner_approval_status, 'pending') <> 'approved'
+                            then 'owner_pending'
+                        when packet.owner_approval_status = 'approved'
+                            and packet.storage_policy = 'metadata_only'
+                            and packet.crawl_policy = 'disabled'
+                            and packet.index_policy = 'disabled'
+                            and not packet.source_write_applied
+                            then 'metadata_only_approved'
+                        when source.active
+                            and source.readiness_status = 'ready'
+                            and source.approval_status = 'approved'
+                            and source.robots_review_status in ('allowed', 'not_required')
+                            and source.storage_policy <> 'metadata_only'
+                            and source.crawl_allowed
+                            and source.index_allowed
+                            and packet.state = 'applied_to_source'
+                            and packet.owner_approval_status = 'approved'
+                            and packet.legal_review_status = 'approved'
+                            and packet.robots_review_status in ('allowed', 'not_required')
+                            and packet.storage_policy <> 'metadata_only'
+                            and packet.crawl_policy <> 'disabled'
+                            and packet.index_policy = 'approved'
+                            and packet.pii_policy_status = 'approved'
+                            and packet.copyright_policy_status = 'approved'
+                            and packet.source_write_applied
+                            then 'ready_for_ingestion'
+                        else 'activation_review'
+                    end as recommended_metadata_policy_status,
                     coalesce((
                         source.active
                         and source.readiness_status = 'ready'

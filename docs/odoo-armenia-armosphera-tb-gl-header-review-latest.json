@@ -1,0 +1,3174 @@
+{
+  "schema": "odoo_armenia_armosphera_tb_gl_header_review.v1",
+  "generated_at": "2026-07-04T12:24:38.015019+00:00",
+  "discovery_path": "docs/odoo-armenia-armosphera-tb-gl-file-discovery-latest.json",
+  "source_root": "/Users/samvelstepanyan/Library/CloudStorage/OneDrive-Personal/Personal/Armosphera/Accounting",
+  "source_root_exists": true,
+  "source_family": "armenian_software",
+  "header_review_status": "no_canonical_tb_gl_headers_found",
+  "summary": {
+    "discovery_candidate_file_count": 134,
+    "selected_file_count": 31,
+    "skipped_file_count": 103,
+    "reviewed_file_count": 31,
+    "legacy_conversion_attempted_count": 4,
+    "legacy_conversion_success_count": 4,
+    "readable_header_file_count": 31,
+    "trial_balance_wizard_parse_ready_count": 0,
+    "general_ledger_wizard_parse_ready_count": 0,
+    "trial_balance_full_statement_ready_count": 0,
+    "general_ledger_full_statement_ready_count": 0,
+    "canonical_header_pair_ready": false,
+    "any_header_preflight_candidate": false,
+    "can_import_now": false,
+    "can_clear_freshness_gate": false
+  },
+  "best_trial_balance_candidate": {
+    "relative_path": "2024/Գործընկերների մնացորդներ առ 28․11․24.xlsx",
+    "suffix": ".xlsx",
+    "sha256": "b40ec7b52f0e9505571e1aebea32c3f628d785b9ae9ef02d16f47686a8480a89",
+    "classification": "partner_balance_workbook",
+    "read_status": "xlsx_header_rows_read",
+    "sheet_ordinal": 1,
+    "header_row_index": 3,
+    "matched_field_count": 2,
+    "missing_field_count": 6,
+    "missing_required_fields": [],
+    "amount_group_matched": false,
+    "wizard_parse_ready": false,
+    "full_statement_ready": false,
+    "headers_stored": false,
+    "row_values_stored": false
+  },
+  "best_general_ledger_candidate": {
+    "relative_path": "2024/Գործընկերների մնացորդներ առ 28․11․24.xlsx",
+    "suffix": ".xlsx",
+    "sha256": "b40ec7b52f0e9505571e1aebea32c3f628d785b9ae9ef02d16f47686a8480a89",
+    "classification": "partner_balance_workbook",
+    "read_status": "xlsx_header_rows_read",
+    "sheet_ordinal": 1,
+    "header_row_index": 3,
+    "matched_field_count": 3,
+    "missing_field_count": 7,
+    "missing_required_fields": [
+      "posting_date",
+      "document_ref"
+    ],
+    "amount_group_matched": false,
+    "wizard_parse_ready": false,
+    "full_statement_ready": false,
+    "headers_stored": false,
+    "row_values_stored": false
+  },
+  "reviewed_files": [
+    {
+      "relative_path": "2022/03.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "840bb73c0d5ac533fb61e3b892e4b0bf49b247a25d89262c786f2197fb38c5d7",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 3,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 14,
+          "max_column": 9
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 3,
+          "max_row": 1,
+          "max_column": 1
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 14,
+      "reviewed_non_empty_header_row_count": 7,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 9,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [],
+        "unknown_header_count": 8,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 9,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 8,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2022/04.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "f65934034dd3689e021ad745667c4f020eea86d30d26e66cbfd2e9edea67464d",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 3,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 15,
+          "max_column": 9
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 3,
+          "max_row": 1,
+          "max_column": 1
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 15,
+      "reviewed_non_empty_header_row_count": 8,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 9,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [],
+        "unknown_header_count": 8,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 9,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 8,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2022/Balans ARMOSPHERA 2022 (1) (1).xlsx",
+      "suffix": ".xlsx",
+      "sha256": "e6c9e42d45a05f4094447e47a9e63b11798928978787f1bddeb664712b4060fc",
+      "classification": "management_balance_workbook",
+      "discovery_import_readiness": "not_canonical_trial_balance",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 68,
+          "max_column": 15
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 25,
+      "reviewed_non_empty_header_row_count": 20,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 2,
+        "header_count": 15,
+        "expected_field_count": 8,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 15,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 2,
+        "header_count": 15,
+        "expected_field_count": 10,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 10,
+        "missing_required_fields": [
+          "posting_date",
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 15,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2022/Balans ARMOSPHERA 2022 (1).xlsx",
+      "suffix": ".xlsx",
+      "sha256": "c0422aff197de43da61eef29d97283f84bc67cfd2f7b06bbba8b3e3856a8060c",
+      "classification": "management_balance_workbook",
+      "discovery_import_readiness": "not_canonical_trial_balance",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 68,
+          "max_column": 15
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 25,
+      "reviewed_non_empty_header_row_count": 20,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 2,
+        "header_count": 15,
+        "expected_field_count": 8,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 15,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 2,
+        "header_count": 15,
+        "expected_field_count": 10,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 10,
+        "missing_required_fields": [
+          "posting_date",
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 15,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2022/Balans ARMOSPHERA 2022 (2).xlsx",
+      "suffix": ".xlsx",
+      "sha256": "17af4d48f5d14a69c6f19652552da9239ec20b0f733ef7c11c99a93d84334f3e",
+      "classification": "management_balance_workbook",
+      "discovery_import_readiness": "not_canonical_trial_balance",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 68,
+          "max_column": 15
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 25,
+      "reviewed_non_empty_header_row_count": 20,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 2,
+        "header_count": 15,
+        "expected_field_count": 8,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 15,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 2,
+        "header_count": 15,
+        "expected_field_count": 10,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 10,
+        "missing_required_fields": [
+          "posting_date",
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 15,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2022/Balans ARMOSPHERA 2022.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "9c637408ea04af51d648398db999a1b9c892d003e60e0694b3d53c60c144a32f",
+      "classification": "management_balance_workbook",
+      "discovery_import_readiness": "not_canonical_trial_balance",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 76,
+          "max_column": 44
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 25,
+      "reviewed_non_empty_header_row_count": 20,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 2,
+        "header_count": 40,
+        "expected_field_count": 8,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 40,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 2,
+        "header_count": 40,
+        "expected_field_count": 10,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 10,
+        "missing_required_fields": [
+          "posting_date",
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 40,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2022/Copy of PARTQ 17.05.22.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "e5f6df0a33937a24d1c4d4a04e0f1de2a829fa70b4bc738a0bc6553730bd75bd",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 17,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 2188,
+          "max_column": 16375
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 49,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 3,
+          "max_row": 18122,
+          "max_column": 16380
+        },
+        {
+          "sheet_ordinal": 4,
+          "max_row": 150,
+          "max_column": 16383
+        },
+        {
+          "sheet_ordinal": 5,
+          "max_row": 1744,
+          "max_column": 32
+        },
+        {
+          "sheet_ordinal": 6,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 7,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 8,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 9,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 10,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 11,
+          "max_row": 31,
+          "max_column": 10
+        },
+        {
+          "sheet_ordinal": 12,
+          "max_row": 218,
+          "max_column": 62
+        },
+        {
+          "sheet_ordinal": 13,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 14,
+          "max_row": 23,
+          "max_column": 16
+        },
+        {
+          "sheet_ordinal": 15,
+          "max_row": 11,
+          "max_column": 6
+        },
+        {
+          "sheet_ordinal": 16,
+          "max_row": 11,
+          "max_column": 11
+        },
+        {
+          "sheet_ordinal": 17,
+          "max_row": 18,
+          "max_column": 16
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 238,
+      "reviewed_non_empty_header_row_count": 162,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 1,
+        "header_count": 40,
+        "expected_field_count": 8,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 40,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 2,
+        "header_count": 40,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "posting_date"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 39,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2022/LoanSchedule.csv",
+      "suffix": ".csv",
+      "sha256": "7899deb80112d0059ca0eecc9745e9d7ad39220fc10e92625126b4158494fc19",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "csv_header_rows_read:utf-16:tab",
+      "delimiter": "tab",
+      "sheet_count": 0,
+      "sheet_shapes": [],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 25,
+      "reviewed_non_empty_header_row_count": 25,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 1,
+        "header_count": 7,
+        "expected_field_count": 8,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 7,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 1,
+        "header_count": 7,
+        "expected_field_count": 10,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 10,
+        "missing_required_fields": [
+          "posting_date",
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 7,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2024/01.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "38540963853f69f6db42aea0d4e40a49352b90819ba0e0b9ce307a1fc60a2331",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 3,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 16,
+          "max_column": 8
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 3,
+          "max_row": 1,
+          "max_column": 1
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 16,
+      "reviewed_non_empty_header_row_count": 8,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 8,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [],
+        "unknown_header_count": 7,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 8,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 7,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2024/02.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "695e41df23bc377e6e5f7ec15975062080826923c7d215edfc803f81ffcef1a3",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 3,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 16,
+          "max_column": 8
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 3,
+          "max_row": 1,
+          "max_column": 1
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 16,
+      "reviewed_non_empty_header_row_count": 8,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 8,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [],
+        "unknown_header_count": 7,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 8,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 7,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2024/Energy provider.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "766d3d140ee975aab50c1ea80180527edb5484379a30bb76a88bb10b488e62b9",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 27,
+          "max_column": 16
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 25,
+      "reviewed_non_empty_header_row_count": 21,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 4,
+        "header_count": 16,
+        "expected_field_count": 8,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 16,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 4,
+        "header_count": 16,
+        "expected_field_count": 10,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 10,
+        "missing_required_fields": [
+          "posting_date",
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 16,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2024/Materials.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "21b83aa7c2971b8bb2eb2af3166c0b50c7cd25489180a99016962965c111cece",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 2,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 21,
+          "max_column": 11
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 30,
+          "max_column": 8
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 46,
+      "reviewed_non_empty_header_row_count": 45,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 1,
+        "header_count": 11,
+        "expected_field_count": 8,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 11,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 1,
+        "header_count": 11,
+        "expected_field_count": 10,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 10,
+        "missing_required_fields": [
+          "posting_date",
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 11,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2024/Pahest.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "c12eb0be9fe593f958b5c515e420d74fa718e13a9675a3bae7a88cf916c11e02",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 48,
+          "max_column": 15
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 25,
+      "reviewed_non_empty_header_row_count": 24,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 15,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_name"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 13,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 15,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_name"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "posting_date",
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 13,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2024/Գործընկերների մնացորդներ առ 28․11․24.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "b40ec7b52f0e9505571e1aebea32c3f628d785b9ae9ef02d16f47686a8480a89",
+      "classification": "partner_balance_workbook",
+      "discovery_import_readiness": "not_full_tb_or_gl",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 9,
+          "max_column": 8
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 9,
+      "reviewed_non_empty_header_row_count": 8,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 8,
+        "expected_field_count": 8,
+        "matched_field_count": 2,
+        "matched_fields": [
+          "account_code",
+          "account_name"
+        ],
+        "missing_field_count": 6,
+        "missing_required_fields": [],
+        "unknown_header_count": 6,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 8,
+        "expected_field_count": 10,
+        "matched_field_count": 3,
+        "matched_fields": [
+          "account_code",
+          "account_name",
+          "partner_ref"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 5,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2024/Սպայկա ձեռքբերումներ այլ այգիներից.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "3e93fd75ec880e51cb18bc0d47a721b3e3264e47af51c7f0fd9b86707e8f2143",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 12,
+          "max_column": 14
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 12,
+      "reviewed_non_empty_header_row_count": 12,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 1,
+        "header_count": 14,
+        "expected_field_count": 8,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 14,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 1,
+        "header_count": 14,
+        "expected_field_count": 10,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 10,
+        "missing_required_fields": [
+          "posting_date",
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 14,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2025/03.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "9125f573040ee1d1781196bec5e9181a5aa23796beb933d3face17b786518503",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 3,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 19,
+          "max_column": 11
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 3,
+          "max_row": 1,
+          "max_column": 1
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 19,
+      "reviewed_non_empty_header_row_count": 10,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2025/05.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "31949f3d92f99212d06fff649e5dcbbe606f2f0d127687c6ad08d88925174f1a",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 3,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 19,
+          "max_column": 11
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 3,
+          "max_row": 1,
+          "max_column": 1
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 19,
+      "reviewed_non_empty_header_row_count": 10,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2025/09.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "2e39bad6b69f9825451a0f7bcd899e1e46ddaa941054ec9bdda06f2edf9cf0d9",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 3,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 19,
+          "max_column": 11
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 3,
+          "max_row": 1,
+          "max_column": 1
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 19,
+      "reviewed_non_empty_header_row_count": 10,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2025/11.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "54f8a2dda29ddfe282554f63de5fbe0b4c6fc8e9374b3c7e6a647accbf061f8b",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 3,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 19,
+          "max_column": 11
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 3,
+          "max_row": 1,
+          "max_column": 1
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 19,
+      "reviewed_non_empty_header_row_count": 10,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2025/2025 Unpaid invoices/Գործընկերների մնացորդներ առ 29․09․25.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "37371e6fb14d9674962cc88da11121bb919850d768d747f7f1361b125fc2630f",
+      "classification": "partner_balance_workbook",
+      "discovery_import_readiness": "not_full_tb_or_gl",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 14,
+          "max_column": 6
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 14,
+      "reviewed_non_empty_header_row_count": 13,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 6,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_name"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 5,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 6,
+        "expected_field_count": 10,
+        "matched_field_count": 2,
+        "matched_fields": [
+          "account_name",
+          "partner_ref"
+        ],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "posting_date",
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 4,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2026/01.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "9c6c5bbb4e7c2af857151e5756ab49cd9364f396f3c5405fd08b469f1dacb49d",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 3,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 18,
+          "max_column": 11
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 3,
+          "max_row": 1,
+          "max_column": 1
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 18,
+      "reviewed_non_empty_header_row_count": 9,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2026/02.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "750be2f43f38ccab65022a7775072b23f567fcef74eba766867a9e591412c4f9",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 3,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 18,
+          "max_column": 11
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 3,
+          "max_row": 1,
+          "max_column": 1
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 18,
+      "reviewed_non_empty_header_row_count": 9,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2026/03 copy.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "fbf6b992e143d36cbf8f8981fe0905aa239ab307000f45807f6d8fc38d83e69e",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 3,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 20,
+          "max_column": 11
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 3,
+          "max_row": 1,
+          "max_column": 1
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 20,
+      "reviewed_non_empty_header_row_count": 13,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2026/06.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "affdc6bbce23347a35775f29b763be1ba4aa91c2532beb055ed93f2bc1b0ce75",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 3,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 20,
+          "max_column": 11
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 1,
+          "max_column": 1
+        },
+        {
+          "sheet_ordinal": 3,
+          "max_row": 1,
+          "max_column": 1
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 20,
+      "reviewed_non_empty_header_row_count": 11,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 9,
+        "header_count": 11,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_code"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 10,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "Balans ARMOSPHERA 2024.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "82c3b9972d1f502497a04512fb5125c842a579c77c9419f61ef12338ff68a8a1",
+      "classification": "management_balance_workbook",
+      "discovery_import_readiness": "not_canonical_trial_balance",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 77,
+          "max_column": 187
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 25,
+      "reviewed_non_empty_header_row_count": 20,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 2,
+        "header_count": 40,
+        "expected_field_count": 8,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 40,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 2,
+        "header_count": 40,
+        "expected_field_count": 10,
+        "matched_field_count": 0,
+        "matched_fields": [],
+        "missing_field_count": 10,
+        "missing_required_fields": [
+          "posting_date",
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 40,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "invoices/2025 Unpaid invoices/Գործընկերների մնացորդներ առ 29․09․25.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "37371e6fb14d9674962cc88da11121bb919850d768d747f7f1361b125fc2630f",
+      "classification": "partner_balance_workbook",
+      "discovery_import_readiness": "not_full_tb_or_gl",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 14,
+          "max_column": 6
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 14,
+      "reviewed_non_empty_header_row_count": 13,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 6,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_name"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 5,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 6,
+        "expected_field_count": 10,
+        "matched_field_count": 2,
+        "matched_fields": [
+          "account_name",
+          "partner_ref"
+        ],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "posting_date",
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 4,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "invoices/Արմոսֆերա, շենք.xlsx",
+      "suffix": ".xlsx",
+      "sha256": "e29ba1d8084c12eb0afcc3b9325eee2b77999b90825befa9f9c0357d486a0f05",
+      "classification": "accounting_file_candidate",
+      "discovery_import_readiness": "needs_operator_classification",
+      "read_status": "xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 2,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 18,
+          "max_column": 11
+        },
+        {
+          "sheet_ordinal": 2,
+          "max_row": 24,
+          "max_column": 15
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": false,
+        "succeeded": false
+      },
+      "reviewed_header_row_count": 42,
+      "reviewed_non_empty_header_row_count": 42,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 2,
+        "header_row_index": 1,
+        "header_count": 15,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_name"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 14,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 2,
+        "header_row_index": 1,
+        "header_count": 15,
+        "expected_field_count": 10,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_name"
+        ],
+        "missing_field_count": 9,
+        "missing_required_fields": [
+          "posting_date",
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 14,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2024/2022.xls",
+      "suffix": ".xls",
+      "sha256": "2317959eb6c34f6546581d08a6d5283a6a9ecae1f08a0563292e391433bf107f",
+      "classification": "legacy_excel_needs_conversion",
+      "discovery_import_readiness": "legacy_xls_not_import_ready",
+      "read_status": "legacy_xls_converted_to_temp_xlsx;xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 16,
+          "max_column": 8
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": true,
+        "succeeded": true,
+        "returncode": 0,
+        "stdout_len": 262,
+        "stderr_len": 0
+      },
+      "reviewed_header_row_count": 16,
+      "reviewed_non_empty_header_row_count": 15,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 8,
+        "expected_field_count": 8,
+        "matched_field_count": 2,
+        "matched_fields": [
+          "account_code",
+          "account_name"
+        ],
+        "missing_field_count": 6,
+        "missing_required_fields": [],
+        "unknown_header_count": 6,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 8,
+        "expected_field_count": 10,
+        "matched_field_count": 2,
+        "matched_fields": [
+          "account_code",
+          "account_name"
+        ],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 6,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2024/2023.xls",
+      "suffix": ".xls",
+      "sha256": "a24eea0e611710b8f6152ab368186b390db18b3089cc855cb7d824a83fddea26",
+      "classification": "legacy_excel_needs_conversion",
+      "discovery_import_readiness": "legacy_xls_not_import_ready",
+      "read_status": "legacy_xls_converted_to_temp_xlsx;xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 17,
+          "max_column": 8
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": true,
+        "succeeded": true,
+        "returncode": 0,
+        "stdout_len": 262,
+        "stderr_len": 0
+      },
+      "reviewed_header_row_count": 17,
+      "reviewed_non_empty_header_row_count": 16,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 8,
+        "expected_field_count": 8,
+        "matched_field_count": 2,
+        "matched_fields": [
+          "account_code",
+          "account_name"
+        ],
+        "missing_field_count": 6,
+        "missing_required_fields": [],
+        "unknown_header_count": 6,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 8,
+        "expected_field_count": 10,
+        "matched_field_count": 2,
+        "matched_fields": [
+          "account_code",
+          "account_name"
+        ],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 6,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "2024/արմոսֆերա հաշվարկ(1).xls",
+      "suffix": ".xls",
+      "sha256": "f21d4c3beb07b23e7a4717a52a72e00f7aa5c240343f03d4f74ba72cdda5a93d",
+      "classification": "legacy_excel_needs_conversion",
+      "discovery_import_readiness": "legacy_xls_not_import_ready",
+      "read_status": "legacy_xls_converted_to_temp_xlsx;xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 26,
+          "max_column": 4
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": true,
+        "succeeded": true,
+        "returncode": 0,
+        "stdout_len": 294,
+        "stderr_len": 0
+      },
+      "reviewed_header_row_count": 25,
+      "reviewed_non_empty_header_row_count": 20,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 4,
+        "expected_field_count": 8,
+        "matched_field_count": 2,
+        "matched_fields": [
+          "account_code",
+          "account_name"
+        ],
+        "missing_field_count": 6,
+        "missing_required_fields": [],
+        "unknown_header_count": 2,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 4,
+        "expected_field_count": 10,
+        "matched_field_count": 2,
+        "matched_fields": [
+          "account_code",
+          "account_name"
+        ],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "posting_date",
+          "document_ref"
+        ],
+        "unknown_header_count": 2,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    },
+    {
+      "relative_path": "Գործընկերների մնացորդներ առ 26․12․24.xls",
+      "suffix": ".xls",
+      "sha256": "89c3e98f70d49134f7f112b7526ea749ca18e4bad06c00457a0f3f165112f360",
+      "classification": "legacy_excel_needs_conversion",
+      "discovery_import_readiness": "legacy_xls_not_import_ready",
+      "read_status": "legacy_xls_converted_to_temp_xlsx;xlsx_header_rows_read",
+      "delimiter": "",
+      "sheet_count": 1,
+      "sheet_shapes": [
+        {
+          "sheet_ordinal": 1,
+          "max_row": 8,
+          "max_column": 6
+        }
+      ],
+      "legacy_conversion": {
+        "attempted": true,
+        "succeeded": true,
+        "returncode": 0,
+        "stdout_len": 321,
+        "stderr_len": 0
+      },
+      "reviewed_header_row_count": 8,
+      "reviewed_non_empty_header_row_count": 7,
+      "best_trial_balance_header": {
+        "import_kind": "trial_balance",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 6,
+        "expected_field_count": 8,
+        "matched_field_count": 1,
+        "matched_fields": [
+          "account_name"
+        ],
+        "missing_field_count": 7,
+        "missing_required_fields": [
+          "account_code"
+        ],
+        "unknown_header_count": 5,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "best_general_ledger_header": {
+        "import_kind": "general_ledger",
+        "sheet_ordinal": 1,
+        "header_row_index": 3,
+        "header_count": 6,
+        "expected_field_count": 10,
+        "matched_field_count": 2,
+        "matched_fields": [
+          "account_name",
+          "partner_ref"
+        ],
+        "missing_field_count": 8,
+        "missing_required_fields": [
+          "posting_date",
+          "account_code",
+          "document_ref"
+        ],
+        "unknown_header_count": 4,
+        "amount_group_matched": false,
+        "wizard_parse_ready": false,
+        "full_statement_ready": false,
+        "headers_stored": false,
+        "row_values_stored": false
+      },
+      "trial_balance_wizard_parse_ready": false,
+      "general_ledger_wizard_parse_ready": false,
+      "trial_balance_full_statement_ready": false,
+      "general_ledger_full_statement_ready": false,
+      "allowed_for_header_preflight": false,
+      "allowed_for_sample_preflight": false,
+      "allowed_for_import": false,
+      "allowed_for_report_publication": false,
+      "headers_stored": false,
+      "source_rows_stored": false,
+      "numeric_amounts_stored": false
+    }
+  ],
+  "skipped_files": [
+    {
+      "relative_path": "2022/22․02 հարկեր.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "հարկեր"
+    },
+    {
+      "relative_path": "2022/CB VAT calculus.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "vat"
+    },
+    {
+      "relative_path": "2022/WChess.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "wches"
+    },
+    {
+      "relative_path": "2022/Կատարողական ակտ  Արմոսֆերա 13 հա.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "ակտ"
+    },
+    {
+      "relative_path": "2022/Կատարողական ակտ 2  Արմոսֆերա 13 հա.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "ակտ"
+    },
+    {
+      "relative_path": "2023/Արմոսֆերա պահեստ(1).xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "պահեստ"
+    },
+    {
+      "relative_path": "2024 tarekan/AccountStatement.csv",
+      "classification": "bank_statement_candidate",
+      "skip_reason": "accountstatement"
+    },
+    {
+      "relative_path": "2024 tarekan/CreditStatement.csv",
+      "classification": "bank_statement_candidate",
+      "skip_reason": "creditstatement"
+    },
+    {
+      "relative_path": "2024 tarekan/DepositStatement.csv",
+      "classification": "bank_statement_candidate",
+      "skip_reason": "depositstatement"
+    },
+    {
+      "relative_path": "2024 tarekan/LeasingStatement (1).csv",
+      "classification": "bank_statement_candidate",
+      "skip_reason": "leasingstatement"
+    },
+    {
+      "relative_path": "2024 tarekan/շահութահարկ 2024թ․.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "շահութահարկ"
+    },
+    {
+      "relative_path": "2024 tarekan/Պահեստի մնացորդ առ․ 31․12․24թ․.xlsx",
+      "classification": "inventory_or_warehouse_workbook",
+      "skip_reason": "պահեստ"
+    },
+    {
+      "relative_path": "2024/արմոսֆերա հաշվարկ(2) Շահութահարկ.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "շահութահարկ"
+    },
+    {
+      "relative_path": "2024/Արմոսֆերա շահութահարկի վերլուծություն 01․01․24-30․11․24.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "շահութահարկ"
+    },
+    {
+      "relative_path": "2024/Արմոսֆերա պահեստ(1).xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "պահեստ"
+    },
+    {
+      "relative_path": "2025/AccountStatement (2025.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "accountstatement"
+    },
+    {
+      "relative_path": "2025/AccountStatement.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "accountstatement"
+    },
+    {
+      "relative_path": "2025/Taxes 02.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "/taxes"
+    },
+    {
+      "relative_path": "2025/Աշխատավարձ 02.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "2025/Աշխատավարձ 03 26.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "2025/Աշխատավարձ 03.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "2025/Աշխատավարձ 05.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "2025/Աշխատավարձ 06.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "2025/Աշխատավարձ 07.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "2025/Աշխատավարձ 08.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "2025/Աշխատավարձ 09.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "2025/Աշխատավարձ 10.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "2025/Աշխատավարձ 11.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "2026/Աշխատավարձ 01.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "2026/Աշխատավարձ 04.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "AccountStatement01.03.25-28.04.25.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "accountstatement"
+    },
+    {
+      "relative_path": "AccountStatementApril.csv",
+      "classification": "bank_statement_candidate",
+      "skip_reason": "accountstatement"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2022/N01 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2022/N02 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2022/N03 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2022/N04 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2022/N05 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2022/N06 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2022/N07 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2022/N08 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2022/N09 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2022/N10 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2022/N11 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2023/N01․2023 Արմոսֆերա-Սամվել Ստեփանյան - Copy.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2023/N02․2023 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2023/N03․2023 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2023/N04․2023 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2023/N05․2023 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2023/N06․2023 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2023/N07․2023 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2023/N08․2023 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2023/N09․2023 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2023/N10․2023 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2023/N11․2023 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Personnel documents/ԱԿՏեր/ԱԿՏեր/2023/N12․2023 Արմոսֆերա-Սամվել Ստեփանյան.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "personnel documents"
+    },
+    {
+      "relative_path": "Taxes/01.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/02.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/03(1).xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/03.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/03.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/04 hashva8k.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/04.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/05 2024.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/05.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/06 2024.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/06.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/07 2024.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/09 2024.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2022/05 new.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2022/05.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2022/06.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2022/07-10 աահ հաշիվներ.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2022/07.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2022/08.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2022/08.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2022/09.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2022/10 (1).xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2022/10.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2022/11.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2022/12.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2022/աշխատավարձ 09.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "Taxes/2022/Կատարողական ակտ  Արմոսֆերա 13 հա 2.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "ակտ"
+    },
+    {
+      "relative_path": "Taxes/2022/Կատարողական ակտ  Արմոսֆերա 13 հա.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "ակտ"
+    },
+    {
+      "relative_path": "Taxes/2024 12.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2025 01.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/2025 04.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/WChess 01.2025.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/Աշխատավարձ 04.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "Taxes/Աշխատավարձ 05.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "Taxes/Աշխատավարձ 12.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "աշխատավարձ"
+    },
+    {
+      "relative_path": "Taxes/Արմոսֆերա - 07.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/Արմոսֆերա - 08.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/Արմոսֆերա - 09.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/Արմոսֆերա -10.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/Արմոսֆերա -11.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/Արմոսֆերա -12.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/Արմոսֆերա 01-07․24.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "Taxes/շահութահարկի կանխատեսում 01-06,2024.xlsx",
+      "classification": "tax_schedule_or_tax_workbook",
+      "skip_reason": "taxes/"
+    },
+    {
+      "relative_path": "WChess.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "wches"
+    },
+    {
+      "relative_path": "Արմոսֆերա պահեստ.xls",
+      "classification": "legacy_excel_needs_conversion",
+      "skip_reason": "պահեստ"
+    },
+    {
+      "relative_path": "ԿԱտարողական ակտեր/Կատարողական ակտ  Արմոսֆերա 13 հա.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "ակտ"
+    },
+    {
+      "relative_path": "Շահութահարկի վերլուծություն օգոստոս.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "շահութահարկ"
+    },
+    {
+      "relative_path": "Շահութահարկի վերլուծություն.xlsx",
+      "classification": "accounting_file_candidate",
+      "skip_reason": "շահութահարկ"
+    }
+  ],
+  "next_steps": [
+    "If a header candidate exists, run Odoo header preflight on the private file without storing rows in git.",
+    "Run bounded sample preflight only after header preflight is clean.",
+    "Do not import, confirm, publish, or clear freshness until full TB/GL sample preflight and mapping review pass.",
+    "If no candidate exists, export canonical trial balance and general ledger CSV files from the source accounting software."
+  ],
+  "safety": {
+    "shape_only": true,
+    "local_filesystem_only": true,
+    "opens_private_source_files_for_header_shape": true,
+    "temporary_legacy_conversion_only": true,
+    "deletes_converted_legacy_files": true,
+    "stores_header_values": false,
+    "stores_raw_rows": false,
+    "stores_numeric_amounts": false,
+    "stores_partner_names": false,
+    "stores_credentials": false,
+    "creates_odoo_records": false,
+    "creates_source_intake": false,
+    "approves_source_intake": false,
+    "creates_source_profile": false,
+    "creates_mappings": false,
+    "imports_files": false,
+    "imports_source_rows": false,
+    "runs_sample_preflight": false,
+    "confirms_batches": false,
+    "publishes_reports": false,
+    "posts_journals": false,
+    "calls_external_services": false,
+    "runs_model_calls": false,
+    "clears_external_freshness_gate": false,
+    "production_ready": false
+  }
+}

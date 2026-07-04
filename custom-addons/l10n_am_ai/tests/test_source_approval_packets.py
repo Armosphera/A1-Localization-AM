@@ -2,20 +2,42 @@ from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
 
+RECOMMENDED_SOURCE_URL_VARIANTS = [
+    "https://www.arlis.am",
+    "https://arlis.am",
+    "https://www.petekamutner.am",
+    "https://petekamutner.am",
+    "https://www.datalex.am",
+    "https://datalex.am",
+    "https://www.accountant.am",
+    "https://accountant.am",
+]
+
+
+def _domain_key(url):
+    value = (url or "").rstrip("/").lower()
+    for prefix in ("https://", "http://"):
+        if value.startswith(prefix):
+            value = value[len(prefix):]
+            break
+    value = value.split("/", 1)[0]
+    if value.startswith("www."):
+        value = value[4:]
+    return value
+
+
 @tagged("post_install", "-at_install", "l10n_am_ai")
 class TestArmeniaAISourceApprovalPackets(TransactionCase):
     """Verify RAG source approval packets stay explicit and side-effect free."""
 
     def test_seeded_source_approval_packets_block_without_side_effects(self):
         Packet = self.env["l10n_am.ai.source.approval.packet"]
-        source_urls = {
-            "https://www.arlis.am",
-            "https://www.petekamutner.am",
-            "https://www.datalex.am",
-            "https://www.accountant.am",
-        }
-        packets = Packet.search([("source_id.url", "in", list(source_urls))])
+        packets = Packet.search([("source_id.url", "in", RECOMMENDED_SOURCE_URL_VARIANTS)])
         self.assertEqual(len(packets), 4)
+        self.assertEqual(
+            {_domain_key(packet.source_id.url) for packet in packets},
+            {"arlis.am", "petekamutner.am", "datalex.am", "accountant.am"},
+        )
 
         before = {
             packet.source_id.id: (
@@ -62,13 +84,7 @@ class TestArmeniaAISourceApprovalPackets(TransactionCase):
 
     def test_recommended_metadata_only_owner_approval_keeps_sources_blocked(self):
         Packet = self.env["l10n_am.ai.source.approval.packet"]
-        source_urls = {
-            "https://www.arlis.am",
-            "https://www.petekamutner.am",
-            "https://www.datalex.am",
-            "https://www.accountant.am",
-        }
-        packets = Packet.search([("source_id.url", "in", list(source_urls))])
+        packets = Packet.search([("source_id.url", "in", RECOMMENDED_SOURCE_URL_VARIANTS)])
         self.assertEqual(len(packets), 4)
 
         action = Packet.action_record_recommended_metadata_only_owner_approval_for_sources()

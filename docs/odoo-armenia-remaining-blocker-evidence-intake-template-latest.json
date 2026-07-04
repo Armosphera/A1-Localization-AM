@@ -1,0 +1,303 @@
+{
+  "schema": "odoo_armenia_remaining_blocker_evidence_intake_template.v1",
+  "generated_at": "2026-07-04T20:08:32.019623+00:00",
+  "source_resolution_packet_generated_at": "2026-07-04T20:08:31.966643+00:00",
+  "source_sync_generated_at": "2026-07-04T20:08:09.189374+00:00",
+  "source_sync_overall": "development_ready_blocked_by_owner_gates",
+  "intake_status": "blank_template_waiting_for_operator_evidence",
+  "summary": {
+    "bundle_count": 3,
+    "gate_count": 9,
+    "evidence_slot_count": 15,
+    "filled_value_count": 0,
+    "regulated_bundle_count": 2,
+    "private_data_bundle_count": 1,
+    "can_clear_gate_when_filled_count": 0,
+    "production_ready": false
+  },
+  "gate_names": [
+    "chart_accountant_approval_gate",
+    "external_finance_analysis_metric_gate",
+    "external_finance_balance_sheet_presentation_gate",
+    "external_finance_freshness_gate",
+    "external_finance_ratio_gate",
+    "external_finance_reporting_readiness_gate",
+    "external_finance_statement_consumer_gate",
+    "external_finance_trend_gate",
+    "tax_report_cpa_approval_gate"
+  ],
+  "bundles": [
+    {
+      "id": "accountant_chart_approval_bundle",
+      "name": "Accountant chart approval bundle",
+      "categories": [
+        "accountant_chart_approval"
+      ],
+      "applies_to": [
+        "chart_accountant_approval_gate"
+      ],
+      "verification_gates": [
+        "chart_accountant_approval_gate"
+      ],
+      "required_evidence_items": [
+        {
+          "key": "approved_chart_source_file_or_signed_accountant_review_reference",
+          "label": "approved chart source file or signed accountant review reference",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        },
+        {
+          "key": "reviewer_identity_licence_or_firm_reference",
+          "label": "reviewer identity/licence or firm reference",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        },
+        {
+          "key": "approval_date_and_scope_covering_production_chart_replacement",
+          "label": "approval date and scope covering production chart replacement",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        },
+        {
+          "key": "source_csv_template_checksum_and_validation_output",
+          "label": "source CSV/template checksum and validation output",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        },
+        {
+          "key": "chart_load_proof_after_the_approved_source_is_applied_in_a_non_production_review",
+          "label": "chart-load proof after the approved source is applied in a non-production review database",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        }
+      ],
+      "safe_public_output": "updated chart review package and sync-check counters only",
+      "private_evidence_location": "private/accountant-chart-approval/",
+      "approval_phrase_required": "I approve this Armenian chart source for production review",
+      "approval_phrase_entered": "",
+      "bundle_owner": "",
+      "bundle_reviewer": "",
+      "review_period": "",
+      "evidence_complete": false,
+      "regulated_approval_required": true,
+      "private_data_required": false,
+      "can_clear_gate_when_filled": false,
+      "forbidden_until_validated": [
+        "clear accountant approval gates from delegated recommendations alone",
+        "create production accounts from the unapproved chart",
+        "mark chart approval packets production-ready",
+        "post journals against the draft chart as production evidence",
+        "replace the production chart source"
+      ]
+    },
+    {
+      "id": "cpa_src_tax_and_e_invoice_approval_bundle",
+      "name": "CPA/SRC tax and e-invoice approval bundle",
+      "categories": [
+        "cpa_tax_einvoice_approval"
+      ],
+      "applies_to": [
+        "tax_report_cpa_approval_gate"
+      ],
+      "verification_gates": [
+        "tax_report_cpa_approval_gate"
+      ],
+      "required_evidence_items": [
+        {
+          "key": "cpa_approved_tax_mapping_and_return_line_review",
+          "label": "CPA-approved tax mapping and return-line review",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        },
+        {
+          "key": "src_or_authorized_provider_sandbox_approval_evidence",
+          "label": "SRC or authorized provider sandbox approval evidence",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        },
+        {
+          "key": "credential_certificate_and_signing_custody_policy",
+          "label": "credential, certificate, and signing custody policy",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        },
+        {
+          "key": "taxservice_hayhashvapah_adapter_or_mcp_contract_review",
+          "label": "TaxService/HayHashvapah adapter or MCP contract review",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        },
+        {
+          "key": "explicit_live_filing_submission_approval_for_the_pilot_company_and_period",
+          "label": "explicit live filing/submission approval for the pilot company and period",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        }
+      ],
+      "safe_public_output": "updated tax/e-invoice review package and connector-contract counters only",
+      "private_evidence_location": "private/cpa-src-tax-einvoice-approval/",
+      "approval_phrase_required": "I approve this Armenian tax and e-invoice scope for production review",
+      "approval_phrase_entered": "",
+      "bundle_owner": "",
+      "bundle_reviewer": "",
+      "review_period": "",
+      "evidence_complete": false,
+      "regulated_approval_required": true,
+      "private_data_required": false,
+      "can_clear_gate_when_filled": false,
+      "forbidden_until_validated": [
+        "enable TaxService or HayHashvapah runtime calls",
+        "file tax returns",
+        "post journals or mutate accounting records through tax/e-invoice workflows",
+        "sign or submit e-invoices",
+        "store credentials, private keys, or certificates in Odoo"
+      ]
+    },
+    {
+      "id": "armosphera_current_tb_gl_bundle",
+      "name": "Armosphera current TB/GL bundle",
+      "categories": [
+        "private_external_tb_gl_data"
+      ],
+      "applies_to": [
+        "external_finance_freshness_gate",
+        "external_finance_reporting_readiness_gate",
+        "external_finance_statement_consumer_gate",
+        "external_finance_balance_sheet_presentation_gate",
+        "external_finance_analysis_metric_gate",
+        "external_finance_ratio_gate",
+        "external_finance_trend_gate"
+      ],
+      "verification_gates": [
+        "external_finance_analysis_metric_gate",
+        "external_finance_balance_sheet_presentation_gate",
+        "external_finance_freshness_gate",
+        "external_finance_ratio_gate",
+        "external_finance_reporting_readiness_gate",
+        "external_finance_statement_consumer_gate",
+        "external_finance_trend_gate"
+      ],
+      "required_evidence_items": [
+        {
+          "key": "current_closed_period_canonical_trial_balance_csv",
+          "label": "current closed-period canonical trial balance CSV",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        },
+        {
+          "key": "current_closed_period_canonical_general_ledger_csv",
+          "label": "current closed-period canonical general ledger CSV",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        },
+        {
+          "key": "private_preflight_aggregate_json_with_header_and_bounded_sample_status_only",
+          "label": "private preflight aggregate JSON with header and bounded sample status only",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        },
+        {
+          "key": "odoo_pair_preflight_receipt_showing_both_files_are_ready",
+          "label": "Odoo pair-preflight receipt showing both files are ready",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        },
+        {
+          "key": "guarded_import_review_batches_and_reviewer_approval_to_publish_source_of_record_",
+          "label": "guarded import-review batches and reviewer approval to publish source-of-record summaries",
+          "evidence_reference": "",
+          "reviewer_or_owner": "",
+          "evidence_date": "",
+          "checksum_or_receipt_id": "",
+          "notes": ""
+        }
+      ],
+      "safe_public_output": "private preflight aggregate counts, guarded import-review counters, and no-posting reporting readiness counters",
+      "private_evidence_location": "private/armosphera-llc-tb-gl/",
+      "approval_phrase_required": "I confirm the Armosphera current TB/GL evidence is complete for guarded import review",
+      "approval_phrase_entered": "",
+      "bundle_owner": "",
+      "bundle_reviewer": "",
+      "review_period": "",
+      "evidence_complete": false,
+      "regulated_approval_required": false,
+      "private_data_required": true,
+      "can_clear_gate_when_filled": false,
+      "forbidden_until_validated": [
+        "clear freshness/reporting gates without a current reviewed TB/GL pair",
+        "create Odoo accounting journal entries from the external import lane",
+        "publish financial statements from stale or missing source data",
+        "store private source rows in git or public artifacts",
+        "treat management-balance or bank-statement files as canonical TB/GL"
+      ]
+    }
+  ],
+  "operator_instructions": [
+    "Fill only private evidence references, reviewer identity, dates, checksums, or receipt ids outside public git artifacts.",
+    "Run the relevant private preflight or review command before asking the sync checker to clear a gate.",
+    "Do not paste source rows, tax credentials, certificates, private keys, or full evidence bodies into this public template.",
+    "This template is not an approval and cannot clear gates until a separate validator/import path is explicitly run."
+  ],
+  "safety": {
+    "read_only": true,
+    "blank_template": true,
+    "filesystem_only": true,
+    "metadata_references_only": true,
+    "stores_filled_evidence": false,
+    "stores_private_file_paths": false,
+    "stores_private_file_names": false,
+    "stores_source_rows": false,
+    "imports_files": false,
+    "connects_to_odoo": false,
+    "creates_odoo_records": false,
+    "clears_owner_gates": false,
+    "approves_chart": false,
+    "approves_tax_mapping": false,
+    "publishes_reports": false,
+    "posts_journals": false,
+    "calls_external_services": false,
+    "calls_ai_models": false
+  }
+}

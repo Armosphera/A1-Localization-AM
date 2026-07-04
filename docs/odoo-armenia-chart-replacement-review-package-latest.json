@@ -400,13 +400,10 @@
     "taxes_present": "pass",
     "template_files_present": "pass"
   },
-  "generated_at": "2026-07-04T05:27:13.273474+00:00",
+  "generated_at": "2026-07-04T17:46:40.900696+00:00",
   "production_blockers": [
     "accountant_approval_missing",
-    "source_references_missing",
-    "armenian_account_name_translation_review_needed",
-    "armenian_tax_group_translation_review_needed",
-    "armenian_group_name_translation_review_needed"
+    "source_references_missing"
   ],
   "production_status": "blocked_pending_accountant_review",
   "required_coverage": {
@@ -435,17 +432,17 @@
   "schema": "odoo_armenia_chart_replacement_review_package.v1",
   "summary": {
     "account_count": 92,
-    "account_name_hy_count": 0,
-    "account_name_hy_missing_count": 92,
+    "account_name_hy_count": 92,
+    "account_name_hy_missing_count": 0,
     "approval_answer_key_count": 7,
     "duplicate_code_count": 0,
     "fiscal_position_count": 2,
     "four_digit_code_count": 92,
     "group_count": 24,
-    "group_name_hy_count": 0,
-    "group_name_hy_missing_count": 24,
+    "group_name_hy_count": 24,
+    "group_name_hy_missing_count": 0,
     "numeric_code_count": 92,
-    "production_blocker_count": 5,
+    "production_blocker_count": 2,
     "required_account_count": 10,
     "required_account_present_count": 10,
     "required_account_type_count": 6,
@@ -453,11 +450,11 @@
     "required_tax_count": 2,
     "required_tax_present_count": 2,
     "tax_count": 4,
-    "tax_description_hy_count": 0,
-    "tax_description_hy_missing_count": 4,
+    "tax_description_hy_count": 4,
+    "tax_description_hy_missing_count": 0,
     "tax_group_count": 4,
-    "tax_group_name_hy_count": 0,
-    "tax_group_name_hy_missing_count": 4
+    "tax_group_name_hy_count": 4,
+    "tax_group_name_hy_missing_count": 0
   },
   "taxes": [
     {

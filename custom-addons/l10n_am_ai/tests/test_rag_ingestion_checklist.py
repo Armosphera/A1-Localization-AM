@@ -2,29 +2,42 @@ from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
 
+RECOMMENDED_SOURCE_URL_VARIANTS = [
+    "https://www.arlis.am",
+    "https://arlis.am",
+    "https://www.petekamutner.am",
+    "https://petekamutner.am",
+    "https://www.datalex.am",
+    "https://datalex.am",
+    "https://www.accountant.am",
+    "https://accountant.am",
+]
+
+
 @tagged("post_install", "-at_install", "l10n_am_ai")
 class TestArmeniaAIRAGIngestionChecklist(TransactionCase):
     """Verify the RAG ingestion checklist is read-only and approval-driven."""
 
     def test_seeded_sources_are_blocked_without_side_effects(self):
-        source_urls = {
-            "https://www.arlis.am",
-            "https://www.petekamutner.am",
-            "https://www.datalex.am",
-            "https://www.accountant.am",
-        }
         packets = self.env["l10n_am.ai.source.approval.packet"].search([
-            ("source_id.url", "in", list(source_urls)),
+            ("source_id.url", "in", RECOMMENDED_SOURCE_URL_VARIANTS),
         ])
         packets.action_evaluate_packet()
         self.env.flush_all()
 
         rows = self.env["l10n_am.ai.rag.ingestion.checklist.line"].search([
-            ("url", "in", list(source_urls)),
+            ("url", "in", RECOMMENDED_SOURCE_URL_VARIANTS),
         ])
 
         self.assertEqual(len(rows), 4)
         for row in rows:
+            self.assertTrue(row.recommended_public_source)
+            if row.owner_approval_status == "approved":
+                self.assertTrue(row.metadata_only_owner_approved)
+                self.assertEqual(row.recommended_metadata_policy_status, "metadata_only_approved")
+            else:
+                self.assertFalse(row.metadata_only_owner_approved)
+                self.assertEqual(row.recommended_metadata_policy_status, "owner_pending")
             self.assertFalse(row.safe_to_ingest)
             self.assertEqual(row.packet_state, "blocked")
             if row.owner_approval_status == "approved":
@@ -44,21 +57,18 @@ class TestArmeniaAIRAGIngestionChecklist(TransactionCase):
             self.assertFalse(row.filing_submission_allowed)
 
     def test_recommended_metadata_only_owner_approval_updates_checklist_next_action(self):
-        source_urls = {
-            "https://www.arlis.am",
-            "https://www.petekamutner.am",
-            "https://www.datalex.am",
-            "https://www.accountant.am",
-        }
         self.env["l10n_am.ai.source.approval.packet"].action_record_recommended_metadata_only_owner_approval_for_sources()
         self.env.flush_all()
 
         rows = self.env["l10n_am.ai.rag.ingestion.checklist.line"].search([
-            ("url", "in", list(source_urls)),
+            ("url", "in", RECOMMENDED_SOURCE_URL_VARIANTS),
         ])
 
         self.assertEqual(len(rows), 4)
         for row in rows:
+            self.assertTrue(row.recommended_public_source)
+            self.assertTrue(row.metadata_only_owner_approved)
+            self.assertEqual(row.recommended_metadata_policy_status, "metadata_only_approved")
             self.assertFalse(row.safe_to_ingest)
             self.assertEqual(row.packet_state, "blocked")
             self.assertEqual(row.owner_approval_status, "approved")
@@ -113,6 +123,9 @@ class TestArmeniaAIRAGIngestionChecklist(TransactionCase):
         self.assertEqual(len(row), 1)
         self.assertTrue(row.safe_to_ingest)
         self.assertEqual(row.packet_state, "applied_to_source")
+        self.assertFalse(row.recommended_public_source)
+        self.assertFalse(row.metadata_only_owner_approved)
+        self.assertEqual(row.recommended_metadata_policy_status, "not_recommended")
         self.assertEqual(row.next_action, "ready_for_ingestion")
         self.assertEqual(row.blocker_count, 0)
         self.assertTrue(row.source_write_applied)

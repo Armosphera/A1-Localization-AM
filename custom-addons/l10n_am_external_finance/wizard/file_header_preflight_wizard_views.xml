@@ -30,6 +30,7 @@
                             <field name="matched_summary" readonly="1"/>
                             <field name="missing_required_summary" readonly="1"/>
                             <field name="missing_field_summary" readonly="1"/>
+                            <field name="ambiguous_header_summary" readonly="1"/>
                             <field name="unknown_header_summary" readonly="1"/>
                         </group>
                         <group string="Safety" invisible="preflight_status == 'draft'">

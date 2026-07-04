@@ -239,7 +239,7 @@ def build_package(root: Path) -> dict:
         "rag_sources_ready_for_review_not_activation": (
             "pass"
             if rag_review.get("review_status") == "pass"
-            and rag_review.get("production_status") == "blocked_pending_owner_legal_source_policy"
+            and rag_review.get("production_status") == "blocked_pending_legal_source_policy_and_ingestion_activation"
             and required_source_present_count == required_source_count
             and int(rag_summary.get("unsafe_source_count") or 0) == 0
             and int(rag_summary.get("crawl_allowed_count") or 0) == 0
@@ -259,7 +259,7 @@ def build_package(root: Path) -> dict:
     review_status = "pass" if all(status == "pass" for status in gates.values()) else "fail"
     production_ready = (
         validation.get("ready_for_ai_provider_activation_review")
-        and rag_review.get("production_status") != "blocked_pending_owner_legal_source_policy"
+        and rag_review.get("production_status") != "blocked_pending_legal_source_policy_and_ingestion_activation"
     )
     return {
         "schema": SCHEMA_VERSION,

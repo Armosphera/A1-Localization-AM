@@ -1,0 +1,220 @@
+{
+  "schema": "odoo_armenia_armosphera_private_export_preflight.v1",
+  "generated_at": "2026-07-04T18:26:30.670338+00:00",
+  "dataset_owner": "Armosphera LLC",
+  "source_family": "armenian_software",
+  "canonical_export_request_path": "docs/odoo-armenia-armosphera-canonical-export-request-latest.json",
+  "canonical_export_request_ready": true,
+  "canonical_production_status": "blocked_until_private_exports_preflight_and_review_pass",
+  "private_evidence_location": "private/armosphera-llc-tb-gl/",
+  "private_evidence_directory": {
+    "location": "private/armosphera-llc-tb-gl/",
+    "location_is_gitignored": true,
+    "directory_exists": true,
+    "directory_is_directory": true,
+    "top_level_file_count": 0,
+    "canonical_trial_balance_candidate_count": 0,
+    "canonical_general_ledger_candidate_count": 0,
+    "canonical_pair_candidate_ready": false,
+    "status": "waiting_for_canonical_pair_files",
+    "next_action_code": "place_canonical_private_exports",
+    "create_directory_command": "mkdir -p \"$ODOO_ARMENIA_ROOT/private/armosphera-llc-tb-gl\"",
+    "stores_directory_path": false,
+    "stores_file_names": false,
+    "stores_file_hashes": false,
+    "reads_file_bodies": false,
+    "stores_source_rows": false,
+    "stores_row_values": false,
+    "stores_numeric_totals": false,
+    "stores_partner_names": false
+  },
+  "private_preflight_command_template": "python3 tools/odoo_armosphera_private_export_preflight.py --root \"$ODOO_ARMENIA_ROOT\" --trial-balance-file \"$PRIVATE_TB_CSV\" --general-ledger-file \"$PRIVATE_GL_CSV\" --period-start YYYY-MM-DD --period-end YYYY-MM-DD --json-out \"private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json\" --markdown-out \"private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md\"",
+  "preflight_status": "waiting_for_private_exports",
+  "period": {
+    "period_start": "",
+    "period_end": "",
+    "required_for_sample_preflight": true
+  },
+  "sample_row_limit": 25,
+  "summary": {
+    "required_file_count": 2,
+    "supplied_file_count": 0,
+    "missing_file_count": 2,
+    "header_ready_count": 0,
+    "sample_ready_count": 0,
+    "can_proceed_to_guarded_import_review": false,
+    "can_import_now": false,
+    "can_clear_freshness_gate": false,
+    "can_publish_reports": false,
+    "can_post_journals": false
+  },
+  "private_export_slots": {
+    "trial_balance": {
+      "supplied": false,
+      "status": "pending_private_export",
+      "file_metadata": {
+        "stored_full_path": false,
+        "stored_file_name": false,
+        "stored_file_hash": false
+      },
+      "header_preflight": {
+        "status": "pending",
+        "wizard_parse_ready": false,
+        "full_statement_ready": false
+      },
+      "sample_preflight": {
+        "status": "pending",
+        "parse_ready": false,
+        "balance_ready": false
+      },
+      "import_kind": "trial_balance",
+      "expected_file_name_pattern": "armosphera_llc_trial_balance_YYYY-MM-DD.csv",
+      "expected_header_count": 8,
+      "expected_template_sha256": "142a820e1b4fce55c004e05cb30b87ccba0ccc1fce7aea7574c985795114dfee"
+    },
+    "general_ledger": {
+      "supplied": false,
+      "status": "pending_private_export",
+      "file_metadata": {
+        "stored_full_path": false,
+        "stored_file_name": false,
+        "stored_file_hash": false
+      },
+      "header_preflight": {
+        "status": "pending",
+        "wizard_parse_ready": false,
+        "full_statement_ready": false
+      },
+      "sample_preflight": {
+        "status": "pending",
+        "parse_ready": false,
+        "balance_ready": false
+      },
+      "import_kind": "general_ledger",
+      "expected_file_name_pattern": "armosphera_llc_general_ledger_YYYY-MM-DD.csv",
+      "expected_header_count": 10,
+      "expected_template_sha256": "e9b177ada163cdbf9f531df67cb35aa535f4305e8ae9961548b10fd5d48c8b45"
+    }
+  },
+  "operator_export_checklist": [
+    {
+      "sequence": 1,
+      "import_kind": "trial_balance",
+      "expected_file_name_pattern": "armosphera_llc_trial_balance_YYYY-MM-DD.csv",
+      "expected_header_count": 8,
+      "expected_headers": [
+        "հաշիվ",
+        "հաշվի անվանում",
+        "սկզբնական դեբետ",
+        "սկզբնական կրեդիտ",
+        "դեբետ",
+        "կրեդիտ",
+        "վերջնական դեբետ",
+        "վերջնական կրեդիտ"
+      ],
+      "expected_encoding": "UTF-8 with BOM preferred; UTF-16 or CP1251 accepted by preflight",
+      "expected_delimiter": "comma preferred; semicolon or tab accepted by preflight",
+      "requires_closed_period": true,
+      "requires_same_company_and_period_pair": true,
+      "current_slot_status": "pending_private_export",
+      "private_file_supplied": false,
+      "header_ready": false,
+      "sample_ready": false,
+      "next_action_code": "export_private_file",
+      "next_action": "Export this private CSV outside git using the canonical filename pattern and headers.",
+      "stores_private_file_path": false,
+      "stores_private_file_name": false,
+      "stores_private_file_hash": false,
+      "stores_source_rows": false,
+      "stores_row_values": false,
+      "stores_numeric_totals": false,
+      "stores_partner_names": false,
+      "can_import_now": false,
+      "can_clear_freshness_gate": false,
+      "can_publish_reports": false,
+      "can_post_journals": false
+    },
+    {
+      "sequence": 2,
+      "import_kind": "general_ledger",
+      "expected_file_name_pattern": "armosphera_llc_general_ledger_YYYY-MM-DD.csv",
+      "expected_header_count": 10,
+      "expected_headers": [
+        "ամսաթիվ",
+        "գրանցում",
+        "մատյան",
+        "փաստաթուղթ",
+        "գործընկեր",
+        "հաշիվ",
+        "հաշվի անվանում",
+        "նկարագրություն",
+        "դեբետ",
+        "կրեդիտ"
+      ],
+      "expected_encoding": "UTF-8 with BOM preferred; UTF-16 or CP1251 accepted by preflight",
+      "expected_delimiter": "comma preferred; semicolon or tab accepted by preflight",
+      "requires_closed_period": true,
+      "requires_same_company_and_period_pair": true,
+      "current_slot_status": "pending_private_export",
+      "private_file_supplied": false,
+      "header_ready": false,
+      "sample_ready": false,
+      "next_action_code": "export_private_file",
+      "next_action": "Export this private CSV outside git using the canonical filename pattern and headers.",
+      "stores_private_file_path": false,
+      "stores_private_file_name": false,
+      "stores_private_file_hash": false,
+      "stores_source_rows": false,
+      "stores_row_values": false,
+      "stores_numeric_totals": false,
+      "stores_partner_names": false,
+      "can_import_now": false,
+      "can_clear_freshness_gate": false,
+      "can_publish_reports": false,
+      "can_post_journals": false
+    }
+  ],
+  "next_steps": [
+    "Create the private evidence directory if it is missing.",
+    "Place the private Armosphera LLC trial-balance and general-ledger CSV exports outside git.",
+    "Run this preflight tool with both private file paths and the matching closed period.",
+    "If both files are ready, run the Odoo header preflight wizard for the same files.",
+    "Then run bounded Odoo sample preflight, guarded manual import, mapping/classification review, and read-only confirmation.",
+    "Only a confirmed published import can clear external-finance freshness/reporting gates."
+  ],
+  "recommended_private_receipt": {
+    "store_real_file_receipts_outside_git": true,
+    "example_directory": "private/armosphera-llc-tb-gl/",
+    "example_json_receipt": "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json",
+    "example_markdown_receipt": "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md"
+  },
+  "safety": {
+    "public_pending_receipt": true,
+    "reads_private_files": false,
+    "stores_full_private_paths": false,
+    "stores_private_file_names": false,
+    "stores_private_file_hashes": false,
+    "stores_source_rows": false,
+    "renders_source_rows": false,
+    "stores_row_values": false,
+    "stores_numeric_totals": false,
+    "stores_partner_names": false,
+    "creates_odoo_records": false,
+    "creates_source_intake": false,
+    "creates_source_profile": false,
+    "creates_mappings": false,
+    "creates_import_runs": false,
+    "creates_import_batches": false,
+    "creates_import_lines": false,
+    "imports_source_rows": false,
+    "publishes_reports": false,
+    "posts_journals": false,
+    "calls_external_services": false,
+    "calls_ai_models": false,
+    "clears_external_freshness_gate": false,
+    "scans_private_evidence_directory_names": true,
+    "stores_private_evidence_directory_names": false,
+    "stores_private_evidence_directory_counts_only": true,
+    "production_ready": false
+  }
+}

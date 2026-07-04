@@ -1,12 +1,12 @@
 # Odoo Armenia AI Bridge/Fallback Catalog
 
-Generated: `2026-07-04T11:34:36.923582+00:00`
+Generated: `2026-07-04T18:19:21.955879+00:00`
 Schema: `odoo_armenia_ai_bridge_fallback_catalog.v1`
 Status: `pass`
 AI backends: `10`
 Unsafe seeded backends: `0`
 Required source domains: `4` / `4`
-Approval packets: `4`; unsafe packets: `0`
+Approval packets: `4`; metadata owner approved: `4`; unsafe packets: `0`
 Code/test bridge evidence ready: `true`
 
 ## Official Odoo References

@@ -1,10 +1,10 @@
 # Odoo Armenia External File Header Preflight
 
-Generated: `2026-07-04T01:50:47.844456+00:00`
+Generated: `2026-07-04T18:59:41.827135+00:00`
 Schema: `odoo_armenia_external_file_header_preflight.v1`
 Packages: `4`
 Starter cases ready: `8` / `8`
-Negative controls blocked: `2` / `2`
+Negative controls blocked: `3` / `3`
 All starter headers ready: `true`
 
 ## Starter Header Cases
@@ -22,10 +22,11 @@ All starter headers ready: `true`
 
 ## Negative Controls
 
-| Case | Kind | Removed field | Status | Missing required |
-| --- | --- | --- | --- | --- |
-| `generic_trial_balance_missing_account_code` | `trial_balance` | `account_code` | `blocked` | account_code |
-| `generic_general_ledger_missing_posting_date` | `general_ledger` | `posting_date` | `blocked` | posting_date |
+| Case | Kind | Scenario | Status | Missing required | Ambiguous selected headers |
+| --- | --- | --- | --- | --- | --- |
+| `generic_trial_balance_missing_account_code` | `trial_balance` | `account_code` | `blocked` | account_code | - |
+| `generic_general_ledger_missing_posting_date` | `general_ledger` | `posting_date` | `blocked` | posting_date | - |
+| `generic_general_ledger_ambiguous_description` | `general_ledger` | `single_description_header_selected_for_account_name_and_line_label` | `blocked` | - | description -> account_name, line_label |
 
 ## Safety
 

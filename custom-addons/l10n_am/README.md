@@ -47,6 +47,12 @@ and source-reference approvals are supplied.
 | `account.fiscal.position-am.csv` | 2 | DRAFT (Domestic, Foreign) |
 | `l10n_am.tax.report.mapping` | 11 | DRAFT metadata-only VAT/profit/withholding mapping catalog |
 
+The account, account-group, tax-group, and tax-description rows include
+draft Armenian labels in Odoo chart-loader translation columns
+(`name@hy` / `description@hy`). These labels improve development UX and
+review-package completeness, but they are still blocked from production
+use until CPA review.
+
 These CSV files are intentionally **not** listed in `__manifest__.py`
 as ordinary module data. Odoo's chart loader reads them from
 `data/template/` when it loads chart `am` for an Armenia company,

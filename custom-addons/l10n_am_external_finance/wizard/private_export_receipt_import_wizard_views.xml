@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="private_export_receipt_import_wizard_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.private.export.receipt.import.wizard.form</field>
+            <field name="model">l10n_am.external.private.export.receipt.import.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Import Private Export Preflight Receipt">
+                    <sheet>
+                        <group>
+                            <field name="receipt_id"/>
+                            <field name="receipt_json_file_name" invisible="1"/>
+                            <field name="receipt_json_file" filename="receipt_json_file_name"/>
+                        </group>
+                        <group string="Safety">
+                            <field name="safety_message" nolabel="1"/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="action_import_private_preflight_receipt"
+                                type="object"
+                                string="Import Receipt Status"
+                                class="oe_highlight"/>
+                        <button special="cancel" string="Cancel" class="btn-secondary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="private_export_receipt_import_wizard_action" model="ir.actions.act_window">
+            <field name="name">Import Private Export Preflight Receipt</field>
+            <field name="res_model">l10n_am.external.private.export.receipt.import.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="private_export_receipt_import_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

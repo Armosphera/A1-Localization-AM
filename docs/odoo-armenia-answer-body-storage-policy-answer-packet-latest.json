@@ -25,9 +25,9 @@
     "operator_answer_bundle_intake_preview_gate",
     "operator_answer_intake_preview_gate"
   ],
-  "generated_at": "2026-07-04T09:33:43.331112+00:00",
+  "generated_at": "2026-07-04T17:19:18.000462+00:00",
   "live_evidence": {
-    "decision_board_summary": "first_external_source:blocked,chart_approval:blocked,enterprise_ai_path:blocked,rag_source_policy:blocked,tax_einvoice_scope:blocked,hayhashvapah_mcp_connector_contract:blocked,answer_body_storage:ready_for_review",
+    "decision_board_summary": "first_external_source:ready_for_review,chart_approval:ready_for_review,enterprise_ai_path:ready_for_review,rag_source_policy:ready_for_review,tax_einvoice_scope:ready_for_review,hayhashvapah_mcp_connector_contract:ready_for_review,answer_body_storage:ready_for_review",
     "operator_answer_bundle": {
       "actions": "2",
       "bundles": "3",
@@ -144,7 +144,7 @@
     },
     "storage_evidence_summary": "bundle_filled_answer_bodies=false; dashboard_answer_body_stored=false; operator_ready_bundle_previews=1; synthetic_ready_bundle_previews=2; handoff_private_reference_rows=8; handoff_statuses=operator_bundle_ready:8"
   },
-  "overall_status": "failed",
+  "overall_status": "development_ready_blocked_by_owner_gates",
   "question": "Should filled owner/operator answer bodies remain outside Odoo permanently, or should we later add a private encrypted attachment/storage path?",
   "questions": [
     {
@@ -228,7 +228,7 @@
     "writes_private_storage": false
   },
   "source_kind": "operator_supplied",
-  "source_owner_decision_packet_generated_at": "2026-07-04T09:33:43.330888+00:00",
-  "source_sync_check_generated_at": "2026-07-04T09:32:33.482484+00:00",
+  "source_owner_decision_packet_generated_at": "2026-07-04T17:19:18.000274+00:00",
+  "source_sync_check_generated_at": "2026-07-04T17:07:13.154494+00:00",
   "title": "Decide answer-body storage policy"
 }

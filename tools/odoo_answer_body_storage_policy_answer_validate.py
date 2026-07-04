@@ -83,6 +83,10 @@ def _present_count(answers: dict, keys: set[str]) -> int:
     return sum(1 for key in keys if _value_present(answers.get(key)))
 
 
+def _normalized_answer(answers: dict, key: str) -> str:
+    return _text(answers.get(key)).lower()
+
+
 def validate_payload(payload_text: str, expected_packet: dict) -> dict:
     payload_hash = hashlib.sha256(payload_text.encode("utf-8")).hexdigest()
     expected_keys = [question["key"] for question in expected_packet.get("questions", [])]
@@ -119,6 +123,9 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         "retention_policy_present": False,
         "operator_access_policy_present": False,
         "approval_status_present": False,
+        "storage_policy_value": "",
+        "approval_status_value": "",
+        "private_storage_policy_approved": False,
         "policy_answer_count": 0,
         "header_error_count": 0,
         "header_errors": [],
@@ -187,6 +194,12 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
     retention_policy_present = _value_present(answers.get("retention_policy"))
     operator_access_policy_present = _value_present(answers.get("operator_access_policy"))
     approval_status_present = _value_present(answers.get("approval_status"))
+    storage_policy_value = _normalized_answer(answers, "storage_policy")
+    approval_status_value = _normalized_answer(answers, "approval_status")
+    private_storage_policy_approved = (
+        storage_policy_value == "encrypted_odoo_storage"
+        and approval_status_value == "approved_for_private_storage_review"
+    )
     policy_answer_count = _present_count(answers, STORAGE_POLICY_KEYS)
     header_errors = _header_errors(answer_template, expected_packet)
 
@@ -207,6 +220,7 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
     )
     ready_for_private_storage_review = (
         ready_for_storage_policy_review
+        and private_storage_policy_approved
         and not private_storage_missing
         and allowed_storage_location_present
         and encryption_required_present
@@ -241,6 +255,9 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         "retention_policy_present": retention_policy_present,
         "operator_access_policy_present": operator_access_policy_present,
         "approval_status_present": approval_status_present,
+        "storage_policy_value": storage_policy_value,
+        "approval_status_value": approval_status_value,
+        "private_storage_policy_approved": private_storage_policy_approved,
         "policy_answer_count": policy_answer_count,
         "header_error_count": len(header_errors),
         "header_errors": header_errors,
@@ -272,6 +289,7 @@ def render_markdown(result: dict) -> str:
         f"Storage policy present: `{str(result['storage_policy_present']).lower()}`",
         f"Allowed storage location present: `{str(result['allowed_storage_location_present']).lower()}`",
         f"Approval status present: `{str(result['approval_status_present']).lower()}`",
+        f"Private storage policy approved: `{str(result.get('private_storage_policy_approved')).lower()}`",
         f"Ready for storage policy review: `{str(result['ready_for_storage_policy_review']).lower()}`",
         f"Ready for private storage review: `{str(result['ready_for_private_storage_review']).lower()}`",
         f"Ready for operator evidence review: `{str(result['ready_for_operator_evidence_review']).lower()}`",

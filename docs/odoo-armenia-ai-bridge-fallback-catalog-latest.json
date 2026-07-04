@@ -1,6 +1,6 @@
 {
   "schema": "odoo_armenia_ai_bridge_fallback_catalog.v1",
-  "generated_at": "2026-07-04T11:34:36.923582+00:00",
+  "generated_at": "2026-07-04T18:19:21.955879+00:00",
   "catalog_status": "pass",
   "public_odoo_references": [
     {
@@ -85,6 +85,7 @@
     "required_source_domains_missing": [],
     "source_policy_unsafe_count": 0,
     "approval_packet_count": 4,
+    "approval_packet_metadata_owner_approved_count": 4,
     "approval_packet_unsafe_count": 0,
     "seeded_provider_kinds": [
       "hybrid_review"
@@ -188,7 +189,7 @@
         "xml_id": "ai_source_approval_accountant",
         "name": "RAG source approval - Accountant.am commentary and examples",
         "source_ref": "ai_source_accountant",
-        "owner_approval_status": "pending",
+        "owner_approval_status": "approved",
         "legal_review_status": "pending",
         "robots_review_status": "pending",
         "storage_policy": "metadata_only",
@@ -202,7 +203,7 @@
         "xml_id": "ai_source_approval_arlis",
         "name": "RAG source approval - ARLIS official legal texts",
         "source_ref": "ai_source_arlis",
-        "owner_approval_status": "pending",
+        "owner_approval_status": "approved",
         "legal_review_status": "pending",
         "robots_review_status": "pending",
         "storage_policy": "metadata_only",
@@ -216,7 +217,7 @@
         "xml_id": "ai_source_approval_datalex",
         "name": "RAG source approval - Datalex court and practice references",
         "source_ref": "ai_source_datalex",
-        "owner_approval_status": "pending",
+        "owner_approval_status": "approved",
         "legal_review_status": "pending",
         "robots_review_status": "pending",
         "storage_policy": "metadata_only",
@@ -230,7 +231,7 @@
         "xml_id": "ai_source_approval_petekamutner",
         "name": "RAG source approval - Petekamutner tax authority guidance",
         "source_ref": "ai_source_petekamutner",
-        "owner_approval_status": "pending",
+        "owner_approval_status": "approved",
         "legal_review_status": "pending",
         "robots_review_status": "pending",
         "storage_policy": "metadata_only",

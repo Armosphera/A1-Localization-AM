@@ -180,6 +180,9 @@
                     <field name="storage_policy"/>
                     <field name="crawl_policy"/>
                     <field name="index_policy"/>
+                    <field name="recommended_public_source"/>
+                    <field name="metadata_only_owner_approved"/>
+                    <field name="recommended_metadata_policy_status"/>
                     <field name="source_readiness_status"/>
                     <field name="blocker_count"/>
                     <field name="next_action"/>
@@ -208,6 +211,9 @@
                                 <field name="source_readiness_status"/>
                                 <field name="approval_status"/>
                                 <field name="packet_state"/>
+                                <field name="recommended_public_source"/>
+                                <field name="metadata_only_owner_approved"/>
+                                <field name="recommended_metadata_policy_status"/>
                                 <field name="blocker_count"/>
                                 <field name="safe_to_ingest"/>
                             </group>
@@ -257,8 +263,11 @@
                     <field name="source_type"/>
                     <field name="packet_state"/>
                     <field name="next_action"/>
+                    <field name="recommended_metadata_policy_status"/>
                     <filter name="blocked" string="Blocked" domain="[('safe_to_ingest', '=', False)]"/>
                     <filter name="safe_to_ingest" string="Safe to Ingest" domain="[('safe_to_ingest', '=', True)]"/>
+                    <filter name="recommended_public_source" string="Recommended Sources" domain="[('recommended_public_source', '=', True)]"/>
+                    <filter name="metadata_owner_approved" string="Metadata Owner Approved" domain="[('metadata_only_owner_approved', '=', True)]"/>
                     <filter name="missing_packet" string="Missing Packet" domain="[('packet_state', '=', 'missing_packet')]"/>
                     <filter name="owner_approval" string="Owner Approval" domain="[('next_action', '=', 'owner_approval')]"/>
                     <filter name="legal_review" string="Legal Review" domain="[('next_action', '=', 'legal_review')]"/>
@@ -266,6 +275,7 @@
                         <filter name="group_source_type" string="Source Type" context="{'group_by': 'source_type'}"/>
                         <filter name="group_next_action" string="Next Action" context="{'group_by': 'next_action'}"/>
                         <filter name="group_packet_state" string="Packet State" context="{'group_by': 'packet_state'}"/>
+                        <filter name="group_recommended_policy" string="Recommended Policy Status" context="{'group_by': 'recommended_metadata_policy_status'}"/>
                     </group>
                 </search>
             </field>

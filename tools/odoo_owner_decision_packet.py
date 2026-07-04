@@ -152,10 +152,11 @@ DECISIONS = [
             "ai_rag_sample_pipeline_proof_gate",
         ],
         "required_evidence": (
-            "Owner/legal approval for source use, robots posture, storage policy, crawl policy, "
-            "and index policy before real ingestion. Current source approval packets and the RAG "
-            "ingestion checklist show the four requested domains, blocked owner/legal/source-policy "
-            "state, and no crawl/index/model-call safety posture."
+            "Metadata-only owner approval is recorded for the four recommended sources, but legal "
+            "approval for source use, robots posture, storage policy, crawl policy, and index policy "
+            "is still required before real ingestion. Current source approval packets and the RAG "
+            "ingestion checklist show the four requested domains, blocked legal/source-policy state, "
+            "and no crawl/index/model-call safety posture."
         ),
         "safe_next_action": (
             "Use only synthetic/sample proof packets until source policy is approved."

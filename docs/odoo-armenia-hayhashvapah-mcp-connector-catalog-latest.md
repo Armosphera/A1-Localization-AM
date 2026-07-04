@@ -1,6 +1,6 @@
 # Odoo Armenia HayHashvapah MCP Connector Catalog
 
-Generated: `2026-07-04T16:33:00.498912+00:00`
+Generated: `2026-07-04T19:23:59.569519+00:00`
 Schema: `odoo_armenia_hayhashvapah_mcp_connector_catalog.v1`
 Catalog status: `pass`
 Integration status: `blocked_pending_exact_mcp_or_api_adapter_contract`
@@ -21,6 +21,11 @@ Integration status: `blocked_pending_exact_mcp_or_api_adapter_contract`
 - Private suite HayHashvapah app ref: `Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1`
 - Private suite HayHashvapah app path: `apps/hayhashvapah`
 - Private suite HayHashvapah app path count: `27`
+- Connector-vault reference ref: `Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1`
+- Connector-vault integration/MCP paths: `56` / `0`
+- Platform MAX reference ref: `Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531`
+- Platform MAX integration-product/MCP/HayHashvapah paths: `2` / `0` / `0`
+- Platform MAX review status: `metadata_review_only`
 - API adapter candidate status: `blocked_pending_http_api_adapter_contract_review`
 - API adapter proposed transport: `http_api`
 - API adapter calls enabled: `false`
@@ -54,6 +59,9 @@ Integration status: `blocked_pending_exact_mcp_or_api_adapter_contract`
 - Odoo payload source lineage present: `true`
 - Odoo private app source fields present: `true`
 - Odoo private app payload lineage present: `true`
+- Odoo connector-vault reference fields/views/tests present: `true` / `true` / `true`
+- Odoo Platform MAX reference fields/views/tests present: `true` / `true` / `true`
+- Odoo payload Platform MAX lineage present: `true`
 - Odoo API adapter candidate model present: `true`
 - Odoo API adapter candidate views present: `true`
 - Odoo API adapter candidate seed count: `1`
@@ -74,7 +82,7 @@ Integration status: `blocked_pending_exact_mcp_or_api_adapter_contract`
 - Odoo API adapter contract review model present: `true`
 - Odoo API adapter contract review views present: `true`
 - Odoo API adapter contract review access present: `true`
-- Odoo API adapter contract review safety fields: `18`
+- Odoo API adapter contract review safety fields: `24`
 - Odoo API adapter contract review no-call guard present: `true`
 - Odoo API adapter contract review tests present: `true`
 - Odoo MCP payload schema: `odoo_armenia_hayhashvapah_einvoice_payload.v1`
@@ -116,6 +124,12 @@ Integration status: `blocked_pending_exact_mcp_or_api_adapter_contract`
 - Connects to taxservice.am: `false`
 - Stores credentials/private keys: `false` / `false`
 - Signs/submits/posts/creates records: `false` / `false` / `false` / `false`
+- Connector-vault reference: `Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1`
+- Connector-vault paths integration/MCP: `56` / `0`
+- Connector-vault status: `metadata_review_only`
+- Platform MAX reference: `Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531`
+- Platform MAX paths integration-product/MCP/HayHashvapah: `2` / `0` / `0`
+- Platform MAX status: `metadata_review_only`
 
 Endpoint contracts:
 
@@ -142,6 +156,10 @@ Private API app paths:
 - `README.md`
 - `src/server.ts`
 - `src/app.ts`
+- `src/config/env.ts`
+- `src/lib/egress.ts`
+- `src/modules/tax/routes.ts`
+- `src/modules/invoices/routes.ts`
 - `src/modules/ai/routes.ts`
 - `src/lib/rag.ts`
 - `.env.example`
@@ -189,6 +207,13 @@ Private API app paths:
 - Private HayHashvapah app contains MCP server entrypoint: `false`
 - Private HayHashvapah app tree path count: `302`
 - Private HayHashvapah app MCP code-hit count: `0`
+- Connector-vault reference: [Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1](https://github.com/Armosphera/A1-SMB-CRM-HY-MAX)
+- Connector-vault integration/MCP path counts: `56` / `0`
+- Connector-vault review status: `metadata_review_only`
+- Platform MAX reference: [Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531](https://github.com/Armosphera/A1-Platform-MAX)
+- Platform MAX integration-product/MCP/HayHashvapah path counts: `2` / `0` / `0`
+- Platform MAX review status: `metadata_review_only`
+- Platform MAX observed role: Private A1 Platform MAX mirror with platform auth, API-key, product-module, and integration route surfaces. Authenticated discovery found no explicit HayHashvapah product path and no MCP server path; this is reference-only platform/router evidence, not a connector runtime.
 - Current GitHub auth resolves exact MCP repo: `false`
 - Exact MCP repo URL required: `true`
 - Access follow-up: The current GitHub token can read the private HayHashvapah MAX application repo. If a separate runnable MCP server exists, provide/grant access to its exact URL, branch/ref, and server path. If the private app is the intended target, approve an HTTP/API adapter contract instead of treating it as MCP.
@@ -202,6 +227,8 @@ Visible HayHashvapah surfaces:
 - https://github.com/SamStep74/A1-Suite-Local-ANT
 - https://github.com/Armosphera/A1-SMB-HH-HY-MAX
 - https://github.com/Armosphera/A1-Suite-Local-MAX
+- https://github.com/Armosphera/A1-SMB-CRM-HY-MAX
+- https://github.com/Armosphera/A1-Platform-MAX
 
 Private HayHashvapah app paths inspected:
 
@@ -209,9 +236,31 @@ Private HayHashvapah app paths inspected:
 - `README.md`
 - `src/server.ts`
 - `src/app.ts`
+- `src/config/env.ts`
+- `src/lib/egress.ts`
+- `src/modules/tax/routes.ts`
+- `src/modules/invoices/routes.ts`
 - `src/modules/ai/routes.ts`
 - `src/lib/rag.ts`
 - `.env.example`
+
+Connector-vault reference paths:
+
+- `docs/integrations-admin-ui.md`
+- `src/modules/integrations/config-vault.ts`
+- `src/modules/integrations/oauth/registry.ts`
+- `test/unit/integration-config-vault.test.ts`
+
+Platform MAX reference paths:
+
+- `AGENTS.md`
+- `src/app.ts`
+- `src/cli/index.ts`
+- `src/config/env.ts`
+- `src/modules/auth/apikeys.ts`
+- `src/modules/integrations/routes.ts`
+- `src/modules/products/modules.ts`
+- `test/unit/module-state.test.ts`
 
 Direct MCP repo probes:
 
@@ -225,9 +274,14 @@ Direct MCP repo probes:
 GitHub search probes:
 
 - `hayhashvapah mcp owner:SamStep74 owner:Armosphera`: `0` result(s); no_code_hits_for_exact_mcp_phrase
+- `mcp owner:SamStep74 owner:Armosphera`: `20` result(s); generic agent/Chrome/project-note MCP mentions only; no HayHashvapah MCP server hit
 - `hayhashvapah`: `20` result(s); SamStep74/A1-Localization-AM; SamStep74/A1-Platform; Armosphera/A1-SMB-HH-HY-MAX private repo confirmed separately by tree/API read
 - `mcp repo:Armosphera/A1-SMB-HH-HY-MAX`: `0` result(s); no explicit MCP code-search hits in the private HayHashvapah MAX app
+- `tree repo:Armosphera/A1-SMB-HH-HY-MAX (?i)mcp`: `0` result(s); direct recursive tree read found 302 blob paths and 0 MCP paths in the private HayHashvapah MAX app
+- `tree repo:Armosphera/A1-SMB-HH-HY-MAX (?i)(taxservice|tiknik|signum|einvoice|provider)`: `0` result(s); direct recursive tree read found no provider-specific source paths; README/env still expose mock/tiknik/signum provider config
 - `tree repo:Armosphera/A1-Suite-Local-MAX apps/hayhashvapah`: `27` result(s); private suite contains a HayHashvapah product app and integration routes, but no explicit MCP server path
+- `tree repo:Armosphera/A1-SMB-CRM-HY-MAX (?i)(integration|config-vault|oauth|provider)`: `56` result(s); private CRM MAX integration-vault/OAuth/provider-registry patterns are reference-only connector configuration evidence
+- `tree repo:Armosphera/A1-Platform-MAX (?i)(integration|product|hayhashvapah|mcp)`: `2` result(s); private platform MAX has integration/product module routes, but 0 HayHashvapah paths and 0 MCP paths
 
 Relevant paths:
 
@@ -255,6 +309,7 @@ Relevant paths:
 
 | Gate | Status |
 | --- | --- |
+| `connector_vault_reference_surface_present` | `pass` |
 | `current_odoo_einvoice_has_no_network_client` | `pass` |
 | `current_odoo_einvoice_safety_present` | `pass` |
 | `github_discovery_snapshot_present` | `pass` |
@@ -272,6 +327,7 @@ Relevant paths:
 | `odoo_mcp_tool_contract_register_present` | `pass` |
 | `odoo_mcp_tool_contract_schema_guard_present` | `pass` |
 | `owner_reported_mcp_availability_recorded` | `pass` |
+| `platform_max_reference_surface_present` | `pass` |
 | `private_hayhashvapah_api_adapter_candidate_present` | `pass` |
 | `private_hayhashvapah_api_adapter_contract_review_surface_present` | `pass` |
 | `private_hayhashvapah_api_adapter_no_call_guard_present` | `pass` |

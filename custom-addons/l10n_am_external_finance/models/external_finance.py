@@ -143,6 +143,14 @@ SOURCE_FAMILY_COLUMN_ALIASES = {
 
 SOURCE_INTAKE_OWNER_APPROVAL_CONTEXT_KEY = "l10n_am_external_source_intake_owner_approval"
 SOURCE_INTAKE_OWNER_APPROVAL_PHRASE = "I approve this external source intake"
+ARMOSPHERA_PRIVATE_EVIDENCE_LOCATION = "private/armosphera-llc-tb-gl/"
+ARMOSPHERA_PRIVATE_PREFLIGHT_COMMAND_TEMPLATE = (
+    'python3 tools/odoo_armosphera_private_export_preflight.py --root "$ODOO_ARMENIA_ROOT" '
+    '--trial-balance-file "$PRIVATE_TB_CSV" --general-ledger-file "$PRIVATE_GL_CSV" '
+    '--period-start YYYY-MM-DD --period-end YYYY-MM-DD '
+    '--json-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json" '
+    '--markdown-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md"'
+)
 
 
 class ArmeniaExternalSourceQuestion(models.Model):
@@ -1008,6 +1016,8 @@ class ArmeniaExternalCanonicalExportRequest(models.Model):
     canonical_export_request_path = fields.Char(readonly=True)
     trial_balance_template_path = fields.Char(readonly=True)
     general_ledger_template_path = fields.Char(readonly=True)
+    private_evidence_location = fields.Char(readonly=True)
+    private_preflight_command_template = fields.Text(readonly=True)
     trial_balance_filename_pattern = fields.Char(readonly=True)
     general_ledger_filename_pattern = fields.Char(readonly=True)
     expected_file_format = fields.Char(default="CSV", readonly=True)
@@ -1148,6 +1158,8 @@ class ArmeniaExternalPrivateExportReceipt(models.Model):
     canonical_export_request_path = fields.Char(readonly=True)
     preflight_json_path = fields.Char(readonly=True)
     preflight_markdown_path = fields.Char(readonly=True)
+    private_evidence_location = fields.Char(readonly=True)
+    private_preflight_command_template = fields.Text(readonly=True)
     required_file_count = fields.Integer(default=2, readonly=True)
     supplied_file_count = fields.Integer(readonly=True)
     missing_file_count = fields.Integer(default=2, readonly=True)
@@ -1341,6 +1353,8 @@ class ArmeniaExternalPrivateExportReceipt(models.Model):
             "canonical_export_request_path": "docs/odoo-armenia-armosphera-canonical-export-request-latest.json",
             "trial_balance_template_path": "docs/odoo-armenia-armosphera-canonical-trial-balance-template.csv",
             "general_ledger_template_path": "docs/odoo-armenia-armosphera-canonical-general-ledger-template.csv",
+            "private_evidence_location": ARMOSPHERA_PRIVATE_EVIDENCE_LOCATION,
+            "private_preflight_command_template": ARMOSPHERA_PRIVATE_PREFLIGHT_COMMAND_TEMPLATE,
             "trial_balance_filename_pattern": "armosphera_llc_trial_balance_YYYY-MM-DD.csv",
             "general_ledger_filename_pattern": "armosphera_llc_general_ledger_YYYY-MM-DD.csv",
             "expected_file_format": "CSV",
@@ -1388,6 +1402,8 @@ class ArmeniaExternalPrivateExportReceipt(models.Model):
             "canonical_export_request_path": "docs/odoo-armenia-armosphera-canonical-export-request-latest.json",
             "preflight_json_path": "docs/odoo-armenia-armosphera-private-export-preflight-latest.json",
             "preflight_markdown_path": "docs/odoo-armenia-armosphera-private-export-preflight-latest.md",
+            "private_evidence_location": ARMOSPHERA_PRIVATE_EVIDENCE_LOCATION,
+            "private_preflight_command_template": ARMOSPHERA_PRIVATE_PREFLIGHT_COMMAND_TEMPLATE,
             "required_file_count": 2,
             "supplied_file_count": 0,
             "missing_file_count": 2,
@@ -6105,6 +6121,24 @@ class ArmeniaExternalDailyImportPairLine(models.Model):
     )
     odoo_pair_preflight_ready = fields.Boolean(readonly=True)
     private_review_batch_count = fields.Integer(readonly=True)
+    latest_trial_balance_batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True)
+    latest_general_ledger_batch_id = fields.Many2one("l10n_am.external.import.batch", readonly=True)
+    latest_trial_balance_period_end = fields.Date(readonly=True)
+    latest_general_ledger_period_end = fields.Date(readonly=True)
+    published_pair_period_end = fields.Date(readonly=True)
+    published_pair_batch_count = fields.Integer(readonly=True)
+    published_pair_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing_pair", "Missing TB/GL pair"),
+            ("missing_trial_balance", "Missing trial balance"),
+            ("missing_general_ledger", "Missing general ledger"),
+            ("period_mismatch", "Period mismatch"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    published_pair_ready = fields.Boolean(readonly=True)
     pair_next_action_code = fields.Selection(
         [
             ("not_required", "Not required"),
@@ -6121,6 +6155,7 @@ class ArmeniaExternalDailyImportPairLine(models.Model):
             ("review_odoo_pair_preflight_errors", "Review Odoo pair preflight errors"),
             ("run_guarded_pair_import", "Run guarded pair import"),
             ("review_statement_summary", "Review statement summary"),
+            ("review_published_pair", "Review published TB/GL pair"),
             ("ready", "Ready"),
         ],
         readonly=True,
@@ -6157,6 +6192,44 @@ class ArmeniaExternalDailyImportPairLine(models.Model):
                     ) batch_counts ON true
                     WHERE receipt.active
                     ORDER BY receipt.profile_id, receipt.id DESC
+                ),
+                latest_confirmed_trial_balance AS (
+                    SELECT DISTINCT ON (batch.profile_id)
+                        batch.profile_id,
+                        run.id AS run_id,
+                        batch.id AS batch_id,
+                        batch.period_end,
+                        run.finished_at
+                    FROM l10n_am_external_import_run run
+                    JOIN l10n_am_external_import_batch batch
+                        ON batch.id = run.batch_id
+                    WHERE run.import_kind = 'trial_balance'
+                      AND run.state = 'parsed'
+                      AND batch.state = 'confirmed'
+                    ORDER BY
+                        batch.profile_id,
+                        batch.period_end DESC,
+                        run.finished_at DESC NULLS LAST,
+                        run.id DESC
+                ),
+                latest_confirmed_general_ledger AS (
+                    SELECT DISTINCT ON (batch.profile_id)
+                        batch.profile_id,
+                        run.id AS run_id,
+                        batch.id AS batch_id,
+                        batch.period_end,
+                        run.finished_at
+                    FROM l10n_am_external_import_run run
+                    JOIN l10n_am_external_import_batch batch
+                        ON batch.id = run.batch_id
+                    WHERE run.import_kind = 'general_ledger'
+                      AND run.state = 'parsed'
+                      AND batch.state = 'confirmed'
+                    ORDER BY
+                        batch.profile_id,
+                        batch.period_end DESC,
+                        run.finished_at DESC NULLS LAST,
+                        run.id DESC
                 ),
                 pair_rows AS (
                     SELECT
@@ -6201,7 +6274,40 @@ class ArmeniaExternalDailyImportPairLine(models.Model):
                         coalesce(receipt.can_proceed_to_guarded_import_review, false) AS private_export_pair_ready,
                         receipt.odoo_pair_preflight_status,
                         coalesce(receipt.odoo_pair_preflight_ready, false) AS odoo_pair_preflight_ready,
-                        coalesce(receipt.review_batch_count, 0)::integer AS private_review_batch_count
+                        coalesce(receipt.review_batch_count, 0)::integer AS private_review_batch_count,
+                        published_tb.batch_id AS latest_trial_balance_batch_id,
+                        published_gl.batch_id AS latest_general_ledger_batch_id,
+                        published_tb.period_end AS latest_trial_balance_period_end,
+                        published_gl.period_end AS latest_general_ledger_period_end,
+                        CASE
+                            WHEN published_tb.period_end = published_gl.period_end
+                            THEN published_tb.period_end
+                            ELSE NULL
+                        END AS published_pair_period_end,
+                        (
+                            CASE WHEN published_tb.batch_id IS NOT NULL THEN 1 ELSE 0 END
+                            + CASE WHEN published_gl.batch_id IS NOT NULL THEN 1 ELSE 0 END
+                        )::integer AS published_pair_batch_count,
+                        CASE
+                            WHEN runbook.import_mode != 'both'
+                            THEN 'not_required'
+                            WHEN published_tb.batch_id IS NULL
+                             AND published_gl.batch_id IS NULL
+                            THEN 'missing_pair'
+                            WHEN published_tb.batch_id IS NULL
+                            THEN 'missing_trial_balance'
+                            WHEN published_gl.batch_id IS NULL
+                            THEN 'missing_general_ledger'
+                            WHEN published_tb.period_end != published_gl.period_end
+                            THEN 'period_mismatch'
+                            ELSE 'ready'
+                        END AS published_pair_status,
+                        coalesce(
+                            published_tb.batch_id IS NOT NULL
+                            AND published_gl.batch_id IS NOT NULL
+                            AND published_tb.period_end = published_gl.period_end,
+                            false
+                        ) AS published_pair_ready
                     FROM l10n_am_external_daily_import_runbook_line runbook
                     LEFT JOIN l10n_am_external_daily_import_adapter_line tb
                         ON tb.profile_id = runbook.profile_id
@@ -6211,6 +6317,10 @@ class ArmeniaExternalDailyImportPairLine(models.Model):
                        AND gl.import_kind = 'general_ledger'
                     LEFT JOIN latest_receipt receipt
                         ON receipt.profile_id = runbook.profile_id
+                    LEFT JOIN latest_confirmed_trial_balance published_tb
+                        ON published_tb.profile_id = runbook.profile_id
+                    LEFT JOIN latest_confirmed_general_ledger published_gl
+                        ON published_gl.profile_id = runbook.profile_id
                     WHERE runbook.source_of_record_role = 'primary_external'
                 )
                 SELECT
@@ -6230,6 +6340,9 @@ class ArmeniaExternalDailyImportPairLine(models.Model):
                         THEN 'owner_review_source_intake'
                         WHEN runbook_next_action_code = 'review_statement_summary'
                         THEN 'review_statement_summary'
+                        WHEN runbook_next_action_code = 'ready'
+                         AND published_pair_status != 'ready'
+                        THEN 'review_published_pair'
                         WHEN runbook_next_action_code = 'ready'
                         THEN 'ready'
                         WHEN NOT pair_contracts_ready
@@ -6271,6 +6384,9 @@ class ArmeniaExternalDailyImportPairLine(models.Model):
                         THEN 'Owner approval is required before this source can feed daily paired imports.'
                         WHEN runbook_next_action_code = 'review_statement_summary'
                         THEN 'Review statement mappings before relying on this paired dataset for reporting.'
+                        WHEN runbook_next_action_code = 'ready'
+                         AND published_pair_status != 'ready'
+                        THEN 'Confirm both trial-balance and general-ledger batches for the same period before treating this paired source as complete.'
                         WHEN runbook_next_action_code = 'ready'
                         THEN 'The latest external paired data is reporting-ready.'
                         WHEN NOT pair_contracts_ready

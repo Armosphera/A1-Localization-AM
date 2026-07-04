@@ -1,0 +1,1038 @@
+{
+  "schema": "odoo_armenia_github_product_research_catalog.v1",
+  "generated_at": "2026-07-04T18:35:01.694472+00:00",
+  "observed_at": "2026-07-04",
+  "source": "GitHub CLI/API research snapshot plus deterministic Odoo catalog rendering",
+  "summary": {
+    "repository_count": 30,
+    "public_repository_count": 22,
+    "private_metadata_repository_count": 8,
+    "owner_count": 2,
+    "product_family_count": 9,
+    "fine_tuning_recommendation_count": 13,
+    "high_priority_recommendation_count": 9,
+    "odoo_target_count": 10,
+    "owner_question_count": 7,
+    "live_visible_repository_count": 30,
+    "live_public_repository_count": 22,
+    "live_private_repository_count": 8,
+    "live_samstep74_visible_repository_count": 10,
+    "live_armosphera_visible_repository_count": 20,
+    "live_repo_name_mcp_search_hit_count": 0,
+    "live_path_probe_count": 5,
+    "live_path_probe_mcp_hit_count": 0,
+    "live_path_probe_hayhash_or_invoice_hit_count": 28,
+    "canonical_source_repo": "https://github.com/SamStep74/A1-Localization-AM",
+    "standalone_hayhashvapah_mcp_repo_discovered": false,
+    "hayhashvapah_owner_reported_mcp_available_on_samstep74_github": true,
+    "hayhashvapah_exact_mcp_repo_url_required": true,
+    "hayhashvapah_public_surface_count": 3,
+    "hayhashvapah_private_app_repo_discovered": true,
+    "hayhashvapah_private_app_repo_url": "https://github.com/Armosphera/A1-SMB-HH-HY-MAX",
+    "hayhashvapah_private_app_repo_ref": "Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e",
+    "hayhashvapah_private_app_contains_mcp_server": false,
+    "hayhashvapah_visible_public_surfaces": [
+      "https://github.com/SamStep74/A1-Localization-AM",
+      "https://github.com/SamStep74/A1-Platform",
+      "https://github.com/SamStep74/A1-Suite-Local-ANT"
+    ]
+  },
+  "repositories": [
+    {
+      "id": "samstep74_a1_localization_am",
+      "owner": "SamStep74",
+      "name": "A1-Localization-AM",
+      "url": "https://github.com/SamStep74/A1-Localization-AM",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "updated_at": "2026-06-22T06:59:16Z",
+      "role": "canonical_public_armenia_fiscal_engine",
+      "observed_paths": [
+        "README.md",
+        "INTEGRATION.md",
+        "src/armeniaChartOfAccounts.data.js",
+        "src/armeniaChartOfAccounts.js",
+        "src/armeniaPayroll.js",
+        "src/armeniaPhone.js",
+        "src/armeniaRegions.js",
+        "src/einvoice.js",
+        "src/localization.js",
+        "src/vatReturn.js",
+        "test/armenia-chart-of-accounts.test.js",
+        "test/einvoice-validate.test.js",
+        "test/vat-return-reconciliation.test.js",
+        "test/vat-return-validate.test.js"
+      ]
+    },
+    {
+      "id": "samstep74_a1_platform",
+      "owner": "SamStep74",
+      "name": "A1-Platform",
+      "url": "https://github.com/SamStep74/A1-Platform",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "updated_at": "2026-06-22T16:29:22Z",
+      "role": "hayhashvapah_product_import_and_platform_reference",
+      "observed_paths": [
+        "src/product-importers/hayhashvapah.js",
+        "packages/product-adapters/hayhashvapah.js",
+        "migrations/hayhashvapah/001_hayhashvapah_jsonb_landing.sql",
+        "docs/import-runbook.md",
+        "docs/gateway-routing.md",
+        "src/server.js"
+      ]
+    },
+    {
+      "id": "armosphere_a1_localization_am",
+      "owner": "Armosphera",
+      "name": "A1-Localization-AM",
+      "url": "https://github.com/Armosphera/A1-Localization-AM",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "updated_at": "2026-06-22T14:34:11Z",
+      "role": "public_mirror_for_lineage_review",
+      "observed_paths": [
+        "src/armeniaChartOfAccounts.data.js",
+        "src/einvoice.js",
+        "src/vatReturn.js",
+        "test/armenia-chart-of-accounts.test.js",
+        "test/einvoice-validate.test.js",
+        "test/vat-return-validate.test.js"
+      ]
+    },
+    {
+      "id": "armosphere_a1_validator",
+      "owner": "Armosphera",
+      "name": "A1-Validator",
+      "url": "https://github.com/Armosphera/A1-Validator",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "Python",
+      "updated_at": "2026-06-23T11:10:48Z",
+      "role": "validator_parity_source",
+      "observed_paths": [
+        "src/a1_validator/_vendored/chart_of_accounts_am.py",
+        "src/a1_validator/_vendored/chart_of_accounts_am.json",
+        "src/a1_validator/_vendored/einvoice_am.py",
+        "src/a1_validator/_vendored/hhvh.py",
+        "src/a1_validator/_vendored/payroll_am.py",
+        "src/a1_validator/_vendored/phone_am.py",
+        "src/a1_validator/_vendored/regions_am.py",
+        "src/a1_validator/_vendored/vat_return.py",
+        "tests/test_chart_of_accounts_am.py",
+        "tests/test_einvoice_am.py",
+        "tests/test_hhvh.py",
+        "tests/test_payroll_am.py",
+        "tests/test_phone_am.py",
+        "tests/test_vat_return.py"
+      ]
+    },
+    {
+      "id": "armosphere_sboss_erpnext_am",
+      "owner": "Armosphera",
+      "name": "SBOSS-ERPNEXT-AM",
+      "url": "https://github.com/Armosphera/SBOSS-ERPNEXT-AM",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "Python",
+      "updated_at": "2026-06-28T17:01:44Z",
+      "role": "erpnext_reference_platform",
+      "observed_paths": [
+        "apps/frappe_armenia",
+        "apps/frappe_uae",
+        "apps/frappe_ai_local",
+        "tools",
+        "skills",
+        "memory"
+      ]
+    },
+    {
+      "id": "armosphere_frappe_armenia",
+      "owner": "Armosphera",
+      "name": "frappe_armenia",
+      "url": "https://github.com/Armosphera/frappe_armenia",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "Python",
+      "updated_at": "2026-06-24T12:03:21Z",
+      "role": "separate_localization_app_pattern",
+      "observed_paths": [
+        "frappe_armenia/__init__.py",
+        "frappe_armenia/hooks.py",
+        "frappe_armenia/hooks.json",
+        "pyproject.toml"
+      ]
+    },
+    {
+      "id": "armosphere_frappe_uae",
+      "owner": "Armosphera",
+      "name": "frappe_uae",
+      "url": "https://github.com/Armosphera/frappe_uae",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "Python",
+      "updated_at": "2026-06-24T18:21:03Z",
+      "role": "uae_localization_comparison_pattern",
+      "observed_paths": [
+        "frappe_uae/__init__.py",
+        "frappe_uae/hooks.py",
+        "frappe_uae/modules.txt",
+        "frappe_uae/commands"
+      ]
+    },
+    {
+      "id": "armosphere_frappe_ai_local",
+      "owner": "Armosphera",
+      "name": "frappe_ai_local",
+      "url": "https://github.com/Armosphera/frappe_ai_local",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "Python",
+      "updated_at": "2026-06-24T12:03:23Z",
+      "role": "separate_ai_app_pattern",
+      "observed_paths": [
+        "frappe_ai_local/__init__.py",
+        "frappe_ai_local/hooks.py",
+        "pyproject.toml"
+      ]
+    },
+    {
+      "id": "samstep74_a1_ai_core",
+      "owner": "SamStep74",
+      "name": "A1-AI-Core",
+      "url": "https://github.com/SamStep74/A1-AI-Core",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "updated_at": "2026-06-22T16:15:23Z",
+      "role": "ai_policy_and_product_research_pattern",
+      "observed_paths": [
+        "src/model-catalog.js",
+        "src/model-policy.js",
+        "src/product-research.js",
+        "src/product-research-runner.js",
+        "src/settings-store.js",
+        "test/product-research.test.js",
+        "test/model-policy.test.js"
+      ]
+    },
+    {
+      "id": "armosphere_a1_ai_core",
+      "owner": "Armosphera",
+      "name": "A1-AI-Core",
+      "url": "https://github.com/Armosphera/A1-AI-Core",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "updated_at": "2026-06-22T19:09:25Z",
+      "role": "ai_core_mirror_and_eval_source",
+      "observed_paths": [
+        "src/model-catalog.js",
+        "src/model-policy.js",
+        "src/open-notebook.js",
+        "evals/fallback-models-stability",
+        "evals/safefetch-required",
+        "test/product-research-runner.test.js"
+      ]
+    },
+    {
+      "id": "samstep74_a1_suite_local_ant",
+      "owner": "SamStep74",
+      "name": "A1-Suite-Local-ANT",
+      "url": "https://github.com/SamStep74/A1-Suite-Local-ANT",
+      "visibility": "public",
+      "default_branch": "ant/main",
+      "language": "JavaScript",
+      "updated_at": "2026-06-23T11:13:45Z",
+      "role": "full_product_surface_and_state_integration_reference",
+      "observed_paths": [
+        "server/accounting.js",
+        "server/armeniaChartOfAccounts.js",
+        "server/einvoice.js",
+        "server/lawEmbedIngest.js",
+        "server/lawIngest.js",
+        "server/openingBalanceRules.js",
+        "server/rag.js",
+        "server/stateIntegrations/src.js",
+        "test/accounting-statements.test.js",
+        "test/einvoice-validate.test.js",
+        "test/law-ingest.test.js",
+        "test/opening-balances.test.js",
+        "test/state-integrations.test.js"
+      ]
+    },
+    {
+      "id": "samstep74_a1_localization_ru",
+      "owner": "SamStep74",
+      "name": "A1-Localization-RU",
+      "url": "https://github.com/SamStep74/A1-Localization-RU",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "updated_at": "2026-06-20T18:11:44Z",
+      "role": "sibling_localization_engine_for_cross_country_patterns",
+      "observed_paths": [
+        "chart of accounts",
+        "VAT",
+        "payroll",
+        "e-invoice"
+      ]
+    },
+    {
+      "id": "armosphere_a1_portfolio",
+      "owner": "Armosphera",
+      "name": "A1-portfolio",
+      "url": "https://github.com/Armosphera/A1-portfolio",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "updated_at": "2026-06-26T15:11:57Z",
+      "role": "cross_repo_conventions_and_security_docs",
+      "observed_paths": [
+        "licensing",
+        "architecture",
+        "security",
+        "contributing"
+      ]
+    },
+    {
+      "id": "armosphere_autoresearch_sboss",
+      "owner": "Armosphera",
+      "name": "autoresearch-sboss",
+      "url": "https://github.com/Armosphera/autoresearch-sboss",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "Python",
+      "updated_at": "2026-06-23T04:12:26Z",
+      "role": "keep_or_revert_research_harness_pattern",
+      "observed_paths": [
+        "program.md",
+        "scripts",
+        "tests"
+      ]
+    },
+    {
+      "id": "armosphere_a1_cross_link_sweep",
+      "owner": "Armosphera",
+      "name": "a1-cross-link-sweep",
+      "url": "https://github.com/Armosphera/a1-cross-link-sweep",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "Python",
+      "updated_at": "2026-06-23T10:09:32Z",
+      "role": "cross_repo_link_consistency_pattern",
+      "observed_paths": [
+        "program.md",
+        "CLI",
+        "CI gate"
+      ]
+    },
+    {
+      "id": "armosphere_a1_smb_hh_hy_max",
+      "owner": "Armosphera",
+      "name": "A1-SMB-HH-HY-MAX",
+      "url": "https://github.com/Armosphera/A1-SMB-HH-HY-MAX",
+      "visibility": "private_metadata_only",
+      "default_branch": "main",
+      "language": "TypeScript",
+      "updated_at": "2026-06-22T05:11:20Z",
+      "role": "private_hayhashvapah_max_application_api_source_not_mcp",
+      "observed_paths": [
+        "package.json",
+        "README.md",
+        "src/server.ts",
+        "src/app.ts",
+        "src/modules/ai/routes.ts",
+        "src/lib/rag.ts",
+        ".env.example"
+      ]
+    },
+    {
+      "id": "armosphere_erpnext_ai_am",
+      "owner": "Armosphera",
+      "name": "erpnext-ai-am",
+      "url": "https://github.com/Armosphera/erpnext-ai-am",
+      "visibility": "private_metadata_only",
+      "default_branch": "main",
+      "language": "Python",
+      "updated_at": "2026-06-27T14:06:12Z",
+      "role": "private_erpnext_armenia_ai_metadata",
+      "observed_paths": []
+    },
+    {
+      "id": "armosphere_a1_suite_local_max",
+      "owner": "Armosphera",
+      "name": "A1-Suite-Local-MAX",
+      "url": "https://github.com/Armosphera/A1-Suite-Local-MAX",
+      "visibility": "private_metadata_only",
+      "default_branch": "main",
+      "language": "TypeScript",
+      "updated_at": "2026-06-26T18:16:55Z",
+      "role": "private_suite_application_metadata",
+      "observed_paths": []
+    },
+    {
+      "id": "samstep74_samstep",
+      "owner": "SamStep74",
+      "name": "samstep",
+      "url": "https://github.com/SamStep74/samstep",
+      "visibility": "public",
+      "default_branch": "master",
+      "language": "JavaScript",
+      "updated_at": "2026-06-20T18:18:10Z",
+      "role": "legacy_baseline_product_reference",
+      "observed_paths": []
+    },
+    {
+      "id": "samstep74_sbos_a1_erp",
+      "owner": "SamStep74",
+      "name": "SBOS-A1-ERP",
+      "url": "https://github.com/SamStep74/SBOS-A1-ERP",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "updated_at": "2026-06-22T06:17:56Z",
+      "role": "public_erp_product_surface_reference",
+      "observed_paths": [
+        "docs/ERP_COMPARISON_IMPLEMENTATION_PLAN.md",
+        "docs/SBOS_VS_A1_ERP_HY.md"
+      ]
+    },
+    {
+      "id": "samstep74_a1_erp_hy",
+      "owner": "SamStep74",
+      "name": "A1-ERP-HY",
+      "url": "https://github.com/SamStep74/A1-ERP-HY",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "updated_at": "2026-06-23T02:48:17Z",
+      "role": "armenian_erp_rbac_and_product_surface_reference",
+      "observed_paths": [
+        "docs/ERP_COMPARISON_IMPLEMENTATION_PLAN.md",
+        "web-modern/src/components/command/AskCommandPalette.tsx"
+      ]
+    },
+    {
+      "id": "samstep74_a1_smb_crm_hy_max_web",
+      "owner": "SamStep74",
+      "name": "A1-SMB-CRM-HY-MAX-web",
+      "url": "https://github.com/SamStep74/A1-SMB-CRM-HY-MAX-web",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "TypeScript",
+      "updated_at": "2026-06-22T06:57:21Z",
+      "role": "integration_admin_ui_reference",
+      "observed_paths": [
+        "docs/integrations-admin-ui.md"
+      ]
+    },
+    {
+      "id": "samstep74_a1_suite_local_extended",
+      "owner": "SamStep74",
+      "name": "a1-suite-local-extended",
+      "url": "https://github.com/SamStep74/a1-suite-local-extended",
+      "visibility": "public",
+      "default_branch": "master",
+      "language": "JavaScript",
+      "updated_at": "2026-06-20T18:24:02Z",
+      "role": "legacy_suite_extension_reference",
+      "observed_paths": []
+    },
+    {
+      "id": "armosphere_a1_platform_max",
+      "owner": "Armosphera",
+      "name": "A1-Platform-MAX",
+      "url": "https://github.com/Armosphera/A1-Platform-MAX",
+      "visibility": "private_metadata_only",
+      "default_branch": "main",
+      "language": "TypeScript",
+      "updated_at": "2026-06-24T06:47:01Z",
+      "role": "private_platform_max_integration_routes_reference",
+      "observed_paths": [
+        "src/modules/integrations",
+        "src/modules/integrations/routes.ts"
+      ]
+    },
+    {
+      "id": "armosphere_a1_smb_crm_hy_max",
+      "owner": "Armosphera",
+      "name": "A1-SMB-CRM-HY-MAX",
+      "url": "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX",
+      "visibility": "private_metadata_only",
+      "default_branch": "master",
+      "language": "TypeScript",
+      "updated_at": "2026-06-22T05:24:52Z",
+      "role": "private_crm_max_integration_vault_reference",
+      "observed_paths": [
+        "docs/integrations-admin-ui.md",
+        "src/modules/integrations/config-vault.ts",
+        "test/unit/integration-config-vault.test.ts"
+      ]
+    },
+    {
+      "id": "armosphere_a1_smb_crm_hy_max_web",
+      "owner": "Armosphera",
+      "name": "A1-SMB-CRM-HY-MAX-web",
+      "url": "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX-web",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "TypeScript",
+      "updated_at": "2026-06-22T08:36:17Z",
+      "role": "public_crm_max_integration_admin_ui_mirror",
+      "observed_paths": [
+        "docs/integrations-admin-ui.md"
+      ]
+    },
+    {
+      "id": "armosphere_sbos_a1_erp",
+      "owner": "Armosphera",
+      "name": "SBOS-A1-ERP",
+      "url": "https://github.com/Armosphera/SBOS-A1-ERP",
+      "visibility": "private_metadata_only",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "updated_at": "2026-06-26T18:39:27Z",
+      "role": "private_erp_product_surface_metadata",
+      "observed_paths": []
+    },
+    {
+      "id": "armosphere_a1_suite_local_ant_private",
+      "owner": "Armosphera",
+      "name": "A1-Suite-Local-ANT",
+      "url": "https://github.com/Armosphera/A1-Suite-Local-ANT",
+      "visibility": "private_metadata_only",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "updated_at": "2026-06-26T15:18:48Z",
+      "role": "private_suite_ant_mirror_metadata",
+      "observed_paths": []
+    },
+    {
+      "id": "armosphere_a1_localization_ru",
+      "owner": "Armosphera",
+      "name": "A1-Localization-RU",
+      "url": "https://github.com/Armosphera/A1-Localization-RU",
+      "visibility": "public",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "updated_at": "2026-06-23T06:55:36Z",
+      "role": "public_ru_localization_mirror_for_comparison",
+      "observed_paths": [
+        "chart of accounts",
+        "VAT",
+        "payroll",
+        "e-invoice"
+      ]
+    },
+    {
+      "id": "armosphere_a1_ai_erp_sbos_mstudio_sovereign",
+      "owner": "Armosphera",
+      "name": "A1-AI-ERP-SBOS-MSTUDIO-sovereign",
+      "url": "https://github.com/Armosphera/A1-AI-ERP-SBOS-MSTUDIO-sovereign",
+      "visibility": "private_metadata_only",
+      "default_branch": "main",
+      "language": "Python",
+      "updated_at": "2026-06-22T08:36:15Z",
+      "role": "private_ai_erp_sovereign_metadata",
+      "observed_paths": []
+    }
+  ],
+  "product_families": [
+    {
+      "id": "armenia_fiscal_engine",
+      "repo_ids": [
+        "samstep74_a1_localization_am",
+        "armosphere_a1_localization_am"
+      ],
+      "odoo_targets": [
+        "l10n_am",
+        "l10n_am_tax",
+        "l10n_am_einvoice"
+      ],
+      "lesson": "Use as source-lineage and parity-test input for chart, VAT, payroll, phone/region, and e-invoice logic."
+    },
+    {
+      "id": "validator_parity",
+      "repo_ids": [
+        "armosphere_a1_validator"
+      ],
+      "odoo_targets": [
+        "l10n_am",
+        "l10n_am_tax",
+        "l10n_am_einvoice",
+        "l10n_am_external_finance"
+      ],
+      "lesson": "Port validator ideas into Odoo-native tests only after license/accountant review; do not vendor code blindly."
+    },
+    {
+      "id": "separate_localization_apps",
+      "repo_ids": [
+        "armosphere_frappe_armenia",
+        "armosphere_frappe_uae",
+        "armosphere_frappe_ai_local",
+        "armosphere_sboss_erpnext_am"
+      ],
+      "odoo_targets": [
+        "custom-addons/l10n_am*",
+        "tools/odoo_armenia_sync_check.py"
+      ],
+      "lesson": "Keep Armenia localization, AI, UAE/comparative logic, and update gates as separate add-ons next to upstream."
+    },
+    {
+      "id": "ai_policy_and_rag",
+      "repo_ids": [
+        "samstep74_a1_ai_core",
+        "armosphere_a1_ai_core"
+      ],
+      "odoo_targets": [
+        "l10n_am_ai"
+      ],
+      "lesson": "Mirror model catalog, provider policy, safe-fetch, and product-research patterns as Odoo metadata gates before model calls."
+    },
+    {
+      "id": "full_product_surface",
+      "repo_ids": [
+        "samstep74_a1_suite_local_ant",
+        "samstep74_a1_platform"
+      ],
+      "odoo_targets": [
+        "l10n_am_external_finance",
+        "l10n_am_ai",
+        "l10n_am_einvoice"
+      ],
+      "lesson": "Use accounting/opening-balance/state-integration/law-ingest tests as design references for Odoo external-source and RAG lanes."
+    },
+    {
+      "id": "erp_product_surface_and_rbac",
+      "repo_ids": [
+        "samstep74_sbos_a1_erp",
+        "samstep74_a1_erp_hy",
+        "armosphere_sbos_a1_erp",
+        "armosphere_a1_ai_erp_sbos_mstudio_sovereign"
+      ],
+      "odoo_targets": [
+        "l10n_am_release",
+        "l10n_am_external_finance",
+        "l10n_am_ai"
+      ],
+      "lesson": "Use ERP comparison, RBAC, command palette, and sovereign-AI product surfaces as backlog input, not as runtime code imports."
+    },
+    {
+      "id": "hayhashvapah_mcp_and_product_import",
+      "repo_ids": [
+        "samstep74_a1_localization_am",
+        "samstep74_a1_platform",
+        "samstep74_a1_suite_local_ant",
+        "armosphere_a1_smb_hh_hy_max"
+      ],
+      "odoo_targets": [
+        "l10n_am_einvoice",
+        "l10n_am_release"
+      ],
+      "lesson": "Record SamStep74-visible HayHashvapah product/import surfaces and the private Armosphera HayHashvapah MAX API app, while keeping explicit MCP server/runtime and transport contract gated."
+    },
+    {
+      "id": "integration_vault_and_connector_safety",
+      "repo_ids": [
+        "samstep74_a1_smb_crm_hy_max_web",
+        "armosphere_a1_platform_max",
+        "armosphere_a1_smb_crm_hy_max",
+        "armosphere_a1_smb_crm_hy_max_web"
+      ],
+      "odoo_targets": [
+        "l10n_am_einvoice",
+        "l10n_am_external_finance"
+      ],
+      "lesson": "Use config-vault, OAuth, provider registry, and integration-admin UI patterns as no-secret connector contract references for Odoo."
+    },
+    {
+      "id": "cross_repo_governance",
+      "repo_ids": [
+        "armosphere_a1_portfolio",
+        "armosphere_autoresearch_sboss",
+        "armosphere_a1_cross_link_sweep"
+      ],
+      "odoo_targets": [
+        "l10n_am_release",
+        "tools"
+      ],
+      "lesson": "Use cross-link and keep-or-revert research patterns to keep Odoo, docs, and generated gates synchronized."
+    }
+  ],
+  "fine_tuning_recommendations": [
+    {
+      "id": "chart_validator_parity",
+      "priority": "high",
+      "status": "blocked_pending_accountant_license_review",
+      "source_repo_ids": [
+        "samstep74_a1_localization_am",
+        "armosphere_a1_validator"
+      ],
+      "target_modules": [
+        "l10n_am"
+      ],
+      "recommendation": "Compare Armenian chart account code families, required accounts, and data-file test expectations against A1 Localization and A1 Validator before production chart approval.",
+      "safe_next_action": "Generate a review-only parity checklist; do not replace chart CSVs until accountant approval."
+    },
+    {
+      "id": "hhvh_phone_region_identity_validators",
+      "priority": "high",
+      "status": "development_candidate",
+      "source_repo_ids": [
+        "armosphere_a1_validator",
+        "samstep74_a1_localization_am"
+      ],
+      "target_modules": [
+        "l10n_am",
+        "l10n_am_external_finance"
+      ],
+      "recommendation": "Add Odoo-native metadata validators for Armenian taxpayer ID, phone normalization, and region values before partner/company/source-intake approval.",
+      "safe_next_action": "Create review-only validator records and tests; avoid blocking existing imports until owners approve policy."
+    },
+    {
+      "id": "vat_return_reconciliation_parity",
+      "priority": "high",
+      "status": "blocked_pending_cpa_review",
+      "source_repo_ids": [
+        "samstep74_a1_localization_am",
+        "armosphere_a1_validator"
+      ],
+      "target_modules": [
+        "l10n_am_tax",
+        "l10n_am"
+      ],
+      "recommendation": "Use A1 VAT return tests as candidate reconciliation cases for Odoo VAT box mappings.",
+      "safe_next_action": "Keep all VAT report mappings metadata-only until CPA/SRC approval."
+    },
+    {
+      "id": "einvoice_schema_and_line_consistency",
+      "priority": "high",
+      "status": "contract_review_only",
+      "source_repo_ids": [
+        "samstep74_a1_localization_am",
+        "samstep74_a1_platform",
+        "samstep74_a1_suite_local_ant",
+        "armosphere_a1_validator"
+      ],
+      "target_modules": [
+        "l10n_am_einvoice"
+      ],
+      "recommendation": "Use A1 e-invoice line-consistency and validator surfaces to harden local payload checks before any HayHashvapah MCP or taxservice.am call.",
+      "safe_next_action": "Extend local-only checksum/payload validation; keep connector calls blocked."
+    },
+    {
+      "id": "hayhashvapah_mcp_exact_contract_pin",
+      "priority": "high",
+      "status": "private_app_found_mcp_contract_blocked",
+      "source_repo_ids": [
+        "samstep74_a1_localization_am",
+        "samstep74_a1_platform",
+        "samstep74_a1_suite_local_ant",
+        "armosphere_a1_smb_hh_hy_max"
+      ],
+      "target_modules": [
+        "l10n_am_einvoice",
+        "l10n_am_release"
+      ],
+      "recommendation": "Use the authenticated discovery result as follows: private HayHashvapah MAX API app found at Armosphera/A1-SMB-HH-HY-MAX@4f1dac9, but no explicit MCP server entrypoint was found; require an API-adapter approval or a separate exact MCP repo/path before runtime use.",
+      "safe_next_action": "Keep Odoo MCP calls disabled; either approve an HTTP/API adapter contract for the private app or provide/grant access to a separate MCP server repo."
+    },
+    {
+      "id": "payroll_future_module_boundary",
+      "priority": "medium",
+      "status": "future_module_candidate",
+      "source_repo_ids": [
+        "samstep74_a1_localization_am",
+        "armosphere_a1_validator"
+      ],
+      "target_modules": [
+        "future_l10n_am_payroll"
+      ],
+      "recommendation": "Treat Armenian payroll as a future separate add-on or HR integration slice rather than mixing it into base chart/tax modules.",
+      "safe_next_action": "Record payroll assumptions only; do not calculate payroll liabilities without legal review."
+    },
+    {
+      "id": "ai_provider_policy_alignment",
+      "priority": "high",
+      "status": "metadata_gate_ready",
+      "source_repo_ids": [
+        "samstep74_a1_ai_core",
+        "armosphere_a1_ai_core",
+        "armosphere_frappe_ai_local"
+      ],
+      "target_modules": [
+        "l10n_am_ai"
+      ],
+      "recommendation": "Align Odoo AI provider policy, fallback model catalog, source policy, and product-research review gates with A1 AI Core patterns.",
+      "safe_next_action": "Keep real model calls blocked until source/legal/provider approvals exist."
+    },
+    {
+      "id": "external_finance_opening_balance_and_statement_cases",
+      "priority": "high",
+      "status": "development_candidate",
+      "source_repo_ids": [
+        "samstep74_a1_suite_local_ant"
+      ],
+      "target_modules": [
+        "l10n_am_external_finance"
+      ],
+      "recommendation": "Use A1 accounting statements, opening-balance, ledger, and reporting tests as references for external TB/GL source-of-record reporting cases.",
+      "safe_next_action": "Add synthetic Odoo proof cases only; do not import real customer rows or post journals."
+    },
+    {
+      "id": "connector_config_vault_safety_alignment",
+      "priority": "high",
+      "status": "development_candidate",
+      "source_repo_ids": [
+        "samstep74_a1_smb_crm_hy_max_web",
+        "armosphere_a1_platform_max",
+        "armosphere_a1_smb_crm_hy_max",
+        "armosphere_a1_smb_crm_hy_max_web"
+      ],
+      "target_modules": [
+        "l10n_am_einvoice",
+        "l10n_am_external_finance"
+      ],
+      "recommendation": "Mirror the CRM/MAX config-vault and integration-admin patterns as Odoo connector-contract review surfaces: no credentials stored, no automatic OAuth, no live connector call until explicit owner approval.",
+      "safe_next_action": "Add or extend review-only connector contract checks; keep Tax Service, MCP, and external accounting connectors disabled."
+    },
+    {
+      "id": "erp_hy_product_surface_backlog",
+      "priority": "medium",
+      "status": "comparison_only",
+      "source_repo_ids": [
+        "samstep74_sbos_a1_erp",
+        "samstep74_a1_erp_hy",
+        "armosphere_sbos_a1_erp",
+        "armosphere_a1_ai_erp_sbos_mstudio_sovereign"
+      ],
+      "target_modules": [
+        "l10n_am_release",
+        "l10n_am_ai",
+        "l10n_am_external_finance"
+      ],
+      "recommendation": "Use A1 ERP HY and SBOS ERP product surfaces for future UX/RBAC/reporting backlog comparison while keeping the Odoo localization module boundary clean.",
+      "safe_next_action": "Track as product backlog evidence only; do not merge ERP UI or RBAC code into Odoo add-ons."
+    },
+    {
+      "id": "frappe_app_separation_to_odoo_addons",
+      "priority": "high",
+      "status": "already_aligned_continue",
+      "source_repo_ids": [
+        "armosphere_frappe_armenia",
+        "armosphere_frappe_uae",
+        "armosphere_frappe_ai_local",
+        "armosphere_sboss_erpnext_am"
+      ],
+      "target_modules": [
+        "l10n_am",
+        "l10n_am_tax",
+        "l10n_am_einvoice",
+        "l10n_am_ai",
+        "l10n_am_external_finance"
+      ],
+      "recommendation": "Continue the separate add-on model instead of forking upstream Odoo core, matching the ERPNext/Frappe app separation pattern.",
+      "safe_next_action": "Preserve sync/release gates across all Armenia add-ons."
+    },
+    {
+      "id": "uae_and_ru_sibling_comparative_patterns",
+      "priority": "medium",
+      "status": "comparison_only",
+      "source_repo_ids": [
+        "armosphere_frappe_uae",
+        "samstep74_a1_localization_ru"
+      ],
+      "target_modules": [
+        "l10n_am_tax",
+        "l10n_am_external_finance",
+        "l10n_am_bank_import"
+      ],
+      "recommendation": "Use UAE and RU sibling localization products for comparison of VAT, tax identity, opening-balance, bank import, and e-invoice extension patterns.",
+      "safe_next_action": "Document differences; do not copy country-specific rules into Armenia."
+    },
+    {
+      "id": "cross_repo_sync_and_artifact_sweeps",
+      "priority": "medium",
+      "status": "development_candidate",
+      "source_repo_ids": [
+        "armosphere_a1_portfolio",
+        "armosphere_autoresearch_sboss",
+        "armosphere_a1_cross_link_sweep"
+      ],
+      "target_modules": [
+        "l10n_am_release",
+        "tools"
+      ],
+      "recommendation": "Adopt cross-link sweeps and keep-or-revert style evidence for generated docs, module manifests, release snapshots, and owner gates.",
+      "safe_next_action": "Keep the sweep read-only until it is wired as a sync-check sub-gate."
+    }
+  ],
+  "owner_questions_and_recommended_answers": [
+    {
+      "question": "Which GitHub products should guide Odoo Armenia fine-tuning first?",
+      "recommended_answer": "Prioritize A1-Localization-AM, A1-Validator, SBOSS-ERPNEXT-AM/Frappe apps, A1-AI-Core, and A1-Suite-Local-ANT."
+    },
+    {
+      "question": "Should Odoo import source code from those repositories directly?",
+      "recommended_answer": "No. Treat them as research, lineage, and parity-test references until license and owner review approve any reuse."
+    },
+    {
+      "question": "Should private Armosphera mirrors unblock runtime integrations?",
+      "recommended_answer": "No. Private mirror metadata can guide planning, but runtime use needs exact repo, contract, credentials, and owner approval."
+    },
+    {
+      "question": "How should Sam's note that HayHashvapah MCP is available on SamStep74 GitHub change the Odoo plan?",
+      "recommended_answer": "Authenticated private-repo discovery still finds Armosphera/A1-SMB-HH-HY-MAX@4f1dac9 with invoice modules and no explicit MCP server path. SamStep74 public products expose HayHashvapah import/product-adapter paths, not MCP server paths. Keep runtime blocked until an API-adapter contract or separate MCP repo/path is approved."
+    },
+    {
+      "question": "Did the refreshed SamStep74/Armosphera GitHub search find a standalone HayHashvapah MCP repo?",
+      "recommended_answer": "No. Live repo-name search for MCP under both owners returned zero standalone MCP repositories, and direct path probes over the selected public/private product repos returned zero MCP path hits."
+    },
+    {
+      "question": "Which newly visible products should influence Odoo connector design?",
+      "recommended_answer": "Use A1-Platform-MAX, A1-SMB-CRM-HY-MAX, and the CRM MAX web repos for connector-contract, integration-vault, OAuth, provider registry, and no-secret review patterns. Keep them as metadata-only references until owner approval."
+    },
+    {
+      "question": "What is the recommended implementation order?",
+      "recommended_answer": "Chart/VAT/e-invoice validator parity first, external TB/GL reporting cases second, AI/provider policy alignment third, payroll later."
+    }
+  ],
+  "live_github_discovery": {
+    "observed_at": "2026-07-04",
+    "auth_account": "Armosphera",
+    "method": "gh repo list, gh search repos, gh search code, and gh api git tree probes; metadata/path-only",
+    "owners": {
+      "SamStep74": {
+        "visible_repository_count": 10,
+        "public_repository_count": 10,
+        "private_repository_count": 0
+      },
+      "Armosphera": {
+        "visible_repository_count": 20,
+        "public_repository_count": 12,
+        "private_repository_count": 8
+      }
+    },
+    "visible_repository_count": 30,
+    "public_repository_count": 22,
+    "private_repository_count": 8,
+    "repo_name_mcp_search_hit_count": 0,
+    "code_search_notes": [
+      "HayHashvapah public code search found SamStep74/A1-Platform and SamStep74/A1-Suite-Local-ANT product-import surfaces.",
+      "MCP repo-name search under SamStep74 and Armosphera returned no standalone MCP repository.",
+      "Generic code search for mcp was noisy; direct path probes are authoritative for the selected product repos."
+    ],
+    "safety": {
+      "metadata_only": true,
+      "cloned_repositories": false,
+      "copied_source_bodies": false,
+      "stored_credentials": false,
+      "called_external_services_other_than_github_metadata": false,
+      "started_mcp_or_product_servers": false
+    }
+  },
+  "live_path_probes": [
+    {
+      "repo": "SamStep74/A1-Platform",
+      "ref": "1968f330503a660919b375fa39d4e013036ca55c",
+      "commit_date": "2026-06-22T16:28:45Z",
+      "total_path_count": 125,
+      "mcp_path_count": 0,
+      "hayhashvapah_path_count": 4,
+      "taxservice_or_invoice_path_count": 0,
+      "integration_or_adapter_path_count": 14,
+      "sample_paths": [
+        "migrations/hayhashvapah/001_hayhashvapah_jsonb_landing.sql",
+        "packages/product-adapters/hayhashvapah.js",
+        "src/product-importers/hayhashvapah.js",
+        "test/product-importers.test.js"
+      ]
+    },
+    {
+      "repo": "SamStep74/A1-Suite-Local-ANT",
+      "ref": "8b60c6d5f523a15048f55e2c9fbb272850b5c91a",
+      "commit_date": "2026-06-23T11:13:40Z",
+      "total_path_count": 1093,
+      "mcp_path_count": 0,
+      "hayhashvapah_path_count": 1,
+      "taxservice_or_invoice_path_count": 9,
+      "integration_or_adapter_path_count": 77,
+      "sample_paths": [
+        "server/einvoice.js",
+        "server/lib/product-importers/hayhashvapah.js",
+        "server/stateIntegrations/src.js",
+        "test/einvoice-line-consistency.test.js",
+        "test/state-integrations.test.js"
+      ]
+    },
+    {
+      "repo": "Armosphera/A1-SMB-HH-HY-MAX",
+      "ref": "4f1dac9bf4763b267e07ef5a222fdff95a307d6e",
+      "commit_date": "2026-06-22T05:11:15Z",
+      "total_path_count": 302,
+      "mcp_path_count": 0,
+      "hayhashvapah_path_count": 0,
+      "taxservice_or_invoice_path_count": 12,
+      "integration_or_adapter_path_count": 4,
+      "sample_paths": [
+        "src/lib/invoice-totals.ts",
+        "src/modules/invoices/routes.ts",
+        "src/modules/invoices/service.ts",
+        "test/integration/invoices.test.ts"
+      ]
+    },
+    {
+      "repo": "Armosphera/A1-Platform-MAX",
+      "ref": "b3cb33a128fad2d97aeb8878119360e035f1e531",
+      "commit_date": "2026-06-24T06:46:53Z",
+      "total_path_count": 75,
+      "mcp_path_count": 0,
+      "hayhashvapah_path_count": 0,
+      "taxservice_or_invoice_path_count": 0,
+      "integration_or_adapter_path_count": 2,
+      "sample_paths": [
+        "src/modules/integrations",
+        "src/modules/integrations/routes.ts"
+      ]
+    },
+    {
+      "repo": "Armosphera/A1-SMB-CRM-HY-MAX",
+      "ref": "28bcdac5da896e4cbe9a661c409e207f3db997f1",
+      "commit_date": "2026-06-22T05:24:47Z",
+      "total_path_count": 214,
+      "mcp_path_count": 0,
+      "hayhashvapah_path_count": 0,
+      "taxservice_or_invoice_path_count": 2,
+      "integration_or_adapter_path_count": 56,
+      "sample_paths": [
+        "docs/integrations-admin-ui.md",
+        "src/modules/integrations/config-vault.ts",
+        "src/modules/integrations/oauth/registry.ts",
+        "test/unit/integration-config-vault.test.ts"
+      ]
+    }
+  ],
+  "safety": {
+    "metadata_only": true,
+    "network_required_for_sync": false,
+    "clones_repositories": false,
+    "copies_external_code": false,
+    "bypasses_license_review": false,
+    "creates_odoo_records": false,
+    "mutates_odoo_records": false,
+    "loads_chart": false,
+    "approves_chart": false,
+    "approves_tax_mappings": false,
+    "connects_to_mcp": false,
+    "connects_to_taxservice": false,
+    "reads_credentials": false,
+    "stores_credentials": false,
+    "runs_model_calls": false,
+    "posts_journals": false,
+    "files_tax_returns": false
+  }
+}

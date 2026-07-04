@@ -32,10 +32,14 @@
 README.md
 src/server.ts
 src/app.ts
+src/config/env.ts
+src/lib/egress.ts
+src/modules/tax/routes.ts
+src/modules/invoices/routes.ts
 src/modules/ai/routes.ts
 src/lib/rag.ts
 .env.example</field>
-            <field name="observed_role">Private A1 HayHashvapah MAX Fastify/PostgreSQL accounting and tax application. Authenticated discovery found app/API entrypoints and AI/RAG routes, but no explicit MCP server entrypoint.</field>
+            <field name="observed_role">Private A1 HayHashvapah MAX Fastify/PostgreSQL accounting and tax application. Authenticated discovery found app/API entrypoints, tax/invoice routes, AI/RAG routes, egress guard code, and mock/tiknik/signum provider config, but no explicit MCP server entrypoint or live taxservice.am connector path.</field>
             <field name="contains_mcp_server_entrypoint">0</field>
             <field name="adapter_status">blocked_pending_contract</field>
             <field name="proposed_transport">http_api</field>
@@ -376,5 +380,8 @@ src/lib/rag.ts
             <field name="output_schema_json"><![CDATA[{"type":"object","required":["verified","errors","certificateFingerprint"],"properties":{"verified":{"type":"boolean"},"errors":{"type":"array","items":{"type":"string"}},"certificateFingerprint":{"type":"string"}},"additionalProperties":false}]]></field>
             <field name="notes">Review-only signature evidence contract. Odoo still stores no certificates or private keys.</field>
         </record>
+    </data>
+    <data>
+        <function model="l10n_am.einvoice.mcp.profile" name="action_refresh_seed_github_discovery"/>
     </data>
 </odoo>

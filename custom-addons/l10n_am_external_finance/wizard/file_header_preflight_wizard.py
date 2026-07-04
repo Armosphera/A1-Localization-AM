@@ -55,6 +55,7 @@ class ArmeniaExternalFileHeaderPreflightWizard(models.TransientModel):
     matched_summary = fields.Text(readonly=True)
     missing_field_summary = fields.Text(readonly=True)
     missing_required_summary = fields.Text(readonly=True)
+    ambiguous_header_summary = fields.Text(readonly=True)
     unknown_header_summary = fields.Text(readonly=True)
     safety_message = fields.Text(readonly=True)
     result_json = fields.Text(readonly=True)
@@ -74,6 +75,7 @@ class ArmeniaExternalFileHeaderPreflightWizard(models.TransientModel):
             "matched_summary": "\n".join(result["matched_lines"]),
             "missing_field_summary": "\n".join(result["missing_fields"]),
             "missing_required_summary": "\n".join(result["missing_required_fields"]),
+            "ambiguous_header_summary": "\n".join(result["ambiguous_lines"]),
             "unknown_header_summary": "\n".join(result["unknown_headers"]),
             "safety_message": _(
                 "Header preflight only. No source rows are stored or rendered, no import run, "
@@ -155,12 +157,24 @@ class ArmeniaExternalFileHeaderPreflightWizard(models.TransientModel):
             normalized_headers.setdefault(_normalize_column_header(header), []).append(header)
 
         field_matches = {field: [] for field in expected_fields}
+        alias_to_fields = {}
+        for field, aliases in aliases_by_field.items():
+            for alias in aliases:
+                normalized_alias = _normalize_column_header(alias)
+                if normalized_alias:
+                    alias_to_fields.setdefault(normalized_alias, set()).add(field)
+
         for field in expected_fields:
             for alias in aliases_by_field.get(field, []):
                 normalized_alias = _normalize_column_header(alias)
                 if normalized_alias in normalized_headers:
                     field_matches[field].append(normalized_headers[normalized_alias][0])
                     break
+
+        selected_header_to_fields = {}
+        for field, matched_headers in field_matches.items():
+            for matched_header in matched_headers:
+                selected_header_to_fields.setdefault(matched_header, set()).add(field)
 
         missing_fields = [field for field in expected_fields if not field_matches.get(field)]
         if self.import_kind == "trial_balance":
@@ -182,13 +196,30 @@ class ArmeniaExternalFileHeaderPreflightWizard(models.TransientModel):
             for header in headers
             if _normalize_column_header(header) not in alias_headers
         ]
+        alias_ambiguous_headers = [
+            {
+                "header": header,
+                "matched_fields": sorted(alias_to_fields.get(_normalize_column_header(header), set())),
+            }
+            for header in headers
+            if len(alias_to_fields.get(_normalize_column_header(header), set())) > 1
+        ]
+        ambiguous_headers = [
+            {"header": header, "matched_fields": sorted(fields)}
+            for header, fields in selected_header_to_fields.items()
+            if len(fields) > 1
+        ]
         matched_lines = [
             "%s: %s" % (field, ", ".join(field_matches[field]))
             for field in expected_fields
             if field_matches.get(field)
         ]
-        wizard_parse_ready = not missing_required_fields and amount_group_matched
-        full_statement_ready = not missing_fields
+        ambiguous_lines = [
+            "%s: %s" % (row["header"], ", ".join(row["matched_fields"]))
+            for row in ambiguous_headers
+        ]
+        wizard_parse_ready = not missing_required_fields and amount_group_matched and not ambiguous_headers
+        full_statement_ready = not missing_fields and not ambiguous_headers
         result_payload = {
             "schema": "odoo_armenia_external_file_header_preflight_wizard.v1",
             "profile_id": self.profile_id.id,
@@ -205,6 +236,8 @@ class ArmeniaExternalFileHeaderPreflightWizard(models.TransientModel):
                 for field in expected_fields
                 if field_matches.get(field)
             },
+            "ambiguous_headers": ambiguous_headers,
+            "alias_ambiguous_headers": alias_ambiguous_headers,
             "missing_fields": missing_fields,
             "missing_required_fields": missing_required_fields,
             "unknown_headers": unknown_headers,
@@ -227,5 +260,6 @@ class ArmeniaExternalFileHeaderPreflightWizard(models.TransientModel):
         return {
             **result_payload,
             "matched_lines": matched_lines,
+            "ambiguous_lines": ambiguous_lines,
             "result_json": json.dumps(result_payload, ensure_ascii=False, indent=2),
         }

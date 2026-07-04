@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="external_canonical_export_request_armosphera" model="l10n_am.external.canonical.export.request">
+            <field name="name">Armosphera LLC canonical TB/GL export request</field>
+            <field name="active" eval="True"/>
+            <field name="dataset_owner">Armosphera LLC</field>
+            <field name="profile_id" ref="external_source_profile_armenian_software"/>
+            <field name="source_family">armenian_software</field>
+            <field name="import_mode">both</field>
+            <field name="request_status">ready_for_source_system_export</field>
+            <field name="production_status">blocked_until_private_exports_preflight_and_review_pass</field>
+            <field name="canonical_export_request_path">docs/odoo-armenia-armosphera-canonical-export-request-latest.json</field>
+            <field name="trial_balance_template_path">docs/odoo-armenia-armosphera-canonical-trial-balance-template.csv</field>
+            <field name="general_ledger_template_path">docs/odoo-armenia-armosphera-canonical-general-ledger-template.csv</field>
+            <field name="private_evidence_location">private/armosphera-llc-tb-gl/</field>
+            <field name="private_preflight_command_template">python3 tools/odoo_armosphera_private_export_preflight.py --root "$ODOO_ARMENIA_ROOT" --trial-balance-file "$PRIVATE_TB_CSV" --general-ledger-file "$PRIVATE_GL_CSV" --period-start YYYY-MM-DD --period-end YYYY-MM-DD --json-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json" --markdown-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md"</field>
+            <field name="trial_balance_filename_pattern">armosphera_llc_trial_balance_YYYY-MM-DD.csv</field>
+            <field name="general_ledger_filename_pattern">armosphera_llc_general_ledger_YYYY-MM-DD.csv</field>
+            <field name="expected_file_format">CSV</field>
+            <field name="expected_delimiter">,</field>
+            <field name="expected_encoding">UTF-8</field>
+            <field name="requires_closed_period" eval="True"/>
+            <field name="trial_balance_required_header_count" eval="8"/>
+            <field name="general_ledger_required_header_count" eval="10"/>
+            <field name="required_file_count" eval="2"/>
+            <field name="stores_source_rows" eval="False"/>
+            <field name="stores_row_values" eval="False"/>
+            <field name="stores_numeric_totals" eval="False"/>
+            <field name="stores_partner_names" eval="False"/>
+            <field name="can_import_now" eval="False"/>
+            <field name="can_clear_freshness_gate" eval="False"/>
+            <field name="can_publish_reports" eval="False"/>
+            <field name="can_post_journals" eval="False"/>
+            <field name="next_action">Export one closed-period trial balance CSV and one closed-period general ledger CSV from the source accounting system using the requested filename patterns and parser-compatible headers, then run the private export preflight before Odoo pair preflight/import review.</field>
+            <field name="safety_message">Read-only source-system export request. Stores template paths and header counts only; no source rows, row values, numeric totals, partner names, imports, report publication, freshness clearance, journals, external calls, or AI calls.</field>
+            <field name="notes">This request mirrors the generated canonical export packet so the Armosphera LLC operator can see the required TB/GL export contract inside Odoo before any private file is uploaded or parsed.</field>
+        </record>
+
+        <record id="external_private_export_receipt_armosphera_pending" model="l10n_am.external.private.export.receipt">
+            <field name="name">Armosphera LLC TB/GL private export receipt</field>
+            <field name="active" eval="True"/>
+            <field name="dataset_owner">Armosphera LLC</field>
+            <field name="profile_id" ref="external_source_profile_armenian_software"/>
+            <field name="canonical_export_request_id" ref="external_canonical_export_request_armosphera"/>
+            <field name="source_family">armenian_software</field>
+            <field name="import_mode">both</field>
+            <field name="receipt_status">waiting_for_private_exports</field>
+            <field name="canonical_export_request_path">docs/odoo-armenia-armosphera-canonical-export-request-latest.json</field>
+            <field name="preflight_json_path">docs/odoo-armenia-armosphera-private-export-preflight-latest.json</field>
+            <field name="preflight_markdown_path">docs/odoo-armenia-armosphera-private-export-preflight-latest.md</field>
+            <field name="private_evidence_location">private/armosphera-llc-tb-gl/</field>
+            <field name="private_preflight_command_template">python3 tools/odoo_armosphera_private_export_preflight.py --root "$ODOO_ARMENIA_ROOT" --trial-balance-file "$PRIVATE_TB_CSV" --general-ledger-file "$PRIVATE_GL_CSV" --period-start YYYY-MM-DD --period-end YYYY-MM-DD --json-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json" --markdown-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md"</field>
+            <field name="required_file_count" eval="2"/>
+            <field name="supplied_file_count" eval="0"/>
+            <field name="missing_file_count" eval="2"/>
+            <field name="header_ready_count" eval="0"/>
+            <field name="sample_ready_count" eval="0"/>
+            <field name="can_proceed_to_guarded_import_review" eval="False"/>
+            <field name="can_import_now" eval="False"/>
+            <field name="can_clear_freshness_gate" eval="False"/>
+            <field name="can_publish_reports" eval="False"/>
+            <field name="can_post_journals" eval="False"/>
+            <field name="odoo_pair_preflight_status">waiting_for_odoo_pair_preflight</field>
+            <field name="odoo_pair_preflight_ready" eval="False"/>
+            <field name="odoo_pair_preflight_header_ready_count" eval="0"/>
+            <field name="odoo_pair_preflight_sample_ready_count" eval="0"/>
+            <field name="odoo_pair_preflight_error_count" eval="0"/>
+            <field name="odoo_pair_preflight_warning_count" eval="0"/>
+            <field name="odoo_pair_preflight_summary">Odoo pair preflight has not run yet.</field>
+            <field name="public_pending_receipt" eval="True"/>
+            <field name="reads_private_files" eval="False"/>
+            <field name="stores_full_private_paths" eval="False"/>
+            <field name="stores_private_file_names" eval="False"/>
+            <field name="stores_private_file_hashes" eval="False"/>
+            <field name="stores_source_rows" eval="False"/>
+            <field name="stores_row_values" eval="False"/>
+            <field name="stores_numeric_totals" eval="False"/>
+            <field name="stores_partner_names" eval="False"/>
+            <field name="next_action_code">export_canonical_pair</field>
+            <field name="next_action">Export a canonical Armosphera LLC trial balance CSV and general ledger CSV outside git, then run the private export preflight tool with the matching closed period before Odoo pair preflight/import review.</field>
+            <field name="safety_message">Public pending receipt only. Stores no private file path, file name, hash, source rows, row values, numeric totals, or partner names. Does not import files, publish reports, clear freshness, post journals, call external services, or call AI models.</field>
+            <field name="notes">This Odoo receipt mirrors the public pending private-export preflight handoff for the selected Armosphera LLC source-of-record lane. It is an operator checkpoint, not approval and not an import.</field>
+        </record>
+    </data>
+</odoo>

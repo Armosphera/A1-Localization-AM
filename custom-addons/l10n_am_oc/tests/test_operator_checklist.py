@@ -88,7 +88,7 @@ class TestOperatorChecklist(TransactionCase):
         self.assertEqual(len(board), 7)
         self.assertEqual(sum(board.mapped("answer_key_count")), 73)
         self.assertEqual(len(board.filtered("evidence_ready")), 7)
-        self.assertEqual(len(board.filtered("recommended_answer_ready")), 6)
+        self.assertEqual(len(board.filtered("recommended_answer_ready")), 7)
 
         decision = board.filtered(
             lambda row: row.decision_key == "hayhashvapah_mcp_connector_contract"
@@ -128,9 +128,9 @@ class TestOperatorChecklist(TransactionCase):
 
     def test_recommended_answer_evidence_is_no_body_and_review_only(self):
         evidence = self.env["l10n_am_oc.recommended.answer.evidence"].search([])
-        self.assertEqual(len(evidence), 6)
-        self.assertEqual(sum(evidence.mapped("answer_key_count")), 67)
-        self.assertEqual(sum(evidence.mapped("answered_key_count")), 67)
+        self.assertEqual(len(evidence), 7)
+        self.assertEqual(sum(evidence.mapped("answer_key_count")), 73)
+        self.assertEqual(sum(evidence.mapped("answered_key_count")), 73)
         self.assertTrue(all(row.review_ready for row in evidence))
         self.assertTrue(all(row.validation_status == "ready_for_review" for row in evidence))
         self.assertTrue(all(row.source_kind == "operator_supplied" for row in evidence))

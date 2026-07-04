@@ -16,6 +16,9 @@ class TestArmeniaChartTemplate(TransactionCase):
         with open(path, newline="", encoding="utf-8") as handle:
             return list(csv.DictReader(handle))
 
+    def _has_armenian_text(self, value):
+        return any("\u0530" <= char <= "\u058f" for char in value or "")
+
     def test_module_installed(self):
         mod = self.env["ir.module.module"].search([("name", "=", "l10n_am")], limit=1)
         self.assertTrue(mod.exists(), "l10n_am module row missing")
@@ -41,6 +44,10 @@ class TestArmeniaChartTemplate(TransactionCase):
         self.assertEqual(len(tax_groups), 4)
         self.assertEqual(len([tax for tax in taxes if tax.get("id")]), 4)
         self.assertEqual(len(fiscal_positions), 2)
+        self.assertTrue(all(self._has_armenian_text(row.get("name@hy")) for row in accounts))
+        self.assertTrue(all(self._has_armenian_text(row.get("name@hy")) for row in groups))
+        self.assertTrue(all(self._has_armenian_text(row.get("name@hy")) for row in tax_groups))
+        self.assertTrue(all(self._has_armenian_text(row.get("description@hy")) for row in taxes))
 
         codes = {row["code"] for row in accounts}
         self.assertFalse([code for code in codes if not code.isdigit()])

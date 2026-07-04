@@ -1,15 +1,16 @@
 # Odoo Armenia RAG Source Approval Review Package
 
-Generated: `2026-07-04T11:34:36.976314+00:00`
+Generated: `2026-07-04T18:17:20.339279+00:00`
 Schema: `odoo_armenia_rag_source_approval_review_package.v1`
 Review status: `pass`
-Production status: `blocked_pending_owner_legal_source_policy`
+Production status: `blocked_pending_legal_source_policy_and_ingestion_activation`
 
 ## Summary
 
 - Required sources present: `4` / `4`
 - Approval packets: `4`
-- Owner/legal pending: `4` / `4`
+- Metadata-only owner approval recorded: `4` / `4`
+- Owner/legal pending: `0` / `4`
 - Robots pending: `4`
 - Metadata-only storage: `4`
 - Crawl/index disabled: `4` / `4`
@@ -21,10 +22,10 @@ Production status: `blocked_pending_owner_legal_source_policy`
 
 | Rank | Domain | Type | Owner | Legal | Robots | Storage | Crawl | Index | Unsafe | Next Action |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- | ---: | --- |
-| 10 | `arlis.am` | `law` | `pending` | `pending` | `pending` | `metadata_only` | `disabled` | `disabled` | 0 | `owner_legal_source_policy_approval` |
-| 20 | `petekamutner.am` | `tax_authority` | `pending` | `pending` | `pending` | `metadata_only` | `disabled` | `disabled` | 0 | `owner_legal_source_policy_approval` |
-| 30 | `datalex.am` | `court` | `pending` | `pending` | `pending` | `metadata_only` | `disabled` | `disabled` | 0 | `owner_legal_source_policy_approval` |
-| 40 | `accountant.am` | `commentary` | `pending` | `pending` | `pending` | `metadata_only` | `disabled` | `disabled` | 0 | `owner_legal_source_policy_approval` |
+| 10 | `arlis.am` | `law` | `approved` | `pending` | `pending` | `metadata_only` | `disabled` | `disabled` | 0 | `legal_source_policy_approval` |
+| 20 | `petekamutner.am` | `tax_authority` | `approved` | `pending` | `pending` | `metadata_only` | `disabled` | `disabled` | 0 | `legal_source_policy_approval` |
+| 30 | `datalex.am` | `court` | `approved` | `pending` | `pending` | `metadata_only` | `disabled` | `disabled` | 0 | `legal_source_policy_approval` |
+| 40 | `accountant.am` | `commentary` | `approved` | `pending` | `pending` | `metadata_only` | `disabled` | `disabled` | 0 | `legal_source_policy_approval` |
 
 ## Answer Packet Evidence
 
@@ -38,7 +39,6 @@ Production status: `blocked_pending_owner_legal_source_policy`
 
 ## Production Blockers
 
-- `owner_source_approval_missing`
 - `legal_source_policy_missing`
 - `robots_review_missing`
 - `storage_policy_approval_missing`
@@ -55,7 +55,7 @@ Production status: `blocked_pending_owner_legal_source_policy`
 | `required_sources_present` | `pass` |
 | `required_approval_packets_present` | `pass` |
 | `authority_order_present` | `pass` |
-| `owner_approval_pending` | `pass` |
+| `metadata_owner_approval_recorded` | `pass` |
 | `legal_review_pending` | `pass` |
 | `robots_review_pending` | `pass` |
 | `storage_metadata_only` | `pass` |

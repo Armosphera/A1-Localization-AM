@@ -8,6 +8,8 @@ from decimal import Decimal, InvalidOperation
 from odoo import _, fields, models
 from odoo.exceptions import UserError
 
+from ..models.external_finance import BASE_COLUMN_ALIASES, _normalize_column_header
+
 
 class ArmeniaTrialBalanceImportWizard(models.TransientModel):
     _name = "l10n_am.external.trial.balance.import.wizard"
@@ -107,7 +109,63 @@ class ArmeniaTrialBalanceImportWizard(models.TransientModel):
         reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
         if not reader.fieldnames:
             raise UserError(_("The uploaded file must include a header row."))
+        self._check_ambiguous_headers(reader.fieldnames)
         return [row for row in reader if any((value or "").strip() for value in row.values())]
+
+    def _check_ambiguous_headers(self, headers):
+        ambiguous = self._ambiguous_selected_headers(headers)
+        if not ambiguous:
+            return
+        summary = "; ".join(
+            "%s -> %s" % (header, ", ".join(fields))
+            for header, fields in ambiguous
+        )
+        raise UserError(_(
+            "The uploaded trial balance file has ambiguous source headers: %(headers)s. "
+            "Rename those columns or create explicit column maps so each selected source header "
+            "maps to only one import field before import.",
+            headers=summary,
+        ))
+
+    def _ambiguous_selected_headers(self, headers):
+        expected_fields = list(BASE_COLUMN_ALIASES.get("trial_balance", {}))
+        normalized_headers = {}
+        for header in headers:
+            normalized = _normalize_column_header(header)
+            if normalized:
+                normalized_headers.setdefault(normalized, str(header or "").strip())
+        aliases_by_field = self._aliases_by_field(expected_fields)
+        selected_header_to_fields = {}
+        for field in expected_fields:
+            for alias in aliases_by_field.get(field, []):
+                normalized_alias = _normalize_column_header(alias)
+                if normalized_alias in normalized_headers:
+                    selected_header = normalized_headers[normalized_alias]
+                    selected_header_to_fields.setdefault(selected_header, []).append(field)
+                    break
+        return [
+            (header, sorted(fields))
+            for header, fields in selected_header_to_fields.items()
+            if len(fields) > 1
+        ]
+
+    def _aliases_by_field(self, expected_fields):
+        aliases_by_field = {}
+        default_aliases = self.profile_id._get_default_column_aliases("trial_balance")
+        for field in expected_fields:
+            field_aliases = aliases_by_field.setdefault(field, [])
+            seen = set()
+            for alias in [field, *default_aliases.get(field, [])]:
+                normalized_alias = _normalize_column_header(alias)
+                if normalized_alias and normalized_alias not in seen:
+                    field_aliases.append(alias)
+                    seen.add(normalized_alias)
+            for alias in self.profile_id._get_column_aliases("trial_balance", [field]):
+                normalized_alias = _normalize_column_header(alias)
+                if normalized_alias and normalized_alias not in seen:
+                    field_aliases.append(alias)
+                    seen.add(normalized_alias)
+        return aliases_by_field
 
     def _get_delimiter(self, text):
         delimiters = {

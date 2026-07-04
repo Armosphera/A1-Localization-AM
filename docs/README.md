@@ -79,6 +79,8 @@ This folder holds the Odoo Armenia implementation plan, current research notes, 
 - `odoo-armenia-focused-owner-answer-packet-coverage-latest.json` is the same focused packet coverage proof in machine-readable form.
 - `odoo-armenia-first-source-bundle-bridge-latest.md` is the redacted first-source packet to operator-bundle bridge summary.
 - `odoo-armenia-first-source-bundle-bridge-latest.json` is the same bridge metadata in machine-readable form.
+- `odoo-armenia-first-source-recommended-bundle-bridge-latest.md` is the redacted recommended first-source packet to operator-bundle bridge summary proving the delegated answers are bundle-item ready without storing answer bodies.
+- `odoo-armenia-first-source-recommended-bundle-bridge-latest.json` is the same recommended bridge metadata in machine-readable form.
 - `odoo-armenia-first-source-intake-projection-latest.md` is the redacted projection from the first-source packet to the External Finance source-answer import payload shape.
 - `odoo-armenia-first-source-intake-projection-latest.json` is the same projection metadata in machine-readable form.
 - `odoo-armenia-external-first-source-import-review-package-latest.md` is the no-write first external source choice and import-readiness package.
@@ -99,6 +101,14 @@ This folder holds the Odoo Armenia implementation plan, current research notes, 
 - `odoo-armenia-external-source-adapter-catalog-latest.json` is the same adapter catalog in machine-readable form.
 - `odoo-armenia-external-source-of-record-catalog-latest.md` is the filesystem-only proof that the external-finance lane can serve as the no-posting reporting source of record.
 - `odoo-armenia-external-source-of-record-catalog-latest.json` is the same source-of-record catalog in machine-readable form.
+- `odoo-armenia-external-finance-reporting-blueprint-latest.md` is the review-only blueprint showing how external TB/GL source-of-record data feeds financial statements, analysis, ratios, trends, and dashboard consumers while Armosphera live data remains blocked.
+- `odoo-armenia-external-finance-reporting-blueprint-latest.json` is the same reporting blueprint in machine-readable form.
+- `odoo-armenia-goal-readiness-audit-packet-latest.md` is the current objective-to-evidence audit packet summarizing development-ready coverage, recommended answers, and remaining accountant/CPA/private-data blockers.
+- `odoo-armenia-goal-readiness-audit-packet-latest.json` is the same goal readiness audit in machine-readable form.
+- `odoo-armenia-remaining-blocker-resolution-packet-latest.md` is the operator handoff packet mapping the current remaining sync blockers to exact accountant/CPA/private-data evidence requests.
+- `odoo-armenia-remaining-blocker-resolution-packet-latest.json` is the same remaining-blocker resolution packet in machine-readable form.
+- `odoo-armenia-remaining-blocker-evidence-intake-template-latest.md` is the blank no-private-data evidence intake template for the remaining accountant/CPA/private TB/GL blocker bundles.
+- `odoo-armenia-remaining-blocker-evidence-intake-template-latest.json` is the same evidence intake template in machine-readable form.
 - `odoo-armenia-external-file-header-preflight-latest.md` is the metadata-only TB/GL header preflight for Armenian software, 1C, UAE, and generic starter exports.
 - `odoo-armenia-external-file-header-preflight-latest.json` is the same header preflight in machine-readable form.
 - `external-trial-balance-sample.csv` and `external-general-ledger-sample.csv` are balanced manual import samples.

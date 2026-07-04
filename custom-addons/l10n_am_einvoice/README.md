@@ -1,6 +1,6 @@
 # Armenia E-Invoice (UBL 2.1)
 
-Status: **0.1.10 (Phase 8) — DRAFT / local review only**
+Status: **0.1.11 (Phase 8) — DRAFT / local review only**
 
 Local UBL 2.1 e-invoice generator for Armenian compliance.
 
@@ -76,10 +76,25 @@ What it does:
   authenticated GitHub discovery snapshot in Odoo: current auth account
   `Armosphera`, visible repo counts `SamStep74=10` and
   `Armosphera=20` (`8` private), six unresolved direct HayHashvapah MCP
-  repo probes, 302 inspected private-app tree paths, and zero explicit MCP
-  code hits inside the private MAX app. This evidence keeps the private app
-  classified as a blocked HTTP/API adapter candidate until an exact MCP
-  repo/server path or reviewed API adapter contract exists.
+  repo probes, 302 inspected private-app blob paths, and zero explicit MCP
+  paths inside the private MAX app. Direct reads of the private app confirm
+  `src/config/env.ts` exposes mock/tiknik/signum e-invoice provider config
+  and `src/lib/egress.ts` keeps outbound network blocked unless explicitly
+  allowed. This evidence keeps the private app classified as a blocked
+  HTTP/API adapter candidate until an exact MCP repo/server path or reviewed
+  API adapter contract exists.
+- The API adapter candidate and contract-review forms also expose the
+  private CRM MAX connector-vault reference
+  `Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1`
+  as metadata-only evidence for config-vault, OAuth registry, and provider
+  registry design. Odoo does not start OAuth, store tokens, read credentials,
+  mutate provider registries, or make live calls from this reference.
+- The disabled profile, API adapter candidate, and contract-review forms also
+  expose the private `Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531`
+  platform/product/integration reference as metadata-only evidence: 53 paths
+  inspected, 2 integration/product paths, 0 HayHashvapah paths, and 0 MCP paths.
+  It is not treated as a runnable connector, MCP server, OAuth source, or
+  approval-gate substitute.
 - The `HayHashvapah API Endpoint Contracts` menu records 14 observed
   private MAX route contracts as read-only metadata. It separates
   dry-run/reference-safe routes such as `/healthz`, `/readyz`, `/docs`,
@@ -96,10 +111,12 @@ What it does:
 - The `HayHashvapah API Adapter Contract Reviews` menu packages the ready
   dry-run checksum, selected endpoint metadata, direct private app reference,
   and supporting `Armosphera/A1-Suite-Local-MAX/apps/hayhashvapah` evidence
-  into an owner/API contract review record. It stores no contract bodies,
-  stores no response bodies, starts no MCP server, clears no approval gates,
-  and still blocks private API calls, taxservice.am calls, credentials,
-  signing, submission, filing, posting, and accounting mutations.
+  plus connector-vault/OAuth/provider-registry reference metadata into an
+  owner/API contract review record. It stores no contract bodies, stores no
+  response bodies, starts no MCP server, starts no OAuth flow, stores no
+  tokens, clears no approval gates, and still blocks private API calls,
+  taxservice.am calls, credentials, signing, submission, filing, posting, and
+  accounting mutations.
 
 State machine:
 

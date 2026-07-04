@@ -104,3 +104,35 @@ class TestFileHeaderPreflightWizard(TransactionCase):
         self.assertEqual(wizard.expected_field_count, 10)
         self.assertNotIn("ԳՐ-1", wizard.result_json)
         self._assert_counts_unchanged(before)
+
+    def test_general_ledger_preflight_blocks_ambiguous_selected_header(self):
+        profile = self.env.ref("l10n_am_external_finance.external_source_profile_generic_csv_excel")
+        before = self._snapshot_counts()
+        wizard = self.env["l10n_am.external.file.header.preflight.wizard"].create({
+            "profile_id": profile.id,
+            "import_kind": "general_ledger",
+            "source_file_name": "generic-gl-ambiguous.csv",
+            "source_file": self._csv_payload(
+                "posting_date,entry_ref,journal_ref,document_ref,partner_ref,account_code,"
+                "description,debit,credit\n"
+                "2026-07-01,ENTRY-1,SALES,DOC-1,Partner,1110,Private row text,50.00,0\n"
+            ),
+        })
+
+        wizard.action_run_header_preflight()
+
+        self.assertEqual(wizard.preflight_status, "blocked")
+        self.assertFalse(wizard.wizard_parse_ready)
+        self.assertFalse(wizard.full_statement_ready)
+        self.assertEqual(wizard.matched_field_count, 10)
+        self.assertIn("description", wizard.ambiguous_header_summary)
+        self.assertIn("account_name", wizard.ambiguous_header_summary)
+        self.assertIn("line_label", wizard.ambiguous_header_summary)
+        payload = json.loads(wizard.result_json)
+        self.assertEqual(len(payload["ambiguous_headers"]), 1)
+        self.assertEqual(
+            payload["ambiguous_headers"][0]["matched_fields"],
+            ["account_name", "line_label"],
+        )
+        self.assertNotIn("Private row text", wizard.result_json)
+        self._assert_counts_unchanged(before)

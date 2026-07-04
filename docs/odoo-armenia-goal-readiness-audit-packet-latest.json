@@ -1,0 +1,471 @@
+{
+  "schema": "odoo_armenia_goal_readiness_audit_packet.v1",
+  "generated_at": "2026-07-04T19:52:48.203810+00:00",
+  "source_sync_generated_at": "2026-07-04T19:52:19.415950+00:00",
+  "source_sync_overall": "development_ready_blocked_by_owner_gates",
+  "audit_status": "development_ready_with_owner_private_data_blockers",
+  "production_status": "blocked_pending_accountant_cpa_and_current_armosphera_tb_gl",
+  "summary": {
+    "requirement_count": 9,
+    "development_ready_requirement_count": 9,
+    "review_ready_with_blocker_requirement_count": 0,
+    "incomplete_requirement_count": 0,
+    "sync_blocker_count": 9,
+    "sync_failure_count": 0,
+    "chart_blocker_count": 1,
+    "tax_blocker_count": 1,
+    "external_data_blocker_count": 7,
+    "operator_recommended_answers_ready": true,
+    "upstream_19_synced": true,
+    "production_ready": false
+  },
+  "requirements": [
+    {
+      "key": "latest_odoo_community_source",
+      "label": "Latest Odoo Community source and addable module inventory",
+      "status": "development_ready",
+      "objective_coverage": "Works from the tracked Odoo Community 19.0 source branch, scans addable modules, and keeps the product-surface catalog synchronized.",
+      "production_dependency": "None for development; re-run after every upstream fetch.",
+      "gates": [
+        {
+          "name": "upstream_odoo_19_sync",
+          "status": "pass",
+          "detail": "local=50d0dd048220b925724191cf2d604736f65944b7 remote=50d0dd048220b925724191cf2d604736f65944b7"
+        },
+        {
+          "name": "upstream_addons_inventory",
+          "status": "pass",
+          "detail": "626 add-ons; 221 l10n_* add-ons"
+        },
+        {
+          "name": "odoo_module_catalog_gate",
+          "status": "pass",
+          "detail": "modules=650, l10n=221, accounting_l10n=207, custom=9/9, catalog_head=50d0dd048220b925724191cf2d604736f65944b7, checker_head=50d0dd048220b925724191cf2d604736f65944b7, deps_resolved=True, gates_pass=True"
+        },
+        {
+          "name": "odoo_upstream_release_channel_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, status=pass, tracked=19.0, synced=True, latest_release_note=19.3, latest_saas=saas-19.4, saas_watch=True, source_docs=True, safety=True, path=odoo-armenia-upstream-release-channel-latest.json"
+        },
+        {
+          "name": "odoo_product_surface_catalog_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_product_surface_catalog.v1, status=pass, modules=650, installable=648, apps=34, domains=20, l10n=221, accounting_l10n=207, custom_areas=8/8, native_ai=0, safety=True, path=odoo-armenia-product-surface-catalog-latest.json"
+        }
+      ],
+      "pass_count": 5,
+      "blocked_count": 0,
+      "fail_count": 0,
+      "missing_count": 0
+    },
+    {
+      "key": "separate_updateable_localization_modules",
+      "label": "Separate updateable Armenia localization modules",
+      "status": "development_ready",
+      "objective_coverage": "Keeps Armenia custom modules next to upstream Odoo with release snapshots, dependency checks, and owner evidence surfaces instead of editing upstream core.",
+      "production_dependency": "Owner approvals remain separate from module updateability.",
+      "gates": [
+        {
+          "name": "reference_localization_catalog_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_reference_localization_catalog.v1, references=6/6, armenia=5/5, alignment=14/14, safety=True, path=odoo-armenia-reference-localization-catalog-latest.json"
+        },
+        {
+          "name": "release_manifest_snapshot_gate",
+          "status": "pass",
+          "detail": "snapshots=44, latest=130, state=draft, version=0.1.0, modules=9, line_rows=9, aligned=9, mismatches=0, missing_filesystem=0, tests=172, files=195, loc=21005, account_move_delta=0, account_delta=0, tax_delta=0"
+        },
+        {
+          "name": "operator_decision_board_gate",
+          "status": "pass",
+          "detail": "models=1, views=3, actions=1, read_only_access=1, rows=7, blocked=0, evidence_ready=7, answer_keys=73, blocked_gates=15, related_items=8, open_related_items=8, first_source_evidence=1, chart_replacement_evidence=1, rag_policy_evidence=1, tax_einvoice_evidence=1, hayhashvapah_mcp_evidence=1, expected_keys=7, recommended_models=1, recommended_views=3, recommended_actions=1, recommended_read_only=1, recommended_rows=7, recommended_ready_rows=7, recommended_answer_keys=73, recommended_answered_keys=73, recommended_board_ready=7, production_ready=2, unsafe=0, recommended_unsafe=0, statuses=first_external_source:ready_for_review,chart_approval:ready_for_review,enterprise_ai_path:ready_for_review,rag_source_policy:ready_for_review,tax_einvoice_scope:ready_for_review,hayhashvapah_mcp_connector_contract:ready_for_review,answer_body_storage:ready_for_review, recommended_statuses=first_external_source:true,chart_approval:true,enterprise_ai_path:true,rag_source_policy:true,tax_einvoice_scope:true,hayhashvapah_mcp_connector_contract:true,answer_body_storage:true"
+        }
+      ],
+      "pass_count": 3,
+      "blocked_count": 0,
+      "fail_count": 0,
+      "missing_count": 0
+    },
+    {
+      "key": "armenian_numbered_chart",
+      "label": "Armenian numbered Chart of Accounts replacement",
+      "status": "development_ready",
+      "objective_coverage": "Provides the numbered Armenian chart, required account/tax coverage, chart-load proof, and a no-write accountant review packet.",
+      "production_dependency": "Licensed accountant/CPA approval is still required.",
+      "gates": [
+        {
+          "name": "chart_development_template_files",
+          "status": "pass",
+          "detail": "draft file accounts=92, groups=24, tax groups=4, taxes=4, fiscal positions=2"
+        },
+        {
+          "name": "chart_development_integrity",
+          "status": "pass",
+          "detail": "duplicate_codes=0, non_digit=0, non_4_digit=0, required_accounts=10/10, required_taxes=2/2, required_families=6/6, group_overlaps=0, tax_country_mismatches=0, fiscal_positions=2"
+        },
+        {
+          "name": "chart_load_proof_gate",
+          "status": "pass",
+          "detail": "proofs=1, latest=passed, chart=am, accounts=101, taxes=4, missing_required=0, rollback_confirmed=true, pos_receivable=1310"
+        },
+        {
+          "name": "chart_replacement_review_package_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_chart_replacement_review_package.v1, review=pass, production=blocked_pending_accountant_review, accounts=92, groups=24, tax_groups=4, taxes=4, fiscal_positions=2, required_accounts=10/10, required_taxes=2/2, hy_names=92/92, blockers=2, safety=True, path=odoo-armenia-chart-replacement-review-package-latest.json"
+        },
+        {
+          "name": "chart_approval_recommended_answer_validation_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, status=ready_for_review, answered=7/7, accountant_ready=True, source_review=False, source_apply=False, production_ready=False, safety=True, path=odoo-armenia-chart-approval-recommended-answer-validation-latest.json"
+        }
+      ],
+      "pass_count": 5,
+      "blocked_count": 0,
+      "fail_count": 0,
+      "missing_count": 0
+    },
+    {
+      "key": "community_rag_ai_copilot",
+      "label": "Community Armenian RAG copilot path",
+      "status": "development_ready",
+      "objective_coverage": "Uses Community RAG as the primary path when Enterprise AI is unavailable, with ATE-2 embedding and Armenian generation fallback evidence.",
+      "production_dependency": "Provider/source policy approval remains required before real use.",
+      "gates": [
+        {
+          "name": "ai_hf_model_catalog_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, status=pass, required_present=2/2, live_verified=2/2, live_check=True, unsafe_backends=0, network_enabled=0, model_calls_enabled=0, safety=True, path=odoo-armenia-ai-hf-model-catalog-latest.json"
+        },
+        {
+          "name": "ai_bridge_fallback_catalog_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_ai_bridge_fallback_catalog.v1, status=pass, enterprise=True, ate2=True, generation=True, sources=4/4, unsafe_backends=0, unsafe_sources=0, unsafe_packets=0, code_ready=True, safety=True, path=odoo-armenia-ai-bridge-fallback-catalog-latest.json"
+        },
+        {
+          "name": "ai_copilot_path_review_package_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_ai_copilot_path_review_package.v1, review=pass, production=blocked_pending_owner_provider_ai_path_and_source_policy, choices=3/3, activation_ready=0, enterprise=True, ate2=True, generation=True, models=2/2, sources=4/4, answers=0/8, enterprise_answers=0/6, community_answers=0/5, fallback_models=0/2, blockers=7, safety=True, path=odoo-armenia-ai-copilot-path-review-package-latest.json"
+        },
+        {
+          "name": "ai_copilot_path_recommended_answer_validation_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, status=ready_for_review, answered=8/8, community_answered=5/5, fallback_models=2/2, owner_provider_ready=True, community_ready=True, activation_allowed=False, activation_ready=False, production_ready=False, safety=True, path=odoo-armenia-ai-copilot-path-recommended-answer-validation-latest.json"
+        },
+        {
+          "name": "ai_rag_activation_gate",
+          "status": "pass",
+          "detail": "sources ready=1, embedding ready=1, generation ready=1, model calls allowed=2"
+        },
+        {
+          "name": "ai_copilot_guardrail_proof_gate",
+          "status": "pass",
+          "detail": "mode=development_ready, proofs=2, passed=2, latest_id=11, latest=passed, language=hy, request_state=ready, named_sources=5, backends=10, ready_sources=1, ready_embedding=1, ready_generation=1, official_order=true, blocked_refusal=true, cleanup=true, deltas_clean=True, safety_clean=True"
+        }
+      ],
+      "pass_count": 6,
+      "blocked_count": 0,
+      "fail_count": 0,
+      "missing_count": 0
+    },
+    {
+      "key": "armenian_rag_sources",
+      "label": "Armenian legal/accounting/tax RAG source plan",
+      "status": "development_ready",
+      "objective_coverage": "Covers accountant.am, arlis.am, datalex.am, and petekamutner.am with metadata-only discovery, recommended source-policy answers, and no-crawl/no-index safety.",
+      "production_dependency": "Legal/source-policy, robots, storage, crawl, and index approvals remain required.",
+      "gates": [
+        {
+          "name": "rag_source_policy_recommended_answer_validation_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, status=ready_for_review, answered=10/10, source_approval_answered=5/5, rag_policy_answered=8/8, named_sources=4/4, policy_statuses=4/4, allowed_sources=0/4, activation_ready=False, production_ready=False, safety=True, path=odoo-armenia-rag-source-policy-recommended-answer-validation-latest.json"
+        },
+        {
+          "name": "rag_source_approval_review_package_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_rag_source_approval_review_package.v1, review=pass, production=blocked_pending_legal_source_policy_and_ingestion_activation, sources=4/4, packets=4, owner_approved=4, owner_pending=0, legal_pending=4, robots_pending=4, metadata_only=4, crawl_index_disabled=4/4, crawl_index_allowed=0/0, unsafe=0, validation=missing_answers, blockers=6, safety=True, path=odoo-armenia-rag-source-approval-review-package-latest.json"
+        },
+        {
+          "name": "rag_source_discovery_catalog_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_rag_source_discovery_catalog.v1, status=pass, sources=4/4, homepage_attempts=4, robots_attempts=4, url_candidates=12, canonical_candidates=3, seeded_url_needs_review=0, homepage_reachable=3, robots_reachable=1, network_errors=2, crawl_index_allowed=0/0, content_stored=0, safety=True, path=odoo-armenia-rag-source-discovery-catalog-latest.json"
+        },
+        {
+          "name": "ai_rag_ingestion_checklist_gate",
+          "status": "pass",
+          "detail": "rows=5, sources=5, packet_rows=5, missing_packets=0, safe_to_ingest=1, blocked=4, recommended_sources=4, metadata_owner_approved=4, recommended_metadata_policy=4, recommended_unsafe=0, owner_next=0, source_write_applied=1, crawl_allowed=1, index_allowed=1, unsafe_attempts_clean=True"
+        }
+      ],
+      "pass_count": 4,
+      "blocked_count": 0,
+      "fail_count": 0,
+      "missing_count": 0
+    },
+    {
+      "key": "external_tb_gl_source_of_record",
+      "label": "External TB/GL source-of-record substitute for Odoo Accounting",
+      "status": "development_ready",
+      "objective_coverage": "Supports Armenian software, 1C, UAE, and generic TB/GL imports as a no-posting source for statements, analysis, ratios, trends, and dashboard consumers.",
+      "production_dependency": "Current Armosphera private TB/GL exports and guarded import review are still missing.",
+      "gates": [
+        {
+          "name": "external_finance_source_of_record_lane",
+          "status": "pass",
+          "detail": "profiles=6, column maps=507, runs=0, confirmed batches=0, journal posting enabled=0"
+        },
+        {
+          "name": "external_finance_source_adapter_contract_gate",
+          "status": "pass",
+          "detail": "models=1, views=3, actions=1, read_only_access=1, contracts=8, active=8, families=4, tb_ready=4, gl_ready=4, unsafe=0, queue_linked=12/12, queue_manual_ready=12, queue_auto_fetch=0"
+        },
+        {
+          "name": "external_finance_source_of_record_catalog_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_external_source_of_record_catalog.v1, status=pass, profiles=4/4, adapter=4/4, trial_balance=4/4, general_ledger=4/4, questions=11/11, views=14/14, menus=15/15, tests=5/5, unsafe_profiles=0, safety=True, path=odoo-armenia-external-source-of-record-catalog-latest.json"
+        },
+        {
+          "name": "external_finance_reporting_blueprint_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_external_finance_reporting_blueprint.v1, review=ready_for_review, production=blocked_pending_current_armosphera_tb_gl_import, consumers=11/11, catalog=pass, source=Armosphera LLC/armenian_software/both, private_files=0/2, can_import=False, can_publish=False, can_post=False, blockers=8, safety=True, path=odoo-armenia-external-finance-reporting-blueprint-latest.json"
+        },
+        {
+          "name": "external_first_source_import_review_package_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_external_first_source_import_review_package.v1, review=pass, production=blocked_pending_first_source_answers_and_owner_approval, families=4/4, trial_balance=4/4, general_ledger=4/4, no_posting=4/4, source_of_record=pass, answers=0/20, source_intake=0/13, projection=True, selected_ready=False, blockers=6, safety=True, path=odoo-armenia-external-first-source-import-review-package-latest.json"
+        },
+        {
+          "name": "first_source_recommended_answer_validation_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, status=ready_for_review, answered=20/20, source_intake_answered=13/13, evidence_present=True, approval_phrase_present=True, source_ready=True, owner_review_ready=True, profile_ready=False, safety=True, path=odoo-armenia-first-source-recommended-answer-validation-latest.json"
+        },
+        {
+          "name": "first_source_recommended_bundle_bridge_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, status=ready_for_review, matched=20/20, source_intake_answered=13/13, source_import_ready=True, owner_review_ready=True, bundle_item_ready=True, full_bundle_ready=False, profile_ready=False, safety=True, path=odoo-armenia-first-source-recommended-bundle-bridge-latest.json"
+        }
+      ],
+      "pass_count": 7,
+      "blocked_count": 0,
+      "fail_count": 0,
+      "missing_count": 0
+    },
+    {
+      "key": "hayhashvapah_taxservice_connector",
+      "label": "HayHashvapah MCP/TaxService e-invoice connector plan",
+      "status": "development_ready",
+      "objective_coverage": "Provides disabled/no-call connector contracts, endpoint discovery, answer-preview evidence, API-adapter review surfaces, and TaxService safety gates.",
+      "production_dependency": "Exact MCP/runtime API contract, credentials, sandbox/SRC review, and live approval remain required.",
+      "gates": [
+        {
+          "name": "taxservice_endpoint_discovery_catalog_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_taxservice_endpoint_discovery_catalog.v1, status=pass, integration=metadata_ready_live_taxservice_calls_blocked, required_reachable=3/3, reachable=3/6, portal=True, guide=True, wsdl=True, wsdl_parse=True, wsdl_ops=40, dns_errors=2, http_errors=1, stored_bodies=0, soap_requests=0, submissions=0, safety=True, path=odoo-armenia-taxservice-endpoint-discovery-catalog-latest.json"
+        },
+        {
+          "name": "hayhashvapah_mcp_connector_catalog_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_or_api_adapter_contract, references=6, fiscal_source_repo=True, mcp_server_repo=False, owner_reported_mcp=True, github_auth=Armosphera, samstep74_repos=10, armosphere_repos=20, armosphere_private=8, private_app=True, private_app_mcp=False, private_app_tree_paths=302, private_app_mcp_hits=0, suite_app_ref=Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1, suite_app_path=apps/hayhashvapah, suite_hh_paths=27, connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, connector_vault_paths=56/0, platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, platform_max_paths=2/0/0, api_adapter=blocked_pending_http_api_adapter_contract_review, api_transport=http_api, api_calls=False, api_taxservice=False, api_tree_paths=302, api_mcp_hits=0, api_connector_vault=metadata_review_only, api_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, api_endpoint_contracts=14, api_endpoint_table=14, api_endpoint_dry_run=8, api_endpoint_blocked=4, api_dry_run_review=local_payload_endpoint_contract_review_ready, api_dry_run_model=l10n_am.einvoice.api.dry.run.review, api_dry_run_default_endpoints=8, api_dry_run_calls=False/False, api_dry_run_taxservice=False, api_dry_run_response_body=False, api_contract_review=ready_for_owner_review_when_dry_run_ready, api_contract_model=l10n_am.einvoice.api.adapter.contract.review, api_contract_suite_path=apps/hayhashvapah, api_contract_calls=False/False, api_contract_mcp_server=False, api_contract_taxservice=False, api_contract_response_body=False, api_contract_clears_gates=False, api_contract_connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, api_contract_connector_vault_oauth=False, api_contract_connector_vault_live_calls=False, api_contract_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, exact_mcp_repo_required=True, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, api_adapter_model=True, api_adapter_views=True, api_adapter_seed=1, api_adapter_no_call=True, api_adapter_tests=True, api_endpoint_model=True, api_endpoint_views=True, api_endpoint_seed=14, api_endpoint_no_call=True, api_endpoint_readonly_access=True, api_endpoint_tests=True, api_dry_run_model_present=True, api_dry_run_views=True, api_dry_run_access=True, api_dry_run_no_call=True, api_dry_run_safety_fields=14, api_dry_run_tests=True, api_contract_model_present=True, api_contract_views=True, api_contract_access=True, api_contract_no_call=True, api_contract_safety_fields=24, api_contract_tests=True, tool_contract_model=True, seeded_tool_contracts=6, answer_preview_model=True, answer_preview_wizard=True, answer_preview_safety_fields=18, answer_preview_no_body_guard=True, tool_schema_guard=True, payload_tool_contract=True, source_fields=True, payload_source_lineage=True, private_source_fields=True, payload_private_lineage=True, platform_fields=True, platform_views=True, platform_tests=True, payload_platform_lineage=True, payload_contract=True, focused_tests=True, answer_preview_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json"
+        },
+        {
+          "name": "hayhashvapah_mcp_recommended_answer_validation_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, status=ready_for_review, answered=13/13, mcp_contract_answered=6/6, taxservice_answered=5/5, security_answered=4/4, contract_ready=True, dry_run_ready=False, sandbox_ready=False, live_ready=False, production_ready=False, safety=True, path=odoo-armenia-hayhashvapah-mcp-recommended-answer-validation-latest.json"
+        },
+        {
+          "name": "einvoice_hayhashvapah_mcp_contract_gate",
+          "status": "pass",
+          "detail": "profile_models=1, tool_contract_models=1, request_models=1, answer_preview_models=1, answer_preview_wizard_models=1, api_adapter_models=1, api_endpoint_models=1, api_dry_run_models=1, api_contract_review_models=1, request_safety_fields=6, answer_preview_safety_fields=18, profile_github_fields=9, api_adapter_discovery_fields=17, api_endpoint_safety_fields=13, api_dry_run_safety_fields=18, api_contract_review_safety_fields=33, profiles=1, active_profiles=1, disabled_or_dry_run_profiles=1, unsafe_profiles=0, fiscal_source_repo_profiles=1, exact_repo_profiles=0, profile_github_rows=1, api_adapter_rows=1, safe_api_adapter_rows=1, unsafe_api_adapter_rows=0, api_endpoint_rows=14, safe_api_endpoint_rows=14, unsafe_api_endpoint_rows=0, dry_run_api_endpoint_rows=8, blocked_api_endpoint_rows=4, expected_api_endpoint_routes=14, api_dry_run_reviews=0, ready_api_dry_run_reviews=0, blocked_api_dry_run_reviews=0, safe_endpoint_api_dry_run_reviews=0, stored_body_api_dry_run_reviews=0, unsafe_api_dry_run_reviews=0, api_contract_reviews=0, ready_api_contract_reviews=0, blocked_api_contract_reviews=0, suite_evidence_api_contract_reviews=0, connector_vault_api_contract_reviews=0, stored_body_api_contract_reviews=0, unsafe_api_contract_reviews=0, tool_contracts=6, active_tool_contracts=6, disabled_tool_contracts=6, production_only_tool_contracts=3, taxservice_domain_tool_contracts=3, schema_backed_tool_contracts=6, unsafe_tool_contracts=0, answer_previews=1, contract_ready_previews=1, dry_run_ready_previews=0, sandbox_ready_previews=0, live_ready_previews=0, rejected_previews=0, stored_body_previews=0, unsafe_previews=0, requests=0, prepared_requests=0, payload_rows=0, unblocked_requests=0, attempted_or_secret_requests=0, actions=9, views=21, safe_access_rules=6, preview_safe_access_rules=2, endpoint_readonly_access_rules=1"
+        },
+        {
+          "name": "tax_einvoice_review_package_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, safety=True, review=pass, production=blocked_pending_cpa_src_review, mappings=11, vat/profit/employee=6/4/1, metadata_only=11, needs_review=11, tax_return_audit_only=True, einvoice_local_only=True, answers=0/9, blockers=6, path=odoo-armenia-tax-einvoice-review-package-latest.json"
+        }
+      ],
+      "pass_count": 5,
+      "blocked_count": 0,
+      "fail_count": 0,
+      "missing_count": 0
+    },
+    {
+      "key": "github_product_research",
+      "label": "SamStep74/Armosphera GitHub product research",
+      "status": "development_ready",
+      "objective_coverage": "Records live GitHub product research and turns it into localization fine-tuning and parity-test recommendations without importing private code.",
+      "production_dependency": "License/owner review remains required before copying code or enabling runtime connectors.",
+      "gates": [
+        {
+          "name": "github_product_research_catalog_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_github_product_research_catalog.v1, repos=30, public=22, private_metadata=8, families=9, recommendations=13, high_priority=9, owner_answers=7, live=30 (22/8), live_mcp_repo_hits=0, live_path_probes=5, live_mcp_path_hits=0, standalone_mcp=False, owner_reported_mcp=True, exact_mcp_repo_required=True, safety=True, path=odoo-armenia-github-product-research-catalog-latest.json"
+        },
+        {
+          "name": "hayhashvapah_mcp_connector_catalog_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_or_api_adapter_contract, references=6, fiscal_source_repo=True, mcp_server_repo=False, owner_reported_mcp=True, github_auth=Armosphera, samstep74_repos=10, armosphere_repos=20, armosphere_private=8, private_app=True, private_app_mcp=False, private_app_tree_paths=302, private_app_mcp_hits=0, suite_app_ref=Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1, suite_app_path=apps/hayhashvapah, suite_hh_paths=27, connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, connector_vault_paths=56/0, platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, platform_max_paths=2/0/0, api_adapter=blocked_pending_http_api_adapter_contract_review, api_transport=http_api, api_calls=False, api_taxservice=False, api_tree_paths=302, api_mcp_hits=0, api_connector_vault=metadata_review_only, api_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, api_endpoint_contracts=14, api_endpoint_table=14, api_endpoint_dry_run=8, api_endpoint_blocked=4, api_dry_run_review=local_payload_endpoint_contract_review_ready, api_dry_run_model=l10n_am.einvoice.api.dry.run.review, api_dry_run_default_endpoints=8, api_dry_run_calls=False/False, api_dry_run_taxservice=False, api_dry_run_response_body=False, api_contract_review=ready_for_owner_review_when_dry_run_ready, api_contract_model=l10n_am.einvoice.api.adapter.contract.review, api_contract_suite_path=apps/hayhashvapah, api_contract_calls=False/False, api_contract_mcp_server=False, api_contract_taxservice=False, api_contract_response_body=False, api_contract_clears_gates=False, api_contract_connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, api_contract_connector_vault_oauth=False, api_contract_connector_vault_live_calls=False, api_contract_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, exact_mcp_repo_required=True, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, api_adapter_model=True, api_adapter_views=True, api_adapter_seed=1, api_adapter_no_call=True, api_adapter_tests=True, api_endpoint_model=True, api_endpoint_views=True, api_endpoint_seed=14, api_endpoint_no_call=True, api_endpoint_readonly_access=True, api_endpoint_tests=True, api_dry_run_model_present=True, api_dry_run_views=True, api_dry_run_access=True, api_dry_run_no_call=True, api_dry_run_safety_fields=14, api_dry_run_tests=True, api_contract_model_present=True, api_contract_views=True, api_contract_access=True, api_contract_no_call=True, api_contract_safety_fields=24, api_contract_tests=True, tool_contract_model=True, seeded_tool_contracts=6, answer_preview_model=True, answer_preview_wizard=True, answer_preview_safety_fields=18, answer_preview_no_body_guard=True, tool_schema_guard=True, payload_tool_contract=True, source_fields=True, payload_source_lineage=True, private_source_fields=True, payload_private_lineage=True, platform_fields=True, platform_views=True, platform_tests=True, payload_platform_lineage=True, payload_contract=True, focused_tests=True, answer_preview_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json"
+        },
+        {
+          "name": "reference_localization_catalog_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_reference_localization_catalog.v1, references=6/6, armenia=5/5, alignment=14/14, safety=True, path=odoo-armenia-reference-localization-catalog-latest.json"
+        }
+      ],
+      "pass_count": 3,
+      "blocked_count": 0,
+      "fail_count": 0,
+      "missing_count": 0
+    },
+    {
+      "key": "operator_recommended_answers",
+      "label": "Recommended answers and operator evidence workflow",
+      "status": "development_ready",
+      "objective_coverage": "Answers project questions on Sam's behalf with recommended no-body packets and keeps operator evidence synchronized across decision-board and handoff surfaces.",
+      "production_dependency": "Recommended answers are review evidence only; they do not replace regulated approvals.",
+      "gates": [
+        {
+          "name": "operator_evidence_bundle_recommended_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, status=operator_answers_ready_for_no_body_review_only, items=8, answered=79/79, evidence=8/8, owner_notes=8/8, safety=True, path=odoo-armenia-operator-evidence-bundle-recommended-latest.json"
+        },
+        {
+          "name": "operator_evidence_bundle_recommended_validation_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, status=ready_for_review, source=operator_supplied, matched=8/8, answered=79/79, evidence=8, owner_notes=8, operator_ready=True, first_source=13/13, profile_ready=False, safety=True, path=odoo-armenia-operator-evidence-bundle-recommended-validation-latest.json"
+        },
+        {
+          "name": "operator_answer_bundle_operator_evidence_gate",
+          "status": "pass",
+          "detail": "operator_ready=1, synthetic_ready=2, legacy_ready=0, latest=ready_for_review, latest_source=operator_supplied, required=ready_for_review operator_supplied bundle preview"
+        },
+        {
+          "name": "operator_evidence_handoff_gate",
+          "status": "pass",
+          "detail": "models=1, views=3, actions=1, read_only_access=1, rows=8, answer_keys=79, private_refs=8, needs_bundle=0, needs_operator_bundle=0, single_ready=0, operator_ready=8, latest_bundle_rows=8, operator_ready_previews=1, synthetic_ready_previews=1, unsafe=0, statuses=operator_bundle_ready:8"
+        },
+        {
+          "name": "focused_owner_answer_packet_coverage_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, coverage_complete=True, covered_decisions=7/7, matched_keys=73/73, missing_decisions=0, missing_keys=0, extra_keys=0, side_effects=0/0, operator_bundle_ready=False, production_ready=False, path=odoo-armenia-focused-owner-answer-packet-coverage-latest.json"
+        }
+      ],
+      "pass_count": 5,
+      "blocked_count": 0,
+      "fail_count": 0,
+      "missing_count": 0
+    }
+  ],
+  "remaining_blockers": [
+    {
+      "name": "chart_accountant_approval_gate",
+      "detail": "0 accountant-approved validated chart source(s)",
+      "category": "accountant_chart_approval"
+    },
+    {
+      "name": "tax_report_cpa_approval_gate",
+      "detail": "required=11, approved=0, needs_review=11, account_report_implemented=0, blocks_production=11",
+      "category": "cpa_tax_einvoice_approval"
+    },
+    {
+      "name": "external_finance_freshness_gate",
+      "detail": "source-of-record profiles=6, current=0, missing=6, stale=0",
+      "category": "private_external_tb_gl_data"
+    },
+    {
+      "name": "external_finance_reporting_readiness_gate",
+      "detail": "rows=6, ready=0, missing_source=6, stale_source=0, missing_summary=0",
+      "category": "private_external_tb_gl_data"
+    },
+    {
+      "name": "external_finance_statement_consumer_gate",
+      "detail": "reporting_ready=0, balance_sheet_rows=0, profit_loss_rows=0",
+      "category": "private_external_tb_gl_data"
+    },
+    {
+      "name": "external_finance_balance_sheet_presentation_gate",
+      "detail": "reporting_ready=0, balance_sheet_presentation_rows=0",
+      "category": "private_external_tb_gl_data"
+    },
+    {
+      "name": "external_finance_analysis_metric_gate",
+      "detail": "reporting_ready=0, financial_analysis_metric_rows=0",
+      "category": "private_external_tb_gl_data"
+    },
+    {
+      "name": "external_finance_ratio_gate",
+      "detail": "reporting_ready=0, financial_ratio_rows=0",
+      "category": "private_external_tb_gl_data"
+    },
+    {
+      "name": "external_finance_trend_gate",
+      "detail": "reporting_ready=0, financial_trend_rows=0",
+      "category": "private_external_tb_gl_data"
+    }
+  ],
+  "failures": [],
+  "recommended_answers": [
+    {
+      "question": "Which Odoo source should this project track?",
+      "recommended_answer": "Track Odoo Community 19.0 as the open-source source-of-truth and keep Armenia modules separate in custom-addons.",
+      "evidence": "local=50d0dd048220b925724191cf2d604736f65944b7, remote=50d0dd048220b925724191cf2d604736f65944b7, latest_release_note=19.3"
+    },
+    {
+      "question": "Should paid Odoo AI or Community RAG be primary?",
+      "recommended_answer": "Use Community RAG as the primary path and keep Enterprise AI as a reviewed bridge/fallback only.",
+      "evidence": "AI copilot recommended validation is ready for review while provider activation remains blocked."
+    },
+    {
+      "question": "Which RAG sources should be used first?",
+      "recommended_answer": "Use accountant.am, arlis.am, datalex.am, and petekamutner.am as recommended public sources after legal/source-policy approval.",
+      "evidence": "RAG discovery and source approval review packages cover all four domains with no crawl/index/content storage."
+    },
+    {
+      "question": "What is the first external finance source?",
+      "recommended_answer": "Use Armosphera LLC trial balance and general ledger under the Armenian software source family.",
+      "evidence": "Armosphera LLC / armenian_software / both"
+    },
+    {
+      "question": "Can the external source replace Odoo Accounting postings for reporting?",
+      "recommended_answer": "Yes for the review-only source-of-record reporting lane, but not for live reporting until current TB/GL data is imported and reviewed.",
+      "evidence": "consumers=11/11, private_files=0/2"
+    },
+    {
+      "question": "Is HayHashvapah MCP ready for runtime TaxService integration?",
+      "recommended_answer": "No. Treat the available GitHub evidence as contract-review input; require exact MCP/API runtime contract, credentials policy, sandbox/SRC review, and live approval before use.",
+      "evidence": "standalone_mcp=False, exact_required=True"
+    },
+    {
+      "question": "Can the Armenian numbered chart be production approved now?",
+      "recommended_answer": "No. Keep it as development-proven and accountant-review-ready until licensed accountant/CPA approval is recorded.",
+      "evidence": "Chart replacement review and recommended answer validation pass; chart_accountant_approval_gate remains blocked."
+    },
+    {
+      "question": "Can tax/e-invoice production filing or submission be enabled now?",
+      "recommended_answer": "No. Keep tax returns audit-only and e-invoices local/dry-run review-only until CPA/SRC approvals are complete.",
+      "evidence": "Tax/e-invoice review package passes as review evidence; tax_report_cpa_approval_gate remains blocked."
+    }
+  ],
+  "next_actions": [
+    "Obtain licensed accountant/CPA chart approval or keep chart development-only.",
+    "Obtain CPA/SRC approval for tax mappings, e-invoice schema/provider scope, and filing/submission policy.",
+    "Export canonical Armosphera LLC trial-balance and general-ledger files, then run private preflight and guarded import review.",
+    "Re-run upstream fetch, module catalog, generated packets, and full sync after any Odoo or custom-module change."
+  ],
+  "safety": {
+    "read_only": true,
+    "filesystem_only": true,
+    "connects_to_odoo": false,
+    "reads_source_rows": false,
+    "stores_source_rows": false,
+    "imports_files": false,
+    "creates_odoo_records": false,
+    "creates_accounts": false,
+    "creates_account_moves": false,
+    "creates_account_move_lines": false,
+    "clears_owner_gates": false,
+    "approves_chart": false,
+    "approves_tax_mapping": false,
+    "publishes_reports": false,
+    "posts_journals": false,
+    "calls_external_services": false,
+    "calls_ai_models": false
+  }
+}

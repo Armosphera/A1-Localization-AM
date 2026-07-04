@@ -1347,6 +1347,7 @@ class ArmeniaRecommendedAnswerEvidence(models.Model):
                 "hayhashvapah_mcp_connector_contract",
                 "HayHashvapah MCP connector contract",
             ),
+            ("answer_body_storage", "Answer-body storage policy"),
         ],
         required=True,
     )
