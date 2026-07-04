@@ -17,16 +17,29 @@ This workspace keeps upstream Odoo Community and Armenia-specific add-ons separa
 - `tools/odoo_module_catalog.py` scans the current upstream Odoo add-on catalog plus the separate Armenia add-ons so upstream/updateability drift is visible.
 - `tools/odoo_product_surface_catalog.py` maps the upstream add-on inventory into Odoo product domains, application modules, and Armenia integration areas.
 - `tools/odoo_reference_localization_catalog.py` compares Armenia against Odoo France, Germany, Saudi, Saudi EDI, and GCC invoice localization patterns.
+- `tools/odoo_github_product_research_catalog.py` records SamStep74/Armosphera GitHub product research and turns it into safe Odoo Armenia localization fine-tuning recommendations.
 - `tools/odoo_chart_replacement_review_package.py` renders the current Armenia chart-template CSVs as a no-write accountant review package.
+- `tools/odoo_chart_approval_recommended_answer_packet.py` renders Sam-delegated recommended chart review answers while accountant production approval remains blocked.
 - `tools/odoo_external_source_adapter_catalog.py` proves the optional external-finance source adapters cover Armenian software, 1C, UAE, and generic TB/GL lanes with no-posting defaults.
 - `tools/odoo_external_first_source_import_review_package.py` renders the no-write first external source choice/import-readiness package for Armenian software, 1C, UAE, and generic lanes.
+- `tools/odoo_armosphera_tb_gl_file_discovery.py` discovers local Armosphera LLC accounting-file candidates with metadata/checksums only and keeps canonical TB/GL import readiness explicit.
+- `tools/odoo_armosphera_tb_gl_header_review_packet.py` performs a shape-only Armosphera header review over selected CSV/XLSX files and temporary-converted legacy XLS files without storing headers, rows, amounts, or converted workbooks.
+- `tools/odoo_armosphera_tb_gl_import_decision_packet.py` bridges Armosphera file discovery to the guarded import path, blocking management-balance and bank-statement files from source-of-record TB/GL import until canonical exports exist.
+- `tools/odoo_armosphera_canonical_export_request_packet.py` renders the exact Armosphera source-system TB/GL export request and blank parser-compatible CSV templates after local files fail the header review.
+- `tools/odoo_armosphera_private_export_preflight.py` prepares the no-row private Armosphera export preflight receipt and can later inspect real TB/GL CSV headers plus bounded sample rows without storing row values.
 - `tools/odoo_external_source_of_record_catalog.py` proves the optional external-finance lane can act as the reporting source of record without using Odoo accounting postings.
+- `tools/odoo_first_source_recommended_answer_packet.py` renders the recommended Armenian-software first-source answer packet and source-answer import payload for guarded development intake/profile review.
 - `tools/odoo_ai_bridge_fallback_catalog.py` proves the paid-Odoo-AI bridge and Community Armenian RAG fallback stay synchronized, read-only, and owner-gated.
 - `tools/odoo_ai_copilot_path_review_package.py` renders the no-activation AI copilot path choice package across Enterprise bridge, Community RAG fallback, and hybrid review.
+- `tools/odoo_ai_copilot_path_recommended_answer_packet.py` renders Sam-delegated recommended AI copilot path answers while provider activation remains blocked.
 - `tools/odoo_rag_source_approval_review_package.py` renders the Armenian RAG source approval matrix as a no-crawl owner/legal review package.
+- `tools/odoo_rag_source_policy_recommended_answer_packet.py` renders Sam-delegated recommended RAG source-policy answers while crawl/index/model calls remain blocked.
 - `tools/odoo_tax_einvoice_review_package.py` renders the no-filing CPA/SRC tax and e-invoice review package.
+- `tools/odoo_tax_einvoice_recommended_answer_packet.py` renders Sam-delegated recommended tax/e-invoice review answers while CPA/SRC approval, filings, and submission remain blocked.
+- `tools/odoo_taxservice_endpoint_discovery_catalog.py` renders the metadata-only Tax Service portal/PDF/WSDL endpoint discovery catalog.
 - `tools/odoo_hayhashvapah_mcp_connector_catalog.py` renders the no-call HayHashvapah MCP / taxservice.am connector catalog.
 - `tools/odoo_hayhashvapah_mcp_answer_packet.py` renders the blank owner/SRC/security answer packet for HayHashvapah MCP connector activation review.
+- `tools/odoo_operator_evidence_bundle_recommended.py` renders Sam-delegated recommended answers for the full current operator evidence bundle while keeping Odoo storage no-body and review-only.
 
 Use `docker compose up -d` from this directory to run a local Odoo 19.0 development instance with the custom add-ons mounted at `/mnt/extra-addons`.
 
@@ -46,13 +59,17 @@ Development database: `odoo_armenia_dev`
 
 The tax/e-invoice lane also has a no-filing review package. It consolidates the 11 draft tax mapping rows, audit-only tax returns, local-only e-invoice generator, blank CPA/SRC answer validation, production blockers, and safety flags into one CPA/SRC handoff without filing returns, signing invoices, uploading to providers, calling SRC, posting journals, or mutating accounting records.
 
-The e-invoice lane also has a no-call HayHashvapah MCP connector catalog plus a disabled Odoo-side connector contract. It records the public A1/HayHashvapah fiscal-engine references, seeds disabled profile/request models, prepares deterministic local payload JSON/checksums for validation or prepare review, records the expected MCP tools for validation, prepare, submit, status, cancel, and signature verification, and proves the current Odoo safety evidence. It keeps MCP calls and `taxservice.am` integration blocked until the exact MCP repo/transport, tool contract, sandbox credentials, certificate policy, SRC schema mapping, CPA/SRC approval, and live submission approval are supplied.
+The same lane now includes a metadata-only Tax Service endpoint discovery catalog. It verifies that the public e-invoice portal root, user-guide PDF, and `invoiceService` WSDL are reachable, parses bounded WSDL service/operation metadata, and records the bare `taxservice.am` root-domain probes as review items. It does not log in, send SOAP requests, store endpoint bodies, read credentials, sign, submit, poll, cancel, post journals, or file returns.
 
-The same lane now includes installed `HayHashvapah MCP Tool Contracts` and `HayHashvapah Answer Previews` menus. Tool contracts hold six disabled-by-default schemas for validate, prepare, submit, status, cancel, and signature verification, link prepared local payloads to their tool contract checksum, and keep actual MCP execution blocked. Answer previews keep no-body connector-readiness evidence in Odoo without clearing owner gates.
+The e-invoice lane also has a no-call HayHashvapah MCP / private API adapter connector catalog plus disabled Odoo-side connector contracts. It records the public A1/HayHashvapah fiscal-engine references, seeds disabled profile/request models, prepares deterministic local payload JSON/checksums for validation or prepare review, records the expected MCP tools for validation, prepare, submit, status, cancel, and signature verification, and now keeps the private HayHashvapah MAX app as a separate blocked HTTP/API adapter candidate. It keeps MCP calls, private API calls, and `taxservice.am` integration blocked until the exact MCP repo/transport or reviewed API adapter contract, tool contract, sandbox credentials, certificate policy, SRC schema mapping, CPA/SRC approval, and live submission approval are supplied.
 
-The HayHashvapah lane separates public source lineage from the runnable MCP server contract. The disabled profile pins `https://github.com/SamStep74/A1-Localization-AM` as the discovered public fiscal-engine/e-invoice source repository, while the exact MCP server repository, transport, tool contract, credentials, certificates, and SRC approval remain owner-gated.
+The same lane now includes installed `HayHashvapah MCP Tool Contracts`, `HayHashvapah API Adapter Candidates`, `HayHashvapah API Endpoint Contracts`, `HayHashvapah API Dry-Run Reviews`, and `HayHashvapah Answer Previews` menus. Tool contracts hold six disabled-by-default schemas for validate, prepare, submit, status, cancel, and signature verification, link prepared local payloads to their tool contract checksum, and keep actual MCP execution blocked. API adapter candidates record the private `Armosphera/A1-SMB-HH-HY-MAX` source ref, inspected app/API paths, authenticated GitHub discovery snapshot, required reviews, and no-call/no-taxservice/no-secret/no-posting flags. API endpoint contracts record 14 observed private MAX route contracts as read-only metadata, splitting dry-run/reference-safe routes such as `/healthz`, `/readyz`, `/docs`, invoice/tax/report reads, and trial-balance/VAT report reads from blocked state-changing or secret-generating routes such as invoice create/approve/send and API-key creation. API dry-run reviews link a prepared local payload checksum to the eight safe endpoint contracts for adapter-contract review, store no response bodies, and reject blocked, non-dry-run, state-changing, or secret-generating routes. Answer previews keep no-body connector-readiness evidence in Odoo without clearing owner gates.
+
+The HayHashvapah lane separates public source lineage, private app/API evidence, and the runnable MCP/API contract. The disabled profile pins `https://github.com/SamStep74/A1-Localization-AM` as the discovered public fiscal-engine/e-invoice source repository, and the GitHub catalog now records the owner-reported signal plus authenticated private discovery of `https://github.com/Armosphera/A1-SMB-HH-HY-MAX` at `4f1dac9bf4763b267e07ef5a222fdff95a307d6e`. The Odoo profile/candidate discovery snapshot records current auth account `Armosphera`, visible repo counts `SamStep74=10` and `Armosphera=20` (`8` private), six unresolved direct HayHashvapah MCP repo probes, 302 inspected private-app tree paths, and zero explicit MCP code hits inside the private MAX app. That private repo exposes HayHashvapah MAX API entrypoints such as `src/server.ts` and `src/app.ts`, but no explicit MCP server entrypoint was found. Odoo therefore stores it as a blocked HTTP/API adapter candidate, not as a runnable MCP server. The exact MCP server repository/path or a reviewed HTTP/API adapter contract, transport, tool contract, credentials, certificates, and SRC approval remain owner-gated before runtime use.
 
 The HayHashvapah MCP lane also has a focused blank answer packet, no-body validator, and installed Odoo answer-preview intake. They ask for the exact MCP repo URL, transport, server reference, tool-contract review, dry-run scope, Tax Service sandbox evidence, credential/certificate custody, SRC schema mapping, signing workflow, pilot company scope, live submission status, and approval status. The optional `Import HayHashvapah Answer Preview` wizard stores only payload hashes, answer/evidence counts, readiness flags, missing or invalid key names, and unsafe-attempt flags; it does not store answer bodies, credentials, certificates, private keys, payload text, or enable MCP/taxservice calls.
+
+The GitHub product-research catalog records current SamStep74/Armosphera localization evidence across A1 Localization AM, A1 Platform HayHashvapah product/import surfaces, A1 Validator, ERPNext/Frappe Armenia/UAE/AI apps, A1 AI Core, A1 Suite Local ANT, the private HayHashvapah MAX API app, and related governance repositories. It answers the owner questions with recommended defaults: use those products as research, lineage, and parity-test inputs; do not import external code without license/owner review; treat the private HayHashvapah MAX repo as API/source evidence but require either a reviewed API adapter contract or an exact runnable MCP repo/path before runtime integration; prioritize chart/VAT/e-invoice validator parity, then external TB/GL reporting cases, AI/provider policy alignment, and payroll later. The catalog is metadata-only and does not clone repositories, copy code, approve charts/tax mappings, start MCP, connect to `taxservice.am`, call models, post journals, or file returns.
 
 `l10n_am_ai` includes a gated AI copilot readiness lane. It records Armenian legal/tax source candidates, backend/model candidates, provider policies, copilot request packets, and copilot guardrail proofs, but all seeded sources and backends start pending/blocked. Readiness checks, Provider Policies, Copilot Requests, and Guardrail Proofs can prove whether approved source and model prerequisites exist without crawling, indexing, calling a model, storing credentials, filing, posting journals, or mutating accounting records.
 
@@ -64,11 +81,11 @@ The AI lane also has a no-activation copilot path review package. It compares th
 
 The AI lane also has a no-crawl RAG source approval review package. It renders `arlis.am`, `petekamutner.am`, `datalex.am`, and `accountant.am` into an owner/legal matrix with source type, authority rank, approval packet, robots/storage/crawl/index policy, answer-packet evidence, and production blockers. It reads only local XML and generated JSON evidence, and it does not fetch robots.txt, crawl websites, index content, store source text, create snippets, call models, approve sources, or update source policy.
 
-AI also includes a read-only `RAG Ingestion Checklist` over the four requested source domains (`arlis.am`, `petekamutner.am`, `datalex.am`, and `accountant.am`). It shows the linked approval packet, next blocking review step, safe-to-ingest status, and safety flags; the current seeded state is blocked at owner/legal/source-policy approval and performs no crawl, indexing, model call, credential storage, filing, journal posting, or accounting mutation.
+AI also includes a read-only `RAG Ingestion Checklist` over the four requested source domains (`arlis.am`, `petekamutner.am`, `datalex.am`, and `accountant.am`). It shows the linked approval packet, next blocking review step, safe-to-ingest status, and safety flags; the seeded state is blocked at owner/legal/source-policy approval and performs no crawl, indexing, model call, credential storage, filing, journal posting, or accounting mutation. The `Record Recommended Metadata-Only Owner Approval` action records Sam's approval of those four domains for metadata-only Community RAG planning only, moving the next checklist step to legal/source-policy review while keeping source apply, crawl, index, snippets, embeddings, model calls, and production use blocked.
 
 AI now also includes `RAG Snippets`, `Run Sample RAG Proof`, and `RAG Pipeline Proofs`. The proof uses synthetic temporary sources/snippets plus temporary approved ATE-2 and Tweeties backend candidates to prove deterministic retrieval, source authority ordering, and copilot request readiness. It deletes all temporary source/backend/snippet/request rows and persists only proof counters; it does not crawl, index, call an embedding model, call a generation model, post journals, file returns, or mutate accounting records.
 
-`l10n_am_oc` adds an in-Odoo `Operator Checklist` for the owner questions that still block production readiness. It seeds chart CPA signoff, tax review, SRC e-invoice validation, first external source approval, real daily TB/GL sample, AI RAG source approval, Odoo Enterprise AI access decision, and OCA submission-prep items. The `Current Answer Requests` menu renders those blockers as blank JSON answer templates with required answer keys, evidence expectations, completion criteria, and linked checker gates. `Owner Readiness Dashboard` is a read-only SQL-view rollup over current answer requests, bundles, bundle previews, owner-evidence readiness, and no-body/no-write safety counters. `Notification Rollup` is a separate read-only in-app summary of open, overdue, due-soon, no-due-date, and answer-request items; it links back to the relevant owner items without sending email, creating activities, clearing gates, or approving anything. `Owner Decision Board` mirrors the seven current owner/accountant/legal/security decisions in Odoo with 73 answer keys, recommended defaults, evidence requirements, related blocker links, and no-body/no-write safety flags; the first-source row shows request and daily-checklist evidence while keeping real source intake/import blocked, the RAG source-policy row shows source approval and ingestion-checklist evidence while keeping crawl/index/model calls blocked, the chart approval row shows the chart replacement checklist evidence summary while keeping production approval blocked at accountant review, the tax/e-invoice row shows tax mapping, audit-only return, and local-only e-invoice safety counters while keeping CPA/SRC approval blocked, and the HayHashvapah row shows disabled/no-call MCP connector plus answer-preview evidence while keeping Tax Service calls, credentials, certificates, and live submissions blocked. `Evidence Handoff Queue` gives one read-only row per current answer request, points to the latest bundle and preview evidence, requires private evidence references, and shows whether the next step is still an operator-supplied bundle. `Generate Answer Bundle` creates a single current blank-template bundle, and `Answer Bundles` keeps the generated line/counter/hash evidence. `Import Bundle Preview` validates a filled bundle in one pass and stores only bundle-level validation metadata in `Bundle Intake Previews`; each preview is classified as operator-supplied, synthetic proof, or legacy unknown, so synthetic parser proofs cannot clear owner/operator evidence gates. The sync checker keeps a separate blocked owner-evidence gate until a ready `operator_supplied` bundle preview exists. The `Import Answer Preview` wizard validates filled single-item templates and stores only hash/count/status metadata in `Answer Intake Previews`; it does not store answer bodies. Checklist state changes, template reads, dashboard reads, notification rollup reads, decision-board reads, evidence-handoff reads, answer bundles, bundle previews, and intake previews do not mutate Odoo accounting records, call external services, crawl sources, index content, send notifications, clear approvals, store answer bodies, or enable production actions.
+`l10n_am_oc` adds an in-Odoo `Operator Checklist` for the owner questions that still block production readiness. It seeds chart CPA signoff, tax review, SRC e-invoice validation, first external source approval, real daily TB/GL sample, AI RAG source approval, Odoo Enterprise AI access decision, and OCA submission-prep items. The `Current Answer Requests` menu renders those blockers as blank JSON answer templates with required answer keys, evidence expectations, completion criteria, and linked checker gates. `Owner Readiness Dashboard` is a read-only SQL-view rollup over current answer requests, bundles, bundle previews, owner-evidence readiness, and no-body/no-write safety counters. `Notification Rollup` is a separate read-only in-app summary of open, overdue, due-soon, no-due-date, and answer-request items; it links back to the relevant owner items without sending email, creating activities, clearing gates, or approving anything. `Owner Decision Board` mirrors the seven current owner/accountant/legal/security decisions in Odoo with 73 answer keys, recommended defaults, evidence requirements, related blocker links, and no-body/no-write safety flags; the first-source row shows request and daily-checklist evidence while keeping real imports/reporting/production blocked, the RAG source-policy row shows source approval and ingestion-checklist evidence while keeping crawl/index/model calls blocked, the chart approval row shows the chart replacement checklist evidence summary while keeping production approval blocked at accountant review, the tax/e-invoice row shows tax mapping, audit-only return, and local-only e-invoice safety counters while keeping CPA/SRC approval blocked, and the HayHashvapah row shows disabled/no-call MCP connector plus answer-preview evidence while keeping Tax Service calls, credentials, certificates, and live submissions blocked. `Recommended Answer Evidence` mirrors the six validated recommended-answer packets as no-body, read-only review evidence and lets the board mark those six decisions ready for review without production approval. `Evidence Handoff Queue` gives one read-only row per current answer request, points to the latest bundle and preview evidence, requires private evidence references, and shows whether the next step is still an operator-supplied bundle. `Generate Answer Bundle` creates a single current blank-template bundle, and `Answer Bundles` keeps the generated line/counter/hash evidence. `Import Bundle Preview` validates a filled bundle in one pass and stores only bundle-level validation metadata in `Bundle Intake Previews`; each preview is classified as operator-supplied, synthetic proof, or legacy unknown, so synthetic parser proofs cannot clear owner/operator evidence gates. The recommended bundle lane can produce Sam-delegated answers for all 8 current requests and import only a ready `operator_supplied` no-body preview; this clears the operator-evidence checker gate but does not approve production, store answer bodies, create source profiles, import rows, enable AI/RAG, connect HayHashvapah, or file anything. The `Import Answer Preview` wizard validates filled single-item templates and stores only hash/count/status metadata in `Answer Intake Previews`; it does not store answer bodies. Checklist state changes, template reads, dashboard reads, notification rollup reads, decision-board reads, recommended-evidence reads, evidence-handoff reads, answer bundles, bundle previews, and intake previews do not mutate Odoo accounting records, call external services, crawl sources, index content, send notifications, clear approvals, store answer bodies, or enable production actions.
 
 The first read-only external finance slice is available from Accounting after installing `l10n_am_external_finance`. A balanced sample file for manual trial-balance testing is in `docs/external-trial-balance-sample.csv`.
 
@@ -82,19 +99,37 @@ External Finance also includes read-only `Source Onboarding Packages`. Each pack
 
 External Finance also includes read-only `First Source Requests`. This view gives the operator one current answer request per primary external source lane, with the required answer keys, package/template links, starter-header counts, and no-posting safety flags in one place. Opening templates, packages, or questions from this view is a handoff action only; it does not create source intakes, profiles, import files, mappings, batches, reports, journals, or approvals.
 
-External Finance also includes a read-only `Daily Import Checklist`. It shows one operator row per primary external source profile, links the matching onboarding package, and keeps the current no-intake state at `collect_first_source_answers`; it does not mark any profile safe to import until source answers and owner review exist.
+External Finance also includes a read-only `Daily Import Checklist`. It shows one operator row per primary external source profile, links the matching onboarding package, and separates starter profiles still collecting first-source answers from any guarded development profile that is safe only for manual import preparation. It does not publish reports or mark the reporting source current until a real TB/GL import is reviewed and published.
 
 External Finance also includes a read-only `Daily Import Runbook`. It joins the daily checklist, first-source request, onboarding package/template coverage, source-intake counters, freshness state, reporting readiness, latest published import, and no-posting safety flags into one daily operator row per primary external source profile.
 
 External Finance also includes a read-only `Daily Import Adapter Queue`. It expands each primary source profile into expected trial-balance/general-ledger dataset rows and keeps future daily adapter status explicit: waiting for source answers, guarded manual upload, or connector-contract review. It does not fetch files, call APIs/SFTP/email/shared folders, create import runs, store credentials, or post journals.
 
-The external first-source import review package gives the operator a filesystem-only choice matrix for the first pilot source. It shows Armenian software, 1C, UAE, and generic lanes are all TB/GL header-ready and no-posting, recommends `armenian_software` as the default first pilot, and keeps real intake/import/reporting blocked until the first-source answers, private sample reference, owner approval, and first real TB/GL import exist.
+External Finance also includes read-only `Source Adapter Contracts` for Armenian software, 1C, UAE software, and generic CSV/Excel trial-balance/general-ledger manual-upload lanes. Each Daily Import Adapter Queue row links to its parser contract, required header count, manual-upload readiness, and automatic-fetch-disabled flag before any connector/runtime design is allowed.
+
+External Finance also includes a read-only `Daily TB/GL Pair Readiness` view. It joins the Daily Import Runbook, both TB/GL adapter queue rows, both source adapter contracts, and the latest private export receipt when one exists, so operators can see whether pair preflight or guarded pair import review can open without creating imports, source rows, reports, journals, credentials, or automatic fetches. Owner-approved Armosphera intake-created profiles now receive their own no-row private receipt, so the Armosphera daily pair row stays blocked at canonical export instead of bypassing the private receipt path.
+
+The external first-source import review package gives the operator a filesystem-only choice matrix for the first pilot source. It shows Armenian software, 1C, UAE, and generic lanes are all TB/GL header-ready and no-posting, recommends `armenian_software` as the default first pilot, and keeps real import/reporting blocked until first-source answers, a private sample reference, guarded owner approval, and a first real TB/GL import exist.
+
+The Armosphera TB/GL file discovery tool scans the local OneDrive Armosphera Accounting folder as metadata only. The current discovery found 134 Armosphera accounting-file candidates and records checksums for the best non-canonical candidates, including `Balans ARMOSPHERA 2024.xlsx` as a management-balance workbook and `2024 tarekan/DepositStatement.csv` as a bank-statement candidate. It explicitly reports zero probable canonical trial-balance exports and zero probable canonical general-ledger exports, so the next safe action remains exporting a true TB/GL package from the source accounting software before importing rows or publishing statements.
+
+The Armosphera TB/GL header review goes one step deeper without retaining private data. It reviews selected plausible CSV/XLSX files and temporary-converts selected legacy XLS candidates in a disposable directory, stores only shape/count/matched-field metadata, and deletes converted files immediately. The current review checked 31 files, including 4 successful legacy conversions, and found zero trial-balance or general-ledger headers ready even for the Odoo parser wizard. That confirms the current local files cannot be promoted to source-of-record TB/GL or freshness/reporting readiness.
+
+The Armosphera TB/GL import decision packet turns that discovery into an operator decision: the management-balance workbook is reference-only, the bank statement belongs to the bank-statement lane, and neither can clear external-finance freshness or become a general ledger/trial balance import. The required next export contract is a canonical trial balance CSV plus a canonical general ledger CSV, followed by header preflight, bounded sample preflight, guarded manual import, mapping/classification review, and read-only confirmation.
+
+The Armosphera canonical export request packet is the current handoff to the source accounting system. It emits `armosphera_llc_trial_balance_YYYY-MM-DD.csv` and `armosphera_llc_general_ledger_YYYY-MM-DD.csv` filename patterns plus blank Armenian-header CSV templates matching the Odoo parser aliases. It stores only template headers and SHA-256 hashes; it does not store private export rows, run preflight, import files, publish reports, clear freshness, or post journals. External Finance also mirrors this request inside Odoo as a read-only `Canonical Export Requests` record so operators can see the required source-system export contract before any private file is uploaded.
+
+The Armosphera private export preflight receipt is the bridge after those files are produced. In public pending mode it stores no private file names, paths, hashes, rows, values, totals, or partner names and keeps the sync gate passing as `waiting_for_private_exports`. When real private CSV paths are supplied outside git, the same tool runs header analysis and bounded sample checks in memory, records only counts/status/error codes, and still cannot import rows, publish reports, clear freshness, or post journals.
+
+External Finance also mirrors that Armosphera handoff inside Odoo as `Private Export Receipts`. The public pending receipts link the Armenian software source profile and the owner-approved Armosphera intake-created profile to in-Odoo canonical export requests and private preflight receipt paths, show `0/2` supplied files, and open the source profile, export request, file-request rows, or paired preflight wizard as handoff actions only. The read-only `Private Export Handoff Queue` rolls up each receipt, its two file-request slots, the paired TB/GL readiness row, next actions, and safety counters in one operator queue. Their read-only `Private Export File Requests` rows render the exact trial-balance and general-ledger filename patterns, header-count contracts, slot status, and next action for each receipt without storing private files. `Import Private Preflight JSON` can later load the aggregate JSON output from the private preflight tool, update only status/count/readiness fields, reset Odoo pair-preflight readiness to waiting, and drop any private file identifiers. The receipt, handoff, and file-request rows cannot store private paths, file names, hashes, rows, values, totals, or partner names, and receipt-driven paired import stays blocked until both the private export preflight and Odoo pair preflight aggregate receipt gates are ready. After a guarded receipt-driven import succeeds, the resulting draft trial-balance and general-ledger review batches link back to the receipt with one non-private pair group key so review traceability survives without copying source-file identifiers.
+
+The recommended first-source answer lane fills that first pilot with conservative Armenian accounting software defaults: daily manual CSV exports, both trial balance and general ledger, Armenian export language, private sample-file metadata only, and chart alignment set to `needs_mapping`. The generated source-answer payload can create a single Odoo `Source Intake` packet; the guarded approval wizard can then promote that packet into a single no-posting development source profile. In the current development database, the Sam-delegated guarded approval promoted `Armosphera LLC TB/GL export (source software pending)` to a primary external no-posting profile and prepared 114 TB/GL column maps. The module upgrade path also attaches a no-row canonical export request, private export receipt, and two private file-request rows to that Armosphera profile. That profile still has no import runs, no batches, no source rows, no published reports, no journal posting, no external-service calls, and no production-ready status until real TB/GL data is reviewed. The sync checker has separate gates for the recommended packet, validation, redacted projection, Odoo intake/profile safety state, and private export request-line safety state.
 
 External Finance also includes `Run Intake Proof` and `Source Intake Proofs`. The proof action creates temporary filled source-answer packets through the real answer-import wizard, owner-approves them through the guarded approval wizard, creates temporary source profiles, prepares TB/GL column maps, deletes all temporary records, and persists only proof counters with zero source/intake/mapping/import/accounting deltas.
 
 External Finance also includes `Run Checklist Proof` and `Checklist Proofs`. The proof action creates temporary source profiles and source-intake packets covering missing answers, owner review, ready-for-profile, and profile-created states, queries the daily checklist transitions, deletes all temporary records, and persists only proof counters with zero source/intake/import/accounting deltas.
 
-External Finance also includes `Run Source Record Proof` and `Source Record Proofs`. This proof reads the current real primary external source profiles and daily checklist rows, records the blocker mix, proves each starter row is package-backed and operator-actionable, and persists only counters with zero source/intake/import/accounting deltas. In the current dev database, all four real source lanes are blocked only at first source answers.
+External Finance also includes `Run Source Record Proof` and `Source Record Proofs`. This proof reads the current real primary external source profiles and daily checklist rows, records the blocker mix, proves each starter row is package-backed and operator-actionable, and persists only counters with zero source/intake/import/accounting deltas. In the current dev database, starter source lanes still wait for first-source answers, while promoted Armenian pilot profiles, including the Armosphera first-source profile, wait for real TB/GL data before freshness/reporting readiness can pass.
 
 Use `Import Answer Template` only after an operator fills one of those JSON templates. The wizard validates required answers and creates a `Source Intake` packet in owner-review state; it does not create source profiles, import source rows, create mappings, confirm batches, publish reports, approve a source, or post journals. Owner approval requires the `Approve Source Intake` wizard, the exact phrase `I approve this external source intake`, and the safety acknowledgement.
 
@@ -104,7 +139,15 @@ Source profiles also include `Preflight File Headers`. The wizard reads only the
 
 Source profiles also include `Preflight Sample Rows`. The wizard inspects a bounded number of non-empty CSV data rows in memory, reports parser, period, amount, balance, and GL document-group issues by row number only, clears the uploaded binary after the check, and stores only counts/status metadata. It does not store or render source row values and does not create source profiles, intakes, import runs, batches, import lines, mappings, journals, model calls, or accounting records.
 
-The external finance module now installs four safe starter profiles: generic CSV/Excel, Armenian accounting software, 1C, and UAE accounting software. All are configured for trial-balance plus general-ledger import and keep Odoo journal posting disabled. Their editable column maps are prepared during module upgrade/install.
+Source profiles configured for both trial-balance and general-ledger imports also include `Preflight TB/GL Pair`. The wizard checks both files together with the source-family aliases, bounded sample validation, and GL document grouping, then clears both uploaded binaries and stores only aggregate status/count metadata. It cannot clear the freshness gate by itself and does not create import runs, batches, import lines, reports, journals, mappings, model calls, or accounting records.
+
+When the pair preflight is launched from a private export receipt, it records only aggregate Odoo pair-preflight status/counts back to that receipt. It copies no source rows, file names, row values, numeric totals, or partner names, and it only unlocks the receipt-driven paired import review after the private preflight receipt is already ready.
+
+After source answers and owner approval make the daily checklist safe, source profiles in both-mode also include `Import TB/GL Pair`. The wizard imports the trial balance and general ledger together for review, creates two draft read-only batches in one transaction, and rolls back both sides if either file fails parser validation. It does not confirm batches, publish reports, clear freshness, post journals, call external services, or call AI models.
+
+When the pair import is launched from a private export receipt, it carries that receipt as read-only context and revalidates receipt/profile match, private preflight readiness, Odoo pair-preflight readiness, and the guarded-import next action before creating draft review batches. The two draft review batches keep the same receipt link and pair group key, and the receipt exposes `Open Review Batches`. This keeps the Armosphera source-system handoff traceable without copying private paths, file names, hashes, rows, values, totals, or partner names into the receipt.
+
+The external finance module now installs four safe starter profiles: generic CSV/Excel, Armenian accounting software, 1C, and UAE accounting software. All are configured for trial-balance plus general-ledger import and keep Odoo journal posting disabled. Their editable column maps are prepared during module upgrade/install. Development databases may also contain guarded no-posting profiles created from owner-approved source intakes, such as the Armosphera first-source profile; those profiles are not seeded by module install and still cannot post journals.
 
 External Finance now includes profile-scoped account mappings. Imported account codes can be left unmapped for review, mapped to an existing Odoo account, ignored for reporting, or classified as synthetic reporting accounts.
 
@@ -174,6 +217,20 @@ Validate an operator evidence bundle locally without storing filled answer bodie
 ./tools/odoo_operator_evidence_bundle_validate.py --payload docs/odoo-armenia-operator-evidence-bundle-template-latest.json --json-out docs/odoo-armenia-operator-evidence-bundle-validation-latest.json --markdown-out docs/odoo-armenia-operator-evidence-bundle-validation-latest.md
 ```
 
+Generate Sam-delegated recommended answers for the full current operator evidence bundle. This fills all 79 answer keys across 8 current requests for review, but keeps the Odoo intake path no-body and no-approval:
+
+```bash
+./tools/odoo_operator_evidence_bundle_recommended.py --json-out docs/odoo-armenia-operator-evidence-bundle-recommended-latest.json --markdown-out docs/odoo-armenia-operator-evidence-bundle-recommended-latest.md
+```
+
+Validate the recommended full bundle as an `operator_supplied` preview without storing answer bodies:
+
+```bash
+./tools/odoo_operator_evidence_bundle_validate.py --payload docs/odoo-armenia-operator-evidence-bundle-recommended-latest.json --source-kind operator_supplied --json-out docs/odoo-armenia-operator-evidence-bundle-recommended-validation-latest.json --markdown-out docs/odoo-armenia-operator-evidence-bundle-recommended-validation-latest.md
+```
+
+Optionally import the recommended full bundle from `Operator Checklist > Answer Bundles > Import Bundle Preview` with `source_kind = operator_supplied`. The wizard stores only the payload hash, counts, status, missing/unknown key names, evidence counters, and safety flags in `Bundle Intake Previews`; it does not store answer bodies or the JSON payload and does not clear production, chart, tax, AI/RAG, HayHashvapah, source-profile, import, filing, or journal-posting gates.
+
 Generate the focused first-source answer packet for the next operator handoff:
 
 ```bash
@@ -185,6 +242,59 @@ Validate a blank or privately filled focused first-source packet without storing
 ```bash
 ./tools/odoo_first_source_answer_validate.py --payload docs/odoo-armenia-first-source-answer-packet-latest.json --json-out docs/odoo-armenia-first-source-answer-validation-latest.json --markdown-out docs/odoo-armenia-first-source-answer-validation-latest.md
 ```
+
+Generate Sam's recommended Armenian-software first-source answers for the development pilot:
+
+```bash
+./tools/odoo_first_source_recommended_answer_packet.py --json-out docs/odoo-armenia-first-source-recommended-answer-packet-latest.json --markdown-out docs/odoo-armenia-first-source-recommended-answer-packet-latest.md
+```
+
+Validate the recommended first-source answers without storing answer bodies:
+
+```bash
+./tools/odoo_first_source_answer_validate.py --payload docs/odoo-armenia-first-source-recommended-answer-packet-latest.json --json-out docs/odoo-armenia-first-source-recommended-answer-validation-latest.json --markdown-out docs/odoo-armenia-first-source-recommended-answer-validation-latest.md
+```
+
+Project the recommended answers onto the External Finance source-answer import payload without exposing answer values in the projection:
+
+```bash
+./tools/odoo_first_source_intake_projection.py --payload docs/odoo-armenia-first-source-recommended-answer-packet-latest.json --json-out docs/odoo-armenia-first-source-recommended-intake-projection-latest.json --markdown-out docs/odoo-armenia-first-source-recommended-intake-projection-latest.md
+```
+
+Optionally import the recommended source-answer payload into Odoo as a guarded development source-intake packet:
+
+```bash
+docker compose run --rm -T -v "$PWD/docs:/workspace/docs:ro" odoo odoo shell -d odoo_armenia_dev --no-http <<'PY'
+from pathlib import Path
+import json
+
+packet = json.loads(Path("/workspace/docs/odoo-armenia-first-source-recommended-answer-packet-latest.json").read_text(encoding="utf-8"))
+payload = json.dumps(packet["source_answer_import_payload"], ensure_ascii=False)
+template = env.ref("l10n_am_external_finance.source_answer_template_armenian_software")
+Intake = env["l10n_am.external.source.intake"]
+Intake.search([
+    ("software_name", "=", "Armosphera LLC TB/GL export (source software pending)"),
+    ("source_family", "=", "armenian_software"),
+    ("import_mode", "=", "both"),
+]).unlink()
+wizard = env["l10n_am.external.source.answer.import.wizard"].create({
+    "template_id": template.id,
+    "answer_template_json": payload,
+})
+action = wizard.action_create_source_intake()
+intake = Intake.browse(action["res_id"])
+env.cr.commit()
+print("intake_id=%s approval_status=%s readiness=%s missing=%s profile_id=%s" % (
+    intake.id,
+    intake.approval_status,
+    intake.readiness_status,
+    intake.missing_answer_count,
+    intake.profile_id.id if intake.profile_id else 0,
+))
+PY
+```
+
+After import, the owner-approval wizard can promote that intake only when the exact phrase `I approve this external source intake` and the safety acknowledgement are supplied. The resulting profile remains a no-posting development source profile; it does not prepare mappings, import files, publish reports, or post journals.
 
 Generate the read-only AI bridge/fallback catalog for lawful Odoo Enterprise/Odoo Online AI access versus the Community Armenian RAG fallback:
 
@@ -210,6 +320,18 @@ Validate a blank or privately filled AI copilot path packet without storing answ
 ./tools/odoo_ai_copilot_path_answer_validate.py --payload docs/odoo-armenia-ai-copilot-path-answer-packet-latest.json --json-out docs/odoo-armenia-ai-copilot-path-answer-validation-latest.json --markdown-out docs/odoo-armenia-ai-copilot-path-answer-validation-latest.md
 ```
 
+Generate Sam-delegated recommended AI copilot path answers. These choose Community Armenian RAG as the planning default until lawful Odoo Enterprise/Odoo Online AI access is confirmed, while provider activation remains blocked:
+
+```bash
+./tools/odoo_ai_copilot_path_recommended_answer_packet.py --json-out docs/odoo-armenia-ai-copilot-path-recommended-answer-packet-latest.json --markdown-out docs/odoo-armenia-ai-copilot-path-recommended-answer-packet-latest.md
+```
+
+Validate the recommended AI copilot path answers without activating providers, storing credentials, crawling, indexing, or calling models:
+
+```bash
+./tools/odoo_ai_copilot_path_answer_validate.py --payload docs/odoo-armenia-ai-copilot-path-recommended-answer-packet-latest.json --json-out docs/odoo-armenia-ai-copilot-path-recommended-answer-validation-latest.json --markdown-out docs/odoo-armenia-ai-copilot-path-recommended-answer-validation-latest.md
+```
+
 Generate the focused RAG source-policy packet for owner/legal review of accountant.am, arlis.am, datalex.am, and petekamutner.am:
 
 ```bash
@@ -222,10 +344,28 @@ Generate the no-crawl RAG source approval review package for the four Armenian l
 ./tools/odoo_rag_source_approval_review_package.py --json-out docs/odoo-armenia-rag-source-approval-review-package-latest.json --markdown-out docs/odoo-armenia-rag-source-approval-review-package-latest.md
 ```
 
+Generate the live metadata-only RAG source discovery catalog for the same four domains. This fetches only each seeded homepage, safe homepage URL variants, and `/robots.txt`, stores bounded metadata, and keeps crawling, indexing, source-text storage, model calls, and Odoo mutations disabled:
+
+```bash
+./tools/odoo_rag_source_discovery_catalog.py --json-out docs/odoo-armenia-rag-source-discovery-catalog-latest.json --markdown-out docs/odoo-armenia-rag-source-discovery-catalog-latest.md
+```
+
 Validate a blank or privately filled RAG source-policy packet without storing answer bodies, crawling, indexing, or calling models:
 
 ```bash
 ./tools/odoo_rag_source_policy_answer_validate.py --payload docs/odoo-armenia-rag-source-policy-answer-packet-latest.json --json-out docs/odoo-armenia-rag-source-policy-answer-validation-latest.json --markdown-out docs/odoo-armenia-rag-source-policy-answer-validation-latest.md
+```
+
+Generate Sam-delegated recommended RAG source-policy answers. These keep all four source domains at metadata-only review and leave crawl/index/model calls blocked:
+
+```bash
+./tools/odoo_rag_source_policy_recommended_answer_packet.py --json-out docs/odoo-armenia-rag-source-policy-recommended-answer-packet-latest.json --markdown-out docs/odoo-armenia-rag-source-policy-recommended-answer-packet-latest.md
+```
+
+Validate the recommended RAG source-policy answers without approving sources, crawling, indexing, storing source content, or calling models:
+
+```bash
+./tools/odoo_rag_source_policy_answer_validate.py --payload docs/odoo-armenia-rag-source-policy-recommended-answer-packet-latest.json --json-out docs/odoo-armenia-rag-source-policy-recommended-answer-validation-latest.json --markdown-out docs/odoo-armenia-rag-source-policy-recommended-answer-validation-latest.md
 ```
 
 Generate the focused Armenian chart approval packet for accountant/CPA source review:
@@ -246,6 +386,18 @@ Validate a blank or privately filled chart approval packet without storing answe
 ./tools/odoo_chart_approval_answer_validate.py --payload docs/odoo-armenia-chart-approval-answer-packet-latest.json --json-out docs/odoo-armenia-chart-approval-answer-validation-latest.json --markdown-out docs/odoo-armenia-chart-approval-answer-validation-latest.md
 ```
 
+Generate Sam-delegated recommended chart review answers. These preserve the numbered Armenia chart as the development default, but keep source apply, account creation, tax creation, journal posting, and production use blocked pending licensed accountant/CPA approval:
+
+```bash
+./tools/odoo_chart_approval_recommended_answer_packet.py --json-out docs/odoo-armenia-chart-approval-recommended-answer-packet-latest.json --markdown-out docs/odoo-armenia-chart-approval-recommended-answer-packet-latest.md
+```
+
+Validate the recommended chart answers without applying chart source rows or clearing accountant gates:
+
+```bash
+./tools/odoo_chart_approval_answer_validate.py --payload docs/odoo-armenia-chart-approval-recommended-answer-packet-latest.json --json-out docs/odoo-armenia-chart-approval-recommended-answer-validation-latest.json --markdown-out docs/odoo-armenia-chart-approval-recommended-answer-validation-latest.md
+```
+
 Generate the focused tax/e-invoice CPA/SRC review packet:
 
 ```bash
@@ -258,13 +410,31 @@ Validate a blank or privately filled tax/e-invoice packet without storing answer
 ./tools/odoo_tax_einvoice_answer_validate.py --payload docs/odoo-armenia-tax-einvoice-answer-packet-latest.json --json-out docs/odoo-armenia-tax-einvoice-answer-validation-latest.json --markdown-out docs/odoo-armenia-tax-einvoice-answer-validation-latest.md
 ```
 
+Generate Sam-delegated recommended tax/e-invoice review answers. These record ARLIS/SRC/HayHashvapah review references, but keep all tax mappings unapproved, account reports unimplemented, Tax Service filing disabled, and e-invoice signing/submission blocked:
+
+```bash
+./tools/odoo_tax_einvoice_recommended_answer_packet.py --json-out docs/odoo-armenia-tax-einvoice-recommended-answer-packet-latest.json --markdown-out docs/odoo-armenia-tax-einvoice-recommended-answer-packet-latest.md
+```
+
+Validate the recommended tax/e-invoice answers without approving tax mappings, filing returns, signing invoices, submitting e-invoices, or clearing CPA/SRC gates:
+
+```bash
+./tools/odoo_tax_einvoice_answer_validate.py --payload docs/odoo-armenia-tax-einvoice-recommended-answer-packet-latest.json --json-out docs/odoo-armenia-tax-einvoice-recommended-answer-validation-latest.json --markdown-out docs/odoo-armenia-tax-einvoice-recommended-answer-validation-latest.md
+```
+
 Generate the no-filing tax/e-invoice review package for CPA/SRC handoff:
 
 ```bash
 ./tools/odoo_tax_einvoice_review_package.py --json-out docs/odoo-armenia-tax-einvoice-review-package-latest.json --markdown-out docs/odoo-armenia-tax-einvoice-review-package-latest.md
 ```
 
-Generate the no-call HayHashvapah MCP / taxservice.am connector catalog:
+Generate the metadata-only Tax Service endpoint discovery catalog for portal, user-guide, WSDL, and root-domain review:
+
+```bash
+./tools/odoo_taxservice_endpoint_discovery_catalog.py --json-out docs/odoo-armenia-taxservice-endpoint-discovery-catalog-latest.json --markdown-out docs/odoo-armenia-taxservice-endpoint-discovery-catalog-latest.md
+```
+
+Generate the no-call HayHashvapah MCP / private API adapter / taxservice.am connector catalog:
 
 ```bash
 ./tools/odoo_hayhashvapah_mcp_connector_catalog.py --json-out docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json --markdown-out docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.md
@@ -320,6 +490,36 @@ Refresh the no-write external first-source import review package for choosing th
 ./tools/odoo_external_first_source_import_review_package.py --json-out docs/odoo-armenia-external-first-source-import-review-package-latest.json --markdown-out docs/odoo-armenia-external-first-source-import-review-package-latest.md
 ```
 
+Refresh local Armosphera LLC TB/GL file discovery metadata before trying to promote a real first-source export:
+
+```bash
+./tools/odoo_armosphera_tb_gl_file_discovery.py --json-out docs/odoo-armenia-armosphera-tb-gl-file-discovery-latest.json --markdown-out docs/odoo-armenia-armosphera-tb-gl-file-discovery-latest.md
+```
+
+Refresh the shape-only Armosphera LLC TB/GL header review. Use the bundled Codex Python runtime when available so XLSX headers can be inspected and legacy XLS files can be temporarily converted:
+
+```bash
+/Users/samvelstepanyan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 tools/odoo_armosphera_tb_gl_header_review_packet.py --json-out docs/odoo-armenia-armosphera-tb-gl-header-review-latest.json --markdown-out docs/odoo-armenia-armosphera-tb-gl-header-review-latest.md
+```
+
+Refresh the Armosphera TB/GL import decision packet after local discovery changes:
+
+```bash
+./tools/odoo_armosphera_tb_gl_import_decision_packet.py --json-out docs/odoo-armenia-armosphera-tb-gl-import-decision-packet-latest.json --markdown-out docs/odoo-armenia-armosphera-tb-gl-import-decision-packet-latest.md
+```
+
+Refresh the Armosphera canonical export request and blank CSV header templates for the source accounting system:
+
+```bash
+./tools/odoo_armosphera_canonical_export_request_packet.py --json-out docs/odoo-armenia-armosphera-canonical-export-request-latest.json --markdown-out docs/odoo-armenia-armosphera-canonical-export-request-latest.md --trial-balance-csv-out docs/odoo-armenia-armosphera-canonical-trial-balance-template.csv --general-ledger-csv-out docs/odoo-armenia-armosphera-canonical-general-ledger-template.csv
+```
+
+Refresh the public pending Armosphera private export preflight receipt. For real files, write outputs under `private/` or another approved private evidence location and pass both `--trial-balance-file` and `--general-ledger-file` with the matching period:
+
+```bash
+./tools/odoo_armosphera_private_export_preflight.py --json-out docs/odoo-armenia-armosphera-private-export-preflight-latest.json --markdown-out docs/odoo-armenia-armosphera-private-export-preflight-latest.md
+```
+
 Refresh the external file header preflight proving starter TB/GL headers remain parser-compatible:
 
 ```bash
@@ -348,6 +548,12 @@ Refresh the product-surface catalog that maps the upstream Community module inve
 
 ```bash
 ./tools/odoo_product_surface_catalog.py --json-out docs/odoo-armenia-product-surface-catalog-latest.json --markdown-out docs/odoo-armenia-product-surface-catalog-latest.md
+```
+
+Refresh the GitHub product-research catalog after SamStep74/Armosphera localization products change:
+
+```bash
+./tools/odoo_github_product_research_catalog.py --json-out docs/odoo-armenia-github-product-research-catalog-latest.json --markdown-out docs/odoo-armenia-github-product-research-catalog-latest.md
 ```
 
 Refresh the upstream release-channel proof before the sync checker when Odoo publishes a new release note or branch:

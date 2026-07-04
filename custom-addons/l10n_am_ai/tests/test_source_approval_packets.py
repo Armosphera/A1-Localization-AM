@@ -32,7 +32,11 @@ class TestArmeniaAISourceApprovalPackets(TransactionCase):
 
         for packet in packets:
             self.assertEqual(packet.state, "blocked")
-            self.assertIn("owner approval", packet.approval_blockers)
+            if packet.owner_approval_status == "approved":
+                self.assertNotIn("owner approval", packet.approval_blockers)
+                self.assertIn("legal review", packet.approval_blockers)
+            else:
+                self.assertIn("owner approval", packet.approval_blockers)
             self.assertFalse(packet.source_write_applied)
             self.assertFalse(packet.crawl_attempted)
             self.assertFalse(packet.index_attempted)
@@ -55,6 +59,48 @@ class TestArmeniaAISourceApprovalPackets(TransactionCase):
             for packet in packets
         }
         self.assertEqual(after, before)
+
+    def test_recommended_metadata_only_owner_approval_keeps_sources_blocked(self):
+        Packet = self.env["l10n_am.ai.source.approval.packet"]
+        source_urls = {
+            "https://www.arlis.am",
+            "https://www.petekamutner.am",
+            "https://www.datalex.am",
+            "https://www.accountant.am",
+        }
+        packets = Packet.search([("source_id.url", "in", list(source_urls))])
+        self.assertEqual(len(packets), 4)
+
+        action = Packet.action_record_recommended_metadata_only_owner_approval_for_sources()
+        self.assertEqual(action["res_model"], "l10n_am.ai.source.approval.packet")
+        self.assertEqual(set(action["domain"][0][2]), set(packets.ids))
+
+        packets.invalidate_recordset()
+        packets.action_evaluate_packet()
+
+        for packet in packets:
+            self.assertEqual(packet.owner_approval_status, "approved")
+            self.assertEqual(packet.state, "blocked")
+            self.assertIn("legal review", packet.approval_blockers)
+            self.assertIn("metadata-only", packet.approval_blockers)
+            self.assertIn("crawl policy is disabled", packet.approval_blockers)
+            self.assertIn("index policy is disabled", packet.approval_blockers)
+            self.assertEqual(packet.storage_policy, "metadata_only")
+            self.assertEqual(packet.crawl_policy, "disabled")
+            self.assertEqual(packet.index_policy, "disabled")
+            self.assertFalse(packet.source_write_applied)
+            self.assertEqual(packet.source_id.approval_status, "pending")
+            self.assertFalse(packet.source_id.crawl_allowed)
+            self.assertFalse(packet.source_id.index_allowed)
+            self.assertFalse(packet.crawl_attempted)
+            self.assertFalse(packet.index_attempted)
+            self.assertFalse(packet.model_calls_attempted)
+            self.assertFalse(packet.credentials_stored)
+            self.assertFalse(packet.accounting_record_mutation_allowed)
+            self.assertFalse(packet.journal_posting_allowed)
+            self.assertFalse(packet.filing_submission_allowed)
+            with self.assertRaises(UserError):
+                packet.action_apply_to_source()
 
     def test_ready_packet_applies_source_metadata_only(self):
         source = self.env["l10n_am.ai.source"].create({

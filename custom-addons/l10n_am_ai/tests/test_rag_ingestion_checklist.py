@@ -27,8 +27,46 @@ class TestArmeniaAIRAGIngestionChecklist(TransactionCase):
         for row in rows:
             self.assertFalse(row.safe_to_ingest)
             self.assertEqual(row.packet_state, "blocked")
-            self.assertEqual(row.next_action, "owner_approval")
+            if row.owner_approval_status == "approved":
+                self.assertEqual(row.next_action, "legal_review")
+            else:
+                self.assertEqual(row.next_action, "owner_approval")
             self.assertGreater(row.blocker_count, 0)
+            self.assertFalse(row.source_write_applied)
+            self.assertFalse(row.crawl_allowed)
+            self.assertFalse(row.index_allowed)
+            self.assertFalse(row.crawl_attempted)
+            self.assertFalse(row.index_attempted)
+            self.assertFalse(row.model_calls_attempted)
+            self.assertFalse(row.credentials_stored)
+            self.assertFalse(row.accounting_record_mutation_allowed)
+            self.assertFalse(row.journal_posting_allowed)
+            self.assertFalse(row.filing_submission_allowed)
+
+    def test_recommended_metadata_only_owner_approval_updates_checklist_next_action(self):
+        source_urls = {
+            "https://www.arlis.am",
+            "https://www.petekamutner.am",
+            "https://www.datalex.am",
+            "https://www.accountant.am",
+        }
+        self.env["l10n_am.ai.source.approval.packet"].action_record_recommended_metadata_only_owner_approval_for_sources()
+        self.env.flush_all()
+
+        rows = self.env["l10n_am.ai.rag.ingestion.checklist.line"].search([
+            ("url", "in", list(source_urls)),
+        ])
+
+        self.assertEqual(len(rows), 4)
+        for row in rows:
+            self.assertFalse(row.safe_to_ingest)
+            self.assertEqual(row.packet_state, "blocked")
+            self.assertEqual(row.owner_approval_status, "approved")
+            self.assertEqual(row.legal_review_status, "pending")
+            self.assertEqual(row.next_action, "legal_review")
+            self.assertEqual(row.storage_policy, "metadata_only")
+            self.assertEqual(row.crawl_policy, "disabled")
+            self.assertEqual(row.index_policy, "disabled")
             self.assertFalse(row.source_write_applied)
             self.assertFalse(row.crawl_allowed)
             self.assertFalse(row.index_allowed)

@@ -1,7 +1,7 @@
 # Odoo Armenia Tax/E-Invoice Answer Packet
 
-Generated: `2026-07-04T03:14:04.812565+00:00`
-Source sync check generated: `2026-07-04T03:13:49.797906+00:00`
+Generated: `2026-07-04T10:12:30.030196+00:00`
+Source sync check generated: `2026-07-04T10:04:12.251256+00:00`
 Overall status: `development_ready_blocked_by_owner_gates`
 Decision: `tax_einvoice_review`
 Recommended default: `keep_tax_and_einvoice_audit_only_until_cpa_src_review`

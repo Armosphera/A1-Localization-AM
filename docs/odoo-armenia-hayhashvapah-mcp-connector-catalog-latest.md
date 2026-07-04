@@ -1,15 +1,40 @@
 # Odoo Armenia HayHashvapah MCP Connector Catalog
 
-Generated: `2026-07-04T08:26:30.026541+00:00`
+Generated: `2026-07-04T16:33:00.498912+00:00`
 Schema: `odoo_armenia_hayhashvapah_mcp_connector_catalog.v1`
 Catalog status: `pass`
-Integration status: `blocked_pending_exact_mcp_contract`
+Integration status: `blocked_pending_exact_mcp_or_api_adapter_contract`
 
 ## Summary
 
-- Public references recorded: `5`
+- Public references recorded: `6`
 - Fiscal engine source repo pinned: `true`
 - Fiscal engine source repo: `https://github.com/SamStep74/A1-Localization-AM`
+- Owner-reported MCP available on SamStep74 GitHub: `true`
+- GitHub auth account: `Armosphera`
+- GitHub visible repo counts: `SamStep74 visible repos: 10; Armosphera visible repos: 20 (8 private, 12 public) with current GitHub auth.`
+- Private HayHashvapah MAX app repo discovered: `true`
+- Private HayHashvapah MAX app ref: `Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e`
+- Private app contains MCP server entrypoint: `false`
+- Private app tree path count: `302`
+- Private app MCP code-hit count: `0`
+- Private suite HayHashvapah app ref: `Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1`
+- Private suite HayHashvapah app path: `apps/hayhashvapah`
+- Private suite HayHashvapah app path count: `27`
+- API adapter candidate status: `blocked_pending_http_api_adapter_contract_review`
+- API adapter proposed transport: `http_api`
+- API adapter calls enabled: `false`
+- API endpoint contracts: `14`
+- API endpoint dry-run references: `8`
+- API endpoint blocked routes: `4`
+- API dry-run review status: `local_payload_endpoint_contract_review_ready`
+- API dry-run review default endpoints: `8`
+- API dry-run review stores response bodies: `false`
+- API adapter contract review status: `ready_for_owner_review_when_dry_run_ready`
+- API adapter contract review approval: `blocked_pending_owner_review`
+- API adapter contract review starts MCP: `false`
+- API adapter contract review clears owner gates: `false`
+- Current GitHub auth resolves exact MCP repo: `false`
 - MCP server repo discovered: `false`
 - Required MCP tools: `6`
 - Disabled-by-default MCP tools: `6`
@@ -27,6 +52,31 @@ Integration status: `blocked_pending_exact_mcp_contract`
 - Odoo payload tool contract reference present: `true`
 - Odoo fiscal source fields present: `true`
 - Odoo payload source lineage present: `true`
+- Odoo private app source fields present: `true`
+- Odoo private app payload lineage present: `true`
+- Odoo API adapter candidate model present: `true`
+- Odoo API adapter candidate views present: `true`
+- Odoo API adapter candidate seed count: `1`
+- Odoo API adapter no-call guard present: `true`
+- Odoo API adapter candidate tests present: `true`
+- Odoo API endpoint contract model present: `true`
+- Odoo API endpoint contract views present: `true`
+- Odoo API endpoint contract seed count: `14`
+- Odoo API endpoint contract no-call guard present: `true`
+- Odoo API endpoint contract tests present: `true`
+- Odoo API endpoint contract read-only access present: `true`
+- Odoo API dry-run review model present: `true`
+- Odoo API dry-run review views present: `true`
+- Odoo API dry-run review access present: `true`
+- Odoo API dry-run review safety fields: `14`
+- Odoo API dry-run review no-call guard present: `true`
+- Odoo API dry-run review tests present: `true`
+- Odoo API adapter contract review model present: `true`
+- Odoo API adapter contract review views present: `true`
+- Odoo API adapter contract review access present: `true`
+- Odoo API adapter contract review safety fields: `18`
+- Odoo API adapter contract review no-call guard present: `true`
+- Odoo API adapter contract review tests present: `true`
 - Odoo MCP payload schema: `odoo_armenia_hayhashvapah_einvoice_payload.v1`
 - Odoo MCP focused tests present: `true`
 - Odoo network-client hits: `0`
@@ -45,26 +95,144 @@ Integration status: `blocked_pending_exact_mcp_contract`
 | `hayhashvapah.taxservice.cancel` | `production_only` | `false` | Cancel or void a submitted package when the approved Tax Service flow allows it. |
 | `hayhashvapah.signature.verify` | `review` | `false` | Verify detached signature/certificate evidence without storing private keys. |
 
+## Private API Adapter Candidate
+
+- Candidate status: `blocked_pending_http_api_adapter_contract_review`
+- Repo: [Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e](https://github.com/Armosphera/A1-SMB-HH-HY-MAX)
+- Default branch: `main`
+- Head SHA: `4f1dac9bf4763b267e07ef5a222fdff95a307d6e`
+- Discovery observed at: `2026-07-04`
+- Discovery auth account: `Armosphera`
+- Discovery visible repo counts: `SamStep74 visible repos: 10; Armosphera visible repos: 20 (8 private, 12 public) with current GitHub auth.`
+- Tree path count: `302`
+- MCP code-hit count: `0`
+- Proposed transport: `http_api`
+- Contains MCP server entrypoint: `false`
+- Odoo model: `l10n_am.einvoice.api.adapter.candidate`
+- Seed XML ID: `l10n_am_einvoice.hayhashvapah_max_api_adapter_candidate`
+- Dry-run payload only: `true`
+- Requires owner/tool/credential/SRC review: `true` / `true` / `true` / `true`
+- Calls enabled: `false`
+- Connects to taxservice.am: `false`
+- Stores credentials/private keys: `false` / `false`
+- Signs/submits/posts/creates records: `false` / `false` / `false` / `false`
+
+Endpoint contracts:
+
+| Method | Route | Role | Adapter Use | Review | Dry-run Ref | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GET` | `/healthz` | `health_check` | `candidate_dry_run_reference` | `contract_review_required` | `true` | `src/app.ts:129` |
+| `GET` | `/readyz` | `health_check` | `candidate_dry_run_reference` | `contract_review_required` | `true` | `src/app.ts:130` |
+| `GET` | `/docs` | `openapi_docs` | `candidate_dry_run_reference` | `contract_review_required` | `true` | `src/app.ts:57-92` |
+| `GET` | `/api/invoices` | `invoice_read` | `future_read_only_review` | `contract_review_required` | `true` | `src/modules/invoices/routes.ts:68` |
+| `GET` | `/api/invoices/:id` | `invoice_read` | `future_read_only_review` | `contract_review_required` | `true` | `src/modules/invoices/routes.ts:85` |
+| `POST` | `/api/invoices` | `invoice_state_change` | `blocked_state_change` | `blocked_unsafe_for_odoo` | `false` | `src/modules/invoices/routes.ts:98` |
+| `POST` | `/api/invoices/:id/approve` | `invoice_state_change` | `blocked_state_change` | `blocked_unsafe_for_odoo` | `false` | `src/modules/invoices/routes.ts:114` |
+| `POST` | `/api/invoices/:id/send` | `invoice_state_change` | `blocked_state_change` | `blocked_unsafe_for_odoo` | `false` | `src/modules/invoices/routes.ts:127` |
+| `GET` | `/api/invoices/export.csv` | `invoice_export` | `future_read_only_review` | `contract_review_required` | `false` | `src/modules/invoices/routes.ts:279` |
+| `GET` | `/api/tax-codes` | `tax_reference` | `future_read_only_review` | `contract_review_required` | `true` | `src/modules/tax/routes.ts:42` |
+| `GET` | `/api/reports/trial-balance` | `report_read` | `future_read_only_review` | `contract_review_required` | `true` | `src/modules/reports/routes.ts:190` |
+| `GET` | `/api/reports/vat-return` | `report_read` | `future_read_only_review` | `contract_review_required` | `true` | `src/modules/reports/routes.ts:309` |
+| `GET` | `/api/api-keys/scopes` | `credential_admin` | `metadata_only` | `contract_review_required` | `false` | `src/modules/apikeys/routes.ts:88` |
+| `POST` | `/api/api-keys` | `credential_admin` | `blocked_secret_flow` | `blocked_unsafe_for_odoo` | `false` | `src/modules/apikeys/routes.ts:100` |
+
+Private API app paths:
+
+- `package.json`
+- `README.md`
+- `src/server.ts`
+- `src/app.ts`
+- `src/modules/ai/routes.ts`
+- `src/lib/rag.ts`
+- `.env.example`
+
+## API Dry-Run Review
+
+- Review status: `local_payload_endpoint_contract_review_ready`
+- Odoo model: `l10n_am.einvoice.api.dry.run.review`
+- Odoo action: `l10n_am_einvoice.einvoice_api_dry_run_review_action`
+- Request action method: `action_prepare_api_dry_run_review`
+- Default endpoint count: `8`
+- Default endpoint policy: `safe_for_dry_run_prepare_only`
+- Payload schema: `odoo_armenia_hayhashvapah_einvoice_payload.v1`
+- Payload storage policy: `checksum_only_review_record`
+- Response storage policy: `no_response_body_storage`
+- Ready state: `ready_for_contract_review`
+- Calls private API/MCP/taxservice: `false` / `false` / `false`
+- Stores credentials/private keys/response body: `false` / `false` / `false`
+- Signs/submits/posts/creates records: `false` / `false` / `false` / `false`
+
 ## Public References
 
 - [A1-Localization-AM fiscal engine](https://github.com/SamStep74/A1-Localization-AM): Reusable Armenian fiscal engine shared by A1 Suite and HayHashvapah; contains chart, VAT return, payroll, and e-invoice export logic.
 - [A1-Localization-AM e-invoice export engine](https://github.com/SamStep74/A1-Localization-AM/blob/main/src/einvoice.js): HayHashvapah-lineage e-invoice structural export and validation namespace urn:hayhashvapah:einvoice:1.
 - [A1 Suite SRC state integration stub](https://github.com/SamStep74/A1-Suite-Local-ANT/blob/main/server/stateIntegrations/src.js): Reference prepare/send/status/cancel/signature-verification shape for SRC VAT return and e-invoice integration, with production send blocked.
+- [A1 Platform HayHashvapah product importer](https://github.com/SamStep74/A1-Platform/blob/main/src/product-importers/hayhashvapah.js): Public SamStep74 HayHashvapah product/import surface. It supports source-lineage discovery, but is not by itself an approved runnable MCP server contract.
 - [Armenian Tax Service e-invoice portal](https://e-invoice.taxservice.am/invoice-homepage/): Official external e-invoice portal target; live use requires client account/certificate.
 - [Armenian Tax Service e-invoice user guide](https://e-invoice.taxservice.am/help/eInvoicingUserGuide.pdf): Field and operator-process reference before any production connector contract is approved.
 
 ## GitHub Discovery
 
-- Owner searched: `SamStep74`
+- Owner searched: `SamStep74, Armosphera`
 - Observed at: `2026-07-04`
-- Method: `authenticated_gh_repo_list_and_search`
+- Method: `authenticated gh repo list/search/code/tree probes`
+- Auth account: `Armosphera`
+- Visible repo counts: `SamStep74 visible repos: 10; Armosphera visible repos: 20 (8 private, 12 public) with current GitHub auth.`
+- SamStep74 visible repo count: `10`
+- Armosphera visible/private/public repo counts: `20` / `8` / `12`
 - Fiscal engine repo discovered: `true`
 - Fiscal engine repo: [SamStep74/A1-Localization-AM@main](https://github.com/SamStep74/A1-Localization-AM)
+- Owner-reported MCP available on SamStep74 GitHub: `true`
+- Owner-reported detail: Sam reported that HayHashvapah MCP is available on SamStep74 GitHub, then instructed Codex to search private SamStep74/Armosphera repos.
+- Private HayHashvapah app repo discovered: `true`
+- Private HayHashvapah app repo: [Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e](https://github.com/Armosphera/A1-SMB-HH-HY-MAX)
+- Private HayHashvapah app contains MCP server entrypoint: `false`
+- Private HayHashvapah app tree path count: `302`
+- Private HayHashvapah app MCP code-hit count: `0`
+- Current GitHub auth resolves exact MCP repo: `false`
+- Exact MCP repo URL required: `true`
+- Access follow-up: The current GitHub token can read the private HayHashvapah MAX application repo. If a separate runnable MCP server exists, provide/grant access to its exact URL, branch/ref, and server path. If the private app is the intended target, approve an HTTP/API adapter contract instead of treating it as MCP.
 - MCP server repo discovered: `false`
-- Conclusion: The public SamStep74 repository evidence pins the HayHashvapah-lineage fiscal/e-invoice source engine, but does not identify a runnable MCP server repository, transport, or tool contract.
+- Conclusion: Authenticated private-repo discovery found the Armosphera HayHashvapah MAX app repository and its API entrypoints, but did not identify an explicit runnable MCP server repository/path, transport, or reviewed tool contract.
+
+Visible HayHashvapah surfaces:
+
+- https://github.com/SamStep74/A1-Localization-AM
+- https://github.com/SamStep74/A1-Platform
+- https://github.com/SamStep74/A1-Suite-Local-ANT
+- https://github.com/Armosphera/A1-SMB-HH-HY-MAX
+- https://github.com/Armosphera/A1-Suite-Local-MAX
+
+Private HayHashvapah app paths inspected:
+
+- `package.json`
+- `README.md`
+- `src/server.ts`
+- `src/app.ts`
+- `src/modules/ai/routes.ts`
+- `src/lib/rag.ts`
+- `.env.example`
+
+Direct MCP repo probes:
+
+- `SamStep74/hayhashvapah-mcp` via `gh repo view`: `repository_not_resolved`; resolved `false`
+- `SamStep74/hayhashvapah_mcp` via `gh repo view`: `repository_not_resolved`; resolved `false`
+- `SamStep74/hayhashvapah` via `gh repo view`: `repository_not_resolved`; resolved `false`
+- `Armosphera/hayhashvapah-mcp` via `gh repo view`: `repository_not_resolved`; resolved `false`
+- `Armosphera/hayhashvapah_mcp` via `gh repo view`: `repository_not_resolved`; resolved `false`
+- `Armosphera/hayhashvapah` via `gh repo view`: `repository_not_resolved`; resolved `false`
+
+GitHub search probes:
+
+- `hayhashvapah mcp owner:SamStep74 owner:Armosphera`: `0` result(s); no_code_hits_for_exact_mcp_phrase
+- `hayhashvapah`: `20` result(s); SamStep74/A1-Localization-AM; SamStep74/A1-Platform; Armosphera/A1-SMB-HH-HY-MAX private repo confirmed separately by tree/API read
+- `mcp repo:Armosphera/A1-SMB-HH-HY-MAX`: `0` result(s); no explicit MCP code-search hits in the private HayHashvapah MAX app
+- `tree repo:Armosphera/A1-Suite-Local-MAX apps/hayhashvapah`: `27` result(s); private suite contains a HayHashvapah product app and integration routes, but no explicit MCP server path
 
 Relevant paths:
 
+- `README.md`
+- `INTEGRATION.md`
 - `src/einvoice.js`
 - `src/localization.js`
 - `src/vatReturn.js`
@@ -89,6 +257,7 @@ Relevant paths:
 | --- | --- |
 | `current_odoo_einvoice_has_no_network_client` | `pass` |
 | `current_odoo_einvoice_safety_present` | `pass` |
+| `github_discovery_snapshot_present` | `pass` |
 | `github_fiscal_engine_source_pinned` | `pass` |
 | `hayhashvapah_export_reference_recorded` | `pass` |
 | `live_taxservice_submission_blocked` | `pass` |
@@ -102,6 +271,13 @@ Relevant paths:
 | `odoo_mcp_payload_contract_present` | `pass` |
 | `odoo_mcp_tool_contract_register_present` | `pass` |
 | `odoo_mcp_tool_contract_schema_guard_present` | `pass` |
+| `owner_reported_mcp_availability_recorded` | `pass` |
+| `private_hayhashvapah_api_adapter_candidate_present` | `pass` |
+| `private_hayhashvapah_api_adapter_contract_review_surface_present` | `pass` |
+| `private_hayhashvapah_api_adapter_no_call_guard_present` | `pass` |
+| `private_hayhashvapah_api_dry_run_review_surface_present` | `pass` |
+| `private_hayhashvapah_api_endpoint_contract_no_call_guard_present` | `pass` |
+| `private_hayhashvapah_api_endpoint_contract_register_present` | `pass` |
 | `public_reference_urls_recorded` | `pass` |
 | `tax_einvoice_review_package_present` | `pass` |
 | `taxservice_reference_recorded` | `pass` |
@@ -110,5 +286,6 @@ Relevant paths:
 
 - This package reads local Odoo files and records public reference URLs only.
 - It does not start or call an MCP server.
+- It does not call the private HayHashvapah MAX API.
 - It does not connect to taxservice.am, sign, submit, cancel, or poll e-invoices.
 - It does not read credentials, store private keys, create records, post journals, or file tax returns.

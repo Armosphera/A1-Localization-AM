@@ -48,9 +48,9 @@ QUESTION_METADATA = {
         "answer_kind": "selection",
     },
     "primary_copilot_path": {
-        "question": "Which path should be primary: Enterprise bridge, Community RAG fallback, or hybrid review?",
-        "guidance": "Use enterprise_bridge, community_rag_fallback, hybrid_review, or blocked.",
-        "example_answer": "community_rag_fallback",
+        "question": "Which path should be primary: Enterprise bridge, Community RAG primary, or hybrid review?",
+        "guidance": "Use enterprise_bridge, community_rag_primary, community_rag_fallback, hybrid_review, or blocked.",
+        "example_answer": "community_rag_primary",
         "answer_kind": "selection",
     },
     "fallback_embedding_model": {
@@ -116,7 +116,7 @@ def _evidence_summary(evidence: dict) -> str:
         f"fallback embedding={rag_proof.get('latest_embedding_model_id') or 'none'}; "
         f"fallback generation={rag_proof.get('latest_generation_model_id') or 'none'}; "
         f"ready AI sources/backends={sources.get('ready', 0)}/{backends.get('ready', 0)}; "
-        "next: choose_enterprise_bridge_or_community_rag_fallback"
+        "next: community_rag_primary_selected_provider_activation_blocked"
     )
 
 
@@ -161,11 +161,11 @@ def build_packet(sync_check: dict | None = None) -> dict:
         "source_owner_decision_packet_generated_at": owner_packet.get("generated_at", ""),
         "overall_status": sync_check.get("evaluation", {}).get("overall", "unknown"),
         "decision_id": decision.get("id", DECISION_ID),
-        "title": decision.get("title", "Choose Enterprise AI bridge or Community RAG fallback"),
+        "title": decision.get("title", "Choose Enterprise AI bridge or Community RAG primary"),
         "question": decision.get("question", ""),
         "recommended_default": decision.get(
             "recommended_default",
-            "community_rag_fallback_until_enterprise_contract_confirmed",
+            "community_rag_primary",
         ),
         "blocking_gates": list(decision.get("blocked_gates") or []),
         "gate_names": list(decision.get("gate_names") or []),
@@ -182,7 +182,7 @@ def build_packet(sync_check: dict | None = None) -> dict:
         "live_evidence": live_evidence,
         "answer_template": {
             "decision_id": decision.get("id", DECISION_ID),
-            "title": decision.get("title", "Choose Enterprise AI bridge or Community RAG fallback"),
+            "title": decision.get("title", "Choose Enterprise AI bridge or Community RAG primary"),
             "source_kind": "operator_supplied",
             "blocking_gates": list(decision.get("blocked_gates") or []),
             "answers": {key: "" for key in answer_keys},

@@ -3,7 +3,7 @@
 
 The package answers the practical AI path question for the Armenia
 localization: can the project choose lawful Odoo Enterprise/Odoo Online AI, the
-Community Armenian RAG fallback, or a hybrid review path, and what still blocks
+Community Armenian RAG primary path, or a hybrid review path, and what still blocks
 activation. It reads only local seed files and generated metadata evidence. It
 does not activate providers, store credentials, call models, crawl sources,
 index content, create snippets, or mutate Odoo/accounting records.
@@ -318,7 +318,7 @@ def build_package(root: Path) -> dict:
         "path_choices": choices,
         "operator_choice": {
             "ready_choices": [row["path"] for row in choices if row["locally_seeded"]],
-            "recommended_default": "community_rag_fallback_until_enterprise_contract_confirmed",
+            "recommended_default": "community_rag_primary",
             "allowed_values": [row["path"] for row in choices],
             "answer_key": "primary_copilot_path",
             "next_answer_packet": AI_COPILOT_PATH_PACKET_JSON,

@@ -3,11 +3,10 @@
   "answered_key_count": 0,
   "applies_source_policy": false,
   "approves_sources": false,
-  "blocking_gates": [
-    "ai_rag_activation_gate"
-  ],
+  "blocking_gates": [],
   "calls_external_services": false,
   "clears_owner_gates": false,
+  "crawl_policy_allows_use": false,
   "crawl_policy_present": false,
   "crawls_sources": false,
   "creates_odoo_records": false,
@@ -18,6 +17,7 @@
   "files_submissions": false,
   "header_error_count": 0,
   "header_errors": [],
+  "index_policy_allows_use": false,
   "index_policy_present": false,
   "indexes_sources": false,
   "missing_key_count": 10,
@@ -34,8 +34,9 @@
     "exceptions_or_required_changes"
   ],
   "named_source_approval_count": 0,
+  "named_source_use_allowed_count": 0,
   "owner_notes_present": false,
-  "payload_hash": "8d1d8eaf8cad91deb82bd813fea93feeab322c1b770970ce2f41bcb4965527ae",
+  "payload_hash": "8d6e8b5d0c9442e3d42fdfb28e89396ebdbe60bdafd5f282c0a8b73c7a4dfe55",
   "payload_path": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-rag-source-policy-answer-packet-latest.json",
   "payload_stored": false,
   "policy_status_count": 0,
@@ -58,6 +59,7 @@
   "ready_for_rag_activation_review": false,
   "ready_for_source_policy_review": false,
   "reviewer_present": false,
+  "robots_policy_allows_use": false,
   "robots_policy_present": false,
   "runs_model_calls": false,
   "source_approval_answered_key_count": 0,
@@ -71,6 +73,7 @@
   ],
   "source_approval_required_key_count": 5,
   "source_kind": "operator_supplied",
+  "storage_policy_allows_use": false,
   "storage_policy_present": false,
   "stores_credentials": false,
   "stores_filled_answer_bodies": false,
@@ -79,6 +82,6 @@
   "unknown_key_count": 0,
   "unknown_keys": [],
   "updates_ai_sources": false,
-  "validated_at": "2026-07-04T03:34:54.845439+00:00",
+  "validated_at": "2026-07-04T15:18:03.555387+00:00",
   "validation_status": "missing_answers"
 }

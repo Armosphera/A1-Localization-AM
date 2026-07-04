@@ -38,6 +38,15 @@ SOURCE_REFERENCE_KEYS = {
     "approval_phrase",
 }
 
+CHART_SOURCE_REVIEW_APPROVAL_VALUES = {
+    "approved_for_review",
+    "approved_for_pilot",
+}
+
+CHART_SOURCE_APPLY_APPROVAL_VALUES = {
+    "approved_for_pilot",
+}
+
 
 def _value_present(value) -> bool:
     if value is None:
@@ -112,6 +121,8 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         "evidence_present": False,
         "owner_notes_present": False,
         "approval_status_present": False,
+        "approval_status_allows_source_review": False,
+        "approval_status_allows_source_apply": False,
         "approval_phrase_present": False,
         "source_references_present": False,
         "approved_chart_version_present": False,
@@ -176,6 +187,9 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
     evidence_present = _value_present(answer_template.get("evidence"))
     owner_notes_present = _value_present(answer_template.get("owner_notes"))
     approval_status_present = _value_present(answers.get("approval_status"))
+    approval_status = _text(answers.get("approval_status"))
+    approval_status_allows_source_review = approval_status in CHART_SOURCE_REVIEW_APPROVAL_VALUES
+    approval_status_allows_source_apply = approval_status in CHART_SOURCE_APPLY_APPROVAL_VALUES
     approval_phrase_present = _value_present(answers.get("approval_phrase"))
     source_references_present = _value_present(answers.get("source_references"))
     approved_chart_version_present = _value_present(answers.get("approved_chart_version"))
@@ -197,11 +211,13 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         and source_references_present
         and approved_chart_version_present
         and approval_status_present
+        and approval_status_allows_source_review
     )
     ready_for_chart_source_apply_review = (
         ready_for_chart_source_review
         and not source_missing
         and approval_phrase_present
+        and approval_status_allows_source_apply
     )
 
     return {
@@ -221,6 +237,8 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         "evidence_present": evidence_present,
         "owner_notes_present": owner_notes_present,
         "approval_status_present": approval_status_present,
+        "approval_status_allows_source_review": approval_status_allows_source_review,
+        "approval_status_allows_source_apply": approval_status_allows_source_apply,
         "approval_phrase_present": approval_phrase_present,
         "source_references_present": source_references_present,
         "approved_chart_version_present": approved_chart_version_present,
@@ -251,6 +269,14 @@ def render_markdown(result: dict) -> str:
             f"`{result['source_reference_required_key_count']}`."
         ),
         f"Evidence present: `{str(result['evidence_present']).lower()}`",
+        (
+            "Approval status allows source review: "
+            f"`{str(result['approval_status_allows_source_review']).lower()}`"
+        ),
+        (
+            "Approval status allows source apply: "
+            f"`{str(result['approval_status_allows_source_apply']).lower()}`"
+        ),
         f"Approval phrase present: `{str(result['approval_phrase_present']).lower()}`",
         f"Ready for accountant review: `{str(result['ready_for_accountant_review']).lower()}`",
         f"Ready for chart source review: `{str(result['ready_for_chart_source_review']).lower()}`",

@@ -872,6 +872,36 @@ class ArmeniaExternalSourceProfile(models.Model):
             },
         }
 
+    def action_open_pair_preflight_wizard(self):
+        self.ensure_one()
+        if self.import_mode != "both":
+            raise UserError(_("Paired TB/GL preflight requires a source profile with import mode set to both."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External TB/GL Pair Preflight"),
+            "res_model": "l10n_am.external.file.pair.preflight.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_profile_id": self.id,
+            },
+        }
+
+    def action_open_pair_import_wizard(self):
+        self.ensure_one()
+        if self.import_mode != "both":
+            raise UserError(_("Paired TB/GL import requires a source profile with import mode set to both."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External TB/GL Pair Import"),
+            "res_model": "l10n_am.external.file.pair.import.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_profile_id": self.id,
+            },
+        }
+
     def _ensure_manual_import_allowed(self, import_kind):
         self.ensure_one()
         if import_kind not in self._get_import_kinds_for_column_maps():
@@ -923,6 +953,1168 @@ class ArmeniaExternalSourceProfile(models.Model):
         if profiles:
             profiles.invalidate_recordset()
         return True
+
+
+class ArmeniaExternalCanonicalExportRequest(models.Model):
+    _name = "l10n_am.external.canonical.export.request"
+    _description = "Armenia External Canonical Export Request"
+    _order = "dataset_owner, name, id"
+
+    name = fields.Char(required=True)
+    active = fields.Boolean(default=True)
+    dataset_owner = fields.Char(required=True, default="Armosphera LLC")
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        required=True,
+        default="armenian_software",
+        readonly=True,
+    )
+    import_mode = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        required=True,
+        default="both",
+        readonly=True,
+    )
+    request_status = fields.Selection(
+        [
+            ("ready_for_source_system_export", "Ready for source-system export"),
+            ("waiting_for_source_system_export", "Waiting for source-system export"),
+            ("blocked_until_export_contract_review", "Blocked until export contract review"),
+        ],
+        required=True,
+        default="ready_for_source_system_export",
+        readonly=True,
+    )
+    production_status = fields.Selection(
+        [
+            ("blocked_until_private_exports_preflight_and_review_pass", "Blocked until private preflight and review pass"),
+            ("development_request_ready", "Development request ready"),
+            ("production_ready", "Production ready"),
+        ],
+        required=True,
+        default="blocked_until_private_exports_preflight_and_review_pass",
+        readonly=True,
+    )
+    canonical_export_request_path = fields.Char(readonly=True)
+    trial_balance_template_path = fields.Char(readonly=True)
+    general_ledger_template_path = fields.Char(readonly=True)
+    trial_balance_filename_pattern = fields.Char(readonly=True)
+    general_ledger_filename_pattern = fields.Char(readonly=True)
+    expected_file_format = fields.Char(default="CSV", readonly=True)
+    expected_delimiter = fields.Char(default=",", readonly=True)
+    expected_encoding = fields.Char(default="UTF-8", readonly=True)
+    requires_closed_period = fields.Boolean(default=True, readonly=True)
+    trial_balance_required_header_count = fields.Integer(default=8, readonly=True)
+    general_ledger_required_header_count = fields.Integer(default=10, readonly=True)
+    required_file_count = fields.Integer(default=2, readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_row_values = fields.Boolean(readonly=True)
+    stores_numeric_totals = fields.Boolean(readonly=True)
+    stores_partner_names = fields.Boolean(readonly=True)
+    can_import_now = fields.Boolean(readonly=True)
+    can_clear_freshness_gate = fields.Boolean(readonly=True)
+    can_publish_reports = fields.Boolean(readonly=True)
+    can_post_journals = fields.Boolean(readonly=True)
+    next_action = fields.Text(readonly=True)
+    safety_message = fields.Text(readonly=True)
+    notes = fields.Text(readonly=True)
+
+    @api.constrains(
+        "stores_source_rows",
+        "stores_row_values",
+        "stores_numeric_totals",
+        "stores_partner_names",
+        "can_import_now",
+        "can_clear_freshness_gate",
+        "can_publish_reports",
+        "can_post_journals",
+    )
+    def _check_canonical_export_request_safety(self):
+        for request in self:
+            unsafe = [
+                request.stores_source_rows,
+                request.stores_row_values,
+                request.stores_numeric_totals,
+                request.stores_partner_names,
+                request.can_import_now,
+                request.can_clear_freshness_gate,
+                request.can_publish_reports,
+                request.can_post_journals,
+            ]
+            if any(unsafe):
+                raise ValidationError(_(
+                    "Canonical export requests are source-system handoffs only and cannot store "
+                    "source rows, row values, amount totals, partner names, import readiness, "
+                    "freshness clearance, report publication, or journal posting flags."
+                ))
+
+    @api.constrains(
+        "required_file_count",
+        "trial_balance_required_header_count",
+        "general_ledger_required_header_count",
+    )
+    def _check_canonical_export_request_counts(self):
+        for request in self:
+            if (
+                request.required_file_count < 0
+                or request.trial_balance_required_header_count < 0
+                or request.general_ledger_required_header_count < 0
+            ):
+                raise ValidationError(_("Canonical export request counters cannot be negative."))
+            if request.import_mode == "both" and request.required_file_count < 2:
+                raise ValidationError(_("Canonical TB/GL export requests require both files."))
+
+    def action_open_source_profile(self):
+        self.ensure_one()
+        if not self.profile_id:
+            raise UserError(_("This canonical export request is not linked to an external source profile."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Source Profile"),
+            "res_model": "l10n_am.external.source.profile",
+            "res_id": self.profile_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_private_export_receipts(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Export Receipts"),
+            "res_model": "l10n_am.external.private.export.receipt",
+            "view_mode": "list,form",
+            "domain": [("canonical_export_request_id", "=", self.id)],
+            "context": {"default_canonical_export_request_id": self.id},
+            "target": "current",
+        }
+
+
+class ArmeniaExternalPrivateExportReceipt(models.Model):
+    _name = "l10n_am.external.private.export.receipt"
+    _description = "Armenia External Private Export Receipt"
+    _order = "dataset_owner, name, id"
+
+    name = fields.Char(required=True)
+    active = fields.Boolean(default=True)
+    dataset_owner = fields.Char(required=True, default="Armosphera LLC")
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    canonical_export_request_id = fields.Many2one(
+        "l10n_am.external.canonical.export.request",
+        readonly=True,
+    )
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        required=True,
+        default="armenian_software",
+        readonly=True,
+    )
+    import_mode = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        required=True,
+        default="both",
+        readonly=True,
+    )
+    receipt_status = fields.Selection(
+        [
+            ("waiting_for_private_exports", "Waiting for private exports"),
+            ("waiting_for_complete_private_export_pair", "Waiting for complete export pair"),
+            ("private_exports_ready_for_guarded_import_review", "Ready for guarded import review"),
+            ("blocked_private_export_preflight_failed", "Blocked by private export preflight"),
+        ],
+        required=True,
+        default="waiting_for_private_exports",
+        readonly=True,
+    )
+    canonical_export_request_path = fields.Char(readonly=True)
+    preflight_json_path = fields.Char(readonly=True)
+    preflight_markdown_path = fields.Char(readonly=True)
+    required_file_count = fields.Integer(default=2, readonly=True)
+    supplied_file_count = fields.Integer(readonly=True)
+    missing_file_count = fields.Integer(default=2, readonly=True)
+    header_ready_count = fields.Integer(readonly=True)
+    sample_ready_count = fields.Integer(readonly=True)
+    can_proceed_to_guarded_import_review = fields.Boolean(readonly=True)
+    can_import_now = fields.Boolean(readonly=True)
+    can_clear_freshness_gate = fields.Boolean(readonly=True)
+    can_publish_reports = fields.Boolean(readonly=True)
+    can_post_journals = fields.Boolean(readonly=True)
+    odoo_pair_preflight_status = fields.Selection(
+        [
+            ("waiting_for_odoo_pair_preflight", "Waiting for Odoo pair preflight"),
+            ("odoo_pair_preflight_ready", "Odoo pair preflight ready"),
+            ("blocked_odoo_pair_preflight_failed", "Blocked by Odoo pair preflight"),
+        ],
+        default="waiting_for_odoo_pair_preflight",
+        readonly=True,
+    )
+    odoo_pair_preflight_ready = fields.Boolean(readonly=True)
+    odoo_pair_preflight_header_ready_count = fields.Integer(readonly=True)
+    odoo_pair_preflight_sample_ready_count = fields.Integer(readonly=True)
+    odoo_pair_preflight_error_count = fields.Integer(readonly=True)
+    odoo_pair_preflight_warning_count = fields.Integer(readonly=True)
+    odoo_pair_preflight_summary = fields.Text(readonly=True)
+    review_batch_ids = fields.One2many(
+        "l10n_am.external.import.batch",
+        "private_export_receipt_id",
+        readonly=True,
+    )
+    private_export_request_line_ids = fields.One2many(
+        "l10n_am.external.private.export.request.line",
+        "receipt_id",
+        readonly=True,
+    )
+    review_batch_count = fields.Integer(compute="_compute_review_batch_count", readonly=True)
+    public_pending_receipt = fields.Boolean(default=True, readonly=True)
+    reads_private_files = fields.Boolean(readonly=True)
+    stores_full_private_paths = fields.Boolean(readonly=True)
+    stores_private_file_names = fields.Boolean(readonly=True)
+    stores_private_file_hashes = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_row_values = fields.Boolean(readonly=True)
+    stores_numeric_totals = fields.Boolean(readonly=True)
+    stores_partner_names = fields.Boolean(readonly=True)
+    next_action_code = fields.Selection(
+        [
+            ("export_canonical_pair", "Export canonical TB/GL pair"),
+            ("run_private_preflight", "Run private export preflight"),
+            ("run_odoo_pair_preflight", "Run Odoo pair preflight"),
+            ("run_guarded_pair_import", "Run guarded pair import"),
+            ("review_private_export_errors", "Review private export errors"),
+            ("review_odoo_pair_preflight_errors", "Review Odoo pair preflight errors"),
+        ],
+        required=True,
+        default="export_canonical_pair",
+        readonly=True,
+    )
+    next_action = fields.Text(readonly=True)
+    safety_message = fields.Text(readonly=True)
+    notes = fields.Text(readonly=True)
+
+    @api.constrains(
+        "can_import_now",
+        "can_clear_freshness_gate",
+        "can_publish_reports",
+        "can_post_journals",
+        "odoo_pair_preflight_ready",
+        "stores_full_private_paths",
+        "stores_source_rows",
+        "stores_row_values",
+        "stores_numeric_totals",
+        "stores_partner_names",
+    )
+    def _check_private_receipt_safety(self):
+        for receipt in self:
+            unsafe = [
+                receipt.can_import_now,
+                receipt.can_clear_freshness_gate,
+                receipt.can_publish_reports,
+                receipt.can_post_journals,
+                receipt.stores_full_private_paths,
+                receipt.stores_source_rows,
+                receipt.stores_row_values,
+                receipt.stores_numeric_totals,
+                receipt.stores_partner_names,
+            ]
+            if any(unsafe):
+                raise ValidationError(_(
+                    "Private export receipts are metadata-only evidence and cannot mark imports, "
+                    "freshness, report publication, journal posting, rows, values, "
+                    "amount totals, or partner names as stored/ready."
+                ))
+            if receipt.odoo_pair_preflight_ready and receipt.odoo_pair_preflight_status != "odoo_pair_preflight_ready":
+                raise ValidationError(_("Odoo pair preflight readiness must match the ready status."))
+            if receipt.odoo_pair_preflight_status == "odoo_pair_preflight_ready" and not receipt.odoo_pair_preflight_ready:
+                raise ValidationError(_("Ready Odoo pair preflight receipts must set the readiness flag."))
+
+    @api.constrains("required_file_count", "supplied_file_count", "missing_file_count")
+    def _check_private_receipt_counts(self):
+        for receipt in self:
+            if receipt.required_file_count < 0 or receipt.supplied_file_count < 0 or receipt.missing_file_count < 0:
+                raise ValidationError(_("Private export receipt counters cannot be negative."))
+            if receipt.supplied_file_count + receipt.missing_file_count != receipt.required_file_count:
+                raise ValidationError(_("Private export receipt supplied/missing counts must match required files."))
+
+    @api.constrains(
+        "odoo_pair_preflight_header_ready_count",
+        "odoo_pair_preflight_sample_ready_count",
+        "odoo_pair_preflight_error_count",
+        "odoo_pair_preflight_warning_count",
+    )
+    def _check_odoo_pair_preflight_counts(self):
+        for receipt in self:
+            counters = [
+                receipt.odoo_pair_preflight_header_ready_count,
+                receipt.odoo_pair_preflight_sample_ready_count,
+                receipt.odoo_pair_preflight_error_count,
+                receipt.odoo_pair_preflight_warning_count,
+            ]
+            if any(counter < 0 for counter in counters):
+                raise ValidationError(_("Odoo pair preflight counters cannot be negative."))
+            if receipt.odoo_pair_preflight_header_ready_count > receipt.required_file_count:
+                raise ValidationError(_("Odoo pair preflight header-ready count cannot exceed required files."))
+            if receipt.odoo_pair_preflight_sample_ready_count > receipt.required_file_count:
+                raise ValidationError(_("Odoo pair preflight sample-ready count cannot exceed required files."))
+
+    @api.depends("review_batch_ids")
+    def _compute_review_batch_count(self):
+        for receipt in self:
+            receipt.review_batch_count = len(receipt.review_batch_ids)
+
+    @api.model
+    def action_prepare_armosphera_private_export_receipts(self):
+        """Attach no-row private export receipts to real Armosphera intake profiles."""
+        Profile = self.env["l10n_am.external.source.profile"].sudo()
+        Request = self.env["l10n_am.external.canonical.export.request"].sudo()
+        Receipt = self.sudo()
+        profiles = Profile.search([
+            ("active", "=", True),
+            ("source_family", "=", "armenian_software"),
+            ("import_mode", "=", "both"),
+            ("source_of_record_role", "=", "primary_external"),
+            ("name", "ilike", "Armosphera LLC TB/GL export"),
+        ])
+        for profile in profiles:
+            request = Request.search([
+                ("dataset_owner", "=", "Armosphera LLC"),
+                ("profile_id", "=", profile.id),
+                ("source_family", "=", "armenian_software"),
+                ("import_mode", "=", "both"),
+            ], limit=1)
+            request_values = self._armosphera_canonical_export_request_values(profile)
+            if request:
+                request.write({
+                    key: value
+                    for key, value in request_values.items()
+                    if key not in ("name", "profile_id")
+                })
+            else:
+                request = Request.create(request_values)
+
+            receipt = Receipt.search([
+                ("dataset_owner", "=", "Armosphera LLC"),
+                ("profile_id", "=", profile.id),
+                ("source_family", "=", "armenian_software"),
+                ("import_mode", "=", "both"),
+            ], limit=1)
+            receipt_values = self._armosphera_private_export_receipt_values(profile, request)
+            if receipt:
+                receipt.write({
+                    key: value
+                    for key, value in receipt_values.items()
+                    if key not in ("name", "profile_id")
+                })
+            else:
+                Receipt.create(receipt_values)
+        return True
+
+    @api.model
+    def _armosphera_canonical_export_request_values(self, profile):
+        return {
+            "name": _("Armosphera LLC canonical TB/GL export request - %(profile)s", profile=profile.name),
+            "active": True,
+            "dataset_owner": "Armosphera LLC",
+            "profile_id": profile.id,
+            "source_family": "armenian_software",
+            "import_mode": "both",
+            "request_status": "ready_for_source_system_export",
+            "production_status": "blocked_until_private_exports_preflight_and_review_pass",
+            "canonical_export_request_path": "docs/odoo-armenia-armosphera-canonical-export-request-latest.json",
+            "trial_balance_template_path": "docs/odoo-armenia-armosphera-canonical-trial-balance-template.csv",
+            "general_ledger_template_path": "docs/odoo-armenia-armosphera-canonical-general-ledger-template.csv",
+            "trial_balance_filename_pattern": "armosphera_llc_trial_balance_YYYY-MM-DD.csv",
+            "general_ledger_filename_pattern": "armosphera_llc_general_ledger_YYYY-MM-DD.csv",
+            "expected_file_format": "CSV",
+            "expected_delimiter": ",",
+            "expected_encoding": "UTF-8",
+            "requires_closed_period": True,
+            "trial_balance_required_header_count": 8,
+            "general_ledger_required_header_count": 10,
+            "required_file_count": 2,
+            "stores_source_rows": False,
+            "stores_row_values": False,
+            "stores_numeric_totals": False,
+            "stores_partner_names": False,
+            "can_import_now": False,
+            "can_clear_freshness_gate": False,
+            "can_publish_reports": False,
+            "can_post_journals": False,
+            "next_action": _(
+                "Export one closed-period trial balance CSV and one closed-period general ledger CSV "
+                "from the source accounting system for this Armosphera source profile, then run the "
+                "private export preflight before Odoo pair preflight/import review."
+            ),
+            "safety_message": _(
+                "Read-only source-system export request. Stores template paths and header counts only; "
+                "no source rows, row values, numeric totals, partner names, imports, report publication, "
+                "freshness clearance, journals, external calls, or AI calls."
+            ),
+            "notes": _(
+                "Auto-prepared for an owner-approved Armosphera source-intake profile. This is an operator "
+                "checkpoint only, not approval and not an import."
+            ),
+        }
+
+    @api.model
+    def _armosphera_private_export_receipt_values(self, profile, request):
+        return {
+            "name": _("Armosphera LLC TB/GL private export receipt - %(profile)s", profile=profile.name),
+            "active": True,
+            "dataset_owner": "Armosphera LLC",
+            "profile_id": profile.id,
+            "canonical_export_request_id": request.id,
+            "source_family": "armenian_software",
+            "import_mode": "both",
+            "receipt_status": "waiting_for_private_exports",
+            "canonical_export_request_path": "docs/odoo-armenia-armosphera-canonical-export-request-latest.json",
+            "preflight_json_path": "docs/odoo-armenia-armosphera-private-export-preflight-latest.json",
+            "preflight_markdown_path": "docs/odoo-armenia-armosphera-private-export-preflight-latest.md",
+            "required_file_count": 2,
+            "supplied_file_count": 0,
+            "missing_file_count": 2,
+            "header_ready_count": 0,
+            "sample_ready_count": 0,
+            "can_proceed_to_guarded_import_review": False,
+            "can_import_now": False,
+            "can_clear_freshness_gate": False,
+            "can_publish_reports": False,
+            "can_post_journals": False,
+            "odoo_pair_preflight_status": "waiting_for_odoo_pair_preflight",
+            "odoo_pair_preflight_ready": False,
+            "odoo_pair_preflight_header_ready_count": 0,
+            "odoo_pair_preflight_sample_ready_count": 0,
+            "odoo_pair_preflight_error_count": 0,
+            "odoo_pair_preflight_warning_count": 0,
+            "odoo_pair_preflight_summary": _("Odoo pair preflight has not run yet."),
+            "public_pending_receipt": True,
+            "reads_private_files": False,
+            "stores_full_private_paths": False,
+            "stores_private_file_names": False,
+            "stores_private_file_hashes": False,
+            "stores_source_rows": False,
+            "stores_row_values": False,
+            "stores_numeric_totals": False,
+            "stores_partner_names": False,
+            "next_action_code": "export_canonical_pair",
+            "next_action": _(
+                "Export a canonical Armosphera LLC trial balance CSV and general ledger CSV outside git "
+                "for this source profile, then run the private export preflight tool with the matching "
+                "closed period before Odoo pair preflight/import review."
+            ),
+            "safety_message": _(
+                "Public pending receipt only. Stores no private file path, file name, hash, source rows, "
+                "row values, numeric totals, or partner names. Does not import files, publish reports, "
+                "clear freshness, post journals, call external services, or call AI models."
+            ),
+            "notes": _(
+                "Auto-prepared for an owner-approved Armosphera source-intake profile. This is an operator "
+                "checkpoint only, not approval and not an import."
+            ),
+        }
+
+    def action_open_source_profile(self):
+        self.ensure_one()
+        if not self.profile_id:
+            raise UserError(_("This private export receipt is not linked to an external source profile."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Source Profile"),
+            "res_model": "l10n_am.external.source.profile",
+            "res_id": self.profile_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_canonical_export_request(self):
+        self.ensure_one()
+        if not self.canonical_export_request_id:
+            raise UserError(_("This private export receipt is not linked to a canonical export request."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Canonical Export Request"),
+            "res_model": "l10n_am.external.canonical.export.request",
+            "res_id": self.canonical_export_request_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_pair_preflight_wizard(self):
+        self.ensure_one()
+        if not self.profile_id:
+            raise UserError(_("This private export receipt is not linked to an external source profile."))
+        action = self.profile_id.action_open_pair_preflight_wizard()
+        context = dict(action.get("context") or {})
+        context["default_private_export_receipt_id"] = self.id
+        action["context"] = context
+        return action
+
+    def action_open_private_preflight_import_wizard(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Import Private Export Preflight Receipt"),
+            "res_model": "l10n_am.external.private.export.receipt.import.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_receipt_id": self.id,
+            },
+        }
+
+    def action_open_private_export_request_lines(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Export File Requests"),
+            "res_model": "l10n_am.external.private.export.request.line",
+            "view_mode": "list,form",
+            "domain": [("receipt_id", "=", self.id)],
+            "context": {
+                "default_receipt_id": self.id,
+            },
+            "target": "current",
+        }
+
+    def action_open_pair_import_wizard(self):
+        self.ensure_one()
+        if not self.can_proceed_to_guarded_import_review:
+            raise UserError(_(
+                "The private export pair is not ready for guarded import review yet. "
+                "Run private export preflight and Odoo pair preflight first."
+            ))
+        if not self.odoo_pair_preflight_ready:
+            raise UserError(_(
+                "The Odoo TB/GL pair preflight is not ready yet. Run the Odoo pair preflight "
+                "from this receipt before opening guarded import review."
+            ))
+        action = self.profile_id.action_open_pair_import_wizard()
+        context = dict(action.get("context") or {})
+        context["default_private_export_receipt_id"] = self.id
+        action["context"] = context
+        return action
+
+    def action_open_review_batches(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Export Review Batches"),
+            "res_model": "l10n_am.external.import.batch",
+            "view_mode": "list,form",
+            "domain": [("private_export_receipt_id", "=", self.id)],
+            "context": {
+                "default_profile_id": self.profile_id.id,
+                "default_private_export_receipt_id": self.id,
+            },
+            "target": "current",
+        }
+
+
+class ArmeniaExternalPrivateExportRequestLine(models.Model):
+    _name = "l10n_am.external.private.export.request.line"
+    _description = "Armenia External Private Export File Request Line"
+    _auto = False
+    _order = "dataset_owner, receipt_id, import_kind"
+
+    receipt_id = fields.Many2one("l10n_am.external.private.export.receipt", readonly=True)
+    canonical_export_request_id = fields.Many2one("l10n_am.external.canonical.export.request", readonly=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    dataset_owner = fields.Char(readonly=True)
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        readonly=True,
+    )
+    import_mode = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        readonly=True,
+    )
+    import_kind = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+        ],
+        readonly=True,
+    )
+    expected_file_name_pattern = fields.Char(readonly=True)
+    required_header_count = fields.Integer(readonly=True)
+    expected_file_format = fields.Char(readonly=True)
+    expected_delimiter = fields.Char(readonly=True)
+    expected_encoding = fields.Char(readonly=True)
+    requires_closed_period = fields.Boolean(readonly=True)
+    receipt_status = fields.Selection(
+        [
+            ("waiting_for_private_exports", "Waiting for private exports"),
+            ("waiting_for_complete_private_export_pair", "Waiting for complete export pair"),
+            ("private_exports_ready_for_guarded_import_review", "Ready for guarded import review"),
+            ("blocked_private_export_preflight_failed", "Blocked by private export preflight"),
+        ],
+        readonly=True,
+    )
+    receipt_next_action_code = fields.Char(readonly=True)
+    slot_status = fields.Selection(
+        [
+            ("pending_private_export", "Pending private export"),
+            ("private_pair_incomplete", "Private pair incomplete"),
+            ("ready_for_guarded_import_review", "Ready for guarded import review"),
+            ("blocked_private_export_preflight_failed", "Blocked by private export preflight"),
+        ],
+        readonly=True,
+    )
+    supplied_file_count = fields.Integer(readonly=True)
+    missing_file_count = fields.Integer(readonly=True)
+    header_ready_count = fields.Integer(readonly=True)
+    sample_ready_count = fields.Integer(readonly=True)
+    slot_specific_status_known = fields.Boolean(readonly=True)
+    supplied_file = fields.Boolean(readonly=True)
+    header_ready = fields.Boolean(readonly=True)
+    sample_ready = fields.Boolean(readonly=True)
+    can_proceed_to_guarded_import_review = fields.Boolean(readonly=True)
+    odoo_pair_preflight_status = fields.Selection(
+        [
+            ("waiting_for_odoo_pair_preflight", "Waiting for Odoo pair preflight"),
+            ("odoo_pair_preflight_ready", "Odoo pair preflight ready"),
+            ("blocked_odoo_pair_preflight_failed", "Blocked by Odoo pair preflight"),
+        ],
+        readonly=True,
+    )
+    odoo_pair_preflight_ready = fields.Boolean(readonly=True)
+    line_next_action_code = fields.Selection(
+        [
+            ("export_private_file", "Export private file"),
+            ("complete_private_export_pair", "Complete private export pair"),
+            ("run_private_preflight", "Run private preflight"),
+            ("review_private_export_errors", "Review private export errors"),
+            ("run_odoo_pair_preflight", "Run Odoo pair preflight"),
+            ("review_odoo_pair_preflight_errors", "Review Odoo pair preflight errors"),
+            ("run_guarded_pair_import", "Run guarded pair import"),
+        ],
+        readonly=True,
+    )
+    line_next_action_message = fields.Char(readonly=True)
+    safe_to_open_pair_preflight = fields.Boolean(readonly=True)
+    safe_to_open_pair_import = fields.Boolean(readonly=True)
+    reads_private_files = fields.Boolean(readonly=True)
+    stores_full_private_paths = fields.Boolean(readonly=True)
+    stores_private_file_names = fields.Boolean(readonly=True)
+    stores_private_file_hashes = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_row_values = fields.Boolean(readonly=True)
+    stores_numeric_totals = fields.Boolean(readonly=True)
+    stores_partner_names = fields.Boolean(readonly=True)
+    creates_import_runs = fields.Boolean(readonly=True)
+    creates_import_batches = fields.Boolean(readonly=True)
+    creates_import_lines = fields.Boolean(readonly=True)
+    can_import_now = fields.Boolean(readonly=True)
+    can_clear_freshness_gate = fields.Boolean(readonly=True)
+    can_publish_reports = fields.Boolean(readonly=True)
+    can_post_journals = fields.Boolean(readonly=True)
+    automatic_fetch_enabled = fields.Boolean(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_private_export_request_line AS (
+                WITH slots AS (
+                    SELECT *
+                    FROM (VALUES
+                        (1, 'trial_balance'::varchar),
+                        (2, 'general_ledger'::varchar)
+                    ) AS slot(sequence, import_kind)
+                ),
+                lines AS (
+                    SELECT
+                        receipt.id * 10 + slot.sequence AS id,
+                        receipt.id AS receipt_id,
+                        receipt.canonical_export_request_id,
+                        receipt.profile_id,
+                        profile.company_id,
+                        receipt.dataset_owner,
+                        receipt.source_family,
+                        receipt.import_mode,
+                        slot.import_kind,
+                        CASE
+                            WHEN slot.import_kind = 'trial_balance'
+                            THEN request.trial_balance_filename_pattern
+                            ELSE request.general_ledger_filename_pattern
+                        END AS expected_file_name_pattern,
+                        CASE
+                            WHEN slot.import_kind = 'trial_balance'
+                            THEN request.trial_balance_required_header_count
+                            ELSE request.general_ledger_required_header_count
+                        END AS required_header_count,
+                        request.expected_file_format,
+                        request.expected_delimiter,
+                        request.expected_encoding,
+                        request.requires_closed_period,
+                        receipt.receipt_status,
+                        receipt.next_action_code AS receipt_next_action_code,
+                        CASE
+                            WHEN receipt.receipt_status = 'waiting_for_private_exports'
+                            THEN 'pending_private_export'
+                            WHEN receipt.receipt_status = 'waiting_for_complete_private_export_pair'
+                            THEN 'private_pair_incomplete'
+                            WHEN receipt.receipt_status = 'private_exports_ready_for_guarded_import_review'
+                            THEN 'ready_for_guarded_import_review'
+                            ELSE 'blocked_private_export_preflight_failed'
+                        END AS slot_status,
+                        receipt.supplied_file_count,
+                        receipt.missing_file_count,
+                        receipt.header_ready_count,
+                        receipt.sample_ready_count,
+                        receipt.receipt_status IN (
+                            'waiting_for_private_exports',
+                            'private_exports_ready_for_guarded_import_review',
+                            'blocked_private_export_preflight_failed'
+                        ) AS slot_specific_status_known,
+                        receipt.receipt_status = 'private_exports_ready_for_guarded_import_review' AS supplied_file,
+                        receipt.receipt_status = 'private_exports_ready_for_guarded_import_review' AS header_ready,
+                        receipt.receipt_status = 'private_exports_ready_for_guarded_import_review' AS sample_ready,
+                        receipt.can_proceed_to_guarded_import_review,
+                        receipt.odoo_pair_preflight_status,
+                        receipt.odoo_pair_preflight_ready,
+                        CASE
+                            WHEN receipt.next_action_code = 'export_canonical_pair'
+                            THEN 'export_private_file'
+                            WHEN receipt.next_action_code = 'run_private_preflight'
+                            THEN 'run_private_preflight'
+                            WHEN receipt.next_action_code = 'review_private_export_errors'
+                            THEN 'review_private_export_errors'
+                            WHEN receipt.next_action_code = 'review_odoo_pair_preflight_errors'
+                            THEN 'review_odoo_pair_preflight_errors'
+                            WHEN receipt.can_proceed_to_guarded_import_review
+                                 AND NOT receipt.odoo_pair_preflight_ready
+                            THEN 'run_odoo_pair_preflight'
+                            WHEN receipt.can_proceed_to_guarded_import_review
+                                 AND receipt.odoo_pair_preflight_ready
+                                 AND receipt.next_action_code = 'run_guarded_pair_import'
+                            THEN 'run_guarded_pair_import'
+                            WHEN receipt.receipt_status = 'waiting_for_complete_private_export_pair'
+                            THEN 'complete_private_export_pair'
+                            ELSE 'review_private_export_errors'
+                        END AS line_next_action_code,
+                        CASE
+                            WHEN receipt.next_action_code = 'export_canonical_pair'
+                            THEN 'Export this private CSV outside git using the expected filename pattern, then run the private preflight with the closed period.'
+                            WHEN receipt.next_action_code = 'run_private_preflight'
+                            THEN 'Run the private export preflight receipt outside git before Odoo pair preflight.'
+                            WHEN receipt.next_action_code = 'review_private_export_errors'
+                            THEN 'Review private preflight errors and regenerate the private TB/GL export pair.'
+                            WHEN receipt.next_action_code = 'review_odoo_pair_preflight_errors'
+                            THEN 'Review Odoo pair preflight errors, fix the private export pair, and rerun pair preflight.'
+                            WHEN receipt.can_proceed_to_guarded_import_review
+                                 AND NOT receipt.odoo_pair_preflight_ready
+                            THEN 'Run Odoo TB/GL pair preflight from the private export receipt.'
+                            WHEN receipt.can_proceed_to_guarded_import_review
+                                 AND receipt.odoo_pair_preflight_ready
+                                 AND receipt.next_action_code = 'run_guarded_pair_import'
+                            THEN 'Open guarded TB/GL pair import review; it creates draft external review batches only.'
+                            WHEN receipt.receipt_status = 'waiting_for_complete_private_export_pair'
+                            THEN 'Complete the missing private export file, then rerun the private preflight.'
+                            ELSE 'Review the private export receipt status before continuing.'
+                        END AS line_next_action_message
+                    FROM l10n_am_external_private_export_receipt receipt
+                    JOIN l10n_am_external_source_profile profile
+                        ON profile.id = receipt.profile_id
+                    LEFT JOIN l10n_am_external_canonical_export_request request
+                        ON request.id = receipt.canonical_export_request_id
+                    JOIN slots slot ON true
+                    WHERE receipt.active
+                      AND receipt.import_mode = 'both'
+                )
+                SELECT
+                    *,
+                    can_proceed_to_guarded_import_review AS safe_to_open_pair_preflight,
+                    (
+                        can_proceed_to_guarded_import_review
+                        AND odoo_pair_preflight_ready
+                        AND receipt_next_action_code = 'run_guarded_pair_import'
+                    ) AS safe_to_open_pair_import,
+                    false AS reads_private_files,
+                    false AS stores_full_private_paths,
+                    false AS stores_private_file_names,
+                    false AS stores_private_file_hashes,
+                    false AS stores_source_rows,
+                    false AS stores_row_values,
+                    false AS stores_numeric_totals,
+                    false AS stores_partner_names,
+                    false AS creates_import_runs,
+                    false AS creates_import_batches,
+                    false AS creates_import_lines,
+                    false AS can_import_now,
+                    false AS can_clear_freshness_gate,
+                    false AS can_publish_reports,
+                    false AS can_post_journals,
+                    false AS automatic_fetch_enabled
+                FROM lines
+            )
+        """)
+
+    def action_open_receipt(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Export Receipt"),
+            "res_model": "l10n_am.external.private.export.receipt",
+            "res_id": self.receipt_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_canonical_export_request(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Canonical Export Request"),
+            "res_model": "l10n_am.external.canonical.export.request",
+            "res_id": self.canonical_export_request_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_source_profile(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Source Profile"),
+            "res_model": "l10n_am.external.source.profile",
+            "res_id": self.profile_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+
+class ArmeniaExternalPrivateExportHandoffLine(models.Model):
+    _name = "l10n_am.external.private.export.handoff.line"
+    _description = "Armenia External Private Export Handoff Line"
+    _auto = False
+    _order = "dataset_owner, profile_id, id"
+
+    receipt_id = fields.Many2one("l10n_am.external.private.export.receipt", readonly=True)
+    canonical_export_request_id = fields.Many2one("l10n_am.external.canonical.export.request", readonly=True)
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    pair_line_id = fields.Many2one("l10n_am.external.daily.import.pair.line", readonly=True)
+    dataset_owner = fields.Char(readonly=True)
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        readonly=True,
+    )
+    import_mode = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        readonly=True,
+    )
+    receipt_status = fields.Char(readonly=True)
+    receipt_next_action_code = fields.Char(readonly=True)
+    receipt_next_action = fields.Text(readonly=True)
+    pair_next_action_code = fields.Char(readonly=True)
+    pair_next_action_message = fields.Char(readonly=True)
+    freshness_status = fields.Char(readonly=True)
+    reporting_readiness_status = fields.Char(readonly=True)
+    reporting_ready = fields.Boolean(readonly=True)
+    required_file_count = fields.Integer(readonly=True)
+    supplied_file_count = fields.Integer(readonly=True)
+    missing_file_count = fields.Integer(readonly=True)
+    header_ready_count = fields.Integer(readonly=True)
+    sample_ready_count = fields.Integer(readonly=True)
+    private_file_request_count = fields.Integer(readonly=True)
+    pending_file_request_count = fields.Integer(readonly=True)
+    ready_file_request_count = fields.Integer(readonly=True)
+    pair_contracts_ready = fields.Boolean(readonly=True)
+    pair_manual_upload_ready = fields.Boolean(readonly=True)
+    private_export_pair_ready = fields.Boolean(readonly=True)
+    odoo_pair_preflight_ready = fields.Boolean(readonly=True)
+    review_batch_count = fields.Integer(readonly=True)
+    safe_to_open_pair_preflight = fields.Boolean(readonly=True)
+    safe_to_open_pair_import = fields.Boolean(readonly=True)
+    reads_private_files = fields.Boolean(readonly=True)
+    stores_full_private_paths = fields.Boolean(readonly=True)
+    stores_private_file_names = fields.Boolean(readonly=True)
+    stores_private_file_hashes = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_row_values = fields.Boolean(readonly=True)
+    stores_numeric_totals = fields.Boolean(readonly=True)
+    stores_partner_names = fields.Boolean(readonly=True)
+    creates_import_runs = fields.Boolean(readonly=True)
+    creates_import_batches = fields.Boolean(readonly=True)
+    creates_import_lines = fields.Boolean(readonly=True)
+    can_import_now = fields.Boolean(readonly=True)
+    can_clear_freshness_gate = fields.Boolean(readonly=True)
+    can_publish_reports = fields.Boolean(readonly=True)
+    can_post_journals = fields.Boolean(readonly=True)
+    automatic_fetch_enabled = fields.Boolean(readonly=True)
+    network_fetch_attempted = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    creates_odoo_accounting_records = fields.Boolean(readonly=True)
+    unsafe_handoff = fields.Boolean(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_private_export_handoff_line AS (
+                SELECT
+                    receipt.id,
+                    receipt.id AS receipt_id,
+                    receipt.canonical_export_request_id,
+                    receipt.profile_id,
+                    pair_line.id AS pair_line_id,
+                    receipt.dataset_owner,
+                    receipt.source_family,
+                    receipt.import_mode,
+                    receipt.receipt_status::varchar,
+                    receipt.next_action_code::varchar AS receipt_next_action_code,
+                    receipt.next_action AS receipt_next_action,
+                    coalesce(pair_line.pair_next_action_code, '')::varchar AS pair_next_action_code,
+                    coalesce(pair_line.pair_next_action_message, '')::varchar AS pair_next_action_message,
+                    coalesce(pair_line.freshness_status, '')::varchar AS freshness_status,
+                    coalesce(pair_line.reporting_readiness_status, '')::varchar AS reporting_readiness_status,
+                    coalesce(pair_line.reporting_ready, false) AS reporting_ready,
+                    receipt.required_file_count,
+                    receipt.supplied_file_count,
+                    receipt.missing_file_count,
+                    receipt.header_ready_count,
+                    receipt.sample_ready_count,
+                    receipt.required_file_count AS private_file_request_count,
+                    CASE
+                        WHEN receipt.receipt_status IN (
+                            'waiting_for_private_exports',
+                            'waiting_for_complete_private_export_pair'
+                        )
+                        THEN receipt.missing_file_count
+                        ELSE 0
+                    END AS pending_file_request_count,
+                    CASE
+                        WHEN receipt.receipt_status = 'private_exports_ready_for_guarded_import_review'
+                        THEN receipt.required_file_count
+                        ELSE 0
+                    END AS ready_file_request_count,
+                    coalesce(pair_line.pair_contracts_ready, false) AS pair_contracts_ready,
+                    coalesce(pair_line.pair_manual_upload_ready, false) AS pair_manual_upload_ready,
+                    receipt.can_proceed_to_guarded_import_review AS private_export_pair_ready,
+                    receipt.odoo_pair_preflight_ready,
+                    coalesce(batch_counts.review_batch_count, 0)::integer AS review_batch_count,
+                    coalesce(pair_line.safe_to_open_pair_preflight, false) AS safe_to_open_pair_preflight,
+                    coalesce(pair_line.safe_to_open_pair_import, false) AS safe_to_open_pair_import,
+                    receipt.reads_private_files,
+                    receipt.stores_full_private_paths,
+                    receipt.stores_private_file_names,
+                    receipt.stores_private_file_hashes,
+                    receipt.stores_source_rows,
+                    receipt.stores_row_values,
+                    receipt.stores_numeric_totals,
+                    receipt.stores_partner_names,
+                    false AS creates_import_runs,
+                    false AS creates_import_batches,
+                    false AS creates_import_lines,
+                    receipt.can_import_now,
+                    receipt.can_clear_freshness_gate,
+                    receipt.can_publish_reports,
+                    receipt.can_post_journals,
+                    coalesce(pair_line.automatic_fetch_enabled, false) AS automatic_fetch_enabled,
+                    coalesce(pair_line.network_fetch_attempted, false) AS network_fetch_attempted,
+                    coalesce(pair_line.stores_credentials, false) AS stores_credentials,
+                    coalesce(pair_line.creates_odoo_accounting_records, false) AS creates_odoo_accounting_records,
+                    (
+                        receipt.stores_full_private_paths
+                        or receipt.stores_source_rows
+                        or receipt.stores_row_values
+                        or receipt.stores_numeric_totals
+                        or receipt.stores_partner_names
+                        or receipt.can_import_now
+                        or receipt.can_clear_freshness_gate
+                        or receipt.can_publish_reports
+                        or receipt.can_post_journals
+                        or coalesce(pair_line.automatic_fetch_enabled, false)
+                        or coalesce(pair_line.network_fetch_attempted, false)
+                        or coalesce(pair_line.stores_credentials, false)
+                        or coalesce(pair_line.creates_odoo_accounting_records, false)
+                        or coalesce(pair_line.posts_journals, false)
+                        or coalesce(pair_line.clears_external_freshness_gate, false)
+                    ) AS unsafe_handoff
+                FROM l10n_am_external_private_export_receipt receipt
+                LEFT JOIN LATERAL (
+                    SELECT count(*)::integer AS review_batch_count
+                    FROM l10n_am_external_import_batch batch
+                    WHERE batch.private_export_receipt_id = receipt.id
+                ) batch_counts ON true
+                LEFT JOIN l10n_am_external_daily_import_pair_line pair_line
+                    ON pair_line.profile_id = receipt.profile_id
+                WHERE receipt.active
+            )
+        """)
+
+    def action_open_receipt(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Export Receipt"),
+            "res_model": "l10n_am.external.private.export.receipt",
+            "res_id": self.receipt_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_private_export_request_lines(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Export File Requests"),
+            "res_model": "l10n_am.external.private.export.request.line",
+            "view_mode": "list,form",
+            "domain": [("receipt_id", "=", self.receipt_id.id)],
+            "target": "current",
+        }
+
+    def action_open_pair_readiness(self):
+        self.ensure_one()
+        if not self.pair_line_id:
+            raise UserError(_("No paired TB/GL readiness row is linked to this private export handoff."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Daily TB/GL Pair Readiness"),
+            "res_model": "l10n_am.external.daily.import.pair.line",
+            "res_id": self.pair_line_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+
+class ArmeniaExternalAdapterContract(models.Model):
+    _name = "l10n_am.external.adapter.contract"
+    _description = "Armenia External Finance Adapter Contract"
+    _order = "source_family, import_kind, id"
+
+    name = fields.Char(required=True)
+    active = fields.Boolean(default=True)
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        required=True,
+    )
+    import_kind = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+        ],
+        required=True,
+    )
+    contract_status = fields.Selection(
+        [
+            ("manual_upload_ready", "Guarded manual upload ready"),
+            ("connector_contract_required", "Connector contract required"),
+            ("disabled", "Disabled"),
+        ],
+        required=True,
+        default="manual_upload_ready",
+    )
+    delivery_method = fields.Selection(
+        [
+            ("manual_upload", "Manual upload"),
+            ("shared_folder", "Shared folder"),
+            ("sftp", "SFTP"),
+            ("api", "API"),
+            ("email", "Email"),
+        ],
+        required=True,
+        default="manual_upload",
+    )
+    file_format = fields.Selection(
+        [
+            ("csv", "CSV"),
+            ("xlsx", "Excel"),
+            ("xml", "XML"),
+            ("json", "JSON"),
+            ("api", "API response"),
+        ],
+        required=True,
+        default="csv",
+    )
+    import_wizard_model = fields.Char(required=True)
+    required_header_count = fields.Integer(required=True)
+    supports_daily_import = fields.Boolean(default=True, readonly=True)
+    supports_manual_upload = fields.Boolean(default=True, readonly=True)
+    automatic_fetch_enabled = fields.Boolean(readonly=True)
+    network_fetch_attempted = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    creates_odoo_accounting_records = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    clears_external_freshness_gate = fields.Boolean(readonly=True)
+    safety_message = fields.Text(readonly=True)
+    next_action = fields.Text(readonly=True)
+
+    _source_family_import_kind_unique = models.Constraint(
+        "UNIQUE(source_family, import_kind)",
+        "Each external source family can only have one adapter contract per import kind.",
+    )
+
+    @api.constrains(
+        "automatic_fetch_enabled",
+        "network_fetch_attempted",
+        "stores_credentials",
+        "creates_odoo_accounting_records",
+        "posts_journals",
+        "clears_external_freshness_gate",
+    )
+    def _check_adapter_contract_safety(self):
+        for contract in self:
+            if (
+                contract.automatic_fetch_enabled
+                or contract.network_fetch_attempted
+                or contract.stores_credentials
+                or contract.creates_odoo_accounting_records
+                or contract.posts_journals
+                or contract.clears_external_freshness_gate
+            ):
+                raise ValidationError(_(
+                    "External adapter contracts are guarded manual-upload contracts only. "
+                    "They cannot enable automatic fetch, store credentials, create Odoo "
+                    "accounting records, post journals, or clear freshness gates."
+                ))
+
+    @api.constrains("required_header_count")
+    def _check_required_header_count(self):
+        for contract in self:
+            if contract.required_header_count <= 0:
+                raise ValidationError(_("Adapter contracts must declare at least one required header."))
 
 
 class ArmeniaExternalSourceIntake(models.Model):
@@ -1730,6 +2922,12 @@ class ArmeniaExternalImportBatch(models.Model):
     name = fields.Char(required=True)
     profile_id = fields.Many2one("l10n_am.external.source.profile", required=True, ondelete="restrict")
     run_id = fields.Many2one("l10n_am.external.import.run", readonly=True, ondelete="set null")
+    private_export_receipt_id = fields.Many2one(
+        "l10n_am.external.private.export.receipt",
+        readonly=True,
+        ondelete="set null",
+    )
+    pair_import_group_key = fields.Char(readonly=True, index=True)
     company_id = fields.Many2one(related="profile_id.company_id", store=True, readonly=True)
     import_date = fields.Date(required=True, default=fields.Date.context_today)
     period_start = fields.Date(required=True)
@@ -1797,6 +2995,40 @@ class ArmeniaExternalImportBatch(models.Model):
         default="pending",
         readonly=True,
     )
+    review_queue_status = fields.Selection(
+        [
+            ("needs_validation", "Needs validation"),
+            ("needs_account_mapping", "Needs account mapping"),
+            ("needs_statement_classification", "Needs statement classification"),
+            ("needs_gl_document_balance", "Needs GL document balance"),
+            ("ready_for_review", "Ready for review"),
+            ("ready_for_read_only_confirmation", "Ready for read-only confirmation"),
+            ("blocked_by_posting_enabled", "Blocked by Odoo posting enabled"),
+            ("confirmed_read_only", "Confirmed read-only"),
+            ("rejected", "Rejected"),
+        ],
+        compute="_compute_review_queue",
+        store=True,
+        readonly=True,
+    )
+    review_next_action_code = fields.Selection(
+        [
+            ("recompute_validation", "Recompute validation"),
+            ("prepare_account_mappings", "Prepare account mappings"),
+            ("classify_statement_sections", "Classify statement sections"),
+            ("fix_gl_document_groups", "Fix GL document groups"),
+            ("mark_reviewed", "Mark reviewed"),
+            ("disable_posting_before_confirmation", "Disable posting before confirmation"),
+            ("confirm_read_only", "Confirm read-only"),
+            ("none", "No action"),
+        ],
+        compute="_compute_review_queue",
+        store=True,
+        readonly=True,
+    )
+    review_next_action_message = fields.Char(compute="_compute_review_queue", store=True, readonly=True)
+    ready_for_review_signoff = fields.Boolean(compute="_compute_review_queue", store=True, readonly=True)
+    ready_for_read_only_confirmation = fields.Boolean(compute="_compute_review_queue", store=True, readonly=True)
     validation_status = fields.Selection(
         [
             ("pending", "Pending"),
@@ -1823,6 +3055,17 @@ class ArmeniaExternalImportBatch(models.Model):
         for batch in self:
             if batch.period_start and batch.period_end and batch.period_start > batch.period_end:
                 raise ValidationError(_("The period start must be on or before the period end."))
+
+    @api.constrains("private_export_receipt_id", "profile_id")
+    def _check_private_export_receipt_profile(self):
+        for batch in self:
+            receipt = batch.private_export_receipt_id
+            if not receipt:
+                continue
+            if receipt.profile_id != batch.profile_id:
+                raise ValidationError(_("Private export receipt review batches must use the receipt source profile."))
+            if receipt.import_mode != "both":
+                raise ValidationError(_("Private export receipt review batches require a paired TB/GL receipt."))
 
     def _get_amount_basis(self, line):
         self.ensure_one()
@@ -1906,6 +3149,75 @@ class ArmeniaExternalImportBatch(models.Model):
             "unbalanced_document_count": unbalanced_count,
             "status": status,
         }
+
+    @api.depends(
+        "state",
+        "validation_status",
+        "mapping_coverage_status",
+        "classification_coverage_status",
+        "gl_document_balance_status",
+        "import_kind",
+        "profile_id.allow_odoo_journal_posting",
+    )
+    def _compute_review_queue(self):
+        for batch in self:
+            review_ready = (
+                batch.validation_status == "balanced"
+                and batch.mapping_coverage_status == "complete"
+                and batch.classification_coverage_status == "complete"
+                and (
+                    batch.import_kind != "general_ledger"
+                    or batch.gl_document_balance_status == "complete"
+                )
+            )
+            confirm_ready = (
+                review_ready
+                and batch.state == "reviewed"
+                and not batch.profile_id.allow_odoo_journal_posting
+            )
+
+            if batch.state == "rejected":
+                status = "rejected"
+                action = "none"
+                message = _("This external import batch was rejected.")
+            elif batch.state == "confirmed":
+                status = "confirmed_read_only"
+                action = "none"
+                message = _("This external import batch is confirmed for read-only reporting.")
+            elif batch.validation_status != "balanced":
+                status = "needs_validation"
+                action = "recompute_validation"
+                message = _("Resolve balance, traceability, or parser validation before review.")
+            elif batch.mapping_coverage_status != "complete":
+                status = "needs_account_mapping"
+                action = "prepare_account_mappings"
+                message = _("Prepare or complete external account mappings before review.")
+            elif batch.classification_coverage_status != "complete":
+                status = "needs_statement_classification"
+                action = "classify_statement_sections"
+                message = _("Classify mapped external accounts into statement sections before review.")
+            elif batch.import_kind == "general_ledger" and batch.gl_document_balance_status != "complete":
+                status = "needs_gl_document_balance"
+                action = "fix_gl_document_groups"
+                message = _("Fix unbalanced general-ledger document groups before review.")
+            elif batch.state == "reviewed" and batch.profile_id.allow_odoo_journal_posting:
+                status = "blocked_by_posting_enabled"
+                action = "disable_posting_before_confirmation"
+                message = _("Disable Odoo journal posting on the source profile before read-only confirmation.")
+            elif batch.state == "reviewed":
+                status = "ready_for_read_only_confirmation"
+                action = "confirm_read_only"
+                message = _("Ready for read-only confirmation; this still does not post Odoo journal entries.")
+            else:
+                status = "ready_for_review"
+                action = "mark_reviewed"
+                message = _("Ready for reviewer signoff; confirmation remains a separate read-only step.")
+
+            batch.review_queue_status = status
+            batch.review_next_action_code = action
+            batch.review_next_action_message = message
+            batch.ready_for_review_signoff = review_ready and batch.state == "draft"
+            batch.ready_for_read_only_confirmation = confirm_ready
 
     def action_recompute_validation(self):
         for batch in self:
@@ -4488,6 +5800,18 @@ class ArmeniaExternalDailyImportAdapterLine(models.Model):
         readonly=True,
     )
     reporting_ready = fields.Boolean(readonly=True)
+    adapter_contract_id = fields.Many2one("l10n_am.external.adapter.contract", readonly=True)
+    adapter_contract_status = fields.Selection(
+        [
+            ("manual_upload_ready", "Guarded manual upload ready"),
+            ("connector_contract_required", "Connector contract required"),
+            ("disabled", "Disabled"),
+        ],
+        readonly=True,
+    )
+    adapter_contract_required_header_count = fields.Integer(readonly=True)
+    adapter_contract_manual_upload_ready = fields.Boolean(readonly=True)
+    adapter_contract_automatic_fetch_enabled = fields.Boolean(readonly=True)
     safe_to_prepare_file = fields.Boolean(readonly=True)
     connector_contract_required = fields.Boolean(readonly=True)
     automatic_fetch_enabled = fields.Boolean(readonly=True)
@@ -4611,9 +5935,20 @@ class ArmeniaExternalDailyImportAdapterLine(models.Model):
                     runbook.latest_published_period_end,
                     runbook.freshness_status,
                     runbook.reporting_ready,
+                    contract.id AS adapter_contract_id,
+                    contract.contract_status AS adapter_contract_status,
+                    coalesce(contract.required_header_count, 0)::integer AS adapter_contract_required_header_count,
+                    coalesce(contract.supports_manual_upload, false)
+                        AND contract.contract_status = 'manual_upload_ready'
+                        AND NOT coalesce(contract.automatic_fetch_enabled, false)
+                    AS adapter_contract_manual_upload_ready,
+                    coalesce(contract.automatic_fetch_enabled, false) AS adapter_contract_automatic_fetch_enabled,
                     (
                         runbook.safe_to_import
                         AND coalesce(intake.delivery_method, 'unknown') = 'manual_upload'
+                        AND coalesce(contract.supports_manual_upload, false)
+                        AND contract.contract_status = 'manual_upload_ready'
+                        AND NOT coalesce(contract.automatic_fetch_enabled, false)
                     ) AS safe_to_prepare_file,
                     (
                         runbook.safe_to_import
@@ -4628,6 +5963,10 @@ class ArmeniaExternalDailyImportAdapterLine(models.Model):
                 FROM profile_rows profile
                 JOIN l10n_am_external_daily_import_runbook_line runbook
                     ON runbook.profile_id = profile.id
+                LEFT JOIN l10n_am_external_adapter_contract contract
+                    ON contract.active
+                   AND contract.source_family = profile.source_family
+                   AND contract.import_kind = profile.import_kind
                 LEFT JOIN LATERAL (
                     SELECT intake.*
                     FROM l10n_am_external_source_intake intake
@@ -4656,6 +5995,372 @@ class ArmeniaExternalDailyImportAdapterLine(models.Model):
                 "default_period_start": self.suggested_period_start,
                 "default_period_end": self.suggested_period_end,
             },
+        }
+
+    def action_open_adapter_contract(self):
+        self.ensure_one()
+        if not self.adapter_contract_id:
+            raise UserError(_("No source adapter contract is linked to this daily adapter row."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Source Adapter Contract"),
+            "res_model": "l10n_am.external.adapter.contract",
+            "res_id": self.adapter_contract_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+
+class ArmeniaExternalDailyImportPairLine(models.Model):
+    _name = "l10n_am.external.daily.import.pair.line"
+    _description = "Armenia External Daily TB/GL Pair Readiness Line"
+    _auto = False
+    _order = "pair_next_action_code, source_family, profile_id"
+
+    profile_id = fields.Many2one("l10n_am.external.source.profile", readonly=True)
+    company_id = fields.Many2one("res.company", readonly=True)
+    source_name = fields.Char(readonly=True)
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        readonly=True,
+    )
+    import_mode = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        readonly=True,
+    )
+    expected_import_frequency = fields.Selection(
+        [
+            ("daily", "Daily"),
+            ("weekly", "Weekly"),
+            ("monthly", "Monthly"),
+            ("on_demand", "On demand"),
+        ],
+        readonly=True,
+    )
+    suggested_period_start = fields.Date(readonly=True)
+    suggested_period_end = fields.Date(readonly=True)
+    runbook_next_action_code = fields.Char(readonly=True)
+    checklist_action_status = fields.Char(readonly=True)
+    freshness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing", "Missing"),
+            ("current", "Current"),
+            ("stale", "Stale"),
+        ],
+        readonly=True,
+    )
+    reporting_readiness_status = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("missing_source_data", "Missing source data"),
+            ("stale_source_data", "Stale source data"),
+            ("missing_statement_summary", "Missing statement summary"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    reporting_ready = fields.Boolean(readonly=True)
+    trial_balance_adapter_id = fields.Many2one("l10n_am.external.daily.import.adapter.line", readonly=True)
+    general_ledger_adapter_id = fields.Many2one("l10n_am.external.daily.import.adapter.line", readonly=True)
+    trial_balance_contract_id = fields.Many2one("l10n_am.external.adapter.contract", readonly=True)
+    general_ledger_contract_id = fields.Many2one("l10n_am.external.adapter.contract", readonly=True)
+    trial_balance_required_header_count = fields.Integer(readonly=True)
+    general_ledger_required_header_count = fields.Integer(readonly=True)
+    trial_balance_manual_upload_ready = fields.Boolean(readonly=True)
+    general_ledger_manual_upload_ready = fields.Boolean(readonly=True)
+    pair_contracts_ready = fields.Boolean(readonly=True)
+    pair_manual_upload_ready = fields.Boolean(readonly=True)
+    latest_private_export_receipt_id = fields.Many2one(
+        "l10n_am.external.private.export.receipt",
+        readonly=True,
+    )
+    private_receipt_status = fields.Selection(
+        [
+            ("waiting_for_private_exports", "Waiting for private exports"),
+            ("waiting_for_complete_private_export_pair", "Waiting for complete export pair"),
+            ("private_exports_ready_for_guarded_import_review", "Ready for guarded import review"),
+            ("blocked_private_export_preflight_failed", "Blocked by private export preflight"),
+        ],
+        readonly=True,
+    )
+    private_receipt_next_action_code = fields.Char(readonly=True)
+    private_export_pair_ready = fields.Boolean(readonly=True)
+    odoo_pair_preflight_status = fields.Selection(
+        [
+            ("waiting_for_odoo_pair_preflight", "Waiting for Odoo pair preflight"),
+            ("odoo_pair_preflight_ready", "Odoo pair preflight ready"),
+            ("blocked_odoo_pair_preflight_failed", "Blocked by Odoo pair preflight"),
+        ],
+        readonly=True,
+    )
+    odoo_pair_preflight_ready = fields.Boolean(readonly=True)
+    private_review_batch_count = fields.Integer(readonly=True)
+    pair_next_action_code = fields.Selection(
+        [
+            ("not_required", "Not required"),
+            ("unsafe_configuration", "Unsafe configuration"),
+            ("missing_onboarding_package", "Missing onboarding package"),
+            ("collect_source_answers", "Collect source answers"),
+            ("complete_source_answers", "Complete source answers"),
+            ("owner_review_source_intake", "Owner review source intake"),
+            ("pair_contract_review", "Review pair contracts"),
+            ("export_canonical_pair", "Export canonical TB/GL pair"),
+            ("run_private_preflight", "Run private export preflight"),
+            ("review_private_export_errors", "Review private export errors"),
+            ("run_pair_preflight", "Run pair preflight"),
+            ("review_odoo_pair_preflight_errors", "Review Odoo pair preflight errors"),
+            ("run_guarded_pair_import", "Run guarded pair import"),
+            ("review_statement_summary", "Review statement summary"),
+            ("ready", "Ready"),
+        ],
+        readonly=True,
+    )
+    pair_next_action_message = fields.Char(readonly=True)
+    safe_to_open_pair_preflight = fields.Boolean(readonly=True)
+    safe_to_open_pair_import = fields.Boolean(readonly=True)
+    automatic_fetch_enabled = fields.Boolean(readonly=True)
+    network_fetch_attempted = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    creates_odoo_accounting_records = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    clears_external_freshness_gate = fields.Boolean(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_daily_import_pair_line AS (
+                WITH latest_receipt AS (
+                    SELECT DISTINCT ON (receipt.profile_id)
+                        receipt.id,
+                        receipt.profile_id,
+                        receipt.receipt_status,
+                        receipt.next_action_code,
+                        receipt.can_proceed_to_guarded_import_review,
+                        receipt.odoo_pair_preflight_status,
+                        receipt.odoo_pair_preflight_ready,
+                        coalesce(batch_counts.review_batch_count, 0)::integer AS review_batch_count
+                    FROM l10n_am_external_private_export_receipt receipt
+                    LEFT JOIN LATERAL (
+                        SELECT count(*)::integer AS review_batch_count
+                        FROM l10n_am_external_import_batch batch
+                        WHERE batch.private_export_receipt_id = receipt.id
+                    ) batch_counts ON true
+                    WHERE receipt.active
+                    ORDER BY receipt.profile_id, receipt.id DESC
+                ),
+                pair_rows AS (
+                    SELECT
+                        runbook.profile_id AS id,
+                        runbook.profile_id,
+                        runbook.company_id,
+                        runbook.source_name,
+                        runbook.source_family,
+                        runbook.import_mode,
+                        runbook.expected_import_frequency,
+                        coalesce(tb.suggested_period_start, gl.suggested_period_start) AS suggested_period_start,
+                        coalesce(tb.suggested_period_end, gl.suggested_period_end) AS suggested_period_end,
+                        runbook.next_action_code AS runbook_next_action_code,
+                        runbook.checklist_action_status,
+                        runbook.freshness_status,
+                        runbook.reporting_readiness_status,
+                        runbook.reporting_ready,
+                        tb.id AS trial_balance_adapter_id,
+                        gl.id AS general_ledger_adapter_id,
+                        tb.adapter_contract_id AS trial_balance_contract_id,
+                        gl.adapter_contract_id AS general_ledger_contract_id,
+                        coalesce(tb.adapter_contract_required_header_count, 0)::integer AS trial_balance_required_header_count,
+                        coalesce(gl.adapter_contract_required_header_count, 0)::integer AS general_ledger_required_header_count,
+                        coalesce(tb.adapter_contract_manual_upload_ready, false) AS trial_balance_manual_upload_ready,
+                        coalesce(gl.adapter_contract_manual_upload_ready, false) AS general_ledger_manual_upload_ready,
+                        (
+                            tb.adapter_contract_id IS NOT NULL
+                            AND gl.adapter_contract_id IS NOT NULL
+                            AND coalesce(tb.adapter_contract_manual_upload_ready, false)
+                            AND coalesce(gl.adapter_contract_manual_upload_ready, false)
+                            AND NOT coalesce(tb.adapter_contract_automatic_fetch_enabled, false)
+                            AND NOT coalesce(gl.adapter_contract_automatic_fetch_enabled, false)
+                        ) AS pair_contracts_ready,
+                        (
+                            runbook.safe_to_import
+                            AND tb.safe_to_prepare_file
+                            AND gl.safe_to_prepare_file
+                        ) AS pair_manual_upload_ready,
+                        receipt.id AS latest_private_export_receipt_id,
+                        receipt.receipt_status AS private_receipt_status,
+                        receipt.next_action_code AS private_receipt_next_action_code,
+                        coalesce(receipt.can_proceed_to_guarded_import_review, false) AS private_export_pair_ready,
+                        receipt.odoo_pair_preflight_status,
+                        coalesce(receipt.odoo_pair_preflight_ready, false) AS odoo_pair_preflight_ready,
+                        coalesce(receipt.review_batch_count, 0)::integer AS private_review_batch_count
+                    FROM l10n_am_external_daily_import_runbook_line runbook
+                    LEFT JOIN l10n_am_external_daily_import_adapter_line tb
+                        ON tb.profile_id = runbook.profile_id
+                       AND tb.import_kind = 'trial_balance'
+                    LEFT JOIN l10n_am_external_daily_import_adapter_line gl
+                        ON gl.profile_id = runbook.profile_id
+                       AND gl.import_kind = 'general_ledger'
+                    LEFT JOIN latest_receipt receipt
+                        ON receipt.profile_id = runbook.profile_id
+                    WHERE runbook.source_of_record_role = 'primary_external'
+                )
+                SELECT
+                    *,
+                    CASE
+                        WHEN import_mode != 'both'
+                        THEN 'not_required'
+                        WHEN runbook_next_action_code = 'unsafe_configuration'
+                        THEN 'unsafe_configuration'
+                        WHEN runbook_next_action_code = 'missing_onboarding_package'
+                        THEN 'missing_onboarding_package'
+                        WHEN runbook_next_action_code = 'collect_first_source_answers'
+                        THEN 'collect_source_answers'
+                        WHEN runbook_next_action_code = 'complete_source_answers'
+                        THEN 'complete_source_answers'
+                        WHEN runbook_next_action_code = 'owner_review_source_intake'
+                        THEN 'owner_review_source_intake'
+                        WHEN runbook_next_action_code = 'review_statement_summary'
+                        THEN 'review_statement_summary'
+                        WHEN runbook_next_action_code = 'ready'
+                        THEN 'ready'
+                        WHEN NOT pair_contracts_ready
+                        THEN 'pair_contract_review'
+                        WHEN latest_private_export_receipt_id IS NOT NULL
+                            AND private_receipt_next_action_code IN ('export_canonical_pair', 'run_private_preflight')
+                        THEN private_receipt_next_action_code
+                        WHEN latest_private_export_receipt_id IS NOT NULL
+                            AND private_receipt_next_action_code = 'review_private_export_errors'
+                        THEN 'review_private_export_errors'
+                        WHEN latest_private_export_receipt_id IS NOT NULL
+                            AND private_receipt_next_action_code = 'review_odoo_pair_preflight_errors'
+                        THEN 'review_odoo_pair_preflight_errors'
+                        WHEN latest_private_export_receipt_id IS NOT NULL
+                            AND private_export_pair_ready
+                            AND NOT odoo_pair_preflight_ready
+                        THEN 'run_pair_preflight'
+                        WHEN latest_private_export_receipt_id IS NOT NULL
+                            AND private_export_pair_ready
+                            AND odoo_pair_preflight_ready
+                            AND private_receipt_next_action_code = 'run_guarded_pair_import'
+                        THEN 'run_guarded_pair_import'
+                        WHEN pair_manual_upload_ready
+                        THEN 'run_pair_preflight'
+                        ELSE 'collect_source_answers'
+                    END AS pair_next_action_code,
+                    CASE
+                        WHEN import_mode != 'both'
+                        THEN 'This source profile is not configured for paired TB/GL import.'
+                        WHEN runbook_next_action_code = 'unsafe_configuration'
+                        THEN 'Disable Odoo journal posting before any paired external-source operation.'
+                        WHEN runbook_next_action_code = 'missing_onboarding_package'
+                        THEN 'Restore the onboarding package and starter CSV templates before paired import preparation.'
+                        WHEN runbook_next_action_code = 'collect_first_source_answers'
+                        THEN 'Collect first-source answers before preparing a daily TB/GL pair.'
+                        WHEN runbook_next_action_code = 'complete_source_answers'
+                        THEN 'Complete missing source answers before owner review and paired import preparation.'
+                        WHEN runbook_next_action_code = 'owner_review_source_intake'
+                        THEN 'Owner approval is required before this source can feed daily paired imports.'
+                        WHEN runbook_next_action_code = 'review_statement_summary'
+                        THEN 'Review statement mappings before relying on this paired dataset for reporting.'
+                        WHEN runbook_next_action_code = 'ready'
+                        THEN 'The latest external paired data is reporting-ready.'
+                        WHEN NOT pair_contracts_ready
+                        THEN 'Review the trial-balance and general-ledger adapter contracts before paired import preparation.'
+                        WHEN latest_private_export_receipt_id IS NOT NULL
+                            AND private_receipt_next_action_code = 'export_canonical_pair'
+                        THEN 'Export the canonical private trial-balance and general-ledger files before Odoo pair preflight.'
+                        WHEN latest_private_export_receipt_id IS NOT NULL
+                            AND private_receipt_next_action_code = 'run_private_preflight'
+                        THEN 'Run private export preflight before Odoo pair preflight or guarded import review.'
+                        WHEN latest_private_export_receipt_id IS NOT NULL
+                            AND private_receipt_next_action_code = 'review_private_export_errors'
+                        THEN 'Review private export preflight errors and regenerate the source-system TB/GL pair.'
+                        WHEN latest_private_export_receipt_id IS NOT NULL
+                            AND private_receipt_next_action_code = 'review_odoo_pair_preflight_errors'
+                        THEN 'Review Odoo pair preflight errors, fix the source exports, and rerun pair preflight.'
+                        WHEN latest_private_export_receipt_id IS NOT NULL
+                            AND private_export_pair_ready
+                            AND NOT odoo_pair_preflight_ready
+                        THEN 'Run Odoo TB/GL pair preflight from the private export receipt.'
+                        WHEN latest_private_export_receipt_id IS NOT NULL
+                            AND private_export_pair_ready
+                            AND odoo_pair_preflight_ready
+                            AND private_receipt_next_action_code = 'run_guarded_pair_import'
+                        THEN 'Open guarded TB/GL pair import review; it creates draft external review batches only.'
+                        WHEN pair_manual_upload_ready
+                        THEN 'Run TB/GL pair preflight before opening guarded import review.'
+                        ELSE 'Collect first-source answers before preparing a daily TB/GL pair.'
+                    END AS pair_next_action_message,
+                    (
+                        pair_manual_upload_ready
+                        AND (
+                            latest_private_export_receipt_id IS NULL
+                            OR private_export_pair_ready
+                        )
+                    ) AS safe_to_open_pair_preflight,
+                    (
+                        pair_manual_upload_ready
+                        AND (
+                            latest_private_export_receipt_id IS NULL
+                            OR (
+                                private_export_pair_ready
+                                AND odoo_pair_preflight_ready
+                                AND private_receipt_next_action_code = 'run_guarded_pair_import'
+                            )
+                        )
+                    ) AS safe_to_open_pair_import,
+                    false AS automatic_fetch_enabled,
+                    false AS network_fetch_attempted,
+                    false AS stores_credentials,
+                    false AS creates_odoo_accounting_records,
+                    false AS posts_journals,
+                    false AS clears_external_freshness_gate
+                FROM pair_rows
+            )
+        """)
+
+    def action_open_pair_preflight_wizard(self):
+        self.ensure_one()
+        if not self.safe_to_open_pair_preflight:
+            raise UserError(_(
+                "This TB/GL pair is not ready for preflight yet: %(message)s",
+                message=self.pair_next_action_message or _("review the pair readiness row"),
+            ))
+        if self.latest_private_export_receipt_id:
+            return self.latest_private_export_receipt_id.action_open_pair_preflight_wizard()
+        return self.profile_id.action_open_pair_preflight_wizard()
+
+    def action_open_pair_import_wizard(self):
+        self.ensure_one()
+        if not self.safe_to_open_pair_import:
+            raise UserError(_(
+                "This TB/GL pair is not ready for guarded import review yet: %(message)s",
+                message=self.pair_next_action_message or _("review the pair readiness row"),
+            ))
+        if self.latest_private_export_receipt_id:
+            return self.latest_private_export_receipt_id.action_open_pair_import_wizard()
+        return self.profile_id.action_open_pair_import_wizard()
+
+    def action_open_private_export_receipt(self):
+        self.ensure_one()
+        if not self.latest_private_export_receipt_id:
+            raise UserError(_("No private export receipt is linked to this pair readiness row."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Export Receipt"),
+            "res_model": "l10n_am.external.private.export.receipt",
+            "res_id": self.latest_private_export_receipt_id.id,
+            "view_mode": "form",
+            "target": "current",
         }
 
 

@@ -97,12 +97,12 @@ DECISIONS = [
     },
     {
         "id": "ai_copilot_path",
-        "title": "Choose Enterprise AI bridge or Community RAG fallback",
+        "title": "Choose Enterprise AI bridge or Community RAG primary path",
         "question": (
             "Do we have lawful Odoo Enterprise/Odoo Online AI access for this project, "
-            "or should the open-source Armenian RAG fallback stay primary?"
+            "or should the open-source Armenian RAG path stay primary?"
         ),
-        "recommended_default": "community_rag_fallback_until_enterprise_contract_confirmed",
+        "recommended_default": "community_rag_primary",
         "answer_keys": [
             "enterprise_ai_access",
             "odoo_online_database",

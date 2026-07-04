@@ -91,6 +91,10 @@ def _answer_template_from_payload(payload: dict) -> dict:
     return payload
 
 
+def _payload_or_template_value(payload: dict, answer_template: dict, key: str):
+    return payload.get(key) or answer_template.get(key)
+
+
 def _header_errors(answer_template: dict, expected_packet: dict) -> list[str]:
     errors = []
     checks = {
@@ -240,8 +244,8 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
     mcp_missing = [key for key in mcp_contract_keys if key not in answered_keys]
     taxservice_missing = [key for key in taxservice_keys if key not in answered_keys]
     security_missing = [key for key in security_policy_keys if key not in answered_keys]
-    evidence_present = _value_present(answer_template.get("evidence"))
-    owner_notes_present = _value_present(answer_template.get("owner_notes"))
+    evidence_present = _value_present(_payload_or_template_value(payload, answer_template, "evidence"))
+    owner_notes_present = _value_present(_payload_or_template_value(payload, answer_template, "owner_notes"))
     header_errors = _header_errors(answer_template, expected_packet)
     invalid_values = _invalid_values(answers)
 

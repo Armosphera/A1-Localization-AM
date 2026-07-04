@@ -1,6 +1,6 @@
 {
     "name": "Armenia - Operator Checklist",
-    "version": "0.18.0",
+    "version": "0.19.0",
     "category": "Accounting/Localizations",
     "summary": "Runtime tracker for owner-action items across the Odoo Arm project.",
     "depends": [
@@ -13,6 +13,7 @@
     "data": [
         "security/ir.model.access.csv",
         "data/operator_checklist_items.xml",
+        "data/recommended_answer_evidence.xml",
         "views/operator_checklist_views.xml",
     ],
     "author": "Samvel Stepanyan / Armosphera",

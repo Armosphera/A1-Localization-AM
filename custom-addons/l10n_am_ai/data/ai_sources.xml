@@ -21,7 +21,7 @@
         </record>
         <record id="ai_source_datalex" model="l10n_am.ai.source">
             <field name="name">Datalex court and practice references</field>
-            <field name="url">https://www.datalex.am</field>
+            <field name="url">https://datalex.am</field>
             <field name="source_type">court</field>
             <field name="authority_rank">30</field>
             <field name="crawl_allowed">False</field>
@@ -39,4 +39,3 @@
         </record>
     </data>
 </odoo>
-

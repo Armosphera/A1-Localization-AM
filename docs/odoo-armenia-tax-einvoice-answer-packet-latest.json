@@ -32,7 +32,7 @@
     "tax_return_audit_only_gate",
     "einvoice_local_generator_gate"
   ],
-  "generated_at": "2026-07-04T03:14:04.812565+00:00",
+  "generated_at": "2026-07-04T10:12:30.030196+00:00",
   "live_evidence": {
     "decision_board_summary": "Tax mappings: 11; active: 11; required/approved/needs review: 11/0/11; VAT/profit/withholding: 6/4/1; metadata/account reports/blocks production: 11/0/11; tax returns: 0; reviewed/unblocked/filing attempted: 0/0/0; filed state options: 0; return report actions/templates/wizards: 3/3/3; e-invoice documents: 0; operator uploads: 0; unblocked/SRC/PKI/provider attempts: 0/0/0/0; e-invoice models/wizard/safety fields: 1/1/1/1/6; next: cpa_src_review",
     "einvoice": {},
@@ -169,7 +169,7 @@
     "unblocks_tax_returns": false
   },
   "source_kind": "operator_supplied",
-  "source_owner_decision_packet_generated_at": "2026-07-04T03:14:04.812381+00:00",
-  "source_sync_check_generated_at": "2026-07-04T03:13:49.797906+00:00",
+  "source_owner_decision_packet_generated_at": "2026-07-04T10:12:30.029972+00:00",
+  "source_sync_check_generated_at": "2026-07-04T10:04:12.251256+00:00",
   "title": "Approve tax mappings and e-invoice submission scope"
 }

@@ -31,7 +31,7 @@
     "chart_load_proof_gate",
     "chart_replacement_checklist_gate"
   ],
-  "generated_at": "2026-07-04T03:24:05.983673+00:00",
+  "generated_at": "2026-07-04T10:12:29.957049+00:00",
   "live_evidence": {
     "chart_approval_packets": {
       "accountant_approved": "0",
@@ -184,7 +184,7 @@
     "stores_filled_answer_bodies": false
   },
   "source_kind": "operator_supplied",
-  "source_owner_decision_packet_generated_at": "2026-07-04T03:24:05.983364+00:00",
-  "source_sync_check_generated_at": "2026-07-04T03:23:52.241717+00:00",
+  "source_owner_decision_packet_generated_at": "2026-07-04T10:12:29.956787+00:00",
+  "source_sync_check_generated_at": "2026-07-04T10:04:12.251256+00:00",
   "title": "Approve or defer the Armenian numbered chart"
 }

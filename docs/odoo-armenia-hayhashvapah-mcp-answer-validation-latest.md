@@ -1,10 +1,10 @@
 # Odoo Armenia HayHashvapah MCP Connector Answer Validation
 
-Validated: `2026-07-04T08:27:36.804802+00:00`
+Validated: `2026-07-04T10:57:07.099475+00:00`
 Validation status: `missing_answers`
 Decision: `hayhashvapah_mcp_connector_contract`
 Source kind: `operator_supplied`
-Payload hash: `d9eef3159b569481a79bb682473ea7188c5605df727dd3e1fe7fb836a8b660b9`
+Payload hash: `1896f8150d5881f6359d106d5a1c5bb7afd32c13f1fac0873fe48e74cb3d765c`
 Answered keys: `0` / `13`; MCP contract keys: `0` / `6`; Tax Service keys: `0` / `5`; security keys: `0` / `4`.
 Evidence present: `false`
 Ready for connector contract review: `false`

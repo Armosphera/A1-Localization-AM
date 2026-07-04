@@ -24,10 +24,100 @@ UBL_GENERATOR_CODE = "custom-addons/l10n_am_einvoice/models/ubl_generator.py"
 MCP_CONNECTOR_CODE = "custom-addons/l10n_am_einvoice/models/hayhashvapah_mcp.py"
 MCP_CONNECTOR_DATA = "custom-addons/l10n_am_einvoice/data/hayhashvapah_mcp_profile.xml"
 MCP_CONNECTOR_TEST = "custom-addons/l10n_am_einvoice/tests/test_hayhashvapah_mcp.py"
+EINVOICE_VIEWS = "custom-addons/l10n_am_einvoice/views/einvoice_views.xml"
+EINVOICE_ACCESS = "custom-addons/l10n_am_einvoice/security/ir.model.access.csv"
 EINVOICE_README = "custom-addons/l10n_am_einvoice/README.md"
 TAX_EINVOICE_REVIEW_JSON = "docs/odoo-armenia-tax-einvoice-review-package-latest.json"
 FISCAL_ENGINE_SOURCE_REPO_URL = "https://github.com/SamStep74/A1-Localization-AM"
 FISCAL_ENGINE_SOURCE_REF = "SamStep74/A1-Localization-AM@main"
+PRIVATE_HAYHASHVAPAH_APP_REPO_URL = "https://github.com/Armosphera/A1-SMB-HH-HY-MAX"
+PRIVATE_HAYHASHVAPAH_APP_REF = "Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e"
+PRIVATE_HAYHASHVAPAH_APP_BRANCH = "main"
+PRIVATE_HAYHASHVAPAH_APP_HEAD = "4f1dac9bf4763b267e07ef5a222fdff95a307d6e"
+PRIVATE_HAYHASHVAPAH_APP_PATHS = [
+    "package.json",
+    "README.md",
+    "src/server.ts",
+    "src/app.ts",
+    "src/modules/ai/routes.ts",
+    "src/lib/rag.ts",
+    ".env.example",
+]
+PRIVATE_HAYHASHVAPAH_SUITE_APP_REPO_URL = "https://github.com/Armosphera/A1-Suite-Local-MAX"
+PRIVATE_HAYHASHVAPAH_SUITE_APP_REF = "Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1"
+PRIVATE_HAYHASHVAPAH_SUITE_APP_PATH = "apps/hayhashvapah"
+PRIVATE_HAYHASHVAPAH_SUITE_APP_TREE_PATH_COUNT = 1139
+PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT = 27
+GITHUB_DISCOVERY_OBSERVED_AT = "2026-07-04"
+GITHUB_DISCOVERY_AUTH_ACCOUNT = "Armosphera"
+GITHUB_DISCOVERY_OWNER_SCOPE = "SamStep74, Armosphera"
+GITHUB_DISCOVERY_METHOD = "authenticated gh repo list/search/code/tree probes"
+GITHUB_DISCOVERY_VISIBLE_REPO_COUNTS = (
+    "SamStep74 visible repos: 10; Armosphera visible repos: 20 "
+    "(8 private, 12 public) with current GitHub auth."
+)
+GITHUB_DISCOVERY_DIRECT_MCP_PROBES = [
+    {
+        "repo": "SamStep74/hayhashvapah-mcp",
+        "method": "gh repo view",
+        "resolved_by_current_auth": False,
+        "result": "repository_not_resolved",
+    },
+    {
+        "repo": "SamStep74/hayhashvapah_mcp",
+        "method": "gh repo view",
+        "resolved_by_current_auth": False,
+        "result": "repository_not_resolved",
+    },
+    {
+        "repo": "SamStep74/hayhashvapah",
+        "method": "gh repo view",
+        "resolved_by_current_auth": False,
+        "result": "repository_not_resolved",
+    },
+    {
+        "repo": "Armosphera/hayhashvapah-mcp",
+        "method": "gh repo view",
+        "resolved_by_current_auth": False,
+        "result": "repository_not_resolved",
+    },
+    {
+        "repo": "Armosphera/hayhashvapah_mcp",
+        "method": "gh repo view",
+        "resolved_by_current_auth": False,
+        "result": "repository_not_resolved",
+    },
+    {
+        "repo": "Armosphera/hayhashvapah",
+        "method": "gh repo view",
+        "resolved_by_current_auth": False,
+        "result": "repository_not_resolved",
+    },
+]
+GITHUB_DISCOVERY_CODE_SEARCH_RESULTS = [
+    {
+        "query": "hayhashvapah mcp owner:SamStep74 owner:Armosphera",
+        "result_count": 0,
+        "result": "no_code_hits_for_exact_mcp_phrase",
+    },
+    {
+        "query": "hayhashvapah",
+        "result_count": 20,
+        "visible_result": "SamStep74/A1-Localization-AM; SamStep74/A1-Platform; Armosphera/A1-SMB-HH-HY-MAX private repo confirmed separately by tree/API read",
+    },
+    {
+        "query": "mcp repo:Armosphera/A1-SMB-HH-HY-MAX",
+        "result_count": 0,
+        "result": "no explicit MCP code-search hits in the private HayHashvapah MAX app",
+    },
+    {
+        "query": "tree repo:Armosphera/A1-Suite-Local-MAX apps/hayhashvapah",
+        "result_count": PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT,
+        "result": "private suite contains a HayHashvapah product app and integration routes, but no explicit MCP server path",
+    },
+]
+PRIVATE_HAYHASHVAPAH_APP_TREE_PATH_COUNT = 302
+PRIVATE_HAYHASHVAPAH_APP_MCP_CODE_HIT_COUNT = 0
 
 PUBLIC_REFERENCES = (
     {
@@ -58,6 +148,15 @@ PUBLIC_REFERENCES = (
         ),
     },
     {
+        "id": "a1_platform_hayhashvapah_importer",
+        "title": "A1 Platform HayHashvapah product importer",
+        "url": "https://github.com/SamStep74/A1-Platform/blob/main/src/product-importers/hayhashvapah.js",
+        "observed_role": (
+            "Public SamStep74 HayHashvapah product/import surface. It supports source-lineage "
+            "discovery, but is not by itself an approved runnable MCP server contract."
+        ),
+    },
+    {
         "id": "taxservice_einvoice_home",
         "title": "Armenian Tax Service e-invoice portal",
         "url": "https://e-invoice.taxservice.am/invoice-homepage/",
@@ -72,9 +171,15 @@ PUBLIC_REFERENCES = (
 )
 
 GITHUB_DISCOVERY = {
-    "owner": "SamStep74",
-    "observed_at": "2026-07-04",
-    "method": "authenticated_gh_repo_list_and_search",
+    "owner": GITHUB_DISCOVERY_OWNER_SCOPE,
+    "observed_at": GITHUB_DISCOVERY_OBSERVED_AT,
+    "method": GITHUB_DISCOVERY_METHOD,
+    "auth_account": GITHUB_DISCOVERY_AUTH_ACCOUNT,
+    "visible_repo_counts": GITHUB_DISCOVERY_VISIBLE_REPO_COUNTS,
+    "samstep74_visible_repo_count": 10,
+    "armosphere_visible_repo_count": 20,
+    "armosphere_private_repo_count": 8,
+    "armosphere_public_repo_count": 12,
     "fiscal_engine_repo_discovered": True,
     "fiscal_engine_repo_url": FISCAL_ENGINE_SOURCE_REPO_URL,
     "fiscal_engine_repo_ref": FISCAL_ENGINE_SOURCE_REF,
@@ -83,6 +188,8 @@ GITHUB_DISCOVERY = {
         "SRC e-invoice, VAT return, payroll. Shared by A1 Suite & HayHashvapah."
     ),
     "fiscal_engine_relevant_paths": [
+        "README.md",
+        "INTEGRATION.md",
         "src/einvoice.js",
         "src/localization.js",
         "src/vatReturn.js",
@@ -91,11 +198,51 @@ GITHUB_DISCOVERY = {
         "test/einvoice-validate.test.js",
         "test/einvoice-line-consistency.test.js",
     ],
+    "owner_reported_mcp_available_on_samstep74_github": True,
+    "owner_reported_at": "2026-07-04",
+    "owner_reported_detail": "Sam reported that HayHashvapah MCP is available on SamStep74 GitHub, then instructed Codex to search private SamStep74/Armosphera repos.",
+    "private_hayhashvapah_app_repo_discovered": True,
+    "private_hayhashvapah_app_repo_url": PRIVATE_HAYHASHVAPAH_APP_REPO_URL,
+    "private_hayhashvapah_app_repo_ref": PRIVATE_HAYHASHVAPAH_APP_REF,
+    "private_hayhashvapah_app_default_branch": PRIVATE_HAYHASHVAPAH_APP_BRANCH,
+    "private_hayhashvapah_app_head": PRIVATE_HAYHASHVAPAH_APP_HEAD,
+    "private_hayhashvapah_app_server_paths": PRIVATE_HAYHASHVAPAH_APP_PATHS,
+    "private_hayhashvapah_app_tree_path_count": PRIVATE_HAYHASHVAPAH_APP_TREE_PATH_COUNT,
+    "private_hayhashvapah_app_mcp_code_hit_count": PRIVATE_HAYHASHVAPAH_APP_MCP_CODE_HIT_COUNT,
+    "private_hayhashvapah_suite_app_repo_url": PRIVATE_HAYHASHVAPAH_SUITE_APP_REPO_URL,
+    "private_hayhashvapah_suite_app_repo_ref": PRIVATE_HAYHASHVAPAH_SUITE_APP_REF,
+    "private_hayhashvapah_suite_app_path": PRIVATE_HAYHASHVAPAH_SUITE_APP_PATH,
+    "private_hayhashvapah_suite_tree_path_count": PRIVATE_HAYHASHVAPAH_SUITE_APP_TREE_PATH_COUNT,
+    "private_hayhashvapah_suite_hayhashvapah_path_count": PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT,
+    "private_hayhashvapah_app_observed_role": (
+        "Private A1 HayHashvapah MAX Fastify/PostgreSQL accounting and tax application. "
+        "It exposes app/API entrypoints, OpenAPI docs, AI/RAG routes, and tax/e-invoice domain code; "
+        "it is not confirmed as an MCP server."
+    ),
+    "private_hayhashvapah_app_contains_mcp_server_entrypoint": False,
+    "visible_hayhashvapah_public_surfaces": [
+        "https://github.com/SamStep74/A1-Localization-AM",
+        "https://github.com/SamStep74/A1-Platform",
+        "https://github.com/SamStep74/A1-Suite-Local-ANT",
+        PRIVATE_HAYHASHVAPAH_APP_REPO_URL,
+        PRIVATE_HAYHASHVAPAH_SUITE_APP_REPO_URL,
+    ],
+    "direct_mcp_repo_probe_results": GITHUB_DISCOVERY_DIRECT_MCP_PROBES,
+    "github_code_search_results": GITHUB_DISCOVERY_CODE_SEARCH_RESULTS,
+    "current_auth_can_resolve_exact_mcp_repo": False,
+    "exact_mcp_repo_url_required": True,
     "mcp_server_repo_discovered": False,
     "mcp_server_repo_url": "",
+    "access_follow_up": (
+        "The current GitHub token can read the private HayHashvapah MAX application repo. "
+        "If a separate runnable MCP server exists, provide/grant access to its exact URL, "
+        "branch/ref, and server path. If the private app is the intended target, approve an "
+        "HTTP/API adapter contract instead of treating it as MCP."
+    ),
     "conclusion": (
-        "The public SamStep74 repository evidence pins the HayHashvapah-lineage fiscal/e-invoice "
-        "source engine, but does not identify a runnable MCP server repository, transport, or tool contract."
+        "Authenticated private-repo discovery found the Armosphera HayHashvapah MAX app "
+        "repository and its API entrypoints, but did not identify an explicit runnable MCP "
+        "server repository/path, transport, or reviewed tool contract."
     ),
 }
 
@@ -135,6 +282,149 @@ REQUIRED_MCP_TOOLS = (
         "phase": "review",
         "purpose": "Verify detached signature/certificate evidence without storing private keys.",
         "enabled_by_default": False,
+    },
+)
+
+API_ENDPOINT_CONTRACTS = (
+    {
+        "method": "GET",
+        "route": "/healthz",
+        "source_path": "src/app.ts",
+        "source_line_hint": "129",
+        "role": "health_check",
+        "adapter_use": "candidate_dry_run_reference",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": True,
+    },
+    {
+        "method": "GET",
+        "route": "/readyz",
+        "source_path": "src/app.ts",
+        "source_line_hint": "130",
+        "role": "health_check",
+        "adapter_use": "candidate_dry_run_reference",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": True,
+    },
+    {
+        "method": "GET",
+        "route": "/docs",
+        "source_path": "src/app.ts",
+        "source_line_hint": "57-92",
+        "role": "openapi_docs",
+        "adapter_use": "candidate_dry_run_reference",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": True,
+    },
+    {
+        "method": "GET",
+        "route": "/api/invoices",
+        "source_path": "src/modules/invoices/routes.ts",
+        "source_line_hint": "68",
+        "role": "invoice_read",
+        "adapter_use": "future_read_only_review",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": True,
+    },
+    {
+        "method": "GET",
+        "route": "/api/invoices/:id",
+        "source_path": "src/modules/invoices/routes.ts",
+        "source_line_hint": "85",
+        "role": "invoice_read",
+        "adapter_use": "future_read_only_review",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": True,
+    },
+    {
+        "method": "POST",
+        "route": "/api/invoices",
+        "source_path": "src/modules/invoices/routes.ts",
+        "source_line_hint": "98",
+        "role": "invoice_state_change",
+        "adapter_use": "blocked_state_change",
+        "review_status": "blocked_unsafe_for_odoo",
+        "safe_for_dry_run_prepare": False,
+    },
+    {
+        "method": "POST",
+        "route": "/api/invoices/:id/approve",
+        "source_path": "src/modules/invoices/routes.ts",
+        "source_line_hint": "114",
+        "role": "invoice_state_change",
+        "adapter_use": "blocked_state_change",
+        "review_status": "blocked_unsafe_for_odoo",
+        "safe_for_dry_run_prepare": False,
+    },
+    {
+        "method": "POST",
+        "route": "/api/invoices/:id/send",
+        "source_path": "src/modules/invoices/routes.ts",
+        "source_line_hint": "127",
+        "role": "invoice_state_change",
+        "adapter_use": "blocked_state_change",
+        "review_status": "blocked_unsafe_for_odoo",
+        "safe_for_dry_run_prepare": False,
+    },
+    {
+        "method": "GET",
+        "route": "/api/invoices/export.csv",
+        "source_path": "src/modules/invoices/routes.ts",
+        "source_line_hint": "279",
+        "role": "invoice_export",
+        "adapter_use": "future_read_only_review",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": False,
+    },
+    {
+        "method": "GET",
+        "route": "/api/tax-codes",
+        "source_path": "src/modules/tax/routes.ts",
+        "source_line_hint": "42",
+        "role": "tax_reference",
+        "adapter_use": "future_read_only_review",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": True,
+    },
+    {
+        "method": "GET",
+        "route": "/api/reports/trial-balance",
+        "source_path": "src/modules/reports/routes.ts",
+        "source_line_hint": "190",
+        "role": "report_read",
+        "adapter_use": "future_read_only_review",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": True,
+    },
+    {
+        "method": "GET",
+        "route": "/api/reports/vat-return",
+        "source_path": "src/modules/reports/routes.ts",
+        "source_line_hint": "309",
+        "role": "report_read",
+        "adapter_use": "future_read_only_review",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": True,
+    },
+    {
+        "method": "GET",
+        "route": "/api/api-keys/scopes",
+        "source_path": "src/modules/apikeys/routes.ts",
+        "source_line_hint": "88",
+        "role": "credential_admin",
+        "adapter_use": "metadata_only",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": False,
+    },
+    {
+        "method": "POST",
+        "route": "/api/api-keys",
+        "source_path": "src/modules/apikeys/routes.ts",
+        "source_line_hint": "100",
+        "role": "credential_admin",
+        "adapter_use": "blocked_secret_flow",
+        "review_status": "blocked_unsafe_for_odoo",
+        "safe_for_dry_run_prepare": False,
     },
 )
 
@@ -178,6 +468,8 @@ def code_evidence(root: Path) -> dict:
     connector_code = read_text(root / MCP_CONNECTOR_CODE)
     connector_data = read_text(root / MCP_CONNECTOR_DATA)
     connector_test = read_text(root / MCP_CONNECTOR_TEST)
+    einvoice_views = read_text(root / EINVOICE_VIEWS)
+    einvoice_access = read_text(root / EINVOICE_ACCESS)
     readme = read_text(root / EINVOICE_README)
     combined = "\n".join((document_code, generator_code, connector_code))
     network_hits = sorted(pattern for pattern in NETWORK_PATTERNS if pattern in combined)
@@ -214,6 +506,42 @@ def code_evidence(root: Path) -> dict:
         "files_tax_returns": "files_tax_returns" in connector_code,
         "runs_model_calls": "runs_model_calls" in connector_code,
     }
+    api_dry_run_review_safety_fields = {
+        "payload_stored": "payload_stored" in connector_code,
+        "response_body_stored": "response_body_stored" in connector_code,
+        "stores_response_body": "stores_response_body" in connector_code,
+        "calls_private_api": "calls_private_api" in connector_code,
+        "calls_mcp": "calls_mcp" in connector_code,
+        "connects_to_taxservice": "connects_to_taxservice" in connector_code,
+        "reads_credentials": "reads_credentials" in connector_code,
+        "stores_credentials": "stores_credentials" in connector_code,
+        "stores_private_keys": "stores_private_keys" in connector_code,
+        "signs_einvoices": "signs_einvoices" in connector_code,
+        "submits_einvoices": "submits_einvoices" in connector_code,
+        "posts_journals": "posts_journals" in connector_code,
+        "creates_odoo_records": "creates_odoo_records" in connector_code,
+        "mutates_accounting_records": "mutates_accounting_records" in connector_code,
+    }
+    api_adapter_contract_review_safety_fields = {
+        "payload_stored": "payload_stored" in connector_code,
+        "response_body_stored": "response_body_stored" in connector_code,
+        "contract_body_stored": "contract_body_stored" in connector_code,
+        "stores_response_body": "stores_response_body" in connector_code,
+        "calls_private_api": "calls_private_api" in connector_code,
+        "calls_mcp": "calls_mcp" in connector_code,
+        "starts_mcp_server": "starts_mcp_server" in connector_code,
+        "connects_to_taxservice": "connects_to_taxservice" in connector_code,
+        "reads_credentials": "reads_credentials" in connector_code,
+        "stores_credentials": "stores_credentials" in connector_code,
+        "stores_private_keys": "stores_private_keys" in connector_code,
+        "signs_einvoices": "signs_einvoices" in connector_code,
+        "submits_einvoices": "submits_einvoices" in connector_code,
+        "posts_journals": "posts_journals" in connector_code,
+        "creates_odoo_records": "creates_odoo_records" in connector_code,
+        "mutates_accounting_records": "mutates_accounting_records" in connector_code,
+        "clears_owner_gates": "clears_owner_gates" in connector_code,
+        "files_tax_returns": "files_tax_returns" in connector_code,
+    }
     return {
         "files_present": {
             "einvoice_document": bool(document_code),
@@ -221,6 +549,7 @@ def code_evidence(root: Path) -> dict:
             "mcp_connector": bool(connector_code),
             "mcp_connector_data": bool(connector_data),
             "mcp_connector_test": bool(connector_test),
+            "einvoice_views": bool(einvoice_views),
             "readme": bool(readme),
         },
         "blocked_methods": blocked_methods,
@@ -229,12 +558,20 @@ def code_evidence(root: Path) -> dict:
         "safety_field_count": sum(1 for value in safety_fields.values() if value),
         "has_oasis_ubl_generator": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" in generator_code,
         "has_connector_profile_model": "class ArmeniaEInvoiceMCPProfile" in connector_code,
+        "has_api_adapter_candidate_model": "class ArmeniaEInvoiceAPIAdapterCandidate" in connector_code,
+        "has_api_endpoint_contract_model": "class ArmeniaEInvoiceAPIEndpointContract" in connector_code,
+        "has_api_dry_run_review_model": "class ArmeniaEInvoiceAPIDryRunReview" in connector_code,
+        "has_api_adapter_contract_review_model": "class ArmeniaEInvoiceAPIAdapterContractReview" in connector_code,
         "has_tool_contract_model": "class ArmeniaEInvoiceMCPToolContract" in connector_code,
         "has_connector_request_model": "class ArmeniaEInvoiceMCPRequest" in connector_code,
         "has_answer_preview_model": "class ArmeniaEInvoiceMCPAnswerPreview" in connector_code,
         "has_answer_preview_wizard": "class ArmeniaEInvoiceMCPAnswerPreviewWizard" in connector_code,
         "answer_preview_safety_fields": answer_preview_safety_fields,
         "answer_preview_safety_field_count": sum(1 for value in answer_preview_safety_fields.values() if value),
+        "api_dry_run_review_safety_fields": api_dry_run_review_safety_fields,
+        "api_dry_run_review_safety_field_count": sum(1 for value in api_dry_run_review_safety_fields.values() if value),
+        "api_adapter_contract_review_safety_fields": api_adapter_contract_review_safety_fields,
+        "api_adapter_contract_review_safety_field_count": sum(1 for value in api_adapter_contract_review_safety_fields.values() if value),
         "has_answer_preview_no_body_guard": (
             "payload_stored" in connector_code
             and "answer_body_stored" in connector_code
@@ -260,6 +597,90 @@ def code_evidence(root: Path) -> dict:
             FISCAL_ENGINE_SOURCE_REPO_URL in connector_code
             and FISCAL_ENGINE_SOURCE_REF in connector_code
         ),
+        "has_private_app_source_fields": (
+            "private_app_repo_url" in connector_code
+            and "private_app_repo_ref" in connector_code
+            and "private_app_head" in connector_code
+            and "private_app_entrypoint_paths" in connector_code
+            and "private_app_contains_mcp_server_entrypoint" in connector_code
+            and "api_adapter_contract_status" in connector_code
+        ),
+        "has_private_app_source_constants": (
+            PRIVATE_HAYHASHVAPAH_APP_REPO_URL in connector_code
+            and PRIVATE_HAYHASHVAPAH_APP_REF in connector_code
+            and PRIVATE_HAYHASHVAPAH_APP_HEAD in connector_code
+            and PRIVATE_HAYHASHVAPAH_SUITE_APP_REPO_URL in connector_code
+            and PRIVATE_HAYHASHVAPAH_SUITE_APP_REF in connector_code
+        ),
+        "has_github_discovery_profile_fields": (
+            "github_discovery_observed_at" in connector_code
+            and "github_discovery_method" in connector_code
+            and "github_discovery_owner_scope" in connector_code
+            and "github_discovery_auth_account" in connector_code
+            and "github_discovery_visible_repo_counts" in connector_code
+            and "direct_mcp_repo_probe_results" in connector_code
+            and "github_code_search_summary" in connector_code
+            and "private_app_tree_path_count" in connector_code
+            and "private_app_mcp_code_hit_count" in connector_code
+        ),
+        "has_github_discovery_constants": (
+            GITHUB_DISCOVERY_OBSERVED_AT in connector_code
+            and GITHUB_DISCOVERY_AUTH_ACCOUNT in connector_code
+            and "GITHUB_DISCOVERY_VISIBLE_REPO_COUNTS" in connector_code
+            and "Armosphera visible repos: 20" in connector_code
+            and "SamStep74/hayhashvapah-mcp: repository_not_resolved" in connector_code
+            and "Armosphera/hayhashvapah-mcp: repository_not_resolved" in connector_code
+        ),
+        "has_github_discovery_payload_lineage": (
+            "githubDiscoveryObservedAt" in connector_code
+            and "githubDiscoveryDirectMcpRepoProbeResults" in connector_code
+            and "privateHayhashvapahAppTreePathCount" in connector_code
+            and "privateHayhashvapahAppMcpCodeHitCount" in connector_code
+        ),
+        "has_github_discovery_views": (
+            "GitHub Discovery Snapshot" in einvoice_views
+            and "github_discovery_observed_at" in einvoice_views
+            and "direct_mcp_repo_probe_results" in einvoice_views
+            and "github_code_search_summary" in einvoice_views
+        ),
+        "has_github_discovery_tests": (
+            "github_discovery_observed_at" in connector_test
+            and "privateHayhashvapahAppTreePathCount" in connector_test
+            and "SamStep74/hayhashvapah-mcp: repository_not_resolved" in connector_test
+        ),
+        "has_api_adapter_candidate_no_call_guard": (
+            "_check_adapter_candidate_is_no_call" in connector_code
+            and "calls_enabled" in connector_code
+            and "connects_to_taxservice" in connector_code
+            and "stores_credentials" in connector_code
+            and "submits_einvoices" in connector_code
+            and "posts_journals" in connector_code
+        ),
+        "has_api_adapter_candidate_views": (
+            "l10n_am.einvoice.api.adapter.candidate" in einvoice_views
+            and "einvoice_api_adapter_candidate_action" in einvoice_views
+            and "einvoice_api_adapter_candidate_menu" in einvoice_views
+        ),
+        "has_api_endpoint_contract_views": (
+            "l10n_am.einvoice.api.endpoint.contract" in einvoice_views
+            and "einvoice_api_endpoint_contract_action" in einvoice_views
+            and "einvoice_api_endpoint_contract_menu" in einvoice_views
+            and "einvoice_api_endpoint_contract_search" in einvoice_views
+        ),
+        "has_api_dry_run_review_views": (
+            "l10n_am.einvoice.api.dry.run.review" in einvoice_views
+            and "einvoice_api_dry_run_review_action" in einvoice_views
+            and "einvoice_api_dry_run_review_menu" in einvoice_views
+            and "einvoice_api_dry_run_review_search" in einvoice_views
+            and "action_prepare_api_dry_run_review" in einvoice_views
+        ),
+        "has_api_adapter_contract_review_views": (
+            "l10n_am.einvoice.api.adapter.contract.review" in einvoice_views
+            and "einvoice_api_adapter_contract_review_action" in einvoice_views
+            and "einvoice_api_adapter_contract_review_menu" in einvoice_views
+            and "einvoice_api_adapter_contract_review_search" in einvoice_views
+            and "action_create_api_adapter_contract_review" in einvoice_views
+        ),
         "has_payload_schema": PAYLOAD_SCHEMA if "PAYLOAD_SCHEMA" in connector_code else "",
         "has_payload_builder": "def _build_payload" in connector_code and "transactionType" in connector_code,
         "has_payload_tool_contract_reference": (
@@ -272,10 +693,56 @@ def code_evidence(root: Path) -> dict:
             and "fiscalEngineSourceRef" in connector_code
             and "exactMcpServerRepoUrl" in connector_code
         ),
+        "has_payload_private_app_lineage": (
+            "privateHayhashvapahAppRepoUrl" in connector_code
+            and "privateHayhashvapahAppRepoRef" in connector_code
+            and "privateHayhashvapahAppContainsMcpServer" in connector_code
+            and "apiAdapterContractStatus" in connector_code
+        ),
         "has_disabled_seed_profile": "hayhashvapah_mcp_profile_disabled" in connector_data,
+        "has_private_api_adapter_candidate_seed": "hayhashvapah_max_api_adapter_candidate" in connector_data,
+        "has_private_api_endpoint_contract_seed": "hayhashvapah_endpoint_trial_balance_report" in connector_data,
+        "seeded_api_adapter_candidate_count": connector_data.count("l10n_am.einvoice.api.adapter.candidate"),
+        "seeded_api_endpoint_contract_count": connector_data.count("l10n_am.einvoice.api.endpoint.contract"),
         "seeded_tool_contract_count": sum(
             1 for tool in REQUIRED_MCP_TOOLS
             if f">{tool['name']}<" in connector_data
+        ),
+        "has_api_endpoint_contract_no_call_guard": (
+            "_check_endpoint_contract_is_no_call" in connector_code
+            and "connects_to_private_api" in connector_code
+            and "blocked_secret_flow" in connector_code
+            and "safe_for_dry_run_prepare" in connector_code
+        ),
+        "has_api_endpoint_contract_readonly_access": (
+            "model_l10n_am_einvoice_api_endpoint_contract" in einvoice_access
+            and "access_l10n_am_einvoice_api_endpoint_contract_user" in einvoice_access
+            and ",1,0,0,0" in einvoice_access
+        ),
+        "has_api_dry_run_review_access": (
+            "model_l10n_am_einvoice_api_dry_run_review" in einvoice_access
+            and "access_l10n_am_einvoice_api_dry_run_review_user" in einvoice_access
+            and ",1,1,1,0" in einvoice_access
+        ),
+        "has_api_adapter_contract_review_access": (
+            "model_l10n_am_einvoice_api_adapter_contract_review" in einvoice_access
+            and "access_l10n_am_einvoice_api_adapter_contract_review_user" in einvoice_access
+            and ",1,1,1,0" in einvoice_access
+        ),
+        "has_api_dry_run_review_no_call_guard": (
+            "_check_api_dry_run_review_is_no_call" in connector_code
+            and "ready_for_adapter_contract_review" in connector_code
+            and "non_dry_run_endpoint_count" in connector_code
+            and "Only endpoints marked safe for dry-run preparation" in connector_code
+            and "stores_response_body" in connector_code
+        ),
+        "has_api_adapter_contract_review_no_call_guard": (
+            "_check_api_adapter_contract_review_is_no_call" in connector_code
+            and "ready_for_owner_api_contract_review" in connector_code
+            and "contract_checksum" in connector_code
+            and "clears_owner_gates" in connector_code
+            and "files_tax_returns" in connector_code
+            and "HayHashvapah API adapter contract reviews cannot store bodies" in connector_code
         ),
         "has_required_tool_names": all(tool["name"] in connector_code or tool["name"] in connector_data for tool in REQUIRED_MCP_TOOLS),
         "has_blocked_mcp_action": "def action_call_mcp" in connector_code and "blocked" in connector_code,
@@ -292,6 +759,26 @@ def code_evidence(root: Path) -> dict:
             and "test_answer_preview_dry_run_scope_can_be_review_ready" in connector_test
             and "test_answer_preview_rejects_unsafe_activation_flags" in connector_test
             and "test_answer_preview_flags_invalid_policy_values" in connector_test
+        ),
+        "has_api_adapter_candidate_tests": (
+            "test_private_api_adapter_candidate_is_blocked_and_no_call" in connector_test
+            and "test_private_api_adapter_candidate_blocks_unsafe_edits" in connector_test
+            and "privateHayhashvapahAppRepoUrl" in connector_test
+        ),
+        "has_api_endpoint_contract_tests": (
+            "test_private_api_endpoint_contracts_are_seeded_and_no_call" in connector_test
+            and "test_private_api_endpoint_contract_blocks_unsafe_edits" in connector_test
+            and "test_endpoint_contracts_are_unique_per_route" in connector_test
+        ),
+        "has_api_dry_run_review_tests": (
+            "test_api_dry_run_review_links_prepared_payload_to_safe_endpoints_only" in connector_test
+            and "test_api_dry_run_review_blocks_non_dry_run_or_state_changing_endpoints" in connector_test
+            and "test_api_dry_run_review_requires_prepared_payload_before_button" in connector_test
+        ),
+        "has_api_adapter_contract_review_tests": (
+            "test_api_adapter_contract_review_packages_ready_dry_run_without_calls" in connector_test
+            and "test_api_adapter_contract_review_requires_ready_dry_run_before_button" in connector_test
+            and "test_api_adapter_contract_review_rejects_unsafe_flags" in connector_test
         ),
         "has_external_validation_notice": "external_validation_required" in document_code,
         "has_taxservice_connector_note": "taxservice.am" in readme or "connector" in readme.lower(),
@@ -324,6 +811,83 @@ def build_catalog(root: Path) -> dict:
         ),
         "mcp_server_repo_still_requires_owner_contract": (
             "pass" if not GITHUB_DISCOVERY["mcp_server_repo_discovered"] else "fail"
+        ),
+        "owner_reported_mcp_availability_recorded": (
+            "pass"
+            if GITHUB_DISCOVERY["owner_reported_mcp_available_on_samstep74_github"]
+            and GITHUB_DISCOVERY["exact_mcp_repo_url_required"]
+            and GITHUB_DISCOVERY["private_hayhashvapah_app_repo_discovered"]
+            and not GITHUB_DISCOVERY["mcp_server_repo_discovered"]
+            else "fail"
+        ),
+        "github_discovery_snapshot_present": (
+            "pass"
+            if GITHUB_DISCOVERY["auth_account"] == "Armosphera"
+            and GITHUB_DISCOVERY["samstep74_visible_repo_count"] == 10
+            and GITHUB_DISCOVERY["armosphere_visible_repo_count"] == 20
+            and GITHUB_DISCOVERY["armosphere_private_repo_count"] == 8
+            and GITHUB_DISCOVERY["private_hayhashvapah_app_tree_path_count"] == 302
+            and GITHUB_DISCOVERY["private_hayhashvapah_app_mcp_code_hit_count"] == 0
+            and len(GITHUB_DISCOVERY["direct_mcp_repo_probe_results"]) >= 6
+            and evidence["has_github_discovery_profile_fields"]
+            and evidence["has_github_discovery_constants"]
+            and evidence["has_github_discovery_payload_lineage"]
+            and evidence["has_github_discovery_views"]
+            and evidence["has_github_discovery_tests"]
+            else "fail"
+        ),
+        "private_hayhashvapah_api_adapter_candidate_present": (
+            "pass"
+            if GITHUB_DISCOVERY["private_hayhashvapah_app_repo_discovered"]
+            and evidence["has_private_app_source_fields"]
+            and evidence["has_private_app_source_constants"]
+            and evidence["has_payload_private_app_lineage"]
+            and evidence["has_api_adapter_candidate_model"]
+            and evidence["has_private_api_adapter_candidate_seed"]
+            and evidence["seeded_api_adapter_candidate_count"] >= 1
+            and evidence["has_api_adapter_candidate_views"]
+            else "fail"
+        ),
+        "private_hayhashvapah_api_endpoint_contract_register_present": (
+            "pass"
+            if evidence["has_api_endpoint_contract_model"]
+            and evidence["has_api_endpoint_contract_views"]
+            and evidence["has_private_api_endpoint_contract_seed"]
+            and evidence["seeded_api_endpoint_contract_count"] == len(API_ENDPOINT_CONTRACTS)
+            and evidence["has_api_endpoint_contract_readonly_access"]
+            else "fail"
+        ),
+        "private_hayhashvapah_api_endpoint_contract_no_call_guard_present": (
+            "pass"
+            if evidence["has_api_endpoint_contract_no_call_guard"]
+            and evidence["has_api_endpoint_contract_tests"]
+            else "fail"
+        ),
+        "private_hayhashvapah_api_dry_run_review_surface_present": (
+            "pass"
+            if evidence["has_api_dry_run_review_model"]
+            and evidence["has_api_dry_run_review_views"]
+            and evidence["has_api_dry_run_review_access"]
+            and evidence["has_api_dry_run_review_no_call_guard"]
+            and evidence["api_dry_run_review_safety_field_count"] >= 14
+            and evidence["has_api_dry_run_review_tests"]
+            else "fail"
+        ),
+        "private_hayhashvapah_api_adapter_contract_review_surface_present": (
+            "pass"
+            if evidence["has_api_adapter_contract_review_model"]
+            and evidence["has_api_adapter_contract_review_views"]
+            and evidence["has_api_adapter_contract_review_access"]
+            and evidence["has_api_adapter_contract_review_no_call_guard"]
+            and evidence["api_adapter_contract_review_safety_field_count"] >= 18
+            and evidence["has_api_adapter_contract_review_tests"]
+            else "fail"
+        ),
+        "private_hayhashvapah_api_adapter_no_call_guard_present": (
+            "pass"
+            if evidence["has_api_adapter_candidate_no_call_guard"]
+            and evidence["has_api_adapter_candidate_tests"]
+            else "fail"
         ),
         "taxservice_reference_recorded": (
             "pass" if any("taxservice" in ref["url"] for ref in PUBLIC_REFERENCES) else "fail"
@@ -402,13 +966,14 @@ def build_catalog(root: Path) -> dict:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "root": str(root),
         "catalog_status": catalog_status,
-        "integration_status": "blocked_pending_exact_mcp_contract",
+        "integration_status": "blocked_pending_exact_mcp_or_api_adapter_contract",
         "source_files": {
             "einvoice_document": str(root / EINVOICE_DOCUMENT_CODE),
             "ubl_generator": str(root / UBL_GENERATOR_CODE),
             "mcp_connector": str(root / MCP_CONNECTOR_CODE),
             "mcp_connector_data": str(root / MCP_CONNECTOR_DATA),
             "mcp_connector_test": str(root / MCP_CONNECTOR_TEST),
+            "einvoice_views": str(root / EINVOICE_VIEWS),
             "einvoice_readme": str(root / EINVOICE_README),
             "tax_einvoice_review_json": str(root / TAX_EINVOICE_REVIEW_JSON),
         },
@@ -425,6 +990,119 @@ def build_catalog(root: Path) -> dict:
             "tool_count": tool_count,
             "disabled_by_default_tool_count": disabled_tool_count,
             "design_default": "dry_run_validation_only_until_owner_cpa_src_approval",
+        },
+        "api_adapter_candidate": {
+            "candidate_status": "blocked_pending_http_api_adapter_contract_review",
+            "repo_url": PRIVATE_HAYHASHVAPAH_APP_REPO_URL,
+            "repo_ref": PRIVATE_HAYHASHVAPAH_APP_REF,
+            "default_branch": PRIVATE_HAYHASHVAPAH_APP_BRANCH,
+            "head_sha": PRIVATE_HAYHASHVAPAH_APP_HEAD,
+            "entrypoint_paths": list(PRIVATE_HAYHASHVAPAH_APP_PATHS),
+            "github_discovery_observed_at": GITHUB_DISCOVERY_OBSERVED_AT,
+            "github_discovery_method": GITHUB_DISCOVERY_METHOD,
+            "github_discovery_owner_scope": GITHUB_DISCOVERY_OWNER_SCOPE,
+            "github_discovery_auth_account": GITHUB_DISCOVERY_AUTH_ACCOUNT,
+            "github_discovery_visible_repo_counts": GITHUB_DISCOVERY_VISIBLE_REPO_COUNTS,
+            "direct_mcp_repo_probe_results": list(GITHUB_DISCOVERY_DIRECT_MCP_PROBES),
+            "github_code_search_results": list(GITHUB_DISCOVERY_CODE_SEARCH_RESULTS),
+            "tree_path_count": PRIVATE_HAYHASHVAPAH_APP_TREE_PATH_COUNT,
+            "mcp_code_hit_count": PRIVATE_HAYHASHVAPAH_APP_MCP_CODE_HIT_COUNT,
+            "suite_app_repo_url": PRIVATE_HAYHASHVAPAH_SUITE_APP_REPO_URL,
+            "suite_app_repo_ref": PRIVATE_HAYHASHVAPAH_SUITE_APP_REF,
+            "suite_app_path": PRIVATE_HAYHASHVAPAH_SUITE_APP_PATH,
+            "suite_app_tree_path_count": PRIVATE_HAYHASHVAPAH_SUITE_APP_TREE_PATH_COUNT,
+            "suite_hayhashvapah_path_count": PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT,
+            "proposed_transport": "http_api",
+            "contains_mcp_server_entrypoint": False,
+            "odoo_model": "l10n_am.einvoice.api.adapter.candidate",
+            "seed_xml_id": "l10n_am_einvoice.hayhashvapah_max_api_adapter_candidate",
+            "dry_run_payload_only": True,
+            "requires_owner_approval": True,
+            "requires_tool_contract_review": True,
+            "requires_credential_policy": True,
+            "requires_taxservice_sandbox_approval": True,
+            "requires_src_schema_mapping": True,
+            "calls_enabled": False,
+            "connects_to_taxservice": False,
+            "reads_credentials": False,
+            "stores_credentials": False,
+            "stores_private_keys": False,
+            "signs_einvoices": False,
+            "submits_einvoices": False,
+            "posts_journals": False,
+            "creates_odoo_records": False,
+            "endpoint_contract_count": len(API_ENDPOINT_CONTRACTS),
+            "dry_run_reference_endpoint_count": sum(
+                1 for endpoint in API_ENDPOINT_CONTRACTS
+                if endpoint["safe_for_dry_run_prepare"]
+            ),
+            "blocked_endpoint_count": sum(
+                1 for endpoint in API_ENDPOINT_CONTRACTS
+                if endpoint["review_status"] == "blocked_unsafe_for_odoo"
+            ),
+            "endpoint_contracts": list(API_ENDPOINT_CONTRACTS),
+        },
+        "api_dry_run_review": {
+            "review_status": "local_payload_endpoint_contract_review_ready",
+            "odoo_model": "l10n_am.einvoice.api.dry.run.review",
+            "odoo_action": "l10n_am_einvoice.einvoice_api_dry_run_review_action",
+            "request_action_method": "action_prepare_api_dry_run_review",
+            "default_endpoint_count": sum(
+                1 for endpoint in API_ENDPOINT_CONTRACTS
+                if endpoint["safe_for_dry_run_prepare"]
+            ),
+            "default_endpoint_policy": "safe_for_dry_run_prepare_only",
+            "payload_schema": PAYLOAD_SCHEMA,
+            "payload_storage_policy": "checksum_only_review_record",
+            "response_storage_policy": "no_response_body_storage",
+            "ready_state": "ready_for_contract_review",
+            "calls_private_api": False,
+            "calls_mcp": False,
+            "connects_to_taxservice": False,
+            "reads_credentials": False,
+            "stores_credentials": False,
+            "stores_private_keys": False,
+            "signs_einvoices": False,
+            "submits_einvoices": False,
+            "posts_journals": False,
+            "creates_odoo_records": False,
+            "mutates_accounting_records": False,
+            "stores_response_body": False,
+        },
+        "api_adapter_contract_review": {
+            "review_status": "ready_for_owner_review_when_dry_run_ready",
+            "approval_status": "blocked_pending_owner_review",
+            "odoo_model": "l10n_am.einvoice.api.adapter.contract.review",
+            "odoo_action": "l10n_am_einvoice.einvoice_api_adapter_contract_review_action",
+            "dry_run_action_method": "action_create_api_adapter_contract_review",
+            "source_dry_run_model": "l10n_am.einvoice.api.dry.run.review",
+            "payload_schema": PAYLOAD_SCHEMA,
+            "contract_checksum_policy": "hash_payload_checksum_candidate_ref_owner_reference_and_endpoint_metadata",
+            "owner_answer_packet_ref": "odoo-armenia-hayhashvapah-mcp-recommended-answer-packet-latest.json",
+            "direct_private_app_repo_ref": PRIVATE_HAYHASHVAPAH_APP_REF,
+            "suite_app_repo_ref": PRIVATE_HAYHASHVAPAH_SUITE_APP_REF,
+            "suite_app_path": PRIVATE_HAYHASHVAPAH_SUITE_APP_PATH,
+            "suite_app_tree_path_count": PRIVATE_HAYHASHVAPAH_SUITE_APP_TREE_PATH_COUNT,
+            "suite_hayhashvapah_path_count": PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT,
+            "contains_mcp_server_entrypoint": False,
+            "payload_stored": False,
+            "response_body_stored": False,
+            "contract_body_stored": False,
+            "stores_response_body": False,
+            "calls_private_api": False,
+            "calls_mcp": False,
+            "starts_mcp_server": False,
+            "connects_to_taxservice": False,
+            "reads_credentials": False,
+            "stores_credentials": False,
+            "stores_private_keys": False,
+            "signs_einvoices": False,
+            "submits_einvoices": False,
+            "posts_journals": False,
+            "creates_odoo_records": False,
+            "mutates_accounting_records": False,
+            "clears_owner_gates": False,
+            "files_tax_returns": False,
         },
         "odoo_payload_contract": {
             "source_model": "l10n_am.einvoice.document",
@@ -467,6 +1145,7 @@ def build_catalog(root: Path) -> dict:
             "filesystem_only": True,
             "connects_to_mcp": False,
             "starts_mcp_server": False,
+            "connects_to_private_hayhashvapah_api": False,
             "connects_to_taxservice": False,
             "reads_credentials": False,
             "stores_credentials": False,
@@ -486,6 +1165,9 @@ def build_catalog(root: Path) -> dict:
 
 def render_markdown(catalog: dict) -> str:
     contract = catalog["mcp_contract"]
+    api_candidate = catalog["api_adapter_candidate"]
+    api_dry_run = catalog["api_dry_run_review"]
+    api_contract_review = catalog["api_adapter_contract_review"]
     evidence = catalog["current_odoo_evidence"]
     review = catalog["tax_einvoice_review_summary"]
     lines = [
@@ -501,6 +1183,34 @@ def render_markdown(catalog: dict) -> str:
         f"- Public references recorded: `{len(catalog['public_references'])}`",
         f"- Fiscal engine source repo pinned: `{str(catalog['github_discovery']['fiscal_engine_repo_discovered']).lower()}`",
         f"- Fiscal engine source repo: `{catalog['github_discovery']['fiscal_engine_repo_url']}`",
+        f"- Owner-reported MCP available on SamStep74 GitHub: `{str(catalog['github_discovery']['owner_reported_mcp_available_on_samstep74_github']).lower()}`",
+        f"- GitHub auth account: `{catalog['github_discovery']['auth_account']}`",
+        f"- GitHub visible repo counts: `{catalog['github_discovery']['visible_repo_counts']}`",
+        f"- Private HayHashvapah MAX app repo discovered: `{str(catalog['github_discovery']['private_hayhashvapah_app_repo_discovered']).lower()}`",
+        f"- Private HayHashvapah MAX app ref: `{catalog['github_discovery']['private_hayhashvapah_app_repo_ref']}`",
+        f"- Private app contains MCP server entrypoint: `{str(catalog['github_discovery']['private_hayhashvapah_app_contains_mcp_server_entrypoint']).lower()}`",
+        f"- Private app tree path count: `{catalog['github_discovery']['private_hayhashvapah_app_tree_path_count']}`",
+        f"- Private app MCP code-hit count: `{catalog['github_discovery']['private_hayhashvapah_app_mcp_code_hit_count']}`",
+        f"- Private suite HayHashvapah app ref: `{catalog['github_discovery']['private_hayhashvapah_suite_app_repo_ref']}`",
+        f"- Private suite HayHashvapah app path: `{catalog['github_discovery']['private_hayhashvapah_suite_app_path']}`",
+        f"- Private suite HayHashvapah app path count: `{catalog['github_discovery']['private_hayhashvapah_suite_hayhashvapah_path_count']}`",
+        f"- API adapter candidate status: `{api_candidate['candidate_status']}`",
+        f"- API adapter proposed transport: `{api_candidate['proposed_transport']}`",
+        f"- API adapter calls enabled: `{str(api_candidate['calls_enabled']).lower()}`",
+        f"- API endpoint contracts: `{api_candidate['endpoint_contract_count']}`",
+        f"- API endpoint dry-run references: `{api_candidate['dry_run_reference_endpoint_count']}`",
+        f"- API endpoint blocked routes: `{api_candidate['blocked_endpoint_count']}`",
+        f"- API dry-run review status: `{api_dry_run['review_status']}`",
+        f"- API dry-run review default endpoints: `{api_dry_run['default_endpoint_count']}`",
+        f"- API dry-run review stores response bodies: `{str(api_dry_run['stores_response_body']).lower()}`",
+        f"- API adapter contract review status: `{api_contract_review['review_status']}`",
+        f"- API adapter contract review approval: `{api_contract_review['approval_status']}`",
+        f"- API adapter contract review starts MCP: `{str(api_contract_review['starts_mcp_server']).lower()}`",
+        f"- API adapter contract review clears owner gates: `{str(api_contract_review['clears_owner_gates']).lower()}`",
+        (
+            "- Current GitHub auth resolves exact MCP repo: "
+            f"`{str(catalog['github_discovery']['current_auth_can_resolve_exact_mcp_repo']).lower()}`"
+        ),
         f"- MCP server repo discovered: `{str(catalog['github_discovery']['mcp_server_repo_discovered']).lower()}`",
         f"- Required MCP tools: `{contract['tool_count']}`",
         f"- Disabled-by-default MCP tools: `{contract['disabled_by_default_tool_count']}`",
@@ -518,6 +1228,31 @@ def render_markdown(catalog: dict) -> str:
         f"- Odoo payload tool contract reference present: `{str(evidence['has_payload_tool_contract_reference']).lower()}`",
         f"- Odoo fiscal source fields present: `{str(evidence['has_fiscal_engine_source_fields']).lower()}`",
         f"- Odoo payload source lineage present: `{str(evidence['has_payload_source_lineage']).lower()}`",
+        f"- Odoo private app source fields present: `{str(evidence['has_private_app_source_fields']).lower()}`",
+        f"- Odoo private app payload lineage present: `{str(evidence['has_payload_private_app_lineage']).lower()}`",
+        f"- Odoo API adapter candidate model present: `{str(evidence['has_api_adapter_candidate_model']).lower()}`",
+        f"- Odoo API adapter candidate views present: `{str(evidence['has_api_adapter_candidate_views']).lower()}`",
+        f"- Odoo API adapter candidate seed count: `{evidence['seeded_api_adapter_candidate_count']}`",
+        f"- Odoo API adapter no-call guard present: `{str(evidence['has_api_adapter_candidate_no_call_guard']).lower()}`",
+        f"- Odoo API adapter candidate tests present: `{str(evidence['has_api_adapter_candidate_tests']).lower()}`",
+        f"- Odoo API endpoint contract model present: `{str(evidence['has_api_endpoint_contract_model']).lower()}`",
+        f"- Odoo API endpoint contract views present: `{str(evidence['has_api_endpoint_contract_views']).lower()}`",
+        f"- Odoo API endpoint contract seed count: `{evidence['seeded_api_endpoint_contract_count']}`",
+        f"- Odoo API endpoint contract no-call guard present: `{str(evidence['has_api_endpoint_contract_no_call_guard']).lower()}`",
+        f"- Odoo API endpoint contract tests present: `{str(evidence['has_api_endpoint_contract_tests']).lower()}`",
+        f"- Odoo API endpoint contract read-only access present: `{str(evidence['has_api_endpoint_contract_readonly_access']).lower()}`",
+        f"- Odoo API dry-run review model present: `{str(evidence['has_api_dry_run_review_model']).lower()}`",
+        f"- Odoo API dry-run review views present: `{str(evidence['has_api_dry_run_review_views']).lower()}`",
+        f"- Odoo API dry-run review access present: `{str(evidence['has_api_dry_run_review_access']).lower()}`",
+        f"- Odoo API dry-run review safety fields: `{evidence['api_dry_run_review_safety_field_count']}`",
+        f"- Odoo API dry-run review no-call guard present: `{str(evidence['has_api_dry_run_review_no_call_guard']).lower()}`",
+        f"- Odoo API dry-run review tests present: `{str(evidence['has_api_dry_run_review_tests']).lower()}`",
+        f"- Odoo API adapter contract review model present: `{str(evidence['has_api_adapter_contract_review_model']).lower()}`",
+        f"- Odoo API adapter contract review views present: `{str(evidence['has_api_adapter_contract_review_views']).lower()}`",
+        f"- Odoo API adapter contract review access present: `{str(evidence['has_api_adapter_contract_review_access']).lower()}`",
+        f"- Odoo API adapter contract review safety fields: `{evidence['api_adapter_contract_review_safety_field_count']}`",
+        f"- Odoo API adapter contract review no-call guard present: `{str(evidence['has_api_adapter_contract_review_no_call_guard']).lower()}`",
+        f"- Odoo API adapter contract review tests present: `{str(evidence['has_api_adapter_contract_review_tests']).lower()}`",
         f"- Odoo MCP payload schema: `{evidence['has_payload_schema'] or 'none'}`",
         f"- Odoo MCP focused tests present: `{str(evidence['has_focused_connector_tests']).lower()}`",
         f"- Odoo network-client hits: `{evidence['network_pattern_hit_count']}`",
@@ -536,6 +1271,64 @@ def render_markdown(catalog: dict) -> str:
         )
     lines.extend([
         "",
+        "## Private API Adapter Candidate",
+        "",
+        f"- Candidate status: `{api_candidate['candidate_status']}`",
+        f"- Repo: [{api_candidate['repo_ref']}]({api_candidate['repo_url']})",
+        f"- Default branch: `{api_candidate['default_branch']}`",
+        f"- Head SHA: `{api_candidate['head_sha']}`",
+        f"- Discovery observed at: `{api_candidate['github_discovery_observed_at']}`",
+        f"- Discovery auth account: `{api_candidate['github_discovery_auth_account']}`",
+        f"- Discovery visible repo counts: `{api_candidate['github_discovery_visible_repo_counts']}`",
+        f"- Tree path count: `{api_candidate['tree_path_count']}`",
+        f"- MCP code-hit count: `{api_candidate['mcp_code_hit_count']}`",
+        f"- Proposed transport: `{api_candidate['proposed_transport']}`",
+        f"- Contains MCP server entrypoint: `{str(api_candidate['contains_mcp_server_entrypoint']).lower()}`",
+        f"- Odoo model: `{api_candidate['odoo_model']}`",
+        f"- Seed XML ID: `{api_candidate['seed_xml_id']}`",
+        f"- Dry-run payload only: `{str(api_candidate['dry_run_payload_only']).lower()}`",
+        f"- Requires owner/tool/credential/SRC review: `{str(api_candidate['requires_owner_approval']).lower()}` / `{str(api_candidate['requires_tool_contract_review']).lower()}` / `{str(api_candidate['requires_credential_policy']).lower()}` / `{str(api_candidate['requires_src_schema_mapping']).lower()}`",
+        f"- Calls enabled: `{str(api_candidate['calls_enabled']).lower()}`",
+        f"- Connects to taxservice.am: `{str(api_candidate['connects_to_taxservice']).lower()}`",
+        f"- Stores credentials/private keys: `{str(api_candidate['stores_credentials']).lower()}` / `{str(api_candidate['stores_private_keys']).lower()}`",
+        f"- Signs/submits/posts/creates records: `{str(api_candidate['signs_einvoices']).lower()}` / `{str(api_candidate['submits_einvoices']).lower()}` / `{str(api_candidate['posts_journals']).lower()}` / `{str(api_candidate['creates_odoo_records']).lower()}`",
+        "",
+        "Endpoint contracts:",
+        "",
+        "| Method | Route | Role | Adapter Use | Review | Dry-run Ref | Source |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ])
+    for endpoint in api_candidate["endpoint_contracts"]:
+        lines.append(
+            f"| `{endpoint['method']}` | `{endpoint['route']}` | `{endpoint['role']}` | "
+            f"`{endpoint['adapter_use']}` | `{endpoint['review_status']}` | "
+            f"`{str(endpoint['safe_for_dry_run_prepare']).lower()}` | "
+            f"`{endpoint['source_path']}:{endpoint['source_line_hint']}` |"
+        )
+    lines.extend([
+        "",
+        "Private API app paths:",
+        "",
+    ])
+    lines.extend(f"- `{path}`" for path in api_candidate["entrypoint_paths"])
+    lines.extend([
+        "",
+        "## API Dry-Run Review",
+        "",
+        f"- Review status: `{api_dry_run['review_status']}`",
+        f"- Odoo model: `{api_dry_run['odoo_model']}`",
+        f"- Odoo action: `{api_dry_run['odoo_action']}`",
+        f"- Request action method: `{api_dry_run['request_action_method']}`",
+        f"- Default endpoint count: `{api_dry_run['default_endpoint_count']}`",
+        f"- Default endpoint policy: `{api_dry_run['default_endpoint_policy']}`",
+        f"- Payload schema: `{api_dry_run['payload_schema']}`",
+        f"- Payload storage policy: `{api_dry_run['payload_storage_policy']}`",
+        f"- Response storage policy: `{api_dry_run['response_storage_policy']}`",
+        f"- Ready state: `{api_dry_run['ready_state']}`",
+        f"- Calls private API/MCP/taxservice: `{str(api_dry_run['calls_private_api']).lower()}` / `{str(api_dry_run['calls_mcp']).lower()}` / `{str(api_dry_run['connects_to_taxservice']).lower()}`",
+        f"- Stores credentials/private keys/response body: `{str(api_dry_run['stores_credentials']).lower()}` / `{str(api_dry_run['stores_private_keys']).lower()}` / `{str(api_dry_run['stores_response_body']).lower()}`",
+        f"- Signs/submits/posts/creates records: `{str(api_dry_run['signs_einvoices']).lower()}` / `{str(api_dry_run['submits_einvoices']).lower()}` / `{str(api_dry_run['posts_journals']).lower()}` / `{str(api_dry_run['creates_odoo_records']).lower()}`",
+        "",
         "## Public References",
         "",
     ])
@@ -549,10 +1342,54 @@ def render_markdown(catalog: dict) -> str:
         f"- Owner searched: `{discovery['owner']}`",
         f"- Observed at: `{discovery['observed_at']}`",
         f"- Method: `{discovery['method']}`",
+        f"- Auth account: `{discovery['auth_account']}`",
+        f"- Visible repo counts: `{discovery['visible_repo_counts']}`",
+        f"- SamStep74 visible repo count: `{discovery['samstep74_visible_repo_count']}`",
+        f"- Armosphera visible/private/public repo counts: `{discovery['armosphere_visible_repo_count']}` / `{discovery['armosphere_private_repo_count']}` / `{discovery['armosphere_public_repo_count']}`",
         f"- Fiscal engine repo discovered: `{str(discovery['fiscal_engine_repo_discovered']).lower()}`",
         f"- Fiscal engine repo: [{discovery['fiscal_engine_repo_ref']}]({discovery['fiscal_engine_repo_url']})",
+        f"- Owner-reported MCP available on SamStep74 GitHub: `{str(discovery['owner_reported_mcp_available_on_samstep74_github']).lower()}`",
+        f"- Owner-reported detail: {discovery['owner_reported_detail']}",
+        f"- Private HayHashvapah app repo discovered: `{str(discovery['private_hayhashvapah_app_repo_discovered']).lower()}`",
+        f"- Private HayHashvapah app repo: [{discovery['private_hayhashvapah_app_repo_ref']}]({discovery['private_hayhashvapah_app_repo_url']})",
+        f"- Private HayHashvapah app contains MCP server entrypoint: `{str(discovery['private_hayhashvapah_app_contains_mcp_server_entrypoint']).lower()}`",
+        f"- Private HayHashvapah app tree path count: `{discovery['private_hayhashvapah_app_tree_path_count']}`",
+        f"- Private HayHashvapah app MCP code-hit count: `{discovery['private_hayhashvapah_app_mcp_code_hit_count']}`",
+        f"- Current GitHub auth resolves exact MCP repo: `{str(discovery['current_auth_can_resolve_exact_mcp_repo']).lower()}`",
+        f"- Exact MCP repo URL required: `{str(discovery['exact_mcp_repo_url_required']).lower()}`",
+        f"- Access follow-up: {discovery['access_follow_up']}",
         f"- MCP server repo discovered: `{str(discovery['mcp_server_repo_discovered']).lower()}`",
         f"- Conclusion: {discovery['conclusion']}",
+        "",
+        "Visible HayHashvapah surfaces:",
+        "",
+    ])
+    lines.extend(f"- {url}" for url in discovery["visible_hayhashvapah_public_surfaces"])
+    lines.extend([
+        "",
+        "Private HayHashvapah app paths inspected:",
+        "",
+    ])
+    lines.extend(f"- `{path}`" for path in discovery["private_hayhashvapah_app_server_paths"])
+    lines.extend([
+        "",
+        "Direct MCP repo probes:",
+        "",
+    ])
+    for probe in discovery["direct_mcp_repo_probe_results"]:
+        lines.append(
+            f"- `{probe['repo']}` via `{probe['method']}`: "
+            f"`{probe['result']}`; resolved `{str(probe['resolved_by_current_auth']).lower()}`"
+        )
+    lines.extend([
+        "",
+        "GitHub search probes:",
+        "",
+    ])
+    for result in discovery["github_code_search_results"]:
+        visible = result.get("visible_result") or result.get("result") or ""
+        lines.append(f"- `{result['query']}`: `{result['result_count']}` result(s); {visible}")
+    lines.extend([
         "",
         "Relevant paths:",
         "",
@@ -579,6 +1416,7 @@ def render_markdown(catalog: dict) -> str:
         "",
         "- This package reads local Odoo files and records public reference URLs only.",
         "- It does not start or call an MCP server.",
+        "- It does not call the private HayHashvapah MAX API.",
         "- It does not connect to taxservice.am, sign, submit, cancel, or poll e-invoices.",
         "- It does not read credentials, store private keys, create records, post journals, or file tax returns.",
     ])

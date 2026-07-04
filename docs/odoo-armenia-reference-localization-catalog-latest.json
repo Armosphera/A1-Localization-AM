@@ -1,6 +1,6 @@
 {
   "schema": "odoo_armenia_reference_localization_catalog.v1",
-  "generated_at": "2026-07-04T08:26:30.202018+00:00",
+  "generated_at": "2026-07-04T17:07:08.103510+00:00",
   "summary": {
     "reference_module_count": 6,
     "reference_modules_present": 6,
@@ -707,7 +707,7 @@
         "error": "",
         "name": "Armenia - E-Invoice (UBL 2.1)",
         "countries": [],
-        "version": "0.1.5",
+        "version": "0.1.10",
         "category": "Accounting/Localizations",
         "depends": [
           "l10n_am",
@@ -740,7 +740,7 @@
         "error": "",
         "name": "Armenia - External Finance Import",
         "countries": [],
-        "version": "0.20.0",
+        "version": "0.33.0",
         "category": "Accounting/Localizations",
         "depends": [
           "l10n_am",
@@ -754,11 +754,17 @@
           "data/source_answer_templates.xml",
           "data/source_onboarding_packages.xml",
           "data/source_profiles.xml",
+          "data/adapter_contracts.xml",
+          "data/private_export_receipts.xml",
+          "data/private_export_receipt_links.xml",
           "data/cron_data.xml",
           "wizard/source_answer_import_wizard_views.xml",
           "wizard/source_intake_approval_wizard_views.xml",
           "wizard/file_header_preflight_wizard_views.xml",
           "wizard/file_sample_preflight_wizard_views.xml",
+          "wizard/file_pair_preflight_wizard_views.xml",
+          "wizard/file_pair_import_wizard_views.xml",
+          "wizard/private_export_receipt_import_wizard_views.xml",
           "wizard/general_ledger_import_wizard_views.xml",
           "wizard/trial_balance_import_wizard_views.xml",
           "views/external_finance_views.xml"
@@ -769,7 +775,7 @@
       "template_csv_files": {},
       "template_csv_count": 0,
       "template_methods": [],
-      "test_file_count": 15
+      "test_file_count": 18
     },
     "l10n_am_ai": {
       "module": "l10n_am_ai",
@@ -781,7 +787,7 @@
         "error": "",
         "name": "Armenia - Accounting and Tax AI",
         "countries": [],
-        "version": "0.8.0",
+        "version": "0.8.2",
         "category": "Accounting/Localizations",
         "depends": [
           "l10n_am",

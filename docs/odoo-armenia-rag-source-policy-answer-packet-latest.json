@@ -14,18 +14,14 @@
       "robots_policy_status": "",
       "storage_policy_status": ""
     },
-    "blocking_gates": [
-      "ai_rag_activation_gate"
-    ],
+    "blocking_gates": [],
     "decision_id": "rag_source_policy",
     "evidence": "",
     "owner_notes": "",
     "source_kind": "operator_supplied",
     "title": "Approve legal/tax source policy for RAG"
   },
-  "blocking_gates": [
-    "ai_rag_activation_gate"
-  ],
+  "blocking_gates": [],
   "decision_id": "rag_source_policy",
   "filled_answer_count": 0,
   "gate_names": [
@@ -33,14 +29,14 @@
     "ai_rag_activation_gate",
     "ai_rag_sample_pipeline_proof_gate"
   ],
-  "generated_at": "2026-07-04T03:34:50.082182+00:00",
+  "generated_at": "2026-07-04T15:18:03.362447+00:00",
   "live_evidence": {
     "ai_backends": {
-      "model_calls_allowed": "0",
+      "model_calls_allowed": "2",
       "query_ok": true,
-      "ready": "0",
-      "ready_embedding": "0",
-      "ready_generation": "0",
+      "ready": "2",
+      "ready_embedding": "1",
+      "ready_generation": "1",
       "total": "10"
     },
     "ai_copilot_requests": {
@@ -51,54 +47,54 @@
       "latest_index_attempted": "false",
       "latest_journal_posting_attempted": "false",
       "latest_model_calls_attempted": "false",
-      "latest_ready_embedding_backend_count": "0",
-      "latest_ready_generation_backend_count": "0",
-      "latest_ready_source_count": "0",
-      "latest_state": "blocked",
+      "latest_ready_embedding_backend_count": "1",
+      "latest_ready_generation_backend_count": "1",
+      "latest_ready_source_count": "1",
+      "latest_state": "ready",
       "query_ok": true,
-      "ready": "0",
-      "total": "1"
+      "ready": "1",
+      "total": "2"
     },
     "ai_provider_policies": {
-      "blocked": "1",
+      "blocked": "0",
       "latest_accounting_record_mutation_allowed": "false",
-      "latest_backend_policy_status": "blocked",
+      "latest_backend_policy_status": "ready_for_model_calls",
       "latest_crawl_attempted": "false",
       "latest_credentials_stored": "false",
       "latest_filing_submission_allowed": "false",
       "latest_index_attempted": "false",
       "latest_journal_posting_allowed": "false",
       "latest_model_calls_attempted": "false",
-      "latest_ready_embedding_backend_count": "0",
+      "latest_ready_embedding_backend_count": "1",
       "latest_ready_enterprise_backend_count": "0",
-      "latest_ready_generation_backend_count": "0",
-      "latest_ready_source_count": "0",
-      "latest_source_policy_status": "blocked",
-      "latest_state": "blocked",
+      "latest_ready_generation_backend_count": "1",
+      "latest_ready_source_count": "1",
+      "latest_source_policy_status": "ready_for_ingestion",
+      "latest_state": "ready_for_activation",
       "query_ok": true,
-      "ready_for_activation": "0",
+      "ready_for_activation": "1",
       "ready_metadata_only": "0",
       "total": "1"
     },
     "ai_rag_ingestion_checklist": {
       "accounting_record_mutation_allowed": "0",
       "blocked": "4",
-      "crawl_allowed": "0",
+      "crawl_allowed": "1",
       "crawl_attempted": "0",
       "credentials_stored": "0",
-      "distinct_sources": "4",
+      "distinct_sources": "5",
       "filing_submission_allowed": "0",
-      "index_allowed": "0",
+      "index_allowed": "1",
       "index_attempted": "0",
       "journal_posting_allowed": "0",
       "missing_packets": "0",
       "model_calls_attempted": "0",
-      "owner_approval_next": "4",
-      "packet_rows": "4",
+      "owner_approval_next": "0",
+      "packet_rows": "5",
       "query_ok": true,
-      "safe_to_ingest": "0",
-      "source_write_applied": "0",
-      "total": "4"
+      "safe_to_ingest": "1",
+      "source_write_applied": "1",
+      "total": "5"
     },
     "ai_rag_pipeline_proof": {
       "latest_account_move_count_delta": "0",
@@ -136,37 +132,37 @@
     },
     "ai_source_approval_packets": {
       "accounting_record_mutation_allowed": "0",
-      "applied_to_source": "0",
+      "applied_to_source": "1",
       "blocked": "4",
       "crawl_attempted": "0",
-      "crawl_policy_enabled": "0",
+      "crawl_policy_enabled": "1",
       "credentials_stored": "0",
-      "distinct_sources": "4",
+      "distinct_sources": "5",
       "filing_submission_allowed": "0",
       "index_attempted": "0",
-      "index_policy_enabled": "0",
+      "index_policy_enabled": "1",
       "journal_posting_allowed": "0",
-      "legal_approved": "0",
+      "legal_approved": "1",
       "model_calls_attempted": "0",
-      "owner_approved": "0",
+      "owner_approved": "5",
       "query_ok": true,
       "ready_for_source_update": "0",
-      "robots_allowed": "0",
-      "source_write_applied": "0",
-      "storage_enabled": "0",
-      "total": "4"
+      "robots_allowed": "1",
+      "source_write_applied": "1",
+      "storage_enabled": "1",
+      "total": "5"
     },
     "ai_sources": {
-      "approved": "0",
-      "crawl_allowed": "0",
-      "index_allowed": "0",
+      "approved": "1",
+      "crawl_allowed": "1",
+      "index_allowed": "1",
       "query_ok": true,
-      "ready": "0",
-      "total": "4"
+      "ready": "1",
+      "total": "5"
     },
-    "decision_board_summary": "RAG source packets: 4; sources: 4; blocked: 4; ready/applied: 0/0; owner/legal approved: 0/0; robots allowed: 0; storage/crawl/index policies enabled: 0/0/0; checklist rows: 4; packet rows/missing: 4/0; safe to ingest: 0; blocked rows: 4; owner/legal/robots next: 4/0/0; storage/crawl/index next: 0/0/0; apply packet next: 0; source writes applied: 0; crawl/index allowed: 0/0; unsafe packets/rows: 0/0; blocker count: 60; next: owner_legal_source_policy_approval"
+    "decision_board_summary": "RAG source packets: 5; sources: 5; blocked: 4; ready/applied: 0/1; owner/legal approved: 5/1; robots allowed: 1; storage/crawl/index policies enabled: 1/1/1; checklist rows: 5; packet rows/missing: 5/0; safe to ingest: 1; blocked rows: 4; owner/legal/robots next: 0/4/0; storage/crawl/index next: 0/0/0; apply packet next: 0; source writes applied: 1; crawl/index allowed: 1/1; unsafe packets/rows: 0/0; blocker count: 56; next: owner_legal_source_policy_approval"
   },
-  "overall_status": "development_ready_blocked_by_owner_gates",
+  "overall_status": "failed",
   "question": "May the project crawl, store, and index accountant.am, arlis.am, datalex.am, and petekamutner.am content for Armenian accounting/tax RAG?",
   "questions": [
     {
@@ -293,7 +289,7 @@
     "updates_ai_sources": false
   },
   "source_kind": "operator_supplied",
-  "source_owner_decision_packet_generated_at": "2026-07-04T03:34:50.081993+00:00",
-  "source_sync_check_generated_at": "2026-07-04T03:24:06.142417+00:00",
+  "source_owner_decision_packet_generated_at": "2026-07-04T15:18:03.362257+00:00",
+  "source_sync_check_generated_at": "2026-07-04T15:17:38.765947+00:00",
   "title": "Approve legal/tax source policy for RAG"
 }

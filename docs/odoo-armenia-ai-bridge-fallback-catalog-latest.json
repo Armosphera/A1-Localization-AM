@@ -1,6 +1,6 @@
 {
   "schema": "odoo_armenia_ai_bridge_fallback_catalog.v1",
-  "generated_at": "2026-07-04T05:00:01.755943+00:00",
+  "generated_at": "2026-07-04T11:34:36.923582+00:00",
   "catalog_status": "pass",
   "public_odoo_references": [
     {
@@ -163,7 +163,7 @@
       {
         "xml_id": "ai_source_datalex",
         "name": "Datalex court and practice references",
-        "url": "https://www.datalex.am",
+        "url": "https://datalex.am",
         "domain": "datalex.am",
         "source_type": "court",
         "authority_rank": 30,
@@ -223,7 +223,7 @@
         "crawl_policy": "disabled",
         "index_policy": "disabled",
         "content_scope": "accounting_tax_only",
-        "allowed_url_patterns": "https://www.datalex.am/*",
+        "allowed_url_patterns": "https://datalex.am/*",
         "excluded_url_patterns": "/private/\n/login"
       },
       {
@@ -414,7 +414,7 @@
         "key": "primary_copilot_path",
         "enterprise_bridge": true,
         "community_rag": true,
-        "question": "Which path should be primary: Enterprise bridge, Community RAG fallback, or hybrid review?"
+        "question": "Which path should be primary: Enterprise bridge, Community RAG primary, or hybrid review?"
       },
       {
         "key": "fallback_embedding_model",

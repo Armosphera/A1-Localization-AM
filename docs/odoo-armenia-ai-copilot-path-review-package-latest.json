@@ -1,6 +1,6 @@
 {
   "schema": "odoo_armenia_ai_copilot_path_review_package.v1",
-  "generated_at": "2026-07-04T05:57:59.757895+00:00",
+  "generated_at": "2026-07-04T10:36:38.699829+00:00",
   "root": "/Users/samvelstepanyan/Documents/Odoo Arm",
   "review_status": "pass",
   "production_status": "blocked_pending_owner_provider_ai_path_and_source_policy",
@@ -152,7 +152,7 @@
       "community_rag_fallback",
       "hybrid_review"
     ],
-    "recommended_default": "community_rag_fallback_until_enterprise_contract_confirmed",
+    "recommended_default": "community_rag_primary",
     "allowed_values": [
       "enterprise_bridge",
       "community_rag_fallback",

@@ -1,7 +1,7 @@
 # Odoo Armenia Chart Approval Answer Packet
 
-Generated: `2026-07-04T03:24:05.983673+00:00`
-Source sync check generated: `2026-07-04T03:23:52.241717+00:00`
+Generated: `2026-07-04T10:12:29.957049+00:00`
+Source sync check generated: `2026-07-04T10:04:12.251256+00:00`
 Overall status: `development_ready_blocked_by_owner_gates`
 Decision: `armenian_chart_approval`
 Recommended default: `keep_draft_until_accountant_approved_source_exists`

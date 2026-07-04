@@ -10,18 +10,14 @@
       "retention_policy": "",
       "storage_policy": ""
     },
-    "blocking_gates": [
-      "operator_answer_bundle_operator_evidence_gate"
-    ],
+    "blocking_gates": [],
     "decision_id": "answer_body_storage",
     "evidence": "",
     "owner_notes": "",
     "source_kind": "operator_supplied",
     "title": "Decide answer-body storage policy"
   },
-  "blocking_gates": [
-    "operator_answer_bundle_operator_evidence_gate"
-  ],
+  "blocking_gates": [],
   "decision_id": "answer_body_storage",
   "filled_answer_count": 0,
   "gate_names": [
@@ -29,9 +25,9 @@
     "operator_answer_bundle_intake_preview_gate",
     "operator_answer_intake_preview_gate"
   ],
-  "generated_at": "2026-07-04T03:54:09.057821+00:00",
+  "generated_at": "2026-07-04T09:33:43.331112+00:00",
   "live_evidence": {
-    "decision_board_summary": "first_external_source:blocked,chart_approval:blocked,enterprise_ai_path:blocked,rag_source_policy:blocked,tax_einvoice_scope:blocked,answer_body_storage:blocked",
+    "decision_board_summary": "first_external_source:blocked,chart_approval:blocked,enterprise_ai_path:blocked,rag_source_policy:blocked,tax_einvoice_scope:blocked,hayhashvapah_mcp_connector_contract:blocked,answer_body_storage:ready_for_review",
     "operator_answer_bundle": {
       "actions": "2",
       "bundles": "3",
@@ -60,17 +56,17 @@
       "latest_expected_item_count": "8",
       "latest_matched_item_count": "8",
       "latest_missing_key_count_total": "0",
-      "latest_source_kind": "synthetic_proof",
+      "latest_source_kind": "operator_supplied",
       "latest_validation_status": "ready_for_review",
       "legacy_unknown_ready_for_review": "0",
       "missing_answers": "0",
       "missing_evidence": "0",
       "missing_items": "0",
       "models": "2",
-      "operator_ready_for_review": "0",
-      "previews": "2",
+      "operator_ready_for_review": "1",
+      "previews": "3",
       "query_ok": true,
-      "ready_for_review": "2",
+      "ready_for_review": "3",
       "safe_access_rules": "2",
       "synthetic_ready_for_review": "2",
       "unclassified_previews": "0",
@@ -103,7 +99,7 @@
       "answer_key_count_total": "79",
       "blocking_gate_count": "8",
       "bundle_count": "3",
-      "bundle_intake_preview_count": "2",
+      "bundle_intake_preview_count": "3",
       "current_answer_request_count": "8",
       "evidence_request_count": "8",
       "external_first_source_request_count": "1",
@@ -114,13 +110,13 @@
       "latest_bundle_item_count": "8",
       "models": "1",
       "open_item_count": "8",
-      "operator_ready_bundle_preview_count": "0",
-      "owner_evidence_ready": "false",
+      "operator_ready_bundle_preview_count": "1",
+      "owner_evidence_ready": "true",
       "production_action_attempted": "false",
       "query_ok": true,
       "read_only_access_rules": "1",
-      "readiness_status": "synthetic_proof_only",
-      "ready_bundle_preview_count": "2",
+      "readiness_status": "operator_answers_ready",
+      "ready_bundle_preview_count": "3",
       "rows": "1",
       "synthetic_ready_bundle_preview_count": "2",
       "unsafe_answer_request_count": "0",
@@ -130,13 +126,13 @@
     "operator_evidence_handoff": {
       "actions": "1",
       "answer_key_count_total": "79",
-      "handoff_status_summary": "needs_operator_bundle:8",
+      "handoff_status_summary": "operator_bundle_ready:8",
       "latest_bundle_contains_item_rows": "8",
       "models": "1",
       "needs_bundle_rows": "0",
-      "needs_operator_bundle_rows": "8",
-      "operator_bundle_ready_rows": "0",
-      "operator_ready_bundle_preview_count": "0",
+      "needs_operator_bundle_rows": "0",
+      "operator_bundle_ready_rows": "8",
+      "operator_ready_bundle_preview_count": "1",
       "private_reference_rows": "8",
       "query_ok": true,
       "read_only_access_rules": "1",
@@ -146,9 +142,9 @@
       "unsafe_handoff_rows": "0",
       "views": "3"
     },
-    "storage_evidence_summary": "bundle_filled_answer_bodies=false; dashboard_answer_body_stored=false; operator_ready_bundle_previews=0; synthetic_ready_bundle_previews=2; handoff_private_reference_rows=8; handoff_statuses=needs_operator_bundle:8"
+    "storage_evidence_summary": "bundle_filled_answer_bodies=false; dashboard_answer_body_stored=false; operator_ready_bundle_previews=1; synthetic_ready_bundle_previews=2; handoff_private_reference_rows=8; handoff_statuses=operator_bundle_ready:8"
   },
-  "overall_status": "development_ready_blocked_by_owner_gates",
+  "overall_status": "failed",
   "question": "Should filled owner/operator answer bodies remain outside Odoo permanently, or should we later add a private encrypted attachment/storage path?",
   "questions": [
     {
@@ -232,7 +228,7 @@
     "writes_private_storage": false
   },
   "source_kind": "operator_supplied",
-  "source_owner_decision_packet_generated_at": "2026-07-04T03:54:09.057635+00:00",
-  "source_sync_check_generated_at": "2026-07-04T03:43:46.208533+00:00",
+  "source_owner_decision_packet_generated_at": "2026-07-04T09:33:43.330888+00:00",
+  "source_sync_check_generated_at": "2026-07-04T09:32:33.482484+00:00",
   "title": "Decide answer-body storage policy"
 }

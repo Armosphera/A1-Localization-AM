@@ -1,6 +1,6 @@
 # Armenia E-Invoice (UBL 2.1)
 
-Status: **0.1.5 (Phase 6) — DRAFT / local review only**
+Status: **0.1.10 (Phase 8) — DRAFT / local review only**
 
 Local UBL 2.1 e-invoice generator for Armenian compliance.
 
@@ -37,6 +37,12 @@ What it does:
   catalog records the planned HayHashvapah MCP / taxservice.am connector
   contract while keeping every MCP, credential, signing, and submission
   path disabled by default.
+- The generated
+  `docs/odoo-armenia-taxservice-endpoint-discovery-catalog-latest.md`
+  catalog records public Tax Service portal, user-guide PDF, and
+  `invoiceService` WSDL metadata for connector review. It stores no
+  response bodies and does not log in, invoke SOAP operations, read
+  credentials, sign, submit, poll, cancel, post journals, or file returns.
 - A disabled Odoo-side HayHashvapah MCP profile/request contract can
   prepare deterministic local payload JSON and SHA-256 checksums for
   reviewer handoff. It does not call an MCP server, store credentials,
@@ -58,6 +64,42 @@ What it does:
   review lineage only. This does **not** satisfy the exact MCP server
   repository, transport, tool-contract, credential, certificate, or SRC
   approval gates.
+- The `HayHashvapah API Adapter Candidates` menu records the private
+  HayHashvapah MAX app/API repository,
+  `https://github.com/Armosphera/A1-SMB-HH-HY-MAX` at
+  `4f1dac9bf4763b267e07ef5a222fdff95a307d6e`, as a blocked HTTP/API
+  adapter candidate. It is deliberately separate from the MCP profile
+  because no explicit MCP server entrypoint was found in that private app.
+  The candidate does not call the private app, connect to taxservice.am,
+  store credentials, sign, submit, post journals, or create records.
+- The disabled profile and API adapter candidate now also expose an
+  authenticated GitHub discovery snapshot in Odoo: current auth account
+  `Armosphera`, visible repo counts `SamStep74=10` and
+  `Armosphera=20` (`8` private), six unresolved direct HayHashvapah MCP
+  repo probes, 302 inspected private-app tree paths, and zero explicit MCP
+  code hits inside the private MAX app. This evidence keeps the private app
+  classified as a blocked HTTP/API adapter candidate until an exact MCP
+  repo/server path or reviewed API adapter contract exists.
+- The `HayHashvapah API Endpoint Contracts` menu records 14 observed
+  private MAX route contracts as read-only metadata. It separates
+  dry-run/reference-safe routes such as `/healthz`, `/readyz`, `/docs`,
+  invoice/tax/report reads, and trial-balance/VAT report reads from blocked
+  state-changing or secret-generating routes such as invoice create/approve/send
+  and API-key creation. These rows do not call the private app, read or store
+  credentials, fetch response bodies, connect to taxservice.am, submit invoices,
+  post journals, or create Odoo records.
+- The `HayHashvapah API Dry-Run Reviews` menu links a prepared local
+  HayHashvapah payload checksum to the safe endpoint contracts selected for
+  adapter-contract review. It defaults to the eight `safe_for_dry_run_prepare`
+  endpoints, stores no API response bodies, and rejects blocked, non-dry-run,
+  state-changing, or secret-generating endpoints.
+- The `HayHashvapah API Adapter Contract Reviews` menu packages the ready
+  dry-run checksum, selected endpoint metadata, direct private app reference,
+  and supporting `Armosphera/A1-Suite-Local-MAX/apps/hayhashvapah` evidence
+  into an owner/API contract review record. It stores no contract bodies,
+  stores no response bodies, starts no MCP server, clears no approval gates,
+  and still blocks private API calls, taxservice.am calls, credentials,
+  signing, submission, filing, posting, and accounting mutations.
 
 State machine:
 
@@ -74,7 +116,8 @@ State machine:
 What it does NOT do (deferred to follow-up work):
 
 - PKI signing inside Odoo.
-- MCP calls or direct upload to the SRC e-invoice platform.
+- MCP calls, private HayHashvapah API calls, or direct upload to the SRC
+  e-invoice platform.
 - Upload to a commercial e-invoice provider inside Odoo.
 - HayHashvapah/taxservice.am production submission, status polling,
   cancellation, or signature verification inside Odoo.
@@ -82,22 +125,27 @@ What it does NOT do (deferred to follow-up work):
 - Armenian-specific extension elements (e.g.,
   ``cac:AdditionalAttributes`` carrying SRC-specific codes).
 
-Test coverage: the focused Odoo module run reports 27 `l10n_am_einvoice`
+Test coverage: the full Odoo module run reports 35 `l10n_am_einvoice`
 tests with 0 failures and 0 errors.
 
 Implementation modules:
 
 - ``models/einvoice_document.py``: state machine and party/total fields.
 - ``models/hayhashvapah_mcp.py``: disabled HayHashvapah MCP profile,
-  public fiscal-engine source lineage, disabled tool-contract schemas,
-  local payload request, payload schema, no-body answer-preview intake, and
-  blocked external actions.
+  public fiscal-engine source lineage, authenticated GitHub discovery
+  snapshot, private HayHashvapah MAX API adapter candidate, read-only
+  private API endpoint contracts, API dry-run review records, disabled
+  tool-contract schemas, local payload request, payload schema, no-body
+  answer-preview intake, and blocked external actions.
 - ``models/ubl_generator.py``: DRAFT UBL 2.1 XML emitter.
-- ``data/hayhashvapah_mcp_profile.xml``: disabled seed connector profile.
+- ``data/hayhashvapah_mcp_profile.xml``: disabled seed connector profile,
+  private API adapter candidate, private API endpoint contract rows, and
+  disabled tool-contract schemas.
 - ``wizard/einvoice_generate_wizard.py``: operator-triggered generation flow.
 - ``reports/einvoice_report.py`` and ``reports/einvoice_report_views.xml``:
   report registration stubs.
-- ``views/einvoice_views.xml``: list/form/menu surfaces.
+- ``views/einvoice_views.xml``: list/form/menu surfaces, including the
+  API dry-run review action from prepared HayHashvapah requests.
 - ``security/ir.model.access.csv``: accounting-user access rules.
 - ``tests/*``: post-install generator and safety tests.
 

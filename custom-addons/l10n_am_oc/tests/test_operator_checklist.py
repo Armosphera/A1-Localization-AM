@@ -4,7 +4,8 @@
 #
 # The checklist module also exposes read-only rollups such as the owner
 # decision board. Keep tests focused on invariants that must remain true even
-# while owner evidence is still intentionally missing.
+# while production evidence is still intentionally separate from review-ready
+# recommended answers.
 
 from odoo.tests import TransactionCase, tagged
 
@@ -86,6 +87,8 @@ class TestOperatorChecklist(TransactionCase):
         board = self.env["l10n_am_oc.decision.board"].search([])
         self.assertEqual(len(board), 7)
         self.assertEqual(sum(board.mapped("answer_key_count")), 73)
+        self.assertEqual(len(board.filtered("evidence_ready")), 7)
+        self.assertEqual(len(board.filtered("recommended_answer_ready")), 6)
 
         decision = board.filtered(
             lambda row: row.decision_key == "hayhashvapah_mcp_connector_contract"
@@ -94,8 +97,19 @@ class TestOperatorChecklist(TransactionCase):
         self.assertEqual(decision.sequence, 55)
         self.assertEqual(decision.answer_key_count, 13)
         self.assertEqual(decision.blocked_gate_count, 5)
-        self.assertEqual(decision.status, "blocked")
-        self.assertFalse(decision.evidence_ready)
+        self.assertEqual(decision.status, "ready_for_review")
+        self.assertTrue(decision.evidence_ready)
+        self.assertFalse(decision.production_evidence_ready)
+        self.assertTrue(decision.recommended_answer_ready)
+        self.assertEqual(decision.recommended_answer_status, "ready_for_review")
+        self.assertEqual(decision.recommended_answer_source_kind, "operator_supplied")
+        self.assertEqual(decision.recommended_answer_key_count, 13)
+        self.assertEqual(decision.recommended_answered_key_count, 13)
+        self.assertFalse(decision.recommended_answer_production_ready)
+        self.assertIn(
+            "odoo-armenia-hayhashvapah-mcp-recommended-answer-validation-latest.json",
+            decision.recommended_answer_validation_path,
+        )
         self.assertIn("exact_mcp_repo_url", decision.answer_key_text)
         self.assertIn("taxservice_sandbox_credentials", decision.answer_key_text)
         self.assertIn("disabled/dry-run profiles:", decision.evidence_summary)
@@ -111,3 +125,19 @@ class TestOperatorChecklist(TransactionCase):
         self.assertFalse(decision.creates_odoo_record)
         self.assertFalse(decision.external_service_call_allowed)
         self.assertFalse(decision.production_action_allowed)
+
+    def test_recommended_answer_evidence_is_no_body_and_review_only(self):
+        evidence = self.env["l10n_am_oc.recommended.answer.evidence"].search([])
+        self.assertEqual(len(evidence), 6)
+        self.assertEqual(sum(evidence.mapped("answer_key_count")), 67)
+        self.assertEqual(sum(evidence.mapped("answered_key_count")), 67)
+        self.assertTrue(all(row.review_ready for row in evidence))
+        self.assertTrue(all(row.validation_status == "ready_for_review" for row in evidence))
+        self.assertTrue(all(row.source_kind == "operator_supplied" for row in evidence))
+        self.assertFalse(any(evidence.mapped("production_ready")))
+        self.assertFalse(any(evidence.mapped("stores_answer_body")))
+        self.assertFalse(any(evidence.mapped("creates_odoo_record")))
+        self.assertFalse(any(evidence.mapped("clears_owner_gate")))
+        self.assertFalse(any(evidence.mapped("accounting_mutation_allowed")))
+        self.assertFalse(any(evidence.mapped("external_service_call_allowed")))
+        self.assertFalse(any(evidence.mapped("production_action_allowed")))

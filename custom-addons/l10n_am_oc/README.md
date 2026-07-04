@@ -13,9 +13,9 @@ What it does:
   and category filters), plus ``Current Answer Requests``,
   ``Owner Readiness Dashboard``, ``Notification Rollup``,
   ``Owner Decision Board``, ``Evidence Handoff Queue``,
-  ``Import Answer Preview``, ``Answer Intake Previews``,
-  ``Generate Answer Bundle``, ``Answer Bundles``, ``Import Bundle Preview``,
-  and ``Bundle Intake Previews`` menus.
+  ``Recommended Answer Evidence``, ``Import Answer Preview``,
+  ``Answer Intake Previews``, ``Generate Answer Bundle``, ``Answer Bundles``,
+  ``Import Bundle Preview``, and ``Bundle Intake Previews`` menus.
 - Provides ``l10n_am_oc.dashboard``: a read-only SQL-view rollup over
   current answer requests, answer keys, bundles, bundle previews,
   operator evidence readiness, and no-body/no-write safety counters.
@@ -30,7 +30,13 @@ What it does:
   the RAG source row, chart replacement evidence on the chart approval row,
   tax/e-invoice scope evidence on the tax/SRC review row, HayHashvapah MCP
   no-call connector plus no-body answer-preview evidence on the
-  connector-contract row, and no-body/no-write safety flags.
+  connector-contract row, recommended-answer review readiness, separated
+  production evidence readiness, and no-body/no-write safety flags.
+- Provides ``l10n_am_oc.recommended.answer.evidence``: a read-only
+  metadata mirror for the six validated recommended-answer packets. It stores
+  counts, paths, review status, and safety flags only; it stores no answer
+  bodies and cannot approve production, create records, call services, or
+  mutate accounting data.
 - Provides ``l10n_am_oc.evidence.handoff``: a read-only SQL-view queue
   with one row per current answer request, latest bundle/preview pointers,
   private-reference requirements, handoff status, and no-body/no-write
@@ -55,14 +61,15 @@ What it does:
   chart CPA signoff, tax review, SRC e-invoice validation, first external
   source approval, real daily TB/GL sample, AI RAG source approval, Odoo
   Enterprise AI access decision, and OCA submission prep.
-- Provides 26 tests: lifecycle, invalid-transition blocking, default
-  owner, search-by-state, seeded question presence, answer-template
-  backing, external first-source answer keys, non-operational safety
+- Provides focused post-install tests for lifecycle, invalid-transition
+  blocking, default owner, search-by-state, seeded question presence,
+  answer-template backing, external first-source answer keys, non-operational safety
   flags, complete/missing/missing-evidence/invalid answer previews, and
   current answer-bundle generation/filtering, complete/missing-item/
   missing-answer/missing-evidence/invalid bundle previews, synthetic-proof
   provenance, owner dashboard rollup, notification rollup, owner decision
-  board, evidence handoff queue, and accounting non-mutation.
+  board, recommended-answer evidence, evidence handoff queue, and accounting
+  non-mutation.
 
 State machine: ``open`` -> ``in_progress`` -> ``done``, with ``blocked``
 as a side-state. The ``reopen`` action moves from ``done`` back to ``open``.
@@ -97,7 +104,9 @@ What this module does NOT do:
   rollup only reports current due/answer-request counters and action
   links.
 - It does not treat decision-board status as approval; the board only
-  asks current questions and reports evidence readiness.
+  asks current questions and reports review readiness.
+- It does not treat recommended-answer evidence as production approval; that
+  evidence only shows that the recommended answers are ready for human review.
 - It does not treat evidence-handoff status as approval; the queue only
   points to private evidence references and no-body preview metadata.
 
@@ -109,15 +118,17 @@ Module layout::
     |-- models/
     |   |-- __init__.py
     |   `-- operator_checklist.py
-    |-- data/operator_checklist_items.xml
+    |-- data/
+    |   |-- operator_checklist_items.xml
+    |   `-- recommended_answer_evidence.xml
     |-- views/operator_checklist_views.xml
     |-- security/ir.model.access.csv
     `-- tests/
         |-- __init__.py
         `-- test_operator_checklist.py
 
-Test coverage: 26 tests.
-Focused Odoo coverage: 26 post-install tests / 28 Odoo-reported tests.
+Test coverage: focused post-install checks for the operator workflow and
+read-only rollups.
 
 Out of scope:
 

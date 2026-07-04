@@ -1,6 +1,6 @@
 # Odoo Armenia AI Copilot Path Review Package
 
-Generated: `2026-07-04T05:57:59.757895+00:00`
+Generated: `2026-07-04T10:36:38.699829+00:00`
 Schema: `odoo_armenia_ai_copilot_path_review_package.v1`
 Review status: `pass`
 Production status: `blocked_pending_owner_provider_ai_path_and_source_policy`
@@ -30,7 +30,7 @@ Production status: `blocked_pending_owner_provider_ai_path_and_source_policy`
 ## Operator Choice
 
 - Ready local choices: `enterprise_bridge, community_rag_fallback, hybrid_review`
-- Recommended default: `community_rag_fallback_until_enterprise_contract_confirmed`
+- Recommended default: `community_rag_primary`
 - Answer key to fill: `primary_copilot_path`
 - Next answer packet: `docs/odoo-armenia-ai-copilot-path-answer-packet-latest.json`
 - Next source policy packet: `docs/odoo-armenia-rag-source-policy-answer-packet-latest.json`

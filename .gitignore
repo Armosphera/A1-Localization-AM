@@ -21,3 +21,6 @@ upstream/
 .envrc
 .DS_Store
 *.swp
+
+# Private operator evidence and real financial exports; never commit source rows.
+/private/

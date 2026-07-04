@@ -1,17 +1,17 @@
 # Odoo Armenia AI Copilot Path Answer Packet
 
-Generated: `2026-07-04T03:43:36.138599+00:00`
-Source sync check generated: `2026-07-04T03:34:59.283490+00:00`
-Overall status: `development_ready_blocked_by_owner_gates`
+Generated: `2026-07-04T12:03:14.143032+00:00`
+Source sync check generated: `2026-07-04T12:02:30.346714+00:00`
+Overall status: `failed`
 Decision: `ai_copilot_path`
-Recommended default: `community_rag_fallback_until_enterprise_contract_confirmed`
+Recommended default: `community_rag_primary`
 Answer keys: `8`; filled answers: `0`.
 
 Answer these questions in the JSON artifact. This packet prepares the AI copilot path decision only; it does not approve provider policy, activate Enterprise AI, store credentials, call Odoo AI, call open-source models, crawl, index, create RAG snippets, or clear owner gates.
 
 ## Live Evidence
 
-AI provider policies: 1; latest=blocked; source/backend policy=blocked/blocked; ready sources/embedding/generation/enterprise=0/0/0/0; copilot requests=1; latest request=blocked; model/crawl/index attempts=false/false/false; guardrail=passed language=hy; guardrail cleanup=true; RAG sample=passed; fallback embedding=Metric-AI/armenian-text-embeddings-2-base; fallback generation=Tweeties/tweety-7b-armenian-v24a; ready AI sources/backends=0/0; next: choose_enterprise_bridge_or_community_rag_fallback
+AI provider policies: 1; latest=ready_for_activation; source/backend policy=ready_for_ingestion/ready_for_model_calls; ready sources/embedding/generation/enterprise=1/1/1/0; copilot requests=2; latest request=ready; model/crawl/index attempts=false/false/false; guardrail=passed language=hy; guardrail cleanup=true; RAG sample=passed; fallback embedding=Metric-AI/armenian-text-embeddings-2-base; fallback generation=Tweeties/tweety-7b-armenian-v24a; ready AI sources/backends=1/2; next: community_rag_primary_selected_provider_activation_blocked
 
 ## Questions
 
@@ -21,7 +21,7 @@ AI provider policies: 1; latest=blocked; source/backend policy=blocked/blocked; 
 | `odoo_online_database` | `yes` | `no` | Which Odoo Online/Enterprise database or tenant would provide the AI bridge? | Use a private reference or explicitly mark not applicable; do not store credentials here. | private-contract-ref://odoo-online-db |
 | `proxy_contract_status` | `yes` | `no` | What is the Odoo AI proxy/contract status? | Use blocked, under_review, approved_for_pilot, or not_applicable. | blocked |
 | `credentials_storage_policy` | `yes` | `yes` | Where may AI credentials or proxy tokens be stored, if any? | Use none, external_secret_manager, local_env_only, or private_encrypted_vault. | none |
-| `primary_copilot_path` | `yes` | `yes` | Which path should be primary: Enterprise bridge, Community RAG fallback, or hybrid review? | Use enterprise_bridge, community_rag_fallback, hybrid_review, or blocked. | community_rag_fallback |
+| `primary_copilot_path` | `yes` | `yes` | Which path should be primary: Enterprise bridge, Community RAG primary, or hybrid review? | Use enterprise_bridge, community_rag_primary, community_rag_fallback, hybrid_review, or blocked. | community_rag_primary |
 | `fallback_embedding_model` | `no` | `yes` | Which fallback Armenian embedding model should be used if Community RAG is primary? | Use the exact Hugging Face model id or private model reference; ATE-2 evidence currently maps to the Armenian embedding fallback candidate. | Metric-AI/armenian-text-embeddings-2-base |
 | `fallback_generation_model` | `no` | `yes` | Which fallback Armenian generation model should be used if Community RAG is primary? | Use the exact Hugging Face model id or private model reference. | Tweeties/tweety-7b-armenian-v24a |
 | `approval_status` | `yes` | `yes` | What is the approval status for the AI copilot path decision? | Use blocked, approved_for_review, approved_for_pilot, or rejected_with_changes. | blocked |
@@ -33,11 +33,9 @@ Fill only the values under `answer_template.answers`, `evidence`, and `owner_not
 ```json
 {
   "decision_id": "ai_copilot_path",
-  "title": "Choose Enterprise AI bridge or Community RAG fallback",
+  "title": "Choose Enterprise AI bridge or Community RAG primary path",
   "source_kind": "operator_supplied",
-  "blocking_gates": [
-    "ai_rag_activation_gate"
-  ],
+  "blocking_gates": [],
   "answers": {
     "enterprise_ai_access": "",
     "odoo_online_database": "",

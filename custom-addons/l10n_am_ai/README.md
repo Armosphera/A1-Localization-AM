@@ -2,7 +2,7 @@
 
 This add-on is the open-source fallback when Odoo Enterprise AI is unavailable.
 
-Status: 0.8.0. Adds mocked Odoo Online/Enterprise proxy-path coverage proving the paid-product bridge sends only the Armenia copilot prompt/system payload with tool execution disabled. Real source ingestion, credentials, live proxy calls, and model calls remain approval-blocked.
+Status: 0.8.2. Adds a development activation-ready Community RAG lane: approved source/backend metadata can make policy packets ready without crawling, indexing, calling models, storing credentials, or mutating accounting records. Real public-domain ingestion and production use remain approval-blocked.
 
 Initial policy:
 
@@ -23,23 +23,27 @@ Installed gates:
 
 - `AI Sources` records source approval, robots review, storage policy, crawl permission, index permission, and readiness.
 - `RAG Source Approvals` records the owner/legal/robots/storage/crawl/index checklist before any source can be promoted from metadata-only to ingestion-ready.
+- `Record Recommended Metadata-Only Owner Approval` records Sam's approval of the four public Armenian source domains for metadata-only Community RAG planning. It leaves legal, robots/source, PII/retention, copyright/content, storage, crawl, and index gates blocked and does not apply source metadata.
 - `Backend Candidates` records Enterprise, local, Hugging Face inference, embedding, and translation candidates.
 - `tools/odoo_ai_hf_model_catalog.py` builds a metadata-only catalog for the seeded Hugging Face fallback candidates and verifies ATE-2/Tweeties model-card metadata without downloading weights or calling inference.
 - `tools/odoo_ai_copilot_path_review_package.py` renders the no-activation owner/provider choice package across Enterprise bridge, Community ATE-2/Tweeties RAG fallback, and hybrid review.
+- `tools/odoo_rag_source_discovery_catalog.py` performs live metadata-only homepage, safe URL-variant, and robots.txt discovery for `arlis.am`, `petekamutner.am`, `datalex.am`, and `accountant.am`; it stores status/header/title/robots signals only and discards response bodies.
 - `Readiness Checks` verify that at least one approved RAG source, one approved embedding backend, and one approved generation backend exist before activation.
 - `Copilot Requests` capture advisory questions and prepare blocked/ready policy packets from approved source/backend/memory state.
 - `Provider Policies` evaluate Enterprise bridge and Community RAG activation readiness without storing credentials or executing calls.
-- `Copilot Guardrail Proofs` create a temporary Armenian copilot request, prove it blocks before source/backend approval, confirm official source ordering, then delete the request.
+- `Copilot Guardrail Proofs` create a temporary Armenian copilot request, prove it either blocks before approval or becomes activation-ready after approved metadata, confirm official source ordering, then delete the request.
 - `Odoo Online Provider` proxy tests exercise the Enterprise bridge payload with `tools_enabled = false` and `sources = l10n_am_ai` through a mocked HTTP call only.
 - `RAG Snippets` records approved snippets for future retrieval. It remains empty for real sources until owner/legal/source policy approvals are complete.
 - `RAG Pipeline Proofs` records self-cleaning synthetic retrieval proofs over temporary snippets and temporary ATE-2/Tweeties backends.
 - Source approval packets, readiness checks, copilot requests, provider policies, and sample RAG proofs do not crawl, index real content, call models, post journals, create filings, store credentials, or mutate Odoo accounting records.
 - Copilot guardrail proofs do not crawl, index real content, call models, create responses/tool calls, post journals, create filings, store credentials, or mutate Odoo accounting records.
+- RAG source discovery fetches only seeded homepage, safe homepage URL-variant, and robots.txt metadata; it does not follow links, crawl pages, retain source text, index content, create RAG snippets, approve sources, or activate providers.
 
 Approval packet behavior:
 
 - Four metadata-only approval packets are seeded for `arlis.am`, `petekamutner.am`, `datalex.am`, and `accountant.am`.
 - Seeded packets remain blocked until owner approval, legal review, robots/source policy, content storage, crawl scope, index policy, PII/data-retention policy, and copyright/content policy are all approved.
+- After Sam's recommended metadata-only answer is recorded, those four packets show owner approval complete, but remain blocked at legal/source-policy/storage/crawl/index review and cannot be applied to sources.
 - Applying an approved packet updates only the `AI Sources` metadata flags; it does not fetch content, build embeddings, call a model, or enable accounting-side actions.
 
 Sample RAG proof behavior:

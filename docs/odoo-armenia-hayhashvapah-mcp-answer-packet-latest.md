@@ -1,8 +1,8 @@
 # Odoo Armenia HayHashvapah MCP Connector Answer Packet
 
-Generated: `2026-07-04T08:27:30.319260+00:00`
-Source sync check generated: `2026-07-04T08:27:12.783862+00:00`
-Source connector catalog generated: `2026-07-04T08:26:30.026541+00:00`
+Generated: `2026-07-04T10:56:50.401725+00:00`
+Source sync check generated: `2026-07-04T10:41:42.291516+00:00`
+Source connector catalog generated: `2026-07-04T10:54:08.209737+00:00`
 Overall status: `development_ready_blocked_by_owner_gates`
 Decision: `hayhashvapah_mcp_connector_contract`
 Recommended default: `keep_connector_disabled_until_exact_mcp_taxservice_contract_is_supplied`
@@ -12,7 +12,7 @@ Answer these questions in the JSON artifact. This packet prepares connector revi
 
 ## Live Evidence
 
-HayHashvapah MCP Odoo contract: profile/tool/request models=1/1/1; answer preview model/wizard=1/1; safety fields=6; answer preview safety fields=18; profiles=1; disabled/dry-run profiles=1; unsafe profiles=0; fiscal source repo profiles=1; exact repo profiles=0; tool contracts=6; disabled/schema-backed/unsafe tool contracts=6/6/0; answer previews=0; contract/dry-run/sandbox/live ready previews=0/0/0/0; rejected/stored-body/unsafe previews=0/0/0; requests=0; unblocked requests=0; attempted/secret requests=0; connector catalog=pass; integration=blocked_pending_exact_mcp_contract; fiscal source repo discovered=True; MCP server repo discovered=False; tools=6/6 disabled; seeded tool contracts=6; tool schema guard=True; payload contract=True; focused tests=True; network hits=0; production blockers=7.
+HayHashvapah MCP Odoo contract: profile/tool/request models=1/1/1; answer preview model/wizard=1/1; safety fields=6; answer preview safety fields=18; profiles=1; disabled/dry-run profiles=1; unsafe profiles=0; fiscal source repo profiles=1; exact repo profiles=0; tool contracts=6; disabled/schema-backed/unsafe tool contracts=6/6/0; answer previews=1; contract/dry-run/sandbox/live ready previews=1/0/0/0; rejected/stored-body/unsafe previews=0/0/0; requests=0; unblocked requests=0; attempted/secret requests=0; connector catalog=pass; integration=blocked_pending_exact_mcp_or_api_adapter_contract; fiscal source repo discovered=True; MCP server repo discovered=False; tools=6/6 disabled; seeded tool contracts=6; tool schema guard=True; payload contract=True; focused tests=True; network hits=0; production blockers=7.
 
 ## Questions
 

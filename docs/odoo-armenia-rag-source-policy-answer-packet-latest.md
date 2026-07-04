@@ -1,8 +1,8 @@
 # Odoo Armenia RAG Source Policy Answer Packet
 
-Generated: `2026-07-04T03:34:50.082182+00:00`
-Source sync check generated: `2026-07-04T03:24:06.142417+00:00`
-Overall status: `development_ready_blocked_by_owner_gates`
+Generated: `2026-07-04T15:18:03.362447+00:00`
+Source sync check generated: `2026-07-04T15:17:38.765947+00:00`
+Overall status: `failed`
 Decision: `rag_source_policy`
 Recommended default: `no_crawl_no_index_until_owner_legal_approval`
 Answer keys: `10`; filled answers: `0`.
@@ -11,7 +11,7 @@ Answer these questions in the JSON artifact. This packet prepares owner/legal so
 
 ## Live Evidence
 
-RAG source packets: 4; sources: 4; blocked: 4; ready/applied: 0/0; owner/legal approved: 0/0; robots allowed: 0; storage/crawl/index policies enabled: 0/0/0; checklist rows: 4; packet rows/missing: 4/0; safe to ingest: 0; blocked rows: 4; owner/legal/robots next: 4/0/0; storage/crawl/index next: 0/0/0; apply packet next: 0; source writes applied: 0; crawl/index allowed: 0/0; unsafe packets/rows: 0/0; blocker count: 60; next: owner_legal_source_policy_approval
+RAG source packets: 5; sources: 5; blocked: 4; ready/applied: 0/1; owner/legal approved: 5/1; robots allowed: 1; storage/crawl/index policies enabled: 1/1/1; checklist rows: 5; packet rows/missing: 5/0; safe to ingest: 1; blocked rows: 4; owner/legal/robots next: 0/4/0; storage/crawl/index next: 0/0/0; apply packet next: 0; source writes applied: 1; crawl/index allowed: 1/1; unsafe packets/rows: 0/0; blocker count: 56; next: owner_legal_source_policy_approval
 
 ## Questions
 
@@ -37,9 +37,7 @@ Fill only the values under `answer_template.answers`, `evidence`, and `owner_not
   "decision_id": "rag_source_policy",
   "title": "Approve legal/tax source policy for RAG",
   "source_kind": "operator_supplied",
-  "blocking_gates": [
-    "ai_rag_activation_gate"
-  ],
+  "blocking_gates": [],
   "answers": {
     "reviewer_name": "",
     "arlis_am_approval": "",

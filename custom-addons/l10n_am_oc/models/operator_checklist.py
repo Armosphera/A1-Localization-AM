@@ -16,6 +16,7 @@ import json
 from datetime import timedelta
 
 from odoo import _, api, fields, models, tools
+from odoo.exceptions import ValidationError
 
 
 _CATEGORY = [
@@ -1327,6 +1328,111 @@ class ArmeniaOperatorEvidenceHandoff(models.Model):
         }
 
 
+class ArmeniaRecommendedAnswerEvidence(models.Model):
+    _name = "l10n_am_oc.recommended.answer.evidence"
+    _description = "Armenia Recommended Answer Evidence"
+    _order = "sequence, decision_key, id"
+
+    name = fields.Char(required=True)
+    active = fields.Boolean(default=True)
+    sequence = fields.Integer(default=10)
+    decision_key = fields.Selection(
+        [
+            ("first_external_source", "First external source"),
+            ("chart_approval", "Chart approval"),
+            ("enterprise_ai_path", "Enterprise AI path"),
+            ("rag_source_policy", "RAG source policy"),
+            ("tax_einvoice_scope", "Tax/e-invoice scope"),
+            (
+                "hayhashvapah_mcp_connector_contract",
+                "HayHashvapah MCP connector contract",
+            ),
+        ],
+        required=True,
+    )
+    validation_status = fields.Selection(
+        [
+            ("missing_answers", "Missing answers"),
+            ("missing_evidence", "Missing evidence"),
+            ("ready_for_review", "Ready for review"),
+            ("invalid_json", "Invalid JSON"),
+            ("unsafe_payload", "Unsafe payload"),
+        ],
+        default="ready_for_review",
+        required=True,
+        readonly=True,
+    )
+    source_kind = fields.Selection(
+        _BUNDLE_PREVIEW_SOURCE_KIND,
+        default="operator_supplied",
+        required=True,
+        readonly=True,
+    )
+    answer_key_count = fields.Integer(readonly=True)
+    answered_key_count = fields.Integer(readonly=True)
+    evidence_present = fields.Boolean(readonly=True)
+    owner_notes_present = fields.Boolean(readonly=True)
+    review_ready = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    packet_path = fields.Char(readonly=True)
+    validation_path = fields.Char(readonly=True)
+    next_action = fields.Text(readonly=True)
+    safety_message = fields.Text(readonly=True)
+    stores_answer_body = fields.Boolean(readonly=True)
+    creates_odoo_record = fields.Boolean(readonly=True)
+    clears_owner_gate = fields.Boolean(readonly=True)
+    accounting_mutation_allowed = fields.Boolean(readonly=True)
+    external_service_call_allowed = fields.Boolean(readonly=True)
+    production_action_allowed = fields.Boolean(readonly=True)
+
+    @api.constrains(
+        "answer_key_count",
+        "answered_key_count",
+        "validation_status",
+        "source_kind",
+        "review_ready",
+        "production_ready",
+        "stores_answer_body",
+        "creates_odoo_record",
+        "clears_owner_gate",
+        "accounting_mutation_allowed",
+        "external_service_call_allowed",
+        "production_action_allowed",
+    )
+    def _check_recommended_answer_evidence_safety(self):
+        for evidence in self:
+            if evidence.answer_key_count < 0 or evidence.answered_key_count < 0:
+                raise ValidationError(_("Recommended evidence counters cannot be negative."))
+            if evidence.answered_key_count > evidence.answer_key_count:
+                raise ValidationError(_("Answered keys cannot exceed required keys."))
+            if evidence.review_ready and (
+                evidence.validation_status != "ready_for_review"
+                or evidence.source_kind != "operator_supplied"
+                or evidence.answered_key_count != evidence.answer_key_count
+            ):
+                raise ValidationError(
+                    _(
+                        "Recommended evidence can be review-ready only when it "
+                        "is operator supplied, fully answered, and validated."
+                    )
+                )
+            if evidence.production_ready:
+                raise ValidationError(
+                    _("Recommended answer evidence is review-only and cannot be production-ready.")
+                )
+            if (
+                evidence.stores_answer_body
+                or evidence.creates_odoo_record
+                or evidence.clears_owner_gate
+                or evidence.accounting_mutation_allowed
+                or evidence.external_service_call_allowed
+                or evidence.production_action_allowed
+            ):
+                raise ValidationError(
+                    _("Recommended answer evidence cannot store bodies or allow runtime actions.")
+                )
+
+
 class ArmeniaOperatorDecisionBoard(models.Model):
     _name = "l10n_am_oc.decision.board"
     _description = "Armenia Owner Decision Board"
@@ -1356,6 +1462,20 @@ class ArmeniaOperatorDecisionBoard(models.Model):
     open_related_item_count = fields.Integer(readonly=True)
     related_preview_count = fields.Integer(readonly=True)
     evidence_ready = fields.Boolean(readonly=True)
+    production_evidence_ready = fields.Boolean(readonly=True)
+    recommended_answer_evidence_id = fields.Many2one(
+        "l10n_am_oc.recommended.answer.evidence",
+        readonly=True,
+    )
+    recommended_answer_ready = fields.Boolean(readonly=True)
+    recommended_answer_status = fields.Char(readonly=True)
+    recommended_answer_source_kind = fields.Char(readonly=True)
+    recommended_answer_key_count = fields.Integer(readonly=True)
+    recommended_answered_key_count = fields.Integer(readonly=True)
+    recommended_answer_packet_path = fields.Char(readonly=True)
+    recommended_answer_validation_path = fields.Char(readonly=True)
+    recommended_answer_next_action = fields.Text(readonly=True)
+    recommended_answer_production_ready = fields.Boolean(readonly=True)
     stores_answer_body = fields.Boolean(readonly=True)
     creates_odoo_record = fields.Boolean(readonly=True)
     clears_owner_gate = fields.Boolean(readonly=True)
@@ -1521,9 +1641,39 @@ approval_status$$,
                         blocking_gate_text
                     )
                 ),
+                recommended_evidence AS (
+                    SELECT DISTINCT ON (decision_key)
+                        *
+                    FROM l10n_am_oc_recommended_answer_evidence
+                    WHERE active
+                    ORDER BY decision_key, sequence, id
+                ),
                 scored AS (
                     SELECT
                         decisions.*,
+                        recommended.id AS recommended_answer_evidence_id,
+                        coalesce(recommended.validation_status, '')::varchar AS recommended_answer_status,
+                        coalesce(recommended.source_kind, '')::varchar AS recommended_answer_source_kind,
+                        coalesce(recommended.answer_key_count, 0)::integer AS recommended_answer_key_count,
+                        coalesce(recommended.answered_key_count, 0)::integer AS recommended_answered_key_count,
+                        coalesce(recommended.packet_path, '')::varchar AS recommended_answer_packet_path,
+                        coalesce(recommended.validation_path, '')::varchar AS recommended_answer_validation_path,
+                        recommended.next_action AS recommended_answer_next_action,
+                        coalesce(recommended.production_ready, false) AS recommended_answer_production_ready,
+                        (
+                            recommended.id IS NOT NULL
+                            AND recommended.validation_status = 'ready_for_review'
+                            AND recommended.source_kind = 'operator_supplied'
+                            AND recommended.review_ready
+                            AND recommended.answered_key_count = recommended.answer_key_count
+                            AND NOT coalesce(recommended.production_ready, false)
+                            AND NOT coalesce(recommended.stores_answer_body, false)
+                            AND NOT coalesce(recommended.creates_odoo_record, false)
+                            AND NOT coalesce(recommended.clears_owner_gate, false)
+                            AND NOT coalesce(recommended.accounting_mutation_allowed, false)
+                            AND NOT coalesce(recommended.external_service_call_allowed, false)
+                            AND NOT coalesce(recommended.production_action_allowed, false)
+                        ) AS recommended_answer_ready,
                         coalesce(array_length(regexp_split_to_array(trim(answer_key_text), E'\s*\n\s*'), 1), 0)::int AS answer_key_count,
                         coalesce(array_length(string_to_array(blocking_gate_text, ','), 1), 0)::int AS blocked_gate_count,
                         (
@@ -1995,8 +2145,10 @@ approval_status$$,
                                   AND source_kind = 'operator_supplied'
                             )
                             ELSE false
-                        END AS evidence_ready
+                        END AS production_evidence_ready
                     FROM decisions
+                    LEFT JOIN recommended_evidence recommended
+                        ON recommended.decision_key = decisions.decision_key
                 )
                 SELECT
                     id,
@@ -2005,7 +2157,7 @@ approval_status$$,
                     name::varchar,
                     question,
                     CASE
-                        WHEN evidence_ready THEN 'ready_for_review'
+                        WHEN production_evidence_ready OR recommended_answer_ready THEN 'ready_for_review'
                         ELSE 'blocked'
                     END::varchar AS status,
                     recommended_default::varchar,
@@ -2019,7 +2171,18 @@ approval_status$$,
                     related_item_count,
                     open_related_item_count,
                     related_preview_count,
-                    evidence_ready,
+                    production_evidence_ready OR recommended_answer_ready AS evidence_ready,
+                    production_evidence_ready,
+                    recommended_answer_evidence_id,
+                    recommended_answer_ready,
+                    recommended_answer_status,
+                    recommended_answer_source_kind,
+                    recommended_answer_key_count,
+                    recommended_answered_key_count,
+                    recommended_answer_packet_path,
+                    recommended_answer_validation_path,
+                    recommended_answer_next_action,
+                    recommended_answer_production_ready,
                     false AS stores_answer_body,
                     false AS creates_odoo_record,
                     false AS clears_owner_gate,

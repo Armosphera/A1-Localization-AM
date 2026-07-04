@@ -54,7 +54,7 @@
     "source_seed_file_present": "pass",
     "storage_metadata_only": "pass"
   },
-  "generated_at": "2026-07-04T05:37:28.317466+00:00",
+  "generated_at": "2026-07-04T11:34:36.976314+00:00",
   "production_blockers": [
     "owner_source_approval_missing",
     "legal_source_policy_missing",
@@ -167,7 +167,7 @@
     },
     {
       "allowed_url_patterns": [
-        "https://www.datalex.am/*"
+        "https://datalex.am/*"
       ],
       "approval_packet_name": "RAG source approval - Datalex court and practice references",
       "approval_packet_xml_id": "ai_source_approval_datalex",
@@ -189,7 +189,7 @@
       "robots_review_status": "pending",
       "source_name": "Datalex court and practice references",
       "source_type": "court",
-      "source_url": "https://www.datalex.am",
+      "source_url": "https://datalex.am",
       "source_xml_id": "ai_source_datalex",
       "storage_policy": "metadata_only",
       "unsafe_flags": []

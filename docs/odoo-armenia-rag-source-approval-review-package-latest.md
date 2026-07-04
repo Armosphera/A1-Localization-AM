@@ -1,6 +1,6 @@
 # Odoo Armenia RAG Source Approval Review Package
 
-Generated: `2026-07-04T05:37:28.317466+00:00`
+Generated: `2026-07-04T11:34:36.976314+00:00`
 Schema: `odoo_armenia_rag_source_approval_review_package.v1`
 Review status: `pass`
 Production status: `blocked_pending_owner_legal_source_policy`

@@ -1,8 +1,8 @@
 # Odoo Armenia Answer-Body Storage Policy Answer Packet
 
-Generated: `2026-07-04T03:54:09.057821+00:00`
-Source sync check generated: `2026-07-04T03:43:46.208533+00:00`
-Overall status: `development_ready_blocked_by_owner_gates`
+Generated: `2026-07-04T09:33:43.331112+00:00`
+Source sync check generated: `2026-07-04T09:32:33.482484+00:00`
+Overall status: `failed`
 Decision: `answer_body_storage`
 Recommended default: `metadata_only_until_private_encrypted_storage_is_approved`
 Answer keys: `6`; filled answers: `0`.
@@ -11,7 +11,7 @@ Answer these questions in the JSON artifact. This packet decides storage policy 
 
 ## Live Evidence
 
-bundle_filled_answer_bodies=false; dashboard_answer_body_stored=false; operator_ready_bundle_previews=0; synthetic_ready_bundle_previews=2; handoff_private_reference_rows=8; handoff_statuses=needs_operator_bundle:8
+bundle_filled_answer_bodies=false; dashboard_answer_body_stored=false; operator_ready_bundle_previews=1; synthetic_ready_bundle_previews=2; handoff_private_reference_rows=8; handoff_statuses=operator_bundle_ready:8
 
 ## Questions
 
@@ -33,9 +33,7 @@ Fill only the values under `answer_template.answers`, `evidence`, and `owner_not
   "decision_id": "answer_body_storage",
   "title": "Decide answer-body storage policy",
   "source_kind": "operator_supplied",
-  "blocking_gates": [
-    "operator_answer_bundle_operator_evidence_gate"
-  ],
+  "blocking_gates": [],
   "answers": {
     "storage_policy": "",
     "allowed_storage_location": "",

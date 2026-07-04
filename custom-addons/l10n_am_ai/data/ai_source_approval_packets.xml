@@ -41,7 +41,7 @@
             <field name="crawl_policy">disabled</field>
             <field name="index_policy">disabled</field>
             <field name="content_scope">accounting_tax_only</field>
-            <field name="allowed_url_patterns">https://www.datalex.am/*</field>
+            <field name="allowed_url_patterns">https://datalex.am/*</field>
             <field name="excluded_url_patterns">/private/&#10;/login</field>
             <field name="notes">Owner/legal/robots approval required before Datalex can become a RAG ingestion source.</field>
         </record>

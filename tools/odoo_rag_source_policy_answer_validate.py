@@ -86,6 +86,32 @@ def _present_count(answers: dict, keys: set[str]) -> int:
     return sum(1 for key in keys if _value_present(answers.get(key)))
 
 
+def _normalized(value) -> str:
+    return _text(value).lower()
+
+
+def _policy_allows(value, allowed: set[str]) -> bool:
+    normalized = _normalized(value)
+    if not normalized:
+        return False
+    if normalized.startswith(("blocked", "pending", "disabled")):
+        return False
+    return normalized in allowed
+
+
+def _source_approval_allows_use(value) -> bool:
+    normalized = _normalized(value)
+    if not normalized:
+        return False
+    return not normalized.startswith(("blocked", "pending", "metadata_only"))
+
+
+ROBOTS_ALLOWED_VALUES = {"allowed", "not_required", "source_specific"}
+STORAGE_ALLOWED_VALUES = {"snippets", "embeddings_only", "private_retained_source", "approved", "source_specific"}
+CRAWL_ALLOWED_VALUES = {"manual_upload_only", "scheduled_crawl", "source_specific"}
+INDEX_ALLOWED_VALUES = {"snippets_only", "embeddings_only", "approved", "source_specific"}
+
+
 def validate_payload(payload_text: str, expected_packet: dict) -> dict:
     payload_hash = hashlib.sha256(payload_text.encode("utf-8")).hexdigest()
     expected_keys = [question["key"] for question in expected_packet.get("questions", [])]
@@ -123,6 +149,11 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         "storage_policy_present": False,
         "crawl_policy_present": False,
         "index_policy_present": False,
+        "named_source_use_allowed_count": 0,
+        "robots_policy_allows_use": False,
+        "storage_policy_allows_use": False,
+        "crawl_policy_allows_use": False,
+        "index_policy_allows_use": False,
         "header_error_count": 0,
         "header_errors": [],
         "ready_for_owner_legal_review": False,
@@ -206,6 +237,13 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
     }
     named_source_approval_count = _present_count(answers, named_source_keys)
     policy_status_count = _present_count(answers, policy_keys)
+    named_source_use_allowed_count = sum(
+        1 for key in named_source_keys if _source_approval_allows_use(answers.get(key))
+    )
+    robots_policy_allows_use = _policy_allows(answers.get("robots_policy_status"), ROBOTS_ALLOWED_VALUES)
+    storage_policy_allows_use = _policy_allows(answers.get("storage_policy_status"), STORAGE_ALLOWED_VALUES)
+    crawl_policy_allows_use = _policy_allows(answers.get("crawl_policy_status"), CRAWL_ALLOWED_VALUES)
+    index_policy_allows_use = _policy_allows(answers.get("index_policy_status"), INDEX_ALLOWED_VALUES)
     header_errors = _header_errors(answer_template, expected_packet)
 
     if header_errors:
@@ -232,6 +270,11 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         and crawl_policy_present
         and index_policy_present
         and policy_status_count == len(policy_keys)
+        and named_source_use_allowed_count == len(named_source_keys)
+        and robots_policy_allows_use
+        and storage_policy_allows_use
+        and crawl_policy_allows_use
+        and index_policy_allows_use
     )
 
     return {
@@ -257,6 +300,11 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         "storage_policy_present": storage_policy_present,
         "crawl_policy_present": crawl_policy_present,
         "index_policy_present": index_policy_present,
+        "named_source_use_allowed_count": named_source_use_allowed_count,
+        "robots_policy_allows_use": robots_policy_allows_use,
+        "storage_policy_allows_use": storage_policy_allows_use,
+        "crawl_policy_allows_use": crawl_policy_allows_use,
+        "index_policy_allows_use": index_policy_allows_use,
         "header_error_count": len(header_errors),
         "header_errors": header_errors,
         "ready_for_owner_legal_review": ready_for_owner_legal_review,
@@ -285,6 +333,8 @@ def render_markdown(result: dict) -> str:
         ),
         f"Named source approvals present: `{result['named_source_approval_count']}` / `4`",
         f"Policy statuses present: `{result['policy_status_count']}` / `4`",
+        f"Named sources allowed for use: `{result.get('named_source_use_allowed_count', 0)}` / `4`",
+        f"Robots/storage/crawl/index allow use: `{str(result.get('robots_policy_allows_use')).lower()}` / `{str(result.get('storage_policy_allows_use')).lower()}` / `{str(result.get('crawl_policy_allows_use')).lower()}` / `{str(result.get('index_policy_allows_use')).lower()}`",
         f"Evidence present: `{str(result['evidence_present']).lower()}`",
         f"Ready for owner/legal review: `{str(result['ready_for_owner_legal_review']).lower()}`",
         f"Ready for source policy review: `{str(result['ready_for_source_policy_review']).lower()}`",

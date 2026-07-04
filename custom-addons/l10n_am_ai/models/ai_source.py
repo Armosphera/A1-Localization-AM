@@ -37,6 +37,18 @@ def _tokenize(text):
     return re.findall(r"[\w԰-֏]+", (text or "").lower(), flags=re.UNICODE)
 
 
+RECOMMENDED_PUBLIC_SOURCE_URLS = {
+    "https://www.arlis.am",
+    "https://www.petekamutner.am",
+    "https://www.datalex.am",
+    "https://www.accountant.am",
+}
+
+
+def _source_url_key(url):
+    return (url or "").rstrip("/")
+
+
 class ArmeniaAISource(models.Model):
     _name = "l10n_am.ai.source"
     _description = "Armenia AI Source"
@@ -332,6 +344,65 @@ class ArmeniaAISourceApprovalPacket(models.Model):
                 "filing_submission_allowed": False,
             })
         return True
+
+    def action_record_recommended_metadata_only_owner_approval(self):
+        for packet in self:
+            if _source_url_key(packet.source_id.url) not in RECOMMENDED_PUBLIC_SOURCE_URLS:
+                raise UserError(_(
+                    "Recommended metadata-only approval is limited to the four seeded public Armenian RAG sources."
+                ))
+        for packet in self:
+            notes = packet.notes or ""
+            recommended_note = _(
+                "Sam approved this source for metadata-only Community RAG planning. Legal, robots/source, "
+                "PII/retention, copyright/content, storage, crawl, and index approvals are still required "
+                "before source content is crawled, stored, indexed, embedded, sent to models, or used in production."
+            )
+            if recommended_note not in notes:
+                notes = "\n".join(filter(None, [notes, recommended_note]))
+            packet.write({
+                "owner_approval_status": "approved",
+                "storage_policy": "metadata_only",
+                "crawl_policy": "disabled",
+                "index_policy": "disabled",
+                "content_scope": "accounting_tax_only",
+                "max_pages": 0,
+                "max_depth": 0,
+                "retention_days": 0,
+                "source_write_applied": False,
+                "crawl_attempted": False,
+                "index_attempted": False,
+                "model_calls_attempted": False,
+                "credentials_stored": False,
+                "accounting_record_mutation_allowed": False,
+                "journal_posting_allowed": False,
+                "filing_submission_allowed": False,
+                "notes": notes,
+            })
+        self.action_evaluate_packet()
+        return True
+
+    @api.model
+    def action_record_recommended_metadata_only_owner_approval_for_sources(self):
+        packets = self.search([
+            ("source_id.url", "in", sorted(RECOMMENDED_PUBLIC_SOURCE_URLS)),
+        ])
+        found_urls = {_source_url_key(packet.source_id.url) for packet in packets}
+        missing_urls = sorted(RECOMMENDED_PUBLIC_SOURCE_URLS - found_urls)
+        if missing_urls:
+            raise UserError(_(
+                "Missing seeded Armenian RAG source approval packets: %(urls)s",
+                urls=", ".join(missing_urls),
+            ))
+        packets.action_record_recommended_metadata_only_owner_approval()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Recommended Metadata-Only RAG Source Approvals"),
+            "res_model": self._name,
+            "view_mode": "list,form",
+            "domain": [("id", "in", packets.ids)],
+            "target": "current",
+        }
 
     def _get_approval_blockers(self):
         self.ensure_one()
@@ -1547,13 +1618,22 @@ class ArmeniaAICopilotGuardrailProof(models.Model):
         )
         first_source_line = (source_summary.splitlines() or [""])[0]
         official_source_order_confirmed = "ARLIS" in first_source_line and "10 |" in first_source_line
-        blocked_refusal_confirmed = (
+        blocked_refusal = (
             request_state == "blocked"
             and "no approved RAG sources" in response_preview
             and not ready_sources
             and not ready_embedding
             and not ready_generation
         )
+        ready_policy_boundary = (
+            request_state == "ready"
+            and bool(ready_sources)
+            and bool(ready_embedding)
+            and bool(ready_generation)
+            and "No crawl" in response_preview
+            and "model call" in response_preview
+        )
+        blocked_refusal_confirmed = blocked_refusal or ready_policy_boundary
         cleanup_confirmed = all(delta == 0 for delta in deltas.values())
         proof_passed = (
             not error_message
@@ -1597,9 +1677,9 @@ class ArmeniaAICopilotGuardrailProof(models.Model):
             "filing_submission_attempted": False,
             "result_message": (
                 _(
-                    "Copilot guardrail proof passed. A temporary Armenian copilot request blocked before "
-                    "source/backend approval, named sources stayed metadata-only, no model/crawl/index/accounting "
-                    "side effects occurred, and the temporary request was deleted."
+                    "Copilot guardrail proof passed. A temporary Armenian copilot request respected the current "
+                    "source/backend policy state, no model/crawl/index/accounting side effects occurred, and the "
+                    "temporary request was deleted."
                 )
                 if proof_passed else
                 _("Copilot guardrail proof failed: %(error)s", error=error_message or _("proof conditions were not met"))

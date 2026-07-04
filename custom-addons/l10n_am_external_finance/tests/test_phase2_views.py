@@ -6,6 +6,7 @@
 #   - daily import checklist view (1 operator row per source-of-record profile)
 #   - daily import runbook view (one no-posting operational row per source-of-record profile)
 #   - daily import adapter queue view (one expected dataset row per source/import kind)
+#   - daily TB/GL pair readiness view (one paired readiness row per both-mode source profile)
 #   - daily freshness-check cron entrypoint
 #
 # These tests assert structural correctness against the ready Odoo views
@@ -31,17 +32,25 @@ class TestPhase2Views(TransactionCase):
               AND table_name IN (
                 'l10n_am_external_financial_ratio',
                 'l10n_am_external_finance_dashboard',
+                'l10n_am_external_adapter_contract',
                 'l10n_am_external_daily_import_checklist_line',
                 'l10n_am_external_daily_import_runbook_line',
-                'l10n_am_external_daily_import_adapter_line'
+                'l10n_am_external_daily_import_adapter_line',
+                'l10n_am_external_daily_import_pair_line'
               )
+            UNION
+            SELECT table_name FROM information_schema.tables
+            WHERE table_schema = 'public'
+              AND table_name = 'l10n_am_external_adapter_contract'
         """)
         existing = {row[0] for row in cls.cr.fetchall()}
         cls.ratio_view_exists = "l10n_am_external_financial_ratio" in existing
         cls.dashboard_view_exists = "l10n_am_external_finance_dashboard" in existing
+        cls.adapter_contract_table_exists = "l10n_am_external_adapter_contract" in existing
         cls.daily_checklist_view_exists = "l10n_am_external_daily_import_checklist_line" in existing
         cls.daily_runbook_view_exists = "l10n_am_external_daily_import_runbook_line" in existing
         cls.daily_adapter_view_exists = "l10n_am_external_daily_import_adapter_line" in existing
+        cls.daily_pair_view_exists = "l10n_am_external_daily_import_pair_line" in existing
 
     def test_financial_ratio_view_present(self):
         self.assertTrue(
@@ -72,6 +81,37 @@ class TestPhase2Views(TransactionCase):
             self.daily_adapter_view_exists,
             "l10n_am_external_daily_import_adapter_line SQL view should exist after upgrade",
         )
+
+    def test_daily_import_pair_view_present(self):
+        self.assertTrue(
+            self.daily_pair_view_exists,
+            "l10n_am_external_daily_import_pair_line SQL view should exist after upgrade",
+        )
+
+    def test_source_adapter_contracts_cover_supported_families(self):
+        """Adapter contracts expose guarded manual upload for every supported TB/GL family."""
+        self.assertTrue(
+            self.adapter_contract_table_exists,
+            "l10n_am_external_adapter_contract table should exist after upgrade",
+        )
+        contracts = self.env["l10n_am.external.adapter.contract"].search([])
+        self.assertEqual(len(contracts), 8)
+        self.assertEqual(
+            set(contracts.mapped("source_family")),
+            {"armenian_software", "one_c", "uae", "generic"},
+        )
+        self.assertEqual(set(contracts.mapped("import_kind")), {"trial_balance", "general_ledger"})
+        self.assertEqual(set(contracts.mapped("contract_status")), {"manual_upload_ready"})
+        for contract in contracts:
+            self.assertTrue(contract.supports_daily_import)
+            self.assertTrue(contract.supports_manual_upload)
+            self.assertIn(contract.required_header_count, (8, 10))
+            self.assertFalse(contract.automatic_fetch_enabled)
+            self.assertFalse(contract.network_fetch_attempted)
+            self.assertFalse(contract.stores_credentials)
+            self.assertFalse(contract.creates_odoo_accounting_records)
+            self.assertFalse(contract.posts_journals)
+            self.assertFalse(contract.clears_external_freshness_gate)
 
     def test_dashboard_returns_one_row_per_primary_profile(self):
         """Dashboard view emits one row per primary source profile."""
@@ -279,6 +319,11 @@ class TestPhase2Views(TransactionCase):
                 "l10n_am.external.trial.balance.import.wizard",
                 "l10n_am.external.general.ledger.import.wizard",
             ))
+            self.assertTrue(row.adapter_contract_id)
+            self.assertEqual(row.adapter_contract_status, "manual_upload_ready")
+            self.assertTrue(row.adapter_contract_manual_upload_ready)
+            self.assertFalse(row.adapter_contract_automatic_fetch_enabled)
+            self.assertIn(row.adapter_contract_required_header_count, (8, 10))
             self.assertTrue(row.onboarding_package_id)
             self.assertTrue(row.has_answer_template)
             self.assertTrue(row.has_starter_csv)
@@ -296,6 +341,10 @@ class TestPhase2Views(TransactionCase):
             self.assertEqual(row.adapter_kind, "pending_source_answers")
             self.assertEqual(row.next_action_code, "collect_source_answers")
             self.assertEqual(row.delivery_method, "unknown")
+            self.assertTrue(row.adapter_contract_id)
+            self.assertEqual(row.adapter_contract_status, "manual_upload_ready")
+            self.assertTrue(row.adapter_contract_manual_upload_ready)
+            self.assertFalse(row.adapter_contract_automatic_fetch_enabled)
             self.assertFalse(row.safe_to_prepare_file)
             self.assertFalse(row.connector_contract_required)
             self.assertFalse(row.automatic_fetch_enabled)
@@ -315,19 +364,115 @@ class TestPhase2Views(TransactionCase):
         with self.assertRaisesRegex(UserError, "not ready for manual upload"):
             row.action_open_manual_import_wizard()
 
+    def test_daily_import_adapter_opens_linked_contract(self):
+        """Queue rows navigate to their read-only adapter contract."""
+        if not self.daily_adapter_view_exists:
+            self.skipTest("daily adapter view not present")
+        row = self.env["l10n_am.external.daily.import.adapter.line"].search([], limit=1)
+        self.assertTrue(row)
+        action = row.action_open_adapter_contract()
+        self.assertEqual(action["res_model"], "l10n_am.external.adapter.contract")
+        self.assertEqual(action["res_id"], row.adapter_contract_id.id)
+
     def test_daily_import_adapter_query_has_no_accounting_side_effects(self):
         """Reading adapter rows does not create imports, source rows, or accounting records."""
         if not self.daily_adapter_view_exists:
             self.skipTest("daily adapter view not present")
         before = {
+            "contracts": self.env["l10n_am.external.adapter.contract"].search_count([]),
             "runs": self.env["l10n_am.external.import.run"].search_count([]),
             "batches": self.env["l10n_am.external.import.batch"].search_count([]),
             "lines": self.env["l10n_am.external.import.line"].search_count([]),
             "moves": self.env["account.move"].search_count([]),
             "move_lines": self.env["account.move.line"].search_count([]),
         }
-        self.env["l10n_am.external.daily.import.adapter.line"].search([]).mapped("next_action_code")
+        rows = self.env["l10n_am.external.daily.import.adapter.line"].search([])
+        rows.mapped("next_action_code")
+        rows.mapped("adapter_contract_id.contract_status")
         after = {
+            "contracts": self.env["l10n_am.external.adapter.contract"].search_count([]),
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        self.assertEqual(after, before)
+
+    def test_daily_import_pair_returns_one_row_per_both_primary_profile(self):
+        """Pair readiness aggregates TB and GL adapter rows into one operator row."""
+        if not self.daily_pair_view_exists:
+            self.skipTest("daily pair view not present")
+        profiles = self.env["l10n_am.external.source.profile"].search([
+            ("source_of_record_role", "=", "primary_external"),
+            ("import_mode", "=", "both"),
+            ("active", "=", True),
+        ])
+        pair_rows = self.env["l10n_am.external.daily.import.pair.line"].search([])
+        self.assertEqual(
+            len(pair_rows),
+            len(profiles),
+            "Pair readiness row count should equal both-mode primary profiles; got %d (expected %d)"
+            % (len(pair_rows), len(profiles)),
+        )
+        for row in pair_rows:
+            self.assertEqual(row.import_mode, "both")
+            self.assertTrue(row.trial_balance_adapter_id)
+            self.assertTrue(row.general_ledger_adapter_id)
+            self.assertTrue(row.trial_balance_contract_id)
+            self.assertTrue(row.general_ledger_contract_id)
+            self.assertGreaterEqual(row.trial_balance_required_header_count, 8)
+            self.assertGreaterEqual(row.general_ledger_required_header_count, 10)
+            self.assertTrue(row.trial_balance_manual_upload_ready)
+            self.assertTrue(row.general_ledger_manual_upload_ready)
+            self.assertTrue(row.pair_contracts_ready)
+            self.assertFalse(row.automatic_fetch_enabled)
+            self.assertFalse(row.network_fetch_attempted)
+            self.assertFalse(row.stores_credentials)
+            self.assertFalse(row.creates_odoo_accounting_records)
+            self.assertFalse(row.posts_journals)
+            self.assertFalse(row.clears_external_freshness_gate)
+
+    def test_daily_import_pair_private_receipt_blocks_until_exports_are_ready(self):
+        """Armosphera private receipt is visible but cannot open guarded import yet."""
+        if not self.daily_pair_view_exists:
+            self.skipTest("daily pair view not present")
+        row = self.env["l10n_am.external.daily.import.pair.line"].search([
+            ("latest_private_export_receipt_id", "!=", False),
+        ], limit=1)
+        if not row:
+            self.skipTest("no private export receipt is linked in this database")
+        self.assertEqual(row.private_receipt_next_action_code, "export_canonical_pair")
+        self.assertFalse(row.private_export_pair_ready)
+        self.assertFalse(row.odoo_pair_preflight_ready)
+        self.assertFalse(row.safe_to_open_pair_preflight)
+        self.assertFalse(row.safe_to_open_pair_import)
+        self.assertEqual(row.pair_next_action_code, "export_canonical_pair")
+        action = row.action_open_private_export_receipt()
+        self.assertEqual(action["res_model"], "l10n_am.external.private.export.receipt")
+        self.assertEqual(action["res_id"], row.latest_private_export_receipt_id.id)
+        with self.assertRaisesRegex(UserError, "not ready for preflight"):
+            row.action_open_pair_preflight_wizard()
+        with self.assertRaisesRegex(UserError, "not ready for guarded import review"):
+            row.action_open_pair_import_wizard()
+
+    def test_daily_import_pair_query_has_no_accounting_side_effects(self):
+        """Reading pair readiness does not create receipts, imports, source rows, or journals."""
+        if not self.daily_pair_view_exists:
+            self.skipTest("daily pair view not present")
+        before = {
+            "receipts": self.env["l10n_am.external.private.export.receipt"].search_count([]),
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        rows = self.env["l10n_am.external.daily.import.pair.line"].search([])
+        rows.mapped("pair_next_action_code")
+        rows.mapped("latest_private_export_receipt_id.receipt_status")
+        after = {
+            "receipts": self.env["l10n_am.external.private.export.receipt"].search_count([]),
             "runs": self.env["l10n_am.external.import.run"].search_count([]),
             "batches": self.env["l10n_am.external.import.batch"].search_count([]),
             "lines": self.env["l10n_am.external.import.line"].search_count([]),

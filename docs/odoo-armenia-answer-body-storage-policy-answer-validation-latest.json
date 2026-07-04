@@ -3,9 +3,7 @@
   "answer_body_stored": false,
   "answered_key_count": 0,
   "approval_status_present": false,
-  "blocking_gates": [
-    "operator_answer_bundle_operator_evidence_gate"
-  ],
+  "blocking_gates": [],
   "calls_external_services": false,
   "changes_access_policy": false,
   "clears_owner_gates": false,
@@ -29,7 +27,7 @@
   ],
   "operator_access_policy_present": false,
   "owner_notes_present": false,
-  "payload_hash": "3e47b932f47567a199fc4ea174f8d77c2ad9edcf5bfe75f166deb3d836cb9e95",
+  "payload_hash": "e86486470ba49260916fe03e1ffc2340490a088545c5214665966d3dc0ae372c",
   "payload_path": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-answer-body-storage-policy-answer-packet-latest.json",
   "payload_stored": false,
   "policy_answer_count": 0,
@@ -69,7 +67,7 @@
   "title": "Decide answer-body storage policy",
   "unknown_key_count": 0,
   "unknown_keys": [],
-  "validated_at": "2026-07-04T03:54:09.297564+00:00",
+  "validated_at": "2026-07-04T09:33:47.766941+00:00",
   "validation_status": "missing_answers",
   "writes_attachments": false,
   "writes_private_storage": false

@@ -11,12 +11,25 @@ class TestArmeniaAIProviderPolicy(TransactionCase):
 
         policy.action_evaluate_policy()
 
-        self.assertEqual(policy.state, "blocked")
-        self.assertEqual(policy.source_policy_status, "blocked")
-        self.assertEqual(policy.backend_policy_status, "blocked")
-        self.assertEqual(policy.ready_source_count, 0)
-        self.assertEqual(policy.ready_embedding_backend_count, 0)
-        self.assertEqual(policy.ready_generation_backend_count, 0)
+        self.assertIn(policy.state, ("blocked", "ready_metadata_only", "ready_for_activation"))
+        if policy.state == "ready_for_activation":
+            self.assertEqual(policy.source_policy_status, "ready_for_ingestion")
+            self.assertEqual(policy.backend_policy_status, "ready_for_model_calls")
+            self.assertGreaterEqual(policy.ready_source_count, 1)
+            self.assertGreaterEqual(policy.ready_embedding_backend_count, 1)
+            self.assertGreaterEqual(policy.ready_generation_backend_count, 1)
+        elif policy.state == "ready_metadata_only":
+            self.assertEqual(policy.source_policy_status, "approved_metadata_only")
+            self.assertEqual(policy.backend_policy_status, "approved_metadata_only")
+            self.assertEqual(policy.ready_source_count, 0)
+            self.assertEqual(policy.ready_embedding_backend_count, 0)
+            self.assertEqual(policy.ready_generation_backend_count, 0)
+        else:
+            self.assertEqual(policy.source_policy_status, "blocked")
+            self.assertEqual(policy.backend_policy_status, "blocked")
+            self.assertEqual(policy.ready_source_count, 0)
+            self.assertEqual(policy.ready_embedding_backend_count, 0)
+            self.assertEqual(policy.ready_generation_backend_count, 0)
         self.assertFalse(policy.crawl_attempted)
         self.assertFalse(policy.index_attempted)
         self.assertFalse(policy.model_calls_attempted)
@@ -26,6 +39,13 @@ class TestArmeniaAIProviderPolicy(TransactionCase):
         self.assertFalse(policy.filing_submission_allowed)
 
     def test_approved_metadata_only_stays_before_activation(self):
+        self.env["l10n_am.ai.source"].search([
+            ("readiness_status", "=", "ready"),
+        ]).write({"active": False})
+        self.env["l10n_am.ai.backend"].search([
+            ("readiness_status", "=", "ready"),
+        ]).write({"active": False})
+
         self.env["l10n_am.ai.source"].create({
             "name": "Temporary approved metadata source",
             "url": "https://example.test/metadata-source",

@@ -1,15 +1,16 @@
 {
   "schema": "odoo_armenia_hayhashvapah_mcp_connector_catalog.v1",
-  "generated_at": "2026-07-04T08:26:30.026541+00:00",
+  "generated_at": "2026-07-04T16:33:00.498912+00:00",
   "root": "/Users/samvelstepanyan/Documents/Odoo Arm",
   "catalog_status": "pass",
-  "integration_status": "blocked_pending_exact_mcp_contract",
+  "integration_status": "blocked_pending_exact_mcp_or_api_adapter_contract",
   "source_files": {
     "einvoice_document": "/Users/samvelstepanyan/Documents/Odoo Arm/custom-addons/l10n_am_einvoice/models/einvoice_document.py",
     "ubl_generator": "/Users/samvelstepanyan/Documents/Odoo Arm/custom-addons/l10n_am_einvoice/models/ubl_generator.py",
     "mcp_connector": "/Users/samvelstepanyan/Documents/Odoo Arm/custom-addons/l10n_am_einvoice/models/hayhashvapah_mcp.py",
     "mcp_connector_data": "/Users/samvelstepanyan/Documents/Odoo Arm/custom-addons/l10n_am_einvoice/data/hayhashvapah_mcp_profile.xml",
     "mcp_connector_test": "/Users/samvelstepanyan/Documents/Odoo Arm/custom-addons/l10n_am_einvoice/tests/test_hayhashvapah_mcp.py",
+    "einvoice_views": "/Users/samvelstepanyan/Documents/Odoo Arm/custom-addons/l10n_am_einvoice/views/einvoice_views.xml",
     "einvoice_readme": "/Users/samvelstepanyan/Documents/Odoo Arm/custom-addons/l10n_am_einvoice/README.md",
     "tax_einvoice_review_json": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-tax-einvoice-review-package-latest.json"
   },
@@ -33,6 +34,12 @@
       "observed_role": "Reference prepare/send/status/cancel/signature-verification shape for SRC VAT return and e-invoice integration, with production send blocked."
     },
     {
+      "id": "a1_platform_hayhashvapah_importer",
+      "title": "A1 Platform HayHashvapah product importer",
+      "url": "https://github.com/SamStep74/A1-Platform/blob/main/src/product-importers/hayhashvapah.js",
+      "observed_role": "Public SamStep74 HayHashvapah product/import surface. It supports source-lineage discovery, but is not by itself an approved runnable MCP server contract."
+    },
+    {
       "id": "taxservice_einvoice_home",
       "title": "Armenian Tax Service e-invoice portal",
       "url": "https://e-invoice.taxservice.am/invoice-homepage/",
@@ -46,14 +53,22 @@
     }
   ],
   "github_discovery": {
-    "owner": "SamStep74",
+    "owner": "SamStep74, Armosphera",
     "observed_at": "2026-07-04",
-    "method": "authenticated_gh_repo_list_and_search",
+    "method": "authenticated gh repo list/search/code/tree probes",
+    "auth_account": "Armosphera",
+    "visible_repo_counts": "SamStep74 visible repos: 10; Armosphera visible repos: 20 (8 private, 12 public) with current GitHub auth.",
+    "samstep74_visible_repo_count": 10,
+    "armosphere_visible_repo_count": 20,
+    "armosphere_private_repo_count": 8,
+    "armosphere_public_repo_count": 12,
     "fiscal_engine_repo_discovered": true,
     "fiscal_engine_repo_url": "https://github.com/SamStep74/A1-Localization-AM",
     "fiscal_engine_repo_ref": "SamStep74/A1-Localization-AM@main",
     "fiscal_engine_repo_description": "Armenian (RA) localization + fiscal engines — ՀՎՀՀ/AMD, chart of accounts, SRC e-invoice, VAT return, payroll. Shared by A1 Suite & HayHashvapah.",
     "fiscal_engine_relevant_paths": [
+      "README.md",
+      "INTEGRATION.md",
       "src/einvoice.js",
       "src/localization.js",
       "src/vatReturn.js",
@@ -62,9 +77,105 @@
       "test/einvoice-validate.test.js",
       "test/einvoice-line-consistency.test.js"
     ],
+    "owner_reported_mcp_available_on_samstep74_github": true,
+    "owner_reported_at": "2026-07-04",
+    "owner_reported_detail": "Sam reported that HayHashvapah MCP is available on SamStep74 GitHub, then instructed Codex to search private SamStep74/Armosphera repos.",
+    "private_hayhashvapah_app_repo_discovered": true,
+    "private_hayhashvapah_app_repo_url": "https://github.com/Armosphera/A1-SMB-HH-HY-MAX",
+    "private_hayhashvapah_app_repo_ref": "Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e",
+    "private_hayhashvapah_app_default_branch": "main",
+    "private_hayhashvapah_app_head": "4f1dac9bf4763b267e07ef5a222fdff95a307d6e",
+    "private_hayhashvapah_app_server_paths": [
+      "package.json",
+      "README.md",
+      "src/server.ts",
+      "src/app.ts",
+      "src/modules/ai/routes.ts",
+      "src/lib/rag.ts",
+      ".env.example"
+    ],
+    "private_hayhashvapah_app_tree_path_count": 302,
+    "private_hayhashvapah_app_mcp_code_hit_count": 0,
+    "private_hayhashvapah_suite_app_repo_url": "https://github.com/Armosphera/A1-Suite-Local-MAX",
+    "private_hayhashvapah_suite_app_repo_ref": "Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1",
+    "private_hayhashvapah_suite_app_path": "apps/hayhashvapah",
+    "private_hayhashvapah_suite_tree_path_count": 1139,
+    "private_hayhashvapah_suite_hayhashvapah_path_count": 27,
+    "private_hayhashvapah_app_observed_role": "Private A1 HayHashvapah MAX Fastify/PostgreSQL accounting and tax application. It exposes app/API entrypoints, OpenAPI docs, AI/RAG routes, and tax/e-invoice domain code; it is not confirmed as an MCP server.",
+    "private_hayhashvapah_app_contains_mcp_server_entrypoint": false,
+    "visible_hayhashvapah_public_surfaces": [
+      "https://github.com/SamStep74/A1-Localization-AM",
+      "https://github.com/SamStep74/A1-Platform",
+      "https://github.com/SamStep74/A1-Suite-Local-ANT",
+      "https://github.com/Armosphera/A1-SMB-HH-HY-MAX",
+      "https://github.com/Armosphera/A1-Suite-Local-MAX"
+    ],
+    "direct_mcp_repo_probe_results": [
+      {
+        "repo": "SamStep74/hayhashvapah-mcp",
+        "method": "gh repo view",
+        "resolved_by_current_auth": false,
+        "result": "repository_not_resolved"
+      },
+      {
+        "repo": "SamStep74/hayhashvapah_mcp",
+        "method": "gh repo view",
+        "resolved_by_current_auth": false,
+        "result": "repository_not_resolved"
+      },
+      {
+        "repo": "SamStep74/hayhashvapah",
+        "method": "gh repo view",
+        "resolved_by_current_auth": false,
+        "result": "repository_not_resolved"
+      },
+      {
+        "repo": "Armosphera/hayhashvapah-mcp",
+        "method": "gh repo view",
+        "resolved_by_current_auth": false,
+        "result": "repository_not_resolved"
+      },
+      {
+        "repo": "Armosphera/hayhashvapah_mcp",
+        "method": "gh repo view",
+        "resolved_by_current_auth": false,
+        "result": "repository_not_resolved"
+      },
+      {
+        "repo": "Armosphera/hayhashvapah",
+        "method": "gh repo view",
+        "resolved_by_current_auth": false,
+        "result": "repository_not_resolved"
+      }
+    ],
+    "github_code_search_results": [
+      {
+        "query": "hayhashvapah mcp owner:SamStep74 owner:Armosphera",
+        "result_count": 0,
+        "result": "no_code_hits_for_exact_mcp_phrase"
+      },
+      {
+        "query": "hayhashvapah",
+        "result_count": 20,
+        "visible_result": "SamStep74/A1-Localization-AM; SamStep74/A1-Platform; Armosphera/A1-SMB-HH-HY-MAX private repo confirmed separately by tree/API read"
+      },
+      {
+        "query": "mcp repo:Armosphera/A1-SMB-HH-HY-MAX",
+        "result_count": 0,
+        "result": "no explicit MCP code-search hits in the private HayHashvapah MAX app"
+      },
+      {
+        "query": "tree repo:Armosphera/A1-Suite-Local-MAX apps/hayhashvapah",
+        "result_count": 27,
+        "result": "private suite contains a HayHashvapah product app and integration routes, but no explicit MCP server path"
+      }
+    ],
+    "current_auth_can_resolve_exact_mcp_repo": false,
+    "exact_mcp_repo_url_required": true,
     "mcp_server_repo_discovered": false,
     "mcp_server_repo_url": "",
-    "conclusion": "The public SamStep74 repository evidence pins the HayHashvapah-lineage fiscal/e-invoice source engine, but does not identify a runnable MCP server repository, transport, or tool contract."
+    "access_follow_up": "The current GitHub token can read the private HayHashvapah MAX application repo. If a separate runnable MCP server exists, provide/grant access to its exact URL, branch/ref, and server path. If the private app is the intended target, approve an HTTP/API adapter contract instead of treating it as MCP.",
+    "conclusion": "Authenticated private-repo discovery found the Armosphera HayHashvapah MAX app repository and its API entrypoints, but did not identify an explicit runnable MCP server repository/path, transport, or reviewed tool contract."
   },
   "mcp_contract": {
     "target_owner": "SamStep74",
@@ -115,6 +226,317 @@
     "disabled_by_default_tool_count": 6,
     "design_default": "dry_run_validation_only_until_owner_cpa_src_approval"
   },
+  "api_adapter_candidate": {
+    "candidate_status": "blocked_pending_http_api_adapter_contract_review",
+    "repo_url": "https://github.com/Armosphera/A1-SMB-HH-HY-MAX",
+    "repo_ref": "Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e",
+    "default_branch": "main",
+    "head_sha": "4f1dac9bf4763b267e07ef5a222fdff95a307d6e",
+    "entrypoint_paths": [
+      "package.json",
+      "README.md",
+      "src/server.ts",
+      "src/app.ts",
+      "src/modules/ai/routes.ts",
+      "src/lib/rag.ts",
+      ".env.example"
+    ],
+    "github_discovery_observed_at": "2026-07-04",
+    "github_discovery_method": "authenticated gh repo list/search/code/tree probes",
+    "github_discovery_owner_scope": "SamStep74, Armosphera",
+    "github_discovery_auth_account": "Armosphera",
+    "github_discovery_visible_repo_counts": "SamStep74 visible repos: 10; Armosphera visible repos: 20 (8 private, 12 public) with current GitHub auth.",
+    "direct_mcp_repo_probe_results": [
+      {
+        "repo": "SamStep74/hayhashvapah-mcp",
+        "method": "gh repo view",
+        "resolved_by_current_auth": false,
+        "result": "repository_not_resolved"
+      },
+      {
+        "repo": "SamStep74/hayhashvapah_mcp",
+        "method": "gh repo view",
+        "resolved_by_current_auth": false,
+        "result": "repository_not_resolved"
+      },
+      {
+        "repo": "SamStep74/hayhashvapah",
+        "method": "gh repo view",
+        "resolved_by_current_auth": false,
+        "result": "repository_not_resolved"
+      },
+      {
+        "repo": "Armosphera/hayhashvapah-mcp",
+        "method": "gh repo view",
+        "resolved_by_current_auth": false,
+        "result": "repository_not_resolved"
+      },
+      {
+        "repo": "Armosphera/hayhashvapah_mcp",
+        "method": "gh repo view",
+        "resolved_by_current_auth": false,
+        "result": "repository_not_resolved"
+      },
+      {
+        "repo": "Armosphera/hayhashvapah",
+        "method": "gh repo view",
+        "resolved_by_current_auth": false,
+        "result": "repository_not_resolved"
+      }
+    ],
+    "github_code_search_results": [
+      {
+        "query": "hayhashvapah mcp owner:SamStep74 owner:Armosphera",
+        "result_count": 0,
+        "result": "no_code_hits_for_exact_mcp_phrase"
+      },
+      {
+        "query": "hayhashvapah",
+        "result_count": 20,
+        "visible_result": "SamStep74/A1-Localization-AM; SamStep74/A1-Platform; Armosphera/A1-SMB-HH-HY-MAX private repo confirmed separately by tree/API read"
+      },
+      {
+        "query": "mcp repo:Armosphera/A1-SMB-HH-HY-MAX",
+        "result_count": 0,
+        "result": "no explicit MCP code-search hits in the private HayHashvapah MAX app"
+      },
+      {
+        "query": "tree repo:Armosphera/A1-Suite-Local-MAX apps/hayhashvapah",
+        "result_count": 27,
+        "result": "private suite contains a HayHashvapah product app and integration routes, but no explicit MCP server path"
+      }
+    ],
+    "tree_path_count": 302,
+    "mcp_code_hit_count": 0,
+    "suite_app_repo_url": "https://github.com/Armosphera/A1-Suite-Local-MAX",
+    "suite_app_repo_ref": "Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1",
+    "suite_app_path": "apps/hayhashvapah",
+    "suite_app_tree_path_count": 1139,
+    "suite_hayhashvapah_path_count": 27,
+    "proposed_transport": "http_api",
+    "contains_mcp_server_entrypoint": false,
+    "odoo_model": "l10n_am.einvoice.api.adapter.candidate",
+    "seed_xml_id": "l10n_am_einvoice.hayhashvapah_max_api_adapter_candidate",
+    "dry_run_payload_only": true,
+    "requires_owner_approval": true,
+    "requires_tool_contract_review": true,
+    "requires_credential_policy": true,
+    "requires_taxservice_sandbox_approval": true,
+    "requires_src_schema_mapping": true,
+    "calls_enabled": false,
+    "connects_to_taxservice": false,
+    "reads_credentials": false,
+    "stores_credentials": false,
+    "stores_private_keys": false,
+    "signs_einvoices": false,
+    "submits_einvoices": false,
+    "posts_journals": false,
+    "creates_odoo_records": false,
+    "endpoint_contract_count": 14,
+    "dry_run_reference_endpoint_count": 8,
+    "blocked_endpoint_count": 4,
+    "endpoint_contracts": [
+      {
+        "method": "GET",
+        "route": "/healthz",
+        "source_path": "src/app.ts",
+        "source_line_hint": "129",
+        "role": "health_check",
+        "adapter_use": "candidate_dry_run_reference",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": true
+      },
+      {
+        "method": "GET",
+        "route": "/readyz",
+        "source_path": "src/app.ts",
+        "source_line_hint": "130",
+        "role": "health_check",
+        "adapter_use": "candidate_dry_run_reference",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": true
+      },
+      {
+        "method": "GET",
+        "route": "/docs",
+        "source_path": "src/app.ts",
+        "source_line_hint": "57-92",
+        "role": "openapi_docs",
+        "adapter_use": "candidate_dry_run_reference",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": true
+      },
+      {
+        "method": "GET",
+        "route": "/api/invoices",
+        "source_path": "src/modules/invoices/routes.ts",
+        "source_line_hint": "68",
+        "role": "invoice_read",
+        "adapter_use": "future_read_only_review",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": true
+      },
+      {
+        "method": "GET",
+        "route": "/api/invoices/:id",
+        "source_path": "src/modules/invoices/routes.ts",
+        "source_line_hint": "85",
+        "role": "invoice_read",
+        "adapter_use": "future_read_only_review",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": true
+      },
+      {
+        "method": "POST",
+        "route": "/api/invoices",
+        "source_path": "src/modules/invoices/routes.ts",
+        "source_line_hint": "98",
+        "role": "invoice_state_change",
+        "adapter_use": "blocked_state_change",
+        "review_status": "blocked_unsafe_for_odoo",
+        "safe_for_dry_run_prepare": false
+      },
+      {
+        "method": "POST",
+        "route": "/api/invoices/:id/approve",
+        "source_path": "src/modules/invoices/routes.ts",
+        "source_line_hint": "114",
+        "role": "invoice_state_change",
+        "adapter_use": "blocked_state_change",
+        "review_status": "blocked_unsafe_for_odoo",
+        "safe_for_dry_run_prepare": false
+      },
+      {
+        "method": "POST",
+        "route": "/api/invoices/:id/send",
+        "source_path": "src/modules/invoices/routes.ts",
+        "source_line_hint": "127",
+        "role": "invoice_state_change",
+        "adapter_use": "blocked_state_change",
+        "review_status": "blocked_unsafe_for_odoo",
+        "safe_for_dry_run_prepare": false
+      },
+      {
+        "method": "GET",
+        "route": "/api/invoices/export.csv",
+        "source_path": "src/modules/invoices/routes.ts",
+        "source_line_hint": "279",
+        "role": "invoice_export",
+        "adapter_use": "future_read_only_review",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": false
+      },
+      {
+        "method": "GET",
+        "route": "/api/tax-codes",
+        "source_path": "src/modules/tax/routes.ts",
+        "source_line_hint": "42",
+        "role": "tax_reference",
+        "adapter_use": "future_read_only_review",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": true
+      },
+      {
+        "method": "GET",
+        "route": "/api/reports/trial-balance",
+        "source_path": "src/modules/reports/routes.ts",
+        "source_line_hint": "190",
+        "role": "report_read",
+        "adapter_use": "future_read_only_review",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": true
+      },
+      {
+        "method": "GET",
+        "route": "/api/reports/vat-return",
+        "source_path": "src/modules/reports/routes.ts",
+        "source_line_hint": "309",
+        "role": "report_read",
+        "adapter_use": "future_read_only_review",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": true
+      },
+      {
+        "method": "GET",
+        "route": "/api/api-keys/scopes",
+        "source_path": "src/modules/apikeys/routes.ts",
+        "source_line_hint": "88",
+        "role": "credential_admin",
+        "adapter_use": "metadata_only",
+        "review_status": "contract_review_required",
+        "safe_for_dry_run_prepare": false
+      },
+      {
+        "method": "POST",
+        "route": "/api/api-keys",
+        "source_path": "src/modules/apikeys/routes.ts",
+        "source_line_hint": "100",
+        "role": "credential_admin",
+        "adapter_use": "blocked_secret_flow",
+        "review_status": "blocked_unsafe_for_odoo",
+        "safe_for_dry_run_prepare": false
+      }
+    ]
+  },
+  "api_dry_run_review": {
+    "review_status": "local_payload_endpoint_contract_review_ready",
+    "odoo_model": "l10n_am.einvoice.api.dry.run.review",
+    "odoo_action": "l10n_am_einvoice.einvoice_api_dry_run_review_action",
+    "request_action_method": "action_prepare_api_dry_run_review",
+    "default_endpoint_count": 8,
+    "default_endpoint_policy": "safe_for_dry_run_prepare_only",
+    "payload_schema": "odoo_armenia_hayhashvapah_einvoice_payload.v1",
+    "payload_storage_policy": "checksum_only_review_record",
+    "response_storage_policy": "no_response_body_storage",
+    "ready_state": "ready_for_contract_review",
+    "calls_private_api": false,
+    "calls_mcp": false,
+    "connects_to_taxservice": false,
+    "reads_credentials": false,
+    "stores_credentials": false,
+    "stores_private_keys": false,
+    "signs_einvoices": false,
+    "submits_einvoices": false,
+    "posts_journals": false,
+    "creates_odoo_records": false,
+    "mutates_accounting_records": false,
+    "stores_response_body": false
+  },
+  "api_adapter_contract_review": {
+    "review_status": "ready_for_owner_review_when_dry_run_ready",
+    "approval_status": "blocked_pending_owner_review",
+    "odoo_model": "l10n_am.einvoice.api.adapter.contract.review",
+    "odoo_action": "l10n_am_einvoice.einvoice_api_adapter_contract_review_action",
+    "dry_run_action_method": "action_create_api_adapter_contract_review",
+    "source_dry_run_model": "l10n_am.einvoice.api.dry.run.review",
+    "payload_schema": "odoo_armenia_hayhashvapah_einvoice_payload.v1",
+    "contract_checksum_policy": "hash_payload_checksum_candidate_ref_owner_reference_and_endpoint_metadata",
+    "owner_answer_packet_ref": "odoo-armenia-hayhashvapah-mcp-recommended-answer-packet-latest.json",
+    "direct_private_app_repo_ref": "Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e",
+    "suite_app_repo_ref": "Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1",
+    "suite_app_path": "apps/hayhashvapah",
+    "suite_app_tree_path_count": 1139,
+    "suite_hayhashvapah_path_count": 27,
+    "contains_mcp_server_entrypoint": false,
+    "payload_stored": false,
+    "response_body_stored": false,
+    "contract_body_stored": false,
+    "stores_response_body": false,
+    "calls_private_api": false,
+    "calls_mcp": false,
+    "starts_mcp_server": false,
+    "connects_to_taxservice": false,
+    "reads_credentials": false,
+    "stores_credentials": false,
+    "stores_private_keys": false,
+    "signs_einvoices": false,
+    "submits_einvoices": false,
+    "posts_journals": false,
+    "creates_odoo_records": false,
+    "mutates_accounting_records": false,
+    "clears_owner_gates": false,
+    "files_tax_returns": false
+  },
   "odoo_payload_contract": {
     "source_model": "l10n_am.einvoice.document",
     "source_invoice_model": "account.move",
@@ -149,6 +571,7 @@
       "mcp_connector": true,
       "mcp_connector_data": true,
       "mcp_connector_test": true,
+      "einvoice_views": true,
       "readme": true
     },
     "blocked_methods": {
@@ -168,6 +591,10 @@
     "safety_field_count": 6,
     "has_oasis_ubl_generator": true,
     "has_connector_profile_model": true,
+    "has_api_adapter_candidate_model": true,
+    "has_api_endpoint_contract_model": true,
+    "has_api_dry_run_review_model": true,
+    "has_api_adapter_contract_review_model": true,
     "has_tool_contract_model": true,
     "has_connector_request_model": true,
     "has_answer_preview_model": true,
@@ -193,23 +620,88 @@
       "runs_model_calls": true
     },
     "answer_preview_safety_field_count": 18,
+    "api_dry_run_review_safety_fields": {
+      "payload_stored": true,
+      "response_body_stored": true,
+      "stores_response_body": true,
+      "calls_private_api": true,
+      "calls_mcp": true,
+      "connects_to_taxservice": true,
+      "reads_credentials": true,
+      "stores_credentials": true,
+      "stores_private_keys": true,
+      "signs_einvoices": true,
+      "submits_einvoices": true,
+      "posts_journals": true,
+      "creates_odoo_records": true,
+      "mutates_accounting_records": true
+    },
+    "api_dry_run_review_safety_field_count": 14,
+    "api_adapter_contract_review_safety_fields": {
+      "payload_stored": true,
+      "response_body_stored": true,
+      "contract_body_stored": true,
+      "stores_response_body": true,
+      "calls_private_api": true,
+      "calls_mcp": true,
+      "starts_mcp_server": true,
+      "connects_to_taxservice": true,
+      "reads_credentials": true,
+      "stores_credentials": true,
+      "stores_private_keys": true,
+      "signs_einvoices": true,
+      "submits_einvoices": true,
+      "posts_journals": true,
+      "creates_odoo_records": true,
+      "mutates_accounting_records": true,
+      "clears_owner_gates": true,
+      "files_tax_returns": true
+    },
+    "api_adapter_contract_review_safety_field_count": 18,
     "has_answer_preview_no_body_guard": true,
     "has_answer_preview_allowed_values": true,
     "has_request_tool_contract_link": true,
     "has_tool_contract_schema_validation": true,
     "has_fiscal_engine_source_fields": true,
     "has_fiscal_engine_source_constants": true,
+    "has_private_app_source_fields": true,
+    "has_private_app_source_constants": true,
+    "has_github_discovery_profile_fields": true,
+    "has_github_discovery_constants": true,
+    "has_github_discovery_payload_lineage": true,
+    "has_github_discovery_views": true,
+    "has_github_discovery_tests": true,
+    "has_api_adapter_candidate_no_call_guard": true,
+    "has_api_adapter_candidate_views": true,
+    "has_api_endpoint_contract_views": true,
+    "has_api_dry_run_review_views": true,
+    "has_api_adapter_contract_review_views": true,
     "has_payload_schema": "odoo_armenia_hayhashvapah_einvoice_payload.v1",
     "has_payload_builder": true,
     "has_payload_tool_contract_reference": true,
     "has_payload_source_lineage": true,
+    "has_payload_private_app_lineage": true,
     "has_disabled_seed_profile": true,
+    "has_private_api_adapter_candidate_seed": true,
+    "has_private_api_endpoint_contract_seed": true,
+    "seeded_api_adapter_candidate_count": 1,
+    "seeded_api_endpoint_contract_count": 14,
     "seeded_tool_contract_count": 6,
+    "has_api_endpoint_contract_no_call_guard": true,
+    "has_api_endpoint_contract_readonly_access": true,
+    "has_api_dry_run_review_access": true,
+    "has_api_adapter_contract_review_access": true,
+    "has_api_dry_run_review_no_call_guard": true,
+    "has_api_adapter_contract_review_no_call_guard": true,
     "has_required_tool_names": true,
     "has_blocked_mcp_action": true,
     "has_blocked_taxservice_action": true,
     "has_focused_connector_tests": true,
     "has_answer_preview_tests": true,
+    "has_api_adapter_candidate_tests": true,
+    "has_api_endpoint_contract_tests": true,
+    "has_api_dry_run_review_tests": true,
+    "has_api_adapter_contract_review_tests": true,
     "has_external_validation_notice": true,
     "has_taxservice_connector_note": true,
     "network_pattern_hits": [],
@@ -239,6 +731,14 @@
     "hayhashvapah_export_reference_recorded": "pass",
     "github_fiscal_engine_source_pinned": "pass",
     "mcp_server_repo_still_requires_owner_contract": "pass",
+    "owner_reported_mcp_availability_recorded": "pass",
+    "github_discovery_snapshot_present": "pass",
+    "private_hayhashvapah_api_adapter_candidate_present": "pass",
+    "private_hayhashvapah_api_endpoint_contract_register_present": "pass",
+    "private_hayhashvapah_api_endpoint_contract_no_call_guard_present": "pass",
+    "private_hayhashvapah_api_dry_run_review_surface_present": "pass",
+    "private_hayhashvapah_api_adapter_contract_review_surface_present": "pass",
+    "private_hayhashvapah_api_adapter_no_call_guard_present": "pass",
     "taxservice_reference_recorded": "pass",
     "mcp_tool_contract_seeded": "pass",
     "odoo_mcp_tool_contract_register_present": "pass",
@@ -259,6 +759,7 @@
     "filesystem_only": true,
     "connects_to_mcp": false,
     "starts_mcp_server": false,
+    "connects_to_private_hayhashvapah_api": false,
     "connects_to_taxservice": false,
     "reads_credentials": false,
     "stores_credentials": false,

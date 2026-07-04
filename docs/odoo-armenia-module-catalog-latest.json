@@ -71,7 +71,7 @@
       "summary": "Armenian accounting and tax copilot facade with multi-provider RAG.",
       "template_file_count": 0,
       "test_file_count": 8,
-      "version": "0.8.0"
+      "version": "0.8.2"
     },
     {
       "addon_root": "custom-addons",
@@ -80,7 +80,7 @@
       "auto_install": false,
       "category": "Accounting/Localizations",
       "countries": [],
-      "data_file_count": 13,
+      "data_file_count": 19,
       "demo_file_count": 0,
       "depends": [
         "l10n_am",
@@ -106,8 +106,8 @@
       "source": "custom",
       "summary": "Read-only source-of-record import lane for external trial balance and general ledger data.",
       "template_file_count": 0,
-      "test_file_count": 15,
-      "version": "0.18.1"
+      "test_file_count": 18,
+      "version": "0.32.0"
     },
     {
       "addon_root": "custom-addons",
@@ -188,7 +188,7 @@
       "auto_install": false,
       "category": "Accounting/Localizations",
       "countries": [],
-      "data_file_count": 4,
+      "data_file_count": 5,
       "demo_file_count": 0,
       "depends": [
         "l10n_am",
@@ -214,8 +214,8 @@
       "source": "custom",
       "summary": "DRAFT UBL 2.1 e-invoice generator for Armenian compliance.",
       "template_file_count": 0,
-      "test_file_count": 2,
-      "version": "0.1.1"
+      "test_file_count": 4,
+      "version": "0.1.10"
     },
     {
       "addon_root": "custom-addons",
@@ -227,7 +227,11 @@
       "data_file_count": 3,
       "demo_file_count": 0,
       "depends": [
-        "l10n_am"
+        "l10n_am",
+        "l10n_am_external_finance",
+        "l10n_am_ai",
+        "l10n_am_tax",
+        "l10n_am_einvoice"
       ],
       "display_name": "Armenia - Operator Checklist",
       "has_account_template_csv": false,
@@ -249,7 +253,7 @@
       "summary": "Runtime tracker for owner-action items across the Odoo Arm project.",
       "template_file_count": 0,
       "test_file_count": 1,
-      "version": "0.15.0"
+      "version": "0.18.0"
     },
     {
       "addon_root": "custom-addons",
@@ -346,7 +350,7 @@
     "upstream_module_inventory": "pass",
     "upstream_worktree_clean": "pass"
   },
-  "generated_at": "2026-07-04T04:13:35.357399+00:00",
+  "generated_at": "2026-07-04T16:33:28.414174+00:00",
   "git": {
     "errors": {
       "dirty": "",
@@ -354,9 +358,9 @@
       "remote_head": ""
     },
     "local_branch": "19.0",
-    "local_commit": "8ee78c39f48b2f501a45cdfffca76b23d8656a51\t2026-07-03T19:25:43Z\t[FIX] base: user can set defaults for writeable fields",
-    "local_head": "8ee78c39f48b2f501a45cdfffca76b23d8656a51",
-    "remote_19_head": "8ee78c39f48b2f501a45cdfffca76b23d8656a51",
+    "local_commit": "9d6fa39fada4d2e189865b1422fbc87e4b0f703d\t2026-07-04T10:33:02Z\t[FIX] certificate: load full PEM certificate chain",
+    "local_head": "9d6fa39fada4d2e189865b1422fbc87e4b0f703d",
+    "remote_19_head": "9d6fa39fada4d2e189865b1422fbc87e4b0f703d",
     "remote_check_ok": true,
     "synchronized_with_remote_19": true,
     "upstream_dirty_paths": [],
@@ -660,13 +664,33 @@
         },
         {
           "depends": [
-            "l10n_am"
+            "l10n_am",
+            "l10n_am_external_finance",
+            "l10n_am_ai",
+            "l10n_am_tax",
+            "l10n_am_einvoice"
           ],
           "missing": [],
           "module": "l10n_am_oc",
           "resolved": [
             {
               "module": "l10n_am",
+              "source": "custom"
+            },
+            {
+              "module": "l10n_am_external_finance",
+              "source": "custom"
+            },
+            {
+              "module": "l10n_am_ai",
+              "source": "custom"
+            },
+            {
+              "module": "l10n_am_tax",
+              "source": "custom"
+            },
+            {
+              "module": "l10n_am_einvoice",
               "source": "custom"
             }
           ]

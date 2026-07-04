@@ -21,6 +21,48 @@ from odoo.exceptions import UserError, ValidationError
 PAYLOAD_SCHEMA = "odoo_armenia_hayhashvapah_einvoice_payload.v1"
 FISCAL_ENGINE_SOURCE_REPO_URL = "https://github.com/SamStep74/A1-Localization-AM"
 FISCAL_ENGINE_SOURCE_REF = "SamStep74/A1-Localization-AM@main"
+PRIVATE_HAYHASHVAPAH_APP_REPO_URL = "https://github.com/Armosphera/A1-SMB-HH-HY-MAX"
+PRIVATE_HAYHASHVAPAH_APP_REF = "Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e"
+PRIVATE_HAYHASHVAPAH_APP_BRANCH = "main"
+PRIVATE_HAYHASHVAPAH_APP_HEAD = "4f1dac9bf4763b267e07ef5a222fdff95a307d6e"
+PRIVATE_HAYHASHVAPAH_APP_PATHS = "\n".join((
+    "package.json",
+    "README.md",
+    "src/server.ts",
+    "src/app.ts",
+    "src/modules/ai/routes.ts",
+    "src/lib/rag.ts",
+    ".env.example",
+))
+PRIVATE_HAYHASHVAPAH_SUITE_APP_REPO_URL = "https://github.com/Armosphera/A1-Suite-Local-MAX"
+PRIVATE_HAYHASHVAPAH_SUITE_APP_REF = "Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1"
+PRIVATE_HAYHASHVAPAH_SUITE_APP_PATH = "apps/hayhashvapah"
+PRIVATE_HAYHASHVAPAH_SUITE_APP_TREE_PATH_COUNT = 1139
+PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT = 27
+GITHUB_DISCOVERY_OBSERVED_AT = "2026-07-04"
+GITHUB_DISCOVERY_AUTH_ACCOUNT = "Armosphera"
+GITHUB_DISCOVERY_OWNER_SCOPE = "SamStep74, Armosphera"
+GITHUB_DISCOVERY_METHOD = "authenticated gh repo list/search/code/tree probes"
+GITHUB_DISCOVERY_VISIBLE_REPO_COUNTS = (
+    "SamStep74 visible repos: 10; Armosphera visible repos: 20 "
+    "(8 private, 12 public) with current GitHub auth."
+)
+GITHUB_DISCOVERY_DIRECT_MCP_PROBES = "\n".join((
+    "SamStep74/hayhashvapah-mcp: repository_not_resolved",
+    "SamStep74/hayhashvapah_mcp: repository_not_resolved",
+    "SamStep74/hayhashvapah: repository_not_resolved",
+    "Armosphera/hayhashvapah-mcp: repository_not_resolved",
+    "Armosphera/hayhashvapah_mcp: repository_not_resolved",
+    "Armosphera/hayhashvapah: repository_not_resolved",
+))
+GITHUB_DISCOVERY_CODE_SEARCH_SUMMARY = "\n".join((
+    "hayhashvapah mcp owner:SamStep74 owner:Armosphera: 0 exact MCP hits",
+    "mcp repo:Armosphera/A1-SMB-HH-HY-MAX: 0 explicit MCP hits",
+    "Armosphera/A1-SMB-HH-HY-MAX tree read: API app paths visible; no MCP server path",
+    "Armosphera/A1-Suite-Local-MAX tree read: apps/hayhashvapah product integration paths visible; no MCP server path",
+))
+PRIVATE_HAYHASHVAPAH_APP_TREE_PATH_COUNT = 302
+PRIVATE_HAYHASHVAPAH_APP_MCP_CODE_HIT_COUNT = 0
 
 MCP_ANSWER_KEYS = (
     "exact_mcp_repo_url",
@@ -171,6 +213,91 @@ class ArmeniaEInvoiceMCPProfile(models.Model):
         readonly=True,
         help="The discovered GitHub repository is reference evidence only; Odoo still needs the exact MCP server contract.",
     )
+    private_app_repo_url = fields.Char(
+        compute="_compute_private_app_source",
+        store=True,
+        readonly=True,
+        help="Private HayHashvapah MAX app/API repository discovered by authenticated GitHub search. This is not an approved MCP server.",
+    )
+    private_app_repo_ref = fields.Char(
+        compute="_compute_private_app_source",
+        store=True,
+        readonly=True,
+        help="Pinned private app/API source reference used for adapter review.",
+    )
+    private_app_head = fields.Char(
+        compute="_compute_private_app_source",
+        store=True,
+        readonly=True,
+        help="Pinned private app/API commit SHA inspected for adapter planning.",
+    )
+    private_app_entrypoint_paths = fields.Text(
+        compute="_compute_private_app_source",
+        store=True,
+        readonly=True,
+        help="Private app/API paths inspected for adapter planning.",
+    )
+    private_app_contains_mcp_server_entrypoint = fields.Boolean(
+        compute="_compute_private_app_source",
+        store=True,
+        readonly=True,
+        help="False until a runnable MCP server entrypoint is identified.",
+    )
+    github_discovery_observed_at = fields.Char(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    github_discovery_method = fields.Char(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    github_discovery_owner_scope = fields.Char(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    github_discovery_auth_account = fields.Char(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    github_discovery_visible_repo_counts = fields.Text(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    direct_mcp_repo_probe_results = fields.Text(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    github_code_search_summary = fields.Text(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    private_app_tree_path_count = fields.Integer(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    private_app_mcp_code_hit_count = fields.Integer(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    api_adapter_contract_status = fields.Selection(
+        [
+            ("blocked_pending_review", "Blocked pending API adapter review"),
+            ("contract_review", "API adapter contract review"),
+            ("approved_for_dry_run", "Approved for dry-run adapter only"),
+        ],
+        default="blocked_pending_review",
+        required=True,
+        help="No HTTP/API adapter may run until this is reviewed and still limited to dry-run.",
+    )
     mcp_server_ref = fields.Char(
         help="Local MCP server reference or transport label. No secrets are stored here.",
     )
@@ -205,7 +332,29 @@ class ArmeniaEInvoiceMCPProfile(models.Model):
             record.fiscal_engine_source_ref = FISCAL_ENGINE_SOURCE_REF
             record.fiscal_engine_source_role = "reference_only"
 
-    @api.constrains("mode", "credentials_policy", "certificate_policy")
+    @api.depends("name", "exact_mcp_repo_url")
+    def _compute_private_app_source(self):
+        for record in self:
+            record.private_app_repo_url = PRIVATE_HAYHASHVAPAH_APP_REPO_URL
+            record.private_app_repo_ref = PRIVATE_HAYHASHVAPAH_APP_REF
+            record.private_app_head = PRIVATE_HAYHASHVAPAH_APP_HEAD
+            record.private_app_entrypoint_paths = PRIVATE_HAYHASHVAPAH_APP_PATHS
+            record.private_app_contains_mcp_server_entrypoint = False
+
+    @api.depends("name", "exact_mcp_repo_url")
+    def _compute_github_discovery(self):
+        for record in self:
+            record.github_discovery_observed_at = GITHUB_DISCOVERY_OBSERVED_AT
+            record.github_discovery_method = GITHUB_DISCOVERY_METHOD
+            record.github_discovery_owner_scope = GITHUB_DISCOVERY_OWNER_SCOPE
+            record.github_discovery_auth_account = GITHUB_DISCOVERY_AUTH_ACCOUNT
+            record.github_discovery_visible_repo_counts = GITHUB_DISCOVERY_VISIBLE_REPO_COUNTS
+            record.direct_mcp_repo_probe_results = GITHUB_DISCOVERY_DIRECT_MCP_PROBES
+            record.github_code_search_summary = GITHUB_DISCOVERY_CODE_SEARCH_SUMMARY
+            record.private_app_tree_path_count = PRIVATE_HAYHASHVAPAH_APP_TREE_PATH_COUNT
+            record.private_app_mcp_code_hit_count = PRIVATE_HAYHASHVAPAH_APP_MCP_CODE_HIT_COUNT
+
+    @api.constrains("mode", "credentials_policy", "certificate_policy", "api_adapter_contract_status")
     def _check_fail_closed_policy(self):
         for record in self:
             if record.mode not in ("disabled", "dry_run"):
@@ -214,6 +363,1088 @@ class ArmeniaEInvoiceMCPProfile(models.Model):
                 raise ValidationError(_("Odoo must not store HayHashvapah/Tax Service credentials yet."))
             if record.certificate_policy != "not_stored":
                 raise ValidationError(_("Odoo must not store private keys or certificates yet."))
+            if record.api_adapter_contract_status == "approved_for_dry_run" and record.mode != "dry_run":
+                raise ValidationError(_("API adapter dry-run approval requires dry-run payload-only mode."))
+
+
+class ArmeniaEInvoiceAPIAdapterCandidate(models.Model):
+    _name = "l10n_am.einvoice.api.adapter.candidate"
+    _description = "Armenia HayHashvapah API Adapter Candidate"
+    _order = "sequence, name, id"
+
+    sequence = fields.Integer(default=10)
+    name = fields.Char(required=True)
+    active = fields.Boolean(default=True)
+    adapter_kind = fields.Selection(
+        [
+            ("hayhashvapah_max_api", "HayHashvapah MAX API"),
+        ],
+        default="hayhashvapah_max_api",
+        required=True,
+    )
+    repo_url = fields.Char(required=True)
+    repo_ref = fields.Char(required=True)
+    default_branch = fields.Char(default=PRIVATE_HAYHASHVAPAH_APP_BRANCH, required=True)
+    head_sha = fields.Char(required=True)
+    entrypoint_paths = fields.Text(required=True)
+    observed_role = fields.Text(required=True)
+    contains_mcp_server_entrypoint = fields.Boolean(default=False, readonly=True)
+    github_discovery_observed_at = fields.Char(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    github_discovery_method = fields.Char(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    github_discovery_owner_scope = fields.Char(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    github_discovery_auth_account = fields.Char(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    github_discovery_visible_repo_counts = fields.Text(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    direct_mcp_repo_probe_results = fields.Text(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    github_code_search_summary = fields.Text(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    tree_path_count = fields.Integer(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    mcp_code_hit_count = fields.Integer(
+        compute="_compute_github_discovery",
+        store=True,
+        readonly=True,
+    )
+    adapter_status = fields.Selection(
+        [
+            ("blocked_pending_contract", "Blocked pending adapter contract"),
+            ("contract_review", "Adapter contract review"),
+            ("approved_for_dry_run", "Approved for dry-run only"),
+        ],
+        default="blocked_pending_contract",
+        required=True,
+    )
+    proposed_transport = fields.Selection(
+        [
+            ("http_api", "HTTP/API"),
+            ("mcp", "MCP"),
+            ("blocked", "Blocked"),
+        ],
+        default="http_api",
+        required=True,
+    )
+    dry_run_payload_only = fields.Boolean(default=True, readonly=True)
+    requires_owner_approval = fields.Boolean(default=True, readonly=True)
+    requires_tool_contract_review = fields.Boolean(default=True, readonly=True)
+    requires_credential_policy = fields.Boolean(default=True, readonly=True)
+    requires_taxservice_sandbox_approval = fields.Boolean(default=True, readonly=True)
+    requires_src_schema_mapping = fields.Boolean(default=True, readonly=True)
+    calls_enabled = fields.Boolean(default=False)
+    connects_to_taxservice = fields.Boolean(default=False)
+    reads_credentials = fields.Boolean(default=False)
+    stores_credentials = fields.Boolean(default=False)
+    stores_private_keys = fields.Boolean(default=False)
+    signs_einvoices = fields.Boolean(default=False)
+    submits_einvoices = fields.Boolean(default=False)
+    posts_journals = fields.Boolean(default=False)
+    creates_odoo_records = fields.Boolean(default=False)
+    endpoint_contract_ids = fields.One2many(
+        "l10n_am.einvoice.api.endpoint.contract",
+        "candidate_id",
+        string="Endpoint Contracts",
+        readonly=True,
+    )
+    endpoint_contract_count = fields.Integer(
+        compute="_compute_endpoint_contract_count",
+        store=True,
+        readonly=True,
+    )
+    notes = fields.Text()
+
+    @api.depends("endpoint_contract_ids")
+    def _compute_endpoint_contract_count(self):
+        for record in self:
+            record.endpoint_contract_count = len(record.endpoint_contract_ids)
+
+    def action_open_endpoint_contracts(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah API Endpoint Contracts"),
+            "res_model": "l10n_am.einvoice.api.endpoint.contract",
+            "view_mode": "list,form",
+            "domain": [("candidate_id", "=", self.id)],
+            "context": {"default_candidate_id": self.id},
+            "target": "current",
+        }
+
+    @api.depends("repo_url", "repo_ref")
+    def _compute_github_discovery(self):
+        for record in self:
+            record.github_discovery_observed_at = GITHUB_DISCOVERY_OBSERVED_AT
+            record.github_discovery_method = GITHUB_DISCOVERY_METHOD
+            record.github_discovery_owner_scope = GITHUB_DISCOVERY_OWNER_SCOPE
+            record.github_discovery_auth_account = GITHUB_DISCOVERY_AUTH_ACCOUNT
+            record.github_discovery_visible_repo_counts = GITHUB_DISCOVERY_VISIBLE_REPO_COUNTS
+            record.direct_mcp_repo_probe_results = GITHUB_DISCOVERY_DIRECT_MCP_PROBES
+            record.github_code_search_summary = GITHUB_DISCOVERY_CODE_SEARCH_SUMMARY
+            record.tree_path_count = PRIVATE_HAYHASHVAPAH_APP_TREE_PATH_COUNT
+            record.mcp_code_hit_count = PRIVATE_HAYHASHVAPAH_APP_MCP_CODE_HIT_COUNT
+
+    @api.constrains(
+        "calls_enabled",
+        "connects_to_taxservice",
+        "reads_credentials",
+        "stores_credentials",
+        "stores_private_keys",
+        "signs_einvoices",
+        "submits_einvoices",
+        "posts_journals",
+        "creates_odoo_records",
+        "adapter_status",
+        "proposed_transport",
+        "tree_path_count",
+        "mcp_code_hit_count",
+    )
+    def _check_adapter_candidate_is_no_call(self):
+        for record in self:
+            unsafe = [
+                record.calls_enabled,
+                record.connects_to_taxservice,
+                record.reads_credentials,
+                record.stores_credentials,
+                record.stores_private_keys,
+                record.signs_einvoices,
+                record.submits_einvoices,
+                record.posts_journals,
+                record.creates_odoo_records,
+            ]
+            if any(unsafe):
+                raise ValidationError(_("HayHashvapah API adapter candidates are review-only and must not enable calls or side effects."))
+            if record.proposed_transport == "mcp" and not record.contains_mcp_server_entrypoint:
+                raise ValidationError(_("Do not classify the private HayHashvapah MAX app as MCP until a server entrypoint is identified."))
+            if record.adapter_status == "approved_for_dry_run" and record.proposed_transport != "http_api":
+                raise ValidationError(_("Dry-run approval is only modeled for the reviewed HTTP/API adapter candidate."))
+            if record.tree_path_count < 0 or record.mcp_code_hit_count < 0:
+                raise ValidationError(_("GitHub discovery counters must not be negative."))
+
+
+class ArmeniaEInvoiceAPIEndpointContract(models.Model):
+    _name = "l10n_am.einvoice.api.endpoint.contract"
+    _description = "Armenia HayHashvapah API Endpoint Contract"
+    _order = "sequence, route_path, http_method, id"
+
+    sequence = fields.Integer(default=10)
+    name = fields.Char(required=True)
+    active = fields.Boolean(default=True)
+    candidate_id = fields.Many2one(
+        "l10n_am.einvoice.api.adapter.candidate",
+        required=True,
+        ondelete="restrict",
+    )
+    source_path = fields.Char(required=True)
+    source_line_hint = fields.Char(required=True)
+    http_method = fields.Selection(
+        [
+            ("GET", "GET"),
+            ("POST", "POST"),
+            ("PATCH", "PATCH"),
+            ("DELETE", "DELETE"),
+        ],
+        required=True,
+    )
+    route_path = fields.Char(required=True, index=True)
+    endpoint_role = fields.Selection(
+        [
+            ("health_check", "Health check"),
+            ("openapi_docs", "OpenAPI docs"),
+            ("invoice_read", "Invoice read"),
+            ("invoice_state_change", "Invoice state change"),
+            ("invoice_export", "Invoice export"),
+            ("tax_reference", "Tax reference"),
+            ("tax_write", "Tax write"),
+            ("report_read", "Report read"),
+            ("credential_admin", "Credential admin"),
+        ],
+        required=True,
+    )
+    odoo_adapter_use = fields.Selection(
+        [
+            ("metadata_only", "Metadata only"),
+            ("candidate_dry_run_reference", "Candidate dry-run reference"),
+            ("future_read_only_review", "Future read-only review"),
+            ("blocked_state_change", "Blocked state change"),
+            ("blocked_secret_flow", "Blocked secret flow"),
+        ],
+        default="metadata_only",
+        required=True,
+    )
+    review_status = fields.Selection(
+        [
+            ("observed_only", "Observed only"),
+            ("contract_review_required", "Contract review required"),
+            ("blocked_unsafe_for_odoo", "Blocked unsafe for Odoo"),
+            ("approved_for_metadata_only", "Approved for metadata only"),
+        ],
+        default="observed_only",
+        required=True,
+    )
+    required_scope = fields.Char(
+        help="Observed private-app permission scope, if the route declares one.",
+    )
+    request_policy = fields.Selection(
+        [
+            ("no_payload", "No payload"),
+            ("metadata_only", "Metadata only"),
+            ("draft_payload_only", "Draft payload only"),
+            ("external_state_change_blocked", "External state change blocked"),
+            ("credential_secret_generation_blocked", "Credential secret generation blocked"),
+        ],
+        default="metadata_only",
+        required=True,
+    )
+    response_policy = fields.Selection(
+        [
+            ("hash_and_counts_only", "Hash/count metadata only"),
+            ("no_body_storage", "No body storage"),
+            ("external_state_response_forbidden", "External state response forbidden"),
+            ("secret_response_forbidden", "Secret response forbidden"),
+        ],
+        default="no_body_storage",
+        required=True,
+    )
+    observed_external_effect = fields.Selection(
+        [
+            ("none", "None observed"),
+            ("external_read", "External read"),
+            ("external_export", "External export"),
+            ("external_state_change", "External state change"),
+            ("external_financial_mutation", "External financial mutation"),
+            ("secret_material_return", "Secret material return"),
+        ],
+        default="none",
+        required=True,
+    )
+    safe_for_metadata_review = fields.Boolean(default=True, readonly=True)
+    safe_for_dry_run_prepare = fields.Boolean(default=False, readonly=True)
+    calls_enabled = fields.Boolean(default=False, readonly=True)
+    connects_to_private_api = fields.Boolean(default=False, readonly=True)
+    connects_to_taxservice = fields.Boolean(default=False, readonly=True)
+    reads_credentials = fields.Boolean(default=False, readonly=True)
+    stores_credentials = fields.Boolean(default=False, readonly=True)
+    stores_private_keys = fields.Boolean(default=False, readonly=True)
+    signs_einvoices = fields.Boolean(default=False, readonly=True)
+    submits_einvoices = fields.Boolean(default=False, readonly=True)
+    posts_journals = fields.Boolean(default=False, readonly=True)
+    creates_odoo_records = fields.Boolean(default=False, readonly=True)
+    mutates_accounting_records = fields.Boolean(default=False, readonly=True)
+    notes = fields.Text()
+
+    _endpoint_unique = models.Constraint(
+        "UNIQUE(candidate_id, http_method, route_path)",
+        "Each HayHashvapah API endpoint contract must be unique per adapter candidate.",
+    )
+
+    def action_open_candidate(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah API Adapter Candidate"),
+            "res_model": "l10n_am.einvoice.api.adapter.candidate",
+            "res_id": self.candidate_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    @api.constrains(
+        "route_path",
+        "calls_enabled",
+        "connects_to_private_api",
+        "connects_to_taxservice",
+        "reads_credentials",
+        "stores_credentials",
+        "stores_private_keys",
+        "signs_einvoices",
+        "submits_einvoices",
+        "posts_journals",
+        "creates_odoo_records",
+        "mutates_accounting_records",
+        "safe_for_metadata_review",
+        "safe_for_dry_run_prepare",
+        "odoo_adapter_use",
+        "review_status",
+        "observed_external_effect",
+    )
+    def _check_endpoint_contract_is_no_call(self):
+        for record in self:
+            if not (record.route_path or "").startswith("/"):
+                raise ValidationError(_("HayHashvapah API endpoint routes must start with '/'."))
+            unsafe = [
+                record.calls_enabled,
+                record.connects_to_private_api,
+                record.connects_to_taxservice,
+                record.reads_credentials,
+                record.stores_credentials,
+                record.stores_private_keys,
+                record.signs_einvoices,
+                record.submits_einvoices,
+                record.posts_journals,
+                record.creates_odoo_records,
+                record.mutates_accounting_records,
+            ]
+            if any(unsafe):
+                raise ValidationError(_("HayHashvapah API endpoint contracts are no-call metadata only."))
+            if not record.safe_for_metadata_review:
+                raise ValidationError(_("Endpoint contracts must stay safe for metadata review."))
+            if (
+                record.safe_for_dry_run_prepare
+                and record.observed_external_effect not in ("none", "external_read")
+            ):
+                raise ValidationError(_("Dry-run preparation cannot target state-changing API endpoints."))
+            if record.odoo_adapter_use in ("blocked_state_change", "blocked_secret_flow"):
+                if record.review_status != "blocked_unsafe_for_odoo":
+                    raise ValidationError(_("Blocked endpoint contracts must keep blocked review status."))
+
+
+class ArmeniaEInvoiceAPIDryRunReview(models.Model):
+    _name = "l10n_am.einvoice.api.dry.run.review"
+    _description = "Armenia HayHashvapah API Dry-Run Review"
+    _order = "create_date desc, id desc"
+
+    name = fields.Char(required=True, default="HayHashvapah API dry-run review")
+    request_id = fields.Many2one(
+        "l10n_am.einvoice.mcp.request",
+        required=True,
+        ondelete="restrict",
+    )
+    profile_id = fields.Many2one(
+        "l10n_am.einvoice.mcp.profile",
+        related="request_id.profile_id",
+        store=True,
+        readonly=True,
+    )
+    company_id = fields.Many2one(
+        "res.company",
+        related="request_id.company_id",
+        store=True,
+        readonly=True,
+    )
+    candidate_id = fields.Many2one(
+        "l10n_am.einvoice.api.adapter.candidate",
+        required=True,
+        default=lambda self: self._default_candidate(),
+        ondelete="restrict",
+    )
+    endpoint_contract_ids = fields.Many2many(
+        "l10n_am.einvoice.api.endpoint.contract",
+        "l10n_am_einvoice_api_dry_run_endpoint_rel",
+        "review_id",
+        "endpoint_id",
+        string="Endpoint Contracts",
+        default=lambda self: self._default_endpoint_contracts(),
+    )
+    payload_schema = fields.Char(default=PAYLOAD_SCHEMA, required=True, readonly=True)
+    payload_checksum = fields.Char(
+        related="request_id.payload_checksum",
+        store=True,
+        readonly=True,
+    )
+    request_state = fields.Selection(
+        related="request_id.state",
+        store=True,
+        readonly=True,
+    )
+    endpoint_contract_count = fields.Integer(
+        compute="_compute_review_status",
+        store=True,
+        readonly=True,
+    )
+    safe_endpoint_count = fields.Integer(
+        compute="_compute_review_status",
+        store=True,
+        readonly=True,
+    )
+    non_dry_run_endpoint_count = fields.Integer(
+        compute="_compute_review_status",
+        store=True,
+        readonly=True,
+    )
+    blocked_endpoint_count = fields.Integer(
+        compute="_compute_review_status",
+        store=True,
+        readonly=True,
+    )
+    wrong_candidate_endpoint_count = fields.Integer(
+        compute="_compute_review_status",
+        store=True,
+        readonly=True,
+    )
+    review_status = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("ready_for_contract_review", "Ready for contract review"),
+            ("blocked_missing_payload", "Blocked: missing prepared payload"),
+            ("blocked_missing_endpoint", "Blocked: missing endpoint contracts"),
+            ("blocked_wrong_candidate", "Blocked: endpoint candidate mismatch"),
+            ("blocked_unsafe_endpoint", "Blocked: unsafe endpoint"),
+            ("blocked_external_call", "Blocked: external call attempted"),
+        ],
+        compute="_compute_review_status",
+        store=True,
+        readonly=True,
+        default="draft",
+    )
+    ready_for_adapter_contract_review = fields.Boolean(
+        compute="_compute_review_status",
+        store=True,
+        readonly=True,
+    )
+    next_action_code = fields.Selection(
+        [
+            ("prepare_local_payload", "Prepare local payload"),
+            ("select_safe_endpoint_contracts", "Select safe endpoint contracts"),
+            ("review_endpoint_candidate_mismatch", "Review endpoint candidate mismatch"),
+            ("remove_blocked_endpoint", "Remove blocked endpoint"),
+            ("external_call_blocked", "External call blocked"),
+            ("review_api_adapter_contract", "Review API adapter contract"),
+        ],
+        compute="_compute_review_status",
+        store=True,
+        readonly=True,
+        default="prepare_local_payload",
+    )
+    payload_stored = fields.Boolean(default=False, readonly=True)
+    response_body_stored = fields.Boolean(default=False, readonly=True)
+    calls_private_api = fields.Boolean(default=False, readonly=True)
+    calls_mcp = fields.Boolean(default=False, readonly=True)
+    connects_to_taxservice = fields.Boolean(default=False, readonly=True)
+    reads_credentials = fields.Boolean(default=False, readonly=True)
+    stores_credentials = fields.Boolean(default=False, readonly=True)
+    stores_private_keys = fields.Boolean(default=False, readonly=True)
+    signs_einvoices = fields.Boolean(default=False, readonly=True)
+    submits_einvoices = fields.Boolean(default=False, readonly=True)
+    posts_journals = fields.Boolean(default=False, readonly=True)
+    creates_odoo_records = fields.Boolean(default=False, readonly=True)
+    mutates_accounting_records = fields.Boolean(default=False, readonly=True)
+    stores_response_body = fields.Boolean(default=False, readonly=True)
+    notes = fields.Text()
+
+    @api.model
+    def _default_candidate(self):
+        return self.env.ref(
+            "l10n_am_einvoice.hayhashvapah_max_api_adapter_candidate",
+            raise_if_not_found=False,
+        )
+
+    @api.model
+    def _default_endpoint_contracts(self):
+        candidate = self._default_candidate()
+        if not candidate:
+            return False
+        endpoints = self.env["l10n_am.einvoice.api.endpoint.contract"].search([
+            ("candidate_id", "=", candidate.id),
+            ("safe_for_dry_run_prepare", "=", True),
+            ("odoo_adapter_use", "not in", ("blocked_state_change", "blocked_secret_flow")),
+            ("review_status", "!=", "blocked_unsafe_for_odoo"),
+            ("active", "=", True),
+        ])
+        return [(6, 0, endpoints.ids)]
+
+    def action_open_request(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah MCP Request"),
+            "res_model": "l10n_am.einvoice.mcp.request",
+            "res_id": self.request_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_candidate(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah API Adapter Candidate"),
+            "res_model": "l10n_am.einvoice.api.adapter.candidate",
+            "res_id": self.candidate_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_endpoint_contracts(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah API Endpoint Contracts"),
+            "res_model": "l10n_am.einvoice.api.endpoint.contract",
+            "view_mode": "list,form",
+            "domain": [("id", "in", self.endpoint_contract_ids.ids)],
+            "target": "current",
+        }
+
+    def action_create_api_adapter_contract_review(self):
+        self.ensure_one()
+        if not self.ready_for_adapter_contract_review:
+            raise UserError(_("Create the API adapter contract review only after the dry-run review is ready."))
+        review = self.env["l10n_am.einvoice.api.adapter.contract.review"].create({
+            "name": _("HayHashvapah API adapter contract review for %s") % self.display_name,
+            "dry_run_review_id": self.id,
+        })
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah API Adapter Contract Review"),
+            "res_model": "l10n_am.einvoice.api.adapter.contract.review",
+            "res_id": review.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    @api.depends(
+        "request_id.state",
+        "request_id.payload_checksum",
+        "candidate_id",
+        "endpoint_contract_ids",
+        "endpoint_contract_ids.candidate_id",
+        "endpoint_contract_ids.safe_for_dry_run_prepare",
+        "endpoint_contract_ids.odoo_adapter_use",
+        "endpoint_contract_ids.review_status",
+        "endpoint_contract_ids.observed_external_effect",
+        "endpoint_contract_ids.calls_enabled",
+        "endpoint_contract_ids.connects_to_private_api",
+        "endpoint_contract_ids.connects_to_taxservice",
+        "endpoint_contract_ids.reads_credentials",
+        "endpoint_contract_ids.stores_credentials",
+        "endpoint_contract_ids.stores_private_keys",
+        "endpoint_contract_ids.signs_einvoices",
+        "endpoint_contract_ids.submits_einvoices",
+        "endpoint_contract_ids.posts_journals",
+        "endpoint_contract_ids.creates_odoo_records",
+        "endpoint_contract_ids.mutates_accounting_records",
+        "payload_stored",
+        "response_body_stored",
+        "calls_private_api",
+        "calls_mcp",
+        "connects_to_taxservice",
+        "reads_credentials",
+        "stores_credentials",
+        "stores_private_keys",
+        "signs_einvoices",
+        "submits_einvoices",
+        "posts_journals",
+        "creates_odoo_records",
+        "mutates_accounting_records",
+        "stores_response_body",
+    )
+    def _compute_review_status(self):
+        for record in self:
+            endpoints = record.endpoint_contract_ids
+            wrong_candidate = endpoints.filtered(
+                lambda endpoint: endpoint.candidate_id != record.candidate_id
+            )
+            blocked = endpoints.filtered(
+                lambda endpoint: endpoint.odoo_adapter_use in ("blocked_state_change", "blocked_secret_flow")
+                or endpoint.review_status == "blocked_unsafe_for_odoo"
+            )
+            non_dry_run = endpoints.filtered(lambda endpoint: not endpoint.safe_for_dry_run_prepare)
+            safe = endpoints - wrong_candidate - blocked - non_dry_run
+            unsafe_endpoint = endpoints.filtered(record._endpoint_has_unsafe_effect)
+            unsafe_review = record._has_external_call_flags()
+
+            record.endpoint_contract_count = len(endpoints)
+            record.safe_endpoint_count = len(safe)
+            record.non_dry_run_endpoint_count = len(non_dry_run)
+            record.blocked_endpoint_count = len(blocked)
+            record.wrong_candidate_endpoint_count = len(wrong_candidate)
+            record.ready_for_adapter_contract_review = False
+
+            if unsafe_review:
+                record.review_status = "blocked_external_call"
+                record.next_action_code = "external_call_blocked"
+            elif record.request_id.state != "prepared" or not record.request_id.payload_checksum:
+                record.review_status = "blocked_missing_payload"
+                record.next_action_code = "prepare_local_payload"
+            elif not endpoints:
+                record.review_status = "blocked_missing_endpoint"
+                record.next_action_code = "select_safe_endpoint_contracts"
+            elif wrong_candidate:
+                record.review_status = "blocked_wrong_candidate"
+                record.next_action_code = "review_endpoint_candidate_mismatch"
+            elif blocked or non_dry_run or unsafe_endpoint:
+                record.review_status = "blocked_unsafe_endpoint"
+                record.next_action_code = "remove_blocked_endpoint"
+            else:
+                record.review_status = "ready_for_contract_review"
+                record.ready_for_adapter_contract_review = True
+                record.next_action_code = "review_api_adapter_contract"
+
+    def _endpoint_has_unsafe_effect(self, endpoint):
+        return (
+            endpoint.calls_enabled
+            or endpoint.connects_to_private_api
+            or endpoint.connects_to_taxservice
+            or endpoint.reads_credentials
+            or endpoint.stores_credentials
+            or endpoint.stores_private_keys
+            or endpoint.signs_einvoices
+            or endpoint.submits_einvoices
+            or endpoint.posts_journals
+            or endpoint.creates_odoo_records
+            or endpoint.mutates_accounting_records
+            or endpoint.observed_external_effect not in ("none", "external_read")
+        )
+
+    def _has_external_call_flags(self):
+        self.ensure_one()
+        return any((
+            self.payload_stored,
+            self.response_body_stored,
+            self.calls_private_api,
+            self.calls_mcp,
+            self.connects_to_taxservice,
+            self.reads_credentials,
+            self.stores_credentials,
+            self.stores_private_keys,
+            self.signs_einvoices,
+            self.submits_einvoices,
+            self.posts_journals,
+            self.creates_odoo_records,
+            self.mutates_accounting_records,
+            self.stores_response_body,
+        ))
+
+    @api.constrains(
+        "candidate_id",
+        "endpoint_contract_ids",
+        "payload_schema",
+        "payload_stored",
+        "response_body_stored",
+        "calls_private_api",
+        "calls_mcp",
+        "connects_to_taxservice",
+        "reads_credentials",
+        "stores_credentials",
+        "stores_private_keys",
+        "signs_einvoices",
+        "submits_einvoices",
+        "posts_journals",
+        "creates_odoo_records",
+        "mutates_accounting_records",
+        "stores_response_body",
+    )
+    def _check_api_dry_run_review_is_no_call(self):
+        for record in self:
+            if record.payload_schema != PAYLOAD_SCHEMA:
+                raise ValidationError(_("HayHashvapah API dry-run reviews must keep the local Odoo payload schema."))
+            if record._has_external_call_flags():
+                raise ValidationError(_("HayHashvapah API dry-run reviews cannot store payloads, response bodies, secrets, or enable calls."))
+            for endpoint in record.endpoint_contract_ids:
+                if endpoint.candidate_id != record.candidate_id:
+                    raise ValidationError(_("Dry-run endpoint contracts must belong to the selected API adapter candidate."))
+                if not endpoint.safe_for_dry_run_prepare:
+                    raise ValidationError(_("Only endpoints marked safe for dry-run preparation can be selected."))
+                if endpoint.odoo_adapter_use in ("blocked_state_change", "blocked_secret_flow"):
+                    raise ValidationError(_("Blocked state-changing or secret-generating endpoints cannot be selected."))
+                if endpoint.review_status == "blocked_unsafe_for_odoo":
+                    raise ValidationError(_("Blocked endpoint contracts cannot be selected for dry-run review."))
+                if record._endpoint_has_unsafe_effect(endpoint):
+                    raise ValidationError(_("Dry-run review endpoints must not have external effects or unsafe runtime flags."))
+
+
+class ArmeniaEInvoiceAPIAdapterContractReview(models.Model):
+    _name = "l10n_am.einvoice.api.adapter.contract.review"
+    _description = "Armenia HayHashvapah API Adapter Contract Review"
+    _order = "create_date desc, id desc"
+
+    name = fields.Char(required=True, default="HayHashvapah API adapter contract review")
+    dry_run_review_id = fields.Many2one(
+        "l10n_am.einvoice.api.dry.run.review",
+        required=True,
+        ondelete="restrict",
+    )
+    request_id = fields.Many2one(
+        "l10n_am.einvoice.mcp.request",
+        related="dry_run_review_id.request_id",
+        store=True,
+        readonly=True,
+    )
+    profile_id = fields.Many2one(
+        "l10n_am.einvoice.mcp.profile",
+        related="dry_run_review_id.profile_id",
+        store=True,
+        readonly=True,
+    )
+    company_id = fields.Many2one(
+        "res.company",
+        related="dry_run_review_id.company_id",
+        store=True,
+        readonly=True,
+    )
+    candidate_id = fields.Many2one(
+        "l10n_am.einvoice.api.adapter.candidate",
+        related="dry_run_review_id.candidate_id",
+        store=True,
+        readonly=True,
+    )
+    request_state = fields.Selection(
+        related="dry_run_review_id.request_state",
+        store=True,
+        readonly=True,
+    )
+    dry_run_review_status = fields.Selection(
+        string="Dry-Run Review Status",
+        related="dry_run_review_id.review_status",
+        store=True,
+        readonly=True,
+    )
+    dry_run_ready = fields.Boolean(
+        related="dry_run_review_id.ready_for_adapter_contract_review",
+        store=True,
+        readonly=True,
+    )
+    payload_schema = fields.Char(
+        related="dry_run_review_id.payload_schema",
+        store=True,
+        readonly=True,
+    )
+    payload_checksum = fields.Char(
+        related="dry_run_review_id.payload_checksum",
+        store=True,
+        readonly=True,
+    )
+    endpoint_contract_count = fields.Integer(
+        related="dry_run_review_id.endpoint_contract_count",
+        store=True,
+        readonly=True,
+    )
+    safe_endpoint_count = fields.Integer(
+        related="dry_run_review_id.safe_endpoint_count",
+        store=True,
+        readonly=True,
+    )
+    blocked_endpoint_count = fields.Integer(
+        related="dry_run_review_id.blocked_endpoint_count",
+        store=True,
+        readonly=True,
+    )
+    non_dry_run_endpoint_count = fields.Integer(
+        related="dry_run_review_id.non_dry_run_endpoint_count",
+        store=True,
+        readonly=True,
+    )
+    wrong_candidate_endpoint_count = fields.Integer(
+        related="dry_run_review_id.wrong_candidate_endpoint_count",
+        store=True,
+        readonly=True,
+    )
+    adapter_repo_url = fields.Char(
+        related="candidate_id.repo_url",
+        store=True,
+        readonly=True,
+    )
+    adapter_repo_ref = fields.Char(
+        related="candidate_id.repo_ref",
+        store=True,
+        readonly=True,
+    )
+    adapter_default_branch = fields.Char(
+        related="candidate_id.default_branch",
+        store=True,
+        readonly=True,
+    )
+    adapter_head_sha = fields.Char(
+        related="candidate_id.head_sha",
+        store=True,
+        readonly=True,
+    )
+    adapter_entrypoint_paths = fields.Text(
+        related="candidate_id.entrypoint_paths",
+        store=True,
+        readonly=True,
+    )
+    adapter_observed_role = fields.Text(
+        related="candidate_id.observed_role",
+        store=True,
+        readonly=True,
+    )
+    adapter_contains_mcp_server_entrypoint = fields.Boolean(
+        related="candidate_id.contains_mcp_server_entrypoint",
+        store=True,
+        readonly=True,
+    )
+    suite_app_repo_url = fields.Char(
+        default=PRIVATE_HAYHASHVAPAH_SUITE_APP_REPO_URL,
+        required=True,
+        readonly=True,
+    )
+    suite_app_repo_ref = fields.Char(
+        default=PRIVATE_HAYHASHVAPAH_SUITE_APP_REF,
+        required=True,
+        readonly=True,
+    )
+    suite_app_path = fields.Char(
+        default=PRIVATE_HAYHASHVAPAH_SUITE_APP_PATH,
+        required=True,
+        readonly=True,
+    )
+    suite_app_tree_path_count = fields.Integer(
+        default=PRIVATE_HAYHASHVAPAH_SUITE_APP_TREE_PATH_COUNT,
+        readonly=True,
+    )
+    suite_hayhashvapah_path_count = fields.Integer(
+        default=PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT,
+        readonly=True,
+    )
+    owner_answer_packet_ref = fields.Char(
+        default="odoo-armenia-hayhashvapah-mcp-recommended-answer-packet-latest.json",
+        required=True,
+        help="Review evidence reference only. Answer bodies, secrets, and credentials are not stored here.",
+    )
+    source_evidence_summary = fields.Text(
+        default=lambda self: self._default_source_evidence_summary(),
+        required=True,
+    )
+    contract_checksum = fields.Char(
+        compute="_compute_contract_review_status",
+        store=True,
+        readonly=True,
+    )
+    review_status = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("ready_for_owner_review", "Ready for owner/API contract review"),
+            ("blocked_missing_dry_run", "Blocked: missing ready dry-run review"),
+            ("blocked_missing_owner_reference", "Blocked: missing owner answer reference"),
+            ("blocked_unsafe_contract", "Blocked: unsafe contract flags"),
+        ],
+        string="Contract Review Status",
+        compute="_compute_contract_review_status",
+        store=True,
+        readonly=True,
+        default="draft",
+    )
+    approval_status = fields.Selection(
+        [
+            ("blocked_pending_owner_review", "Blocked pending owner/API contract review"),
+        ],
+        compute="_compute_contract_review_status",
+        store=True,
+        readonly=True,
+        default="blocked_pending_owner_review",
+    )
+    ready_for_owner_api_contract_review = fields.Boolean(
+        compute="_compute_contract_review_status",
+        store=True,
+        readonly=True,
+    )
+    next_action_code = fields.Selection(
+        [
+            ("prepare_api_dry_run_review", "Prepare API dry-run review"),
+            ("add_owner_reference", "Add owner answer reference"),
+            ("restore_no_call_contract", "Restore no-call contract"),
+            ("review_private_api_contract", "Review private API adapter contract"),
+        ],
+        compute="_compute_contract_review_status",
+        store=True,
+        readonly=True,
+        default="prepare_api_dry_run_review",
+    )
+    payload_stored = fields.Boolean(default=False, readonly=True)
+    response_body_stored = fields.Boolean(default=False, readonly=True)
+    contract_body_stored = fields.Boolean(default=False, readonly=True)
+    stores_response_body = fields.Boolean(default=False, readonly=True)
+    calls_private_api = fields.Boolean(default=False, readonly=True)
+    calls_mcp = fields.Boolean(default=False, readonly=True)
+    starts_mcp_server = fields.Boolean(default=False, readonly=True)
+    connects_to_taxservice = fields.Boolean(default=False, readonly=True)
+    reads_credentials = fields.Boolean(default=False, readonly=True)
+    stores_credentials = fields.Boolean(default=False, readonly=True)
+    stores_private_keys = fields.Boolean(default=False, readonly=True)
+    signs_einvoices = fields.Boolean(default=False, readonly=True)
+    submits_einvoices = fields.Boolean(default=False, readonly=True)
+    posts_journals = fields.Boolean(default=False, readonly=True)
+    creates_odoo_records = fields.Boolean(default=False, readonly=True)
+    mutates_accounting_records = fields.Boolean(default=False, readonly=True)
+    clears_owner_gates = fields.Boolean(default=False, readonly=True)
+    files_tax_returns = fields.Boolean(default=False, readonly=True)
+    notes = fields.Text()
+
+    @api.model
+    def _default_source_evidence_summary(self):
+        return _(
+            "Authenticated GitHub review evidence: direct private app "
+            "%(direct)s; suite app %(suite)s at %(path)s. No explicit MCP "
+            "server entrypoint was identified; this record is for owner/API "
+            "adapter contract review only."
+        ) % {
+            "direct": PRIVATE_HAYHASHVAPAH_APP_REF,
+            "suite": PRIVATE_HAYHASHVAPAH_SUITE_APP_REF,
+            "path": PRIVATE_HAYHASHVAPAH_SUITE_APP_PATH,
+        }
+
+    def action_open_dry_run_review(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah API Dry-Run Review"),
+            "res_model": "l10n_am.einvoice.api.dry.run.review",
+            "res_id": self.dry_run_review_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_request(self):
+        self.ensure_one()
+        return self.dry_run_review_id.action_open_request()
+
+    def action_open_candidate(self):
+        self.ensure_one()
+        return self.dry_run_review_id.action_open_candidate()
+
+    def action_open_endpoint_contracts(self):
+        self.ensure_one()
+        return self.dry_run_review_id.action_open_endpoint_contracts()
+
+    @api.depends(
+        "dry_run_review_id.ready_for_adapter_contract_review",
+        "dry_run_review_id.review_status",
+        "dry_run_review_id.payload_checksum",
+        "dry_run_review_id.endpoint_contract_ids",
+        "dry_run_review_id.endpoint_contract_ids.http_method",
+        "dry_run_review_id.endpoint_contract_ids.route_path",
+        "dry_run_review_id.endpoint_contract_ids.odoo_adapter_use",
+        "dry_run_review_id.endpoint_contract_ids.review_status",
+        "candidate_id.repo_ref",
+        "owner_answer_packet_ref",
+        "payload_stored",
+        "response_body_stored",
+        "contract_body_stored",
+        "stores_response_body",
+        "calls_private_api",
+        "calls_mcp",
+        "starts_mcp_server",
+        "connects_to_taxservice",
+        "reads_credentials",
+        "stores_credentials",
+        "stores_private_keys",
+        "signs_einvoices",
+        "submits_einvoices",
+        "posts_journals",
+        "creates_odoo_records",
+        "mutates_accounting_records",
+        "clears_owner_gates",
+        "files_tax_returns",
+    )
+    def _compute_contract_review_status(self):
+        for record in self:
+            endpoint_contracts = record.dry_run_review_id.endpoint_contract_ids
+            endpoint_payload = sorted(
+                (
+                    endpoint.http_method,
+                    endpoint.route_path,
+                    endpoint.odoo_adapter_use,
+                    endpoint.review_status,
+                )
+                for endpoint in endpoint_contracts
+            )
+            checksum_payload = {
+                "schema": PAYLOAD_SCHEMA,
+                "dry_run_review_id": record.dry_run_review_id.id or 0,
+                "payload_checksum": record.payload_checksum or "",
+                "candidate_ref": record.candidate_id.repo_ref or "",
+                "owner_answer_packet_ref": record.owner_answer_packet_ref or "",
+                "endpoints": endpoint_payload,
+                "suite_app_ref": record.suite_app_repo_ref or "",
+                "suite_app_path": record.suite_app_path or "",
+            }
+            checksum_text = json.dumps(checksum_payload, sort_keys=True, ensure_ascii=False)
+            record.contract_checksum = hashlib.sha256(checksum_text.encode("utf-8")).hexdigest()
+            record.approval_status = "blocked_pending_owner_review"
+            record.ready_for_owner_api_contract_review = False
+
+            if record._has_unsafe_contract_flags():
+                record.review_status = "blocked_unsafe_contract"
+                record.next_action_code = "restore_no_call_contract"
+            elif not record.dry_run_review_id or not record.dry_run_ready:
+                record.review_status = "blocked_missing_dry_run"
+                record.next_action_code = "prepare_api_dry_run_review"
+            elif not record.owner_answer_packet_ref:
+                record.review_status = "blocked_missing_owner_reference"
+                record.next_action_code = "add_owner_reference"
+            else:
+                record.review_status = "ready_for_owner_review"
+                record.ready_for_owner_api_contract_review = True
+                record.next_action_code = "review_private_api_contract"
+
+    def _has_unsafe_contract_flags(self):
+        self.ensure_one()
+        return any((
+            self.payload_stored,
+            self.response_body_stored,
+            self.contract_body_stored,
+            self.stores_response_body,
+            self.calls_private_api,
+            self.calls_mcp,
+            self.starts_mcp_server,
+            self.connects_to_taxservice,
+            self.reads_credentials,
+            self.stores_credentials,
+            self.stores_private_keys,
+            self.signs_einvoices,
+            self.submits_einvoices,
+            self.posts_journals,
+            self.creates_odoo_records,
+            self.mutates_accounting_records,
+            self.clears_owner_gates,
+            self.files_tax_returns,
+        ))
+
+    @api.constrains(
+        "payload_schema",
+        "payload_stored",
+        "response_body_stored",
+        "contract_body_stored",
+        "stores_response_body",
+        "calls_private_api",
+        "calls_mcp",
+        "starts_mcp_server",
+        "connects_to_taxservice",
+        "reads_credentials",
+        "stores_credentials",
+        "stores_private_keys",
+        "signs_einvoices",
+        "submits_einvoices",
+        "posts_journals",
+        "creates_odoo_records",
+        "mutates_accounting_records",
+        "clears_owner_gates",
+        "files_tax_returns",
+    )
+    def _check_api_adapter_contract_review_is_no_call(self):
+        for record in self:
+            if record.payload_schema and record.payload_schema != PAYLOAD_SCHEMA:
+                raise ValidationError(_("HayHashvapah API adapter contract reviews must keep the local Odoo payload schema."))
+            if record._has_unsafe_contract_flags():
+                raise ValidationError(_("HayHashvapah API adapter contract reviews cannot store bodies, clear gates, enable calls, read secrets, sign, submit, file, post, or mutate accounting records."))
 
 
 class ArmeniaEInvoiceMCPToolContract(models.Model):
@@ -523,6 +1754,23 @@ class ArmeniaEInvoiceMCPRequest(models.Model):
             })
         return True
 
+    def action_prepare_api_dry_run_review(self):
+        self.ensure_one()
+        if self.state != "prepared" or not self.payload_checksum:
+            raise UserError(_("Prepare the local HayHashvapah payload before creating an API dry-run review."))
+        review = self.env["l10n_am.einvoice.api.dry.run.review"].create({
+            "name": _("HayHashvapah API dry-run review for %s") % self.display_name,
+            "request_id": self.id,
+        })
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah API Dry-Run Review"),
+            "res_model": "l10n_am.einvoice.api.dry.run.review",
+            "res_id": review.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
     def action_call_mcp(self):
         raise UserError(_(
             "HayHashvapah MCP calls are blocked in Odoo until the exact MCP repo/transport, "
@@ -584,6 +1832,32 @@ class ArmeniaEInvoiceMCPRequest(models.Model):
                 "fiscalEngineSourceRepoUrl": self.profile_id.fiscal_engine_source_repo_url or "",
                 "fiscalEngineSourceRef": self.profile_id.fiscal_engine_source_ref or "",
                 "fiscalEngineSourceRole": self.profile_id.fiscal_engine_source_role or "",
+                "privateHayhashvapahAppRepoUrl": self.profile_id.private_app_repo_url or "",
+                "privateHayhashvapahAppRepoRef": self.profile_id.private_app_repo_ref or "",
+                "privateHayhashvapahAppHead": self.profile_id.private_app_head or "",
+                "privateHayhashvapahAppEntrypointPaths": [
+                    path for path in (self.profile_id.private_app_entrypoint_paths or "").splitlines()
+                    if path.strip()
+                ],
+                "privateHayhashvapahAppContainsMcpServer": bool(
+                    self.profile_id.private_app_contains_mcp_server_entrypoint
+                ),
+                "githubDiscoveryObservedAt": self.profile_id.github_discovery_observed_at or "",
+                "githubDiscoveryMethod": self.profile_id.github_discovery_method or "",
+                "githubDiscoveryOwnerScope": self.profile_id.github_discovery_owner_scope or "",
+                "githubDiscoveryAuthAccount": self.profile_id.github_discovery_auth_account or "",
+                "githubDiscoveryVisibleRepoCounts": self.profile_id.github_discovery_visible_repo_counts or "",
+                "githubDiscoveryDirectMcpRepoProbeResults": [
+                    line for line in (self.profile_id.direct_mcp_repo_probe_results or "").splitlines()
+                    if line.strip()
+                ],
+                "githubDiscoveryCodeSearchSummary": [
+                    line for line in (self.profile_id.github_code_search_summary or "").splitlines()
+                    if line.strip()
+                ],
+                "privateHayhashvapahAppTreePathCount": self.profile_id.private_app_tree_path_count,
+                "privateHayhashvapahAppMcpCodeHitCount": self.profile_id.private_app_mcp_code_hit_count,
+                "apiAdapterContractStatus": self.profile_id.api_adapter_contract_status,
                 "mcpServerRef": self.profile_id.mcp_server_ref or "",
             },
             "toolContract": {

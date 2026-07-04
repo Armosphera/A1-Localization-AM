@@ -3,9 +3,11 @@
 
 This creates a filled, non-secret answer packet from public/current research.
 It is intentionally conservative: it answers the open questions on the
-owner's behalf for development planning, but keeps MCP runtime, Tax Service
-sandbox/live submission, credentials, certificates, and production use blocked
-until an exact runnable MCP server contract and private access evidence exist.
+owner's behalf for development planning. The current GitHub token can resolve
+the private HayHashvapah MAX application repository, but no explicit MCP server
+entrypoint was found there, so MCP runtime, Tax Service sandbox/live submission,
+credentials, certificates, and production use remain blocked until a reviewed
+connector contract exists.
 """
 
 from __future__ import annotations
@@ -18,6 +20,15 @@ from pathlib import Path
 
 SCHEMA = "odoo_armenia_hayhashvapah_mcp_recommended_answer_packet.v1"
 SOURCE_PACKET = "docs/odoo-armenia-hayhashvapah-mcp-answer-packet-latest.json"
+PRIVATE_HAYHASHVAPAH_APP_REPO_URL = "https://github.com/Armosphera/A1-SMB-HH-HY-MAX"
+PRIVATE_HAYHASHVAPAH_APP_BRANCH = "main"
+PRIVATE_HAYHASHVAPAH_APP_HEAD = "4f1dac9bf4763b267e07ef5a222fdff95a307d6e"
+PRIVATE_HAYHASHVAPAH_SERVER_PATHS = [
+    "src/server.ts",
+    "src/app.ts",
+    "src/modules/ai/routes.ts",
+    "src/lib/rag.ts",
+]
 
 RESEARCH_SOURCES = [
     {
@@ -57,6 +68,29 @@ RESEARCH_SOURCES = [
         "finding": "Public Armenian fiscal/e-invoice source engine; useful as source lineage, not as confirmed runnable MCP server.",
     },
     {
+        "id": "samstep74_a1_platform_hayhashvapah",
+        "title": "SamStep74/A1-Platform HayHashvapah product/import surface",
+        "url": "https://github.com/SamStep74/A1-Platform",
+        "finding": "Public SamStep74 HayHashvapah product/import surface; Sam reports HayHashvapah MCP is available on SamStep74 GitHub, but the exact runnable MCP repo URL and tool contract remain to be pinned.",
+    },
+    {
+        "id": "samstep74_hayhashvapah_mcp_visibility_probe",
+        "title": "SamStep74 GitHub HayHashvapah MCP visibility probe",
+        "url": "https://github.com/SamStep74?tab=repositories",
+        "finding": "Direct gh repo view probes for SamStep74/hayhashvapah-mcp, hayhashvapah_mcp, and hayhashvapah did not resolve with the current GitHub auth; exact URL/access is still required before runtime use.",
+    },
+    {
+        "id": "armosphere_private_hayhashvapah_max_app",
+        "title": "Armosphera/A1-SMB-HH-HY-MAX private HayHashvapah MAX app",
+        "url": PRIVATE_HAYHASHVAPAH_APP_REPO_URL,
+        "finding": (
+            "Authenticated GitHub search resolved the private HayHashvapah MAX app repo at "
+            f"{PRIVATE_HAYHASHVAPAH_APP_REPO_URL}@{PRIVATE_HAYHASHVAPAH_APP_BRANCH} "
+            f"({PRIVATE_HAYHASHVAPAH_APP_HEAD}); app entrypoints include "
+            "src/server.ts and src/app.ts, but no explicit MCP server entrypoint was found."
+        ),
+    },
+    {
         "id": "armosphere_a1_localization_am",
         "title": "Armosphera/A1-Localization-AM",
         "url": "https://github.com/Armosphera/A1-Localization-AM",
@@ -84,14 +118,18 @@ RESEARCH_SOURCES = [
 
 RECOMMENDED_ANSWERS = {
     "exact_mcp_repo_url": (
-        "blocked_pending_exact_runnable_mcp_repo; public fiscal-engine source lineage is "
-        "https://github.com/SamStep74/A1-Localization-AM@main and mirror "
-        "https://github.com/Armosphera/A1-Localization-AM@main"
+        f"{PRIVATE_HAYHASHVAPAH_APP_REPO_URL}@{PRIVATE_HAYHASHVAPAH_APP_HEAD}; "
+        "authenticated private HayHashvapah MAX app source found on Armosphera GitHub, "
+        "but no explicit Model Context Protocol server entrypoint was found in that repo. "
+        "If this app is the intended integration target, approve an HTTP/API adapter contract; "
+        "if a separate MCP server exists, provide/grant access to its exact URL, branch/ref, "
+        "server path, transport, command/container, and tool contract."
     ),
     "mcp_transport": "blocked",
     "mcp_server_ref": (
-        "blocked_pending_exact_runtime; do not start a local MCP service until the runnable "
-        "HayHashvapah MCP repository, command/container, and tool contract are pinned"
+        f"private_app_found:{PRIVATE_HAYHASHVAPAH_APP_REPO_URL}@{PRIVATE_HAYHASHVAPAH_APP_BRANCH}; "
+        f"head={PRIVATE_HAYHASHVAPAH_APP_HEAD}; api_entrypoints={', '.join(PRIVATE_HAYHASHVAPAH_SERVER_PATHS)}; "
+        "explicit_mcp_server_entrypoint_not_found"
     ),
     "mcp_tool_contract_review": (
         "local_review_only: Odoo seeded six disabled tool contracts "
@@ -114,11 +152,22 @@ RECOMMENDED_ANSWERS = {
 
 OWNER_NOTES = (
     "Use these as Sam's researched recommended answers for development planning. "
+    "Sam instructed Codex to search private SamStep74/Armosphera repos. The current "
+    "GitHub token resolves the private Armosphera HayHashvapah MAX app repo, but no "
+    "explicit MCP server entrypoint was found there. "
     "They intentionally do not approve MCP runtime startup, Tax Service sandbox calls, "
     "live submission, credential storage, certificate/private-key storage, signing, "
     "journal posting, or production use. The next allowed implementation posture is "
-    "contract review only, with local payload/checksum preparation and no network calls."
+    "contract review only: either approve an HTTP/API adapter contract for the private "
+    "HayHashvapah app, or provide/grant access to a separate MCP server repository."
 )
+
+
+def research_evidence() -> str:
+    return "; ".join(
+        f"{source['id']}: {source['finding']} ({source['url']})"
+        for source in RESEARCH_SOURCES
+    )
 
 
 def read_json(path: Path) -> dict:
@@ -131,10 +180,8 @@ def build_recommended_packet(root: Path) -> dict:
     answers = dict(answer_template["answers"])
     answers.update(RECOMMENDED_ANSWERS)
     answer_template["answers"] = answers
-    answer_template["evidence"] = "; ".join(
-        f"{source['id']}: {source['finding']} ({source['url']})"
-        for source in RESEARCH_SOURCES
-    )
+    evidence = research_evidence()
+    answer_template["evidence"] = evidence
     answer_template["owner_notes"] = OWNER_NOTES
     return {
         "schema": SCHEMA,
@@ -146,6 +193,8 @@ def build_recommended_packet(root: Path) -> dict:
         "recommendation_status": "contract_review_only_runtime_blocked",
         "answer_key_count": len(answers),
         "filled_answer_count": sum(1 for value in answers.values() if str(value or "").strip()),
+        "evidence": evidence,
+        "owner_notes": OWNER_NOTES,
         "research_sources": RESEARCH_SOURCES,
         "answer_template": answer_template,
         "safety": {

@@ -1,6 +1,6 @@
 # Odoo Armenia Reference Localization Catalog
 
-Generated: `2026-07-04T08:26:30.202018+00:00`
+Generated: `2026-07-04T17:07:08.103510+00:00`
 Schema: `odoo_armenia_reference_localization_catalog.v1`
 Reference modules present: `6` / `6`
 Armenia modules present: `5` / `5`
@@ -44,7 +44,7 @@ Ready: `true`
 | `l10n_am` | `custom` | `am` | `Accounting/Localizations/Account Charts` | `5` | `3` | `3` |
 | `l10n_am_tax` | `custom` | `-` | `Accounting/Localizations` | `0` | `0` | `3` |
 | `l10n_am_einvoice` | `custom` | `-` | `Accounting/Localizations` | `0` | `0` | `4` |
-| `l10n_am_external_finance` | `custom` | `-` | `Accounting/Localizations` | `0` | `0` | `15` |
+| `l10n_am_external_finance` | `custom` | `-` | `Accounting/Localizations` | `0` | `0` | `18` |
 | `l10n_am_ai` | `custom` | `-` | `Accounting/Localizations` | `0` | `0` | `8` |
 
 ## Safety

@@ -945,7 +945,7 @@
     "module_catalog_gates_pass": "pass",
     "module_catalog_present": "pass"
   },
-  "generated_at": "2026-07-04T05:19:42.781408+00:00",
+  "generated_at": "2026-07-04T16:33:35.998893+00:00",
   "module_catalog_path": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-module-catalog-latest.json",
   "product_areas": [
     {
@@ -1253,7 +1253,11 @@
           "application": false,
           "category": "Accounting/Localizations",
           "depends": [
-            "l10n_am"
+            "l10n_am",
+            "l10n_am_external_finance",
+            "l10n_am_ai",
+            "l10n_am_tax",
+            "l10n_am_einvoice"
           ],
           "display_name": "Armenia - Operator Checklist",
           "installable": true,
@@ -1662,15 +1666,15 @@
       "remote_head": ""
     },
     "local_branch": "19.0",
-    "local_commit": "8ee78c39f48b2f501a45cdfffca76b23d8656a51\t2026-07-03T19:25:43Z\t[FIX] base: user can set defaults for writeable fields",
-    "local_head": "8ee78c39f48b2f501a45cdfffca76b23d8656a51",
-    "remote_19_head": "8ee78c39f48b2f501a45cdfffca76b23d8656a51",
+    "local_commit": "9d6fa39fada4d2e189865b1422fbc87e4b0f703d\t2026-07-04T10:33:02Z\t[FIX] certificate: load full PEM certificate chain",
+    "local_head": "9d6fa39fada4d2e189865b1422fbc87e4b0f703d",
+    "remote_19_head": "9d6fa39fada4d2e189865b1422fbc87e4b0f703d",
     "remote_check_ok": true,
     "synchronized_with_remote_19": true,
     "upstream_dirty_paths": [],
     "upstream_worktree_clean": true
   },
-  "source_module_catalog_generated_at": "2026-07-04T04:13:35.357399+00:00",
+  "source_module_catalog_generated_at": "2026-07-04T16:33:28.414174+00:00",
   "summary": {
     "accounting_anchor_area_count": 5,
     "business_domain_count": 20,

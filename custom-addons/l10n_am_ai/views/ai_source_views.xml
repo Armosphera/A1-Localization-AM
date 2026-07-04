@@ -75,6 +75,7 @@
                 <form>
                     <header>
                         <button name="action_evaluate_packet" type="object" string="Evaluate Packet" class="oe_highlight"/>
+                        <button name="action_record_recommended_metadata_only_owner_approval" type="object" string="Record Metadata-Only Owner Approval"/>
                         <button name="action_apply_to_source" type="object" string="Apply Metadata to Source"/>
                         <field name="state" widget="statusbar" statusbar_visible="draft,blocked,ready_for_source_update,applied_to_source,rejected"/>
                     </header>
@@ -153,6 +154,15 @@
                     </group>
                 </search>
             </field>
+        </record>
+
+        <record id="action_record_recommended_metadata_only_owner_approval" model="ir.actions.server">
+            <field name="name">Record Recommended Metadata-Only Owner Approval</field>
+            <field name="model_id" ref="model_l10n_am_ai_source_approval_packet"/>
+            <field name="binding_model_id" ref="model_l10n_am_ai_source_approval_packet"/>
+            <field name="binding_view_types">list,form</field>
+            <field name="state">code</field>
+            <field name="code">action = env['l10n_am.ai.source.approval.packet'].action_record_recommended_metadata_only_owner_approval_for_sources()</field>
         </record>
 
         <record id="ai_rag_ingestion_checklist_line_list" model="ir.ui.view">

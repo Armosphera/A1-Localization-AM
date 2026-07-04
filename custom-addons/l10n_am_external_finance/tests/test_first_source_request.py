@@ -38,13 +38,23 @@ class TestExternalFinanceFirstSourceRequest(TransactionCase):
             set(request_rows.mapped("source_family")),
             {"armenian_software", "one_c", "uae", "generic"},
         )
+        import_ready_rows = self.env["l10n_am.external.first.source.request.line"]
+        collect_answer_rows = self.env["l10n_am.external.first.source.request.line"]
         for row in request_rows:
-            self.assertEqual(row.request_status, "collect_answers")
-            self.assertEqual(row.action_status, "collect_first_source_answers")
-            self.assertTrue(row.answer_needed)
+            self.assertIn(row.request_status, ("collect_answers", "import_ready"))
+            if row.request_status == "collect_answers":
+                collect_answer_rows |= row
+                self.assertEqual(row.action_status, "collect_first_source_answers")
+                self.assertTrue(row.answer_needed)
+                self.assertFalse(row.import_needed)
+                self.assertFalse(row.safe_to_import)
+            else:
+                import_ready_rows |= row
+                self.assertEqual(row.action_status, "import_first_dataset")
+                self.assertFalse(row.answer_needed)
+                self.assertTrue(row.import_needed)
+                self.assertTrue(row.safe_to_import)
             self.assertFalse(row.owner_review_needed)
-            self.assertFalse(row.import_needed)
-            self.assertFalse(row.safe_to_import)
             self.assertTrue(row.onboarding_package_id)
             self.assertTrue(row.answer_template_id)
             self.assertTrue(row.has_answer_template)
@@ -64,6 +74,17 @@ class TestExternalFinanceFirstSourceRequest(TransactionCase):
             self.assertFalse(row.publishes_reports)
             self.assertFalse(row.posts_journals)
             self.assertFalse(row.owner_approval)
+            self.assertFalse(row.profile_id.allow_odoo_journal_posting)
+
+        self.assertGreaterEqual(len(collect_answer_rows), 3)
+        for row in import_ready_rows:
+            checklist = self.env["l10n_am.external.daily.import.checklist.line"].search([
+                ("profile_id", "=", row.profile_id.id),
+            ])
+            self.assertEqual(len(checklist), 1)
+            self.assertGreater(checklist.profile_created_source_intake_count, 0)
+            self.assertEqual(checklist.missing_answer_source_intake_count, 0)
+            self.assertFalse(checklist.allow_odoo_journal_posting)
 
     def test_request_actions_are_handoffs_only(self):
         if not self.request_view_exists:

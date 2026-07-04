@@ -1,8 +1,8 @@
 # Odoo Armenia Owner Answer Template
 
-Generated: `2026-07-04T06:57:46.525286+00:00`
-Source decision packet generated: `2026-07-04T06:57:41.839374+00:00`
-Source sync check generated: `2026-07-04T06:55:33.301889+00:00`
+Generated: `2026-07-04T10:37:07.935876+00:00`
+Source decision packet generated: `2026-07-04T10:36:50.319879+00:00`
+Source sync check generated: `2026-07-04T10:18:37.179002+00:00`
 Overall status: `development_ready_blocked_by_owner_gates`
 Decisions: `7`; answer keys: `73`; filled answers: `0`.
 
@@ -61,11 +61,11 @@ Blank answer keys:
 - `evidence_reference`
 - `owner_notes`
 
-### Choose Enterprise AI bridge or Community RAG fallback
+### Choose Enterprise AI bridge or Community RAG primary path
 
-Question: Do we have lawful Odoo Enterprise/Odoo Online AI access for this project, or should the open-source Armenian RAG fallback stay primary?
+Question: Do we have lawful Odoo Enterprise/Odoo Online AI access for this project, or should the open-source Armenian RAG path stay primary?
 
-Recommended default: `community_rag_fallback_until_enterprise_contract_confirmed`
+Recommended default: `community_rag_primary`
 
 Required evidence: Provider policy approval, credential policy, and either Enterprise bridge access or approved local/open-source embedding and generation backends.
 

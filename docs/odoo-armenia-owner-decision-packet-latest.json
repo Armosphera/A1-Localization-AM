@@ -1,5 +1,5 @@
 {
-  "blocked_decision_count": 6,
+  "blocked_decision_count": 3,
   "decision_count": 7,
   "decisions": [
     {
@@ -26,7 +26,6 @@
         "approval_phrase"
       ],
       "blocked_gates": [
-        "external_finance_source_intake_gate",
         "external_finance_freshness_gate",
         "external_finance_reporting_readiness_gate"
       ],
@@ -39,27 +38,27 @@
       ],
       "gate_states": [
         {
-          "detail": "intakes=0, ready_for_profile=0, profile_created=0, missing_answers=0",
+          "detail": "intakes=2, ready_for_profile=0, profile_created=1, missing_answers=0",
           "name": "external_finance_source_intake_gate",
-          "status": "blocked"
+          "status": "pass"
         },
         {
-          "detail": "source-of-record profiles=4, rows=4, collect_answers=4, complete_answers=0, owner_review=0, import_ready=0, packaged=4, template_backed=4, unsafe=0, min_required=13, min_blocking=13, min_tb_headers=8, min_gl_headers=10, source_intakes=0",
+          "detail": "source-of-record profiles=5, rows=5, collect_answers=3, complete_answers=0, owner_review=0, import_ready=2, packaged=5, template_backed=5, unsafe=0, min_required=13, min_blocking=13, min_tb_headers=8, min_gl_headers=10, source_intakes=2",
           "name": "external_finance_first_source_request_gate",
           "status": "pass"
         },
         {
-          "detail": "source-of-record profiles=4, rows=4, collect_answers=4, answer_needed=4, import_needed=0, safe_to_import=0, owner_review=0, unsafe=0, packaged=4, source_intakes=0",
+          "detail": "source-of-record profiles=5, rows=5, collect_answers=3, answer_needed=3, import_needed=2, safe_to_import=2, owner_review=0, unsafe=0, packaged=5, source_intakes=2",
           "name": "external_finance_daily_import_checklist_gate",
           "status": "pass"
         },
         {
-          "detail": "source-of-record profiles=4, current=0, missing=4, stale=0",
+          "detail": "source-of-record profiles=5, current=0, missing=5, stale=0",
           "name": "external_finance_freshness_gate",
           "status": "blocked"
         },
         {
-          "detail": "rows=4, ready=0, missing_source=4, stale_source=0, missing_summary=0",
+          "detail": "rows=5, ready=0, missing_source=5, stale_source=0, missing_summary=0",
           "name": "external_finance_reporting_readiness_gate",
           "status": "blocked"
         }
@@ -134,9 +133,7 @@
         "fallback_generation_model",
         "approval_status"
       ],
-      "blocked_gates": [
-        "ai_rag_activation_gate"
-      ],
+      "blocked_gates": [],
       "gate_names": [
         "ai_provider_policy_gate",
         "ai_copilot_request_gate",
@@ -144,29 +141,29 @@
       ],
       "gate_states": [
         {
-          "detail": "policies=1, blocked=1, metadata_ready=0, activation_ready=0, latest=blocked, source_policy=blocked, backend_policy=blocked, ready sources=0, embedding=0, generation=0, enterprise=0, crawl=false, index=false, model_call=false, credentials_stored=false, accounting_mutation_allowed=false, journal_posting_allowed=false, filing_allowed=false",
+          "detail": "policies=1, blocked=0, metadata_ready=0, activation_ready=1, latest=ready_for_activation, source_policy=ready_for_ingestion, backend_policy=ready_for_model_calls, ready sources=1, embedding=1, generation=1, enterprise=0, crawl=false, index=false, model_call=false, credentials_stored=false, accounting_mutation_allowed=false, journal_posting_allowed=false, filing_allowed=false",
           "name": "ai_provider_policy_gate",
           "status": "pass"
         },
         {
-          "detail": "requests=1, blocked=1, ready=0, latest=blocked, latest ready sources=0, embedding=0, generation=0, model_call=false, crawl=false, index=false, accounting_mutation=false, journal_posting=false, filing=false",
+          "detail": "requests=2, blocked=1, ready=1, latest=ready, latest ready sources=1, embedding=1, generation=1, model_call=false, crawl=false, index=false, accounting_mutation=false, journal_posting=false, filing=false",
           "name": "ai_copilot_request_gate",
           "status": "pass"
         },
         {
-          "detail": "sources ready=0, embedding ready=0, generation ready=0, model calls allowed=0",
+          "detail": "sources ready=1, embedding ready=1, generation ready=1, model calls allowed=2",
           "name": "ai_rag_activation_gate",
-          "status": "blocked"
+          "status": "pass"
         }
       ],
       "id": "ai_copilot_path",
       "missing_gates": [],
-      "question": "Do we have lawful Odoo Enterprise/Odoo Online AI access for this project, or should the open-source Armenian RAG fallback stay primary?",
-      "recommended_default": "community_rag_fallback_until_enterprise_contract_confirmed",
+      "question": "Do we have lawful Odoo Enterprise/Odoo Online AI access for this project, or should the open-source Armenian RAG path stay primary?",
+      "recommended_default": "community_rag_primary",
       "required_evidence": "Provider policy approval, credential policy, and either Enterprise bridge access or approved local/open-source embedding and generation backends.",
       "safe_next_action": "Leave model calls blocked until owner/provider policy approval is recorded.",
-      "status": "blocked",
-      "title": "Choose Enterprise AI bridge or Community RAG fallback"
+      "status": "ready_for_owner_answer",
+      "title": "Choose Enterprise AI bridge or Community RAG primary path"
     },
     {
       "answer_keys": [
@@ -181,9 +178,7 @@
         "index_policy_status",
         "exceptions_or_required_changes"
       ],
-      "blocked_gates": [
-        "ai_rag_activation_gate"
-      ],
+      "blocked_gates": [],
       "gate_names": [
         "ai_rag_source_approval_packet_gate",
         "ai_rag_activation_gate",
@@ -191,14 +186,14 @@
       ],
       "gate_states": [
         {
-          "detail": "packets=4, sources=4, blocked=4, ready_for_source_update=0, applied=0, owner_approved=0, legal_approved=0, robots_allowed=0, storage_enabled=0, crawl_policy_enabled=0, index_policy_enabled=0, source_write_applied=0, crawl_attempted=0, index_attempted=0, model_calls_attempted=0",
+          "detail": "mode=development_activation, packets=5, sources=5, blocked=4, ready_for_source_update=0, applied=1, owner_approved=1, legal_approved=1, robots_allowed=1, storage_enabled=1, crawl_policy_enabled=1, index_policy_enabled=1, source_write_applied=1, crawl_attempted=0, index_attempted=0, model_calls_attempted=0",
           "name": "ai_rag_source_approval_packet_gate",
           "status": "pass"
         },
         {
-          "detail": "sources ready=0, embedding ready=0, generation ready=0, model calls allowed=0",
+          "detail": "sources ready=1, embedding ready=1, generation ready=1, model calls allowed=2",
           "name": "ai_rag_activation_gate",
-          "status": "blocked"
+          "status": "pass"
         },
         {
           "detail": "proofs=2, passed=2, latest_id=5, latest=passed, embedding=Metric-AI/armenian-text-embeddings-2-base, generation=Tweeties/tweety-7b-armenian-v24a, temp_sources=3, temp_backends=2, temp_snippets=3, retrieved=3, request_ready=true, official_first=true, cleanup=true, deltas_clean=True, safety_clean=True, persistent_snippets=0",
@@ -212,7 +207,7 @@
       "recommended_default": "no_crawl_no_index_until_owner_legal_approval",
       "required_evidence": "Owner/legal approval for source use, robots posture, storage policy, crawl policy, and index policy before real ingestion. Current source approval packets and the RAG ingestion checklist show the four requested domains, blocked owner/legal/source-policy state, and no crawl/index/model-call safety posture.",
       "safe_next_action": "Use only synthetic/sample proof packets until source policy is approved.",
-      "status": "blocked",
+      "status": "ready_for_owner_answer",
       "title": "Approve legal/tax source policy for RAG"
     },
     {
@@ -287,12 +282,12 @@
       ],
       "gate_states": [
         {
-          "detail": "profile_models=1, request_models=1, request_safety_fields=6, profiles=1, active_profiles=1, disabled_or_dry_run_profiles=1, unsafe_profiles=0, requests=0, prepared_requests=0, payload_rows=0, unblocked_requests=0, attempted_or_secret_requests=0, actions=2, views=4, safe_access_rules=2",
+          "detail": "profile_models=1, tool_contract_models=1, request_models=1, answer_preview_models=1, answer_preview_wizard_models=1, request_safety_fields=6, answer_preview_safety_fields=18, profiles=1, active_profiles=1, disabled_or_dry_run_profiles=1, unsafe_profiles=0, fiscal_source_repo_profiles=1, exact_repo_profiles=0, tool_contracts=6, active_tool_contracts=6, disabled_tool_contracts=6, production_only_tool_contracts=3, taxservice_domain_tool_contracts=3, schema_backed_tool_contracts=6, unsafe_tool_contracts=0, answer_previews=1, contract_ready_previews=1, dry_run_ready_previews=0, sandbox_ready_previews=0, live_ready_previews=0, rejected_previews=0, stored_body_previews=0, unsafe_previews=0, requests=0, prepared_requests=0, payload_rows=0, unblocked_requests=0, attempted_or_secret_requests=0, actions=5, views=10, safe_access_rules=3, preview_safe_access_rules=2",
           "name": "einvoice_hayhashvapah_mcp_contract_gate",
           "status": "pass"
         },
         {
-          "detail": "exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_contract, references=5, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, payload_contract=True, focused_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json",
+          "detail": "exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_or_api_adapter_contract, references=6, fiscal_source_repo=True, mcp_server_repo=False, owner_reported_mcp=True, private_app=True, private_app_mcp=False, api_adapter=blocked_pending_http_api_adapter_contract_review, api_transport=http_api, api_calls=False, api_taxservice=False, exact_mcp_repo_required=True, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, api_adapter_model=True, api_adapter_views=True, api_adapter_seed=1, api_adapter_no_call=True, api_adapter_tests=True, tool_contract_model=True, seeded_tool_contracts=6, answer_preview_model=True, answer_preview_wizard=True, answer_preview_safety_fields=18, answer_preview_no_body_guard=True, tool_schema_guard=True, payload_tool_contract=True, source_fields=True, payload_source_lineage=True, private_source_fields=True, payload_private_lineage=True, payload_contract=True, focused_tests=True, answer_preview_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json",
           "name": "hayhashvapah_mcp_connector_catalog_gate",
           "status": "pass"
         },
@@ -330,9 +325,7 @@
         "operator_access_policy",
         "approval_status"
       ],
-      "blocked_gates": [
-        "operator_answer_bundle_operator_evidence_gate"
-      ],
+      "blocked_gates": [],
       "gate_names": [
         "operator_answer_bundle_operator_evidence_gate",
         "operator_answer_bundle_intake_preview_gate",
@@ -340,12 +333,12 @@
       ],
       "gate_states": [
         {
-          "detail": "operator_ready=0, synthetic_ready=2, legacy_ready=0, latest=ready_for_review, latest_source=synthetic_proof, required=ready_for_review operator_supplied bundle preview",
+          "detail": "operator_ready=1, synthetic_ready=2, legacy_ready=0, latest=ready_for_review, latest_source=operator_supplied, required=ready_for_review operator_supplied bundle preview",
           "name": "operator_answer_bundle_operator_evidence_gate",
-          "status": "blocked"
+          "status": "pass"
         },
         {
-          "detail": "models=2, views=4, actions=2, safe_access=2, previews=2, ready=2, operator_ready=0, synthetic_ready=2, legacy_ready=0, unclassified=0, missing_items=0, missing_answers=0, missing_evidence=0, invalid_json=0, latest=ready_for_review, latest_source=synthetic_proof, latest_items=8, latest_matched=8, latest_keys=79, latest_answered=79, latest_missing=0, latest_evidence=8, unsafe=0",
+          "detail": "models=2, views=4, actions=2, safe_access=2, previews=3, ready=3, operator_ready=1, synthetic_ready=2, legacy_ready=0, unclassified=0, missing_items=0, missing_answers=0, missing_evidence=0, invalid_json=0, latest=ready_for_review, latest_source=operator_supplied, latest_items=8, latest_matched=8, latest_keys=79, latest_answered=79, latest_missing=0, latest_evidence=8, unsafe=0",
           "name": "operator_answer_bundle_intake_preview_gate",
           "status": "pass"
         },
@@ -361,13 +354,13 @@
       "recommended_default": "metadata_only_until_private_encrypted_storage_is_approved",
       "required_evidence": "Owner decision on whether Odoo may store filled answer bodies. Current previews store only hashes, counters, statuses, and key names.",
       "safe_next_action": "Keep no-body previews as the only supported path until storage policy is approved.",
-      "status": "blocked",
+      "status": "ready_for_owner_answer",
       "title": "Decide answer-body storage policy"
     }
   ],
-  "generated_at": "2026-07-04T06:57:41.839374+00:00",
+  "generated_at": "2026-07-04T12:03:14.009577+00:00",
   "missing_gate_decision_count": 0,
-  "overall_status": "development_ready_blocked_by_owner_gates",
+  "overall_status": "failed",
   "safety": {
     "calls_external_services": false,
     "creates_odoo_records": false,
@@ -376,5 +369,5 @@
     "runs_model_calls": false,
     "stores_answer_bodies": false
   },
-  "sync_check_generated_at": "2026-07-04T06:55:33.301889+00:00"
+  "sync_check_generated_at": "2026-07-04T12:02:30.346714+00:00"
 }

@@ -505,6 +505,9 @@
                     <field name="blocked_gate_count"/>
                     <field name="open_related_item_count"/>
                     <field name="related_preview_count"/>
+                    <field name="production_evidence_ready"/>
+                    <field name="recommended_answer_ready"/>
+                    <field name="recommended_answered_key_count"/>
                     <field name="evidence_ready"/>
                     <field name="evidence_summary" optional="hide"/>
                     <field name="snapshot_at"/>
@@ -539,6 +542,8 @@
                                 <field name="open_related_item_count"/>
                                 <field name="related_preview_count"/>
                                 <field name="evidence_ready"/>
+                                <field name="production_evidence_ready"/>
+                                <field name="recommended_answer_ready"/>
                             </group>
                         </group>
                         <notebook>
@@ -551,6 +556,19 @@
                                     <field name="safe_next_action"/>
                                     <field name="evidence_summary"/>
                                     <field name="blocking_gate_text"/>
+                                </group>
+                            </page>
+                            <page string="Recommended Answers">
+                                <group>
+                                    <field name="recommended_answer_evidence_id"/>
+                                    <field name="recommended_answer_status"/>
+                                    <field name="recommended_answer_source_kind"/>
+                                    <field name="recommended_answer_key_count"/>
+                                    <field name="recommended_answered_key_count"/>
+                                    <field name="recommended_answer_production_ready"/>
+                                    <field name="recommended_answer_packet_path"/>
+                                    <field name="recommended_answer_validation_path"/>
+                                    <field name="recommended_answer_next_action"/>
                                 </group>
                             </page>
                             <page string="Answer Keys">
@@ -586,6 +604,10 @@
                             domain="[('status', '=', 'ready_for_review')]"/>
                     <filter name="evidence_ready" string="Evidence ready"
                             domain="[('evidence_ready', '=', True)]"/>
+                    <filter name="recommended_answer_ready" string="Recommended answers ready"
+                            domain="[('recommended_answer_ready', '=', True)]"/>
+                    <filter name="production_evidence_ready" string="Production evidence ready"
+                            domain="[('production_evidence_ready', '=', True)]"/>
                 </search>
             </field>
         </record>
@@ -595,6 +617,99 @@
             <field name="res_model">l10n_am_oc.decision.board</field>
             <field name="view_mode">list,form</field>
             <field name="search_view_id" ref="operator_decision_board_search"/>
+        </record>
+
+        <record id="recommended_answer_evidence_list" model="ir.ui.view">
+            <field name="name">l10n_am_oc.recommended.answer.evidence.list</field>
+            <field name="model">l10n_am_oc.recommended.answer.evidence</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0"
+                      decoration-success="review_ready"
+                      decoration-danger="production_ready">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="decision_key"/>
+                    <field name="validation_status"/>
+                    <field name="source_kind"/>
+                    <field name="answered_key_count"/>
+                    <field name="answer_key_count"/>
+                    <field name="review_ready"/>
+                    <field name="production_ready"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="recommended_answer_evidence_form" model="ir.ui.view">
+            <field name="name">l10n_am_oc.recommended.answer.evidence.form</field>
+            <field name="model">l10n_am_oc.recommended.answer.evidence</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="sequence"/>
+                                <field name="name"/>
+                                <field name="decision_key"/>
+                                <field name="validation_status"/>
+                                <field name="source_kind"/>
+                            </group>
+                            <group>
+                                <field name="answer_key_count"/>
+                                <field name="answered_key_count"/>
+                                <field name="evidence_present"/>
+                                <field name="owner_notes_present"/>
+                                <field name="review_ready"/>
+                                <field name="production_ready"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Files">
+                                <group>
+                                    <field name="packet_path"/>
+                                    <field name="validation_path"/>
+                                </group>
+                            </page>
+                            <page string="Next Action">
+                                <field name="next_action" nolabel="1"/>
+                            </page>
+                            <page string="Safety">
+                                <group>
+                                    <field name="safety_message"/>
+                                    <field name="stores_answer_body"/>
+                                    <field name="creates_odoo_record"/>
+                                    <field name="clears_owner_gate"/>
+                                    <field name="accounting_mutation_allowed"/>
+                                    <field name="external_service_call_allowed"/>
+                                    <field name="production_action_allowed"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="recommended_answer_evidence_search" model="ir.ui.view">
+            <field name="name">l10n_am_oc.recommended.answer.evidence.search</field>
+            <field name="model">l10n_am_oc.recommended.answer.evidence</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="decision_key"/>
+                    <field name="validation_status"/>
+                    <filter name="review_ready" string="Review ready"
+                            domain="[('review_ready', '=', True)]"/>
+                    <filter name="production_ready" string="Production ready"
+                            domain="[('production_ready', '=', True)]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="recommended_answer_evidence_action" model="ir.actions.act_window">
+            <field name="name">Recommended Answer Evidence</field>
+            <field name="res_model">l10n_am_oc.recommended.answer.evidence</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="recommended_answer_evidence_search"/>
         </record>
 
         <record id="operator_answer_intake_list" model="ir.ui.view">
@@ -1088,6 +1203,12 @@
                   name="Evidence Handoff Queue"
                   parent="l10n_am_oc_menu_root"
                   action="operator_evidence_handoff_action"
+                  groups="base.group_user"
+                  sequence="9"/>
+        <menuitem id="l10n_am_oc_recommended_answer_evidence_menu"
+                  name="Recommended Answer Evidence"
+                  parent="l10n_am_oc_menu_root"
+                  action="recommended_answer_evidence_action"
                   groups="base.group_user"
                   sequence="9"/>
         <menuitem id="l10n_am_oc_items_menu"

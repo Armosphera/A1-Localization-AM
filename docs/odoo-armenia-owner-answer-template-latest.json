@@ -1,7 +1,7 @@
 {
   "answer_body_filled": false,
   "answer_key_count": 73,
-  "blocked_decision_count": 6,
+  "blocked_decision_count": 5,
   "decision_count": 7,
   "decisions": [
     {
@@ -28,7 +28,6 @@
         "trial_balance_headers": ""
       },
       "blocked_gates": [
-        "external_finance_source_intake_gate",
         "external_finance_freshness_gate",
         "external_finance_reporting_readiness_gate"
       ],
@@ -82,12 +81,12 @@
       "evidence_reference": "",
       "id": "ai_copilot_path",
       "owner_notes": "",
-      "question": "Do we have lawful Odoo Enterprise/Odoo Online AI access for this project, or should the open-source Armenian RAG fallback stay primary?",
-      "recommended_default": "community_rag_fallback_until_enterprise_contract_confirmed",
+      "question": "Do we have lawful Odoo Enterprise/Odoo Online AI access for this project, or should the open-source Armenian RAG path stay primary?",
+      "recommended_default": "community_rag_primary",
       "required_evidence": "Provider policy approval, credential policy, and either Enterprise bridge access or approved local/open-source embedding and generation backends.",
       "safe_next_action": "Leave model calls blocked until owner/provider policy approval is recorded.",
       "status": "blocked",
-      "title": "Choose Enterprise AI bridge or Community RAG fallback"
+      "title": "Choose Enterprise AI bridge or Community RAG primary path"
     },
     {
       "answers": {
@@ -176,9 +175,7 @@
         "retention_policy": "",
         "storage_policy": ""
       },
-      "blocked_gates": [
-        "operator_answer_bundle_operator_evidence_gate"
-      ],
+      "blocked_gates": [],
       "evidence_reference": "",
       "id": "answer_body_storage",
       "owner_notes": "",
@@ -186,12 +183,12 @@
       "recommended_default": "metadata_only_until_private_encrypted_storage_is_approved",
       "required_evidence": "Owner decision on whether Odoo may store filled answer bodies. Current previews store only hashes, counters, statuses, and key names.",
       "safe_next_action": "Keep no-body previews as the only supported path until storage policy is approved.",
-      "status": "blocked",
+      "status": "ready_for_owner_answer",
       "title": "Decide answer-body storage policy"
     }
   ],
   "filled_answer_count": 0,
-  "generated_at": "2026-07-04T06:57:46.525286+00:00",
+  "generated_at": "2026-07-04T10:37:07.935876+00:00",
   "overall_status": "development_ready_blocked_by_owner_gates",
   "safety": {
     "blank_template": true,
@@ -202,6 +199,6 @@
     "runs_model_calls": false,
     "stores_filled_answer_bodies": false
   },
-  "source_decision_packet_generated_at": "2026-07-04T06:57:41.839374+00:00",
-  "source_sync_check_generated_at": "2026-07-04T06:55:33.301889+00:00"
+  "source_decision_packet_generated_at": "2026-07-04T10:36:50.319879+00:00",
+  "source_sync_check_generated_at": "2026-07-04T10:18:37.179002+00:00"
 }

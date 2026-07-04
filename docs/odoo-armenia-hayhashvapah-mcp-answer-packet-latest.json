@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-07-04T08:27:30.319260+00:00",
-  "source_sync_check_generated_at": "2026-07-04T08:27:12.783862+00:00",
-  "source_catalog_generated_at": "2026-07-04T08:26:30.026541+00:00",
+  "generated_at": "2026-07-04T10:56:50.401725+00:00",
+  "source_sync_check_generated_at": "2026-07-04T10:41:42.291516+00:00",
+  "source_catalog_generated_at": "2026-07-04T10:54:08.209737+00:00",
   "overall_status": "development_ready_blocked_by_owner_gates",
   "decision_id": "hayhashvapah_mcp_connector_contract",
   "title": "Approve HayHashvapah MCP connector contract for Armenian e-invoicing",
@@ -190,8 +190,8 @@
       "disabled_tool_contracts": 6,
       "schema_backed_tool_contracts": 6,
       "unsafe_tool_contracts": 0,
-      "answer_previews": 0,
-      "contract_ready_previews": 0,
+      "answer_previews": 1,
+      "contract_ready_previews": 1,
       "dry_run_ready_previews": 0,
       "sandbox_ready_previews": 0,
       "live_ready_previews": 0,
@@ -216,6 +216,7 @@
       "blocked_method_count": 3,
       "connector_model_present": true,
       "disabled_tool_count": 6,
+      "exact_mcp_repo_url_required": true,
       "expected_answer_key_count": 9,
       "fiscal_engine_repo_discovered": true,
       "fiscal_source_fields_present": true,
@@ -223,16 +224,18 @@
       "known_fiscal_engine_source_repo_url": "https://github.com/SamStep74/A1-Localization-AM",
       "mcp_server_repo_discovered": false,
       "network_pattern_hit_count": 0,
+      "owner_reported_mcp_available": true,
       "payload_contract_present": true,
       "payload_source_lineage_present": true,
       "payload_tool_contract_reference_present": true,
       "production_blocker_count": 7,
-      "public_reference_count": 5,
+      "public_reference_count": 6,
       "safety_field_count": 6,
       "seeded_tool_contract_count": 6,
       "tool_contract_model_present": true,
       "tool_contract_schema_guard_present": true,
-      "tool_count": 6
+      "tool_count": 6,
+      "visible_hayhashvapah_public_surface_count": 4
     },
     "production_blockers": [
       "exact_hayhashvapah_mcp_repo_url_not_pinned",
@@ -243,8 +246,8 @@
       "cpa_src_connector_approval_missing",
       "live_submission_approval_missing"
     ],
-    "public_reference_count": 5,
-    "summary": "HayHashvapah MCP Odoo contract: profile/tool/request models=1/1/1; answer preview model/wizard=1/1; safety fields=6; answer preview safety fields=18; profiles=1; disabled/dry-run profiles=1; unsafe profiles=0; fiscal source repo profiles=1; exact repo profiles=0; tool contracts=6; disabled/schema-backed/unsafe tool contracts=6/6/0; answer previews=0; contract/dry-run/sandbox/live ready previews=0/0/0/0; rejected/stored-body/unsafe previews=0/0/0; requests=0; unblocked requests=0; attempted/secret requests=0; connector catalog=pass; integration=blocked_pending_exact_mcp_contract; fiscal source repo discovered=True; MCP server repo discovered=False; tools=6/6 disabled; seeded tool contracts=6; tool schema guard=True; payload contract=True; focused tests=True; network hits=0; production blockers=7."
+    "public_reference_count": 6,
+    "summary": "HayHashvapah MCP Odoo contract: profile/tool/request models=1/1/1; answer preview model/wizard=1/1; safety fields=6; answer preview safety fields=18; profiles=1; disabled/dry-run profiles=1; unsafe profiles=0; fiscal source repo profiles=1; exact repo profiles=0; tool contracts=6; disabled/schema-backed/unsafe tool contracts=6/6/0; answer previews=1; contract/dry-run/sandbox/live ready previews=1/0/0/0; rejected/stored-body/unsafe previews=0/0/0; requests=0; unblocked requests=0; attempted/secret requests=0; connector catalog=pass; integration=blocked_pending_exact_mcp_or_api_adapter_contract; fiscal source repo discovered=True; MCP server repo discovered=False; tools=6/6 disabled; seeded tool contracts=6; tool schema guard=True; payload contract=True; focused tests=True; network hits=0; production blockers=7."
   },
   "answer_template": {
     "decision_id": "hayhashvapah_mcp_connector_contract",

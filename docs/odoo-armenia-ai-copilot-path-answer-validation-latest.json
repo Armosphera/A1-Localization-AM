@@ -2,11 +2,10 @@
   "activates_ai_provider": false,
   "answer_body_stored": false,
   "answered_key_count": 0,
+  "approval_status_allows_activation": false,
   "approval_status_present": false,
   "approves_ai_provider_policy": false,
-  "blocking_gates": [
-    "ai_rag_activation_gate"
-  ],
+  "blocking_gates": [],
   "calls_external_services": false,
   "calls_odoo_enterprise_ai": false,
   "calls_open_source_models": false,
@@ -57,7 +56,7 @@
     "approval_status"
   ],
   "owner_notes_present": false,
-  "payload_hash": "84b50e89c4565cb0d629bc2bdfcc107ae67dbad571d958c8040eaf2db4b663ae",
+  "payload_hash": "af2ea4b74c5760d9c7d600cc3a392ffaacdeac9b94fdfb2f8752e487e05e9c2d",
   "payload_path": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-ai-copilot-path-answer-packet-latest.json",
   "payload_stored": false,
   "posts_journals": false,
@@ -71,9 +70,9 @@
   "source_kind": "operator_supplied",
   "stores_credentials": false,
   "stores_filled_answer_bodies": false,
-  "title": "Choose Enterprise AI bridge or Community RAG fallback",
+  "title": "Choose Enterprise AI bridge or Community RAG primary path",
   "unknown_key_count": 0,
   "unknown_keys": [],
-  "validated_at": "2026-07-04T03:43:41.728749+00:00",
+  "validated_at": "2026-07-04T12:03:14.288579+00:00",
   "validation_status": "missing_answers"
 }

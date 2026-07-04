@@ -3,6 +3,8 @@
   "answered_key_count": 0,
   "applies_chart_source": false,
   "approval_phrase_present": false,
+  "approval_status_allows_source_apply": false,
+  "approval_status_allows_source_review": false,
   "approval_status_present": false,
   "approved_chart_version_present": false,
   "approves_chart": false,
@@ -43,7 +45,7 @@
     "approval_phrase"
   ],
   "owner_notes_present": false,
-  "payload_hash": "57c54582635cde7b8756d824e4f46b7dd7c0a5da8593eaf5325c452e3b996690",
+  "payload_hash": "17fbe7f807c05b7c28ae028c90ed74acfb750182ecfe6fa06b6c117f0a40efc1",
   "payload_path": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-chart-approval-answer-packet-latest.json",
   "payload_stored": false,
   "posts_journals": false,
@@ -68,6 +70,6 @@
   "title": "Approve or defer the Armenian numbered chart",
   "unknown_key_count": 0,
   "unknown_keys": [],
-  "validated_at": "2026-07-04T03:24:06.045928+00:00",
+  "validated_at": "2026-07-04T10:12:40.605743+00:00",
   "validation_status": "missing_answers"
 }

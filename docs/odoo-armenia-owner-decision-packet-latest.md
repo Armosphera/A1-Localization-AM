@@ -1,21 +1,21 @@
 # Odoo Armenia Owner Decision Packet
 
-Generated: `2026-07-04T06:57:41.839374+00:00`
-Sync check generated: `2026-07-04T06:55:33.301889+00:00`
-Overall status: `development_ready_blocked_by_owner_gates`
-Decisions: `7` total, `6` blocked by current gates.
+Generated: `2026-07-04T12:03:14.009577+00:00`
+Sync check generated: `2026-07-04T12:02:30.346714+00:00`
+Overall status: `failed`
+Decisions: `7` total, `3` blocked by current gates.
 
 ## Decisions
 
 | Decision | Status | Recommended default | Blocked gates |
 | --- | --- | --- | --- |
-| Choose the first external accounting source | `blocked` | `armenian_accounting_software_trial_balance_first` | `external_finance_source_intake_gate`, `external_finance_freshness_gate`, `external_finance_reporting_readiness_gate` |
+| Choose the first external accounting source | `blocked` | `armenian_accounting_software_trial_balance_first` | `external_finance_freshness_gate`, `external_finance_reporting_readiness_gate` |
 | Approve or defer the Armenian numbered chart | `blocked` | `keep_draft_until_accountant_approved_source_exists` | `chart_accountant_approval_gate` |
-| Choose Enterprise AI bridge or Community RAG fallback | `blocked` | `community_rag_fallback_until_enterprise_contract_confirmed` | `ai_rag_activation_gate` |
-| Approve legal/tax source policy for RAG | `blocked` | `no_crawl_no_index_until_owner_legal_approval` | `ai_rag_activation_gate` |
+| Choose Enterprise AI bridge or Community RAG primary path | `ready_for_owner_answer` | `community_rag_primary` | - |
+| Approve legal/tax source policy for RAG | `ready_for_owner_answer` | `no_crawl_no_index_until_owner_legal_approval` | - |
 | Approve tax mappings and e-invoice submission scope | `blocked` | `keep_tax_and_einvoice_audit_only_until_cpa_src_review` | `tax_report_cpa_approval_gate` |
 | Approve HayHashvapah MCP connector contract | `ready_for_owner_answer` | `keep_connector_disabled_until_exact_mcp_taxservice_contract_is_supplied` | - |
-| Decide answer-body storage policy | `blocked` | `metadata_only_until_private_encrypted_storage_is_approved` | `operator_answer_bundle_operator_evidence_gate` |
+| Decide answer-body storage policy | `ready_for_owner_answer` | `metadata_only_until_private_encrypted_storage_is_approved` | - |
 
 ## Questions
 
@@ -52,11 +52,11 @@ Answer keys:
 - `approval_phrase`
 
 Gate status:
-- `external_finance_source_intake_gate`: `blocked` — intakes=0, ready_for_profile=0, profile_created=0, missing_answers=0
-- `external_finance_first_source_request_gate`: `pass` — source-of-record profiles=4, rows=4, collect_answers=4, complete_answers=0, owner_review=0, import_ready=0, packaged=4, template_backed=4, unsafe=0, min_required=13, min_blocking=13, min_tb_headers=8, min_gl_headers=10, source_intakes=0
-- `external_finance_daily_import_checklist_gate`: `pass` — source-of-record profiles=4, rows=4, collect_answers=4, answer_needed=4, import_needed=0, safe_to_import=0, owner_review=0, unsafe=0, packaged=4, source_intakes=0
-- `external_finance_freshness_gate`: `blocked` — source-of-record profiles=4, current=0, missing=4, stale=0
-- `external_finance_reporting_readiness_gate`: `blocked` — rows=4, ready=0, missing_source=4, stale_source=0, missing_summary=0
+- `external_finance_source_intake_gate`: `pass` — intakes=2, ready_for_profile=0, profile_created=1, missing_answers=0
+- `external_finance_first_source_request_gate`: `pass` — source-of-record profiles=5, rows=5, collect_answers=3, complete_answers=0, owner_review=0, import_ready=2, packaged=5, template_backed=5, unsafe=0, min_required=13, min_blocking=13, min_tb_headers=8, min_gl_headers=10, source_intakes=2
+- `external_finance_daily_import_checklist_gate`: `pass` — source-of-record profiles=5, rows=5, collect_answers=3, answer_needed=3, import_needed=2, safe_to_import=2, owner_review=0, unsafe=0, packaged=5, source_intakes=2
+- `external_finance_freshness_gate`: `blocked` — source-of-record profiles=5, current=0, missing=5, stale=0
+- `external_finance_reporting_readiness_gate`: `blocked` — rows=5, ready=0, missing_source=5, stale_source=0, missing_summary=0
 
 ### Approve or defer the Armenian numbered chart
 
@@ -83,11 +83,11 @@ Gate status:
 - `chart_load_proof_gate`: `pass` — proofs=1, latest=passed, chart=am, accounts=101, taxes=4, missing_required=0, rollback_confirmed=true, pos_receivable=1310
 - `chart_replacement_checklist_gate`: `pass` — rows=1, development_proven=1, production_ready=0, proof=passed, packet=blocked, accounts=101, taxes=4, template_accounts=92, template_taxes=4, missing_required=0, pos_receivable=1310, rollback=true, account_delta=0, tax_delta=0, journal_posting=false, next=accountant_approval
 
-### Choose Enterprise AI bridge or Community RAG fallback
+### Choose Enterprise AI bridge or Community RAG primary path
 
-Question: Do we have lawful Odoo Enterprise/Odoo Online AI access for this project, or should the open-source Armenian RAG fallback stay primary?
+Question: Do we have lawful Odoo Enterprise/Odoo Online AI access for this project, or should the open-source Armenian RAG path stay primary?
 
-Recommended default: `community_rag_fallback_until_enterprise_contract_confirmed`
+Recommended default: `community_rag_primary`
 
 Required evidence: Provider policy approval, credential policy, and either Enterprise bridge access or approved local/open-source embedding and generation backends.
 
@@ -104,9 +104,9 @@ Answer keys:
 - `approval_status`
 
 Gate status:
-- `ai_provider_policy_gate`: `pass` — policies=1, blocked=1, metadata_ready=0, activation_ready=0, latest=blocked, source_policy=blocked, backend_policy=blocked, ready sources=0, embedding=0, generation=0, enterprise=0, crawl=false, index=false, model_call=false, credentials_stored=false, accounting_mutation_allowed=false, journal_posting_allowed=false, filing_allowed=false
-- `ai_copilot_request_gate`: `pass` — requests=1, blocked=1, ready=0, latest=blocked, latest ready sources=0, embedding=0, generation=0, model_call=false, crawl=false, index=false, accounting_mutation=false, journal_posting=false, filing=false
-- `ai_rag_activation_gate`: `blocked` — sources ready=0, embedding ready=0, generation ready=0, model calls allowed=0
+- `ai_provider_policy_gate`: `pass` — policies=1, blocked=0, metadata_ready=0, activation_ready=1, latest=ready_for_activation, source_policy=ready_for_ingestion, backend_policy=ready_for_model_calls, ready sources=1, embedding=1, generation=1, enterprise=0, crawl=false, index=false, model_call=false, credentials_stored=false, accounting_mutation_allowed=false, journal_posting_allowed=false, filing_allowed=false
+- `ai_copilot_request_gate`: `pass` — requests=2, blocked=1, ready=1, latest=ready, latest ready sources=1, embedding=1, generation=1, model_call=false, crawl=false, index=false, accounting_mutation=false, journal_posting=false, filing=false
+- `ai_rag_activation_gate`: `pass` — sources ready=1, embedding ready=1, generation ready=1, model calls allowed=2
 
 ### Approve legal/tax source policy for RAG
 
@@ -131,8 +131,8 @@ Answer keys:
 - `exceptions_or_required_changes`
 
 Gate status:
-- `ai_rag_source_approval_packet_gate`: `pass` — packets=4, sources=4, blocked=4, ready_for_source_update=0, applied=0, owner_approved=0, legal_approved=0, robots_allowed=0, storage_enabled=0, crawl_policy_enabled=0, index_policy_enabled=0, source_write_applied=0, crawl_attempted=0, index_attempted=0, model_calls_attempted=0
-- `ai_rag_activation_gate`: `blocked` — sources ready=0, embedding ready=0, generation ready=0, model calls allowed=0
+- `ai_rag_source_approval_packet_gate`: `pass` — mode=development_activation, packets=5, sources=5, blocked=4, ready_for_source_update=0, applied=1, owner_approved=1, legal_approved=1, robots_allowed=1, storage_enabled=1, crawl_policy_enabled=1, index_policy_enabled=1, source_write_applied=1, crawl_attempted=0, index_attempted=0, model_calls_attempted=0
+- `ai_rag_activation_gate`: `pass` — sources ready=1, embedding ready=1, generation ready=1, model calls allowed=2
 - `ai_rag_sample_pipeline_proof_gate`: `pass` — proofs=2, passed=2, latest_id=5, latest=passed, embedding=Metric-AI/armenian-text-embeddings-2-base, generation=Tweeties/tweety-7b-armenian-v24a, temp_sources=3, temp_backends=2, temp_snippets=3, retrieved=3, request_ready=true, official_first=true, cleanup=true, deltas_clean=True, safety_clean=True, persistent_snippets=0
 
 ### Approve tax mappings and e-invoice submission scope
@@ -187,8 +187,8 @@ Answer keys:
 - `approval_status`
 
 Gate status:
-- `einvoice_hayhashvapah_mcp_contract_gate`: `pass` — profile_models=1, request_models=1, request_safety_fields=6, profiles=1, active_profiles=1, disabled_or_dry_run_profiles=1, unsafe_profiles=0, requests=0, prepared_requests=0, payload_rows=0, unblocked_requests=0, attempted_or_secret_requests=0, actions=2, views=4, safe_access_rules=2
-- `hayhashvapah_mcp_connector_catalog_gate`: `pass` — exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_contract, references=5, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, payload_contract=True, focused_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json
+- `einvoice_hayhashvapah_mcp_contract_gate`: `pass` — profile_models=1, tool_contract_models=1, request_models=1, answer_preview_models=1, answer_preview_wizard_models=1, request_safety_fields=6, answer_preview_safety_fields=18, profiles=1, active_profiles=1, disabled_or_dry_run_profiles=1, unsafe_profiles=0, fiscal_source_repo_profiles=1, exact_repo_profiles=0, tool_contracts=6, active_tool_contracts=6, disabled_tool_contracts=6, production_only_tool_contracts=3, taxservice_domain_tool_contracts=3, schema_backed_tool_contracts=6, unsafe_tool_contracts=0, answer_previews=1, contract_ready_previews=1, dry_run_ready_previews=0, sandbox_ready_previews=0, live_ready_previews=0, rejected_previews=0, stored_body_previews=0, unsafe_previews=0, requests=0, prepared_requests=0, payload_rows=0, unblocked_requests=0, attempted_or_secret_requests=0, actions=5, views=10, safe_access_rules=3, preview_safe_access_rules=2
+- `hayhashvapah_mcp_connector_catalog_gate`: `pass` — exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_or_api_adapter_contract, references=6, fiscal_source_repo=True, mcp_server_repo=False, owner_reported_mcp=True, private_app=True, private_app_mcp=False, api_adapter=blocked_pending_http_api_adapter_contract_review, api_transport=http_api, api_calls=False, api_taxservice=False, exact_mcp_repo_required=True, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, api_adapter_model=True, api_adapter_views=True, api_adapter_seed=1, api_adapter_no_call=True, api_adapter_tests=True, tool_contract_model=True, seeded_tool_contracts=6, answer_preview_model=True, answer_preview_wizard=True, answer_preview_safety_fields=18, answer_preview_no_body_guard=True, tool_schema_guard=True, payload_tool_contract=True, source_fields=True, payload_source_lineage=True, private_source_fields=True, payload_private_lineage=True, payload_contract=True, focused_tests=True, answer_preview_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json
 - `hayhashvapah_mcp_answer_packet_gate`: `pass` — exists=True, disk_matches_shape=True, answer_keys=13, blocking_gates=4, filled_answers=0, source_kind=operator_supplied, path=odoo-armenia-hayhashvapah-mcp-answer-packet-latest.json
 - `hayhashvapah_mcp_answer_validation_gate`: `pass` — exists=True, disk_matches_shape=True, status=missing_answers, answered=0/13, mcp_contract_answered=0/6, taxservice_answered=0/5, security_answered=0/4, evidence_present=False, contract_ready=False, dry_run_ready=False, sandbox_ready=False, live_ready=False, production_ready=False, path=odoo-armenia-hayhashvapah-mcp-answer-validation-latest.json
 - `tax_einvoice_review_package_gate`: `pass` — exists=True, disk_matches_shape=True, safety=True, review=pass, production=blocked_pending_cpa_src_review, mappings=11, vat/profit/employee=6/4/1, metadata_only=11, needs_review=11, tax_return_audit_only=True, einvoice_local_only=True, answers=0/9, blockers=6, path=odoo-armenia-tax-einvoice-review-package-latest.json
@@ -212,8 +212,8 @@ Answer keys:
 - `approval_status`
 
 Gate status:
-- `operator_answer_bundle_operator_evidence_gate`: `blocked` — operator_ready=0, synthetic_ready=2, legacy_ready=0, latest=ready_for_review, latest_source=synthetic_proof, required=ready_for_review operator_supplied bundle preview
-- `operator_answer_bundle_intake_preview_gate`: `pass` — models=2, views=4, actions=2, safe_access=2, previews=2, ready=2, operator_ready=0, synthetic_ready=2, legacy_ready=0, unclassified=0, missing_items=0, missing_answers=0, missing_evidence=0, invalid_json=0, latest=ready_for_review, latest_source=synthetic_proof, latest_items=8, latest_matched=8, latest_keys=79, latest_answered=79, latest_missing=0, latest_evidence=8, unsafe=0
+- `operator_answer_bundle_operator_evidence_gate`: `pass` — operator_ready=1, synthetic_ready=2, legacy_ready=0, latest=ready_for_review, latest_source=operator_supplied, required=ready_for_review operator_supplied bundle preview
+- `operator_answer_bundle_intake_preview_gate`: `pass` — models=2, views=4, actions=2, safe_access=2, previews=3, ready=3, operator_ready=1, synthetic_ready=2, legacy_ready=0, unclassified=0, missing_items=0, missing_answers=0, missing_evidence=0, invalid_json=0, latest=ready_for_review, latest_source=operator_supplied, latest_items=8, latest_matched=8, latest_keys=79, latest_answered=79, latest_missing=0, latest_evidence=8, unsafe=0
 - `operator_answer_intake_preview_gate`: `pass` — models=2, views=4, actions=2, safe_access=2, previews=0, ready=0, missing_answers=0, missing_evidence=0, invalid_json=0, unsafe=0, latest=none
 
 ## Safety

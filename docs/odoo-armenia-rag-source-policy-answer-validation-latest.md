@@ -1,13 +1,15 @@
 # Odoo Armenia RAG Source Policy Answer Validation
 
-Validated: `2026-07-04T03:34:54.845439+00:00`
+Validated: `2026-07-04T15:18:03.555387+00:00`
 Validation status: `missing_answers`
 Decision: `rag_source_policy`
 Source kind: `operator_supplied`
-Payload hash: `8d1d8eaf8cad91deb82bd813fea93feeab322c1b770970ce2f41bcb4965527ae`
+Payload hash: `8d6e8b5d0c9442e3d42fdfb28e89396ebdbe60bdafd5f282c0a8b73c7a4dfe55`
 Answered keys: `0` / `10`; source-approval keys: `0` / `5`; RAG policy keys: `0` / `8`.
 Named source approvals present: `0` / `4`
 Policy statuses present: `0` / `4`
+Named sources allowed for use: `0` / `4`
+Robots/storage/crawl/index allow use: `false` / `false` / `false` / `false`
 Evidence present: `false`
 Ready for owner/legal review: `false`
 Ready for source policy review: `false`

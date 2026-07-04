@@ -2,7 +2,7 @@
 
 This add-on is the optional path for companies that keep another accounting system as source of record.
 
-Status: 0.20.0. Adds a read-only Daily Import Adapter Queue that expands each primary source profile into expected trial-balance/general-ledger daily dataset rows and records whether the future lane is still waiting for source answers, ready for guarded manual upload, or waiting on a connector contract. Keeps the Daily Import Runbook, guarded manual import path, source-family aliases for Armenian, 1C/Russian, UAE, and generic files, metadata-only source-adapter catalog proof, self-cleaning sample pipeline proof, guarded source-intake owner approval wizard, source-intake proof, daily checklist proof, read-only daily import checklist, source onboarding packages with starter TB/GL CSV headers, guarded answer-template import wizard, and dashboard/ratio/freshness slices.
+Status: 0.33.0. Adds a read-only Private Export Handoff Queue that rolls up each Armosphera private receipt, private file slots, paired TB/GL readiness, next actions, and no-posting safety flags. Keeps read-only Private Export File Requests for each Armosphera private receipt and auto-prepares no-row canonical export requests/private receipts for owner-approved Armosphera intake-created profiles. Keeps the Odoo-visible Daily TB/GL Pair Readiness surface that joins the daily runbook, trial-balance/general-ledger adapter contracts, and Armosphera private export receipt status before paired preflight or guarded import review. Keeps the source adapter contract register for Armenian software, 1C, UAE software, and generic CSV/Excel TB/GL manual-upload lanes, batch-level review queue bridge for guarded TB/GL review batches, private-receipt-to-review-batch traceability, the Odoo pair-preflight receipt gate, read-only Canonical Export Requests surface, Daily Import Adapter Queue, Daily Import Runbook, guarded manual import path, source-family aliases, metadata-only source-adapter catalog proof, self-cleaning sample pipeline proof, guarded source-intake owner approval wizard, source-intake proof, daily checklist proof, read-only daily import checklist, source onboarding packages with starter TB/GL CSV headers, guarded answer-template import wizard, private preflight JSON receipt import wizard, and dashboard/ratio/freshness slices.
 
 The first implementation lane is read-only:
 
@@ -15,10 +15,15 @@ The first implementation lane is read-only:
 - run a synthetic daily checklist proof that records transition counters and deletes temporary source-answer/profile rows;
 - show a daily import runbook that combines answer intake, freshness, reporting readiness, and no-posting safety before operators import source files;
 - show a daily import adapter queue with one expected dataset row per source/import kind before any automatic fetch is enabled;
+- show a Daily TB/GL Pair Readiness row per both-mode source profile before paired preflight or guarded import review;
+- show a Private Export Handoff Queue row per private receipt so the operator can see receipt status, file-slot counts, pair readiness, next actions, and safety posture in one place;
+- show two read-only Private Export File Request rows per Armosphera receipt, one trial balance and one general ledger, with expected filename pattern, header-count contract, slot status, and next action;
+- expose read-only source adapter contracts for each supported source family and import kind so the guarded manual upload parser contract is visible in Odoo before any automatic connector is designed;
 - run a synthetic sample pipeline proof that records counters and deletes temporary source rows;
 - capture first-source operator answers before creating a real source profile;
 - normalize rows into review tables using source-family aliases or editable column maps;
 - validate period, company, currency, debit/credit balance, date/document/account traceability, account mapping, statement classification, and freshness;
+- expose a batch review queue status, next action, and ready-for-review/ready-for-confirmation flags so imported TB/GL files can be advanced through owner review without using Odoo Accounting as the ledger;
 - expose reporting-ready trial-balance, general-ledger, GL document-diagnostic, Balance Sheet, Balance Sheet Presentation, Profit and Loss, financial-analysis, financial-trend, financial-ratio, and finance-dashboard SQL views for financial statement generation and analysis;
 - do not create Odoo journal entries unless a later explicit approval gate enables posting.
 
@@ -55,12 +60,30 @@ Source intake:
 - Creating a source profile from intake requires all required answers plus owner approval.
 - The created source profile keeps Odoo journal posting disabled and does not import files, create account mappings, post journals, or publish reports.
 - `Run Intake Proof` creates temporary filled source-answer packets through the real answer-import wizard, owner-approves them through the guarded approval wizard, creates source profiles, prepares TB/GL column maps, then deletes all temporary intakes, profiles, and column maps while persisting proof counters only.
+- In the current development database, the Sam-delegated guarded approval promoted `Armosphera LLC TB/GL export (source software pending)` to a primary external no-posting source profile and then prepared 114 TB/GL column maps. That development profile still has no import runs, batches, source rows, published reports, external-service calls, journal posting, or production readiness.
+
+Armosphera first-source discovery:
+
+- The repo-level `tools/odoo_armosphera_tb_gl_file_discovery.py` script scans the local Armosphera Accounting folder as metadata only.
+- The current discovery records 134 local accounting-file candidates and checksums, but no probable canonical trial-balance export and no probable canonical general-ledger export.
+- `Balans ARMOSPHERA 2024.xlsx` is classified as a management-balance workbook, not a canonical trial balance; `2024 tarekan/DepositStatement.csv` is classified as a bank-statement candidate, not a general ledger.
+- The companion `tools/odoo_armosphera_tb_gl_header_review_packet.py` performs a shape-only header review over selected CSV/XLSX files and selected temporary-converted legacy XLS files. The current packet reviewed 31 files, converted 4 legacy XLS files in disposable temp directories, stored no header values/rows/amounts, and still found 0 TB/GL wizard-ready headers.
+- The companion `tools/odoo_armosphera_tb_gl_import_decision_packet.py` turns that finding into a fail-closed import decision: management-balance and bank-statement candidates are reference-only, cannot be imported as source-of-record TB/GL, and cannot clear freshness/reporting readiness.
+- The companion `tools/odoo_armosphera_canonical_export_request_packet.py` generates the current source-system export request and blank CSV templates for `armosphera_llc_trial_balance_YYYY-MM-DD.csv` and `armosphera_llc_general_ledger_YYYY-MM-DD.csv` using parser-compatible Armenian headers.
+- The in-Odoo `Canonical Export Requests` menu mirrors that packet as a read-only Armosphera LLC record with source profile, filename patterns, template paths, required header counts, and no-import/no-private-data safety flags.
+- The companion `tools/odoo_armosphera_private_export_preflight.py` keeps the public receipt in `waiting_for_private_exports` state and can later inspect real private TB/GL CSV headers plus bounded sample rows in memory without storing row values or totals.
+- The in-Odoo `Private Export Receipts` menu mirrors that public pending Armosphera handoff. Its seeded receipt links the Armenian software source profile to the in-Odoo canonical export request and private preflight receipt paths, and the upgrade-safe preparer attaches the same no-row request/receipt pattern to the owner-approved `Armosphera LLC TB/GL export (source software pending)` profile. Current development state has two Armosphera receipts, both showing `0/2` supplied files and both waiting for canonical private exports.
+- The in-Odoo `Private Export Handoff Queue` rolls each receipt, the two private export file slots, and the Daily TB/GL Pair Readiness row into one read-only operator queue. It opens only the receipt, file requests, or pair-readiness row and does not read private files, store private identifiers, create imports, clear freshness, publish reports, or post journals.
+- The in-Odoo `Private Export File Requests` menu renders two read-only rows per receipt: expected trial-balance and general-ledger filename pattern, required header count, slot status, next action, Odoo-pair readiness, and safety flags. Current development state has four Armosphera file-request rows: two trial-balance rows and two general-ledger rows, all `pending_private_export`, all `export_private_file`, all safe, and none able to open pair preflight or import review yet.
+- The `Private Export Receipts` actions open only source-profile/export-request/file-request/preflight handoffs, and include an `Import Private Preflight JSON` action for the aggregate JSON output from the private preflight tool. That action updates only status/count/readiness fields, drops private file identifiers, stores no private paths/names/hashes/rows/values/totals/partner names, and blocks paired import until private export preflight and Odoo pair preflight are ready. When guarded pair import later succeeds from a ready receipt, the receipt shows the resulting draft review batches through a receipt link and non-private pair group key.
+- Discovery does not store source rows, amounts, partner names, answer bodies, or credentials, and it does not create Odoo records, intakes, profiles, mappings, imports, or journals.
+- The guarded source-intake lane can create the no-posting Armosphera development profile before private files exist, but the external-finance lane still requires a true Armosphera LLC TB/GL export before freshness, reporting readiness, statement consumers, ratios, trends, or dashboards can use real data.
 
 Daily import checklist:
 
 - The `Daily Import Checklist` menu is read-only and emits one row per active primary external source profile.
 - Each row links the matching source onboarding package and starter CSV header coverage.
-- With no source-intake packets, all starter rows stay at `collect_first_source_answers`, with `answer_needed = true`, `import_needed = false`, and `safe_to_import = false`.
+- In the current development database, three rows still collect first-source answers and three rows, including the Armosphera no-posting development profile, are in first-import state with guarded manual import preparation only.
 - Rows can move later to owner review, first import, stale import, statement-summary review, or ready, but never mark import safe while Odoo journal posting is enabled or the onboarding package/starter CSV contract is missing.
 - `Run Checklist Proof` creates temporary source-intake/profile records to exercise complete-answers, owner-review, import-first-dataset, and safe-to-import checklist states, then deletes all temporary rows and persists only proof counters.
 
@@ -68,18 +91,51 @@ Daily import runbook:
 
 - The `Daily Import Runbook` menu is read-only and emits one row per active primary external source profile.
 - Each row joins the daily checklist, first-source request, onboarding package/template coverage, source-intake counters, freshness state, reporting readiness state, latest published run, and report-row counters.
-- In the current no-intake state every starter row stays at `collect_first_source_answers`, with no safe imports, no reporting-ready rows, and no refresh actions.
+- In the current development database, rows without complete source intake stay at `collect_first_source_answers`; approved no-posting development rows move to first-import state, but none are reporting-ready or freshness-current until a real reviewed TB/GL import exists.
 - The safety flags stay explicit: `external_source_only = true`, `creates_odoo_accounting_records = false`, `posts_journals = false`, and `confirms_batches = false`.
 - Later daily operation can use `next_action_code` to distinguish answer collection, owner review, first import, stale-dataset refresh, statement-summary review, and ready states without using Odoo Accounting as the source ledger.
 
 Daily import adapter queue:
 
 - The `Daily Import Adapter Queue` menu is read-only and emits one row per active primary external source profile and expected import kind.
-- The four starter profiles are `both` mode, so the queue emits eight rows: trial balance and general ledger for Armenian software, 1C, UAE software, and generic CSV/Excel.
-- Each row names the guarded import wizard model, suggested daily period, delivery method, file format, next action, onboarding package coverage, freshness, and safety flags.
-- With no source-intake packets, every row stays at `collect_source_answers`, with `adapter_kind = pending_source_answers`, `safe_to_prepare_file = false`, `connector_contract_required = false`, and `automatic_fetch_enabled = false`.
+- The four installed starter profiles are `both` mode, so a clean install emits eight rows: trial balance and general ledger for Armenian software, 1C, UAE software, and generic CSV/Excel. The current development database also has two guarded no-posting Armenian pilot profiles, so the queue emits twelve rows.
+- Each row names the guarded import wizard model, linked read-only source adapter contract, required header count, suggested daily period, delivery method, file format, next action, onboarding package coverage, freshness, and safety flags.
+- Rows without complete source intake stay at `collect_source_answers`, with `adapter_kind = pending_source_answers`, `safe_to_prepare_file = false`, `connector_contract_required = false`, and `automatic_fetch_enabled = false`. Approved no-posting manual-upload rows can be safe to prepare files, but still do not fetch files automatically or post journals.
 - The queue never fetches files, calls SFTP/API/email/shared-folder connectors, creates import runs/batches, stores credentials, or posts journals.
 - The `Open Import Wizard` action is only available when a row is safe for guarded manual upload; it pre-fills profile and period defaults but does not parse a file by itself.
+
+Daily TB/GL pair readiness:
+
+- The `Daily TB/GL Pair Readiness` menu is read-only and emits one row per active primary external source profile configured for both trial balance and general ledger.
+- Each row joins the Daily Import Runbook, the trial-balance and general-ledger adapter queue rows, both read-only source adapter contracts, and the latest private export receipt when one exists.
+- Pair rows show whether both contracts are ready, whether both manual-upload lanes are ready, whether pair preflight can open, whether guarded pair import review can open, and whether the Armosphera private receipt is still waiting for canonical exports.
+- For the current Armosphera handoff, the linked private receipts keep the seeded Armenian software profile and the owner-approved Armosphera intake-created profile blocked at canonical export until private export preflight and Odoo pair preflight are both ready.
+- Reading the pair readiness view never fetches files, stores credentials, creates import runs/batches/lines, stores source rows, posts journals, creates Odoo accounting records, publishes reports, or clears freshness.
+
+Source adapter contracts:
+
+- The `Source Adapter Contracts` menu is read-only and exposes eight seeded contracts: trial balance and general ledger for Armenian software, 1C, UAE software, and generic CSV/Excel.
+- Every contract is `manual_upload_ready`, supports daily guarded manual upload, names the matching import wizard model, and declares the required starter header count.
+- Automatic fetch, network fetch attempts, credential storage, Odoo accounting-record creation, journal posting, and freshness clearance are all disabled on these contracts.
+- The contract register is a parser/readiness contract, not a connector runtime: SFTP/API/email/shared-folder automation still requires a later explicit connector contract before any automatic fetch can be enabled.
+
+Paired TB/GL preflight:
+
+- Source profiles in `both` mode expose `Preflight TB/GL Pair`.
+- The wizard validates trial-balance and general-ledger headers plus a bounded sample from both files in memory.
+- Results store only aggregate status, row counts, missing-field counts, and row-numbered error codes; uploaded binaries are cleared after analysis.
+- When launched from a private export receipt, the wizard writes only aggregate Odoo pair-preflight status/counts back to the receipt; it copies no source rows, file names, row values, numeric totals, or partner names.
+- The wizard does not create import runs, batches, import lines, mappings, reports, journals, model calls, or accounting records, and it cannot clear freshness/reporting readiness by itself.
+
+Paired TB/GL import for review:
+
+- Source profiles in `both` mode expose `Import TB/GL Pair` after first-source answers and owner approval make the daily checklist safe; private receipt-driven paired import stays blocked until both the private export preflight and the Odoo pair preflight are ready.
+- When launched from a private export receipt, the wizard carries that receipt as read-only context and revalidates receipt/profile match, private-preflight readiness, Odoo pair-preflight readiness, and guarded-import next action before creating draft review batches.
+- The resulting trial-balance and general-ledger draft batches keep the same `Private Export Receipt` and non-private `Pair Import Group Key`, and the receipt exposes an `Open Review Batches` action for review traceability.
+- Each draft review batch now exposes its review queue status and next action: newly parsed rows that balance but are unmapped point to account-mapping preparation, fully synthetic/reporting-mapped rows become ready for reviewer signoff, reviewed rows become ready for read-only confirmation, and confirmed rows are marked confirmed read-only.
+- The wizard delegates to the guarded trial-balance and general-ledger import paths and creates two draft review batches in one transaction.
+- If either side fails parser or traceability validation, both sides roll back so the operator does not get a half-imported TB/GL pair.
+- The wizard does not confirm batches, publish reports, clear freshness, post journals, call external services, or call AI models.
 
 Freshness gate:
 

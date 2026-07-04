@@ -157,7 +157,10 @@
                     <field name="name"/>
                     <field name="mode"/>
                     <field name="contract_status"/>
+                    <field name="github_discovery_observed_at"/>
                     <field name="fiscal_engine_source_ref"/>
+                    <field name="private_app_repo_ref"/>
+                    <field name="api_adapter_contract_status"/>
                     <field name="mcp_server_ref"/>
                     <field name="exact_mcp_repo_url"/>
                     <field name="active"/>
@@ -194,6 +197,33 @@
                             <field name="fiscal_engine_source_ref" readonly="1"/>
                             <field name="fiscal_engine_source_role" readonly="1"/>
                         </group>
+                        <group string="Private API App Candidate">
+                            <group>
+                                <field name="private_app_repo_url" readonly="1"/>
+                                <field name="private_app_repo_ref" readonly="1"/>
+                                <field name="private_app_head" readonly="1"/>
+                                <field name="private_app_contains_mcp_server_entrypoint" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="api_adapter_contract_status"/>
+                                <field name="private_app_tree_path_count" readonly="1"/>
+                                <field name="private_app_mcp_code_hit_count" readonly="1"/>
+                                <field name="private_app_entrypoint_paths" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="GitHub Discovery Snapshot">
+                            <group>
+                                <field name="github_discovery_observed_at" readonly="1"/>
+                                <field name="github_discovery_method" readonly="1"/>
+                                <field name="github_discovery_owner_scope" readonly="1"/>
+                                <field name="github_discovery_auth_account" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="github_discovery_visible_repo_counts" readonly="1"/>
+                                <field name="direct_mcp_repo_probe_results" readonly="1"/>
+                                <field name="github_code_search_summary" readonly="1"/>
+                            </group>
+                        </group>
                         <group string="Tool Contract">
                             <group>
                                 <field name="validate_tool_name"/>
@@ -211,6 +241,544 @@
                         </group>
                     </sheet>
                 </form>
+            </field>
+        </record>
+
+        <record id="einvoice_api_adapter_candidate_list" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.api.adapter.candidate.list</field>
+            <field name="model">l10n_am.einvoice.api.adapter.candidate</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="sequence"/>
+                    <field name="name"/>
+                    <field name="adapter_kind"/>
+                    <field name="repo_ref"/>
+                    <field name="github_discovery_observed_at"/>
+                    <field name="proposed_transport"/>
+                    <field name="adapter_status"/>
+                    <field name="contains_mcp_server_entrypoint"/>
+                    <field name="tree_path_count"/>
+                    <field name="mcp_code_hit_count"/>
+                    <field name="endpoint_contract_count"/>
+                    <field name="calls_enabled"/>
+                    <field name="connects_to_taxservice"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="einvoice_api_adapter_candidate_form" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.api.adapter.candidate.form</field>
+            <field name="model">l10n_am.einvoice.api.adapter.candidate</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_open_endpoint_contracts" type="object"
+                                string="Open Endpoint Contracts"/>
+                    </header>
+                    <sheet>
+                        <div class="alert alert-warning" role="alert">
+                            <strong>NO API EXECUTION.</strong>
+                            <p>This record is adapter discovery evidence only. Odoo does not call the private app, connect to taxservice.am, store credentials, sign, submit, post journals, or create accounting records.</p>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="sequence"/>
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="adapter_kind"/>
+                                <field name="proposed_transport"/>
+                                <field name="adapter_status"/>
+                            </group>
+                            <group>
+                                <field name="repo_url"/>
+                                <field name="repo_ref"/>
+                                <field name="default_branch"/>
+                                <field name="head_sha"/>
+                                <field name="contains_mcp_server_entrypoint"/>
+                                <field name="tree_path_count"/>
+                                <field name="mcp_code_hit_count"/>
+                                <field name="endpoint_contract_count"/>
+                            </group>
+                        </group>
+                        <group string="GitHub Discovery Snapshot">
+                            <group>
+                                <field name="github_discovery_observed_at"/>
+                                <field name="github_discovery_method"/>
+                                <field name="github_discovery_owner_scope"/>
+                                <field name="github_discovery_auth_account"/>
+                            </group>
+                            <group>
+                                <field name="github_discovery_visible_repo_counts"/>
+                                <field name="direct_mcp_repo_probe_results"/>
+                                <field name="github_code_search_summary"/>
+                            </group>
+                        </group>
+                        <group string="Required Reviews">
+                            <group>
+                                <field name="dry_run_payload_only"/>
+                                <field name="requires_owner_approval"/>
+                                <field name="requires_tool_contract_review"/>
+                            </group>
+                            <group>
+                                <field name="requires_credential_policy"/>
+                                <field name="requires_taxservice_sandbox_approval"/>
+                                <field name="requires_src_schema_mapping"/>
+                            </group>
+                        </group>
+                        <group string="Safety">
+                            <group>
+                                <field name="calls_enabled"/>
+                                <field name="connects_to_taxservice"/>
+                                <field name="reads_credentials"/>
+                                <field name="stores_credentials"/>
+                                <field name="stores_private_keys"/>
+                            </group>
+                            <group>
+                                <field name="signs_einvoices"/>
+                                <field name="submits_einvoices"/>
+                                <field name="posts_journals"/>
+                                <field name="creates_odoo_records"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Entrypoint Paths">
+                                <field name="entrypoint_paths" nolabel="1"/>
+                            </page>
+                            <page string="Endpoint Contracts">
+                                <field name="endpoint_contract_ids" readonly="1">
+                                    <list>
+                                        <field name="sequence"/>
+                                        <field name="http_method"/>
+                                        <field name="route_path"/>
+                                        <field name="endpoint_role"/>
+                                        <field name="odoo_adapter_use"/>
+                                        <field name="review_status"/>
+                                        <field name="safe_for_dry_run_prepare"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Observed Role">
+                                <field name="observed_role" nolabel="1"/>
+                            </page>
+                            <page string="Notes">
+                                <field name="notes" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="einvoice_api_endpoint_contract_list" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.api.endpoint.contract.list</field>
+            <field name="model">l10n_am.einvoice.api.endpoint.contract</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0"
+                      decoration-danger="odoo_adapter_use in ('blocked_state_change', 'blocked_secret_flow')"
+                      decoration-warning="review_status == 'contract_review_required'"
+                      decoration-success="safe_for_dry_run_prepare">
+                    <field name="sequence"/>
+                    <field name="candidate_id"/>
+                    <field name="http_method"/>
+                    <field name="route_path"/>
+                    <field name="endpoint_role"/>
+                    <field name="odoo_adapter_use"/>
+                    <field name="review_status"/>
+                    <field name="required_scope"/>
+                    <field name="observed_external_effect"/>
+                    <field name="safe_for_dry_run_prepare"/>
+                    <field name="calls_enabled"/>
+                    <field name="connects_to_private_api"/>
+                    <field name="connects_to_taxservice"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="einvoice_api_endpoint_contract_form" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.api.endpoint.contract.form</field>
+            <field name="model">l10n_am.einvoice.api.endpoint.contract</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_candidate" type="object"
+                                string="Open Adapter Candidate"/>
+                    </header>
+                    <sheet>
+                        <div class="alert alert-warning" role="alert">
+                            <strong>NO PRIVATE API CALL.</strong>
+                            <p>This endpoint row records route evidence only. Odoo does not call the MAX app, read credentials, connect to taxservice.am, submit invoices, or post journals.</p>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="candidate_id"/>
+                                <field name="active"/>
+                                <field name="sequence"/>
+                                <field name="http_method"/>
+                                <field name="route_path"/>
+                            </group>
+                            <group>
+                                <field name="endpoint_role"/>
+                                <field name="odoo_adapter_use"/>
+                                <field name="review_status"/>
+                                <field name="required_scope"/>
+                                <field name="source_path"/>
+                                <field name="source_line_hint"/>
+                            </group>
+                        </group>
+                        <group string="Contract Policy">
+                            <group>
+                                <field name="request_policy"/>
+                                <field name="response_policy"/>
+                                <field name="observed_external_effect"/>
+                            </group>
+                            <group>
+                                <field name="safe_for_metadata_review"/>
+                                <field name="safe_for_dry_run_prepare"/>
+                            </group>
+                        </group>
+                        <group string="Runtime Safety">
+                            <group>
+                                <field name="calls_enabled"/>
+                                <field name="connects_to_private_api"/>
+                                <field name="connects_to_taxservice"/>
+                                <field name="reads_credentials"/>
+                                <field name="stores_credentials"/>
+                                <field name="stores_private_keys"/>
+                            </group>
+                            <group>
+                                <field name="signs_einvoices"/>
+                                <field name="submits_einvoices"/>
+                                <field name="posts_journals"/>
+                                <field name="creates_odoo_records"/>
+                                <field name="mutates_accounting_records"/>
+                            </group>
+                        </group>
+                        <group string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="einvoice_api_endpoint_contract_search" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.api.endpoint.contract.search</field>
+            <field name="model">l10n_am.einvoice.api.endpoint.contract</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="candidate_id"/>
+                    <field name="route_path"/>
+                    <field name="source_path"/>
+                    <filter name="dry_run_reference" string="Dry-run reference"
+                            domain="[('safe_for_dry_run_prepare', '=', True)]"/>
+                    <filter name="blocked_state_change" string="Blocked state change"
+                            domain="[('odoo_adapter_use', '=', 'blocked_state_change')]"/>
+                    <filter name="blocked_secret_flow" string="Blocked secret flow"
+                            domain="[('odoo_adapter_use', '=', 'blocked_secret_flow')]"/>
+                    <filter name="contract_review_required" string="Contract review required"
+                            domain="[('review_status', '=', 'contract_review_required')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="einvoice_api_dry_run_review_list" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.api.dry.run.review.list</field>
+            <field name="model">l10n_am.einvoice.api.dry.run.review</field>
+            <field name="arch" type="xml">
+                <list decoration-success="ready_for_adapter_contract_review"
+                      decoration-warning="review_status in ('blocked_missing_payload', 'blocked_missing_endpoint', 'blocked_wrong_candidate')"
+                      decoration-danger="review_status in ('blocked_unsafe_endpoint', 'blocked_external_call')">
+                    <field name="name"/>
+                    <field name="request_id"/>
+                    <field name="company_id"/>
+                    <field name="candidate_id"/>
+                    <field name="request_state"/>
+                    <field name="review_status"/>
+                    <field name="endpoint_contract_count"/>
+                    <field name="safe_endpoint_count"/>
+                    <field name="non_dry_run_endpoint_count"/>
+                    <field name="blocked_endpoint_count"/>
+                    <field name="payload_checksum"/>
+                    <field name="ready_for_adapter_contract_review"/>
+                    <field name="next_action_code"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="einvoice_api_dry_run_review_form" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.api.dry.run.review.form</field>
+            <field name="model">l10n_am.einvoice.api.dry.run.review</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_open_request" type="object" string="Open Request"/>
+                        <button name="action_open_candidate" type="object" string="Open Candidate"/>
+                        <button name="action_open_endpoint_contracts" type="object" string="Open Endpoint Contracts"/>
+                        <button name="action_create_api_adapter_contract_review" type="object"
+                                string="Create API Adapter Contract Review"
+                                class="oe_highlight"
+                                invisible="not ready_for_adapter_contract_review"/>
+                        <field name="review_status" widget="statusbar"
+                               statusbar_visible="blocked_missing_payload,blocked_missing_endpoint,blocked_wrong_candidate,blocked_unsafe_endpoint,blocked_external_call,ready_for_contract_review"/>
+                    </header>
+                    <sheet>
+                        <div class="alert alert-warning" role="alert">
+                            <strong>NO PRIVATE API CALL.</strong>
+                            <p>This dry-run review links a prepared local payload checksum to safe endpoint-contract metadata only. It stores no API response bodies, reads no credentials, and does not call MCP, the private MAX app, or taxservice.am.</p>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="request_id"/>
+                                <field name="profile_id"/>
+                                <field name="company_id"/>
+                                <field name="request_state"/>
+                            </group>
+                            <group>
+                                <field name="candidate_id"/>
+                                <field name="payload_schema"/>
+                                <field name="payload_checksum"/>
+                                <field name="ready_for_adapter_contract_review"/>
+                                <field name="next_action_code"/>
+                            </group>
+                        </group>
+                        <group string="Endpoint Review">
+                            <group>
+                                <field name="endpoint_contract_count"/>
+                                <field name="safe_endpoint_count"/>
+                                <field name="non_dry_run_endpoint_count"/>
+                            </group>
+                            <group>
+                                <field name="blocked_endpoint_count"/>
+                                <field name="wrong_candidate_endpoint_count"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Endpoint Contracts">
+                                <field name="endpoint_contract_ids">
+                                    <list>
+                                        <field name="sequence"/>
+                                        <field name="http_method"/>
+                                        <field name="route_path"/>
+                                        <field name="endpoint_role"/>
+                                        <field name="odoo_adapter_use"/>
+                                        <field name="review_status"/>
+                                        <field name="observed_external_effect"/>
+                                        <field name="safe_for_dry_run_prepare"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Safety">
+                                <group>
+                                    <group>
+                                        <field name="payload_stored"/>
+                                        <field name="response_body_stored"/>
+                                        <field name="stores_response_body"/>
+                                        <field name="calls_private_api"/>
+                                        <field name="calls_mcp"/>
+                                        <field name="connects_to_taxservice"/>
+                                        <field name="reads_credentials"/>
+                                    </group>
+                                    <group>
+                                        <field name="stores_credentials"/>
+                                        <field name="stores_private_keys"/>
+                                        <field name="signs_einvoices"/>
+                                        <field name="submits_einvoices"/>
+                                        <field name="posts_journals"/>
+                                        <field name="creates_odoo_records"/>
+                                        <field name="mutates_accounting_records"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Notes">
+                                <field name="notes" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="einvoice_api_dry_run_review_search" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.api.dry.run.review.search</field>
+            <field name="model">l10n_am.einvoice.api.dry.run.review</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="request_id"/>
+                    <field name="candidate_id"/>
+                    <field name="payload_checksum"/>
+                    <filter name="ready_for_contract_review" string="Contract review ready"
+                            domain="[('ready_for_adapter_contract_review', '=', True)]"/>
+                    <filter name="missing_payload" string="Missing prepared payload"
+                            domain="[('review_status', '=', 'blocked_missing_payload')]"/>
+                    <filter name="unsafe_endpoint" string="Unsafe endpoint"
+                            domain="[('review_status', '=', 'blocked_unsafe_endpoint')]"/>
+                    <filter name="external_call_blocked" string="External call blocked"
+                            domain="[('review_status', '=', 'blocked_external_call')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="einvoice_api_adapter_contract_review_list" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.api.adapter.contract.review.list</field>
+            <field name="model">l10n_am.einvoice.api.adapter.contract.review</field>
+            <field name="arch" type="xml">
+                <list decoration-success="ready_for_owner_api_contract_review"
+                      decoration-warning="review_status in ('blocked_missing_dry_run', 'blocked_missing_owner_reference')"
+                      decoration-danger="review_status == 'blocked_unsafe_contract'">
+                    <field name="name"/>
+                    <field name="dry_run_review_id"/>
+                    <field name="request_id"/>
+                    <field name="company_id"/>
+                    <field name="candidate_id"/>
+                    <field name="review_status"/>
+                    <field name="approval_status"/>
+                    <field name="endpoint_contract_count"/>
+                    <field name="safe_endpoint_count"/>
+                    <field name="payload_checksum"/>
+                    <field name="contract_checksum"/>
+                    <field name="ready_for_owner_api_contract_review"/>
+                    <field name="next_action_code"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="einvoice_api_adapter_contract_review_form" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.api.adapter.contract.review.form</field>
+            <field name="model">l10n_am.einvoice.api.adapter.contract.review</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_open_dry_run_review" type="object" string="Open Dry-Run Review"/>
+                        <button name="action_open_request" type="object" string="Open Request"/>
+                        <button name="action_open_candidate" type="object" string="Open Candidate"/>
+                        <button name="action_open_endpoint_contracts" type="object" string="Open Endpoint Contracts"/>
+                        <field name="review_status" widget="statusbar"
+                               statusbar_visible="blocked_missing_dry_run,blocked_missing_owner_reference,blocked_unsafe_contract,ready_for_owner_review"/>
+                    </header>
+                    <sheet>
+                        <div class="alert alert-warning" role="alert">
+                            <strong>NO API OR MCP CALL.</strong>
+                            <p>This adapter contract review packages checksums, source references, and endpoint metadata only. It does not call the private MAX app, start MCP, connect to taxservice.am, store bodies, store credentials, clear approval gates, sign, submit, file, post, or mutate accounting data.</p>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="dry_run_review_id"/>
+                                <field name="request_id"/>
+                                <field name="profile_id"/>
+                                <field name="company_id"/>
+                                <field name="request_state"/>
+                                <field name="dry_run_review_status"/>
+                                <field name="dry_run_ready"/>
+                            </group>
+                            <group>
+                                <field name="candidate_id"/>
+                                <field name="payload_schema"/>
+                                <field name="payload_checksum"/>
+                                <field name="contract_checksum"/>
+                                <field name="approval_status"/>
+                                <field name="ready_for_owner_api_contract_review"/>
+                                <field name="next_action_code"/>
+                            </group>
+                        </group>
+                        <group string="Endpoint Contract Summary">
+                            <group>
+                                <field name="endpoint_contract_count"/>
+                                <field name="safe_endpoint_count"/>
+                                <field name="blocked_endpoint_count"/>
+                            </group>
+                            <group>
+                                <field name="non_dry_run_endpoint_count"/>
+                                <field name="wrong_candidate_endpoint_count"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Source Evidence">
+                                <group>
+                                    <group>
+                                        <field name="adapter_repo_url"/>
+                                        <field name="adapter_repo_ref"/>
+                                        <field name="adapter_default_branch"/>
+                                        <field name="adapter_head_sha"/>
+                                        <field name="adapter_contains_mcp_server_entrypoint"/>
+                                    </group>
+                                    <group>
+                                        <field name="suite_app_repo_url"/>
+                                        <field name="suite_app_repo_ref"/>
+                                        <field name="suite_app_path"/>
+                                        <field name="suite_app_tree_path_count"/>
+                                        <field name="suite_hayhashvapah_path_count"/>
+                                    </group>
+                                </group>
+                                <group string="Entrypoints">
+                                    <field name="adapter_entrypoint_paths" nolabel="1"/>
+                                </group>
+                                <group string="Observed Role">
+                                    <field name="adapter_observed_role" nolabel="1"/>
+                                </group>
+                                <group string="Review Evidence">
+                                    <field name="owner_answer_packet_ref"/>
+                                    <field name="source_evidence_summary" nolabel="1"/>
+                                </group>
+                            </page>
+                            <page string="Safety">
+                                <group>
+                                    <group>
+                                        <field name="payload_stored"/>
+                                        <field name="response_body_stored"/>
+                                        <field name="contract_body_stored"/>
+                                        <field name="stores_response_body"/>
+                                        <field name="calls_private_api"/>
+                                        <field name="calls_mcp"/>
+                                        <field name="starts_mcp_server"/>
+                                        <field name="connects_to_taxservice"/>
+                                        <field name="reads_credentials"/>
+                                    </group>
+                                    <group>
+                                        <field name="stores_credentials"/>
+                                        <field name="stores_private_keys"/>
+                                        <field name="signs_einvoices"/>
+                                        <field name="submits_einvoices"/>
+                                        <field name="posts_journals"/>
+                                        <field name="creates_odoo_records"/>
+                                        <field name="mutates_accounting_records"/>
+                                        <field name="clears_owner_gates"/>
+                                        <field name="files_tax_returns"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Notes">
+                                <field name="notes" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="einvoice_api_adapter_contract_review_search" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.api.adapter.contract.review.search</field>
+            <field name="model">l10n_am.einvoice.api.adapter.contract.review</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="dry_run_review_id"/>
+                    <field name="request_id"/>
+                    <field name="candidate_id"/>
+                    <field name="payload_checksum"/>
+                    <field name="contract_checksum"/>
+                    <filter name="ready_for_owner_review" string="Owner review ready"
+                            domain="[('ready_for_owner_api_contract_review', '=', True)]"/>
+                    <filter name="missing_dry_run" string="Missing dry-run"
+                            domain="[('review_status', '=', 'blocked_missing_dry_run')]"/>
+                    <filter name="unsafe_contract" string="Unsafe contract"
+                            domain="[('review_status', '=', 'blocked_unsafe_contract')]"/>
+                    <filter name="blocked_pending_owner" string="Pending owner review"
+                            domain="[('approval_status', '=', 'blocked_pending_owner_review')]"/>
+                </search>
             </field>
         </record>
 
@@ -243,6 +811,9 @@
                                 string="Prepare Payload Locally"
                                 class="oe_highlight"
                                 invisible="request_kind not in ('validate', 'prepare')"/>
+                        <button name="action_prepare_api_dry_run_review" type="object"
+                                string="Create API Dry-Run Review"
+                                invisible="state != 'prepared'"/>
                         <button name="action_call_mcp" type="object"
                                 string="Call MCP (Blocked)"/>
                         <button name="action_submit_to_taxservice" type="object"
@@ -575,6 +1146,33 @@
             <field name="view_mode">list,form</field>
         </record>
 
+        <record id="einvoice_api_adapter_candidate_action" model="ir.actions.act_window">
+            <field name="name">HayHashvapah API Adapter Candidates</field>
+            <field name="res_model">l10n_am.einvoice.api.adapter.candidate</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="einvoice_api_endpoint_contract_action" model="ir.actions.act_window">
+            <field name="name">HayHashvapah API Endpoint Contracts</field>
+            <field name="res_model">l10n_am.einvoice.api.endpoint.contract</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="einvoice_api_endpoint_contract_search"/>
+        </record>
+
+        <record id="einvoice_api_dry_run_review_action" model="ir.actions.act_window">
+            <field name="name">HayHashvapah API Dry-Run Reviews</field>
+            <field name="res_model">l10n_am.einvoice.api.dry.run.review</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="einvoice_api_dry_run_review_search"/>
+        </record>
+
+        <record id="einvoice_api_adapter_contract_review_action" model="ir.actions.act_window">
+            <field name="name">HayHashvapah API Adapter Contract Reviews</field>
+            <field name="res_model">l10n_am.einvoice.api.adapter.contract.review</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="einvoice_api_adapter_contract_review_search"/>
+        </record>
+
         <record id="einvoice_mcp_tool_contract_action" model="ir.actions.act_window">
             <field name="name">HayHashvapah MCP Tool Contracts</field>
             <field name="res_model">l10n_am.einvoice.mcp.tool.contract</field>
@@ -618,6 +1216,30 @@
                   action="einvoice_mcp_request_action"
                   groups="account.group_account_user"
                   sequence="30"/>
+        <menuitem id="einvoice_api_adapter_candidate_menu"
+                  name="HayHashvapah API Adapter Candidates"
+                  parent="einvoice_menu"
+                  action="einvoice_api_adapter_candidate_action"
+                  groups="account.group_account_user"
+                  sequence="32"/>
+        <menuitem id="einvoice_api_endpoint_contract_menu"
+                  name="HayHashvapah API Endpoint Contracts"
+                  parent="einvoice_menu"
+                  action="einvoice_api_endpoint_contract_action"
+                  groups="account.group_account_user"
+                  sequence="34"/>
+        <menuitem id="einvoice_api_dry_run_review_menu"
+                  name="HayHashvapah API Dry-Run Reviews"
+                  parent="einvoice_menu"
+                  action="einvoice_api_dry_run_review_action"
+                  groups="account.group_account_user"
+                  sequence="36"/>
+        <menuitem id="einvoice_api_adapter_contract_review_menu"
+                  name="HayHashvapah API Adapter Contract Reviews"
+                  parent="einvoice_menu"
+                  action="einvoice_api_adapter_contract_review_action"
+                  groups="account.group_account_user"
+                  sequence="38"/>
         <menuitem id="einvoice_mcp_tool_contract_menu"
                   name="HayHashvapah MCP Tool Contracts"
                   parent="einvoice_menu"

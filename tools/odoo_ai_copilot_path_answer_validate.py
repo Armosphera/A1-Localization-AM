@@ -85,6 +85,16 @@ def _present_count(answers: dict, keys: set[str]) -> int:
     return sum(1 for key in keys if _value_present(answers.get(key)))
 
 
+def _normalized(value) -> str:
+    return _text(value).lower()
+
+
+AI_ACTIVATION_APPROVAL_VALUES = {
+    "approved_for_pilot",
+    "approved_for_activation_review",
+}
+
+
 def validate_payload(payload_text: str, expected_packet: dict) -> dict:
     payload_hash = hashlib.sha256(payload_text.encode("utf-8")).hexdigest()
     expected_keys = [question["key"] for question in expected_packet.get("questions", [])]
@@ -120,6 +130,7 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         "evidence_present": False,
         "owner_notes_present": False,
         "approval_status_present": False,
+        "approval_status_allows_activation": False,
         "header_error_count": 0,
         "header_errors": [],
         "ready_for_owner_provider_review": False,
@@ -189,6 +200,7 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
     primary_path_present = _value_present(answers.get("primary_copilot_path"))
     credential_policy_present = _value_present(answers.get("credentials_storage_policy"))
     approval_status_present = _value_present(answers.get("approval_status"))
+    approval_status_allows_activation = _normalized(answers.get("approval_status")) in AI_ACTIVATION_APPROVAL_VALUES
     fallback_model_count = _present_count(answers, {"fallback_embedding_model", "fallback_generation_model"})
     header_errors = _header_errors(answer_template, expected_packet)
 
@@ -220,7 +232,7 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
     )
     ready_for_ai_provider_activation_review = (
         ready_for_enterprise_bridge_review or ready_for_community_rag_fallback_review
-    )
+    ) and approval_status_allows_activation
 
     return {
         **base,
@@ -243,6 +255,7 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         "evidence_present": evidence_present,
         "owner_notes_present": owner_notes_present,
         "approval_status_present": approval_status_present,
+        "approval_status_allows_activation": approval_status_allows_activation,
         "header_error_count": len(header_errors),
         "header_errors": header_errors,
         "ready_for_owner_provider_review": ready_for_owner_provider_review,
@@ -272,6 +285,7 @@ def render_markdown(result: dict) -> str:
         ),
         f"Fallback models present: `{result['fallback_model_count']}` / `2`",
         f"Evidence present: `{str(result['evidence_present']).lower()}`",
+        f"Approval status allows activation: `{str(result.get('approval_status_allows_activation')).lower()}`",
         f"Ready for owner/provider review: `{str(result['ready_for_owner_provider_review']).lower()}`",
         f"Ready for Enterprise bridge review: `{str(result['ready_for_enterprise_bridge_review']).lower()}`",
         f"Ready for Community RAG fallback review: `{str(result['ready_for_community_rag_fallback_review']).lower()}`",

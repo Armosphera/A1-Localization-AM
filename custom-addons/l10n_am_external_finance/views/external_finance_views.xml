@@ -37,6 +37,14 @@
                         <button name="action_open_sample_preflight_wizard"
                                 type="object"
                                 string="Preflight Sample Rows"/>
+                        <button name="action_open_pair_preflight_wizard"
+                                type="object"
+                                string="Preflight TB/GL Pair"
+                                invisible="import_mode != 'both'"/>
+                        <button name="action_open_pair_import_wizard"
+                                type="object"
+                                string="Import TB/GL Pair"
+                                invisible="import_mode != 'both'"/>
                     </header>
                     <sheet>
                         <group>
@@ -488,6 +496,584 @@
             </field>
         </record>
 
+        <record id="external_canonical_export_request_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.canonical.export.request.list</field>
+            <field name="model">l10n_am.external.canonical.export.request</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="name"/>
+                    <field name="dataset_owner"/>
+                    <field name="profile_id"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="request_status"/>
+                    <field name="production_status"/>
+                    <field name="trial_balance_required_header_count"/>
+                    <field name="general_ledger_required_header_count"/>
+                    <field name="required_file_count"/>
+                    <field name="can_import_now"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_canonical_export_request_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.canonical.export.request.form</field>
+            <field name="model">l10n_am.external.canonical.export.request</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_open_source_profile"
+                                type="object"
+                                string="Open Source Profile"/>
+                        <button name="action_open_private_export_receipts"
+                                type="object"
+                                string="Open Private Receipts"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="dataset_owner"/>
+                                <field name="profile_id"/>
+                                <field name="source_family"/>
+                                <field name="import_mode"/>
+                            </group>
+                            <group>
+                                <field name="request_status"/>
+                                <field name="production_status"/>
+                                <field name="required_file_count"/>
+                                <field name="requires_closed_period"/>
+                                <field name="expected_file_format"/>
+                                <field name="expected_delimiter"/>
+                                <field name="expected_encoding"/>
+                            </group>
+                        </group>
+                        <group string="Generated Packet And Templates">
+                            <field name="canonical_export_request_path"/>
+                            <field name="trial_balance_template_path"/>
+                            <field name="general_ledger_template_path"/>
+                        </group>
+                        <group string="Source-System File Contract">
+                            <field name="trial_balance_filename_pattern"/>
+                            <field name="general_ledger_filename_pattern"/>
+                            <field name="trial_balance_required_header_count"/>
+                            <field name="general_ledger_required_header_count"/>
+                        </group>
+                        <group string="No Import Or Private Data">
+                            <field name="stores_source_rows"/>
+                            <field name="stores_row_values"/>
+                            <field name="stores_numeric_totals"/>
+                            <field name="stores_partner_names"/>
+                            <field name="can_import_now"/>
+                            <field name="can_clear_freshness_gate"/>
+                            <field name="can_publish_reports"/>
+                            <field name="can_post_journals"/>
+                        </group>
+                        <group string="Next Action">
+                            <field name="next_action"/>
+                        </group>
+                        <group>
+                            <field name="safety_message"/>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_canonical_export_request_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.canonical.export.request.search</field>
+            <field name="model">l10n_am.external.canonical.export.request</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="dataset_owner"/>
+                    <field name="profile_id"/>
+                    <field name="request_status"/>
+                    <field name="source_family"/>
+                    <filter name="ready_for_export" string="Ready For Export" domain="[('request_status', '=', 'ready_for_source_system_export')]"/>
+                    <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                    <group name="groupby">
+                        <filter name="group_owner" string="Dataset Owner" context="{'group_by': 'dataset_owner'}"/>
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_status" string="Status" context="{'group_by': 'request_status'}"/>
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_private_export_receipt_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.private.export.receipt.list</field>
+            <field name="model">l10n_am.external.private.export.receipt</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="name"/>
+                    <field name="dataset_owner"/>
+                    <field name="profile_id"/>
+                    <field name="canonical_export_request_id"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="receipt_status"/>
+                    <field name="supplied_file_count"/>
+                    <field name="missing_file_count"/>
+                    <field name="header_ready_count"/>
+                    <field name="sample_ready_count"/>
+                    <field name="can_proceed_to_guarded_import_review"/>
+                    <field name="odoo_pair_preflight_status"/>
+                    <field name="odoo_pair_preflight_ready"/>
+                    <field name="review_batch_count"/>
+                    <field name="next_action_code"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_private_export_receipt_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.private.export.receipt.form</field>
+            <field name="model">l10n_am.external.private.export.receipt</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_open_source_profile"
+                                type="object"
+                                string="Open Source Profile"/>
+                        <button name="action_open_canonical_export_request"
+                                type="object"
+                                string="Open Export Request"/>
+                        <button name="action_open_pair_preflight_wizard"
+                                type="object"
+                                string="Preflight TB/GL Pair"/>
+                        <button name="action_open_private_preflight_import_wizard"
+                                type="object"
+                                string="Import Private Preflight JSON"/>
+                        <button name="action_open_private_export_request_lines"
+                                type="object"
+                                string="Open File Requests"/>
+                        <button name="action_open_pair_import_wizard"
+                                type="object"
+                                string="Import TB/GL Pair"
+                                invisible="not can_proceed_to_guarded_import_review or not odoo_pair_preflight_ready"/>
+                        <button name="action_open_review_batches"
+                                type="object"
+                                string="Open Review Batches"
+                                invisible="not review_batch_count"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="dataset_owner"/>
+                                <field name="profile_id"/>
+                                <field name="canonical_export_request_id"/>
+                                <field name="source_family"/>
+                                <field name="import_mode"/>
+                            </group>
+                            <group>
+                                <field name="receipt_status"/>
+                                <field name="required_file_count"/>
+                                <field name="supplied_file_count"/>
+                                <field name="missing_file_count"/>
+                                <field name="header_ready_count"/>
+                                <field name="sample_ready_count"/>
+                                <field name="can_proceed_to_guarded_import_review"/>
+                            </group>
+                        </group>
+                        <group string="Odoo Pair Preflight">
+                            <group>
+                                <field name="odoo_pair_preflight_status"/>
+                                <field name="odoo_pair_preflight_ready"/>
+                                <field name="odoo_pair_preflight_header_ready_count"/>
+                                <field name="odoo_pair_preflight_sample_ready_count"/>
+                            </group>
+                            <group>
+                                <field name="odoo_pair_preflight_error_count"/>
+                                <field name="odoo_pair_preflight_warning_count"/>
+                                <field name="odoo_pair_preflight_summary"/>
+                            </group>
+                        </group>
+                        <group string="Guarded Import Review">
+                            <field name="review_batch_count"/>
+                            <field name="review_batch_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="pair_import_group_key"/>
+                                    <field name="import_kind"/>
+                                    <field name="period_start"/>
+                                    <field name="period_end"/>
+                                    <field name="row_count"/>
+                                    <field name="validation_status"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </group>
+                        <group string="Private Export File Requests">
+                            <field name="private_export_request_line_ids" readonly="1">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="import_kind"/>
+                                    <field name="expected_file_name_pattern"/>
+                                    <field name="required_header_count"/>
+                                    <field name="slot_status"/>
+                                    <field name="line_next_action_code"/>
+                                    <field name="safe_to_open_pair_preflight"/>
+                                    <field name="safe_to_open_pair_import"/>
+                                </list>
+                            </field>
+                        </group>
+                        <group string="Handoff Paths">
+                            <field name="canonical_export_request_path"/>
+                            <field name="preflight_json_path"/>
+                            <field name="preflight_markdown_path"/>
+                        </group>
+                        <group string="Readiness Flags">
+                            <field name="can_import_now"/>
+                            <field name="can_clear_freshness_gate"/>
+                            <field name="can_publish_reports"/>
+                            <field name="can_post_journals"/>
+                            <field name="public_pending_receipt"/>
+                            <field name="reads_private_files"/>
+                        </group>
+                        <group string="No Private Data Stored">
+                            <field name="stores_full_private_paths"/>
+                            <field name="stores_private_file_names"/>
+                            <field name="stores_private_file_hashes"/>
+                            <field name="stores_source_rows"/>
+                            <field name="stores_row_values"/>
+                            <field name="stores_numeric_totals"/>
+                            <field name="stores_partner_names"/>
+                        </group>
+                        <group string="Next Action">
+                            <field name="next_action_code"/>
+                            <field name="next_action"/>
+                        </group>
+                        <group>
+                            <field name="safety_message"/>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_private_export_receipt_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.private.export.receipt.search</field>
+            <field name="model">l10n_am.external.private.export.receipt</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="dataset_owner"/>
+                    <field name="profile_id"/>
+                    <field name="receipt_status"/>
+                    <field name="source_family"/>
+                    <filter name="pending_exports" string="Pending Exports" domain="[('receipt_status', '=', 'waiting_for_private_exports')]"/>
+                    <filter name="ready_for_review" string="Ready for Review" domain="[('can_proceed_to_guarded_import_review', '=', True)]"/>
+                    <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                    <group name="groupby">
+                        <filter name="group_owner" string="Dataset Owner" context="{'group_by': 'dataset_owner'}"/>
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_status" string="Status" context="{'group_by': 'receipt_status'}"/>
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_private_export_request_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.private.export.request.line.list</field>
+            <field name="model">l10n_am.external.private.export.request.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="receipt_id"/>
+                    <field name="dataset_owner"/>
+                    <field name="profile_id"/>
+                    <field name="import_kind"/>
+                    <field name="expected_file_name_pattern"/>
+                    <field name="required_header_count"/>
+                    <field name="receipt_status"/>
+                    <field name="slot_status"/>
+                    <field name="line_next_action_code"/>
+                    <field name="safe_to_open_pair_preflight"/>
+                    <field name="safe_to_open_pair_import"/>
+                    <field name="automatic_fetch_enabled"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_private_export_request_line_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.private.export.request.line.form</field>
+            <field name="model">l10n_am.external.private.export.request.line</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_open_receipt"
+                                type="object"
+                                string="Open Receipt"/>
+                        <button name="action_open_canonical_export_request"
+                                type="object"
+                                string="Open Export Request"/>
+                        <button name="action_open_source_profile"
+                                type="object"
+                                string="Open Source Profile"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="receipt_id"/>
+                                <field name="canonical_export_request_id"/>
+                                <field name="profile_id"/>
+                                <field name="company_id"/>
+                                <field name="dataset_owner"/>
+                                <field name="source_family"/>
+                            </group>
+                            <group>
+                                <field name="import_mode"/>
+                                <field name="import_kind"/>
+                                <field name="expected_file_name_pattern"/>
+                                <field name="required_header_count"/>
+                                <field name="requires_closed_period"/>
+                            </group>
+                        </group>
+                        <group string="File Contract">
+                            <field name="expected_file_format"/>
+                            <field name="expected_delimiter"/>
+                            <field name="expected_encoding"/>
+                        </group>
+                        <group string="Readiness">
+                            <group>
+                                <field name="receipt_status"/>
+                                <field name="receipt_next_action_code"/>
+                                <field name="slot_status"/>
+                                <field name="slot_specific_status_known"/>
+                            </group>
+                            <group>
+                                <field name="supplied_file_count"/>
+                                <field name="missing_file_count"/>
+                                <field name="header_ready_count"/>
+                                <field name="sample_ready_count"/>
+                            </group>
+                            <group>
+                                <field name="supplied_file"/>
+                                <field name="header_ready"/>
+                                <field name="sample_ready"/>
+                                <field name="can_proceed_to_guarded_import_review"/>
+                            </group>
+                        </group>
+                        <group string="Next Action">
+                            <field name="line_next_action_code"/>
+                            <field name="line_next_action_message"/>
+                            <field name="odoo_pair_preflight_status"/>
+                            <field name="odoo_pair_preflight_ready"/>
+                            <field name="safe_to_open_pair_preflight"/>
+                            <field name="safe_to_open_pair_import"/>
+                        </group>
+                        <group string="Safety">
+                            <group>
+                                <field name="reads_private_files"/>
+                                <field name="stores_full_private_paths"/>
+                                <field name="stores_private_file_names"/>
+                                <field name="stores_private_file_hashes"/>
+                            </group>
+                            <group>
+                                <field name="stores_source_rows"/>
+                                <field name="stores_row_values"/>
+                                <field name="stores_numeric_totals"/>
+                                <field name="stores_partner_names"/>
+                            </group>
+                            <group>
+                                <field name="creates_import_runs"/>
+                                <field name="creates_import_batches"/>
+                                <field name="creates_import_lines"/>
+                                <field name="automatic_fetch_enabled"/>
+                            </group>
+                            <group>
+                                <field name="can_import_now"/>
+                                <field name="can_clear_freshness_gate"/>
+                                <field name="can_publish_reports"/>
+                                <field name="can_post_journals"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_private_export_request_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.private.export.request.line.search</field>
+            <field name="model">l10n_am.external.private.export.request.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="receipt_id"/>
+                    <field name="dataset_owner"/>
+                    <field name="profile_id"/>
+                    <field name="import_kind"/>
+                    <field name="slot_status"/>
+                    <field name="line_next_action_code"/>
+                    <filter name="pending_export" string="Pending Export" domain="[('slot_status', '=', 'pending_private_export')]"/>
+                    <filter name="ready_for_review" string="Private Ready" domain="[('slot_status', '=', 'ready_for_guarded_import_review')]"/>
+                    <filter name="can_preflight" string="Can Pair Preflight" domain="[('safe_to_open_pair_preflight', '=', True)]"/>
+                    <filter name="can_import" string="Can Import Review" domain="[('safe_to_open_pair_import', '=', True)]"/>
+                    <filter name="safe_flags" string="No Unsafe Flags" domain="[('automatic_fetch_enabled', '=', False), ('stores_source_rows', '=', False), ('can_post_journals', '=', False)]"/>
+                    <group name="groupby">
+                        <filter name="group_receipt" string="Receipt" context="{'group_by': 'receipt_id'}"/>
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_kind" string="Import Kind" context="{'group_by': 'import_kind'}"/>
+                        <filter name="group_slot_status" string="Slot Status" context="{'group_by': 'slot_status'}"/>
+                        <filter name="group_next_action" string="Next Action" context="{'group_by': 'line_next_action_code'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_private_export_handoff_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.private.export.handoff.line.list</field>
+            <field name="model">l10n_am.external.private.export.handoff.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0"
+                      decoration-danger="unsafe_handoff"
+                      decoration-warning="missing_file_count &gt; 0"
+                      decoration-success="safe_to_open_pair_import">
+                    <field name="dataset_owner"/>
+                    <field name="profile_id"/>
+                    <field name="receipt_status"/>
+                    <field name="receipt_next_action_code"/>
+                    <field name="pair_next_action_code"/>
+                    <field name="private_file_request_count"/>
+                    <field name="pending_file_request_count"/>
+                    <field name="ready_file_request_count"/>
+                    <field name="supplied_file_count"/>
+                    <field name="missing_file_count"/>
+                    <field name="safe_to_open_pair_preflight"/>
+                    <field name="safe_to_open_pair_import"/>
+                    <field name="review_batch_count"/>
+                    <field name="unsafe_handoff"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_private_export_handoff_line_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.private.export.handoff.line.form</field>
+            <field name="model">l10n_am.external.private.export.handoff.line</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_open_receipt"
+                                type="object"
+                                string="Open Receipt"/>
+                        <button name="action_open_private_export_request_lines"
+                                type="object"
+                                string="Open File Requests"/>
+                        <button name="action_open_pair_readiness"
+                                type="object"
+                                string="Open Pair Readiness"
+                                invisible="not pair_line_id"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="receipt_id"/>
+                                <field name="canonical_export_request_id"/>
+                                <field name="profile_id"/>
+                                <field name="pair_line_id"/>
+                                <field name="dataset_owner"/>
+                                <field name="source_family"/>
+                                <field name="import_mode"/>
+                            </group>
+                            <group>
+                                <field name="receipt_status"/>
+                                <field name="receipt_next_action_code"/>
+                                <field name="pair_next_action_code"/>
+                                <field name="freshness_status"/>
+                                <field name="reporting_readiness_status"/>
+                                <field name="reporting_ready"/>
+                            </group>
+                        </group>
+                        <group string="Private Export Files">
+                            <group>
+                                <field name="required_file_count"/>
+                                <field name="supplied_file_count"/>
+                                <field name="missing_file_count"/>
+                                <field name="header_ready_count"/>
+                                <field name="sample_ready_count"/>
+                            </group>
+                            <group>
+                                <field name="private_file_request_count"/>
+                                <field name="pending_file_request_count"/>
+                                <field name="ready_file_request_count"/>
+                                <field name="private_export_pair_ready"/>
+                                <field name="odoo_pair_preflight_ready"/>
+                            </group>
+                        </group>
+                        <group string="Pair Readiness">
+                            <group>
+                                <field name="pair_contracts_ready"/>
+                                <field name="pair_manual_upload_ready"/>
+                                <field name="safe_to_open_pair_preflight"/>
+                                <field name="safe_to_open_pair_import"/>
+                                <field name="review_batch_count"/>
+                            </group>
+                            <group>
+                                <field name="pair_next_action_message"/>
+                                <field name="receipt_next_action"/>
+                            </group>
+                        </group>
+                        <group string="No Private Data / No Posting">
+                            <group>
+                                <field name="reads_private_files"/>
+                                <field name="stores_full_private_paths"/>
+                                <field name="stores_private_file_names"/>
+                                <field name="stores_private_file_hashes"/>
+                                <field name="stores_source_rows"/>
+                                <field name="stores_row_values"/>
+                                <field name="stores_numeric_totals"/>
+                                <field name="stores_partner_names"/>
+                            </group>
+                            <group>
+                                <field name="creates_import_runs"/>
+                                <field name="creates_import_batches"/>
+                                <field name="creates_import_lines"/>
+                                <field name="can_import_now"/>
+                                <field name="can_clear_freshness_gate"/>
+                                <field name="can_publish_reports"/>
+                                <field name="can_post_journals"/>
+                            </group>
+                            <group>
+                                <field name="automatic_fetch_enabled"/>
+                                <field name="network_fetch_attempted"/>
+                                <field name="stores_credentials"/>
+                                <field name="creates_odoo_accounting_records"/>
+                                <field name="unsafe_handoff"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_private_export_handoff_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.private.export.handoff.line.search</field>
+            <field name="model">l10n_am.external.private.export.handoff.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="dataset_owner"/>
+                    <field name="profile_id"/>
+                    <field name="receipt_status"/>
+                    <field name="receipt_next_action_code"/>
+                    <field name="pair_next_action_code"/>
+                    <filter name="waiting_exports" string="Waiting Exports" domain="[('receipt_next_action_code', '=', 'export_canonical_pair')]"/>
+                    <filter name="can_preflight" string="Can Pair Preflight" domain="[('safe_to_open_pair_preflight', '=', True)]"/>
+                    <filter name="can_import" string="Can Import Review" domain="[('safe_to_open_pair_import', '=', True)]"/>
+                    <filter name="safe" string="Safe" domain="[('unsafe_handoff', '=', False)]"/>
+                    <group name="groupby">
+                        <filter name="group_owner" string="Dataset Owner" context="{'group_by': 'dataset_owner'}"/>
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_receipt_action" string="Receipt Action" context="{'group_by': 'receipt_next_action_code'}"/>
+                        <filter name="group_pair_action" string="Pair Action" context="{'group_by': 'pair_next_action_code'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
         <record id="external_first_source_request_line_list" model="ir.ui.view">
             <field name="name">l10n_am.external.first.source.request.line.list</field>
             <field name="model">l10n_am.external.first.source.request.line</field>
@@ -817,6 +1403,8 @@
                 <list>
                     <field name="name"/>
                     <field name="run_id"/>
+                    <field name="private_export_receipt_id"/>
+                    <field name="pair_import_group_key"/>
                     <field name="import_kind"/>
                     <field name="profile_id"/>
                     <field name="company_id"/>
@@ -833,6 +1421,10 @@
                     <field name="classification_coverage_status"/>
                     <field name="unclassified_line_count"/>
                     <field name="validation_status"/>
+                    <field name="review_queue_status"/>
+                    <field name="review_next_action_code"/>
+                    <field name="ready_for_review_signoff"/>
+                    <field name="ready_for_read_only_confirmation"/>
                     <field name="state"/>
                 </list>
             </field>
@@ -856,6 +1448,8 @@
                             <group>
                                 <field name="name"/>
                                 <field name="run_id"/>
+                                <field name="private_export_receipt_id"/>
+                                <field name="pair_import_group_key"/>
                                 <field name="import_kind"/>
                                 <field name="profile_id"/>
                                 <field name="company_id"/>
@@ -876,6 +1470,13 @@
                             <field name="validation_status"/>
                             <field name="validation_basis"/>
                             <field name="validation_message"/>
+                        </group>
+                        <group string="Review Queue">
+                            <field name="review_queue_status"/>
+                            <field name="review_next_action_code"/>
+                            <field name="review_next_action_message"/>
+                            <field name="ready_for_review_signoff"/>
+                            <field name="ready_for_read_only_confirmation"/>
                         </group>
                         <group string="GL Document Diagnostics">
                             <field name="gl_document_balance_status"/>
@@ -921,6 +1522,38 @@
                         </notebook>
                     </sheet>
                 </form>
+            </field>
+        </record>
+
+        <record id="external_import_batch_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.import.batch.search</field>
+            <field name="model">l10n_am.external.import.batch</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="profile_id"/>
+                    <field name="import_kind"/>
+                    <field name="state"/>
+                    <field name="validation_status"/>
+                    <field name="mapping_coverage_status"/>
+                    <field name="classification_coverage_status"/>
+                    <field name="review_queue_status"/>
+                    <field name="review_next_action_code"/>
+                    <filter name="ready_for_review" string="Ready for Review" domain="[('ready_for_review_signoff', '=', True)]"/>
+                    <filter name="ready_for_confirmation" string="Ready for Confirmation" domain="[('ready_for_read_only_confirmation', '=', True)]"/>
+                    <filter name="needs_mapping" string="Needs Mapping" domain="[('review_queue_status', '=', 'needs_account_mapping')]"/>
+                    <filter name="needs_classification" string="Needs Classification" domain="[('review_queue_status', '=', 'needs_statement_classification')]"/>
+                    <filter name="needs_gl_balance" string="Needs GL Balance" domain="[('review_queue_status', '=', 'needs_gl_document_balance')]"/>
+                    <filter name="confirmed_read_only" string="Confirmed Read-Only" domain="[('review_queue_status', '=', 'confirmed_read_only')]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_kind" string="Import Kind" context="{'group_by': 'import_kind'}"/>
+                        <filter name="group_state" string="Batch State" context="{'group_by': 'state'}"/>
+                        <filter name="group_review_status" string="Review Status" context="{'group_by': 'review_queue_status'}"/>
+                        <filter name="group_next_action" string="Next Action" context="{'group_by': 'review_next_action_code'}"/>
+                        <filter name="group_period" string="Period End" context="{'group_by': 'period_end'}"/>
+                    </group>
+                </search>
             </field>
         </record>
 
@@ -1352,6 +1985,89 @@
             </field>
         </record>
 
+        <record id="external_adapter_contract_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.adapter.contract.list</field>
+            <field name="model">l10n_am.external.adapter.contract</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="name"/>
+                    <field name="source_family"/>
+                    <field name="import_kind"/>
+                    <field name="contract_status"/>
+                    <field name="delivery_method"/>
+                    <field name="file_format"/>
+                    <field name="required_header_count"/>
+                    <field name="supports_daily_import"/>
+                    <field name="supports_manual_upload"/>
+                    <field name="automatic_fetch_enabled"/>
+                    <field name="network_fetch_attempted"/>
+                    <field name="stores_credentials"/>
+                    <field name="posts_journals"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_adapter_contract_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.adapter.contract.form</field>
+            <field name="model">l10n_am.external.adapter.contract</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="source_family"/>
+                                <field name="import_kind"/>
+                                <field name="contract_status"/>
+                            </group>
+                            <group>
+                                <field name="delivery_method"/>
+                                <field name="file_format"/>
+                                <field name="import_wizard_model"/>
+                                <field name="required_header_count"/>
+                            </group>
+                        </group>
+                        <group string="Capability">
+                            <field name="supports_daily_import"/>
+                            <field name="supports_manual_upload"/>
+                            <field name="next_action"/>
+                        </group>
+                        <group string="Safety">
+                            <field name="automatic_fetch_enabled"/>
+                            <field name="network_fetch_attempted"/>
+                            <field name="stores_credentials"/>
+                            <field name="creates_odoo_accounting_records"/>
+                            <field name="posts_journals"/>
+                            <field name="clears_external_freshness_gate"/>
+                            <field name="safety_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_adapter_contract_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.adapter.contract.search</field>
+            <field name="model">l10n_am.external.adapter.contract</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="source_family"/>
+                    <field name="import_kind"/>
+                    <field name="contract_status"/>
+                    <filter name="manual_ready" string="Manual Upload Ready" domain="[('contract_status', '=', 'manual_upload_ready')]"/>
+                    <filter name="automatic_fetch" string="Automatic Fetch Enabled" domain="[('automatic_fetch_enabled', '=', True)]"/>
+                    <filter name="unsafe" string="Unsafe" domain="['|', '|', ('stores_credentials', '=', True), ('posts_journals', '=', True), ('creates_odoo_accounting_records', '=', True)]"/>
+                    <group name="groupby">
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                        <filter name="group_kind" string="Import Kind" context="{'group_by': 'import_kind'}"/>
+                        <filter name="group_status" string="Status" context="{'group_by': 'contract_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
         <record id="external_daily_import_adapter_line_list" model="ir.ui.view">
             <field name="name">l10n_am.external.daily.import.adapter.line.list</field>
             <field name="model">l10n_am.external.daily.import.adapter.line</field>
@@ -1365,6 +2081,10 @@
                     <field name="delivery_method"/>
                     <field name="file_format"/>
                     <field name="next_action_code"/>
+                    <field name="adapter_contract_id"/>
+                    <field name="adapter_contract_status"/>
+                    <field name="adapter_contract_required_header_count"/>
+                    <field name="adapter_contract_manual_upload_ready"/>
                     <field name="safe_to_prepare_file"/>
                     <field name="connector_contract_required"/>
                     <field name="automatic_fetch_enabled"/>
@@ -1386,6 +2106,10 @@
             <field name="arch" type="xml">
                 <form create="0" edit="0" delete="0">
                     <header>
+                        <button name="action_open_adapter_contract"
+                                type="object"
+                                string="Open Adapter Contract"
+                                invisible="not adapter_contract_id"/>
                         <button name="action_open_manual_import_wizard"
                                 type="object"
                                 string="Open Import Wizard"
@@ -1416,6 +2140,13 @@
                             <field name="next_action_message"/>
                             <field name="checklist_action_status"/>
                             <field name="runbook_next_action_code"/>
+                        </group>
+                        <group string="Adapter Contract">
+                            <field name="adapter_contract_id"/>
+                            <field name="adapter_contract_status"/>
+                            <field name="adapter_contract_required_header_count"/>
+                            <field name="adapter_contract_manual_upload_ready"/>
+                            <field name="adapter_contract_automatic_fetch_enabled"/>
                         </group>
                         <group string="Source And Package Coverage">
                             <group>
@@ -1458,8 +2189,11 @@
                     <field name="adapter_kind"/>
                     <field name="next_action_code"/>
                     <field name="freshness_status"/>
+                    <field name="adapter_contract_id"/>
+                    <field name="adapter_contract_status"/>
                     <filter name="collect_answers" string="Collect Answers" domain="[('next_action_code', '=', 'collect_source_answers')]"/>
                     <filter name="manual_ready" string="Manual Upload Ready" domain="[('next_action_code', '=', 'manual_upload_ready')]"/>
+                    <filter name="contract_manual_ready" string="Contract Manual Ready" domain="[('adapter_contract_manual_upload_ready', '=', True)]"/>
                     <filter name="connector_contract" string="Connector Contract" domain="[('connector_contract_required', '=', True)]"/>
                     <filter name="safe_to_prepare" string="Safe to Prepare" domain="[('safe_to_prepare_file', '=', True)]"/>
                     <filter name="automatic_fetch_enabled" string="Automatic Fetch Enabled" domain="[('automatic_fetch_enabled', '=', True)]"/>
@@ -1470,6 +2204,161 @@
                         <filter name="group_import_kind" string="Import Kind" context="{'group_by': 'import_kind'}"/>
                         <filter name="group_adapter_kind" string="Adapter Kind" context="{'group_by': 'adapter_kind'}"/>
                         <filter name="group_next_action" string="Next Action" context="{'group_by': 'next_action_code'}"/>
+                        <filter name="group_contract_status" string="Contract Status" context="{'group_by': 'adapter_contract_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_daily_import_pair_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.import.pair.line.list</field>
+            <field name="model">l10n_am.external.daily.import.pair.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="profile_id"/>
+                    <field name="company_id"/>
+                    <field name="source_family"/>
+                    <field name="pair_next_action_code"/>
+                    <field name="pair_contracts_ready"/>
+                    <field name="pair_manual_upload_ready"/>
+                    <field name="safe_to_open_pair_preflight"/>
+                    <field name="safe_to_open_pair_import"/>
+                    <field name="latest_private_export_receipt_id"/>
+                    <field name="private_receipt_status"/>
+                    <field name="private_receipt_next_action_code"/>
+                    <field name="private_export_pair_ready"/>
+                    <field name="odoo_pair_preflight_ready"/>
+                    <field name="private_review_batch_count"/>
+                    <field name="suggested_period_start"/>
+                    <field name="suggested_period_end"/>
+                    <field name="freshness_status"/>
+                    <field name="reporting_readiness_status"/>
+                    <field name="pair_next_action_message"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_daily_import_pair_line_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.import.pair.line.form</field>
+            <field name="model">l10n_am.external.daily.import.pair.line</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_open_private_export_receipt"
+                                type="object"
+                                string="Open Private Receipt"
+                                invisible="not latest_private_export_receipt_id"/>
+                        <button name="action_open_pair_preflight_wizard"
+                                type="object"
+                                string="Open Pair Preflight"
+                                class="oe_highlight"
+                                invisible="not safe_to_open_pair_preflight"/>
+                        <button name="action_open_pair_import_wizard"
+                                type="object"
+                                string="Open Pair Import Review"
+                                class="oe_highlight"
+                                invisible="not safe_to_open_pair_import"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="profile_id"/>
+                                <field name="source_name"/>
+                                <field name="company_id"/>
+                                <field name="source_family"/>
+                                <field name="import_mode"/>
+                                <field name="expected_import_frequency"/>
+                            </group>
+                            <group>
+                                <field name="pair_next_action_code"/>
+                                <field name="pair_next_action_message"/>
+                                <field name="suggested_period_start"/>
+                                <field name="suggested_period_end"/>
+                            </group>
+                        </group>
+                        <group string="TB/GL Adapter Contracts">
+                            <group>
+                                <field name="trial_balance_adapter_id"/>
+                                <field name="trial_balance_contract_id"/>
+                                <field name="trial_balance_required_header_count"/>
+                                <field name="trial_balance_manual_upload_ready"/>
+                            </group>
+                            <group>
+                                <field name="general_ledger_adapter_id"/>
+                                <field name="general_ledger_contract_id"/>
+                                <field name="general_ledger_required_header_count"/>
+                                <field name="general_ledger_manual_upload_ready"/>
+                            </group>
+                            <group>
+                                <field name="pair_contracts_ready"/>
+                                <field name="pair_manual_upload_ready"/>
+                                <field name="safe_to_open_pair_preflight"/>
+                                <field name="safe_to_open_pair_import"/>
+                            </group>
+                        </group>
+                        <group string="Private Export Receipt">
+                            <group>
+                                <field name="latest_private_export_receipt_id"/>
+                                <field name="private_receipt_status"/>
+                                <field name="private_receipt_next_action_code"/>
+                                <field name="private_export_pair_ready"/>
+                            </group>
+                            <group>
+                                <field name="odoo_pair_preflight_status"/>
+                                <field name="odoo_pair_preflight_ready"/>
+                                <field name="private_review_batch_count"/>
+                            </group>
+                        </group>
+                        <group string="Runbook And Reporting">
+                            <group>
+                                <field name="runbook_next_action_code"/>
+                                <field name="checklist_action_status"/>
+                                <field name="freshness_status"/>
+                            </group>
+                            <group>
+                                <field name="reporting_readiness_status"/>
+                                <field name="reporting_ready"/>
+                            </group>
+                        </group>
+                        <group string="Safety">
+                            <field name="automatic_fetch_enabled"/>
+                            <field name="network_fetch_attempted"/>
+                            <field name="stores_credentials"/>
+                            <field name="creates_odoo_accounting_records"/>
+                            <field name="posts_journals"/>
+                            <field name="clears_external_freshness_gate"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_daily_import_pair_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.import.pair.line.search</field>
+            <field name="model">l10n_am.external.daily.import.pair.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="source_family"/>
+                    <field name="pair_next_action_code"/>
+                    <field name="private_receipt_status"/>
+                    <field name="private_receipt_next_action_code"/>
+                    <field name="freshness_status"/>
+                    <field name="reporting_readiness_status"/>
+                    <filter name="pair_contracts_ready" string="Pair Contracts Ready" domain="[('pair_contracts_ready', '=', True)]"/>
+                    <filter name="preflight_ready" string="Can Preflight" domain="[('safe_to_open_pair_preflight', '=', True)]"/>
+                    <filter name="import_ready" string="Can Import Review" domain="[('safe_to_open_pair_import', '=', True)]"/>
+                    <filter name="private_receipt" string="Has Private Receipt" domain="[('latest_private_export_receipt_id', '!=', False)]"/>
+                    <filter name="waiting_private_exports" string="Waiting Private Exports" domain="[('private_receipt_next_action_code', '=', 'export_canonical_pair')]"/>
+                    <filter name="run_pair_preflight" string="Run Pair Preflight" domain="[('pair_next_action_code', '=', 'run_pair_preflight')]"/>
+                    <filter name="guarded_import" string="Guarded Import" domain="[('pair_next_action_code', '=', 'run_guarded_pair_import')]"/>
+                    <filter name="safe_flags" string="No Unsafe Flags" domain="[('automatic_fetch_enabled', '=', False), ('network_fetch_attempted', '=', False), ('stores_credentials', '=', False), ('posts_journals', '=', False)]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                        <filter name="group_next_action" string="Pair Next Action" context="{'group_by': 'pair_next_action_code'}"/>
+                        <filter name="group_private_receipt" string="Private Receipt Status" context="{'group_by': 'private_receipt_status'}"/>
+                        <filter name="group_reporting" string="Reporting Readiness" context="{'group_by': 'reporting_readiness_status'}"/>
                     </group>
                 </search>
             </field>
@@ -1793,6 +2682,34 @@
             <field name="search_view_id" ref="external_onboarding_package_search"/>
         </record>
 
+        <record id="external_canonical_export_request_action" model="ir.actions.act_window">
+            <field name="name">Canonical Export Requests</field>
+            <field name="res_model">l10n_am.external.canonical.export.request</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_canonical_export_request_search"/>
+        </record>
+
+        <record id="external_private_export_receipt_action" model="ir.actions.act_window">
+            <field name="name">Private Export Receipts</field>
+            <field name="res_model">l10n_am.external.private.export.receipt</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_private_export_receipt_search"/>
+        </record>
+
+        <record id="external_private_export_request_line_action" model="ir.actions.act_window">
+            <field name="name">Private Export File Requests</field>
+            <field name="res_model">l10n_am.external.private.export.request.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_private_export_request_line_search"/>
+        </record>
+
+        <record id="external_private_export_handoff_line_action" model="ir.actions.act_window">
+            <field name="name">Private Export Handoff Queue</field>
+            <field name="res_model">l10n_am.external.private.export.handoff.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_private_export_handoff_line_search"/>
+        </record>
+
         <record id="external_first_source_request_line_action" model="ir.actions.act_window">
             <field name="name">External First Source Requests</field>
             <field name="res_model">l10n_am.external.first.source.request.line</field>
@@ -1824,6 +2741,7 @@
             <field name="name">External Import Batches</field>
             <field name="res_model">l10n_am.external.import.batch</field>
             <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_import_batch_search"/>
         </record>
 
         <record id="external_import_line_action" model="ir.actions.act_window">
@@ -1881,11 +2799,25 @@
             <field name="search_view_id" ref="external_daily_import_runbook_line_search"/>
         </record>
 
+        <record id="external_adapter_contract_action" model="ir.actions.act_window">
+            <field name="name">Source Adapter Contracts</field>
+            <field name="res_model">l10n_am.external.adapter.contract</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_adapter_contract_search"/>
+        </record>
+
         <record id="external_daily_import_adapter_line_action" model="ir.actions.act_window">
             <field name="name">Daily Import Adapter Queue</field>
             <field name="res_model">l10n_am.external.daily.import.adapter.line</field>
             <field name="view_mode">list,form</field>
             <field name="search_view_id" ref="external_daily_import_adapter_line_search"/>
+        </record>
+
+        <record id="external_daily_import_pair_line_action" model="ir.actions.act_window">
+            <field name="name">Daily TB/GL Pair Readiness</field>
+            <field name="res_model">l10n_am.external.daily.import.pair.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_daily_import_pair_line_search"/>
         </record>
 
         <record id="external_balance_sheet_line_action" model="ir.actions.act_window">
@@ -1946,48 +2878,84 @@
                   action="external_onboarding_package_action"
                   groups="account.group_account_readonly"
                   sequence="8"/>
+        <menuitem id="external_canonical_export_request_menu"
+                  name="Canonical Export Requests"
+                  parent="external_finance_menu"
+                  action="external_canonical_export_request_action"
+                  groups="account.group_account_readonly"
+                  sequence="9"/>
+        <menuitem id="external_private_export_receipt_menu"
+                  name="Private Export Receipts"
+                  parent="external_finance_menu"
+                  action="external_private_export_receipt_action"
+                  groups="account.group_account_readonly"
+                  sequence="10"/>
+        <menuitem id="external_private_export_handoff_line_menu"
+                  name="Private Export Handoff Queue"
+                  parent="external_finance_menu"
+                  action="external_private_export_handoff_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="10"/>
+        <menuitem id="external_private_export_request_line_menu"
+                  name="Private Export File Requests"
+                  parent="external_finance_menu"
+                  action="external_private_export_request_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="11"/>
         <menuitem id="external_first_source_request_line_menu"
                   name="First Source Requests"
                   parent="external_finance_menu"
                   action="external_first_source_request_line_action"
                   groups="account.group_account_readonly"
-                  sequence="9"/>
+                  sequence="12"/>
         <menuitem id="external_source_answer_import_wizard_menu"
                   name="Import Answer Template"
                   parent="external_finance_menu"
                   action="source_answer_import_wizard_action"
                   groups="account.group_account_readonly"
-                  sequence="10"/>
+                  sequence="13"/>
         <menuitem id="external_source_intake_menu"
                   name="Source Intake"
                   parent="external_finance_menu"
                   action="external_source_intake_action"
                   groups="account.group_account_readonly"
-                  sequence="11"/>
+                  sequence="13"/>
         <menuitem id="external_source_profile_menu"
                   name="Source Profiles"
                   parent="external_finance_menu"
                   action="external_source_profile_action"
                   groups="account.group_account_readonly"
-                  sequence="12"/>
+                  sequence="14"/>
+        <menuitem id="file_pair_preflight_wizard_menu"
+                  name="Preflight TB/GL Pair"
+                  parent="external_finance_menu"
+                  action="file_pair_preflight_wizard_action"
+                  groups="account.group_account_readonly"
+                  sequence="15"/>
+        <menuitem id="file_pair_import_wizard_menu"
+                  name="Import TB/GL Pair"
+                  parent="external_finance_menu"
+                  action="file_pair_import_wizard_action"
+                  groups="account.group_account_readonly"
+                  sequence="16"/>
         <menuitem id="external_column_map_menu"
                   name="Column Mappings"
                   parent="external_finance_menu"
                   action="external_column_map_action"
                   groups="account.group_account_readonly"
-                  sequence="12"/>
+                  sequence="17"/>
         <menuitem id="external_account_map_menu"
                   name="Account Mappings"
                   parent="external_finance_menu"
                   action="external_account_map_action"
                   groups="account.group_account_readonly"
-                  sequence="15"/>
+                  sequence="18"/>
         <menuitem id="external_import_run_menu"
                   name="Import Runs"
                   parent="external_finance_menu"
                   action="external_import_run_action"
                   groups="account.group_account_readonly"
-                  sequence="18"/>
+                  sequence="19"/>
         <menuitem id="trial_balance_import_menu"
                   name="Import Trial Balance"
                   parent="external_finance_menu"
@@ -2030,18 +2998,30 @@
                   action="external_daily_import_runbook_line_action"
                   groups="account.group_account_readonly"
                   sequence="44"/>
+        <menuitem id="external_adapter_contract_menu"
+                  name="Source Adapter Contracts"
+                  parent="external_finance_menu"
+                  action="external_adapter_contract_action"
+                  groups="account.group_account_readonly"
+                  sequence="45"/>
         <menuitem id="external_daily_import_adapter_line_menu"
                   name="Daily Import Adapter Queue"
                   parent="external_finance_menu"
                   action="external_daily_import_adapter_line_action"
                   groups="account.group_account_readonly"
-                  sequence="45"/>
+                  sequence="46"/>
+        <menuitem id="external_daily_import_pair_line_menu"
+                  name="Daily TB/GL Pair Readiness"
+                  parent="external_finance_menu"
+                  action="external_daily_import_pair_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="46"/>
         <menuitem id="external_daily_import_checklist_line_menu"
                   name="Daily Import Checklist"
                   parent="external_finance_menu"
                   action="external_daily_import_checklist_line_action"
                   groups="account.group_account_readonly"
-                  sequence="46"/>
+                  sequence="47"/>
         <menuitem id="external_balance_sheet_line_menu"
                   name="Balance Sheet"
                   parent="external_finance_menu"

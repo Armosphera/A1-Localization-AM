@@ -38,6 +38,14 @@ SRC_REVIEW_KEYS = {
     "approval_status",
 }
 
+TAX_MAPPING_APPROVAL_VALUES = {
+    "approved_for_pilot",
+}
+
+SRC_EINVOICE_REVIEW_APPROVAL_VALUES = {
+    "approved_for_pilot",
+}
+
 
 def _value_present(value) -> bool:
     if value is None:
@@ -116,6 +124,8 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         "evidence_present": False,
         "owner_notes_present": False,
         "approval_status_present": False,
+        "approval_status_allows_tax_mapping_approval": False,
+        "approval_status_allows_src_einvoice_review": False,
         "src_references_present": False,
         "approved_mapping_rows_present": False,
         "rate_confirmation_count": 0,
@@ -182,6 +192,9 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
     evidence_present = _value_present(answer_template.get("evidence"))
     owner_notes_present = _value_present(answer_template.get("owner_notes"))
     approval_status_present = _value_present(answers.get("approval_status"))
+    approval_status = _text(answers.get("approval_status"))
+    approval_status_allows_tax_mapping_approval = approval_status in TAX_MAPPING_APPROVAL_VALUES
+    approval_status_allows_src_einvoice_review = approval_status in SRC_EINVOICE_REVIEW_APPROVAL_VALUES
     src_references_present = _value_present(answers.get("src_reference_urls"))
     approved_mapping_rows_present = _value_present(answers.get("approved_mapping_rows"))
     rate_keys = {
@@ -208,12 +221,14 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         and approved_mapping_rows_present
         and rate_confirmation_count == len(rate_keys)
         and approval_status_present
+        and approval_status_allows_tax_mapping_approval
     )
     ready_for_src_einvoice_review = (
         ready_for_cpa_src_review
         and not src_missing
         and src_references_present
         and approval_status_present
+        and approval_status_allows_src_einvoice_review
     )
 
     return {
@@ -233,6 +248,8 @@ def validate_payload(payload_text: str, expected_packet: dict) -> dict:
         "evidence_present": evidence_present,
         "owner_notes_present": owner_notes_present,
         "approval_status_present": approval_status_present,
+        "approval_status_allows_tax_mapping_approval": approval_status_allows_tax_mapping_approval,
+        "approval_status_allows_src_einvoice_review": approval_status_allows_src_einvoice_review,
         "src_references_present": src_references_present,
         "approved_mapping_rows_present": approved_mapping_rows_present,
         "rate_confirmation_count": rate_confirmation_count,
@@ -264,6 +281,14 @@ def render_markdown(result: dict) -> str:
         ),
         f"Evidence present: `{str(result['evidence_present']).lower()}`",
         f"Approval status present: `{str(result['approval_status_present']).lower()}`",
+        (
+            "Approval status allows tax mapping approval: "
+            f"`{str(result['approval_status_allows_tax_mapping_approval']).lower()}`"
+        ),
+        (
+            "Approval status allows SRC e-invoice review: "
+            f"`{str(result['approval_status_allows_src_einvoice_review']).lower()}`"
+        ),
         f"Ready for CPA/SRC review: `{str(result['ready_for_cpa_src_review']).lower()}`",
         (
             "Ready for tax mapping approval review: "

@@ -12,18 +12,14 @@
       "primary_copilot_path": "",
       "proxy_contract_status": ""
     },
-    "blocking_gates": [
-      "ai_rag_activation_gate"
-    ],
+    "blocking_gates": [],
     "decision_id": "ai_copilot_path",
     "evidence": "",
     "owner_notes": "",
     "source_kind": "operator_supplied",
-    "title": "Choose Enterprise AI bridge or Community RAG fallback"
+    "title": "Choose Enterprise AI bridge or Community RAG primary path"
   },
-  "blocking_gates": [
-    "ai_rag_activation_gate"
-  ],
+  "blocking_gates": [],
   "decision_id": "ai_copilot_path",
   "filled_answer_count": 0,
   "gate_names": [
@@ -31,14 +27,14 @@
     "ai_copilot_request_gate",
     "ai_rag_activation_gate"
   ],
-  "generated_at": "2026-07-04T03:43:36.138599+00:00",
+  "generated_at": "2026-07-04T12:03:14.143032+00:00",
   "live_evidence": {
     "ai_backends": {
-      "model_calls_allowed": "0",
+      "model_calls_allowed": "2",
       "query_ok": true,
-      "ready": "0",
-      "ready_embedding": "0",
-      "ready_generation": "0",
+      "ready": "2",
+      "ready_embedding": "1",
+      "ready_generation": "1",
       "total": "10"
     },
     "ai_copilot_guardrail_proof": {
@@ -51,25 +47,25 @@
       "latest_crawl_attempted": "false",
       "latest_detected_language": "hy",
       "latest_filing_submission_attempted": "false",
-      "latest_id": "2",
+      "latest_id": "11",
       "latest_index_attempted": "false",
       "latest_journal_posting_attempted": "false",
       "latest_model_calls_attempted": "false",
-      "latest_named_source_count": "4",
+      "latest_named_source_count": "5",
       "latest_official_source_order_confirmed": "true",
-      "latest_ready_embedding_backend_count": "0",
-      "latest_ready_generation_backend_count": "0",
-      "latest_ready_source_count": "0",
+      "latest_ready_embedding_backend_count": "1",
+      "latest_ready_generation_backend_count": "1",
+      "latest_ready_source_count": "1",
       "latest_request_count_delta": "0",
-      "latest_request_state": "blocked",
+      "latest_request_state": "ready",
       "latest_response_count_delta": "0",
-      "latest_source_count": "4",
+      "latest_source_count": "5",
       "latest_state": "passed",
       "latest_temporary_requests_created": "1",
       "latest_tool_call_count_delta": "0",
-      "passed": "1",
+      "passed": "2",
       "query_ok": true,
-      "total": "1"
+      "total": "2"
     },
     "ai_copilot_requests": {
       "blocked": "1",
@@ -79,32 +75,32 @@
       "latest_index_attempted": "false",
       "latest_journal_posting_attempted": "false",
       "latest_model_calls_attempted": "false",
-      "latest_ready_embedding_backend_count": "0",
-      "latest_ready_generation_backend_count": "0",
-      "latest_ready_source_count": "0",
-      "latest_state": "blocked",
+      "latest_ready_embedding_backend_count": "1",
+      "latest_ready_generation_backend_count": "1",
+      "latest_ready_source_count": "1",
+      "latest_state": "ready",
       "query_ok": true,
-      "ready": "0",
-      "total": "1"
+      "ready": "1",
+      "total": "2"
     },
     "ai_provider_policies": {
-      "blocked": "1",
+      "blocked": "0",
       "latest_accounting_record_mutation_allowed": "false",
-      "latest_backend_policy_status": "blocked",
+      "latest_backend_policy_status": "ready_for_model_calls",
       "latest_crawl_attempted": "false",
       "latest_credentials_stored": "false",
       "latest_filing_submission_allowed": "false",
       "latest_index_attempted": "false",
       "latest_journal_posting_allowed": "false",
       "latest_model_calls_attempted": "false",
-      "latest_ready_embedding_backend_count": "0",
+      "latest_ready_embedding_backend_count": "1",
       "latest_ready_enterprise_backend_count": "0",
-      "latest_ready_generation_backend_count": "0",
-      "latest_ready_source_count": "0",
-      "latest_source_policy_status": "blocked",
-      "latest_state": "blocked",
+      "latest_ready_generation_backend_count": "1",
+      "latest_ready_source_count": "1",
+      "latest_source_policy_status": "ready_for_ingestion",
+      "latest_state": "ready_for_activation",
       "query_ok": true,
-      "ready_for_activation": "0",
+      "ready_for_activation": "1",
       "ready_metadata_only": "0",
       "total": "1"
     },
@@ -144,39 +140,39 @@
     },
     "ai_source_approval_packets": {
       "accounting_record_mutation_allowed": "0",
-      "applied_to_source": "0",
+      "applied_to_source": "1",
       "blocked": "4",
       "crawl_attempted": "0",
-      "crawl_policy_enabled": "0",
+      "crawl_policy_enabled": "1",
       "credentials_stored": "0",
-      "distinct_sources": "4",
+      "distinct_sources": "5",
       "filing_submission_allowed": "0",
       "index_attempted": "0",
-      "index_policy_enabled": "0",
+      "index_policy_enabled": "1",
       "journal_posting_allowed": "0",
-      "legal_approved": "0",
+      "legal_approved": "1",
       "model_calls_attempted": "0",
-      "owner_approved": "0",
+      "owner_approved": "1",
       "query_ok": true,
       "ready_for_source_update": "0",
-      "robots_allowed": "0",
-      "source_write_applied": "0",
-      "storage_enabled": "0",
-      "total": "4"
+      "robots_allowed": "1",
+      "source_write_applied": "1",
+      "storage_enabled": "1",
+      "total": "5"
     },
     "ai_sources": {
-      "approved": "0",
-      "crawl_allowed": "0",
-      "index_allowed": "0",
+      "approved": "1",
+      "crawl_allowed": "1",
+      "index_allowed": "1",
       "query_ok": true,
-      "ready": "0",
-      "total": "4"
+      "ready": "1",
+      "total": "5"
     },
-    "decision_board_status_summary": "first_external_source:blocked,chart_approval:blocked,enterprise_ai_path:blocked,rag_source_policy:blocked,tax_einvoice_scope:blocked,answer_body_storage:blocked",
-    "decision_board_summary": "AI provider policies: 1; latest=blocked; source/backend policy=blocked/blocked; ready sources/embedding/generation/enterprise=0/0/0/0; copilot requests=1; latest request=blocked; model/crawl/index attempts=false/false/false; guardrail=passed language=hy; guardrail cleanup=true; RAG sample=passed; fallback embedding=Metric-AI/armenian-text-embeddings-2-base; fallback generation=Tweeties/tweety-7b-armenian-v24a; ready AI sources/backends=0/0; next: choose_enterprise_bridge_or_community_rag_fallback"
+    "decision_board_status_summary": "first_external_source:blocked,chart_approval:blocked,enterprise_ai_path:ready_for_review,rag_source_policy:blocked,tax_einvoice_scope:blocked,hayhashvapah_mcp_connector_contract:blocked,answer_body_storage:ready_for_review",
+    "decision_board_summary": "AI provider policies: 1; latest=ready_for_activation; source/backend policy=ready_for_ingestion/ready_for_model_calls; ready sources/embedding/generation/enterprise=1/1/1/0; copilot requests=2; latest request=ready; model/crawl/index attempts=false/false/false; guardrail=passed language=hy; guardrail cleanup=true; RAG sample=passed; fallback embedding=Metric-AI/armenian-text-embeddings-2-base; fallback generation=Tweeties/tweety-7b-armenian-v24a; ready AI sources/backends=1/2; next: community_rag_primary_selected_provider_activation_blocked"
   },
-  "overall_status": "development_ready_blocked_by_owner_gates",
-  "question": "Do we have lawful Odoo Enterprise/Odoo Online AI access for this project, or should the open-source Armenian RAG fallback stay primary?",
+  "overall_status": "failed",
+  "question": "Do we have lawful Odoo Enterprise/Odoo Online AI access for this project, or should the open-source Armenian RAG path stay primary?",
   "questions": [
     {
       "answer_kind": "selection_or_reference",
@@ -220,10 +216,10 @@
     },
     {
       "answer_kind": "selection",
-      "example_answer": "community_rag_fallback",
-      "guidance": "Use enterprise_bridge, community_rag_fallback, hybrid_review, or blocked.",
+      "example_answer": "community_rag_primary",
+      "guidance": "Use enterprise_bridge, community_rag_primary, community_rag_fallback, hybrid_review, or blocked.",
       "key": "primary_copilot_path",
-      "question": "Which path should be primary: Enterprise bridge, Community RAG fallback, or hybrid review?",
+      "question": "Which path should be primary: Enterprise bridge, Community RAG primary, or hybrid review?",
       "required_for_community_rag": true,
       "required_for_enterprise_bridge": true,
       "sequence": 14
@@ -259,7 +255,7 @@
       "sequence": 17
     }
   ],
-  "recommended_default": "community_rag_fallback_until_enterprise_contract_confirmed",
+  "recommended_default": "community_rag_primary",
   "required_evidence": "Provider policy approval, credential policy, and either Enterprise bridge access or approved local/open-source embedding and generation backends.",
   "safe_next_action": "Leave model calls blocked until owner/provider policy approval is recorded.",
   "safety": {
@@ -282,7 +278,7 @@
     "stores_filled_answer_bodies": false
   },
   "source_kind": "operator_supplied",
-  "source_owner_decision_packet_generated_at": "2026-07-04T03:43:36.138398+00:00",
-  "source_sync_check_generated_at": "2026-07-04T03:34:59.283490+00:00",
-  "title": "Choose Enterprise AI bridge or Community RAG fallback"
+  "source_owner_decision_packet_generated_at": "2026-07-04T12:03:14.142843+00:00",
+  "source_sync_check_generated_at": "2026-07-04T12:02:30.346714+00:00",
+  "title": "Choose Enterprise AI bridge or Community RAG primary path"
 }
