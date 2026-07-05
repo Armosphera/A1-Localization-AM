@@ -171,6 +171,19 @@ def build_packet(root: Path) -> dict:
             "canonical_tb_gl_ready": canonical_ready,
             "header_review_selected_file_count": int(header_summary.get("selected_file_count") or 0),
             "header_reviewed_file_count": int(header_summary.get("reviewed_file_count") or 0),
+            "header_review_legacy_xls_file_count": int(header_summary.get("legacy_xls_file_count") or 0),
+            "header_review_legacy_xls_reviewed_file_count": int(
+                header_summary.get("legacy_xls_reviewed_file_count") or 0
+            ),
+            "header_review_legacy_xls_skipped_file_count": int(
+                header_summary.get("legacy_xls_skipped_file_count") or 0
+            ),
+            "header_review_legacy_xls_unreviewed_unskipped_count": int(
+                header_summary.get("legacy_xls_unreviewed_unskipped_count") or 0
+            ),
+            "header_review_legacy_xls_coverage_complete": bool(
+                header_summary.get("legacy_xls_coverage_complete")
+            ),
             "header_review_legacy_conversion_success_count": int(header_summary.get("legacy_conversion_success_count") or 0),
             "header_review_legacy_conversion_attempted_count": int(header_summary.get("legacy_conversion_attempted_count") or 0),
             "header_trial_balance_wizard_parse_ready_count": int(header_summary.get("trial_balance_wizard_parse_ready_count") or 0),
@@ -259,6 +272,10 @@ def render_markdown(packet: dict) -> str:
         f"Probable TB/GL exports: `{summary['probable_trial_balance_export_count']}` / `{summary['probable_general_ledger_export_count']}`",
         f"Header review status: `{packet.get('header_review_status') or 'none'}`",
         f"Header-reviewed files: `{summary.get('header_reviewed_file_count', 0)}`",
+        f"Legacy XLS coverage complete: `{str(summary.get('header_review_legacy_xls_coverage_complete')).lower()}` "
+        f"(`{summary.get('header_review_legacy_xls_reviewed_file_count', 0)}` reviewed, "
+        f"`{summary.get('header_review_legacy_xls_skipped_file_count', 0)}` skipped, "
+        f"`{summary.get('header_review_legacy_xls_unreviewed_unskipped_count', 0)}` unaccounted)",
         f"Header TB/GL wizard-ready: `{summary.get('header_trial_balance_wizard_parse_ready_count', 0)}` / `{summary.get('header_general_ledger_wizard_parse_ready_count', 0)}`",
         f"Header TB/GL full-ready: `{summary.get('header_trial_balance_full_statement_ready_count', 0)}` / `{summary.get('header_general_ledger_full_statement_ready_count', 0)}`",
         f"Can import now: `{str(summary['can_import_now']).lower()}`",

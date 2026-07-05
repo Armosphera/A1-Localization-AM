@@ -14,7 +14,7 @@ import hashlib
 import json
 import re
 
-from odoo import _, api, fields, models
+from odoo import _, api, fields, models, tools
 from odoo.exceptions import UserError, ValidationError
 
 
@@ -42,15 +42,27 @@ PRIVATE_HAYHASHVAPAH_SUITE_APP_REPO_URL = "https://github.com/Armosphera/A1-Suit
 PRIVATE_HAYHASHVAPAH_SUITE_APP_REF = "Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1"
 PRIVATE_HAYHASHVAPAH_SUITE_APP_PATH = "apps/hayhashvapah"
 PRIVATE_HAYHASHVAPAH_SUITE_APP_TREE_PATH_COUNT = 1139
-PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT = 27
-GITHUB_DISCOVERY_OBSERVED_AT = "2026-07-04"
+PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT = 28
+GITHUB_DISCOVERY_OBSERVED_AT = "2026-07-05"
 GITHUB_DISCOVERY_AUTH_ACCOUNT = "Armosphera"
 GITHUB_DISCOVERY_OWNER_SCOPE = "SamStep74, Armosphera"
 GITHUB_DISCOVERY_METHOD = "authenticated gh repo list/search/code/tree probes"
 GITHUB_DISCOVERY_VISIBLE_REPO_COUNTS = (
-    "SamStep74 visible repos: 10; Armosphera visible repos: 20 "
-    "(8 private, 12 public) with current GitHub auth."
+    "Live gh metadata refresh visible repositories: 30 total "
+    "(22 public, 8 private); SamStep74 visible repos: 10; "
+    "SamStep74 bounded HayHashvapah product candidates remain 5 "
+    "(4 private, 1 public); Armosphera visible repos: 20 "
+    "(8 private, 12 public); path probes resolved 6/6 with 0 MCP paths."
 )
+SAMSTEP74_HAYHASHVAPAH_APP_REPO_URL = "https://github.com/SamStep74/HayHashvapah-iOS-iPadOS-macOS"
+SAMSTEP74_HAYHASHVAPAH_APP_REF = "SamStep74/HayHashvapah-iOS-iPadOS-macOS@main"
+SAMSTEP74_HAYHASHVAPAH_ACCESS_NOTES = "\n".join((
+    "GitHub App repository search can see private SamStep74 HayHashvapah candidates: HayHashvapah-iOS-iPadOS-macOS, A1-SMB-HH-HY, A1-HH-Android, and A1-SMB-HH-HY-MAX.",
+    "Connector fetch read README metadata for SamStep74/HayHashvapah-iOS-iPadOS-macOS, A1-SMB-HH-HY, and A1-SMB-HH-HY-MAX.",
+    "Local gh auth account Armosphera could not clone the SamStep74 private repositories, so file-tree/server-path proof remains unavailable.",
+    "GitHub code search hit API rate limit during broader Armosphera MCP search; no exact standalone MCP server path was verified.",
+    "Treat visible product evidence as access preflight only until exact repo/ref/server path or approved API adapter contract is supplied.",
+))
 GITHUB_DISCOVERY_DIRECT_MCP_PROBES = "\n".join((
     "SamStep74/hayhashvapah-mcp: repository_not_resolved",
     "SamStep74/hayhashvapah_mcp: repository_not_resolved",
@@ -65,12 +77,22 @@ GITHUB_DISCOVERY_CODE_SEARCH_SUMMARY = "\n".join((
     "mcp repo:Armosphera/A1-SMB-HH-HY-MAX: 0 explicit MCP hits",
     "Armosphera/A1-SMB-HH-HY-MAX tree read: 302 blob paths; 0 MCP paths",
     "Armosphera/A1-SMB-HH-HY-MAX direct file read: env exposes mock/tiknik/signum provider config and egress guard",
-    "Armosphera/A1-Suite-Local-MAX tree read: apps/hayhashvapah product integration paths visible; no MCP server path",
+    "Armosphera/A1-Suite-Local-MAX tree read: 1139 paths; 28 HayHashvapah product paths; no MCP server path",
     "Armosphera/A1-SMB-CRM-HY-MAX tree read: 214 blob paths; 56 integration paths; config-vault/OAuth registry patterns are reference-only",
-    "Armosphera/A1-Platform-MAX tree read: 53 blob paths; 2 integration/product paths; 0 HayHashvapah paths; 0 MCP paths",
+    "Armosphera/A1-Platform-MAX tree read: 75 paths; 2 integration/product paths; 0 HayHashvapah paths; 0 MCP paths",
 ))
 PRIVATE_HAYHASHVAPAH_APP_TREE_PATH_COUNT = 302
 PRIVATE_HAYHASHVAPAH_APP_MCP_CODE_HIT_COUNT = 0
+PRIVATE_HAYHASHVAPAH_APP_RUNTIME_FRAMEWORK = "Fastify TypeScript API"
+PRIVATE_HAYHASHVAPAH_APP_PACKAGE_NAME = "a1-smb-hh-hy-max"
+PRIVATE_HAYHASHVAPAH_APP_PACKAGE_MANIFEST_PATH = "package.json"
+PRIVATE_HAYHASHVAPAH_APP_SERVER_ENTRYPOINT_PATH = "src/server.ts"
+PRIVATE_HAYHASHVAPAH_APP_APP_FACTORY_PATH = "src/app.ts"
+PRIVATE_HAYHASHVAPAH_APP_OPENAPI_DOCS_ROUTE = "/docs"
+PRIVATE_HAYHASHVAPAH_APP_LOCAL_DOCS_URL = "http://localhost:8090/docs"
+PRIVATE_HAYHASHVAPAH_APP_DEV_COMMAND = "npm run dev"
+PRIVATE_HAYHASHVAPAH_APP_START_COMMAND = "npm run start"
+PRIVATE_HAYHASHVAPAH_APP_RUNTIME_REVIEW_STATUS = "metadata_review_only"
 PRIVATE_HAYHASHVAPAH_APP_OBSERVED_ROLE = (
     "Private A1 HayHashvapah MAX Fastify/PostgreSQL accounting and tax application. "
     "Authenticated discovery found app/API entrypoints, tax/invoice routes, "
@@ -108,7 +130,7 @@ PRIVATE_PLATFORM_MAX_PATHS = "\n".join((
     "src/modules/products/modules.ts",
     "test/unit/module-state.test.ts",
 ))
-PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT = 53
+PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT = 75
 PRIVATE_PLATFORM_MAX_INTEGRATION_PRODUCT_PATH_COUNT = 2
 PRIVATE_PLATFORM_MAX_MCP_PATH_COUNT = 0
 PRIVATE_PLATFORM_MAX_HAYHASHVAPAH_PATH_COUNT = 0
@@ -154,6 +176,27 @@ SECURITY_ANSWER_KEYS = (
     "certificate_custody_policy",
     "signature_workflow_policy",
     "approval_status",
+)
+TAXSERVICE_ENDPOINT_DISCOVERY_SCHEMA = "odoo_armenia_taxservice_endpoint_discovery_catalog.v1"
+TAXSERVICE_ENDPOINT_DISCOVERY_STATUS = "metadata_ready_live_taxservice_calls_blocked"
+TAXSERVICE_ENDPOINT_DISCOVERY_OBSERVED_AT = "2026-07-05"
+TAXSERVICE_ENDPOINT_DISCOVERY_ENDPOINT_COUNT = 6
+TAXSERVICE_ENDPOINT_DISCOVERY_REQUIRED_ENDPOINT_COUNT = 3
+TAXSERVICE_ENDPOINT_DISCOVERY_REACHABLE_ENDPOINT_COUNT = 3
+TAXSERVICE_ENDPOINT_DISCOVERY_REQUIRED_REACHABLE_ENDPOINT_COUNT = 3
+TAXSERVICE_ENDPOINT_DISCOVERY_DNS_ERROR_COUNT = 2
+TAXSERVICE_ENDPOINT_DISCOVERY_HTTP_ERROR_COUNT = 1
+TAXSERVICE_ENDPOINT_DISCOVERY_WSDL_OPERATION_COUNT = 40
+TAXSERVICE_ENDPOINT_DISCOVERY_WSDL_SERVICE_COUNT = 11
+TAXSERVICE_ENDPOINT_DISCOVERY_WSDL_SOAP_HOST_COUNT = 1
+TAXSERVICE_ENDPOINT_DISCOVERY_STORED_BODY_COUNT = 0
+TAXSERVICE_ENDPOINT_DISCOVERY_SOAP_REQUEST_COUNT = 0
+TAXSERVICE_ENDPOINT_DISCOVERY_SUBMISSION_COUNT = 0
+TAXSERVICE_ENDPOINT_DISCOVERY_CATALOG_JSON_PATH = (
+    "docs/odoo-armenia-taxservice-endpoint-discovery-catalog-latest.json"
+)
+TAXSERVICE_ENDPOINT_DISCOVERY_CATALOG_MARKDOWN_PATH = (
+    "docs/odoo-armenia-taxservice-endpoint-discovery-catalog-latest.md"
 )
 MCP_ALLOWED_VALUES = {
     "mcp_transport": {"stdio", "http", "docker_service", "local_service", "blocked"},
@@ -497,9 +540,98 @@ class ArmeniaEInvoiceMCPProfile(models.Model):
                 "entrypoint_paths": PRIVATE_HAYHASHVAPAH_APP_PATHS,
                 "observed_role": PRIVATE_HAYHASHVAPAH_APP_OBSERVED_ROLE,
             })
+            candidate._compute_runtime_entrypoints()
             candidate._compute_github_discovery()
             candidate._compute_platform_max_reference()
         return True
+
+    def action_open_private_github_discovery_queue(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah Private GitHub Discovery"),
+            "res_model": "l10n_am.einvoice.private.github.discovery.queue",
+            "view_mode": "list,form",
+            "domain": [("profile_id", "=", self.id)],
+            "target": "current",
+        }
+
+    def action_open_taxservice_endpoint_discovery_queue(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("TaxService Endpoint Discovery"),
+            "res_model": "l10n_am.einvoice.taxservice.endpoint.discovery.queue",
+            "view_mode": "list,form",
+            "domain": [("profile_id", "=", self.id)],
+            "target": "current",
+        }
+
+    def _adapter_candidate(self):
+        candidate = self.env.ref(
+            "l10n_am_einvoice.hayhashvapah_max_api_adapter_candidate",
+            raise_if_not_found=False,
+        )
+        if not candidate:
+            raise UserError(_("No HayHashvapah API adapter candidate is available."))
+        return candidate
+
+    def action_open_api_adapter_candidate(self):
+        self.ensure_one()
+        candidate = self._adapter_candidate()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah API Adapter Candidate"),
+            "res_model": "l10n_am.einvoice.api.adapter.candidate",
+            "res_id": candidate.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_api_endpoint_contracts(self):
+        self.ensure_one()
+        candidate = self._adapter_candidate()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah API Endpoint Contracts"),
+            "res_model": "l10n_am.einvoice.api.endpoint.contract",
+            "view_mode": "list,form",
+            "domain": [("candidate_id", "=", candidate.id)],
+            "context": {"default_candidate_id": candidate.id},
+            "target": "current",
+        }
+
+    def action_open_mcp_tool_contracts(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah MCP Tool Contracts"),
+            "res_model": "l10n_am.einvoice.mcp.tool.contract",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+    def action_open_api_dry_run_reviews(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah API Dry-Run Reviews"),
+            "res_model": "l10n_am.einvoice.api.dry.run.review",
+            "view_mode": "list,form",
+            "domain": [("profile_id", "=", self.id)],
+            "target": "current",
+        }
+
+    def action_open_api_adapter_contract_reviews(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah API Adapter Contract Reviews"),
+            "res_model": "l10n_am.einvoice.api.adapter.contract.review",
+            "view_mode": "list,form",
+            "domain": [("profile_id", "=", self.id)],
+            "target": "current",
+        }
 
 
 class ArmeniaEInvoiceAPIAdapterCandidate(models.Model):
@@ -524,6 +656,63 @@ class ArmeniaEInvoiceAPIAdapterCandidate(models.Model):
     entrypoint_paths = fields.Text(required=True)
     observed_role = fields.Text(required=True)
     contains_mcp_server_entrypoint = fields.Boolean(default=False, readonly=True)
+    runtime_framework = fields.Char(
+        compute="_compute_runtime_entrypoints",
+        store=True,
+        readonly=True,
+        help="Runtime framework observed in the pinned private app metadata. This does not run the app.",
+    )
+    package_name = fields.Char(
+        compute="_compute_runtime_entrypoints",
+        store=True,
+        readonly=True,
+    )
+    package_manifest_path = fields.Char(
+        compute="_compute_runtime_entrypoints",
+        store=True,
+        readonly=True,
+    )
+    server_entrypoint_path = fields.Char(
+        compute="_compute_runtime_entrypoints",
+        store=True,
+        readonly=True,
+    )
+    app_factory_path = fields.Char(
+        compute="_compute_runtime_entrypoints",
+        store=True,
+        readonly=True,
+    )
+    openapi_docs_route = fields.Char(
+        compute="_compute_runtime_entrypoints",
+        store=True,
+        readonly=True,
+    )
+    local_docs_url = fields.Char(
+        compute="_compute_runtime_entrypoints",
+        store=True,
+        readonly=True,
+        help="Local URL advertised by the private app README. Odoo does not fetch it.",
+    )
+    dev_command = fields.Char(
+        compute="_compute_runtime_entrypoints",
+        store=True,
+        readonly=True,
+    )
+    start_command = fields.Char(
+        compute="_compute_runtime_entrypoints",
+        store=True,
+        readonly=True,
+    )
+    runtime_review_status = fields.Selection(
+        [
+            ("metadata_review_only", "Metadata review only"),
+        ],
+        compute="_compute_runtime_entrypoints",
+        store=True,
+        readonly=True,
+        default=PRIVATE_HAYHASHVAPAH_APP_RUNTIME_REVIEW_STATUS,
+        help="Runtime entrypoints are recorded for adapter review only; Odoo never starts the app.",
+    )
     github_discovery_observed_at = fields.Char(
         compute="_compute_github_discovery",
         store=True,
@@ -730,6 +919,20 @@ class ArmeniaEInvoiceAPIAdapterCandidate(models.Model):
             "context": {"default_candidate_id": self.id},
             "target": "current",
         }
+
+    @api.depends("repo_url", "repo_ref")
+    def _compute_runtime_entrypoints(self):
+        for record in self:
+            record.runtime_framework = PRIVATE_HAYHASHVAPAH_APP_RUNTIME_FRAMEWORK
+            record.package_name = PRIVATE_HAYHASHVAPAH_APP_PACKAGE_NAME
+            record.package_manifest_path = PRIVATE_HAYHASHVAPAH_APP_PACKAGE_MANIFEST_PATH
+            record.server_entrypoint_path = PRIVATE_HAYHASHVAPAH_APP_SERVER_ENTRYPOINT_PATH
+            record.app_factory_path = PRIVATE_HAYHASHVAPAH_APP_APP_FACTORY_PATH
+            record.openapi_docs_route = PRIVATE_HAYHASHVAPAH_APP_OPENAPI_DOCS_ROUTE
+            record.local_docs_url = PRIVATE_HAYHASHVAPAH_APP_LOCAL_DOCS_URL
+            record.dev_command = PRIVATE_HAYHASHVAPAH_APP_DEV_COMMAND
+            record.start_command = PRIVATE_HAYHASHVAPAH_APP_START_COMMAND
+            record.runtime_review_status = PRIVATE_HAYHASHVAPAH_APP_RUNTIME_REVIEW_STATUS
 
     @api.depends("repo_url", "repo_ref")
     def _compute_github_discovery(self):
@@ -1850,6 +2053,708 @@ class ArmeniaEInvoiceAPIAdapterContractReview(models.Model):
                 raise ValidationError(_("HayHashvapah API adapter contract reviews must keep the local Odoo payload schema."))
             if record._has_unsafe_contract_flags():
                 raise ValidationError(_("HayHashvapah API adapter contract reviews cannot store bodies, clear gates, enable calls, read secrets, sign, submit, file, post, or mutate accounting records."))
+
+
+class ArmeniaEInvoicePrivateGitHubDiscoveryQueue(models.Model):
+    _name = "l10n_am.einvoice.private.github.discovery.queue"
+    _description = "Armenia HayHashvapah Private GitHub Discovery Queue"
+    _auto = False
+    _order = "sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    queue_key = fields.Char(readonly=True)
+    name = fields.Char(readonly=True)
+    evidence_type = fields.Selection(
+        [
+            ("mcp_repo_probe", "MCP repo probe"),
+            ("private_app_candidate", "Private app candidate"),
+            ("suite_app_reference", "Suite app reference"),
+            ("connector_vault_reference", "Connector vault reference"),
+            ("platform_reference", "Platform reference"),
+            ("access_preflight", "Access preflight"),
+            ("endpoint_contracts", "Endpoint contracts"),
+            ("tool_contracts", "Tool contracts"),
+            ("answer_preview", "Answer preview"),
+        ],
+        readonly=True,
+    )
+    profile_id = fields.Many2one("l10n_am.einvoice.mcp.profile", readonly=True)
+    candidate_id = fields.Many2one("l10n_am.einvoice.api.adapter.candidate", readonly=True)
+    repo_url = fields.Char(readonly=True)
+    repo_ref = fields.Char(readonly=True)
+    source_scope = fields.Char(readonly=True)
+    discovery_observed_at = fields.Char(readonly=True)
+    discovery_status = fields.Selection(
+        [
+            ("not_resolved", "Not resolved"),
+            ("private_app_visible", "Private app visible"),
+            ("reference_visible", "Reference visible"),
+            ("access_limited", "Access limited"),
+            ("contract_catalog_ready", "Contract catalog ready"),
+            ("owner_packet_waiting", "Owner packet waiting"),
+        ],
+        readonly=True,
+    )
+    review_status = fields.Char(readonly=True)
+    next_action_code = fields.Selection(
+        [
+            ("provide_exact_mcp_repo_url", "Provide exact MCP repo URL"),
+            ("review_private_api_adapter_contract", "Review private API adapter contract"),
+            ("review_suite_app_reference", "Review suite app reference"),
+            ("review_connector_vault_reference", "Review connector vault reference"),
+            ("review_platform_reference", "Review platform reference"),
+            ("grant_clone_or_file_tree_access", "Grant clone or file-tree access"),
+            ("create_api_dry_run_review", "Create API dry-run review"),
+            ("review_mcp_tool_contracts", "Review MCP tool contracts"),
+            ("fill_hayhashvapah_mcp_answer_packet", "Fill HayHashvapah MCP answer packet"),
+        ],
+        readonly=True,
+    )
+    private_repo_visible = fields.Boolean(readonly=True)
+    visible_private_repo_count = fields.Integer(readonly=True)
+    tree_path_count = fields.Integer(readonly=True)
+    mcp_path_count = fields.Integer(readonly=True)
+    hayhashvapah_path_count = fields.Integer(readonly=True)
+    mcp_code_hit_count = fields.Integer(readonly=True)
+    endpoint_contract_count = fields.Integer(readonly=True)
+    dry_run_endpoint_count = fields.Integer(readonly=True)
+    blocked_endpoint_count = fields.Integer(readonly=True)
+    tool_contract_count = fields.Integer(readonly=True)
+    disabled_tool_contract_count = fields.Integer(readonly=True)
+    answer_preview_count = fields.Integer(readonly=True)
+    exact_mcp_repo_resolved = fields.Boolean(readonly=True)
+    contains_mcp_server_entrypoint = fields.Boolean(readonly=True)
+    owner_review_required = fields.Boolean(readonly=True)
+    ready_for_contract_review = fields.Boolean(readonly=True)
+    ready_for_dry_run_review = fields.Boolean(readonly=True)
+    ready_for_production_use = fields.Boolean(readonly=True)
+    calls_private_api = fields.Boolean(readonly=True)
+    starts_mcp_server = fields.Boolean(readonly=True)
+    connects_to_taxservice = fields.Boolean(readonly=True)
+    reads_credentials = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    signs_einvoices = fields.Boolean(readonly=True)
+    submits_einvoices = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    creates_odoo_records = fields.Boolean(readonly=True)
+    clears_owner_gates = fields.Boolean(readonly=True)
+    notes = fields.Text(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(f"""
+            CREATE OR REPLACE VIEW {self._table} AS (
+                WITH profile AS (
+                    SELECT
+                        min(id) AS profile_id,
+                        count(*)::int AS profile_count,
+                        max(github_discovery_observed_at) AS discovery_observed_at,
+                        max(github_discovery_owner_scope) AS owner_scope,
+                        bool_or(coalesce(exact_mcp_repo_url, '') <> '') AS exact_mcp_repo_resolved,
+                        bool_or(private_app_contains_mcp_server_entrypoint) AS contains_mcp_server_entrypoint,
+                        max(contract_status) AS contract_status,
+                        max(private_app_repo_url) AS private_app_repo_url,
+                        max(private_app_repo_ref) AS private_app_repo_ref,
+                        max(private_app_tree_path_count)::int AS private_app_tree_path_count,
+                        max(private_app_mcp_code_hit_count)::int AS private_app_mcp_code_hit_count
+                    FROM l10n_am_einvoice_mcp_profile
+                ),
+                candidate AS (
+                    SELECT
+                        min(id) AS candidate_id,
+                        count(*)::int AS candidate_count,
+                        max(github_discovery_observed_at) AS discovery_observed_at,
+                        max(github_discovery_owner_scope) AS owner_scope,
+                        max(repo_url) AS repo_url,
+                        max(repo_ref) AS repo_ref,
+                        bool_or(contains_mcp_server_entrypoint) AS contains_mcp_server_entrypoint,
+                        max(tree_path_count)::int AS tree_path_count,
+                        max(mcp_code_hit_count)::int AS mcp_code_hit_count,
+                        max(adapter_status) AS adapter_status,
+                        max(connector_vault_reference_repo_url) AS connector_vault_reference_repo_url,
+                        max(connector_vault_reference_ref) AS connector_vault_reference_ref,
+                        max(connector_vault_tree_path_count)::int AS connector_vault_tree_path_count,
+                        max(connector_vault_mcp_path_count)::int AS connector_vault_mcp_path_count,
+                        max(connector_vault_integration_path_count)::int AS connector_vault_integration_path_count,
+                        max(connector_vault_review_status) AS connector_vault_review_status,
+                        max(platform_max_reference_repo_url) AS platform_max_reference_repo_url,
+                        max(platform_max_reference_ref) AS platform_max_reference_ref,
+                        max(platform_max_tree_path_count)::int AS platform_max_tree_path_count,
+                        max(platform_max_mcp_path_count)::int AS platform_max_mcp_path_count,
+                        max(platform_max_hayhashvapah_path_count)::int AS platform_max_hayhashvapah_path_count,
+                        max(platform_max_review_status) AS platform_max_review_status,
+                        bool_or(
+                            calls_enabled
+                            OR connects_to_taxservice
+                            OR reads_credentials
+                            OR stores_credentials
+                            OR stores_private_keys
+                            OR signs_einvoices
+                            OR submits_einvoices
+                            OR posts_journals
+                            OR creates_odoo_records
+                        ) AS unsafe_candidate
+                    FROM l10n_am_einvoice_api_adapter_candidate
+                ),
+                endpoints AS (
+                    SELECT
+                        count(*)::int AS endpoint_contract_count,
+                        count(*) FILTER (WHERE safe_for_dry_run_prepare)::int AS dry_run_endpoint_count,
+                        count(*) FILTER (
+                            WHERE review_status = 'blocked_unsafe_for_odoo'
+                              AND odoo_adapter_use IN ('blocked_state_change', 'blocked_secret_flow')
+                        )::int AS blocked_endpoint_count,
+                        bool_or(
+                            calls_enabled
+                            OR connects_to_private_api
+                            OR connects_to_taxservice
+                            OR reads_credentials
+                            OR stores_credentials
+                            OR stores_private_keys
+                            OR signs_einvoices
+                            OR submits_einvoices
+                            OR posts_journals
+                            OR creates_odoo_records
+                            OR mutates_accounting_records
+                            OR NOT safe_for_metadata_review
+                        ) AS unsafe_endpoints
+                    FROM l10n_am_einvoice_api_endpoint_contract
+                ),
+                tools_cte AS (
+                    SELECT
+                        count(*)::int AS tool_contract_count,
+                        count(*) FILTER (WHERE NOT enabled_by_default)::int AS disabled_tool_contract_count,
+                        bool_or(
+                            enabled_by_default
+                            OR network_call_allowed
+                            OR starts_mcp_server
+                            OR stores_credentials
+                            OR stores_private_keys
+                            OR signs_einvoices
+                            OR submits_einvoices
+                            OR posts_journals
+                        ) AS unsafe_tools
+                    FROM l10n_am_einvoice_mcp_tool_contract
+                ),
+                previews AS (
+                    SELECT
+                        count(*)::int AS answer_preview_count,
+                        count(*) FILTER (WHERE ready_for_connector_contract_review)::int AS contract_ready_count,
+                        count(*) FILTER (WHERE ready_for_dry_run_connector_review)::int AS dry_run_ready_count,
+                        count(*) FILTER (WHERE ready_for_production_use)::int AS production_ready_count,
+                        bool_or(
+                            payload_stored
+                            OR answer_body_stored
+                            OR creates_odoo_records
+                            OR clears_owner_gates
+                            OR enables_mcp_calls
+                            OR starts_mcp_server
+                            OR connects_to_mcp
+                            OR connects_to_taxservice
+                            OR reads_credentials
+                            OR stores_credentials
+                            OR stores_certificates
+                            OR stores_private_keys
+                            OR signs_einvoices
+                            OR submits_einvoices
+                            OR polls_taxservice_status
+                            OR cancels_einvoices
+                            OR mutates_accounting_records
+                            OR posts_journals
+                            OR files_tax_returns
+                            OR runs_model_calls
+                        ) AS unsafe_previews
+                    FROM l10n_am_einvoice_mcp_answer_preview
+                )
+                SELECT
+                    1 AS id,
+                    10 AS sequence,
+                    'direct_mcp_repo_probes' AS queue_key,
+                    'Direct HayHashvapah MCP repo probes' AS name,
+                    'mcp_repo_probe' AS evidence_type,
+                    p.profile_id AS profile_id,
+                    NULL::integer AS candidate_id,
+                    '' AS repo_url,
+                    '' AS repo_ref,
+                    p.owner_scope AS source_scope,
+                    p.discovery_observed_at AS discovery_observed_at,
+                    'not_resolved' AS discovery_status,
+                    p.contract_status AS review_status,
+                    'provide_exact_mcp_repo_url' AS next_action_code,
+                    false AS private_repo_visible,
+                    8 AS visible_private_repo_count,
+                    0 AS tree_path_count,
+                    0 AS mcp_path_count,
+                    0 AS hayhashvapah_path_count,
+                    0 AS mcp_code_hit_count,
+                    0 AS endpoint_contract_count,
+                    0 AS dry_run_endpoint_count,
+                    0 AS blocked_endpoint_count,
+                    0 AS tool_contract_count,
+                    0 AS disabled_tool_contract_count,
+                    0 AS answer_preview_count,
+                    coalesce(p.exact_mcp_repo_resolved, false) AS exact_mcp_repo_resolved,
+                    coalesce(p.contains_mcp_server_entrypoint, false) AS contains_mcp_server_entrypoint,
+                    true AS owner_review_required,
+                    false AS ready_for_contract_review,
+                    false AS ready_for_dry_run_review,
+                    false AS ready_for_production_use,
+                    false AS calls_private_api,
+                    false AS starts_mcp_server,
+                    false AS connects_to_taxservice,
+                    false AS reads_credentials,
+                    false AS stores_credentials,
+                    false AS stores_private_keys,
+                    false AS signs_einvoices,
+                    false AS submits_einvoices,
+                    false AS posts_journals,
+                    false AS creates_odoo_records,
+                    false AS clears_owner_gates,
+                    'Six direct SamStep74/Armosphera HayHashvapah MCP repo probes are still unresolved; exact MCP repo/ref/server path remains owner-gated.' AS notes
+                FROM profile p
+                UNION ALL
+                SELECT
+                    2, 15, 'samstep74_hayhashvapah_access_preflight', 'SamStep74 HayHashvapah access preflight',
+                    'access_preflight', p.profile_id, NULL::integer,
+                    '{SAMSTEP74_HAYHASHVAPAH_APP_REPO_URL}', '{SAMSTEP74_HAYHASHVAPAH_APP_REF}',
+                    p.owner_scope, p.discovery_observed_at,
+                    'access_limited', 'clone_or_file_tree_access_required',
+                    'grant_clone_or_file_tree_access', true, 4, 0, 0, 0, 0,
+                    0, 0, 0, 0, 0, 0,
+                    coalesce(p.exact_mcp_repo_resolved, false), false, true,
+                    false, false, false,
+                    false, false, false, false, false, false, false, false, false, false, false,
+                    '{SAMSTEP74_HAYHASHVAPAH_ACCESS_NOTES}' AS notes
+                FROM profile p
+                UNION ALL
+                SELECT
+                    3, 20, 'private_hayhashvapah_max_api', 'Private HayHashvapah MAX API candidate',
+                    'private_app_candidate', NULL::integer, c.candidate_id,
+                    coalesce(c.repo_url, ''), coalesce(c.repo_ref, ''), c.owner_scope,
+                    c.discovery_observed_at, 'private_app_visible', c.adapter_status,
+                    'review_private_api_adapter_contract', coalesce(c.candidate_count, 0) > 0,
+                    8, coalesce(c.tree_path_count, 0), 0, 0, coalesce(c.mcp_code_hit_count, 0),
+                    coalesce(e.endpoint_contract_count, 0), coalesce(e.dry_run_endpoint_count, 0), coalesce(e.blocked_endpoint_count, 0),
+                    0, 0, 0, false, coalesce(c.contains_mcp_server_entrypoint, false), true,
+                    false, false, false,
+                    coalesce(c.unsafe_candidate, false), false, coalesce(c.unsafe_candidate, false),
+                    coalesce(c.unsafe_candidate, false), coalesce(c.unsafe_candidate, false), coalesce(c.unsafe_candidate, false),
+                    coalesce(c.unsafe_candidate, false), coalesce(c.unsafe_candidate, false), coalesce(c.unsafe_candidate, false),
+                    coalesce(c.unsafe_candidate, false), false,
+                    'Private API app is visible and pinned as adapter evidence, but no MCP server entrypoint is identified and no API calls are enabled.' AS notes
+                FROM candidate c CROSS JOIN endpoints e
+                UNION ALL
+                SELECT
+                    4, 30, 'private_suite_hayhashvapah_app', 'A1 Suite Local HayHashvapah app reference',
+                    'suite_app_reference', NULL::integer, c.candidate_id,
+                    '{PRIVATE_HAYHASHVAPAH_SUITE_APP_REPO_URL}', '{PRIVATE_HAYHASHVAPAH_SUITE_APP_REF}', c.owner_scope,
+                    c.discovery_observed_at, 'reference_visible', 'metadata_review_only',
+                    'review_suite_app_reference', true, 8, {PRIVATE_HAYHASHVAPAH_SUITE_APP_TREE_PATH_COUNT},
+                    0, {PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT}, 0,
+                    0, 0, 0, 0, 0, 0, false, false, true, false, false, false,
+                    false, false, false, false, false, false, false, false, false, false, false,
+                    'Suite app reference shows HayHashvapah product paths for design review, not a runnable Odoo connector or MCP server.' AS notes
+                FROM candidate c
+                UNION ALL
+                SELECT
+                    5, 40, 'connector_vault_reference', 'CRM MAX connector vault reference',
+                    'connector_vault_reference', NULL::integer, c.candidate_id,
+                    coalesce(c.connector_vault_reference_repo_url, ''), coalesce(c.connector_vault_reference_ref, ''),
+                    c.owner_scope, c.discovery_observed_at, 'reference_visible', c.connector_vault_review_status,
+                    'review_connector_vault_reference', coalesce(c.candidate_count, 0) > 0, 8,
+                    coalesce(c.connector_vault_tree_path_count, 0), coalesce(c.connector_vault_mcp_path_count, 0),
+                    0, 0, 0, 0, 0, 0, 0, 0, false, false, true, false, false, false,
+                    false, false, false, false, false, false, false, false, false, false, false,
+                    'Connector-vault/OAuth registry evidence is configuration-design reference only; Odoo stores no tokens and starts no OAuth.' AS notes
+                FROM candidate c
+                UNION ALL
+                SELECT
+                    6, 50, 'platform_max_reference', 'A1 Platform MAX reference',
+                    'platform_reference', NULL::integer, c.candidate_id,
+                    coalesce(c.platform_max_reference_repo_url, ''), coalesce(c.platform_max_reference_ref, ''),
+                    c.owner_scope, c.discovery_observed_at, 'reference_visible', c.platform_max_review_status,
+                    'review_platform_reference', coalesce(c.candidate_count, 0) > 0, 8,
+                    coalesce(c.platform_max_tree_path_count, 0), coalesce(c.platform_max_mcp_path_count, 0),
+                    coalesce(c.platform_max_hayhashvapah_path_count, 0), 0,
+                    0, 0, 0, 0, 0, 0, false, false, true, false, false, false,
+                    false, false, false, false, false, false, false, false, false, false, false,
+                    'Platform MAX reference is product/router evidence only; no HayHashvapah MCP path was found there.' AS notes
+                FROM candidate c
+                UNION ALL
+                SELECT
+                    7, 60, 'api_endpoint_contract_catalog', 'Private API endpoint contract catalog',
+                    'endpoint_contracts', NULL::integer, c.candidate_id,
+                    coalesce(c.repo_url, ''), coalesce(c.repo_ref, ''), c.owner_scope,
+                    c.discovery_observed_at, 'contract_catalog_ready', 'metadata_only_no_call',
+                    'create_api_dry_run_review', coalesce(c.candidate_count, 0) > 0, 8,
+                    coalesce(c.tree_path_count, 0), 0, 0, coalesce(c.mcp_code_hit_count, 0),
+                    coalesce(e.endpoint_contract_count, 0), coalesce(e.dry_run_endpoint_count, 0),
+                    coalesce(e.blocked_endpoint_count, 0), 0, 0, 0, false, false, true,
+                    false, false, false,
+                    coalesce(e.unsafe_endpoints, false), false, coalesce(e.unsafe_endpoints, false),
+                    coalesce(e.unsafe_endpoints, false), coalesce(e.unsafe_endpoints, false), coalesce(e.unsafe_endpoints, false),
+                    coalesce(e.unsafe_endpoints, false), coalesce(e.unsafe_endpoints, false), coalesce(e.unsafe_endpoints, false),
+                    coalesce(e.unsafe_endpoints, false), false,
+                    'Endpoint catalog is ready for local dry-run payload review only; blocked state-changing and secret routes remain blocked.' AS notes
+                FROM candidate c CROSS JOIN endpoints e
+                UNION ALL
+                SELECT
+                    8, 70, 'mcp_tool_contract_catalog', 'HayHashvapah MCP tool contract catalog',
+                    'tool_contracts', p.profile_id, NULL::integer,
+                    '', '', p.owner_scope, p.discovery_observed_at,
+                    'contract_catalog_ready', 'disabled_schema_catalog',
+                    'review_mcp_tool_contracts', false, 8, 0, 0, 0, 0,
+                    0, 0, 0, coalesce(t.tool_contract_count, 0), coalesce(t.disabled_tool_contract_count, 0),
+                    0, coalesce(p.exact_mcp_repo_resolved, false), false, true, false, false, false,
+                    false, coalesce(t.unsafe_tools, false), false, false, coalesce(t.unsafe_tools, false),
+                    coalesce(t.unsafe_tools, false), coalesce(t.unsafe_tools, false), coalesce(t.unsafe_tools, false),
+                    coalesce(t.unsafe_tools, false), false, false,
+                    'Six tool contracts are schema evidence only and stay disabled until exact MCP repo/transport and owner review exist.' AS notes
+                FROM profile p CROSS JOIN tools_cte t
+                UNION ALL
+                SELECT
+                    9, 80, 'hayhashvapah_answer_preview_status', 'HayHashvapah owner answer preview status',
+                    'answer_preview', p.profile_id, NULL::integer,
+                    '', '', p.owner_scope, p.discovery_observed_at,
+                    'owner_packet_waiting', 'metadata_only_answer_preview',
+                    'fill_hayhashvapah_mcp_answer_packet', false, 8, 0, 0, 0, 0,
+                    0, 0, 0, 0, 0, coalesce(v.answer_preview_count, 0),
+                    coalesce(p.exact_mcp_repo_resolved, false), false, true,
+                    coalesce(v.contract_ready_count, 0) > 0,
+                    coalesce(v.dry_run_ready_count, 0) > 0,
+                    coalesce(v.production_ready_count, 0) > 0,
+                    coalesce(v.unsafe_previews, false), coalesce(v.unsafe_previews, false),
+                    coalesce(v.unsafe_previews, false), coalesce(v.unsafe_previews, false),
+                    coalesce(v.unsafe_previews, false), coalesce(v.unsafe_previews, false),
+                    coalesce(v.unsafe_previews, false), coalesce(v.unsafe_previews, false),
+                    coalesce(v.unsafe_previews, false), coalesce(v.unsafe_previews, false),
+                    coalesce(v.unsafe_previews, false),
+                    'No-body answer preview row summarizes whether owner-supplied MCP/TaxService/security answers are ready without storing answer bodies.' AS notes
+                FROM profile p CROSS JOIN previews v
+            )
+        """)
+
+    def action_open_profile(self):
+        self.ensure_one()
+        profile = self.profile_id or self.env.ref(
+            "l10n_am_einvoice.hayhashvapah_mcp_profile_disabled",
+            raise_if_not_found=False,
+        )
+        if not profile:
+            raise UserError(_("No HayHashvapah MCP profile is available."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah MCP Profile"),
+            "res_model": "l10n_am.einvoice.mcp.profile",
+            "res_id": profile.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_candidate(self):
+        self.ensure_one()
+        candidate = self.candidate_id or self.env.ref(
+            "l10n_am_einvoice.hayhashvapah_max_api_adapter_candidate",
+            raise_if_not_found=False,
+        )
+        if not candidate:
+            raise UserError(_("No HayHashvapah API adapter candidate is available."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah API Adapter Candidate"),
+            "res_model": "l10n_am.einvoice.api.adapter.candidate",
+            "res_id": candidate.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_endpoint_contracts(self):
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah API Endpoint Contracts"),
+            "res_model": "l10n_am.einvoice.api.endpoint.contract",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+    def action_open_tool_contracts(self):
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah MCP Tool Contracts"),
+            "res_model": "l10n_am.einvoice.mcp.tool.contract",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+    def action_open_answer_previews(self):
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah Answer Previews"),
+            "res_model": "l10n_am.einvoice.mcp.answer.preview",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        raise UserError(_("Private GitHub discovery queue rows are read-only."))
+
+    def write(self, vals):
+        raise UserError(_("Private GitHub discovery queue rows are read-only."))
+
+    def unlink(self):
+        raise UserError(_("Private GitHub discovery queue rows are read-only."))
+
+
+class ArmeniaEInvoiceTaxServiceEndpointDiscoveryQueue(models.Model):
+    _name = "l10n_am.einvoice.taxservice.endpoint.discovery.queue"
+    _description = "Armenia TaxService Endpoint Discovery Queue"
+    _auto = False
+    _order = "sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    endpoint_key = fields.Char(readonly=True)
+    name = fields.Char(readonly=True)
+    endpoint_kind = fields.Char(readonly=True)
+    profile_id = fields.Many2one("l10n_am.einvoice.mcp.profile", readonly=True)
+    url = fields.Char(readonly=True)
+    http_method = fields.Char(readonly=True)
+    required_for_review = fields.Boolean(readonly=True)
+    review_status = fields.Char(readonly=True)
+    http_status = fields.Integer(readonly=True)
+    error_type = fields.Char(readonly=True)
+    discovery_schema = fields.Char(readonly=True)
+    integration_status = fields.Char(readonly=True)
+    discovery_observed_at = fields.Char(readonly=True)
+    catalog_json_path = fields.Char(readonly=True)
+    catalog_markdown_path = fields.Char(readonly=True)
+    metadata_summary = fields.Text(readonly=True)
+    endpoint_count = fields.Integer(readonly=True)
+    required_endpoint_count = fields.Integer(readonly=True)
+    reachable_endpoint_count = fields.Integer(readonly=True)
+    required_reachable_endpoint_count = fields.Integer(readonly=True)
+    dns_error_count = fields.Integer(readonly=True)
+    http_error_count = fields.Integer(readonly=True)
+    wsdl_operation_count = fields.Integer(readonly=True)
+    wsdl_service_count = fields.Integer(readonly=True)
+    wsdl_soap_host_count = fields.Integer(readonly=True)
+    stored_response_body_count = fields.Integer(readonly=True)
+    soap_request_count = fields.Integer(readonly=True)
+    submission_attempt_count = fields.Integer(readonly=True)
+    public_endpoint_metadata_only = fields.Boolean(readonly=True)
+    calls_taxservice = fields.Boolean(readonly=True)
+    sends_soap_requests = fields.Boolean(readonly=True)
+    logs_in = fields.Boolean(readonly=True)
+    reads_credentials = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    stores_response_bodies = fields.Boolean(readonly=True)
+    signs_einvoices = fields.Boolean(readonly=True)
+    submits_einvoices = fields.Boolean(readonly=True)
+    polls_taxservice_status = fields.Boolean(readonly=True)
+    cancels_einvoices = fields.Boolean(readonly=True)
+    creates_odoo_records = fields.Boolean(readonly=True)
+    mutates_accounting_records = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    files_tax_returns = fields.Boolean(readonly=True)
+    clears_owner_gates = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    next_action_code = fields.Char(readonly=True)
+    notes = fields.Text(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(f"""
+            CREATE OR REPLACE VIEW {self._table} AS (
+                WITH profile AS (
+                    SELECT min(id) AS profile_id
+                    FROM l10n_am_einvoice_mcp_profile
+                ),
+                rows AS (
+                    SELECT *
+                    FROM (VALUES
+                        (
+                            1, 5, 'taxservice_discovery_summary',
+                            'TaxService endpoint discovery summary', 'summary',
+                            '', 'METADATA', false, 'metadata_ready', 0, '',
+                            'Catalog {TAXSERVICE_ENDPOINT_DISCOVERY_SCHEMA}; integration {TAXSERVICE_ENDPOINT_DISCOVERY_STATUS}; 6 endpoints, 3 required reachable, no stored bodies, SOAP requests, submissions, credentials, signing, journals, or filings.',
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_ENDPOINT_COUNT},
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_REQUIRED_ENDPOINT_COUNT},
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_REACHABLE_ENDPOINT_COUNT},
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_REQUIRED_REACHABLE_ENDPOINT_COUNT},
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_DNS_ERROR_COUNT},
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_HTTP_ERROR_COUNT},
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_WSDL_OPERATION_COUNT},
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_WSDL_SERVICE_COUNT},
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_WSDL_SOAP_HOST_COUNT},
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_STORED_BODY_COUNT},
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_SOAP_REQUEST_COUNT},
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_SUBMISSION_COUNT},
+                            'keep_blocked_until_cpa_src_approval',
+                            'Review-only summary row. It synchronizes the generated public endpoint catalog into Odoo without enabling runtime TaxService, MCP, SOAP, credential, signing, submission, journal, or filing behavior.'
+                        ),
+                        (
+                            2, 10, 'e_invoice_portal_root',
+                            'Tax Service e-invoice portal root', 'portal',
+                            'https://e-invoice.taxservice.am/', 'GET', true, 'reachable', 200, '',
+                            'HTTP 200 public portal root metadata; content-type text/html;charset=UTF-8; content-length 6441; HTML title extracted; response body not stored.',
+                            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                            'review_public_metadata',
+                            'Required review endpoint is reachable for metadata inspection only. Odoo performs no login and no TaxService action.'
+                        ),
+                        (
+                            3, 20, 'e_invoice_legacy_invoice_homepage',
+                            'Tax Service legacy invoice homepage path', 'portal_alias',
+                            'https://e-invoice.taxservice.am/invoice-homepage/', 'GET', false, 'review_required', 404, 'http_error',
+                            'HTTP 404 recorded for legacy invoice-homepage alias; content-type text/html;charset=utf-8; review required; response body not stored.',
+                            0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
+                            'review_legacy_alias',
+                            'Optional legacy alias is kept as an evidence row so a reviewer can decide whether it remains useful.'
+                        ),
+                        (
+                            4, 30, 'e_invoice_user_guide_pdf',
+                            'Tax Service e-invoice user guide PDF', 'user_guide_pdf',
+                            'https://e-invoice.taxservice.am/help/eInvoicingUserGuide.pdf', 'HEAD', true, 'reachable', 200, '',
+                            'HEAD 200 public PDF metadata; content-type application/pdf; content-length 4359630; last-modified 2023-12-14; no PDF body read.',
+                            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                            'review_public_metadata',
+                            'Required user-guide endpoint is reachable by HEAD metadata only. The PDF body is not stored in Odoo.'
+                        ),
+                        (
+                            5, 40, 'ews_invoice_service_wsdl',
+                            'Tax Service invoiceService WSDL', 'soap_wsdl',
+                            'https://ews.taxservice.am/taxsystem-fe-ws/taxpayer/invoiceService?wsdl', 'GET', true, 'reachable', 200, '',
+                            'Bounded GET 200 InvoiceService WSDL metadata; parse ok; namespace http://www.taxservice.am/tp3/invoice/definitions; 40 operations, 11 services, 11 ports, 11 bindings; SOAP host ews.taxservice.am; no SOAP request sent.',
+                            0, 0, 0, 0, 0, 0,
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_WSDL_OPERATION_COUNT},
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_WSDL_SERVICE_COUNT},
+                            {TAXSERVICE_ENDPOINT_DISCOVERY_WSDL_SOAP_HOST_COUNT},
+                            0, 0, 0,
+                            'review_wsdl_contract',
+                            'Required WSDL endpoint is metadata-ready for contract review, but SOAP login, signing, submission, polling, and cancellation remain blocked.'
+                        ),
+                        (
+                            6, 50, 'taxservice_root_domain',
+                            'Bare taxservice.am root DNS probe', 'root_domain_probe',
+                            'https://taxservice.am/', 'HEAD', false, 'review_required', 0, 'url_error',
+                            'Optional root-domain HEAD probe recorded URL/DNS error: nodename nor servname provided, or not known.',
+                            0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+                            'review_dns_aliases',
+                            'Optional root-domain probe is retained only for reviewer context; it is not required for the connector contract.'
+                        ),
+                        (
+                            7, 60, 'taxservice_www_root_domain',
+                            'www.taxservice.am root DNS probe', 'root_domain_probe',
+                            'https://www.taxservice.am/', 'HEAD', false, 'review_required', 0, 'url_error',
+                            'Optional www root-domain HEAD probe recorded URL/DNS error: nodename nor servname provided, or not known.',
+                            0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+                            'review_dns_aliases',
+                            'Optional www root-domain probe is retained only for reviewer context; it is not required for the connector contract.'
+                        )
+                    ) AS row(
+                        id, sequence, endpoint_key, name, endpoint_kind, url,
+                        http_method, required_for_review, review_status,
+                        http_status, error_type, metadata_summary,
+                        endpoint_count, required_endpoint_count,
+                        reachable_endpoint_count, required_reachable_endpoint_count,
+                        dns_error_count, http_error_count, wsdl_operation_count,
+                        wsdl_service_count, wsdl_soap_host_count,
+                        stored_response_body_count, soap_request_count,
+                        submission_attempt_count, next_action_code, notes
+                    )
+                )
+                SELECT
+                    row.id,
+                    row.sequence,
+                    row.endpoint_key,
+                    row.name,
+                    row.endpoint_kind,
+                    p.profile_id,
+                    row.url,
+                    row.http_method,
+                    row.required_for_review,
+                    row.review_status,
+                    row.http_status,
+                    row.error_type,
+                    '{TAXSERVICE_ENDPOINT_DISCOVERY_SCHEMA}' AS discovery_schema,
+                    '{TAXSERVICE_ENDPOINT_DISCOVERY_STATUS}' AS integration_status,
+                    '{TAXSERVICE_ENDPOINT_DISCOVERY_OBSERVED_AT}' AS discovery_observed_at,
+                    '{TAXSERVICE_ENDPOINT_DISCOVERY_CATALOG_JSON_PATH}' AS catalog_json_path,
+                    '{TAXSERVICE_ENDPOINT_DISCOVERY_CATALOG_MARKDOWN_PATH}' AS catalog_markdown_path,
+                    row.metadata_summary,
+                    row.endpoint_count,
+                    row.required_endpoint_count,
+                    row.reachable_endpoint_count,
+                    row.required_reachable_endpoint_count,
+                    row.dns_error_count,
+                    row.http_error_count,
+                    row.wsdl_operation_count,
+                    row.wsdl_service_count,
+                    row.wsdl_soap_host_count,
+                    row.stored_response_body_count,
+                    row.soap_request_count,
+                    row.submission_attempt_count,
+                    true AS public_endpoint_metadata_only,
+                    false AS calls_taxservice,
+                    false AS sends_soap_requests,
+                    false AS logs_in,
+                    false AS reads_credentials,
+                    false AS stores_credentials,
+                    false AS stores_private_keys,
+                    false AS stores_response_bodies,
+                    false AS signs_einvoices,
+                    false AS submits_einvoices,
+                    false AS polls_taxservice_status,
+                    false AS cancels_einvoices,
+                    false AS creates_odoo_records,
+                    false AS mutates_accounting_records,
+                    false AS posts_journals,
+                    false AS files_tax_returns,
+                    false AS clears_owner_gates,
+                    false AS production_ready,
+                    row.next_action_code,
+                    row.notes
+                FROM rows row
+                CROSS JOIN profile p
+            )
+        """)
+
+    def action_open_profile(self):
+        self.ensure_one()
+        profile = self.profile_id or self.env.ref(
+            "l10n_am_einvoice.hayhashvapah_mcp_profile_disabled",
+            raise_if_not_found=False,
+        )
+        if not profile:
+            raise UserError(_("No HayHashvapah MCP profile is available."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah MCP Profile"),
+            "res_model": "l10n_am.einvoice.mcp.profile",
+            "res_id": profile.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_endpoint_contracts(self):
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah API Endpoint Contracts"),
+            "res_model": "l10n_am.einvoice.api.endpoint.contract",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        raise UserError(_("TaxService endpoint discovery queue rows are read-only."))
+
+    def write(self, vals):
+        raise UserError(_("TaxService endpoint discovery queue rows are read-only."))
+
+    def unlink(self):
+        raise UserError(_("TaxService endpoint discovery queue rows are read-only."))
 
 
 class ArmeniaEInvoiceMCPToolContract(models.Model):

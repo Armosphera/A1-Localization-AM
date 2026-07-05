@@ -1,11 +1,12 @@
 # Odoo Armenia Armosphera TB/GL Header Review
 
-Generated: `2026-07-04T12:24:38.015019+00:00`
+Generated: `2026-07-05T13:20:49.004863+00:00`
 Schema: `odoo_armenia_armosphera_tb_gl_header_review.v1`
 Status: `no_canonical_tb_gl_headers_found`
 Source root exists: `true`
 Selected files: `31`
 Reviewed files: `31`
+Legacy XLS coverage: `4` reviewed, `48` skipped, `0` unaccounted of `52`
 Legacy conversions: `4` / `4`
 Trial-balance wizard-ready headers: `0`
 General-ledger wizard-ready headers: `0`
@@ -55,6 +56,17 @@ Can clear freshness gate: `false`
 | `2024/2023.xls` | `legacy_xls_converted_to_temp_xlsx;xlsx_header_rows_read` | `2` | `2` | `false` |
 | `2024/արմոսֆերա հաշվարկ(1).xls` | `legacy_xls_converted_to_temp_xlsx;xlsx_header_rows_read` | `2` | `2` | `false` |
 | `Գործընկերների մնացորդներ առ 26․12․24.xls` | `legacy_xls_converted_to_temp_xlsx;xlsx_header_rows_read` | `1` | `2` | `false` |
+
+## Skipped Legacy XLS Coverage
+
+| Skip Reason | Count |
+| --- | ---: |
+| `personnel documents` | `23` |
+| `taxes/` | `5` |
+| `wches` | `2` |
+| `աշխատավարձ` | `14` |
+| `շահութահարկ` | `1` |
+| `պահեստ` | `3` |
 
 ## Safety
 

@@ -1,12 +1,12 @@
 # Odoo Armenia Module Catalog
 
-Generated: 2026-07-04T19:25:29.853099+00:00
+Generated: 2026-07-05T12:22:40.647245+00:00
 
 ## Upstream Snapshot
 
 - Branch: `19.0`
-- Local head: `50d0dd048220b925724191cf2d604736f65944b7`
-- Remote `origin/19.0`: `50d0dd048220b925724191cf2d604736f65944b7`
+- Local head: `05b36ef513aeff9faf31a602f93a942fee54296b`
+- Remote `origin/19.0`: `05b36ef513aeff9faf31a602f93a942fee54296b`
 - Synchronized with remote 19.0: `true`
 - Upstream worktree clean: `true`
 
@@ -62,13 +62,13 @@ Generated: 2026-07-04T19:25:29.853099+00:00
 
 | Module | Version | Depends | Dependency Status | Tests | Path |
 | --- | --- | --- | --- | ---: | --- |
-| `l10n_am` | `0.2.5` | account | resolved | 3 | `custom-addons/l10n_am` |
-| `l10n_am_ai` | `0.8.3` | l10n_am, mail | resolved | 8 | `custom-addons/l10n_am_ai` |
-| `l10n_am_external_finance` | `0.35.0` | l10n_am, base_import, account | resolved | 18 | `custom-addons/l10n_am_external_finance` |
+| `l10n_am` | `0.2.6` | account | resolved | 4 | `custom-addons/l10n_am` |
+| `l10n_am_ai` | `0.9.1` | l10n_am, mail | resolved | 9 | `custom-addons/l10n_am_ai` |
+| `l10n_am_external_finance` | `0.45.0` | l10n_am, base_import, account | resolved | 19 | `custom-addons/l10n_am_external_finance` |
 | `l10n_am_bank_import` | `0.1.1` | l10n_am, l10n_am_external_finance, account | resolved | 3 | `custom-addons/l10n_am_bank_import` |
 | `l10n_am_tax` | `0.1.1` | l10n_am, l10n_am_external_finance, account | resolved | 3 | `custom-addons/l10n_am_tax` |
-| `l10n_am_einvoice` | `0.1.11` | l10n_am, l10n_am_external_finance, account | resolved | 4 | `custom-addons/l10n_am_einvoice` |
-| `l10n_am_oc` | `0.19.0` | l10n_am, l10n_am_external_finance, l10n_am_ai, l10n_am_tax, l10n_am_einvoice | resolved | 1 | `custom-addons/l10n_am_oc` |
+| `l10n_am_einvoice` | `0.1.15` | l10n_am, l10n_am_external_finance, account | resolved | 4 | `custom-addons/l10n_am_einvoice` |
+| `l10n_am_oc` | `0.40.0` | l10n_am, l10n_am_external_finance, l10n_am_ai, l10n_am_tax, l10n_am_einvoice | resolved | 1 | `custom-addons/l10n_am_oc` |
 | `l10n_am_release` | `0.1.0` | l10n_am, l10n_am_external_finance, l10n_am_ai, l10n_am_bank_import, l10n_am_tax, l10n_am_einvoice | resolved | 1 | `custom-addons/l10n_am_release` |
 | `l10n_am_demo` | `0.1.0` | l10n_am, l10n_am_external_finance, l10n_am_ai, l10n_am_bank_import, l10n_am_tax, l10n_am_einvoice, l10n_am_release | resolved | 1 | `custom-addons/l10n_am_demo` |
 

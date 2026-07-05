@@ -945,7 +945,7 @@
     "module_catalog_gates_pass": "pass",
     "module_catalog_present": "pass"
   },
-  "generated_at": "2026-07-04T19:26:14.533187+00:00",
+  "generated_at": "2026-07-05T12:23:25.585076+00:00",
   "module_catalog_path": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-module-catalog-latest.json",
   "product_areas": [
     {
@@ -1666,15 +1666,15 @@
       "remote_head": ""
     },
     "local_branch": "19.0",
-    "local_commit": "50d0dd048220b925724191cf2d604736f65944b7\t2026-07-04T19:15:03Z\t[I18N] *: add new language files",
-    "local_head": "50d0dd048220b925724191cf2d604736f65944b7",
-    "remote_19_head": "50d0dd048220b925724191cf2d604736f65944b7",
+    "local_commit": "05b36ef513aeff9faf31a602f93a942fee54296b\t2026-07-05T12:14:00Z\t[FIX] mrp: fix forecast incoming qty for cross-warehouse MO",
+    "local_head": "05b36ef513aeff9faf31a602f93a942fee54296b",
+    "remote_19_head": "05b36ef513aeff9faf31a602f93a942fee54296b",
     "remote_check_ok": true,
     "synchronized_with_remote_19": true,
     "upstream_dirty_paths": [],
     "upstream_worktree_clean": true
   },
-  "source_module_catalog_generated_at": "2026-07-04T19:25:29.853099+00:00",
+  "source_module_catalog_generated_at": "2026-07-05T12:22:40.647245+00:00",
   "summary": {
     "accounting_anchor_area_count": 5,
     "business_domain_count": 20,

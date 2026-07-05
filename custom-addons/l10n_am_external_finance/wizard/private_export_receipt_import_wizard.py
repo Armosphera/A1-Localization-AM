@@ -6,6 +6,16 @@ from odoo.exceptions import UserError
 
 
 PRIVATE_EXPORT_PREFLIGHT_SCHEMA = "odoo_armenia_armosphera_private_export_preflight.v1"
+ARMOSPHERA_PUBLIC_PREFLIGHT_BRIDGE_JSON = "docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json"
+ARMOSPHERA_PUBLIC_PREFLIGHT_BRIDGE_MD = "docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.md"
+ARMOSPHERA_PUBLIC_RECEIPT_VALIDATION_JSON = "docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json"
+ARMOSPHERA_PUBLIC_RECEIPT_VALIDATION_MD = "docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md"
+ARMOSPHERA_PUBLIC_RECEIPT_VALIDATION_COMMAND = (
+    "python3 tools/odoo_private_review_receipt_validate.py "
+    "--receipt-json docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json "
+    "--json-out docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json "
+    "--markdown-out docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md"
+)
 
 
 class ArmeniaExternalPrivateExportReceiptImportWizard(models.TransientModel):
@@ -33,6 +43,10 @@ class ArmeniaExternalPrivateExportReceiptImportWizard(models.TransientModel):
         self._validate_packet(packet, summary, safety)
         next_action_code = self._next_action_code(packet["preflight_status"], summary)
         next_action = self._next_action(packet["preflight_status"], summary)
+        bridge_status, validation_status, public_route_next_action = self._public_receipt_route(
+            packet["preflight_status"],
+            summary,
+        )
 
         self.receipt_id.sudo().write({
             "receipt_status": packet["preflight_status"],
@@ -40,6 +54,14 @@ class ArmeniaExternalPrivateExportReceiptImportWizard(models.TransientModel):
             "preflight_json_path": self.receipt_id.preflight_json_path,
             "preflight_markdown_path": self.receipt_id.preflight_markdown_path,
             "private_evidence_location": packet.get("private_evidence_location") or self.receipt_id.private_evidence_location,
+            "public_receipt_bridge_path": ARMOSPHERA_PUBLIC_PREFLIGHT_BRIDGE_JSON,
+            "public_receipt_bridge_markdown_path": ARMOSPHERA_PUBLIC_PREFLIGHT_BRIDGE_MD,
+            "public_receipt_validation_path": ARMOSPHERA_PUBLIC_RECEIPT_VALIDATION_JSON,
+            "public_receipt_validation_markdown_path": ARMOSPHERA_PUBLIC_RECEIPT_VALIDATION_MD,
+            "public_receipt_validation_command_template": ARMOSPHERA_PUBLIC_RECEIPT_VALIDATION_COMMAND,
+            "public_receipt_bridge_status": bridge_status,
+            "public_receipt_validation_route_status": validation_status,
+            "public_receipt_route_next_action": public_route_next_action,
             "private_evidence_directory_status": directory.get("status") or "waiting_for_canonical_pair_files",
             "private_evidence_directory_next_action_code": (
                 directory.get("next_action_code") or "place_canonical_private_exports"
@@ -262,3 +284,34 @@ class ArmeniaExternalPrivateExportReceiptImportWizard(models.TransientModel):
                 "Run Odoo paired TB/GL preflight with the same files, then use guarded paired import for review."
             )
         return _("Review the private export preflight errors before any Odoo upload or import review.")
+
+    def _public_receipt_route(self, status, summary):
+        if status == "private_exports_ready_for_guarded_import_review" and bool(
+            summary.get("can_proceed_to_guarded_import_review")
+        ):
+            return (
+                "ready_for_public_validation",
+                "run_public_bridge_validation",
+                _(
+                    "Regenerate the public Armosphera preflight-to-receipt bridge and run the "
+                    "public validation command, then import only that aggregate validation JSON "
+                    "into the private review receipt status surface."
+                ),
+            )
+        if status == "blocked_private_export_preflight_failed":
+            return (
+                "blocked_private_preflight_failed",
+                "blocked_private_preflight_failed",
+                _(
+                    "Fix the private TB/GL export pair outside public git, rerun private preflight, "
+                    "and only then regenerate the public aggregate bridge and validation artifacts."
+                ),
+            )
+        return (
+            "waiting_for_private_preflight",
+            "waiting_for_private_preflight",
+            _(
+                "Run the private Armosphera TB/GL preflight first; the public aggregate receipt "
+                "bridge and validation route stay pending until that private preflight is ready."
+            ),
+        )

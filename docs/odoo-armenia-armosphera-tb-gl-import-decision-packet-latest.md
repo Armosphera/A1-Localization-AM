@@ -1,6 +1,6 @@
 # Odoo Armenia Armosphera TB/GL Import Decision Packet
 
-Generated: `2026-07-04T12:27:51.938658+00:00`
+Generated: `2026-07-05T13:20:54.495286+00:00`
 Schema: `odoo_armenia_armosphera_tb_gl_import_decision_packet.v1`
 Decision status: `blocked_pending_canonical_tb_gl_exports`
 Selected dataset owner: `Armosphera LLC`
@@ -11,6 +11,7 @@ Local candidates: `134`
 Probable TB/GL exports: `0` / `0`
 Header review status: `no_canonical_tb_gl_headers_found`
 Header-reviewed files: `31`
+Legacy XLS coverage complete: `true` (`4` reviewed, `48` skipped, `0` unaccounted)
 Header TB/GL wizard-ready: `0` / `0`
 Header TB/GL full-ready: `0` / `0`
 Can import now: `false`

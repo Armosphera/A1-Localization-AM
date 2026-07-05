@@ -49,7 +49,7 @@ class TestHayHashvapahMCP(TransactionCase):
         self.assertIn("src/modules/tax/routes.ts", profile.private_app_entrypoint_paths)
         self.assertIn("src/modules/invoices/routes.ts", profile.private_app_entrypoint_paths)
         self.assertFalse(profile.private_app_contains_mcp_server_entrypoint)
-        self.assertEqual(profile.github_discovery_observed_at, "2026-07-04")
+        self.assertEqual(profile.github_discovery_observed_at, "2026-07-05")
         self.assertEqual(profile.github_discovery_auth_account, "Armosphera")
         self.assertIn("SamStep74", profile.github_discovery_owner_scope)
         self.assertIn("20 (8 private, 12 public)", profile.github_discovery_visible_repo_counts)
@@ -59,7 +59,7 @@ class TestHayHashvapahMCP(TransactionCase):
         self.assertIn("302 blob paths; 0 MCP paths", profile.github_code_search_summary)
         self.assertIn("mock/tiknik/signum provider config", profile.github_code_search_summary)
         self.assertIn("config-vault/OAuth registry patterns are reference-only", profile.github_code_search_summary)
-        self.assertIn("A1-Platform-MAX tree read: 53 blob paths", profile.github_code_search_summary)
+        self.assertIn("A1-Platform-MAX tree read: 75 paths", profile.github_code_search_summary)
         self.assertEqual(profile.private_app_tree_path_count, 302)
         self.assertEqual(profile.private_app_mcp_code_hit_count, 0)
         self.assertEqual(profile.platform_max_reference_repo_url, "https://github.com/Armosphera/A1-Platform-MAX")
@@ -69,7 +69,7 @@ class TestHayHashvapahMCP(TransactionCase):
         )
         self.assertIn("src/modules/integrations/routes.ts", profile.platform_max_reference_paths)
         self.assertIn("src/modules/products/modules.ts", profile.platform_max_reference_paths)
-        self.assertEqual(profile.platform_max_tree_path_count, 53)
+        self.assertEqual(profile.platform_max_tree_path_count, 75)
         self.assertEqual(profile.platform_max_integration_product_path_count, 2)
         self.assertEqual(profile.platform_max_mcp_path_count, 0)
         self.assertEqual(profile.platform_max_hayhashvapah_path_count, 0)
@@ -83,6 +83,39 @@ class TestHayHashvapahMCP(TransactionCase):
         self.assertEqual(profile.prepare_tool_name, "hayhashvapah.einvoice.prepare")
         self.assertEqual(profile.submit_tool_name, "hayhashvapah.taxservice.submit")
 
+    def test_mcp_profile_review_navigation_is_no_call(self):
+        profile = self.env.ref("l10n_am_einvoice.hayhashvapah_mcp_profile_disabled")
+        before_requests = self.env["l10n_am.einvoice.mcp.request"].search_count([])
+        before_dry_runs = self.env["l10n_am.einvoice.api.dry.run.review"].search_count([])
+        before_contract_reviews = self.env["l10n_am.einvoice.api.adapter.contract.review"].search_count([])
+
+        private_action = profile.action_open_private_github_discovery_queue()
+        taxservice_action = profile.action_open_taxservice_endpoint_discovery_queue()
+        candidate_action = profile.action_open_api_adapter_candidate()
+        endpoint_action = profile.action_open_api_endpoint_contracts()
+        tool_action = profile.action_open_mcp_tool_contracts()
+        dry_run_action = profile.action_open_api_dry_run_reviews()
+        contract_review_action = profile.action_open_api_adapter_contract_reviews()
+
+        self.assertEqual(private_action["res_model"], "l10n_am.einvoice.private.github.discovery.queue")
+        self.assertIn(("profile_id", "=", profile.id), private_action["domain"])
+        self.assertEqual(taxservice_action["res_model"], "l10n_am.einvoice.taxservice.endpoint.discovery.queue")
+        self.assertIn(("profile_id", "=", profile.id), taxservice_action["domain"])
+        self.assertEqual(candidate_action["res_model"], "l10n_am.einvoice.api.adapter.candidate")
+        self.assertEqual(candidate_action["res_id"], self.env.ref("l10n_am_einvoice.hayhashvapah_max_api_adapter_candidate").id)
+        self.assertEqual(endpoint_action["res_model"], "l10n_am.einvoice.api.endpoint.contract")
+        self.assertEqual(tool_action["res_model"], "l10n_am.einvoice.mcp.tool.contract")
+        self.assertEqual(dry_run_action["res_model"], "l10n_am.einvoice.api.dry.run.review")
+        self.assertIn(("profile_id", "=", profile.id), dry_run_action["domain"])
+        self.assertEqual(contract_review_action["res_model"], "l10n_am.einvoice.api.adapter.contract.review")
+        self.assertIn(("profile_id", "=", profile.id), contract_review_action["domain"])
+        self.assertEqual(before_requests, self.env["l10n_am.einvoice.mcp.request"].search_count([]))
+        self.assertEqual(before_dry_runs, self.env["l10n_am.einvoice.api.dry.run.review"].search_count([]))
+        self.assertEqual(before_contract_reviews, self.env["l10n_am.einvoice.api.adapter.contract.review"].search_count([]))
+        self.assertEqual(profile.mode, "disabled")
+        self.assertEqual(profile.credentials_policy, "not_stored")
+        self.assertEqual(profile.certificate_policy, "not_stored")
+
     def test_private_api_adapter_candidate_is_blocked_and_no_call(self):
         candidate = self.env.ref("l10n_am_einvoice.hayhashvapah_max_api_adapter_candidate")
         self.assertEqual(candidate.adapter_kind, "hayhashvapah_max_api")
@@ -94,6 +127,16 @@ class TestHayHashvapahMCP(TransactionCase):
             "Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e",
         )
         self.assertEqual(candidate.head_sha, "4f1dac9bf4763b267e07ef5a222fdff95a307d6e")
+        self.assertEqual(candidate.runtime_framework, "Fastify TypeScript API")
+        self.assertEqual(candidate.package_name, "a1-smb-hh-hy-max")
+        self.assertEqual(candidate.package_manifest_path, "package.json")
+        self.assertEqual(candidate.server_entrypoint_path, "src/server.ts")
+        self.assertEqual(candidate.app_factory_path, "src/app.ts")
+        self.assertEqual(candidate.openapi_docs_route, "/docs")
+        self.assertEqual(candidate.local_docs_url, "http://localhost:8090/docs")
+        self.assertEqual(candidate.dev_command, "npm run dev")
+        self.assertEqual(candidate.start_command, "npm run start")
+        self.assertEqual(candidate.runtime_review_status, "metadata_review_only")
         self.assertIn("src/server.ts", candidate.entrypoint_paths)
         self.assertIn("src/config/env.ts", candidate.entrypoint_paths)
         self.assertIn("src/lib/egress.ts", candidate.entrypoint_paths)
@@ -103,7 +146,7 @@ class TestHayHashvapahMCP(TransactionCase):
         self.assertIn("mock/tiknik/signum", candidate.observed_role)
         self.assertIn("egress guard", candidate.observed_role)
         self.assertFalse(candidate.contains_mcp_server_entrypoint)
-        self.assertEqual(candidate.github_discovery_observed_at, "2026-07-04")
+        self.assertEqual(candidate.github_discovery_observed_at, "2026-07-05")
         self.assertEqual(candidate.github_discovery_auth_account, "Armosphera")
         self.assertIn("SamStep74", candidate.github_discovery_owner_scope)
         self.assertIn("20 (8 private, 12 public)", candidate.github_discovery_visible_repo_counts)
@@ -112,7 +155,7 @@ class TestHayHashvapahMCP(TransactionCase):
         self.assertIn("302 blob paths; 0 MCP paths", candidate.github_code_search_summary)
         self.assertIn("mock/tiknik/signum provider config", candidate.github_code_search_summary)
         self.assertIn("config-vault/OAuth registry patterns are reference-only", candidate.github_code_search_summary)
-        self.assertIn("A1-Platform-MAX tree read: 53 blob paths", candidate.github_code_search_summary)
+        self.assertIn("A1-Platform-MAX tree read: 75 paths", candidate.github_code_search_summary)
         self.assertEqual(candidate.tree_path_count, 302)
         self.assertEqual(candidate.mcp_code_hit_count, 0)
         self.assertEqual(candidate.connector_vault_reference_repo_url, "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX")
@@ -135,7 +178,7 @@ class TestHayHashvapahMCP(TransactionCase):
         )
         self.assertIn("src/modules/integrations/routes.ts", candidate.platform_max_reference_paths)
         self.assertIn("src/modules/products/modules.ts", candidate.platform_max_reference_paths)
-        self.assertEqual(candidate.platform_max_tree_path_count, 53)
+        self.assertEqual(candidate.platform_max_tree_path_count, 75)
         self.assertEqual(candidate.platform_max_integration_product_path_count, 2)
         self.assertEqual(candidate.platform_max_mcp_path_count, 0)
         self.assertEqual(candidate.platform_max_hayhashvapah_path_count, 0)
@@ -157,6 +200,223 @@ class TestHayHashvapahMCP(TransactionCase):
         self.assertFalse(candidate.posts_journals)
         self.assertFalse(candidate.creates_odoo_records)
         self.assertEqual(candidate.endpoint_contract_count, 14)
+
+    def test_private_github_discovery_queue_is_metadata_only(self):
+        rows = self.env["l10n_am.einvoice.private.github.discovery.queue"].search([])
+        self.assertEqual(len(rows), 9)
+        by_key = {row.queue_key: row for row in rows}
+        self.assertEqual(set(by_key), {
+            "direct_mcp_repo_probes",
+            "samstep74_hayhashvapah_access_preflight",
+            "private_hayhashvapah_max_api",
+            "private_suite_hayhashvapah_app",
+            "connector_vault_reference",
+            "platform_max_reference",
+            "api_endpoint_contract_catalog",
+            "mcp_tool_contract_catalog",
+            "hayhashvapah_answer_preview_status",
+        })
+
+        self.assertEqual(by_key["direct_mcp_repo_probes"].discovery_status, "not_resolved")
+        self.assertFalse(by_key["direct_mcp_repo_probes"].exact_mcp_repo_resolved)
+        self.assertEqual(
+            by_key["direct_mcp_repo_probes"].next_action_code,
+            "provide_exact_mcp_repo_url",
+        )
+        self.assertIn("SamStep74", by_key["direct_mcp_repo_probes"].source_scope)
+
+        access = by_key["samstep74_hayhashvapah_access_preflight"]
+        self.assertEqual(access.evidence_type, "access_preflight")
+        self.assertEqual(access.discovery_status, "access_limited")
+        self.assertEqual(
+            access.repo_url,
+            "https://github.com/SamStep74/HayHashvapah-iOS-iPadOS-macOS",
+        )
+        self.assertEqual(
+            access.repo_ref,
+            "SamStep74/HayHashvapah-iOS-iPadOS-macOS@main",
+        )
+        self.assertEqual(access.next_action_code, "grant_clone_or_file_tree_access")
+        self.assertTrue(access.private_repo_visible)
+        self.assertEqual(access.visible_private_repo_count, 4)
+        self.assertFalse(access.exact_mcp_repo_resolved)
+        self.assertFalse(access.contains_mcp_server_entrypoint)
+        self.assertFalse(access.ready_for_contract_review)
+        self.assertFalse(access.ready_for_dry_run_review)
+        self.assertFalse(access.ready_for_production_use)
+        self.assertIn("could not clone", access.notes)
+        self.assertIn("no exact standalone MCP server path", access.notes)
+
+        private_app = by_key["private_hayhashvapah_max_api"]
+        self.assertEqual(private_app.discovery_status, "private_app_visible")
+        self.assertEqual(private_app.repo_url, "https://github.com/Armosphera/A1-SMB-HH-HY-MAX")
+        self.assertEqual(
+            private_app.repo_ref,
+            "Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e",
+        )
+        self.assertEqual(private_app.tree_path_count, 302)
+        self.assertEqual(private_app.mcp_code_hit_count, 0)
+        self.assertFalse(private_app.contains_mcp_server_entrypoint)
+
+        self.assertEqual(
+            by_key["private_suite_hayhashvapah_app"].repo_ref,
+            "Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1",
+        )
+        self.assertEqual(by_key["private_suite_hayhashvapah_app"].tree_path_count, 1139)
+        self.assertEqual(by_key["private_suite_hayhashvapah_app"].hayhashvapah_path_count, 28)
+        self.assertEqual(by_key["private_suite_hayhashvapah_app"].mcp_path_count, 0)
+
+        self.assertEqual(
+            by_key["connector_vault_reference"].repo_ref,
+            "Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1",
+        )
+        self.assertEqual(by_key["connector_vault_reference"].tree_path_count, 214)
+        self.assertEqual(by_key["connector_vault_reference"].mcp_path_count, 0)
+
+        self.assertEqual(
+            by_key["platform_max_reference"].repo_ref,
+            "Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531",
+        )
+        self.assertEqual(by_key["platform_max_reference"].tree_path_count, 75)
+        self.assertEqual(by_key["platform_max_reference"].hayhashvapah_path_count, 0)
+
+        endpoint_catalog = by_key["api_endpoint_contract_catalog"]
+        self.assertEqual(endpoint_catalog.endpoint_contract_count, 14)
+        self.assertEqual(endpoint_catalog.dry_run_endpoint_count, 8)
+        self.assertEqual(endpoint_catalog.blocked_endpoint_count, 4)
+        self.assertEqual(endpoint_catalog.discovery_status, "contract_catalog_ready")
+
+        tool_catalog = by_key["mcp_tool_contract_catalog"]
+        self.assertEqual(tool_catalog.tool_contract_count, 6)
+        self.assertEqual(tool_catalog.disabled_tool_contract_count, 6)
+        self.assertEqual(tool_catalog.next_action_code, "review_mcp_tool_contracts")
+
+        answer_status = by_key["hayhashvapah_answer_preview_status"]
+        self.assertEqual(answer_status.discovery_status, "owner_packet_waiting")
+        self.assertEqual(answer_status.next_action_code, "fill_hayhashvapah_mcp_answer_packet")
+        self.assertFalse(answer_status.ready_for_production_use)
+
+        for row in rows:
+            self.assertTrue(row.owner_review_required)
+            self.assertFalse(row.starts_mcp_server)
+            self.assertFalse(row.connects_to_taxservice)
+            self.assertFalse(row.reads_credentials)
+            self.assertFalse(row.stores_credentials)
+            self.assertFalse(row.stores_private_keys)
+            self.assertFalse(row.signs_einvoices)
+            self.assertFalse(row.submits_einvoices)
+            self.assertFalse(row.posts_journals)
+            self.assertFalse(row.creates_odoo_records)
+            self.assertFalse(row.clears_owner_gates)
+
+        self.assertEqual(private_app.action_open_candidate()["res_id"], private_app.candidate_id.id)
+        self.assertEqual(by_key["direct_mcp_repo_probes"].action_open_profile()["res_model"], "l10n_am.einvoice.mcp.profile")
+        self.assertEqual(endpoint_catalog.action_open_endpoint_contracts()["res_model"], "l10n_am.einvoice.api.endpoint.contract")
+        self.assertEqual(tool_catalog.action_open_tool_contracts()["res_model"], "l10n_am.einvoice.mcp.tool.contract")
+        self.assertEqual(answer_status.action_open_answer_previews()["res_model"], "l10n_am.einvoice.mcp.answer.preview")
+
+        with self.assertRaises(UserError):
+            private_app.write({"notes": "unsafe mutation"})
+        with self.assertRaises(UserError):
+            private_app.unlink()
+
+    def test_taxservice_endpoint_discovery_queue_is_metadata_only(self):
+        rows = self.env["l10n_am.einvoice.taxservice.endpoint.discovery.queue"].search([])
+        self.assertEqual(len(rows), 7)
+        by_key = {row.endpoint_key: row for row in rows}
+        self.assertEqual(set(by_key), {
+            "taxservice_discovery_summary",
+            "e_invoice_portal_root",
+            "e_invoice_legacy_invoice_homepage",
+            "e_invoice_user_guide_pdf",
+            "ews_invoice_service_wsdl",
+            "taxservice_root_domain",
+            "taxservice_www_root_domain",
+        })
+
+        summary = by_key["taxservice_discovery_summary"]
+        self.assertEqual(summary.discovery_schema, "odoo_armenia_taxservice_endpoint_discovery_catalog.v1")
+        self.assertEqual(summary.integration_status, "metadata_ready_live_taxservice_calls_blocked")
+        self.assertEqual(summary.review_status, "metadata_ready")
+        self.assertEqual(summary.endpoint_count, 6)
+        self.assertEqual(summary.required_endpoint_count, 3)
+        self.assertEqual(summary.reachable_endpoint_count, 3)
+        self.assertEqual(summary.required_reachable_endpoint_count, 3)
+        self.assertEqual(summary.dns_error_count, 2)
+        self.assertEqual(summary.http_error_count, 1)
+        self.assertEqual(summary.wsdl_operation_count, 40)
+        self.assertEqual(summary.wsdl_service_count, 11)
+        self.assertEqual(summary.wsdl_soap_host_count, 1)
+        self.assertEqual(summary.stored_response_body_count, 0)
+        self.assertEqual(summary.soap_request_count, 0)
+        self.assertEqual(summary.submission_attempt_count, 0)
+        self.assertEqual(summary.next_action_code, "keep_blocked_until_cpa_src_approval")
+
+        portal = by_key["e_invoice_portal_root"]
+        self.assertTrue(portal.required_for_review)
+        self.assertEqual(portal.http_method, "GET")
+        self.assertEqual(portal.review_status, "reachable")
+        self.assertEqual(portal.http_status, 200)
+        self.assertIn("content-length 6441", portal.metadata_summary)
+
+        legacy = by_key["e_invoice_legacy_invoice_homepage"]
+        self.assertFalse(legacy.required_for_review)
+        self.assertEqual(legacy.review_status, "review_required")
+        self.assertEqual(legacy.http_status, 404)
+        self.assertEqual(legacy.error_type, "http_error")
+
+        user_guide = by_key["e_invoice_user_guide_pdf"]
+        self.assertTrue(user_guide.required_for_review)
+        self.assertEqual(user_guide.http_method, "HEAD")
+        self.assertEqual(user_guide.review_status, "reachable")
+        self.assertEqual(user_guide.http_status, 200)
+        self.assertIn("application/pdf", user_guide.metadata_summary)
+
+        wsdl = by_key["ews_invoice_service_wsdl"]
+        self.assertTrue(wsdl.required_for_review)
+        self.assertEqual(wsdl.http_method, "GET")
+        self.assertEqual(wsdl.review_status, "reachable")
+        self.assertEqual(wsdl.http_status, 200)
+        self.assertEqual(wsdl.wsdl_operation_count, 40)
+        self.assertEqual(wsdl.wsdl_service_count, 11)
+        self.assertEqual(wsdl.wsdl_soap_host_count, 1)
+        self.assertIn("InvoiceService", wsdl.metadata_summary)
+        self.assertIn("ews.taxservice.am", wsdl.metadata_summary)
+
+        for key in ("taxservice_root_domain", "taxservice_www_root_domain"):
+            row = by_key[key]
+            self.assertEqual(row.review_status, "review_required")
+            self.assertEqual(row.http_status, 0)
+            self.assertEqual(row.error_type, "url_error")
+            self.assertEqual(row.next_action_code, "review_dns_aliases")
+
+        for row in rows:
+            self.assertTrue(row.public_endpoint_metadata_only)
+            self.assertFalse(row.calls_taxservice)
+            self.assertFalse(row.sends_soap_requests)
+            self.assertFalse(row.logs_in)
+            self.assertFalse(row.reads_credentials)
+            self.assertFalse(row.stores_credentials)
+            self.assertFalse(row.stores_private_keys)
+            self.assertFalse(row.stores_response_bodies)
+            self.assertFalse(row.signs_einvoices)
+            self.assertFalse(row.submits_einvoices)
+            self.assertFalse(row.polls_taxservice_status)
+            self.assertFalse(row.cancels_einvoices)
+            self.assertFalse(row.creates_odoo_records)
+            self.assertFalse(row.mutates_accounting_records)
+            self.assertFalse(row.posts_journals)
+            self.assertFalse(row.files_tax_returns)
+            self.assertFalse(row.clears_owner_gates)
+            self.assertFalse(row.production_ready)
+
+        self.assertEqual(summary.action_open_profile()["res_model"], "l10n_am.einvoice.mcp.profile")
+        self.assertEqual(wsdl.action_open_endpoint_contracts()["res_model"], "l10n_am.einvoice.api.endpoint.contract")
+
+        with self.assertRaises(UserError):
+            wsdl.write({"notes": "unsafe mutation"})
+        with self.assertRaises(UserError):
+            wsdl.unlink()
 
     def test_private_api_adapter_candidate_blocks_unsafe_edits(self):
         candidate = self.env.ref("l10n_am_einvoice.hayhashvapah_max_api_adapter_candidate")
@@ -425,7 +685,7 @@ class TestHayHashvapahMCP(TransactionCase):
         self.assertIn("src/modules/tax/routes.ts", payload["profile"]["privateHayhashvapahAppEntrypointPaths"])
         self.assertIn("src/modules/invoices/routes.ts", payload["profile"]["privateHayhashvapahAppEntrypointPaths"])
         self.assertFalse(payload["profile"]["privateHayhashvapahAppContainsMcpServer"])
-        self.assertEqual(payload["profile"]["githubDiscoveryObservedAt"], "2026-07-04")
+        self.assertEqual(payload["profile"]["githubDiscoveryObservedAt"], "2026-07-05")
         self.assertEqual(payload["profile"]["githubDiscoveryAuthAccount"], "Armosphera")
         self.assertIn("SamStep74", payload["profile"]["githubDiscoveryOwnerScope"])
         self.assertIn("20 (8 private, 12 public)", payload["profile"]["githubDiscoveryVisibleRepoCounts"])
@@ -441,7 +701,7 @@ class TestHayHashvapahMCP(TransactionCase):
         self.assertIn("302 blob paths; 0 MCP paths", discovery_summary)
         self.assertIn("mock/tiknik/signum provider config", discovery_summary)
         self.assertIn("config-vault/OAuth registry patterns are reference-only", discovery_summary)
-        self.assertIn("A1-Platform-MAX tree read: 53 blob paths", discovery_summary)
+        self.assertIn("A1-Platform-MAX tree read: 75 paths", discovery_summary)
         self.assertEqual(payload["profile"]["privateHayhashvapahAppTreePathCount"], 302)
         self.assertEqual(payload["profile"]["privateHayhashvapahAppMcpCodeHitCount"], 0)
         self.assertEqual(payload["profile"]["platformMaxReferenceRepoUrl"], "https://github.com/Armosphera/A1-Platform-MAX")
@@ -451,7 +711,7 @@ class TestHayHashvapahMCP(TransactionCase):
         )
         self.assertIn("src/modules/integrations/routes.ts", payload["profile"]["platformMaxReferencePaths"])
         self.assertIn("src/modules/products/modules.ts", payload["profile"]["platformMaxReferencePaths"])
-        self.assertEqual(payload["profile"]["platformMaxTreePathCount"], 53)
+        self.assertEqual(payload["profile"]["platformMaxTreePathCount"], 75)
         self.assertEqual(payload["profile"]["platformMaxIntegrationProductPathCount"], 2)
         self.assertEqual(payload["profile"]["platformMaxMcpPathCount"], 0)
         self.assertEqual(payload["profile"]["platformMaxHayhashvapahPathCount"], 0)
@@ -627,7 +887,7 @@ class TestHayHashvapahMCP(TransactionCase):
         self.assertEqual(review.adapter_repo_ref, "Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e")
         self.assertEqual(review.suite_app_repo_ref, "Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1")
         self.assertEqual(review.suite_app_path, "apps/hayhashvapah")
-        self.assertEqual(review.suite_hayhashvapah_path_count, 27)
+        self.assertEqual(review.suite_hayhashvapah_path_count, 28)
         self.assertEqual(review.connector_vault_reference_repo_url, "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX")
         self.assertEqual(
             review.connector_vault_reference_ref,
@@ -652,7 +912,7 @@ class TestHayHashvapahMCP(TransactionCase):
         )
         self.assertIn("src/modules/integrations/routes.ts", review.platform_max_reference_paths)
         self.assertIn("src/modules/products/modules.ts", review.platform_max_reference_paths)
-        self.assertEqual(review.platform_max_tree_path_count, 53)
+        self.assertEqual(review.platform_max_tree_path_count, 75)
         self.assertEqual(review.platform_max_integration_product_path_count, 2)
         self.assertEqual(review.platform_max_mcp_path_count, 0)
         self.assertEqual(review.platform_max_hayhashvapah_path_count, 0)

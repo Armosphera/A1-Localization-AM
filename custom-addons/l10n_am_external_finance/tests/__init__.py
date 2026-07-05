@@ -9,6 +9,7 @@ from . import test_first_source_request
 from . import test_daily_checklist_proof
 from . import test_source_record_blocker_proof
 from . import test_pipeline_proof
+from . import test_opening_statement_cases
 from . import test_source_intake_approval_wizard
 from . import test_source_intake_proof
 from . import test_source_answer_import_wizard

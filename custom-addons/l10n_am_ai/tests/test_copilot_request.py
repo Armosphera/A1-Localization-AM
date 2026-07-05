@@ -41,6 +41,34 @@ class TestArmeniaAICopilotRequest(TransactionCase):
         self.assertFalse(request.journal_posting_attempted)
         self.assertFalse(request.filing_submission_attempted)
 
+    def test_copilot_request_navigation_actions_are_noop(self):
+        request = self.env["l10n_am.ai.copilot.request"].create({
+            "name": "Copilot navigation proof",
+            "requested_language": "hy",
+            "topic": "external_finance",
+            "question": "Where is the Community RAG activation review for this request?",
+        })
+        before_requests = self.env["l10n_am.ai.copilot.request"].search_count([])
+        before_proofs = self.env["l10n_am.ai.copilot.guardrail.proof"].search_count([])
+
+        queue_action = request.action_open_community_rag_activation_queue()
+        proof_action = request.action_open_copilot_guardrail_proofs()
+
+        self.assertEqual(queue_action["res_model"], "l10n_am.ai.community.rag.activation.queue")
+        self.assertEqual(queue_action["view_mode"], "list,form")
+        self.assertIn(("community_rag_primary", "=", True), queue_action["domain"])
+        self.assertEqual(queue_action["context"]["search_default_needs_review"], 1)
+        self.assertEqual(proof_action["res_model"], "l10n_am.ai.copilot.guardrail.proof")
+        self.assertEqual(proof_action["view_mode"], "list,form")
+        self.assertEqual(before_requests, self.env["l10n_am.ai.copilot.request"].search_count([]))
+        self.assertEqual(before_proofs, self.env["l10n_am.ai.copilot.guardrail.proof"].search_count([]))
+        self.assertFalse(request.crawl_attempted)
+        self.assertFalse(request.index_attempted)
+        self.assertFalse(request.model_calls_attempted)
+        self.assertFalse(request.accounting_record_mutation_attempted)
+        self.assertFalse(request.journal_posting_attempted)
+        self.assertFalse(request.filing_submission_attempted)
+
     def test_temporary_approved_prerequisites_prepare_ready_packet(self):
         self.env["l10n_am.ai.source"].create({
             "name": "Temporary approved Armenian accounting source",

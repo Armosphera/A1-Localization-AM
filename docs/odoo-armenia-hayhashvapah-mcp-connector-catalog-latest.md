@@ -1,6 +1,6 @@
 # Odoo Armenia HayHashvapah MCP Connector Catalog
 
-Generated: `2026-07-05T04:59:16.766378+00:00`
+Generated: `2026-07-05T14:32:13.955256+00:00`
 Schema: `odoo_armenia_hayhashvapah_mcp_connector_catalog.v1`
 Catalog status: `pass`
 Integration status: `blocked_pending_exact_mcp_or_api_adapter_contract`
@@ -12,7 +12,16 @@ Integration status: `blocked_pending_exact_mcp_or_api_adapter_contract`
 - Fiscal engine source repo: `https://github.com/SamStep74/A1-Localization-AM`
 - Owner-reported MCP available on SamStep74 GitHub: `true`
 - GitHub auth account: `Armosphera`
-- GitHub visible repo counts: `SamStep74 visible repos: 10; Armosphera visible repos: 20 (8 private, 12 public) with current GitHub auth.`
+- GitHub visible repo counts: `Live gh metadata refresh visible repositories: 30 total (22 public, 8 private); SamStep74 visible repos: 10; SamStep74 bounded HayHashvapah product candidates remain 5 (4 private, 1 public); Armosphera visible repos: 20 (8 private, 12 public); path probes resolved 6/6 with 0 MCP paths.`
+- Live GitHub discovery artifact ready: `true`
+- Live GitHub discovery artifact: `docs/odoo-armenia-hayhashvapah-github-live-discovery-latest.json`
+- Live GitHub repositories visible: `30` total, SamStep74 `10`, Armosphera `20`.
+- Live GitHub MCP repo/path hits: repos `0`, search `0`, paths `0`.
+- SamStep74 HayHashvapah candidates visible: `5`
+- SamStep74 private HayHashvapah candidates visible: `4`
+- SamStep74 private clone access available locally: `false`
+- SamStep74 exact MCP server path verified: `false`
+- SamStep74 access-preflight repo: `SamStep74/HayHashvapah-iOS-iPadOS-macOS@main`
 - Private HayHashvapah MAX app repo discovered: `true`
 - Private HayHashvapah MAX app ref: `Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e`
 - Private HayHashvapah runtime framework: `Fastify TypeScript API`
@@ -123,7 +132,10 @@ Integration status: `blocked_pending_exact_mcp_or_api_adapter_contract`
 - Runtime review status: `metadata_review_only`
 - Discovery observed at: `2026-07-05`
 - Discovery auth account: `Armosphera`
-- Discovery visible repo counts: `SamStep74 visible repos: 10; Armosphera visible repos: 20 (8 private, 12 public) with current GitHub auth.`
+- Discovery visible repo counts: `Live gh metadata refresh visible repositories: 30 total (22 public, 8 private); SamStep74 visible repos: 10; SamStep74 bounded HayHashvapah product candidates remain 5 (4 private, 1 public); Armosphera visible repos: 20 (8 private, 12 public); path probes resolved 6/6 with 0 MCP paths.`
+- Live discovery artifact: `docs/odoo-armenia-hayhashvapah-github-live-discovery-latest.json`
+- Live discovery ready: `true`
+- Live discovery artifact SHA-256: `e9ae7225292f7711a81e5dfb70ff09afb9c7ff1da42678054254cfc4d85d1b0c`
 - Tree path count: `302`
 - MCP code-hit count: `0`
 - Proposed transport: `http_api`
@@ -207,8 +219,23 @@ Private API app paths:
 - Observed at: `2026-07-05`
 - Method: `authenticated gh repo list/search/code/tree probes`
 - Auth account: `Armosphera`
-- Visible repo counts: `SamStep74 visible repos: 10; Armosphera visible repos: 20 (8 private, 12 public) with current GitHub auth.`
-- SamStep74 visible repo count: `10`
+- Visible repo counts: `Live gh metadata refresh visible repositories: 30 total (22 public, 8 private); SamStep74 visible repos: 10; SamStep74 bounded HayHashvapah product candidates remain 5 (4 private, 1 public); Armosphera visible repos: 20 (8 private, 12 public); path probes resolved 6/6 with 0 MCP paths.`
+- Live discovery artifact: `docs/odoo-armenia-hayhashvapah-github-live-discovery-latest.json`
+- Live discovery artifact SHA-256: `e9ae7225292f7711a81e5dfb70ff09afb9c7ff1da42678054254cfc4d85d1b0c`
+- Live discovery ready: `true`
+- Live discovery generated at: `2026-07-05T14:30:54.323813+00:00`
+- Live visible repositories: `30` total / `22` public / `8` private
+- Live SamStep74/Armosphera visible repositories: `10` / `20`
+- Live direct MCP repo probes resolved: `0` / `6`
+- Live MCP search/path hits: `0` / `0`
+- Live HayHashvapah/invoice path hits: `60`
+- Live private app path/MCP counts: `302` / `0`
+- Live discovery recommended answer: Keep Odoo runtime blocked: current GitHub auth found HayHashvapah product/API surfaces but no standalone MCP repository or MCP path. Treat the private MAX app as API-adapter review evidence until an exact MCP repo/path or approved API adapter contract is supplied.
+- SamStep74 HayHashvapah candidate count: `5`
+- SamStep74 private/public HayHashvapah candidate counts: `4` / `1`
+- SamStep74 access-preflight repo: [SamStep74/HayHashvapah-iOS-iPadOS-macOS@main](https://github.com/SamStep74/HayHashvapah-iOS-iPadOS-macOS)
+- SamStep74 private clone access available locally: `false`
+- SamStep74 exact MCP server path verified: `false`
 - Armosphera visible/private/public repo counts: `20` / `8` / `12`
 - Fiscal engine repo discovered: `true`
 - Fiscal engine repo: [SamStep74/A1-Localization-AM@main](https://github.com/SamStep74/A1-Localization-AM)
@@ -230,15 +257,24 @@ Private API app paths:
 - Platform MAX observed role: Private A1 Platform MAX mirror with platform auth, API-key, product-module, and integration route surfaces. Authenticated discovery found no explicit HayHashvapah product path and no MCP server path; this is reference-only platform/router evidence, not a connector runtime.
 - Current GitHub auth resolves exact MCP repo: `false`
 - Exact MCP repo URL required: `true`
-- Access follow-up: The current GitHub token can read the private HayHashvapah MAX application repo. If a separate runnable MCP server exists, provide/grant access to its exact URL, branch/ref, and server path. If the private app is the intended target, approve an HTTP/API adapter contract instead of treating it as MCP.
+- Access follow-up: The GitHub App can see SamStep74 HayHashvapah product candidates, but local gh clone access cannot read their private file trees. If a separate runnable MCP server exists, provide/grant access to its exact URL, branch/ref, and server path. If the private app is the intended target, approve an HTTP/API adapter contract instead of treating it as MCP.
 - MCP server repo discovered: `false`
-- Conclusion: Authenticated private-repo discovery found the Armosphera HayHashvapah MAX app repository and its API entrypoints, but did not identify an explicit runnable MCP server repository/path, transport, or reviewed tool contract.
+- Conclusion: Authenticated product discovery found SamStep74 HayHashvapah candidates and the Armosphera HayHashvapah MAX app/API evidence, but did not identify an explicit runnable MCP server repository/path, transport, or reviewed tool contract.
+
+SamStep74 access-preflight notes:
+
+- GitHub App repository search can see private SamStep74 HayHashvapah candidates: HayHashvapah-iOS-iPadOS-macOS, A1-SMB-HH-HY, A1-HH-Android, and A1-SMB-HH-HY-MAX.
+- Connector fetch read README metadata for SamStep74/HayHashvapah-iOS-iPadOS-macOS, A1-SMB-HH-HY, and A1-SMB-HH-HY-MAX.
+- Local gh auth account Armosphera could not clone the SamStep74 private repositories, so file-tree/server-path proof remains unavailable.
+- GitHub code search hit API rate limit during broader Armosphera MCP search; no exact standalone MCP server path was verified.
+- Treat visible product evidence as access preflight only until exact repo/ref/server path or approved API adapter contract is supplied.
 
 Visible HayHashvapah surfaces:
 
 - https://github.com/SamStep74/A1-Localization-AM
 - https://github.com/SamStep74/A1-Platform
 - https://github.com/SamStep74/A1-Suite-Local-ANT
+- https://github.com/SamStep74/HayHashvapah-iOS-iPadOS-macOS
 - https://github.com/Armosphera/A1-SMB-HH-HY-MAX
 - https://github.com/Armosphera/A1-Suite-Local-MAX
 - https://github.com/Armosphera/A1-SMB-CRM-HY-MAX
@@ -329,6 +365,7 @@ Relevant paths:
 | `github_discovery_snapshot_present` | `pass` |
 | `github_fiscal_engine_source_pinned` | `pass` |
 | `hayhashvapah_export_reference_recorded` | `pass` |
+| `live_hayhashvapah_github_discovery_artifact_present` | `pass` |
 | `live_taxservice_submission_blocked` | `pass` |
 | `mcp_server_repo_still_requires_owner_contract` | `pass` |
 | `mcp_tool_contract_seeded` | `pass` |

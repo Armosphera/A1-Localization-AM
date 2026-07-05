@@ -18,6 +18,8 @@ from pathlib import Path
 
 SCHEMA_VERSION = "odoo_armenia_github_product_research_catalog.v1"
 OBSERVED_AT = "2026-07-04"
+LIVE_DISCOVERY_RELATIVE_PATH = Path("docs/odoo-armenia-hayhashvapah-github-live-discovery-latest.json")
+LIVE_DISCOVERY_SCHEMA = "odoo_armenia_hayhashvapah_github_live_discovery.v1"
 
 REPOSITORIES = [
     {
@@ -890,15 +892,188 @@ SAFETY = {
 }
 
 
+def _read_live_discovery(root: Path | None) -> dict:
+    if root is None:
+        return {}
+    path = root / LIVE_DISCOVERY_RELATIVE_PATH
+    if not path.exists():
+        return {}
+    try:
+        discovery = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if discovery.get("schema") != LIVE_DISCOVERY_SCHEMA:
+        return {}
+    return discovery
+
+
+def _catalog_discovery_from_live(discovery: dict) -> dict:
+    summary = discovery.get("summary") or {}
+    owners = {}
+    for owner in ("SamStep74", "Armosphera"):
+        row = (discovery.get("owners") or {}).get(owner) or {}
+        owners[owner] = {
+            "visible_repository_count": int(row.get("visible_repository_count") or 0),
+            "public_repository_count": int(row.get("public_repository_count") or 0),
+            "private_repository_count": int(row.get("private_repository_count") or 0),
+        }
+    direct_resolved = int(summary.get("direct_mcp_repo_resolved_count") or 0)
+    direct_checked = int(summary.get("direct_mcp_repo_probe_count") or 0)
+    repo_search_hits = int(summary.get("repo_search_mcp_hit_count") or 0)
+    path_mcp_hits = int(summary.get("path_probe_mcp_hit_count") or 0)
+    hayhash_or_invoice_hits = int(summary.get("path_probe_hayhash_or_invoice_hit_count") or 0)
+    private_app_discovered = bool(summary.get("private_hayhashvapah_app_repo_discovered"))
+    return {
+        "observed_at": discovery.get("generated_at") or OBSERVED_AT,
+        "source_artifact": str(LIVE_DISCOVERY_RELATIVE_PATH),
+        "source_generated_at": discovery.get("generated_at", ""),
+        "discovery_status": discovery.get("discovery_status", ""),
+        "auth_account": summary.get("auth_account", ""),
+        "method": "gh repo list, gh search repos, direct repo probes, and gh api git tree probes; metadata/path-only",
+        "owners": owners,
+        "visible_repository_count": int(summary.get("visible_repository_count") or 0),
+        "public_repository_count": int(summary.get("public_repository_count") or 0),
+        "private_repository_count": int(summary.get("private_repository_count") or 0),
+        "repo_name_mcp_search_hit_count": repo_search_hits,
+        "direct_mcp_repo_resolved_count": direct_resolved,
+        "direct_mcp_repo_probe_count": direct_checked,
+        "path_probe_count": int(summary.get("path_probe_count") or 0),
+        "path_probe_resolved_count": int(summary.get("path_probe_resolved_count") or 0),
+        "path_probe_mcp_hit_count": path_mcp_hits,
+        "path_probe_hayhash_or_invoice_hit_count": hayhash_or_invoice_hits,
+        "standalone_hayhashvapah_mcp_repo_discovered": bool(
+            summary.get("standalone_hayhashvapah_mcp_repo_discovered")
+        ),
+        "mcp_path_discovered": bool(summary.get("mcp_path_discovered")),
+        "private_hayhashvapah_app_repo_discovered": private_app_discovered,
+        "private_hayhashvapah_app_repo_url": summary.get("private_hayhashvapah_app_repo_url", ""),
+        "private_hayhashvapah_app_total_path_count": int(
+            summary.get("private_hayhashvapah_app_total_path_count") or 0
+        ),
+        "private_hayhashvapah_app_mcp_path_count": int(
+            summary.get("private_hayhashvapah_app_mcp_path_count") or 0
+        ),
+        "private_hayhashvapah_app_invoice_path_count": int(
+            summary.get("private_hayhashvapah_app_invoice_path_count") or 0
+        ),
+        "private_suite_hayhashvapah_path_count": int(
+            summary.get("private_suite_hayhashvapah_path_count") or 0
+        ),
+        "recommended_answer": discovery.get("recommended_answer", ""),
+        "code_search_notes": [
+            f"Live discovery artifact status: {discovery.get('discovery_status', 'unknown')}.",
+            f"Direct MCP repo probes resolved {direct_resolved}/{direct_checked}; repo-search MCP hits {repo_search_hits}; path MCP hits {path_mcp_hits}.",
+            f"Path probes found {hayhash_or_invoice_hits} HayHashvapah/invoice signals and no runnable MCP path.",
+            "Use private product metadata as adapter-contract evidence only; do not clone, copy source bodies, start MCP, or call taxservice.am.",
+        ],
+        "safety": discovery.get("safety") or {},
+    }
+
+
+def _path_probes_from_live(discovery: dict) -> list[dict]:
+    probes = []
+    for row in discovery.get("path_probes") or []:
+        ref = row.get("head_sha") or row.get("head_ref") or row.get("updated_at") or row.get("default_branch") or ""
+        probes.append({
+            "repo": row.get("repo", ""),
+            "status": row.get("status", ""),
+            "resolved_by_current_auth": bool(row.get("resolved_by_current_auth")),
+            "visibility": row.get("visibility", ""),
+            "default_branch": row.get("default_branch", ""),
+            "ref": ref,
+            "commit_date": row.get("head_committed_at") or row.get("updated_at") or "",
+            "total_path_count": int(row.get("total_path_count") or 0),
+            "mcp_path_count": int(row.get("mcp_path_count") or 0),
+            "hayhashvapah_path_count": int(row.get("hayhashvapah_path_count") or 0),
+            "taxservice_or_invoice_path_count": int(row.get("taxservice_or_invoice_path_count") or 0),
+            "integration_or_adapter_path_count": int(row.get("integration_or_adapter_path_count") or 0),
+            "sample_paths": list(row.get("sample_paths") or []),
+        })
+    return probes
+
+
+def _live_github_context(root: Path | None) -> tuple[dict, list[dict]]:
+    discovery = _read_live_discovery(root)
+    if discovery:
+        return _catalog_discovery_from_live(discovery), _path_probes_from_live(discovery)
+    return LIVE_GITHUB_DISCOVERY, LIVE_PATH_PROBES
+
+
+def _private_hayhashvapah_ref(live_path_probes: list[dict]) -> str:
+    private_app = next(
+        (probe for probe in live_path_probes if probe.get("repo") == "Armosphera/A1-SMB-HH-HY-MAX"),
+        {},
+    )
+    ref = private_app.get("ref") or "4f1dac9bf4763b267e07ef5a222fdff95a307d6e"
+    return f"Armosphera/A1-SMB-HH-HY-MAX@{ref}"
+
+
+def _owner_questions_and_recommended_answers(live_github_discovery: dict) -> list[dict]:
+    live_hayhashvapah_answer = live_github_discovery.get("recommended_answer") or (
+        "Authenticated private-repo discovery still finds Armosphera/A1-SMB-HH-HY-MAX with invoice modules and no explicit MCP server path. "
+        "SamStep74 public products expose HayHashvapah import/product-adapter paths, not MCP server paths. "
+        "Keep runtime blocked until an API-adapter contract or separate MCP repo/path is approved."
+    )
+    rows = [
+        {
+            "question_id": "first_github_products",
+            "question": "Which GitHub products should guide Odoo Armenia fine-tuning first?",
+            "recommended_answer": "Prioritize A1-Localization-AM, A1-Validator, SBOSS-ERPNEXT-AM/Frappe apps, A1-AI-Core, and A1-Suite-Local-ANT.",
+        },
+        {
+            "question_id": "source_code_reuse",
+            "question": "Should Odoo import source code from those repositories directly?",
+            "recommended_answer": "No. Treat them as research, lineage, and parity-test references until license and owner review approve any reuse.",
+        },
+        {
+            "question_id": "private_mirror_runtime",
+            "question": "Should private Armosphera mirrors unblock runtime integrations?",
+            "recommended_answer": "No. Private mirror metadata can guide planning, but runtime use needs exact repo, contract, credentials, and owner approval.",
+        },
+        {
+            "question_id": "hayhashvapah_owner_note",
+            "question": "How should Sam's note that HayHashvapah MCP is available on SamStep74 GitHub change the Odoo plan?",
+            "recommended_answer": live_hayhashvapah_answer,
+        },
+        {
+            "question_id": "standalone_hayhashvapah_mcp_repo",
+            "question": "Did the refreshed SamStep74/Armosphera GitHub search find a standalone HayHashvapah MCP repo?",
+            "recommended_answer": "No. Live repo-name search for MCP under both owners returned zero standalone MCP repositories, and direct path probes over the selected public/private product repos returned zero MCP path hits.",
+        },
+        {
+            "question_id": "connector_design_products",
+            "question": "Which newly visible products should influence Odoo connector design?",
+            "recommended_answer": "Use A1-Platform-MAX, A1-SMB-CRM-HY-MAX, and the CRM MAX web repos for connector-contract, integration-vault, OAuth, provider registry, and no-secret review patterns. Keep them as metadata-only references until owner approval.",
+        },
+        {
+            "question_id": "implementation_order",
+            "question": "What is the recommended implementation order?",
+            "recommended_answer": "Chart/VAT/e-invoice validator parity first, external TB/GL reporting cases second, AI/provider policy alignment third, payroll later.",
+        },
+    ]
+    for row in rows:
+        row["recommended_answer_status"] = "recommended_for_owner_review"
+        row["uses_private_metadata_only"] = row["question_id"] in {
+            "private_mirror_runtime",
+            "hayhashvapah_owner_note",
+            "connector_design_products",
+        }
+        row["clears_owner_gate"] = False
+        row["enables_runtime"] = False
+    return rows
+
+
 def build_catalog(root: Path | None = None) -> dict:
+    live_github_discovery, live_path_probes = _live_github_context(root)
     public_repos = [repo for repo in REPOSITORIES if repo["visibility"] == "public"]
     private_metadata = [repo for repo in REPOSITORIES if repo["visibility"] != "public"]
-    live_mcp_path_hits = sum(int(probe.get("mcp_path_count") or 0) for probe in LIVE_PATH_PROBES)
+    live_mcp_path_hits = sum(int(probe.get("mcp_path_count") or 0) for probe in live_path_probes)
     live_hayhash_or_invoice_hits = sum(
         int(probe.get("hayhashvapah_path_count") or 0)
         + int(probe.get("taxservice_or_invoice_path_count") or 0)
-        for probe in LIVE_PATH_PROBES
+        for probe in live_path_probes
     )
+    owner_questions = _owner_questions_and_recommended_answers(live_github_discovery)
     target_modules = sorted(
         {
             target
@@ -927,25 +1102,36 @@ def build_catalog(root: Path | None = None) -> dict:
             "fine_tuning_recommendation_count": len(FINE_TUNING_RECOMMENDATIONS),
             "high_priority_recommendation_count": len(high_priority),
             "odoo_target_count": len(target_modules),
-            "owner_question_count": len(OWNER_QUESTIONS_AND_RECOMMENDED_ANSWERS),
-            "live_visible_repository_count": LIVE_GITHUB_DISCOVERY["visible_repository_count"],
-            "live_public_repository_count": LIVE_GITHUB_DISCOVERY["public_repository_count"],
-            "live_private_repository_count": LIVE_GITHUB_DISCOVERY["private_repository_count"],
-            "live_samstep74_visible_repository_count": LIVE_GITHUB_DISCOVERY["owners"]["SamStep74"]["visible_repository_count"],
-            "live_armosphera_visible_repository_count": LIVE_GITHUB_DISCOVERY["owners"]["Armosphera"]["visible_repository_count"],
-            "live_repo_name_mcp_search_hit_count": LIVE_GITHUB_DISCOVERY["repo_name_mcp_search_hit_count"],
-            "live_path_probe_count": len(LIVE_PATH_PROBES),
+            "owner_question_count": len(owner_questions),
+            "live_discovery_source_artifact": live_github_discovery.get("source_artifact", ""),
+            "live_discovery_generated_at": live_github_discovery.get("source_generated_at", ""),
+            "live_discovery_status": live_github_discovery.get("discovery_status", ""),
+            "live_visible_repository_count": live_github_discovery["visible_repository_count"],
+            "live_public_repository_count": live_github_discovery["public_repository_count"],
+            "live_private_repository_count": live_github_discovery["private_repository_count"],
+            "live_samstep74_visible_repository_count": live_github_discovery["owners"]["SamStep74"]["visible_repository_count"],
+            "live_armosphera_visible_repository_count": live_github_discovery["owners"]["Armosphera"]["visible_repository_count"],
+            "live_repo_name_mcp_search_hit_count": live_github_discovery["repo_name_mcp_search_hit_count"],
+            "live_path_probe_count": len(live_path_probes),
+            "live_path_probe_resolved_count": int(live_github_discovery.get("path_probe_resolved_count") or 0),
             "live_path_probe_mcp_hit_count": live_mcp_path_hits,
             "live_path_probe_hayhash_or_invoice_hit_count": live_hayhash_or_invoice_hits,
             "canonical_source_repo": "https://github.com/SamStep74/A1-Localization-AM",
-            "standalone_hayhashvapah_mcp_repo_discovered": False,
+            "standalone_hayhashvapah_mcp_repo_discovered": bool(
+                live_github_discovery.get("standalone_hayhashvapah_mcp_repo_discovered")
+            ),
             "hayhashvapah_owner_reported_mcp_available_on_samstep74_github": True,
             "hayhashvapah_exact_mcp_repo_url_required": True,
             "hayhashvapah_public_surface_count": 3,
-            "hayhashvapah_private_app_repo_discovered": True,
-            "hayhashvapah_private_app_repo_url": "https://github.com/Armosphera/A1-SMB-HH-HY-MAX",
-            "hayhashvapah_private_app_repo_ref": "Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e",
-            "hayhashvapah_private_app_contains_mcp_server": False,
+            "hayhashvapah_private_app_repo_discovered": bool(
+                live_github_discovery.get("private_hayhashvapah_app_repo_discovered", True)
+            ),
+            "hayhashvapah_private_app_repo_url": live_github_discovery.get(
+                "private_hayhashvapah_app_repo_url",
+                "https://github.com/Armosphera/A1-SMB-HH-HY-MAX",
+            ),
+            "hayhashvapah_private_app_repo_ref": _private_hayhashvapah_ref(live_path_probes),
+            "hayhashvapah_private_app_contains_mcp_server": bool(live_mcp_path_hits),
             "hayhashvapah_visible_public_surfaces": [
                 "https://github.com/SamStep74/A1-Localization-AM",
                 "https://github.com/SamStep74/A1-Platform",
@@ -955,9 +1141,9 @@ def build_catalog(root: Path | None = None) -> dict:
         "repositories": REPOSITORIES,
         "product_families": PRODUCT_FAMILIES,
         "fine_tuning_recommendations": FINE_TUNING_RECOMMENDATIONS,
-        "owner_questions_and_recommended_answers": OWNER_QUESTIONS_AND_RECOMMENDED_ANSWERS,
-        "live_github_discovery": LIVE_GITHUB_DISCOVERY,
-        "live_path_probes": LIVE_PATH_PROBES,
+        "owner_questions_and_recommended_answers": owner_questions,
+        "live_github_discovery": live_github_discovery,
+        "live_path_probes": live_path_probes,
         "safety": SAFETY,
     }
 
@@ -980,8 +1166,10 @@ def render_markdown(catalog: dict) -> str:
         f"- Odoo targets: `{summary['odoo_target_count']}`.",
         f"- Live GitHub inventory: `{summary['live_visible_repository_count']}` visible repos, `{summary['live_public_repository_count']}` public, `{summary['live_private_repository_count']}` private.",
         f"- Live owner counts: SamStep74 `{summary['live_samstep74_visible_repository_count']}`, Armosphera `{summary['live_armosphera_visible_repository_count']}`.",
+        f"- Live discovery artifact: `{summary.get('live_discovery_source_artifact') or 'embedded snapshot'}`.",
+        f"- Live discovery status: `{summary.get('live_discovery_status') or 'embedded_snapshot'}`.",
         f"- Live MCP repo-name hits: `{summary['live_repo_name_mcp_search_hit_count']}`.",
-        f"- Live path probes: `{summary['live_path_probe_count']}` repos, MCP path hits `{summary['live_path_probe_mcp_hit_count']}`, HayHashvapah/invoice path hits `{summary['live_path_probe_hayhash_or_invoice_hit_count']}`.",
+        f"- Live path probes: `{summary['live_path_probe_resolved_count']}` resolved / `{summary['live_path_probe_count']}` repos, MCP path hits `{summary['live_path_probe_mcp_hit_count']}`, HayHashvapah/invoice path hits `{summary['live_path_probe_hayhash_or_invoice_hit_count']}`.",
         f"- Standalone HayHashvapah MCP repo discovered: `{str(summary['standalone_hayhashvapah_mcp_repo_discovered']).lower()}`.",
         f"- Owner-reported HayHashvapah MCP available on SamStep74 GitHub: `{str(summary['hayhashvapah_owner_reported_mcp_available_on_samstep74_github']).lower()}`.",
         f"- Private HayHashvapah MAX app repo discovered: `{str(summary['hayhashvapah_private_app_repo_discovered']).lower()}`.",
@@ -1026,7 +1214,7 @@ def render_markdown(catalog: dict) -> str:
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
     ])
     for probe in catalog["live_path_probes"]:
-        ref = probe["ref"][:12]
+        ref = (probe.get("ref") or "")[:12]
         samples = ", ".join(probe.get("sample_paths") or [])
         lines.append(
             f"| `{probe['repo']}` | `{ref}` | `{probe['total_path_count']}` | "

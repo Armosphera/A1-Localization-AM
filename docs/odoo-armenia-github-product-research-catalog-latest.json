@@ -1,6 +1,6 @@
 {
   "schema": "odoo_armenia_github_product_research_catalog.v1",
-  "generated_at": "2026-07-04T18:35:01.694472+00:00",
+  "generated_at": "2026-07-05T14:31:20.391556+00:00",
   "observed_at": "2026-07-04",
   "source": "GitHub CLI/API research snapshot plus deterministic Odoo catalog rendering",
   "summary": {
@@ -13,15 +13,19 @@
     "high_priority_recommendation_count": 9,
     "odoo_target_count": 10,
     "owner_question_count": 7,
+    "live_discovery_source_artifact": "docs/odoo-armenia-hayhashvapah-github-live-discovery-latest.json",
+    "live_discovery_generated_at": "2026-07-05T14:30:54.323813+00:00",
+    "live_discovery_status": "metadata_refresh_complete",
     "live_visible_repository_count": 30,
     "live_public_repository_count": 22,
     "live_private_repository_count": 8,
     "live_samstep74_visible_repository_count": 10,
     "live_armosphera_visible_repository_count": 20,
     "live_repo_name_mcp_search_hit_count": 0,
-    "live_path_probe_count": 5,
+    "live_path_probe_count": 6,
+    "live_path_probe_resolved_count": 6,
     "live_path_probe_mcp_hit_count": 0,
-    "live_path_probe_hayhash_or_invoice_hit_count": 28,
+    "live_path_probe_hayhash_or_invoice_hit_count": 60,
     "canonical_source_repo": "https://github.com/SamStep74/A1-Localization-AM",
     "standalone_hayhashvapah_mcp_repo_discovered": false,
     "hayhashvapah_owner_reported_mcp_available_on_samstep74_github": true,
@@ -873,38 +877,76 @@
   ],
   "owner_questions_and_recommended_answers": [
     {
+      "question_id": "first_github_products",
       "question": "Which GitHub products should guide Odoo Armenia fine-tuning first?",
-      "recommended_answer": "Prioritize A1-Localization-AM, A1-Validator, SBOSS-ERPNEXT-AM/Frappe apps, A1-AI-Core, and A1-Suite-Local-ANT."
+      "recommended_answer": "Prioritize A1-Localization-AM, A1-Validator, SBOSS-ERPNEXT-AM/Frappe apps, A1-AI-Core, and A1-Suite-Local-ANT.",
+      "recommended_answer_status": "recommended_for_owner_review",
+      "uses_private_metadata_only": false,
+      "clears_owner_gate": false,
+      "enables_runtime": false
     },
     {
+      "question_id": "source_code_reuse",
       "question": "Should Odoo import source code from those repositories directly?",
-      "recommended_answer": "No. Treat them as research, lineage, and parity-test references until license and owner review approve any reuse."
+      "recommended_answer": "No. Treat them as research, lineage, and parity-test references until license and owner review approve any reuse.",
+      "recommended_answer_status": "recommended_for_owner_review",
+      "uses_private_metadata_only": false,
+      "clears_owner_gate": false,
+      "enables_runtime": false
     },
     {
+      "question_id": "private_mirror_runtime",
       "question": "Should private Armosphera mirrors unblock runtime integrations?",
-      "recommended_answer": "No. Private mirror metadata can guide planning, but runtime use needs exact repo, contract, credentials, and owner approval."
+      "recommended_answer": "No. Private mirror metadata can guide planning, but runtime use needs exact repo, contract, credentials, and owner approval.",
+      "recommended_answer_status": "recommended_for_owner_review",
+      "uses_private_metadata_only": true,
+      "clears_owner_gate": false,
+      "enables_runtime": false
     },
     {
+      "question_id": "hayhashvapah_owner_note",
       "question": "How should Sam's note that HayHashvapah MCP is available on SamStep74 GitHub change the Odoo plan?",
-      "recommended_answer": "Authenticated private-repo discovery still finds Armosphera/A1-SMB-HH-HY-MAX@4f1dac9 with invoice modules and no explicit MCP server path. SamStep74 public products expose HayHashvapah import/product-adapter paths, not MCP server paths. Keep runtime blocked until an API-adapter contract or separate MCP repo/path is approved."
+      "recommended_answer": "Keep Odoo runtime blocked: current GitHub auth found HayHashvapah product/API surfaces but no standalone MCP repository or MCP path. Treat the private MAX app as API-adapter review evidence until an exact MCP repo/path or approved API adapter contract is supplied.",
+      "recommended_answer_status": "recommended_for_owner_review",
+      "uses_private_metadata_only": true,
+      "clears_owner_gate": false,
+      "enables_runtime": false
     },
     {
+      "question_id": "standalone_hayhashvapah_mcp_repo",
       "question": "Did the refreshed SamStep74/Armosphera GitHub search find a standalone HayHashvapah MCP repo?",
-      "recommended_answer": "No. Live repo-name search for MCP under both owners returned zero standalone MCP repositories, and direct path probes over the selected public/private product repos returned zero MCP path hits."
+      "recommended_answer": "No. Live repo-name search for MCP under both owners returned zero standalone MCP repositories, and direct path probes over the selected public/private product repos returned zero MCP path hits.",
+      "recommended_answer_status": "recommended_for_owner_review",
+      "uses_private_metadata_only": false,
+      "clears_owner_gate": false,
+      "enables_runtime": false
     },
     {
+      "question_id": "connector_design_products",
       "question": "Which newly visible products should influence Odoo connector design?",
-      "recommended_answer": "Use A1-Platform-MAX, A1-SMB-CRM-HY-MAX, and the CRM MAX web repos for connector-contract, integration-vault, OAuth, provider registry, and no-secret review patterns. Keep them as metadata-only references until owner approval."
+      "recommended_answer": "Use A1-Platform-MAX, A1-SMB-CRM-HY-MAX, and the CRM MAX web repos for connector-contract, integration-vault, OAuth, provider registry, and no-secret review patterns. Keep them as metadata-only references until owner approval.",
+      "recommended_answer_status": "recommended_for_owner_review",
+      "uses_private_metadata_only": true,
+      "clears_owner_gate": false,
+      "enables_runtime": false
     },
     {
+      "question_id": "implementation_order",
       "question": "What is the recommended implementation order?",
-      "recommended_answer": "Chart/VAT/e-invoice validator parity first, external TB/GL reporting cases second, AI/provider policy alignment third, payroll later."
+      "recommended_answer": "Chart/VAT/e-invoice validator parity first, external TB/GL reporting cases second, AI/provider policy alignment third, payroll later.",
+      "recommended_answer_status": "recommended_for_owner_review",
+      "uses_private_metadata_only": false,
+      "clears_owner_gate": false,
+      "enables_runtime": false
     }
   ],
   "live_github_discovery": {
-    "observed_at": "2026-07-04",
+    "observed_at": "2026-07-05T14:30:54.323813+00:00",
+    "source_artifact": "docs/odoo-armenia-hayhashvapah-github-live-discovery-latest.json",
+    "source_generated_at": "2026-07-05T14:30:54.323813+00:00",
+    "discovery_status": "metadata_refresh_complete",
     "auth_account": "Armosphera",
-    "method": "gh repo list, gh search repos, gh search code, and gh api git tree probes; metadata/path-only",
+    "method": "gh repo list, gh search repos, direct repo probes, and gh api git tree probes; metadata/path-only",
     "owners": {
       "SamStep74": {
         "visible_repository_count": 10,
@@ -921,56 +963,108 @@
     "public_repository_count": 22,
     "private_repository_count": 8,
     "repo_name_mcp_search_hit_count": 0,
+    "direct_mcp_repo_resolved_count": 0,
+    "direct_mcp_repo_probe_count": 6,
+    "path_probe_count": 6,
+    "path_probe_resolved_count": 6,
+    "path_probe_mcp_hit_count": 0,
+    "path_probe_hayhash_or_invoice_hit_count": 60,
+    "standalone_hayhashvapah_mcp_repo_discovered": false,
+    "mcp_path_discovered": false,
+    "private_hayhashvapah_app_repo_discovered": true,
+    "private_hayhashvapah_app_repo_url": "https://github.com/Armosphera/A1-SMB-HH-HY-MAX",
+    "private_hayhashvapah_app_total_path_count": 302,
+    "private_hayhashvapah_app_mcp_path_count": 0,
+    "private_hayhashvapah_app_invoice_path_count": 12,
+    "private_suite_hayhashvapah_path_count": 28,
+    "recommended_answer": "Keep Odoo runtime blocked: current GitHub auth found HayHashvapah product/API surfaces but no standalone MCP repository or MCP path. Treat the private MAX app as API-adapter review evidence until an exact MCP repo/path or approved API adapter contract is supplied.",
     "code_search_notes": [
-      "HayHashvapah public code search found SamStep74/A1-Platform and SamStep74/A1-Suite-Local-ANT product-import surfaces.",
-      "MCP repo-name search under SamStep74 and Armosphera returned no standalone MCP repository.",
-      "Generic code search for mcp was noisy; direct path probes are authoritative for the selected product repos."
+      "Live discovery artifact status: metadata_refresh_complete.",
+      "Direct MCP repo probes resolved 0/6; repo-search MCP hits 0; path MCP hits 0.",
+      "Path probes found 60 HayHashvapah/invoice signals and no runnable MCP path.",
+      "Use private product metadata as adapter-contract evidence only; do not clone, copy source bodies, start MCP, or call taxservice.am."
     ],
     "safety": {
       "metadata_only": true,
-      "cloned_repositories": false,
-      "copied_source_bodies": false,
-      "stored_credentials": false,
-      "called_external_services_other_than_github_metadata": false,
-      "started_mcp_or_product_servers": false
+      "github_metadata_refresh_performed": true,
+      "uses_authenticated_github_cli": true,
+      "stores_repo_names_and_path_names_only": true,
+      "clones_repositories": false,
+      "reads_file_bodies": false,
+      "stores_file_bodies": false,
+      "copies_external_code": false,
+      "stores_credentials": false,
+      "stores_private_keys": false,
+      "starts_mcp_server": false,
+      "connects_to_mcp": false,
+      "connects_to_taxservice": false,
+      "calls_private_product_api": false,
+      "creates_odoo_records": false,
+      "mutates_odoo_records": false,
+      "approves_connector_contract": false,
+      "clears_owner_gates": false,
+      "posts_journals": false,
+      "files_tax_returns": false
     }
   },
   "live_path_probes": [
     {
       "repo": "SamStep74/A1-Platform",
+      "status": "ok",
+      "resolved_by_current_auth": true,
+      "visibility": "public",
+      "default_branch": "main",
       "ref": "1968f330503a660919b375fa39d4e013036ca55c",
       "commit_date": "2026-06-22T16:28:45Z",
       "total_path_count": 125,
       "mcp_path_count": 0,
       "hayhashvapah_path_count": 4,
       "taxservice_or_invoice_path_count": 0,
-      "integration_or_adapter_path_count": 14,
+      "integration_or_adapter_path_count": 6,
       "sample_paths": [
+        "migrations/hayhashvapah",
         "migrations/hayhashvapah/001_hayhashvapah_jsonb_landing.sql",
+        "packages/product-adapters",
+        "packages/product-adapters/crm.js",
         "packages/product-adapters/hayhashvapah.js",
-        "src/product-importers/hayhashvapah.js",
-        "test/product-importers.test.js"
+        "packages/product-adapters/importers.js",
+        "packages/product-adapters/index.js",
+        "packages/product-adapters/studio.js",
+        "src/product-importers/hayhashvapah.js"
       ]
     },
     {
       "repo": "SamStep74/A1-Suite-Local-ANT",
+      "status": "ok",
+      "resolved_by_current_auth": true,
+      "visibility": "public",
+      "default_branch": "ant/main",
       "ref": "8b60c6d5f523a15048f55e2c9fbb272850b5c91a",
       "commit_date": "2026-06-23T11:13:40Z",
       "total_path_count": 1093,
       "mcp_path_count": 0,
       "hayhashvapah_path_count": 1,
       "taxservice_or_invoice_path_count": 9,
-      "integration_or_adapter_path_count": 77,
+      "integration_or_adapter_path_count": 70,
       "sample_paths": [
-        "server/einvoice.js",
-        "server/lib/product-importers/hayhashvapah.js",
-        "server/stateIntegrations/src.js",
-        "test/einvoice-line-consistency.test.js",
-        "test/state-integrations.test.js"
+        ".orchestration/a1-sub-plans-7-10/state-integrations",
+        ".orchestration/a1-sub-plans-7-10/state-integrations/handoff.md",
+        ".orchestration/a1-sub-plans-7-10/state-integrations/status.md",
+        ".orchestration/a1-sub-plans-7-10/state-integrations/task.md",
+        ".orchestration/v2-screenshots/integrations.png",
+        ".orchestration/v2-screenshots/oauth-integrations.png",
+        "docs/STATE_INTEGRATIONS.md",
+        "docs/superpowers/plans/2026-06-08-a1-suite-ant-state-integrations.md",
+        "server/aiProvider.js",
+        "server/einvoice.js"
       ]
     },
     {
       "repo": "Armosphera/A1-SMB-HH-HY-MAX",
+      "status": "ok",
+      "resolved_by_current_auth": true,
+      "visibility": "private",
+      "default_branch": "main",
       "ref": "4f1dac9bf4763b267e07ef5a222fdff95a307d6e",
       "commit_date": "2026-06-22T05:11:15Z",
       "total_path_count": 302,
@@ -980,13 +1074,49 @@
       "integration_or_adapter_path_count": 4,
       "sample_paths": [
         "src/lib/invoice-totals.ts",
+        "src/modules/invoices",
         "src/modules/invoices/routes.ts",
         "src/modules/invoices/service.ts",
-        "test/integration/invoices.test.ts"
+        "test/integration",
+        "test/integration/approvals-migration-failfast.test.ts",
+        "test/integration/invoices.test.ts",
+        "test/integration/rbac-bridge-live.test.ts",
+        "test/unit/invoice-totals.test.ts",
+        "web/app/invoices"
+      ]
+    },
+    {
+      "repo": "Armosphera/A1-Suite-Local-MAX",
+      "status": "ok",
+      "resolved_by_current_auth": true,
+      "visibility": "private",
+      "default_branch": "main",
+      "ref": "af8413b384299cb5292b066241dc5e7fedd6ace1",
+      "commit_date": "2026-06-26T18:16:36Z",
+      "total_path_count": 1139,
+      "mcp_path_count": 0,
+      "hayhashvapah_path_count": 28,
+      "taxservice_or_invoice_path_count": 4,
+      "integration_or_adapter_path_count": 36,
+      "sample_paths": [
+        "apps/crm/src/app/api/integration",
+        "apps/crm/src/app/api/integration/status",
+        "apps/crm/src/app/api/integration/status/route.ts",
+        "apps/crm/src/lib/product-integration.ts",
+        "apps/crm/test/unit/product-integration.test.ts",
+        "apps/hayhashvapah",
+        "apps/hayhashvapah/next-env.d.ts",
+        "apps/hayhashvapah/next.config.mjs",
+        "apps/hayhashvapah/package.json",
+        "apps/hayhashvapah/src"
       ]
     },
     {
       "repo": "Armosphera/A1-Platform-MAX",
+      "status": "ok",
+      "resolved_by_current_auth": true,
+      "visibility": "private",
+      "default_branch": "main",
       "ref": "b3cb33a128fad2d97aeb8878119360e035f1e531",
       "commit_date": "2026-06-24T06:46:53Z",
       "total_path_count": 75,
@@ -1001,18 +1131,28 @@
     },
     {
       "repo": "Armosphera/A1-SMB-CRM-HY-MAX",
+      "status": "ok",
+      "resolved_by_current_auth": true,
+      "visibility": "private",
+      "default_branch": "master",
       "ref": "28bcdac5da896e4cbe9a661c409e207f3db997f1",
       "commit_date": "2026-06-22T05:24:47Z",
       "total_path_count": 214,
       "mcp_path_count": 0,
       "hayhashvapah_path_count": 0,
       "taxservice_or_invoice_path_count": 2,
-      "integration_or_adapter_path_count": 56,
+      "integration_or_adapter_path_count": 59,
       "sample_paths": [
         "docs/integrations-admin-ui.md",
-        "src/modules/integrations/config-vault.ts",
-        "src/modules/integrations/oauth/registry.ts",
-        "test/unit/integration-config-vault.test.ts"
+        "docs/integrations-stamina-stack.md",
+        "docs/pr-integration-tube-stack.md",
+        "evals/karpathy/integration-vault.json",
+        "src/lib/invoice-number-gen.ts",
+        "src/lib/provider-http-client.ts",
+        "src/modules/ai/provider.ts",
+        "src/modules/integrations",
+        "src/modules/integrations/action-types-routes.ts",
+        "src/modules/integrations/admin-bootstrap-routes.ts"
       ]
     }
   ],

@@ -15,6 +15,11 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from odoo_external_consumer_proof import (
+    consumer_proof_summary_fields,
+    external_consumer_proof_snapshot,
+)
+
 
 SCHEMA_VERSION = "odoo_armenia_goal_readiness_audit_packet.v1"
 DEFAULT_SYNC_JSON = Path("docs/odoo-armenia-sync-check-latest.json")
@@ -116,6 +121,7 @@ REQUIREMENTS = (
             "external_first_source_import_review_package_gate",
             "first_source_recommended_answer_validation_gate",
             "first_source_recommended_bundle_bridge_gate",
+            "armosphera_pilot_period_recommendation_gate",
         ),
         "objective_coverage": (
             "Supports Armenian software, 1C, UAE, and generic TB/GL imports as a no-posting source "
@@ -129,6 +135,7 @@ REQUIREMENTS = (
         "required_gates": (
             "taxservice_endpoint_discovery_catalog_gate",
             "hayhashvapah_mcp_connector_catalog_gate",
+            "hayhashvapah_contract_review_request_gate",
             "hayhashvapah_mcp_recommended_answer_validation_gate",
             "einvoice_hayhashvapah_mcp_contract_gate",
             "tax_einvoice_review_package_gate",
@@ -265,12 +272,18 @@ def blocker_category(name: str) -> str:
     return "other"
 
 
+def md_escape(value: object) -> str:
+    return str(value).replace("|", "\\|").replace("\n", " ")
+
+
 def question_answers(report: dict) -> list[dict]:
     github_summary = ((report.get("github_product_research_catalog") or {}).get("disk_summary") or {})
     github_live_summary = ((report.get("hayhashvapah_github_live_discovery") or {}).get("disk_summary") or {})
+    contract_review_summary = ((report.get("hayhashvapah_contract_review_request") or {}).get("disk_summary") or {})
     chart_parity_summary = ((report.get("chart_a1_public_parity") or {}).get("disk_summary") or {})
     tax_parity_summary = ((report.get("tax_einvoice_a1_public_parity") or {}).get("disk_summary") or {})
     external_summary = ((report.get("external_finance_reporting_blueprint") or {}).get("disk_summary") or {})
+    pilot_period = ((report.get("armosphera_pilot_period_recommendation") or {}).get("recommended_period") or {})
     runbook_summary = ((report.get("remaining_blocker_private_review_runbook") or {}).get("disk_summary") or {})
     workspace_summary = ((report.get("private_evidence_workspace_manifest") or {}).get("disk_summary") or {})
     bootstrap_summary = ((report.get("private_evidence_workspace_bootstrap") or {}).get("disk_summary") or {})
@@ -279,6 +292,7 @@ def question_answers(report: dict) -> list[dict]:
     receipt_template_summary = ((report.get("private_review_receipt_template") or {}).get("disk_summary") or {})
     receipt_validation_summary = ((report.get("private_review_receipt_validation") or {}).get("disk_summary") or {})
     release = ((report.get("odoo_release_channel") or {}).get("disk") or {}).get("summary") or {}
+    consumer_snapshot = external_consumer_proof_snapshot(report, include_rows=False)
     return [
         {
             "question": "Which Odoo source should this project track?",
@@ -298,12 +312,27 @@ def question_answers(report: dict) -> list[dict]:
         {
             "question": "What is the first external finance source?",
             "recommended_answer": "Use Armosphera LLC trial balance and general ledger under the Armenian software source family.",
-            "evidence": f"{external_summary.get('first_source_owner', 'unknown')} / {external_summary.get('first_source_family', 'unknown')} / {external_summary.get('first_source_import_mode', 'unknown')}",
+            "evidence": (
+                f"{external_summary.get('first_source_owner', 'unknown')} / "
+                f"{external_summary.get('first_source_family', 'unknown')} / "
+                f"{external_summary.get('first_source_import_mode', 'unknown')}; "
+                f"pilot_period={pilot_period.get('period_start', 'unknown')}.."
+                f"{pilot_period.get('period_end', 'unknown')}"
+            ),
         },
         {
             "question": "Can the external source replace Odoo Accounting postings for reporting?",
             "recommended_answer": "Yes for the review-only source-of-record reporting lane, but not for live reporting until current TB/GL data is imported and reviewed.",
-            "evidence": f"consumers={external_summary.get('consumer_ready_for_review_count', 0)}/{external_summary.get('consumer_count', 0)}, private_files={external_summary.get('private_supplied_file_count', 0)}/{external_summary.get('private_required_file_count', 0)}",
+            "evidence": (
+                f"consumers={external_summary.get('consumer_ready_for_review_count', 0)}/"
+                f"{external_summary.get('consumer_count', 0)}, "
+                f"private_files={external_summary.get('private_supplied_file_count', 0)}/"
+                f"{external_summary.get('private_required_file_count', 0)}, "
+                f"consumer_proofs={consumer_snapshot.get('available_count', 0)}/"
+                f"{consumer_snapshot.get('row_count', 0)}, "
+                f"proof_rows_missing={consumer_snapshot.get('missing_row_count', 0)}, "
+                f"proof_clearable={consumer_snapshot.get('clearable_count', 0)}"
+            ),
         },
         {
             "question": "Is HayHashvapah MCP ready for runtime TaxService integration?",
@@ -314,7 +343,13 @@ def question_answers(report: dict) -> list[dict]:
                 f"live_direct_mcp={github_live_summary.get('direct_mcp_repo_resolved_count', 0)}/"
                 f"{github_live_summary.get('direct_mcp_repo_probe_count', 0)}, "
                 f"live_mcp_paths={github_live_summary.get('path_probe_mcp_hit_count', 0)}, "
-                f"live_private_app_paths={github_live_summary.get('private_hayhashvapah_app_total_path_count', 0)}"
+                f"live_private_app_paths={github_live_summary.get('private_hayhashvapah_app_total_path_count', 0)}, "
+                f"contract_requests={contract_review_summary.get('review_request_count', 0)}, "
+                f"api_endpoint_contracts={contract_review_summary.get('api_endpoint_contract_count', 0)}, "
+                f"runtime_secret_body_odoo={contract_review_summary.get('external_runtime_call_allowed_count', 0)}/"
+                f"{contract_review_summary.get('credential_storage_allowed_count', 0)}/"
+                f"{contract_review_summary.get('body_storage_allowed_count', 0)}/"
+                f"{contract_review_summary.get('odoo_mutation_allowed_count', 0)}"
             ),
         },
         {
@@ -379,6 +414,7 @@ def question_answers(report: dict) -> list[dict]:
 def build_packet(report: dict) -> dict:
     requirements = requirement_rows(report)
     blockers = blocked_rows(report)
+    consumer_snapshot = external_consumer_proof_snapshot(report)
     failures = [
         {
             "name": check.get("name", ""),
@@ -447,8 +483,14 @@ def build_packet(report: dict) -> dict:
             "operator_private_review_receipt_status_ready": (
                 checks_by_name(report).get("operator_private_review_receipt_status_gate", {}).get("status") == "pass"
             ),
+            "armosphera_pilot_period_recommendation_ready": (
+                checks_by_name(report).get("armosphera_pilot_period_recommendation_gate", {}).get("status") == "pass"
+            ),
             "hayhashvapah_github_live_discovery_ready": (
                 checks_by_name(report).get("hayhashvapah_github_live_discovery_gate", {}).get("status") == "pass"
+            ),
+            "hayhashvapah_contract_review_request_ready": (
+                checks_by_name(report).get("hayhashvapah_contract_review_request_gate", {}).get("status") == "pass"
             ),
             "chart_a1_public_parity_ready": (
                 checks_by_name(report).get("chart_a1_public_parity_gate", {}).get("status") == "pass"
@@ -456,12 +498,14 @@ def build_packet(report: dict) -> dict:
             "tax_einvoice_a1_public_parity_ready": (
                 checks_by_name(report).get("tax_einvoice_a1_public_parity_gate", {}).get("status") == "pass"
             ),
+            **consumer_proof_summary_fields(consumer_snapshot),
             "upstream_19_synced": bool((report.get("git") or {}).get("synchronized_with_remote_19")),
             "production_ready": development_ready and not blockers,
         },
         "requirements": requirements,
         "remaining_blockers": blockers,
         "failures": failures,
+        "external_consumer_proof_snapshot": consumer_snapshot,
         "recommended_answers": question_answers(report),
         "next_actions": [
             "Obtain licensed accountant/CPA chart approval or keep chart development-only.",
@@ -520,9 +564,12 @@ def render_markdown(packet: dict) -> str:
         f"Private review receipt template ready: `{str(summary['private_review_receipt_template_ready']).lower()}`",
         f"Private review receipt validation ready: `{str(summary['private_review_receipt_validation_ready']).lower()}`",
         f"Odoo private review receipt status ready: `{str(summary['operator_private_review_receipt_status_ready']).lower()}`",
+        f"Armosphera pilot period recommendation ready: `{str(summary['armosphera_pilot_period_recommendation_ready']).lower()}`",
         f"HayHashvapah GitHub live discovery ready: `{str(summary['hayhashvapah_github_live_discovery_ready']).lower()}`",
+        f"HayHashvapah contract review request ready: `{str(summary['hayhashvapah_contract_review_request_ready']).lower()}`",
         f"Chart A1 public parity ready: `{str(summary['chart_a1_public_parity_ready']).lower()}`",
         f"Tax/e-invoice A1 public parity ready: `{str(summary['tax_einvoice_a1_public_parity_ready']).lower()}`",
+        f"External consumer proof rows: `{summary['external_consumer_proof_available_count']}` available / `{summary['external_consumer_proof_row_count']}` total; development engine `{summary.get('external_consumer_proof_development_engine_available_count', 0)}`; missing rows `{summary['external_consumer_proof_missing_row_count']}`; clearable `{summary['external_consumer_proof_clearable_count']}`",
         "",
         "## Requirements",
         "",
@@ -540,6 +587,26 @@ def render_markdown(packet: dict) -> str:
     ])
     for blocker in packet["remaining_blockers"]:
         lines.append(f"- `{blocker['name']}` ({blocker['category']}): {blocker['detail']}")
+    consumer_snapshot = packet.get("external_consumer_proof_snapshot") or {}
+    lines.extend([
+        "",
+        "## External Consumer Proof Snapshot",
+        "",
+        f"- Query OK: `{str(consumer_snapshot.get('query_ok')).lower()}`.",
+        f"- Proof rows: `{consumer_snapshot.get('row_count', 0)}`; linked gates: `{consumer_snapshot.get('linked_blocker_count', 0)}`; expected/current/missing rows: `{consumer_snapshot.get('expected_row_count', 0)}` / `{consumer_snapshot.get('current_row_count', 0)}` / `{consumer_snapshot.get('missing_row_count', 0)}`.",
+        f"- Available/development-engine/clearable/production-ready/unsafe: `{consumer_snapshot.get('available_count', 0)}` / `{consumer_snapshot.get('development_engine_available_count', 0)}` / `{consumer_snapshot.get('clearable_count', 0)}` / `{consumer_snapshot.get('production_ready_count', 0)}` / `{consumer_snapshot.get('unsafe_count', 0)}`.",
+        "",
+        "| Proof | Gate | Consumer | Status | Dev Engine | Expected | Current | Missing | Clearable |",
+        "| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- |",
+    ])
+    for row in consumer_snapshot.get("rows") or []:
+        lines.append(
+            f"| `{md_escape(row.get('proof_key', ''))}` | `{md_escape(row.get('gate_name', ''))}` | "
+            f"`{md_escape(row.get('consumer_key', ''))}` | `{md_escape(row.get('proof_status', ''))}` | "
+            f"`{str(row.get('development_engine_proof_available')).lower()}` | "
+            f"`{row.get('expected_row_count', 0)}` | `{row.get('current_row_count', 0)}` | "
+            f"`{row.get('missing_row_count', 0)}` | `{str(row.get('can_clear_gate_from_proof')).lower()}` |"
+        )
     lines.extend([
         "",
         "## Recommended Answers",

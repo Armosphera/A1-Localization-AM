@@ -2,6 +2,7 @@
 
 import base64
 import json
+from datetime import date
 
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
@@ -117,6 +118,94 @@ class TestExternalPrivateExportReceipt(TransactionCase):
     def _encoded_packet(self, packet):
         return base64.b64encode(json.dumps(packet).encode("utf-8"))
 
+    def _public_validation_packet(self, **overrides):
+        packet = {
+            "schema": "odoo_armenia_private_review_receipt_validation.v1",
+            "validated_at": "2026-07-05T09:00:00+00:00",
+            "payload_hash": "abc123publicpayload",
+            "payload_path": "docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json",
+            "source_template_schema": "odoo_armenia_private_review_receipt_template.v1",
+            "source_template_generated_at": "2026-07-05T08:59:00+00:00",
+            "source_contract_schema": "odoo_armenia_private_review_receipt_contract.v1",
+            "source_contract_status": "ready_for_private_receipt_authoring",
+            "source_placement_status": "ready_for_private_evidence_collection",
+            "validation_status": "missing_receipt_values",
+            "summary": {
+                "receipt_count": 3,
+                "matched_receipt_count": 3,
+                "unknown_receipt_count": 0,
+                "blocked_gate_count": 9,
+                "expected_public_receipt_field_count": 63,
+                "provided_public_receipt_field_count": 63,
+                "filled_public_receipt_field_count": 9,
+                "missing_public_receipt_field_value_count": 54,
+                "unknown_public_receipt_field_count": 0,
+                "unsafe_key_count": 0,
+                "receipt_ready_count": 0,
+                "can_clear_gate_from_validation_count": 0,
+                "production_ready": False,
+            },
+            "unknown_receipt_ids": [],
+            "unknown_public_receipt_field_keys": [],
+            "unsafe_key_paths": [],
+            "receipts": [
+                {
+                    "bundle_id": "armosphera_current_tb_gl_bundle",
+                    "bundle_name": "Armosphera current TB/GL bundle",
+                    "public_receipt_schema_id": (
+                        "odoo_armenia_private_review_receipt.armosphera_current_tb_gl_bundle.v1"
+                    ),
+                    "blocked_gate_count": 7,
+                    "expected_public_receipt_field_count": 22,
+                    "provided_public_receipt_field_count": 22,
+                    "filled_public_receipt_field_count": 9,
+                    "missing_public_receipt_field_value_count": 13,
+                    "unknown_public_receipt_field_count": 0,
+                    "missing_public_receipt_field_keys": ["private_review_completed"],
+                    "receipt_status": "receipt_values_present_but_not_ready",
+                    "receipt_ready": False,
+                    "can_clear_gate_from_validation": False,
+                },
+            ],
+            "safety": {
+                "read_only": True,
+                "metadata_only": True,
+                "payload_hash_only": True,
+                "does_not_echo_receipt_values": True,
+                "stores_filled_receipt_values": False,
+                "stores_private_file_paths": False,
+                "stores_private_file_names": False,
+                "stores_private_hashes": False,
+                "stores_source_headers": False,
+                "stores_source_rows": False,
+                "stores_amounts_or_totals": False,
+                "stores_partner_names": False,
+                "stores_taxpayer_identifiers": False,
+                "stores_credentials": False,
+                "stores_certificates": False,
+                "stores_private_keys": False,
+                "imports_files": False,
+                "connects_to_odoo": False,
+                "creates_odoo_records": False,
+                "clears_owner_gates": False,
+                "approves_chart": False,
+                "approves_tax_mapping": False,
+                "files_tax_returns": False,
+                "signs_or_submits_einvoices": False,
+                "publishes_reports": False,
+                "posts_journals": False,
+                "calls_taxservice": False,
+                "calls_external_services": False,
+                "calls_ai_models": False,
+            },
+        }
+        for key, value in overrides.items():
+            if isinstance(value, dict) and isinstance(packet.get(key), dict):
+                packet[key].update(value)
+            else:
+                packet[key] = value
+        return packet
+
     def _csv_payload(self, text):
         return base64.b64encode(text.encode("utf-8-sig"))
 
@@ -144,6 +233,19 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         self.assertIn("--period-start YYYY-MM-DD", request.private_preflight_command_template)
         self.assertEqual(request.trial_balance_filename_pattern, "armosphera_llc_trial_balance_YYYY-MM-DD.csv")
         self.assertEqual(request.general_ledger_filename_pattern, "armosphera_llc_general_ledger_YYYY-MM-DD.csv")
+        self.assertEqual(
+            request.pilot_period_recommendation_path,
+            "docs/odoo-armenia-armosphera-pilot-period-recommendation-latest.json",
+        )
+        self.assertEqual(request.recommended_period_policy, "latest_fully_closed_calendar_month")
+        self.assertEqual(request.recommended_period_status, "recommended_closed_period_selected")
+        self.assertEqual(request.recommended_period_label, "2026-06")
+        self.assertEqual(request.recommended_period_start, date(2026, 6, 1))
+        self.assertEqual(request.recommended_period_end, date(2026, 6, 30))
+        self.assertEqual(request.trial_balance_recommended_file_name, "armosphera_llc_trial_balance_2026-06-30.csv")
+        self.assertEqual(request.general_ledger_recommended_file_name, "armosphera_llc_general_ledger_2026-06-30.csv")
+        self.assertIn("--period-start 2026-06-01", request.period_prefilled_private_preflight_command)
+        self.assertIn("--period-end 2026-06-30", request.period_prefilled_private_preflight_command)
         self.assertEqual(request.expected_file_format, "CSV")
         self.assertEqual(request.expected_delimiter, ",")
         self.assertEqual(request.expected_encoding, "UTF-8")
@@ -216,6 +318,38 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         self.assertIn("$PRIVATE_TB_CSV", receipt.private_preflight_command_template)
         self.assertIn("$PRIVATE_GL_CSV", receipt.private_preflight_command_template)
         self.assertIn("--json-out", receipt.private_preflight_command_template)
+        self.assertEqual(
+            receipt.public_receipt_bridge_path,
+            "docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json",
+        )
+        self.assertEqual(
+            receipt.public_receipt_bridge_markdown_path,
+            "docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.md",
+        )
+        self.assertEqual(
+            receipt.public_receipt_validation_path,
+            "docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json",
+        )
+        self.assertEqual(
+            receipt.public_receipt_validation_markdown_path,
+            "docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md",
+        )
+        self.assertIn("odoo_private_review_receipt_validate.py", receipt.public_receipt_validation_command_template)
+        self.assertIn("armosphera-private-preflight-receipt-bridge-latest.json", receipt.public_receipt_validation_command_template)
+        self.assertNotIn("$PRIVATE_TB_CSV", receipt.public_receipt_validation_command_template)
+        self.assertNotIn("$PRIVATE_GL_CSV", receipt.public_receipt_validation_command_template)
+        self.assertEqual(receipt.public_receipt_bridge_status, "waiting_for_private_preflight")
+        self.assertEqual(receipt.public_receipt_validation_route_status, "waiting_for_private_preflight")
+        self.assertIn("private preflight", receipt.public_receipt_route_next_action)
+        self.assertEqual(receipt.public_validation_import_status, "waiting_for_public_validation")
+        self.assertFalse(receipt.public_validation_status_code)
+        self.assertFalse(receipt.public_validation_payload_hash)
+        self.assertEqual(receipt.public_validation_receipt_count, 0)
+        self.assertEqual(receipt.public_validation_filled_field_count, 0)
+        self.assertEqual(receipt.public_validation_missing_value_count, 0)
+        self.assertEqual(receipt.public_validation_clearable_gate_count, 0)
+        self.assertFalse(receipt.public_validation_production_ready)
+        self.assertIn("public aggregate", receipt.public_validation_next_action)
         self.assertEqual(receipt.private_evidence_directory_status, "waiting_for_canonical_pair_files")
         self.assertEqual(receipt.private_evidence_directory_next_action_code, "place_canonical_private_exports")
         self.assertTrue(receipt.private_evidence_directory_exists)
@@ -301,6 +435,48 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         self.assertEqual(current_receipt_action["res_model"], "l10n_am.external.private.export.receipt")
         self.assertEqual(current_receipt_action["res_id"], receipt.id)
 
+    def test_private_export_file_request_navigation_is_noop(self):
+        receipt = self.env.ref(
+            "l10n_am_external_finance.external_private_export_receipt_armosphera_pending"
+        )
+        request_line = self.env["l10n_am.external.private.export.request.line"].search([
+            ("receipt_id", "=", receipt.id),
+        ], limit=1)
+        before = {
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+
+        receipt_action = request_line.action_open_receipt()
+        request_action = request_line.action_open_canonical_export_request()
+        profile_action = request_line.action_open_source_profile()
+        pair_action = request_line.action_open_pair_readiness()
+        with self.assertRaisesRegex(UserError, "not ready for Odoo TB/GL pair preflight"):
+            request_line.action_open_pair_preflight_wizard()
+        with self.assertRaisesRegex(UserError, "not ready for guarded TB/GL pair import review"):
+            request_line.action_open_pair_import_wizard()
+
+        self.assertEqual(receipt_action["res_model"], "l10n_am.external.private.export.receipt")
+        self.assertEqual(receipt_action["res_id"], receipt.id)
+        self.assertEqual(request_action["res_model"], "l10n_am.external.canonical.export.request")
+        self.assertEqual(request_action["res_id"], receipt.canonical_export_request_id.id)
+        self.assertEqual(profile_action["res_model"], "l10n_am.external.source.profile")
+        self.assertEqual(profile_action["res_id"], receipt.profile_id.id)
+        self.assertEqual(pair_action["res_model"], "l10n_am.external.daily.import.pair.line")
+        self.assertEqual(pair_action["res_id"], receipt.profile_id.id)
+
+        after = {
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        self.assertEqual(after, before)
+
     def test_private_export_handoff_queue_rolls_up_receipt_and_pair_state(self):
         receipt = self.env.ref(
             "l10n_am_external_finance.external_private_export_receipt_armosphera_pending"
@@ -325,6 +501,18 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         self.assertEqual(handoff.receipt_status, "waiting_for_private_exports")
         self.assertEqual(handoff.receipt_next_action_code, "export_canonical_pair")
         self.assertEqual(handoff.pair_next_action_code, "export_canonical_pair")
+        self.assertEqual(
+            handoff.public_receipt_bridge_path,
+            "docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json",
+        )
+        self.assertEqual(
+            handoff.public_receipt_validation_path,
+            "docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json",
+        )
+        self.assertIn("odoo_private_review_receipt_validate.py", handoff.public_receipt_validation_command_template)
+        self.assertEqual(handoff.public_receipt_bridge_status, "waiting_for_private_preflight")
+        self.assertEqual(handoff.public_receipt_validation_route_status, "waiting_for_private_preflight")
+        self.assertIn("private preflight", handoff.public_receipt_route_next_action)
         self.assertEqual(handoff.required_file_count, 2)
         self.assertEqual(handoff.supplied_file_count, 0)
         self.assertEqual(handoff.missing_file_count, 2)
@@ -394,6 +582,7 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         profile_action = receipt.action_open_source_profile()
         request_action = receipt.action_open_canonical_export_request()
         preflight_action = receipt.action_open_pair_preflight_wizard()
+        public_validation_action = receipt.action_open_public_validation_import_wizard()
         with self.assertRaisesRegex(UserError, "not ready for guarded import review"):
             receipt.action_open_pair_import_wizard()
 
@@ -405,6 +594,11 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         self.assertEqual(preflight_action["target"], "new")
         self.assertEqual(preflight_action["context"]["default_profile_id"], receipt.profile_id.id)
         self.assertEqual(preflight_action["context"]["default_private_export_receipt_id"], receipt.id)
+        self.assertEqual(
+            public_validation_action["res_model"],
+            "l10n_am.external.public.receipt.validation.import.wizard",
+        )
+        self.assertEqual(public_validation_action["context"]["default_receipt_id"], receipt.id)
 
         after = {
             "canonical_requests": self.env["l10n_am.external.canonical.export.request"].search_count([]),
@@ -417,6 +611,100 @@ class TestExternalPrivateExportReceipt(TransactionCase):
             "move_lines": self.env["account.move.line"].search_count([]),
         }
         self.assertEqual(after, before)
+
+    def test_import_public_validation_updates_metadata_only(self):
+        receipt = self.env.ref(
+            "l10n_am_external_finance.external_private_export_receipt_armosphera_pending"
+        )
+        before = {
+            "canonical_requests": self.env["l10n_am.external.canonical.export.request"].search_count([]),
+            "intakes": self.env["l10n_am.external.source.intake"].search_count([]),
+            "profiles": self.env["l10n_am.external.source.profile"].search_count([]),
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        wizard = self.env["l10n_am.external.public.receipt.validation.import.wizard"].create({
+            "receipt_id": receipt.id,
+            "validation_json_file": self._encoded_packet(self._public_validation_packet()),
+            "validation_json_file_name": "armosphera-public-validation.json",
+        })
+
+        action = wizard.action_import_public_validation()
+        receipt.invalidate_recordset()
+
+        self.assertEqual(action["res_model"], "l10n_am.external.private.export.receipt")
+        self.assertEqual(action["res_id"], receipt.id)
+        self.assertEqual(receipt.public_validation_import_status, "public_validation_missing_values")
+        self.assertEqual(receipt.public_receipt_validation_route_status, "public_validation_imported")
+        self.assertEqual(receipt.public_validation_status_code, "missing_receipt_values")
+        self.assertEqual(receipt.public_validation_payload_hash, "abc123publicpayload")
+        self.assertEqual(receipt.public_validation_validated_at, "2026-07-05T09:00:00+00:00")
+        self.assertEqual(receipt.public_validation_receipt_count, 3)
+        self.assertEqual(receipt.public_validation_matched_receipt_count, 3)
+        self.assertEqual(receipt.public_validation_blocked_gate_count, 9)
+        self.assertEqual(receipt.public_validation_expected_field_count, 63)
+        self.assertEqual(receipt.public_validation_filled_field_count, 9)
+        self.assertEqual(receipt.public_validation_missing_value_count, 54)
+        self.assertEqual(receipt.public_validation_unknown_field_count, 0)
+        self.assertEqual(receipt.public_validation_unsafe_key_count, 0)
+        self.assertEqual(receipt.public_validation_ready_bundle_count, 0)
+        self.assertEqual(receipt.public_validation_clearable_gate_count, 0)
+        self.assertFalse(receipt.public_validation_production_ready)
+        self.assertIn("missing receipt values", receipt.public_validation_next_action)
+        self.assertIn("no private", receipt.public_validation_safety_message.lower())
+        self.assertFalse(receipt.can_import_now)
+        self.assertFalse(receipt.can_clear_freshness_gate)
+        self.assertFalse(receipt.can_publish_reports)
+        self.assertFalse(receipt.can_post_journals)
+        self.assertFalse(receipt.stores_full_private_paths)
+        self.assertFalse(receipt.stores_private_file_names)
+        self.assertFalse(receipt.stores_private_file_hashes)
+        self.assertFalse(receipt.stores_source_rows)
+        self.assertFalse(receipt.stores_row_values)
+        self.assertFalse(receipt.stores_numeric_totals)
+        self.assertFalse(receipt.stores_partner_names)
+        self.assertFalse(wizard.validation_json_file)
+
+        handoff = self.env["l10n_am.external.private.export.handoff.line"].search([
+            ("receipt_id", "=", receipt.id),
+        ])
+        self.assertEqual(handoff.public_validation_import_status, "public_validation_missing_values")
+        self.assertEqual(handoff.public_validation_missing_value_count, 54)
+        self.assertEqual(handoff.public_validation_clearable_gate_count, 0)
+        self.assertFalse(handoff.public_validation_production_ready)
+
+        after = {
+            "canonical_requests": self.env["l10n_am.external.canonical.export.request"].search_count([]),
+            "intakes": self.env["l10n_am.external.source.intake"].search_count([]),
+            "profiles": self.env["l10n_am.external.source.profile"].search_count([]),
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        self.assertEqual(after, before)
+
+    def test_import_public_validation_rejects_unsafe_packet(self):
+        receipt = self.env.ref(
+            "l10n_am_external_finance.external_private_export_receipt_armosphera_pending"
+        )
+        unsafe = self._public_validation_packet(
+            safety={"stores_source_rows": True},
+            summary={"unsafe_key_count": 1},
+            unsafe_key_paths=["receipts[0].source_rows"],
+        )
+        wizard = self.env["l10n_am.external.public.receipt.validation.import.wizard"].create({
+            "receipt_id": receipt.id,
+            "validation_json_file": self._encoded_packet(unsafe),
+            "validation_json_file_name": "unsafe-public-validation.json",
+        })
+
+        with self.assertRaisesRegex(UserError, "unsafe keys"):
+            wizard.action_import_public_validation()
 
     def test_prepare_armosphera_receipts_links_intake_created_profiles(self):
         profile = self.env["l10n_am.external.source.profile"].create({
@@ -460,6 +748,21 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         self.assertEqual(receipt.next_action_code, "export_canonical_pair")
         self.assertEqual(request.private_evidence_location, "private/armosphera-llc-tb-gl/")
         self.assertEqual(receipt.private_evidence_location, "private/armosphera-llc-tb-gl/")
+        self.assertEqual(request.recommended_period_start, date(2026, 6, 1))
+        self.assertEqual(request.recommended_period_end, date(2026, 6, 30))
+        self.assertEqual(receipt.recommended_period_start, date(2026, 6, 1))
+        self.assertEqual(receipt.recommended_period_end, date(2026, 6, 30))
+        self.assertEqual(receipt.trial_balance_recommended_file_name, "armosphera_llc_trial_balance_2026-06-30.csv")
+        self.assertEqual(receipt.general_ledger_recommended_file_name, "armosphera_llc_general_ledger_2026-06-30.csv")
+        self.assertEqual(
+            receipt.public_receipt_bridge_path,
+            "docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json",
+        )
+        self.assertEqual(
+            receipt.public_receipt_validation_path,
+            "docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json",
+        )
+        self.assertEqual(receipt.public_receipt_validation_route_status, "waiting_for_private_preflight")
         profile.invalidate_recordset()
         self.assertEqual(profile.current_dataset_owner, "Armosphera LLC")
         self.assertEqual(profile.current_dataset_receipt_status, "waiting_for_private_exports")
@@ -481,6 +784,14 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         self.assertFalse(receipt.can_post_journals)
         self.assertEqual(set(request_lines.mapped("import_kind")), {"trial_balance", "general_ledger"})
         self.assertEqual(set(request_lines.mapped("slot_status")), {"pending_private_export"})
+        self.assertEqual(set(request_lines.mapped("recommended_period_label")), {"2026-06"})
+        self.assertEqual(
+            set(request_lines.mapped("expected_file_name")),
+            {
+                "armosphera_llc_trial_balance_2026-06-30.csv",
+                "armosphera_llc_general_ledger_2026-06-30.csv",
+            },
+        )
         self.assertEqual(set(request_lines.mapped("automatic_fetch_enabled")), {False})
         self.assertEqual(set(request_lines.mapped("stores_source_rows")), {False})
 
@@ -561,6 +872,13 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         with self.assertRaises(ValidationError), self.cr.savepoint():
             self.env["l10n_am.external.private.export.receipt"].create(values)
 
+        values["odoo_pair_preflight_status"] = "waiting_for_odoo_pair_preflight"
+        values["public_receipt_validation_command_template"] = (
+            "python3 tools/odoo_private_review_receipt_validate.py --receipt-json $PRIVATE_TB_CSV"
+        )
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            self.env["l10n_am.external.private.export.receipt"].create(values)
+
     def test_import_private_preflight_updates_aggregate_status_only(self):
         receipt = self.env.ref(
             "l10n_am_external_finance.external_private_export_receipt_armosphera_pending"
@@ -622,6 +940,10 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         self.assertEqual(receipt.canonical_general_ledger_candidate_count, 1)
         self.assertTrue(receipt.canonical_pair_candidate_ready)
         self.assertEqual(receipt.next_action_code, "run_odoo_pair_preflight")
+        self.assertEqual(receipt.public_receipt_bridge_status, "ready_for_public_validation")
+        self.assertEqual(receipt.public_receipt_validation_route_status, "run_public_bridge_validation")
+        self.assertIn("public Armosphera", receipt.public_receipt_route_next_action)
+        self.assertIn("public validation", receipt.public_receipt_route_next_action)
         self.assertIn("not copied", receipt.safety_message)
         with self.assertRaisesRegex(UserError, "Odoo TB/GL pair preflight is not ready"):
             receipt.action_open_pair_import_wizard()
@@ -642,6 +964,10 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         self.assertEqual(set(request_lines.mapped("stores_source_rows")), {False})
         self.assertEqual(set(request_lines.mapped("can_import_now")), {False})
         self.assertEqual(set(request_lines.mapped("can_post_journals")), {False})
+        preflight_action = request_lines[0].action_open_pair_preflight_wizard()
+        self.assertEqual(preflight_action["res_model"], "l10n_am.external.file.pair.preflight.wizard")
+        self.assertEqual(preflight_action["context"]["default_profile_id"], receipt.profile_id.id)
+        self.assertEqual(preflight_action["context"]["default_private_export_receipt_id"], receipt.id)
 
         pair_wizard = self.env["l10n_am.external.file.pair.preflight.wizard"].create({
             "profile_id": receipt.profile_id.id,
@@ -681,6 +1007,10 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         ])
         self.assertEqual(set(request_lines.mapped("line_next_action_code")), {"run_guarded_pair_import"})
         self.assertEqual(set(request_lines.mapped("safe_to_open_pair_import")), {True})
+        line_import_action = request_lines[0].action_open_pair_import_wizard()
+        self.assertEqual(line_import_action["res_model"], "l10n_am.external.file.pair.import.wizard")
+        self.assertEqual(line_import_action["context"]["default_profile_id"], receipt.profile_id.id)
+        self.assertEqual(line_import_action["context"]["default_private_export_receipt_id"], receipt.id)
         import_action = receipt.action_open_pair_import_wizard()
         self.assertEqual(import_action["res_model"], "l10n_am.external.file.pair.import.wizard")
         self.assertEqual(import_action["context"]["default_profile_id"], receipt.profile_id.id)

@@ -111,17 +111,22 @@ def _is_excluded(row: dict) -> tuple[bool, str]:
     return False, ""
 
 
+def _skipped_row(row: dict, reason: str) -> dict:
+    return {
+        "relative_path": row.get("relative_path", ""),
+        "suffix": str(row.get("suffix") or Path(row.get("relative_path", "")).suffix).casefold(),
+        "classification": row.get("classification", ""),
+        "skip_reason": reason,
+    }
+
+
 def _select_candidates(discovery: dict, max_files: int | None = None) -> tuple[list[dict], list[dict]]:
     selected = []
     skipped = []
     for row in discovery.get("files") or []:
         excluded, reason = _is_excluded(row)
         if excluded:
-            skipped.append({
-                "relative_path": row.get("relative_path", ""),
-                "classification": row.get("classification", ""),
-                "skip_reason": reason,
-            })
+            skipped.append(_skipped_row(row, reason))
             continue
         selected.append(row)
     selected = sorted(
@@ -135,11 +140,7 @@ def _select_candidates(discovery: dict, max_files: int | None = None) -> tuple[l
     )
     if max_files is not None and max_files > 0:
         skipped.extend(
-            {
-                "relative_path": row.get("relative_path", ""),
-                "classification": row.get("classification", ""),
-                "skip_reason": "max_files_limit",
-            }
+            _skipped_row(row, "max_files_limit")
             for row in selected[max_files:]
         )
         selected = selected[:max_files]
@@ -445,6 +446,19 @@ def _best_file(rows: list[dict], kind: str) -> dict:
     )
 
 
+def _is_legacy_xls(row: dict) -> bool:
+    suffix = str(row.get("suffix") or Path(row.get("relative_path", "")).suffix).casefold()
+    return suffix == ".xls"
+
+
+def _reason_counts(rows: list[dict]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for row in rows:
+        reason = str(row.get("skip_reason") or "unspecified")
+        counts[reason] = counts.get(reason, 0) + 1
+    return dict(sorted(counts.items()))
+
+
 def build_packet(root: Path, soffice_path: str | None = None, max_files: int | None = None) -> dict:
     discovery = read_json(root / DISCOVERY_JSON)
     source_root = Path(discovery.get("source_root") or "")
@@ -461,6 +475,12 @@ def build_packet(root: Path, soffice_path: str | None = None, max_files: int | N
     gl_wizard = [row for row in reviewed if row["general_ledger_wizard_parse_ready"]]
     tb_full = [row for row in reviewed if row["trial_balance_full_statement_ready"]]
     gl_full = [row for row in reviewed if row["general_ledger_full_statement_ready"]]
+    discovery_files = discovery.get("files") or []
+    legacy_files = [row for row in discovery_files if _is_legacy_xls(row)]
+    selected_legacy = [row for row in selected if _is_legacy_xls(row)]
+    reviewed_legacy = [row for row in reviewed if _is_legacy_xls(row)]
+    skipped_legacy = [row for row in skipped if _is_legacy_xls(row)]
+    legacy_coverage_complete = len(legacy_files) == len(selected_legacy) + len(skipped_legacy)
     status = (
         "canonical_header_pair_candidates_found"
         if tb_full and gl_full
@@ -481,9 +501,26 @@ def build_packet(root: Path, soffice_path: str | None = None, max_files: int | N
             "selected_file_count": len(selected),
             "skipped_file_count": len(skipped),
             "reviewed_file_count": len(reviewed),
+            "legacy_xls_file_count": len(legacy_files),
+            "legacy_xls_selected_file_count": len(selected_legacy),
+            "legacy_xls_reviewed_file_count": len(reviewed_legacy),
+            "legacy_xls_skipped_file_count": len(skipped_legacy),
+            "legacy_xls_unreviewed_unskipped_count": max(
+                len(legacy_files) - len(selected_legacy) - len(skipped_legacy),
+                0,
+            ),
+            "legacy_xls_coverage_complete": legacy_coverage_complete,
             "legacy_conversion_attempted_count": sum(1 for row in reviewed if row["legacy_conversion"].get("attempted")),
             "legacy_conversion_success_count": sum(1 for row in reviewed if row["legacy_conversion"].get("succeeded")),
+            "legacy_xls_conversion_attempted_count": sum(
+                1 for row in reviewed_legacy if row["legacy_conversion"].get("attempted")
+            ),
+            "legacy_xls_conversion_success_count": sum(
+                1 for row in reviewed_legacy if row["legacy_conversion"].get("succeeded")
+            ),
             "readable_header_file_count": sum(1 for row in reviewed if "read" in row["read_status"]),
+            "skipped_reason_counts": _reason_counts(skipped),
+            "legacy_xls_skipped_reason_counts": _reason_counts(skipped_legacy),
             "trial_balance_wizard_parse_ready_count": len(tb_wizard),
             "general_ledger_wizard_parse_ready_count": len(gl_wizard),
             "trial_balance_full_statement_ready_count": len(tb_full),
@@ -544,6 +581,10 @@ def render_markdown(packet: dict) -> str:
         f"Source root exists: `{str(packet['source_root_exists']).lower()}`",
         f"Selected files: `{summary['selected_file_count']}`",
         f"Reviewed files: `{summary['reviewed_file_count']}`",
+        f"Legacy XLS coverage: `{summary['legacy_xls_reviewed_file_count']}` reviewed, "
+        f"`{summary['legacy_xls_skipped_file_count']}` skipped, "
+        f"`{summary['legacy_xls_unreviewed_unskipped_count']}` unaccounted "
+        f"of `{summary['legacy_xls_file_count']}`",
         f"Legacy conversions: `{summary['legacy_conversion_success_count']}` / `{summary['legacy_conversion_attempted_count']}`",
         f"Trial-balance wizard-ready headers: `{summary['trial_balance_wizard_parse_ready_count']}`",
         f"General-ledger wizard-ready headers: `{summary['general_ledger_wizard_parse_ready_count']}`",
@@ -582,6 +623,15 @@ def render_markdown(packet: dict) -> str:
             f"| `{row['relative_path']}` | `{row['read_status']}` | `{tb}` | `{gl}` | "
             f"`{str(row['allowed_for_header_preflight']).lower()}` |"
         )
+    lines.extend([
+        "",
+        "## Skipped Legacy XLS Coverage",
+        "",
+        "| Skip Reason | Count |",
+        "| --- | ---: |",
+    ])
+    for reason, count in (summary.get("legacy_xls_skipped_reason_counts") or {}).items():
+        lines.append(f"| `{reason}` | `{count}` |")
     lines.extend([
         "",
         "## Safety",

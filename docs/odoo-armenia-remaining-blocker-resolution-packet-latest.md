@@ -1,6 +1,6 @@
 # Odoo Armenia Remaining Blocker Resolution Packet
 
-Generated: `2026-07-05T05:18:46.735099+00:00`
+Generated: `2026-07-05T18:02:08.250980+00:00`
 Schema: `odoo_armenia_remaining_blocker_resolution_packet.v1`
 Resolution status: `ready_for_operator_handoff`
 Production status: `blocked_pending_regulated_approval_and_private_tb_gl`
@@ -8,6 +8,7 @@ Source sync overall: `development_ready_blocked_by_owner_gates`
 Blockers: `9` across `3` categories
 Regulated approvals required: `2`
 Private data blockers: `7`
+External consumer proofs: `10` rows, `30` missing row(s), `0` available, `10` development-engine, `0` unsafe
 Clearable without private or regulated approval: `0`
 Sync failures: `0`
 
@@ -32,6 +33,29 @@ Sync failures: `0`
 | `external_finance_analysis_metric_gate` | Private external TB/GL data | reporting_ready=0, financial_analysis_metric_rows=0 | current closed-period canonical trial balance CSV; current closed-period canonical general ledger CSV; private preflight aggregate JSON with header and bounded sample status only; Odoo pair-preflight receipt showing both files are ready; guarded import-review batches and reviewer approval to publish source-of-record summaries; financial-analysis metric rows generated from the reviewed external source summary; metric review against the closed reporting period and chart mapping; proof that no Odoo journal posting was created for analysis | `external_finance_analysis_metric_gate` |
 | `external_finance_ratio_gate` | Private external TB/GL data | reporting_ready=0, financial_ratio_rows=0 | current closed-period canonical trial balance CSV; current closed-period canonical general ledger CSV; private preflight aggregate JSON with header and bounded sample status only; Odoo pair-preflight receipt showing both files are ready; guarded import-review batches and reviewer approval to publish source-of-record summaries; financial ratio rows generated from reviewed external summaries; ratio denominator/numerator review for the same period; proof that ratios use published external source-of-record summaries | `external_finance_ratio_gate` |
 | `external_finance_trend_gate` | Private external TB/GL data | reporting_ready=0, financial_trend_rows=0 | current closed-period canonical trial balance CSV; current closed-period canonical general ledger CSV; private preflight aggregate JSON with header and bounded sample status only; Odoo pair-preflight receipt showing both files are ready; guarded import-review batches and reviewer approval to publish source-of-record summaries; financial trend rows across reviewed external source periods; period sequence review with no stale or missing-source gaps; trend proof that uses published external source-of-record summaries only | `external_finance_trend_gate` |
+
+## External Consumer Proof Snapshot
+
+Source: `runtime.external_reporting_consumer_proof_rows`
+Query OK: `true`
+Rows: `10` / limit `20`
+Linked blockers/proofs: `7` / `10`
+Expected/current/missing: `30` / `0` / `30`
+Waiting current TB/GL/reporting/consumer: `10` / `0` / `0`
+Available/development-engine/clearable/production/unsafe: `0` / `10` / `0` / `0` / `0`
+
+| Proof | Gate | Status | Dev Engine | Current | Expected | Missing | Safe |
+| --- | --- | --- | --- | ---: | ---: | ---: | --- |
+| Current source-of-record profiles | `external_finance_freshness_gate` | `waiting_for_current_tb_gl` | `true` | `0` | `6` | `6` | `true` |
+| Reporting-ready source profiles | `external_finance_reporting_readiness_gate` | `waiting_for_current_tb_gl` | `true` | `0` | `6` | `6` | `true` |
+| Financial statement summary rows | `external_finance_reporting_readiness_gate` | `waiting_for_current_tb_gl` | `true` | `0` | `6` | `6` | `true` |
+| External Balance Sheet rows | `external_finance_statement_consumer_gate` | `waiting_for_current_tb_gl` | `true` | `0` | `1` | `1` | `true` |
+| External Profit and Loss rows | `external_finance_statement_consumer_gate` | `waiting_for_current_tb_gl` | `true` | `0` | `1` | `1` | `true` |
+| Balance Sheet presentation rows | `external_finance_balance_sheet_presentation_gate` | `waiting_for_current_tb_gl` | `true` | `0` | `1` | `1` | `true` |
+| Financial analysis metrics | `external_finance_analysis_metric_gate` | `waiting_for_current_tb_gl` | `true` | `0` | `1` | `1` | `true` |
+| Financial ratio rows | `external_finance_ratio_gate` | `waiting_for_current_tb_gl` | `true` | `0` | `1` | `1` | `true` |
+| Financial trend rows | `external_finance_trend_gate` | `waiting_for_current_tb_gl` | `true` | `0` | `1` | `1` | `true` |
+| Finance dashboard ready rows | `external_finance_reporting_readiness_gate` | `waiting_for_current_tb_gl` | `true` | `0` | `6` | `6` | `true` |
 
 ## Evidence Bundle Checklist
 

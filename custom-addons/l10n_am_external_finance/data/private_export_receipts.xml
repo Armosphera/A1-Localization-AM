@@ -17,6 +17,15 @@
             <field name="private_preflight_command_template">python3 tools/odoo_armosphera_private_export_preflight.py --root "$ODOO_ARMENIA_ROOT" --trial-balance-file "$PRIVATE_TB_CSV" --general-ledger-file "$PRIVATE_GL_CSV" --period-start YYYY-MM-DD --period-end YYYY-MM-DD --json-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json" --markdown-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md"</field>
             <field name="trial_balance_filename_pattern">armosphera_llc_trial_balance_YYYY-MM-DD.csv</field>
             <field name="general_ledger_filename_pattern">armosphera_llc_general_ledger_YYYY-MM-DD.csv</field>
+            <field name="pilot_period_recommendation_path">docs/odoo-armenia-armosphera-pilot-period-recommendation-latest.json</field>
+            <field name="recommended_period_policy">latest_fully_closed_calendar_month</field>
+            <field name="recommended_period_status">recommended_closed_period_selected</field>
+            <field name="recommended_period_label">2026-06</field>
+            <field name="recommended_period_start">2026-06-01</field>
+            <field name="recommended_period_end">2026-06-30</field>
+            <field name="trial_balance_recommended_file_name">armosphera_llc_trial_balance_2026-06-30.csv</field>
+            <field name="general_ledger_recommended_file_name">armosphera_llc_general_ledger_2026-06-30.csv</field>
+            <field name="period_prefilled_private_preflight_command">python3 tools/odoo_armosphera_private_export_preflight.py --root "$ODOO_ARMENIA_ROOT" --trial-balance-file "$PRIVATE_TB_CSV" --general-ledger-file "$PRIVATE_GL_CSV" --period-start 2026-06-01 --period-end 2026-06-30 --json-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-2026-06-30.json" --markdown-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-2026-06-30.md"</field>
             <field name="expected_file_format">CSV</field>
             <field name="expected_delimiter">,</field>
             <field name="expected_encoding">UTF-8</field>
@@ -32,7 +41,7 @@
             <field name="can_clear_freshness_gate" eval="False"/>
             <field name="can_publish_reports" eval="False"/>
             <field name="can_post_journals" eval="False"/>
-            <field name="next_action">Export one closed-period trial balance CSV and one closed-period general ledger CSV from the source accounting system using the requested filename patterns and parser-compatible headers, then run the private export preflight before Odoo pair preflight/import review.</field>
+            <field name="next_action">Export one trial balance CSV and one general ledger CSV for 2026-06-01 through 2026-06-30 from the source accounting system using the requested filename patterns and parser-compatible headers, then run the private export preflight before Odoo pair preflight/import review.</field>
             <field name="safety_message">Read-only source-system export request. Stores template paths and header counts only; no source rows, row values, numeric totals, partner names, imports, report publication, freshness clearance, journals, external calls, or AI calls.</field>
             <field name="notes">This request mirrors the generated canonical export packet so the Armosphera LLC operator can see the required TB/GL export contract inside Odoo before any private file is uploaded or parsed.</field>
         </record>
@@ -51,6 +60,37 @@
             <field name="preflight_markdown_path">docs/odoo-armenia-armosphera-private-export-preflight-latest.md</field>
             <field name="private_evidence_location">private/armosphera-llc-tb-gl/</field>
             <field name="private_preflight_command_template">python3 tools/odoo_armosphera_private_export_preflight.py --root "$ODOO_ARMENIA_ROOT" --trial-balance-file "$PRIVATE_TB_CSV" --general-ledger-file "$PRIVATE_GL_CSV" --period-start YYYY-MM-DD --period-end YYYY-MM-DD --json-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json" --markdown-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md"</field>
+            <field name="pilot_period_recommendation_path">docs/odoo-armenia-armosphera-pilot-period-recommendation-latest.json</field>
+            <field name="recommended_period_policy">latest_fully_closed_calendar_month</field>
+            <field name="recommended_period_status">recommended_closed_period_selected</field>
+            <field name="recommended_period_label">2026-06</field>
+            <field name="recommended_period_start">2026-06-01</field>
+            <field name="recommended_period_end">2026-06-30</field>
+            <field name="trial_balance_recommended_file_name">armosphera_llc_trial_balance_2026-06-30.csv</field>
+            <field name="general_ledger_recommended_file_name">armosphera_llc_general_ledger_2026-06-30.csv</field>
+            <field name="period_prefilled_private_preflight_command">python3 tools/odoo_armosphera_private_export_preflight.py --root "$ODOO_ARMENIA_ROOT" --trial-balance-file "$PRIVATE_TB_CSV" --general-ledger-file "$PRIVATE_GL_CSV" --period-start 2026-06-01 --period-end 2026-06-30 --json-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-2026-06-30.json" --markdown-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-2026-06-30.md"</field>
+            <field name="public_receipt_bridge_path">docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json</field>
+            <field name="public_receipt_bridge_markdown_path">docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.md</field>
+            <field name="public_receipt_validation_path">docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json</field>
+            <field name="public_receipt_validation_markdown_path">docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md</field>
+            <field name="public_receipt_validation_command_template">python3 tools/odoo_private_review_receipt_validate.py --receipt-json docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json --json-out docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json --markdown-out docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md</field>
+            <field name="public_receipt_bridge_status">waiting_for_private_preflight</field>
+            <field name="public_receipt_validation_route_status">waiting_for_private_preflight</field>
+            <field name="public_receipt_route_next_action">After the private preflight produces aggregate status, regenerate the public Armosphera bridge and validation artifacts, then import only the validation metadata into the private review receipt status surface.</field>
+            <field name="public_validation_import_status">waiting_for_public_validation</field>
+            <field name="public_validation_receipt_count">0</field>
+            <field name="public_validation_matched_receipt_count">0</field>
+            <field name="public_validation_blocked_gate_count">0</field>
+            <field name="public_validation_expected_field_count">0</field>
+            <field name="public_validation_filled_field_count">0</field>
+            <field name="public_validation_missing_value_count">0</field>
+            <field name="public_validation_unknown_field_count">0</field>
+            <field name="public_validation_unsafe_key_count">0</field>
+            <field name="public_validation_ready_bundle_count">0</field>
+            <field name="public_validation_clearable_gate_count">0</field>
+            <field name="public_validation_production_ready" eval="False"/>
+            <field name="public_validation_next_action">Run the public aggregate receipt validation after private preflight metadata is ready.</field>
+            <field name="public_validation_safety_message">No public validation JSON has been imported yet.</field>
             <field name="private_evidence_directory_status">waiting_for_canonical_pair_files</field>
             <field name="private_evidence_directory_next_action_code">place_canonical_private_exports</field>
             <field name="private_evidence_directory_exists" eval="True"/>
@@ -88,7 +128,7 @@
             <field name="stores_numeric_totals" eval="False"/>
             <field name="stores_partner_names" eval="False"/>
             <field name="next_action_code">export_canonical_pair</field>
-            <field name="next_action">Export a canonical Armosphera LLC trial balance CSV and general ledger CSV outside git, then run the private export preflight tool with the matching closed period before Odoo pair preflight/import review.</field>
+            <field name="next_action">Export a canonical Armosphera LLC trial balance CSV and general ledger CSV outside git for 2026-06-01 through 2026-06-30, then run the private export preflight tool with the matching closed period before Odoo pair preflight/import review.</field>
             <field name="safety_message">Public pending receipt only. Stores no private file path, file name, hash, source rows, row values, numeric totals, or partner names. Does not import files, publish reports, clear freshness, post journals, call external services, or call AI models.</field>
             <field name="notes">This Odoo receipt mirrors the public pending private-export preflight handoff for the selected Armosphera LLC source-of-record lane. It is an operator checkpoint, not approval and not an import.</field>
         </record>

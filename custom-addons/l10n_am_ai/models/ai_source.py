@@ -876,6 +876,321 @@ class ArmeniaAIRAGIngestionChecklistLine(models.Model):
         )
 
 
+class ArmeniaAIRAGSourcePolicyPreflightQueue(models.Model):
+    _name = "l10n_am.ai.rag.source.policy.preflight.queue"
+    _description = "Armenia AI RAG Source Policy Preflight Queue"
+    _auto = False
+    _order = "authority_rank, source_domain, id"
+
+    source_id = fields.Many2one("l10n_am.ai.source", readonly=True)
+    packet_id = fields.Many2one("l10n_am.ai.source.approval.packet", readonly=True)
+    checklist_id = fields.Many2one("l10n_am.ai.rag.ingestion.checklist.line", readonly=True)
+    name = fields.Char(readonly=True)
+    url = fields.Char(readonly=True)
+    robots_url = fields.Char(readonly=True)
+    source_domain = fields.Char(readonly=True)
+    source_type = fields.Selection(
+        [
+            ("law", "Law or regulation"),
+            ("tax_authority", "Tax authority guidance"),
+            ("court", "Court or practice material"),
+            ("commentary", "Professional commentary"),
+            ("memory", "Approved internal memory"),
+        ],
+        readonly=True,
+    )
+    authority_rank = fields.Integer(readonly=True)
+    authority_tier = fields.Selection(
+        [
+            ("official_law", "Official law"),
+            ("official_tax", "Official tax authority"),
+            ("official_court", "Official court/practice"),
+            ("professional_context", "Professional context"),
+        ],
+        readonly=True,
+    )
+    recommended_public_source = fields.Boolean(readonly=True)
+    official_source = fields.Boolean(readonly=True)
+    secondary_context_source = fields.Boolean(readonly=True)
+    owner_metadata_approved = fields.Boolean(readonly=True)
+    legal_review_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        readonly=True,
+    )
+    robots_review_status = fields.Selection(
+        [
+            ("pending", "Pending review"),
+            ("allowed", "Allowed"),
+            ("blocked", "Blocked"),
+            ("not_required", "Not required"),
+        ],
+        readonly=True,
+    )
+    pii_policy_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        readonly=True,
+    )
+    copyright_policy_status = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        readonly=True,
+    )
+    storage_policy = fields.Selection(
+        [
+            ("metadata_only", "Metadata only"),
+            ("snippets", "Approved snippets"),
+            ("full_text", "Approved full text"),
+        ],
+        readonly=True,
+    )
+    crawl_policy = fields.Selection(
+        [
+            ("disabled", "Disabled"),
+            ("approved_limited", "Approved limited scope"),
+            ("approved_full_domain", "Approved full domain"),
+        ],
+        readonly=True,
+    )
+    index_policy = fields.Selection(
+        [
+            ("disabled", "Disabled"),
+            ("approved", "Approved"),
+        ],
+        readonly=True,
+    )
+    preflight_status = fields.Selection(
+        [
+            ("missing_packet", "Missing approval packet"),
+            ("owner_metadata_pending", "Owner metadata pending"),
+            ("metadata_only_owner_approved", "Metadata-only owner approved"),
+            ("legal_review_pending", "Legal review pending"),
+            ("robots_review_pending", "Robots/source review pending"),
+            ("policy_activation_pending", "Policy activation pending"),
+            ("ready_for_gated_ingestion", "Ready for gated ingestion"),
+            ("safety_review", "Safety review required"),
+        ],
+        readonly=True,
+    )
+    next_action = fields.Selection(
+        [
+            ("generate_packet", "Generate packet"),
+            ("owner_approval", "Owner approval"),
+            ("legal_review", "Legal review"),
+            ("robots_review", "Robots/source review"),
+            ("pii_review", "PII policy review"),
+            ("copyright_review", "Copyright review"),
+            ("storage_policy", "Storage policy"),
+            ("crawl_policy", "Crawl policy"),
+            ("index_policy", "Index policy"),
+            ("apply_packet", "Apply source packet"),
+            ("ready_for_ingestion", "Ready for ingestion"),
+            ("safety_review", "Safety review"),
+        ],
+        readonly=True,
+    )
+    allowed_url_patterns = fields.Text(readonly=True)
+    excluded_url_patterns = fields.Text(readonly=True)
+    max_pages = fields.Integer(readonly=True)
+    max_depth = fields.Integer(readonly=True)
+    retention_days = fields.Integer(readonly=True)
+    blocker_count = fields.Integer(readonly=True)
+    source_write_applied = fields.Boolean(readonly=True)
+    source_safe_to_ingest = fields.Boolean(readonly=True)
+    can_request_legal_review = fields.Boolean(readonly=True)
+    can_start_crawl = fields.Boolean(readonly=True)
+    can_start_index = fields.Boolean(readonly=True)
+    can_call_model = fields.Boolean(readonly=True)
+    crawl_attempted = fields.Boolean(readonly=True)
+    index_attempted = fields.Boolean(readonly=True)
+    model_calls_attempted = fields.Boolean(readonly=True)
+    credentials_stored = fields.Boolean(readonly=True)
+    accounting_record_mutation_allowed = fields.Boolean(readonly=True)
+    journal_posting_allowed = fields.Boolean(readonly=True)
+    filing_submission_allowed = fields.Boolean(readonly=True)
+    policy_message = fields.Text(readonly=True)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        raise UserError(_("RAG source policy preflight rows are read-only."))
+
+    def write(self, vals):
+        raise UserError(_("RAG source policy preflight rows are read-only."))
+
+    def unlink(self):
+        raise UserError(_("RAG source policy preflight rows are read-only."))
+
+    def action_open_source(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Armenia AI Source"),
+            "res_model": "l10n_am.ai.source",
+            "res_id": self.source_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_packet(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Armenia AI RAG Source Approval Packet"),
+            "res_model": "l10n_am.ai.source.approval.packet",
+            "res_id": self.packet_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_ingestion_checklist(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Armenia AI RAG Ingestion Checklist"),
+            "res_model": "l10n_am.ai.rag.ingestion.checklist.line",
+            "view_mode": "list,form",
+            "domain": [("source_id", "=", self.source_id.id)],
+            "target": "current",
+        }
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(
+            f"""
+            create or replace view {self._table} as (
+                select
+                    checklist.source_id as id,
+                    checklist.source_id as source_id,
+                    checklist.packet_id as packet_id,
+                    checklist.source_id as checklist_id,
+                    checklist.name as name,
+                    checklist.url as url,
+                    rtrim(checklist.url, '/') || '/robots.txt' as robots_url,
+                    checklist.source_domain as source_domain,
+                    checklist.source_type as source_type,
+                    checklist.authority_rank as authority_rank,
+                    case
+                        when checklist.source_domain = 'arlis.am' then 'official_law'
+                        when checklist.source_domain = 'petekamutner.am' then 'official_tax'
+                        when checklist.source_domain = 'datalex.am' then 'official_court'
+                        else 'professional_context'
+                    end as authority_tier,
+                    checklist.recommended_public_source as recommended_public_source,
+                    checklist.source_domain in ('arlis.am', 'petekamutner.am', 'datalex.am') as official_source,
+                    checklist.source_domain = 'accountant.am' as secondary_context_source,
+                    checklist.metadata_only_owner_approved as owner_metadata_approved,
+                    checklist.legal_review_status as legal_review_status,
+                    checklist.robots_review_status as robots_review_status,
+                    checklist.pii_policy_status as pii_policy_status,
+                    checklist.copyright_policy_status as copyright_policy_status,
+                    checklist.storage_policy as storage_policy,
+                    checklist.crawl_policy as crawl_policy,
+                    checklist.index_policy as index_policy,
+                    case
+                        when checklist.crawl_attempted
+                            or checklist.index_attempted
+                            or checklist.model_calls_attempted
+                            or checklist.credentials_stored
+                            or checklist.accounting_record_mutation_allowed
+                            or checklist.journal_posting_allowed
+                            or checklist.filing_submission_allowed
+                            then 'safety_review'
+                        when checklist.packet_state = 'missing_packet' then 'missing_packet'
+                        when checklist.owner_approval_status <> 'approved' then 'owner_metadata_pending'
+                        when checklist.metadata_only_owner_approved then 'metadata_only_owner_approved'
+                        when checklist.legal_review_status <> 'approved' then 'legal_review_pending'
+                        when checklist.robots_review_status not in ('allowed', 'not_required') then 'robots_review_pending'
+                        when not checklist.safe_to_ingest then 'policy_activation_pending'
+                        else 'ready_for_gated_ingestion'
+                    end as preflight_status,
+                    case
+                        when checklist.crawl_attempted
+                            or checklist.index_attempted
+                            or checklist.model_calls_attempted
+                            or checklist.credentials_stored
+                            or checklist.accounting_record_mutation_allowed
+                            or checklist.journal_posting_allowed
+                            or checklist.filing_submission_allowed
+                            then 'safety_review'
+                        when checklist.packet_state = 'missing_packet' then 'generate_packet'
+                        when checklist.owner_approval_status <> 'approved' then 'owner_approval'
+                        when checklist.legal_review_status <> 'approved' then 'legal_review'
+                        when checklist.robots_review_status not in ('allowed', 'not_required') then 'robots_review'
+                        when checklist.pii_policy_status <> 'approved' then 'pii_review'
+                        when checklist.copyright_policy_status <> 'approved' then 'copyright_review'
+                        when checklist.storage_policy = 'metadata_only' then 'storage_policy'
+                        when checklist.crawl_policy = 'disabled' then 'crawl_policy'
+                        when checklist.index_policy = 'disabled' then 'index_policy'
+                        when not checklist.source_write_applied then 'apply_packet'
+                        else 'ready_for_ingestion'
+                    end as next_action,
+                    coalesce(packet.allowed_url_patterns, '') as allowed_url_patterns,
+                    coalesce(packet.excluded_url_patterns, '') as excluded_url_patterns,
+                    coalesce(packet.max_pages, 0) as max_pages,
+                    coalesce(packet.max_depth, 0) as max_depth,
+                    coalesce(packet.retention_days, 0) as retention_days,
+                    checklist.blocker_count as blocker_count,
+                    checklist.source_write_applied as source_write_applied,
+                    checklist.safe_to_ingest as source_safe_to_ingest,
+                    (
+                        checklist.recommended_public_source
+                        and checklist.metadata_only_owner_approved
+                        and not checklist.crawl_attempted
+                        and not checklist.index_attempted
+                        and not checklist.model_calls_attempted
+                        and not checklist.credentials_stored
+                        and not checklist.accounting_record_mutation_allowed
+                        and not checklist.journal_posting_allowed
+                        and not checklist.filing_submission_allowed
+                    ) as can_request_legal_review,
+                    checklist.safe_to_ingest as can_start_crawl,
+                    checklist.safe_to_ingest as can_start_index,
+                    checklist.safe_to_ingest as can_call_model,
+                    checklist.crawl_attempted as crawl_attempted,
+                    checklist.index_attempted as index_attempted,
+                    checklist.model_calls_attempted as model_calls_attempted,
+                    checklist.credentials_stored as credentials_stored,
+                    checklist.accounting_record_mutation_allowed as accounting_record_mutation_allowed,
+                    checklist.journal_posting_allowed as journal_posting_allowed,
+                    checklist.filing_submission_allowed as filing_submission_allowed,
+                    case
+                        when checklist.metadata_only_owner_approved then
+                            'Owner metadata approval is recorded for planning only; legal, robots/source, storage, crawl, index, PII/retention, and copyright/content approvals are still required before ingestion.'
+                        when checklist.owner_approval_status <> 'approved' then
+                            'Owner metadata approval is still required before source-policy review.'
+                        when checklist.safe_to_ingest then
+                            'Source policy is ready for gated ingestion; this queue still did not crawl, index, call models, or store content.'
+                        else checklist.action_message
+                    end as policy_message
+                from (
+                    select
+                        checklist.*,
+                        case
+                            when lower(checklist.url) like '%arlis.am%' then 'arlis.am'
+                            when lower(checklist.url) like '%petekamutner.am%' then 'petekamutner.am'
+                            when lower(checklist.url) like '%datalex.am%' then 'datalex.am'
+                            when lower(checklist.url) like '%accountant.am%' then 'accountant.am'
+                            else ''
+                        end as source_domain
+                    from l10n_am_ai_rag_ingestion_checklist_line checklist
+                ) checklist
+                left join l10n_am_ai_source_approval_packet packet on packet.id = checklist.packet_id
+                where checklist.recommended_public_source
+            )
+            """
+        )
+
+
 class ArmeniaAICommunityRAGActivationQueue(models.Model):
     _name = "l10n_am.ai.community.rag.activation.queue"
     _description = "Armenia AI Community RAG Activation Queue"
@@ -2099,6 +2414,28 @@ class ArmeniaAICopilotRequest(models.Model):
                 "filing_submission_attempted": False,
             })
         return True
+
+    def action_open_community_rag_activation_queue(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Community RAG Activation Queue"),
+            "res_model": "l10n_am.ai.community.rag.activation.queue",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("community_rag_primary", "=", True)],
+            "context": {"search_default_needs_review": 1},
+        }
+
+    def action_open_copilot_guardrail_proofs(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Copilot Guardrail Proofs"),
+            "res_model": "l10n_am.ai.copilot.guardrail.proof",
+            "view_mode": "list,form",
+            "target": "current",
+        }
 
     def _format_source_summary(self, sources):
         if not sources:

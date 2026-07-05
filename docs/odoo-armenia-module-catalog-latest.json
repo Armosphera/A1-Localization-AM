@@ -11,7 +11,7 @@
       "countries": [
         "am"
       ],
-      "data_file_count": 6,
+      "data_file_count": 8,
       "demo_file_count": 0,
       "depends": [
         "account"
@@ -35,8 +35,8 @@
       "source": "custom",
       "summary": "Armenian numbered chart of accounts, taxes, fiscal positions.",
       "template_file_count": 6,
-      "test_file_count": 3,
-      "version": "0.2.5"
+      "test_file_count": 4,
+      "version": "0.2.6"
     },
     {
       "addon_root": "custom-addons",
@@ -70,8 +70,8 @@
       "source": "custom",
       "summary": "Armenian accounting and tax copilot facade with multi-provider RAG.",
       "template_file_count": 0,
-      "test_file_count": 8,
-      "version": "0.8.3"
+      "test_file_count": 9,
+      "version": "0.9.1"
     },
     {
       "addon_root": "custom-addons",
@@ -80,7 +80,7 @@
       "auto_install": false,
       "category": "Accounting/Localizations",
       "countries": [],
-      "data_file_count": 19,
+      "data_file_count": 22,
       "demo_file_count": 0,
       "depends": [
         "l10n_am",
@@ -106,8 +106,8 @@
       "source": "custom",
       "summary": "Read-only source-of-record import lane for external trial balance and general ledger data.",
       "template_file_count": 0,
-      "test_file_count": 18,
-      "version": "0.35.0"
+      "test_file_count": 19,
+      "version": "0.45.0"
     },
     {
       "addon_root": "custom-addons",
@@ -215,7 +215,7 @@
       "summary": "DRAFT UBL 2.1 e-invoice generator for Armenian compliance.",
       "template_file_count": 0,
       "test_file_count": 4,
-      "version": "0.1.11"
+      "version": "0.1.15"
     },
     {
       "addon_root": "custom-addons",
@@ -224,7 +224,7 @@
       "auto_install": false,
       "category": "Accounting/Localizations",
       "countries": [],
-      "data_file_count": 4,
+      "data_file_count": 8,
       "demo_file_count": 0,
       "depends": [
         "l10n_am",
@@ -253,7 +253,7 @@
       "summary": "Runtime tracker for owner-action items across the Odoo Arm project.",
       "template_file_count": 0,
       "test_file_count": 1,
-      "version": "0.19.0"
+      "version": "0.40.0"
     },
     {
       "addon_root": "custom-addons",
@@ -350,7 +350,7 @@
     "upstream_module_inventory": "pass",
     "upstream_worktree_clean": "pass"
   },
-  "generated_at": "2026-07-04T19:25:29.853099+00:00",
+  "generated_at": "2026-07-05T12:22:40.647245+00:00",
   "git": {
     "errors": {
       "dirty": "",
@@ -358,9 +358,9 @@
       "remote_head": ""
     },
     "local_branch": "19.0",
-    "local_commit": "50d0dd048220b925724191cf2d604736f65944b7\t2026-07-04T19:15:03Z\t[I18N] *: add new language files",
-    "local_head": "50d0dd048220b925724191cf2d604736f65944b7",
-    "remote_19_head": "50d0dd048220b925724191cf2d604736f65944b7",
+    "local_commit": "05b36ef513aeff9faf31a602f93a942fee54296b\t2026-07-05T12:14:00Z\t[FIX] mrp: fix forecast incoming qty for cross-warehouse MO",
+    "local_head": "05b36ef513aeff9faf31a602f93a942fee54296b",
+    "remote_19_head": "05b36ef513aeff9faf31a602f93a942fee54296b",
     "remote_check_ok": true,
     "synchronized_with_remote_19": true,
     "upstream_dirty_paths": [],

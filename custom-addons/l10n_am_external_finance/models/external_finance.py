@@ -152,6 +152,33 @@ ARMOSPHERA_PRIVATE_PREFLIGHT_COMMAND_TEMPLATE = (
     '--markdown-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md"'
 )
 PRIVATE_EVIDENCE_DIRECTORY_COMMAND = 'mkdir -p "$ODOO_ARMENIA_ROOT/private/armosphera-llc-tb-gl"'
+ARMOSPHERA_PUBLIC_PREFLIGHT_BRIDGE_JSON = "docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json"
+ARMOSPHERA_PUBLIC_PREFLIGHT_BRIDGE_MD = "docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.md"
+ARMOSPHERA_PUBLIC_RECEIPT_VALIDATION_JSON = "docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json"
+ARMOSPHERA_PUBLIC_RECEIPT_VALIDATION_MD = "docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md"
+ARMOSPHERA_PUBLIC_RECEIPT_VALIDATION_COMMAND = (
+    "python3 tools/odoo_private_review_receipt_validate.py "
+    "--receipt-json docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json "
+    "--json-out docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json "
+    "--markdown-out docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md"
+)
+ARMOSPHERA_PILOT_PERIOD_RECOMMENDATION_PATH = (
+    "docs/odoo-armenia-armosphera-pilot-period-recommendation-latest.json"
+)
+ARMOSPHERA_RECOMMENDED_PERIOD_POLICY = "latest_fully_closed_calendar_month"
+ARMOSPHERA_RECOMMENDED_PERIOD_STATUS = "recommended_closed_period_selected"
+ARMOSPHERA_RECOMMENDED_PERIOD_LABEL = "2026-06"
+ARMOSPHERA_RECOMMENDED_PERIOD_START = "2026-06-01"
+ARMOSPHERA_RECOMMENDED_PERIOD_END = "2026-06-30"
+ARMOSPHERA_RECOMMENDED_TB_FILENAME = "armosphera_llc_trial_balance_2026-06-30.csv"
+ARMOSPHERA_RECOMMENDED_GL_FILENAME = "armosphera_llc_general_ledger_2026-06-30.csv"
+ARMOSPHERA_RECOMMENDED_PRIVATE_PREFLIGHT_COMMAND = (
+    'python3 tools/odoo_armosphera_private_export_preflight.py --root "$ODOO_ARMENIA_ROOT" '
+    '--trial-balance-file "$PRIVATE_TB_CSV" --general-ledger-file "$PRIVATE_GL_CSV" '
+    "--period-start 2026-06-01 --period-end 2026-06-30 "
+    '--json-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-2026-06-30.json" '
+    '--markdown-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-2026-06-30.md"'
+)
 
 
 class ArmeniaExternalSourceQuestion(models.Model):
@@ -1196,6 +1223,15 @@ class ArmeniaExternalCanonicalExportRequest(models.Model):
     private_preflight_command_template = fields.Text(readonly=True)
     trial_balance_filename_pattern = fields.Char(readonly=True)
     general_ledger_filename_pattern = fields.Char(readonly=True)
+    pilot_period_recommendation_path = fields.Char(readonly=True)
+    recommended_period_policy = fields.Char(readonly=True)
+    recommended_period_status = fields.Char(readonly=True)
+    recommended_period_label = fields.Char(readonly=True)
+    recommended_period_start = fields.Date(readonly=True)
+    recommended_period_end = fields.Date(readonly=True)
+    trial_balance_recommended_file_name = fields.Char(readonly=True)
+    general_ledger_recommended_file_name = fields.Char(readonly=True)
+    period_prefilled_private_preflight_command = fields.Text(readonly=True)
     expected_file_format = fields.Char(default="CSV", readonly=True)
     expected_delimiter = fields.Char(default=",", readonly=True)
     expected_encoding = fields.Char(default="UTF-8", readonly=True)
@@ -1259,6 +1295,12 @@ class ArmeniaExternalCanonicalExportRequest(models.Model):
                 raise ValidationError(_("Canonical export request counters cannot be negative."))
             if request.import_mode == "both" and request.required_file_count < 2:
                 raise ValidationError(_("Canonical TB/GL export requests require both files."))
+            if (
+                request.recommended_period_start
+                and request.recommended_period_end
+                and request.recommended_period_start > request.recommended_period_end
+            ):
+                raise ValidationError(_("Recommended pilot period start cannot be after the end date."))
 
     def action_open_source_profile(self):
         self.ensure_one()
@@ -1336,6 +1378,67 @@ class ArmeniaExternalPrivateExportReceipt(models.Model):
     preflight_markdown_path = fields.Char(readonly=True)
     private_evidence_location = fields.Char(readonly=True)
     private_preflight_command_template = fields.Text(readonly=True)
+    pilot_period_recommendation_path = fields.Char(readonly=True)
+    recommended_period_policy = fields.Char(readonly=True)
+    recommended_period_status = fields.Char(readonly=True)
+    recommended_period_label = fields.Char(readonly=True)
+    recommended_period_start = fields.Date(readonly=True)
+    recommended_period_end = fields.Date(readonly=True)
+    trial_balance_recommended_file_name = fields.Char(readonly=True)
+    general_ledger_recommended_file_name = fields.Char(readonly=True)
+    period_prefilled_private_preflight_command = fields.Text(readonly=True)
+    public_receipt_bridge_path = fields.Char(readonly=True)
+    public_receipt_bridge_markdown_path = fields.Char(readonly=True)
+    public_receipt_validation_path = fields.Char(readonly=True)
+    public_receipt_validation_markdown_path = fields.Char(readonly=True)
+    public_receipt_validation_command_template = fields.Text(readonly=True)
+    public_receipt_bridge_status = fields.Selection(
+        [
+            ("waiting_for_private_preflight", "Waiting for private preflight"),
+            ("ready_for_public_validation", "Ready for public validation"),
+            ("blocked_private_preflight_failed", "Blocked by private preflight"),
+        ],
+        default="waiting_for_private_preflight",
+        readonly=True,
+    )
+    public_receipt_validation_route_status = fields.Selection(
+        [
+            ("waiting_for_private_preflight", "Waiting for private preflight"),
+            ("run_public_bridge_validation", "Run public bridge validation"),
+            ("public_validation_imported", "Public validation imported"),
+            ("public_validation_invalid", "Public validation invalid"),
+            ("blocked_private_preflight_failed", "Blocked by private preflight"),
+        ],
+        default="waiting_for_private_preflight",
+        readonly=True,
+    )
+    public_receipt_route_next_action = fields.Text(readonly=True)
+    public_validation_import_status = fields.Selection(
+        [
+            ("waiting_for_public_validation", "Waiting for public validation"),
+            ("public_validation_missing_values", "Public validation missing values"),
+            ("public_validation_ready_for_review", "Public validation ready for review"),
+            ("public_validation_invalid", "Public validation invalid"),
+        ],
+        default="waiting_for_public_validation",
+        readonly=True,
+    )
+    public_validation_status_code = fields.Char(readonly=True)
+    public_validation_payload_hash = fields.Char(readonly=True)
+    public_validation_validated_at = fields.Char(readonly=True)
+    public_validation_receipt_count = fields.Integer(readonly=True)
+    public_validation_matched_receipt_count = fields.Integer(readonly=True)
+    public_validation_blocked_gate_count = fields.Integer(readonly=True)
+    public_validation_expected_field_count = fields.Integer(readonly=True)
+    public_validation_filled_field_count = fields.Integer(readonly=True)
+    public_validation_missing_value_count = fields.Integer(readonly=True)
+    public_validation_unknown_field_count = fields.Integer(readonly=True)
+    public_validation_unsafe_key_count = fields.Integer(readonly=True)
+    public_validation_ready_bundle_count = fields.Integer(readonly=True)
+    public_validation_clearable_gate_count = fields.Integer(readonly=True)
+    public_validation_production_ready = fields.Boolean(readonly=True)
+    public_validation_next_action = fields.Text(readonly=True)
+    public_validation_safety_message = fields.Text(readonly=True)
     private_evidence_directory_status = fields.Selection(
         [
             ("missing_private_evidence_directory", "Missing private evidence directory"),
@@ -1463,6 +1566,72 @@ class ArmeniaExternalPrivateExportReceipt(models.Model):
                 raise ValidationError(_("Ready Odoo pair preflight receipts must set the readiness flag."))
 
     @api.constrains(
+        "public_receipt_bridge_path",
+        "public_receipt_bridge_markdown_path",
+        "public_receipt_validation_path",
+        "public_receipt_validation_markdown_path",
+        "public_receipt_validation_command_template",
+    )
+    def _check_public_receipt_route_safety(self):
+        for receipt in self:
+            json_paths = [
+                receipt.public_receipt_bridge_path,
+                receipt.public_receipt_validation_path,
+            ]
+            markdown_paths = [
+                receipt.public_receipt_bridge_markdown_path,
+                receipt.public_receipt_validation_markdown_path,
+            ]
+            for path in json_paths:
+                if path and not (path.startswith("docs/odoo-armenia-") and path.endswith(".json")):
+                    raise ValidationError(_("Public receipt JSON routes must stay in docs/odoo-armenia-*.json."))
+            for path in markdown_paths:
+                if path and not (path.startswith("docs/odoo-armenia-") and path.endswith(".md")):
+                    raise ValidationError(_("Public receipt Markdown routes must stay in docs/odoo-armenia-*.md."))
+            command = receipt.public_receipt_validation_command_template or ""
+            forbidden_fragments = ("$PRIVATE_TB_CSV", "$PRIVATE_GL_CSV", " private/")
+            if any(fragment in command for fragment in forbidden_fragments):
+                raise ValidationError(_("Public receipt validation commands cannot reference private file inputs."))
+
+    @api.constrains(
+        "public_validation_receipt_count",
+        "public_validation_matched_receipt_count",
+        "public_validation_blocked_gate_count",
+        "public_validation_expected_field_count",
+        "public_validation_filled_field_count",
+        "public_validation_missing_value_count",
+        "public_validation_unknown_field_count",
+        "public_validation_unsafe_key_count",
+        "public_validation_ready_bundle_count",
+        "public_validation_clearable_gate_count",
+        "public_validation_production_ready",
+    )
+    def _check_public_validation_safety(self):
+        for receipt in self:
+            counters = [
+                receipt.public_validation_receipt_count,
+                receipt.public_validation_matched_receipt_count,
+                receipt.public_validation_blocked_gate_count,
+                receipt.public_validation_expected_field_count,
+                receipt.public_validation_filled_field_count,
+                receipt.public_validation_missing_value_count,
+                receipt.public_validation_unknown_field_count,
+                receipt.public_validation_unsafe_key_count,
+                receipt.public_validation_ready_bundle_count,
+                receipt.public_validation_clearable_gate_count,
+            ]
+            if any(counter < 0 for counter in counters):
+                raise ValidationError(_("Public validation counters cannot be negative."))
+            if receipt.public_validation_filled_field_count > receipt.public_validation_expected_field_count:
+                raise ValidationError(_("Public validation filled-field count cannot exceed expected fields."))
+            if receipt.public_validation_ready_bundle_count > receipt.public_validation_receipt_count:
+                raise ValidationError(_("Public validation ready bundles cannot exceed receipt count."))
+            if receipt.public_validation_clearable_gate_count:
+                raise ValidationError(_("Public validation import cannot clear owner, approval, or private-data gates."))
+            if receipt.public_validation_production_ready:
+                raise ValidationError(_("Public validation import cannot mark production ready."))
+
+    @api.constrains(
         "private_evidence_directory_file_count",
         "canonical_trial_balance_candidate_count",
         "canonical_general_ledger_candidate_count",
@@ -1499,6 +1668,12 @@ class ArmeniaExternalPrivateExportReceipt(models.Model):
                 raise ValidationError(_("Private export receipt counters cannot be negative."))
             if receipt.supplied_file_count + receipt.missing_file_count != receipt.required_file_count:
                 raise ValidationError(_("Private export receipt supplied/missing counts must match required files."))
+            if (
+                receipt.recommended_period_start
+                and receipt.recommended_period_end
+                and receipt.recommended_period_start > receipt.recommended_period_end
+            ):
+                raise ValidationError(_("Recommended pilot period start cannot be after the end date."))
 
     @api.constrains(
         "odoo_pair_preflight_header_ready_count",
@@ -1532,13 +1707,25 @@ class ArmeniaExternalPrivateExportReceipt(models.Model):
         Profile = self.env["l10n_am.external.source.profile"].sudo()
         Request = self.env["l10n_am.external.canonical.export.request"].sudo()
         Receipt = self.sudo()
-        profiles = Profile.search([
+        profile_domain = [
             ("active", "=", True),
             ("source_family", "=", "armenian_software"),
             ("import_mode", "=", "both"),
             ("source_of_record_role", "=", "primary_external"),
-            ("name", "ilike", "Armosphera LLC TB/GL export"),
-        ])
+        ]
+        profiles = Profile.search(profile_domain).filtered(
+            lambda profile: (
+                "armosphera" in (profile.name or "").casefold()
+                or bool(Request.search([
+                    ("dataset_owner", "=", "Armosphera LLC"),
+                    ("profile_id", "=", profile.id),
+                ], limit=1))
+                or bool(Receipt.search([
+                    ("dataset_owner", "=", "Armosphera LLC"),
+                    ("profile_id", "=", profile.id),
+                ], limit=1))
+            )
+        )
         for profile in profiles:
             request = Request.search([
                 ("dataset_owner", "=", "Armosphera LLC"),
@@ -1591,6 +1778,15 @@ class ArmeniaExternalPrivateExportReceipt(models.Model):
             "private_preflight_command_template": ARMOSPHERA_PRIVATE_PREFLIGHT_COMMAND_TEMPLATE,
             "trial_balance_filename_pattern": "armosphera_llc_trial_balance_YYYY-MM-DD.csv",
             "general_ledger_filename_pattern": "armosphera_llc_general_ledger_YYYY-MM-DD.csv",
+            "pilot_period_recommendation_path": ARMOSPHERA_PILOT_PERIOD_RECOMMENDATION_PATH,
+            "recommended_period_policy": ARMOSPHERA_RECOMMENDED_PERIOD_POLICY,
+            "recommended_period_status": ARMOSPHERA_RECOMMENDED_PERIOD_STATUS,
+            "recommended_period_label": ARMOSPHERA_RECOMMENDED_PERIOD_LABEL,
+            "recommended_period_start": ARMOSPHERA_RECOMMENDED_PERIOD_START,
+            "recommended_period_end": ARMOSPHERA_RECOMMENDED_PERIOD_END,
+            "trial_balance_recommended_file_name": ARMOSPHERA_RECOMMENDED_TB_FILENAME,
+            "general_ledger_recommended_file_name": ARMOSPHERA_RECOMMENDED_GL_FILENAME,
+            "period_prefilled_private_preflight_command": ARMOSPHERA_RECOMMENDED_PRIVATE_PREFLIGHT_COMMAND,
             "expected_file_format": "CSV",
             "expected_delimiter": ",",
             "expected_encoding": "UTF-8",
@@ -1607,9 +1803,10 @@ class ArmeniaExternalPrivateExportReceipt(models.Model):
             "can_publish_reports": False,
             "can_post_journals": False,
             "next_action": _(
-                "Export one closed-period trial balance CSV and one closed-period general ledger CSV "
-                "from the source accounting system for this Armosphera source profile, then run the "
-                "private export preflight before Odoo pair preflight/import review."
+                "Export one trial balance CSV and one general ledger CSV for the recommended closed "
+                "pilot period 2026-06-01 through 2026-06-30 from the source accounting system for "
+                "this Armosphera source profile, then run the private export preflight before Odoo "
+                "pair preflight/import review."
             ),
             "safety_message": _(
                 "Read-only source-system export request. Stores template paths and header counts only; "
@@ -1638,6 +1835,48 @@ class ArmeniaExternalPrivateExportReceipt(models.Model):
             "preflight_markdown_path": "docs/odoo-armenia-armosphera-private-export-preflight-latest.md",
             "private_evidence_location": ARMOSPHERA_PRIVATE_EVIDENCE_LOCATION,
             "private_preflight_command_template": ARMOSPHERA_PRIVATE_PREFLIGHT_COMMAND_TEMPLATE,
+            "pilot_period_recommendation_path": ARMOSPHERA_PILOT_PERIOD_RECOMMENDATION_PATH,
+            "recommended_period_policy": ARMOSPHERA_RECOMMENDED_PERIOD_POLICY,
+            "recommended_period_status": ARMOSPHERA_RECOMMENDED_PERIOD_STATUS,
+            "recommended_period_label": ARMOSPHERA_RECOMMENDED_PERIOD_LABEL,
+            "recommended_period_start": ARMOSPHERA_RECOMMENDED_PERIOD_START,
+            "recommended_period_end": ARMOSPHERA_RECOMMENDED_PERIOD_END,
+            "trial_balance_recommended_file_name": ARMOSPHERA_RECOMMENDED_TB_FILENAME,
+            "general_ledger_recommended_file_name": ARMOSPHERA_RECOMMENDED_GL_FILENAME,
+            "period_prefilled_private_preflight_command": ARMOSPHERA_RECOMMENDED_PRIVATE_PREFLIGHT_COMMAND,
+            "public_receipt_bridge_path": ARMOSPHERA_PUBLIC_PREFLIGHT_BRIDGE_JSON,
+            "public_receipt_bridge_markdown_path": ARMOSPHERA_PUBLIC_PREFLIGHT_BRIDGE_MD,
+            "public_receipt_validation_path": ARMOSPHERA_PUBLIC_RECEIPT_VALIDATION_JSON,
+            "public_receipt_validation_markdown_path": ARMOSPHERA_PUBLIC_RECEIPT_VALIDATION_MD,
+            "public_receipt_validation_command_template": ARMOSPHERA_PUBLIC_RECEIPT_VALIDATION_COMMAND,
+            "public_receipt_bridge_status": "waiting_for_private_preflight",
+            "public_receipt_validation_route_status": "waiting_for_private_preflight",
+            "public_receipt_route_next_action": _(
+                "After the private preflight produces aggregate status, regenerate the public "
+                "Armosphera bridge and validation artifacts, then import only the validation "
+                "metadata into the private review receipt status surface."
+            ),
+            "public_validation_import_status": "waiting_for_public_validation",
+            "public_validation_status_code": "",
+            "public_validation_payload_hash": "",
+            "public_validation_validated_at": "",
+            "public_validation_receipt_count": 0,
+            "public_validation_matched_receipt_count": 0,
+            "public_validation_blocked_gate_count": 0,
+            "public_validation_expected_field_count": 0,
+            "public_validation_filled_field_count": 0,
+            "public_validation_missing_value_count": 0,
+            "public_validation_unknown_field_count": 0,
+            "public_validation_unsafe_key_count": 0,
+            "public_validation_ready_bundle_count": 0,
+            "public_validation_clearable_gate_count": 0,
+            "public_validation_production_ready": False,
+            "public_validation_next_action": _(
+                "Run the public aggregate receipt validation after private preflight metadata is ready."
+            ),
+            "public_validation_safety_message": _(
+                "No public validation JSON has been imported yet."
+            ),
             "private_evidence_directory_status": "waiting_for_canonical_pair_files",
             "private_evidence_directory_next_action_code": "place_canonical_private_exports",
             "private_evidence_directory_exists": True,
@@ -1677,8 +1916,8 @@ class ArmeniaExternalPrivateExportReceipt(models.Model):
             "next_action_code": "export_canonical_pair",
             "next_action": _(
                 "Export a canonical Armosphera LLC trial balance CSV and general ledger CSV outside git "
-                "for this source profile, then run the private export preflight tool with the matching "
-                "closed period before Odoo pair preflight/import review."
+                "for 2026-06-01 through 2026-06-30 for this source profile, then run the private "
+                "export preflight tool with the matching closed period before Odoo pair preflight/import review."
             ),
             "safety_message": _(
                 "Public pending receipt only. Stores no private file path, file name, hash, source rows, "
@@ -1733,6 +1972,19 @@ class ArmeniaExternalPrivateExportReceipt(models.Model):
             "type": "ir.actions.act_window",
             "name": _("Import Private Export Preflight Receipt"),
             "res_model": "l10n_am.external.private.export.receipt.import.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_receipt_id": self.id,
+            },
+        }
+
+    def action_open_public_validation_import_wizard(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Import Public Receipt Validation"),
+            "res_model": "l10n_am.external.public.receipt.validation.import.wizard",
             "view_mode": "form",
             "target": "new",
             "context": {
@@ -1824,6 +2076,10 @@ class ArmeniaExternalPrivateExportRequestLine(models.Model):
         readonly=True,
     )
     expected_file_name_pattern = fields.Char(readonly=True)
+    expected_file_name = fields.Char(readonly=True)
+    recommended_period_label = fields.Char(readonly=True)
+    recommended_period_start = fields.Date(readonly=True)
+    recommended_period_end = fields.Date(readonly=True)
     required_header_count = fields.Integer(readonly=True)
     expected_file_format = fields.Char(readonly=True)
     expected_delimiter = fields.Char(readonly=True)
@@ -1925,6 +2181,14 @@ class ArmeniaExternalPrivateExportRequestLine(models.Model):
                             THEN request.trial_balance_filename_pattern
                             ELSE request.general_ledger_filename_pattern
                         END AS expected_file_name_pattern,
+                        CASE
+                            WHEN slot.import_kind = 'trial_balance'
+                            THEN request.trial_balance_recommended_file_name
+                            ELSE request.general_ledger_recommended_file_name
+                        END AS expected_file_name,
+                        receipt.recommended_period_label,
+                        receipt.recommended_period_start,
+                        receipt.recommended_period_end,
                         CASE
                             WHEN slot.import_kind = 'trial_balance'
                             THEN request.trial_balance_required_header_count
@@ -2070,6 +2334,40 @@ class ArmeniaExternalPrivateExportRequestLine(models.Model):
             "target": "current",
         }
 
+    def action_open_pair_readiness(self):
+        self.ensure_one()
+        pair_line = self.env["l10n_am.external.daily.import.pair.line"].search([
+            ("profile_id", "=", self.profile_id.id),
+        ], limit=1)
+        if not pair_line:
+            raise UserError(_("No daily TB/GL pair readiness row is available for this file request."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Daily TB/GL Pair Readiness"),
+            "res_model": "l10n_am.external.daily.import.pair.line",
+            "res_id": pair_line.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_pair_preflight_wizard(self):
+        self.ensure_one()
+        if not self.safe_to_open_pair_preflight:
+            raise UserError(_(
+                "This private export file request is not ready for Odoo TB/GL pair preflight yet: %(message)s",
+                message=self.line_next_action_message or _("review the file request status"),
+            ))
+        return self.receipt_id.action_open_pair_preflight_wizard()
+
+    def action_open_pair_import_wizard(self):
+        self.ensure_one()
+        if not self.safe_to_open_pair_import:
+            raise UserError(_(
+                "This private export file request is not ready for guarded TB/GL pair import review yet: %(message)s",
+                message=self.line_next_action_message or _("review the file request status"),
+            ))
+        return self.receipt_id.action_open_pair_import_wizard()
+
 
 class ArmeniaExternalPrivateExportHandoffLine(models.Model):
     _name = "l10n_am.external.private.export.handoff.line"
@@ -2102,6 +2400,26 @@ class ArmeniaExternalPrivateExportHandoffLine(models.Model):
     receipt_status = fields.Char(readonly=True)
     receipt_next_action_code = fields.Char(readonly=True)
     receipt_next_action = fields.Text(readonly=True)
+    recommended_period_label = fields.Char(readonly=True)
+    recommended_period_start = fields.Date(readonly=True)
+    recommended_period_end = fields.Date(readonly=True)
+    trial_balance_recommended_file_name = fields.Char(readonly=True)
+    general_ledger_recommended_file_name = fields.Char(readonly=True)
+    public_receipt_bridge_path = fields.Char(readonly=True)
+    public_receipt_validation_path = fields.Char(readonly=True)
+    public_receipt_validation_command_template = fields.Text(readonly=True)
+    public_receipt_bridge_status = fields.Char(readonly=True)
+    public_receipt_validation_route_status = fields.Char(readonly=True)
+    public_receipt_route_next_action = fields.Text(readonly=True)
+    public_validation_import_status = fields.Char(readonly=True)
+    public_validation_status_code = fields.Char(readonly=True)
+    public_validation_filled_field_count = fields.Integer(readonly=True)
+    public_validation_missing_value_count = fields.Integer(readonly=True)
+    public_validation_unsafe_key_count = fields.Integer(readonly=True)
+    public_validation_ready_bundle_count = fields.Integer(readonly=True)
+    public_validation_clearable_gate_count = fields.Integer(readonly=True)
+    public_validation_production_ready = fields.Boolean(readonly=True)
+    public_validation_next_action = fields.Text(readonly=True)
     pair_next_action_code = fields.Char(readonly=True)
     pair_next_action_message = fields.Char(readonly=True)
     freshness_status = fields.Char(readonly=True)
@@ -2168,6 +2486,26 @@ class ArmeniaExternalPrivateExportHandoffLine(models.Model):
                     receipt.receipt_status::varchar,
                     receipt.next_action_code::varchar AS receipt_next_action_code,
                     receipt.next_action AS receipt_next_action,
+                    receipt.recommended_period_label,
+                    receipt.recommended_period_start,
+                    receipt.recommended_period_end,
+                    receipt.trial_balance_recommended_file_name,
+                    receipt.general_ledger_recommended_file_name,
+                    receipt.public_receipt_bridge_path,
+                    receipt.public_receipt_validation_path,
+                    receipt.public_receipt_validation_command_template,
+                    receipt.public_receipt_bridge_status::varchar,
+                    receipt.public_receipt_validation_route_status::varchar,
+                    receipt.public_receipt_route_next_action,
+                    receipt.public_validation_import_status::varchar,
+                    receipt.public_validation_status_code,
+                    receipt.public_validation_filled_field_count,
+                    receipt.public_validation_missing_value_count,
+                    receipt.public_validation_unsafe_key_count,
+                    receipt.public_validation_ready_bundle_count,
+                    receipt.public_validation_clearable_gate_count,
+                    receipt.public_validation_production_ready,
+                    receipt.public_validation_next_action,
                     coalesce(pair_line.pair_next_action_code, '')::varchar AS pair_next_action_code,
                     coalesce(pair_line.pair_next_action_message, '')::varchar AS pair_next_action_message,
                     coalesce(pair_line.freshness_status, '')::varchar AS freshness_status,
@@ -3100,6 +3438,162 @@ class ArmeniaExternalAccountMap(models.Model):
                 raise ValidationError(_("Mapped external accounts must point to an Odoo account."))
             if mapping.mapping_status != "mapped" and mapping.account_id:
                 raise ValidationError(_("Only mapped external accounts can point to an Odoo account."))
+
+
+class ArmeniaExternalOpeningStatementCase(models.Model):
+    _name = "l10n_am.external.opening.statement.case"
+    _description = "Armenia External Finance Opening and Statement Case"
+    _order = "sequence, key"
+    _rec_name = "name"
+
+    sequence = fields.Integer(default=10)
+    active = fields.Boolean(default=True)
+    key = fields.Char(required=True, index=True)
+    name = fields.Char(required=True)
+    case_family = fields.Selection(
+        [
+            ("opening_balance", "Opening balance"),
+            ("current_period_activity", "Current-period activity"),
+            ("statement_consumer", "Statement consumer"),
+            ("analysis_ratio_trend", "Analysis, ratio, and trend"),
+            ("dashboard", "Dashboard"),
+        ],
+        required=True,
+    )
+    source_family = fields.Selection(
+        [
+            ("armenian_software", "Armenian accounting software"),
+            ("one_c", "1C"),
+            ("uae", "UAE accounting software"),
+            ("generic", "Generic CSV/Excel"),
+        ],
+        required=True,
+    )
+    import_kind = fields.Selection(
+        [
+            ("trial_balance", "Trial balance"),
+            ("general_ledger", "General ledger"),
+            ("both", "Trial balance and general ledger"),
+        ],
+        required=True,
+    )
+    statement_section = fields.Selection(
+        [
+            ("unclassified", "Unclassified"),
+            ("asset_current", "Current assets"),
+            ("asset_non_current", "Non-current assets"),
+            ("liability_current", "Current liabilities"),
+            ("liability_non_current", "Non-current liabilities"),
+            ("equity", "Equity"),
+            ("income", "Income"),
+            ("cost_of_sales", "Cost of sales"),
+            ("expense", "Expenses"),
+            ("tax_vat", "VAT and tax"),
+            ("off_balance", "Off-balance"),
+        ],
+        required=True,
+        default="unclassified",
+    )
+    statement_subsection = fields.Char()
+    target_model = fields.Char(required=True)
+    proof_gate_name = fields.Char(required=True)
+    opening_balance_policy = fields.Text(required=True)
+    current_period_policy = fields.Text(required=True)
+    statement_output_text = fields.Text(required=True)
+    expected_consumer_text = fields.Text(required=True)
+    target_model_text = fields.Text(required=True)
+    safety_message = fields.Text(required=True)
+    metadata_only = fields.Boolean(default=True, readonly=True)
+    synthetic_only = fields.Boolean(default=True, readonly=True)
+    review_only = fields.Boolean(default=True, readonly=True)
+    uses_private_data = fields.Boolean(default=False, readonly=True)
+    imports_files = fields.Boolean(default=False, readonly=True)
+    stores_source_rows = fields.Boolean(default=False, readonly=True)
+    stores_amounts_or_totals = fields.Boolean(default=False, readonly=True)
+    creates_import_runs = fields.Boolean(default=False, readonly=True)
+    confirms_batches = fields.Boolean(default=False, readonly=True)
+    publishes_reports = fields.Boolean(default=False, readonly=True)
+    creates_odoo_accounting_records = fields.Boolean(default=False, readonly=True)
+    posts_journals = fields.Boolean(default=False, readonly=True)
+    calls_external_services = fields.Boolean(default=False, readonly=True)
+    calls_ai_models = fields.Boolean(default=False, readonly=True)
+    clears_external_freshness_gate = fields.Boolean(default=False, readonly=True)
+    clears_owner_gates = fields.Boolean(default=False, readonly=True)
+    production_ready = fields.Boolean(default=False, readonly=True)
+
+    _case_key_unique = models.Constraint(
+        "UNIQUE(key)",
+        "Each external opening/statement case key must be unique.",
+    )
+
+    @api.constrains(
+        "key",
+        "name",
+        "target_model",
+        "proof_gate_name",
+        "opening_balance_policy",
+        "current_period_policy",
+        "statement_output_text",
+        "expected_consumer_text",
+        "target_model_text",
+        "safety_message",
+    )
+    def _check_required_text(self):
+        for case in self:
+            required_values = [
+                case.key,
+                case.name,
+                case.target_model,
+                case.proof_gate_name,
+                case.opening_balance_policy,
+                case.current_period_policy,
+                case.statement_output_text,
+                case.expected_consumer_text,
+                case.target_model_text,
+                case.safety_message,
+            ]
+            if any(not str(value or "").strip() for value in required_values):
+                raise ValidationError(_("Opening/statement cases require complete review metadata."))
+
+    @api.constrains(
+        "metadata_only",
+        "synthetic_only",
+        "review_only",
+        "uses_private_data",
+        "imports_files",
+        "stores_source_rows",
+        "stores_amounts_or_totals",
+        "creates_import_runs",
+        "confirms_batches",
+        "publishes_reports",
+        "creates_odoo_accounting_records",
+        "posts_journals",
+        "calls_external_services",
+        "calls_ai_models",
+        "clears_external_freshness_gate",
+        "clears_owner_gates",
+        "production_ready",
+    )
+    def _check_safety_flags(self):
+        for case in self:
+            unsafe_flags = [
+                case.uses_private_data,
+                case.imports_files,
+                case.stores_source_rows,
+                case.stores_amounts_or_totals,
+                case.creates_import_runs,
+                case.confirms_batches,
+                case.publishes_reports,
+                case.creates_odoo_accounting_records,
+                case.posts_journals,
+                case.calls_external_services,
+                case.calls_ai_models,
+                case.clears_external_freshness_gate,
+                case.clears_owner_gates,
+                case.production_ready,
+            ]
+            if not case.metadata_only or not case.synthetic_only or not case.review_only or any(unsafe_flags):
+                raise ValidationError(_("Opening/statement cases must remain synthetic, review-only metadata."))
 
 
 class ArmeniaExternalImportRun(models.Model):
@@ -7180,6 +7674,29 @@ class ArmeniaExternalDailyImportPairLine(models.Model):
             "target": "current",
         }
 
+    def action_open_source_profile(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Source Profile"),
+            "res_model": "l10n_am.external.source.profile",
+            "res_id": self.profile_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_canonical_export_request(self):
+        self.ensure_one()
+        if not self.latest_private_export_receipt_id:
+            raise UserError(_("No private export receipt is linked to this pair readiness row."))
+        return self.latest_private_export_receipt_id.action_open_canonical_export_request()
+
+    def action_open_private_export_request_lines(self):
+        self.ensure_one()
+        if not self.latest_private_export_receipt_id:
+            raise UserError(_("No private export receipt is linked to this pair readiness row."))
+        return self.latest_private_export_receipt_id.action_open_private_export_request_lines()
+
 
 class ArmeniaExternalBalanceSheetLine(models.Model):
     _name = "l10n_am.external.balance.sheet.line"
@@ -8930,3 +9447,820 @@ guarded import-review batches and reviewer approval' AS required_private_evidenc
                 FROM prepared
             )
         """)
+
+
+class ArmeniaExternalReportingConsumerProofLine(models.Model):
+    _name = "l10n_am.external.reporting.consumer.proof.line"
+    _description = "Armenia External Reporting Consumer Proof Checklist"
+    _auto = False
+    _order = "sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    activation_line_id = fields.Many2one("l10n_am.external.reporting.activation.line", readonly=True)
+    proof_key = fields.Char(readonly=True)
+    proof_label = fields.Char(readonly=True)
+    gate_name = fields.Char(readonly=True)
+    consumer_key = fields.Char(readonly=True)
+    proof_status = fields.Selection(
+        [
+            ("waiting_for_current_tb_gl", "Waiting for current TB/GL"),
+            ("waiting_for_reporting_readiness", "Waiting for reporting readiness"),
+            ("waiting_for_consumer_rows", "Waiting for consumer rows"),
+            ("proof_available", "Proof available"),
+        ],
+        readonly=True,
+    )
+    private_evidence_bundle_id = fields.Char(readonly=True)
+    private_evidence_location_template = fields.Char(readonly=True)
+    proof_surface_text = fields.Text(readonly=True)
+    next_action = fields.Text(readonly=True)
+    safety_message = fields.Text(readonly=True)
+    source_of_record_profile_count = fields.Integer(readonly=True)
+    current_source_profile_count = fields.Integer(readonly=True)
+    reporting_ready_count = fields.Integer(readonly=True)
+    statement_summary_line_count = fields.Integer(readonly=True)
+    balance_sheet_row_count = fields.Integer(readonly=True)
+    profit_loss_row_count = fields.Integer(readonly=True)
+    balance_sheet_presentation_row_count = fields.Integer(readonly=True)
+    financial_analysis_metric_count = fields.Integer(readonly=True)
+    financial_ratio_count = fields.Integer(readonly=True)
+    financial_trend_count = fields.Integer(readonly=True)
+    dashboard_ready_count = fields.Integer(readonly=True)
+    expected_row_count = fields.Integer(readonly=True)
+    current_row_count = fields.Integer(readonly=True)
+    missing_row_count = fields.Integer(readonly=True)
+    sample_pipeline_proof_id = fields.Many2one("l10n_am.external.pipeline.proof", readonly=True)
+    sample_pipeline_state = fields.Char(readonly=True)
+    sample_pipeline_run_at = fields.Datetime(readonly=True)
+    development_engine_proof_available = fields.Boolean(readonly=True)
+    development_engine_proof_message = fields.Text(readonly=True)
+    private_data_required = fields.Boolean(readonly=True)
+    owner_review_required = fields.Boolean(readonly=True)
+    proof_available = fields.Boolean(readonly=True)
+    can_clear_gate_from_proof = fields.Boolean(readonly=True)
+    stores_private_file_paths = fields.Boolean(readonly=True)
+    stores_private_file_names = fields.Boolean(readonly=True)
+    stores_private_hashes = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_amounts_or_totals = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_certificates = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    imports_files = fields.Boolean(readonly=True)
+    confirms_batches = fields.Boolean(readonly=True)
+    publishes_reports = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    creates_odoo_accounting_records = fields.Boolean(readonly=True)
+    calls_external_services = fields.Boolean(readonly=True)
+    calls_ai_models = fields.Boolean(readonly=True)
+    clears_owner_gates = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    snapshot_at = fields.Datetime(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_reporting_consumer_proof_line AS (
+                WITH proof_rows AS (
+                    SELECT *
+                    FROM (
+                        VALUES
+                            (
+                                10,
+                                10,
+                                'current_source_profiles',
+                                'Current source-of-record profiles',
+                                'external_finance_freshness_gate',
+                                'freshness',
+                                'source_profiles',
+                                1,
+                                'Daily TB/GL Pair Readiness
+Reporting Readiness
+Finance Dashboard',
+                                'Place the current closed-period Armosphera trial balance and general ledger exports in the private drop directory, then complete private preflight and Odoo pair review.'
+                            ),
+                            (
+                                20,
+                                20,
+                                'reporting_ready_profiles',
+                                'Reporting-ready source profiles',
+                                'external_finance_reporting_readiness_gate',
+                                'reporting_readiness',
+                                'reporting_ready_profiles',
+                                1,
+                                'Reporting Readiness
+Financial Statement Summary
+Finance Dashboard',
+                                'Confirm reviewed external TB/GL batches only after private evidence review so source profiles become reporting-ready.'
+                            ),
+                            (
+                                30,
+                                20,
+                                'statement_summary_rows',
+                                'Financial statement summary rows',
+                                'external_finance_reporting_readiness_gate',
+                                'statement_summary',
+                                'statement_summary',
+                                1,
+                                'Financial Statement Summary
+Reporting Readiness',
+                                'Verify the reviewed TB/GL import produced statement summary rows without using Odoo journal posting as source data.'
+                            ),
+                            (
+                                40,
+                                30,
+                                'balance_sheet_rows',
+                                'External Balance Sheet rows',
+                                'external_finance_statement_consumer_gate',
+                                'balance_sheet',
+                                'balance_sheet',
+                                1,
+                                'Balance Sheet
+Financial Statement Summary',
+                                'Review the external Balance Sheet SQL view after statement summary rows exist.'
+                            ),
+                            (
+                                50,
+                                30,
+                                'profit_loss_rows',
+                                'External Profit and Loss rows',
+                                'external_finance_statement_consumer_gate',
+                                'profit_loss',
+                                'profit_loss',
+                                1,
+                                'Profit and Loss
+Financial Statement Summary',
+                                'Review the external Profit and Loss SQL view after statement summary rows exist.'
+                            ),
+                            (
+                                60,
+                                40,
+                                'balance_sheet_presentation_rows',
+                                'Balance Sheet presentation rows',
+                                'external_finance_balance_sheet_presentation_gate',
+                                'balance_sheet_presentation',
+                                'balance_sheet_presentation',
+                                1,
+                                'Balance Sheet Presentation
+Balance Sheet
+Financial Statement Summary',
+                                'Review presentation rows, current-period result, and balance-check rows after external statements are populated.'
+                            ),
+                            (
+                                70,
+                                50,
+                                'financial_analysis_metrics',
+                                'Financial analysis metrics',
+                                'external_finance_analysis_metric_gate',
+                                'financial_analysis',
+                                'financial_analysis',
+                                1,
+                                'Financial Analysis
+Finance Dashboard
+Financial Statement Summary',
+                                'Review external financial analysis metrics after statement summary rows are reporting-ready.'
+                            ),
+                            (
+                                80,
+                                60,
+                                'financial_ratio_rows',
+                                'Financial ratio rows',
+                                'external_finance_ratio_gate',
+                                'financial_ratios',
+                                'financial_ratios',
+                                1,
+                                'Financial Ratios
+Financial Analysis
+Finance Dashboard',
+                                'Review ratio rows after financial analysis metrics exist for the reporting-ready period.'
+                            ),
+                            (
+                                90,
+                                70,
+                                'financial_trend_rows',
+                                'Financial trend rows',
+                                'external_finance_trend_gate',
+                                'financial_trends',
+                                'financial_trends',
+                                1,
+                                'Financial Trends
+Financial Analysis
+Finance Dashboard',
+                                'Review trend rows after one or more reporting-ready external periods are available.'
+                            ),
+                            (
+                                100,
+                                20,
+                                'dashboard_ready_rows',
+                                'Finance dashboard ready rows',
+                                'external_finance_reporting_readiness_gate',
+                                'dashboard',
+                                'dashboard_ready',
+                                1,
+                                'Finance Dashboard
+Reporting Readiness
+Financial Analysis',
+                                'Review dashboard readiness after each primary external source profile has current reviewed reporting data.'
+                            )
+                    ) AS row(
+                        sequence,
+                        activation_sequence,
+                        proof_key,
+                        proof_label,
+                        gate_name,
+                        consumer_key,
+                        count_kind,
+                        minimum_expected_row_count,
+                        proof_surface_text,
+                        next_action
+                    )
+                ),
+                source_counts AS (
+                    SELECT
+                        count(*) FILTER (
+                            WHERE source_of_record_role = 'primary_external'
+                              AND active
+                        )::integer AS source_of_record_profile_count
+                    FROM l10n_am_external_source_profile
+                ),
+                readiness_counts AS (
+                    SELECT
+                        count(*) FILTER (WHERE source_of_record_ready)::integer AS current_source_profile_count,
+                        count(*) FILTER (WHERE reporting_ready)::integer AS reporting_ready_count,
+                        coalesce(sum(statement_summary_line_count), 0)::integer AS statement_summary_line_count
+                    FROM l10n_am_external_reporting_readiness_line
+                ),
+                consumer_counts AS (
+                    SELECT
+                        (SELECT count(*)::integer FROM l10n_am_external_balance_sheet_line) AS balance_sheet_row_count,
+                        (SELECT count(*)::integer FROM l10n_am_external_profit_loss_line) AS profit_loss_row_count,
+                        (SELECT count(*)::integer FROM l10n_am_external_balance_sheet_presentation_line) AS balance_sheet_presentation_row_count,
+                        (SELECT count(*)::integer FROM l10n_am_external_financial_analysis_metric) AS financial_analysis_metric_count,
+                        (SELECT count(*)::integer FROM l10n_am_external_financial_ratio) AS financial_ratio_count,
+                        (SELECT count(*)::integer FROM l10n_am_external_financial_trend_line) AS financial_trend_count,
+                        (
+                            SELECT count(*)::integer
+                            FROM l10n_am_external_finance_dashboard
+                            WHERE reporting_ready
+                        ) AS dashboard_ready_count
+                ),
+                latest_pipeline_proof AS (
+                    SELECT
+                        id,
+                        state,
+                        run_at,
+                        external_source_only_confirmed,
+                        statement_consumer_confirmed,
+                        balance_sheet_presentation_confirmed,
+                        analysis_consumer_confirmed,
+                        ratio_consumer_confirmed,
+                        trend_consumer_confirmed,
+                        dashboard_consumer_confirmed,
+                        reporting_ready_rows,
+                        statement_summary_rows,
+                        balance_sheet_rows,
+                        profit_loss_rows,
+                        balance_sheet_presentation_rows,
+                        financial_analysis_metric_rows,
+                        financial_ratio_rows,
+                        financial_trend_rows,
+                        finance_dashboard_ready_rows
+                    FROM l10n_am_external_pipeline_proof
+                    ORDER BY run_at DESC, id DESC
+                    LIMIT 1
+                ),
+                counted AS (
+                    SELECT
+                        row.*,
+                        latest_pipeline_proof.id AS sample_pipeline_proof_id,
+                        coalesce(latest_pipeline_proof.state, 'not_run') AS sample_pipeline_state,
+                        latest_pipeline_proof.run_at AS sample_pipeline_run_at,
+                        source_counts.source_of_record_profile_count,
+                        readiness_counts.current_source_profile_count,
+                        readiness_counts.reporting_ready_count,
+                        readiness_counts.statement_summary_line_count,
+                        consumer_counts.balance_sheet_row_count,
+                        consumer_counts.profit_loss_row_count,
+                        consumer_counts.balance_sheet_presentation_row_count,
+                        consumer_counts.financial_analysis_metric_count,
+                        consumer_counts.financial_ratio_count,
+                        consumer_counts.financial_trend_count,
+                        consumer_counts.dashboard_ready_count,
+                        CASE row.count_kind
+                            WHEN 'source_profiles' THEN greatest(source_counts.source_of_record_profile_count, 1)
+                            WHEN 'reporting_ready_profiles' THEN greatest(source_counts.source_of_record_profile_count, 1)
+                            WHEN 'statement_summary' THEN greatest(source_counts.source_of_record_profile_count, 1)
+                            WHEN 'dashboard_ready' THEN greatest(source_counts.source_of_record_profile_count, 1)
+                            ELSE row.minimum_expected_row_count
+                        END::integer AS expected_row_count,
+                        CASE row.count_kind
+                            WHEN 'source_profiles' THEN readiness_counts.current_source_profile_count
+                            WHEN 'reporting_ready_profiles' THEN readiness_counts.reporting_ready_count
+                            WHEN 'statement_summary' THEN readiness_counts.statement_summary_line_count
+                            WHEN 'balance_sheet' THEN consumer_counts.balance_sheet_row_count
+                            WHEN 'profit_loss' THEN consumer_counts.profit_loss_row_count
+                            WHEN 'balance_sheet_presentation' THEN consumer_counts.balance_sheet_presentation_row_count
+                            WHEN 'financial_analysis' THEN consumer_counts.financial_analysis_metric_count
+                            WHEN 'financial_ratios' THEN consumer_counts.financial_ratio_count
+                            WHEN 'financial_trends' THEN consumer_counts.financial_trend_count
+                            WHEN 'dashboard_ready' THEN consumer_counts.dashboard_ready_count
+                            ELSE 0
+                        END::integer AS current_row_count,
+                        CASE row.count_kind
+                            WHEN 'source_profiles' THEN coalesce(
+                                latest_pipeline_proof.state = 'passed'
+                                AND latest_pipeline_proof.external_source_only_confirmed
+                                AND latest_pipeline_proof.reporting_ready_rows > 0,
+                                false
+                            )
+                            WHEN 'reporting_ready_profiles' THEN coalesce(
+                                latest_pipeline_proof.state = 'passed'
+                                AND latest_pipeline_proof.external_source_only_confirmed
+                                AND latest_pipeline_proof.reporting_ready_rows > 0,
+                                false
+                            )
+                            WHEN 'statement_summary' THEN coalesce(
+                                latest_pipeline_proof.state = 'passed'
+                                AND latest_pipeline_proof.statement_summary_rows > 0,
+                                false
+                            )
+                            WHEN 'balance_sheet' THEN coalesce(
+                                latest_pipeline_proof.state = 'passed'
+                                AND latest_pipeline_proof.statement_consumer_confirmed
+                                AND latest_pipeline_proof.balance_sheet_rows > 0,
+                                false
+                            )
+                            WHEN 'profit_loss' THEN coalesce(
+                                latest_pipeline_proof.state = 'passed'
+                                AND latest_pipeline_proof.statement_consumer_confirmed
+                                AND latest_pipeline_proof.profit_loss_rows > 0,
+                                false
+                            )
+                            WHEN 'balance_sheet_presentation' THEN coalesce(
+                                latest_pipeline_proof.state = 'passed'
+                                AND latest_pipeline_proof.balance_sheet_presentation_confirmed
+                                AND latest_pipeline_proof.balance_sheet_presentation_rows > 0,
+                                false
+                            )
+                            WHEN 'financial_analysis' THEN coalesce(
+                                latest_pipeline_proof.state = 'passed'
+                                AND latest_pipeline_proof.analysis_consumer_confirmed
+                                AND latest_pipeline_proof.financial_analysis_metric_rows > 0,
+                                false
+                            )
+                            WHEN 'financial_ratios' THEN coalesce(
+                                latest_pipeline_proof.state = 'passed'
+                                AND latest_pipeline_proof.ratio_consumer_confirmed
+                                AND latest_pipeline_proof.financial_ratio_rows > 0,
+                                false
+                            )
+                            WHEN 'financial_trends' THEN coalesce(
+                                latest_pipeline_proof.state = 'passed'
+                                AND latest_pipeline_proof.trend_consumer_confirmed
+                                AND latest_pipeline_proof.financial_trend_rows > 0,
+                                false
+                            )
+                            WHEN 'dashboard_ready' THEN coalesce(
+                                latest_pipeline_proof.state = 'passed'
+                                AND latest_pipeline_proof.dashboard_consumer_confirmed
+                                AND latest_pipeline_proof.finance_dashboard_ready_rows > 0,
+                                false
+                            )
+                            ELSE false
+                        END AS development_engine_proof_available
+                    FROM proof_rows row
+                    CROSS JOIN source_counts
+                    CROSS JOIN readiness_counts
+                    CROSS JOIN consumer_counts
+                    LEFT JOIN latest_pipeline_proof ON true
+                )
+                SELECT
+                    sequence AS id,
+                    sequence,
+                    activation_sequence AS activation_line_id,
+                    proof_key,
+                    proof_label,
+                    gate_name,
+                    consumer_key,
+                    CASE
+                        WHEN count_kind != 'source_profiles'
+                         AND current_source_profile_count = 0
+                        THEN 'waiting_for_current_tb_gl'
+                        WHEN count_kind NOT IN ('source_profiles', 'reporting_ready_profiles')
+                         AND reporting_ready_count = 0
+                        THEN 'waiting_for_reporting_readiness'
+                        WHEN current_row_count < expected_row_count
+                        THEN CASE
+                            WHEN count_kind = 'source_profiles' THEN 'waiting_for_current_tb_gl'
+                            WHEN count_kind = 'reporting_ready_profiles' THEN 'waiting_for_reporting_readiness'
+                            ELSE 'waiting_for_consumer_rows'
+                        END
+                        ELSE 'proof_available'
+                    END AS proof_status,
+                    'armosphera_current_tb_gl_bundle' AS private_evidence_bundle_id,
+                    'private/armosphera-llc-tb-gl/' AS private_evidence_location_template,
+                    proof_surface_text,
+                    next_action,
+                    'Read-only checklist: does not import files, store private values, publish reports, clear gates, create Odoo accounting records, or post journals.' AS safety_message,
+                    source_of_record_profile_count,
+                    current_source_profile_count,
+                    reporting_ready_count,
+                    statement_summary_line_count,
+                    balance_sheet_row_count,
+                    profit_loss_row_count,
+                    balance_sheet_presentation_row_count,
+                    financial_analysis_metric_count,
+                    financial_ratio_count,
+                    financial_trend_count,
+                    dashboard_ready_count,
+                    expected_row_count,
+                    current_row_count,
+                    greatest(expected_row_count - current_row_count, 0)::integer AS missing_row_count,
+                    sample_pipeline_proof_id,
+                    sample_pipeline_state,
+                    sample_pipeline_run_at,
+                    development_engine_proof_available,
+                    CASE
+                        WHEN development_engine_proof_available THEN
+                            'Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.'
+                        WHEN sample_pipeline_proof_id IS NULL THEN
+                            'No sample pipeline proof record is available yet; run External Finance Pipeline Proof to prove the development engine without private data.'
+                        ELSE
+                            'Latest sample pipeline proof does not prove this consumer; rerun the sample pipeline proof and review its counters.'
+                    END AS development_engine_proof_message,
+                    true AS private_data_required,
+                    true AS owner_review_required,
+                    (current_row_count >= expected_row_count) AS proof_available,
+                    false AS can_clear_gate_from_proof,
+                    false AS stores_private_file_paths,
+                    false AS stores_private_file_names,
+                    false AS stores_private_hashes,
+                    false AS stores_source_rows,
+                    false AS stores_amounts_or_totals,
+                    false AS stores_credentials,
+                    false AS stores_certificates,
+                    false AS stores_private_keys,
+                    false AS imports_files,
+                    false AS confirms_batches,
+                    false AS publishes_reports,
+                    false AS posts_journals,
+                    false AS creates_odoo_accounting_records,
+                    false AS calls_external_services,
+                    false AS calls_ai_models,
+                    false AS clears_owner_gates,
+                    false AS production_ready,
+                    now()::timestamp AS snapshot_at
+                FROM counted
+            )
+        """)
+
+
+class ArmeniaExternalReportingCurrentDataActionLine(models.Model):
+    _name = "l10n_am.external.reporting.current.data.action.line"
+    _description = "Armenia External Reporting Current Data Action Plan"
+    _auto = False
+    _order = "sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    proof_line_id = fields.Many2one("l10n_am.external.reporting.consumer.proof.line", readonly=True)
+    proof_key = fields.Char(readonly=True)
+    proof_label = fields.Char(readonly=True)
+    gate_name = fields.Char(readonly=True)
+    consumer_key = fields.Char(readonly=True)
+    proof_status = fields.Char(readonly=True)
+    action_status = fields.Selection(
+        [
+            ("create_private_export_receipt", "Create private export receipt"),
+            ("waiting_for_private_exports", "Waiting for private exports"),
+            ("waiting_for_public_receipt_validation", "Waiting for public receipt validation"),
+            ("waiting_for_odoo_pair_preflight", "Waiting for Odoo pair preflight"),
+            ("waiting_for_guarded_import_review", "Waiting for guarded import review"),
+            ("waiting_for_reporting_publication", "Waiting for reporting publication"),
+            ("waiting_for_private_owner_review", "Waiting for private owner review"),
+        ],
+        readonly=True,
+    )
+    action_message = fields.Text(readonly=True)
+    development_engine_proof_available = fields.Boolean(readonly=True)
+    current_private_data_available = fields.Boolean(readonly=True)
+    development_to_current_gap_message = fields.Text(readonly=True)
+    private_evidence_bundle_id = fields.Char(readonly=True)
+    private_evidence_location_template = fields.Char(readonly=True)
+    recommended_period_label = fields.Char(readonly=True)
+    recommended_period_start = fields.Date(readonly=True)
+    recommended_period_end = fields.Date(readonly=True)
+    private_export_receipt_count = fields.Integer(readonly=True)
+    waiting_private_export_receipt_count = fields.Integer(readonly=True)
+    private_export_pair_ready_count = fields.Integer(readonly=True)
+    public_validation_ready_bundle_count = fields.Integer(readonly=True)
+    public_validation_missing_value_count = fields.Integer(readonly=True)
+    public_validation_unsafe_key_count = fields.Integer(readonly=True)
+    odoo_pair_preflight_ready_count = fields.Integer(readonly=True)
+    guarded_review_batch_count = fields.Integer(readonly=True)
+    expected_row_count = fields.Integer(readonly=True)
+    current_row_count = fields.Integer(readonly=True)
+    missing_row_count = fields.Integer(readonly=True)
+    private_preflight_command_template = fields.Text(readonly=True)
+    public_receipt_validation_command_template = fields.Text(readonly=True)
+    public_receipt_bridge_path = fields.Char(readonly=True)
+    public_receipt_validation_path = fields.Char(readonly=True)
+    required_private_evidence_text = fields.Text(readonly=True)
+    required_public_receipt_text = fields.Text(readonly=True)
+    safe_odoo_surface_text = fields.Text(readonly=True)
+    requires_private_exports = fields.Boolean(readonly=True)
+    requires_private_preflight = fields.Boolean(readonly=True)
+    requires_public_receipt_validation = fields.Boolean(readonly=True)
+    requires_odoo_pair_preflight = fields.Boolean(readonly=True)
+    requires_guarded_import_review = fields.Boolean(readonly=True)
+    requires_reporting_publication_review = fields.Boolean(readonly=True)
+    can_clear_gate_from_action_plan = fields.Boolean(readonly=True)
+    stores_private_file_paths = fields.Boolean(readonly=True)
+    stores_private_file_names = fields.Boolean(readonly=True)
+    stores_private_hashes = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_amounts_or_totals = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_certificates = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    imports_files = fields.Boolean(readonly=True)
+    confirms_batches = fields.Boolean(readonly=True)
+    publishes_reports = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    creates_odoo_accounting_records = fields.Boolean(readonly=True)
+    calls_external_services = fields.Boolean(readonly=True)
+    calls_ai_models = fields.Boolean(readonly=True)
+    clears_owner_gates = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    action_plan_safe = fields.Boolean(readonly=True)
+    snapshot_at = fields.Datetime(readonly=True)
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_external_reporting_current_data_action_line AS (
+                WITH receipt_counts AS (
+                    SELECT
+                        count(*) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                        )::integer AS private_export_receipt_count,
+                        count(*) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                              AND receipt.receipt_status IN (
+                                  'waiting_for_private_exports',
+                                  'waiting_for_complete_private_export_pair'
+                              )
+                        )::integer AS waiting_private_export_receipt_count,
+                        count(*) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                              AND receipt.can_proceed_to_guarded_import_review
+                        )::integer AS private_export_pair_ready_count,
+                        count(*) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                              AND receipt.public_validation_ready_bundle_count > 0
+                        )::integer AS public_validation_ready_bundle_count,
+                        coalesce(sum(receipt.public_validation_missing_value_count) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                        ), 0)::integer AS public_validation_missing_value_count,
+                        coalesce(sum(receipt.public_validation_unsafe_key_count) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                        ), 0)::integer AS public_validation_unsafe_key_count,
+                        count(*) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                              AND receipt.odoo_pair_preflight_ready
+                        )::integer AS odoo_pair_preflight_ready_count,
+                        coalesce(sum(batch_counts.review_batch_count) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                        ), 0)::integer AS guarded_review_batch_count,
+                        min(receipt.recommended_period_start) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                        ) AS recommended_period_start,
+                        max(receipt.recommended_period_end) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                        ) AS recommended_period_end,
+                        max(receipt.recommended_period_label) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                        ) AS recommended_period_label,
+                        max(receipt.period_prefilled_private_preflight_command) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                        ) AS private_preflight_command_template,
+                        max(receipt.public_receipt_validation_command_template) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                        ) AS public_receipt_validation_command_template,
+                        max(receipt.public_receipt_bridge_path) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                        ) AS public_receipt_bridge_path,
+                        max(receipt.public_receipt_validation_path) FILTER (
+                            WHERE receipt.active
+                              AND receipt.dataset_owner = 'Armosphera LLC'
+                              AND receipt.source_family = 'armenian_software'
+                        ) AS public_receipt_validation_path
+                    FROM l10n_am_external_private_export_receipt receipt
+                    LEFT JOIN LATERAL (
+                        SELECT count(*)::integer AS review_batch_count
+                        FROM l10n_am_external_import_batch batch
+                        WHERE batch.private_export_receipt_id = receipt.id
+                    ) batch_counts ON true
+                ),
+                planned AS (
+                    SELECT
+                        proof.*,
+                        receipt_counts.*,
+                        CASE
+                            WHEN proof.proof_available THEN 'waiting_for_private_owner_review'
+                            WHEN receipt_counts.private_export_receipt_count = 0 THEN 'create_private_export_receipt'
+                            WHEN receipt_counts.private_export_pair_ready_count = 0 THEN 'waiting_for_private_exports'
+                            WHEN receipt_counts.public_validation_ready_bundle_count = 0
+                              OR receipt_counts.public_validation_missing_value_count > 0
+                              OR receipt_counts.public_validation_unsafe_key_count > 0
+                            THEN 'waiting_for_public_receipt_validation'
+                            WHEN receipt_counts.odoo_pair_preflight_ready_count = 0 THEN 'waiting_for_odoo_pair_preflight'
+                            WHEN receipt_counts.guarded_review_batch_count = 0 THEN 'waiting_for_guarded_import_review'
+                            ELSE 'waiting_for_reporting_publication'
+                        END AS action_status
+                    FROM l10n_am_external_reporting_consumer_proof_line proof
+                    CROSS JOIN receipt_counts
+                )
+                SELECT
+                    proof_line.id,
+                    proof_line.sequence,
+                    proof_line.id AS proof_line_id,
+                    proof_line.proof_key,
+                    proof_line.proof_label,
+                    proof_line.gate_name,
+                    proof_line.consumer_key,
+                    proof_line.proof_status::varchar,
+                    proof_line.action_status,
+                    CASE proof_line.action_status
+                        WHEN 'create_private_export_receipt' THEN
+                            'Create or refresh the Armosphera private export receipt metadata, without attaching files or storing private values.'
+                        WHEN 'waiting_for_private_exports' THEN
+                            'Export the current closed-period canonical trial balance and general ledger from the source accounting system into the private drop zone, then run private preflight.'
+                        WHEN 'waiting_for_public_receipt_validation' THEN
+                            'After private preflight, publish only the aggregate public receipt bridge and import its public validation metadata.'
+                        WHEN 'waiting_for_odoo_pair_preflight' THEN
+                            'Run the Odoo pair preflight against the reviewed public receipt route before any guarded import review.'
+                        WHEN 'waiting_for_guarded_import_review' THEN
+                            'Run guarded TB/GL pair import for review batches only; keep reports unpublished and journals unposted.'
+                        WHEN 'waiting_for_reporting_publication' THEN
+                            'Review external statement, analysis, ratio, trend, and dashboard rows produced from the private review batches.'
+                        ELSE
+                            'Private owner/accountant review is still required; this action plan never clears production gates by itself.'
+                    END AS action_message,
+                    proof_line.development_engine_proof_available,
+                    proof_line.proof_available AS current_private_data_available,
+                    CASE
+                        WHEN proof_line.development_engine_proof_available AND NOT proof_line.proof_available THEN
+                            'Development engine proof exists from temporary sample TB/GL data; current Armosphera private TB/GL data is still missing for this consumer.'
+                        WHEN proof_line.proof_available THEN
+                            'Current private-data proof rows exist, but private owner review and regulated approvals still control gate clearing.'
+                        ELSE
+                            'Neither the sample development proof nor current private-data proof is available for this consumer.'
+                    END AS development_to_current_gap_message,
+                    proof_line.private_evidence_bundle_id,
+                    proof_line.private_evidence_location_template,
+                    proof_line.recommended_period_label,
+                    proof_line.recommended_period_start,
+                    proof_line.recommended_period_end,
+                    proof_line.private_export_receipt_count,
+                    proof_line.waiting_private_export_receipt_count,
+                    proof_line.private_export_pair_ready_count,
+                    proof_line.public_validation_ready_bundle_count,
+                    proof_line.public_validation_missing_value_count,
+                    proof_line.public_validation_unsafe_key_count,
+                    proof_line.odoo_pair_preflight_ready_count,
+                    proof_line.guarded_review_batch_count,
+                    proof_line.expected_row_count,
+                    proof_line.current_row_count,
+                    proof_line.missing_row_count,
+                    coalesce(
+                        proof_line.private_preflight_command_template,
+                        'python3 tools/odoo_armosphera_private_export_preflight.py --auto-detect-private-pair --period-start "$PERIOD_START" --period-end "$PERIOD_END" --json-out private/armosphera-llc-tb-gl/private-preflight-latest.json --markdown-out private/armosphera-llc-tb-gl/private-preflight-latest.md'
+                    ) AS private_preflight_command_template,
+                    coalesce(
+                        proof_line.public_receipt_validation_command_template,
+                        'python3 tools/odoo_private_review_receipt_validate.py --json-out docs/odoo-armenia-private-review-receipt-validation-latest.json --markdown-out docs/odoo-armenia-private-review-receipt-validation-latest.md'
+                    ) AS public_receipt_validation_command_template,
+                    coalesce(
+                        proof_line.public_receipt_bridge_path,
+                        'docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json'
+                    ) AS public_receipt_bridge_path,
+                    coalesce(
+                        proof_line.public_receipt_validation_path,
+                        'docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json'
+                    ) AS public_receipt_validation_path,
+                    'canonical trial balance CSV; canonical general ledger CSV; private preflight aggregate result; Odoo pair preflight receipt; guarded import-review batch receipt' AS required_private_evidence_text,
+                    'public aggregate bridge JSON; public validation JSON; no private filenames, hashes, rows, values, totals, partners, credentials, certificates, or keys' AS required_public_receipt_text,
+                    'Private Export Receipts; Private Export Handoff Queue; Daily TB/GL Pair Readiness; Preflight TB/GL Pair; Import TB/GL Pair for Review; Reporting Consumer Proof Checklist' AS safe_odoo_surface_text,
+                    true AS requires_private_exports,
+                    true AS requires_private_preflight,
+                    true AS requires_public_receipt_validation,
+                    true AS requires_odoo_pair_preflight,
+                    true AS requires_guarded_import_review,
+                    true AS requires_reporting_publication_review,
+                    false AS can_clear_gate_from_action_plan,
+                    false AS stores_private_file_paths,
+                    false AS stores_private_file_names,
+                    false AS stores_private_hashes,
+                    false AS stores_source_rows,
+                    false AS stores_amounts_or_totals,
+                    false AS stores_credentials,
+                    false AS stores_certificates,
+                    false AS stores_private_keys,
+                    false AS imports_files,
+                    false AS confirms_batches,
+                    false AS publishes_reports,
+                    false AS posts_journals,
+                    false AS creates_odoo_accounting_records,
+                    false AS calls_external_services,
+                    false AS calls_ai_models,
+                    false AS clears_owner_gates,
+                    false AS production_ready,
+                    true AS action_plan_safe,
+                    now()::timestamp AS snapshot_at
+                FROM planned proof_line
+            )
+        """)
+
+    def action_open_proof_line(self):
+        self.ensure_one()
+        if not self.proof_line_id:
+            raise UserError(_("No reporting consumer proof row is linked to this action-plan line."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Reporting Consumer Proof"),
+            "res_model": "l10n_am.external.reporting.consumer.proof.line",
+            "res_id": self.proof_line_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_private_export_receipts(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Armosphera Private Export Receipts"),
+            "res_model": "l10n_am.external.private.export.receipt",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [
+                ("active", "=", True),
+                ("dataset_owner", "=", "Armosphera LLC"),
+                ("source_family", "=", "armenian_software"),
+            ],
+        }
+
+    def action_open_private_export_handoff_queue(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Armosphera Private Export Handoff Queue"),
+            "res_model": "l10n_am.external.private.export.handoff.line",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [
+                ("dataset_owner", "=", "Armosphera LLC"),
+                ("source_family", "=", "armenian_software"),
+            ],
+        }
+
+    def action_open_daily_pair_readiness(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Armosphera Daily TB/GL Pair Readiness"),
+            "res_model": "l10n_am.external.daily.import.pair.line",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [
+                ("source_family", "=", "armenian_software"),
+                ("latest_private_export_receipt_id", "!=", False),
+            ],
+        }

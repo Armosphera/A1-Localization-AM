@@ -2,6 +2,8 @@
 
 Runtime tracker for owner-action items across the Odoo Arm project.
 
+Status: 0.40.9. Adds no-write navigation from Production Cutover Rehearsal phase rows to their safe-now public refresh command rows and blocked post-approval cutover action rows, so the final handoff can drill into concrete command/action templates without executing them, importing evidence, or clearing gates. Adds no-write navigation from Objective Completion Gap rows to goal answers, blocker rows, private review runbook, private evidence placement, production cutover phases, and GitHub product-research rows, so the full objective audit can be drilled into without importing evidence, clearing gates, or running actions. Adds no-write navigation from GitHub Product Research Backlog rows to the installed opening/statement case catalog, identity validation candidates, HayHashvapah MCP contract evidence, and external adapter contracts, so product-research recommendations can be traced to implementation proof without imports, service calls, private evidence, gate clearing, or journal posting. Adds no-write navigation from Recommended Answer Review Queue rows to the matching Private Review Runbook, Private Evidence Placement, and production cutover phase rows, so Sam-delegated recommended answers can be traced into the blocker evidence workflow without importing evidence, clearing gates, or running actions. Adds no-write navigation from Private Review Receipt Status rows to matching Remaining Blocker Resolution, Private Review Runbook, Private Evidence Placement, and production cutover phase rows, so aggregate receipt review can be traced without importing evidence or clearing gates. Adds no-write navigation from Private Review Runbook rows to the matching Remaining Blocker Resolution rows and production cutover phase rows, so each review bundle can be traced to its gates, placement slots, receipt status, and rehearsal phase without importing evidence or clearing anything. Adds no-write navigation from Private Evidence Placement rows back to the matching Remaining Blocker Resolution rows and bundle-level private review runbook, so each evidence slot can be traced to the gates and review bundle it supports without importing evidence or clearing anything. Adds no-write navigation from Remaining Blocker Resolution rows to the matching chart approval, tax mapping, TaxService contract-review, current-data action, and private evidence placement surfaces, so the 9 unresolved owner gates can be reviewed from one cockpit without approvals, imports, filings, service calls, private values, journals, staging, or commits.
+
 What it does:
 
 - Provides ``l10n_am_oc.item``: a single model with name, description,
@@ -14,7 +16,8 @@ What it does:
   ``Owner Readiness Dashboard``, ``Notification Rollup``,
   ``Owner Decision Board``, ``Evidence Handoff Queue``,
   ``Private Review Receipt Status``, ``Import Receipt Validation``,
-  ``Receipt Validation Previews``, ``Private Evidence Placement``,
+  ``Receipt Validation Previews``, ``Public Validation Artifacts``,
+  ``Private Evidence Placement``,
   ``Private Review Runbook``,
   ``Recommended Answer Evidence``,
   ``Goal Recommended Answers``, ``Recommended Answer Review Queue``,
@@ -76,6 +79,12 @@ What it does:
   actions, and no-operation safety flags; it stores no private evidence,
   source rows, receipt values, amounts, credentials, certificates, or keys,
   and cannot clear gates or mark the project production-ready.
+- Provides ``l10n_am_oc.public.validation.artifact.queue``: a read-only
+  queue for the public aggregate receipt-validation artifacts. The Armosphera
+  TB/GL row can open either the OC receipt-preview importer or the external
+  finance public-validation importer with the generated metadata payload
+  preloaded; neither action reads private files, stores private receipt values,
+  imports rows, posts journals, publishes reports, or clears gates.
 - Provides ``l10n_am_oc.production.cutover.rehearsal.queue``: a read-only
   six-phase production cutover rehearsal queue. It mirrors the public refresh,
   accountant chart activation review, CPA/SRC tax/e-invoice review, private

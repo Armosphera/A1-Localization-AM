@@ -1,6 +1,6 @@
 # Armenia E-Invoice (UBL 2.1)
 
-Status: **0.1.12 (Phase 8) — DRAFT / local review only**
+Status: **0.1.16 (Phase 8) — DRAFT / local review only**
 
 Local UBL 2.1 e-invoice generator for Armenian compliance.
 
@@ -48,6 +48,11 @@ What it does:
   reviewer handoff. It does not call an MCP server, store credentials,
   store private keys, sign, submit, poll, or cancel Tax Service
   documents.
+- The disabled HayHashvapah MCP profile form acts as a no-call review cockpit:
+  it opens private GitHub discovery, TaxService endpoint discovery,
+  the private API adapter candidate, endpoint contracts, tool contracts,
+  dry-run reviews, and adapter contract reviews without creating records,
+  starting MCP, reading credentials, or calling taxservice.am.
 - The `HayHashvapah MCP Tool Contracts` menu seeds the six expected MCP
   tools with JSON input/output schemas, checksums, disabled-by-default
   flags, and no-call/no-secret/no-posting safety guards.

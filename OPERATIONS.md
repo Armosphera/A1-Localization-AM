@@ -70,6 +70,62 @@ After step 4, log in to Odoo, go to **Settings → Apps**, and verify
 "E-Invoice", "Bank Statements", "AI Copilot", "External Finance",
 "Armenia - Accounting" all appear in the apps list as installed.
 
+## 2.5. Production deployment (Docker Desktop)
+
+For a real production deployment (vs. the dev stack at `compose.yaml`),
+the project ships a separate production compose file and a deploy
+script that bakes the 9 modules into a custom image.
+
+```bash
+tools/deploy.sh                  # full deployment
+tools/deploy.sh --build-only    # just build the image (odoo-arm:dev)
+tools/deploy.sh --down          # tear down (preserves data)
+tools/deploy.sh --clean         # tear down AND delete volumes (DESTRUCTIVE)
+```
+
+**What `tools/deploy.sh` does**:
+1. Verifies Docker is reachable (Docker Desktop running).
+2. Builds `odoo-arm:dev` from the project's `Dockerfile` (which is
+   the official `odoo:19.0` image + the 9 `l10n_am_*` modules
+   pre-installed at `/mnt/extra-addons/`).
+3. Generates `secrets/db_password.txt` and `secrets/odoo_admin_password.txt`
+   if absent.
+4. Writes a `tools/caddy/Caddyfile` (HTTP/HTTPS reverse proxy, self-signed
+   dev cert) if absent.
+5. Brings up `compose.prod.yaml` (Postgres 17 + custom `odoo-arm:dev` +
+   caddy reverse proxy).
+6. Waits for Odoo to be ready at `http://127.0.0.1:8069`.
+7. Prints the URL + admin credentials (truncated, see `secrets/` for full).
+
+**Production compose file** (`compose.prod.yaml`):
+- Uses `odoo-arm:dev` (not generic `odoo:19.0`); modules are baked in.
+- Drops dev-only flags: `--dev=reload,qweb,xml` is **off**.
+- Sets `WITHOUT_DEMO=True` (no demo data on prod).
+- Uses Docker secrets for `db_password` and `odoo_admin_password`
+  (not environment variables).
+- Adds a Caddy reverse proxy on `:80` and `:443` in front of Odoo.
+- Mounts separate named volumes: `odoo-prod-db-data`,
+  `odoo-prod-web-data`, `odoo-prod-logs`, `caddy_data`, `caddy_config`.
+- Adds healthcheck for the database.
+
+**Pre-requisites**:
+- The custom image must be built first:
+  ```
+  docker build -t odoo-arm:dev -f Dockerfile .
+  ```
+- `secrets/db_password.txt` and `secrets/odoo_admin_password.txt` must
+  exist (the deploy script generates them if absent).
+
+**Operating the prod stack**:
+- Tail logs: `docker compose -f compose.prod.yaml logs -f odoo`
+- Inspect logs dir on host: `ls -la` (mounted to `odoo-prod-logs` volume)
+- Tear down (preserves data): `tools/deploy.sh --down`
+- Tear down (DESTRUCTIVE): `tools/deploy.sh --clean` (deletes volumes)
+
+**Production deploy URL**: `http://127.0.0.1:80` (via Caddy) or
+`https://127.0.0.1:443` (self-signed dev cert; bring your own real
+TLS for production-grade deployment).
+
 ## 3. The three tool scripts
 
 ### `tools/ci.sh` — full pipeline

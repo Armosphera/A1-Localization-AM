@@ -46,6 +46,7 @@ and source-reference approvals are supplied.
 | `account.tax.group-am.csv` | 4 | DRAFT |
 | `account.fiscal.position-am.csv` | 2 | DRAFT (Domestic, Foreign) |
 | `l10n_am.tax.report.mapping` | 11 | DRAFT metadata-only VAT/profit/withholding mapping catalog |
+| `l10n_am.identity.validation.rule` | 5 | DRAFT metadata-only HVHH/phone validation candidates |
 
 The account, account-group, tax-group, and tax-description rows include
 draft Armenian labels in Odoo chart-loader translation columns
@@ -81,6 +82,7 @@ l10n_am/
 ├── data/
 │   ├── account_data.xml          (sets country VAT label)
 │   ├── chart_approval_packets.xml (seeded review-only approval packet)
+│   ├── identity_validation_rules.xml (metadata-only HVHH/phone candidates)
 │   ├── tax_report_mappings.xml   (metadata-only tax report mapping candidates)
 │   └── template/
 │       ├── account.account-am.csv
@@ -94,6 +96,7 @@ l10n_am/
 │   ├── chart_load_proof.py       (rollback-only chart-loader proof)
 │   ├── chart_replacement_checklist.py (read-only replacement evidence)
 │   ├── chart_source.py           (preserved review-lane validator)
+│   ├── identity_validation_rule.py (review-only HVHH/phone candidate catalog)
 │   ├── tax_report_mapping.py     (CPA-reviewable tax report mapping catalog)
 │   └── template_am.py            (chart template registration)
 ├── wizard/
@@ -101,12 +104,14 @@ l10n_am/
 │   ├── chart_source_import_wizard.py
 │   └── chart_source_import_wizard_views.xml
 ├── views/
-│   └── chart_source_views.xml
+│   ├── chart_source_views.xml
+│   └── identity_validation_views.xml
 ├── security/
 │   └── ir.model.access.csv
 └── tests/
     ├── __init__.py
     ├── test_chart_replacement_checklist.py
+    ├── test_identity_validation_rule.py
     └── test_chart_template.py
 ```
 
@@ -193,7 +198,7 @@ The same checklist is visible under
 
 Expected after upgrade:
 
-* `l10n_am` row in `ir_module_module` shows version `0.2.5`, state
+* `l10n_am` row in `ir_module_module` shows version `0.2.6`, state
   `installed`, `latest_version` matches.
 * Sync checker reports 92 accounts, 24 groups, 4 tax groups, 4 taxes,
   and 2 fiscal positions in `data/template/`.
@@ -211,6 +216,11 @@ Expected after upgrade:
 * Tax report mapping catalog shows 11 metadata-only rows across VAT,
   profit tax, and employee income-tax withholding. All rows remain
   `needs_cpa_review`, `metadata_only`, and block production.
+* Identity validation rule catalog shows 5 read-only candidate rows for
+  HVHH/taxpayer ID, Armenia +374 phone format, Yerevan fixed-line codes,
+  regional fixed-line codes, and common mobile-prefix review. All rows
+  remain `metadata_only`, `candidate_needs_owner_review`, enforcement
+  blocked, and store no real identifiers or phone values.
 
 ## Owner follow-ups
 

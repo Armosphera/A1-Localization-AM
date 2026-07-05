@@ -11,6 +11,7 @@ taxservice.am, sign invoices, submit invoices, or mutate Odoo records.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 from datetime import datetime, timezone
@@ -28,6 +29,8 @@ EINVOICE_VIEWS = "custom-addons/l10n_am_einvoice/views/einvoice_views.xml"
 EINVOICE_ACCESS = "custom-addons/l10n_am_einvoice/security/ir.model.access.csv"
 EINVOICE_README = "custom-addons/l10n_am_einvoice/README.md"
 TAX_EINVOICE_REVIEW_JSON = "docs/odoo-armenia-tax-einvoice-review-package-latest.json"
+LIVE_GITHUB_DISCOVERY_JSON = "docs/odoo-armenia-hayhashvapah-github-live-discovery-latest.json"
+LIVE_GITHUB_DISCOVERY_MARKDOWN = "docs/odoo-armenia-hayhashvapah-github-live-discovery-latest.md"
 FISCAL_ENGINE_SOURCE_REPO_URL = "https://github.com/SamStep74/A1-Localization-AM"
 FISCAL_ENGINE_SOURCE_REF = "SamStep74/A1-Localization-AM@main"
 PRIVATE_HAYHASHVAPAH_APP_REPO_URL = "https://github.com/Armosphera/A1-SMB-HH-HY-MAX"
@@ -67,9 +70,21 @@ GITHUB_DISCOVERY_AUTH_ACCOUNT = "Armosphera"
 GITHUB_DISCOVERY_OWNER_SCOPE = "SamStep74, Armosphera"
 GITHUB_DISCOVERY_METHOD = "authenticated gh repo list/search/code/tree probes"
 GITHUB_DISCOVERY_VISIBLE_REPO_COUNTS = (
-    "SamStep74 visible repos: 10; Armosphera visible repos: 20 "
-    "(8 private, 12 public) with current GitHub auth."
+    "Live gh metadata refresh visible repositories: 30 total "
+    "(22 public, 8 private); SamStep74 visible repos: 10; "
+    "SamStep74 bounded HayHashvapah product candidates remain 5 "
+    "(4 private, 1 public); Armosphera visible repos: 20 "
+    "(8 private, 12 public); path probes resolved 6/6 with 0 MCP paths."
 )
+SAMSTEP74_HAYHASHVAPAH_APP_REPO_URL = "https://github.com/SamStep74/HayHashvapah-iOS-iPadOS-macOS"
+SAMSTEP74_HAYHASHVAPAH_APP_REF = "SamStep74/HayHashvapah-iOS-iPadOS-macOS@main"
+SAMSTEP74_HAYHASHVAPAH_ACCESS_NOTES = [
+    "GitHub App repository search can see private SamStep74 HayHashvapah candidates: HayHashvapah-iOS-iPadOS-macOS, A1-SMB-HH-HY, A1-HH-Android, and A1-SMB-HH-HY-MAX.",
+    "Connector fetch read README metadata for SamStep74/HayHashvapah-iOS-iPadOS-macOS, A1-SMB-HH-HY, and A1-SMB-HH-HY-MAX.",
+    "Local gh auth account Armosphera could not clone the SamStep74 private repositories, so file-tree/server-path proof remains unavailable.",
+    "GitHub code search hit API rate limit during broader Armosphera MCP search; no exact standalone MCP server path was verified.",
+    "Treat visible product evidence as access preflight only until exact repo/ref/server path or approved API adapter contract is supplied.",
+]
 GITHUB_DISCOVERY_DIRECT_MCP_PROBES = [
     {
         "repo": "SamStep74/hayhashvapah-mcp",
@@ -257,6 +272,14 @@ GITHUB_DISCOVERY = {
     "auth_account": GITHUB_DISCOVERY_AUTH_ACCOUNT,
     "visible_repo_counts": GITHUB_DISCOVERY_VISIBLE_REPO_COUNTS,
     "samstep74_visible_repo_count": 10,
+    "samstep74_hayhashvapah_candidate_count": 5,
+    "samstep74_private_hayhashvapah_candidate_count": 4,
+    "samstep74_public_hayhashvapah_candidate_count": 1,
+    "samstep74_access_preflight_repo_url": SAMSTEP74_HAYHASHVAPAH_APP_REPO_URL,
+    "samstep74_access_preflight_repo_ref": SAMSTEP74_HAYHASHVAPAH_APP_REF,
+    "samstep74_private_clone_access_available": False,
+    "samstep74_exact_mcp_server_path_verified": False,
+    "samstep74_access_preflight_notes": list(SAMSTEP74_HAYHASHVAPAH_ACCESS_NOTES),
     "armosphere_visible_repo_count": 20,
     "armosphere_private_repo_count": 8,
     "armosphere_public_repo_count": 12,
@@ -335,6 +358,7 @@ GITHUB_DISCOVERY = {
         "https://github.com/SamStep74/A1-Localization-AM",
         "https://github.com/SamStep74/A1-Platform",
         "https://github.com/SamStep74/A1-Suite-Local-ANT",
+        SAMSTEP74_HAYHASHVAPAH_APP_REPO_URL,
         PRIVATE_HAYHASHVAPAH_APP_REPO_URL,
         PRIVATE_HAYHASHVAPAH_SUITE_APP_REPO_URL,
         CONNECTOR_VAULT_REFERENCE_REPO_URL,
@@ -347,15 +371,15 @@ GITHUB_DISCOVERY = {
     "mcp_server_repo_discovered": False,
     "mcp_server_repo_url": "",
     "access_follow_up": (
-        "The current GitHub token can read the private HayHashvapah MAX application repo. "
-        "If a separate runnable MCP server exists, provide/grant access to its exact URL, "
-        "branch/ref, and server path. If the private app is the intended target, approve an "
-        "HTTP/API adapter contract instead of treating it as MCP."
+        "The GitHub App can see SamStep74 HayHashvapah product candidates, but local gh clone "
+        "access cannot read their private file trees. If a separate runnable MCP server exists, "
+        "provide/grant access to its exact URL, branch/ref, and server path. If the private app "
+        "is the intended target, approve an HTTP/API adapter contract instead of treating it as MCP."
     ),
     "conclusion": (
-        "Authenticated private-repo discovery found the Armosphera HayHashvapah MAX app "
-        "repository and its API entrypoints, but did not identify an explicit runnable MCP "
-        "server repository/path, transport, or reviewed tool contract."
+        "Authenticated product discovery found SamStep74 HayHashvapah candidates and the "
+        "Armosphera HayHashvapah MAX app/API evidence, but did not identify an explicit "
+        "runnable MCP server repository/path, transport, or reviewed tool contract."
     ),
 }
 
@@ -575,6 +599,57 @@ def read_json(path: Path) -> dict:
         return {}
 
 
+def file_sha256(path: Path) -> str:
+    if not path.exists():
+        return ""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def live_discovery_summary(snapshot: dict) -> dict:
+    summary = snapshot.get("summary") or {}
+    safety = snapshot.get("safety") or {}
+    return {
+        "schema": snapshot.get("schema", ""),
+        "generated_at": snapshot.get("generated_at", ""),
+        "discovery_status": snapshot.get("discovery_status", ""),
+        "auth_account": summary.get("auth_account", ""),
+        "visible_repository_count": int(summary.get("visible_repository_count") or 0),
+        "public_repository_count": int(summary.get("public_repository_count") or 0),
+        "private_repository_count": int(summary.get("private_repository_count") or 0),
+        "samstep74_visible_repository_count": int(summary.get("samstep74_visible_repository_count") or 0),
+        "armosphera_visible_repository_count": int(summary.get("armosphera_visible_repository_count") or 0),
+        "armosphera_private_repository_count": int(summary.get("armosphera_private_repository_count") or 0),
+        "direct_mcp_repo_probe_count": int(summary.get("direct_mcp_repo_probe_count") or 0),
+        "direct_mcp_repo_resolved_count": int(summary.get("direct_mcp_repo_resolved_count") or 0),
+        "repo_search_mcp_hit_count": int(summary.get("repo_search_mcp_hit_count") or 0),
+        "path_probe_count": int(summary.get("path_probe_count") or 0),
+        "path_probe_resolved_count": int(summary.get("path_probe_resolved_count") or 0),
+        "path_probe_mcp_hit_count": int(summary.get("path_probe_mcp_hit_count") or 0),
+        "path_probe_hayhash_or_invoice_hit_count": int(summary.get("path_probe_hayhash_or_invoice_hit_count") or 0),
+        "standalone_hayhashvapah_mcp_repo_discovered": bool(
+            summary.get("standalone_hayhashvapah_mcp_repo_discovered")
+        ),
+        "mcp_path_discovered": bool(summary.get("mcp_path_discovered")),
+        "private_hayhashvapah_app_repo_discovered": bool(
+            summary.get("private_hayhashvapah_app_repo_discovered")
+        ),
+        "private_hayhashvapah_app_total_path_count": int(
+            summary.get("private_hayhashvapah_app_total_path_count") or 0
+        ),
+        "private_hayhashvapah_app_mcp_path_count": int(
+            summary.get("private_hayhashvapah_app_mcp_path_count") or 0
+        ),
+        "private_suite_hayhashvapah_path_count": int(
+            summary.get("private_suite_hayhashvapah_path_count") or 0
+        ),
+        "metadata_only": bool(safety.get("metadata_only")),
+        "stores_file_bodies": bool(safety.get("stores_file_bodies")),
+        "starts_mcp_server": bool(safety.get("starts_mcp_server")),
+        "connects_to_taxservice": bool(safety.get("connects_to_taxservice")),
+        "creates_odoo_records": bool(safety.get("creates_odoo_records")),
+    }
+
+
 def code_evidence(root: Path) -> dict:
     document_code = read_text(root / EINVOICE_DOCUMENT_CODE)
     generator_code = read_text(root / UBL_GENERATOR_CODE)
@@ -786,9 +861,20 @@ def code_evidence(root: Path) -> dict:
             GITHUB_DISCOVERY_OBSERVED_AT in connector_code
             and GITHUB_DISCOVERY_AUTH_ACCOUNT in connector_code
             and "GITHUB_DISCOVERY_VISIBLE_REPO_COUNTS" in connector_code
+            and "Live gh metadata refresh visible repositories: 30 total" in connector_code
+            and "SamStep74 visible repos: 10" in connector_code
+            and "SamStep74 bounded HayHashvapah product candidates remain 5" in connector_code
             and "Armosphera visible repos: 20" in connector_code
             and "SamStep74/hayhashvapah-mcp: repository_not_resolved" in connector_code
             and "Armosphera/hayhashvapah-mcp: repository_not_resolved" in connector_code
+        ),
+        "has_samstep74_access_preflight_queue": (
+            "samstep74_hayhashvapah_access_preflight" in connector_code
+            and "access_preflight" in connector_code
+            and "access_limited" in connector_code
+            and "grant_clone_or_file_tree_access" in connector_code
+            and SAMSTEP74_HAYHASHVAPAH_APP_REPO_URL in connector_code
+            and "no exact standalone MCP server path" in connector_code
         ),
         "has_github_discovery_payload_lineage": (
             "githubDiscoveryObservedAt" in connector_code
@@ -1013,6 +1099,36 @@ def build_catalog(root: Path) -> dict:
     evidence = code_evidence(root)
     tax_review = read_json(root / TAX_EINVOICE_REVIEW_JSON)
     tax_summary = tax_review.get("summary") or {}
+    live_discovery_path = root / LIVE_GITHUB_DISCOVERY_JSON
+    live_discovery = read_json(live_discovery_path)
+    live_summary = live_discovery_summary(live_discovery)
+    live_discovery_hash = file_sha256(live_discovery_path)
+    live_discovery_ready = (
+        live_summary["schema"] == "odoo_armenia_hayhashvapah_github_live_discovery.v1"
+        and live_summary["discovery_status"] == "metadata_refresh_complete"
+        and live_summary["auth_account"] == "Armosphera"
+        and live_summary["visible_repository_count"] >= 30
+        and live_summary["samstep74_visible_repository_count"] >= 10
+        and live_summary["armosphera_visible_repository_count"] == 20
+        and live_summary["armosphera_private_repository_count"] == 8
+        and live_summary["direct_mcp_repo_probe_count"] >= 6
+        and live_summary["direct_mcp_repo_resolved_count"] == 0
+        and live_summary["repo_search_mcp_hit_count"] == 0
+        and live_summary["path_probe_count"] >= 6
+        and live_summary["path_probe_resolved_count"] >= 6
+        and live_summary["path_probe_mcp_hit_count"] == 0
+        and not live_summary["standalone_hayhashvapah_mcp_repo_discovered"]
+        and not live_summary["mcp_path_discovered"]
+        and live_summary["private_hayhashvapah_app_repo_discovered"]
+        and live_summary["private_hayhashvapah_app_total_path_count"] == 302
+        and live_summary["private_hayhashvapah_app_mcp_path_count"] == 0
+        and live_summary["private_suite_hayhashvapah_path_count"] == 28
+        and live_summary["metadata_only"]
+        and not live_summary["stores_file_bodies"]
+        and not live_summary["starts_mcp_server"]
+        and not live_summary["connects_to_taxservice"]
+        and not live_summary["creates_odoo_records"]
+    )
     tool_count = len(REQUIRED_MCP_TOOLS)
     disabled_tool_count = sum(1 for tool in REQUIRED_MCP_TOOLS if not tool["enabled_by_default"])
     gates = {
@@ -1039,10 +1155,17 @@ def build_catalog(root: Path) -> dict:
             and not GITHUB_DISCOVERY["mcp_server_repo_discovered"]
             else "fail"
         ),
+        "live_hayhashvapah_github_discovery_artifact_present": (
+            "pass" if live_discovery_ready and live_discovery_hash else "fail"
+        ),
         "github_discovery_snapshot_present": (
             "pass"
             if GITHUB_DISCOVERY["auth_account"] == "Armosphera"
             and GITHUB_DISCOVERY["samstep74_visible_repo_count"] == 10
+            and GITHUB_DISCOVERY["samstep74_hayhashvapah_candidate_count"] == 5
+            and GITHUB_DISCOVERY["samstep74_private_hayhashvapah_candidate_count"] == 4
+            and not GITHUB_DISCOVERY["samstep74_private_clone_access_available"]
+            and not GITHUB_DISCOVERY["samstep74_exact_mcp_server_path_verified"]
             and GITHUB_DISCOVERY["armosphere_visible_repo_count"] == 20
             and GITHUB_DISCOVERY["armosphere_private_repo_count"] == 8
             and GITHUB_DISCOVERY["private_hayhashvapah_app_tree_path_count"] == 302
@@ -1053,6 +1176,7 @@ def build_catalog(root: Path) -> dict:
             and evidence["has_github_discovery_payload_lineage"]
             and evidence["has_github_discovery_views"]
             and evidence["has_github_discovery_tests"]
+            and evidence["has_samstep74_access_preflight_queue"]
             else "fail"
         ),
         "private_hayhashvapah_api_adapter_candidate_present": (
@@ -1240,9 +1364,19 @@ def build_catalog(root: Path) -> dict:
             "einvoice_views": str(root / EINVOICE_VIEWS),
             "einvoice_readme": str(root / EINVOICE_README),
             "tax_einvoice_review_json": str(root / TAX_EINVOICE_REVIEW_JSON),
+            "live_github_discovery_json": str(live_discovery_path),
+            "live_github_discovery_markdown": str(root / LIVE_GITHUB_DISCOVERY_MARKDOWN),
         },
         "public_references": list(PUBLIC_REFERENCES),
-        "github_discovery": dict(GITHUB_DISCOVERY),
+        "github_discovery": {
+            **dict(GITHUB_DISCOVERY),
+            "live_discovery_artifact_path": LIVE_GITHUB_DISCOVERY_JSON,
+            "live_discovery_markdown_path": LIVE_GITHUB_DISCOVERY_MARKDOWN,
+            "live_discovery_artifact_sha256": live_discovery_hash,
+            "live_discovery_summary": live_summary,
+            "live_discovery_ready": live_discovery_ready,
+            "live_discovery_recommended_answer": live_discovery.get("recommended_answer", ""),
+        },
         "mcp_contract": {
             "target_owner": "SamStep74",
             "exact_repo_url_required": True,
@@ -1277,6 +1411,10 @@ def build_catalog(root: Path) -> dict:
             "github_discovery_owner_scope": GITHUB_DISCOVERY_OWNER_SCOPE,
             "github_discovery_auth_account": GITHUB_DISCOVERY_AUTH_ACCOUNT,
             "github_discovery_visible_repo_counts": GITHUB_DISCOVERY_VISIBLE_REPO_COUNTS,
+            "live_github_discovery_artifact_path": LIVE_GITHUB_DISCOVERY_JSON,
+            "live_github_discovery_artifact_sha256": live_discovery_hash,
+            "live_github_discovery_ready": live_discovery_ready,
+            "live_github_discovery_summary": live_summary,
             "direct_mcp_repo_probe_results": list(GITHUB_DISCOVERY_DIRECT_MCP_PROBES),
             "github_code_search_results": list(GITHUB_DISCOVERY_CODE_SEARCH_RESULTS),
             "tree_path_count": PRIVATE_HAYHASHVAPAH_APP_TREE_PATH_COUNT,
@@ -1493,6 +1631,7 @@ def render_markdown(catalog: dict) -> str:
     api_contract_review = catalog["api_adapter_contract_review"]
     evidence = catalog["current_odoo_evidence"]
     review = catalog["tax_einvoice_review_summary"]
+    live_summary = catalog["github_discovery"].get("live_discovery_summary") or {}
     lines = [
         "# Odoo Armenia HayHashvapah MCP Connector Catalog",
         "",
@@ -1509,6 +1648,15 @@ def render_markdown(catalog: dict) -> str:
         f"- Owner-reported MCP available on SamStep74 GitHub: `{str(catalog['github_discovery']['owner_reported_mcp_available_on_samstep74_github']).lower()}`",
         f"- GitHub auth account: `{catalog['github_discovery']['auth_account']}`",
         f"- GitHub visible repo counts: `{catalog['github_discovery']['visible_repo_counts']}`",
+        f"- Live GitHub discovery artifact ready: `{str(catalog['github_discovery']['live_discovery_ready']).lower()}`",
+        f"- Live GitHub discovery artifact: `{catalog['github_discovery']['live_discovery_artifact_path']}`",
+        f"- Live GitHub repositories visible: `{live_summary.get('visible_repository_count', 0)}` total, SamStep74 `{live_summary.get('samstep74_visible_repository_count', 0)}`, Armosphera `{live_summary.get('armosphera_visible_repository_count', 0)}`.",
+        f"- Live GitHub MCP repo/path hits: repos `{live_summary.get('direct_mcp_repo_resolved_count', 0)}`, search `{live_summary.get('repo_search_mcp_hit_count', 0)}`, paths `{live_summary.get('path_probe_mcp_hit_count', 0)}`.",
+        f"- SamStep74 HayHashvapah candidates visible: `{catalog['github_discovery']['samstep74_hayhashvapah_candidate_count']}`",
+        f"- SamStep74 private HayHashvapah candidates visible: `{catalog['github_discovery']['samstep74_private_hayhashvapah_candidate_count']}`",
+        f"- SamStep74 private clone access available locally: `{str(catalog['github_discovery']['samstep74_private_clone_access_available']).lower()}`",
+        f"- SamStep74 exact MCP server path verified: `{str(catalog['github_discovery']['samstep74_exact_mcp_server_path_verified']).lower()}`",
+        f"- SamStep74 access-preflight repo: `{catalog['github_discovery']['samstep74_access_preflight_repo_ref']}`",
         f"- Private HayHashvapah MAX app repo discovered: `{str(catalog['github_discovery']['private_hayhashvapah_app_repo_discovered']).lower()}`",
         f"- Private HayHashvapah MAX app ref: `{catalog['github_discovery']['private_hayhashvapah_app_repo_ref']}`",
         f"- Private HayHashvapah runtime framework: `{catalog['github_discovery']['private_hayhashvapah_app_runtime_framework']}`",
@@ -1623,6 +1771,9 @@ def render_markdown(catalog: dict) -> str:
         f"- Discovery observed at: `{api_candidate['github_discovery_observed_at']}`",
         f"- Discovery auth account: `{api_candidate['github_discovery_auth_account']}`",
         f"- Discovery visible repo counts: `{api_candidate['github_discovery_visible_repo_counts']}`",
+        f"- Live discovery artifact: `{api_candidate['live_github_discovery_artifact_path']}`",
+        f"- Live discovery ready: `{str(api_candidate['live_github_discovery_ready']).lower()}`",
+        f"- Live discovery artifact SHA-256: `{api_candidate['live_github_discovery_artifact_sha256']}`",
         f"- Tree path count: `{api_candidate['tree_path_count']}`",
         f"- MCP code-hit count: `{api_candidate['mcp_code_hit_count']}`",
         f"- Proposed transport: `{api_candidate['proposed_transport']}`",
@@ -1693,7 +1844,22 @@ def render_markdown(catalog: dict) -> str:
         f"- Method: `{discovery['method']}`",
         f"- Auth account: `{discovery['auth_account']}`",
         f"- Visible repo counts: `{discovery['visible_repo_counts']}`",
-        f"- SamStep74 visible repo count: `{discovery['samstep74_visible_repo_count']}`",
+        f"- Live discovery artifact: `{discovery['live_discovery_artifact_path']}`",
+        f"- Live discovery artifact SHA-256: `{discovery['live_discovery_artifact_sha256']}`",
+        f"- Live discovery ready: `{str(discovery['live_discovery_ready']).lower()}`",
+        f"- Live discovery generated at: `{live_summary.get('generated_at', '')}`",
+        f"- Live visible repositories: `{live_summary.get('visible_repository_count', 0)}` total / `{live_summary.get('public_repository_count', 0)}` public / `{live_summary.get('private_repository_count', 0)}` private",
+        f"- Live SamStep74/Armosphera visible repositories: `{live_summary.get('samstep74_visible_repository_count', 0)}` / `{live_summary.get('armosphera_visible_repository_count', 0)}`",
+        f"- Live direct MCP repo probes resolved: `{live_summary.get('direct_mcp_repo_resolved_count', 0)}` / `{live_summary.get('direct_mcp_repo_probe_count', 0)}`",
+        f"- Live MCP search/path hits: `{live_summary.get('repo_search_mcp_hit_count', 0)}` / `{live_summary.get('path_probe_mcp_hit_count', 0)}`",
+        f"- Live HayHashvapah/invoice path hits: `{live_summary.get('path_probe_hayhash_or_invoice_hit_count', 0)}`",
+        f"- Live private app path/MCP counts: `{live_summary.get('private_hayhashvapah_app_total_path_count', 0)}` / `{live_summary.get('private_hayhashvapah_app_mcp_path_count', 0)}`",
+        f"- Live discovery recommended answer: {discovery['live_discovery_recommended_answer']}",
+        f"- SamStep74 HayHashvapah candidate count: `{discovery['samstep74_hayhashvapah_candidate_count']}`",
+        f"- SamStep74 private/public HayHashvapah candidate counts: `{discovery['samstep74_private_hayhashvapah_candidate_count']}` / `{discovery['samstep74_public_hayhashvapah_candidate_count']}`",
+        f"- SamStep74 access-preflight repo: [{discovery['samstep74_access_preflight_repo_ref']}]({discovery['samstep74_access_preflight_repo_url']})",
+        f"- SamStep74 private clone access available locally: `{str(discovery['samstep74_private_clone_access_available']).lower()}`",
+        f"- SamStep74 exact MCP server path verified: `{str(discovery['samstep74_exact_mcp_server_path_verified']).lower()}`",
         f"- Armosphera visible/private/public repo counts: `{discovery['armosphere_visible_repo_count']}` / `{discovery['armosphere_private_repo_count']}` / `{discovery['armosphere_public_repo_count']}`",
         f"- Fiscal engine repo discovered: `{str(discovery['fiscal_engine_repo_discovered']).lower()}`",
         f"- Fiscal engine repo: [{discovery['fiscal_engine_repo_ref']}]({discovery['fiscal_engine_repo_url']})",
@@ -1718,6 +1884,12 @@ def render_markdown(catalog: dict) -> str:
         f"- Access follow-up: {discovery['access_follow_up']}",
         f"- MCP server repo discovered: `{str(discovery['mcp_server_repo_discovered']).lower()}`",
         f"- Conclusion: {discovery['conclusion']}",
+        "",
+        "SamStep74 access-preflight notes:",
+        "",
+    ])
+    lines.extend(f"- {note}" for note in discovery["samstep74_access_preflight_notes"])
+    lines.extend([
         "",
         "Visible HayHashvapah surfaces:",
         "",

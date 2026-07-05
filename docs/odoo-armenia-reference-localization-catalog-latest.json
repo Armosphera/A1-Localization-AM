@@ -1,16 +1,22 @@
 {
   "schema": "odoo_armenia_reference_localization_catalog.v1",
-  "generated_at": "2026-07-05T05:16:57.451072+00:00",
+  "generated_at": "2026-07-05T18:01:17.502746+00:00",
   "summary": {
-    "reference_module_count": 6,
-    "reference_modules_present": 6,
-    "reference_manifests_present": 6,
-    "accounting_reference_count": 4,
-    "reference_template_module_count": 3,
-    "armenia_module_count": 5,
-    "armenia_modules_present": 5,
-    "alignment_passed_check_count": 14,
-    "alignment_check_count": 14,
+    "reference_module_count": 13,
+    "reference_modules_present": 13,
+    "reference_manifests_present": 13,
+    "accounting_reference_count": 5,
+    "reference_template_module_count": 4,
+    "armenia_module_count": 9,
+    "armenia_modules_present": 9,
+    "alignment_passed_check_count": 17,
+    "alignment_check_count": 17,
+    "reference_pattern_count": 6,
+    "ready_reference_pattern_count": 6,
+    "implemented_reference_pattern_count": 5,
+    "tracked_future_scope_pattern_count": 1,
+    "reference_pattern_module_link_count": 14,
+    "armenia_pattern_module_link_count": 8,
     "ready": true
   },
   "reference_modules": {
@@ -43,7 +49,367 @@
       "template_csv_files": {},
       "template_csv_count": 0,
       "template_methods": [],
+      "file_counts": {
+        "model_py": 3,
+        "wizard_py": 0,
+        "controller_py": 0,
+        "view_xml": 2,
+        "report_xml": 0,
+        "security_xml_csv": 0,
+        "data_xml_csv": 1,
+        "migration_py": 0,
+        "test_py": 0
+      },
       "test_file_count": 0
+    },
+    "l10n_fr_account": {
+      "module": "l10n_fr_account",
+      "path": "upstream/odoo/addons/l10n_fr_account",
+      "exists": true,
+      "source": "upstream",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "France - Accounting",
+        "countries": [
+          "fr"
+        ],
+        "version": "2.4",
+        "category": "Accounting/Localizations/Account Charts",
+        "depends": [
+          "base_iban",
+          "base_vat",
+          "account",
+          "account_edi_ubl_cii",
+          "l10n_fr"
+        ],
+        "auto_install": [
+          "account"
+        ],
+        "data": [
+          "data/account_chart_template_data.xml",
+          "data/account_data.xml",
+          "data/tax_report_data.xml",
+          "views/report_invoice.xml",
+          "wizard/account_fr_fec_export_wizard_view.xml",
+          "security/ir.model.access.csv",
+          "data/res.bank.csv"
+        ],
+        "post_init_hook": "_l10n_fr_post_init_hook",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {
+        "account.account-fr.csv": {
+          "exists": true,
+          "row_count": 652,
+          "headers": [
+            "id",
+            "name",
+            "code",
+            "account_type",
+            "tag_ids",
+            "reconcile",
+            "non_trade",
+            "name@fr",
+            "active"
+          ]
+        },
+        "account.fiscal.position-fr.csv": {
+          "exists": true,
+          "row_count": 5,
+          "headers": [
+            "id",
+            "sequence",
+            "name",
+            "auto_apply",
+            "vat_required",
+            "country_id",
+            "country_group_id",
+            "name@fr"
+          ]
+        },
+        "account.group-fr.csv": {
+          "exists": true,
+          "row_count": 182,
+          "headers": [
+            "id",
+            "code_prefix_start",
+            "name",
+            "name@fr"
+          ]
+        },
+        "account.tax-fr.csv": {
+          "exists": true,
+          "row_count": 304,
+          "headers": [
+            "id",
+            "name",
+            "description",
+            "invoice_label",
+            "amount",
+            "amount_type",
+            "sequence",
+            "type_tax_use",
+            "tax_scope",
+            "include_base_amount",
+            "tax_group_id",
+            "active",
+            "tax_exigibility",
+            "cash_basis_transition_account_id",
+            "repartition_line_ids/factor_percent",
+            "repartition_line_ids/repartition_type",
+            "repartition_line_ids/document_type",
+            "repartition_line_ids/account_id",
+            "repartition_line_ids/tag_ids",
+            "description@fr",
+            "price_include_override",
+            "fiscal_position_ids",
+            "original_tax_ids",
+            "invoice_legal_notes",
+            "ubl_cii_tax_category_code",
+            "ubl_cii_tax_exemption_reason_code"
+          ]
+        },
+        "account.tax.group-fr.csv": {
+          "exists": true,
+          "row_count": 6,
+          "headers": [
+            "id",
+            "name",
+            "country_id",
+            "tax_receivable_account_id",
+            "tax_payable_account_id",
+            "name@fr"
+          ]
+        }
+      },
+      "template_csv_count": 5,
+      "template_methods": [
+        {
+          "file": "models/template_fr.py",
+          "method": "_get_fr_template_data",
+          "template_code": "fr",
+          "target_model": "template_data"
+        },
+        {
+          "file": "models/template_fr.py",
+          "method": "_get_fr_res_company",
+          "template_code": "fr",
+          "target_model": "res.company"
+        },
+        {
+          "file": "models/template_fr.py",
+          "method": "_get_fr_account_journal",
+          "template_code": "fr",
+          "target_model": "account.journal"
+        },
+        {
+          "file": "models/template_fr.py",
+          "method": "_get_fr_account_account",
+          "template_code": "fr",
+          "target_model": "account.account"
+        },
+        {
+          "file": "models/template_mc.py",
+          "method": "_get_mc_template_data",
+          "template_code": "mc",
+          "target_model": "template_data"
+        }
+      ],
+      "file_counts": {
+        "model_py": 7,
+        "wizard_py": 2,
+        "controller_py": 0,
+        "view_xml": 1,
+        "report_xml": 0,
+        "security_xml_csv": 1,
+        "data_xml_csv": 11,
+        "migration_py": 4,
+        "test_py": 1
+      },
+      "test_file_count": 1
+    },
+    "l10n_fr_facturx_chorus_pro": {
+      "module": "l10n_fr_facturx_chorus_pro",
+      "path": "upstream/odoo/addons/l10n_fr_facturx_chorus_pro",
+      "exists": true,
+      "source": "upstream",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "France - BIS3 integration for Chorus Pro",
+        "countries": [
+          "fr"
+        ],
+        "version": "1.0",
+        "category": "Accounting/Localizations/EDI",
+        "depends": [
+          "account",
+          "account_edi_ubl_cii",
+          "l10n_fr_account"
+        ],
+        "auto_install": false,
+        "data": [
+          "views/account_move_views.xml",
+          "views/report_invoice.xml"
+        ],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "file_counts": {
+        "model_py": 3,
+        "wizard_py": 0,
+        "controller_py": 0,
+        "view_xml": 2,
+        "report_xml": 0,
+        "security_xml_csv": 0,
+        "data_xml_csv": 0,
+        "migration_py": 0,
+        "test_py": 2
+      },
+      "test_file_count": 2
+    },
+    "l10n_fr_pdp": {
+      "module": "l10n_fr_pdp",
+      "path": "upstream/odoo/addons/l10n_fr_pdp",
+      "exists": true,
+      "source": "upstream",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "France - E-Invoicing (Approved Platform)",
+        "countries": [],
+        "version": "",
+        "category": "Accounting/Localizations/EDI",
+        "depends": [
+          "l10n_fr_account",
+          "account_peppol_response",
+          "auth_totp_mail",
+          "iap"
+        ],
+        "auto_install": [
+          "l10n_fr_account",
+          "auth_totp_mail"
+        ],
+        "data": [
+          "data/ir_cron.xml",
+          "security/ir.model.access.csv",
+          "views/account_journal_dashboard_views.xml",
+          "views/account_move_views.xml",
+          "views/account_peppol_response_views.xml",
+          "views/l10n_fr_account_inherit.xml",
+          "views/pdp_flow_views.xml",
+          "views/pdp_send_wizard_views.xml",
+          "views/res_config_settings_views.xml",
+          "views/res_partner_views.xml",
+          "wizard/pdp_config_wizard.xml",
+          "wizard/pdp_registration_views.xml",
+          "wizard/pdp_response_wizard_views.xml"
+        ],
+        "post_init_hook": "_post_init_pdp",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "file_counts": {
+        "model_py": 14,
+        "wizard_py": 6,
+        "controller_py": 3,
+        "view_xml": 8,
+        "report_xml": 0,
+        "security_xml_csv": 1,
+        "data_xml_csv": 1,
+        "migration_py": 0,
+        "test_py": 5
+      },
+      "test_file_count": 5
+    },
+    "l10n_fr_pdp_pos": {
+      "module": "l10n_fr_pdp_pos",
+      "path": "upstream/odoo/addons/l10n_fr_pdp_pos",
+      "exists": true,
+      "source": "upstream",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "France - E-reporting for POS",
+        "countries": [],
+        "version": "1.0",
+        "category": "Accounting/Localizations/Reporting",
+        "depends": [
+          "l10n_fr_pdp",
+          "point_of_sale"
+        ],
+        "auto_install": true,
+        "data": [],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "file_counts": {
+        "model_py": 3,
+        "wizard_py": 0,
+        "controller_py": 0,
+        "view_xml": 0,
+        "report_xml": 0,
+        "security_xml_csv": 0,
+        "data_xml_csv": 0,
+        "migration_py": 0,
+        "test_py": 1
+      },
+      "test_file_count": 1
+    },
+    "l10n_fr_pos_cert": {
+      "module": "l10n_fr_pos_cert",
+      "path": "upstream/odoo/addons/l10n_fr_pos_cert",
+      "exists": true,
+      "source": "upstream",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "France - VAT Anti-Fraud Certification for Point of Sale (CGI 286 I-3 bis)",
+        "countries": [],
+        "version": "1.1",
+        "category": "Accounting/Localizations/Point of Sale",
+        "depends": [
+          "l10n_fr_account",
+          "point_of_sale"
+        ],
+        "auto_install": true,
+        "data": [
+          "views/pos_views.xml",
+          "views/account_sale_closure.xml",
+          "views/pos_inalterability_menuitem.xml",
+          "views/res_config_settings_views.xml",
+          "report/pos_hash_integrity.xml",
+          "data/account_sale_closure_cron.xml",
+          "security/ir.model.access.csv",
+          "security/account_closing_intercompany.xml"
+        ],
+        "post_init_hook": "_setup_inalterability",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "file_counts": {
+        "model_py": 5,
+        "wizard_py": 0,
+        "controller_py": 0,
+        "view_xml": 4,
+        "report_xml": 1,
+        "security_xml_csv": 2,
+        "data_xml_csv": 1,
+        "migration_py": 0,
+        "test_py": 4
+      },
+      "test_file_count": 4
     },
     "l10n_de": {
       "module": "l10n_de",
@@ -283,6 +649,17 @@
           "target_model": "account.account"
         }
       ],
+      "file_counts": {
+        "model_py": 10,
+        "wizard_py": 0,
+        "controller_py": 0,
+        "view_xml": 2,
+        "report_xml": 0,
+        "security_xml_csv": 0,
+        "data_xml_csv": 9,
+        "migration_py": 3,
+        "test_py": 2
+      },
       "test_file_count": 2
     },
     "l10n_sa": {
@@ -418,6 +795,17 @@
           "target_model": "account.account"
         }
       ],
+      "file_counts": {
+        "model_py": 4,
+        "wizard_py": 3,
+        "controller_py": 0,
+        "view_xml": 3,
+        "report_xml": 0,
+        "security_xml_csv": 0,
+        "data_xml_csv": 8,
+        "migration_py": 3,
+        "test_py": 1
+      },
       "test_file_count": 1
     },
     "l10n_sa_edi": {
@@ -478,7 +866,94 @@
           "target_model": "account.tax"
         }
       ],
+      "file_counts": {
+        "model_py": 14,
+        "wizard_py": 2,
+        "controller_py": 0,
+        "view_xml": 7,
+        "report_xml": 0,
+        "security_xml_csv": 1,
+        "data_xml_csv": 4,
+        "migration_py": 1,
+        "test_py": 2
+      },
       "test_file_count": 2
+    },
+    "l10n_sa_edi_pos": {
+      "module": "l10n_sa_edi_pos",
+      "path": "upstream/odoo/addons/l10n_sa_edi_pos",
+      "exists": true,
+      "source": "upstream",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Saudi Arabia - E-invoicing (Simplified)",
+        "countries": [
+          "sa"
+        ],
+        "version": "0.2",
+        "category": "Accounting/Localizations/EDI",
+        "depends": [
+          "l10n_sa_pos",
+          "l10n_sa_edi"
+        ],
+        "auto_install": false,
+        "data": [],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "file_counts": {
+        "model_py": 7,
+        "wizard_py": 0,
+        "controller_py": 0,
+        "view_xml": 0,
+        "report_xml": 0,
+        "security_xml_csv": 0,
+        "data_xml_csv": 0,
+        "migration_py": 0,
+        "test_py": 1
+      },
+      "test_file_count": 1
+    },
+    "l10n_sa_pos": {
+      "module": "l10n_sa_pos",
+      "path": "upstream/odoo/addons/l10n_sa_pos",
+      "exists": true,
+      "source": "upstream",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Saudi Arabia - Point of Sale",
+        "countries": [],
+        "version": "",
+        "category": "Accounting/Localizations/Point of Sale",
+        "depends": [
+          "l10n_gcc_pos",
+          "l10n_sa"
+        ],
+        "auto_install": true,
+        "data": [],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "file_counts": {
+        "model_py": 3,
+        "wizard_py": 0,
+        "controller_py": 0,
+        "view_xml": 0,
+        "report_xml": 0,
+        "security_xml_csv": 0,
+        "data_xml_csv": 0,
+        "migration_py": 0,
+        "test_py": 1
+      },
+      "test_file_count": 1
     },
     "l10n_sa_withholding_tax": {
       "module": "l10n_sa_withholding_tax",
@@ -506,6 +981,17 @@
       "template_csv_files": {},
       "template_csv_count": 0,
       "template_methods": [],
+      "file_counts": {
+        "model_py": 0,
+        "wizard_py": 0,
+        "controller_py": 0,
+        "view_xml": 0,
+        "report_xml": 0,
+        "security_xml_csv": 0,
+        "data_xml_csv": 0,
+        "migration_py": 0,
+        "test_py": 0
+      },
       "test_file_count": 0
     },
     "l10n_gcc_invoice": {
@@ -534,6 +1020,17 @@
       "template_csv_files": {},
       "template_csv_count": 0,
       "template_methods": [],
+      "file_counts": {
+        "model_py": 5,
+        "wizard_py": 0,
+        "controller_py": 0,
+        "view_xml": 2,
+        "report_xml": 0,
+        "security_xml_csv": 0,
+        "data_xml_csv": 0,
+        "migration_py": 0,
+        "test_py": 1
+      },
       "test_file_count": 1
     }
   },
@@ -550,7 +1047,7 @@
         "countries": [
           "am"
         ],
-        "version": "0.2.5",
+        "version": "0.2.6",
         "category": "Accounting/Localizations/Account Charts",
         "depends": [
           "account"
@@ -562,8 +1059,10 @@
           "data/account_data.xml",
           "data/tax_report_mappings.xml",
           "data/chart_approval_packets.xml",
+          "data/identity_validation_rules.xml",
           "security/ir.model.access.csv",
           "views/chart_source_views.xml",
+          "views/identity_validation_views.xml",
           "wizard/chart_source_import_wizard_views.xml"
         ],
         "post_init_hook": "",
@@ -660,7 +1159,18 @@
           "target_model": "account.journal"
         }
       ],
-      "test_file_count": 3
+      "file_counts": {
+        "model_py": 8,
+        "wizard_py": 2,
+        "controller_py": 0,
+        "view_xml": 2,
+        "report_xml": 0,
+        "security_xml_csv": 1,
+        "data_xml_csv": 9,
+        "migration_py": 0,
+        "test_py": 4
+      },
+      "test_file_count": 4
     },
     "l10n_am_tax": {
       "module": "l10n_am_tax",
@@ -695,6 +1205,17 @@
       "template_csv_files": {},
       "template_csv_count": 0,
       "template_methods": [],
+      "file_counts": {
+        "model_py": 3,
+        "wizard_py": 4,
+        "controller_py": 0,
+        "view_xml": 1,
+        "report_xml": 3,
+        "security_xml_csv": 1,
+        "data_xml_csv": 0,
+        "migration_py": 0,
+        "test_py": 3
+      },
       "test_file_count": 3
     },
     "l10n_am_einvoice": {
@@ -707,7 +1228,7 @@
         "error": "",
         "name": "Armenia - E-Invoice (UBL 2.1)",
         "countries": [],
-        "version": "0.1.13",
+        "version": "0.1.16",
         "category": "Accounting/Localizations",
         "depends": [
           "l10n_am",
@@ -728,6 +1249,17 @@
       "template_csv_files": {},
       "template_csv_count": 0,
       "template_methods": [],
+      "file_counts": {
+        "model_py": 4,
+        "wizard_py": 2,
+        "controller_py": 0,
+        "view_xml": 1,
+        "report_xml": 2,
+        "security_xml_csv": 1,
+        "data_xml_csv": 1,
+        "migration_py": 0,
+        "test_py": 4
+      },
       "test_file_count": 4
     },
     "l10n_am_external_finance": {
@@ -740,7 +1272,7 @@
         "error": "",
         "name": "Armenia - External Finance Import",
         "countries": [],
-        "version": "0.41.0",
+        "version": "0.46.3",
         "category": "Accounting/Localizations",
         "depends": [
           "l10n_am",
@@ -755,7 +1287,9 @@
           "data/source_onboarding_packages.xml",
           "data/source_profiles.xml",
           "data/adapter_contracts.xml",
+          "data/opening_statement_cases.xml",
           "data/private_export_receipts.xml",
+          "data/private_export_receipt_refresh.xml",
           "data/private_export_receipt_links.xml",
           "data/cron_data.xml",
           "wizard/source_answer_import_wizard_views.xml",
@@ -765,6 +1299,7 @@
           "wizard/file_pair_preflight_wizard_views.xml",
           "wizard/file_pair_import_wizard_views.xml",
           "wizard/private_export_receipt_import_wizard_views.xml",
+          "wizard/public_receipt_validation_import_wizard_views.xml",
           "wizard/general_ledger_import_wizard_views.xml",
           "wizard/trial_balance_import_wizard_views.xml",
           "views/external_finance_views.xml"
@@ -775,7 +1310,18 @@
       "template_csv_files": {},
       "template_csv_count": 0,
       "template_methods": [],
-      "test_file_count": 18
+      "file_counts": {
+        "model_py": 2,
+        "wizard_py": 11,
+        "controller_py": 0,
+        "view_xml": 1,
+        "report_xml": 0,
+        "security_xml_csv": 1,
+        "data_xml_csv": 10,
+        "migration_py": 0,
+        "test_py": 19
+      },
+      "test_file_count": 19
     },
     "l10n_am_ai": {
       "module": "l10n_am_ai",
@@ -787,7 +1333,7 @@
         "error": "",
         "name": "Armenia - Accounting and Tax AI",
         "countries": [],
-        "version": "0.9.0",
+        "version": "0.9.2",
         "category": "Accounting/Localizations",
         "depends": [
           "l10n_am",
@@ -809,7 +1355,201 @@
       "template_csv_files": {},
       "template_csv_count": 0,
       "template_methods": [],
+      "file_counts": {
+        "model_py": 5,
+        "wizard_py": 0,
+        "controller_py": 2,
+        "view_xml": 1,
+        "report_xml": 0,
+        "security_xml_csv": 1,
+        "data_xml_csv": 5,
+        "migration_py": 0,
+        "test_py": 9
+      },
       "test_file_count": 9
+    },
+    "l10n_am_bank_import": {
+      "module": "l10n_am_bank_import",
+      "path": "custom-addons/l10n_am_bank_import",
+      "exists": true,
+      "source": "custom",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Armenia - Bank Statement Import",
+        "countries": [],
+        "version": "0.1.1",
+        "category": "Accounting/Localizations",
+        "depends": [
+          "l10n_am",
+          "l10n_am_external_finance",
+          "account"
+        ],
+        "auto_install": false,
+        "data": [
+          "security/ir.model.access.csv",
+          "data/bank_statement_profiles.xml",
+          "views/bank_statement_views.xml",
+          "wizard/bank_statement_import_wizard_views.xml"
+        ],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "file_counts": {
+        "model_py": 2,
+        "wizard_py": 2,
+        "controller_py": 0,
+        "view_xml": 1,
+        "report_xml": 0,
+        "security_xml_csv": 1,
+        "data_xml_csv": 1,
+        "migration_py": 0,
+        "test_py": 3
+      },
+      "test_file_count": 3
+    },
+    "l10n_am_release": {
+      "module": "l10n_am_release",
+      "path": "custom-addons/l10n_am_release",
+      "exists": true,
+      "source": "custom",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Armenia - Release Manifest & Project Health",
+        "countries": [],
+        "version": "0.1.0",
+        "category": "Accounting/Localizations",
+        "depends": [
+          "l10n_am",
+          "l10n_am_external_finance",
+          "l10n_am_ai",
+          "l10n_am_bank_import",
+          "l10n_am_tax",
+          "l10n_am_einvoice"
+        ],
+        "auto_install": false,
+        "data": [
+          "security/ir.model.access.csv",
+          "views/release_views.xml",
+          "wizard/release_snapshot_wizard_views.xml"
+        ],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "file_counts": {
+        "model_py": 2,
+        "wizard_py": 2,
+        "controller_py": 0,
+        "view_xml": 1,
+        "report_xml": 0,
+        "security_xml_csv": 1,
+        "data_xml_csv": 0,
+        "migration_py": 0,
+        "test_py": 1
+      },
+      "test_file_count": 1
+    },
+    "l10n_am_oc": {
+      "module": "l10n_am_oc",
+      "path": "custom-addons/l10n_am_oc",
+      "exists": true,
+      "source": "custom",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Armenia - Operator Checklist",
+        "countries": [],
+        "version": "0.40.9",
+        "category": "Accounting/Localizations",
+        "depends": [
+          "l10n_am",
+          "l10n_am_external_finance",
+          "l10n_am_ai",
+          "l10n_am_tax",
+          "l10n_am_einvoice"
+        ],
+        "auto_install": false,
+        "data": [
+          "security/ir.model.access.csv",
+          "data/operator_checklist_items.xml",
+          "data/recommended_answer_evidence.xml",
+          "data/github_product_research_backlog.xml",
+          "data/goal_recommended_answers.xml",
+          "data/objective_completion_gaps.xml",
+          "data/remaining_blocker_resolutions.xml",
+          "views/operator_checklist_views.xml"
+        ],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "file_counts": {
+        "model_py": 2,
+        "wizard_py": 0,
+        "controller_py": 0,
+        "view_xml": 1,
+        "report_xml": 0,
+        "security_xml_csv": 1,
+        "data_xml_csv": 6,
+        "migration_py": 0,
+        "test_py": 1
+      },
+      "test_file_count": 1
+    },
+    "l10n_am_demo": {
+      "module": "l10n_am_demo",
+      "path": "custom-addons/l10n_am_demo",
+      "exists": true,
+      "source": "custom",
+      "manifest": {
+        "exists": true,
+        "error": "",
+        "name": "Armenia - End-to-End Demo",
+        "countries": [],
+        "version": "0.1.0",
+        "category": "Accounting/Localizations",
+        "depends": [
+          "l10n_am",
+          "l10n_am_external_finance",
+          "l10n_am_ai",
+          "l10n_am_bank_import",
+          "l10n_am_tax",
+          "l10n_am_einvoice",
+          "l10n_am_release"
+        ],
+        "auto_install": false,
+        "data": [
+          "security/ir.model.access.csv",
+          "views/demo_run_views.xml",
+          "wizard/run_demo_wizard_views.xml"
+        ],
+        "post_init_hook": "",
+        "license": "LGPL-3"
+      },
+      "template_csv_files": {},
+      "template_csv_count": 0,
+      "template_methods": [],
+      "file_counts": {
+        "model_py": 2,
+        "wizard_py": 2,
+        "controller_py": 0,
+        "view_xml": 1,
+        "report_xml": 0,
+        "security_xml_csv": 1,
+        "data_xml_csv": 3,
+        "migration_py": 0,
+        "test_py": 1
+      },
+      "test_file_count": 1
     }
   },
   "alignment": {
@@ -897,12 +1637,198 @@
         "status": "pass",
         "passed": true,
         "detail": "AI/RAG copilot lane is separate from base accounting localization."
+      },
+      {
+        "name": "bank_import_split_from_accounting",
+        "status": "pass",
+        "passed": true,
+        "detail": "Bank import lane is separate from base accounting localization."
+      },
+      {
+        "name": "release_governance_split_from_accounting",
+        "status": "pass",
+        "passed": true,
+        "detail": "Release manifest and project health lane is separate from base accounting localization."
+      },
+      {
+        "name": "operator_governance_split_from_accounting",
+        "status": "pass",
+        "passed": true,
+        "detail": "Operator checklist and approval-gate lane is separate from base accounting localization."
       }
     ],
-    "passed_check_count": 14,
-    "check_count": 14,
+    "passed_check_count": 17,
+    "check_count": 17,
     "ready": true
   },
+  "reference_patterns": {
+    "patterns": [
+      {
+        "key": "country_chart_template_package",
+        "label": "Country chart template package",
+        "reference_modules": [
+          "l10n_fr_account",
+          "l10n_de",
+          "l10n_sa"
+        ],
+        "armenia_modules": [
+          "l10n_am"
+        ],
+        "armenia_status": "implemented_review_only",
+        "decision": "Keep the Armenian numbered chart in the base localization module, with production replacement blocked by accountant approval.",
+        "evidence_expectation": "country metadata, account dependency, auto-install, chart template decorator, account/tax/group/fiscal-position CSVs",
+        "reference_module_count": 3,
+        "armenia_module_count": 1,
+        "missing_reference_modules": [],
+        "missing_armenia_modules": [],
+        "reference_test_file_count": 4,
+        "armenia_test_file_count": 4,
+        "ready": true
+      },
+      {
+        "key": "edi_and_tax_authority_split",
+        "label": "EDI and tax-authority connector split",
+        "reference_modules": [
+          "l10n_fr_pdp",
+          "l10n_fr_facturx_chorus_pro",
+          "l10n_sa_edi"
+        ],
+        "armenia_modules": [
+          "l10n_am_einvoice"
+        ],
+        "armenia_status": "implemented_review_only",
+        "decision": "Keep HayHashvapah/TaxService connector work in a separate e-invoice add-on with dry-run/audit-only surfaces.",
+        "evidence_expectation": "separate EDI module, connector views/wizards, schema-backed contracts, no live TaxService/SRC calls without CPA/SRC approval",
+        "reference_module_count": 3,
+        "armenia_module_count": 1,
+        "missing_reference_modules": [],
+        "missing_armenia_modules": [],
+        "reference_test_file_count": 9,
+        "armenia_test_file_count": 4,
+        "ready": true
+      },
+      {
+        "key": "pos_localization_extension",
+        "label": "POS localization extension",
+        "reference_modules": [
+          "l10n_fr_pos_cert",
+          "l10n_sa_pos",
+          "l10n_sa_edi_pos"
+        ],
+        "armenia_modules": [
+          "l10n_am_demo"
+        ],
+        "armenia_status": "tracked_future_scope",
+        "decision": "Track POS certification and ZATCA POS patterns as future Armenia scope; do not add POS compliance until requirements are approved.",
+        "evidence_expectation": "reference POS add-ons remain split from base accounting; Armenia demo stays non-production",
+        "reference_module_count": 3,
+        "armenia_module_count": 1,
+        "missing_reference_modules": [],
+        "missing_armenia_modules": [],
+        "reference_test_file_count": 6,
+        "armenia_test_file_count": 1,
+        "ready": true
+      },
+      {
+        "key": "withholding_tax_extension",
+        "label": "Withholding tax extension",
+        "reference_modules": [
+          "l10n_sa_withholding_tax"
+        ],
+        "armenia_modules": [
+          "l10n_am_tax"
+        ],
+        "armenia_status": "implemented_review_only",
+        "decision": "Keep Armenian employee withholding and tax-report rows in the tax add-on, with CPA/SRC approval still blocking production.",
+        "evidence_expectation": "tax add-on exists, tax reports remain draft/audit-only, no filing or posting side effects",
+        "reference_module_count": 1,
+        "armenia_module_count": 1,
+        "missing_reference_modules": [],
+        "missing_armenia_modules": [],
+        "reference_test_file_count": 0,
+        "armenia_test_file_count": 3,
+        "ready": true
+      },
+      {
+        "key": "accounting_export_import_bridge",
+        "label": "Accounting export/import bridge",
+        "reference_modules": [
+          "l10n_fr_account",
+          "l10n_de"
+        ],
+        "armenia_modules": [
+          "l10n_am_external_finance",
+          "l10n_am_bank_import"
+        ],
+        "armenia_status": "implemented_review_only",
+        "decision": "Use a no-posting external TB/GL source-of-record lane and bank-import lane instead of mutating Odoo journals for imported evidence.",
+        "evidence_expectation": "external finance and bank import add-ons exist; private TB/GL data remains outside public artifacts until reviewed",
+        "reference_module_count": 2,
+        "armenia_module_count": 2,
+        "missing_reference_modules": [],
+        "missing_armenia_modules": [],
+        "reference_test_file_count": 3,
+        "armenia_test_file_count": 22,
+        "ready": true
+      },
+      {
+        "key": "release_and_operator_governance",
+        "label": "Release and operator governance",
+        "reference_modules": [
+          "l10n_fr_pos_cert",
+          "l10n_sa_edi"
+        ],
+        "armenia_modules": [
+          "l10n_am_release",
+          "l10n_am_oc"
+        ],
+        "armenia_status": "implemented_review_only",
+        "decision": "Use explicit release snapshots, cutover queues, and operator evidence gates before any production activation.",
+        "evidence_expectation": "release and operator modules exist, blocked gates remain visible, and no gate can be cleared by delegated recommendations alone",
+        "reference_module_count": 2,
+        "armenia_module_count": 2,
+        "missing_reference_modules": [],
+        "missing_armenia_modules": [],
+        "reference_test_file_count": 6,
+        "armenia_test_file_count": 2,
+        "ready": true
+      }
+    ],
+    "pattern_count": 6,
+    "ready_pattern_count": 6,
+    "implemented_pattern_count": 5,
+    "tracked_future_scope_count": 1,
+    "reference_module_link_count": 14,
+    "armenia_module_link_count": 8,
+    "ready": true
+  },
+  "official_reference_docs": [
+    {
+      "key": "odoo_19_accounting_localization_developer",
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/accounting_localization.html",
+      "scope": "Chart templates, taxes, fiscal positions, tax reports, and localization module construction."
+    },
+    {
+      "key": "odoo_19_fiscal_localizations",
+      "url": "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations.html",
+      "scope": "Fiscal localization package behavior and warning that package changes are constrained after posted entries."
+    },
+    {
+      "key": "odoo_19_france",
+      "url": "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/france.html",
+      "scope": "France localization, e-invoicing, and FEC import/export context."
+    },
+    {
+      "key": "odoo_19_germany",
+      "url": "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/germany.html",
+      "scope": "Germany localization and DATEV export pattern."
+    },
+    {
+      "key": "odoo_19_saudi_arabia",
+      "url": "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/saudi_arabia.html",
+      "scope": "Saudi ZATCA sandbox, simulation, and production-mode pattern."
+    }
+  ],
   "safety": {
     "filesystem_only": true,
     "mutates_upstream": false,

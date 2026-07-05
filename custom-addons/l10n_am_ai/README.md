@@ -2,7 +2,7 @@
 
 This add-on is the open-source fallback when Odoo Enterprise AI is unavailable.
 
-Status: 0.9.0. Adds the installed read-only Community RAG Activation Queue, joining the four Armenian source-policy rows, ATE-2 embedding candidate, Armenian generation candidate, dedicated Community RAG provider policy, and synthetic RAG proof into one no-crawl/no-model-call development queue. Carries Sam's recommended Community RAG source-policy answer into installed Odoo data as metadata-only owner approval for the four public Armenian source domains. Approved source/backend metadata can make policy packets ready without crawling, indexing, calling models, storing credentials, or mutating accounting records. Real public-domain ingestion and production use remain approval-blocked.
+Status: 0.9.2. Adds the installed read-only Community RAG Activation Queue, joining the four Armenian source-policy rows, ATE-2 embedding candidate, Armenian generation candidate, dedicated Community RAG provider policy, and synthetic RAG proof into one no-crawl/no-model-call development queue. Carries Sam's recommended Community RAG source-policy answer into installed Odoo data as metadata-only owner approval for the four public Armenian source domains. Copilot requests can navigate directly to the Community RAG queue and guardrail proof list without creating records, crawling, indexing, calling models, storing credentials, or mutating accounting records. Approved source/backend metadata can make policy packets ready without crawling, indexing, calling models, storing credentials, or mutating accounting records. Real public-domain ingestion and production use remain approval-blocked.
 
 Initial policy:
 
@@ -31,7 +31,7 @@ Installed gates:
 - `tools/odoo_ai_copilot_path_review_package.py` renders the no-activation owner/provider choice package across Enterprise bridge, Community ATE-2/Tweeties RAG fallback, and hybrid review.
 - `tools/odoo_rag_source_discovery_catalog.py` performs live metadata-only homepage, safe URL-variant, and robots.txt discovery for `arlis.am`, `petekamutner.am`, `datalex.am`, and `accountant.am`; it stores status/header/title/robots signals only and discards response bodies.
 - `Readiness Checks` verify that at least one approved RAG source, one approved embedding backend, and one approved generation backend exist before activation.
-- `Copilot Requests` capture advisory questions and prepare blocked/ready policy packets from approved source/backend/memory state.
+- `Copilot Requests` capture advisory questions, prepare blocked/ready policy packets from approved source/backend/memory state, and open the Community RAG activation queue plus guardrail proof list as no-op navigation actions.
 - `Provider Policies` evaluate Enterprise bridge and Community RAG activation readiness without storing credentials or executing calls.
 - `Copilot Guardrail Proofs` create a temporary Armenian copilot request, prove it either blocks before approval or becomes activation-ready after approved metadata, confirm official source ordering, then delete the request.
 - `Odoo Online Provider` proxy tests exercise the Enterprise bridge payload with `tools_enabled = false` and `sources = l10n_am_ai` through a mocked HTTP call only.

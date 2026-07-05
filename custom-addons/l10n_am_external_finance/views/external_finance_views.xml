@@ -539,6 +539,8 @@
                     <field name="import_mode"/>
                     <field name="request_status"/>
                     <field name="production_status"/>
+                    <field name="recommended_period_label"/>
+                    <field name="recommended_period_end"/>
                     <field name="trial_balance_required_header_count"/>
                     <field name="general_ledger_required_header_count"/>
                     <field name="required_file_count"/>
@@ -590,8 +592,23 @@
                         <group string="Source-System File Contract">
                             <field name="trial_balance_filename_pattern"/>
                             <field name="general_ledger_filename_pattern"/>
+                            <field name="trial_balance_recommended_file_name"/>
+                            <field name="general_ledger_recommended_file_name"/>
                             <field name="trial_balance_required_header_count"/>
                             <field name="general_ledger_required_header_count"/>
+                        </group>
+                        <group string="Recommended Pilot Period">
+                            <group>
+                                <field name="pilot_period_recommendation_path"/>
+                                <field name="recommended_period_policy"/>
+                                <field name="recommended_period_status"/>
+                                <field name="recommended_period_label"/>
+                            </group>
+                            <group>
+                                <field name="recommended_period_start"/>
+                                <field name="recommended_period_end"/>
+                            </group>
+                            <field name="period_prefilled_private_preflight_command"/>
                         </group>
                         <group string="No Import Or Private Data">
                             <field name="stores_source_rows"/>
@@ -649,12 +666,18 @@
                     <field name="source_family"/>
                     <field name="import_mode"/>
                     <field name="receipt_status"/>
+                    <field name="recommended_period_label"/>
+                    <field name="recommended_period_end"/>
                     <field name="private_evidence_directory_status"/>
                     <field name="private_evidence_directory_file_count"/>
                     <field name="canonical_trial_balance_candidate_count"/>
                     <field name="canonical_general_ledger_candidate_count"/>
                     <field name="supplied_file_count"/>
                     <field name="missing_file_count"/>
+                    <field name="public_receipt_bridge_status"/>
+                    <field name="public_receipt_validation_route_status"/>
+                    <field name="public_validation_import_status"/>
+                    <field name="public_validation_missing_value_count"/>
                     <field name="header_ready_count"/>
                     <field name="sample_ready_count"/>
                     <field name="can_proceed_to_guarded_import_review"/>
@@ -684,6 +707,9 @@
                         <button name="action_open_private_preflight_import_wizard"
                                 type="object"
                                 string="Import Private Preflight JSON"/>
+                        <button name="action_open_public_validation_import_wizard"
+                                type="object"
+                                string="Import Public Validation JSON"/>
                         <button name="action_open_private_export_request_lines"
                                 type="object"
                                 string="Open File Requests"/>
@@ -709,6 +735,9 @@
                             </group>
                             <group>
                                 <field name="receipt_status"/>
+                                <field name="recommended_period_label"/>
+                                <field name="recommended_period_start"/>
+                                <field name="recommended_period_end"/>
                                 <field name="required_file_count"/>
                                 <field name="supplied_file_count"/>
                                 <field name="missing_file_count"/>
@@ -750,6 +779,8 @@
                                 <list create="0" edit="0" delete="0">
                                     <field name="import_kind"/>
                                     <field name="expected_file_name_pattern"/>
+                                    <field name="expected_file_name"/>
+                                    <field name="recommended_period_label"/>
                                     <field name="required_header_count"/>
                                     <field name="slot_status"/>
                                     <field name="line_next_action_code"/>
@@ -780,6 +811,54 @@
                             <field name="preflight_markdown_path"/>
                             <field name="private_evidence_location"/>
                             <field name="private_preflight_command_template"/>
+                        </group>
+                        <group string="Recommended Pilot Period">
+                            <group>
+                                <field name="pilot_period_recommendation_path"/>
+                                <field name="recommended_period_policy"/>
+                                <field name="recommended_period_status"/>
+                                <field name="recommended_period_label"/>
+                                <field name="recommended_period_start"/>
+                                <field name="recommended_period_end"/>
+                            </group>
+                            <group>
+                                <field name="trial_balance_recommended_file_name"/>
+                                <field name="general_ledger_recommended_file_name"/>
+                            </group>
+                            <field name="period_prefilled_private_preflight_command"/>
+                        </group>
+                        <group string="Public Aggregate Receipt Route">
+                            <field name="public_receipt_bridge_path"/>
+                            <field name="public_receipt_bridge_markdown_path"/>
+                            <field name="public_receipt_validation_path"/>
+                            <field name="public_receipt_validation_markdown_path"/>
+                            <field name="public_receipt_validation_command_template"/>
+                            <field name="public_receipt_bridge_status"/>
+                            <field name="public_receipt_validation_route_status"/>
+                            <field name="public_receipt_route_next_action"/>
+                        </group>
+                        <group string="Public Validation Intake">
+                            <group>
+                                <field name="public_validation_import_status"/>
+                                <field name="public_validation_status_code"/>
+                                <field name="public_validation_payload_hash"/>
+                                <field name="public_validation_validated_at"/>
+                            </group>
+                            <group>
+                                <field name="public_validation_receipt_count"/>
+                                <field name="public_validation_matched_receipt_count"/>
+                                <field name="public_validation_blocked_gate_count"/>
+                                <field name="public_validation_expected_field_count"/>
+                                <field name="public_validation_filled_field_count"/>
+                                <field name="public_validation_missing_value_count"/>
+                                <field name="public_validation_unknown_field_count"/>
+                                <field name="public_validation_unsafe_key_count"/>
+                                <field name="public_validation_ready_bundle_count"/>
+                                <field name="public_validation_clearable_gate_count"/>
+                                <field name="public_validation_production_ready"/>
+                            </group>
+                            <field name="public_validation_next_action"/>
+                            <field name="public_validation_safety_message"/>
                         </group>
                         <group string="Readiness Flags">
                             <field name="can_import_now"/>
@@ -822,10 +901,19 @@
                     <field name="receipt_status"/>
                     <field name="private_evidence_directory_status"/>
                     <field name="private_evidence_directory_next_action_code"/>
+                    <field name="public_receipt_bridge_status"/>
+                    <field name="public_receipt_validation_route_status"/>
+                    <field name="public_validation_import_status"/>
+                    <field name="public_validation_status_code"/>
                     <field name="source_family"/>
                     <filter name="pending_exports" string="Pending Exports" domain="[('receipt_status', '=', 'waiting_for_private_exports')]"/>
                     <filter name="directory_waiting_files" string="Directory Waiting Files" domain="[('private_evidence_directory_status', '=', 'waiting_for_canonical_pair_files')]"/>
                     <filter name="directory_pair_candidates" string="Directory Pair Candidates" domain="[('canonical_pair_candidate_ready', '=', True)]"/>
+                    <filter name="public_receipt_route_waiting" string="Receipt Route Waiting" domain="[('public_receipt_validation_route_status', '=', 'waiting_for_private_preflight')]"/>
+                    <filter name="public_receipt_route_ready" string="Receipt Route Ready" domain="[('public_receipt_validation_route_status', '=', 'run_public_bridge_validation')]"/>
+                    <filter name="public_validation_waiting" string="Validation Waiting" domain="[('public_validation_import_status', '=', 'waiting_for_public_validation')]"/>
+                    <filter name="public_validation_imported" string="Validation Imported" domain="[('public_validation_import_status', 'in', ['public_validation_missing_values', 'public_validation_ready_for_review'])]"/>
+                    <filter name="public_validation_invalid" string="Validation Invalid" domain="[('public_validation_import_status', '=', 'public_validation_invalid')]"/>
                     <filter name="ready_for_review" string="Ready for Review" domain="[('can_proceed_to_guarded_import_review', '=', True)]"/>
                     <filter name="active" string="Active" domain="[('active', '=', True)]"/>
                     <group name="groupby">
@@ -833,6 +921,8 @@
                         <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
                         <filter name="group_status" string="Status" context="{'group_by': 'receipt_status'}"/>
                         <filter name="group_directory_status" string="Directory Status" context="{'group_by': 'private_evidence_directory_status'}"/>
+                        <filter name="group_public_receipt_route" string="Receipt Route" context="{'group_by': 'public_receipt_validation_route_status'}"/>
+                        <filter name="group_public_validation" string="Public Validation" context="{'group_by': 'public_validation_import_status'}"/>
                         <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
                     </group>
                 </search>
@@ -849,6 +939,8 @@
                     <field name="profile_id"/>
                     <field name="import_kind"/>
                     <field name="expected_file_name_pattern"/>
+                    <field name="expected_file_name"/>
+                    <field name="recommended_period_label"/>
                     <field name="required_header_count"/>
                     <field name="receipt_status"/>
                     <field name="slot_status"/>
@@ -875,6 +967,17 @@
                         <button name="action_open_source_profile"
                                 type="object"
                                 string="Open Source Profile"/>
+                        <button name="action_open_pair_readiness"
+                                type="object"
+                                string="Open Pair Readiness"/>
+                        <button name="action_open_pair_preflight_wizard"
+                                type="object"
+                                string="Preflight TB/GL Pair"
+                                invisible="not safe_to_open_pair_preflight"/>
+                        <button name="action_open_pair_import_wizard"
+                                type="object"
+                                string="Import TB/GL Pair"
+                                invisible="not safe_to_open_pair_import"/>
                     </header>
                     <sheet>
                         <group>
@@ -890,6 +993,10 @@
                                 <field name="import_mode"/>
                                 <field name="import_kind"/>
                                 <field name="expected_file_name_pattern"/>
+                                <field name="expected_file_name"/>
+                                <field name="recommended_period_label"/>
+                                <field name="recommended_period_start"/>
+                                <field name="recommended_period_end"/>
                                 <field name="required_header_count"/>
                                 <field name="requires_closed_period"/>
                             </group>
@@ -998,6 +1105,8 @@
                     <field name="receipt_status"/>
                     <field name="receipt_next_action_code"/>
                     <field name="pair_next_action_code"/>
+                    <field name="recommended_period_label"/>
+                    <field name="recommended_period_end"/>
                     <field name="private_evidence_directory_status"/>
                     <field name="private_evidence_directory_file_count"/>
                     <field name="canonical_trial_balance_candidate_count"/>
@@ -1006,6 +1115,10 @@
                     <field name="private_file_request_count"/>
                     <field name="pending_file_request_count"/>
                     <field name="ready_file_request_count"/>
+                    <field name="public_receipt_bridge_status"/>
+                    <field name="public_receipt_validation_route_status"/>
+                    <field name="public_validation_import_status"/>
+                    <field name="public_validation_missing_value_count"/>
                     <field name="supplied_file_count"/>
                     <field name="missing_file_count"/>
                     <field name="safe_to_open_pair_preflight"/>
@@ -1048,12 +1161,19 @@
                                 <field name="receipt_status"/>
                                 <field name="receipt_next_action_code"/>
                                 <field name="pair_next_action_code"/>
+                                <field name="recommended_period_label"/>
+                                <field name="recommended_period_start"/>
+                                <field name="recommended_period_end"/>
                                 <field name="freshness_status"/>
                                 <field name="reporting_readiness_status"/>
                                 <field name="reporting_ready"/>
                             </group>
                         </group>
                         <group string="Private Export Files">
+                            <group>
+                                <field name="trial_balance_recommended_file_name"/>
+                                <field name="general_ledger_recommended_file_name"/>
+                            </group>
                             <group>
                                 <field name="required_file_count"/>
                                 <field name="supplied_file_count"/>
@@ -1096,6 +1216,25 @@
                                 <field name="pair_next_action_message"/>
                                 <field name="receipt_next_action"/>
                             </group>
+                        </group>
+                        <group string="Public Aggregate Receipt Route">
+                            <field name="public_receipt_bridge_path"/>
+                            <field name="public_receipt_validation_path"/>
+                            <field name="public_receipt_validation_command_template"/>
+                            <field name="public_receipt_bridge_status"/>
+                            <field name="public_receipt_validation_route_status"/>
+                            <field name="public_receipt_route_next_action"/>
+                        </group>
+                        <group string="Public Validation Intake">
+                            <field name="public_validation_import_status"/>
+                            <field name="public_validation_status_code"/>
+                            <field name="public_validation_filled_field_count"/>
+                            <field name="public_validation_missing_value_count"/>
+                            <field name="public_validation_unsafe_key_count"/>
+                            <field name="public_validation_ready_bundle_count"/>
+                            <field name="public_validation_clearable_gate_count"/>
+                            <field name="public_validation_production_ready"/>
+                            <field name="public_validation_next_action"/>
                         </group>
                         <group string="No Private Data / No Posting">
                             <group>
@@ -1142,9 +1281,17 @@
                     <field name="pair_next_action_code"/>
                     <field name="private_evidence_directory_status"/>
                     <field name="private_evidence_directory_next_action_code"/>
+                    <field name="public_receipt_bridge_status"/>
+                    <field name="public_receipt_validation_route_status"/>
+                    <field name="public_validation_import_status"/>
+                    <field name="public_validation_status_code"/>
                     <filter name="waiting_exports" string="Waiting Exports" domain="[('receipt_next_action_code', '=', 'export_canonical_pair')]"/>
                     <filter name="directory_waiting_files" string="Directory Waiting Files" domain="[('private_evidence_directory_status', '=', 'waiting_for_canonical_pair_files')]"/>
                     <filter name="directory_pair_candidates" string="Directory Pair Candidates" domain="[('canonical_pair_candidate_ready', '=', True)]"/>
+                    <filter name="public_receipt_route_waiting" string="Receipt Route Waiting" domain="[('public_receipt_validation_route_status', '=', 'waiting_for_private_preflight')]"/>
+                    <filter name="public_receipt_route_ready" string="Receipt Route Ready" domain="[('public_receipt_validation_route_status', '=', 'run_public_bridge_validation')]"/>
+                    <filter name="public_validation_waiting" string="Validation Waiting" domain="[('public_validation_import_status', '=', 'waiting_for_public_validation')]"/>
+                    <filter name="public_validation_imported" string="Validation Imported" domain="[('public_validation_import_status', 'in', ['public_validation_missing_values', 'public_validation_ready_for_review'])]"/>
                     <filter name="can_preflight" string="Can Pair Preflight" domain="[('safe_to_open_pair_preflight', '=', True)]"/>
                     <filter name="can_import" string="Can Import Review" domain="[('safe_to_open_pair_import', '=', True)]"/>
                     <filter name="safe" string="Safe" domain="[('unsafe_handoff', '=', False)]"/>
@@ -1154,6 +1301,8 @@
                         <filter name="group_receipt_action" string="Receipt Action" context="{'group_by': 'receipt_next_action_code'}"/>
                         <filter name="group_pair_action" string="Pair Action" context="{'group_by': 'pair_next_action_code'}"/>
                         <filter name="group_directory_status" string="Directory Status" context="{'group_by': 'private_evidence_directory_status'}"/>
+                        <filter name="group_public_receipt_route" string="Receipt Route" context="{'group_by': 'public_receipt_validation_route_status'}"/>
+                        <filter name="group_public_validation" string="Public Validation" context="{'group_by': 'public_validation_import_status'}"/>
                     </group>
                 </search>
             </field>
@@ -1772,6 +1921,121 @@
             </field>
         </record>
 
+        <record id="external_opening_statement_case_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.opening.statement.case.list</field>
+            <field name="model">l10n_am.external.opening.statement.case</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="sequence"/>
+                    <field name="name"/>
+                    <field name="case_family"/>
+                    <field name="source_family"/>
+                    <field name="import_kind"/>
+                    <field name="statement_section"/>
+                    <field name="statement_subsection"/>
+                    <field name="target_model"/>
+                    <field name="proof_gate_name"/>
+                    <field name="metadata_only"/>
+                    <field name="review_only"/>
+                    <field name="posts_journals"/>
+                    <field name="production_ready"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_opening_statement_case_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.opening.statement.case.form</field>
+            <field name="model">l10n_am.external.opening.statement.case</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="key"/>
+                                <field name="active"/>
+                                <field name="sequence"/>
+                            </group>
+                            <group>
+                                <field name="case_family"/>
+                                <field name="source_family"/>
+                                <field name="import_kind"/>
+                                <field name="statement_section"/>
+                                <field name="statement_subsection"/>
+                            </group>
+                        </group>
+                        <group string="Target">
+                            <field name="target_model"/>
+                            <field name="proof_gate_name"/>
+                            <field name="target_model_text"/>
+                        </group>
+                        <group string="Case Policy">
+                            <field name="opening_balance_policy"/>
+                            <field name="current_period_policy"/>
+                            <field name="statement_output_text"/>
+                            <field name="expected_consumer_text"/>
+                        </group>
+                        <group string="Safety">
+                            <group>
+                                <field name="metadata_only"/>
+                                <field name="synthetic_only"/>
+                                <field name="review_only"/>
+                                <field name="uses_private_data"/>
+                            </group>
+                            <group>
+                                <field name="imports_files"/>
+                                <field name="stores_source_rows"/>
+                                <field name="stores_amounts_or_totals"/>
+                                <field name="creates_import_runs"/>
+                                <field name="confirms_batches"/>
+                                <field name="publishes_reports"/>
+                            </group>
+                            <group>
+                                <field name="creates_odoo_accounting_records"/>
+                                <field name="posts_journals"/>
+                                <field name="calls_external_services"/>
+                                <field name="calls_ai_models"/>
+                                <field name="clears_external_freshness_gate"/>
+                                <field name="clears_owner_gates"/>
+                                <field name="production_ready"/>
+                            </group>
+                        </group>
+                        <group string="Safety Message">
+                            <field name="safety_message" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_opening_statement_case_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.opening.statement.case.search</field>
+            <field name="model">l10n_am.external.opening.statement.case</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="key"/>
+                    <field name="case_family"/>
+                    <field name="source_family"/>
+                    <field name="import_kind"/>
+                    <field name="statement_section"/>
+                    <field name="target_model"/>
+                    <field name="proof_gate_name"/>
+                    <filter name="opening_balance" string="Opening Balance" domain="[('case_family', '=', 'opening_balance')]"/>
+                    <filter name="statement_consumer" string="Statement Consumer" domain="[('case_family', '=', 'statement_consumer')]"/>
+                    <filter name="analysis_ratio_trend" string="Analysis/Ratios/Trends" domain="[('case_family', '=', 'analysis_ratio_trend')]"/>
+                    <filter name="safe" string="Safe Metadata" domain="[('metadata_only', '=', True), ('review_only', '=', True), ('posts_journals', '=', False), ('production_ready', '=', False)]"/>
+                    <group name="groupby">
+                        <filter name="group_family" string="Case Family" context="{'group_by': 'case_family'}"/>
+                        <filter name="group_source" string="Source Family" context="{'group_by': 'source_family'}"/>
+                        <filter name="group_import_kind" string="Import Kind" context="{'group_by': 'import_kind'}"/>
+                        <filter name="group_statement_section" string="Statement Section" context="{'group_by': 'statement_section'}"/>
+                        <filter name="group_target" string="Target Model" context="{'group_by': 'target_model'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
         <record id="external_financial_statement_summary_line_list" model="ir.ui.view">
             <field name="name">l10n_am.external.financial.statement.summary.line.list</field>
             <field name="model">l10n_am.external.financial.statement.summary.line</field>
@@ -2004,6 +2268,320 @@
                     <filter name="safe_flags" string="No Unsafe Flags" domain="[('imports_files', '=', False), ('posts_journals', '=', False), ('clears_owner_gates', '=', False)]"/>
                     <group name="groupby">
                         <filter name="group_status" string="Activation Status" context="{'group_by': 'activation_status'}"/>
+                        <filter name="group_consumer" string="Consumer" context="{'group_by': 'consumer_key'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_reporting_consumer_proof_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.reporting.consumer.proof.line.list</field>
+            <field name="model">l10n_am.external.reporting.consumer.proof.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="sequence"/>
+                    <field name="proof_label"/>
+                    <field name="gate_name"/>
+                    <field name="consumer_key"/>
+                    <field name="proof_status"/>
+                    <field name="development_engine_proof_available"/>
+                    <field name="expected_row_count"/>
+                    <field name="current_row_count"/>
+                    <field name="missing_row_count"/>
+                    <field name="source_of_record_profile_count"/>
+                    <field name="current_source_profile_count"/>
+                    <field name="reporting_ready_count"/>
+                    <field name="private_evidence_bundle_id"/>
+                    <field name="proof_available"/>
+                    <field name="can_clear_gate_from_proof"/>
+                    <field name="production_ready"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_reporting_consumer_proof_line_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.reporting.consumer.proof.line.form</field>
+            <field name="model">l10n_am.external.reporting.consumer.proof.line</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="proof_key"/>
+                                <field name="proof_label"/>
+                                <field name="gate_name"/>
+                                <field name="consumer_key"/>
+                                <field name="activation_line_id"/>
+                                <field name="proof_status"/>
+                            </group>
+                            <group>
+                                <field name="private_evidence_bundle_id"/>
+                                <field name="private_evidence_location_template"/>
+                                <field name="private_data_required"/>
+                                <field name="owner_review_required"/>
+                                <field name="proof_available"/>
+                                <field name="can_clear_gate_from_proof"/>
+                            </group>
+                        </group>
+                        <group string="Development Proof">
+                            <group>
+                                <field name="sample_pipeline_proof_id"/>
+                                <field name="sample_pipeline_state"/>
+                                <field name="sample_pipeline_run_at"/>
+                                <field name="development_engine_proof_available"/>
+                            </group>
+                            <group>
+                                <field name="development_engine_proof_message" nolabel="1"/>
+                            </group>
+                        </group>
+                        <group string="Proof Counters">
+                            <group>
+                                <field name="expected_row_count"/>
+                                <field name="current_row_count"/>
+                                <field name="missing_row_count"/>
+                                <field name="source_of_record_profile_count"/>
+                                <field name="current_source_profile_count"/>
+                                <field name="reporting_ready_count"/>
+                            </group>
+                            <group>
+                                <field name="statement_summary_line_count"/>
+                                <field name="balance_sheet_row_count"/>
+                                <field name="profit_loss_row_count"/>
+                                <field name="balance_sheet_presentation_row_count"/>
+                                <field name="financial_analysis_metric_count"/>
+                                <field name="financial_ratio_count"/>
+                                <field name="financial_trend_count"/>
+                                <field name="dashboard_ready_count"/>
+                            </group>
+                        </group>
+                        <group string="Safety Flags">
+                            <group>
+                                <field name="stores_private_file_paths"/>
+                                <field name="stores_private_file_names"/>
+                                <field name="stores_private_hashes"/>
+                                <field name="stores_source_rows"/>
+                                <field name="stores_amounts_or_totals"/>
+                                <field name="stores_credentials"/>
+                                <field name="stores_certificates"/>
+                                <field name="stores_private_keys"/>
+                                <field name="imports_files"/>
+                                <field name="confirms_batches"/>
+                            </group>
+                            <group>
+                                <field name="publishes_reports"/>
+                                <field name="posts_journals"/>
+                                <field name="creates_odoo_accounting_records"/>
+                                <field name="calls_external_services"/>
+                                <field name="calls_ai_models"/>
+                                <field name="clears_owner_gates"/>
+                                <field name="production_ready"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Proof Surfaces">
+                                <field name="proof_surface_text" nolabel="1"/>
+                            </page>
+                            <page string="Next Action">
+                                <field name="next_action" nolabel="1"/>
+                            </page>
+                            <page string="Safety">
+                                <field name="safety_message" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_reporting_consumer_proof_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.reporting.consumer.proof.line.search</field>
+            <field name="model">l10n_am.external.reporting.consumer.proof.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="proof_key"/>
+                    <field name="proof_label"/>
+                    <field name="gate_name"/>
+                    <field name="consumer_key"/>
+                    <field name="proof_status"/>
+                    <filter name="waiting_current_tb_gl" string="Waiting Current TB/GL" domain="[('proof_status', '=', 'waiting_for_current_tb_gl')]"/>
+                    <filter name="waiting_reporting_readiness" string="Waiting Reporting Readiness" domain="[('proof_status', '=', 'waiting_for_reporting_readiness')]"/>
+                    <filter name="waiting_consumer_rows" string="Waiting Consumer Rows" domain="[('proof_status', '=', 'waiting_for_consumer_rows')]"/>
+                    <filter name="proof_available" string="Proof Available" domain="[('proof_available', '=', True)]"/>
+                    <filter name="development_engine_proof" string="Development Engine Proof" domain="[('development_engine_proof_available', '=', True)]"/>
+                    <filter name="blocked" string="Missing Rows" domain="[('missing_row_count', '&gt;', 0)]"/>
+                    <filter name="safe_flags" string="No Unsafe Flags" domain="[('imports_files', '=', False), ('posts_journals', '=', False), ('clears_owner_gates', '=', False)]"/>
+                    <group name="groupby">
+                        <filter name="group_status" string="Proof Status" context="{'group_by': 'proof_status'}"/>
+                        <filter name="group_gate" string="Gate" context="{'group_by': 'gate_name'}"/>
+                        <filter name="group_consumer" string="Consumer" context="{'group_by': 'consumer_key'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_reporting_current_data_action_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.reporting.current.data.action.line.list</field>
+            <field name="model">l10n_am.external.reporting.current.data.action.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="sequence"/>
+                    <field name="proof_label"/>
+                    <field name="consumer_key"/>
+                    <field name="action_status"/>
+                    <field name="development_engine_proof_available"/>
+                    <field name="current_private_data_available"/>
+                    <field name="missing_row_count"/>
+                    <field name="private_export_receipt_count"/>
+                    <field name="waiting_private_export_receipt_count"/>
+                    <field name="private_export_pair_ready_count"/>
+                    <field name="public_validation_ready_bundle_count"/>
+                    <field name="odoo_pair_preflight_ready_count"/>
+                    <field name="guarded_review_batch_count"/>
+                    <field name="action_plan_safe"/>
+                    <field name="can_clear_gate_from_action_plan"/>
+                    <field name="production_ready"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_reporting_current_data_action_line_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.reporting.current.data.action.line.form</field>
+            <field name="model">l10n_am.external.reporting.current.data.action.line</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_open_proof_line"
+                                type="object"
+                                string="Open Proof"/>
+                        <button name="action_open_private_export_receipts"
+                                type="object"
+                                string="Private Receipts"/>
+                        <button name="action_open_private_export_handoff_queue"
+                                type="object"
+                                string="Handoff Queue"/>
+                        <button name="action_open_daily_pair_readiness"
+                                type="object"
+                                string="Pair Readiness"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="proof_line_id"/>
+                                <field name="proof_key"/>
+                                <field name="proof_label"/>
+                                <field name="gate_name"/>
+                                <field name="consumer_key"/>
+                                <field name="proof_status"/>
+                                <field name="action_status"/>
+                            </group>
+                            <group>
+                                <field name="private_evidence_bundle_id"/>
+                                <field name="private_evidence_location_template"/>
+                                <field name="recommended_period_label"/>
+                                <field name="recommended_period_start"/>
+                                <field name="recommended_period_end"/>
+                                <field name="action_plan_safe"/>
+                            </group>
+                        </group>
+                        <group string="Current Data Gap">
+                            <group>
+                                <field name="development_engine_proof_available"/>
+                                <field name="current_private_data_available"/>
+                                <field name="expected_row_count"/>
+                                <field name="current_row_count"/>
+                                <field name="missing_row_count"/>
+                            </group>
+                            <group>
+                                <field name="action_message" nolabel="1"/>
+                                <field name="development_to_current_gap_message" nolabel="1"/>
+                            </group>
+                        </group>
+                        <group string="Private And Public Receipt Route">
+                            <group>
+                                <field name="private_export_receipt_count"/>
+                                <field name="waiting_private_export_receipt_count"/>
+                                <field name="private_export_pair_ready_count"/>
+                                <field name="public_validation_ready_bundle_count"/>
+                                <field name="public_validation_missing_value_count"/>
+                                <field name="public_validation_unsafe_key_count"/>
+                                <field name="odoo_pair_preflight_ready_count"/>
+                                <field name="guarded_review_batch_count"/>
+                            </group>
+                            <group>
+                                <field name="public_receipt_bridge_path"/>
+                                <field name="public_receipt_validation_path"/>
+                                <field name="requires_private_exports"/>
+                                <field name="requires_private_preflight"/>
+                                <field name="requires_public_receipt_validation"/>
+                                <field name="requires_odoo_pair_preflight"/>
+                                <field name="requires_guarded_import_review"/>
+                                <field name="requires_reporting_publication_review"/>
+                            </group>
+                        </group>
+                        <group string="Safety Flags">
+                            <group>
+                                <field name="stores_private_file_paths"/>
+                                <field name="stores_private_file_names"/>
+                                <field name="stores_private_hashes"/>
+                                <field name="stores_source_rows"/>
+                                <field name="stores_amounts_or_totals"/>
+                                <field name="stores_credentials"/>
+                                <field name="stores_certificates"/>
+                                <field name="stores_private_keys"/>
+                                <field name="imports_files"/>
+                                <field name="confirms_batches"/>
+                            </group>
+                            <group>
+                                <field name="publishes_reports"/>
+                                <field name="posts_journals"/>
+                                <field name="creates_odoo_accounting_records"/>
+                                <field name="calls_external_services"/>
+                                <field name="calls_ai_models"/>
+                                <field name="clears_owner_gates"/>
+                                <field name="can_clear_gate_from_action_plan"/>
+                                <field name="production_ready"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Private Evidence">
+                                <field name="required_private_evidence_text" nolabel="1"/>
+                            </page>
+                            <page string="Public Receipt">
+                                <field name="required_public_receipt_text" nolabel="1"/>
+                            </page>
+                            <page string="Odoo Surfaces">
+                                <field name="safe_odoo_surface_text" nolabel="1"/>
+                            </page>
+                            <page string="Private Preflight Command">
+                                <field name="private_preflight_command_template" nolabel="1"/>
+                            </page>
+                            <page string="Public Validation Command">
+                                <field name="public_receipt_validation_command_template" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_reporting_current_data_action_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.reporting.current.data.action.line.search</field>
+            <field name="model">l10n_am.external.reporting.current.data.action.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="proof_key"/>
+                    <field name="proof_label"/>
+                    <field name="gate_name"/>
+                    <field name="consumer_key"/>
+                    <field name="action_status"/>
+                    <filter name="waiting_private_exports" string="Waiting Private Exports" domain="[('action_status', '=', 'waiting_for_private_exports')]"/>
+                    <filter name="waiting_public_validation" string="Waiting Public Validation" domain="[('action_status', '=', 'waiting_for_public_receipt_validation')]"/>
+                    <filter name="development_engine_proof" string="Development Engine Proof" domain="[('development_engine_proof_available', '=', True)]"/>
+                    <filter name="missing_current_data" string="Missing Current Data" domain="[('missing_row_count', '&gt;', 0)]"/>
+                    <filter name="safe_flags" string="No Unsafe Flags" domain="[('action_plan_safe', '=', True), ('production_ready', '=', False), ('can_clear_gate_from_action_plan', '=', False)]"/>
+                    <group name="groupby">
+                        <filter name="group_action_status" string="Action Status" context="{'group_by': 'action_status'}"/>
+                        <filter name="group_gate" string="Gate" context="{'group_by': 'gate_name'}"/>
                         <filter name="group_consumer" string="Consumer" context="{'group_by': 'consumer_key'}"/>
                     </group>
                 </search>
@@ -2624,9 +3202,20 @@
             <field name="arch" type="xml">
                 <form create="0" edit="0" delete="0">
                     <header>
+                        <button name="action_open_source_profile"
+                                type="object"
+                                string="Open Source Profile"/>
                         <button name="action_open_private_export_receipt"
                                 type="object"
                                 string="Open Private Receipt"
+                                invisible="not latest_private_export_receipt_id"/>
+                        <button name="action_open_canonical_export_request"
+                                type="object"
+                                string="Open Export Request"
+                                invisible="not latest_private_export_receipt_id"/>
+                        <button name="action_open_private_export_request_lines"
+                                type="object"
+                                string="Open File Requests"
                                 invisible="not latest_private_export_receipt_id"/>
                         <button name="action_open_pair_preflight_wizard"
                                 type="object"
@@ -3191,6 +3780,13 @@
             <field name="search_view_id" ref="external_general_ledger_document_diagnostic_search"/>
         </record>
 
+        <record id="external_opening_statement_case_action" model="ir.actions.act_window">
+            <field name="name">Opening/Statement Cases</field>
+            <field name="res_model">l10n_am.external.opening.statement.case</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_opening_statement_case_search"/>
+        </record>
+
         <record id="external_financial_statement_summary_line_action" model="ir.actions.act_window">
             <field name="name">Financial Statement Summary</field>
             <field name="res_model">l10n_am.external.financial.statement.summary.line</field>
@@ -3210,6 +3806,20 @@
             <field name="res_model">l10n_am.external.reporting.activation.line</field>
             <field name="view_mode">list,form</field>
             <field name="search_view_id" ref="external_reporting_activation_line_search"/>
+        </record>
+
+        <record id="external_reporting_consumer_proof_line_action" model="ir.actions.act_window">
+            <field name="name">Reporting Consumer Proof Checklist</field>
+            <field name="res_model">l10n_am.external.reporting.consumer.proof.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_reporting_consumer_proof_line_search"/>
+        </record>
+
+        <record id="external_reporting_current_data_action_line_action" model="ir.actions.act_window">
+            <field name="name">Current Data Action Plan</field>
+            <field name="res_model">l10n_am.external.reporting.current.data.action.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_reporting_current_data_action_line_search"/>
         </record>
 
         <record id="external_daily_import_checklist_line_action" model="ir.actions.act_window">
@@ -3414,6 +4024,12 @@
                   action="external_import_line_action"
                   groups="account.group_account_readonly"
                   sequence="40"/>
+        <menuitem id="external_opening_statement_case_menu"
+                  name="Opening/Statement Cases"
+                  parent="external_finance_menu"
+                  action="external_opening_statement_case_action"
+                  groups="account.group_account_readonly"
+                  sequence="42"/>
         <menuitem id="external_financial_statement_summary_line_menu"
                   name="Financial Statement Summary"
                   parent="external_finance_menu"
@@ -3432,6 +4048,18 @@
                   action="external_reporting_activation_line_action"
                   groups="account.group_account_readonly"
                   sequence="43"/>
+        <menuitem id="external_reporting_consumer_proof_line_menu"
+                  name="Reporting Consumer Proof Checklist"
+                  parent="external_finance_menu"
+                  action="external_reporting_consumer_proof_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="44"/>
+        <menuitem id="external_reporting_current_data_action_line_menu"
+                  name="Current Data Action Plan"
+                  parent="external_finance_menu"
+                  action="external_reporting_current_data_action_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="44"/>
         <menuitem id="external_daily_import_runbook_line_menu"
                   name="Daily Import Runbook"
                   parent="external_finance_menu"

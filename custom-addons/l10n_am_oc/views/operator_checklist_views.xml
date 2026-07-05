@@ -524,6 +524,14 @@
             <field name="arch" type="xml">
                 <form create="0" edit="0">
                     <header>
+                        <button name="action_open_remaining_blockers" type="object"
+                                string="Open Blockers"/>
+                        <button name="action_open_private_review_runbook" type="object"
+                                string="Open Runbook"/>
+                        <button name="action_open_evidence_placement" type="object"
+                                string="Open Evidence Placement"/>
+                        <button name="action_open_cutover_phase" type="object"
+                                string="Open Cutover Phase"/>
                         <button name="action_open_intake_wizard" type="object"
                                 string="Import Receipt Validation"
                                 class="oe_highlight"/>
@@ -670,6 +678,9 @@
                                 string="Load Public Validation"
                                 class="oe_highlight"
                                 invisible="artifact_route_status != 'loadable_public_artifact'"/>
+                        <button name="action_load_external_finance_validation" type="object"
+                                string="Load External Receipt"
+                                invisible="bundle_id != 'armosphera_current_tb_gl_bundle' or artifact_route_status != 'loadable_public_artifact'"/>
                         <button name="action_open_receipt_status" type="object"
                                 string="Receipt Status"/>
                         <field name="artifact_route_status" widget="statusbar"
@@ -768,6 +779,7 @@
                     <field name="evidence_label"/>
                     <field name="placement_status"/>
                     <field name="private_evidence_location_template"/>
+                    <field name="public_live_count_gate_name" optional="hide"/>
                     <field name="directory_ready"/>
                     <field name="approval_phrase_matches_required"/>
                     <field name="blocked_gate_count"/>
@@ -785,6 +797,10 @@
             <field name="arch" type="xml">
                 <form create="0" edit="0">
                     <header>
+                        <button name="action_open_remaining_blockers" type="object"
+                                string="Open Blockers"/>
+                        <button name="action_open_private_review_runbook" type="object"
+                                string="Open Runbook"/>
                         <button name="action_open_receipt_status" type="object"
                                 string="Open Receipt Status"/>
                         <field name="placement_status" widget="statusbar"
@@ -834,6 +850,11 @@
                                     <field name="blocked_gate_text"/>
                                     <field name="blocked_gate_count"/>
                                     <field name="odoo_surfaces_text"/>
+                                    <field name="public_live_count_gate_name"/>
+                                    <field name="public_live_count_artifact_path"/>
+                                    <field name="public_live_count_status_expected"/>
+                                    <field name="public_live_count_refresh_command"/>
+                                    <field name="public_live_count_safety_text"/>
                                     <field name="safe_public_output"/>
                                     <field name="next_action"/>
                                 </group>
@@ -881,6 +902,8 @@
                     <field name="evidence_key"/>
                     <field name="evidence_label"/>
                     <field name="private_evidence_location_template"/>
+                    <field name="public_live_count_gate_name"/>
+                    <field name="public_live_count_artifact_path"/>
                     <field name="blocked_gate_text"/>
                     <filter name="waiting" string="Waiting evidence"
                             domain="[('placement_status', '=', 'waiting_for_private_evidence')]"/>
@@ -892,6 +915,8 @@
                             domain="[('private_data_required', '=', True)]"/>
                     <filter name="directory_ready" string="Directory ready"
                             domain="[('directory_ready', '=', True)]"/>
+                    <filter name="live_count_gate" string="Live Count Gate"
+                            domain="[('public_live_count_gate_name', '=', 'armosphera_private_drop_zone_live_count_gate')]"/>
                     <filter name="group_bundle" string="Bundle" context="{'group_by': 'bundle_name'}"/>
                     <filter name="group_phase" string="Phase" context="{'group_by': 'phase'}"/>
                     <filter name="group_status" string="Status" context="{'group_by': 'placement_status'}"/>
@@ -939,6 +964,10 @@
             <field name="arch" type="xml">
                 <form create="0" edit="0">
                     <header>
+                        <button name="action_open_remaining_blockers" type="object"
+                                string="Open Blockers"/>
+                        <button name="action_open_cutover_phase" type="object"
+                                string="Open Cutover Phase"/>
                         <button name="action_open_evidence_placement" type="object"
                                 string="Open Evidence Placement"/>
                         <button name="action_open_receipt_status" type="object"
@@ -1529,6 +1558,162 @@
             <field name="search_view_id" ref="recommended_answer_evidence_search"/>
         </record>
 
+        <record id="github_product_research_backlog_list" model="ir.ui.view">
+            <field name="name">l10n_am_oc.github.product.research.backlog.list</field>
+            <field name="model">l10n_am_oc.github.product.research.backlog</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0"
+                      decoration-success="development_candidate or research_status == 'already_aligned_continue'"
+                      decoration-warning="blocked_by_regulated_review or blocked_by_contract_review"
+                      decoration-info="comparison_only or future_module_candidate"
+                      decoration-danger="production_ready">
+                    <field name="sequence" widget="handle"/>
+                    <field name="key"/>
+                    <field name="priority"/>
+                    <field name="research_status"/>
+                    <field name="implementation_lane"/>
+                    <field name="target_module_count"/>
+                    <field name="high_priority"/>
+                    <field name="safe_evidence_statuses"/>
+                    <field name="metadata_only"/>
+                    <field name="review_only"/>
+                    <field name="production_ready"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="github_product_research_backlog_form" model="ir.ui.view">
+            <field name="name">l10n_am_oc.github.product.research.backlog.form</field>
+            <field name="model">l10n_am_oc.github.product.research.backlog</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_goal_recommended_answer" type="object"
+                                string="Goal Answer"
+                                invisible="not goal_answer_key"/>
+                        <button name="action_open_opening_statement_cases" type="object"
+                                string="Statement Cases"
+                                invisible="key != 'external_finance_opening_balance_and_statement_cases'"/>
+                        <button name="action_open_identity_validation_rules" type="object"
+                                string="Identity Rules"
+                                invisible="key != 'hhvh_phone_region_identity_validators'"/>
+                        <button name="action_open_hayhashvapah_contract_evidence" type="object"
+                                string="HayHashvapah Contract"
+                                invisible="key not in ('einvoice_schema_and_line_consistency', 'hayhashvapah_mcp_exact_contract_pin', 'connector_config_vault_safety_alignment')"/>
+                        <button name="action_open_external_adapter_contracts" type="object"
+                                string="External Adapters"
+                                invisible="key not in ('external_finance_opening_balance_and_statement_cases', 'connector_config_vault_safety_alignment')"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="sequence"/>
+                                <field name="key"/>
+                                <field name="priority"/>
+                                <field name="high_priority"/>
+                                <field name="research_status"/>
+                                <field name="implementation_lane"/>
+                            </group>
+                            <group>
+                                <field name="target_module_count"/>
+                                <field name="goal_answer_key"/>
+                                <field name="safe_evidence_statuses"/>
+                                <field name="metadata_only"/>
+                                <field name="review_only"/>
+                                <field name="production_ready"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Recommendation">
+                                <field name="recommendation" nolabel="1"/>
+                            </page>
+                            <page string="Safe Next Action">
+                                <field name="safe_next_action" nolabel="1"/>
+                            </page>
+                            <page string="Targets and Evidence">
+                                <group>
+                                    <field name="target_module_text"/>
+                                    <field name="catalog_path"/>
+                                </group>
+                                <field name="evidence_source_text" nolabel="1"/>
+                            </page>
+                            <page string="Disposition">
+                                <group>
+                                    <field name="development_candidate"/>
+                                    <field name="blocked_by_regulated_review"/>
+                                    <field name="blocked_by_contract_review"/>
+                                    <field name="comparison_only"/>
+                                    <field name="future_module_candidate"/>
+                                </group>
+                            </page>
+                            <page string="Safety">
+                                <group>
+                                    <field name="stores_private_source"/>
+                                    <field name="stores_private_evidence"/>
+                                    <field name="stores_source_rows"/>
+                                    <field name="stores_amounts"/>
+                                    <field name="stores_credentials"/>
+                                    <field name="stores_certificates"/>
+                                    <field name="stores_private_keys"/>
+                                    <field name="copies_external_code"/>
+                                    <field name="imports_external_code"/>
+                                    <field name="creates_runtime_records"/>
+                                    <field name="mutates_odoo_records"/>
+                                    <field name="clears_owner_gate"/>
+                                    <field name="approves_chart"/>
+                                    <field name="approves_tax_mapping"/>
+                                    <field name="imports_files"/>
+                                    <field name="posts_journals"/>
+                                    <field name="files_tax_returns"/>
+                                    <field name="signs_or_submits_einvoices"/>
+                                    <field name="connects_to_mcp"/>
+                                    <field name="connects_to_taxservice"/>
+                                    <field name="calls_external_services"/>
+                                    <field name="crawls_sources"/>
+                                    <field name="indexes_sources"/>
+                                    <field name="calls_ai_models"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="github_product_research_backlog_search" model="ir.ui.view">
+            <field name="name">l10n_am_oc.github.product.research.backlog.search</field>
+            <field name="model">l10n_am_oc.github.product.research.backlog</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="key"/>
+                    <field name="research_status"/>
+                    <field name="target_module_text"/>
+                    <field name="goal_answer_key"/>
+                    <filter name="high_priority" string="High Priority"
+                            domain="[('priority', '=', 'high')]"/>
+                    <filter name="development_candidate" string="Development Candidate"
+                            domain="[('development_candidate', '=', True)]"/>
+                    <filter name="blocked_review" string="Blocked Review"
+                            domain="['|', ('blocked_by_regulated_review', '=', True), ('blocked_by_contract_review', '=', True)]"/>
+                    <filter name="comparison_only" string="Comparison Only"
+                            domain="[('comparison_only', '=', True)]"/>
+                    <filter name="future_module" string="Future Module"
+                            domain="[('future_module_candidate', '=', True)]"/>
+                    <filter name="unsafe" string="Unsafe or Production Ready"
+                            domain="[('production_ready', '=', True)]"/>
+                    <filter name="group_priority" string="Priority" context="{'group_by': 'priority'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'research_status'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="github_product_research_backlog_action" model="ir.actions.act_window">
+            <field name="name">GitHub Product Research Backlog</field>
+            <field name="res_model">l10n_am_oc.github.product.research.backlog</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="github_product_research_backlog_search"/>
+        </record>
+
         <record id="goal_recommended_answer_list" model="ir.ui.view">
             <field name="name">l10n_am_oc.goal.recommended.answer.list</field>
             <field name="model">l10n_am_oc.goal.recommended.answer</field>
@@ -1691,6 +1876,14 @@
                         <button name="action_open_receipt_status" type="object"
                                 string="Open Receipt Status"
                                 invisible="not private_receipt_status_id"/>
+                        <button name="action_open_private_review_runbook" type="object"
+                                string="Open Runbook"
+                                invisible="not private_receipt_status_id"/>
+                        <button name="action_open_evidence_placement" type="object"
+                                string="Open Evidence Placement"
+                                invisible="not private_receipt_status_id"/>
+                        <button name="action_open_cutover_phase" type="object"
+                                string="Open Cutover Phase"/>
                         <button name="action_open_selected_source_profile" type="object"
                                 string="Open Source Profile"
                                 invisible="not selected_source_profile_id"/>
@@ -1905,6 +2098,25 @@
             <field name="model">l10n_am_oc.objective.completion.gap</field>
             <field name="arch" type="xml">
                 <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_goal_answers" type="object"
+                                string="Goal Answers"/>
+                        <button name="action_open_remaining_blockers" type="object"
+                                string="Blockers"
+                                invisible="not active_production_blocker_count"/>
+                        <button name="action_open_private_review_runbook" type="object"
+                                string="Runbook"
+                                invisible="not active_production_blocker_count"/>
+                        <button name="action_open_private_evidence_placement" type="object"
+                                string="Evidence Placement"
+                                invisible="not active_production_blocker_count"/>
+                        <button name="action_open_cutover_phase" type="object"
+                                string="Cutover Phase"
+                                invisible="not active_production_blocker_count"/>
+                        <button name="action_open_github_product_research" type="object"
+                                string="Product Research"
+                                invisible="key not in ('armenian_numbered_chart_replacement', 'tax_einvoice_hayhashvapah_taxservice', 'external_tb_gl_source_of_record', 'reference_localization_and_product_research')"/>
+                    </header>
                     <sheet>
                         <group>
                             <group>
@@ -2020,6 +2232,9 @@
                     <field name="ready_for_operator_handoff"/>
                     <field name="regulated_approval_required"/>
                     <field name="private_data_required"/>
+                    <field name="external_consumer_proof_row_count"/>
+                    <field name="external_consumer_proof_missing_row_count"/>
+                    <field name="external_consumer_proof_safe"/>
                     <field name="production_ready"/>
                 </list>
             </field>
@@ -2030,6 +2245,18 @@
             <field name="model">l10n_am_oc.remaining.blocker.resolution</field>
             <field name="arch" type="xml">
                 <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_required_review_surface" type="object"
+                                string="Open Review Surface"/>
+                        <button name="action_open_private_evidence_placement" type="object"
+                                string="Open Evidence Placement"/>
+                        <button name="action_open_taxservice_contract_reviews" type="object"
+                                string="Open TaxService Reviews"
+                                invisible="category != 'cpa_tax_einvoice_approval'"/>
+                        <button name="action_open_external_consumer_proofs" type="object"
+                                string="Open Consumer Proofs"
+                                invisible="external_consumer_proof_row_count == 0"/>
+                    </header>
                     <sheet>
                         <group>
                             <group>
@@ -2078,6 +2305,18 @@
                             </page>
                             <page string="Forbidden Until Cleared">
                                 <field name="forbidden_until_cleared_text" nolabel="1"/>
+                            </page>
+                            <page string="Consumer Proof">
+                                <group>
+                                    <field name="external_consumer_proof_required"/>
+                                    <field name="external_consumer_proof_row_count"/>
+                                    <field name="external_consumer_proof_expected_row_count"/>
+                                    <field name="external_consumer_proof_current_row_count"/>
+                                    <field name="external_consumer_proof_missing_row_count"/>
+                                    <field name="external_consumer_proof_available_count"/>
+                                    <field name="external_consumer_proof_safe"/>
+                                </group>
+                                <field name="external_consumer_proof_status_text" nolabel="1"/>
                             </page>
                             <page string="Safety">
                                 <group>
@@ -2177,6 +2416,8 @@
                         <button name="action_open_private_review_runbook" type="object" string="Runbook"/>
                         <button name="action_open_objective_gaps" type="object" string="Objectives"/>
                         <button name="action_open_recommended_answer_review_queue" type="object" string="Answers"/>
+                        <button name="action_open_public_evidence_freeze_commands" type="object" string="Public Refresh"/>
+                        <button name="action_open_post_approval_actions" type="object" string="Post-Approval"/>
                     </header>
                     <sheet>
                         <group>
@@ -3084,6 +3325,12 @@
                   name="Recommended Answer Evidence"
                   parent="l10n_am_oc_menu_root"
                   action="recommended_answer_evidence_action"
+                  groups="base.group_user"
+                  sequence="9"/>
+        <menuitem id="l10n_am_oc_github_product_research_backlog_menu"
+                  name="GitHub Product Research Backlog"
+                  parent="l10n_am_oc_menu_root"
+                  action="github_product_research_backlog_action"
                   groups="base.group_user"
                   sequence="9"/>
         <menuitem id="l10n_am_oc_goal_recommended_answer_menu"

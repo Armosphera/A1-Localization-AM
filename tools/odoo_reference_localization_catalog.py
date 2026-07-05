@@ -19,9 +19,16 @@ from pathlib import Path
 SCHEMA_VERSION = "odoo_armenia_reference_localization_catalog.v1"
 REFERENCE_MODULES = (
     "l10n_fr",
+    "l10n_fr_account",
+    "l10n_fr_facturx_chorus_pro",
+    "l10n_fr_pdp",
+    "l10n_fr_pdp_pos",
+    "l10n_fr_pos_cert",
     "l10n_de",
     "l10n_sa",
     "l10n_sa_edi",
+    "l10n_sa_edi_pos",
+    "l10n_sa_pos",
     "l10n_sa_withholding_tax",
     "l10n_gcc_invoice",
 )
@@ -31,6 +38,93 @@ ARMENIA_MODULES = (
     "l10n_am_einvoice",
     "l10n_am_external_finance",
     "l10n_am_ai",
+    "l10n_am_bank_import",
+    "l10n_am_release",
+    "l10n_am_oc",
+    "l10n_am_demo",
+)
+OFFICIAL_REFERENCE_DOCS = (
+    {
+        "key": "odoo_19_accounting_localization_developer",
+        "url": "https://www.odoo.com/documentation/19.0/developer/howtos/accounting_localization.html",
+        "scope": "Chart templates, taxes, fiscal positions, tax reports, and localization module construction.",
+    },
+    {
+        "key": "odoo_19_fiscal_localizations",
+        "url": "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations.html",
+        "scope": "Fiscal localization package behavior and warning that package changes are constrained after posted entries.",
+    },
+    {
+        "key": "odoo_19_france",
+        "url": "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/france.html",
+        "scope": "France localization, e-invoicing, and FEC import/export context.",
+    },
+    {
+        "key": "odoo_19_germany",
+        "url": "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/germany.html",
+        "scope": "Germany localization and DATEV export pattern.",
+    },
+    {
+        "key": "odoo_19_saudi_arabia",
+        "url": "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/saudi_arabia.html",
+        "scope": "Saudi ZATCA sandbox, simulation, and production-mode pattern.",
+    },
+)
+REFERENCE_PATTERNS = (
+    {
+        "key": "country_chart_template_package",
+        "label": "Country chart template package",
+        "reference_modules": ("l10n_fr_account", "l10n_de", "l10n_sa"),
+        "armenia_modules": ("l10n_am",),
+        "armenia_status": "implemented_review_only",
+        "decision": "Keep the Armenian numbered chart in the base localization module, with production replacement blocked by accountant approval.",
+        "evidence_expectation": "country metadata, account dependency, auto-install, chart template decorator, account/tax/group/fiscal-position CSVs",
+    },
+    {
+        "key": "edi_and_tax_authority_split",
+        "label": "EDI and tax-authority connector split",
+        "reference_modules": ("l10n_fr_pdp", "l10n_fr_facturx_chorus_pro", "l10n_sa_edi"),
+        "armenia_modules": ("l10n_am_einvoice",),
+        "armenia_status": "implemented_review_only",
+        "decision": "Keep HayHashvapah/TaxService connector work in a separate e-invoice add-on with dry-run/audit-only surfaces.",
+        "evidence_expectation": "separate EDI module, connector views/wizards, schema-backed contracts, no live TaxService/SRC calls without CPA/SRC approval",
+    },
+    {
+        "key": "pos_localization_extension",
+        "label": "POS localization extension",
+        "reference_modules": ("l10n_fr_pos_cert", "l10n_sa_pos", "l10n_sa_edi_pos"),
+        "armenia_modules": ("l10n_am_demo",),
+        "armenia_status": "tracked_future_scope",
+        "decision": "Track POS certification and ZATCA POS patterns as future Armenia scope; do not add POS compliance until requirements are approved.",
+        "evidence_expectation": "reference POS add-ons remain split from base accounting; Armenia demo stays non-production",
+    },
+    {
+        "key": "withholding_tax_extension",
+        "label": "Withholding tax extension",
+        "reference_modules": ("l10n_sa_withholding_tax",),
+        "armenia_modules": ("l10n_am_tax",),
+        "armenia_status": "implemented_review_only",
+        "decision": "Keep Armenian employee withholding and tax-report rows in the tax add-on, with CPA/SRC approval still blocking production.",
+        "evidence_expectation": "tax add-on exists, tax reports remain draft/audit-only, no filing or posting side effects",
+    },
+    {
+        "key": "accounting_export_import_bridge",
+        "label": "Accounting export/import bridge",
+        "reference_modules": ("l10n_fr_account", "l10n_de"),
+        "armenia_modules": ("l10n_am_external_finance", "l10n_am_bank_import"),
+        "armenia_status": "implemented_review_only",
+        "decision": "Use a no-posting external TB/GL source-of-record lane and bank-import lane instead of mutating Odoo journals for imported evidence.",
+        "evidence_expectation": "external finance and bank import add-ons exist; private TB/GL data remains outside public artifacts until reviewed",
+    },
+    {
+        "key": "release_and_operator_governance",
+        "label": "Release and operator governance",
+        "reference_modules": ("l10n_fr_pos_cert", "l10n_sa_edi"),
+        "armenia_modules": ("l10n_am_release", "l10n_am_oc"),
+        "armenia_status": "implemented_review_only",
+        "decision": "Use explicit release snapshots, cutover queues, and operator evidence gates before any production activation.",
+        "evidence_expectation": "release and operator modules exist, blocked gates remain visible, and no gate can be cleared by delegated recommendations alone",
+    },
 )
 ACCOUNT_REQUIRED_HEADERS = ("id", "code", "name", "account_type")
 TAX_REQUIRED_HEADERS = ("id", "name", "type_tax_use", "amount", "amount_type", "tax_group_id")
@@ -113,6 +207,15 @@ def extract_template_methods(module_path: Path) -> list[dict]:
     return methods
 
 
+def file_count(module_path: Path, *patterns: str) -> int:
+    if not module_path.exists():
+        return 0
+    count = 0
+    for pattern in patterns:
+        count += len(list(module_path.glob(pattern)))
+    return count
+
+
 def module_path(root: Path, module: str) -> Path:
     custom = root / "custom-addons" / module
     if custom.exists():
@@ -145,7 +248,18 @@ def summarize_module(root: Path, module: str) -> dict:
         "template_csv_files": csv_files,
         "template_csv_count": len(csv_files),
         "template_methods": extract_template_methods(path) if path.exists() else [],
-        "test_file_count": len(list((path / "tests").glob("test_*.py"))) if (path / "tests").exists() else 0,
+        "file_counts": {
+            "model_py": file_count(path, "models/*.py"),
+            "wizard_py": file_count(path, "wizard/*.py"),
+            "controller_py": file_count(path, "controllers/*.py"),
+            "view_xml": file_count(path, "views/*.xml"),
+            "report_xml": file_count(path, "report/*.xml", "reports/*.xml", "reports/**/*.xml"),
+            "security_xml_csv": file_count(path, "security/*.xml", "security/*.csv"),
+            "data_xml_csv": file_count(path, "data/*.xml", "data/*.csv", "data/**/*.csv"),
+            "migration_py": file_count(path, "migrations/**/*.py"),
+            "test_py": file_count(path, "tests/test_*.py"),
+        },
+        "test_file_count": file_count(path, "tests/test_*.py"),
     }
 
 
@@ -253,12 +367,68 @@ def build_alignment(root: Path, modules: dict) -> dict:
             modules["l10n_am_ai"]["exists"] and "l10n_am_ai" not in (manifest.get("depends") or []),
             "AI/RAG copilot lane is separate from base accounting localization.",
         ),
+        bool_check(
+            "bank_import_split_from_accounting",
+            modules["l10n_am_bank_import"]["exists"] and "l10n_am_bank_import" not in (manifest.get("depends") or []),
+            "Bank import lane is separate from base accounting localization.",
+        ),
+        bool_check(
+            "release_governance_split_from_accounting",
+            modules["l10n_am_release"]["exists"] and "l10n_am_release" not in (manifest.get("depends") or []),
+            "Release manifest and project health lane is separate from base accounting localization.",
+        ),
+        bool_check(
+            "operator_governance_split_from_accounting",
+            modules["l10n_am_oc"]["exists"] and "l10n_am_oc" not in (manifest.get("depends") or []),
+            "Operator checklist and approval-gate lane is separate from base accounting localization.",
+        ),
     ]
     return {
         "checks": checks,
         "passed_check_count": sum(1 for check in checks if check["passed"]),
         "check_count": len(checks),
         "ready": all(check["passed"] for check in checks),
+    }
+
+
+def build_reference_patterns(modules: dict) -> dict:
+    patterns = []
+    for pattern in REFERENCE_PATTERNS:
+        reference_modules = list(pattern["reference_modules"])
+        armenia_modules = list(pattern["armenia_modules"])
+        missing_reference = [module for module in reference_modules if not modules[module]["exists"]]
+        missing_armenia = [module for module in armenia_modules if not modules[module]["exists"]]
+        reference_test_count = sum(modules[module]["test_file_count"] for module in reference_modules)
+        armenia_test_count = sum(modules[module]["test_file_count"] for module in armenia_modules)
+        implemented = pattern["armenia_status"] in {"implemented", "implemented_review_only", "tracked_future_scope"}
+        ready = not missing_reference and not missing_armenia and implemented
+        patterns.append({
+            **pattern,
+            "reference_modules": reference_modules,
+            "armenia_modules": armenia_modules,
+            "reference_module_count": len(reference_modules),
+            "armenia_module_count": len(armenia_modules),
+            "missing_reference_modules": missing_reference,
+            "missing_armenia_modules": missing_armenia,
+            "reference_test_file_count": reference_test_count,
+            "armenia_test_file_count": armenia_test_count,
+            "ready": bool(ready),
+        })
+    return {
+        "patterns": patterns,
+        "pattern_count": len(patterns),
+        "ready_pattern_count": sum(1 for row in patterns if row["ready"]),
+        "implemented_pattern_count": sum(
+            1 for row in patterns
+            if row["armenia_status"] in {"implemented", "implemented_review_only"}
+        ),
+        "tracked_future_scope_count": sum(
+            1 for row in patterns
+            if row["armenia_status"] == "tracked_future_scope"
+        ),
+        "reference_module_link_count": sum(row["reference_module_count"] for row in patterns),
+        "armenia_module_link_count": sum(row["armenia_module_count"] for row in patterns),
+        "ready": all(row["ready"] for row in patterns),
     }
 
 
@@ -278,7 +448,8 @@ def build_report(root: Path) -> dict:
         if row["template_csv_count"] > 0 or row["template_methods"]
     ]
     alignment = build_alignment(root, modules)
-    ready = reference_present and alignment["ready"]
+    reference_patterns = build_reference_patterns(modules)
+    ready = reference_present and alignment["ready"] and reference_patterns["ready"]
     return {
         "schema": SCHEMA_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -292,11 +463,19 @@ def build_report(root: Path) -> dict:
             "armenia_modules_present": sum(1 for row in armenia.values() if row["exists"]),
             "alignment_passed_check_count": alignment["passed_check_count"],
             "alignment_check_count": alignment["check_count"],
+            "reference_pattern_count": reference_patterns["pattern_count"],
+            "ready_reference_pattern_count": reference_patterns["ready_pattern_count"],
+            "implemented_reference_pattern_count": reference_patterns["implemented_pattern_count"],
+            "tracked_future_scope_pattern_count": reference_patterns["tracked_future_scope_count"],
+            "reference_pattern_module_link_count": reference_patterns["reference_module_link_count"],
+            "armenia_pattern_module_link_count": reference_patterns["armenia_module_link_count"],
             "ready": ready,
         },
         "reference_modules": reference,
         "armenia_modules": armenia,
         "alignment": alignment,
+        "reference_patterns": reference_patterns,
+        "official_reference_docs": list(OFFICIAL_REFERENCE_DOCS),
         "safety": {
             "filesystem_only": True,
             "mutates_upstream": False,
@@ -330,20 +509,26 @@ def render_markdown(report: dict) -> str:
             f"Armenia alignment checks: `{summary['alignment_passed_check_count']}` / "
             f"`{summary['alignment_check_count']}`"
         ),
+        (
+            f"Reference patterns ready: `{summary['ready_reference_pattern_count']}` / "
+            f"`{summary['reference_pattern_count']}`"
+        ),
         f"Ready: `{str(summary['ready']).lower()}`",
         "",
         "## Reference Modules",
         "",
-        "| Module | Source | Countries | Category | Depends | Auto Install | Template CSVs | Template Methods | Tests |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| Module | Source | Countries | Category | Depends | Auto Install | Template CSVs | Template Methods | Models | Views | Tests |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for module, row in report["reference_modules"].items():
         manifest = row["manifest"]
+        counts = row["file_counts"]
         lines.append(
             f"| `{module}` | `{row['source']}` | `{', '.join(manifest.get('countries') or []) or '-'}` | "
             f"`{manifest.get('category') or '-'}` | `{len(manifest.get('depends') or [])}` | "
             f"`{manifest.get('auto_install') or '-'}` | `{row['template_csv_count']}` | "
-            f"`{len(row['template_methods'])}` | `{row['test_file_count']}` |"
+            f"`{len(row['template_methods'])}` | `{counts['model_py']}` | `{counts['view_xml']}` | "
+            f"`{row['test_file_count']}` |"
         )
 
     lines.extend([
@@ -358,18 +543,44 @@ def render_markdown(report: dict) -> str:
 
     lines.extend([
         "",
+        "## Reference Patterns",
+        "",
+        "| Pattern | Status | Reference Modules | Armenia Modules | Decision |",
+        "| --- | --- | --- | --- | --- |",
+    ])
+    for row in report["reference_patterns"]["patterns"]:
+        lines.append(
+            f"| `{row['key']}` | `{row['armenia_status']}` | "
+            f"`{', '.join(row['reference_modules'])}` | `{', '.join(row['armenia_modules'])}` | "
+            f"{row['decision']} |"
+        )
+
+    lines.extend([
+        "",
         "## Armenia Modules",
         "",
-        "| Module | Source | Countries | Category | Template CSVs | Template Methods | Tests |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "| Module | Source | Countries | Category | Template CSVs | Template Methods | Models | Views | Tests |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ])
     for module, row in report["armenia_modules"].items():
         manifest = row["manifest"]
+        counts = row["file_counts"]
         lines.append(
             f"| `{module}` | `{row['source']}` | `{', '.join(manifest.get('countries') or []) or '-'}` | "
             f"`{manifest.get('category') or '-'}` | `{row['template_csv_count']}` | "
-            f"`{len(row['template_methods'])}` | `{row['test_file_count']}` |"
+            f"`{len(row['template_methods'])}` | `{counts['model_py']}` | `{counts['view_xml']}` | "
+            f"`{row['test_file_count']}` |"
         )
+
+    lines.extend([
+        "",
+        "## Official Odoo References",
+        "",
+        "| Key | URL | Scope |",
+        "| --- | --- | --- |",
+    ])
+    for doc in report["official_reference_docs"]:
+        lines.append(f"| `{doc['key']}` | {doc['url']} | {doc['scope']} |")
 
     lines.extend([
         "",

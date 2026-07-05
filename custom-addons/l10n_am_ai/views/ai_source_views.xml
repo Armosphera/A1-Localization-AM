@@ -281,6 +281,137 @@
             </field>
         </record>
 
+        <record id="ai_rag_source_policy_preflight_queue_list" model="ir.ui.view">
+            <field name="name">l10n_am.ai.rag.source.policy.preflight.queue.list</field>
+            <field name="model">l10n_am.ai.rag.source.policy.preflight.queue</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="authority_rank"/>
+                    <field name="source_domain"/>
+                    <field name="name"/>
+                    <field name="authority_tier"/>
+                    <field name="preflight_status"/>
+                    <field name="next_action"/>
+                    <field name="owner_metadata_approved"/>
+                    <field name="legal_review_status"/>
+                    <field name="robots_review_status"/>
+                    <field name="storage_policy"/>
+                    <field name="crawl_policy"/>
+                    <field name="index_policy"/>
+                    <field name="source_safe_to_ingest"/>
+                    <field name="can_request_legal_review"/>
+                    <field name="can_start_crawl"/>
+                    <field name="can_start_index"/>
+                    <field name="can_call_model"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ai_rag_source_policy_preflight_queue_form" model="ir.ui.view">
+            <field name="name">l10n_am.ai.rag.source.policy.preflight.queue.form</field>
+            <field name="model">l10n_am.ai.rag.source.policy.preflight.queue</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_open_source" type="object" string="Source" invisible="not source_id"/>
+                        <button name="action_open_packet" type="object" string="Packet" invisible="not packet_id"/>
+                        <button name="action_open_ingestion_checklist" type="object" string="Checklist" invisible="not source_id"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="source_id"/>
+                                <field name="packet_id"/>
+                                <field name="checklist_id"/>
+                                <field name="name"/>
+                                <field name="url"/>
+                                <field name="robots_url"/>
+                                <field name="source_domain"/>
+                                <field name="source_type"/>
+                                <field name="authority_rank"/>
+                                <field name="authority_tier"/>
+                            </group>
+                            <group>
+                                <field name="preflight_status"/>
+                                <field name="next_action"/>
+                                <field name="recommended_public_source"/>
+                                <field name="official_source"/>
+                                <field name="secondary_context_source"/>
+                                <field name="blocker_count"/>
+                            </group>
+                        </group>
+                        <group string="Policy">
+                            <group>
+                                <field name="owner_metadata_approved"/>
+                                <field name="legal_review_status"/>
+                                <field name="robots_review_status"/>
+                                <field name="pii_policy_status"/>
+                                <field name="copyright_policy_status"/>
+                            </group>
+                            <group>
+                                <field name="storage_policy"/>
+                                <field name="crawl_policy"/>
+                                <field name="index_policy"/>
+                                <field name="source_write_applied"/>
+                                <field name="source_safe_to_ingest"/>
+                            </group>
+                        </group>
+                        <group string="Scope">
+                            <field name="allowed_url_patterns"/>
+                            <field name="excluded_url_patterns"/>
+                            <field name="max_pages"/>
+                            <field name="max_depth"/>
+                            <field name="retention_days"/>
+                        </group>
+                        <group string="Activation Guards">
+                            <field name="can_request_legal_review"/>
+                            <field name="can_start_crawl"/>
+                            <field name="can_start_index"/>
+                            <field name="can_call_model"/>
+                        </group>
+                        <group string="Safety">
+                            <field name="crawl_attempted"/>
+                            <field name="index_attempted"/>
+                            <field name="model_calls_attempted"/>
+                            <field name="credentials_stored"/>
+                            <field name="accounting_record_mutation_allowed"/>
+                            <field name="journal_posting_allowed"/>
+                            <field name="filing_submission_allowed"/>
+                        </group>
+                        <group>
+                            <field name="policy_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_rag_source_policy_preflight_queue_search" model="ir.ui.view">
+            <field name="name">l10n_am.ai.rag.source.policy.preflight.queue.search</field>
+            <field name="model">l10n_am.ai.rag.source.policy.preflight.queue</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="url"/>
+                    <field name="source_domain"/>
+                    <field name="authority_tier"/>
+                    <field name="preflight_status"/>
+                    <field name="next_action"/>
+                    <filter name="official_source" string="Official Sources" domain="[('official_source', '=', True)]"/>
+                    <filter name="secondary_context" string="Secondary Context" domain="[('secondary_context_source', '=', True)]"/>
+                    <filter name="legal_review" string="Legal Review" domain="[('next_action', '=', 'legal_review')]"/>
+                    <filter name="ready_for_ingestion" string="Ready" domain="[('source_safe_to_ingest', '=', True)]"/>
+                    <filter name="blocked" string="Blocked" domain="[('source_safe_to_ingest', '=', False)]"/>
+                    <group name="groupby">
+                        <filter name="group_domain" string="Domain" context="{'group_by': 'source_domain'}"/>
+                        <filter name="group_tier" string="Authority Tier" context="{'group_by': 'authority_tier'}"/>
+                        <filter name="group_status" string="Status" context="{'group_by': 'preflight_status'}"/>
+                        <filter name="group_next_action" string="Next Action" context="{'group_by': 'next_action'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
         <record id="ai_memory_reference_list" model="ir.ui.view">
             <field name="name">l10n_am.ai.memory.reference.list</field>
             <field name="model">l10n_am.ai.memory.reference</field>
@@ -880,6 +1011,8 @@
                 <form>
                     <header>
                         <button name="action_prepare_policy_packet" type="object" string="Prepare Policy Packet" class="oe_highlight"/>
+                        <button name="action_open_community_rag_activation_queue" type="object" string="Community RAG Queue"/>
+                        <button name="action_open_copilot_guardrail_proofs" type="object" string="Guardrail Proofs"/>
                         <field name="state" widget="statusbar" statusbar_visible="draft,blocked,ready"/>
                     </header>
                     <sheet>
@@ -1067,6 +1200,13 @@
             <field name="search_view_id" ref="ai_rag_ingestion_checklist_line_search"/>
         </record>
 
+        <record id="ai_rag_source_policy_preflight_queue_action" model="ir.actions.act_window">
+            <field name="name">Armenia AI RAG Source Policy Preflight</field>
+            <field name="res_model">l10n_am.ai.rag.source.policy.preflight.queue</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="ai_rag_source_policy_preflight_queue_search"/>
+        </record>
+
         <record id="ai_community_rag_activation_queue_action" model="ir.actions.act_window">
             <field name="name">Armenia AI Community RAG Activation Queue</field>
             <field name="res_model">l10n_am.ai.community.rag.activation.queue</field>
@@ -1178,12 +1318,18 @@
                   action="ai_rag_ingestion_checklist_line_action"
                   groups="account.group_account_manager"
                   sequence="13"/>
+        <menuitem id="ai_rag_source_policy_preflight_queue_menu"
+                  name="RAG Source Policy Preflight"
+                  parent="ai_copilot_menu"
+                  action="ai_rag_source_policy_preflight_queue_action"
+                  groups="account.group_account_manager"
+                  sequence="14"/>
         <menuitem id="ai_community_rag_activation_queue_menu"
                   name="Community RAG Activation Queue"
                   parent="ai_copilot_menu"
                   action="ai_community_rag_activation_queue_action"
                   groups="account.group_account_manager"
-                  sequence="14"/>
+                  sequence="15"/>
         <menuitem id="ai_backend_menu"
                   name="Backend Candidates"
                   parent="ai_copilot_menu"

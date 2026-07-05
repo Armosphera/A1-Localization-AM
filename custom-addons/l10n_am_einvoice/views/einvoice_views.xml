@@ -173,6 +173,22 @@
             <field name="model">l10n_am.einvoice.mcp.profile</field>
             <field name="arch" type="xml">
                 <form>
+                    <header>
+                        <button name="action_open_private_github_discovery_queue" type="object"
+                                string="Private Discovery"/>
+                        <button name="action_open_taxservice_endpoint_discovery_queue" type="object"
+                                string="TaxService Discovery"/>
+                        <button name="action_open_api_adapter_candidate" type="object"
+                                string="Adapter Candidate"/>
+                        <button name="action_open_api_endpoint_contracts" type="object"
+                                string="Endpoint Contracts"/>
+                        <button name="action_open_mcp_tool_contracts" type="object"
+                                string="Tool Contracts"/>
+                        <button name="action_open_api_dry_run_reviews" type="object"
+                                string="Dry-Run Reviews"/>
+                        <button name="action_open_api_adapter_contract_reviews" type="object"
+                                string="Contract Reviews"/>
+                    </header>
                     <sheet>
                         <div class="alert alert-warning" role="alert">
                             <strong>NO TAX SERVICE CALLS.</strong>
@@ -1252,7 +1268,7 @@
             <field name="arch" type="xml">
                 <list create="0" edit="0"
                       decoration-success="discovery_status in ('private_app_visible', 'reference_visible', 'contract_catalog_ready')"
-                      decoration-warning="discovery_status in ('not_resolved', 'owner_packet_waiting')"
+                      decoration-warning="discovery_status in ('not_resolved', 'access_limited', 'owner_packet_waiting')"
                       decoration-danger="calls_private_api or starts_mcp_server or connects_to_taxservice or stores_credentials or stores_private_keys or submits_einvoices or posts_journals or clears_owner_gates">
                     <field name="sequence" optional="hide"/>
                     <field name="name"/>
@@ -1394,6 +1410,152 @@
             </field>
         </record>
 
+        <record id="einvoice_taxservice_endpoint_discovery_queue_list" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.taxservice.endpoint.discovery.queue.list</field>
+            <field name="model">l10n_am.einvoice.taxservice.endpoint.discovery.queue</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0"
+                      decoration-success="review_status in ('metadata_ready', 'reachable')"
+                      decoration-warning="review_status == 'review_required'"
+                      decoration-danger="calls_taxservice or sends_soap_requests or stores_credentials or stores_private_keys or stores_response_bodies or signs_einvoices or submits_einvoices or posts_journals or clears_owner_gates or production_ready">
+                    <field name="sequence" optional="hide"/>
+                    <field name="name"/>
+                    <field name="endpoint_key"/>
+                    <field name="endpoint_kind"/>
+                    <field name="http_method"/>
+                    <field name="required_for_review"/>
+                    <field name="review_status"/>
+                    <field name="http_status"/>
+                    <field name="error_type"/>
+                    <field name="required_reachable_endpoint_count"/>
+                    <field name="wsdl_operation_count"/>
+                    <field name="stored_response_body_count"/>
+                    <field name="soap_request_count"/>
+                    <field name="submission_attempt_count"/>
+                    <field name="calls_taxservice"/>
+                    <field name="production_ready"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="einvoice_taxservice_endpoint_discovery_queue_form" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.taxservice.endpoint.discovery.queue.form</field>
+            <field name="model">l10n_am.einvoice.taxservice.endpoint.discovery.queue</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_profile" type="object" string="Open Profile"/>
+                        <button name="action_open_endpoint_contracts" type="object" string="Open Endpoint Contracts"/>
+                    </header>
+                    <sheet>
+                        <div class="alert alert-warning" role="alert">
+                            <strong>NO TAXSERVICE, SOAP, LOGIN, SIGNING, SUBMISSION, JOURNAL, OR FILING CALL.</strong>
+                            <p>This queue mirrors the generated public endpoint metadata catalog only. It stores no response bodies, credentials, tokens, certificates, or private keys, and it does not clear owner gates.</p>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="endpoint_key"/>
+                                <field name="endpoint_kind"/>
+                                <field name="profile_id"/>
+                                <field name="url"/>
+                            </group>
+                            <group>
+                                <field name="http_method"/>
+                                <field name="required_for_review"/>
+                                <field name="review_status"/>
+                                <field name="http_status"/>
+                                <field name="error_type"/>
+                                <field name="next_action_code"/>
+                            </group>
+                        </group>
+                        <group string="Catalog">
+                            <group>
+                                <field name="discovery_schema"/>
+                                <field name="integration_status"/>
+                                <field name="discovery_observed_at"/>
+                            </group>
+                            <group>
+                                <field name="catalog_json_path"/>
+                                <field name="catalog_markdown_path"/>
+                                <field name="public_endpoint_metadata_only"/>
+                            </group>
+                        </group>
+                        <group string="Coverage">
+                            <group>
+                                <field name="endpoint_count"/>
+                                <field name="required_endpoint_count"/>
+                                <field name="reachable_endpoint_count"/>
+                                <field name="required_reachable_endpoint_count"/>
+                                <field name="dns_error_count"/>
+                                <field name="http_error_count"/>
+                            </group>
+                            <group>
+                                <field name="wsdl_operation_count"/>
+                                <field name="wsdl_service_count"/>
+                                <field name="wsdl_soap_host_count"/>
+                                <field name="stored_response_body_count"/>
+                                <field name="soap_request_count"/>
+                                <field name="submission_attempt_count"/>
+                            </group>
+                        </group>
+                        <group string="Safety">
+                            <group>
+                                <field name="calls_taxservice"/>
+                                <field name="sends_soap_requests"/>
+                                <field name="logs_in"/>
+                                <field name="reads_credentials"/>
+                                <field name="stores_credentials"/>
+                                <field name="stores_private_keys"/>
+                                <field name="stores_response_bodies"/>
+                                <field name="production_ready"/>
+                            </group>
+                            <group>
+                                <field name="signs_einvoices"/>
+                                <field name="submits_einvoices"/>
+                                <field name="polls_taxservice_status"/>
+                                <field name="cancels_einvoices"/>
+                                <field name="creates_odoo_records"/>
+                                <field name="mutates_accounting_records"/>
+                                <field name="posts_journals"/>
+                                <field name="files_tax_returns"/>
+                                <field name="clears_owner_gates"/>
+                            </group>
+                        </group>
+                        <group string="Metadata">
+                            <field name="metadata_summary" nolabel="1"/>
+                        </group>
+                        <group string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="einvoice_taxservice_endpoint_discovery_queue_search" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.taxservice.endpoint.discovery.queue.search</field>
+            <field name="model">l10n_am.einvoice.taxservice.endpoint.discovery.queue</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="endpoint_key"/>
+                    <field name="endpoint_kind"/>
+                    <field name="url"/>
+                    <filter name="required" string="Required"
+                            domain="[('required_for_review', '=', True)]"/>
+                    <filter name="reachable" string="Reachable"
+                            domain="[('review_status', '=', 'reachable')]"/>
+                    <filter name="review_required" string="Review required"
+                            domain="[('review_status', '=', 'review_required')]"/>
+                    <filter name="summary" string="Summary"
+                            domain="[('endpoint_kind', '=', 'summary')]"/>
+                    <filter name="unsafe" string="Unsafe flags"
+                            domain="['|', '|', ('calls_taxservice', '=', True), ('sends_soap_requests', '=', True), ('submits_einvoices', '=', True)]"/>
+                </search>
+            </field>
+        </record>
+
         <record id="einvoice_mcp_profile_action" model="ir.actions.act_window">
             <field name="name">HayHashvapah MCP Profiles</field>
             <field name="res_model">l10n_am.einvoice.mcp.profile</field>
@@ -1405,6 +1567,13 @@
             <field name="res_model">l10n_am.einvoice.private.github.discovery.queue</field>
             <field name="view_mode">list,form</field>
             <field name="search_view_id" ref="einvoice_private_github_discovery_queue_search"/>
+        </record>
+
+        <record id="einvoice_taxservice_endpoint_discovery_queue_action" model="ir.actions.act_window">
+            <field name="name">TaxService Endpoint Discovery</field>
+            <field name="res_model">l10n_am.einvoice.taxservice.endpoint.discovery.queue</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="einvoice_taxservice_endpoint_discovery_queue_search"/>
         </record>
 
         <record id="einvoice_mcp_request_action" model="ir.actions.act_window">
@@ -1495,12 +1664,18 @@
                   action="einvoice_private_github_discovery_queue_action"
                   groups="account.group_account_user"
                   sequence="33"/>
+        <menuitem id="einvoice_taxservice_endpoint_discovery_queue_menu"
+                  name="TaxService Endpoint Discovery"
+                  parent="einvoice_menu"
+                  action="einvoice_taxservice_endpoint_discovery_queue_action"
+                  groups="account.group_account_user"
+                  sequence="34"/>
         <menuitem id="einvoice_api_endpoint_contract_menu"
                   name="HayHashvapah API Endpoint Contracts"
                   parent="einvoice_menu"
                   action="einvoice_api_endpoint_contract_action"
                   groups="account.group_account_user"
-                  sequence="34"/>
+                  sequence="35"/>
         <menuitem id="einvoice_api_dry_run_review_menu"
                   name="HayHashvapah API Dry-Run Reviews"
                   parent="einvoice_menu"

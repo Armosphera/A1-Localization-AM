@@ -217,6 +217,19 @@ def read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def to_int(value: object, default: int = 0) -> int:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def to_bool(value: object) -> bool:
+    if isinstance(value, bool):
+        return value
+    return str(value or "").strip().casefold() in {"1", "true", "t", "yes", "y"}
+
+
 def check_rows(report: dict) -> list[dict]:
     return [
         check
@@ -331,11 +344,107 @@ def next_evidence_bundle_checklist() -> list[dict]:
     ]
 
 
+def external_consumer_proof_snapshot(report: dict) -> dict:
+    runtime = report.get("runtime") or {}
+    external = runtime.get("external_finance") or {}
+    operator = runtime.get("operator_remaining_blocker_resolution") or {}
+    source_rows = runtime.get("external_reporting_consumer_proof_rows") or []
+    proof_rows = []
+    gate_rollups = {}
+    for raw in source_rows[:20]:
+        row = {
+            "proof_key": str(raw.get("proof_key") or ""),
+            "proof_label": str(raw.get("proof_label") or ""),
+            "gate_name": str(raw.get("gate_name") or ""),
+            "consumer_key": str(raw.get("consumer_key") or ""),
+            "proof_status": str(raw.get("proof_status") or ""),
+            "expected_row_count": to_int(raw.get("expected_row_count")),
+            "current_row_count": to_int(raw.get("current_row_count")),
+            "missing_row_count": to_int(raw.get("missing_row_count")),
+            "proof_available": to_bool(raw.get("proof_available")),
+            "private_evidence_bundle_id": str(raw.get("private_evidence_bundle_id") or ""),
+            "private_evidence_location_template": str(raw.get("private_evidence_location_template") or ""),
+            "can_clear_gate_from_proof": to_bool(raw.get("can_clear_gate_from_proof")),
+            "production_ready": to_bool(raw.get("production_ready")),
+            "development_engine_proof_available": to_bool(raw.get("development_engine_proof_available")),
+            "sample_pipeline_state": str(raw.get("sample_pipeline_state") or ""),
+            "development_engine_proof_message": str(raw.get("development_engine_proof_message") or ""),
+            "proof_safe": to_bool(raw.get("proof_safe")),
+        }
+        proof_rows.append(row)
+        gate = row["gate_name"]
+        if gate:
+            rollup = gate_rollups.setdefault(gate, {
+                "gate_name": gate,
+                "proof_count": 0,
+                "expected_row_count": 0,
+                "current_row_count": 0,
+                "missing_row_count": 0,
+                "proof_available_count": 0,
+                "development_engine_proof_available_count": 0,
+                "unsafe_proof_count": 0,
+                "can_clear_gate_from_proof_count": 0,
+                "production_ready_count": 0,
+            })
+            rollup["proof_count"] += 1
+            rollup["expected_row_count"] += row["expected_row_count"]
+            rollup["current_row_count"] += row["current_row_count"]
+            rollup["missing_row_count"] += row["missing_row_count"]
+            rollup["proof_available_count"] += 1 if row["proof_available"] else 0
+            rollup["development_engine_proof_available_count"] += (
+                1 if row["development_engine_proof_available"] else 0
+            )
+            rollup["unsafe_proof_count"] += 0 if row["proof_safe"] else 1
+            rollup["can_clear_gate_from_proof_count"] += 1 if row["can_clear_gate_from_proof"] else 0
+            rollup["production_ready_count"] += 1 if row["production_ready"] else 0
+
+    return {
+        "source": "runtime.external_reporting_consumer_proof_rows",
+        "query_ok": bool(runtime.get("external_reporting_consumer_proof_rows_query_ok")),
+        "bounded_row_limit": 20,
+        "row_count": len(proof_rows),
+        "expected_row_count": to_int(external.get("reporting_consumer_proof_expected_rows_total")),
+        "current_row_count": to_int(external.get("reporting_consumer_proof_current_rows_total")),
+        "missing_row_count": to_int(external.get("reporting_consumer_proof_missing_rows_total")),
+        "available_count": to_int(external.get("reporting_consumer_proof_available_rows")),
+        "development_engine_available_count": to_int(
+            external.get("reporting_consumer_proof_development_engine_available_rows")
+        ),
+        "waiting_current_tb_gl_count": to_int(external.get("reporting_consumer_proof_waiting_current_tb_gl_rows")),
+        "waiting_reporting_readiness_count": to_int(
+            external.get("reporting_consumer_proof_waiting_reporting_readiness_rows")
+        ),
+        "waiting_consumer_row_count": to_int(external.get("reporting_consumer_proof_waiting_consumer_rows")),
+        "linked_blocker_count": to_int(operator.get("external_consumer_proof_linked_blocker_rows")),
+        "linked_proof_count": to_int(operator.get("external_consumer_proof_linked_proof_rows")),
+        "clearable_count": to_int(external.get("reporting_consumer_proof_can_clear_rows")),
+        "production_ready_count": to_int(external.get("reporting_consumer_proof_production_ready_rows")),
+        "unsafe_count": to_int(external.get("reporting_consumer_proof_unsafe_rows")),
+        "all_rows_safe": all(row["proof_safe"] for row in proof_rows),
+        "gate_rollups": [gate_rollups[gate] for gate in sorted(gate_rollups)],
+        "rows": proof_rows,
+        "safety": {
+            "metadata_only": True,
+            "stores_private_file_paths": False,
+            "stores_private_file_names": False,
+            "stores_private_hashes": False,
+            "stores_source_rows": False,
+            "stores_amounts_or_totals": False,
+            "imports_files": False,
+            "clears_owner_gates": False,
+            "publishes_reports": False,
+            "posts_journals": False,
+            "production_ready": False,
+        },
+    }
+
+
 def build_packet(report: dict) -> dict:
     blockers = blocker_rows(report)
     failures = failure_rows(report)
     regulated_count = sum(1 for row in blockers if row["regulated_approval_required"])
     private_data_count = sum(1 for row in blockers if row["private_data_required"])
+    consumer_snapshot = external_consumer_proof_snapshot(report)
     can_clear_count = sum(
         1
         for row in blockers
@@ -370,12 +479,23 @@ def build_packet(report: dict) -> dict:
             "ready_for_operator_handoff_count": sum(1 for row in blockers if row["ready_for_operator_handoff"]),
             "regulated_approval_required_count": regulated_count,
             "private_data_required_count": private_data_count,
+            "external_consumer_proof_row_count": consumer_snapshot["row_count"],
+            "external_consumer_proof_linked_blocker_count": consumer_snapshot["linked_blocker_count"],
+            "external_consumer_proof_expected_row_count": consumer_snapshot["expected_row_count"],
+            "external_consumer_proof_current_row_count": consumer_snapshot["current_row_count"],
+            "external_consumer_proof_missing_row_count": consumer_snapshot["missing_row_count"],
+            "external_consumer_proof_available_count": consumer_snapshot["available_count"],
+            "external_consumer_proof_development_engine_available_count": consumer_snapshot[
+                "development_engine_available_count"
+            ],
+            "external_consumer_proof_unsafe_count": consumer_snapshot["unsafe_count"],
             "can_clear_without_private_or_regulated_approval_count": can_clear_count,
             "sync_failure_count": len(failures),
             "production_ready": not blockers and not failures,
         },
         "categories": category_rows(blockers),
         "blockers": blockers,
+        "external_consumer_proof_snapshot": consumer_snapshot,
         "failures": failures,
         "next_evidence_bundle_checklist": next_evidence_bundle_checklist(),
         "safety": {
@@ -413,6 +533,7 @@ def md_escape(value: object) -> str:
 
 def render_markdown(packet: dict) -> str:
     summary = packet["summary"]
+    consumer_snapshot = packet.get("external_consumer_proof_snapshot") or {}
     lines = [
         "# Odoo Armenia Remaining Blocker Resolution Packet",
         "",
@@ -424,6 +545,11 @@ def render_markdown(packet: dict) -> str:
         f"Blockers: `{summary['blocker_count']}` across `{summary['category_count']}` categories",
         f"Regulated approvals required: `{summary['regulated_approval_required_count']}`",
         f"Private data blockers: `{summary['private_data_required_count']}`",
+        f"External consumer proofs: `{summary.get('external_consumer_proof_row_count', 0)}` rows, "
+        f"`{summary.get('external_consumer_proof_missing_row_count', 0)}` missing row(s), "
+        f"`{summary.get('external_consumer_proof_available_count', 0)}` available, "
+        f"`{summary.get('external_consumer_proof_development_engine_available_count', 0)}` development-engine, "
+        f"`{summary.get('external_consumer_proof_unsafe_count', 0)}` unsafe",
         f"Clearable without private or regulated approval: `{summary['can_clear_without_private_or_regulated_approval_count']}`",
         f"Sync failures: `{summary['sync_failure_count']}`",
         "",
@@ -450,6 +576,30 @@ def render_markdown(packet: dict) -> str:
             f"| `{md_escape(row['gate_name'])}` | {md_escape(row['category_label'])} | "
             f"{md_escape(row['current_detail'])} | {md_escape(evidence)} | "
             f"`{md_escape(row['verification_gate_to_clear'])}` |"
+        )
+    lines.extend([
+        "",
+        "## External Consumer Proof Snapshot",
+        "",
+        f"Source: `{consumer_snapshot.get('source', 'none')}`",
+        f"Query OK: `{str(consumer_snapshot.get('query_ok', False)).lower()}`",
+        f"Rows: `{consumer_snapshot.get('row_count', 0)}` / limit `{consumer_snapshot.get('bounded_row_limit', 0)}`",
+        f"Linked blockers/proofs: `{consumer_snapshot.get('linked_blocker_count', 0)}` / `{consumer_snapshot.get('linked_proof_count', 0)}`",
+        f"Expected/current/missing: `{consumer_snapshot.get('expected_row_count', 0)}` / `{consumer_snapshot.get('current_row_count', 0)}` / `{consumer_snapshot.get('missing_row_count', 0)}`",
+        f"Waiting current TB/GL/reporting/consumer: `{consumer_snapshot.get('waiting_current_tb_gl_count', 0)}` / `{consumer_snapshot.get('waiting_reporting_readiness_count', 0)}` / `{consumer_snapshot.get('waiting_consumer_row_count', 0)}`",
+        f"Available/development-engine/clearable/production/unsafe: `{consumer_snapshot.get('available_count', 0)}` / `{consumer_snapshot.get('development_engine_available_count', 0)}` / `{consumer_snapshot.get('clearable_count', 0)}` / `{consumer_snapshot.get('production_ready_count', 0)}` / `{consumer_snapshot.get('unsafe_count', 0)}`",
+        "",
+        "| Proof | Gate | Status | Dev Engine | Current | Expected | Missing | Safe |",
+        "| --- | --- | --- | --- | ---: | ---: | ---: | --- |",
+    ])
+    for row in consumer_snapshot.get("rows") or []:
+        lines.append(
+            f"| {md_escape(row.get('proof_label', ''))} | `{md_escape(row.get('gate_name', ''))}` | "
+            f"`{md_escape(row.get('proof_status', ''))}` | "
+            f"`{str(row.get('development_engine_proof_available')).lower()}` | "
+            f"`{row.get('current_row_count', 0)}` | "
+            f"`{row.get('expected_row_count', 0)}` | `{row.get('missing_row_count', 0)}` | "
+            f"`{str(row.get('proof_safe', False)).lower()}` |"
         )
     lines.extend([
         "",

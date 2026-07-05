@@ -1,6 +1,6 @@
 # Odoo Armenia GitHub Product Research Catalog
 
-Generated: `2026-07-04T18:35:01.694472+00:00`
+Generated: `2026-07-05T14:31:20.391556+00:00`
 Observed: `2026-07-04`
 Schema: `odoo_armenia_github_product_research_catalog.v1`
 
@@ -13,8 +13,10 @@ Schema: `odoo_armenia_github_product_research_catalog.v1`
 - Odoo targets: `10`.
 - Live GitHub inventory: `30` visible repos, `22` public, `8` private.
 - Live owner counts: SamStep74 `10`, Armosphera `20`.
+- Live discovery artifact: `docs/odoo-armenia-hayhashvapah-github-live-discovery-latest.json`.
+- Live discovery status: `metadata_refresh_complete`.
 - Live MCP repo-name hits: `0`.
-- Live path probes: `5` repos, MCP path hits `0`, HayHashvapah/invoice path hits `28`.
+- Live path probes: `6` resolved / `6` repos, MCP path hits `0`, HayHashvapah/invoice path hits `60`.
 - Standalone HayHashvapah MCP repo discovered: `false`.
 - Owner-reported HayHashvapah MCP available on SamStep74 GitHub: `true`.
 - Private HayHashvapah MAX app repo discovered: `true`.
@@ -66,19 +68,21 @@ Schema: `odoo_armenia_github_product_research_catalog.v1`
 | `Armosphera` | `20` | `12` | `8` |
 
 Discovery notes:
-- HayHashvapah public code search found SamStep74/A1-Platform and SamStep74/A1-Suite-Local-ANT product-import surfaces.
-- MCP repo-name search under SamStep74 and Armosphera returned no standalone MCP repository.
-- Generic code search for mcp was noisy; direct path probes are authoritative for the selected product repos.
+- Live discovery artifact status: metadata_refresh_complete.
+- Direct MCP repo probes resolved 0/6; repo-search MCP hits 0; path MCP hits 0.
+- Path probes found 60 HayHashvapah/invoice signals and no runnable MCP path.
+- Use private product metadata as adapter-contract evidence only; do not clone, copy source bodies, start MCP, or call taxservice.am.
 
 ## Live Path Probes
 
 | Repository | Ref | Paths | MCP | HayHashvapah | Tax/Invoice | Integration/Adapter | Sample Paths |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `SamStep74/A1-Platform` | `1968f330503a` | `125` | `0` | `4` | `0` | `14` | `migrations/hayhashvapah/001_hayhashvapah_jsonb_landing.sql, packages/product-adapters/hayhashvapah.js, src/product-importers/hayhashvapah.js, test/product-importers.test.js` |
-| `SamStep74/A1-Suite-Local-ANT` | `8b60c6d5f523` | `1093` | `0` | `1` | `9` | `77` | `server/einvoice.js, server/lib/product-importers/hayhashvapah.js, server/stateIntegrations/src.js, test/einvoice-line-consistency.test.js, test/state-integrations.test.js` |
-| `Armosphera/A1-SMB-HH-HY-MAX` | `4f1dac9bf476` | `302` | `0` | `0` | `12` | `4` | `src/lib/invoice-totals.ts, src/modules/invoices/routes.ts, src/modules/invoices/service.ts, test/integration/invoices.test.ts` |
+| `SamStep74/A1-Platform` | `1968f330503a` | `125` | `0` | `4` | `0` | `6` | `migrations/hayhashvapah, migrations/hayhashvapah/001_hayhashvapah_jsonb_landing.sql, packages/product-adapters, packages/product-adapters/crm.js, packages/product-adapters/hayhashvapah.js, packages/product-adapters/importers.js, packages/product-adapters/index.js, packages/product-adapters/studio.js, src/product-importers/hayhashvapah.js` |
+| `SamStep74/A1-Suite-Local-ANT` | `8b60c6d5f523` | `1093` | `0` | `1` | `9` | `70` | `.orchestration/a1-sub-plans-7-10/state-integrations, .orchestration/a1-sub-plans-7-10/state-integrations/handoff.md, .orchestration/a1-sub-plans-7-10/state-integrations/status.md, .orchestration/a1-sub-plans-7-10/state-integrations/task.md, .orchestration/v2-screenshots/integrations.png, .orchestration/v2-screenshots/oauth-integrations.png, docs/STATE_INTEGRATIONS.md, docs/superpowers/plans/2026-06-08-a1-suite-ant-state-integrations.md, server/aiProvider.js, server/einvoice.js` |
+| `Armosphera/A1-SMB-HH-HY-MAX` | `4f1dac9bf476` | `302` | `0` | `0` | `12` | `4` | `src/lib/invoice-totals.ts, src/modules/invoices, src/modules/invoices/routes.ts, src/modules/invoices/service.ts, test/integration, test/integration/approvals-migration-failfast.test.ts, test/integration/invoices.test.ts, test/integration/rbac-bridge-live.test.ts, test/unit/invoice-totals.test.ts, web/app/invoices` |
+| `Armosphera/A1-Suite-Local-MAX` | `af8413b38429` | `1139` | `0` | `28` | `4` | `36` | `apps/crm/src/app/api/integration, apps/crm/src/app/api/integration/status, apps/crm/src/app/api/integration/status/route.ts, apps/crm/src/lib/product-integration.ts, apps/crm/test/unit/product-integration.test.ts, apps/hayhashvapah, apps/hayhashvapah/next-env.d.ts, apps/hayhashvapah/next.config.mjs, apps/hayhashvapah/package.json, apps/hayhashvapah/src` |
 | `Armosphera/A1-Platform-MAX` | `b3cb33a128fa` | `75` | `0` | `0` | `0` | `2` | `src/modules/integrations, src/modules/integrations/routes.ts` |
-| `Armosphera/A1-SMB-CRM-HY-MAX` | `28bcdac5da89` | `214` | `0` | `0` | `2` | `56` | `docs/integrations-admin-ui.md, src/modules/integrations/config-vault.ts, src/modules/integrations/oauth/registry.ts, test/unit/integration-config-vault.test.ts` |
+| `Armosphera/A1-SMB-CRM-HY-MAX` | `28bcdac5da89` | `214` | `0` | `0` | `2` | `59` | `docs/integrations-admin-ui.md, docs/integrations-stamina-stack.md, docs/pr-integration-tube-stack.md, evals/karpathy/integration-vault.json, src/lib/invoice-number-gen.ts, src/lib/provider-http-client.ts, src/modules/ai/provider.ts, src/modules/integrations, src/modules/integrations/action-types-routes.ts, src/modules/integrations/admin-bootstrap-routes.ts` |
 
 ## Product Families
 
@@ -119,7 +123,7 @@ Discovery notes:
 | Which GitHub products should guide Odoo Armenia fine-tuning first? | Prioritize A1-Localization-AM, A1-Validator, SBOSS-ERPNEXT-AM/Frappe apps, A1-AI-Core, and A1-Suite-Local-ANT. |
 | Should Odoo import source code from those repositories directly? | No. Treat them as research, lineage, and parity-test references until license and owner review approve any reuse. |
 | Should private Armosphera mirrors unblock runtime integrations? | No. Private mirror metadata can guide planning, but runtime use needs exact repo, contract, credentials, and owner approval. |
-| How should Sam's note that HayHashvapah MCP is available on SamStep74 GitHub change the Odoo plan? | Authenticated private-repo discovery still finds Armosphera/A1-SMB-HH-HY-MAX@4f1dac9 with invoice modules and no explicit MCP server path. SamStep74 public products expose HayHashvapah import/product-adapter paths, not MCP server paths. Keep runtime blocked until an API-adapter contract or separate MCP repo/path is approved. |
+| How should Sam's note that HayHashvapah MCP is available on SamStep74 GitHub change the Odoo plan? | Keep Odoo runtime blocked: current GitHub auth found HayHashvapah product/API surfaces but no standalone MCP repository or MCP path. Treat the private MAX app as API-adapter review evidence until an exact MCP repo/path or approved API adapter contract is supplied. |
 | Did the refreshed SamStep74/Armosphera GitHub search find a standalone HayHashvapah MCP repo? | No. Live repo-name search for MCP under both owners returned zero standalone MCP repositories, and direct path probes over the selected public/private product repos returned zero MCP path hits. |
 | Which newly visible products should influence Odoo connector design? | Use A1-Platform-MAX, A1-SMB-CRM-HY-MAX, and the CRM MAX web repos for connector-contract, integration-vault, OAuth, provider registry, and no-secret review patterns. Keep them as metadata-only references until owner approval. |
 | What is the recommended implementation order? | Chart/VAT/e-invoice validator parity first, external TB/GL reporting cases second, AI/provider policy alignment third, payroll later. |

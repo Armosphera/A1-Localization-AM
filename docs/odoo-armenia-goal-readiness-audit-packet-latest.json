@@ -1,7 +1,7 @@
 {
   "schema": "odoo_armenia_goal_readiness_audit_packet.v1",
-  "generated_at": "2026-07-05T05:19:35.948057+00:00",
-  "source_sync_generated_at": "2026-07-05T05:19:13.996672+00:00",
+  "generated_at": "2026-07-05T18:02:50.656358+00:00",
+  "source_sync_generated_at": "2026-07-05T18:02:17.087996+00:00",
   "source_sync_overall": "development_ready_blocked_by_owner_gates",
   "audit_status": "development_ready_with_owner_private_data_blockers",
   "production_status": "blocked_pending_accountant_cpa_and_current_armosphera_tb_gl",
@@ -24,9 +24,22 @@
     "private_review_receipt_template_ready": true,
     "private_review_receipt_validation_ready": true,
     "operator_private_review_receipt_status_ready": true,
+    "armosphera_pilot_period_recommendation_ready": true,
     "hayhashvapah_github_live_discovery_ready": true,
+    "hayhashvapah_contract_review_request_ready": true,
     "chart_a1_public_parity_ready": true,
     "tax_einvoice_a1_public_parity_ready": true,
+    "external_consumer_proof_query_ok": true,
+    "external_consumer_proof_row_count": 10,
+    "external_consumer_proof_gate_count": 7,
+    "external_consumer_proof_expected_row_count": 30,
+    "external_consumer_proof_current_row_count": 0,
+    "external_consumer_proof_missing_row_count": 30,
+    "external_consumer_proof_available_count": 0,
+    "external_consumer_proof_development_engine_available_count": 10,
+    "external_consumer_proof_clearable_count": 0,
+    "external_consumer_proof_production_ready_count": 0,
+    "external_consumer_proof_unsafe_count": 0,
     "upstream_19_synced": true,
     "production_ready": false
   },
@@ -41,7 +54,7 @@
         {
           "name": "upstream_odoo_19_sync",
           "status": "pass",
-          "detail": "local=50d0dd048220b925724191cf2d604736f65944b7 remote=50d0dd048220b925724191cf2d604736f65944b7"
+          "detail": "local=05b36ef513aeff9faf31a602f93a942fee54296b remote=05b36ef513aeff9faf31a602f93a942fee54296b"
         },
         {
           "name": "upstream_addons_inventory",
@@ -51,7 +64,7 @@
         {
           "name": "odoo_module_catalog_gate",
           "status": "pass",
-          "detail": "modules=650, l10n=221, accounting_l10n=207, custom=9/9, catalog_head=50d0dd048220b925724191cf2d604736f65944b7, checker_head=50d0dd048220b925724191cf2d604736f65944b7, deps_resolved=True, gates_pass=True"
+          "detail": "modules=650, l10n=221, accounting_l10n=207, custom=9/9, catalog_head=05b36ef513aeff9faf31a602f93a942fee54296b, checker_head=05b36ef513aeff9faf31a602f93a942fee54296b, deps_resolved=True, gates_pass=True"
         },
         {
           "name": "odoo_upstream_release_channel_gate",
@@ -79,7 +92,7 @@
         {
           "name": "reference_localization_catalog_gate",
           "status": "pass",
-          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_reference_localization_catalog.v1, references=6/6, armenia=5/5, alignment=14/14, safety=True, path=odoo-armenia-reference-localization-catalog-latest.json"
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_reference_localization_catalog.v1, references=13/13, armenia=9/9, alignment=17/17, patterns=6/6, implemented_patterns=5, future_patterns=1, safety=True, path=odoo-armenia-reference-localization-catalog-latest.json"
         },
         {
           "name": "release_manifest_snapshot_gate",
@@ -257,9 +270,14 @@
           "name": "first_source_recommended_bundle_bridge_gate",
           "status": "pass",
           "detail": "exists=True, disk_matches_shape=True, status=ready_for_review, matched=20/20, source_intake_answered=13/13, source_import_ready=True, owner_review_ready=True, bundle_item_ready=True, full_bundle_ready=False, profile_ready=False, safety=True, path=odoo-armenia-first-source-recommended-bundle-bridge-latest.json"
+        },
+        {
+          "name": "armosphera_pilot_period_recommendation_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_armosphera_pilot_period_recommendation.v1, status=recommended_closed_period_selected, policy=latest_fully_closed_calendar_month, as_of_month=2026-07, period=2026-06-01..2026-06-30, closed=True, same_pair=True, tb_gl=True, location=private/armosphera-llc-tb-gl/, command_ready=True, period_ready=True, safety=True, path=odoo-armenia-armosphera-pilot-period-recommendation-latest.json"
         }
       ],
-      "pass_count": 7,
+      "pass_count": 8,
       "blocked_count": 0,
       "fail_count": 0,
       "missing_count": 0
@@ -279,7 +297,12 @@
         {
           "name": "hayhashvapah_mcp_connector_catalog_gate",
           "status": "pass",
-          "detail": "exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_or_api_adapter_contract, references=6, fiscal_source_repo=True, mcp_server_repo=False, owner_reported_mcp=True, github_auth=Armosphera, samstep74_repos=10, armosphere_repos=20, armosphere_private=8, private_app=True, private_app_mcp=False, private_app_tree_paths=302, private_app_mcp_hits=0, suite_app_ref=Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1, suite_app_path=apps/hayhashvapah, suite_hh_paths=28, connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, connector_vault_paths=56/0, platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, platform_max_paths=2/0/0, api_adapter=blocked_pending_http_api_adapter_contract_review, api_transport=http_api, api_calls=False, api_taxservice=False, api_tree_paths=302, api_mcp_hits=0, api_connector_vault=metadata_review_only, api_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, api_endpoint_contracts=14, api_endpoint_table=14, api_endpoint_dry_run=8, api_endpoint_blocked=4, api_dry_run_review=local_payload_endpoint_contract_review_ready, api_dry_run_model=l10n_am.einvoice.api.dry.run.review, api_dry_run_default_endpoints=8, api_dry_run_calls=False/False, api_dry_run_taxservice=False, api_dry_run_response_body=False, api_contract_review=ready_for_owner_review_when_dry_run_ready, api_contract_model=l10n_am.einvoice.api.adapter.contract.review, api_contract_suite_path=apps/hayhashvapah, api_contract_calls=False/False, api_contract_mcp_server=False, api_contract_taxservice=False, api_contract_response_body=False, api_contract_clears_gates=False, api_contract_connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, api_contract_connector_vault_oauth=False, api_contract_connector_vault_live_calls=False, api_contract_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, exact_mcp_repo_required=True, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, api_adapter_model=True, api_adapter_views=True, api_adapter_seed=1, api_adapter_no_call=True, api_adapter_tests=True, api_endpoint_model=True, api_endpoint_views=True, api_endpoint_seed=14, api_endpoint_no_call=True, api_endpoint_readonly_access=True, api_endpoint_tests=True, api_dry_run_model_present=True, api_dry_run_views=True, api_dry_run_access=True, api_dry_run_no_call=True, api_dry_run_safety_fields=14, api_dry_run_tests=True, api_contract_model_present=True, api_contract_views=True, api_contract_access=True, api_contract_no_call=True, api_contract_safety_fields=24, api_contract_tests=True, tool_contract_model=True, seeded_tool_contracts=6, answer_preview_model=True, answer_preview_wizard=True, answer_preview_safety_fields=18, answer_preview_no_body_guard=True, tool_schema_guard=True, payload_tool_contract=True, source_fields=True, payload_source_lineage=True, private_source_fields=True, payload_private_lineage=True, platform_fields=True, platform_views=True, platform_tests=True, payload_platform_lineage=True, payload_contract=True, focused_tests=True, answer_preview_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json"
+          "detail": "exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_or_api_adapter_contract, references=6, fiscal_source_repo=True, mcp_server_repo=False, owner_reported_mcp=True, github_auth=Armosphera, live_discovery_ready=True, live_discovery_hash=True, live_repos=30, live_samstep74_repos=10, live_armosphere_repos=20, live_mcp_hits=0/0/0, live_hayhash_invoice_paths=60, samstep74_repos=10, samstep74_hh_candidates=5, samstep74_private_candidates=4, samstep74_clone_access=False, samstep74_mcp_path_verified=False, armosphere_repos=20, armosphere_private=8, private_app=True, private_app_mcp=False, private_app_tree_paths=302, private_app_mcp_hits=0, suite_app_ref=Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1, suite_app_path=apps/hayhashvapah, suite_hh_paths=28, connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, connector_vault_paths=56/0, platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, platform_max_paths=2/0/0, api_adapter=blocked_pending_http_api_adapter_contract_review, api_transport=http_api, api_calls=False, api_taxservice=False, api_tree_paths=302, api_mcp_hits=0, api_connector_vault=metadata_review_only, api_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, api_endpoint_contracts=14, api_endpoint_table=14, api_endpoint_dry_run=8, api_endpoint_blocked=4, api_dry_run_review=local_payload_endpoint_contract_review_ready, api_dry_run_model=l10n_am.einvoice.api.dry.run.review, api_dry_run_default_endpoints=8, api_dry_run_calls=False/False, api_dry_run_taxservice=False, api_dry_run_response_body=False, api_contract_review=ready_for_owner_review_when_dry_run_ready, api_contract_model=l10n_am.einvoice.api.adapter.contract.review, api_contract_suite_path=apps/hayhashvapah, api_contract_calls=False/False, api_contract_mcp_server=False, api_contract_taxservice=False, api_contract_response_body=False, api_contract_clears_gates=False, api_contract_connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, api_contract_connector_vault_oauth=False, api_contract_connector_vault_live_calls=False, api_contract_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, exact_mcp_repo_required=True, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, api_adapter_model=True, api_adapter_views=True, api_adapter_seed=1, api_adapter_no_call=True, api_adapter_tests=True, api_endpoint_model=True, api_endpoint_views=True, api_endpoint_seed=14, api_endpoint_no_call=True, api_endpoint_readonly_access=True, api_endpoint_tests=True, api_dry_run_model_present=True, api_dry_run_views=True, api_dry_run_access=True, api_dry_run_no_call=True, api_dry_run_safety_fields=14, api_dry_run_tests=True, api_contract_model_present=True, api_contract_views=True, api_contract_access=True, api_contract_no_call=True, api_contract_safety_fields=24, api_contract_tests=True, tool_contract_model=True, seeded_tool_contracts=6, answer_preview_model=True, answer_preview_wizard=True, answer_preview_safety_fields=18, answer_preview_no_body_guard=True, tool_schema_guard=True, payload_tool_contract=True, source_fields=True, payload_source_lineage=True, private_source_fields=True, payload_private_lineage=True, platform_fields=True, platform_views=True, platform_tests=True, payload_platform_lineage=True, payload_contract=True, focused_tests=True, answer_preview_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json"
+        },
+        {
+          "name": "hayhashvapah_contract_review_request_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, safety=True, request=ready_for_mcp_or_api_adapter_contract_review, production=blocked_pending_exact_mcp_or_reviewed_api_adapter_contract_and_cpa_src_approval, requests=4, blockers=8, repos=30/8, samstep74_armosphera=10/20, mcp_hits=0/0/0, private_app=True, private_app_mcp_paths=0, suite_hh_paths=28, api_endpoints=14, api_dry_blocked=8/4, tools=6/6, taxservice_required=3/3, wsdl_ops=40, runtime_secret_body_odoo=0/0/0/0, rows_safe=True, path=odoo-armenia-hayhashvapah-contract-review-request-latest.json"
         },
         {
           "name": "hayhashvapah_mcp_recommended_answer_validation_gate",
@@ -289,7 +312,7 @@
         {
           "name": "einvoice_hayhashvapah_mcp_contract_gate",
           "status": "pass",
-          "detail": "profile_models=1, tool_contract_models=1, request_models=1, answer_preview_models=1, answer_preview_wizard_models=1, api_adapter_models=1, api_endpoint_models=1, api_dry_run_models=1, api_contract_review_models=1, request_safety_fields=6, answer_preview_safety_fields=18, profile_github_fields=9, api_adapter_discovery_fields=17, api_adapter_runtime_fields=10, api_endpoint_safety_fields=13, api_dry_run_safety_fields=18, api_contract_review_safety_fields=33, profiles=1, active_profiles=1, disabled_or_dry_run_profiles=1, unsafe_profiles=0, fiscal_source_repo_profiles=1, exact_repo_profiles=0, profile_github_rows=1, api_adapter_rows=1, safe_api_adapter_rows=1, runtime_api_adapter_rows=1, unsafe_api_adapter_rows=0, api_endpoint_rows=14, safe_api_endpoint_rows=14, unsafe_api_endpoint_rows=0, dry_run_api_endpoint_rows=8, blocked_api_endpoint_rows=4, expected_api_endpoint_routes=14, api_dry_run_reviews=0, ready_api_dry_run_reviews=0, blocked_api_dry_run_reviews=0, safe_endpoint_api_dry_run_reviews=0, stored_body_api_dry_run_reviews=0, unsafe_api_dry_run_reviews=0, api_contract_reviews=0, ready_api_contract_reviews=0, blocked_api_contract_reviews=0, suite_evidence_api_contract_reviews=0, connector_vault_api_contract_reviews=0, stored_body_api_contract_reviews=0, unsafe_api_contract_reviews=0, private_github_queue_models=1, private_github_queue_fields=38, private_github_queue_rows=8, private_github_visible=5, private_github_unresolved_mcp=1, private_github_private_app=1, private_github_suite=1, private_github_connector_vault=1, private_github_platform=1, private_github_endpoint_catalog=1, private_github_tool_catalog=1, private_github_answer_status=1, private_github_unsafe=0, private_github_production_ready=0, private_github_views=3, private_github_actions=1, private_github_readonly=1, tool_contracts=6, active_tool_contracts=6, disabled_tool_contracts=6, production_only_tool_contracts=3, taxservice_domain_tool_contracts=3, schema_backed_tool_contracts=6, unsafe_tool_contracts=0, answer_previews=1, contract_ready_previews=1, dry_run_ready_previews=0, sandbox_ready_previews=0, live_ready_previews=0, rejected_previews=0, stored_body_previews=0, unsafe_previews=0, requests=0, prepared_requests=0, payload_rows=0, unblocked_requests=0, attempted_or_secret_requests=0, actions=9, views=21, safe_access_rules=6, preview_safe_access_rules=2, endpoint_readonly_access_rules=1"
+          "detail": "profile_models=1, tool_contract_models=1, request_models=1, answer_preview_models=1, answer_preview_wizard_models=1, api_adapter_models=1, api_endpoint_models=1, api_dry_run_models=1, api_contract_review_models=1, request_safety_fields=6, answer_preview_safety_fields=18, profile_github_fields=9, api_adapter_discovery_fields=17, api_adapter_runtime_fields=10, api_endpoint_safety_fields=13, api_dry_run_safety_fields=18, api_contract_review_safety_fields=33, profiles=1, active_profiles=1, disabled_or_dry_run_profiles=1, unsafe_profiles=0, fiscal_source_repo_profiles=1, exact_repo_profiles=0, profile_github_rows=1, api_adapter_rows=1, safe_api_adapter_rows=1, runtime_api_adapter_rows=1, unsafe_api_adapter_rows=0, api_endpoint_rows=14, safe_api_endpoint_rows=14, unsafe_api_endpoint_rows=0, dry_run_api_endpoint_rows=8, blocked_api_endpoint_rows=4, expected_api_endpoint_routes=14, api_dry_run_reviews=0, ready_api_dry_run_reviews=0, blocked_api_dry_run_reviews=0, safe_endpoint_api_dry_run_reviews=0, stored_body_api_dry_run_reviews=0, unsafe_api_dry_run_reviews=0, api_contract_reviews=0, ready_api_contract_reviews=0, blocked_api_contract_reviews=0, suite_evidence_api_contract_reviews=0, connector_vault_api_contract_reviews=0, stored_body_api_contract_reviews=0, unsafe_api_contract_reviews=0, private_github_queue_models=1, private_github_queue_fields=38, private_github_queue_rows=9, private_github_visible=6, private_github_unresolved_mcp=1, private_github_samstep74_access=1, private_github_private_app=1, private_github_suite=1, private_github_connector_vault=1, private_github_platform=1, private_github_endpoint_catalog=1, private_github_tool_catalog=1, private_github_answer_status=1, private_github_unsafe=0, private_github_production_ready=0, private_github_views=3, private_github_actions=1, private_github_readonly=1, tool_contracts=6, active_tool_contracts=6, disabled_tool_contracts=6, production_only_tool_contracts=3, taxservice_domain_tool_contracts=3, schema_backed_tool_contracts=6, unsafe_tool_contracts=0, answer_previews=1, contract_ready_previews=1, dry_run_ready_previews=0, sandbox_ready_previews=0, live_ready_previews=0, rejected_previews=0, stored_body_previews=0, unsafe_previews=0, requests=0, prepared_requests=0, payload_rows=0, unblocked_requests=0, attempted_or_secret_requests=0, actions=9, views=21, safe_access_rules=6, preview_safe_access_rules=2, endpoint_readonly_access_rules=1"
         },
         {
           "name": "tax_einvoice_review_package_gate",
@@ -302,7 +325,7 @@
           "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_tax_einvoice_a1_public_parity.v1, review=review_ready_not_cpa_src_approved, production=blocked_pending_cpa_src_review, public_files=2, tests=7, vat_lines=6/9, vat_missing=3, einvoice_fields=10/13, einvoice_review=3, rates=2/2, mappings=11, approved=0, local_profile=True, source_metadata=True, safety=True, path=odoo-armenia-tax-einvoice-a1-public-parity-latest.json"
         }
       ],
-      "pass_count": 6,
+      "pass_count": 7,
       "blocked_count": 0,
       "fail_count": 0,
       "missing_count": 0
@@ -317,7 +340,7 @@
         {
           "name": "github_product_research_catalog_gate",
           "status": "pass",
-          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_github_product_research_catalog.v1, repos=30, public=22, private_metadata=8, families=9, recommendations=13, high_priority=9, owner_answers=7, live=30 (22/8), live_mcp_repo_hits=0, live_path_probes=5, live_mcp_path_hits=0, standalone_mcp=False, owner_reported_mcp=True, exact_mcp_repo_required=True, safety=True, path=odoo-armenia-github-product-research-catalog-latest.json"
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_github_product_research_catalog.v1, repos=30, public=22, private_metadata=8, families=9, recommendations=13, high_priority=9, owner_answers=7, live=30 (22/8), live_mcp_repo_hits=0, live_path_probes=6, live_mcp_path_hits=0, standalone_mcp=False, owner_reported_mcp=True, exact_mcp_repo_required=True, safety=True, path=odoo-armenia-github-product-research-catalog-latest.json"
         },
         {
           "name": "hayhashvapah_github_live_discovery_gate",
@@ -327,12 +350,12 @@
         {
           "name": "hayhashvapah_mcp_connector_catalog_gate",
           "status": "pass",
-          "detail": "exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_or_api_adapter_contract, references=6, fiscal_source_repo=True, mcp_server_repo=False, owner_reported_mcp=True, github_auth=Armosphera, samstep74_repos=10, armosphere_repos=20, armosphere_private=8, private_app=True, private_app_mcp=False, private_app_tree_paths=302, private_app_mcp_hits=0, suite_app_ref=Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1, suite_app_path=apps/hayhashvapah, suite_hh_paths=28, connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, connector_vault_paths=56/0, platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, platform_max_paths=2/0/0, api_adapter=blocked_pending_http_api_adapter_contract_review, api_transport=http_api, api_calls=False, api_taxservice=False, api_tree_paths=302, api_mcp_hits=0, api_connector_vault=metadata_review_only, api_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, api_endpoint_contracts=14, api_endpoint_table=14, api_endpoint_dry_run=8, api_endpoint_blocked=4, api_dry_run_review=local_payload_endpoint_contract_review_ready, api_dry_run_model=l10n_am.einvoice.api.dry.run.review, api_dry_run_default_endpoints=8, api_dry_run_calls=False/False, api_dry_run_taxservice=False, api_dry_run_response_body=False, api_contract_review=ready_for_owner_review_when_dry_run_ready, api_contract_model=l10n_am.einvoice.api.adapter.contract.review, api_contract_suite_path=apps/hayhashvapah, api_contract_calls=False/False, api_contract_mcp_server=False, api_contract_taxservice=False, api_contract_response_body=False, api_contract_clears_gates=False, api_contract_connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, api_contract_connector_vault_oauth=False, api_contract_connector_vault_live_calls=False, api_contract_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, exact_mcp_repo_required=True, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, api_adapter_model=True, api_adapter_views=True, api_adapter_seed=1, api_adapter_no_call=True, api_adapter_tests=True, api_endpoint_model=True, api_endpoint_views=True, api_endpoint_seed=14, api_endpoint_no_call=True, api_endpoint_readonly_access=True, api_endpoint_tests=True, api_dry_run_model_present=True, api_dry_run_views=True, api_dry_run_access=True, api_dry_run_no_call=True, api_dry_run_safety_fields=14, api_dry_run_tests=True, api_contract_model_present=True, api_contract_views=True, api_contract_access=True, api_contract_no_call=True, api_contract_safety_fields=24, api_contract_tests=True, tool_contract_model=True, seeded_tool_contracts=6, answer_preview_model=True, answer_preview_wizard=True, answer_preview_safety_fields=18, answer_preview_no_body_guard=True, tool_schema_guard=True, payload_tool_contract=True, source_fields=True, payload_source_lineage=True, private_source_fields=True, payload_private_lineage=True, platform_fields=True, platform_views=True, platform_tests=True, payload_platform_lineage=True, payload_contract=True, focused_tests=True, answer_preview_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json"
+          "detail": "exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_or_api_adapter_contract, references=6, fiscal_source_repo=True, mcp_server_repo=False, owner_reported_mcp=True, github_auth=Armosphera, live_discovery_ready=True, live_discovery_hash=True, live_repos=30, live_samstep74_repos=10, live_armosphere_repos=20, live_mcp_hits=0/0/0, live_hayhash_invoice_paths=60, samstep74_repos=10, samstep74_hh_candidates=5, samstep74_private_candidates=4, samstep74_clone_access=False, samstep74_mcp_path_verified=False, armosphere_repos=20, armosphere_private=8, private_app=True, private_app_mcp=False, private_app_tree_paths=302, private_app_mcp_hits=0, suite_app_ref=Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1, suite_app_path=apps/hayhashvapah, suite_hh_paths=28, connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, connector_vault_paths=56/0, platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, platform_max_paths=2/0/0, api_adapter=blocked_pending_http_api_adapter_contract_review, api_transport=http_api, api_calls=False, api_taxservice=False, api_tree_paths=302, api_mcp_hits=0, api_connector_vault=metadata_review_only, api_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, api_endpoint_contracts=14, api_endpoint_table=14, api_endpoint_dry_run=8, api_endpoint_blocked=4, api_dry_run_review=local_payload_endpoint_contract_review_ready, api_dry_run_model=l10n_am.einvoice.api.dry.run.review, api_dry_run_default_endpoints=8, api_dry_run_calls=False/False, api_dry_run_taxservice=False, api_dry_run_response_body=False, api_contract_review=ready_for_owner_review_when_dry_run_ready, api_contract_model=l10n_am.einvoice.api.adapter.contract.review, api_contract_suite_path=apps/hayhashvapah, api_contract_calls=False/False, api_contract_mcp_server=False, api_contract_taxservice=False, api_contract_response_body=False, api_contract_clears_gates=False, api_contract_connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, api_contract_connector_vault_oauth=False, api_contract_connector_vault_live_calls=False, api_contract_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, exact_mcp_repo_required=True, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, api_adapter_model=True, api_adapter_views=True, api_adapter_seed=1, api_adapter_no_call=True, api_adapter_tests=True, api_endpoint_model=True, api_endpoint_views=True, api_endpoint_seed=14, api_endpoint_no_call=True, api_endpoint_readonly_access=True, api_endpoint_tests=True, api_dry_run_model_present=True, api_dry_run_views=True, api_dry_run_access=True, api_dry_run_no_call=True, api_dry_run_safety_fields=14, api_dry_run_tests=True, api_contract_model_present=True, api_contract_views=True, api_contract_access=True, api_contract_no_call=True, api_contract_safety_fields=24, api_contract_tests=True, tool_contract_model=True, seeded_tool_contracts=6, answer_preview_model=True, answer_preview_wizard=True, answer_preview_safety_fields=18, answer_preview_no_body_guard=True, tool_schema_guard=True, payload_tool_contract=True, source_fields=True, payload_source_lineage=True, private_source_fields=True, payload_private_lineage=True, platform_fields=True, platform_views=True, platform_tests=True, payload_platform_lineage=True, payload_contract=True, focused_tests=True, answer_preview_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json"
         },
         {
           "name": "reference_localization_catalog_gate",
           "status": "pass",
-          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_reference_localization_catalog.v1, references=6/6, armenia=5/5, alignment=14/14, safety=True, path=odoo-armenia-reference-localization-catalog-latest.json"
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_reference_localization_catalog.v1, references=13/13, armenia=9/9, alignment=17/17, patterns=6/6, implemented_patterns=5, future_patterns=1, safety=True, path=odoo-armenia-reference-localization-catalog-latest.json"
         }
       ],
       "pass_count": 4,
@@ -390,7 +413,7 @@
         {
           "name": "private_evidence_placement_packet_gate",
           "status": "pass",
-          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_private_evidence_placement_packet.v1, placement=ready_for_private_evidence_collection, bundles=3, dirs=3/3, blocked_gates=9, evidence_slots=0/15, missing=15, approval_phrases=0/3, ready_bundles=0, commands=9, odoo_surfaces=15, clearable=0, safety=True, path=odoo-armenia-private-evidence-placement-packet-latest.json"
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_private_evidence_placement_packet.v1, placement=ready_for_private_evidence_collection, bundles=3, dirs=3/3, blocked_gates=9, evidence_slots=0/15, missing=15, approval_phrases=0/3, ready_bundles=0, commands=9, live_count_bundles=1, odoo_surfaces=15, clearable=0, safety=True, path=odoo-armenia-private-evidence-placement-packet-latest.json"
         },
         {
           "name": "private_review_receipt_contract_gate",
@@ -467,11 +490,251 @@
     }
   ],
   "failures": [],
+  "external_consumer_proof_snapshot": {
+    "source": "runtime.external_reporting_consumer_proof_rows",
+    "query_ok": true,
+    "row_count": 10,
+    "gate_count": 7,
+    "consumer_count": 10,
+    "linked_blocker_count": 7,
+    "linked_proof_count": 10,
+    "expected_row_count": 30,
+    "current_row_count": 0,
+    "missing_row_count": 30,
+    "available_count": 0,
+    "development_engine_available_count": 10,
+    "clearable_count": 0,
+    "production_ready_count": 0,
+    "unsafe_count": 0,
+    "proof_status_counts": {
+      "waiting_for_current_tb_gl": 10
+    },
+    "gate_names": [
+      "external_finance_analysis_metric_gate",
+      "external_finance_balance_sheet_presentation_gate",
+      "external_finance_freshness_gate",
+      "external_finance_ratio_gate",
+      "external_finance_reporting_readiness_gate",
+      "external_finance_statement_consumer_gate",
+      "external_finance_trend_gate"
+    ],
+    "consumer_keys": [
+      "balance_sheet",
+      "balance_sheet_presentation",
+      "dashboard",
+      "financial_analysis",
+      "financial_ratios",
+      "financial_trends",
+      "freshness",
+      "profit_loss",
+      "reporting_readiness",
+      "statement_summary"
+    ],
+    "metadata_only": true,
+    "public_safe": true,
+    "stores_source_rows": false,
+    "stores_amounts": false,
+    "stores_private_file_paths": false,
+    "stores_private_file_names": false,
+    "can_clear_gates_from_snapshot": false,
+    "rows": [
+      {
+        "proof_key": "current_source_profiles",
+        "proof_label": "Current source-of-record profiles",
+        "gate_name": "external_finance_freshness_gate",
+        "consumer_key": "freshness",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 6,
+        "current_row_count": 0,
+        "missing_row_count": 6,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "reporting_ready_profiles",
+        "proof_label": "Reporting-ready source profiles",
+        "gate_name": "external_finance_reporting_readiness_gate",
+        "consumer_key": "reporting_readiness",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 6,
+        "current_row_count": 0,
+        "missing_row_count": 6,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "statement_summary_rows",
+        "proof_label": "Financial statement summary rows",
+        "gate_name": "external_finance_reporting_readiness_gate",
+        "consumer_key": "statement_summary",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 6,
+        "current_row_count": 0,
+        "missing_row_count": 6,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "balance_sheet_rows",
+        "proof_label": "External Balance Sheet rows",
+        "gate_name": "external_finance_statement_consumer_gate",
+        "consumer_key": "balance_sheet",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 1,
+        "current_row_count": 0,
+        "missing_row_count": 1,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "profit_loss_rows",
+        "proof_label": "External Profit and Loss rows",
+        "gate_name": "external_finance_statement_consumer_gate",
+        "consumer_key": "profit_loss",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 1,
+        "current_row_count": 0,
+        "missing_row_count": 1,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "balance_sheet_presentation_rows",
+        "proof_label": "Balance Sheet presentation rows",
+        "gate_name": "external_finance_balance_sheet_presentation_gate",
+        "consumer_key": "balance_sheet_presentation",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 1,
+        "current_row_count": 0,
+        "missing_row_count": 1,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "financial_analysis_metrics",
+        "proof_label": "Financial analysis metrics",
+        "gate_name": "external_finance_analysis_metric_gate",
+        "consumer_key": "financial_analysis",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 1,
+        "current_row_count": 0,
+        "missing_row_count": 1,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "financial_ratio_rows",
+        "proof_label": "Financial ratio rows",
+        "gate_name": "external_finance_ratio_gate",
+        "consumer_key": "financial_ratios",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 1,
+        "current_row_count": 0,
+        "missing_row_count": 1,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "financial_trend_rows",
+        "proof_label": "Financial trend rows",
+        "gate_name": "external_finance_trend_gate",
+        "consumer_key": "financial_trends",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 1,
+        "current_row_count": 0,
+        "missing_row_count": 1,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "dashboard_ready_rows",
+        "proof_label": "Finance dashboard ready rows",
+        "gate_name": "external_finance_reporting_readiness_gate",
+        "consumer_key": "dashboard",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 6,
+        "current_row_count": 0,
+        "missing_row_count": 6,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      }
+    ]
+  },
   "recommended_answers": [
     {
       "question": "Which Odoo source should this project track?",
       "recommended_answer": "Track Odoo Community 19.0 as the open-source source-of-truth and keep Armenia modules separate in custom-addons.",
-      "evidence": "local=50d0dd048220b925724191cf2d604736f65944b7, remote=50d0dd048220b925724191cf2d604736f65944b7, latest_release_note=19.3"
+      "evidence": "local=05b36ef513aeff9faf31a602f93a942fee54296b, remote=05b36ef513aeff9faf31a602f93a942fee54296b, latest_release_note=19.3"
     },
     {
       "question": "Should paid Odoo AI or Community RAG be primary?",
@@ -486,17 +749,17 @@
     {
       "question": "What is the first external finance source?",
       "recommended_answer": "Use Armosphera LLC trial balance and general ledger under the Armenian software source family.",
-      "evidence": "Armosphera LLC / armenian_software / both"
+      "evidence": "Armosphera LLC / armenian_software / both; pilot_period=2026-06-01..2026-06-30"
     },
     {
       "question": "Can the external source replace Odoo Accounting postings for reporting?",
       "recommended_answer": "Yes for the review-only source-of-record reporting lane, but not for live reporting until current TB/GL data is imported and reviewed.",
-      "evidence": "consumers=11/11, private_files=0/2"
+      "evidence": "consumers=11/11, private_files=0/2, consumer_proofs=0/10, proof_rows_missing=30, proof_clearable=0"
     },
     {
       "question": "Is HayHashvapah MCP ready for runtime TaxService integration?",
       "recommended_answer": "No. Treat the available GitHub evidence as contract-review input; require exact MCP/API runtime contract, credentials policy, sandbox/SRC review, and live approval before use.",
-      "evidence": "catalog_standalone_mcp=False, exact_required=True, live_direct_mcp=0/6, live_mcp_paths=0, live_private_app_paths=302"
+      "evidence": "catalog_standalone_mcp=False, exact_required=True, live_direct_mcp=0/6, live_mcp_paths=0, live_private_app_paths=302, contract_requests=4, api_endpoint_contracts=14, runtime_secret_body_odoo=0/0/0/0"
     },
     {
       "question": "Can the Armenian numbered chart be production approved now?",

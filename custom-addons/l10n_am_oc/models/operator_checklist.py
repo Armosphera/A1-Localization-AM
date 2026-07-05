@@ -11,6 +11,7 @@
 # The module is intentionally tiny: one model, one view family. No
 # `account.move` mutations, no network calls, no DRAFT rates.
 
+import base64
 import hashlib
 import json
 from datetime import timedelta
@@ -1796,6 +1797,59 @@ class ArmeniaPrivateReviewReceiptStatus(models.Model):
             "context": {"default_source_kind": "operator_supplied"},
         }
 
+    def _blocked_gate_names(self):
+        self.ensure_one()
+        return [
+            gate.strip()
+            for gate in (self.blocked_gate_text or "").split(",")
+            if gate.strip()
+        ]
+
+    def action_open_remaining_blockers(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Remaining Blocker Resolution"),
+            "res_model": "l10n_am_oc.remaining.blocker.resolution",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("gate_name", "in", self._blocked_gate_names())],
+            "context": {"search_default_blocked": 1},
+        }
+
+    def action_open_private_review_runbook(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Review Runbook"),
+            "res_model": "l10n_am_oc.private.review.runbook",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("bundle_id", "=", self.bundle_id)],
+        }
+
+    def action_open_evidence_placement(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Evidence Placement"),
+            "res_model": "l10n_am_oc.private.evidence.placement",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("bundle_id", "=", self.bundle_id)],
+        }
+
+    def action_open_cutover_phase(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Production Cutover Rehearsal Queue"),
+            "res_model": "l10n_am_oc.production.cutover.rehearsal.queue",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("bundle_id", "=", self.bundle_id)],
+        }
+
 
 class ArmeniaPublicValidationArtifactQueue(models.Model):
     _name = "l10n_am_oc.public.validation.artifact.queue"
@@ -1860,6 +1914,38 @@ class ArmeniaPublicValidationArtifactQueue(models.Model):
     def action_load_public_validation(self):
         self.ensure_one()
         return self._receipt_status_record().action_open_public_generated_intake_wizard()
+
+    def action_load_external_finance_validation(self):
+        self.ensure_one()
+        if self.bundle_id != "armosphera_current_tb_gl_bundle":
+            raise UserError(_("Only the Armosphera TB/GL bundle has an external-finance receipt route."))
+        receipt = self.env.ref(
+            "l10n_am_external_finance.external_private_export_receipt_armosphera_pending",
+            raise_if_not_found=False,
+        )
+        if not receipt or not receipt.exists():
+            receipt = self.env["l10n_am.external.private.export.receipt"].search([
+                ("dataset_owner", "=", "Armosphera LLC"),
+                ("source_family", "=", "armenian_software"),
+                ("import_mode", "=", "both"),
+                ("public_receipt_validation_path", "=", self.public_validation_artifact_path),
+                ("active", "=", True),
+            ], order="id", limit=1)
+        if not receipt:
+            raise UserError(_("No Armosphera external-finance private export receipt is available."))
+        payload = self._receipt_status_record()._read_public_validation_artifact()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Import External Finance Public Validation"),
+            "res_model": "l10n_am.external.public.receipt.validation.import.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_receipt_id": receipt.id,
+                "default_validation_json_file": base64.b64encode(payload.encode("utf-8")).decode("ascii"),
+                "default_validation_json_file_name": Path(self.public_validation_artifact_path).name,
+            },
+        }
 
     def action_open_receipt_status(self):
         self.ensure_one()
@@ -1980,6 +2066,11 @@ class ArmeniaPrivateEvidencePlacement(models.Model):
     blocked_gate_text = fields.Text(readonly=True)
     blocked_gate_count = fields.Integer(readonly=True)
     odoo_surfaces_text = fields.Text(readonly=True)
+    public_live_count_gate_name = fields.Char(readonly=True)
+    public_live_count_artifact_path = fields.Char(readonly=True)
+    public_live_count_status_expected = fields.Char(readonly=True)
+    public_live_count_refresh_command = fields.Text(readonly=True)
+    public_live_count_safety_text = fields.Text(readonly=True)
     forbidden_until_validated_text = fields.Text(readonly=True)
     safe_public_output = fields.Text(readonly=True)
     receipt_status_row_id = fields.Many2one(
@@ -2180,6 +2271,31 @@ treat management-balance or bank-statement files as canonical TB/GL$txt$,
                     bundle_rows.blocked_gate_text,
                     coalesce(array_length(string_to_array(bundle_rows.blocked_gate_text, ','), 1), 0)::int AS blocked_gate_count,
                     bundle_rows.odoo_surfaces_text,
+                    CASE
+                        WHEN bundle_rows.bundle_id = 'armosphera_current_tb_gl_bundle'
+                        THEN 'armosphera_private_drop_zone_live_count_gate'
+                        ELSE ''::varchar
+                    END AS public_live_count_gate_name,
+                    CASE
+                        WHEN bundle_rows.bundle_id = 'armosphera_current_tb_gl_bundle'
+                        THEN 'docs/odoo-armenia-sync-check-latest.json'
+                        ELSE ''::varchar
+                    END AS public_live_count_artifact_path,
+                    CASE
+                        WHEN bundle_rows.bundle_id = 'armosphera_current_tb_gl_bundle'
+                        THEN 'live_counts_match_generated_preflight_counts'
+                        ELSE ''::varchar
+                    END AS public_live_count_status_expected,
+                    CASE
+                        WHEN bundle_rows.bundle_id = 'armosphera_current_tb_gl_bundle'
+                        THEN './tools/odoo_armenia_sync_check.py --json-out docs/odoo-armenia-sync-check-latest.json --markdown-out docs/odoo-armenia-sync-check-latest.md'
+                        ELSE ''::text
+                    END AS public_live_count_refresh_command,
+                    CASE
+                        WHEN bundle_rows.bundle_id = 'armosphera_current_tb_gl_bundle'
+                        THEN 'Counts-only public sync comparison; no private filenames, full paths, hashes, source rows, partner names, amounts, or totals.'
+                        ELSE ''::text
+                    END AS public_live_count_safety_text,
                     bundle_rows.forbidden_until_validated_text,
                     bundle_rows.safe_public_output,
                     receipt_status.id AS receipt_status_row_id,
@@ -2255,6 +2371,37 @@ treat management-balance or bank-statement files as canonical TB/GL$txt$,
             "res_model": "l10n_am_oc.private.review.receipt.status",
             "view_mode": "list,form",
             "target": "current",
+        }
+
+    def _blocked_gate_names(self):
+        self.ensure_one()
+        return [
+            gate.strip()
+            for gate in (self.blocked_gate_text or "").split(",")
+            if gate.strip()
+        ]
+
+    def action_open_remaining_blockers(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Remaining Blocker Resolution"),
+            "res_model": "l10n_am_oc.remaining.blocker.resolution",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("gate_name", "in", self._blocked_gate_names())],
+            "context": {"search_default_blocked": 1},
+        }
+
+    def action_open_private_review_runbook(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Review Runbook"),
+            "res_model": "l10n_am_oc.private.review.runbook",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("bundle_id", "=", self.bundle_id)],
         }
 
 
@@ -2581,6 +2728,37 @@ treat management-balance or bank-statement files as canonical TB/GL$txt$,
             "domain": [("bundle_id", "=", self.bundle_id)],
         }
 
+    def _blocked_gate_names(self):
+        self.ensure_one()
+        return [
+            gate.strip()
+            for gate in (self.blocked_gate_text or "").split(",")
+            if gate.strip()
+        ]
+
+    def action_open_remaining_blockers(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Remaining Blocker Resolution"),
+            "res_model": "l10n_am_oc.remaining.blocker.resolution",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("gate_name", "in", self._blocked_gate_names())],
+            "context": {"search_default_blocked": 1},
+        }
+
+    def action_open_cutover_phase(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Production Cutover Rehearsal Queue"),
+            "res_model": "l10n_am_oc.production.cutover.rehearsal.queue",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("bundle_id", "=", self.bundle_id)],
+        }
+
     def action_open_receipt_status(self):
         self.ensure_one()
         if self.receipt_status_row_id:
@@ -2868,6 +3046,260 @@ class ArmeniaGoalRecommendedAnswer(models.Model):
                 )
 
 
+class ArmeniaGithubProductResearchBacklog(models.Model):
+    _name = "l10n_am_oc.github.product.research.backlog"
+    _description = "Armenia GitHub Product Research Backlog"
+    _order = "sequence, key, id"
+
+    sequence = fields.Integer(default=10, readonly=True)
+    key = fields.Char(required=True, readonly=True)
+    priority = fields.Selection(
+        [
+            ("high", "High"),
+            ("medium", "Medium"),
+        ],
+        required=True,
+        readonly=True,
+    )
+    research_status = fields.Char(required=True, readonly=True)
+    implementation_lane = fields.Char(required=True, readonly=True)
+    target_module_text = fields.Text(required=True, readonly=True)
+    target_module_count = fields.Integer(readonly=True)
+    recommendation = fields.Text(required=True, readonly=True)
+    safe_next_action = fields.Text(required=True, readonly=True)
+    evidence_source_text = fields.Text(readonly=True)
+    goal_answer_key = fields.Char(readonly=True)
+    catalog_path = fields.Char(readonly=True)
+    high_priority = fields.Boolean(readonly=True)
+    safe_evidence_statuses = fields.Boolean(readonly=True)
+    metadata_only = fields.Boolean(readonly=True)
+    review_only = fields.Boolean(readonly=True)
+    development_candidate = fields.Boolean(readonly=True)
+    blocked_by_regulated_review = fields.Boolean(readonly=True)
+    blocked_by_contract_review = fields.Boolean(readonly=True)
+    comparison_only = fields.Boolean(readonly=True)
+    future_module_candidate = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    stores_private_source = fields.Boolean(readonly=True)
+    stores_private_evidence = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_amounts = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_certificates = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    copies_external_code = fields.Boolean(readonly=True)
+    imports_external_code = fields.Boolean(readonly=True)
+    creates_runtime_records = fields.Boolean(readonly=True)
+    mutates_odoo_records = fields.Boolean(readonly=True)
+    clears_owner_gate = fields.Boolean(readonly=True)
+    approves_chart = fields.Boolean(readonly=True)
+    approves_tax_mapping = fields.Boolean(readonly=True)
+    imports_files = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    files_tax_returns = fields.Boolean(readonly=True)
+    signs_or_submits_einvoices = fields.Boolean(readonly=True)
+    connects_to_mcp = fields.Boolean(readonly=True)
+    connects_to_taxservice = fields.Boolean(readonly=True)
+    calls_external_services = fields.Boolean(readonly=True)
+    crawls_sources = fields.Boolean(readonly=True)
+    indexes_sources = fields.Boolean(readonly=True)
+    calls_ai_models = fields.Boolean(readonly=True)
+
+    @api.constrains(
+        "key",
+        "priority",
+        "research_status",
+        "implementation_lane",
+        "target_module_text",
+        "target_module_count",
+        "recommendation",
+        "safe_next_action",
+        "high_priority",
+        "safe_evidence_statuses",
+        "metadata_only",
+        "review_only",
+        "production_ready",
+        "stores_private_source",
+        "stores_private_evidence",
+        "stores_source_rows",
+        "stores_amounts",
+        "stores_credentials",
+        "stores_certificates",
+        "stores_private_keys",
+        "copies_external_code",
+        "imports_external_code",
+        "creates_runtime_records",
+        "mutates_odoo_records",
+        "clears_owner_gate",
+        "approves_chart",
+        "approves_tax_mapping",
+        "imports_files",
+        "posts_journals",
+        "files_tax_returns",
+        "signs_or_submits_einvoices",
+        "connects_to_mcp",
+        "connects_to_taxservice",
+        "calls_external_services",
+        "crawls_sources",
+        "indexes_sources",
+        "calls_ai_models",
+    )
+    def _check_github_product_research_backlog_safety(self):
+        for row in self:
+            if not (row.key or "").strip():
+                raise ValidationError(_("GitHub product research rows must have a key."))
+            if not (row.research_status or "").strip():
+                raise ValidationError(_("GitHub product research rows must have a status."))
+            if not (row.implementation_lane or "").strip():
+                raise ValidationError(_("GitHub product research rows must have an implementation lane."))
+            if not (row.target_module_text or "").strip():
+                raise ValidationError(_("GitHub product research rows must name target modules."))
+            if row.target_module_count < 1:
+                raise ValidationError(_("GitHub product research rows must target at least one module."))
+            if not (row.recommendation or "").strip():
+                raise ValidationError(_("GitHub product research rows must have a recommendation."))
+            if not (row.safe_next_action or "").strip():
+                raise ValidationError(_("GitHub product research rows must have a safe next action."))
+            if (row.priority == "high") != bool(row.high_priority):
+                raise ValidationError(_("GitHub product research high-priority flags must match priority."))
+            if not row.safe_evidence_statuses or not row.metadata_only or not row.review_only:
+                raise ValidationError(_("GitHub product research rows must remain safe, metadata-only, and review-only."))
+            if row.production_ready:
+                raise ValidationError(_("GitHub product research rows are not production-ready gate clearances."))
+            if (
+                row.stores_private_source
+                or row.stores_private_evidence
+                or row.stores_source_rows
+                or row.stores_amounts
+                or row.stores_credentials
+                or row.stores_certificates
+                or row.stores_private_keys
+                or row.copies_external_code
+                or row.imports_external_code
+                or row.creates_runtime_records
+                or row.mutates_odoo_records
+                or row.clears_owner_gate
+                or row.approves_chart
+                or row.approves_tax_mapping
+                or row.imports_files
+                or row.posts_journals
+                or row.files_tax_returns
+                or row.signs_or_submits_einvoices
+                or row.connects_to_mcp
+                or row.connects_to_taxservice
+                or row.calls_external_services
+                or row.crawls_sources
+                or row.indexes_sources
+                or row.calls_ai_models
+            ):
+                raise ValidationError(
+                    _("GitHub product research rows cannot copy code, store private data, or enable runtime actions.")
+                )
+
+    def action_open_goal_recommended_answer(self):
+        self.ensure_one()
+        if self.goal_answer_key:
+            goal = self.env["l10n_am_oc.goal.recommended.answer"].search(
+                [("key", "=", self.goal_answer_key)],
+                limit=1,
+            )
+            if goal:
+                return {
+                    "type": "ir.actions.act_window",
+                    "name": _("Goal Recommended Answer"),
+                    "res_model": "l10n_am_oc.goal.recommended.answer",
+                    "res_id": goal.id,
+                    "view_mode": "form",
+                    "target": "current",
+                }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Goal Recommended Answers"),
+            "res_model": "l10n_am_oc.goal.recommended.answer",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("key", "=", self.goal_answer_key or "")],
+        }
+
+    def action_open_opening_statement_cases(self):
+        self.ensure_one()
+        if self.key != "external_finance_opening_balance_and_statement_cases":
+            raise UserError(_("Opening/statement cases are only linked to the external-finance research row."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Opening and Statement Cases"),
+            "res_model": "l10n_am.external.opening.statement.case",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("key", "in", [
+                "armenian_tb_opening_current_assets",
+                "armenian_tb_opening_current_liabilities",
+                "one_c_gl_income_activity",
+                "uae_gl_expense_activity",
+                "generic_balance_sheet_consumer",
+                "generic_profit_loss_consumer",
+                "one_c_ratio_trend_consumer",
+                "uae_dashboard_consumer",
+            ])],
+        }
+
+    def action_open_identity_validation_rules(self):
+        self.ensure_one()
+        if self.key != "hhvh_phone_region_identity_validators":
+            raise UserError(_("Identity validation rules are only linked to the HHVH/phone research row."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Armenia Identity Validation Rules"),
+            "res_model": "l10n_am.identity.validation.rule",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("validator_kind", "in", [
+                "taxpayer_id",
+                "phone_e164",
+                "phone_fixed_region",
+                "phone_mobile",
+            ])],
+        }
+
+    def action_open_hayhashvapah_contract_evidence(self):
+        self.ensure_one()
+        if self.key not in (
+            "einvoice_schema_and_line_consistency",
+            "hayhashvapah_mcp_exact_contract_pin",
+            "connector_config_vault_safety_alignment",
+        ):
+            raise UserError(_("HayHashvapah contract evidence is only linked to connector and e-invoice research rows."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("HayHashvapah MCP Contract Evidence"),
+            "res_model": "l10n_am.einvoice.mcp.profile",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("mode", "in", ["disabled", "dry_run"])],
+        }
+
+    def action_open_external_adapter_contracts(self):
+        self.ensure_one()
+        if self.key not in (
+            "external_finance_opening_balance_and_statement_cases",
+            "connector_config_vault_safety_alignment",
+        ):
+            raise UserError(_("External adapter contracts are only linked to external-finance research rows."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Finance Adapter Contracts"),
+            "res_model": "l10n_am.external.adapter.contract",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("source_family", "in", [
+                "armenian_software",
+                "one_c",
+                "uae",
+                "generic",
+            ])],
+        }
+
+
 class ArmeniaObjectiveCompletionGap(models.Model):
     _name = "l10n_am_oc.objective.completion.gap"
     _description = "Armenia Objective Completion Gap"
@@ -3015,6 +3447,169 @@ class ArmeniaObjectiveCompletionGap(models.Model):
                     _("Objective completion rows cannot enable private, external, or production actions.")
                 )
 
+    def _production_blocker_gates(self):
+        self.ensure_one()
+        gates = []
+        for part in (self.production_blocker_gate_text or "").split(","):
+            gate = part.strip().split("=", 1)[0].strip()
+            if gate:
+                gates.append(gate)
+        return gates
+
+    def _private_review_bundle_ids(self):
+        self.ensure_one()
+        bundle_ids = []
+        for gate in self._production_blocker_gates():
+            if gate == "chart_accountant_approval_gate":
+                bundle_ids.append("accountant_chart_approval_bundle")
+            elif gate == "tax_report_cpa_approval_gate":
+                bundle_ids.append("cpa_src_tax_and_e_invoice_approval_bundle")
+            elif gate.startswith("external_finance_"):
+                bundle_ids.append("armosphera_current_tb_gl_bundle")
+        return list(dict.fromkeys(bundle_ids))
+
+    def _goal_answer_keys(self):
+        self.ensure_one()
+        return {
+            "latest_odoo_community_and_addable_modules": [
+                "odoo_base_and_latest_channel",
+                "addable_module_scope",
+            ],
+            "separate_updateable_localization_modules": [
+                "separate_updateable_localization",
+            ],
+            "development_installation": [
+                "odoo_base_and_latest_channel",
+                "separate_updateable_localization",
+            ],
+            "armenian_numbered_chart_replacement": [
+                "armenian_numbered_chart",
+            ],
+            "tax_einvoice_hayhashvapah_taxservice": [
+                "hayhashvapah_taxservice_connector",
+            ],
+            "community_rag_ai_copilot": [
+                "ai_copilot_path",
+            ],
+            "armenian_rag_source_plan": [
+                "rag_source_policy",
+            ],
+            "external_tb_gl_source_of_record": [
+                "external_finance_substitute_accounting",
+                "armosphera_first_dataset",
+            ],
+            "reference_localization_and_product_research": [
+                "samstep74_armosphera_product_research",
+                "addable_module_scope",
+            ],
+            "recommended_questions_and_answers": [
+                "private_evidence_and_answer_storage",
+                "production_go_no_go",
+            ],
+            "completion_handoff_and_blocker_evidence": [
+                "production_go_no_go",
+                "private_evidence_and_answer_storage",
+            ],
+        }.get(self.key, [])
+
+    def _github_product_research_keys(self):
+        self.ensure_one()
+        return {
+            "armenian_numbered_chart_replacement": [
+                "chart_validator_parity",
+            ],
+            "tax_einvoice_hayhashvapah_taxservice": [
+                "einvoice_schema_and_line_consistency",
+                "hayhashvapah_mcp_exact_contract_pin",
+                "connector_config_vault_safety_alignment",
+            ],
+            "external_tb_gl_source_of_record": [
+                "external_finance_opening_balance_and_statement_cases",
+                "connector_config_vault_safety_alignment",
+            ],
+            "reference_localization_and_product_research": [
+                "erp_hy_product_surface_backlog",
+                "frappe_app_separation_to_odoo_addons",
+                "uae_and_ru_sibling_comparative_patterns",
+                "cross_repo_sync_and_artifact_sweeps",
+            ],
+        }.get(self.key, [])
+
+    def action_open_goal_answers(self):
+        self.ensure_one()
+        keys = self._goal_answer_keys()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Goal Recommended Answers"),
+            "res_model": "l10n_am_oc.goal.recommended.answer",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("key", "in", keys)] if keys else [],
+        }
+
+    def action_open_remaining_blockers(self):
+        self.ensure_one()
+        gates = self._production_blocker_gates()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Remaining Blocker Resolution"),
+            "res_model": "l10n_am_oc.remaining.blocker.resolution",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("gate_name", "in", gates)] if gates else [],
+        }
+
+    def action_open_private_review_runbook(self):
+        self.ensure_one()
+        bundle_ids = self._private_review_bundle_ids()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Review Runbook"),
+            "res_model": "l10n_am_oc.private.review.runbook",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("bundle_id", "in", bundle_ids)] if bundle_ids else [],
+        }
+
+    def action_open_private_evidence_placement(self):
+        self.ensure_one()
+        bundle_ids = self._private_review_bundle_ids()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Evidence Placement"),
+            "res_model": "l10n_am_oc.private.evidence.placement",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("bundle_id", "in", bundle_ids)] if bundle_ids else [],
+        }
+
+    def action_open_cutover_phase(self):
+        self.ensure_one()
+        bundle_ids = self._private_review_bundle_ids()
+        domain = [("bundle_id", "in", bundle_ids)] if bundle_ids else []
+        if self.key == "completion_handoff_and_blocker_evidence":
+            domain = [("phase_key", "=", "final_completion_audit")]
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Production Cutover Phase"),
+            "res_model": "l10n_am_oc.production.cutover.rehearsal.queue",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": domain,
+        }
+
+    def action_open_github_product_research(self):
+        self.ensure_one()
+        keys = self._github_product_research_keys()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("GitHub Product Research Backlog"),
+            "res_model": "l10n_am_oc.github.product.research.backlog",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("key", "in", keys)] if keys else [],
+        }
+
 
 class ArmeniaRemainingBlockerResolution(models.Model):
     _name = "l10n_am_oc.remaining.blocker.resolution"
@@ -3062,6 +3657,38 @@ class ArmeniaRemainingBlockerResolution(models.Model):
     packet_path = fields.Char(readonly=True)
     sync_path = fields.Char(readonly=True)
     safety_message = fields.Text(readonly=True)
+    external_consumer_proof_required = fields.Boolean(
+        compute="_compute_external_consumer_proof",
+        readonly=True,
+    )
+    external_consumer_proof_row_count = fields.Integer(
+        compute="_compute_external_consumer_proof",
+        readonly=True,
+    )
+    external_consumer_proof_expected_row_count = fields.Integer(
+        compute="_compute_external_consumer_proof",
+        readonly=True,
+    )
+    external_consumer_proof_current_row_count = fields.Integer(
+        compute="_compute_external_consumer_proof",
+        readonly=True,
+    )
+    external_consumer_proof_missing_row_count = fields.Integer(
+        compute="_compute_external_consumer_proof",
+        readonly=True,
+    )
+    external_consumer_proof_available_count = fields.Integer(
+        compute="_compute_external_consumer_proof",
+        readonly=True,
+    )
+    external_consumer_proof_status_text = fields.Text(
+        compute="_compute_external_consumer_proof",
+        readonly=True,
+    )
+    external_consumer_proof_safe = fields.Boolean(
+        compute="_compute_external_consumer_proof",
+        readonly=True,
+    )
     stores_private_evidence = fields.Boolean(readonly=True)
     stores_private_receipt_values = fields.Boolean(readonly=True)
     stores_source_rows = fields.Boolean(readonly=True)
@@ -3083,6 +3710,67 @@ class ArmeniaRemainingBlockerResolution(models.Model):
     crawls_sources = fields.Boolean(readonly=True)
     indexes_sources = fields.Boolean(readonly=True)
     calls_ai_models = fields.Boolean(readonly=True)
+
+    def _compute_external_consumer_proof(self):
+        proof_model = self.env["l10n_am.external.reporting.consumer.proof.line"]
+        if getattr(self.env.registry, "ready", False):
+            _ensure_sql_view(self.env, "l10n_am.external.reporting.consumer.proof.line")
+
+        external_rows = self.filtered(lambda row: row.category == "private_external_tb_gl_data")
+        grouped = {}
+        if external_rows:
+            proof_rows = proof_model.search([("gate_name", "in", external_rows.mapped("gate_name"))])
+            for proof in proof_rows:
+                grouped.setdefault(proof.gate_name, []).append(proof)
+
+        for row in self:
+            proofs = grouped.get(row.gate_name, [])
+            row.external_consumer_proof_required = row.category == "private_external_tb_gl_data"
+            row.external_consumer_proof_row_count = len(proofs)
+            row.external_consumer_proof_expected_row_count = sum(
+                proof.expected_row_count for proof in proofs
+            )
+            row.external_consumer_proof_current_row_count = sum(
+                proof.current_row_count for proof in proofs
+            )
+            row.external_consumer_proof_missing_row_count = sum(
+                proof.missing_row_count for proof in proofs
+            )
+            row.external_consumer_proof_available_count = sum(
+                1 for proof in proofs if proof.proof_available
+            )
+            row.external_consumer_proof_status_text = "\n".join(
+                "%s: %s (%s/%s, missing %s)"
+                % (
+                    proof.proof_key,
+                    proof.proof_status,
+                    proof.current_row_count,
+                    proof.expected_row_count,
+                    proof.missing_row_count,
+                )
+                for proof in proofs
+            )
+            row.external_consumer_proof_safe = not any(
+                proof.can_clear_gate_from_proof
+                or proof.production_ready
+                or proof.stores_private_file_paths
+                or proof.stores_private_file_names
+                or proof.stores_private_hashes
+                or proof.stores_source_rows
+                or proof.stores_amounts_or_totals
+                or proof.stores_credentials
+                or proof.stores_certificates
+                or proof.stores_private_keys
+                or proof.imports_files
+                or proof.confirms_batches
+                or proof.publishes_reports
+                or proof.posts_journals
+                or proof.creates_odoo_accounting_records
+                or proof.calls_external_services
+                or proof.calls_ai_models
+                or proof.clears_owner_gates
+                for proof in proofs
+            )
 
     @api.constrains(
         "gate_name",
@@ -3185,6 +3873,77 @@ class ArmeniaRemainingBlockerResolution(models.Model):
                 raise ValidationError(
                     _("Remaining blocker rows cannot enable private, external, or production actions.")
                 )
+
+    def action_open_external_consumer_proofs(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("External Reporting Consumer Proofs"),
+            "res_model": "l10n_am.external.reporting.consumer.proof.line",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("gate_name", "=", self.gate_name)],
+            "context": {"search_default_group_status": 1},
+        }
+
+    def _private_evidence_bundle_id(self):
+        self.ensure_one()
+        return {
+            "accountant_chart_approval": "accountant_chart_approval_bundle",
+            "cpa_tax_einvoice_approval": "cpa_src_tax_and_e_invoice_approval_bundle",
+            "private_external_tb_gl_data": "armosphera_current_tb_gl_bundle",
+        }[self.category]
+
+    def action_open_required_review_surface(self):
+        self.ensure_one()
+        if self.category == "accountant_chart_approval":
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Chart Approval Packets"),
+                "res_model": "l10n_am.chart.approval.packet",
+                "view_mode": "list,form",
+                "target": "current",
+            }
+        if self.category == "cpa_tax_einvoice_approval":
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Tax Report Mappings"),
+                "res_model": "l10n_am.tax.report.mapping",
+                "view_mode": "list,form",
+                "target": "current",
+                "domain": [("review_status", "=", "needs_cpa_review")],
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Current Data Action Plan"),
+            "res_model": "l10n_am.external.reporting.current.data.action.line",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("private_evidence_bundle_id", "=", self._private_evidence_bundle_id())],
+        }
+
+    def action_open_private_evidence_placement(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Evidence Placement"),
+            "res_model": "l10n_am_oc.private.evidence.placement",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("bundle_id", "=", self._private_evidence_bundle_id())],
+        }
+
+    def action_open_taxservice_contract_reviews(self):
+        self.ensure_one()
+        if self.category != "cpa_tax_einvoice_approval":
+            raise UserError(_("TaxService contract reviews are only linked to CPA/SRC tax and e-invoice blockers."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("TaxService Contract Reviews"),
+            "res_model": "l10n_am.einvoice.api.adapter.contract.review",
+            "view_mode": "list,form",
+            "target": "current",
+        }
 
 
 class ArmeniaRecommendedAnswerReviewQueue(models.Model):
@@ -3792,6 +4551,62 @@ class ArmeniaRecommendedAnswerReviewQueue(models.Model):
             "target": "current",
         }
 
+    def _private_review_bundle_id(self):
+        self.ensure_one()
+        if self.private_receipt_status_id:
+            return self.private_receipt_status_id.bundle_id
+        return {
+            "armenian_numbered_chart": "accountant_chart_approval_bundle",
+            "hayhashvapah_taxservice_connector": "cpa_src_tax_and_e_invoice_approval_bundle",
+            "external_finance_substitute_accounting": "armosphera_current_tb_gl_bundle",
+            "armosphera_first_dataset": "armosphera_current_tb_gl_bundle",
+        }.get(self.key, "")
+
+    def action_open_private_review_runbook(self):
+        self.ensure_one()
+        bundle_id = self._private_review_bundle_id()
+        domain = [("bundle_id", "=", bundle_id)] if bundle_id else []
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Review Runbook"),
+            "res_model": "l10n_am_oc.private.review.runbook",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": domain,
+        }
+
+    def action_open_evidence_placement(self):
+        self.ensure_one()
+        bundle_id = self._private_review_bundle_id()
+        domain = [("bundle_id", "=", bundle_id)] if bundle_id else []
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Evidence Placement"),
+            "res_model": "l10n_am_oc.private.evidence.placement",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": domain,
+        }
+
+    def action_open_cutover_phase(self):
+        self.ensure_one()
+        bundle_id = self._private_review_bundle_id()
+        domain = []
+        if bundle_id:
+            domain = [("bundle_id", "=", bundle_id)]
+        elif self.key == "production_go_no_go":
+            domain = [("phase_key", "=", "final_completion_audit")]
+        elif self.residual_gate and self.residual_gate != "none":
+            domain = [("blocker_gate_name", "=", self.residual_gate)]
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Production Cutover Phase"),
+            "res_model": "l10n_am_oc.production.cutover.rehearsal.queue",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": domain,
+        }
+
     def action_open_selected_source_profile(self):
         self.ensure_one()
         if self.selected_source_profile_id:
@@ -4358,6 +5173,28 @@ Do not treat delegated recommended answers as production approval.$txt$,
             "name": _("Recommended Answer Review Queue"),
             "res_model": "l10n_am_oc.recommended.answer.review.queue",
             "view_mode": "list,form",
+            "target": "current",
+        }
+
+    def action_open_public_evidence_freeze_commands(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Safe-Now Public Refresh Commands"),
+            "res_model": "l10n_am_oc.public.evidence.freeze.command",
+            "view_mode": "list,form",
+            "domain": [("phase_key", "=", self.phase_key)],
+            "target": "current",
+        }
+
+    def action_open_post_approval_actions(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Post-Approval Cutover Actions"),
+            "res_model": "l10n_am_oc.post.approval.cutover.action",
+            "view_mode": "list,form",
+            "domain": [("phase_key", "=", self.phase_key)],
             "target": "current",
         }
 

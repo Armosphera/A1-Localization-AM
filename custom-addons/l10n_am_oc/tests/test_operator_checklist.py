@@ -147,8 +147,8 @@ class TestOperatorChecklist(TransactionCase):
     def test_goal_recommended_answers_are_read_only_review_evidence(self):
         answers = self.env["l10n_am_oc.goal.recommended.answer"].search([])
         self.assertEqual(len(answers), 12)
-        self.assertEqual(sum(answers.mapped("evidence_gate_count")), 56)
-        self.assertEqual(sum(answers.mapped("evidence_pass_count")), 56)
+        self.assertEqual(sum(answers.mapped("evidence_gate_count")), 57)
+        self.assertEqual(sum(answers.mapped("evidence_pass_count")), 57)
         self.assertEqual(sum(answers.mapped("evidence_missing_count")), 0)
         self.assertTrue(all(row.recommended_answer_filled for row in answers))
         self.assertTrue(all(row.safe_evidence_statuses for row in answers))
@@ -193,11 +193,129 @@ class TestOperatorChecklist(TransactionCase):
         self.assertFalse(any(answers.mapped("indexes_sources")))
         self.assertFalse(any(answers.mapped("calls_ai_models")))
 
+    def test_github_product_research_backlog_is_review_only(self):
+        rows = self.env["l10n_am_oc.github.product.research.backlog"].search([])
+        self.assertEqual(len(rows), 13)
+        self.assertEqual(len(rows.filtered(lambda row: row.priority == "high")), 9)
+        self.assertEqual(len(rows.filtered(lambda row: row.priority == "medium")), 4)
+        self.assertEqual(sum(rows.mapped("target_module_count")), 26)
+        self.assertTrue(all(row.safe_evidence_statuses for row in rows))
+        self.assertTrue(all(row.metadata_only for row in rows))
+        self.assertTrue(all(row.review_only for row in rows))
+        self.assertFalse(any(rows.mapped("production_ready")))
+
+        expected_keys = {
+            "chart_validator_parity",
+            "hhvh_phone_region_identity_validators",
+            "vat_return_reconciliation_parity",
+            "einvoice_schema_and_line_consistency",
+            "hayhashvapah_mcp_exact_contract_pin",
+            "payroll_future_module_boundary",
+            "ai_provider_policy_alignment",
+            "external_finance_opening_balance_and_statement_cases",
+            "connector_config_vault_safety_alignment",
+            "erp_hy_product_surface_backlog",
+            "frappe_app_separation_to_odoo_addons",
+            "uae_and_ru_sibling_comparative_patterns",
+            "cross_repo_sync_and_artifact_sweeps",
+        }
+        self.assertEqual(set(rows.mapped("key")), expected_keys)
+
+        by_key = {row.key: row for row in rows}
+        self.assertIn("A1-Validator", by_key["chart_validator_parity"].evidence_source_text)
+        self.assertIn("taxservice.am", by_key["einvoice_schema_and_line_consistency"].recommendation)
+        self.assertIn("Armosphera/A1-SMB-HH-HY-MAX", by_key["hayhashvapah_mcp_exact_contract_pin"].recommendation)
+        self.assertEqual(
+            by_key["hayhashvapah_mcp_exact_contract_pin"].goal_answer_key,
+            "hayhashvapah_taxservice_connector",
+        )
+        self.assertTrue(by_key["hayhashvapah_mcp_exact_contract_pin"].blocked_by_contract_review)
+        self.assertTrue(by_key["chart_validator_parity"].blocked_by_regulated_review)
+        self.assertTrue(by_key["vat_return_reconciliation_parity"].blocked_by_regulated_review)
+        self.assertTrue(by_key["payroll_future_module_boundary"].future_module_candidate)
+        self.assertTrue(by_key["erp_hy_product_surface_backlog"].comparison_only)
+        self.assertTrue(by_key["uae_and_ru_sibling_comparative_patterns"].comparison_only)
+        self.assertEqual(
+            by_key["frappe_app_separation_to_odoo_addons"].goal_answer_key,
+            "separate_updateable_localization",
+        )
+        self.assertIn(
+            "l10n_am_external_finance",
+            by_key["external_finance_opening_balance_and_statement_cases"].target_module_text,
+        )
+
+        self.assertFalse(any(rows.mapped("stores_private_source")))
+        self.assertFalse(any(rows.mapped("stores_private_evidence")))
+        self.assertFalse(any(rows.mapped("stores_source_rows")))
+        self.assertFalse(any(rows.mapped("stores_amounts")))
+        self.assertFalse(any(rows.mapped("stores_credentials")))
+        self.assertFalse(any(rows.mapped("stores_certificates")))
+        self.assertFalse(any(rows.mapped("stores_private_keys")))
+        self.assertFalse(any(rows.mapped("copies_external_code")))
+        self.assertFalse(any(rows.mapped("imports_external_code")))
+        self.assertFalse(any(rows.mapped("creates_runtime_records")))
+        self.assertFalse(any(rows.mapped("mutates_odoo_records")))
+        self.assertFalse(any(rows.mapped("clears_owner_gate")))
+        self.assertFalse(any(rows.mapped("approves_chart")))
+        self.assertFalse(any(rows.mapped("approves_tax_mapping")))
+        self.assertFalse(any(rows.mapped("imports_files")))
+        self.assertFalse(any(rows.mapped("posts_journals")))
+        self.assertFalse(any(rows.mapped("files_tax_returns")))
+        self.assertFalse(any(rows.mapped("signs_or_submits_einvoices")))
+        self.assertFalse(any(rows.mapped("connects_to_mcp")))
+        self.assertFalse(any(rows.mapped("connects_to_taxservice")))
+        self.assertFalse(any(rows.mapped("calls_external_services")))
+        self.assertFalse(any(rows.mapped("crawls_sources")))
+        self.assertFalse(any(rows.mapped("indexes_sources")))
+        self.assertFalse(any(rows.mapped("calls_ai_models")))
+
+        action = by_key["hayhashvapah_mcp_exact_contract_pin"].action_open_goal_recommended_answer()
+        self.assertEqual(action["res_model"], "l10n_am_oc.goal.recommended.answer")
+        self.assertEqual(
+            action["res_id"],
+            self.env["l10n_am_oc.goal.recommended.answer"].search([
+                ("key", "=", "hayhashvapah_taxservice_connector"),
+            ], limit=1).id,
+        )
+        statement_action = (
+            by_key["external_finance_opening_balance_and_statement_cases"].action_open_opening_statement_cases()
+        )
+        self.assertEqual(statement_action["res_model"], "l10n_am.external.opening.statement.case")
+        statement_cases = self.env["l10n_am.external.opening.statement.case"].search(statement_action["domain"])
+        self.assertEqual(len(statement_cases), 8)
+        self.assertFalse(any(statement_cases.mapped("production_ready")))
+        self.assertFalse(any(statement_cases.mapped("imports_files")))
+        self.assertFalse(any(statement_cases.mapped("posts_journals")))
+
+        adapter_action = (
+            by_key["external_finance_opening_balance_and_statement_cases"].action_open_external_adapter_contracts()
+        )
+        self.assertEqual(adapter_action["res_model"], "l10n_am.external.adapter.contract")
+        adapter_contracts = self.env["l10n_am.external.adapter.contract"].search(adapter_action["domain"])
+        self.assertGreaterEqual(len(adapter_contracts), 4)
+        self.assertFalse(any(adapter_contracts.mapped("network_fetch_attempted")))
+        self.assertFalse(any(adapter_contracts.mapped("stores_credentials")))
+        self.assertFalse(any(adapter_contracts.mapped("posts_journals")))
+
+        identity_action = by_key["hhvh_phone_region_identity_validators"].action_open_identity_validation_rules()
+        self.assertEqual(identity_action["res_model"], "l10n_am.identity.validation.rule")
+        identity_rules = self.env["l10n_am.identity.validation.rule"].search(identity_action["domain"])
+        self.assertEqual(len(identity_rules), 5)
+        self.assertTrue(all(identity_rules.mapped("metadata_only")))
+        self.assertTrue(all(identity_rules.mapped("review_only")))
+        self.assertFalse(any(identity_rules.mapped("production_ready")))
+
+        contract_action = by_key["hayhashvapah_mcp_exact_contract_pin"].action_open_hayhashvapah_contract_evidence()
+        self.assertEqual(contract_action["res_model"], "l10n_am.einvoice.mcp.profile")
+        mcp_profiles = self.env["l10n_am.einvoice.mcp.profile"].search(contract_action["domain"])
+        self.assertGreaterEqual(len(mcp_profiles), 1)
+        self.assertFalse(any(mcp_profiles.filtered(lambda profile: profile.mode not in ("disabled", "dry_run"))))
+
     def test_recommended_answer_review_queue_routes_answers_without_clearing_gates(self):
         queue = self.env["l10n_am_oc.recommended.answer.review.queue"].search([])
         self.assertEqual(len(queue), 12)
-        self.assertEqual(sum(queue.mapped("evidence_gate_count")), 56)
-        self.assertEqual(sum(queue.mapped("evidence_pass_count")), 56)
+        self.assertEqual(sum(queue.mapped("evidence_gate_count")), 57)
+        self.assertEqual(sum(queue.mapped("evidence_pass_count")), 57)
         self.assertEqual(sum(queue.mapped("evidence_missing_count")), 0)
         self.assertTrue(all(row.recommended_answer_filled for row in queue))
         self.assertTrue(all(row.safe_evidence_statuses for row in queue))
@@ -351,12 +469,50 @@ class TestOperatorChecklist(TransactionCase):
             receipt_action["res_id"],
             by_key["armosphera_first_dataset"].selected_private_export_receipt_id.id,
         )
+        chart_runbook_action = by_key["armenian_numbered_chart"].action_open_private_review_runbook()
+        self.assertEqual(chart_runbook_action["res_model"], "l10n_am_oc.private.review.runbook")
+        self.assertEqual(
+            chart_runbook_action["domain"],
+            [("bundle_id", "=", "accountant_chart_approval_bundle")],
+        )
+        chart_evidence_action = by_key["armenian_numbered_chart"].action_open_evidence_placement()
+        self.assertEqual(chart_evidence_action["res_model"], "l10n_am_oc.private.evidence.placement")
+        self.assertEqual(
+            chart_evidence_action["domain"],
+            [("bundle_id", "=", "accountant_chart_approval_bundle")],
+        )
+        chart_cutover_action = by_key["armenian_numbered_chart"].action_open_cutover_phase()
+        self.assertEqual(chart_cutover_action["res_model"], "l10n_am_oc.production.cutover.rehearsal.queue")
+        self.assertEqual(
+            chart_cutover_action["domain"],
+            [("bundle_id", "=", "accountant_chart_approval_bundle")],
+        )
+        external_runbook_action = by_key["armosphera_first_dataset"].action_open_private_review_runbook()
+        self.assertEqual(
+            external_runbook_action["domain"],
+            [("bundle_id", "=", "armosphera_current_tb_gl_bundle")],
+        )
+        external_evidence_action = by_key["armosphera_first_dataset"].action_open_evidence_placement()
+        self.assertEqual(
+            external_evidence_action["domain"],
+            [("bundle_id", "=", "armosphera_current_tb_gl_bundle")],
+        )
+        external_cutover_action = by_key["armosphera_first_dataset"].action_open_cutover_phase()
+        self.assertEqual(
+            external_cutover_action["domain"],
+            [("bundle_id", "=", "armosphera_current_tb_gl_bundle")],
+        )
+        go_no_go_cutover_action = by_key["production_go_no_go"].action_open_cutover_phase()
+        self.assertEqual(
+            go_no_go_cutover_action["domain"],
+            [("phase_key", "=", "final_completion_audit")],
+        )
 
     def test_objective_completion_gap_is_read_only_requirement_matrix(self):
         rows = self.env["l10n_am_oc.objective.completion.gap"].search([])
         self.assertEqual(len(rows), 11)
-        self.assertEqual(sum(rows.mapped("proof_gate_count")), 75)
-        self.assertEqual(sum(rows.mapped("proof_gate_pass_count")), 75)
+        self.assertEqual(sum(rows.mapped("proof_gate_count")), 76)
+        self.assertEqual(sum(rows.mapped("proof_gate_pass_count")), 76)
         self.assertEqual(sum(rows.mapped("production_blocker_gate_count")), 18)
         self.assertEqual(sum(rows.mapped("active_production_blocker_count")), 18)
         self.assertTrue(all(row.safe_evidence_statuses for row in rows))
@@ -397,6 +553,71 @@ class TestOperatorChecklist(TransactionCase):
             "objective completion remains blocked",
             by_key["completion_handoff_and_blocker_evidence"].completion_standard,
         )
+
+        chart_goal_action = by_key["armenian_numbered_chart_replacement"].action_open_goal_answers()
+        self.assertEqual(chart_goal_action["res_model"], "l10n_am_oc.goal.recommended.answer")
+        self.assertEqual(chart_goal_action["domain"], [("key", "in", ["armenian_numbered_chart"])])
+        chart_answers = self.env["l10n_am_oc.goal.recommended.answer"].search(chart_goal_action["domain"])
+        self.assertEqual(len(chart_answers), 1)
+        self.assertFalse(any(chart_answers.mapped("production_ready")))
+
+        chart_blocker_action = by_key["armenian_numbered_chart_replacement"].action_open_remaining_blockers()
+        self.assertEqual(chart_blocker_action["res_model"], "l10n_am_oc.remaining.blocker.resolution")
+        chart_blockers = self.env["l10n_am_oc.remaining.blocker.resolution"].search(chart_blocker_action["domain"])
+        self.assertEqual(len(chart_blockers), 1)
+        self.assertEqual(chart_blockers.category, "accountant_chart_approval")
+        self.assertFalse(any(chart_blockers.mapped("can_clear_without_private_or_regulated_approval")))
+
+        external_blocker_action = by_key["external_tb_gl_source_of_record"].action_open_remaining_blockers()
+        external_blockers = self.env["l10n_am_oc.remaining.blocker.resolution"].search(
+            external_blocker_action["domain"]
+        )
+        self.assertEqual(len(external_blockers), 7)
+        self.assertTrue(all(blocker.category == "private_external_tb_gl_data" for blocker in external_blockers))
+        self.assertFalse(any(external_blockers.mapped("production_ready")))
+
+        external_runbook_action = by_key["external_tb_gl_source_of_record"].action_open_private_review_runbook()
+        self.assertEqual(external_runbook_action["res_model"], "l10n_am_oc.private.review.runbook")
+        self.assertEqual(
+            external_runbook_action["domain"],
+            [("bundle_id", "in", ["armosphera_current_tb_gl_bundle"])],
+        )
+        external_runbooks = self.env["l10n_am_oc.private.review.runbook"].search(
+            external_runbook_action["domain"]
+        )
+        self.assertEqual(len(external_runbooks), 1)
+        self.assertFalse(any(external_runbooks.mapped("clears_owner_gates")))
+        self.assertFalse(any(external_runbooks.mapped("imports_files")))
+
+        completion_placement_action = by_key[
+            "completion_handoff_and_blocker_evidence"
+        ].action_open_private_evidence_placement()
+        completion_placements = self.env["l10n_am_oc.private.evidence.placement"].search(
+            completion_placement_action["domain"]
+        )
+        self.assertEqual(len(completion_placements), 15)
+        self.assertFalse(any(completion_placements.mapped("clears_owner_gates")))
+        self.assertFalse(any(completion_placements.mapped("stores_private_evidence")))
+
+        completion_cutover_action = by_key["completion_handoff_and_blocker_evidence"].action_open_cutover_phase()
+        self.assertEqual(completion_cutover_action["res_model"], "l10n_am_oc.production.cutover.rehearsal.queue")
+        self.assertEqual(completion_cutover_action["domain"], [("phase_key", "=", "final_completion_audit")])
+        completion_cutover = self.env["l10n_am_oc.production.cutover.rehearsal.queue"].search(
+            completion_cutover_action["domain"]
+        )
+        self.assertEqual(len(completion_cutover), 1)
+        self.assertFalse(any(completion_cutover.mapped("can_clear_gates")))
+
+        product_research_action = by_key[
+            "reference_localization_and_product_research"
+        ].action_open_github_product_research()
+        self.assertEqual(product_research_action["res_model"], "l10n_am_oc.github.product.research.backlog")
+        self.assertEqual(len(product_research_action["domain"][0][2]), 4)
+        product_rows = self.env["l10n_am_oc.github.product.research.backlog"].search(
+            product_research_action["domain"]
+        )
+        self.assertEqual(len(product_rows), 4)
+        self.assertFalse(any(product_rows.mapped("production_ready")))
 
         self.assertFalse(any(rows.mapped("stores_private_evidence")))
         self.assertFalse(any(rows.mapped("stores_private_receipt_values")))
@@ -453,6 +674,81 @@ class TestOperatorChecklist(TransactionCase):
         )
 
         by_gate = {row.gate_name: row for row in rows}
+        external_rows = rows.filtered(lambda row: row.category == "private_external_tb_gl_data")
+        regulated_rows = rows.filtered(lambda row: row.category != "private_external_tb_gl_data")
+        self.assertTrue(all(row.external_consumer_proof_required for row in external_rows))
+        self.assertFalse(any(row.external_consumer_proof_required for row in regulated_rows))
+        self.assertEqual(sum(external_rows.mapped("external_consumer_proof_row_count")), 10)
+        self.assertEqual(sum(external_rows.mapped("external_consumer_proof_expected_row_count")), 30)
+        self.assertEqual(sum(external_rows.mapped("external_consumer_proof_current_row_count")), 0)
+        self.assertEqual(sum(external_rows.mapped("external_consumer_proof_missing_row_count")), 30)
+        self.assertEqual(sum(external_rows.mapped("external_consumer_proof_available_count")), 0)
+        self.assertEqual(sum(regulated_rows.mapped("external_consumer_proof_row_count")), 0)
+        self.assertTrue(all(rows.mapped("external_consumer_proof_safe")))
+        self.assertEqual(
+            by_gate["external_finance_reporting_readiness_gate"].external_consumer_proof_row_count,
+            3,
+        )
+        self.assertIn(
+            "statement_summary_rows",
+            by_gate["external_finance_reporting_readiness_gate"].external_consumer_proof_status_text,
+        )
+        proof_action = by_gate[
+            "external_finance_reporting_readiness_gate"
+        ].action_open_external_consumer_proofs()
+        self.assertEqual(proof_action["res_model"], "l10n_am.external.reporting.consumer.proof.line")
+        self.assertEqual(
+            proof_action["domain"],
+            [("gate_name", "=", "external_finance_reporting_readiness_gate")],
+        )
+        self.assertEqual(proof_action["context"], {"search_default_group_status": 1})
+        chart_review_action = by_gate[
+            "chart_accountant_approval_gate"
+        ].action_open_required_review_surface()
+        tax_review_action = by_gate[
+            "tax_report_cpa_approval_gate"
+        ].action_open_required_review_surface()
+        external_review_action = by_gate[
+            "external_finance_reporting_readiness_gate"
+        ].action_open_required_review_surface()
+        self.assertEqual(chart_review_action["res_model"], "l10n_am.chart.approval.packet")
+        self.assertEqual(tax_review_action["res_model"], "l10n_am.tax.report.mapping")
+        self.assertEqual(tax_review_action["domain"], [("review_status", "=", "needs_cpa_review")])
+        self.assertEqual(
+            external_review_action["res_model"],
+            "l10n_am.external.reporting.current.data.action.line",
+        )
+        self.assertEqual(
+            external_review_action["domain"],
+            [("private_evidence_bundle_id", "=", "armosphera_current_tb_gl_bundle")],
+        )
+        chart_evidence_action = by_gate[
+            "chart_accountant_approval_gate"
+        ].action_open_private_evidence_placement()
+        tax_evidence_action = by_gate[
+            "tax_report_cpa_approval_gate"
+        ].action_open_private_evidence_placement()
+        external_evidence_action = by_gate[
+            "external_finance_reporting_readiness_gate"
+        ].action_open_private_evidence_placement()
+        self.assertEqual(chart_evidence_action["res_model"], "l10n_am_oc.private.evidence.placement")
+        self.assertEqual(
+            chart_evidence_action["domain"],
+            [("bundle_id", "=", "accountant_chart_approval_bundle")],
+        )
+        self.assertEqual(
+            tax_evidence_action["domain"],
+            [("bundle_id", "=", "cpa_src_tax_and_e_invoice_approval_bundle")],
+        )
+        self.assertEqual(
+            external_evidence_action["domain"],
+            [("bundle_id", "=", "armosphera_current_tb_gl_bundle")],
+        )
+        taxservice_action = by_gate["tax_report_cpa_approval_gate"].action_open_taxservice_contract_reviews()
+        self.assertEqual(
+            taxservice_action["res_model"],
+            "l10n_am.einvoice.api.adapter.contract.review",
+        )
         self.assertIn(
             "signed accountant review reference",
             by_gate["chart_accountant_approval_gate"].required_private_evidence_text,
@@ -538,6 +834,44 @@ class TestOperatorChecklist(TransactionCase):
             "odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json",
             by_bundle["armosphera_current_tb_gl_bundle"].public_validation_command_template,
         )
+        chart_blocker_action = by_bundle[
+            "accountant_chart_approval_bundle"
+        ].action_open_remaining_blockers()
+        external_blocker_action = by_bundle[
+            "armosphera_current_tb_gl_bundle"
+        ].action_open_remaining_blockers()
+        self.assertEqual(chart_blocker_action["res_model"], "l10n_am_oc.remaining.blocker.resolution")
+        self.assertEqual(
+            chart_blocker_action["domain"],
+            [("gate_name", "in", ["chart_accountant_approval_gate"])],
+        )
+        self.assertEqual(len(external_blocker_action["domain"][0][2]), 7)
+        self.assertIn("external_finance_analysis_metric_gate", external_blocker_action["domain"][0][2])
+        self.assertEqual(chart_blocker_action["context"], {"search_default_blocked": 1})
+        receipt_runbook_action = by_bundle[
+            "armosphera_current_tb_gl_bundle"
+        ].action_open_private_review_runbook()
+        self.assertEqual(receipt_runbook_action["res_model"], "l10n_am_oc.private.review.runbook")
+        self.assertEqual(
+            receipt_runbook_action["domain"],
+            [("bundle_id", "=", "armosphera_current_tb_gl_bundle")],
+        )
+        receipt_evidence_action = by_bundle[
+            "armosphera_current_tb_gl_bundle"
+        ].action_open_evidence_placement()
+        self.assertEqual(receipt_evidence_action["res_model"], "l10n_am_oc.private.evidence.placement")
+        self.assertEqual(
+            receipt_evidence_action["domain"],
+            [("bundle_id", "=", "armosphera_current_tb_gl_bundle")],
+        )
+        receipt_cutover_action = by_bundle[
+            "armosphera_current_tb_gl_bundle"
+        ].action_open_cutover_phase()
+        self.assertEqual(receipt_cutover_action["res_model"], "l10n_am_oc.production.cutover.rehearsal.queue")
+        self.assertEqual(
+            receipt_cutover_action["domain"],
+            [("bundle_id", "=", "armosphera_current_tb_gl_bundle")],
+        )
         self.assertFalse(any(receipts.mapped("stores_private_file_paths")))
         self.assertFalse(any(receipts.mapped("stores_private_file_names")))
         self.assertFalse(any(receipts.mapped("stores_private_hashes")))
@@ -572,6 +906,12 @@ class TestOperatorChecklist(TransactionCase):
         self.assertEqual(len(placements.filtered("can_clear_gate_from_placement")), 0)
         self.assertEqual(len(placements.filtered("regulated_approval_required")), 10)
         self.assertEqual(len(placements.filtered("private_data_required")), 5)
+        self.assertEqual(
+            len(placements.filtered(
+                lambda row: row.public_live_count_gate_name == "armosphera_private_drop_zone_live_count_gate"
+            )),
+            5,
+        )
 
         by_key = {row.evidence_key: row for row in placements}
         self.assertEqual(
@@ -591,9 +931,58 @@ class TestOperatorChecklist(TransactionCase):
             by_key["current_closed_period_canonical_general_ledger_csv"].forbidden_until_validated_text,
         )
         self.assertEqual(
+            by_key["current_closed_period_canonical_trial_balance_csv"].public_live_count_artifact_path,
+            "docs/odoo-armenia-sync-check-latest.json",
+        )
+        self.assertEqual(
+            by_key["current_closed_period_canonical_trial_balance_csv"].public_live_count_status_expected,
+            "live_counts_match_generated_preflight_counts",
+        )
+        self.assertIn(
+            "odoo_armenia_sync_check.py",
+            by_key["current_closed_period_canonical_trial_balance_csv"].public_live_count_refresh_command,
+        )
+        self.assertIn(
+            "no private filenames",
+            by_key["current_closed_period_canonical_trial_balance_csv"].public_live_count_safety_text,
+        )
+        self.assertEqual(
             by_key["guarded_import_review_batches_and_reviewer_approval_to_publish_source_of_record_"].blocked_gate_count,
             7,
         )
+        chart_blocker_action = by_key[
+            "approved_chart_source_file_or_signed_accountant_review_reference"
+        ].action_open_remaining_blockers()
+        tax_blocker_action = by_key[
+            "taxservice_hayhashvapah_adapter_or_mcp_contract_review"
+        ].action_open_remaining_blockers()
+        external_blocker_action = by_key[
+            "current_closed_period_canonical_trial_balance_csv"
+        ].action_open_remaining_blockers()
+        self.assertEqual(chart_blocker_action["res_model"], "l10n_am_oc.remaining.blocker.resolution")
+        self.assertEqual(
+            chart_blocker_action["domain"],
+            [("gate_name", "in", ["chart_accountant_approval_gate"])],
+        )
+        self.assertEqual(
+            tax_blocker_action["domain"],
+            [("gate_name", "in", ["tax_report_cpa_approval_gate"])],
+        )
+        self.assertEqual(len(external_blocker_action["domain"][0][2]), 7)
+        self.assertIn("external_finance_ratio_gate", external_blocker_action["domain"][0][2])
+        self.assertEqual(chart_blocker_action["context"], {"search_default_blocked": 1})
+        external_runbook_action = by_key[
+            "current_closed_period_canonical_trial_balance_csv"
+        ].action_open_private_review_runbook()
+        self.assertEqual(external_runbook_action["res_model"], "l10n_am_oc.private.review.runbook")
+        self.assertEqual(
+            external_runbook_action["domain"],
+            [("bundle_id", "=", "armosphera_current_tb_gl_bundle")],
+        )
+        receipt_action = by_key[
+            "current_closed_period_canonical_trial_balance_csv"
+        ].action_open_receipt_status()
+        self.assertEqual(receipt_action["res_model"], "l10n_am_oc.private.review.receipt.status")
 
         self.assertFalse(any(placements.mapped("stores_private_evidence")))
         self.assertFalse(any(placements.mapped("stores_private_receipt_values")))
@@ -677,6 +1066,40 @@ class TestOperatorChecklist(TransactionCase):
             by_bundle["armosphera_current_tb_gl_bundle"].private_evidence_location_template,
             "private/armosphera-llc-tb-gl/",
         )
+        chart_blocker_action = by_bundle[
+            "accountant_chart_approval_bundle"
+        ].action_open_remaining_blockers()
+        external_blocker_action = by_bundle[
+            "armosphera_current_tb_gl_bundle"
+        ].action_open_remaining_blockers()
+        self.assertEqual(chart_blocker_action["res_model"], "l10n_am_oc.remaining.blocker.resolution")
+        self.assertEqual(
+            chart_blocker_action["domain"],
+            [("gate_name", "in", ["chart_accountant_approval_gate"])],
+        )
+        self.assertEqual(len(external_blocker_action["domain"][0][2]), 7)
+        self.assertIn("external_finance_trend_gate", external_blocker_action["domain"][0][2])
+        self.assertEqual(chart_blocker_action["context"], {"search_default_blocked": 1})
+        runbook_evidence_action = by_bundle[
+            "armosphera_current_tb_gl_bundle"
+        ].action_open_evidence_placement()
+        self.assertEqual(runbook_evidence_action["res_model"], "l10n_am_oc.private.evidence.placement")
+        self.assertEqual(
+            runbook_evidence_action["domain"],
+            [("bundle_id", "=", "armosphera_current_tb_gl_bundle")],
+        )
+        runbook_cutover_action = by_bundle[
+            "armosphera_current_tb_gl_bundle"
+        ].action_open_cutover_phase()
+        self.assertEqual(runbook_cutover_action["res_model"], "l10n_am_oc.production.cutover.rehearsal.queue")
+        self.assertEqual(
+            runbook_cutover_action["domain"],
+            [("bundle_id", "=", "armosphera_current_tb_gl_bundle")],
+        )
+        runbook_receipt_action = by_bundle[
+            "armosphera_current_tb_gl_bundle"
+        ].action_open_receipt_status()
+        self.assertEqual(runbook_receipt_action["res_model"], "l10n_am_oc.private.review.receipt.status")
 
         self.assertFalse(any(runbooks.mapped("stores_private_evidence")))
         self.assertFalse(any(runbooks.mapped("stores_private_receipt_values")))
@@ -759,6 +1182,44 @@ class TestOperatorChecklist(TransactionCase):
             by_key["final_completion_audit"].production_status,
             "development_ready_blocked_by_owner_gates",
         )
+
+        public_command_action = by_key[
+            "public_evidence_freeze"
+        ].action_open_public_evidence_freeze_commands()
+        self.assertEqual(
+            public_command_action["res_model"],
+            "l10n_am_oc.public.evidence.freeze.command",
+        )
+        self.assertEqual(
+            public_command_action["domain"],
+            [("phase_key", "=", "public_evidence_freeze")],
+        )
+        public_commands = self.env["l10n_am_oc.public.evidence.freeze.command"].search(
+            public_command_action["domain"]
+        )
+        self.assertEqual(len(public_commands), 14)
+        self.assertFalse(any(public_commands.mapped("runs_commands")))
+        self.assertFalse(any(public_commands.mapped("can_clear_gates")))
+
+        private_action = by_key[
+            "private_armosphera_tb_gl_preflight"
+        ].action_open_post_approval_actions()
+        self.assertEqual(
+            private_action["res_model"],
+            "l10n_am_oc.post.approval.cutover.action",
+        )
+        self.assertEqual(
+            private_action["domain"],
+            [("phase_key", "=", "private_armosphera_tb_gl_preflight")],
+        )
+        private_actions = self.env["l10n_am_oc.post.approval.cutover.action"].search(
+            private_action["domain"]
+        )
+        self.assertEqual(len(private_actions), 4)
+        self.assertIn("guarded_pair_import_review", private_actions.mapped("action_key"))
+        self.assertFalse(any(private_actions.mapped("can_execute_now")))
+        self.assertFalse(any(private_actions.mapped("can_clear_gates")))
+        self.assertFalse(any(private_actions.mapped("production_ready")))
 
         self.assertFalse(any(rows.mapped("stores_private_evidence")))
         self.assertFalse(any(rows.mapped("stores_private_receipt_values")))
@@ -1117,6 +1578,31 @@ class TestOperatorChecklist(TransactionCase):
         status_action = armosphera.action_open_receipt_status()
         self.assertEqual(status_action["res_model"], "l10n_am_oc.private.review.receipt.status")
         self.assertEqual(status_action["res_id"], armosphera.id)
+
+        external_action = armosphera.action_load_external_finance_validation()
+        external_context = external_action["context"]
+        external_wizard = self.env["l10n_am.external.public.receipt.validation.import.wizard"].create({
+            "receipt_id": external_context["default_receipt_id"],
+            "validation_json_file": external_context["default_validation_json_file"],
+            "validation_json_file_name": external_context["default_validation_json_file_name"],
+        })
+        external_payload = external_wizard._load_packet()
+        self.assertEqual(
+            external_action["res_model"],
+            "l10n_am.external.public.receipt.validation.import.wizard",
+        )
+        self.assertEqual(
+            external_context["default_receipt_id"],
+            self.env.ref(
+                "l10n_am_external_finance.external_private_export_receipt_armosphera_pending"
+            ).id,
+        )
+        self.assertEqual(
+            external_context["default_validation_json_file_name"],
+            "odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json",
+        )
+        self.assertEqual(external_payload["schema"], "odoo_armenia_private_review_receipt_validation.v1")
+        self.assertEqual(external_payload["summary"]["filled_public_receipt_field_count"], 9)
 
     @staticmethod
     def _private_review_receipt_validation_payload():

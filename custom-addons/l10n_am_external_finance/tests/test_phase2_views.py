@@ -9,6 +9,7 @@
 #   - daily import adapter queue view (one expected dataset row per source/import kind)
 #   - daily TB/GL pair readiness view (one paired readiness row per both-mode source profile)
 #   - reporting activation queue view (one activation row per external reporting blocker)
+#   - current data action plan view (one route row per consumer proof row)
 #   - daily freshness-check cron entrypoint
 #
 # These tests assert structural correctness against the ready Odoo views
@@ -41,7 +42,9 @@ class TestPhase2Views(TransactionCase):
                 'l10n_am_external_daily_import_sla_line',
                 'l10n_am_external_daily_import_adapter_line',
                 'l10n_am_external_daily_import_pair_line',
-                'l10n_am_external_reporting_activation_line'
+                'l10n_am_external_reporting_activation_line',
+                'l10n_am_external_reporting_consumer_proof_line',
+                'l10n_am_external_reporting_current_data_action_line'
               )
             UNION
             SELECT table_name FROM information_schema.tables
@@ -58,6 +61,10 @@ class TestPhase2Views(TransactionCase):
         cls.daily_adapter_view_exists = "l10n_am_external_daily_import_adapter_line" in existing
         cls.daily_pair_view_exists = "l10n_am_external_daily_import_pair_line" in existing
         cls.reporting_activation_view_exists = "l10n_am_external_reporting_activation_line" in existing
+        cls.reporting_consumer_proof_view_exists = "l10n_am_external_reporting_consumer_proof_line" in existing
+        cls.reporting_current_data_action_view_exists = (
+            "l10n_am_external_reporting_current_data_action_line" in existing
+        )
 
     def test_financial_ratio_view_present(self):
         self.assertTrue(
@@ -105,6 +112,18 @@ class TestPhase2Views(TransactionCase):
         self.assertTrue(
             self.reporting_activation_view_exists,
             "l10n_am_external_reporting_activation_line SQL view should exist after upgrade",
+        )
+
+    def test_reporting_consumer_proof_view_present(self):
+        self.assertTrue(
+            self.reporting_consumer_proof_view_exists,
+            "l10n_am_external_reporting_consumer_proof_line SQL view should exist after upgrade",
+        )
+
+    def test_reporting_current_data_action_view_present(self):
+        self.assertTrue(
+            self.reporting_current_data_action_view_exists,
+            "l10n_am_external_reporting_current_data_action_line SQL view should exist after upgrade",
         )
 
     def test_source_adapter_contracts_cover_supported_families(self):
@@ -592,9 +611,27 @@ class TestPhase2Views(TransactionCase):
         self.assertFalse(row.safe_to_open_pair_preflight)
         self.assertFalse(row.safe_to_open_pair_import)
         self.assertEqual(row.pair_next_action_code, "export_canonical_pair")
+        profile_action = row.action_open_source_profile()
         action = row.action_open_private_export_receipt()
+        request_action = row.action_open_canonical_export_request()
+        request_lines_action = row.action_open_private_export_request_lines()
+        self.assertEqual(profile_action["res_model"], "l10n_am.external.source.profile")
+        self.assertEqual(profile_action["res_id"], row.profile_id.id)
         self.assertEqual(action["res_model"], "l10n_am.external.private.export.receipt")
         self.assertEqual(action["res_id"], row.latest_private_export_receipt_id.id)
+        self.assertEqual(request_action["res_model"], "l10n_am.external.canonical.export.request")
+        self.assertEqual(
+            request_action["res_id"],
+            row.latest_private_export_receipt_id.canonical_export_request_id.id,
+        )
+        self.assertEqual(
+            request_lines_action["res_model"],
+            "l10n_am.external.private.export.request.line",
+        )
+        self.assertEqual(
+            request_lines_action["domain"],
+            [("receipt_id", "=", row.latest_private_export_receipt_id.id)],
+        )
         with self.assertRaisesRegex(UserError, "not ready for preflight"):
             row.action_open_pair_preflight_wizard()
         with self.assertRaisesRegex(UserError, "not ready for guarded import review"):
@@ -753,6 +790,263 @@ class TestPhase2Views(TransactionCase):
             "runs": self.env["l10n_am.external.import.run"].search_count([]),
             "batches": self.env["l10n_am.external.import.batch"].search_count([]),
             "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        self.assertEqual(after, before)
+
+    def test_reporting_consumer_proof_checklist_tracks_missing_consumer_rows_safely(self):
+        """Consumer proof checklist explains downstream reporting blockers without clearing them."""
+        if not self.reporting_consumer_proof_view_exists:
+            self.skipTest("reporting consumer proof view not present")
+        rows = self.env["l10n_am.external.reporting.consumer.proof.line"].search([])
+        self.assertEqual(len(rows), 10)
+        self.assertEqual(set(rows.mapped("proof_key")), {
+            "current_source_profiles",
+            "reporting_ready_profiles",
+            "statement_summary_rows",
+            "balance_sheet_rows",
+            "profit_loss_rows",
+            "balance_sheet_presentation_rows",
+            "financial_analysis_metrics",
+            "financial_ratio_rows",
+            "financial_trend_rows",
+            "dashboard_ready_rows",
+        })
+        self.assertEqual(len(rows.filtered("private_data_required")), 10)
+        self.assertEqual(len(rows.filtered("owner_review_required")), 10)
+        self.assertEqual(len(rows.filtered(lambda r: r.private_evidence_bundle_id == "armosphera_current_tb_gl_bundle")), 10)
+        self.assertEqual(len(rows.filtered(lambda r: r.private_evidence_location_template == "private/armosphera-llc-tb-gl/")), 10)
+        self.assertEqual(len(rows.filtered("can_clear_gate_from_proof")), 0)
+        self.assertEqual(len(rows.filtered("production_ready")), 0)
+        source_row = rows.filtered(lambda r: r.proof_key == "current_source_profiles")
+        self.assertEqual(len(source_row), 1)
+        self.assertEqual(source_row.expected_row_count, source_row.source_of_record_profile_count)
+        self.assertEqual(source_row.current_row_count, source_row.current_source_profile_count)
+        dashboard_row = rows.filtered(lambda r: r.proof_key == "dashboard_ready_rows")
+        self.assertEqual(len(dashboard_row), 1)
+        self.assertEqual(dashboard_row.expected_row_count, dashboard_row.source_of_record_profile_count)
+        self.assertIn(dashboard_row.proof_status, {
+            "waiting_for_current_tb_gl",
+            "waiting_for_reporting_readiness",
+            "waiting_for_consumer_rows",
+            "proof_available",
+        })
+        for row in rows:
+            self.assertGreaterEqual(row.expected_row_count, 1)
+            self.assertGreaterEqual(row.missing_row_count, 0)
+            self.assertEqual(
+                row.missing_row_count,
+                max(row.expected_row_count - row.current_row_count, 0),
+            )
+            self.assertIn("Read-only checklist", row.safety_message)
+            self.assertFalse(row.stores_private_file_paths)
+            self.assertFalse(row.stores_private_file_names)
+            self.assertFalse(row.stores_private_hashes)
+            self.assertFalse(row.stores_source_rows)
+            self.assertFalse(row.stores_amounts_or_totals)
+            self.assertFalse(row.stores_credentials)
+            self.assertFalse(row.stores_certificates)
+            self.assertFalse(row.stores_private_keys)
+            self.assertFalse(row.imports_files)
+            self.assertFalse(row.confirms_batches)
+            self.assertFalse(row.publishes_reports)
+            self.assertFalse(row.posts_journals)
+            self.assertFalse(row.creates_odoo_accounting_records)
+            self.assertFalse(row.calls_external_services)
+            self.assertFalse(row.calls_ai_models)
+            self.assertFalse(row.clears_owner_gates)
+
+    def test_reporting_consumer_proof_surfaces_sample_pipeline_development_proof(self):
+        """A sample proof can prove the engine without clearing private-data gates."""
+        if not self.reporting_consumer_proof_view_exists:
+            self.skipTest("reporting consumer proof view not present")
+        proof = self.env["l10n_am.external.pipeline.proof"].sudo().create({
+            "name": "Synthetic external consumer proof",
+            "run_at": fields.Datetime.now(),
+            "company_id": self.env.company.id,
+            "state": "passed",
+            "external_source_only_confirmed": True,
+            "statement_consumer_confirmed": True,
+            "balance_sheet_presentation_confirmed": True,
+            "analysis_consumer_confirmed": True,
+            "ratio_consumer_confirmed": True,
+            "trend_consumer_confirmed": True,
+            "dashboard_consumer_confirmed": True,
+            "reporting_ready_rows": 2,
+            "statement_summary_rows": 6,
+            "balance_sheet_rows": 2,
+            "profit_loss_rows": 2,
+            "balance_sheet_presentation_rows": 2,
+            "financial_analysis_metric_rows": 2,
+            "financial_ratio_rows": 2,
+            "financial_trend_rows": 2,
+            "finance_dashboard_ready_rows": 2,
+        })
+        self.env.flush_all()
+
+        rows = self.env["l10n_am.external.reporting.consumer.proof.line"].search([])
+        self.assertEqual(len(rows), 10)
+        self.assertEqual(len(rows.filtered("development_engine_proof_available")), 10)
+        self.assertEqual(len(rows.filtered(lambda row: row.sample_pipeline_proof_id == proof)), 10)
+        self.assertEqual(set(rows.mapped("sample_pipeline_state")), {"passed"})
+        for row in rows:
+            self.assertIn("Development sample pipeline proof", row.development_engine_proof_message)
+            self.assertFalse(row.proof_available)
+            self.assertFalse(row.can_clear_gate_from_proof)
+            self.assertFalse(row.production_ready)
+            self.assertTrue(row.private_data_required)
+            self.assertTrue(row.owner_review_required)
+
+    def test_reporting_consumer_proof_query_has_no_accounting_side_effects(self):
+        """Reading consumer proof rows remains a read-only readiness check."""
+        if not self.reporting_consumer_proof_view_exists:
+            self.skipTest("reporting consumer proof view not present")
+        before = {
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        rows = self.env["l10n_am.external.reporting.consumer.proof.line"].search([])
+        rows.mapped("proof_status")
+        rows.mapped("next_action")
+        after = {
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        self.assertEqual(after, before)
+
+    def test_reporting_current_data_action_plan_tracks_private_handoff_route(self):
+        """Action plan bridges consumer proof rows to the current private TB/GL handoff."""
+        if not self.reporting_current_data_action_view_exists:
+            self.skipTest("current data action view not present")
+        proof_rows = self.env["l10n_am.external.reporting.consumer.proof.line"].search([])
+        action_rows = self.env["l10n_am.external.reporting.current.data.action.line"].search([])
+        self.assertEqual(len(action_rows), len(proof_rows))
+        self.assertEqual(len(action_rows), 10)
+        self.assertEqual(set(action_rows.mapped("proof_key")), set(proof_rows.mapped("proof_key")))
+        self.assertEqual(len(action_rows.filtered("action_plan_safe")), len(action_rows))
+        self.assertEqual(len(action_rows.filtered("current_private_data_available")), 0)
+        self.assertEqual(len(action_rows.filtered("can_clear_gate_from_action_plan")), 0)
+        self.assertEqual(len(action_rows.filtered("production_ready")), 0)
+        self.assertEqual(
+            len(action_rows.filtered(lambda row: row.private_evidence_bundle_id == "armosphera_current_tb_gl_bundle")),
+            len(action_rows),
+        )
+        self.assertEqual(
+            len(action_rows.filtered(lambda row: row.private_evidence_location_template == "private/armosphera-llc-tb-gl/")),
+            len(action_rows),
+        )
+        self.assertIn(
+            "waiting_for_private_exports",
+            set(action_rows.mapped("action_status")),
+        )
+        for row in action_rows:
+            self.assertTrue(row.proof_line_id)
+            self.assertGreaterEqual(row.private_export_receipt_count, 1)
+            self.assertGreaterEqual(row.waiting_private_export_receipt_count, 1)
+            self.assertEqual(row.private_export_pair_ready_count, 0)
+            self.assertEqual(row.odoo_pair_preflight_ready_count, 0)
+            self.assertEqual(row.guarded_review_batch_count, 0)
+            self.assertEqual(row.public_validation_unsafe_key_count, 0)
+            self.assertTrue(row.recommended_period_start)
+            self.assertTrue(row.recommended_period_end)
+            self.assertIn("canonical trial balance", row.required_private_evidence_text)
+            self.assertIn("public aggregate bridge", row.required_public_receipt_text)
+            self.assertIn("Reporting Consumer Proof Checklist", row.safe_odoo_surface_text)
+            self.assertIn("odoo_armosphera_private_export_preflight.py", row.private_preflight_command_template)
+            self.assertIn("docs/odoo-armenia-", row.public_receipt_validation_path)
+            self.assertTrue(row.requires_private_exports)
+            self.assertTrue(row.requires_private_preflight)
+            self.assertTrue(row.requires_public_receipt_validation)
+            self.assertTrue(row.requires_odoo_pair_preflight)
+            self.assertTrue(row.requires_guarded_import_review)
+            self.assertTrue(row.requires_reporting_publication_review)
+            self.assertFalse(row.stores_private_file_paths)
+            self.assertFalse(row.stores_private_file_names)
+            self.assertFalse(row.stores_private_hashes)
+            self.assertFalse(row.stores_source_rows)
+            self.assertFalse(row.stores_amounts_or_totals)
+            self.assertFalse(row.stores_credentials)
+            self.assertFalse(row.stores_certificates)
+            self.assertFalse(row.stores_private_keys)
+            self.assertFalse(row.imports_files)
+            self.assertFalse(row.confirms_batches)
+            self.assertFalse(row.publishes_reports)
+            self.assertFalse(row.posts_journals)
+            self.assertFalse(row.creates_odoo_accounting_records)
+            self.assertFalse(row.calls_external_services)
+            self.assertFalse(row.calls_ai_models)
+            self.assertFalse(row.clears_owner_gates)
+
+    def test_reporting_current_data_action_plan_actions_open_safe_surfaces(self):
+        """Action-plan buttons navigate only to existing read-only review surfaces."""
+        if not self.reporting_current_data_action_view_exists:
+            self.skipTest("current data action view not present")
+        row = self.env["l10n_am.external.reporting.current.data.action.line"].search([], limit=1)
+        self.assertTrue(row)
+        before = {
+            "receipts": self.env["l10n_am.external.private.export.receipt"].search_count([]),
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+
+        proof_action = row.action_open_proof_line()
+        receipt_action = row.action_open_private_export_receipts()
+        handoff_action = row.action_open_private_export_handoff_queue()
+        pair_action = row.action_open_daily_pair_readiness()
+
+        self.assertEqual(proof_action["res_model"], "l10n_am.external.reporting.consumer.proof.line")
+        self.assertEqual(proof_action["res_id"], row.proof_line_id.id)
+        self.assertEqual(receipt_action["res_model"], "l10n_am.external.private.export.receipt")
+        self.assertIn(("dataset_owner", "=", "Armosphera LLC"), receipt_action["domain"])
+        self.assertIn(("source_family", "=", "armenian_software"), receipt_action["domain"])
+        self.assertEqual(handoff_action["res_model"], "l10n_am.external.private.export.handoff.line")
+        self.assertIn(("dataset_owner", "=", "Armosphera LLC"), handoff_action["domain"])
+        self.assertEqual(pair_action["res_model"], "l10n_am.external.daily.import.pair.line")
+        self.assertIn(("latest_private_export_receipt_id", "!=", False), pair_action["domain"])
+
+        after = {
+            "receipts": self.env["l10n_am.external.private.export.receipt"].search_count([]),
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        self.assertEqual(after, before)
+
+    def test_reporting_current_data_action_plan_query_has_no_accounting_side_effects(self):
+        """Reading action-plan rows does not create imports, receipts, reports, or journals."""
+        if not self.reporting_current_data_action_view_exists:
+            self.skipTest("current data action view not present")
+        before = {
+            "receipts": self.env["l10n_am.external.private.export.receipt"].search_count([]),
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "summaries": self.env["l10n_am.external.financial.statement.summary.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        rows = self.env["l10n_am.external.reporting.current.data.action.line"].search([])
+        rows.mapped("action_status")
+        rows.mapped("public_receipt_validation_path")
+        rows.mapped("private_preflight_command_template")
+        after = {
+            "receipts": self.env["l10n_am.external.private.export.receipt"].search_count([]),
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "summaries": self.env["l10n_am.external.financial.statement.summary.line"].search_count([]),
             "moves": self.env["account.move"].search_count([]),
             "move_lines": self.env["account.move.line"].search_count([]),
         }
