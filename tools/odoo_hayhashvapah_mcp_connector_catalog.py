@@ -51,8 +51,18 @@ PRIVATE_HAYHASHVAPAH_SUITE_APP_REPO_URL = "https://github.com/Armosphera/A1-Suit
 PRIVATE_HAYHASHVAPAH_SUITE_APP_REF = "Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1"
 PRIVATE_HAYHASHVAPAH_SUITE_APP_PATH = "apps/hayhashvapah"
 PRIVATE_HAYHASHVAPAH_SUITE_APP_TREE_PATH_COUNT = 1139
-PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT = 27
-GITHUB_DISCOVERY_OBSERVED_AT = "2026-07-04"
+PRIVATE_HAYHASHVAPAH_SUITE_HAYHASHVAPAH_PATH_COUNT = 28
+PRIVATE_HAYHASHVAPAH_APP_RUNTIME_FRAMEWORK = "Fastify TypeScript API"
+PRIVATE_HAYHASHVAPAH_APP_PACKAGE_NAME = "a1-smb-hh-hy-max"
+PRIVATE_HAYHASHVAPAH_APP_PACKAGE_MANIFEST_PATH = "package.json"
+PRIVATE_HAYHASHVAPAH_APP_SERVER_ENTRYPOINT_PATH = "src/server.ts"
+PRIVATE_HAYHASHVAPAH_APP_APP_FACTORY_PATH = "src/app.ts"
+PRIVATE_HAYHASHVAPAH_APP_OPENAPI_DOCS_ROUTE = "/docs"
+PRIVATE_HAYHASHVAPAH_APP_LOCAL_DOCS_URL = "http://localhost:8090/docs"
+PRIVATE_HAYHASHVAPAH_APP_DEV_COMMAND = "npm run dev"
+PRIVATE_HAYHASHVAPAH_APP_START_COMMAND = "npm run start"
+PRIVATE_HAYHASHVAPAH_APP_RUNTIME_REVIEW_STATUS = "metadata_review_only"
+GITHUB_DISCOVERY_OBSERVED_AT = "2026-07-05"
 GITHUB_DISCOVERY_AUTH_ACCOUNT = "Armosphera"
 GITHUB_DISCOVERY_OWNER_SCOPE = "SamStep74, Armosphera"
 GITHUB_DISCOVERY_METHOD = "authenticated gh repo list/search/code/tree probes"
@@ -178,7 +188,7 @@ PRIVATE_PLATFORM_MAX_PATHS = [
     "src/modules/products/modules.ts",
     "test/unit/module-state.test.ts",
 ]
-PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT = 53
+PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT = 75
 PRIVATE_PLATFORM_MAX_INTEGRATION_PRODUCT_PATH_COUNT = 2
 PRIVATE_PLATFORM_MAX_MCP_PATH_COUNT = 0
 PRIVATE_PLATFORM_MAX_HAYHASHVAPAH_PATH_COUNT = 0
@@ -277,6 +287,16 @@ GITHUB_DISCOVERY = {
     "private_hayhashvapah_app_default_branch": PRIVATE_HAYHASHVAPAH_APP_BRANCH,
     "private_hayhashvapah_app_head": PRIVATE_HAYHASHVAPAH_APP_HEAD,
     "private_hayhashvapah_app_server_paths": PRIVATE_HAYHASHVAPAH_APP_PATHS,
+    "private_hayhashvapah_app_runtime_framework": PRIVATE_HAYHASHVAPAH_APP_RUNTIME_FRAMEWORK,
+    "private_hayhashvapah_app_package_name": PRIVATE_HAYHASHVAPAH_APP_PACKAGE_NAME,
+    "private_hayhashvapah_app_package_manifest_path": PRIVATE_HAYHASHVAPAH_APP_PACKAGE_MANIFEST_PATH,
+    "private_hayhashvapah_app_server_entrypoint_path": PRIVATE_HAYHASHVAPAH_APP_SERVER_ENTRYPOINT_PATH,
+    "private_hayhashvapah_app_app_factory_path": PRIVATE_HAYHASHVAPAH_APP_APP_FACTORY_PATH,
+    "private_hayhashvapah_app_openapi_docs_route": PRIVATE_HAYHASHVAPAH_APP_OPENAPI_DOCS_ROUTE,
+    "private_hayhashvapah_app_local_docs_url": PRIVATE_HAYHASHVAPAH_APP_LOCAL_DOCS_URL,
+    "private_hayhashvapah_app_dev_command": PRIVATE_HAYHASHVAPAH_APP_DEV_COMMAND,
+    "private_hayhashvapah_app_start_command": PRIVATE_HAYHASHVAPAH_APP_START_COMMAND,
+    "private_hayhashvapah_app_runtime_review_status": PRIVATE_HAYHASHVAPAH_APP_RUNTIME_REVIEW_STATUS,
     "private_hayhashvapah_app_tree_path_count": PRIVATE_HAYHASHVAPAH_APP_TREE_PATH_COUNT,
     "private_hayhashvapah_app_mcp_code_hit_count": PRIVATE_HAYHASHVAPAH_APP_MCP_CODE_HIT_COUNT,
     "private_hayhashvapah_suite_app_repo_url": PRIVATE_HAYHASHVAPAH_SUITE_APP_REPO_URL,
@@ -737,7 +757,7 @@ def code_evidence(root: Path) -> dict:
         "has_platform_max_reference_constants": (
             PRIVATE_PLATFORM_MAX_REPO_URL in connector_code
             and PRIVATE_PLATFORM_MAX_REF in connector_code
-            and "PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT = 53" in connector_code
+            and f"PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT = {PRIVATE_PLATFORM_MAX_TREE_PATH_COUNT}" in connector_code
             and "PRIVATE_PLATFORM_MAX_MCP_PATH_COUNT = 0" in connector_code
             and "PRIVATE_PLATFORM_MAX_HAYHASHVAPAH_PATH_COUNT = 0" in connector_code
         ),
@@ -802,10 +822,29 @@ def code_evidence(root: Path) -> dict:
             and "submits_einvoices" in connector_code
             and "posts_journals" in connector_code
         ),
+        "has_api_adapter_runtime_entrypoint_fields": (
+            "runtime_framework" in connector_code
+            and "package_name" in connector_code
+            and "package_manifest_path" in connector_code
+            and "server_entrypoint_path" in connector_code
+            and "app_factory_path" in connector_code
+            and "openapi_docs_route" in connector_code
+            and "local_docs_url" in connector_code
+            and "dev_command" in connector_code
+            and "start_command" in connector_code
+            and "runtime_review_status" in connector_code
+        ),
         "has_api_adapter_candidate_views": (
             "l10n_am.einvoice.api.adapter.candidate" in einvoice_views
             and "einvoice_api_adapter_candidate_action" in einvoice_views
             and "einvoice_api_adapter_candidate_menu" in einvoice_views
+        ),
+        "has_api_adapter_runtime_entrypoint_views": (
+            "Runtime Entrypoints" in einvoice_views
+            and "runtime_framework" in einvoice_views
+            and "server_entrypoint_path" in einvoice_views
+            and "openapi_docs_route" in einvoice_views
+            and "runtime_review_status" in einvoice_views
         ),
         "has_api_endpoint_contract_views": (
             "l10n_am.einvoice.api.endpoint.contract" in einvoice_views
@@ -925,6 +964,12 @@ def code_evidence(root: Path) -> dict:
             and "test_private_api_adapter_candidate_blocks_unsafe_edits" in connector_test
             and "privateHayhashvapahAppRepoUrl" in connector_test
         ),
+        "has_api_adapter_runtime_entrypoint_tests": (
+            "Fastify TypeScript API" in connector_test
+            and "a1-smb-hh-hy-max" in connector_test
+            and "http://localhost:8090/docs" in connector_test
+            and "metadata_review_only" in connector_test
+        ),
         "has_api_endpoint_contract_tests": (
             "test_private_api_endpoint_contracts_are_seeded_and_no_call" in connector_test
             and "test_private_api_endpoint_contract_blocks_unsafe_edits" in connector_test
@@ -1022,6 +1067,19 @@ def build_catalog(root: Path) -> dict:
             and evidence["has_api_adapter_candidate_views"]
             else "fail"
         ),
+        "private_hayhashvapah_api_adapter_runtime_entrypoints_recorded": (
+            "pass"
+            if GITHUB_DISCOVERY["private_hayhashvapah_app_runtime_framework"] == PRIVATE_HAYHASHVAPAH_APP_RUNTIME_FRAMEWORK
+            and GITHUB_DISCOVERY["private_hayhashvapah_app_package_name"] == PRIVATE_HAYHASHVAPAH_APP_PACKAGE_NAME
+            and GITHUB_DISCOVERY["private_hayhashvapah_app_server_entrypoint_path"] == PRIVATE_HAYHASHVAPAH_APP_SERVER_ENTRYPOINT_PATH
+            and GITHUB_DISCOVERY["private_hayhashvapah_app_app_factory_path"] == PRIVATE_HAYHASHVAPAH_APP_APP_FACTORY_PATH
+            and GITHUB_DISCOVERY["private_hayhashvapah_app_openapi_docs_route"] == PRIVATE_HAYHASHVAPAH_APP_OPENAPI_DOCS_ROUTE
+            and GITHUB_DISCOVERY["private_hayhashvapah_app_runtime_review_status"] == PRIVATE_HAYHASHVAPAH_APP_RUNTIME_REVIEW_STATUS
+            and evidence["has_api_adapter_runtime_entrypoint_fields"]
+            and evidence["has_api_adapter_runtime_entrypoint_views"]
+            and evidence["has_api_adapter_runtime_entrypoint_tests"]
+            else "fail"
+        ),
         "connector_vault_reference_surface_present": (
             "pass"
             if GITHUB_DISCOVERY["connector_vault_reference_repo_url"] == CONNECTOR_VAULT_REFERENCE_REPO_URL
@@ -1041,7 +1099,7 @@ def build_catalog(root: Path) -> dict:
             "pass"
             if GITHUB_DISCOVERY["platform_max_reference_repo_url"] == PRIVATE_PLATFORM_MAX_REPO_URL
             and GITHUB_DISCOVERY["platform_max_reference_ref"] == PRIVATE_PLATFORM_MAX_REF
-            and GITHUB_DISCOVERY["platform_max_tree_path_count"] == 53
+            and GITHUB_DISCOVERY["platform_max_tree_path_count"] == 75
             and GITHUB_DISCOVERY["platform_max_integration_product_path_count"] == 2
             and GITHUB_DISCOVERY["platform_max_mcp_path_count"] == 0
             and GITHUB_DISCOVERY["platform_max_hayhashvapah_path_count"] == 0
@@ -1204,6 +1262,16 @@ def build_catalog(root: Path) -> dict:
             "default_branch": PRIVATE_HAYHASHVAPAH_APP_BRANCH,
             "head_sha": PRIVATE_HAYHASHVAPAH_APP_HEAD,
             "entrypoint_paths": list(PRIVATE_HAYHASHVAPAH_APP_PATHS),
+            "runtime_framework": PRIVATE_HAYHASHVAPAH_APP_RUNTIME_FRAMEWORK,
+            "package_name": PRIVATE_HAYHASHVAPAH_APP_PACKAGE_NAME,
+            "package_manifest_path": PRIVATE_HAYHASHVAPAH_APP_PACKAGE_MANIFEST_PATH,
+            "server_entrypoint_path": PRIVATE_HAYHASHVAPAH_APP_SERVER_ENTRYPOINT_PATH,
+            "app_factory_path": PRIVATE_HAYHASHVAPAH_APP_APP_FACTORY_PATH,
+            "openapi_docs_route": PRIVATE_HAYHASHVAPAH_APP_OPENAPI_DOCS_ROUTE,
+            "local_docs_url": PRIVATE_HAYHASHVAPAH_APP_LOCAL_DOCS_URL,
+            "dev_command": PRIVATE_HAYHASHVAPAH_APP_DEV_COMMAND,
+            "start_command": PRIVATE_HAYHASHVAPAH_APP_START_COMMAND,
+            "runtime_review_status": PRIVATE_HAYHASHVAPAH_APP_RUNTIME_REVIEW_STATUS,
             "github_discovery_observed_at": GITHUB_DISCOVERY_OBSERVED_AT,
             "github_discovery_method": GITHUB_DISCOVERY_METHOD,
             "github_discovery_owner_scope": GITHUB_DISCOVERY_OWNER_SCOPE,
@@ -1443,6 +1511,8 @@ def render_markdown(catalog: dict) -> str:
         f"- GitHub visible repo counts: `{catalog['github_discovery']['visible_repo_counts']}`",
         f"- Private HayHashvapah MAX app repo discovered: `{str(catalog['github_discovery']['private_hayhashvapah_app_repo_discovered']).lower()}`",
         f"- Private HayHashvapah MAX app ref: `{catalog['github_discovery']['private_hayhashvapah_app_repo_ref']}`",
+        f"- Private HayHashvapah runtime framework: `{catalog['github_discovery']['private_hayhashvapah_app_runtime_framework']}`",
+        f"- Private HayHashvapah runtime review status: `{catalog['github_discovery']['private_hayhashvapah_app_runtime_review_status']}`",
         f"- Private app contains MCP server entrypoint: `{str(catalog['github_discovery']['private_hayhashvapah_app_contains_mcp_server_entrypoint']).lower()}`",
         f"- Private app tree path count: `{catalog['github_discovery']['private_hayhashvapah_app_tree_path_count']}`",
         f"- Private app MCP code-hit count: `{catalog['github_discovery']['private_hayhashvapah_app_mcp_code_hit_count']}`",
@@ -1496,6 +1566,7 @@ def render_markdown(catalog: dict) -> str:
         f"- Odoo API adapter candidate model present: `{str(evidence['has_api_adapter_candidate_model']).lower()}`",
         f"- Odoo API adapter candidate views present: `{str(evidence['has_api_adapter_candidate_views']).lower()}`",
         f"- Odoo API adapter candidate seed count: `{evidence['seeded_api_adapter_candidate_count']}`",
+        f"- Odoo API adapter runtime entrypoint fields/views/tests present: `{str(evidence['has_api_adapter_runtime_entrypoint_fields']).lower()}` / `{str(evidence['has_api_adapter_runtime_entrypoint_views']).lower()}` / `{str(evidence['has_api_adapter_runtime_entrypoint_tests']).lower()}`",
         f"- Odoo API adapter no-call guard present: `{str(evidence['has_api_adapter_candidate_no_call_guard']).lower()}`",
         f"- Odoo API adapter candidate tests present: `{str(evidence['has_api_adapter_candidate_tests']).lower()}`",
         f"- Odoo API endpoint contract model present: `{str(evidence['has_api_endpoint_contract_model']).lower()}`",
@@ -1540,6 +1611,15 @@ def render_markdown(catalog: dict) -> str:
         f"- Repo: [{api_candidate['repo_ref']}]({api_candidate['repo_url']})",
         f"- Default branch: `{api_candidate['default_branch']}`",
         f"- Head SHA: `{api_candidate['head_sha']}`",
+        f"- Runtime framework: `{api_candidate['runtime_framework']}`",
+        f"- Package name: `{api_candidate['package_name']}`",
+        f"- Package manifest: `{api_candidate['package_manifest_path']}`",
+        f"- Server entrypoint: `{api_candidate['server_entrypoint_path']}`",
+        f"- App factory: `{api_candidate['app_factory_path']}`",
+        f"- OpenAPI docs route: `{api_candidate['openapi_docs_route']}`",
+        f"- Local docs URL: `{api_candidate['local_docs_url']}`",
+        f"- Dev/start commands recorded: `{api_candidate['dev_command']}` / `{api_candidate['start_command']}`",
+        f"- Runtime review status: `{api_candidate['runtime_review_status']}`",
         f"- Discovery observed at: `{api_candidate['github_discovery_observed_at']}`",
         f"- Discovery auth account: `{api_candidate['github_discovery_auth_account']}`",
         f"- Discovery visible repo counts: `{api_candidate['github_discovery_visible_repo_counts']}`",
@@ -1621,6 +1701,8 @@ def render_markdown(catalog: dict) -> str:
         f"- Owner-reported detail: {discovery['owner_reported_detail']}",
         f"- Private HayHashvapah app repo discovered: `{str(discovery['private_hayhashvapah_app_repo_discovered']).lower()}`",
         f"- Private HayHashvapah app repo: [{discovery['private_hayhashvapah_app_repo_ref']}]({discovery['private_hayhashvapah_app_repo_url']})",
+        f"- Private HayHashvapah app runtime: `{discovery['private_hayhashvapah_app_runtime_framework']}` / `{discovery['private_hayhashvapah_app_package_name']}`",
+        f"- Private HayHashvapah app entrypoints: `{discovery['private_hayhashvapah_app_server_entrypoint_path']}` / `{discovery['private_hayhashvapah_app_app_factory_path']}` / `{discovery['private_hayhashvapah_app_openapi_docs_route']}`",
         f"- Private HayHashvapah app contains MCP server entrypoint: `{str(discovery['private_hayhashvapah_app_contains_mcp_server_entrypoint']).lower()}`",
         f"- Private HayHashvapah app tree path count: `{discovery['private_hayhashvapah_app_tree_path_count']}`",
         f"- Private HayHashvapah app MCP code-hit count: `{discovery['private_hayhashvapah_app_mcp_code_hit_count']}`",

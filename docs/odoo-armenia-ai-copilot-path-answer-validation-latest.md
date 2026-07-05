@@ -1,10 +1,10 @@
 # Odoo Armenia AI Copilot Path Answer Validation
 
-Validated: `2026-07-04T12:03:14.288579+00:00`
+Validated: `2026-07-05T01:47:28.027007+00:00`
 Validation status: `missing_answers`
 Decision: `ai_copilot_path`
 Source kind: `operator_supplied`
-Payload hash: `af2ea4b74c5760d9c7d600cc3a392ffaacdeac9b94fdfb2f8752e487e05e9c2d`
+Payload hash: `947f1632bf87bae407ea438e028cf89dbcf6e64536a7dbd80e7b232319d0f6e2`
 Answered keys: `0` / `8`; enterprise bridge keys: `0` / `6`; community RAG keys: `0` / `5`.
 Fallback models present: `0` / `2`
 Evidence present: `false`

@@ -876,6 +876,537 @@ class ArmeniaAIRAGIngestionChecklistLine(models.Model):
         )
 
 
+class ArmeniaAICommunityRAGActivationQueue(models.Model):
+    _name = "l10n_am.ai.community.rag.activation.queue"
+    _description = "Armenia AI Community RAG Activation Queue"
+    _auto = False
+    _order = "sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    step_key = fields.Char(readonly=True)
+    lane = fields.Selection(
+        [
+            ("source_policy", "Source policy"),
+            ("embedding_backend", "Embedding backend"),
+            ("generation_backend", "Generation backend"),
+            ("provider_policy", "Provider policy"),
+            ("synthetic_proof", "Synthetic proof"),
+        ],
+        readonly=True,
+    )
+    name = fields.Char(readonly=True)
+    source_id = fields.Many2one("l10n_am.ai.source", readonly=True)
+    packet_id = fields.Many2one("l10n_am.ai.source.approval.packet", readonly=True)
+    backend_id = fields.Many2one("l10n_am.ai.backend", readonly=True)
+    provider_policy_id = fields.Many2one("l10n_am.ai.provider.policy", readonly=True)
+    proof_id = fields.Many2one("l10n_am.ai.rag.pipeline.proof", readonly=True)
+    source_domain = fields.Char(readonly=True)
+    model_id = fields.Char(readonly=True)
+    provider_kind = fields.Selection(
+        [
+            ("hybrid_review", "Hybrid Enterprise/RAG review"),
+            ("enterprise_bridge", "Odoo Enterprise AI bridge"),
+            ("community_rag", "Community RAG fallback"),
+        ],
+        readonly=True,
+    )
+    activation_status = fields.Selection(
+        [
+            ("waiting_owner_approval", "Waiting owner approval"),
+            ("waiting_legal_review", "Waiting legal review"),
+            ("waiting_source_policy_review", "Waiting source policy review"),
+            ("ready_for_ingestion", "Ready for gated ingestion"),
+            ("waiting_backend_approval", "Waiting backend approval"),
+            ("waiting_model_call_approval", "Waiting model-call approval"),
+            ("waiting_network_approval", "Waiting network approval"),
+            ("ready_for_model_calls", "Ready for gated model calls"),
+            ("waiting_provider_policy", "Waiting provider policy"),
+            ("metadata_ready", "Metadata ready only"),
+            ("ready_for_activation", "Ready for approved activation"),
+            ("waiting_synthetic_proof", "Waiting synthetic proof"),
+            ("synthetic_proof_passed", "Synthetic proof passed"),
+            ("safety_review", "Safety review required"),
+        ],
+        readonly=True,
+    )
+    next_action = fields.Selection(
+        [
+            ("owner_approval", "Owner approval"),
+            ("legal_review", "Legal review"),
+            ("robots_review", "Robots/source review"),
+            ("pii_review", "PII policy review"),
+            ("copyright_review", "Copyright review"),
+            ("storage_policy", "Storage policy"),
+            ("crawl_policy", "Crawl policy"),
+            ("index_policy", "Index policy"),
+            ("apply_packet", "Apply source packet"),
+            ("backend_approval", "Backend approval"),
+            ("model_call_approval", "Model-call approval"),
+            ("network_approval", "Network approval"),
+            ("evaluate_provider_policy", "Evaluate provider policy"),
+            ("run_synthetic_proof", "Run synthetic proof"),
+            ("ready_for_ingestion", "Ready for gated ingestion"),
+            ("ready_for_model_calls", "Ready for gated model calls"),
+            ("ready_for_activation", "Ready for approved activation"),
+            ("safety_review", "Safety review"),
+        ],
+        readonly=True,
+    )
+    blocker_count = fields.Integer(readonly=True)
+    recommended_public_source = fields.Boolean(readonly=True)
+    owner_metadata_approved = fields.Boolean(readonly=True)
+    legal_approved = fields.Boolean(readonly=True)
+    robots_allowed = fields.Boolean(readonly=True)
+    storage_policy_allows_content = fields.Boolean(readonly=True)
+    crawl_allowed = fields.Boolean(readonly=True)
+    index_allowed = fields.Boolean(readonly=True)
+    source_write_applied = fields.Boolean(readonly=True)
+    source_safe_to_ingest = fields.Boolean(readonly=True)
+    backend_candidate_present = fields.Boolean(readonly=True)
+    backend_approved = fields.Boolean(readonly=True)
+    model_calls_allowed = fields.Boolean(readonly=True)
+    network_allowed = fields.Boolean(readonly=True)
+    backend_ready = fields.Boolean(readonly=True)
+    provider_policy_state = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("blocked", "Blocked"),
+            ("ready_metadata_only", "Ready metadata only"),
+            ("ready_for_activation", "Ready for approved activation"),
+        ],
+        readonly=True,
+    )
+    source_policy_status = fields.Selection(
+        [
+            ("blocked", "Blocked"),
+            ("approved_metadata_only", "Approved metadata only"),
+            ("ready_for_ingestion", "Ready for approved ingestion"),
+        ],
+        readonly=True,
+    )
+    backend_policy_status = fields.Selection(
+        [
+            ("blocked", "Blocked"),
+            ("approved_metadata_only", "Approved metadata only"),
+            ("ready_for_model_calls", "Ready for approved model calls"),
+        ],
+        readonly=True,
+    )
+    community_rag_primary = fields.Boolean(readonly=True)
+    activation_ready = fields.Boolean(readonly=True)
+    synthetic_proof_passed = fields.Boolean(readonly=True)
+    crawl_attempted = fields.Boolean(readonly=True)
+    index_attempted = fields.Boolean(readonly=True)
+    model_calls_attempted = fields.Boolean(readonly=True)
+    credentials_stored = fields.Boolean(readonly=True)
+    accounting_record_mutation_allowed = fields.Boolean(readonly=True)
+    journal_posting_allowed = fields.Boolean(readonly=True)
+    filing_submission_allowed = fields.Boolean(readonly=True)
+    content_stored = fields.Boolean(readonly=True)
+    embeddings_built = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    action_message = fields.Text(readonly=True)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        raise UserError(_("Community RAG activation queue rows are read-only."))
+
+    def write(self, vals):
+        raise UserError(_("Community RAG activation queue rows are read-only."))
+
+    def unlink(self):
+        raise UserError(_("Community RAG activation queue rows are read-only."))
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(
+            f"""
+            create or replace view {self._table} as (
+                with latest_proof as (
+                    select proof.*
+                    from l10n_am_ai_rag_pipeline_proof proof
+                    order by proof.run_at desc nulls last, proof.id desc
+                    limit 1
+                ),
+                community_policy as (
+                    select policy.*
+                    from l10n_am_ai_provider_policy policy
+                    where policy.provider_kind = 'community_rag'
+                    order by policy.sequence, policy.id
+                    limit 1
+                ),
+                source_rows as (
+                    select
+                        1000 + checklist.source_id as id,
+                        checklist.authority_rank as sequence,
+                        ('source_' || replace(checklist.url, 'https://www.', ''))::varchar as step_key,
+                        'source_policy'::varchar as lane,
+                        checklist.name as name,
+                        checklist.source_id as source_id,
+                        checklist.packet_id as packet_id,
+                        null::integer as backend_id,
+                        null::integer as provider_policy_id,
+                        null::integer as proof_id,
+                        case
+                            when lower(checklist.url) like '%arlis.am%' then 'arlis.am'
+                            when lower(checklist.url) like '%petekamutner.am%' then 'petekamutner.am'
+                            when lower(checklist.url) like '%datalex.am%' then 'datalex.am'
+                            when lower(checklist.url) like '%accountant.am%' then 'accountant.am'
+                            else ''
+                        end as source_domain,
+                        ''::varchar as model_id,
+                        'community_rag'::varchar as provider_kind,
+                        case
+                            when checklist.crawl_attempted
+                                or checklist.index_attempted
+                                or checklist.model_calls_attempted
+                                or checklist.credentials_stored
+                                or checklist.accounting_record_mutation_allowed
+                                or checklist.journal_posting_allowed
+                                or checklist.filing_submission_allowed
+                                then 'safety_review'
+                            when checklist.safe_to_ingest then 'ready_for_ingestion'
+                            when checklist.metadata_only_owner_approved then 'waiting_legal_review'
+                            when checklist.owner_approval_status <> 'approved' then 'waiting_owner_approval'
+                            else 'waiting_source_policy_review'
+                        end as activation_status,
+                        case
+                            when checklist.crawl_attempted
+                                or checklist.index_attempted
+                                or checklist.model_calls_attempted
+                                or checklist.credentials_stored
+                                or checklist.accounting_record_mutation_allowed
+                                or checklist.journal_posting_allowed
+                                or checklist.filing_submission_allowed
+                                then 'safety_review'
+                            when checklist.safe_to_ingest then 'ready_for_ingestion'
+                            else checklist.next_action
+                        end as next_action,
+                        checklist.blocker_count as blocker_count,
+                        checklist.recommended_public_source as recommended_public_source,
+                        checklist.metadata_only_owner_approved as owner_metadata_approved,
+                        (checklist.legal_review_status = 'approved') as legal_approved,
+                        (checklist.robots_review_status in ('allowed', 'not_required')) as robots_allowed,
+                        (checklist.storage_policy <> 'metadata_only') as storage_policy_allows_content,
+                        checklist.crawl_allowed as crawl_allowed,
+                        checklist.index_allowed as index_allowed,
+                        checklist.source_write_applied as source_write_applied,
+                        checklist.safe_to_ingest as source_safe_to_ingest,
+                        false as backend_candidate_present,
+                        false as backend_approved,
+                        false as model_calls_allowed,
+                        false as network_allowed,
+                        false as backend_ready,
+                        null::varchar as provider_policy_state,
+                        null::varchar as source_policy_status,
+                        null::varchar as backend_policy_status,
+                        true as community_rag_primary,
+                        false as activation_ready,
+                        false as synthetic_proof_passed,
+                        checklist.crawl_attempted as crawl_attempted,
+                        checklist.index_attempted as index_attempted,
+                        checklist.model_calls_attempted as model_calls_attempted,
+                        checklist.credentials_stored as credentials_stored,
+                        checklist.accounting_record_mutation_allowed as accounting_record_mutation_allowed,
+                        checklist.journal_posting_allowed as journal_posting_allowed,
+                        checklist.filing_submission_allowed as filing_submission_allowed,
+                        false as content_stored,
+                        false as embeddings_built,
+                        false as production_ready,
+                        checklist.action_message as action_message
+                    from l10n_am_ai_rag_ingestion_checklist_line checklist
+                    where checklist.recommended_public_source
+                ),
+                backend_rows as (
+                    select
+                        case
+                            when backend.model_id = 'Metric-AI/armenian-text-embeddings-2-base' then 2001
+                            else 2002
+                        end as id,
+                        case
+                            when backend.model_id = 'Metric-AI/armenian-text-embeddings-2-base' then 50
+                            else 60
+                        end as sequence,
+                        case
+                            when backend.model_id = 'Metric-AI/armenian-text-embeddings-2-base'
+                                then 'ate2_embedding_backend'
+                            else 'armenian_generation_backend'
+                        end::varchar as step_key,
+                        case
+                            when backend.role = 'embedding' then 'embedding_backend'
+                            else 'generation_backend'
+                        end::varchar as lane,
+                        backend.name as name,
+                        null::integer as source_id,
+                        null::integer as packet_id,
+                        backend.id as backend_id,
+                        null::integer as provider_policy_id,
+                        null::integer as proof_id,
+                        ''::varchar as source_domain,
+                        backend.model_id as model_id,
+                        'community_rag'::varchar as provider_kind,
+                        case
+                            when backend.readiness_status = 'ready' then 'ready_for_model_calls'
+                            when backend.approval_status <> 'approved' then 'waiting_backend_approval'
+                            when not backend.model_calls_allowed then 'waiting_model_call_approval'
+                            when backend.backend_type in ('odoo_enterprise', 'huggingface_inference')
+                                and not backend.network_allowed then 'waiting_network_approval'
+                            else 'waiting_backend_approval'
+                        end as activation_status,
+                        case
+                            when backend.readiness_status = 'ready' then 'ready_for_model_calls'
+                            when backend.approval_status <> 'approved' then 'backend_approval'
+                            when not backend.model_calls_allowed then 'model_call_approval'
+                            when backend.backend_type in ('odoo_enterprise', 'huggingface_inference')
+                                and not backend.network_allowed then 'network_approval'
+                            else 'backend_approval'
+                        end as next_action,
+                        (
+                            case when backend.approval_status <> 'approved' then 1 else 0 end
+                            + case when not backend.model_calls_allowed then 1 else 0 end
+                            + case
+                                when backend.backend_type in ('odoo_enterprise', 'huggingface_inference')
+                                    and not backend.network_allowed then 1
+                                else 0
+                              end
+                        ) as blocker_count,
+                        false as recommended_public_source,
+                        false as owner_metadata_approved,
+                        false as legal_approved,
+                        false as robots_allowed,
+                        false as storage_policy_allows_content,
+                        false as crawl_allowed,
+                        false as index_allowed,
+                        false as source_write_applied,
+                        false as source_safe_to_ingest,
+                        true as backend_candidate_present,
+                        (backend.approval_status = 'approved') as backend_approved,
+                        backend.model_calls_allowed as model_calls_allowed,
+                        backend.network_allowed as network_allowed,
+                        (backend.readiness_status = 'ready') as backend_ready,
+                        null::varchar as provider_policy_state,
+                        null::varchar as source_policy_status,
+                        null::varchar as backend_policy_status,
+                        true as community_rag_primary,
+                        false as activation_ready,
+                        false as synthetic_proof_passed,
+                        false as crawl_attempted,
+                        false as index_attempted,
+                        false as model_calls_attempted,
+                        false as credentials_stored,
+                        false as accounting_record_mutation_allowed,
+                        false as journal_posting_allowed,
+                        false as filing_submission_allowed,
+                        false as content_stored,
+                        false as embeddings_built,
+                        false as production_ready,
+                        backend.readiness_message as action_message
+                    from l10n_am_ai_backend backend
+                    where backend.model_id in (
+                        'Metric-AI/armenian-text-embeddings-2-base',
+                        'Tweeties/tweety-7b-armenian-v24a'
+                    )
+                ),
+                policy_rows as (
+                    select
+                        3000 + policy.id as id,
+                        70 as sequence,
+                        'community_rag_provider_policy'::varchar as step_key,
+                        'provider_policy'::varchar as lane,
+                        policy.name as name,
+                        null::integer as source_id,
+                        null::integer as packet_id,
+                        null::integer as backend_id,
+                        policy.id as provider_policy_id,
+                        null::integer as proof_id,
+                        ''::varchar as source_domain,
+                        ''::varchar as model_id,
+                        policy.provider_kind as provider_kind,
+                        case
+                            when policy.crawl_attempted
+                                or policy.index_attempted
+                                or policy.model_calls_attempted
+                                or policy.credentials_stored
+                                or policy.accounting_record_mutation_allowed
+                                or policy.journal_posting_allowed
+                                or policy.filing_submission_allowed
+                                then 'safety_review'
+                            when policy.state = 'ready_for_activation' then 'ready_for_activation'
+                            when policy.state = 'ready_metadata_only' then 'metadata_ready'
+                            else 'waiting_provider_policy'
+                        end as activation_status,
+                        case
+                            when policy.crawl_attempted
+                                or policy.index_attempted
+                                or policy.model_calls_attempted
+                                or policy.credentials_stored
+                                or policy.accounting_record_mutation_allowed
+                                or policy.journal_posting_allowed
+                                or policy.filing_submission_allowed
+                                then 'safety_review'
+                            when policy.state = 'ready_for_activation' then 'ready_for_activation'
+                            else 'evaluate_provider_policy'
+                        end as next_action,
+                        (
+                            case when policy.source_policy_status <> 'ready_for_ingestion' then 1 else 0 end
+                            + case when policy.backend_policy_status <> 'ready_for_model_calls' then 1 else 0 end
+                        ) as blocker_count,
+                        false as recommended_public_source,
+                        false as owner_metadata_approved,
+                        false as legal_approved,
+                        false as robots_allowed,
+                        false as storage_policy_allows_content,
+                        false as crawl_allowed,
+                        false as index_allowed,
+                        false as source_write_applied,
+                        false as source_safe_to_ingest,
+                        false as backend_candidate_present,
+                        false as backend_approved,
+                        false as model_calls_allowed,
+                        false as network_allowed,
+                        false as backend_ready,
+                        policy.state as provider_policy_state,
+                        policy.source_policy_status as source_policy_status,
+                        policy.backend_policy_status as backend_policy_status,
+                        true as community_rag_primary,
+                        (policy.state = 'ready_for_activation') as activation_ready,
+                        false as synthetic_proof_passed,
+                        policy.crawl_attempted as crawl_attempted,
+                        policy.index_attempted as index_attempted,
+                        policy.model_calls_attempted as model_calls_attempted,
+                        policy.credentials_stored as credentials_stored,
+                        policy.accounting_record_mutation_allowed as accounting_record_mutation_allowed,
+                        policy.journal_posting_allowed as journal_posting_allowed,
+                        policy.filing_submission_allowed as filing_submission_allowed,
+                        false as content_stored,
+                        false as embeddings_built,
+                        false as production_ready,
+                        policy.action_next_step as action_message
+                    from community_policy policy
+                ),
+                proof_rows as (
+                    select
+                        4001 as id,
+                        80 as sequence,
+                        'synthetic_rag_pipeline_proof'::varchar as step_key,
+                        'synthetic_proof'::varchar as lane,
+                        'Synthetic Community RAG pipeline proof'::varchar as name,
+                        null::integer as source_id,
+                        null::integer as packet_id,
+                        null::integer as backend_id,
+                        null::integer as provider_policy_id,
+                        proof.id as proof_id,
+                        ''::varchar as source_domain,
+                        coalesce(proof.embedding_model_id, 'Metric-AI/armenian-text-embeddings-2-base') as model_id,
+                        'community_rag'::varchar as provider_kind,
+                        case
+                            when coalesce(proof.crawl_attempted, false)
+                                or coalesce(proof.index_attempted, false)
+                                or coalesce(proof.embedding_model_call_attempted, false)
+                                or coalesce(proof.generation_model_call_attempted, false)
+                                or coalesce(proof.accounting_record_mutation_attempted, false)
+                                or coalesce(proof.journal_posting_attempted, false)
+                                or coalesce(proof.filing_submission_attempted, false)
+                                then 'safety_review'
+                            when proof.state = 'passed' then 'synthetic_proof_passed'
+                            else 'waiting_synthetic_proof'
+                        end as activation_status,
+                        case
+                            when coalesce(proof.crawl_attempted, false)
+                                or coalesce(proof.index_attempted, false)
+                                or coalesce(proof.embedding_model_call_attempted, false)
+                                or coalesce(proof.generation_model_call_attempted, false)
+                                or coalesce(proof.accounting_record_mutation_attempted, false)
+                                or coalesce(proof.journal_posting_attempted, false)
+                                or coalesce(proof.filing_submission_attempted, false)
+                                then 'safety_review'
+                            else 'run_synthetic_proof'
+                        end as next_action,
+                        case when proof.state = 'passed' then 0 else 1 end as blocker_count,
+                        false as recommended_public_source,
+                        false as owner_metadata_approved,
+                        false as legal_approved,
+                        false as robots_allowed,
+                        false as storage_policy_allows_content,
+                        false as crawl_allowed,
+                        false as index_allowed,
+                        false as source_write_applied,
+                        false as source_safe_to_ingest,
+                        false as backend_candidate_present,
+                        false as backend_approved,
+                        false as model_calls_allowed,
+                        false as network_allowed,
+                        false as backend_ready,
+                        null::varchar as provider_policy_state,
+                        null::varchar as source_policy_status,
+                        null::varchar as backend_policy_status,
+                        true as community_rag_primary,
+                        false as activation_ready,
+                        (proof.state = 'passed') as synthetic_proof_passed,
+                        coalesce(proof.crawl_attempted, false) as crawl_attempted,
+                        coalesce(proof.index_attempted, false) as index_attempted,
+                        (
+                            coalesce(proof.embedding_model_call_attempted, false)
+                            or coalesce(proof.generation_model_call_attempted, false)
+                        ) as model_calls_attempted,
+                        false as credentials_stored,
+                        coalesce(proof.accounting_record_mutation_attempted, false) as accounting_record_mutation_allowed,
+                        coalesce(proof.journal_posting_attempted, false) as journal_posting_allowed,
+                        coalesce(proof.filing_submission_attempted, false) as filing_submission_allowed,
+                        false as content_stored,
+                        false as embeddings_built,
+                        false as production_ready,
+                        coalesce(
+                            proof.result_message,
+                            'Run the self-cleaning synthetic RAG proof before any real-source ingestion or model execution review.'
+                        ) as action_message
+                    from (select 1) seed
+                    left join latest_proof proof on true
+                )
+                select * from source_rows
+                union all
+                select * from backend_rows
+                union all
+                select * from policy_rows
+                union all
+                select * from proof_rows
+            )
+            """
+        )
+
+    def _open_related(self, model, record):
+        if not record:
+            return False
+        return {
+            "type": "ir.actions.act_window",
+            "name": record.display_name,
+            "res_model": model,
+            "res_id": record.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_source(self):
+        self.ensure_one()
+        return self._open_related("l10n_am.ai.source", self.source_id)
+
+    def action_open_packet(self):
+        self.ensure_one()
+        return self._open_related("l10n_am.ai.source.approval.packet", self.packet_id)
+
+    def action_open_backend(self):
+        self.ensure_one()
+        return self._open_related("l10n_am.ai.backend", self.backend_id)
+
+    def action_open_provider_policy(self):
+        self.ensure_one()
+        return self._open_related("l10n_am.ai.provider.policy", self.provider_policy_id)
+
+    def action_open_proof(self):
+        self.ensure_one()
+        return self._open_related("l10n_am.ai.rag.pipeline.proof", self.proof_id)
+
+
 class ArmeniaAIMemoryReference(models.Model):
     _name = "l10n_am.ai.memory.reference"
     _description = "Armenia AI Memory Reference"

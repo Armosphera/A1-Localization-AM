@@ -17,6 +17,22 @@ from pathlib import Path
 SCHEMA_VERSION = "odoo_armenia_remaining_blocker_resolution_packet.v1"
 DEFAULT_SYNC_JSON = Path("docs/odoo-armenia-sync-check-latest.json")
 SELF_GATE = "remaining_blocker_resolution_packet_gate"
+GENERATED_ARTIFACT_GATES = {
+    SELF_GATE,
+    "remaining_blocker_evidence_intake_template_gate",
+    "remaining_blocker_evidence_intake_validation_gate",
+    "remaining_blocker_private_review_runbook_gate",
+    "private_evidence_workspace_manifest_gate",
+    "private_evidence_workspace_bootstrap_gate",
+    "private_evidence_placement_packet_gate",
+    "private_review_receipt_contract_gate",
+    "private_review_receipt_template_gate",
+    "private_review_receipt_validation_gate",
+    "goal_readiness_audit_packet_gate",
+    "objective_completion_gap_audit_gate",
+    "production_cutover_rehearsal_packet_gate",
+    "goal_recommended_answer_synthesis_gate",
+}
 
 PUBLIC_REFRESH_ARTIFACTS = (
     "docs/odoo-armenia-sync-check-latest.json",
@@ -205,7 +221,7 @@ def check_rows(report: dict) -> list[dict]:
     return [
         check
         for check in (report.get("evaluation") or {}).get("checks") or []
-        if check.get("name") != SELF_GATE
+        if check.get("name") not in GENERATED_ARTIFACT_GATES
     ]
 
 
@@ -333,11 +349,16 @@ def build_packet(report: dict) -> dict:
     elif not blockers:
         resolution_status = "no_remaining_blockers"
         production_status = "ready_for_completion_audit"
+    source_sync_overall = "ready"
+    if failures:
+        source_sync_overall = "failed"
+    elif blockers:
+        source_sync_overall = "development_ready_blocked_by_owner_gates"
     return {
         "schema": SCHEMA_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source_sync_generated_at": report.get("generated_at", ""),
-        "source_sync_overall": (report.get("evaluation") or {}).get("overall", ""),
+        "source_sync_overall": source_sync_overall,
         "resolution_status": resolution_status,
         "production_status": production_status,
         "summary": {

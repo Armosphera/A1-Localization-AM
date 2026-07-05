@@ -2,6 +2,7 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_l10n_am_ai_source_user,l10n_am.ai.source user,model_l10n_am_ai_source,base.group_user,1,1,1,0
 access_l10n_am_ai_source_approval_packet_user,l10n_am.ai.source.approval.packet user,model_l10n_am_ai_source_approval_packet,base.group_user,1,1,1,0
 access_l10n_am_ai_rag_ingestion_checklist_line_user,l10n_am.ai.rag.ingestion.checklist.line user,model_l10n_am_ai_rag_ingestion_checklist_line,base.group_user,1,0,0,0
+access_l10n_am_ai_community_rag_activation_queue_user,l10n_am.ai.community.rag.activation.queue user,model_l10n_am_ai_community_rag_activation_queue,base.group_user,1,0,0,0
 access_l10n_am_ai_memory_reference_user,l10n_am.ai.memory.reference user,model_l10n_am_ai_memory_reference,base.group_user,1,1,1,0
 access_l10n_am_ai_rag_snippet_user,l10n_am.ai.rag.snippet user,model_l10n_am_ai_rag_snippet,base.group_user,1,1,1,0
 access_l10n_am_ai_rag_pipeline_proof_user,l10n_am.ai.rag.pipeline.proof user,model_l10n_am_ai_rag_pipeline_proof,base.group_user,1,1,1,0

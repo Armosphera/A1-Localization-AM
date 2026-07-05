@@ -247,6 +247,7 @@ def validate_payload(payload_text: str) -> dict:
 def comparable(validation: dict) -> dict:
     result = dict(validation or {})
     result.pop("validated_at", None)
+    result.pop("payload_path", None)
     return result
 
 

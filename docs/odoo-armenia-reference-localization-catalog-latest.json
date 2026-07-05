@@ -1,6 +1,6 @@
 {
   "schema": "odoo_armenia_reference_localization_catalog.v1",
-  "generated_at": "2026-07-04T19:25:28.592576+00:00",
+  "generated_at": "2026-07-05T05:16:57.451072+00:00",
   "summary": {
     "reference_module_count": 6,
     "reference_modules_present": 6,
@@ -707,7 +707,7 @@
         "error": "",
         "name": "Armenia - E-Invoice (UBL 2.1)",
         "countries": [],
-        "version": "0.1.11",
+        "version": "0.1.13",
         "category": "Accounting/Localizations",
         "depends": [
           "l10n_am",
@@ -740,7 +740,7 @@
         "error": "",
         "name": "Armenia - External Finance Import",
         "countries": [],
-        "version": "0.35.0",
+        "version": "0.41.0",
         "category": "Accounting/Localizations",
         "depends": [
           "l10n_am",
@@ -787,7 +787,7 @@
         "error": "",
         "name": "Armenia - Accounting and Tax AI",
         "countries": [],
-        "version": "0.8.3",
+        "version": "0.9.0",
         "category": "Accounting/Localizations",
         "depends": [
           "l10n_am",
@@ -809,7 +809,7 @@
       "template_csv_files": {},
       "template_csv_count": 0,
       "template_methods": [],
-      "test_file_count": 8
+      "test_file_count": 9
     }
   },
   "alignment": {

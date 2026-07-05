@@ -1,6 +1,6 @@
 {
   "schema": "odoo_armenia_hayhashvapah_mcp_connector_catalog.v1",
-  "generated_at": "2026-07-04T19:23:59.569519+00:00",
+  "generated_at": "2026-07-05T04:59:16.766378+00:00",
   "root": "/Users/samvelstepanyan/Documents/Odoo Arm",
   "catalog_status": "pass",
   "integration_status": "blocked_pending_exact_mcp_or_api_adapter_contract",
@@ -54,7 +54,7 @@
   ],
   "github_discovery": {
     "owner": "SamStep74, Armosphera",
-    "observed_at": "2026-07-04",
+    "observed_at": "2026-07-05",
     "method": "authenticated gh repo list/search/code/tree probes",
     "auth_account": "Armosphera",
     "visible_repo_counts": "SamStep74 visible repos: 10; Armosphera visible repos: 20 (8 private, 12 public) with current GitHub auth.",
@@ -98,13 +98,23 @@
       "src/lib/rag.ts",
       ".env.example"
     ],
+    "private_hayhashvapah_app_runtime_framework": "Fastify TypeScript API",
+    "private_hayhashvapah_app_package_name": "a1-smb-hh-hy-max",
+    "private_hayhashvapah_app_package_manifest_path": "package.json",
+    "private_hayhashvapah_app_server_entrypoint_path": "src/server.ts",
+    "private_hayhashvapah_app_app_factory_path": "src/app.ts",
+    "private_hayhashvapah_app_openapi_docs_route": "/docs",
+    "private_hayhashvapah_app_local_docs_url": "http://localhost:8090/docs",
+    "private_hayhashvapah_app_dev_command": "npm run dev",
+    "private_hayhashvapah_app_start_command": "npm run start",
+    "private_hayhashvapah_app_runtime_review_status": "metadata_review_only",
     "private_hayhashvapah_app_tree_path_count": 302,
     "private_hayhashvapah_app_mcp_code_hit_count": 0,
     "private_hayhashvapah_suite_app_repo_url": "https://github.com/Armosphera/A1-Suite-Local-MAX",
     "private_hayhashvapah_suite_app_repo_ref": "Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1",
     "private_hayhashvapah_suite_app_path": "apps/hayhashvapah",
     "private_hayhashvapah_suite_tree_path_count": 1139,
-    "private_hayhashvapah_suite_hayhashvapah_path_count": 27,
+    "private_hayhashvapah_suite_hayhashvapah_path_count": 28,
     "connector_vault_reference_repo_url": "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX",
     "connector_vault_reference_ref": "Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1",
     "connector_vault_reference_paths": [
@@ -133,7 +143,7 @@
       "src/modules/products/modules.ts",
       "test/unit/module-state.test.ts"
     ],
-    "platform_max_tree_path_count": 53,
+    "platform_max_tree_path_count": 75,
     "platform_max_integration_product_path_count": 2,
     "platform_max_mcp_path_count": 0,
     "platform_max_hayhashvapah_path_count": 0,
@@ -221,7 +231,7 @@
       },
       {
         "query": "tree repo:Armosphera/A1-Suite-Local-MAX apps/hayhashvapah",
-        "result_count": 27,
+        "result_count": 28,
         "result": "private suite contains a HayHashvapah product app and integration routes, but no explicit MCP server path"
       },
       {
@@ -310,7 +320,17 @@
       "src/lib/rag.ts",
       ".env.example"
     ],
-    "github_discovery_observed_at": "2026-07-04",
+    "runtime_framework": "Fastify TypeScript API",
+    "package_name": "a1-smb-hh-hy-max",
+    "package_manifest_path": "package.json",
+    "server_entrypoint_path": "src/server.ts",
+    "app_factory_path": "src/app.ts",
+    "openapi_docs_route": "/docs",
+    "local_docs_url": "http://localhost:8090/docs",
+    "dev_command": "npm run dev",
+    "start_command": "npm run start",
+    "runtime_review_status": "metadata_review_only",
+    "github_discovery_observed_at": "2026-07-05",
     "github_discovery_method": "authenticated gh repo list/search/code/tree probes",
     "github_discovery_owner_scope": "SamStep74, Armosphera",
     "github_discovery_auth_account": "Armosphera",
@@ -386,7 +406,7 @@
       },
       {
         "query": "tree repo:Armosphera/A1-Suite-Local-MAX apps/hayhashvapah",
-        "result_count": 27,
+        "result_count": 28,
         "result": "private suite contains a HayHashvapah product app and integration routes, but no explicit MCP server path"
       },
       {
@@ -406,7 +426,7 @@
     "suite_app_repo_ref": "Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1",
     "suite_app_path": "apps/hayhashvapah",
     "suite_app_tree_path_count": 1139,
-    "suite_hayhashvapah_path_count": 27,
+    "suite_hayhashvapah_path_count": 28,
     "connector_vault_reference_repo_url": "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX",
     "connector_vault_reference_ref": "Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1",
     "connector_vault_reference_paths": [
@@ -435,7 +455,7 @@
       "src/modules/products/modules.ts",
       "test/unit/module-state.test.ts"
     ],
-    "platform_max_tree_path_count": 53,
+    "platform_max_tree_path_count": 75,
     "platform_max_integration_product_path_count": 2,
     "platform_max_mcp_path_count": 0,
     "platform_max_hayhashvapah_path_count": 0,
@@ -644,7 +664,7 @@
     "suite_app_repo_ref": "Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1",
     "suite_app_path": "apps/hayhashvapah",
     "suite_app_tree_path_count": 1139,
-    "suite_hayhashvapah_path_count": 27,
+    "suite_hayhashvapah_path_count": 28,
     "connector_vault_reference_repo_url": "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX",
     "connector_vault_reference_ref": "Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1",
     "connector_vault_reference_paths": [
@@ -682,7 +702,7 @@
       "src/modules/products/modules.ts",
       "test/unit/module-state.test.ts"
     ],
-    "platform_max_tree_path_count": 53,
+    "platform_max_tree_path_count": 75,
     "platform_max_integration_product_path_count": 2,
     "platform_max_mcp_path_count": 0,
     "platform_max_hayhashvapah_path_count": 0,
@@ -855,7 +875,9 @@
     "has_github_discovery_views": true,
     "has_github_discovery_tests": true,
     "has_api_adapter_candidate_no_call_guard": true,
+    "has_api_adapter_runtime_entrypoint_fields": true,
     "has_api_adapter_candidate_views": true,
+    "has_api_adapter_runtime_entrypoint_views": true,
     "has_api_endpoint_contract_views": true,
     "has_api_dry_run_review_views": true,
     "has_api_adapter_contract_review_views": true,
@@ -884,6 +906,7 @@
     "has_focused_connector_tests": true,
     "has_answer_preview_tests": true,
     "has_api_adapter_candidate_tests": true,
+    "has_api_adapter_runtime_entrypoint_tests": true,
     "has_api_endpoint_contract_tests": true,
     "has_api_dry_run_review_tests": true,
     "has_api_adapter_contract_review_tests": true,
@@ -921,6 +944,7 @@
     "owner_reported_mcp_availability_recorded": "pass",
     "github_discovery_snapshot_present": "pass",
     "private_hayhashvapah_api_adapter_candidate_present": "pass",
+    "private_hayhashvapah_api_adapter_runtime_entrypoints_recorded": "pass",
     "connector_vault_reference_surface_present": "pass",
     "platform_max_reference_surface_present": "pass",
     "private_hayhashvapah_api_endpoint_contract_register_present": "pass",

@@ -294,6 +294,132 @@
             </field>
         </record>
 
+        <record id="ai_community_rag_activation_queue_list" model="ir.ui.view">
+            <field name="name">l10n_am.ai.community.rag.activation.queue.list</field>
+            <field name="model">l10n_am.ai.community.rag.activation.queue</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="sequence"/>
+                    <field name="lane"/>
+                    <field name="name"/>
+                    <field name="source_domain"/>
+                    <field name="model_id"/>
+                    <field name="activation_status"/>
+                    <field name="next_action"/>
+                    <field name="blocker_count"/>
+                    <field name="owner_metadata_approved"/>
+                    <field name="backend_candidate_present"/>
+                    <field name="backend_ready"/>
+                    <field name="activation_ready"/>
+                    <field name="production_ready"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ai_community_rag_activation_queue_form" model="ir.ui.view">
+            <field name="name">l10n_am.ai.community.rag.activation.queue.form</field>
+            <field name="model">l10n_am.ai.community.rag.activation.queue</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_open_source" type="object" string="Source" invisible="not source_id"/>
+                        <button name="action_open_packet" type="object" string="Packet" invisible="not packet_id"/>
+                        <button name="action_open_backend" type="object" string="Backend" invisible="not backend_id"/>
+                        <button name="action_open_provider_policy" type="object" string="Provider Policy" invisible="not provider_policy_id"/>
+                        <button name="action_open_proof" type="object" string="Proof" invisible="not proof_id"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="sequence"/>
+                                <field name="step_key"/>
+                                <field name="lane"/>
+                                <field name="name"/>
+                                <field name="provider_kind"/>
+                                <field name="community_rag_primary"/>
+                            </group>
+                            <group>
+                                <field name="activation_status"/>
+                                <field name="next_action"/>
+                                <field name="blocker_count"/>
+                                <field name="activation_ready"/>
+                                <field name="production_ready"/>
+                                <field name="synthetic_proof_passed"/>
+                            </group>
+                        </group>
+                        <group string="Linked Records">
+                            <field name="source_id"/>
+                            <field name="packet_id"/>
+                            <field name="backend_id"/>
+                            <field name="provider_policy_id"/>
+                            <field name="proof_id"/>
+                        </group>
+                        <group string="Source Policy">
+                            <field name="source_domain"/>
+                            <field name="recommended_public_source"/>
+                            <field name="owner_metadata_approved"/>
+                            <field name="legal_approved"/>
+                            <field name="robots_allowed"/>
+                            <field name="storage_policy_allows_content"/>
+                            <field name="crawl_allowed"/>
+                            <field name="index_allowed"/>
+                            <field name="source_write_applied"/>
+                            <field name="source_safe_to_ingest"/>
+                        </group>
+                        <group string="Backend And Provider">
+                            <field name="model_id"/>
+                            <field name="backend_candidate_present"/>
+                            <field name="backend_approved"/>
+                            <field name="model_calls_allowed"/>
+                            <field name="network_allowed"/>
+                            <field name="backend_ready"/>
+                            <field name="provider_policy_state"/>
+                            <field name="source_policy_status"/>
+                            <field name="backend_policy_status"/>
+                        </group>
+                        <group string="Safety">
+                            <field name="crawl_attempted"/>
+                            <field name="index_attempted"/>
+                            <field name="model_calls_attempted"/>
+                            <field name="credentials_stored"/>
+                            <field name="accounting_record_mutation_allowed"/>
+                            <field name="journal_posting_allowed"/>
+                            <field name="filing_submission_allowed"/>
+                            <field name="content_stored"/>
+                            <field name="embeddings_built"/>
+                        </group>
+                        <group>
+                            <field name="action_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_community_rag_activation_queue_search" model="ir.ui.view">
+            <field name="name">l10n_am.ai.community.rag.activation.queue.search</field>
+            <field name="model">l10n_am.ai.community.rag.activation.queue</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="step_key"/>
+                    <field name="source_domain"/>
+                    <field name="model_id"/>
+                    <field name="activation_status"/>
+                    <field name="next_action"/>
+                    <filter name="source_policy" string="Source Policy" domain="[('lane', '=', 'source_policy')]"/>
+                    <filter name="backend" string="Backends" domain="[('backend_candidate_present', '=', True)]"/>
+                    <filter name="needs_review" string="Needs Review" domain="[('activation_ready', '=', False)]"/>
+                    <filter name="unsafe" string="Safety Review" domain="[('activation_status', '=', 'safety_review')]"/>
+                    <group name="groupby">
+                        <filter name="group_lane" string="Lane" context="{'group_by': 'lane'}"/>
+                        <filter name="group_status" string="Status" context="{'group_by': 'activation_status'}"/>
+                        <filter name="group_next_action" string="Next Action" context="{'group_by': 'next_action'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
         <record id="ai_memory_reference_form" model="ir.ui.view">
             <field name="name">l10n_am.ai.memory.reference.form</field>
             <field name="model">l10n_am.ai.memory.reference</field>
@@ -941,6 +1067,13 @@
             <field name="search_view_id" ref="ai_rag_ingestion_checklist_line_search"/>
         </record>
 
+        <record id="ai_community_rag_activation_queue_action" model="ir.actions.act_window">
+            <field name="name">Armenia AI Community RAG Activation Queue</field>
+            <field name="res_model">l10n_am.ai.community.rag.activation.queue</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="ai_community_rag_activation_queue_search"/>
+        </record>
+
         <record id="ai_backend_action" model="ir.actions.act_window">
             <field name="name">Armenia AI Backends</field>
             <field name="res_model">l10n_am.ai.backend</field>
@@ -1045,6 +1178,12 @@
                   action="ai_rag_ingestion_checklist_line_action"
                   groups="account.group_account_manager"
                   sequence="13"/>
+        <menuitem id="ai_community_rag_activation_queue_menu"
+                  name="Community RAG Activation Queue"
+                  parent="ai_copilot_menu"
+                  action="ai_community_rag_activation_queue_action"
+                  groups="account.group_account_manager"
+                  sequence="14"/>
         <menuitem id="ai_backend_menu"
                   name="Backend Candidates"
                   parent="ai_copilot_menu"

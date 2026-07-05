@@ -5,8 +5,10 @@
 #   - finance_dashboard view (1 row per primary source profile)
 #   - daily import checklist view (1 operator row per source-of-record profile)
 #   - daily import runbook view (one no-posting operational row per source-of-record profile)
+#   - daily import SLA queue view (one due/overdue checkpoint per source-of-record profile)
 #   - daily import adapter queue view (one expected dataset row per source/import kind)
 #   - daily TB/GL pair readiness view (one paired readiness row per both-mode source profile)
+#   - reporting activation queue view (one activation row per external reporting blocker)
 #   - daily freshness-check cron entrypoint
 #
 # These tests assert structural correctness against the ready Odoo views
@@ -36,8 +38,10 @@ class TestPhase2Views(TransactionCase):
                 'l10n_am_external_adapter_contract',
                 'l10n_am_external_daily_import_checklist_line',
                 'l10n_am_external_daily_import_runbook_line',
+                'l10n_am_external_daily_import_sla_line',
                 'l10n_am_external_daily_import_adapter_line',
-                'l10n_am_external_daily_import_pair_line'
+                'l10n_am_external_daily_import_pair_line',
+                'l10n_am_external_reporting_activation_line'
               )
             UNION
             SELECT table_name FROM information_schema.tables
@@ -50,8 +54,10 @@ class TestPhase2Views(TransactionCase):
         cls.adapter_contract_table_exists = "l10n_am_external_adapter_contract" in existing
         cls.daily_checklist_view_exists = "l10n_am_external_daily_import_checklist_line" in existing
         cls.daily_runbook_view_exists = "l10n_am_external_daily_import_runbook_line" in existing
+        cls.daily_sla_view_exists = "l10n_am_external_daily_import_sla_line" in existing
         cls.daily_adapter_view_exists = "l10n_am_external_daily_import_adapter_line" in existing
         cls.daily_pair_view_exists = "l10n_am_external_daily_import_pair_line" in existing
+        cls.reporting_activation_view_exists = "l10n_am_external_reporting_activation_line" in existing
 
     def test_financial_ratio_view_present(self):
         self.assertTrue(
@@ -77,6 +83,12 @@ class TestPhase2Views(TransactionCase):
             "l10n_am_external_daily_import_runbook_line SQL view should exist after upgrade",
         )
 
+    def test_daily_import_sla_view_present(self):
+        self.assertTrue(
+            self.daily_sla_view_exists,
+            "l10n_am_external_daily_import_sla_line SQL view should exist after upgrade",
+        )
+
     def test_daily_import_adapter_view_present(self):
         self.assertTrue(
             self.daily_adapter_view_exists,
@@ -87,6 +99,12 @@ class TestPhase2Views(TransactionCase):
         self.assertTrue(
             self.daily_pair_view_exists,
             "l10n_am_external_daily_import_pair_line SQL view should exist after upgrade",
+        )
+
+    def test_reporting_activation_view_present(self):
+        self.assertTrue(
+            self.reporting_activation_view_exists,
+            "l10n_am_external_reporting_activation_line SQL view should exist after upgrade",
         )
 
     def test_source_adapter_contracts_cover_supported_families(self):
@@ -298,6 +316,109 @@ class TestPhase2Views(TransactionCase):
         }
         self.assertEqual(after, before)
 
+    def test_daily_import_sla_returns_one_row_per_primary_profile(self):
+        """SLA queue emits one daily checkpoint per primary source profile."""
+        if not self.daily_sla_view_exists:
+            self.skipTest("daily SLA view not present")
+        primary_count = self.env["l10n_am.external.source.profile"].search_count(
+            [("source_of_record_role", "=", "primary_external"), ("active", "=", True)]
+        )
+        sla_rows = self.env["l10n_am.external.daily.import.sla.line"].search([])
+        self.assertEqual(
+            len(sla_rows),
+            primary_count,
+            "SLA row count should equal primary profile count; got %d (expected %d)"
+            % (len(sla_rows), primary_count),
+        )
+        for row in sla_rows:
+            self.assertTrue(row.profile_id)
+            self.assertTrue(row.external_source_only)
+            self.assertTrue(row.daily_schedule_active)
+            self.assertIn(row.sla_status, {
+                "not_required",
+                "unsafe_configuration",
+                "missing_setup",
+                "collect_answers",
+                "owner_review",
+                "first_import_waiting",
+                "refresh_due",
+                "review_statement_summary",
+                "reporting_ready",
+            })
+            self.assertGreaterEqual(row.adapter_row_count, 1)
+            self.assertGreaterEqual(row.days_overdue, 0)
+            self.assertFalse(row.imports_files)
+            self.assertFalse(row.creates_import_runs)
+            self.assertFalse(row.confirms_batches)
+            self.assertFalse(row.publishes_reports)
+            self.assertFalse(row.posts_journals)
+            self.assertFalse(row.calls_external_services)
+            self.assertFalse(row.stores_credentials)
+            self.assertFalse(row.clears_freshness_gate)
+
+    def test_daily_import_sla_blocks_until_source_answers_exist(self):
+        """No-intake rows stay in answer collection and never become due/importing."""
+        if not self.daily_sla_view_exists:
+            self.skipTest("daily SLA view not present")
+        source_intakes = self.env["l10n_am.external.source.intake"].search_count([])
+        if source_intakes:
+            self.skipTest("source intake packets already exist")
+        sla_rows = self.env["l10n_am.external.daily.import.sla.line"].search([])
+        self.assertTrue(sla_rows, "SLA queue should expose source-of-record rows")
+        for row in sla_rows:
+            self.assertEqual(row.sla_status, "collect_answers")
+            self.assertEqual(row.runbook_next_action_code, "collect_first_source_answers")
+            self.assertFalse(row.safe_to_import)
+            self.assertFalse(row.import_due_today)
+            self.assertEqual(row.days_overdue, 0)
+            self.assertEqual(row.manual_upload_ready_count, 0)
+            self.assertGreaterEqual(row.collect_answers_adapter_count, 1)
+            self.assertEqual(row.unsafe_adapter_count, 0)
+            self.assertFalse(row.reporting_ready)
+            self.assertIn("first-source answer packet", row.sla_message)
+
+    def test_daily_import_sla_actions_open_related_queues(self):
+        """SLA rows navigate to the existing runbook, adapter, and pair queues."""
+        if not self.daily_sla_view_exists:
+            self.skipTest("daily SLA view not present")
+        row = self.env["l10n_am.external.daily.import.sla.line"].search([], limit=1)
+        self.assertTrue(row)
+        runbook_action = row.action_open_runbook()
+        self.assertEqual(runbook_action["res_model"], "l10n_am.external.daily.import.runbook.line")
+        self.assertEqual(runbook_action["res_id"], row.profile_id.id)
+        adapter_action = row.action_open_adapter_queue()
+        self.assertEqual(adapter_action["res_model"], "l10n_am.external.daily.import.adapter.line")
+        self.assertEqual(adapter_action["domain"], [("profile_id", "=", row.profile_id.id)])
+        pair_action = row.action_open_pair_readiness()
+        self.assertEqual(pair_action["res_model"], "l10n_am.external.daily.import.pair.line")
+        self.assertEqual(pair_action["domain"], [("profile_id", "=", row.profile_id.id)])
+
+    def test_daily_import_sla_query_has_no_accounting_side_effects(self):
+        """Reading SLA rows does not create imports, reports, or accounting records."""
+        if not self.daily_sla_view_exists:
+            self.skipTest("daily SLA view not present")
+        before = {
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "summaries": self.env["l10n_am.external.financial.statement.summary.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        rows = self.env["l10n_am.external.daily.import.sla.line"].search([])
+        rows.mapped("sla_status")
+        rows.mapped("adapter_row_count")
+        rows.mapped("pair_row_count")
+        after = {
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "summaries": self.env["l10n_am.external.financial.statement.summary.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        self.assertEqual(after, before)
+
     def test_daily_import_adapter_returns_dataset_rows_per_primary_profile(self):
         """Adapter queue expands each primary profile into expected TB/GL daily datasets."""
         if not self.daily_adapter_view_exists:
@@ -458,6 +579,15 @@ class TestPhase2Views(TransactionCase):
             self.skipTest("no private export receipt is linked in this database")
         self.assertEqual(row.private_receipt_next_action_code, "export_canonical_pair")
         self.assertFalse(row.private_export_pair_ready)
+        self.assertEqual(row.private_evidence_directory_status, "waiting_for_canonical_pair_files")
+        self.assertEqual(row.private_evidence_directory_next_action_code, "place_canonical_private_exports")
+        self.assertTrue(row.private_evidence_directory_exists)
+        self.assertTrue(row.private_evidence_directory_is_directory)
+        self.assertTrue(row.private_evidence_directory_gitignored)
+        self.assertEqual(row.private_evidence_directory_file_count, 0)
+        self.assertEqual(row.canonical_trial_balance_candidate_count, 0)
+        self.assertEqual(row.canonical_general_ledger_candidate_count, 0)
+        self.assertFalse(row.canonical_pair_candidate_ready)
         self.assertFalse(row.odoo_pair_preflight_ready)
         self.assertFalse(row.safe_to_open_pair_preflight)
         self.assertFalse(row.safe_to_open_pair_import)
@@ -547,6 +677,79 @@ class TestPhase2Views(TransactionCase):
         rows.mapped("latest_private_export_receipt_id.receipt_status")
         after = {
             "receipts": self.env["l10n_am.external.private.export.receipt"].search_count([]),
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        self.assertEqual(after, before)
+
+    def test_reporting_activation_queue_tracks_blocked_consumers_safely(self):
+        """Activation queue connects external reporting gates to the private TB/GL review path."""
+        if not self.reporting_activation_view_exists:
+            self.skipTest("reporting activation view not present")
+        rows = self.env["l10n_am.external.reporting.activation.line"].search([])
+        self.assertEqual(len(rows), 7)
+        self.assertEqual(set(rows.mapped("gate_name")), {
+            "external_finance_freshness_gate",
+            "external_finance_reporting_readiness_gate",
+            "external_finance_statement_consumer_gate",
+            "external_finance_balance_sheet_presentation_gate",
+            "external_finance_analysis_metric_gate",
+            "external_finance_ratio_gate",
+            "external_finance_trend_gate",
+        })
+        self.assertEqual(sum(rows.mapped("required_private_evidence_count")), 35)
+        self.assertEqual(sum(rows.mapped("blocked_gate_count")), 7)
+        self.assertEqual(len(rows.filtered("private_data_required")), 7)
+        self.assertEqual(len(rows.filtered("regulated_approval_required")), 7)
+        self.assertEqual(len(rows.filtered("owner_review_required")), 7)
+        self.assertEqual(len(rows.filtered("can_clear_gate_from_queue")), 0)
+        self.assertEqual(len(rows.filtered("production_ready")), 0)
+        self.assertEqual(len(rows.filtered(lambda r: r.private_evidence_bundle_id == "armosphera_current_tb_gl_bundle")), 7)
+        self.assertEqual(len(rows.filtered(lambda r: r.private_evidence_location_template == "private/armosphera-llc-tb-gl/")), 7)
+        self.assertTrue(rows.filtered(lambda r: r.consumer_key == "statement_consumers"))
+        self.assertTrue(rows.filtered(lambda r: r.consumer_key == "financial_ratios"))
+        for row in rows:
+            self.assertGreaterEqual(row.source_of_record_profile_count, 1)
+            self.assertIn(row.activation_status, {
+                "waiting_for_current_tb_gl",
+                "waiting_for_reporting_readiness",
+                "waiting_for_reporting_consumer",
+                "ready_for_reporting_activation",
+            })
+            self.assertIn("private preflight", row.required_private_evidence_text)
+            self.assertIn("sync-check", row.public_refresh_artifact_text)
+            self.assertFalse(row.stores_private_file_paths)
+            self.assertFalse(row.stores_private_file_names)
+            self.assertFalse(row.stores_private_hashes)
+            self.assertFalse(row.stores_source_rows)
+            self.assertFalse(row.stores_amounts_or_totals)
+            self.assertFalse(row.imports_files)
+            self.assertFalse(row.confirms_batches)
+            self.assertFalse(row.publishes_reports)
+            self.assertFalse(row.posts_journals)
+            self.assertFalse(row.creates_odoo_accounting_records)
+            self.assertFalse(row.calls_external_services)
+            self.assertFalse(row.calls_ai_models)
+            self.assertFalse(row.clears_owner_gates)
+
+    def test_reporting_activation_query_has_no_accounting_side_effects(self):
+        """Reading activation rows does not create imports, source rows, reports, or journals."""
+        if not self.reporting_activation_view_exists:
+            self.skipTest("reporting activation view not present")
+        before = {
+            "runs": self.env["l10n_am.external.import.run"].search_count([]),
+            "batches": self.env["l10n_am.external.import.batch"].search_count([]),
+            "lines": self.env["l10n_am.external.import.line"].search_count([]),
+            "moves": self.env["account.move"].search_count([]),
+            "move_lines": self.env["account.move.line"].search_count([]),
+        }
+        rows = self.env["l10n_am.external.reporting.activation.line"].search([])
+        rows.mapped("activation_status")
+        rows.mapped("next_action")
+        after = {
             "runs": self.env["l10n_am.external.import.run"].search_count([]),
             "batches": self.env["l10n_am.external.import.batch"].search_count([]),
             "lines": self.env["l10n_am.external.import.line"].search_count([]),

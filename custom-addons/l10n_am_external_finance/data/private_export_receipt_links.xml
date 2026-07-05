@@ -49,6 +49,16 @@
             <value eval="{
                 'private_evidence_location': 'private/armosphera-llc-tb-gl/',
                 'private_preflight_command_template': 'python3 tools/odoo_armosphera_private_export_preflight.py --root &quot;$ODOO_ARMENIA_ROOT&quot; --trial-balance-file &quot;$PRIVATE_TB_CSV&quot; --general-ledger-file &quot;$PRIVATE_GL_CSV&quot; --period-start YYYY-MM-DD --period-end YYYY-MM-DD --json-out &quot;private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json&quot; --markdown-out &quot;private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md&quot;',
+                'private_evidence_directory_status': 'waiting_for_canonical_pair_files',
+                'private_evidence_directory_next_action_code': 'place_canonical_private_exports',
+                'private_evidence_directory_exists': True,
+                'private_evidence_directory_is_directory': True,
+                'private_evidence_directory_gitignored': True,
+                'private_evidence_directory_file_count': 0,
+                'canonical_trial_balance_candidate_count': 0,
+                'canonical_general_ledger_candidate_count': 0,
+                'canonical_pair_candidate_ready': False,
+                'private_evidence_directory_command': 'mkdir -p &quot;$ODOO_ARMENIA_ROOT/private/armosphera-llc-tb-gl&quot;',
             }"/>
         </function>
         <function model="l10n_am.external.private.export.receipt" name="action_prepare_armosphera_private_export_receipts"/>

@@ -13,6 +13,8 @@ This folder holds the Odoo Armenia implementation plan, current research notes, 
 - `odoo-armenia-reference-localization-catalog-latest.json` is the same reference-localization catalog in machine-readable form.
 - `odoo-armenia-sync-check-latest.md` is the latest human-readable upstream/install/readiness check.
 - `odoo-armenia-sync-check-latest.json` is the same check in machine-readable form.
+- `odoo-armenia-goal-recommended-answer-synthesis-latest.md` is the objective-level Sam-delegated recommended-answer synthesis covering the current Odoo, localization, AI/RAG, HayHashvapah, external-finance, private-evidence, and production go/no-go questions.
+- `odoo-armenia-goal-recommended-answer-synthesis-latest.json` is the same recommended-answer synthesis in machine-readable form.
 - `odoo-armenia-first-source-answer-packet-latest.md` is the focused blank first-source operator question packet.
 - `odoo-armenia-first-source-answer-packet-latest.json` is the same first-source packet in machine-readable form.
 - `odoo-armenia-first-source-answer-validation-latest.md` is the no-body validation summary for the focused first-source packet.
@@ -53,6 +55,8 @@ This folder holds the Odoo Armenia implementation plan, current research notes, 
 - `odoo-armenia-chart-approval-recommended-answer-validation-latest.json` is the same recommended chart validation metadata in machine-readable form.
 - `odoo-armenia-chart-replacement-review-package-latest.md` is the filesystem-only accountant review package for the current draft Armenian numbered chart-template CSVs.
 - `odoo-armenia-chart-replacement-review-package-latest.json` is the same chart replacement review package in machine-readable form.
+- `odoo-armenia-chart-a1-public-parity-latest.md` is the public A1 chart parity packet comparing the local Odoo Armenia chart against public A1 chart lineage with hashes, counts, and bounded code examples only.
+- `odoo-armenia-chart-a1-public-parity-latest.json` is the same A1 parity packet in machine-readable form, without public source bodies, public account names, cloned code, Odoo writes, account creation, journal posting, or chart approval.
 - `odoo-armenia-tax-einvoice-answer-packet-latest.md` is the focused blank CPA/SRC tax and e-invoice review packet.
 - `odoo-armenia-tax-einvoice-answer-packet-latest.json` is the same tax/e-invoice packet in machine-readable form.
 - `odoo-armenia-tax-einvoice-answer-validation-latest.md` is the no-body validation summary for the focused tax/e-invoice packet.
@@ -63,8 +67,12 @@ This folder holds the Odoo Armenia implementation plan, current research notes, 
 - `odoo-armenia-tax-einvoice-recommended-answer-validation-latest.json` is the same recommended tax/e-invoice validation metadata in machine-readable form.
 - `odoo-armenia-tax-einvoice-review-package-latest.md` is the no-filing CPA/SRC review package for draft tax mappings, audit-only returns, and local-only e-invoice evidence.
 - `odoo-armenia-tax-einvoice-review-package-latest.json` is the same tax/e-invoice review package in machine-readable form.
+- `odoo-armenia-tax-einvoice-a1-public-parity-latest.md` is the public A1 tax/e-invoice parity packet comparing local review surfaces against public VAT-return and e-invoice lineage with hashes, line/field identifiers, counts, and bounded gaps only.
+- `odoo-armenia-tax-einvoice-a1-public-parity-latest.json` is the same A1 tax/e-invoice parity packet in machine-readable form, without public source bodies, labels, cloned code, CPA/SRC approval, filings, signing, submission, Tax Service calls, Odoo writes, journals, or AI calls.
 - `odoo-armenia-taxservice-endpoint-discovery-catalog-latest.md` is the metadata-only Tax Service portal, user-guide PDF, WSDL, and root-domain endpoint discovery catalog.
 - `odoo-armenia-taxservice-endpoint-discovery-catalog-latest.json` is the same Tax Service endpoint discovery catalog in machine-readable form, without credentials, SOAP calls, stored response bodies, signing, submission, polling, cancellation, Odoo writes, journals, or filings.
+- `odoo-armenia-hayhashvapah-github-live-discovery-latest.md` is the authenticated metadata-only SamStep74/Armosphera GitHub refresh for the HayHashvapah MCP/private API search.
+- `odoo-armenia-hayhashvapah-github-live-discovery-latest.json` is the same live discovery snapshot in machine-readable form, storing repo/path metadata only and no cloned code, source bodies, credentials, MCP calls, Tax Service calls, Odoo writes, journals, or filings.
 - `odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.md` is the no-call HayHashvapah MCP / private API adapter / taxservice.am connector catalog.
 - `odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json` is the same connector catalog in machine-readable form, including the blocked private HayHashvapah MAX API adapter candidate.
 - `odoo-armenia-hayhashvapah-mcp-answer-packet-latest.md` is the focused blank owner/SRC/security packet for the HayHashvapah MCP connector contract.
@@ -95,20 +103,44 @@ This folder holds the Odoo Armenia implementation plan, current research notes, 
 - `odoo-armenia-armosphera-canonical-export-request-latest.json` is the same export request packet in machine-readable form.
 - `odoo-armenia-armosphera-canonical-trial-balance-template.csv` is the blank parser-compatible trial-balance header template for the private Armosphera export.
 - `odoo-armenia-armosphera-canonical-general-ledger-template.csv` is the blank parser-compatible general-ledger header template for the private Armosphera export.
-- `odoo-armenia-armosphera-private-export-preflight-latest.md` is the public pending no-row preflight receipt for future private Armosphera TB/GL exports.
-- `odoo-armenia-armosphera-private-export-preflight-latest.json` is the same private-export preflight receipt in machine-readable form.
+- `odoo-armenia-armosphera-private-export-preflight-latest.md` is the public pending no-row preflight receipt for future private Armosphera TB/GL exports, currently confirming the git-ignored private drop directory exists and is waiting for the canonical TB/GL pair.
+- `odoo-armenia-armosphera-private-export-preflight-latest.json` is the same private-export preflight receipt in machine-readable form, storing only counts/status and no private filenames, paths, hashes, rows, values, totals, or partner names.
+- `odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.md` is the aggregate-only bridge from Armosphera private preflight to the private-review receipt template; it stays not-ready until explicit private review, approval phrase, Odoo pair-preflight, draft import-review batch, and safety flags exist.
+- `odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json` is the same bridge in machine-readable receipt-template form, validated without echoing receipt values and without clearing gates.
+- `odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md` is the metadata-only validation preview for the Armosphera bridge output, suitable for Odoo receipt-validation intake without echoing receipt values.
+- `odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json` is the same bridge-validation preview in machine-readable form.
 - `odoo-armenia-external-source-adapter-catalog-latest.md` is the metadata-only adapter contract proving Armenian software, 1C, UAE, and generic source lanes have safe profile/template/package/TB/GL alias coverage.
 - `odoo-armenia-external-source-adapter-catalog-latest.json` is the same adapter catalog in machine-readable form.
 - `odoo-armenia-external-source-of-record-catalog-latest.md` is the filesystem-only proof that the external-finance lane can serve as the no-posting reporting source of record.
 - `odoo-armenia-external-source-of-record-catalog-latest.json` is the same source-of-record catalog in machine-readable form.
 - `odoo-armenia-external-finance-reporting-blueprint-latest.md` is the review-only blueprint showing how external TB/GL source-of-record data feeds financial statements, analysis, ratios, trends, and dashboard consumers while Armosphera live data remains blocked.
 - `odoo-armenia-external-finance-reporting-blueprint-latest.json` is the same reporting blueprint in machine-readable form.
-- `odoo-armenia-goal-readiness-audit-packet-latest.md` is the current objective-to-evidence audit packet summarizing development-ready coverage, recommended answers, and remaining accountant/CPA/private-data blockers.
+- `odoo-armenia-goal-readiness-audit-packet-latest.md` is the current objective-to-evidence audit packet summarizing development-ready coverage, recommended answers, private-review runbook readiness, and remaining accountant/CPA/private-data blockers.
 - `odoo-armenia-goal-readiness-audit-packet-latest.json` is the same goal readiness audit in machine-readable form.
+- `odoo-armenia-objective-completion-gap-audit-latest.md` is the read-only requirement-by-requirement completion-gap audit for the original objective, including proof gates, active production blockers, and the final can-complete decision.
+- `odoo-armenia-objective-completion-gap-audit-latest.json` is the same objective completion-gap audit in machine-readable form.
+- `odoo-armenia-production-cutover-rehearsal-latest.md` is the read-only post-approval cutover rehearsal packet with evidence bundles, activation phases, command/action templates, and negative controls.
+- `odoo-armenia-production-cutover-rehearsal-latest.json` is the same production cutover rehearsal packet in machine-readable form, without private evidence, imports, Odoo writes, approvals, postings, filings, submissions, crawls, or model calls.
 - `odoo-armenia-remaining-blocker-resolution-packet-latest.md` is the operator handoff packet mapping the current remaining sync blockers to exact accountant/CPA/private-data evidence requests.
 - `odoo-armenia-remaining-blocker-resolution-packet-latest.json` is the same remaining-blocker resolution packet in machine-readable form.
 - `odoo-armenia-remaining-blocker-evidence-intake-template-latest.md` is the blank no-private-data evidence intake template for the remaining accountant/CPA/private TB/GL blocker bundles.
 - `odoo-armenia-remaining-blocker-evidence-intake-template-latest.json` is the same evidence intake template in machine-readable form.
+- `odoo-armenia-remaining-blocker-evidence-intake-validation-latest.md` is the metadata-only validation summary for the remaining blocker evidence intake template.
+- `odoo-armenia-remaining-blocker-evidence-intake-validation-latest.json` is the same validation summary in machine-readable form.
+- `odoo-armenia-remaining-blocker-private-review-runbook-latest.md` is the metadata-only private-review runbook for routing remaining chart, tax/e-invoice, and Armosphera TB/GL evidence through the correct tools and Odoo surfaces.
+- `odoo-armenia-remaining-blocker-private-review-runbook-latest.json` is the same private-review runbook in machine-readable form.
+- `odoo-armenia-private-evidence-workspace-manifest-latest.md` is the read-only private evidence workspace manifest for the remaining accountant/CPA/private TB/GL evidence location templates, `.gitignore` protection, and public metadata rules.
+- `odoo-armenia-private-evidence-workspace-manifest-latest.json` is the same private evidence workspace manifest in machine-readable form, without directory creation, private file reads, filled evidence, private paths, source rows, credentials, certificates, private keys, Odoo writes, approvals, postings, external calls, or AI calls.
+- `odoo-armenia-private-evidence-workspace-bootstrap-latest.md` is the public directory-readiness report for the empty git-ignored private evidence drop zones created from the manifest templates.
+- `odoo-armenia-private-evidence-workspace-bootstrap-latest.json` is the same bootstrap report in machine-readable form, without evidence files, private file reads, private filenames, source rows, imports, approvals, Odoo writes, postings, external calls, or AI calls.
+- `odoo-armenia-private-evidence-placement-packet-latest.md` is the public placement checklist mapping each private evidence drop zone to required evidence slots, approval phrases, Odoo surfaces, refresh commands, and negative controls.
+- `odoo-armenia-private-evidence-placement-packet-latest.json` is the same placement packet in machine-readable form, without private folder reads, private file names, filled evidence, source rows, imports, approvals, Odoo writes, postings, external calls, or AI calls.
+- `odoo-armenia-private-review-receipt-contract-latest.md` is the public receipt contract defining aggregate-only fields future private accountant, CPA/SRC, and Armosphera TB/GL reviews may publish back into sync evidence.
+- `odoo-armenia-private-review-receipt-contract-latest.json` is the same receipt contract in machine-readable form, without private folder reads, private file names, private hashes, filled evidence, source rows, approvals, imports, Odoo writes, postings, Tax Service calls, external calls, or AI calls.
+- `odoo-armenia-private-review-receipt-template-latest.md` is the blank public receipt template for future aggregate-only accountant, CPA/SRC, and Armosphera TB/GL review receipts.
+- `odoo-armenia-private-review-receipt-template-latest.json` is the same blank receipt template in machine-readable form, without filled receipt values, private folder reads, private file names, private hashes, source rows, approvals, imports, Odoo writes, postings, Tax Service calls, external calls, or AI calls.
+- `odoo-armenia-private-review-receipt-validation-latest.md` is the metadata-only validation summary for the blank or privately prepared receipt template.
+- `odoo-armenia-private-review-receipt-validation-latest.json` is the same validation summary in machine-readable form, without echoing receipt values, private paths, private file names, private hashes, source headers, source rows, amounts, approvals, credentials, certificates, private keys, Odoo writes, postings, Tax Service calls, external calls, or AI calls.
 - `odoo-armenia-external-file-header-preflight-latest.md` is the metadata-only TB/GL header preflight for Armenian software, 1C, UAE, and generic starter exports.
 - `odoo-armenia-external-file-header-preflight-latest.json` is the same header preflight in machine-readable form.
 - `external-trial-balance-sample.csv` and `external-general-ledger-sample.csv` are balanced manual import samples.

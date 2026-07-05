@@ -29,6 +29,7 @@ class ArmeniaExternalPrivateExportReceiptImportWizard(models.TransientModel):
         packet = self._load_packet()
         summary = packet.get("summary") or {}
         safety = packet.get("safety") or {}
+        directory = packet.get("private_evidence_directory") or {}
         self._validate_packet(packet, summary, safety)
         next_action_code = self._next_action_code(packet["preflight_status"], summary)
         next_action = self._next_action(packet["preflight_status"], summary)
@@ -38,6 +39,23 @@ class ArmeniaExternalPrivateExportReceiptImportWizard(models.TransientModel):
             "canonical_export_request_path": packet.get("canonical_export_request_path") or "",
             "preflight_json_path": self.receipt_id.preflight_json_path,
             "preflight_markdown_path": self.receipt_id.preflight_markdown_path,
+            "private_evidence_location": packet.get("private_evidence_location") or self.receipt_id.private_evidence_location,
+            "private_evidence_directory_status": directory.get("status") or "waiting_for_canonical_pair_files",
+            "private_evidence_directory_next_action_code": (
+                directory.get("next_action_code") or "place_canonical_private_exports"
+            ),
+            "private_evidence_directory_exists": bool(directory.get("directory_exists")),
+            "private_evidence_directory_is_directory": bool(directory.get("directory_is_directory")),
+            "private_evidence_directory_gitignored": bool(directory.get("location_is_gitignored")),
+            "private_evidence_directory_file_count": int(directory.get("top_level_file_count") or 0),
+            "canonical_trial_balance_candidate_count": int(
+                directory.get("canonical_trial_balance_candidate_count") or 0
+            ),
+            "canonical_general_ledger_candidate_count": int(
+                directory.get("canonical_general_ledger_candidate_count") or 0
+            ),
+            "canonical_pair_candidate_ready": bool(directory.get("canonical_pair_candidate_ready")),
+            "private_evidence_directory_command": directory.get("create_directory_command") or "",
             "required_file_count": int(summary.get("required_file_count") or 0),
             "supplied_file_count": int(summary.get("supplied_file_count") or 0),
             "missing_file_count": int(summary.get("missing_file_count") or 0),
@@ -109,6 +127,7 @@ class ArmeniaExternalPrivateExportReceiptImportWizard(models.TransientModel):
 
     def _validate_packet(self, packet, summary, safety):
         receipt = self.receipt_id
+        directory = packet.get("private_evidence_directory") or {}
         if packet.get("schema") != PRIVATE_EXPORT_PREFLIGHT_SCHEMA:
             raise UserError(_("Unsupported private preflight receipt schema."))
         if packet.get("dataset_owner") != receipt.dataset_owner:
@@ -134,6 +153,55 @@ class ArmeniaExternalPrivateExportReceiptImportWizard(models.TransientModel):
             raise UserError(_("Private preflight receipts cannot publish reports."))
         if bool(summary.get("can_post_journals")):
             raise UserError(_("Private preflight receipts cannot post journals."))
+
+        if packet.get("private_evidence_location") != "private/armosphera-llc-tb-gl/":
+            raise UserError(_("Private preflight receipt has an unexpected private evidence location."))
+        allowed_directory_statuses = {
+            "missing_private_evidence_directory",
+            "blocked_private_evidence_location_not_directory",
+            "waiting_for_canonical_pair_files",
+            "canonical_pair_candidates_present",
+        }
+        allowed_directory_actions = {
+            "create_private_evidence_directory",
+            "replace_private_evidence_location_with_directory",
+            "place_canonical_private_exports",
+            "run_private_preflight_with_explicit_paths",
+        }
+        if directory.get("location") != "private/armosphera-llc-tb-gl/":
+            raise UserError(_("Private preflight receipt directory location is unexpected."))
+        if directory.get("status") not in allowed_directory_statuses:
+            raise UserError(_("Private preflight receipt directory status is unsupported."))
+        if directory.get("next_action_code") not in allowed_directory_actions:
+            raise UserError(_("Private preflight receipt directory next action is unsupported."))
+        directory_counters = [
+            int(directory.get("top_level_file_count") or 0),
+            int(directory.get("canonical_trial_balance_candidate_count") or 0),
+            int(directory.get("canonical_general_ledger_candidate_count") or 0),
+        ]
+        if any(counter < 0 for counter in directory_counters):
+            raise UserError(_("Private evidence directory counters cannot be negative."))
+        if bool(directory.get("stores_directory_path")):
+            raise UserError(_("Private evidence directory status cannot store private directory paths."))
+        if bool(directory.get("stores_file_names")):
+            raise UserError(_("Private evidence directory status cannot store private file names."))
+        if bool(directory.get("stores_file_hashes")):
+            raise UserError(_("Private evidence directory status cannot store private file hashes."))
+        if bool(directory.get("reads_file_bodies")):
+            raise UserError(_("Private evidence directory status cannot read private file bodies."))
+        if bool(directory.get("stores_source_rows")):
+            raise UserError(_("Private evidence directory status cannot store source rows."))
+        if bool(directory.get("stores_row_values")):
+            raise UserError(_("Private evidence directory status cannot store row values."))
+        if bool(directory.get("stores_numeric_totals")):
+            raise UserError(_("Private evidence directory status cannot store numeric totals."))
+        if bool(directory.get("stores_partner_names")):
+            raise UserError(_("Private evidence directory status cannot store partner names."))
+        pair_candidate_ready = bool(directory.get("canonical_pair_candidate_ready"))
+        if pair_candidate_ready and not (
+            directory_counters[1] > 0 and directory_counters[2] > 0
+        ):
+            raise UserError(_("Private evidence directory pair candidate readiness needs both TB and GL candidates."))
 
         unsafe_safety_flags = (
             "stores_full_private_paths",

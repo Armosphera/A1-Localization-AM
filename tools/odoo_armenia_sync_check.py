@@ -78,6 +78,16 @@ from odoo_chart_replacement_review_package import (
     SCHEMA_VERSION as CHART_REPLACEMENT_REVIEW_PACKAGE_SCHEMA_VERSION,
     build_package as build_chart_replacement_review_package,
 )
+from odoo_chart_a1_public_parity import (
+    DEFAULT_REF as CHART_A1_PUBLIC_PARITY_DEFAULT_REF,
+    DEFAULT_REPO as CHART_A1_PUBLIC_PARITY_DEFAULT_REPO,
+    DEFAULT_SOURCE_PATH as CHART_A1_PUBLIC_PARITY_DEFAULT_SOURCE_PATH,
+    MIN_LOCAL_PARENT_OVERLAP as CHART_A1_PUBLIC_PARITY_MIN_LOCAL_PARENT_OVERLAP,
+    MIN_LOCAL_ROWS_WITH_PUBLIC_PARENT as CHART_A1_PUBLIC_PARITY_MIN_LOCAL_ROWS_WITH_PUBLIC_PARENT,
+    MIN_PUBLIC_CODE_COUNT as CHART_A1_PUBLIC_PARITY_MIN_PUBLIC_CODE_COUNT,
+    SCHEMA_VERSION as CHART_A1_PUBLIC_PARITY_SCHEMA_VERSION,
+    build_local_profile as build_chart_a1_public_parity_local_profile,
+)
 from odoo_rag_source_policy_answer_packet import (
     build_packet as build_rag_source_policy_answer_packet,
 )
@@ -110,6 +120,16 @@ from odoo_tax_einvoice_recommended_answer_packet import (
 from odoo_tax_einvoice_review_package import (
     SCHEMA_VERSION as TAX_EINVOICE_REVIEW_PACKAGE_SCHEMA_VERSION,
     build_package as build_tax_einvoice_review_package,
+)
+from odoo_tax_einvoice_a1_public_parity import (
+    DEFAULT_REF as TAX_EINVOICE_A1_PUBLIC_PARITY_DEFAULT_REF,
+    DEFAULT_REPO as TAX_EINVOICE_A1_PUBLIC_PARITY_DEFAULT_REPO,
+    MIN_LOCAL_VAT_REQUIRED_LINE_BRIDGE_COUNT as TAX_EINVOICE_A1_PUBLIC_PARITY_MIN_LOCAL_VAT_LINE_BRIDGE,
+    MIN_PUBLIC_EINVOICE_FIELD_COUNT as TAX_EINVOICE_A1_PUBLIC_PARITY_MIN_PUBLIC_EINVOICE_FIELDS,
+    MIN_PUBLIC_VAT_REQUIRED_LINE_COUNT as TAX_EINVOICE_A1_PUBLIC_PARITY_MIN_PUBLIC_VAT_LINES,
+    PUBLIC_SOURCE_PATHS as TAX_EINVOICE_A1_PUBLIC_PARITY_SOURCE_PATHS,
+    SCHEMA_VERSION as TAX_EINVOICE_A1_PUBLIC_PARITY_SCHEMA_VERSION,
+    build_local_profile as build_tax_einvoice_a1_public_parity_local_profile,
 )
 from odoo_hayhashvapah_mcp_connector_catalog import (
     SCHEMA_VERSION as HAYHASHVAPAH_MCP_CONNECTOR_CATALOG_SCHEMA_VERSION,
@@ -159,6 +179,51 @@ from odoo_goal_readiness_audit_packet import (
     build_packet as build_goal_readiness_audit_packet,
     comparable as comparable_goal_readiness_audit_packet,
 )
+from odoo_objective_completion_gap_audit import (
+    SCHEMA_VERSION as OBJECTIVE_COMPLETION_GAP_AUDIT_SCHEMA_VERSION,
+    build_audit as build_objective_completion_gap_audit,
+    comparable as comparable_objective_completion_gap_audit,
+)
+from odoo_production_cutover_rehearsal_packet import (
+    SCHEMA_VERSION as PRODUCTION_CUTOVER_REHEARSAL_PACKET_SCHEMA_VERSION,
+    build_packet as build_production_cutover_rehearsal_packet,
+    comparable as comparable_production_cutover_rehearsal_packet,
+)
+from odoo_private_evidence_workspace_manifest import (
+    SCHEMA_VERSION as PRIVATE_EVIDENCE_WORKSPACE_MANIFEST_SCHEMA_VERSION,
+    build_manifest as build_private_evidence_workspace_manifest,
+    comparable as comparable_private_evidence_workspace_manifest,
+)
+from odoo_private_evidence_workspace_bootstrap import (
+    SCHEMA_VERSION as PRIVATE_EVIDENCE_WORKSPACE_BOOTSTRAP_SCHEMA_VERSION,
+    build_bootstrap as build_private_evidence_workspace_bootstrap,
+    comparable as comparable_private_evidence_workspace_bootstrap,
+)
+from odoo_private_evidence_placement_packet import (
+    SCHEMA_VERSION as PRIVATE_EVIDENCE_PLACEMENT_PACKET_SCHEMA_VERSION,
+    build_packet as build_private_evidence_placement_packet,
+    comparable as comparable_private_evidence_placement_packet,
+)
+from odoo_private_review_receipt_contract import (
+    SCHEMA_VERSION as PRIVATE_REVIEW_RECEIPT_CONTRACT_SCHEMA_VERSION,
+    build_contract as build_private_review_receipt_contract,
+    comparable as comparable_private_review_receipt_contract,
+)
+from odoo_private_review_receipt_template import (
+    SCHEMA_VERSION as PRIVATE_REVIEW_RECEIPT_TEMPLATE_SCHEMA_VERSION,
+    build_template as build_private_review_receipt_template,
+    comparable as comparable_private_review_receipt_template,
+)
+from odoo_private_review_receipt_validate import (
+    SCHEMA_VERSION as PRIVATE_REVIEW_RECEIPT_VALIDATION_SCHEMA_VERSION,
+    comparable as comparable_private_review_receipt_validation,
+    validate_payload as validate_private_review_receipt_payload,
+)
+from odoo_goal_recommended_answer_synthesis import (
+    SCHEMA_VERSION as GOAL_RECOMMENDED_ANSWER_SYNTHESIS_SCHEMA_VERSION,
+    build_synthesis as build_goal_recommended_answer_synthesis,
+    comparable as comparable_goal_recommended_answer_synthesis,
+)
 from odoo_remaining_blocker_resolution_packet import (
     SCHEMA_VERSION as REMAINING_BLOCKER_RESOLUTION_PACKET_SCHEMA_VERSION,
     build_packet as build_remaining_blocker_resolution_packet,
@@ -174,6 +239,11 @@ from odoo_remaining_blocker_evidence_intake_validate import (
     SCHEMA_VERSION as REMAINING_BLOCKER_EVIDENCE_INTAKE_VALIDATION_SCHEMA_VERSION,
     comparable as comparable_remaining_blocker_evidence_intake_validation,
     validate_payload as validate_remaining_blocker_evidence_intake_payload,
+)
+from odoo_remaining_blocker_private_review_runbook import (
+    SCHEMA_VERSION as REMAINING_BLOCKER_PRIVATE_REVIEW_RUNBOOK_SCHEMA_VERSION,
+    build_runbook as build_remaining_blocker_private_review_runbook,
+    comparable as comparable_remaining_blocker_private_review_runbook,
 )
 from odoo_external_first_source_import_review_package import (
     SCHEMA_VERSION as EXTERNAL_FIRST_SOURCE_IMPORT_REVIEW_PACKAGE_SCHEMA_VERSION,
@@ -198,6 +268,11 @@ from odoo_armosphera_private_export_preflight import (
     SCHEMA_VERSION as ARMOSPHERA_PRIVATE_EXPORT_PREFLIGHT_SCHEMA_VERSION,
     build_packet as build_armosphera_private_export_preflight_packet,
 )
+from odoo_armosphera_private_preflight_receipt_bridge import (
+    BRIDGE_SCHEMA_VERSION as ARMOSPHERA_PREFLIGHT_RECEIPT_BRIDGE_SCHEMA_VERSION,
+    build_prepared_receipt as build_armosphera_preflight_receipt_bridge,
+    comparable as comparable_armosphera_preflight_receipt_bridge,
+)
 from odoo_reference_localization_catalog import (
     SCHEMA_VERSION as REFERENCE_LOCALIZATION_CATALOG_SCHEMA_VERSION,
     build_report as build_reference_localization_catalog_report,
@@ -209,6 +284,9 @@ from odoo_product_surface_catalog import (
 from odoo_github_product_research_catalog import (
     SCHEMA_VERSION as GITHUB_PRODUCT_RESEARCH_CATALOG_SCHEMA_VERSION,
     build_catalog as build_github_product_research_catalog,
+)
+from odoo_hayhashvapah_github_live_discovery import (
+    SCHEMA_VERSION as HAYHASHVAPAH_GITHUB_LIVE_DISCOVERY_SCHEMA_VERSION,
 )
 from odoo_ai_hf_model_catalog import (
     REQUIRED_MODEL_IDS as AI_HF_REQUIRED_MODEL_IDS,
@@ -277,6 +355,7 @@ EXPECTED_CUSTOM_TABLES = (
     "l10n_am_ai_source",
     "l10n_am_ai_source_approval_packet",
     "l10n_am_ai_rag_ingestion_checklist_line",
+    "l10n_am_ai_community_rag_activation_queue",
     "l10n_am_ai_rag_snippet",
     "l10n_am_ai_rag_pipeline_proof",
     "l10n_am_ai_backend",
@@ -318,8 +397,10 @@ EXPECTED_CUSTOM_TABLES = (
     "l10n_am_external_general_ledger_document_diagnostic",
     "l10n_am_external_financial_statement_summary_line",
     "l10n_am_external_reporting_readiness_line",
+    "l10n_am_external_reporting_activation_line",
     "l10n_am_external_daily_import_checklist_line",
     "l10n_am_external_daily_import_runbook_line",
+    "l10n_am_external_daily_import_sla_line",
     "l10n_am_external_daily_import_adapter_line",
     "l10n_am_external_balance_sheet_line",
     "l10n_am_external_balance_sheet_presentation_line",
@@ -340,6 +421,7 @@ EXPECTED_CUSTOM_TABLES = (
     "l10n_am_einvoice_api_endpoint_contract",
     "l10n_am_einvoice_api_dry_run_review",
     "l10n_am_einvoice_api_adapter_contract_review",
+    "l10n_am_einvoice_private_github_discovery_queue",
     "l10n_am_einvoice_mcp_tool_contract",
     "l10n_am_einvoice_mcp_answer_preview",
     "l10n_am_einvoice_mcp_answer_preview_wizard",
@@ -355,7 +437,20 @@ EXPECTED_CUSTOM_TABLES = (
     "l10n_am_oc_dashboard",
     "l10n_am_oc_notification_rollup",
     "l10n_am_oc_decision_board",
+    "l10n_am_oc_goal_recommended_answer",
+    "l10n_am_oc_recommended_answer_review_queue",
+    "l10n_am_oc_objective_completion_gap",
+    "l10n_am_oc_remaining_blocker_resolution",
+    "l10n_am_oc_production_cutover_rehearsal_queue",
+    "l10n_am_oc_public_evidence_freeze_command",
+    "l10n_am_oc_post_approval_cutover_action",
     "l10n_am_oc_evidence_handoff",
+    "l10n_am_oc_private_review_receipt_intake",
+    "l10n_am_oc_private_review_receipt_intake_line",
+    "l10n_am_oc_private_review_receipt_intake_wizard",
+    "l10n_am_oc_private_review_receipt_status",
+    "l10n_am_oc_private_evidence_placement",
+    "l10n_am_oc_private_review_runbook",
     "l10n_am_release",
     "l10n_am_release_line",
     "l10n_am_release_snapshot_wizard",
@@ -722,7 +817,119 @@ def collect_filesystem(root: Path) -> dict:
         "custom_modules": custom_modules,
         "module_catalog": collect_module_catalog(root),
         "chart_template_files": collect_chart_template_files(root),
+        "public_receipt_artifact_loader": collect_public_receipt_artifact_loader(root),
+        "public_validation_artifact_queue": collect_public_validation_artifact_queue(root),
         "external_import_wizard_guard": collect_external_import_wizard_guard(root),
+    }
+
+
+def collect_public_receipt_artifact_loader(root: Path) -> dict:
+    compose_path = root / "compose.yaml"
+    module_path = root / "custom-addons" / "l10n_am_oc"
+    paths = {
+        "compose": compose_path,
+        "model": module_path / "models" / "operator_checklist.py",
+        "views": module_path / "views" / "operator_checklist_views.xml",
+        "tests": module_path / "tests" / "test_operator_checklist.py",
+        "armosphera_validation": root
+        / "docs"
+        / "odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json",
+    }
+    texts = {
+        key: path.read_text(encoding="utf-8") if path.exists() else ""
+        for key, path in paths.items()
+    }
+    return {
+        "compose_path_exists": compose_path.exists(),
+        "docs_read_only_mount": "./docs:/workspace/odoo-armenia-docs:ro" in texts["compose"],
+        "private_not_mounted": "./private:" not in texts["compose"],
+        "public_docs_root_constant": (
+            '_PUBLIC_VALIDATION_DOCS_ROOT = Path("/workspace/odoo-armenia-docs")'
+            in texts["model"]
+        ),
+        "public_artifact_prefix_guard": (
+            '_PUBLIC_VALIDATION_ARTIFACT_PREFIX = "docs/odoo-armenia-"'
+            in texts["model"]
+            and "artifact_path.startswith(_PUBLIC_VALIDATION_ARTIFACT_PREFIX)"
+            in texts["model"]
+        ),
+        "public_artifact_json_guard": "artifact_path.endswith(\".json\")" in texts["model"],
+        "public_artifact_traversal_guard": "relative_to(docs_root)" in texts["model"],
+        "public_artifact_size_guard": "1024 * 1024" in texts["model"],
+        "public_generated_action_method": (
+            "def action_open_public_generated_intake_wizard(self):" in texts["model"]
+            and '"default_source_kind": "public_generated"' in texts["model"]
+            and '"default_validation_payload": self._read_public_validation_artifact()' in texts["model"]
+        ),
+        "manual_action_operator_context": (
+            "def action_open_intake_wizard(self):" in texts["model"]
+            and '"default_source_kind": "operator_supplied"' in texts["model"]
+        ),
+        "view_loader_button": (
+            'name="action_open_public_generated_intake_wizard"' in texts["views"]
+            and 'string="Load Public Validation"' in texts["views"]
+        ),
+        "focused_test_registered": (
+            "test_private_review_receipt_public_artifact_loader_prefills_wizard"
+            in texts["tests"]
+        ),
+        "armosphera_validation_artifact_exists": paths["armosphera_validation"].exists(),
+    }
+
+
+def collect_public_validation_artifact_queue(root: Path) -> dict:
+    module_path = root / "custom-addons" / "l10n_am_oc"
+    paths = {
+        "model": module_path / "models" / "operator_checklist.py",
+        "views": module_path / "views" / "operator_checklist_views.xml",
+        "security": module_path / "security" / "ir.model.access.csv",
+        "tests": module_path / "tests" / "test_operator_checklist.py",
+    }
+    texts = {
+        key: path.read_text(encoding="utf-8") if path.exists() else ""
+        for key, path in paths.items()
+    }
+    return {
+        "model_class": "class ArmeniaPublicValidationArtifactQueue(models.Model):"
+        in texts["model"],
+        "sql_view": "CREATE OR REPLACE VIEW l10n_am_oc_public_validation_artifact_queue"
+        in texts["model"],
+        "delegates_to_public_loader": (
+            "def action_load_public_validation(self):" in texts["model"]
+            and "action_open_public_generated_intake_wizard()" in texts["model"]
+        ),
+        "opens_receipt_status": "def action_open_receipt_status(self):" in texts["model"],
+        "read_only_safety_flags": all(
+            needle in texts["model"]
+            for needle in (
+                "false AS imports_files",
+                "false AS clears_owner_gates",
+                "false AS posts_journals",
+                "false AS calls_taxservice",
+                "false AS calls_external_services",
+                "false AS calls_ai_models",
+            )
+        ),
+        "access_rule": "model_l10n_am_oc_public_validation_artifact_queue"
+        in texts["security"],
+        "views": all(
+            needle in texts["views"]
+            for needle in (
+                "public_validation_artifact_queue_list",
+                "public_validation_artifact_queue_form",
+                "public_validation_artifact_queue_search",
+            )
+        ),
+        "action": "public_validation_artifact_queue_action" in texts["views"],
+        "menu": "l10n_am_oc_public_validation_artifact_queue_menu" in texts["views"],
+        "load_button": (
+            'name="action_load_public_validation"' in texts["views"]
+            and 'string="Load Public Validation"' in texts["views"]
+        ),
+        "focused_test_registered": (
+            "test_public_validation_artifact_queue_lists_safe_load_routes"
+            in texts["tests"]
+        ),
     }
 
 
@@ -891,6 +1098,56 @@ def collect_runtime(root: Path) -> dict:
                count(*) filter (where journal_posting_allowed)::int,
                count(*) filter (where filing_submission_allowed)::int
         from l10n_am_ai_rag_ingestion_checklist_line
+        """,
+    )
+    ai_community_rag_activation_queue_result = docker_psql(
+        root,
+        """
+        select
+            (select count(*)::int from ir_model where model = 'l10n_am.ai.community.rag.activation.queue'),
+            (select count(*)::int from ir_ui_view where model = 'l10n_am.ai.community.rag.activation.queue'),
+            (select count(*)::int from ir_act_window where res_model = 'l10n_am.ai.community.rag.activation.queue'),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am.ai.community.rag.activation.queue'
+                  and access.perm_read
+                  and not access.perm_create
+                  and not access.perm_write
+                  and not access.perm_unlink
+            ),
+            count(*)::int,
+            count(*) filter (where lane = 'source_policy')::int,
+            count(*) filter (where lane in ('embedding_backend', 'generation_backend'))::int,
+            count(*) filter (where lane = 'provider_policy')::int,
+            count(*) filter (where lane = 'synthetic_proof')::int,
+            count(*) filter (where recommended_public_source)::int,
+            count(*) filter (where owner_metadata_approved)::int,
+            count(*) filter (where activation_status = 'waiting_legal_review')::int,
+            count(*) filter (where activation_status = 'waiting_backend_approval')::int,
+            count(*) filter (where activation_status = 'waiting_provider_policy')::int,
+            count(*) filter (where activation_status in ('waiting_synthetic_proof', 'synthetic_proof_passed'))::int,
+            count(*) filter (where activation_ready)::int,
+            count(*) filter (where synthetic_proof_passed)::int,
+            count(*) filter (where production_ready)::int,
+            count(*) filter (
+                where crawl_attempted
+                   or index_attempted
+                   or model_calls_attempted
+                   or credentials_stored
+                   or accounting_record_mutation_allowed
+                   or journal_posting_allowed
+                   or filing_submission_allowed
+                   or content_stored
+                   or embeddings_built
+            )::int,
+            count(*) filter (where step_key = 'ate2_embedding_backend')::int,
+            count(*) filter (where step_key = 'armenian_generation_backend')::int,
+            count(*) filter (where provider_kind = 'community_rag')::int,
+            count(*) filter (where backend_candidate_present)::int,
+            count(*) filter (where backend_ready)::int
+        from l10n_am_ai_community_rag_activation_queue
         """,
     )
     ai_backends_result = docker_psql(
@@ -1205,6 +1462,7 @@ def collect_runtime(root: Path) -> dict:
             (select count(*)::int from ir_model where model = 'l10n_am.einvoice.api.endpoint.contract'),
             (select count(*)::int from ir_model where model = 'l10n_am.einvoice.api.dry.run.review'),
             (select count(*)::int from ir_model where model = 'l10n_am.einvoice.api.adapter.contract.review'),
+            (select count(*)::int from ir_model where model = 'l10n_am.einvoice.private.github.discovery.queue'),
             (
                 select count(*)::int
                 from ir_model_fields
@@ -1299,6 +1557,23 @@ def collect_runtime(root: Path) -> dict:
             (
                 select count(*)::int
                 from ir_model_fields
+                where model = 'l10n_am.einvoice.api.adapter.candidate'
+                  and name in (
+                    'runtime_framework',
+                    'package_name',
+                    'package_manifest_path',
+                    'server_entrypoint_path',
+                    'app_factory_path',
+                    'openapi_docs_route',
+                    'local_docs_url',
+                    'dev_command',
+                    'start_command',
+                    'runtime_review_status'
+                  )
+            ),
+            (
+                select count(*)::int
+                from ir_model_fields
                 where model = 'l10n_am.einvoice.api.endpoint.contract'
                   and name in (
                     'safe_for_metadata_review',
@@ -1379,6 +1654,51 @@ def collect_runtime(root: Path) -> dict:
                     'connector_vault_oauth_enabled',
                     'connector_vault_live_calls_enabled',
                     'connector_vault_mutates_provider_registry'
+                )
+            ),
+            (
+                select count(*)::int
+                from ir_model_fields
+                where model = 'l10n_am.einvoice.private.github.discovery.queue'
+                  and name in (
+                    'queue_key',
+                    'evidence_type',
+                    'profile_id',
+                    'candidate_id',
+                    'repo_url',
+                    'repo_ref',
+                    'discovery_status',
+                    'review_status',
+                    'next_action_code',
+                    'private_repo_visible',
+                    'visible_private_repo_count',
+                    'tree_path_count',
+                    'mcp_path_count',
+                    'hayhashvapah_path_count',
+                    'mcp_code_hit_count',
+                    'endpoint_contract_count',
+                    'dry_run_endpoint_count',
+                    'blocked_endpoint_count',
+                    'tool_contract_count',
+                    'disabled_tool_contract_count',
+                    'answer_preview_count',
+                    'exact_mcp_repo_resolved',
+                    'contains_mcp_server_entrypoint',
+                    'owner_review_required',
+                    'ready_for_contract_review',
+                    'ready_for_dry_run_review',
+                    'ready_for_production_use',
+                    'calls_private_api',
+                    'starts_mcp_server',
+                    'connects_to_taxservice',
+                    'reads_credentials',
+                    'stores_credentials',
+                    'stores_private_keys',
+                    'signs_einvoices',
+                    'submits_einvoices',
+                    'posts_journals',
+                    'creates_odoo_records',
+                    'clears_owner_gates'
                   )
             ),
             (select count(*)::int from l10n_am_einvoice_document),
@@ -1411,7 +1731,7 @@ def collect_runtime(root: Path) -> dict:
             (
                 select count(*)::int
                 from l10n_am_einvoice_mcp_profile
-                where github_discovery_observed_at = '2026-07-04'
+                where github_discovery_observed_at = '2026-07-05'
                   and github_discovery_auth_account = 'Armosphera'
                   and coalesce(github_discovery_visible_repo_counts, '') like '%Armosphera visible repos: 20%'
                   and coalesce(direct_mcp_repo_probe_results, '') like '%SamStep74/hayhashvapah-mcp: repository_not_resolved%'
@@ -1427,7 +1747,7 @@ def collect_runtime(root: Path) -> dict:
             (
                 select count(*)::int
                 from l10n_am_einvoice_api_adapter_candidate
-                where github_discovery_observed_at = '2026-07-04'
+                where github_discovery_observed_at = '2026-07-05'
                   and github_discovery_auth_account = 'Armosphera'
                   and coalesce(github_discovery_visible_repo_counts, '') like '%Armosphera visible repos: 20%'
                   and coalesce(direct_mcp_repo_probe_results, '') like '%SamStep74/hayhashvapah-mcp: repository_not_resolved%'
@@ -1446,6 +1766,20 @@ def collect_runtime(root: Path) -> dict:
                   and connector_vault_review_status = 'metadata_review_only'
                   and proposed_transport = 'http_api'
                   and not contains_mcp_server_entrypoint
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_api_adapter_candidate
+                where coalesce(runtime_framework, '') = 'Fastify TypeScript API'
+                  and coalesce(package_name, '') = 'a1-smb-hh-hy-max'
+                  and coalesce(package_manifest_path, '') = 'package.json'
+                  and coalesce(server_entrypoint_path, '') = 'src/server.ts'
+                  and coalesce(app_factory_path, '') = 'src/app.ts'
+                  and coalesce(openapi_docs_route, '') = '/docs'
+                  and coalesce(local_docs_url, '') = 'http://localhost:8090/docs'
+                  and coalesce(dev_command, '') = 'npm run dev'
+                  and coalesce(start_command, '') = 'npm run start'
+                  and coalesce(runtime_review_status, '') = 'metadata_review_only'
             ),
             (
                 select count(*)::int
@@ -1613,7 +1947,7 @@ def collect_runtime(root: Path) -> dict:
                 from l10n_am_einvoice_api_adapter_contract_review
                 where coalesce(suite_app_repo_ref, '') = 'Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1'
                   and coalesce(suite_app_path, '') = 'apps/hayhashvapah'
-                  and suite_hayhashvapah_path_count = 27
+                  and suite_hayhashvapah_path_count = 28
                   and not adapter_contains_mcp_server_entrypoint
             ),
             (
@@ -1667,6 +2001,119 @@ def collect_runtime(root: Path) -> dict:
                    or connector_vault_oauth_enabled
                    or connector_vault_live_calls_enabled
                    or connector_vault_mutates_provider_registry
+            ),
+            (select count(*)::int from l10n_am_einvoice_private_github_discovery_queue),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_private_github_discovery_queue
+                where private_repo_visible
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_private_github_discovery_queue
+                where queue_key = 'direct_mcp_repo_probes'
+                  and discovery_status = 'not_resolved'
+                  and next_action_code = 'provide_exact_mcp_repo_url'
+                  and not exact_mcp_repo_resolved
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_private_github_discovery_queue
+                where queue_key = 'private_hayhashvapah_max_api'
+                  and repo_ref = 'Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e'
+                  and tree_path_count = 302
+                  and mcp_code_hit_count = 0
+                  and not contains_mcp_server_entrypoint
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_private_github_discovery_queue
+                where queue_key = 'private_suite_hayhashvapah_app'
+                  and repo_ref = 'Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1'
+                  and tree_path_count = 1139
+                  and hayhashvapah_path_count = 28
+                  and mcp_path_count = 0
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_private_github_discovery_queue
+                where queue_key = 'connector_vault_reference'
+                  and repo_ref = 'Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1'
+                  and tree_path_count = 214
+                  and mcp_path_count = 0
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_private_github_discovery_queue
+                where queue_key = 'platform_max_reference'
+                  and repo_ref = 'Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531'
+                  and tree_path_count = 75
+                  and hayhashvapah_path_count = 0
+                  and mcp_path_count = 0
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_private_github_discovery_queue
+                where queue_key = 'api_endpoint_contract_catalog'
+                  and discovery_status = 'contract_catalog_ready'
+                  and endpoint_contract_count = 14
+                  and dry_run_endpoint_count = 8
+                  and blocked_endpoint_count = 4
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_private_github_discovery_queue
+                where queue_key = 'mcp_tool_contract_catalog'
+                  and discovery_status = 'contract_catalog_ready'
+                  and tool_contract_count = 6
+                  and disabled_tool_contract_count = 6
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_private_github_discovery_queue
+                where queue_key = 'hayhashvapah_answer_preview_status'
+                  and discovery_status = 'owner_packet_waiting'
+                  and next_action_code = 'fill_hayhashvapah_mcp_answer_packet'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_private_github_discovery_queue
+                where calls_private_api
+                   or starts_mcp_server
+                   or connects_to_taxservice
+                   or reads_credentials
+                   or stores_credentials
+                   or stores_private_keys
+                   or signs_einvoices
+                   or submits_einvoices
+                   or posts_journals
+                   or creates_odoo_records
+                   or clears_owner_gates
+            ),
+            (
+                select count(*)::int
+                from l10n_am_einvoice_private_github_discovery_queue
+                where ready_for_production_use
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model = 'l10n_am.einvoice.private.github.discovery.queue'
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model = 'l10n_am.einvoice.private.github.discovery.queue'
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am.einvoice.private.github.discovery.queue'
+                  and access.perm_read
+                  and not access.perm_write
+                  and not access.perm_create
+                  and not access.perm_unlink
             ),
             (select count(*)::int from l10n_am_einvoice_mcp_tool_contract),
             (select count(*)::int from l10n_am_einvoice_mcp_tool_contract where active),
@@ -1995,6 +2442,77 @@ def collect_runtime(root: Path) -> dict:
                 from l10n_am_external_daily_import_runbook_line
                 where first_source_request_status = 'collect_answers'
             ),
+            (select count(*)::int from l10n_am_external_daily_import_sla_line),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_sla_line
+                where sla_status = 'collect_answers'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_sla_line
+                where sla_status = 'first_import_waiting'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_sla_line
+                where sla_status = 'refresh_due'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_sla_line
+                where sla_status = 'reporting_ready'
+            ),
+            (select count(*)::int from l10n_am_external_daily_import_sla_line where import_due_today),
+            coalesce((select sum(days_overdue)::int from l10n_am_external_daily_import_sla_line), 0),
+            (select count(*)::int from l10n_am_external_daily_import_sla_line where safe_to_import),
+            (select count(*)::int from l10n_am_external_daily_import_sla_line where external_source_only),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_sla_line
+                where imports_files
+                   or creates_import_runs
+                   or confirms_batches
+                   or publishes_reports
+                   or posts_journals
+                   or calls_external_services
+                   or stores_credentials
+                   or clears_freshness_gate
+                   or unsafe_adapter_count > 0
+            ),
+            (select count(*)::int from l10n_am_external_daily_import_sla_line where daily_schedule_active),
+            (select count(*)::int from l10n_am_external_daily_import_sla_line where adapter_row_count > 0),
+            (select count(*)::int from l10n_am_external_daily_import_sla_line where pair_row_count > 0),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_sla_line
+                where pair_waiting_private_export_count > 0
+            ),
+            (
+                select count(*)::int
+                from ir_model
+                where model = 'l10n_am.external.daily.import.sla.line'
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model = 'l10n_am.external.daily.import.sla.line'
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model = 'l10n_am.external.daily.import.sla.line'
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am.external.daily.import.sla.line'
+                  and access.perm_read
+                  and not access.perm_write
+                  and not access.perm_create
+                  and not access.perm_unlink
+            ),
             (select count(*)::int from l10n_am_external_daily_import_adapter_line),
             (
                 select count(*)::int
@@ -2081,6 +2599,37 @@ def collect_runtime(root: Path) -> dict:
                 select count(*)::int
                 from l10n_am_external_daily_import_pair_line
                 where private_receipt_next_action_code = 'export_canonical_pair'
+            ),
+            (
+                select count(*)::int
+                from ir_model_fields
+                where model = 'l10n_am.external.daily.import.pair.line'
+                  and name in (
+                    'private_evidence_directory_status',
+                    'private_evidence_directory_next_action_code',
+                    'private_evidence_directory_exists',
+                    'private_evidence_directory_is_directory',
+                    'private_evidence_directory_gitignored',
+                    'private_evidence_directory_file_count',
+                    'canonical_trial_balance_candidate_count',
+                    'canonical_general_ledger_candidate_count',
+                    'canonical_pair_candidate_ready'
+                  )
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_daily_import_pair_line
+                where latest_private_export_receipt_id is not null
+                  and pair_next_action_code = 'export_canonical_pair'
+                  and private_evidence_directory_status = 'waiting_for_canonical_pair_files'
+                  and private_evidence_directory_next_action_code = 'place_canonical_private_exports'
+                  and private_evidence_directory_exists
+                  and private_evidence_directory_is_directory
+                  and private_evidence_directory_gitignored
+                  and private_evidence_directory_file_count = 0
+                  and canonical_trial_balance_candidate_count = 0
+                  and canonical_general_ledger_candidate_count = 0
+                  and not canonical_pair_candidate_ready
             ),
             (
                 select count(*)::int
@@ -2197,6 +2746,110 @@ def collect_runtime(root: Path) -> dict:
             coalesce((select min(general_ledger_template_header_count)::int from l10n_am_external_first_source_request_line), 0),
             (
                 select count(*)::int
+                from ir_model
+                where model = 'l10n_am.external.reporting.activation.line'
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model = 'l10n_am.external.reporting.activation.line'
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model = 'l10n_am.external.reporting.activation.line'
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am.external.reporting.activation.line'
+                  and access.perm_read
+                  and not access.perm_create
+                  and not access.perm_write
+                  and not access.perm_unlink
+            ),
+            (select count(*)::int from l10n_am_external_reporting_activation_line),
+            (
+                select count(distinct gate_name)::int
+                from l10n_am_external_reporting_activation_line
+                where gate_name in (
+                    'external_finance_freshness_gate',
+                    'external_finance_reporting_readiness_gate',
+                    'external_finance_statement_consumer_gate',
+                    'external_finance_balance_sheet_presentation_gate',
+                    'external_finance_analysis_metric_gate',
+                    'external_finance_ratio_gate',
+                    'external_finance_trend_gate'
+                )
+            ),
+            (
+                select count(distinct consumer_key)::int
+                from l10n_am_external_reporting_activation_line
+                where consumer_key in (
+                    'freshness',
+                    'reporting_readiness',
+                    'statement_consumers',
+                    'balance_sheet_presentation',
+                    'financial_analysis',
+                    'financial_ratios',
+                    'financial_trends'
+                )
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_reporting_activation_line
+                where activation_status = 'waiting_for_current_tb_gl'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_reporting_activation_line
+                where private_data_required
+                  and regulated_approval_required
+                  and owner_review_required
+                  and private_evidence_bundle_id = 'armosphera_current_tb_gl_bundle'
+                  and private_evidence_location_template = 'private/armosphera-llc-tb-gl/'
+            ),
+            coalesce((select sum(required_private_evidence_count)::int from l10n_am_external_reporting_activation_line), 0),
+            coalesce((select sum(blocked_gate_count)::int from l10n_am_external_reporting_activation_line), 0),
+            coalesce((select max(source_of_record_profile_count)::int from l10n_am_external_reporting_activation_line), 0),
+            coalesce((select max(current_source_profile_count)::int from l10n_am_external_reporting_activation_line), 0),
+            coalesce((select max(missing_source_profile_count)::int from l10n_am_external_reporting_activation_line), 0),
+            coalesce((select max(stale_source_profile_count)::int from l10n_am_external_reporting_activation_line), 0),
+            coalesce((select max(reporting_ready_count)::int from l10n_am_external_reporting_activation_line), 0),
+            coalesce((select max(balance_sheet_row_count)::int from l10n_am_external_reporting_activation_line), 0),
+            coalesce((select max(profit_loss_row_count)::int from l10n_am_external_reporting_activation_line), 0),
+            coalesce((select max(balance_sheet_presentation_row_count)::int from l10n_am_external_reporting_activation_line), 0),
+            coalesce((select max(financial_analysis_metric_count)::int from l10n_am_external_reporting_activation_line), 0),
+            coalesce((select max(financial_ratio_count)::int from l10n_am_external_reporting_activation_line), 0),
+            coalesce((select max(financial_trend_count)::int from l10n_am_external_reporting_activation_line), 0),
+            coalesce((select max(dashboard_ready_count)::int from l10n_am_external_reporting_activation_line), 0),
+            (select count(*)::int from l10n_am_external_reporting_activation_line where can_activate_reporting),
+            (select count(*)::int from l10n_am_external_reporting_activation_line where can_clear_gate_from_queue),
+            (select count(*)::int from l10n_am_external_reporting_activation_line where production_ready),
+            (
+                select count(*)::int
+                from l10n_am_external_reporting_activation_line
+                where coalesce(stores_private_file_paths, false)
+                   or coalesce(stores_private_file_names, false)
+                   or coalesce(stores_private_hashes, false)
+                   or coalesce(stores_source_rows, false)
+                   or coalesce(stores_amounts_or_totals, false)
+                   or coalesce(stores_credentials, false)
+                   or coalesce(stores_certificates, false)
+                   or coalesce(stores_private_keys, false)
+                   or coalesce(imports_files, false)
+                   or coalesce(confirms_batches, false)
+                   or coalesce(publishes_reports, false)
+                   or coalesce(posts_journals, false)
+                   or coalesce(creates_odoo_accounting_records, false)
+                   or coalesce(calls_external_services, false)
+                   or coalesce(calls_ai_models, false)
+                   or coalesce(clears_owner_gates, false)
+                   or coalesce(production_ready, false)
+            ),
+            (
+                select count(*)::int
                 from ir_cron cron
                 join ir_act_server action on action.id = cron.ir_actions_server_id
                 where action.code like '%_cron_check_stale_profiles%'
@@ -2241,6 +2894,140 @@ def collect_runtime(root: Path) -> dict:
             (select count(*)::int from matching where readiness_status = 'profile_created'),
             (select count(*)::int from matching_profile),
             (select count(*)::int from matching_profile where allow_odoo_journal_posting)
+        """,
+    )
+    external_selected_current_dataset_profile_result = docker_psql(
+        root,
+        """
+        with selected_profile as (
+            select *
+            from l10n_am_external_source_profile
+            where name = 'Armosphera LLC TB/GL export (source software pending)'
+              and source_family = 'armenian_software'
+              and import_mode = 'both'
+              and source_of_record_role = 'primary_external'
+        ),
+        selected_receipt as (
+            select receipt.*
+            from l10n_am_external_private_export_receipt receipt
+            join selected_profile profile on profile.id = receipt.profile_id
+            where receipt.dataset_owner = 'Armosphera LLC'
+              and receipt.source_family = 'armenian_software'
+              and receipt.import_mode = 'both'
+        ),
+        selected_request as (
+            select request.*
+            from l10n_am_external_canonical_export_request request
+            join selected_profile profile on profile.id = request.profile_id
+            where request.dataset_owner = 'Armosphera LLC'
+              and request.source_family = 'armenian_software'
+              and request.import_mode = 'both'
+        ),
+        selected_request_line as (
+            select line.*
+            from l10n_am_external_private_export_request_line line
+            join selected_receipt receipt on receipt.id = line.receipt_id
+            where line.dataset_owner = 'Armosphera LLC'
+        )
+        select
+            (select count(*)::int from selected_profile),
+            (
+                select count(*)::int
+                from selected_profile
+                where current_dataset_owner = 'Armosphera LLC'
+                  and current_dataset_description = 'Armosphera LLC trial balance and general ledger'
+                  and current_dataset_receipt_status = 'waiting_for_private_exports'
+                  and current_dataset_next_action_code = 'export_canonical_pair'
+                  and current_dataset_required_file_count = 2
+                  and current_dataset_supplied_file_count = 0
+                  and current_dataset_missing_file_count = 2
+                  and current_dataset_private_evidence_location = 'private/armosphera-llc-tb-gl/'
+                  and not current_dataset_ready_for_guarded_import_review
+                  and not current_dataset_can_clear_freshness_gate
+                  and not current_dataset_can_post_journals
+            ),
+            (
+                select count(*)::int
+                from selected_request
+                where request_status = 'ready_for_source_system_export'
+                  and production_status = 'blocked_until_private_exports_preflight_and_review_pass'
+                  and required_file_count = 2
+                  and trial_balance_required_header_count = 8
+                  and general_ledger_required_header_count = 10
+                  and private_evidence_location = 'private/armosphera-llc-tb-gl/'
+                  and not can_import_now
+                  and not can_clear_freshness_gate
+                  and not can_publish_reports
+                  and not can_post_journals
+            ),
+            (
+                select count(*)::int
+                from selected_receipt
+                where receipt_status = 'waiting_for_private_exports'
+                  and next_action_code = 'export_canonical_pair'
+                  and required_file_count = 2
+                  and supplied_file_count = 0
+                  and missing_file_count = 2
+                  and private_evidence_location = 'private/armosphera-llc-tb-gl/'
+                  and not can_proceed_to_guarded_import_review
+                  and not can_import_now
+                  and not can_clear_freshness_gate
+                  and not can_publish_reports
+                  and not can_post_journals
+                  and not stores_source_rows
+                  and not stores_row_values
+                  and not stores_numeric_totals
+                  and not stores_partner_names
+            ),
+            (select count(*)::int from selected_request_line),
+            (
+                select count(*)::int
+                from selected_request_line
+                where import_kind = 'trial_balance'
+                  and expected_file_name_pattern = 'armosphera_llc_trial_balance_YYYY-MM-DD.csv'
+                  and required_header_count = 8
+            ),
+            (
+                select count(*)::int
+                from selected_request_line
+                where import_kind = 'general_ledger'
+                  and expected_file_name_pattern = 'armosphera_llc_general_ledger_YYYY-MM-DD.csv'
+                  and required_header_count = 10
+            ),
+            (
+                select count(*)::int
+                from selected_request_line
+                where slot_status = 'pending_private_export'
+                  and line_next_action_code = 'export_private_file'
+            ),
+            (
+                select count(*)::int
+                from selected_request_line
+                where not reads_private_files
+                  and not stores_full_private_paths
+                  and not stores_private_file_names
+                  and not stores_private_file_hashes
+                  and not stores_source_rows
+                  and not stores_row_values
+                  and not stores_numeric_totals
+                  and not stores_partner_names
+                  and not creates_import_runs
+                  and not creates_import_batches
+                  and not creates_import_lines
+                  and not can_import_now
+                  and not can_clear_freshness_gate
+                  and not can_publish_reports
+                  and not can_post_journals
+                  and not automatic_fetch_enabled
+            ),
+            (
+                select count(*)::int
+                from selected_profile
+                where allow_odoo_journal_posting
+                   or current_dataset_can_clear_freshness_gate
+                   or current_dataset_can_post_journals
+                   or current_dataset_ready_for_guarded_import_review
+            )
         """,
     )
     external_questions_result = docker_psql(
@@ -2423,6 +3210,23 @@ def collect_runtime(root: Path) -> dict:
                   and not access.perm_write
                   and not access.perm_unlink
             ),
+            (
+                select count(*)::int
+                from ir_model_fields
+                where model = 'l10n_am.external.private.export.receipt'
+                  and name in (
+                    'private_evidence_directory_status',
+                    'private_evidence_directory_next_action_code',
+                    'private_evidence_directory_exists',
+                    'private_evidence_directory_is_directory',
+                    'private_evidence_directory_gitignored',
+                    'private_evidence_directory_file_count',
+                    'canonical_trial_balance_candidate_count',
+                    'canonical_general_ledger_candidate_count',
+                    'canonical_pair_candidate_ready',
+                    'private_evidence_directory_command'
+                  )
+            ),
             (select count(*)::int from l10n_am_external_private_export_receipt where active),
             (
                 select count(*)::int
@@ -2446,6 +3250,21 @@ def collect_runtime(root: Path) -> dict:
                   and missing_file_count = 2
                   and header_ready_count = 0
                   and sample_ready_count = 0
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_private_export_receipt
+                where dataset_owner = 'Armosphera LLC'
+                  and private_evidence_directory_status = 'waiting_for_canonical_pair_files'
+                  and private_evidence_directory_next_action_code = 'place_canonical_private_exports'
+                  and private_evidence_directory_exists
+                  and private_evidence_directory_is_directory
+                  and private_evidence_directory_gitignored
+                  and private_evidence_directory_file_count = 0
+                  and canonical_trial_balance_candidate_count = 0
+                  and canonical_general_ledger_candidate_count = 0
+                  and not canonical_pair_candidate_ready
+                  and private_evidence_directory_command ilike '%armosphera-llc-tb-gl%'
             ),
             (
                 select count(*)::int
@@ -2645,6 +3464,23 @@ def collect_runtime(root: Path) -> dict:
                   and not access.perm_write
                   and not access.perm_unlink
             ),
+            (
+                select count(*)::int
+                from ir_model_fields field
+                join ir_model model on model.id = field.model_id
+                where model.model = 'l10n_am.external.private.export.handoff.line'
+                  and field.name in (
+                    'private_evidence_directory_status',
+                    'private_evidence_directory_next_action_code',
+                    'private_evidence_directory_exists',
+                    'private_evidence_directory_is_directory',
+                    'private_evidence_directory_gitignored',
+                    'private_evidence_directory_file_count',
+                    'canonical_trial_balance_candidate_count',
+                    'canonical_general_ledger_candidate_count',
+                    'canonical_pair_candidate_ready'
+                  )
+            ),
             (select count(*)::int from l10n_am_external_private_export_handoff_line),
             (
                 select count(*)::int
@@ -2683,6 +3519,20 @@ def collect_runtime(root: Path) -> dict:
                   and canonical_export_request_id is not null
                   and profile_id is not null
                   and pair_line_id is not null
+            ),
+            (
+                select count(*)::int
+                from l10n_am_external_private_export_handoff_line
+                where dataset_owner = 'Armosphera LLC'
+                  and private_evidence_directory_status = 'waiting_for_canonical_pair_files'
+                  and private_evidence_directory_next_action_code = 'place_canonical_private_exports'
+                  and private_evidence_directory_exists
+                  and private_evidence_directory_is_directory
+                  and private_evidence_directory_gitignored
+                  and private_evidence_directory_file_count = 0
+                  and canonical_trial_balance_candidate_count = 0
+                  and canonical_general_ledger_candidate_count = 0
+                  and not canonical_pair_candidate_ready
             ),
             (
                 select count(*)::int
@@ -3682,6 +4532,1065 @@ def collect_runtime(root: Path) -> dict:
             ), '')
         """,
     )
+    operator_goal_recommended_answer_result = docker_psql(
+        root,
+        """
+        select
+            (
+                select count(*)::int
+                from ir_model
+                where model = 'l10n_am_oc.goal.recommended.answer'
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model = 'l10n_am_oc.goal.recommended.answer'
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model = 'l10n_am_oc.goal.recommended.answer'
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am_oc.goal.recommended.answer'
+                  and access.perm_read
+                  and not access.perm_write
+                  and not access.perm_create
+                  and not access.perm_unlink
+            ),
+            (select count(*)::int from l10n_am_oc_goal_recommended_answer),
+            (
+                select count(*)::int
+                from l10n_am_oc_goal_recommended_answer
+                where recommended_answer_filled
+                  and length(trim(coalesce(recommended_answer, ''))) > 0
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_goal_recommended_answer
+                where safe_evidence_statuses
+                  and evidence_missing_count = 0
+            ),
+            coalesce((select sum(evidence_gate_count)::text from l10n_am_oc_goal_recommended_answer), '0'),
+            coalesce((select sum(evidence_pass_count)::text from l10n_am_oc_goal_recommended_answer), '0'),
+            coalesce((select sum(evidence_missing_count)::text from l10n_am_oc_goal_recommended_answer), '0'),
+            (
+                select count(*)::int
+                from l10n_am_oc_goal_recommended_answer
+                where production_blocker_count > 0
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_goal_recommended_answer
+                where key in (
+                    'odoo_base_and_latest_channel',
+                    'separate_updateable_localization',
+                    'addable_module_scope',
+                    'armenian_numbered_chart',
+                    'ai_copilot_path',
+                    'rag_source_policy',
+                    'hayhashvapah_taxservice_connector',
+                    'external_finance_substitute_accounting',
+                    'armosphera_first_dataset',
+                    'private_evidence_and_answer_storage',
+                    'samstep74_armosphera_product_research',
+                    'production_go_no_go'
+                )
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_goal_recommended_answer
+                where key = 'ai_copilot_path'
+                  and answer_status = 'development_answer_accepted_activation_blocked'
+                  and recommended_answer ilike '%%ATE-2%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_goal_recommended_answer
+                where key = 'rag_source_policy'
+                  and answer_status = 'metadata_only_answer_accepted_crawl_blocked'
+                  and recommended_answer ilike '%%arlis.am%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_goal_recommended_answer
+                where key = 'hayhashvapah_taxservice_connector'
+                  and answer_status = 'contract_review_ready_runtime_blocked'
+                  and recommended_answer ilike '%%Tax Service%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_goal_recommended_answer
+                where key = 'armosphera_first_dataset'
+                  and residual_gate = 'external_finance_reporting_readiness_gate'
+                  and recommended_answer ilike '%%Armosphera LLC%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_goal_recommended_answer
+                where key = 'production_go_no_go'
+                  and answer_status = 'not_complete_production_blocked'
+                  and production_blocker_count = 9
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_goal_recommended_answer
+                where coalesce(stores_private_evidence, false)
+                   or coalesce(stores_private_receipt_values, false)
+                   or coalesce(stores_source_rows, false)
+                   or coalesce(stores_amounts, false)
+                   or coalesce(stores_credentials, false)
+                   or coalesce(stores_certificates, false)
+                   or coalesce(stores_private_keys, false)
+                   or coalesce(creates_odoo_record, false)
+                   or coalesce(clears_owner_gate, false)
+                   or coalesce(approves_chart, false)
+                   or coalesce(approves_tax_mapping, false)
+                   or coalesce(imports_files, false)
+                   or coalesce(posts_journals, false)
+                   or coalesce(files_tax_returns, false)
+                   or coalesce(signs_or_submits_einvoices, false)
+                   or coalesce(calls_taxservice, false)
+                   or coalesce(calls_external_services, false)
+                   or coalesce(crawls_sources, false)
+                   or coalesce(indexes_sources, false)
+                   or coalesce(calls_ai_models, false)
+                   or coalesce(production_ready, false)
+            ),
+            coalesce((
+                select string_agg(key || ':' || answer_status, ',' order by sequence)
+                from l10n_am_oc_goal_recommended_answer
+            ), '')
+        """,
+    )
+    operator_recommended_answer_review_queue_result = docker_psql(
+        root,
+        """
+        select
+            (
+                select count(*)::int
+                from ir_model
+                where model = 'l10n_am_oc.recommended.answer.review.queue'
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model = 'l10n_am_oc.recommended.answer.review.queue'
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model = 'l10n_am_oc.recommended.answer.review.queue'
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am_oc.recommended.answer.review.queue'
+                  and access.perm_read
+                  and not access.perm_write
+                  and not access.perm_create
+                  and not access.perm_unlink
+            ),
+            (select count(*)::int from l10n_am_oc_recommended_answer_review_queue),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where recommended_review_ready
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where requires_regulated_approval
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where requires_private_tb_gl_evidence
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where requires_contract_review
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where metadata_only
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where decision_board_id is not null
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where remaining_blocker_id is not null
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where private_receipt_status_id is not null
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where receipt_ready
+            ),
+            coalesce((select sum(evidence_gate_count)::text from l10n_am_oc_recommended_answer_review_queue), '0'),
+            coalesce((select sum(evidence_pass_count)::text from l10n_am_oc_recommended_answer_review_queue), '0'),
+            coalesce((select sum(evidence_missing_count)::text from l10n_am_oc_recommended_answer_review_queue), '0'),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where key = 'armenian_numbered_chart'
+                  and review_status = 'waiting_regulated_approval'
+                  and private_receipt_status_id is not null
+                  and not receipt_ready
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where key = 'hayhashvapah_taxservice_connector'
+                  and review_status = 'waiting_contract_security_review'
+                  and requires_contract_review
+                  and decision_key = 'hayhashvapah_mcp_connector_contract'
+                  and private_receipt_status_id is not null
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where key = 'armosphera_first_dataset'
+                  and review_status = 'waiting_private_tb_gl_evidence'
+                  and requires_private_tb_gl_evidence
+                  and residual_gate = 'external_finance_reporting_readiness_gate'
+                  and private_receipt_status_id is not null
+                  and not receipt_ready
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where key = 'armosphera_first_dataset'
+                  and selected_current_dataset_bridge_ready
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where key = 'armosphera_first_dataset'
+                  and selected_source_profile_id is not null
+                  and selected_private_export_receipt_id is not null
+                  and selected_canonical_export_request_id is not null
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where key = 'armosphera_first_dataset'
+                  and current_dataset_owner = 'Armosphera LLC'
+                  and current_dataset_receipt_status = 'waiting_for_private_exports'
+                  and current_dataset_next_action_code = 'export_canonical_pair'
+                  and current_dataset_required_file_count = 2
+                  and current_dataset_supplied_file_count = 0
+                  and current_dataset_missing_file_count = 2
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where key = 'armosphera_first_dataset'
+                  and current_dataset_request_line_count = 2
+                  and current_dataset_trial_balance_line_count = 1
+                  and current_dataset_general_ledger_line_count = 1
+                  and current_dataset_pending_file_line_count = 2
+                  and current_dataset_unsafe_line_count = 0
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where key != 'armosphera_first_dataset'
+                  and selected_source_profile_id is not null
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where unsafe_selected_current_dataset_bridge
+                   or current_dataset_can_clear_freshness_gate
+                   or current_dataset_can_post_journals
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where key = 'production_go_no_go'
+                  and review_status = 'not_complete_production_blocked'
+                  and production_blocker_count = 9
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where can_clear_gate_from_queue
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where production_ready
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_recommended_answer_review_queue
+                where coalesce(stores_answer_body, false)
+                   or coalesce(stores_private_evidence, false)
+                   or coalesce(stores_private_receipt_values, false)
+                   or coalesce(stores_source_rows, false)
+                   or coalesce(stores_amounts, false)
+                   or coalesce(stores_credentials, false)
+                   or coalesce(stores_certificates, false)
+                   or coalesce(stores_private_keys, false)
+                   or coalesce(creates_odoo_record, false)
+                   or coalesce(clears_owner_gate, false)
+                   or coalesce(approves_chart, false)
+                   or coalesce(approves_tax_mapping, false)
+                   or coalesce(imports_files, false)
+                   or coalesce(publishes_reports, false)
+                   or coalesce(posts_journals, false)
+                   or coalesce(files_tax_returns, false)
+                   or coalesce(signs_or_submits_einvoices, false)
+                   or coalesce(calls_taxservice, false)
+                   or coalesce(calls_external_services, false)
+                   or coalesce(crawls_sources, false)
+                   or coalesce(indexes_sources, false)
+                   or coalesce(calls_ai_models, false)
+            ),
+            coalesce((
+                select string_agg(key || ':' || review_status, ',' order by sequence)
+                from l10n_am_oc_recommended_answer_review_queue
+            ), '')
+        """,
+    )
+    operator_objective_completion_gap_result = docker_psql(
+        root,
+        """
+        select
+            (
+                select count(*)::int
+                from ir_model
+                where model = 'l10n_am_oc.objective.completion.gap'
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model = 'l10n_am_oc.objective.completion.gap'
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model = 'l10n_am_oc.objective.completion.gap'
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am_oc.objective.completion.gap'
+                  and access.perm_read
+                  and not access.perm_write
+                  and not access.perm_create
+                  and not access.perm_unlink
+            ),
+            (select count(*)::int from l10n_am_oc_objective_completion_gap),
+            (
+                select count(*)::int
+                from l10n_am_oc_objective_completion_gap
+                where completion_status = 'complete_for_development'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_objective_completion_gap
+                where completion_status = 'development_ready_production_blocked'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_objective_completion_gap
+                where completion_status = 'incomplete'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_objective_completion_gap
+                where safe_evidence_statuses
+                  and development_complete
+                  and proof_gate_pass_count = proof_gate_count
+            ),
+            coalesce((select sum(proof_gate_count)::text from l10n_am_oc_objective_completion_gap), '0'),
+            coalesce((select sum(proof_gate_pass_count)::text from l10n_am_oc_objective_completion_gap), '0'),
+            coalesce((select sum(production_blocker_gate_count)::text from l10n_am_oc_objective_completion_gap), '0'),
+            coalesce((select sum(active_production_blocker_count)::text from l10n_am_oc_objective_completion_gap), '0'),
+            (
+                select count(*)::int
+                from l10n_am_oc_objective_completion_gap
+                where key in (
+                    'latest_odoo_community_and_addable_modules',
+                    'separate_updateable_localization_modules',
+                    'development_installation',
+                    'armenian_numbered_chart_replacement',
+                    'tax_einvoice_hayhashvapah_taxservice',
+                    'community_rag_ai_copilot',
+                    'armenian_rag_source_plan',
+                    'external_tb_gl_source_of_record',
+                    'reference_localization_and_product_research',
+                    'recommended_questions_and_answers',
+                    'completion_handoff_and_blocker_evidence'
+                )
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_objective_completion_gap
+                where key = 'armenian_numbered_chart_replacement'
+                  and completion_status = 'development_ready_production_blocked'
+                  and active_production_blocker_count = 1
+                  and production_blocker_gate_text ilike '%%chart_accountant_approval_gate=blocked%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_objective_completion_gap
+                where key = 'tax_einvoice_hayhashvapah_taxservice'
+                  and completion_status = 'development_ready_production_blocked'
+                  and active_production_blocker_count = 1
+                  and production_blocker_gate_text ilike '%%tax_report_cpa_approval_gate=blocked%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_objective_completion_gap
+                where key = 'external_tb_gl_source_of_record'
+                  and completion_status = 'development_ready_production_blocked'
+                  and active_production_blocker_count = 7
+                  and production_blocker_gate_text ilike '%%external_finance_reporting_readiness_gate=blocked%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_objective_completion_gap
+                where key = 'completion_handoff_and_blocker_evidence'
+                  and completion_status = 'development_ready_production_blocked'
+                  and active_production_blocker_count = 9
+                  and production_blocker_gate_text ilike '%%chart_accountant_approval_gate=blocked%%'
+                  and production_blocker_gate_text ilike '%%tax_report_cpa_approval_gate=blocked%%'
+                  and production_blocker_gate_text ilike '%%external_finance_trend_gate=blocked%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_objective_completion_gap
+                where coalesce(stores_private_evidence, false)
+                   or coalesce(stores_private_receipt_values, false)
+                   or coalesce(stores_source_rows, false)
+                   or coalesce(stores_amounts, false)
+                   or coalesce(stores_credentials, false)
+                   or coalesce(stores_certificates, false)
+                   or coalesce(stores_private_keys, false)
+                   or coalesce(creates_odoo_record, false)
+                   or coalesce(clears_owner_gate, false)
+                   or coalesce(approves_chart, false)
+                   or coalesce(approves_tax_mapping, false)
+                   or coalesce(imports_files, false)
+                   or coalesce(publishes_reports, false)
+                   or coalesce(posts_journals, false)
+                   or coalesce(files_tax_returns, false)
+                   or coalesce(signs_or_submits_einvoices, false)
+                   or coalesce(calls_taxservice, false)
+                   or coalesce(calls_external_services, false)
+                   or coalesce(crawls_sources, false)
+                   or coalesce(indexes_sources, false)
+                   or coalesce(calls_ai_models, false)
+                   or coalesce(production_ready, false)
+            ),
+            coalesce((
+                select string_agg(key || ':' || completion_status, ',' order by sequence)
+                from l10n_am_oc_objective_completion_gap
+            ), '')
+        """,
+    )
+    operator_remaining_blocker_resolution_result = docker_psql(
+        root,
+        """
+        select
+            (
+                select count(*)::int
+                from ir_model
+                where model = 'l10n_am_oc.remaining.blocker.resolution'
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model = 'l10n_am_oc.remaining.blocker.resolution'
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model = 'l10n_am_oc.remaining.blocker.resolution'
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am_oc.remaining.blocker.resolution'
+                  and access.perm_read
+                  and not access.perm_write
+                  and not access.perm_create
+                  and not access.perm_unlink
+            ),
+            (select count(*)::int from l10n_am_oc_remaining_blocker_resolution),
+            (
+                select count(*)::int
+                from l10n_am_oc_remaining_blocker_resolution
+                where current_status = 'blocked'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_remaining_blocker_resolution
+                where ready_for_operator_handoff
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_remaining_blocker_resolution
+                where coalesce(regulated_approval_required, false)
+                  and not coalesce(private_data_required, false)
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_remaining_blocker_resolution
+                where coalesce(private_data_required, false)
+                  and not coalesce(regulated_approval_required, false)
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_remaining_blocker_resolution
+                where can_be_answered_by_sam_delegated_recommendation
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_remaining_blocker_resolution
+                where can_clear_without_private_or_regulated_approval
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_remaining_blocker_resolution
+                where production_ready
+            ),
+            coalesce((select sum(required_private_evidence_count)::text from l10n_am_oc_remaining_blocker_resolution), '0'),
+            coalesce((select sum(public_artifact_count)::text from l10n_am_oc_remaining_blocker_resolution), '0'),
+            coalesce((select sum(odoo_action_count)::text from l10n_am_oc_remaining_blocker_resolution), '0'),
+            coalesce((select sum(forbidden_action_count)::text from l10n_am_oc_remaining_blocker_resolution), '0'),
+            (
+                select count(*)::int
+                from l10n_am_oc_remaining_blocker_resolution
+                where gate_name in (
+                    'chart_accountant_approval_gate',
+                    'tax_report_cpa_approval_gate',
+                    'external_finance_freshness_gate',
+                    'external_finance_reporting_readiness_gate',
+                    'external_finance_statement_consumer_gate',
+                    'external_finance_balance_sheet_presentation_gate',
+                    'external_finance_analysis_metric_gate',
+                    'external_finance_ratio_gate',
+                    'external_finance_trend_gate'
+                )
+                  and gate_name = verification_gate_to_clear
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_remaining_blocker_resolution
+                where gate_name = 'chart_accountant_approval_gate'
+                  and category = 'accountant_chart_approval'
+                  and coalesce(regulated_approval_required, false)
+                  and not coalesce(private_data_required, false)
+                  and required_private_evidence_text ilike '%%signed accountant review reference%%'
+                  and forbidden_until_cleared_text ilike '%%create production accounts%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_remaining_blocker_resolution
+                where gate_name = 'tax_report_cpa_approval_gate'
+                  and category = 'cpa_tax_einvoice_approval'
+                  and coalesce(regulated_approval_required, false)
+                  and not coalesce(private_data_required, false)
+                  and required_private_evidence_text ilike '%%TaxService/HayHashvapah adapter%%'
+                  and forbidden_until_cleared_text ilike '%%sign or submit e-invoices%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_remaining_blocker_resolution
+                where category = 'private_external_tb_gl_data'
+                  and coalesce(private_data_required, false)
+                  and not coalesce(regulated_approval_required, false)
+                  and required_private_evidence_count = 8
+                  and odoo_actions_or_views_text ilike '%%paired TB/GL import-for-review wizard%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_remaining_blocker_resolution
+                where coalesce(stores_private_evidence, false)
+                   or coalesce(stores_private_receipt_values, false)
+                   or coalesce(stores_source_rows, false)
+                   or coalesce(stores_amounts, false)
+                   or coalesce(stores_credentials, false)
+                   or coalesce(stores_certificates, false)
+                   or coalesce(stores_private_keys, false)
+                   or coalesce(creates_odoo_record, false)
+                   or coalesce(clears_owner_gate, false)
+                   or coalesce(approves_chart, false)
+                   or coalesce(approves_tax_mapping, false)
+                   or coalesce(imports_files, false)
+                   or coalesce(publishes_reports, false)
+                   or coalesce(posts_journals, false)
+                   or coalesce(files_tax_returns, false)
+                   or coalesce(signs_or_submits_einvoices, false)
+                   or coalesce(calls_taxservice, false)
+                   or coalesce(calls_external_services, false)
+                   or coalesce(crawls_sources, false)
+                   or coalesce(indexes_sources, false)
+                   or coalesce(calls_ai_models, false)
+                   or coalesce(can_be_answered_by_sam_delegated_recommendation, false)
+                   or coalesce(can_clear_without_private_or_regulated_approval, false)
+                   or coalesce(production_ready, false)
+            ),
+            coalesce((
+                select string_agg(gate_name || ':' || current_status, ',' order by sequence)
+                from l10n_am_oc_remaining_blocker_resolution
+            ), '')
+        """,
+    )
+    operator_production_cutover_rehearsal_queue_result = docker_psql(
+        root,
+        """
+        select
+            (
+                select count(*)::int
+                from ir_model
+                where model = 'l10n_am_oc.production.cutover.rehearsal.queue'
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model = 'l10n_am_oc.production.cutover.rehearsal.queue'
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model = 'l10n_am_oc.production.cutover.rehearsal.queue'
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am_oc.production.cutover.rehearsal.queue'
+                  and access.perm_read
+                  and not access.perm_write
+                  and not access.perm_create
+                  and not access.perm_unlink
+            ),
+            (select count(*)::int from l10n_am_oc_production_cutover_rehearsal_queue),
+            (
+                select count(*)::int
+                from l10n_am_oc_production_cutover_rehearsal_queue
+                where rehearsal_status = 'safe_now_public_refresh'
+                  and phase_key = 'public_evidence_freeze'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_production_cutover_rehearsal_queue
+                where requires_regulated_approval
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_production_cutover_rehearsal_queue
+                where requires_private_tb_gl_evidence
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_production_cutover_rehearsal_queue
+                where phase_key = 'final_completion_audit'
+            ),
+            coalesce((select sum(command_template_count)::text from l10n_am_oc_production_cutover_rehearsal_queue), '0'),
+            coalesce((select sum(safe_now_command_count)::text from l10n_am_oc_production_cutover_rehearsal_queue), '0'),
+            coalesce((select sum(post_approval_action_count)::text from l10n_am_oc_production_cutover_rehearsal_queue), '0'),
+            coalesce((select sum(negative_control_count)::text from l10n_am_oc_production_cutover_rehearsal_queue), '0'),
+            coalesce((select sum(public_refresh_command_count)::text from l10n_am_oc_production_cutover_rehearsal_queue), '0'),
+            (
+                select count(*)::int
+                from l10n_am_oc_production_cutover_rehearsal_queue
+                where can_execute_now
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_production_cutover_rehearsal_queue
+                where can_clear_gates
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_production_cutover_rehearsal_queue
+                where production_ready
+            ),
+            coalesce((select max(remaining_blocker_count)::text from l10n_am_oc_production_cutover_rehearsal_queue), '0'),
+            coalesce((select max(chart_blocker_count)::text from l10n_am_oc_production_cutover_rehearsal_queue), '0'),
+            coalesce((select max(tax_blocker_count)::text from l10n_am_oc_production_cutover_rehearsal_queue), '0'),
+            coalesce((select max(external_data_blocker_count)::text from l10n_am_oc_production_cutover_rehearsal_queue), '0'),
+            coalesce((select max(ready_private_receipt_bundle_count)::text from l10n_am_oc_production_cutover_rehearsal_queue), '0'),
+            coalesce((select max(missing_evidence_slot_count)::text from l10n_am_oc_production_cutover_rehearsal_queue), '0'),
+            (
+                select count(*)::int
+                from l10n_am_oc_production_cutover_rehearsal_queue
+                where phase_key in (
+                    'public_evidence_freeze',
+                    'accountant_chart_activation_review',
+                    'cpa_src_tax_einvoice_review',
+                    'private_armosphera_tb_gl_preflight',
+                    'community_rag_policy_review',
+                    'final_completion_audit'
+                )
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_production_cutover_rehearsal_queue
+                where phase_key = 'accountant_chart_activation_review'
+                  and requires_regulated_approval
+                  and blocker_gate_name = 'chart_accountant_approval_gate'
+                  and private_review_runbook_id is not null
+                  and remaining_blocker_id is not null
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_production_cutover_rehearsal_queue
+                where phase_key = 'cpa_src_tax_einvoice_review'
+                  and requires_regulated_approval
+                  and blocker_gate_name = 'tax_report_cpa_approval_gate'
+                  and private_review_runbook_id is not null
+                  and remaining_blocker_id is not null
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_production_cutover_rehearsal_queue
+                where phase_key = 'private_armosphera_tb_gl_preflight'
+                  and requires_private_tb_gl_evidence
+                  and bundle_id = 'armosphera_current_tb_gl_bundle'
+                  and private_review_runbook_id is not null
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_production_cutover_rehearsal_queue
+                where phase_key = 'community_rag_policy_review'
+                  and not calls_ai_models
+                  and not crawls_sources
+                  and not indexes_sources
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_production_cutover_rehearsal_queue
+                where coalesce(stores_private_evidence, false)
+                   or coalesce(stores_private_receipt_values, false)
+                   or coalesce(stores_source_rows, false)
+                   or coalesce(stores_amounts, false)
+                   or coalesce(stores_credentials, false)
+                   or coalesce(stores_certificates, false)
+                   or coalesce(stores_private_keys, false)
+                   or coalesce(runs_commands, false)
+                   or coalesce(inspects_private_directories, false)
+                   or coalesce(creates_odoo_records, false)
+                   or coalesce(clears_owner_gates, false)
+                   or coalesce(approves_chart, false)
+                   or coalesce(approves_tax_mapping, false)
+                   or coalesce(imports_files, false)
+                   or coalesce(publishes_reports, false)
+                   or coalesce(posts_journals, false)
+                   or coalesce(files_tax_returns, false)
+                   or coalesce(signs_or_submits_einvoices, false)
+                   or coalesce(calls_taxservice, false)
+                   or coalesce(calls_external_services, false)
+                   or coalesce(crawls_sources, false)
+                   or coalesce(indexes_sources, false)
+                   or coalesce(calls_ai_models, false)
+                   or coalesce(can_clear_gates, false)
+                   or coalesce(production_ready, false)
+            ),
+            coalesce((
+                select string_agg(phase_key || ':' || rehearsal_status, ',' order by sequence)
+                from l10n_am_oc_production_cutover_rehearsal_queue
+            ), '')
+        """,
+    )
+    operator_public_evidence_freeze_command_result = docker_psql(
+        root,
+        """
+        select
+            (
+                select count(*)::int
+                from ir_model
+                where model = 'l10n_am_oc.public.evidence.freeze.command'
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model = 'l10n_am_oc.public.evidence.freeze.command'
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model = 'l10n_am_oc.public.evidence.freeze.command'
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am_oc.public.evidence.freeze.command'
+                  and access.perm_read
+                  and not access.perm_write
+                  and not access.perm_create
+                  and not access.perm_unlink
+            ),
+            (select count(*)::int from l10n_am_oc_public_evidence_freeze_command),
+            (
+                select count(*)::int
+                from l10n_am_oc_public_evidence_freeze_command
+                where phase_key = 'public_evidence_freeze'
+                  and phase_id is not null
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_public_evidence_freeze_command
+                where command_kind = 'safe_command'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_public_evidence_freeze_command
+                where execution_status = 'safe_now_template'
+                  and can_execute_now
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_public_evidence_freeze_command
+                where expected_json_path like 'docs/%.json'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_public_evidence_freeze_command
+                where expected_markdown_path like 'docs/%.md'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_public_evidence_freeze_command
+                where command_key = 'refresh_sync_check'
+                  and expected_json_path = 'docs/odoo-armenia-sync-check-latest.json'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_public_evidence_freeze_command
+                where command_key = 'refresh_production_cutover_rehearsal'
+                  and expected_markdown_path = 'docs/odoo-armenia-production-cutover-rehearsal-latest.md'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_public_evidence_freeze_command
+                where coalesce(requires_private_or_regulated_evidence, false)
+                   or coalesce(requires_private_evidence, false)
+                   or coalesce(requires_regulated_approval, false)
+                   or coalesce(stores_private_evidence, false)
+                   or coalesce(stores_private_receipt_values, false)
+                   or coalesce(stores_source_rows, false)
+                   or coalesce(stores_amounts, false)
+                   or coalesce(stores_credentials, false)
+                   or coalesce(stores_certificates, false)
+                   or coalesce(stores_private_keys, false)
+                   or coalesce(runs_commands, false)
+                   or coalesce(inspects_private_directories, false)
+                   or coalesce(creates_odoo_records, false)
+                   or coalesce(clears_owner_gates, false)
+                   or coalesce(approves_chart, false)
+                   or coalesce(approves_tax_mapping, false)
+                   or coalesce(imports_files, false)
+                   or coalesce(publishes_reports, false)
+                   or coalesce(posts_journals, false)
+                   or coalesce(files_tax_returns, false)
+                   or coalesce(signs_or_submits_einvoices, false)
+                   or coalesce(calls_taxservice, false)
+                   or coalesce(calls_external_services, false)
+                   or coalesce(crawls_sources, false)
+                   or coalesce(indexes_sources, false)
+                   or coalesce(calls_ai_models, false)
+                   or coalesce(can_clear_gates, false)
+                   or coalesce(production_ready, false)
+            ),
+            coalesce((
+                select string_agg(command_key, ',' order by sequence)
+                from l10n_am_oc_public_evidence_freeze_command
+            ), '')
+        """,
+    )
+    operator_post_approval_cutover_action_result = docker_psql(
+        root,
+        """
+        select
+            (
+                select count(*)::int
+                from ir_model
+                where model = 'l10n_am_oc.post.approval.cutover.action'
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model = 'l10n_am_oc.post.approval.cutover.action'
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model = 'l10n_am_oc.post.approval.cutover.action'
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am_oc.post.approval.cutover.action'
+                  and access.perm_read
+                  and not access.perm_write
+                  and not access.perm_create
+                  and not access.perm_unlink
+            ),
+            (select count(*)::int from l10n_am_oc_post_approval_cutover_action),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where phase_id is not null
+                  and phase_key <> 'public_evidence_freeze'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where action_status = 'blocked_until_evidence'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where action_kind = 'odoo_action'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where action_kind = 'operator_action'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where action_kind = 'private_command_template'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where action_kind = 'safe_command_after_evidence'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where requires_private_or_regulated_evidence
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where requires_private_evidence
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where requires_regulated_approval
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where requires_final_audit
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where can_execute_now
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where can_clear_gates
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where production_ready
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where phase_key = 'accountant_chart_activation_review'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where phase_key = 'cpa_src_tax_einvoice_review'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where phase_key = 'private_armosphera_tb_gl_preflight'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where phase_key = 'community_rag_policy_review'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where phase_key = 'final_completion_audit'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where action_key = 'taxservice_hayhashvapah_sandbox_review'
+                  and action_text ilike '%HayHashvapah%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where action_key = 'armosphera_private_preflight_after_exports'
+                  and action_text ilike '%private drop zone%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_post_approval_cutover_action
+                where coalesce(stores_private_evidence, false)
+                   or coalesce(stores_private_receipt_values, false)
+                   or coalesce(stores_source_rows, false)
+                   or coalesce(stores_amounts, false)
+                   or coalesce(stores_credentials, false)
+                   or coalesce(stores_certificates, false)
+                   or coalesce(stores_private_keys, false)
+                   or coalesce(runs_commands, false)
+                   or coalesce(inspects_private_directories, false)
+                   or coalesce(creates_odoo_records, false)
+                   or coalesce(clears_owner_gates, false)
+                   or coalesce(approves_chart, false)
+                   or coalesce(approves_tax_mapping, false)
+                   or coalesce(imports_files, false)
+                   or coalesce(publishes_reports, false)
+                   or coalesce(posts_journals, false)
+                   or coalesce(files_tax_returns, false)
+                   or coalesce(signs_or_submits_einvoices, false)
+                   or coalesce(calls_taxservice, false)
+                   or coalesce(calls_external_services, false)
+                   or coalesce(crawls_sources, false)
+                   or coalesce(indexes_sources, false)
+                   or coalesce(calls_ai_models, false)
+                   or coalesce(can_execute_now, false)
+                   or coalesce(can_clear_gates, false)
+                   or coalesce(production_ready, false)
+            ),
+            coalesce((
+                select string_agg(action_key, ',' order by sequence)
+                from l10n_am_oc_post_approval_cutover_action
+            ), '')
+        """,
+    )
     operator_evidence_handoff_result = docker_psql(
         root,
         """
@@ -3736,6 +5645,614 @@ def collect_runtime(root: Path) -> dict:
                 from l10n_am_oc_evidence_handoff
                 group by handoff_status
             ) status_counts), '')
+        """,
+    )
+    operator_private_review_receipt_status_result = docker_psql(
+        root,
+        """
+        select
+            (
+                select count(*)::int
+                from ir_model
+                where model = 'l10n_am_oc.private.review.receipt.status'
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model = 'l10n_am_oc.private.review.receipt.status'
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model = 'l10n_am_oc.private.review.receipt.status'
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am_oc.private.review.receipt.status'
+                  and access.perm_read
+                  and not access.perm_write
+                  and not access.perm_create
+                  and not access.perm_unlink
+            ),
+            (
+                select count(*)::int
+                from ir_model
+                where model in (
+                    'l10n_am_oc.private.review.receipt.intake',
+                    'l10n_am_oc.private.review.receipt.intake.line',
+                    'l10n_am_oc.private.review.receipt.intake.wizard'
+                )
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model in (
+                    'l10n_am_oc.private.review.receipt.intake',
+                    'l10n_am_oc.private.review.receipt.intake.line',
+                    'l10n_am_oc.private.review.receipt.intake.wizard'
+                )
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model in (
+                    'l10n_am_oc.private.review.receipt.intake',
+                    'l10n_am_oc.private.review.receipt.intake.wizard'
+                )
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model in (
+                    'l10n_am_oc.private.review.receipt.intake',
+                    'l10n_am_oc.private.review.receipt.intake.line',
+                    'l10n_am_oc.private.review.receipt.intake.wizard'
+                )
+                  and access.perm_read
+                  and access.perm_create
+                  and not access.perm_unlink
+                  and (
+                    model.model = 'l10n_am_oc.private.review.receipt.intake.wizard'
+                    or not access.perm_write
+                  )
+            ),
+            (select count(*)::int from l10n_am_oc_private_review_receipt_intake),
+            (select count(*)::int from l10n_am_oc_private_review_receipt_intake_line),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_receipt_intake
+                where source_kind = 'operator_supplied'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_receipt_intake
+                where validation_status = 'ready_for_public_sync_review'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_receipt_intake
+                where coalesce(payload_stored, false)
+                   or coalesce(receipt_value_body_stored, false)
+                   or coalesce(stores_private_file_paths, false)
+                   or coalesce(stores_private_file_names, false)
+                   or coalesce(stores_private_hashes, false)
+                   or coalesce(stores_source_headers, false)
+                   or coalesce(stores_source_rows, false)
+                   or coalesce(stores_amounts_or_totals, false)
+                   or coalesce(stores_partner_names, false)
+                   or coalesce(stores_taxpayer_identifiers, false)
+                   or coalesce(stores_credentials, false)
+                   or coalesce(stores_certificates, false)
+                   or coalesce(stores_private_keys, false)
+                   or coalesce(imports_files, false)
+                   or coalesce(clears_owner_gates, false)
+                   or coalesce(approves_chart, false)
+                   or coalesce(approves_tax_mapping, false)
+                   or coalesce(files_tax_returns, false)
+                   or coalesce(signs_or_submits_einvoices, false)
+                   or coalesce(publishes_reports, false)
+                   or coalesce(posts_journals, false)
+                   or coalesce(calls_taxservice, false)
+                   or coalesce(calls_external_services, false)
+                   or coalesce(calls_ai_models, false)
+                   or coalesce(production_ready, false)
+                   or coalesce(can_clear_gate_from_validation_count, 0) != 0
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_receipt_intake_line
+                where coalesce(can_clear_gate_from_validation, false)
+            ),
+            (select count(*)::int from l10n_am_oc_private_review_receipt_status),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_receipt_status
+                where bundle_id in (
+                    'accountant_chart_approval_bundle',
+                    'cpa_src_tax_and_e_invoice_approval_bundle',
+                    'armosphera_current_tb_gl_bundle'
+                )
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_receipt_status
+                where bundle_id = 'accountant_chart_approval_bundle'
+                  and blocked_gate_count = 1
+                  and allowed_public_receipt_field_count = 20
+                  and private_evidence_location_template = 'private/accountant-chart-approval/'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_receipt_status
+                where bundle_id = 'cpa_src_tax_and_e_invoice_approval_bundle'
+                  and blocked_gate_count = 1
+                  and allowed_public_receipt_field_count = 21
+                  and private_evidence_location_template = 'private/cpa-src-tax-einvoice-approval/'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_receipt_status
+                where bundle_id = 'armosphera_current_tb_gl_bundle'
+                  and blocked_gate_count = 7
+                  and allowed_public_receipt_field_count = 22
+                  and private_evidence_location_template = 'private/armosphera-llc-tb-gl/'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_receipt_status
+                where public_validation_artifact_path is not null
+                  and public_validation_artifact_path != ''
+                  and public_validation_markdown_path is not null
+                  and public_validation_markdown_path != ''
+                  and public_validation_command_template ilike '%odoo_private_review_receipt_validate.py%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_receipt_status
+                where validation_route_status = 'import_pending'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_receipt_status
+                where bundle_id = 'armosphera_current_tb_gl_bundle'
+                  and public_validation_artifact_path = 'docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json'
+                  and public_validation_markdown_path = 'docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md'
+                  and public_validation_command_template ilike '%odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json%'
+                  and public_validation_command_template ilike '%odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json%'
+            ),
+            (select count(*)::int from l10n_am_oc_private_review_receipt_status where receipt_status = 'blank_waiting_for_private_review'),
+            (select count(*)::int from l10n_am_oc_private_review_receipt_status where validation_status = 'missing_receipt_values'),
+            coalesce((select sum(blocked_gate_count)::text from l10n_am_oc_private_review_receipt_status), '0'),
+            coalesce((select sum(allowed_public_receipt_field_count)::text from l10n_am_oc_private_review_receipt_status), '0'),
+            coalesce((select sum(provided_public_receipt_field_count)::text from l10n_am_oc_private_review_receipt_status), '0'),
+            coalesce((select sum(filled_public_receipt_field_count)::text from l10n_am_oc_private_review_receipt_status), '0'),
+            coalesce((select sum(missing_public_receipt_field_value_count)::text from l10n_am_oc_private_review_receipt_status), '0'),
+            coalesce((select sum(unknown_public_receipt_field_count)::text from l10n_am_oc_private_review_receipt_status), '0'),
+            coalesce((select sum(unsafe_key_count)::text from l10n_am_oc_private_review_receipt_status), '0'),
+            (select count(*)::int from l10n_am_oc_private_review_receipt_status where receipt_ready),
+            (select count(*)::int from l10n_am_oc_private_review_receipt_status where can_clear_gate_from_receipt),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_receipt_status
+                where coalesce(stores_private_file_paths, false)
+                   or coalesce(stores_private_file_names, false)
+                   or coalesce(stores_private_hashes, false)
+                   or coalesce(stores_source_rows, false)
+                   or coalesce(stores_amounts_or_totals, false)
+                   or coalesce(stores_credentials, false)
+                   or coalesce(stores_certificates, false)
+                   or coalesce(stores_private_keys, false)
+                   or coalesce(imports_files, false)
+                   or coalesce(clears_owner_gates, false)
+                   or coalesce(approves_chart, false)
+                   or coalesce(approves_tax_mapping, false)
+                   or coalesce(publishes_reports, false)
+                   or coalesce(posts_journals, false)
+                   or coalesce(calls_taxservice, false)
+                   or coalesce(calls_external_services, false)
+                   or coalesce(calls_ai_models, false)
+            ),
+            coalesce((
+                select string_agg(bundle_id || ':' || filled_public_receipt_field_count::text || '/' || allowed_public_receipt_field_count::text, ',' order by sequence)
+                from l10n_am_oc_private_review_receipt_status
+            ), '')
+        """,
+    )
+    operator_public_validation_artifact_queue_result = docker_psql(
+        root,
+        """
+        select
+            (
+                select count(*)::int
+                from ir_model
+                where model = 'l10n_am_oc.public.validation.artifact.queue'
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model = 'l10n_am_oc.public.validation.artifact.queue'
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model = 'l10n_am_oc.public.validation.artifact.queue'
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am_oc.public.validation.artifact.queue'
+                  and access.perm_read
+                  and not access.perm_write
+                  and not access.perm_create
+                  and not access.perm_unlink
+            ),
+            (select count(*)::int from l10n_am_oc_public_validation_artifact_queue),
+            (
+                select count(*)::int
+                from l10n_am_oc_public_validation_artifact_queue
+                where bundle_id in (
+                    'accountant_chart_approval_bundle',
+                    'cpa_src_tax_and_e_invoice_approval_bundle',
+                    'armosphera_current_tb_gl_bundle'
+                )
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_public_validation_artifact_queue
+                where artifact_route_status = 'loadable_public_artifact'
+                  and public_validation_artifact_path like 'docs/odoo-armenia-%.json'
+                  and public_validation_command_template ilike '%odoo_private_review_receipt_validate.py%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_public_validation_artifact_queue
+                where validation_route_status = 'import_pending'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_public_validation_artifact_queue
+                where bundle_id = 'armosphera_current_tb_gl_bundle'
+                  and public_validation_artifact_path = 'docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json'
+                  and public_validation_command_template ilike '%odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json%'
+            ),
+            coalesce((select sum(blocked_gate_count)::text from l10n_am_oc_public_validation_artifact_queue), '0'),
+            coalesce((select sum(allowed_public_receipt_field_count)::text from l10n_am_oc_public_validation_artifact_queue), '0'),
+            coalesce((select sum(filled_public_receipt_field_count)::text from l10n_am_oc_public_validation_artifact_queue), '0'),
+            coalesce((select sum(missing_public_receipt_field_value_count)::text from l10n_am_oc_public_validation_artifact_queue), '0'),
+            coalesce((select sum(unsafe_key_count)::text from l10n_am_oc_public_validation_artifact_queue), '0'),
+            (select count(*)::int from l10n_am_oc_public_validation_artifact_queue where receipt_ready),
+            (select count(*)::int from l10n_am_oc_public_validation_artifact_queue where can_clear_gate_from_receipt),
+            (
+                select count(*)::int
+                from l10n_am_oc_public_validation_artifact_queue
+                where coalesce(stores_private_file_paths, false)
+                   or coalesce(stores_private_file_names, false)
+                   or coalesce(stores_private_hashes, false)
+                   or coalesce(stores_source_rows, false)
+                   or coalesce(stores_amounts_or_totals, false)
+                   or coalesce(stores_credentials, false)
+                   or coalesce(stores_certificates, false)
+                   or coalesce(stores_private_keys, false)
+                   or coalesce(imports_files, false)
+                   or coalesce(clears_owner_gates, false)
+                   or coalesce(approves_chart, false)
+                   or coalesce(approves_tax_mapping, false)
+                   or coalesce(publishes_reports, false)
+                   or coalesce(posts_journals, false)
+                   or coalesce(calls_taxservice, false)
+                   or coalesce(calls_external_services, false)
+                   or coalesce(calls_ai_models, false)
+            ),
+            coalesce((
+                select string_agg(bundle_id || ':' || artifact_route_status, ',' order by sequence)
+                from l10n_am_oc_public_validation_artifact_queue
+            ), '')
+        """,
+    )
+    operator_private_evidence_placement_result = docker_psql(
+        root,
+        """
+        select
+            (
+                select count(*)::int
+                from ir_model
+                where model = 'l10n_am_oc.private.evidence.placement'
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model = 'l10n_am_oc.private.evidence.placement'
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model = 'l10n_am_oc.private.evidence.placement'
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am_oc.private.evidence.placement'
+                  and access.perm_read
+                  and not access.perm_write
+                  and not access.perm_create
+                  and not access.perm_unlink
+            ),
+            (select count(*)::int from l10n_am_oc_private_evidence_placement),
+            (
+                select count(distinct bundle_id)::int
+                from l10n_am_oc_private_evidence_placement
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where placement_status = 'waiting_for_private_evidence'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where placement_status = 'aggregate_receipt_ready'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where placement_status = 'unsafe_or_unknown_receipt_metadata'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where directory_ready
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where safe_private_directory_template
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where evidence_item_missing
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where approval_phrase_matches_required
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where ready_for_private_review
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where can_clear_gate_from_placement
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where regulated_approval_required
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where private_data_required
+            ),
+            coalesce((select sum(blocked_gate_count)::text from l10n_am_oc_private_evidence_placement), '0'),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where bundle_id = 'accountant_chart_approval_bundle'
+                  and private_evidence_location_template = 'private/accountant-chart-approval/'
+                  and blocked_gate_count = 1
+                  and evidence_key = 'approved_chart_source_file_or_signed_accountant_review_reference'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where bundle_id = 'cpa_src_tax_and_e_invoice_approval_bundle'
+                  and private_evidence_location_template = 'private/cpa-src-tax-einvoice-approval/'
+                  and blocked_gate_count = 1
+                  and evidence_key = 'taxservice_hayhashvapah_adapter_or_mcp_contract_review'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where bundle_id = 'armosphera_current_tb_gl_bundle'
+                  and private_evidence_location_template = 'private/armosphera-llc-tb-gl/'
+                  and blocked_gate_count = 7
+                  and evidence_key = 'current_closed_period_canonical_trial_balance_csv'
+                  and odoo_surfaces_text ilike '%%Daily TB/GL Pair Readiness%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_evidence_placement
+                where coalesce(stores_private_evidence, false)
+                   or coalesce(stores_private_receipt_values, false)
+                   or coalesce(stores_private_file_paths, false)
+                   or coalesce(stores_private_file_names, false)
+                   or coalesce(stores_private_hashes, false)
+                   or coalesce(stores_source_rows, false)
+                   or coalesce(stores_amounts_or_totals, false)
+                   or coalesce(stores_credentials, false)
+                   or coalesce(stores_certificates, false)
+                   or coalesce(stores_private_keys, false)
+                   or coalesce(imports_files, false)
+                   or coalesce(clears_owner_gates, false)
+                   or coalesce(approves_chart, false)
+                   or coalesce(approves_tax_mapping, false)
+                   or coalesce(files_tax_returns, false)
+                   or coalesce(signs_or_submits_einvoices, false)
+                   or coalesce(publishes_reports, false)
+                   or coalesce(posts_journals, false)
+                   or coalesce(calls_taxservice, false)
+                   or coalesce(calls_external_services, false)
+                   or coalesce(calls_ai_models, false)
+                   or coalesce(production_ready, false)
+            ),
+            coalesce((
+                select string_agg(placement_status || ':' || count::text, ',' order by placement_status)
+                from (
+                    select placement_status, count(*)::int
+                    from l10n_am_oc_private_evidence_placement
+                    group by placement_status
+                ) status_counts
+            ), '')
+        """,
+    )
+    operator_private_review_runbook_result = docker_psql(
+        root,
+        """
+        select
+            (
+                select count(*)::int
+                from ir_model
+                where model = 'l10n_am_oc.private.review.runbook'
+            ),
+            (
+                select count(*)::int
+                from ir_ui_view
+                where model = 'l10n_am_oc.private.review.runbook'
+            ),
+            (
+                select count(*)::int
+                from ir_act_window
+                where res_model = 'l10n_am_oc.private.review.runbook'
+            ),
+            (
+                select count(*)::int
+                from ir_model_access access
+                join ir_model model on model.id = access.model_id
+                where model.model = 'l10n_am_oc.private.review.runbook'
+                  and access.perm_read
+                  and not access.perm_write
+                  and not access.perm_create
+                  and not access.perm_unlink
+            ),
+            (select count(*)::int from l10n_am_oc_private_review_runbook),
+            (
+                select count(distinct bundle_id)::int
+                from l10n_am_oc_private_review_runbook
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_runbook
+                where runbook_status = 'waiting_for_evidence'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_runbook
+                where runbook_status = 'ready_for_private_review'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_runbook
+                where runbook_status = 'unsafe_or_unknown_receipt_metadata'
+            ),
+            coalesce((select sum(blocked_gate_count)::text from l10n_am_oc_private_review_runbook), '0'),
+            coalesce((select sum(evidence_slot_count)::text from l10n_am_oc_private_review_runbook), '0'),
+            coalesce((select sum(complete_evidence_slot_count)::text from l10n_am_oc_private_review_runbook), '0'),
+            coalesce((select sum(missing_evidence_slot_count)::text from l10n_am_oc_private_review_runbook), '0'),
+            coalesce((select sum(private_directory_command_count)::text from l10n_am_oc_private_review_runbook), '0'),
+            coalesce((select sum(public_refresh_command_count)::text from l10n_am_oc_private_review_runbook), '0'),
+            coalesce((select sum(command_template_count)::text from l10n_am_oc_private_review_runbook), '0'),
+            coalesce((select sum(odoo_surface_count)::text from l10n_am_oc_private_review_runbook), '0'),
+            coalesce((select sum(expected_public_output_count)::text from l10n_am_oc_private_review_runbook), '0'),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_runbook
+                where regulated_approval_required
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_runbook
+                where private_data_required
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_runbook
+                where approval_phrase_matches_required
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_runbook
+                where receipt_ready
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_runbook
+                where can_clear_gate_from_runbook
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_runbook
+                where bundle_id = 'accountant_chart_approval_bundle'
+                  and private_evidence_location_template = 'private/accountant-chart-approval/'
+                  and blocked_gate_count = 1
+                  and command_template_count = 2
+                  and odoo_surfaces_text ilike '%%Chart Approval Packets%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_runbook
+                where bundle_id = 'cpa_src_tax_and_e_invoice_approval_bundle'
+                  and private_evidence_location_template = 'private/cpa-src-tax-einvoice-approval/'
+                  and blocked_gate_count = 1
+                  and command_template_count = 3
+                  and odoo_surfaces_text ilike '%%HayHashvapah MCP Tool Contracts%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_runbook
+                where bundle_id = 'armosphera_current_tb_gl_bundle'
+                  and private_evidence_location_template = 'private/armosphera-llc-tb-gl/'
+                  and blocked_gate_count = 7
+                  and command_template_count = 7
+                  and public_refresh_commands_text ilike '%%odoo_armosphera_private_export_preflight.py%%'
+                  and public_refresh_commands_text ilike '%%--auto-detect-private-pair%%'
+                  and public_refresh_commands_text ilike '%%odoo_armosphera_private_preflight_receipt_bridge.py%%'
+                  and public_refresh_commands_text ilike '%%odoo_private_review_receipt_validate.py%%'
+                  and expected_public_outputs_text ilike '%%odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json%%'
+            ),
+            (
+                select count(*)::int
+                from l10n_am_oc_private_review_runbook
+                where coalesce(stores_private_evidence, false)
+                   or coalesce(stores_private_receipt_values, false)
+                   or coalesce(stores_private_file_paths, false)
+                   or coalesce(stores_private_file_names, false)
+                   or coalesce(stores_private_hashes, false)
+                   or coalesce(stores_source_rows, false)
+                   or coalesce(stores_amounts_or_totals, false)
+                   or coalesce(stores_credentials, false)
+                   or coalesce(stores_certificates, false)
+                   or coalesce(stores_private_keys, false)
+                   or coalesce(imports_files, false)
+                   or coalesce(creates_odoo_records, false)
+                   or coalesce(clears_owner_gates, false)
+                   or coalesce(approves_chart, false)
+                   or coalesce(approves_tax_mapping, false)
+                   or coalesce(files_tax_returns, false)
+                   or coalesce(signs_or_submits_einvoices, false)
+                   or coalesce(publishes_reports, false)
+                   or coalesce(posts_journals, false)
+                   or coalesce(calls_taxservice, false)
+                   or coalesce(calls_external_services, false)
+                   or coalesce(calls_ai_models, false)
+                   or coalesce(production_ready, false)
+            ),
+            coalesce((
+                select string_agg(runbook_status || ':' || count::text, ',' order by runbook_status)
+                from (
+                    select runbook_status, count(*)::int
+                    from l10n_am_oc_private_review_runbook
+                    group by runbook_status
+                ) status_counts
+            ), '')
         """,
     )
 
@@ -3796,6 +6313,35 @@ def collect_runtime(root: Path) -> dict:
                 "accounting_record_mutation_allowed",
                 "journal_posting_allowed",
                 "filing_submission_allowed",
+            ],
+        ),
+        "ai_community_rag_activation_queue": row_or_empty(
+            ai_community_rag_activation_queue_result,
+            [
+                "models",
+                "views",
+                "actions",
+                "readonly_access_rules",
+                "rows",
+                "source_rows",
+                "backend_rows",
+                "provider_policy_rows",
+                "synthetic_proof_rows",
+                "recommended_public_sources",
+                "owner_metadata_approved",
+                "waiting_legal_review",
+                "waiting_backend_approval",
+                "waiting_provider_policy",
+                "synthetic_proof_waiting_or_passed",
+                "activation_ready",
+                "synthetic_proof_passed",
+                "production_ready",
+                "unsafe_rows",
+                "ate2_rows",
+                "armenian_generation_rows",
+                "community_rag_rows",
+                "backend_candidate_rows",
+                "backend_ready_rows",
             ],
         ),
         "ai_backends": row_or_empty(ai_backends_result, ["total", "ready", "ready_embedding", "ready_generation", "model_calls_allowed"]),
@@ -4019,14 +6565,17 @@ def collect_runtime(root: Path) -> dict:
                 "mcp_api_endpoint_contract_models",
                 "mcp_api_dry_run_review_models",
                 "mcp_api_adapter_contract_review_models",
+                "mcp_private_github_discovery_queue_models",
                 "safety_fields",
                 "mcp_request_safety_fields",
                 "mcp_answer_preview_safety_fields",
                 "mcp_profile_github_discovery_fields",
                 "mcp_api_adapter_discovery_fields",
+                "mcp_api_adapter_runtime_entrypoint_fields",
                 "mcp_api_endpoint_safety_fields",
                 "mcp_api_dry_run_review_safety_fields",
                 "mcp_api_adapter_contract_review_safety_fields",
+                "mcp_private_github_discovery_queue_fields",
                 "document_rows",
                 "operator_upload_rows",
                 "unblocked_document_rows",
@@ -4042,6 +6591,7 @@ def collect_runtime(root: Path) -> dict:
                 "mcp_profile_github_discovery_rows",
                 "mcp_api_adapter_candidate_rows",
                 "safe_mcp_api_adapter_candidate_rows",
+                "runtime_mcp_api_adapter_candidate_rows",
                 "unsafe_mcp_api_adapter_candidate_rows",
                 "mcp_api_endpoint_contract_rows",
                 "safe_mcp_api_endpoint_contract_rows",
@@ -4062,6 +6612,21 @@ def collect_runtime(root: Path) -> dict:
                 "connector_vault_evidence_mcp_api_adapter_contract_review_rows",
                 "stored_body_mcp_api_adapter_contract_review_rows",
                 "unsafe_mcp_api_adapter_contract_review_rows",
+                "mcp_private_github_discovery_queue_rows",
+                "private_repo_visible_mcp_private_github_discovery_queue_rows",
+                "unresolved_mcp_probe_private_github_discovery_queue_rows",
+                "private_app_mcp_private_github_discovery_queue_rows",
+                "suite_app_mcp_private_github_discovery_queue_rows",
+                "connector_vault_mcp_private_github_discovery_queue_rows",
+                "platform_max_mcp_private_github_discovery_queue_rows",
+                "endpoint_catalog_mcp_private_github_discovery_queue_rows",
+                "tool_catalog_mcp_private_github_discovery_queue_rows",
+                "answer_preview_mcp_private_github_discovery_queue_rows",
+                "unsafe_mcp_private_github_discovery_queue_rows",
+                "production_ready_mcp_private_github_discovery_queue_rows",
+                "mcp_private_github_discovery_queue_views",
+                "mcp_private_github_discovery_queue_actions",
+                "readonly_mcp_private_github_discovery_queue_access_rules",
                 "mcp_tool_contract_rows",
                 "active_mcp_tool_contract_rows",
                 "disabled_mcp_tool_contract_rows",
@@ -4151,6 +6716,24 @@ def collect_runtime(root: Path) -> dict:
                 "daily_runbook_packaged",
                 "daily_runbook_reporting_ready",
                 "daily_runbook_first_source_collect_answers",
+                "daily_sla_rows",
+                "daily_sla_collect_answers",
+                "daily_sla_first_import_waiting",
+                "daily_sla_refresh_due",
+                "daily_sla_reporting_ready",
+                "daily_sla_due_today",
+                "daily_sla_days_overdue_total",
+                "daily_sla_safe_to_import",
+                "daily_sla_external_source_only",
+                "daily_sla_unsafe",
+                "daily_sla_daily_rows",
+                "daily_sla_adapter_linked_rows",
+                "daily_sla_pair_rows",
+                "daily_sla_waiting_private_exports",
+                "daily_sla_models",
+                "daily_sla_views",
+                "daily_sla_actions",
+                "daily_sla_read_only_access_rules",
                 "daily_adapter_rows",
                 "daily_adapter_trial_balance_rows",
                 "daily_adapter_general_ledger_rows",
@@ -4173,6 +6756,8 @@ def collect_runtime(root: Path) -> dict:
                 "daily_pair_can_import_rows",
                 "daily_pair_private_receipt_rows",
                 "daily_pair_waiting_private_export_rows",
+                "daily_pair_directory_status_fields",
+                "daily_pair_directory_status_rows",
                 "daily_pair_run_preflight_rows",
                 "daily_pair_guarded_import_rows",
                 "daily_pair_published_ready_rows",
@@ -4196,6 +6781,33 @@ def collect_runtime(root: Path) -> dict:
                 "first_source_request_min_blocking",
                 "first_source_request_min_tb_headers",
                 "first_source_request_min_gl_headers",
+                "reporting_activation_models",
+                "reporting_activation_views",
+                "reporting_activation_actions",
+                "reporting_activation_read_only_access_rules",
+                "reporting_activation_rows",
+                "reporting_activation_gate_names",
+                "reporting_activation_consumer_keys",
+                "reporting_activation_waiting_current_tb_gl_rows",
+                "reporting_activation_private_data_rows",
+                "reporting_activation_required_private_evidence_count_total",
+                "reporting_activation_blocked_gate_count_total",
+                "reporting_activation_source_of_record_profiles",
+                "reporting_activation_current_source_profiles",
+                "reporting_activation_missing_source_profiles",
+                "reporting_activation_stale_source_profiles",
+                "reporting_activation_reporting_ready_count",
+                "reporting_activation_balance_sheet_rows",
+                "reporting_activation_profit_loss_rows",
+                "reporting_activation_balance_sheet_presentation_rows",
+                "reporting_activation_financial_analysis_metric_rows",
+                "reporting_activation_financial_ratio_rows",
+                "reporting_activation_financial_trend_rows",
+                "reporting_activation_dashboard_ready_rows",
+                "reporting_activation_can_activate_rows",
+                "reporting_activation_can_clear_rows",
+                "reporting_activation_production_ready_rows",
+                "reporting_activation_unsafe_rows",
                 "freshness_cron_rows",
             ],
         ),
@@ -4216,6 +6828,21 @@ def collect_runtime(root: Path) -> dict:
                 "profile_created",
                 "matching_profiles",
                 "journal_posting_enabled_profiles",
+            ],
+        ),
+        "external_selected_current_dataset_profile": row_or_empty(
+            external_selected_current_dataset_profile_result,
+            [
+                "selected_profiles",
+                "rollup_ready_profiles",
+                "linked_canonical_requests",
+                "linked_private_receipts",
+                "private_file_request_lines",
+                "trial_balance_request_lines",
+                "general_ledger_request_lines",
+                "pending_file_request_lines",
+                "safe_file_request_lines",
+                "unsafe_selected_profiles",
             ],
         ),
         "external_source_questions": row_or_empty(
@@ -4284,9 +6911,11 @@ def collect_runtime(root: Path) -> dict:
                 "views",
                 "actions",
                 "readonly_access_rules",
+                "directory_status_fields",
                 "active_receipts",
                 "armosphera_pending_receipts",
                 "armosphera_pending_counts",
+                "armosphera_directory_status_rows",
                 "armosphera_safe_pending_receipts",
                 "armosphera_handoff_paths",
                 "armosphera_private_preflight_templates",
@@ -4322,11 +6951,13 @@ def collect_runtime(root: Path) -> dict:
                 "views",
                 "actions",
                 "readonly_access_rules",
+                "directory_status_fields",
                 "rows",
                 "armosphera_rows",
                 "armosphera_waiting_export_rows",
                 "armosphera_pair_blocked_rows",
                 "armosphera_linked_rows",
+                "armosphera_directory_status_rows",
                 "unsafe_rows",
                 "receipt_next_action_summary",
                 "pair_next_action_summary",
@@ -4795,6 +7426,198 @@ def collect_runtime(root: Path) -> dict:
                 "recommended_answer_ready_summary",
             ],
         ),
+        "operator_goal_recommended_answer": row_or_empty(
+            operator_goal_recommended_answer_result,
+            [
+                "models",
+                "views",
+                "actions",
+                "read_only_access_rules",
+                "rows",
+                "filled_rows",
+                "safe_evidence_rows",
+                "evidence_gate_count_total",
+                "evidence_pass_count_total",
+                "evidence_missing_count_total",
+                "production_blocked_rows",
+                "expected_key_rows",
+                "ai_path_rows",
+                "rag_source_rows",
+                "hayhashvapah_rows",
+                "armosphera_rows",
+                "production_go_no_go_rows",
+                "unsafe_rows",
+                "status_summary",
+            ],
+        ),
+        "operator_recommended_answer_review_queue": row_or_empty(
+            operator_recommended_answer_review_queue_result,
+            [
+                "models",
+                "views",
+                "actions",
+                "read_only_access_rules",
+                "rows",
+                "review_ready_rows",
+                "regulated_rows",
+                "private_tb_gl_rows",
+                "contract_review_rows",
+                "metadata_only_rows",
+                "decision_link_rows",
+                "remaining_blocker_link_rows",
+                "private_receipt_link_rows",
+                "receipt_ready_rows",
+                "evidence_gate_count_total",
+                "evidence_pass_count_total",
+                "evidence_missing_count_total",
+                "chart_queue_rows",
+                "hayhashvapah_queue_rows",
+                "armosphera_queue_rows",
+                "go_no_go_rows",
+                "clearable_rows",
+                "production_ready_rows",
+                "unsafe_rows",
+                "status_summary",
+            ],
+        ),
+        "operator_objective_completion_gap": row_or_empty(
+            operator_objective_completion_gap_result,
+            [
+                "models",
+                "views",
+                "actions",
+                "read_only_access_rules",
+                "rows",
+                "complete_for_development_rows",
+                "development_ready_production_blocked_rows",
+                "incomplete_rows",
+                "safe_evidence_rows",
+                "proof_gate_count_total",
+                "proof_gate_pass_count_total",
+                "production_blocker_gate_count_total",
+                "active_production_blocker_count_total",
+                "expected_key_rows",
+                "chart_blocked_rows",
+                "tax_einvoice_blocked_rows",
+                "external_finance_blocked_rows",
+                "completion_handoff_blocked_rows",
+                "unsafe_rows",
+                "status_summary",
+            ],
+        ),
+        "operator_remaining_blocker_resolution": row_or_empty(
+            operator_remaining_blocker_resolution_result,
+            [
+                "models",
+                "views",
+                "actions",
+                "read_only_access_rules",
+                "rows",
+                "blocked_rows",
+                "handoff_ready_rows",
+                "regulated_rows",
+                "private_data_rows",
+                "delegated_answer_rows",
+                "clear_without_approval_rows",
+                "production_ready_rows",
+                "required_private_evidence_count_total",
+                "public_artifact_count_total",
+                "odoo_action_count_total",
+                "forbidden_action_count_total",
+                "expected_gate_rows",
+                "chart_rows",
+                "tax_rows",
+                "external_rows",
+                "unsafe_rows",
+                "status_summary",
+            ],
+        ),
+        "operator_production_cutover_rehearsal_queue": row_or_empty(
+            operator_production_cutover_rehearsal_queue_result,
+            [
+                "models",
+                "views",
+                "actions",
+                "read_only_access_rules",
+                "rows",
+                "safe_now_rows",
+                "regulated_rows",
+                "private_tb_gl_rows",
+                "final_audit_rows",
+                "command_template_count_total",
+                "safe_now_command_count_total",
+                "post_approval_action_count_total",
+                "negative_control_count_total",
+                "public_refresh_command_count_total",
+                "can_execute_rows",
+                "clearable_rows",
+                "production_ready_rows",
+                "remaining_blocker_count_max",
+                "chart_blocker_count_max",
+                "tax_blocker_count_max",
+                "external_data_blocker_count_max",
+                "ready_private_receipt_bundle_count_max",
+                "missing_evidence_slot_count_max",
+                "expected_phase_rows",
+                "chart_phase_rows",
+                "tax_phase_rows",
+                "private_phase_rows",
+                "rag_policy_phase_rows",
+                "unsafe_rows",
+                "status_summary",
+            ],
+        ),
+        "operator_public_evidence_freeze_command": row_or_empty(
+            operator_public_evidence_freeze_command_result,
+            [
+                "models",
+                "views",
+                "actions",
+                "read_only_access_rules",
+                "rows",
+                "phase_linked_rows",
+                "safe_command_rows",
+                "safe_now_template_rows",
+                "json_output_rows",
+                "markdown_output_rows",
+                "sync_refresh_rows",
+                "production_rehearsal_refresh_rows",
+                "unsafe_rows",
+                "command_summary",
+            ],
+        ),
+        "operator_post_approval_cutover_action": row_or_empty(
+            operator_post_approval_cutover_action_result,
+            [
+                "models",
+                "views",
+                "actions",
+                "read_only_access_rules",
+                "rows",
+                "phase_linked_rows",
+                "blocked_rows",
+                "odoo_action_rows",
+                "operator_action_rows",
+                "private_command_template_rows",
+                "safe_command_after_evidence_rows",
+                "requires_evidence_rows",
+                "private_evidence_rows",
+                "regulated_approval_rows",
+                "final_audit_rows",
+                "can_execute_rows",
+                "clearable_rows",
+                "production_ready_rows",
+                "chart_action_rows",
+                "tax_action_rows",
+                "private_action_rows",
+                "rag_policy_action_rows",
+                "final_action_rows",
+                "hayhashvapah_action_rows",
+                "armosphera_action_rows",
+                "unsafe_rows",
+                "action_summary",
+            ],
+        ),
         "operator_evidence_handoff": row_or_empty(
             operator_evidence_handoff_result,
             [
@@ -4816,12 +7639,137 @@ def collect_runtime(root: Path) -> dict:
                 "handoff_status_summary",
             ],
         ),
+        "operator_private_review_receipt_status": row_or_empty(
+            operator_private_review_receipt_status_result,
+            [
+                "models",
+                "views",
+                "actions",
+                "read_only_access_rules",
+                "intake_models",
+                "intake_views",
+                "intake_actions",
+                "intake_safe_access_rules",
+                "intake_preview_rows",
+                "intake_line_rows",
+                "operator_intake_rows",
+                "ready_intake_rows",
+                "unsafe_intake_rows",
+                "intake_clearable_rows",
+                "rows",
+                "expected_bundle_rows",
+                "chart_bundle_rows",
+                "tax_einvoice_bundle_rows",
+                "armosphera_bundle_rows",
+                "planned_validation_route_rows",
+                "pending_validation_route_rows",
+                "armosphera_bridge_validation_route_rows",
+                "blank_status_rows",
+                "missing_value_status_rows",
+                "blocked_gate_count_total",
+                "allowed_public_receipt_field_count_total",
+                "provided_public_receipt_field_count_total",
+                "filled_public_receipt_field_count_total",
+                "missing_public_receipt_field_value_count_total",
+                "unknown_public_receipt_field_count_total",
+                "unsafe_key_count_total",
+                "receipt_ready_rows",
+                "clearable_rows",
+                "unsafe_receipt_status_rows",
+                "receipt_status_summary",
+            ],
+        ),
+        "operator_public_validation_artifact_queue": row_or_empty(
+            operator_public_validation_artifact_queue_result,
+            [
+                "models",
+                "views",
+                "actions",
+                "read_only_access_rules",
+                "rows",
+                "expected_bundle_rows",
+                "loadable_route_rows",
+                "import_pending_rows",
+                "armosphera_route_rows",
+                "blocked_gate_count_total",
+                "allowed_public_receipt_field_count_total",
+                "filled_public_receipt_field_count_total",
+                "missing_public_receipt_field_value_count_total",
+                "unsafe_key_count_total",
+                "receipt_ready_rows",
+                "clearable_rows",
+                "unsafe_queue_rows",
+                "artifact_status_summary",
+            ],
+        ),
+        "operator_private_evidence_placement": row_or_empty(
+            operator_private_evidence_placement_result,
+            [
+                "models",
+                "views",
+                "actions",
+                "read_only_access_rules",
+                "rows",
+                "bundle_rows",
+                "waiting_rows",
+                "aggregate_ready_rows",
+                "unsafe_metadata_rows",
+                "directory_ready_rows",
+                "safe_directory_rows",
+                "missing_item_rows",
+                "approval_phrase_matched_rows",
+                "ready_for_private_review_rows",
+                "clearable_rows",
+                "regulated_rows",
+                "private_data_rows",
+                "blocked_gate_count_total",
+                "chart_slot_rows",
+                "tax_hayhashvapah_slot_rows",
+                "armosphera_tb_slot_rows",
+                "unsafe_rows",
+                "placement_status_summary",
+            ],
+        ),
+        "operator_private_review_runbook": row_or_empty(
+            operator_private_review_runbook_result,
+            [
+                "models",
+                "views",
+                "actions",
+                "read_only_access_rules",
+                "rows",
+                "bundle_rows",
+                "waiting_rows",
+                "ready_rows",
+                "unsafe_metadata_rows",
+                "blocked_gate_count_total",
+                "evidence_slot_count_total",
+                "complete_evidence_slot_count_total",
+                "missing_evidence_slot_count_total",
+                "private_directory_command_count_total",
+                "public_refresh_command_count_total",
+                "command_template_count_total",
+                "odoo_surface_count_total",
+                "expected_public_output_count_total",
+                "regulated_rows",
+                "private_data_rows",
+                "approval_phrase_matched_rows",
+                "receipt_ready_rows",
+                "clearable_rows",
+                "chart_runbook_rows",
+                "tax_hayhashvapah_runbook_rows",
+                "armosphera_runbook_rows",
+                "unsafe_rows",
+                "runbook_status_summary",
+            ],
+        ),
         "errors": {
             "modules": modules_result["stderr"],
             "tables": tables_result["stderr"],
             "ai_sources": ai_sources_result["stderr"],
             "ai_source_approval_packets": ai_source_approval_packets_result["stderr"],
             "ai_rag_ingestion_checklist": ai_rag_ingestion_checklist_result["stderr"],
+            "ai_community_rag_activation_queue": ai_community_rag_activation_queue_result["stderr"],
             "ai_backends": ai_backends_result["stderr"],
             "ai_copilot_requests": ai_copilot_result["stderr"],
             "ai_copilot_guardrail_proof": ai_copilot_guardrail_proof_result["stderr"],
@@ -4836,6 +7784,7 @@ def collect_runtime(root: Path) -> dict:
             "einvoice_module": einvoice_module_result["stderr"],
             "external_finance": external_result["stderr"],
             "external_first_source_recommended_intake": external_first_source_recommended_intake_result["stderr"],
+            "external_selected_current_dataset_profile": external_selected_current_dataset_profile_result["stderr"],
             "external_source_questions": external_questions_result["stderr"],
         "external_answer_templates": external_answer_templates_result["stderr"],
         "external_onboarding_packages": external_onboarding_packages_result["stderr"],
@@ -4863,7 +7812,18 @@ def collect_runtime(root: Path) -> dict:
             "operator_dashboard": operator_dashboard_result["stderr"],
             "operator_notification_rollup": operator_notification_rollup_result["stderr"],
             "operator_decision_board": operator_decision_board_result["stderr"],
+            "operator_goal_recommended_answer": operator_goal_recommended_answer_result["stderr"],
+            "operator_recommended_answer_review_queue": operator_recommended_answer_review_queue_result["stderr"],
+            "operator_objective_completion_gap": operator_objective_completion_gap_result["stderr"],
+            "operator_remaining_blocker_resolution": operator_remaining_blocker_resolution_result["stderr"],
+            "operator_production_cutover_rehearsal_queue": operator_production_cutover_rehearsal_queue_result["stderr"],
+            "operator_public_evidence_freeze_command": operator_public_evidence_freeze_command_result["stderr"],
+            "operator_post_approval_cutover_action": operator_post_approval_cutover_action_result["stderr"],
             "operator_evidence_handoff": operator_evidence_handoff_result["stderr"],
+            "operator_private_review_receipt_status": operator_private_review_receipt_status_result["stderr"],
+            "operator_public_validation_artifact_queue": operator_public_validation_artifact_queue_result["stderr"],
+            "operator_private_evidence_placement": operator_private_evidence_placement_result["stderr"],
+            "operator_private_review_runbook": operator_private_review_runbook_result["stderr"],
         },
     }
 
@@ -5246,13 +8206,16 @@ def evaluate(report: dict) -> dict:
         and int(einvoice_module.get("mcp_api_endpoint_contract_models", 0)) >= 1
         and int(einvoice_module.get("mcp_api_dry_run_review_models", 0)) >= 1
         and int(einvoice_module.get("mcp_api_adapter_contract_review_models", 0)) >= 1
+        and int(einvoice_module.get("mcp_private_github_discovery_queue_models", 0)) >= 1
         and int(einvoice_module.get("mcp_request_safety_fields", 0)) >= 6
         and int(einvoice_module.get("mcp_answer_preview_safety_fields", 0)) >= 18
         and int(einvoice_module.get("mcp_profile_github_discovery_fields", 0)) >= 9
         and int(einvoice_module.get("mcp_api_adapter_discovery_fields", 0)) >= 17
+        and int(einvoice_module.get("mcp_api_adapter_runtime_entrypoint_fields", 0)) >= 10
         and int(einvoice_module.get("mcp_api_endpoint_safety_fields", 0)) >= 13
         and int(einvoice_module.get("mcp_api_dry_run_review_safety_fields", 0)) >= 18
         and int(einvoice_module.get("mcp_api_adapter_contract_review_safety_fields", 0)) >= 28
+        and int(einvoice_module.get("mcp_private_github_discovery_queue_fields", 0)) >= 38
         and int(einvoice_module.get("mcp_profile_rows", 0)) >= 1
         and int(einvoice_module.get("active_mcp_profile_rows", 0)) >= 1
         and int(einvoice_module.get("disabled_or_dry_run_mcp_profile_rows", 0)) >= 1
@@ -5262,6 +8225,7 @@ def evaluate(report: dict) -> dict:
         and int(einvoice_module.get("mcp_profile_github_discovery_rows", 0)) >= 1
         and int(einvoice_module.get("mcp_api_adapter_candidate_rows", 0)) >= 1
         and int(einvoice_module.get("safe_mcp_api_adapter_candidate_rows", 0)) >= 1
+        and int(einvoice_module.get("runtime_mcp_api_adapter_candidate_rows", 0)) >= 1
         and int(einvoice_module.get("unsafe_mcp_api_adapter_candidate_rows", 0)) == 0
         and int(einvoice_module.get("mcp_api_endpoint_contract_rows", 0)) == 14
         and int(einvoice_module.get("safe_mcp_api_endpoint_contract_rows", 0)) == 14
@@ -5273,6 +8237,21 @@ def evaluate(report: dict) -> dict:
         and int(einvoice_module.get("unsafe_mcp_api_dry_run_review_rows", 0)) == 0
         and int(einvoice_module.get("stored_body_mcp_api_adapter_contract_review_rows", 0)) == 0
         and int(einvoice_module.get("unsafe_mcp_api_adapter_contract_review_rows", 0)) == 0
+        and int(einvoice_module.get("mcp_private_github_discovery_queue_rows", 0)) == 8
+        and int(einvoice_module.get("private_repo_visible_mcp_private_github_discovery_queue_rows", 0)) >= 4
+        and int(einvoice_module.get("unresolved_mcp_probe_private_github_discovery_queue_rows", 0)) == 1
+        and int(einvoice_module.get("private_app_mcp_private_github_discovery_queue_rows", 0)) == 1
+        and int(einvoice_module.get("suite_app_mcp_private_github_discovery_queue_rows", 0)) == 1
+        and int(einvoice_module.get("connector_vault_mcp_private_github_discovery_queue_rows", 0)) == 1
+        and int(einvoice_module.get("platform_max_mcp_private_github_discovery_queue_rows", 0)) == 1
+        and int(einvoice_module.get("endpoint_catalog_mcp_private_github_discovery_queue_rows", 0)) == 1
+        and int(einvoice_module.get("tool_catalog_mcp_private_github_discovery_queue_rows", 0)) == 1
+        and int(einvoice_module.get("answer_preview_mcp_private_github_discovery_queue_rows", 0)) == 1
+        and int(einvoice_module.get("unsafe_mcp_private_github_discovery_queue_rows", 0)) == 0
+        and int(einvoice_module.get("production_ready_mcp_private_github_discovery_queue_rows", 0)) == 0
+        and int(einvoice_module.get("mcp_private_github_discovery_queue_views", 0)) >= 3
+        and int(einvoice_module.get("mcp_private_github_discovery_queue_actions", 0)) >= 1
+        and int(einvoice_module.get("readonly_mcp_private_github_discovery_queue_access_rules", 0)) >= 1
         and int(einvoice_module.get("mcp_tool_contract_rows", 0)) == 6
         and int(einvoice_module.get("active_mcp_tool_contract_rows", 0)) == 6
         and int(einvoice_module.get("disabled_mcp_tool_contract_rows", 0)) == 6
@@ -5305,6 +8284,7 @@ def evaluate(report: dict) -> dict:
             f"answer_preview_safety_fields={einvoice_module.get('mcp_answer_preview_safety_fields', 0)}, "
             f"profile_github_fields={einvoice_module.get('mcp_profile_github_discovery_fields', 0)}, "
             f"api_adapter_discovery_fields={einvoice_module.get('mcp_api_adapter_discovery_fields', 0)}, "
+            f"api_adapter_runtime_fields={einvoice_module.get('mcp_api_adapter_runtime_entrypoint_fields', 0)}, "
             f"api_endpoint_safety_fields={einvoice_module.get('mcp_api_endpoint_safety_fields', 0)}, "
             f"api_dry_run_safety_fields={einvoice_module.get('mcp_api_dry_run_review_safety_fields', 0)}, "
             f"api_contract_review_safety_fields={einvoice_module.get('mcp_api_adapter_contract_review_safety_fields', 0)}, "
@@ -5317,6 +8297,7 @@ def evaluate(report: dict) -> dict:
             f"profile_github_rows={einvoice_module.get('mcp_profile_github_discovery_rows', 0)}, "
             f"api_adapter_rows={einvoice_module.get('mcp_api_adapter_candidate_rows', 0)}, "
             f"safe_api_adapter_rows={einvoice_module.get('safe_mcp_api_adapter_candidate_rows', 0)}, "
+            f"runtime_api_adapter_rows={einvoice_module.get('runtime_mcp_api_adapter_candidate_rows', 0)}, "
             f"unsafe_api_adapter_rows={einvoice_module.get('unsafe_mcp_api_adapter_candidate_rows', 0)}, "
             f"api_endpoint_rows={einvoice_module.get('mcp_api_endpoint_contract_rows', 0)}, "
             f"safe_api_endpoint_rows={einvoice_module.get('safe_mcp_api_endpoint_contract_rows', 0)}, "
@@ -5337,6 +8318,23 @@ def evaluate(report: dict) -> dict:
             f"connector_vault_api_contract_reviews={einvoice_module.get('connector_vault_evidence_mcp_api_adapter_contract_review_rows', 0)}, "
             f"stored_body_api_contract_reviews={einvoice_module.get('stored_body_mcp_api_adapter_contract_review_rows', 0)}, "
             f"unsafe_api_contract_reviews={einvoice_module.get('unsafe_mcp_api_adapter_contract_review_rows', 0)}, "
+            f"private_github_queue_models={einvoice_module.get('mcp_private_github_discovery_queue_models', 0)}, "
+            f"private_github_queue_fields={einvoice_module.get('mcp_private_github_discovery_queue_fields', 0)}, "
+            f"private_github_queue_rows={einvoice_module.get('mcp_private_github_discovery_queue_rows', 0)}, "
+            f"private_github_visible={einvoice_module.get('private_repo_visible_mcp_private_github_discovery_queue_rows', 0)}, "
+            f"private_github_unresolved_mcp={einvoice_module.get('unresolved_mcp_probe_private_github_discovery_queue_rows', 0)}, "
+            f"private_github_private_app={einvoice_module.get('private_app_mcp_private_github_discovery_queue_rows', 0)}, "
+            f"private_github_suite={einvoice_module.get('suite_app_mcp_private_github_discovery_queue_rows', 0)}, "
+            f"private_github_connector_vault={einvoice_module.get('connector_vault_mcp_private_github_discovery_queue_rows', 0)}, "
+            f"private_github_platform={einvoice_module.get('platform_max_mcp_private_github_discovery_queue_rows', 0)}, "
+            f"private_github_endpoint_catalog={einvoice_module.get('endpoint_catalog_mcp_private_github_discovery_queue_rows', 0)}, "
+            f"private_github_tool_catalog={einvoice_module.get('tool_catalog_mcp_private_github_discovery_queue_rows', 0)}, "
+            f"private_github_answer_status={einvoice_module.get('answer_preview_mcp_private_github_discovery_queue_rows', 0)}, "
+            f"private_github_unsafe={einvoice_module.get('unsafe_mcp_private_github_discovery_queue_rows', 0)}, "
+            f"private_github_production_ready={einvoice_module.get('production_ready_mcp_private_github_discovery_queue_rows', 0)}, "
+            f"private_github_views={einvoice_module.get('mcp_private_github_discovery_queue_views', 0)}, "
+            f"private_github_actions={einvoice_module.get('mcp_private_github_discovery_queue_actions', 0)}, "
+            f"private_github_readonly={einvoice_module.get('readonly_mcp_private_github_discovery_queue_access_rules', 0)}, "
             f"tool_contracts={einvoice_module.get('mcp_tool_contract_rows', 0)}, "
             f"active_tool_contracts={einvoice_module.get('active_mcp_tool_contract_rows', 0)}, "
             f"disabled_tool_contracts={einvoice_module.get('disabled_mcp_tool_contract_rows', 0)}, "
@@ -5473,6 +8471,59 @@ def evaluate(report: dict) -> dict:
             f"crawl_allowed={ai_rag_ingestion_checklist.get('crawl_allowed', 0)}, "
             f"index_allowed={ai_rag_ingestion_checklist.get('index_allowed', 0)}, "
             f"unsafe_attempts_clean={ai_rag_ingestion_clean}"
+        ),
+    )
+    ai_community_rag_queue = runtime["ai_community_rag_activation_queue"]
+    ai_community_rag_queue_ok = (
+        ai_community_rag_queue.get("query_ok")
+        and int(ai_community_rag_queue.get("models", 0)) >= 1
+        and int(ai_community_rag_queue.get("views", 0)) >= 3
+        and int(ai_community_rag_queue.get("actions", 0)) >= 1
+        and int(ai_community_rag_queue.get("readonly_access_rules", 0)) >= 1
+        and int(ai_community_rag_queue.get("rows", 0)) >= 8
+        and int(ai_community_rag_queue.get("source_rows", 0)) == 4
+        and int(ai_community_rag_queue.get("backend_rows", 0)) >= 2
+        and int(ai_community_rag_queue.get("provider_policy_rows", 0)) >= 1
+        and int(ai_community_rag_queue.get("synthetic_proof_rows", 0)) == 1
+        and int(ai_community_rag_queue.get("recommended_public_sources", 0)) == 4
+        and int(ai_community_rag_queue.get("owner_metadata_approved", 0)) == 4
+        and int(ai_community_rag_queue.get("waiting_legal_review", 0)) == 4
+        and int(ai_community_rag_queue.get("synthetic_proof_waiting_or_passed", 0)) == 1
+        and int(ai_community_rag_queue.get("ate2_rows", 0)) == 1
+        and int(ai_community_rag_queue.get("armenian_generation_rows", 0)) == 1
+        and int(ai_community_rag_queue.get("community_rag_rows", 0)) >= 8
+        and int(ai_community_rag_queue.get("backend_candidate_rows", 0)) >= 2
+        and int(ai_community_rag_queue.get("activation_ready", 0)) == 0
+        and int(ai_community_rag_queue.get("production_ready", 0)) == 0
+        and int(ai_community_rag_queue.get("unsafe_rows", 0)) == 0
+    )
+    add(
+        "ai_community_rag_activation_queue_gate",
+        "pass" if ai_community_rag_queue_ok else "fail",
+        (
+            f"models={ai_community_rag_queue.get('models', 0)}, "
+            f"views={ai_community_rag_queue.get('views', 0)}, "
+            f"actions={ai_community_rag_queue.get('actions', 0)}, "
+            f"readonly_access_rules={ai_community_rag_queue.get('readonly_access_rules', 0)}, "
+            f"rows={ai_community_rag_queue.get('rows', 0)}, "
+            f"source/backend/policy/proof={ai_community_rag_queue.get('source_rows', 0)}/"
+            f"{ai_community_rag_queue.get('backend_rows', 0)}/"
+            f"{ai_community_rag_queue.get('provider_policy_rows', 0)}/"
+            f"{ai_community_rag_queue.get('synthetic_proof_rows', 0)}, "
+            f"recommended={ai_community_rag_queue.get('recommended_public_sources', 0)}, "
+            f"owner_metadata={ai_community_rag_queue.get('owner_metadata_approved', 0)}, "
+            f"waiting_legal={ai_community_rag_queue.get('waiting_legal_review', 0)}, "
+            f"waiting_backend={ai_community_rag_queue.get('waiting_backend_approval', 0)}, "
+            f"waiting_policy={ai_community_rag_queue.get('waiting_provider_policy', 0)}, "
+            f"proof_waiting_or_passed={ai_community_rag_queue.get('synthetic_proof_waiting_or_passed', 0)}, "
+            f"ate2={ai_community_rag_queue.get('ate2_rows', 0)}, "
+            f"armenian_generation={ai_community_rag_queue.get('armenian_generation_rows', 0)}, "
+            f"community_rows={ai_community_rag_queue.get('community_rag_rows', 0)}, "
+            f"backend_candidates={ai_community_rag_queue.get('backend_candidate_rows', 0)}, "
+            f"backend_ready={ai_community_rag_queue.get('backend_ready_rows', 0)}, "
+            f"activation_ready={ai_community_rag_queue.get('activation_ready', 0)}, "
+            f"production_ready={ai_community_rag_queue.get('production_ready', 0)}, "
+            f"unsafe={ai_community_rag_queue.get('unsafe_rows', 0)}"
         ),
     )
     ai_sources = runtime["ai_sources"]
@@ -5784,6 +8835,37 @@ def evaluate(report: dict) -> dict:
             f"safe_state={recommended_intake_safe_state}"
         ),
     )
+    selected_current_dataset = runtime["external_selected_current_dataset_profile"]
+    selected_current_dataset_ok = (
+        selected_current_dataset.get("query_ok")
+        and int(selected_current_dataset.get("selected_profiles", 0)) == 1
+        and int(selected_current_dataset.get("rollup_ready_profiles", 0)) == 1
+        and int(selected_current_dataset.get("linked_canonical_requests", 0)) >= 1
+        and int(selected_current_dataset.get("linked_private_receipts", 0)) >= 1
+        and int(selected_current_dataset.get("private_file_request_lines", 0)) >= 2
+        and int(selected_current_dataset.get("trial_balance_request_lines", 0)) >= 1
+        and int(selected_current_dataset.get("general_ledger_request_lines", 0)) >= 1
+        and int(selected_current_dataset.get("pending_file_request_lines", 0)) >= 2
+        and int(selected_current_dataset.get("safe_file_request_lines", 0))
+        >= int(selected_current_dataset.get("private_file_request_lines", 0))
+        and int(selected_current_dataset.get("unsafe_selected_profiles", 0)) == 0
+    )
+    add(
+        "external_selected_current_dataset_profile_gate",
+        "pass" if selected_current_dataset_ok else "fail",
+        (
+            f"selected_profiles={selected_current_dataset.get('selected_profiles', 0)}, "
+            f"rollup_ready={selected_current_dataset.get('rollup_ready_profiles', 0)}, "
+            f"canonical_requests={selected_current_dataset.get('linked_canonical_requests', 0)}, "
+            f"private_receipts={selected_current_dataset.get('linked_private_receipts', 0)}, "
+            f"file_requests={selected_current_dataset.get('private_file_request_lines', 0)}, "
+            f"tb={selected_current_dataset.get('trial_balance_request_lines', 0)}, "
+            f"gl={selected_current_dataset.get('general_ledger_request_lines', 0)}, "
+            f"pending={selected_current_dataset.get('pending_file_request_lines', 0)}, "
+            f"safe={selected_current_dataset.get('safe_file_request_lines', 0)}, "
+            f"unsafe_profiles={selected_current_dataset.get('unsafe_selected_profiles', 0)}"
+        ),
+    )
     external_questions = runtime["external_source_questions"]
     external_question_total = int(external_questions.get("total", 0))
     external_question_required = int(external_questions.get("required", 0))
@@ -5940,9 +9022,15 @@ def evaluate(report: dict) -> dict:
     external_private_export_receipt_views = int(external_private_export_receipt.get("views", 0))
     external_private_export_receipt_actions = int(external_private_export_receipt.get("actions", 0))
     external_private_export_receipt_access = int(external_private_export_receipt.get("readonly_access_rules", 0))
+    external_private_export_receipt_directory_fields = int(
+        external_private_export_receipt.get("directory_status_fields", 0)
+    )
     external_private_export_receipt_active = int(external_private_export_receipt.get("active_receipts", 0))
     external_private_export_receipt_pending = int(external_private_export_receipt.get("armosphera_pending_receipts", 0))
     external_private_export_receipt_counts = int(external_private_export_receipt.get("armosphera_pending_counts", 0))
+    external_private_export_receipt_directory_rows = int(
+        external_private_export_receipt.get("armosphera_directory_status_rows", 0)
+    )
     external_private_export_receipt_safe = int(external_private_export_receipt.get("armosphera_safe_pending_receipts", 0))
     external_private_export_receipt_paths = int(external_private_export_receipt.get("armosphera_handoff_paths", 0))
     external_private_export_receipt_private_templates = int(
@@ -5965,9 +9053,11 @@ def evaluate(report: dict) -> dict:
             and external_private_export_receipt_views >= 2
             and external_private_export_receipt_actions >= 1
             and external_private_export_receipt_access >= 1
+            and external_private_export_receipt_directory_fields >= 10
             and external_private_export_receipt_active >= 1
             and external_private_export_receipt_pending >= 1
             and external_private_export_receipt_counts >= 1
+            and external_private_export_receipt_directory_rows >= 1
             and external_private_export_receipt_safe >= 1
             and external_private_export_receipt_paths >= 1
             and external_private_export_receipt_private_templates >= 1
@@ -5979,9 +9069,11 @@ def evaluate(report: dict) -> dict:
             f"views={external_private_export_receipt.get('views', 0)}, "
             f"actions={external_private_export_receipt.get('actions', 0)}, "
             f"readonly_access_rules={external_private_export_receipt.get('readonly_access_rules', 0)}, "
+            f"directory_fields={external_private_export_receipt.get('directory_status_fields', 0)}, "
             f"active={external_private_export_receipt.get('active_receipts', 0)}, "
             f"armosphera_pending={external_private_export_receipt.get('armosphera_pending_receipts', 0)}, "
             f"pending_counts={external_private_export_receipt.get('armosphera_pending_counts', 0)}, "
+            f"directory_status={external_private_export_receipt.get('armosphera_directory_status_rows', 0)}, "
             f"safe_pending={external_private_export_receipt.get('armosphera_safe_pending_receipts', 0)}, "
             f"handoff_paths={external_private_export_receipt.get('armosphera_handoff_paths', 0)}, "
             f"private_preflight_templates={external_private_export_receipt.get('armosphera_private_preflight_templates', 0)}, "
@@ -6057,12 +9149,15 @@ def evaluate(report: dict) -> dict:
         and int(external_private_export_handoff_line.get("views", 0)) >= 3
         and int(external_private_export_handoff_line.get("actions", 0)) >= 1
         and int(external_private_export_handoff_line.get("readonly_access_rules", 0)) >= 1
+        and int(external_private_export_handoff_line.get("directory_status_fields", 0)) >= 9
         and external_private_export_handoff_line_armosphera >= 1
         and int(external_private_export_handoff_line.get("armosphera_waiting_export_rows", 0))
         >= external_private_export_handoff_line_armosphera
         and int(external_private_export_handoff_line.get("armosphera_pair_blocked_rows", 0))
         >= external_private_export_handoff_line_armosphera
         and int(external_private_export_handoff_line.get("armosphera_linked_rows", 0))
+        >= external_private_export_handoff_line_armosphera
+        and int(external_private_export_handoff_line.get("armosphera_directory_status_rows", 0))
         >= external_private_export_handoff_line_armosphera
         and int(external_private_export_handoff_line.get("unsafe_rows", 0)) == 0
     )
@@ -6074,11 +9169,13 @@ def evaluate(report: dict) -> dict:
             f"views={external_private_export_handoff_line.get('views', 0)}, "
             f"actions={external_private_export_handoff_line.get('actions', 0)}, "
             f"readonly_access_rules={external_private_export_handoff_line.get('readonly_access_rules', 0)}, "
+            f"directory_fields={external_private_export_handoff_line.get('directory_status_fields', 0)}, "
             f"rows={external_private_export_handoff_line.get('rows', 0)}, "
             f"armosphera_rows={external_private_export_handoff_line.get('armosphera_rows', 0)}, "
             f"waiting_export={external_private_export_handoff_line.get('armosphera_waiting_export_rows', 0)}, "
             f"pair_blocked={external_private_export_handoff_line.get('armosphera_pair_blocked_rows', 0)}, "
             f"linked={external_private_export_handoff_line.get('armosphera_linked_rows', 0)}, "
+            f"directory_status={external_private_export_handoff_line.get('armosphera_directory_status_rows', 0)}, "
             f"unsafe={external_private_export_handoff_line.get('unsafe_rows', 0)}, "
             f"receipt_actions={external_private_export_handoff_line.get('receipt_next_action_summary') or 'none'}, "
             f"pair_actions={external_private_export_handoff_line.get('pair_next_action_summary') or 'none'}"
@@ -7057,6 +10154,383 @@ def evaluate(report: dict) -> dict:
             f"recommended_statuses={operator_decision_board.get('recommended_answer_ready_summary') or 'none'}"
         ),
     )
+    operator_goal_recommended_answer = runtime["operator_goal_recommended_answer"]
+    operator_goal_recommended_answer_ok = (
+        operator_goal_recommended_answer.get("query_ok")
+        and int(operator_goal_recommended_answer.get("models", 0)) >= 1
+        and int(operator_goal_recommended_answer.get("views", 0)) >= 3
+        and int(operator_goal_recommended_answer.get("actions", 0)) >= 1
+        and int(operator_goal_recommended_answer.get("read_only_access_rules", 0)) >= 1
+        and int(operator_goal_recommended_answer.get("rows", 0)) == 12
+        and int(operator_goal_recommended_answer.get("filled_rows", 0)) == 12
+        and int(operator_goal_recommended_answer.get("safe_evidence_rows", 0)) == 12
+        and int(operator_goal_recommended_answer.get("evidence_gate_count_total", 0)) == 56
+        and int(operator_goal_recommended_answer.get("evidence_pass_count_total", 0)) == 56
+        and int(operator_goal_recommended_answer.get("evidence_missing_count_total", 0)) == 0
+        and int(operator_goal_recommended_answer.get("production_blocked_rows", 0)) >= 5
+        and int(operator_goal_recommended_answer.get("expected_key_rows", 0)) == 12
+        and int(operator_goal_recommended_answer.get("ai_path_rows", 0)) == 1
+        and int(operator_goal_recommended_answer.get("rag_source_rows", 0)) == 1
+        and int(operator_goal_recommended_answer.get("hayhashvapah_rows", 0)) == 1
+        and int(operator_goal_recommended_answer.get("armosphera_rows", 0)) == 1
+        and int(operator_goal_recommended_answer.get("production_go_no_go_rows", 0)) == 1
+        and int(operator_goal_recommended_answer.get("unsafe_rows", 0)) == 0
+    )
+    add(
+        "operator_goal_recommended_answer_gate",
+        "pass" if operator_goal_recommended_answer_ok else "fail",
+        (
+            f"models={operator_goal_recommended_answer.get('models', 0)}, "
+            f"views={operator_goal_recommended_answer.get('views', 0)}, "
+            f"actions={operator_goal_recommended_answer.get('actions', 0)}, "
+            f"read_only_access={operator_goal_recommended_answer.get('read_only_access_rules', 0)}, "
+            f"rows={operator_goal_recommended_answer.get('rows', 0)}, "
+            f"filled={operator_goal_recommended_answer.get('filled_rows', 0)}, "
+            f"safe={operator_goal_recommended_answer.get('safe_evidence_rows', 0)}, "
+            f"gates={operator_goal_recommended_answer.get('evidence_pass_count_total', 0)}/"
+            f"{operator_goal_recommended_answer.get('evidence_gate_count_total', 0)}, "
+            f"missing={operator_goal_recommended_answer.get('evidence_missing_count_total', 0)}, "
+            f"production_blocked={operator_goal_recommended_answer.get('production_blocked_rows', 0)}, "
+            f"expected_keys={operator_goal_recommended_answer.get('expected_key_rows', 0)}, "
+            f"ai={operator_goal_recommended_answer.get('ai_path_rows', 0)}, "
+            f"rag={operator_goal_recommended_answer.get('rag_source_rows', 0)}, "
+            f"hayhashvapah={operator_goal_recommended_answer.get('hayhashvapah_rows', 0)}, "
+            f"armosphera={operator_goal_recommended_answer.get('armosphera_rows', 0)}, "
+            f"go_no_go={operator_goal_recommended_answer.get('production_go_no_go_rows', 0)}, "
+            f"unsafe={operator_goal_recommended_answer.get('unsafe_rows', 0)}, "
+            f"statuses={operator_goal_recommended_answer.get('status_summary') or 'none'}"
+        ),
+    )
+    operator_recommended_answer_review_queue = runtime["operator_recommended_answer_review_queue"]
+    operator_recommended_answer_review_queue_ok = (
+        operator_recommended_answer_review_queue.get("query_ok")
+        and int(operator_recommended_answer_review_queue.get("models", 0)) >= 1
+        and int(operator_recommended_answer_review_queue.get("views", 0)) >= 3
+        and int(operator_recommended_answer_review_queue.get("actions", 0)) >= 1
+        and int(operator_recommended_answer_review_queue.get("read_only_access_rules", 0)) >= 1
+        and int(operator_recommended_answer_review_queue.get("rows", 0)) == 12
+        and int(operator_recommended_answer_review_queue.get("review_ready_rows", 0)) == 12
+        and int(operator_recommended_answer_review_queue.get("regulated_rows", 0)) == 2
+        and int(operator_recommended_answer_review_queue.get("private_tb_gl_rows", 0)) == 2
+        and int(operator_recommended_answer_review_queue.get("contract_review_rows", 0)) == 2
+        and int(operator_recommended_answer_review_queue.get("metadata_only_rows", 0)) == 2
+        and int(operator_recommended_answer_review_queue.get("decision_link_rows", 0)) == 7
+        and int(operator_recommended_answer_review_queue.get("remaining_blocker_link_rows", 0)) == 4
+        and int(operator_recommended_answer_review_queue.get("private_receipt_link_rows", 0)) == 4
+        and int(operator_recommended_answer_review_queue.get("receipt_ready_rows", 0)) == 0
+        and int(operator_recommended_answer_review_queue.get("evidence_gate_count_total", 0)) == 56
+        and int(operator_recommended_answer_review_queue.get("evidence_pass_count_total", 0)) == 56
+        and int(operator_recommended_answer_review_queue.get("evidence_missing_count_total", 0)) == 0
+        and int(operator_recommended_answer_review_queue.get("chart_queue_rows", 0)) == 1
+        and int(operator_recommended_answer_review_queue.get("hayhashvapah_queue_rows", 0)) == 1
+        and int(operator_recommended_answer_review_queue.get("armosphera_queue_rows", 0)) == 1
+        and int(operator_recommended_answer_review_queue.get("go_no_go_rows", 0)) == 1
+        and int(operator_recommended_answer_review_queue.get("clearable_rows", 0)) == 0
+        and int(operator_recommended_answer_review_queue.get("production_ready_rows", 0)) == 0
+        and int(operator_recommended_answer_review_queue.get("unsafe_rows", 0)) == 0
+    )
+    add(
+        "operator_recommended_answer_review_queue_gate",
+        "pass" if operator_recommended_answer_review_queue_ok else "fail",
+        (
+            f"models={operator_recommended_answer_review_queue.get('models', 0)}, "
+            f"views={operator_recommended_answer_review_queue.get('views', 0)}, "
+            f"actions={operator_recommended_answer_review_queue.get('actions', 0)}, "
+            f"read_only_access={operator_recommended_answer_review_queue.get('read_only_access_rules', 0)}, "
+            f"rows={operator_recommended_answer_review_queue.get('rows', 0)}, "
+            f"review_ready={operator_recommended_answer_review_queue.get('review_ready_rows', 0)}, "
+            f"regulated/private_tb_gl/contract={operator_recommended_answer_review_queue.get('regulated_rows', 0)}/"
+            f"{operator_recommended_answer_review_queue.get('private_tb_gl_rows', 0)}/"
+            f"{operator_recommended_answer_review_queue.get('contract_review_rows', 0)}, "
+            f"metadata_only={operator_recommended_answer_review_queue.get('metadata_only_rows', 0)}, "
+            f"decision_links={operator_recommended_answer_review_queue.get('decision_link_rows', 0)}, "
+            f"blocker_links={operator_recommended_answer_review_queue.get('remaining_blocker_link_rows', 0)}, "
+            f"receipt_links={operator_recommended_answer_review_queue.get('private_receipt_link_rows', 0)}, "
+            f"receipt_ready={operator_recommended_answer_review_queue.get('receipt_ready_rows', 0)}, "
+            f"gates={operator_recommended_answer_review_queue.get('evidence_pass_count_total', 0)}/"
+            f"{operator_recommended_answer_review_queue.get('evidence_gate_count_total', 0)}, "
+            f"missing={operator_recommended_answer_review_queue.get('evidence_missing_count_total', 0)}, "
+            f"chart/hayhashvapah/armosphera/go={operator_recommended_answer_review_queue.get('chart_queue_rows', 0)}/"
+            f"{operator_recommended_answer_review_queue.get('hayhashvapah_queue_rows', 0)}/"
+            f"{operator_recommended_answer_review_queue.get('armosphera_queue_rows', 0)}/"
+            f"{operator_recommended_answer_review_queue.get('go_no_go_rows', 0)}, "
+            f"clearable={operator_recommended_answer_review_queue.get('clearable_rows', 0)}, "
+            f"production_ready={operator_recommended_answer_review_queue.get('production_ready_rows', 0)}, "
+            f"unsafe={operator_recommended_answer_review_queue.get('unsafe_rows', 0)}, "
+            f"statuses={operator_recommended_answer_review_queue.get('status_summary') or 'none'}"
+        ),
+    )
+    operator_objective_completion_gap = runtime["operator_objective_completion_gap"]
+    operator_objective_completion_gap_ok = (
+        operator_objective_completion_gap.get("query_ok")
+        and int(operator_objective_completion_gap.get("models", 0)) >= 1
+        and int(operator_objective_completion_gap.get("views", 0)) >= 3
+        and int(operator_objective_completion_gap.get("actions", 0)) >= 1
+        and int(operator_objective_completion_gap.get("read_only_access_rules", 0)) >= 1
+        and int(operator_objective_completion_gap.get("rows", 0)) == 11
+        and int(operator_objective_completion_gap.get("complete_for_development_rows", 0)) == 7
+        and int(operator_objective_completion_gap.get("development_ready_production_blocked_rows", 0)) == 4
+        and int(operator_objective_completion_gap.get("incomplete_rows", 0)) == 0
+        and int(operator_objective_completion_gap.get("safe_evidence_rows", 0)) == 11
+        and int(operator_objective_completion_gap.get("proof_gate_count_total", 0)) == 75
+        and int(operator_objective_completion_gap.get("proof_gate_pass_count_total", 0)) == 75
+        and int(operator_objective_completion_gap.get("production_blocker_gate_count_total", 0)) == 18
+        and int(operator_objective_completion_gap.get("active_production_blocker_count_total", 0)) == 18
+        and int(operator_objective_completion_gap.get("expected_key_rows", 0)) == 11
+        and int(operator_objective_completion_gap.get("chart_blocked_rows", 0)) == 1
+        and int(operator_objective_completion_gap.get("tax_einvoice_blocked_rows", 0)) == 1
+        and int(operator_objective_completion_gap.get("external_finance_blocked_rows", 0)) == 1
+        and int(operator_objective_completion_gap.get("completion_handoff_blocked_rows", 0)) == 1
+        and int(operator_objective_completion_gap.get("unsafe_rows", 0)) == 0
+    )
+    add(
+        "operator_objective_completion_gap_gate",
+        "pass" if operator_objective_completion_gap_ok else "fail",
+        (
+            f"models={operator_objective_completion_gap.get('models', 0)}, "
+            f"views={operator_objective_completion_gap.get('views', 0)}, "
+            f"actions={operator_objective_completion_gap.get('actions', 0)}, "
+            f"read_only_access={operator_objective_completion_gap.get('read_only_access_rules', 0)}, "
+            f"rows={operator_objective_completion_gap.get('rows', 0)}, "
+            f"complete={operator_objective_completion_gap.get('complete_for_development_rows', 0)}, "
+            f"blocked={operator_objective_completion_gap.get('development_ready_production_blocked_rows', 0)}, "
+            f"incomplete={operator_objective_completion_gap.get('incomplete_rows', 0)}, "
+            f"safe={operator_objective_completion_gap.get('safe_evidence_rows', 0)}, "
+            f"proofs={operator_objective_completion_gap.get('proof_gate_pass_count_total', 0)}/"
+            f"{operator_objective_completion_gap.get('proof_gate_count_total', 0)}, "
+            f"blockers={operator_objective_completion_gap.get('active_production_blocker_count_total', 0)}/"
+            f"{operator_objective_completion_gap.get('production_blocker_gate_count_total', 0)}, "
+            f"expected_keys={operator_objective_completion_gap.get('expected_key_rows', 0)}, "
+            f"chart={operator_objective_completion_gap.get('chart_blocked_rows', 0)}, "
+            f"tax_einvoice={operator_objective_completion_gap.get('tax_einvoice_blocked_rows', 0)}, "
+            f"external_finance={operator_objective_completion_gap.get('external_finance_blocked_rows', 0)}, "
+            f"completion_handoff={operator_objective_completion_gap.get('completion_handoff_blocked_rows', 0)}, "
+            f"unsafe={operator_objective_completion_gap.get('unsafe_rows', 0)}, "
+            f"statuses={operator_objective_completion_gap.get('status_summary') or 'none'}"
+        ),
+    )
+    operator_remaining_blocker_resolution = runtime["operator_remaining_blocker_resolution"]
+    operator_remaining_blocker_resolution_ok = (
+        operator_remaining_blocker_resolution.get("query_ok")
+        and int(operator_remaining_blocker_resolution.get("models", 0)) >= 1
+        and int(operator_remaining_blocker_resolution.get("views", 0)) >= 3
+        and int(operator_remaining_blocker_resolution.get("actions", 0)) >= 1
+        and int(operator_remaining_blocker_resolution.get("read_only_access_rules", 0)) >= 1
+        and int(operator_remaining_blocker_resolution.get("rows", 0)) == 9
+        and int(operator_remaining_blocker_resolution.get("blocked_rows", 0)) == 9
+        and int(operator_remaining_blocker_resolution.get("handoff_ready_rows", 0)) == 9
+        and int(operator_remaining_blocker_resolution.get("regulated_rows", 0)) == 2
+        and int(operator_remaining_blocker_resolution.get("private_data_rows", 0)) == 7
+        and int(operator_remaining_blocker_resolution.get("delegated_answer_rows", 0)) == 0
+        and int(operator_remaining_blocker_resolution.get("clear_without_approval_rows", 0)) == 0
+        and int(operator_remaining_blocker_resolution.get("production_ready_rows", 0)) == 0
+        and int(operator_remaining_blocker_resolution.get("required_private_evidence_count_total", 0)) == 66
+        and int(operator_remaining_blocker_resolution.get("public_artifact_count_total", 0)) == 54
+        and int(operator_remaining_blocker_resolution.get("odoo_action_count_total", 0)) == 44
+        and int(operator_remaining_blocker_resolution.get("forbidden_action_count_total", 0)) == 45
+        and int(operator_remaining_blocker_resolution.get("expected_gate_rows", 0)) == 9
+        and int(operator_remaining_blocker_resolution.get("chart_rows", 0)) == 1
+        and int(operator_remaining_blocker_resolution.get("tax_rows", 0)) == 1
+        and int(operator_remaining_blocker_resolution.get("external_rows", 0)) == 7
+        and int(operator_remaining_blocker_resolution.get("unsafe_rows", 0)) == 0
+    )
+    add(
+        "operator_remaining_blocker_resolution_gate",
+        "pass" if operator_remaining_blocker_resolution_ok else "fail",
+        (
+            f"models={operator_remaining_blocker_resolution.get('models', 0)}, "
+            f"views={operator_remaining_blocker_resolution.get('views', 0)}, "
+            f"actions={operator_remaining_blocker_resolution.get('actions', 0)}, "
+            f"read_only_access={operator_remaining_blocker_resolution.get('read_only_access_rules', 0)}, "
+            f"rows={operator_remaining_blocker_resolution.get('rows', 0)}, "
+            f"blocked={operator_remaining_blocker_resolution.get('blocked_rows', 0)}, "
+            f"handoff={operator_remaining_blocker_resolution.get('handoff_ready_rows', 0)}, "
+            f"regulated={operator_remaining_blocker_resolution.get('regulated_rows', 0)}, "
+            f"private_data={operator_remaining_blocker_resolution.get('private_data_rows', 0)}, "
+            f"delegated={operator_remaining_blocker_resolution.get('delegated_answer_rows', 0)}, "
+            f"clear_without_approval={operator_remaining_blocker_resolution.get('clear_without_approval_rows', 0)}, "
+            f"production_ready={operator_remaining_blocker_resolution.get('production_ready_rows', 0)}, "
+            f"evidence={operator_remaining_blocker_resolution.get('required_private_evidence_count_total', 0)}, "
+            f"artifacts={operator_remaining_blocker_resolution.get('public_artifact_count_total', 0)}, "
+            f"odoo_actions={operator_remaining_blocker_resolution.get('odoo_action_count_total', 0)}, "
+            f"forbidden={operator_remaining_blocker_resolution.get('forbidden_action_count_total', 0)}, "
+            f"expected_gates={operator_remaining_blocker_resolution.get('expected_gate_rows', 0)}, "
+            f"chart/tax/external={operator_remaining_blocker_resolution.get('chart_rows', 0)}/"
+            f"{operator_remaining_blocker_resolution.get('tax_rows', 0)}/"
+            f"{operator_remaining_blocker_resolution.get('external_rows', 0)}, "
+            f"unsafe={operator_remaining_blocker_resolution.get('unsafe_rows', 0)}, "
+            f"statuses={operator_remaining_blocker_resolution.get('status_summary') or 'none'}"
+        ),
+    )
+    operator_production_cutover_rehearsal_queue = runtime["operator_production_cutover_rehearsal_queue"]
+    operator_production_cutover_rehearsal_queue_ok = (
+        operator_production_cutover_rehearsal_queue.get("query_ok")
+        and int(operator_production_cutover_rehearsal_queue.get("models", 0)) >= 1
+        and int(operator_production_cutover_rehearsal_queue.get("views", 0)) >= 3
+        and int(operator_production_cutover_rehearsal_queue.get("actions", 0)) >= 1
+        and int(operator_production_cutover_rehearsal_queue.get("read_only_access_rules", 0)) >= 1
+        and int(operator_production_cutover_rehearsal_queue.get("rows", 0)) == 6
+        and int(operator_production_cutover_rehearsal_queue.get("safe_now_rows", 0)) == 1
+        and int(operator_production_cutover_rehearsal_queue.get("regulated_rows", 0)) == 3
+        and int(operator_production_cutover_rehearsal_queue.get("private_tb_gl_rows", 0)) == 2
+        and int(operator_production_cutover_rehearsal_queue.get("final_audit_rows", 0)) == 1
+        and int(operator_production_cutover_rehearsal_queue.get("command_template_count_total", 0)) == 25
+        and int(operator_production_cutover_rehearsal_queue.get("safe_now_command_count_total", 0)) == 14
+        and int(operator_production_cutover_rehearsal_queue.get("post_approval_action_count_total", 0)) == 11
+        and int(operator_production_cutover_rehearsal_queue.get("negative_control_count_total", 0)) == 10
+        and int(operator_production_cutover_rehearsal_queue.get("public_refresh_command_count_total", 0)) == 14
+        and int(operator_production_cutover_rehearsal_queue.get("can_execute_rows", 0)) == 1
+        and int(operator_production_cutover_rehearsal_queue.get("clearable_rows", 0)) == 0
+        and int(operator_production_cutover_rehearsal_queue.get("production_ready_rows", 0)) == 0
+        and int(operator_production_cutover_rehearsal_queue.get("remaining_blocker_count_max", 0)) == 9
+        and int(operator_production_cutover_rehearsal_queue.get("chart_blocker_count_max", 0)) == 1
+        and int(operator_production_cutover_rehearsal_queue.get("tax_blocker_count_max", 0)) == 1
+        and int(operator_production_cutover_rehearsal_queue.get("external_data_blocker_count_max", 0)) == 7
+        and int(operator_production_cutover_rehearsal_queue.get("ready_private_receipt_bundle_count_max", 0)) == 0
+        and int(operator_production_cutover_rehearsal_queue.get("missing_evidence_slot_count_max", 0)) == 15
+        and int(operator_production_cutover_rehearsal_queue.get("expected_phase_rows", 0)) == 6
+        and int(operator_production_cutover_rehearsal_queue.get("chart_phase_rows", 0)) == 1
+        and int(operator_production_cutover_rehearsal_queue.get("tax_phase_rows", 0)) == 1
+        and int(operator_production_cutover_rehearsal_queue.get("private_phase_rows", 0)) == 1
+        and int(operator_production_cutover_rehearsal_queue.get("rag_policy_phase_rows", 0)) == 1
+        and int(operator_production_cutover_rehearsal_queue.get("unsafe_rows", 0)) == 0
+    )
+    add(
+        "operator_production_cutover_rehearsal_queue_gate",
+        "pass" if operator_production_cutover_rehearsal_queue_ok else "fail",
+        (
+            f"models={operator_production_cutover_rehearsal_queue.get('models', 0)}, "
+            f"views={operator_production_cutover_rehearsal_queue.get('views', 0)}, "
+            f"actions={operator_production_cutover_rehearsal_queue.get('actions', 0)}, "
+            f"read_only_access={operator_production_cutover_rehearsal_queue.get('read_only_access_rules', 0)}, "
+            f"rows={operator_production_cutover_rehearsal_queue.get('rows', 0)}, "
+            f"safe_now={operator_production_cutover_rehearsal_queue.get('safe_now_rows', 0)}, "
+            f"regulated/private/final={operator_production_cutover_rehearsal_queue.get('regulated_rows', 0)}/"
+            f"{operator_production_cutover_rehearsal_queue.get('private_tb_gl_rows', 0)}/"
+            f"{operator_production_cutover_rehearsal_queue.get('final_audit_rows', 0)}, "
+            f"commands={operator_production_cutover_rehearsal_queue.get('command_template_count_total', 0)}, "
+            f"safe_now_commands={operator_production_cutover_rehearsal_queue.get('safe_now_command_count_total', 0)}, "
+            f"post_approval={operator_production_cutover_rehearsal_queue.get('post_approval_action_count_total', 0)}, "
+            f"negative_controls={operator_production_cutover_rehearsal_queue.get('negative_control_count_total', 0)}, "
+            f"public_refresh={operator_production_cutover_rehearsal_queue.get('public_refresh_command_count_total', 0)}, "
+            f"can_execute={operator_production_cutover_rehearsal_queue.get('can_execute_rows', 0)}, "
+            f"clearable={operator_production_cutover_rehearsal_queue.get('clearable_rows', 0)}, "
+            f"production_ready={operator_production_cutover_rehearsal_queue.get('production_ready_rows', 0)}, "
+            f"blockers={operator_production_cutover_rehearsal_queue.get('remaining_blocker_count_max', 0)}, "
+            f"chart/tax/external={operator_production_cutover_rehearsal_queue.get('chart_blocker_count_max', 0)}/"
+            f"{operator_production_cutover_rehearsal_queue.get('tax_blocker_count_max', 0)}/"
+            f"{operator_production_cutover_rehearsal_queue.get('external_data_blocker_count_max', 0)}, "
+            f"ready_receipts={operator_production_cutover_rehearsal_queue.get('ready_private_receipt_bundle_count_max', 0)}, "
+            f"missing_slots={operator_production_cutover_rehearsal_queue.get('missing_evidence_slot_count_max', 0)}, "
+            f"expected_phases={operator_production_cutover_rehearsal_queue.get('expected_phase_rows', 0)}, "
+            f"chart/tax/private/rag={operator_production_cutover_rehearsal_queue.get('chart_phase_rows', 0)}/"
+            f"{operator_production_cutover_rehearsal_queue.get('tax_phase_rows', 0)}/"
+            f"{operator_production_cutover_rehearsal_queue.get('private_phase_rows', 0)}/"
+            f"{operator_production_cutover_rehearsal_queue.get('rag_policy_phase_rows', 0)}, "
+            f"unsafe={operator_production_cutover_rehearsal_queue.get('unsafe_rows', 0)}, "
+            f"statuses={operator_production_cutover_rehearsal_queue.get('status_summary') or 'none'}"
+        ),
+    )
+    operator_public_evidence_freeze_command = runtime["operator_public_evidence_freeze_command"]
+    operator_public_evidence_freeze_command_ok = (
+        operator_public_evidence_freeze_command.get("query_ok")
+        and int(operator_public_evidence_freeze_command.get("models", 0)) >= 1
+        and int(operator_public_evidence_freeze_command.get("views", 0)) >= 3
+        and int(operator_public_evidence_freeze_command.get("actions", 0)) >= 1
+        and int(operator_public_evidence_freeze_command.get("read_only_access_rules", 0)) >= 1
+        and int(operator_public_evidence_freeze_command.get("rows", 0)) == 14
+        and int(operator_public_evidence_freeze_command.get("phase_linked_rows", 0)) == 14
+        and int(operator_public_evidence_freeze_command.get("safe_command_rows", 0)) == 14
+        and int(operator_public_evidence_freeze_command.get("safe_now_template_rows", 0)) == 14
+        and int(operator_public_evidence_freeze_command.get("json_output_rows", 0)) == 14
+        and int(operator_public_evidence_freeze_command.get("markdown_output_rows", 0)) == 14
+        and int(operator_public_evidence_freeze_command.get("sync_refresh_rows", 0)) == 1
+        and int(operator_public_evidence_freeze_command.get("production_rehearsal_refresh_rows", 0)) == 1
+        and int(operator_public_evidence_freeze_command.get("unsafe_rows", 0)) == 0
+    )
+    add(
+        "operator_public_evidence_freeze_command_gate",
+        "pass" if operator_public_evidence_freeze_command_ok else "fail",
+        (
+            f"models={operator_public_evidence_freeze_command.get('models', 0)}, "
+            f"views={operator_public_evidence_freeze_command.get('views', 0)}, "
+            f"actions={operator_public_evidence_freeze_command.get('actions', 0)}, "
+            f"read_only_access={operator_public_evidence_freeze_command.get('read_only_access_rules', 0)}, "
+            f"rows={operator_public_evidence_freeze_command.get('rows', 0)}, "
+            f"phase_linked={operator_public_evidence_freeze_command.get('phase_linked_rows', 0)}, "
+            f"safe_commands={operator_public_evidence_freeze_command.get('safe_command_rows', 0)}, "
+            f"safe_now_templates={operator_public_evidence_freeze_command.get('safe_now_template_rows', 0)}, "
+            f"json_outputs={operator_public_evidence_freeze_command.get('json_output_rows', 0)}, "
+            f"markdown_outputs={operator_public_evidence_freeze_command.get('markdown_output_rows', 0)}, "
+            f"sync_refresh={operator_public_evidence_freeze_command.get('sync_refresh_rows', 0)}, "
+            f"production_rehearsal_refresh={operator_public_evidence_freeze_command.get('production_rehearsal_refresh_rows', 0)}, "
+            f"unsafe={operator_public_evidence_freeze_command.get('unsafe_rows', 0)}, "
+            f"commands={operator_public_evidence_freeze_command.get('command_summary') or 'none'}"
+        ),
+    )
+    operator_post_approval_cutover_action = runtime["operator_post_approval_cutover_action"]
+    operator_post_approval_cutover_action_ok = (
+        operator_post_approval_cutover_action.get("query_ok")
+        and int(operator_post_approval_cutover_action.get("models", 0)) >= 1
+        and int(operator_post_approval_cutover_action.get("views", 0)) >= 3
+        and int(operator_post_approval_cutover_action.get("actions", 0)) >= 1
+        and int(operator_post_approval_cutover_action.get("read_only_access_rules", 0)) >= 1
+        and int(operator_post_approval_cutover_action.get("rows", 0)) == 11
+        and int(operator_post_approval_cutover_action.get("phase_linked_rows", 0)) == 11
+        and int(operator_post_approval_cutover_action.get("blocked_rows", 0)) == 11
+        and int(operator_post_approval_cutover_action.get("odoo_action_rows", 0)) == 5
+        and int(operator_post_approval_cutover_action.get("operator_action_rows", 0)) == 3
+        and int(operator_post_approval_cutover_action.get("private_command_template_rows", 0)) == 1
+        and int(operator_post_approval_cutover_action.get("safe_command_after_evidence_rows", 0)) == 2
+        and int(operator_post_approval_cutover_action.get("requires_evidence_rows", 0)) == 11
+        and int(operator_post_approval_cutover_action.get("private_evidence_rows", 0)) == 6
+        and int(operator_post_approval_cutover_action.get("regulated_approval_rows", 0)) == 6
+        and int(operator_post_approval_cutover_action.get("final_audit_rows", 0)) == 3
+        and int(operator_post_approval_cutover_action.get("can_execute_rows", 0)) == 0
+        and int(operator_post_approval_cutover_action.get("clearable_rows", 0)) == 0
+        and int(operator_post_approval_cutover_action.get("production_ready_rows", 0)) == 0
+        and int(operator_post_approval_cutover_action.get("chart_action_rows", 0)) == 2
+        and int(operator_post_approval_cutover_action.get("tax_action_rows", 0)) == 2
+        and int(operator_post_approval_cutover_action.get("private_action_rows", 0)) == 4
+        and int(operator_post_approval_cutover_action.get("rag_policy_action_rows", 0)) == 1
+        and int(operator_post_approval_cutover_action.get("final_action_rows", 0)) == 2
+        and int(operator_post_approval_cutover_action.get("hayhashvapah_action_rows", 0)) == 1
+        and int(operator_post_approval_cutover_action.get("armosphera_action_rows", 0)) == 1
+        and int(operator_post_approval_cutover_action.get("unsafe_rows", 0)) == 0
+    )
+    add(
+        "operator_post_approval_cutover_action_gate",
+        "pass" if operator_post_approval_cutover_action_ok else "fail",
+        (
+            f"models={operator_post_approval_cutover_action.get('models', 0)}, "
+            f"views={operator_post_approval_cutover_action.get('views', 0)}, "
+            f"actions={operator_post_approval_cutover_action.get('actions', 0)}, "
+            f"read_only_access={operator_post_approval_cutover_action.get('read_only_access_rules', 0)}, "
+            f"rows={operator_post_approval_cutover_action.get('rows', 0)}, "
+            f"phase_linked={operator_post_approval_cutover_action.get('phase_linked_rows', 0)}, "
+            f"blocked={operator_post_approval_cutover_action.get('blocked_rows', 0)}, "
+            f"kinds={operator_post_approval_cutover_action.get('odoo_action_rows', 0)}/"
+            f"{operator_post_approval_cutover_action.get('operator_action_rows', 0)}/"
+            f"{operator_post_approval_cutover_action.get('private_command_template_rows', 0)}/"
+            f"{operator_post_approval_cutover_action.get('safe_command_after_evidence_rows', 0)}, "
+            f"requires_evidence={operator_post_approval_cutover_action.get('requires_evidence_rows', 0)}, "
+            f"private/regulated/final={operator_post_approval_cutover_action.get('private_evidence_rows', 0)}/"
+            f"{operator_post_approval_cutover_action.get('regulated_approval_rows', 0)}/"
+            f"{operator_post_approval_cutover_action.get('final_audit_rows', 0)}, "
+            f"can_execute={operator_post_approval_cutover_action.get('can_execute_rows', 0)}, "
+            f"clearable={operator_post_approval_cutover_action.get('clearable_rows', 0)}, "
+            f"production_ready={operator_post_approval_cutover_action.get('production_ready_rows', 0)}, "
+            f"chart/tax/private/rag/final={operator_post_approval_cutover_action.get('chart_action_rows', 0)}/"
+            f"{operator_post_approval_cutover_action.get('tax_action_rows', 0)}/"
+            f"{operator_post_approval_cutover_action.get('private_action_rows', 0)}/"
+            f"{operator_post_approval_cutover_action.get('rag_policy_action_rows', 0)}/"
+            f"{operator_post_approval_cutover_action.get('final_action_rows', 0)}, "
+            f"hayhashvapah={operator_post_approval_cutover_action.get('hayhashvapah_action_rows', 0)}, "
+            f"armosphera={operator_post_approval_cutover_action.get('armosphera_action_rows', 0)}, "
+            f"unsafe={operator_post_approval_cutover_action.get('unsafe_rows', 0)}, "
+            f"actions={operator_post_approval_cutover_action.get('action_summary') or 'none'}"
+        ),
+    )
     operator_evidence_handoff = runtime["operator_evidence_handoff"]
     operator_evidence_handoff_ok = (
         operator_evidence_handoff.get("query_ok")
@@ -7087,6 +10561,290 @@ def evaluate(report: dict) -> dict:
             f"synthetic_ready_previews={operator_evidence_handoff.get('synthetic_ready_bundle_preview_count', 0)}, "
             f"unsafe={operator_evidence_handoff.get('unsafe_handoff_rows', 0)}, "
             f"statuses={operator_evidence_handoff.get('handoff_status_summary') or 'none'}"
+        ),
+    )
+    operator_private_review_receipt_status = runtime["operator_private_review_receipt_status"]
+    operator_private_review_receipt_status_ok = (
+        operator_private_review_receipt_status.get("query_ok")
+        and int(operator_private_review_receipt_status.get("models", 0)) >= 1
+        and int(operator_private_review_receipt_status.get("views", 0)) >= 3
+        and int(operator_private_review_receipt_status.get("actions", 0)) >= 1
+        and int(operator_private_review_receipt_status.get("read_only_access_rules", 0)) >= 1
+        and int(operator_private_review_receipt_status.get("intake_models", 0)) >= 3
+        and int(operator_private_review_receipt_status.get("intake_views", 0)) >= 6
+        and int(operator_private_review_receipt_status.get("intake_actions", 0)) >= 2
+        and int(operator_private_review_receipt_status.get("intake_safe_access_rules", 0)) >= 3
+        and int(operator_private_review_receipt_status.get("rows", 0)) == 3
+        and int(operator_private_review_receipt_status.get("expected_bundle_rows", 0)) == 3
+        and int(operator_private_review_receipt_status.get("chart_bundle_rows", 0)) == 1
+        and int(operator_private_review_receipt_status.get("tax_einvoice_bundle_rows", 0)) == 1
+        and int(operator_private_review_receipt_status.get("armosphera_bundle_rows", 0)) == 1
+        and int(operator_private_review_receipt_status.get("planned_validation_route_rows", 0)) == 3
+        and int(operator_private_review_receipt_status.get("pending_validation_route_rows", 0)) == 3
+        and int(operator_private_review_receipt_status.get("armosphera_bridge_validation_route_rows", 0)) == 1
+        and int(operator_private_review_receipt_status.get("blocked_gate_count_total", 0)) == 9
+        and int(operator_private_review_receipt_status.get("allowed_public_receipt_field_count_total", 0)) == 63
+        and int(operator_private_review_receipt_status.get("provided_public_receipt_field_count_total", 0)) == 63
+        and int(operator_private_review_receipt_status.get("filled_public_receipt_field_count_total", 0)) <= 63
+        and int(operator_private_review_receipt_status.get("missing_public_receipt_field_value_count_total", 0)) <= 63
+        and int(operator_private_review_receipt_status.get("unknown_public_receipt_field_count_total", 0)) == 0
+        and int(operator_private_review_receipt_status.get("unsafe_key_count_total", 0)) == 0
+        and int(operator_private_review_receipt_status.get("clearable_rows", 0)) == 0
+        and int(operator_private_review_receipt_status.get("unsafe_receipt_status_rows", 0)) == 0
+        and int(operator_private_review_receipt_status.get("unsafe_intake_rows", 0)) == 0
+        and int(operator_private_review_receipt_status.get("intake_clearable_rows", 0)) == 0
+    )
+    add(
+        "operator_private_review_receipt_status_gate",
+        "pass" if operator_private_review_receipt_status_ok else "fail",
+        (
+            f"models={operator_private_review_receipt_status.get('models', 0)}, "
+            f"views={operator_private_review_receipt_status.get('views', 0)}, "
+            f"actions={operator_private_review_receipt_status.get('actions', 0)}, "
+            f"read_only_access={operator_private_review_receipt_status.get('read_only_access_rules', 0)}, "
+            f"intake_models={operator_private_review_receipt_status.get('intake_models', 0)}, "
+            f"intake_views={operator_private_review_receipt_status.get('intake_views', 0)}, "
+            f"intake_actions={operator_private_review_receipt_status.get('intake_actions', 0)}, "
+            f"intake_access={operator_private_review_receipt_status.get('intake_safe_access_rules', 0)}, "
+            f"intakes={operator_private_review_receipt_status.get('intake_preview_rows', 0)}, "
+            f"intake_lines={operator_private_review_receipt_status.get('intake_line_rows', 0)}, "
+            f"operator_intakes={operator_private_review_receipt_status.get('operator_intake_rows', 0)}, "
+            f"ready_intakes={operator_private_review_receipt_status.get('ready_intake_rows', 0)}, "
+            f"unsafe_intakes={operator_private_review_receipt_status.get('unsafe_intake_rows', 0)}, "
+            f"intake_clearable={operator_private_review_receipt_status.get('intake_clearable_rows', 0)}, "
+            f"rows={operator_private_review_receipt_status.get('rows', 0)}, "
+            f"expected_bundles={operator_private_review_receipt_status.get('expected_bundle_rows', 0)}, "
+            f"validation_routes={operator_private_review_receipt_status.get('planned_validation_route_rows', 0)}, "
+            f"pending_routes={operator_private_review_receipt_status.get('pending_validation_route_rows', 0)}, "
+            f"bridge_routes={operator_private_review_receipt_status.get('armosphera_bridge_validation_route_rows', 0)}, "
+            f"gates={operator_private_review_receipt_status.get('blocked_gate_count_total', 0)}, "
+            f"allowed={operator_private_review_receipt_status.get('allowed_public_receipt_field_count_total', 0)}, "
+            f"provided={operator_private_review_receipt_status.get('provided_public_receipt_field_count_total', 0)}, "
+            f"filled={operator_private_review_receipt_status.get('filled_public_receipt_field_count_total', 0)}, "
+            f"missing={operator_private_review_receipt_status.get('missing_public_receipt_field_value_count_total', 0)}, "
+            f"unknown={operator_private_review_receipt_status.get('unknown_public_receipt_field_count_total', 0)}, "
+            f"unsafe_keys={operator_private_review_receipt_status.get('unsafe_key_count_total', 0)}, "
+            f"receipt_ready={operator_private_review_receipt_status.get('receipt_ready_rows', 0)}, "
+            f"clearable={operator_private_review_receipt_status.get('clearable_rows', 0)}, "
+            f"unsafe_rows={operator_private_review_receipt_status.get('unsafe_receipt_status_rows', 0)}, "
+            f"statuses={operator_private_review_receipt_status.get('receipt_status_summary') or 'none'}"
+        ),
+    )
+    public_receipt_loader = report["filesystem"]["public_receipt_artifact_loader"]
+    public_receipt_loader_ok = (
+        bool(public_receipt_loader.get("compose_path_exists"))
+        and bool(public_receipt_loader.get("docs_read_only_mount"))
+        and bool(public_receipt_loader.get("private_not_mounted"))
+        and bool(public_receipt_loader.get("public_docs_root_constant"))
+        and bool(public_receipt_loader.get("public_artifact_prefix_guard"))
+        and bool(public_receipt_loader.get("public_artifact_json_guard"))
+        and bool(public_receipt_loader.get("public_artifact_traversal_guard"))
+        and bool(public_receipt_loader.get("public_artifact_size_guard"))
+        and bool(public_receipt_loader.get("public_generated_action_method"))
+        and bool(public_receipt_loader.get("manual_action_operator_context"))
+        and bool(public_receipt_loader.get("view_loader_button"))
+        and bool(public_receipt_loader.get("focused_test_registered"))
+        and bool(public_receipt_loader.get("armosphera_validation_artifact_exists"))
+    )
+    add(
+        "operator_public_receipt_artifact_loader_gate",
+        "pass" if public_receipt_loader_ok else "fail",
+        (
+            f"compose={public_receipt_loader.get('compose_path_exists')}, "
+            f"docs_mount_ro={public_receipt_loader.get('docs_read_only_mount')}, "
+            f"private_not_mounted={public_receipt_loader.get('private_not_mounted')}, "
+            f"root_constant={public_receipt_loader.get('public_docs_root_constant')}, "
+            f"prefix_guard={public_receipt_loader.get('public_artifact_prefix_guard')}, "
+            f"json_guard={public_receipt_loader.get('public_artifact_json_guard')}, "
+            f"traversal_guard={public_receipt_loader.get('public_artifact_traversal_guard')}, "
+            f"size_guard={public_receipt_loader.get('public_artifact_size_guard')}, "
+            f"public_action={public_receipt_loader.get('public_generated_action_method')}, "
+            f"manual_context={public_receipt_loader.get('manual_action_operator_context')}, "
+            f"button={public_receipt_loader.get('view_loader_button')}, "
+            f"focused_test={public_receipt_loader.get('focused_test_registered')}, "
+            f"armosphera_artifact={public_receipt_loader.get('armosphera_validation_artifact_exists')}"
+        ),
+    )
+    public_validation_queue_files = report["filesystem"]["public_validation_artifact_queue"]
+    public_validation_queue_files_ok = all(
+        bool(public_validation_queue_files.get(field))
+        for field in (
+            "model_class",
+            "sql_view",
+            "delegates_to_public_loader",
+            "opens_receipt_status",
+            "read_only_safety_flags",
+            "access_rule",
+            "views",
+            "action",
+            "menu",
+            "load_button",
+            "focused_test_registered",
+        )
+    )
+    operator_public_validation_artifact_queue = runtime["operator_public_validation_artifact_queue"]
+    operator_public_validation_artifact_queue_ok = (
+        operator_public_validation_artifact_queue.get("query_ok")
+        and public_validation_queue_files_ok
+        and int(operator_public_validation_artifact_queue.get("models", 0)) >= 1
+        and int(operator_public_validation_artifact_queue.get("views", 0)) >= 3
+        and int(operator_public_validation_artifact_queue.get("actions", 0)) >= 1
+        and int(operator_public_validation_artifact_queue.get("read_only_access_rules", 0)) >= 1
+        and int(operator_public_validation_artifact_queue.get("rows", 0)) == 3
+        and int(operator_public_validation_artifact_queue.get("expected_bundle_rows", 0)) == 3
+        and int(operator_public_validation_artifact_queue.get("loadable_route_rows", 0)) == 3
+        and int(operator_public_validation_artifact_queue.get("import_pending_rows", 0)) == 3
+        and int(operator_public_validation_artifact_queue.get("armosphera_route_rows", 0)) == 1
+        and int(operator_public_validation_artifact_queue.get("blocked_gate_count_total", 0)) == 9
+        and int(operator_public_validation_artifact_queue.get("allowed_public_receipt_field_count_total", 0)) == 63
+        and int(operator_public_validation_artifact_queue.get("unsafe_key_count_total", 0)) == 0
+        and int(operator_public_validation_artifact_queue.get("receipt_ready_rows", 0)) == 0
+        and int(operator_public_validation_artifact_queue.get("clearable_rows", 0)) == 0
+        and int(operator_public_validation_artifact_queue.get("unsafe_queue_rows", 0)) == 0
+    )
+    add(
+        "operator_public_validation_artifact_queue_gate",
+        "pass" if operator_public_validation_artifact_queue_ok else "fail",
+        (
+            f"files_ok={public_validation_queue_files_ok}, "
+            f"models={operator_public_validation_artifact_queue.get('models', 0)}, "
+            f"views={operator_public_validation_artifact_queue.get('views', 0)}, "
+            f"actions={operator_public_validation_artifact_queue.get('actions', 0)}, "
+            f"read_only_access={operator_public_validation_artifact_queue.get('read_only_access_rules', 0)}, "
+            f"rows={operator_public_validation_artifact_queue.get('rows', 0)}, "
+            f"expected_bundles={operator_public_validation_artifact_queue.get('expected_bundle_rows', 0)}, "
+            f"loadable={operator_public_validation_artifact_queue.get('loadable_route_rows', 0)}, "
+            f"import_pending={operator_public_validation_artifact_queue.get('import_pending_rows', 0)}, "
+            f"armosphera_route={operator_public_validation_artifact_queue.get('armosphera_route_rows', 0)}, "
+            f"gates={operator_public_validation_artifact_queue.get('blocked_gate_count_total', 0)}, "
+            f"allowed={operator_public_validation_artifact_queue.get('allowed_public_receipt_field_count_total', 0)}, "
+            f"filled={operator_public_validation_artifact_queue.get('filled_public_receipt_field_count_total', 0)}, "
+            f"missing={operator_public_validation_artifact_queue.get('missing_public_receipt_field_value_count_total', 0)}, "
+            f"unsafe={operator_public_validation_artifact_queue.get('unsafe_key_count_total', 0)}, "
+            f"receipt_ready={operator_public_validation_artifact_queue.get('receipt_ready_rows', 0)}, "
+            f"clearable={operator_public_validation_artifact_queue.get('clearable_rows', 0)}, "
+            f"unsafe_rows={operator_public_validation_artifact_queue.get('unsafe_queue_rows', 0)}, "
+            f"statuses={operator_public_validation_artifact_queue.get('artifact_status_summary') or 'none'}"
+        ),
+    )
+    operator_private_evidence_placement = runtime["operator_private_evidence_placement"]
+    operator_private_evidence_placement_ok = (
+        operator_private_evidence_placement.get("query_ok")
+        and int(operator_private_evidence_placement.get("models", 0)) >= 1
+        and int(operator_private_evidence_placement.get("views", 0)) >= 3
+        and int(operator_private_evidence_placement.get("actions", 0)) >= 1
+        and int(operator_private_evidence_placement.get("read_only_access_rules", 0)) >= 1
+        and int(operator_private_evidence_placement.get("rows", 0)) == 15
+        and int(operator_private_evidence_placement.get("bundle_rows", 0)) == 3
+        and int(operator_private_evidence_placement.get("waiting_rows", 0)) == 15
+        and int(operator_private_evidence_placement.get("aggregate_ready_rows", 0)) == 0
+        and int(operator_private_evidence_placement.get("unsafe_metadata_rows", 0)) == 0
+        and int(operator_private_evidence_placement.get("directory_ready_rows", 0)) == 15
+        and int(operator_private_evidence_placement.get("safe_directory_rows", 0)) == 15
+        and int(operator_private_evidence_placement.get("missing_item_rows", 0)) == 15
+        and int(operator_private_evidence_placement.get("approval_phrase_matched_rows", 0)) == 0
+        and int(operator_private_evidence_placement.get("ready_for_private_review_rows", 0)) == 0
+        and int(operator_private_evidence_placement.get("clearable_rows", 0)) == 0
+        and int(operator_private_evidence_placement.get("regulated_rows", 0)) == 10
+        and int(operator_private_evidence_placement.get("private_data_rows", 0)) == 5
+        and int(operator_private_evidence_placement.get("blocked_gate_count_total", 0)) == 45
+        and int(operator_private_evidence_placement.get("chart_slot_rows", 0)) == 1
+        and int(operator_private_evidence_placement.get("tax_hayhashvapah_slot_rows", 0)) == 1
+        and int(operator_private_evidence_placement.get("armosphera_tb_slot_rows", 0)) == 1
+        and int(operator_private_evidence_placement.get("unsafe_rows", 0)) == 0
+    )
+    add(
+        "operator_private_evidence_placement_gate",
+        "pass" if operator_private_evidence_placement_ok else "fail",
+        (
+            f"models={operator_private_evidence_placement.get('models', 0)}, "
+            f"views={operator_private_evidence_placement.get('views', 0)}, "
+            f"actions={operator_private_evidence_placement.get('actions', 0)}, "
+            f"read_only_access={operator_private_evidence_placement.get('read_only_access_rules', 0)}, "
+            f"rows={operator_private_evidence_placement.get('rows', 0)}, "
+            f"bundles={operator_private_evidence_placement.get('bundle_rows', 0)}, "
+            f"waiting={operator_private_evidence_placement.get('waiting_rows', 0)}, "
+            f"aggregate_ready={operator_private_evidence_placement.get('aggregate_ready_rows', 0)}, "
+            f"unsafe_metadata={operator_private_evidence_placement.get('unsafe_metadata_rows', 0)}, "
+            f"directories={operator_private_evidence_placement.get('directory_ready_rows', 0)}, "
+            f"safe_dirs={operator_private_evidence_placement.get('safe_directory_rows', 0)}, "
+            f"missing_items={operator_private_evidence_placement.get('missing_item_rows', 0)}, "
+            f"approval_phrases={operator_private_evidence_placement.get('approval_phrase_matched_rows', 0)}, "
+            f"ready_private_review={operator_private_evidence_placement.get('ready_for_private_review_rows', 0)}, "
+            f"clearable={operator_private_evidence_placement.get('clearable_rows', 0)}, "
+            f"regulated/private={operator_private_evidence_placement.get('regulated_rows', 0)}/"
+            f"{operator_private_evidence_placement.get('private_data_rows', 0)}, "
+            f"gate_refs={operator_private_evidence_placement.get('blocked_gate_count_total', 0)}, "
+            f"chart/tax/armosphera={operator_private_evidence_placement.get('chart_slot_rows', 0)}/"
+            f"{operator_private_evidence_placement.get('tax_hayhashvapah_slot_rows', 0)}/"
+            f"{operator_private_evidence_placement.get('armosphera_tb_slot_rows', 0)}, "
+            f"unsafe={operator_private_evidence_placement.get('unsafe_rows', 0)}, "
+            f"statuses={operator_private_evidence_placement.get('placement_status_summary') or 'none'}"
+        ),
+    )
+    operator_private_review_runbook = runtime["operator_private_review_runbook"]
+    operator_private_review_runbook_ok = (
+        operator_private_review_runbook.get("query_ok")
+        and int(operator_private_review_runbook.get("models", 0)) >= 1
+        and int(operator_private_review_runbook.get("views", 0)) >= 3
+        and int(operator_private_review_runbook.get("actions", 0)) >= 1
+        and int(operator_private_review_runbook.get("read_only_access_rules", 0)) >= 1
+        and int(operator_private_review_runbook.get("rows", 0)) == 3
+        and int(operator_private_review_runbook.get("bundle_rows", 0)) == 3
+        and int(operator_private_review_runbook.get("waiting_rows", 0)) == 3
+        and int(operator_private_review_runbook.get("ready_rows", 0)) == 0
+        and int(operator_private_review_runbook.get("unsafe_metadata_rows", 0)) == 0
+        and int(operator_private_review_runbook.get("blocked_gate_count_total", 0)) == 9
+        and int(operator_private_review_runbook.get("evidence_slot_count_total", 0)) == 15
+        and int(operator_private_review_runbook.get("complete_evidence_slot_count_total", 0)) == 0
+        and int(operator_private_review_runbook.get("missing_evidence_slot_count_total", 0)) == 15
+        and int(operator_private_review_runbook.get("private_directory_command_count_total", 0)) == 3
+        and int(operator_private_review_runbook.get("public_refresh_command_count_total", 0)) == 9
+        and int(operator_private_review_runbook.get("command_template_count_total", 0)) == 12
+        and int(operator_private_review_runbook.get("odoo_surface_count_total", 0)) == 15
+        and int(operator_private_review_runbook.get("expected_public_output_count_total", 0)) == 18
+        and int(operator_private_review_runbook.get("regulated_rows", 0)) == 2
+        and int(operator_private_review_runbook.get("private_data_rows", 0)) == 1
+        and int(operator_private_review_runbook.get("approval_phrase_matched_rows", 0)) == 0
+        and int(operator_private_review_runbook.get("receipt_ready_rows", 0)) == 0
+        and int(operator_private_review_runbook.get("clearable_rows", 0)) == 0
+        and int(operator_private_review_runbook.get("chart_runbook_rows", 0)) == 1
+        and int(operator_private_review_runbook.get("tax_hayhashvapah_runbook_rows", 0)) == 1
+        and int(operator_private_review_runbook.get("armosphera_runbook_rows", 0)) == 1
+        and int(operator_private_review_runbook.get("unsafe_rows", 0)) == 0
+    )
+    add(
+        "operator_private_review_runbook_gate",
+        "pass" if operator_private_review_runbook_ok else "fail",
+        (
+            f"models={operator_private_review_runbook.get('models', 0)}, "
+            f"views={operator_private_review_runbook.get('views', 0)}, "
+            f"actions={operator_private_review_runbook.get('actions', 0)}, "
+            f"read_only_access={operator_private_review_runbook.get('read_only_access_rules', 0)}, "
+            f"rows={operator_private_review_runbook.get('rows', 0)}, "
+            f"bundles={operator_private_review_runbook.get('bundle_rows', 0)}, "
+            f"waiting={operator_private_review_runbook.get('waiting_rows', 0)}, "
+            f"ready={operator_private_review_runbook.get('ready_rows', 0)}, "
+            f"unsafe_metadata={operator_private_review_runbook.get('unsafe_metadata_rows', 0)}, "
+            f"gates={operator_private_review_runbook.get('blocked_gate_count_total', 0)}, "
+            f"evidence_slots={operator_private_review_runbook.get('complete_evidence_slot_count_total', 0)}/"
+            f"{operator_private_review_runbook.get('evidence_slot_count_total', 0)}, "
+            f"missing={operator_private_review_runbook.get('missing_evidence_slot_count_total', 0)}, "
+            f"commands={operator_private_review_runbook.get('command_template_count_total', 0)}, "
+            f"directory_commands={operator_private_review_runbook.get('private_directory_command_count_total', 0)}, "
+            f"public_refresh={operator_private_review_runbook.get('public_refresh_command_count_total', 0)}, "
+            f"Odoo surfaces={operator_private_review_runbook.get('odoo_surface_count_total', 0)}, "
+            f"outputs={operator_private_review_runbook.get('expected_public_output_count_total', 0)}, "
+            f"regulated/private={operator_private_review_runbook.get('regulated_rows', 0)}/"
+            f"{operator_private_review_runbook.get('private_data_rows', 0)}, "
+            f"approval_phrases={operator_private_review_runbook.get('approval_phrase_matched_rows', 0)}, "
+            f"receipt_ready={operator_private_review_runbook.get('receipt_ready_rows', 0)}, "
+            f"clearable={operator_private_review_runbook.get('clearable_rows', 0)}, "
+            f"chart/tax/armosphera={operator_private_review_runbook.get('chart_runbook_rows', 0)}/"
+            f"{operator_private_review_runbook.get('tax_hayhashvapah_runbook_rows', 0)}/"
+            f"{operator_private_review_runbook.get('armosphera_runbook_rows', 0)}, "
+            f"unsafe={operator_private_review_runbook.get('unsafe_rows', 0)}, "
+            f"statuses={operator_private_review_runbook.get('runbook_status_summary') or 'none'}"
         ),
     )
     external_profile_count = int(external.get("source_profiles", 0))
@@ -7160,6 +10918,61 @@ def evaluate(report: dict) -> dict:
         "external_finance_trend_gate",
         "pass" if reporting_ready_rows > 0 and financial_trend_rows > 0 else "blocked",
         f"reporting_ready={reporting_ready_rows}, financial_trend_rows={financial_trend_rows}",
+    )
+    reporting_activation_rows = int(external.get("reporting_activation_rows", 0))
+    reporting_activation_gate_names = int(external.get("reporting_activation_gate_names", 0))
+    reporting_activation_consumer_keys = int(external.get("reporting_activation_consumer_keys", 0))
+    reporting_activation_private_data_rows = int(external.get("reporting_activation_private_data_rows", 0))
+    reporting_activation_required_private_evidence_count_total = int(
+        external.get("reporting_activation_required_private_evidence_count_total", 0)
+    )
+    reporting_activation_blocked_gate_count_total = int(
+        external.get("reporting_activation_blocked_gate_count_total", 0)
+    )
+    reporting_activation_unsafe_rows = int(external.get("reporting_activation_unsafe_rows", 0))
+    reporting_activation_can_clear_rows = int(external.get("reporting_activation_can_clear_rows", 0))
+    reporting_activation_production_ready_rows = int(
+        external.get("reporting_activation_production_ready_rows", 0)
+    )
+    reporting_activation_ok = (
+        int(external.get("reporting_activation_models", 0)) >= 1
+        and int(external.get("reporting_activation_views", 0)) >= 3
+        and int(external.get("reporting_activation_actions", 0)) >= 1
+        and int(external.get("reporting_activation_read_only_access_rules", 0)) >= 1
+        and reporting_activation_rows == 7
+        and reporting_activation_gate_names == 7
+        and reporting_activation_consumer_keys == 7
+        and reporting_activation_private_data_rows == reporting_activation_rows
+        and reporting_activation_required_private_evidence_count_total == reporting_activation_rows * 5
+        and 0 <= reporting_activation_blocked_gate_count_total <= reporting_activation_rows
+        and int(external.get("reporting_activation_source_of_record_profiles", 0)) >= source_record_profiles
+        and reporting_activation_unsafe_rows == 0
+        and reporting_activation_can_clear_rows == 0
+        and reporting_activation_production_ready_rows == 0
+    )
+    add(
+        "external_finance_reporting_activation_queue_gate",
+        "pass" if reporting_activation_ok else "fail",
+        (
+            f"models={external.get('reporting_activation_models', 0)}, "
+            f"views={external.get('reporting_activation_views', 0)}, "
+            f"actions={external.get('reporting_activation_actions', 0)}, "
+            f"read_only_access={external.get('reporting_activation_read_only_access_rules', 0)}, "
+            f"rows={reporting_activation_rows}, gates={reporting_activation_gate_names}, "
+            f"consumers={reporting_activation_consumer_keys}, "
+            f"private_data={reporting_activation_private_data_rows}, "
+            f"required_evidence={reporting_activation_required_private_evidence_count_total}, "
+            f"blocked_gate_refs={reporting_activation_blocked_gate_count_total}, "
+            f"source_profiles={external.get('reporting_activation_source_of_record_profiles', 0)}, "
+            f"current_source={external.get('reporting_activation_current_source_profiles', 0)}, "
+            f"missing_source={external.get('reporting_activation_missing_source_profiles', 0)}, "
+            f"stale_source={external.get('reporting_activation_stale_source_profiles', 0)}, "
+            f"reporting_ready={external.get('reporting_activation_reporting_ready_count', 0)}, "
+            f"can_activate={external.get('reporting_activation_can_activate_rows', 0)}, "
+            f"can_clear={reporting_activation_can_clear_rows}, "
+            f"production_ready={reporting_activation_production_ready_rows}, "
+            f"unsafe={reporting_activation_unsafe_rows}"
+        ),
     )
     finance_dashboard_rows = int(external.get("finance_dashboard_rows", 0))
     freshness_cron_rows = int(external.get("freshness_cron_rows", 0))
@@ -7291,6 +11104,64 @@ def evaluate(report: dict) -> dict:
             f"unsafe={daily_runbook_unsafe}, source_intakes={source_intakes}"
         ),
     )
+    daily_sla_rows = int(external.get("daily_sla_rows", 0))
+    daily_sla_collect_answers = int(external.get("daily_sla_collect_answers", 0))
+    daily_sla_first_import_waiting = int(external.get("daily_sla_first_import_waiting", 0))
+    daily_sla_refresh_due = int(external.get("daily_sla_refresh_due", 0))
+    daily_sla_reporting_ready = int(external.get("daily_sla_reporting_ready", 0))
+    daily_sla_due_today = int(external.get("daily_sla_due_today", 0))
+    daily_sla_days_overdue_total = int(external.get("daily_sla_days_overdue_total", 0))
+    daily_sla_safe_to_import = int(external.get("daily_sla_safe_to_import", 0))
+    daily_sla_external_source_only = int(external.get("daily_sla_external_source_only", 0))
+    daily_sla_unsafe = int(external.get("daily_sla_unsafe", 0))
+    daily_sla_daily_rows = int(external.get("daily_sla_daily_rows", 0))
+    daily_sla_adapter_linked_rows = int(external.get("daily_sla_adapter_linked_rows", 0))
+    daily_sla_pair_rows = int(external.get("daily_sla_pair_rows", 0))
+    daily_sla_waiting_private_exports = int(external.get("daily_sla_waiting_private_exports", 0))
+    no_intake_sla_posture_ok = True
+    if source_record_profiles and source_intakes == 0:
+        no_intake_sla_posture_ok = (
+            daily_sla_collect_answers >= source_record_profiles
+            and daily_sla_first_import_waiting == 0
+            and daily_sla_refresh_due == 0
+            and daily_sla_reporting_ready == 0
+            and daily_sla_due_today == 0
+            and daily_sla_days_overdue_total == 0
+            and daily_sla_safe_to_import == 0
+        )
+    daily_sla_ok = (
+        int(external.get("daily_sla_models", 0)) >= 1
+        and int(external.get("daily_sla_views", 0)) >= 3
+        and int(external.get("daily_sla_actions", 0)) >= 1
+        and int(external.get("daily_sla_read_only_access_rules", 0)) >= 1
+        and source_record_profiles > 0
+        and daily_sla_rows >= source_record_profiles
+        and daily_sla_external_source_only == daily_sla_rows
+        and daily_sla_daily_rows >= source_record_profiles
+        and daily_sla_adapter_linked_rows >= source_record_profiles
+        and daily_sla_unsafe == 0
+        and daily_sla_safe_to_import <= daily_sla_rows
+        and no_intake_sla_posture_ok
+    )
+    add(
+        "external_finance_daily_import_sla_queue_gate",
+        "pass" if daily_sla_ok else "fail",
+        (
+            f"models={external.get('daily_sla_models', 0)}, "
+            f"views={external.get('daily_sla_views', 0)}, "
+            f"actions={external.get('daily_sla_actions', 0)}, "
+            f"read_only_access={external.get('daily_sla_read_only_access_rules', 0)}, "
+            f"source-of-record profiles={source_record_profiles}, rows={daily_sla_rows}, "
+            f"daily={daily_sla_daily_rows}, collect_answers={daily_sla_collect_answers}, "
+            f"first_import_waiting={daily_sla_first_import_waiting}, "
+            f"refresh_due={daily_sla_refresh_due}, reporting_ready={daily_sla_reporting_ready}, "
+            f"due_today={daily_sla_due_today}, overdue_days={daily_sla_days_overdue_total}, "
+            f"safe_to_import={daily_sla_safe_to_import}, external_source_only={daily_sla_external_source_only}, "
+            f"adapter_linked={daily_sla_adapter_linked_rows}, pair_rows={daily_sla_pair_rows}, "
+            f"waiting_private_exports={daily_sla_waiting_private_exports}, "
+            f"unsafe={daily_sla_unsafe}, source_intakes={source_intakes}"
+        ),
+    )
     daily_adapter_rows = int(external.get("daily_adapter_rows", 0))
     daily_adapter_trial_balance_rows = int(external.get("daily_adapter_trial_balance_rows", 0))
     daily_adapter_general_ledger_rows = int(external.get("daily_adapter_general_ledger_rows", 0))
@@ -7354,6 +11225,8 @@ def evaluate(report: dict) -> dict:
     daily_pair_can_import_rows = int(external.get("daily_pair_can_import_rows", 0))
     daily_pair_private_receipt_rows = int(external.get("daily_pair_private_receipt_rows", 0))
     daily_pair_waiting_private_export_rows = int(external.get("daily_pair_waiting_private_export_rows", 0))
+    daily_pair_directory_status_fields = int(external.get("daily_pair_directory_status_fields", 0))
+    daily_pair_directory_status_rows = int(external.get("daily_pair_directory_status_rows", 0))
     daily_pair_run_preflight_rows = int(external.get("daily_pair_run_preflight_rows", 0))
     daily_pair_guarded_import_rows = int(external.get("daily_pair_guarded_import_rows", 0))
     daily_pair_published_ready_rows = int(external.get("daily_pair_published_ready_rows", 0))
@@ -7377,6 +11250,8 @@ def evaluate(report: dict) -> dict:
         and 0 <= daily_pair_can_import_rows <= daily_pair_can_preflight_rows <= daily_pair_manual_ready_rows <= daily_pair_rows
         and daily_pair_private_receipt_rows >= 1
         and daily_pair_waiting_private_export_rows >= 1
+        and daily_pair_directory_status_fields >= 9
+        and daily_pair_directory_status_rows >= daily_pair_private_receipt_rows
         and daily_pair_guarded_import_rows <= daily_pair_rows
         and daily_pair_published_period_mismatch_rows == 0
         and 0 <= daily_pair_published_ready_rows <= daily_pair_published_complete_batch_rows <= daily_pair_rows
@@ -7397,6 +11272,8 @@ def evaluate(report: dict) -> dict:
             f"can_import={daily_pair_can_import_rows}, "
             f"private_receipts={daily_pair_private_receipt_rows}, "
             f"waiting_private_exports={daily_pair_waiting_private_export_rows}, "
+            f"directory_fields={daily_pair_directory_status_fields}, "
+            f"directory_status={daily_pair_directory_status_rows}, "
             f"run_preflight={daily_pair_run_preflight_rows}, "
             f"guarded_import={daily_pair_guarded_import_rows}, "
             f"published_ready={daily_pair_published_ready_rows}, "
@@ -9644,6 +13521,132 @@ def add_github_product_research_catalog_gate(report: dict, root: Path) -> None:
         report["evaluation"]["overall"] = "ready"
 
 
+def hayhashvapah_github_live_discovery_status(root: Path) -> dict:
+    snapshot_path = root / "docs" / "odoo-armenia-hayhashvapah-github-live-discovery-latest.json"
+    loaded = read_json(snapshot_path)
+    disk = loaded.get("data") or {}
+    summary = disk.get("summary") or {}
+    safety = disk.get("safety") or {}
+    direct_probes = disk.get("direct_mcp_repo_probes") or []
+    path_probes = disk.get("path_probes") or []
+    repo_searches = disk.get("repo_searches") or []
+    owner_rows = (disk.get("owners") or {}).values()
+    resolved_path_probe_count = sum(1 for row in path_probes if row.get("resolved_by_current_auth"))
+    private_path_probe_count = sum(
+        1
+        for row in path_probes
+        if row.get("visibility") == "private" and row.get("resolved_by_current_auth")
+    )
+    safety_matches = (
+        bool(safety.get("metadata_only"))
+        and bool(safety.get("github_metadata_refresh_performed"))
+        and bool(safety.get("uses_authenticated_github_cli"))
+        and bool(safety.get("stores_repo_names_and_path_names_only"))
+        and not bool(safety.get("clones_repositories"))
+        and not bool(safety.get("reads_file_bodies"))
+        and not bool(safety.get("stores_file_bodies"))
+        and not bool(safety.get("copies_external_code"))
+        and not bool(safety.get("stores_credentials"))
+        and not bool(safety.get("stores_private_keys"))
+        and not bool(safety.get("starts_mcp_server"))
+        and not bool(safety.get("connects_to_mcp"))
+        and not bool(safety.get("connects_to_taxservice"))
+        and not bool(safety.get("calls_private_product_api"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("mutates_odoo_records"))
+        and not bool(safety.get("approves_connector_contract"))
+        and not bool(safety.get("clears_owner_gates"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("files_tax_returns"))
+    )
+    ready = (
+        disk.get("schema") == HAYHASHVAPAH_GITHUB_LIVE_DISCOVERY_SCHEMA_VERSION
+        and disk.get("discovery_status") == "metadata_refresh_complete"
+        and bool(summary.get("auth_account"))
+        and int(summary.get("owner_count") or 0) == 2
+        and int(summary.get("visible_repository_count") or 0) >= 30
+        and int(summary.get("public_repository_count") or 0) >= 20
+        and int(summary.get("private_repository_count") or 0) >= 8
+        and int(summary.get("samstep74_visible_repository_count") or 0) >= 10
+        and int(summary.get("armosphera_visible_repository_count") or 0) >= 20
+        and int(summary.get("direct_mcp_repo_probe_count") or 0) >= 6
+        and len(direct_probes) >= 6
+        and int(summary.get("repo_search_query_count") or 0) >= 4
+        and len(repo_searches) >= 4
+        and int(summary.get("path_probe_count") or 0) >= 6
+        and len(path_probes) >= 6
+        and resolved_path_probe_count >= 6
+        and private_path_probe_count >= 4
+        and int(summary.get("path_probe_hayhash_or_invoice_hit_count") or 0) >= 20
+        and bool(summary.get("private_hayhashvapah_app_repo_discovered"))
+        and int(summary.get("private_hayhashvapah_app_total_path_count") or 0) >= 250
+        and int(summary.get("private_suite_hayhashvapah_path_count") or 0) >= 20
+        and int(summary.get("path_probe_mcp_hit_count") or 0) == 0
+        and int(summary.get("direct_mcp_repo_resolved_count") or 0) == 0
+        and int(summary.get("repo_search_mcp_hit_count") or 0) == 0
+        and not bool(summary.get("standalone_hayhashvapah_mcp_repo_discovered"))
+        and not bool(summary.get("mcp_path_discovered"))
+        and all(row.get("status") == "ok" for row in owner_rows)
+        and safety_matches
+    )
+    return {
+        "path": str(snapshot_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(ready),
+        "safety_matches": bool(safety_matches),
+        "disk": disk,
+        "disk_summary": summary,
+        "resolved_path_probe_count": resolved_path_probe_count,
+        "private_path_probe_count": private_path_probe_count,
+    }
+
+
+def add_hayhashvapah_github_live_discovery_gate(report: dict, root: Path) -> None:
+    status = hayhashvapah_github_live_discovery_status(root)
+    report["hayhashvapah_github_live_discovery"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "hayhashvapah_github_live_discovery_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, schema={status['disk'].get('schema') or 'none'}, "
+            f"status={status['disk'].get('discovery_status') or 'none'}, "
+            f"auth={summary.get('auth_account') or 'none'}, "
+            f"visible={summary.get('visible_repository_count', 0)} "
+            f"({summary.get('public_repository_count', 0)}/"
+            f"{summary.get('private_repository_count', 0)}), "
+            f"samstep74={summary.get('samstep74_visible_repository_count', 0)}, "
+            f"armosphera={summary.get('armosphera_visible_repository_count', 0)} "
+            f"private={summary.get('armosphera_private_repository_count', 0)}, "
+            f"direct_mcp={summary.get('direct_mcp_repo_resolved_count', 0)}/"
+            f"{summary.get('direct_mcp_repo_probe_count', 0)}, "
+            f"repo_search_mcp={summary.get('repo_search_mcp_hit_count', 0)}, "
+            f"path_probes={status['resolved_path_probe_count']}/"
+            f"{summary.get('path_probe_count', 0)}, "
+            f"private_path_probes={status['private_path_probe_count']}, "
+            f"mcp_paths={summary.get('path_probe_mcp_hit_count', 0)}, "
+            f"hayhash_or_invoice_paths={summary.get('path_probe_hayhash_or_invoice_hit_count', 0)}, "
+            f"private_app_paths={summary.get('private_hayhashvapah_app_total_path_count', 0)}, "
+            f"suite_hayhash_paths={summary.get('private_suite_hayhashvapah_path_count', 0)}, "
+            f"standalone_mcp={summary.get('standalone_hayhashvapah_mcp_repo_discovered')}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
 def rag_source_policy_answer_packet_status(root: Path, report: dict) -> dict:
     packet_path = root / "docs" / "odoo-armenia-rag-source-policy-answer-packet-latest.json"
     generated_packet = build_rag_source_policy_answer_packet(report)
@@ -10444,6 +14447,125 @@ def add_chart_replacement_review_package_gate(report: dict, root: Path) -> None:
             f"required_taxes={summary.get('required_tax_present_count', 0)}/{summary.get('required_tax_count', 0)}, "
             f"hy_names={summary.get('account_name_hy_count', 0)}/{summary.get('account_count', 0)}, "
             f"blockers={summary.get('production_blocker_count', 0)}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
+def chart_a1_public_parity_status(root: Path) -> dict:
+    package_path = root / "docs" / "odoo-armenia-chart-a1-public-parity-latest.json"
+    loaded = read_json(package_path)
+    disk = loaded.get("data") or {}
+    disk_summary = disk.get("summary") or {}
+    public_chart = disk.get("public_a1_chart") or {}
+    public_summary = public_chart.get("summary") or {}
+    public_metadata = public_chart.get("metadata") or {}
+    comparison = disk.get("comparison") or {}
+    comparison_summary = comparison.get("summary") or {}
+    safety = disk.get("safety") or {}
+    gates = disk.get("gates") or {}
+    current_local_profile = {
+        key: value
+        for key, value in build_chart_a1_public_parity_local_profile(root).items()
+        if key not in {"codes", "parent_codes"}
+    }
+    disk_local_profile = disk.get("local_chart") or {}
+    local_profile_matches = (
+        bool(disk_local_profile)
+        and disk_local_profile.get("sha256") == current_local_profile.get("sha256")
+        and disk_local_profile.get("summary") == current_local_profile.get("summary")
+        and disk_local_profile.get("class_counts") == current_local_profile.get("class_counts")
+        and disk_local_profile.get("parent_class_counts") == current_local_profile.get("parent_class_counts")
+        and disk_local_profile.get("code_samples") == current_local_profile.get("code_samples")
+    )
+    source_metadata_matches = (
+        public_metadata.get("repo") == CHART_A1_PUBLIC_PARITY_DEFAULT_REPO
+        and public_metadata.get("ref") == CHART_A1_PUBLIC_PARITY_DEFAULT_REF
+        and public_metadata.get("path") == CHART_A1_PUBLIC_PARITY_DEFAULT_SOURCE_PATH
+        and len(str(public_chart.get("source_text_sha256") or "")) == 64
+    )
+    safety_matches = (
+        bool(safety.get("read_only"))
+        and bool(safety.get("metadata_only_artifact"))
+        and not bool(safety.get("stores_public_source_body"))
+        and not bool(safety.get("stores_public_account_names"))
+        and not bool(safety.get("copies_external_code"))
+        and not bool(safety.get("clones_repositories"))
+        and not bool(safety.get("database_mutation"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("approves_chart"))
+        and not bool(safety.get("applies_chart_source"))
+        and not bool(safety.get("loads_chart"))
+        and not bool(safety.get("creates_accounts"))
+        and not bool(safety.get("creates_taxes"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("calls_ai_models"))
+    )
+    disk_matches_shape = (
+        bool(loaded.get("exists"))
+        and not loaded.get("error")
+        and disk.get("schema") == CHART_A1_PUBLIC_PARITY_SCHEMA_VERSION
+        and disk.get("review_status") == "review_ready_not_accountant_approved"
+        and disk.get("production_status") == "blocked_pending_accountant_review"
+        and bool(gates)
+        and all(status == "pass" for status in gates.values())
+        and local_profile_matches
+        and source_metadata_matches
+        and bool(public_summary.get("mentions_arlis"))
+        and bool(public_summary.get("mentions_accountant_am"))
+        and int(public_summary.get("unique_code_count") or 0) >= CHART_A1_PUBLIC_PARITY_MIN_PUBLIC_CODE_COUNT
+        and int(comparison_summary.get("parent_code_overlap_count") or 0) >= CHART_A1_PUBLIC_PARITY_MIN_LOCAL_PARENT_OVERLAP
+        and int(comparison_summary.get("local_rows_with_public_parent_count") or 0) >= CHART_A1_PUBLIC_PARITY_MIN_LOCAL_ROWS_WITH_PUBLIC_PARENT
+        and int(disk_summary.get("local_account_count") or 0) == current_local_profile.get("summary", {}).get("account_count")
+        and int(disk_summary.get("local_four_digit_code_count") or 0) == current_local_profile.get("summary", {}).get("four_digit_code_count")
+        and int(disk_summary.get("public_code_count") or 0) == int(public_summary.get("unique_code_count") or 0)
+        and safety_matches
+    )
+    return {
+        "path": str(package_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(disk_matches_shape),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "local_profile_matches": bool(local_profile_matches),
+        "source_metadata_matches": bool(source_metadata_matches),
+        "safety_matches": bool(safety_matches),
+        "current_local_profile": current_local_profile,
+        "disk": disk,
+        "disk_summary": disk_summary,
+    }
+
+
+def add_chart_a1_public_parity_gate(report: dict, root: Path) -> None:
+    status = chart_a1_public_parity_status(root)
+    report["chart_a1_public_parity"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "chart_a1_public_parity_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, review={status['disk'].get('review_status') or 'none'}, "
+            f"production={status['disk'].get('production_status') or 'none'}, "
+            f"local_accounts={summary.get('local_account_count', 0)}, "
+            f"public_codes={summary.get('public_code_count', 0)}, "
+            f"parent_overlap={summary.get('parent_code_overlap_count', 0)}/{summary.get('local_parent_code_count', 0)}, "
+            f"rows_with_public_parent={summary.get('local_rows_with_public_parent_count', 0)}/{summary.get('local_account_count', 0)}, "
+            f"missing_local_parents={summary.get('local_parent_missing_from_public_count', 0)}, "
+            f"covered_public_classes={summary.get('covered_public_class_count', 0)}/{summary.get('public_class_count', 0)}, "
+            f"local_profile={status['local_profile_matches']}, source_metadata={status['source_metadata_matches']}, "
             f"safety={status['safety_matches']}, path={Path(status['path']).name}"
         ),
     })
@@ -11426,6 +15548,136 @@ def add_tax_einvoice_review_package_gate(report: dict, root: Path) -> None:
         report["evaluation"]["overall"] = "ready"
 
 
+def tax_einvoice_a1_public_parity_status(root: Path) -> dict:
+    package_path = root / "docs" / "odoo-armenia-tax-einvoice-a1-public-parity-latest.json"
+    loaded = read_json(package_path)
+    disk = loaded.get("data") or {}
+    disk_summary = disk.get("summary") or {}
+    public = disk.get("public_a1_sources") or {}
+    public_files = public.get("files") or []
+    public_file_paths = sorted(source_file.get("path", "") for source_file in public_files)
+    local = disk.get("local_odoo_surfaces") or {}
+    current_local = build_tax_einvoice_a1_public_parity_local_profile(root)
+    vat_comparison = disk.get("vat_comparison") or {}
+    vat_summary = vat_comparison.get("summary") or {}
+    einvoice_comparison = disk.get("einvoice_comparison") or {}
+    einvoice_summary = einvoice_comparison.get("summary") or {}
+    safety = disk.get("safety") or {}
+    gates = disk.get("gates") or {}
+    local_profile_matches = (
+        bool(local)
+        and local.get("review_package_schema") == current_local.get("review_package_schema")
+        and local.get("review_package_summary") == current_local.get("review_package_summary")
+        and local.get("tax_mapping") == current_local.get("tax_mapping")
+        and local.get("tax_templates") == current_local.get("tax_templates")
+        and local.get("tax_computation") == current_local.get("tax_computation")
+        and local.get("einvoice") == current_local.get("einvoice")
+    )
+    public_metadata_matches = (
+        public.get("repo") == TAX_EINVOICE_A1_PUBLIC_PARITY_DEFAULT_REPO
+        and public.get("ref") == TAX_EINVOICE_A1_PUBLIC_PARITY_DEFAULT_REF
+        and public_file_paths == sorted(TAX_EINVOICE_A1_PUBLIC_PARITY_SOURCE_PATHS)
+        and all(source_file.get("blob_sha") for source_file in public_files)
+        and all(len(str(source_file.get("source_text_sha256") or "")) == 64 for source_file in public_files)
+    )
+    safety_matches = (
+        bool(safety.get("read_only"))
+        and bool(safety.get("metadata_only_artifact"))
+        and bool(safety.get("github_public_file_fetch"))
+        and not bool(safety.get("stores_public_source_body"))
+        and not bool(safety.get("stores_public_labels"))
+        and not bool(safety.get("copies_external_code"))
+        and not bool(safety.get("clones_repositories"))
+        and not bool(safety.get("connects_to_odoo"))
+        and not bool(safety.get("database_mutation"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("approves_tax_mappings"))
+        and not bool(safety.get("implements_account_reports"))
+        and not bool(safety.get("unblocks_tax_returns"))
+        and not bool(safety.get("files_tax_returns"))
+        and not bool(safety.get("generates_official_einvoice"))
+        and not bool(safety.get("signs_einvoices"))
+        and not bool(safety.get("submits_einvoices"))
+        and not bool(safety.get("calls_taxservice"))
+        and not bool(safety.get("calls_external_services"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("calls_ai_models"))
+        and not bool(safety.get("stores_credentials"))
+    )
+    disk_matches_shape = (
+        bool(loaded.get("exists"))
+        and not loaded.get("error")
+        and disk.get("schema") == TAX_EINVOICE_A1_PUBLIC_PARITY_SCHEMA_VERSION
+        and disk.get("review_status") == "review_ready_not_cpa_src_approved"
+        and disk.get("production_status") == "blocked_pending_cpa_src_review"
+        and bool(gates)
+        and all(status == "pass" for status in gates.values())
+        and local_profile_matches
+        and public_metadata_matches
+        and int(vat_summary.get("public_required_line_count") or 0) >= TAX_EINVOICE_A1_PUBLIC_PARITY_MIN_PUBLIC_VAT_LINES
+        and int(vat_summary.get("covered_public_required_line_count") or 0) >= TAX_EINVOICE_A1_PUBLIC_PARITY_MIN_LOCAL_VAT_LINE_BRIDGE
+        and int(vat_summary.get("missing_public_required_line_count") or 0) > 0
+        and int(einvoice_summary.get("public_validation_field_count") or 0) >= TAX_EINVOICE_A1_PUBLIC_PARITY_MIN_PUBLIC_EINVOICE_FIELDS
+        and int(einvoice_summary.get("local_covered_field_count") or 0) >= 7
+        and int(einvoice_summary.get("field_review_needed_count") or 0) > 0
+        and int(einvoice_summary.get("local_issued_rate_overlap_count") or 0) == int(einvoice_summary.get("public_issued_rate_count") or 0)
+        and int(disk_summary.get("local_mapping_count") or 0) == 11
+        and int(disk_summary.get("local_approved_mapping_count") or 0) == 0
+        and bool(disk_summary.get("local_tax_return_audit_only_ready"))
+        and bool(disk_summary.get("local_einvoice_local_only_ready"))
+        and safety_matches
+    )
+    return {
+        "path": str(package_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(disk_matches_shape),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "local_profile_matches": bool(local_profile_matches),
+        "public_metadata_matches": bool(public_metadata_matches),
+        "safety_matches": bool(safety_matches),
+        "disk": disk,
+        "disk_summary": disk_summary,
+        "current_local_profile": current_local,
+    }
+
+
+def add_tax_einvoice_a1_public_parity_gate(report: dict, root: Path) -> None:
+    status = tax_einvoice_a1_public_parity_status(root)
+    report["tax_einvoice_a1_public_parity"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "tax_einvoice_a1_public_parity_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, review={status['disk'].get('review_status') or 'none'}, "
+            f"production={status['disk'].get('production_status') or 'none'}, "
+            f"public_files={summary.get('public_source_file_count', 0)}, tests={summary.get('public_relevant_test_path_count', 0)}, "
+            f"vat_lines={summary.get('covered_public_vat_line_count', 0)}/{summary.get('public_vat_required_line_count', 0)}, "
+            f"vat_missing={summary.get('missing_public_vat_line_count', 0)}, "
+            f"einvoice_fields={summary.get('local_einvoice_covered_field_count', 0)}/{summary.get('public_einvoice_validation_field_count', 0)}, "
+            f"einvoice_review={summary.get('einvoice_field_review_needed_count', 0)}, "
+            f"rates={summary.get('issued_invoice_rate_overlap_count', 0)}/{summary.get('issued_invoice_rate_required_count', 0)}, "
+            f"mappings={summary.get('local_mapping_count', 0)}, approved={summary.get('local_approved_mapping_count', 0)}, "
+            f"local_profile={status['local_profile_matches']}, source_metadata={status['public_metadata_matches']}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
 def _taxservice_endpoint_definition_shape(endpoint: dict) -> dict:
     return {
         "id": endpoint.get("id", ""),
@@ -11628,7 +15880,7 @@ def hayhashvapah_mcp_connector_catalog_status(root: Path) -> dict:
         and int(disk_github.get("private_hayhashvapah_app_mcp_code_hit_count") or 0) == 0
         and disk_github.get("private_hayhashvapah_suite_app_repo_ref") == "Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1"
         and disk_github.get("private_hayhashvapah_suite_app_path") == "apps/hayhashvapah"
-        and int(disk_github.get("private_hayhashvapah_suite_hayhashvapah_path_count") or 0) == 27
+        and int(disk_github.get("private_hayhashvapah_suite_hayhashvapah_path_count") or 0) == 28
         and disk_github.get("connector_vault_reference_repo_url") == "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX"
         and disk_github.get("connector_vault_reference_ref") == "Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1"
         and int(disk_github.get("connector_vault_tree_path_count") or 0) == 214
@@ -11637,7 +15889,7 @@ def hayhashvapah_mcp_connector_catalog_status(root: Path) -> dict:
         and disk_github.get("connector_vault_review_status") == "metadata_review_only"
         and disk_github.get("platform_max_reference_repo_url") == "https://github.com/Armosphera/A1-Platform-MAX"
         and disk_github.get("platform_max_reference_ref") == "Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531"
-        and int(disk_github.get("platform_max_tree_path_count") or 0) == 53
+        and int(disk_github.get("platform_max_tree_path_count") or 0) == 75
         and int(disk_github.get("platform_max_integration_product_path_count") or 0) == 2
         and int(disk_github.get("platform_max_mcp_path_count") or 0) == 0
         and int(disk_github.get("platform_max_hayhashvapah_path_count") or 0) == 0
@@ -11659,7 +15911,7 @@ def hayhashvapah_mcp_connector_catalog_status(root: Path) -> dict:
         and disk_api_adapter.get("connector_vault_review_status") == "metadata_review_only"
         and disk_api_adapter.get("platform_max_reference_repo_url") == "https://github.com/Armosphera/A1-Platform-MAX"
         and disk_api_adapter.get("platform_max_reference_ref") == "Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531"
-        and int(disk_api_adapter.get("platform_max_tree_path_count") or 0) == 53
+        and int(disk_api_adapter.get("platform_max_tree_path_count") or 0) == 75
         and int(disk_api_adapter.get("platform_max_integration_product_path_count") or 0) == 2
         and int(disk_api_adapter.get("platform_max_mcp_path_count") or 0) == 0
         and int(disk_api_adapter.get("platform_max_hayhashvapah_path_count") or 0) == 0
@@ -11703,7 +15955,7 @@ def hayhashvapah_mcp_connector_catalog_status(root: Path) -> dict:
         and disk_api_contract_review.get("direct_private_app_repo_ref") == "Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e"
         and disk_api_contract_review.get("suite_app_repo_ref") == "Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1"
         and disk_api_contract_review.get("suite_app_path") == "apps/hayhashvapah"
-        and int(disk_api_contract_review.get("suite_hayhashvapah_path_count") or 0) == 27
+        and int(disk_api_contract_review.get("suite_hayhashvapah_path_count") or 0) == 28
         and disk_api_contract_review.get("connector_vault_reference_repo_url") == "https://github.com/Armosphera/A1-SMB-CRM-HY-MAX"
         and disk_api_contract_review.get("connector_vault_reference_ref") == "Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1"
         and int(disk_api_contract_review.get("connector_vault_tree_path_count") or 0) == 214
@@ -11722,7 +15974,7 @@ def hayhashvapah_mcp_connector_catalog_status(root: Path) -> dict:
         and not bool(disk_api_contract_review.get("connector_vault_mutates_provider_registry"))
         and disk_api_contract_review.get("platform_max_reference_repo_url") == "https://github.com/Armosphera/A1-Platform-MAX"
         and disk_api_contract_review.get("platform_max_reference_ref") == "Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531"
-        and int(disk_api_contract_review.get("platform_max_tree_path_count") or 0) == 53
+        and int(disk_api_contract_review.get("platform_max_tree_path_count") or 0) == 75
         and int(disk_api_contract_review.get("platform_max_integration_product_path_count") or 0) == 2
         and int(disk_api_contract_review.get("platform_max_mcp_path_count") or 0) == 0
         and int(disk_api_contract_review.get("platform_max_hayhashvapah_path_count") or 0) == 0
@@ -14321,6 +18573,7 @@ def armosphera_private_export_preflight_status(root: Path) -> dict:
     slots = disk.get("private_export_slots") or {}
     checklist = disk.get("operator_export_checklist") or []
     directory = disk.get("private_evidence_directory") or {}
+    auto_detect = disk.get("auto_detect_private_pair") or {}
     tb = slots.get("trial_balance") or {}
     gl = slots.get("general_ledger") or {}
     safety = disk.get("safety") or {}
@@ -14357,6 +18610,8 @@ def armosphera_private_export_preflight_status(root: Path) -> dict:
         and bool(safety.get("scans_private_evidence_directory_names"))
         and not bool(safety.get("stores_private_evidence_directory_names"))
         and bool(safety.get("stores_private_evidence_directory_counts_only"))
+        and bool(safety.get("auto_detects_private_pair_only_when_enabled"))
+        and bool(safety.get("auto_detect_requires_single_candidate_per_kind"))
         and not bool(safety.get("production_ready"))
     )
     directory_contract_ready = (
@@ -14418,11 +18673,31 @@ def armosphera_private_export_preflight_status(root: Path) -> dict:
         and not any(bool(item.get("can_post_journals")) for item in checklist)
         and sorted(int(item.get("expected_header_count") or 0) for item in checklist) == [8, 10]
     )
+    auto_detect_ready = (
+        auto_detect.get("enabled") is False
+        and auto_detect.get("location") == "private/armosphera-llc-tb-gl/"
+        and auto_detect.get("status") == "disabled"
+        and auto_detect.get("next_action_code") == "use_explicit_paths_or_enable_auto_detect"
+        and int(auto_detect.get("selected_file_count") or 0) == 0
+        and isinstance(auto_detect.get("candidate_counts"), dict)
+        and int((auto_detect.get("candidate_counts") or {}).get("trial_balance") or 0)
+        == int(directory.get("canonical_trial_balance_candidate_count") or 0)
+        and int((auto_detect.get("candidate_counts") or {}).get("general_ledger") or 0)
+        == int(directory.get("canonical_general_ledger_candidate_count") or 0)
+        and not bool(auto_detect.get("stores_selected_full_paths"))
+        and not bool(auto_detect.get("stores_selected_file_hashes"))
+        and not bool(auto_detect.get("stores_source_rows"))
+        and not bool(auto_detect.get("stores_row_values"))
+        and not bool(auto_detect.get("stores_numeric_totals"))
+        and not bool(auto_detect.get("stores_partner_names"))
+    )
     command_template_ready = (
         disk.get("private_evidence_location") == "private/armosphera-llc-tb-gl/"
         and "odoo_armosphera_private_export_preflight.py" in (disk.get("private_preflight_command_template") or "")
         and "$PRIVATE_TB_CSV" in (disk.get("private_preflight_command_template") or "")
         and "$PRIVATE_GL_CSV" in (disk.get("private_preflight_command_template") or "")
+        and "odoo_armosphera_private_export_preflight.py" in (disk.get("private_auto_detect_preflight_command_template") or "")
+        and "--auto-detect-private-pair" in (disk.get("private_auto_detect_preflight_command_template") or "")
     )
     ready = (
         disk.get("schema") == ARMOSPHERA_PRIVATE_EXPORT_PREFLIGHT_SCHEMA_VERSION
@@ -14443,6 +18718,7 @@ def armosphera_private_export_preflight_status(root: Path) -> dict:
         and not bool(summary.get("can_post_journals"))
         and slots_pending
         and checklist_ready
+        and auto_detect_ready
         and directory_contract_ready
         and command_template_ready
         and safety_matches
@@ -14457,6 +18733,7 @@ def armosphera_private_export_preflight_status(root: Path) -> dict:
         "safety_matches": bool(safety_matches),
         "slots_pending": bool(slots_pending),
         "private_evidence_directory_contract_ready": bool(directory_contract_ready),
+        "auto_detect_ready": bool(auto_detect_ready),
         "operator_export_checklist_ready": bool(checklist_ready),
         "operator_export_checklist_count": len(checklist),
         "command_template_ready": bool(command_template_ready),
@@ -14464,6 +18741,7 @@ def armosphera_private_export_preflight_status(root: Path) -> dict:
         "disk": disk,
         "summary": summary,
         "private_evidence_directory": directory,
+        "auto_detect_private_pair": auto_detect,
         "operator_export_checklist": checklist,
         "trial_balance": tb,
         "general_ledger": gl,
@@ -14491,6 +18769,7 @@ def add_armosphera_private_export_preflight_gate(report: dict, root: Path) -> No
             f"directory_counts={status['private_evidence_directory'].get('top_level_file_count', 0)}:"
             f"{status['private_evidence_directory'].get('canonical_trial_balance_candidate_count', 0)}/"
             f"{status['private_evidence_directory'].get('canonical_general_ledger_candidate_count', 0)}, "
+            f"auto_detect={status['auto_detect_private_pair'].get('status') or 'none'}, "
             f"supplied={summary.get('supplied_file_count', 0)}/{summary.get('required_file_count', 0)}, "
             f"headers_ready={summary.get('header_ready_count', 0)}/{summary.get('required_file_count', 0)}, "
             f"samples_ready={summary.get('sample_ready_count', 0)}/{summary.get('required_file_count', 0)}, "
@@ -14499,6 +18778,7 @@ def add_armosphera_private_export_preflight_gate(report: dict, root: Path) -> No
             f"clears_freshness={summary.get('can_clear_freshness_gate')}, "
             f"slots_pending={status['slots_pending']}, "
             f"directory_contract={status['private_evidence_directory_contract_ready']}, "
+            f"auto_detect_ready={status['auto_detect_ready']}, "
             f"operator_checklist={status['operator_export_checklist_ready']} "
             f"({status['operator_export_checklist_count']} rows), "
             f"command_template={status['command_template_ready']}, "
@@ -14884,7 +19164,12 @@ def goal_readiness_audit_packet_status(root: Path, report: dict) -> dict:
         and disk_summary.get("sync_failure_count") == 0
         and bool(disk_summary.get("upstream_19_synced"))
         and bool(disk_summary.get("operator_recommended_answers_ready"))
-        and len(disk.get("recommended_answers") or []) >= 8
+        and bool(disk_summary.get("private_review_runbook_ready"))
+        and bool(disk_summary.get("private_evidence_workspace_manifest_ready"))
+        and bool(disk_summary.get("hayhashvapah_github_live_discovery_ready"))
+        and bool(disk_summary.get("chart_a1_public_parity_ready"))
+        and bool(disk_summary.get("tax_einvoice_a1_public_parity_ready"))
+        and len(disk.get("recommended_answers") or []) >= 9
         and safety_matches
         and disk_matches_shape
     )
@@ -14924,6 +19209,1216 @@ def add_goal_readiness_audit_packet_gate(report: dict, root: Path) -> None:
             f"external_data_blockers={summary.get('external_data_blocker_count', 0)}, "
             f"upstream_synced={summary.get('upstream_19_synced')}, "
             f"operator_answers={summary.get('operator_recommended_answers_ready')}, "
+            f"private_runbook={summary.get('private_review_runbook_ready')}, "
+            f"private_workspace={summary.get('private_evidence_workspace_manifest_ready')}, "
+            f"hayhashvapah_live_github={summary.get('hayhashvapah_github_live_discovery_ready')}, "
+            f"chart_a1_parity={summary.get('chart_a1_public_parity_ready')}, "
+            f"tax_einvoice_a1_parity={summary.get('tax_einvoice_a1_public_parity_ready')}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
+def objective_completion_gap_audit_status(root: Path, report: dict) -> dict:
+    packet_path = root / "docs" / "odoo-armenia-objective-completion-gap-audit-latest.json"
+    loaded = read_json(packet_path)
+    disk = loaded.get("data") or {}
+    generated = build_objective_completion_gap_audit(report)
+    disk_summary = disk.get("summary") or {}
+    generated_summary = generated.get("summary") or {}
+    safety = disk.get("safety") or {}
+    safety_matches = (
+        bool(safety.get("read_only"))
+        and bool(safety.get("filesystem_only"))
+        and not bool(safety.get("connects_to_odoo"))
+        and not bool(safety.get("reads_private_source_rows"))
+        and not bool(safety.get("stores_private_source_rows"))
+        and not bool(safety.get("imports_files"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("creates_accounts"))
+        and not bool(safety.get("creates_account_moves"))
+        and not bool(safety.get("creates_account_move_lines"))
+        and not bool(safety.get("clears_owner_gates"))
+        and not bool(safety.get("approves_chart"))
+        and not bool(safety.get("approves_tax_mapping"))
+        and not bool(safety.get("files_tax_returns"))
+        and not bool(safety.get("signs_or_submits_einvoices"))
+        and not bool(safety.get("publishes_reports"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("calls_taxservice"))
+        and not bool(safety.get("calls_external_services"))
+        and not bool(safety.get("calls_ai_models"))
+    )
+    disk_matches_shape = (
+        bool(loaded.get("exists"))
+        and not loaded.get("error")
+        and comparable_objective_completion_gap_audit(disk)
+        == comparable_objective_completion_gap_audit(generated)
+    )
+    ready = (
+        disk.get("schema") == OBJECTIVE_COMPLETION_GAP_AUDIT_SCHEMA_VERSION
+        and disk.get("objective_status") == "development_ready_blocked_by_approval_and_private_data"
+        and disk.get("production_status") == "blocked_pending_accountant_cpa_and_current_armosphera_tb_gl"
+        and disk_summary.get("requirement_count") == generated_summary.get("requirement_count")
+        and disk_summary.get("complete_for_development_count") == generated_summary.get("complete_for_development_count")
+        and disk_summary.get("development_ready_production_blocked_count") == generated_summary.get("development_ready_production_blocked_count")
+        and disk_summary.get("incomplete_requirement_count") == 0
+        and disk_summary.get("active_production_blocker_count") == 9
+        and disk_summary.get("source_fail_count") == 0
+        and disk_summary.get("source_blocked_count") == 9
+        and not bool((disk.get("completion_decision") or {}).get("can_mark_goal_complete"))
+        and len(disk.get("requirements") or []) == disk_summary.get("requirement_count")
+        and len(disk.get("next_actions") or []) >= 4
+        and safety_matches
+        and disk_matches_shape
+    )
+    return {
+        "path": str(packet_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(ready),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "safety_matches": bool(safety_matches),
+        "generated": generated,
+        "disk": disk,
+        "generated_summary": generated_summary,
+        "disk_summary": disk_summary,
+    }
+
+
+def add_objective_completion_gap_audit_gate(report: dict, root: Path) -> None:
+    status = objective_completion_gap_audit_status(root, report)
+    report["objective_completion_gap_audit"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "objective_completion_gap_audit_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, objective={status['disk'].get('objective_status') or 'none'}, "
+            f"production={status['disk'].get('production_status') or 'none'}, "
+            f"requirements={summary.get('complete_for_development_count', 0)}+{summary.get('development_ready_production_blocked_count', 0)}/{summary.get('requirement_count', 0)}, "
+            f"incomplete={summary.get('incomplete_requirement_count', 0)}, "
+            f"source={summary.get('source_pass_count', 0)}/{summary.get('source_blocked_count', 0)}/{summary.get('source_fail_count', 0)}, "
+            f"active_blockers={summary.get('active_production_blocker_count', 0)}, "
+            f"can_complete={(status['disk'].get('completion_decision') or {}).get('can_mark_goal_complete')}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
+def production_cutover_rehearsal_packet_status(root: Path, report: dict) -> dict:
+    packet_path = root / "docs" / "odoo-armenia-production-cutover-rehearsal-latest.json"
+    loaded = read_json(packet_path)
+    disk = loaded.get("data") or {}
+    generated = build_production_cutover_rehearsal_packet(report)
+    disk_summary = disk.get("summary") or {}
+    generated_summary = generated.get("summary") or {}
+    safety = disk.get("safety") or {}
+    safety_matches = (
+        bool(safety.get("read_only"))
+        and bool(safety.get("filesystem_only"))
+        and bool(safety.get("metadata_only"))
+        and bool(safety.get("command_templates_only"))
+        and not bool(safety.get("connects_to_odoo"))
+        and not bool(safety.get("stores_filled_evidence"))
+        and not bool(safety.get("stores_private_file_paths"))
+        and not bool(safety.get("stores_private_file_names"))
+        and not bool(safety.get("stores_source_rows"))
+        and not bool(safety.get("stores_credentials"))
+        and not bool(safety.get("stores_certificates"))
+        and not bool(safety.get("stores_private_keys"))
+        and not bool(safety.get("imports_files"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("creates_accounts"))
+        and not bool(safety.get("creates_account_moves"))
+        and not bool(safety.get("creates_account_move_lines"))
+        and not bool(safety.get("clears_owner_gates"))
+        and not bool(safety.get("approves_chart"))
+        and not bool(safety.get("approves_tax_mapping"))
+        and not bool(safety.get("files_tax_returns"))
+        and not bool(safety.get("signs_or_submits_einvoices"))
+        and not bool(safety.get("publishes_reports"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("calls_taxservice"))
+        and not bool(safety.get("calls_external_services"))
+        and not bool(safety.get("calls_ai_models"))
+        and not bool(safety.get("crawls_or_indexes_sources"))
+    )
+    disk_matches_shape = (
+        bool(loaded.get("exists"))
+        and not loaded.get("error")
+        and comparable_production_cutover_rehearsal_packet(disk)
+        == comparable_production_cutover_rehearsal_packet(generated)
+    )
+    ready = (
+        disk.get("schema") == PRODUCTION_CUTOVER_REHEARSAL_PACKET_SCHEMA_VERSION
+        and disk.get("rehearsal_status") == "ready_for_post_approval_rehearsal"
+        and disk.get("production_status") == "blocked_pending_accountant_cpa_and_current_armosphera_tb_gl"
+        and disk_summary.get("requirement_count") == generated_summary.get("requirement_count")
+        and disk_summary.get("active_blocker_count") == 9
+        and disk_summary.get("expected_production_blocker_count") == 9
+        and disk_summary.get("evidence_bundle_count") == 3
+        and disk_summary.get("phase_count") >= 6
+        and disk_summary.get("command_template_count") >= 18
+        and disk_summary.get("safe_command_execute_now_count") >= 8
+        and disk_summary.get("post_approval_action_count") >= 10
+        and disk_summary.get("negative_control_count") >= 10
+        and disk_summary.get("source_fail_count") == 0
+        and disk_summary.get("source_blocked_count") == 9
+        and not bool(disk_summary.get("can_execute_cutover_now"))
+        and not bool(disk_summary.get("can_clear_gates_from_rehearsal"))
+        and not bool(disk_summary.get("production_ready"))
+        and len(disk.get("preconditions") or []) == disk_summary.get("evidence_bundle_count")
+        and len(disk.get("phases") or []) == disk_summary.get("phase_count")
+        and len(disk.get("command_sequence") or []) == disk_summary.get("command_template_count")
+        and len(disk.get("negative_controls") or []) == disk_summary.get("negative_control_count")
+        and not bool((disk.get("cutover_decision") or {}).get("can_execute_cutover_now"))
+        and not bool((disk.get("cutover_decision") or {}).get("can_clear_gates_from_rehearsal"))
+        and safety_matches
+        and disk_matches_shape
+    )
+    return {
+        "path": str(packet_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(ready),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "safety_matches": bool(safety_matches),
+        "generated": generated,
+        "disk": disk,
+        "generated_summary": generated_summary,
+        "disk_summary": disk_summary,
+    }
+
+
+def add_production_cutover_rehearsal_packet_gate(report: dict, root: Path) -> None:
+    status = production_cutover_rehearsal_packet_status(root, report)
+    report["production_cutover_rehearsal_packet"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "production_cutover_rehearsal_packet_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, rehearsal={status['disk'].get('rehearsal_status') or 'none'}, "
+            f"production={status['disk'].get('production_status') or 'none'}, "
+            f"requirements={summary.get('requirement_count', 0)}, blockers={summary.get('active_blocker_count', 0)}/{summary.get('expected_production_blocker_count', 0)}, "
+            f"bundles={summary.get('evidence_bundle_count', 0)}, phases={summary.get('phase_count', 0)}, "
+            f"commands={summary.get('command_template_count', 0)}, safe_now={summary.get('safe_command_execute_now_count', 0)}, "
+            f"post_approval={summary.get('post_approval_action_count', 0)}, negative_controls={summary.get('negative_control_count', 0)}, "
+            f"source={summary.get('source_pass_count', 0)}/{summary.get('source_blocked_count', 0)}/{summary.get('source_fail_count', 0)}, "
+            f"can_execute={summary.get('can_execute_cutover_now')}, can_clear={summary.get('can_clear_gates_from_rehearsal')}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
+def private_evidence_workspace_manifest_status(root: Path, report: dict) -> dict:
+    manifest_path = root / "docs" / "odoo-armenia-private-evidence-workspace-manifest-latest.json"
+    loaded = read_json(manifest_path)
+    disk = loaded.get("data") or {}
+    resolution = report.get("remaining_blocker_resolution_packet", {}).get("disk") or {}
+    intake = report.get("remaining_blocker_evidence_intake_template", {}).get("disk") or {}
+    validation = report.get("remaining_blocker_evidence_intake_validation", {}).get("disk") or {}
+    runbook = report.get("remaining_blocker_private_review_runbook", {}).get("disk") or {}
+    generated = build_private_evidence_workspace_manifest(root, resolution, intake, validation, runbook)
+    disk_summary = disk.get("summary") or {}
+    generated_summary = generated.get("summary") or {}
+    safety = disk.get("safety") or {}
+    safety_matches = (
+        bool(safety.get("read_only"))
+        and bool(safety.get("filesystem_only"))
+        and bool(safety.get("metadata_only"))
+        and bool(safety.get("directory_templates_only"))
+        and not bool(safety.get("creates_directories"))
+        and not bool(safety.get("reads_private_files"))
+        and not bool(safety.get("stores_filled_evidence"))
+        and not bool(safety.get("stores_private_file_paths"))
+        and not bool(safety.get("stores_private_file_names"))
+        and not bool(safety.get("stores_source_rows"))
+        and not bool(safety.get("stores_credentials"))
+        and not bool(safety.get("stores_certificates"))
+        and not bool(safety.get("stores_private_keys"))
+        and not bool(safety.get("imports_files"))
+        and not bool(safety.get("connects_to_odoo"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("clears_owner_gates"))
+        and not bool(safety.get("approves_chart"))
+        and not bool(safety.get("approves_tax_mapping"))
+        and not bool(safety.get("publishes_reports"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("calls_external_services"))
+        and not bool(safety.get("calls_ai_models"))
+    )
+    disk_matches_shape = (
+        bool(loaded.get("exists"))
+        and not loaded.get("error")
+        and comparable_private_evidence_workspace_manifest(disk)
+        == comparable_private_evidence_workspace_manifest(generated)
+    )
+    ready = (
+        disk.get("schema") == PRIVATE_EVIDENCE_WORKSPACE_MANIFEST_SCHEMA_VERSION
+        and disk.get("workspace_status") == "ready_for_private_workspace_handoff"
+        and disk_summary.get("bundle_count") == generated_summary.get("bundle_count")
+        and disk_summary.get("private_location_count") == generated_summary.get("private_location_count")
+        and disk_summary.get("blocked_gate_count") == 9
+        and disk_summary.get("evidence_slot_count") == 15
+        and disk_summary.get("missing_evidence_slot_count") == 15
+        and disk_summary.get("ready_for_private_review_bundle_count") == 0
+        and disk_summary.get("regulated_bundle_count") == 2
+        and disk_summary.get("private_data_bundle_count") == 1
+        and bool(disk_summary.get("private_root_gitignored"))
+        and disk_summary.get("allowed_public_metadata_count") >= 8
+        and disk_summary.get("forbidden_public_field_count") >= 10
+        and disk_summary.get("can_clear_gate_from_manifest_count") == 0
+        and not bool(disk_summary.get("production_ready"))
+        and len(disk.get("bundles") or []) == disk_summary.get("bundle_count")
+        and len(disk.get("blocked_gates") or []) == disk_summary.get("blocked_gate_count")
+        and safety_matches
+        and disk_matches_shape
+    )
+    return {
+        "path": str(manifest_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(ready),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "safety_matches": bool(safety_matches),
+        "generated": generated,
+        "disk": disk,
+        "generated_summary": generated_summary,
+        "disk_summary": disk_summary,
+    }
+
+
+def add_private_evidence_workspace_manifest_gate(report: dict, root: Path) -> None:
+    status = private_evidence_workspace_manifest_status(root, report)
+    report["private_evidence_workspace_manifest"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "private_evidence_workspace_manifest_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, workspace={status['disk'].get('workspace_status') or 'none'}, "
+            f"bundles={summary.get('bundle_count', 0)}, locations={summary.get('private_location_count', 0)}, "
+            f"dirs={summary.get('directory_exists_count', 0)}/{summary.get('private_location_count', 0)}, "
+            f"blocked_gates={summary.get('blocked_gate_count', 0)}, "
+            f"evidence_slots={summary.get('complete_evidence_slot_count', 0)}/{summary.get('evidence_slot_count', 0)}, "
+            f"missing={summary.get('missing_evidence_slot_count', 0)}, "
+            f"ready_bundles={summary.get('ready_for_private_review_bundle_count', 0)}, "
+            f"private_root_gitignored={summary.get('private_root_gitignored')}, "
+            f"allowed_metadata={summary.get('allowed_public_metadata_count', 0)}, "
+            f"forbidden_public={summary.get('forbidden_public_field_count', 0)}, "
+            f"clearable={summary.get('can_clear_gate_from_manifest_count', 0)}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
+def private_evidence_workspace_bootstrap_status(root: Path, report: dict) -> dict:
+    bootstrap_path = root / "docs" / "odoo-armenia-private-evidence-workspace-bootstrap-latest.json"
+    loaded = read_json(bootstrap_path)
+    disk = loaded.get("data") or {}
+    manifest = report.get("private_evidence_workspace_manifest", {}).get("disk") or {}
+    generated = build_private_evidence_workspace_bootstrap(root, manifest)
+    disk_summary = disk.get("summary") or {}
+    generated_summary = generated.get("summary") or {}
+    safety = disk.get("safety") or {}
+    safety_matches = (
+        bool(safety.get("filesystem_only"))
+        and bool(safety.get("metadata_only"))
+        and bool(safety.get("public_report_only"))
+        and bool(safety.get("default_mode_read_only"))
+        and bool(safety.get("creates_empty_directories_only_with_flag"))
+        and not bool(safety.get("creates_directories_by_default"))
+        and not bool(safety.get("creates_files"))
+        and not bool(safety.get("reads_private_files"))
+        and not bool(safety.get("lists_private_file_names"))
+        and not bool(safety.get("stores_filled_evidence"))
+        and not bool(safety.get("stores_private_file_paths"))
+        and not bool(safety.get("stores_private_file_names"))
+        and not bool(safety.get("stores_source_rows"))
+        and not bool(safety.get("stores_amounts_or_totals"))
+        and not bool(safety.get("stores_credentials"))
+        and not bool(safety.get("stores_certificates"))
+        and not bool(safety.get("stores_private_keys"))
+        and not bool(safety.get("imports_files"))
+        and not bool(safety.get("connects_to_odoo"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("clears_owner_gates"))
+        and not bool(safety.get("approves_chart"))
+        and not bool(safety.get("approves_tax_mapping"))
+        and not bool(safety.get("publishes_reports"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("calls_external_services"))
+        and not bool(safety.get("calls_ai_models"))
+    )
+    disk_matches_shape = (
+        bool(loaded.get("exists"))
+        and not loaded.get("error")
+        and comparable_private_evidence_workspace_bootstrap(disk)
+        == comparable_private_evidence_workspace_bootstrap(generated)
+    )
+    ready = (
+        disk.get("schema") == PRIVATE_EVIDENCE_WORKSPACE_BOOTSTRAP_SCHEMA_VERSION
+        and disk.get("source_manifest_status") == "ready_for_private_workspace_handoff"
+        and disk.get("bootstrap_status") == "ready_for_operator_upload"
+        and disk_summary.get("target_directory_count") == generated_summary.get("target_directory_count")
+        and disk_summary.get("safe_target_directory_count") == generated_summary.get("safe_target_directory_count")
+        and disk_summary.get("existing_directory_count") == disk_summary.get("target_directory_count")
+        and disk_summary.get("missing_directory_count") == 0
+        and disk_summary.get("blocked_gate_count") == 9
+        and disk_summary.get("evidence_slot_count") == 15
+        and disk_summary.get("missing_evidence_slot_count") == 15
+        and disk_summary.get("ready_for_private_review_bundle_count") == 0
+        and bool(disk_summary.get("private_root_gitignored"))
+        and disk_summary.get("can_clear_gate_from_bootstrap_count") == 0
+        and not bool(disk_summary.get("production_ready"))
+        and len(disk.get("targets") or []) == disk_summary.get("target_directory_count")
+        and safety_matches
+        and disk_matches_shape
+    )
+    return {
+        "path": str(bootstrap_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(ready),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "safety_matches": bool(safety_matches),
+        "generated": generated,
+        "disk": disk,
+        "generated_summary": generated_summary,
+        "disk_summary": disk_summary,
+    }
+
+
+def add_private_evidence_workspace_bootstrap_gate(report: dict, root: Path) -> None:
+    status = private_evidence_workspace_bootstrap_status(root, report)
+    report["private_evidence_workspace_bootstrap"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "private_evidence_workspace_bootstrap_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, bootstrap={status['disk'].get('bootstrap_status') or 'none'}, "
+            f"targets={summary.get('target_directory_count', 0)}, "
+            f"safe_targets={summary.get('safe_target_directory_count', 0)}, "
+            f"dirs={summary.get('existing_directory_count', 0)}/{summary.get('target_directory_count', 0)}, "
+            f"missing_dirs={summary.get('missing_directory_count', 0)}, "
+            f"blocked_gates={summary.get('blocked_gate_count', 0)}, "
+            f"evidence_slots_missing={summary.get('missing_evidence_slot_count', 0)}/{summary.get('evidence_slot_count', 0)}, "
+            f"ready_bundles={summary.get('ready_for_private_review_bundle_count', 0)}, "
+            f"private_root_gitignored={summary.get('private_root_gitignored')}, "
+            f"clearable={summary.get('can_clear_gate_from_bootstrap_count', 0)}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
+def private_evidence_placement_packet_status(root: Path, report: dict) -> dict:
+    packet_path = root / "docs" / "odoo-armenia-private-evidence-placement-packet-latest.json"
+    loaded = read_json(packet_path)
+    disk = loaded.get("data") or {}
+    intake = report.get("remaining_blocker_evidence_intake_template", {}).get("disk") or {}
+    validation = report.get("remaining_blocker_evidence_intake_validation", {}).get("disk") or {}
+    runbook = report.get("remaining_blocker_private_review_runbook", {}).get("disk") or {}
+    manifest = report.get("private_evidence_workspace_manifest", {}).get("disk") or {}
+    bootstrap = report.get("private_evidence_workspace_bootstrap", {}).get("disk") or {}
+    generated = build_private_evidence_placement_packet(intake, validation, runbook, manifest, bootstrap)
+    disk_summary = disk.get("summary") or {}
+    generated_summary = generated.get("summary") or {}
+    safety = disk.get("safety") or {}
+    safety_matches = (
+        bool(safety.get("read_only"))
+        and bool(safety.get("filesystem_only"))
+        and bool(safety.get("metadata_only"))
+        and bool(safety.get("public_packet_only"))
+        and bool(safety.get("uses_private_location_templates_only"))
+        and not bool(safety.get("creates_directories"))
+        and not bool(safety.get("creates_files"))
+        and not bool(safety.get("reads_private_files"))
+        and not bool(safety.get("lists_private_file_names"))
+        and not bool(safety.get("stores_filled_evidence"))
+        and not bool(safety.get("stores_private_file_paths"))
+        and not bool(safety.get("stores_private_file_names"))
+        and not bool(safety.get("stores_source_rows"))
+        and not bool(safety.get("stores_amounts_or_totals"))
+        and not bool(safety.get("stores_credentials"))
+        and not bool(safety.get("stores_certificates"))
+        and not bool(safety.get("stores_private_keys"))
+        and not bool(safety.get("imports_files"))
+        and not bool(safety.get("connects_to_odoo"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("clears_owner_gates"))
+        and not bool(safety.get("approves_chart"))
+        and not bool(safety.get("approves_tax_mapping"))
+        and not bool(safety.get("publishes_reports"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("calls_external_services"))
+        and not bool(safety.get("calls_ai_models"))
+    )
+    disk_matches_shape = (
+        bool(loaded.get("exists"))
+        and not loaded.get("error")
+        and comparable_private_evidence_placement_packet(disk)
+        == comparable_private_evidence_placement_packet(generated)
+    )
+    ready = (
+        disk.get("schema") == PRIVATE_EVIDENCE_PLACEMENT_PACKET_SCHEMA_VERSION
+        and disk.get("source_bootstrap_status") == "ready_for_operator_upload"
+        and disk.get("placement_status") == "ready_for_private_evidence_collection"
+        and disk_summary.get("bundle_count") == generated_summary.get("bundle_count")
+        and disk_summary.get("target_directory_count") == generated_summary.get("target_directory_count")
+        and disk_summary.get("safe_target_directory_count") == disk_summary.get("target_directory_count")
+        and disk_summary.get("directory_ready_count") == disk_summary.get("target_directory_count")
+        and disk_summary.get("missing_directory_count") == 0
+        and disk_summary.get("blocked_gate_count") == 9
+        and disk_summary.get("evidence_slot_count") == 15
+        and disk_summary.get("missing_evidence_slot_count") == 15
+        and disk_summary.get("complete_evidence_slot_count") == 0
+        and disk_summary.get("ready_for_private_review_bundle_count") == 0
+        and disk_summary.get("approval_phrase_required_count") == 3
+        and disk_summary.get("approval_phrase_match_count") == 0
+        and disk_summary.get("regulated_bundle_count") == 2
+        and disk_summary.get("private_data_bundle_count") == 1
+        and disk_summary.get("public_refresh_command_count") >= 6
+        and disk_summary.get("odoo_surface_count") >= 10
+        and disk_summary.get("can_clear_gate_from_placement_count") == 0
+        and not bool(disk_summary.get("production_ready"))
+        and len(disk.get("placements") or []) == disk_summary.get("bundle_count")
+        and len(disk.get("blocked_gates") or []) == disk_summary.get("blocked_gate_count")
+        and safety_matches
+        and disk_matches_shape
+    )
+    return {
+        "path": str(packet_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(ready),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "safety_matches": bool(safety_matches),
+        "generated": generated,
+        "disk": disk,
+        "generated_summary": generated_summary,
+        "disk_summary": disk_summary,
+    }
+
+
+def add_private_evidence_placement_packet_gate(report: dict, root: Path) -> None:
+    status = private_evidence_placement_packet_status(root, report)
+    report["private_evidence_placement_packet"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "private_evidence_placement_packet_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, placement={status['disk'].get('placement_status') or 'none'}, "
+            f"bundles={summary.get('bundle_count', 0)}, dirs={summary.get('directory_ready_count', 0)}/{summary.get('target_directory_count', 0)}, "
+            f"blocked_gates={summary.get('blocked_gate_count', 0)}, "
+            f"evidence_slots={summary.get('complete_evidence_slot_count', 0)}/{summary.get('evidence_slot_count', 0)}, "
+            f"missing={summary.get('missing_evidence_slot_count', 0)}, "
+            f"approval_phrases={summary.get('approval_phrase_match_count', 0)}/{summary.get('approval_phrase_required_count', 0)}, "
+            f"ready_bundles={summary.get('ready_for_private_review_bundle_count', 0)}, "
+            f"commands={summary.get('public_refresh_command_count', 0)}, "
+            f"odoo_surfaces={summary.get('odoo_surface_count', 0)}, "
+            f"clearable={summary.get('can_clear_gate_from_placement_count', 0)}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
+def private_review_receipt_contract_status(root: Path, report: dict) -> dict:
+    contract_path = root / "docs" / "odoo-armenia-private-review-receipt-contract-latest.json"
+    loaded = read_json(contract_path)
+    disk = loaded.get("data") or {}
+    placement = report.get("private_evidence_placement_packet", {}).get("disk") or {}
+    generated = build_private_review_receipt_contract(placement)
+    disk_summary = disk.get("summary") or {}
+    generated_summary = generated.get("summary") or {}
+    safety = disk.get("safety") or {}
+    safety_matches = (
+        bool(safety.get("read_only"))
+        and bool(safety.get("filesystem_only"))
+        and bool(safety.get("metadata_only"))
+        and bool(safety.get("public_contract_only"))
+        and bool(safety.get("receipt_schema_only"))
+        and bool(safety.get("uses_private_location_templates_only"))
+        and not bool(safety.get("creates_directories"))
+        and not bool(safety.get("creates_files"))
+        and not bool(safety.get("reads_private_files"))
+        and not bool(safety.get("lists_private_file_names"))
+        and not bool(safety.get("stores_filled_evidence"))
+        and not bool(safety.get("stores_private_file_paths"))
+        and not bool(safety.get("stores_private_file_names"))
+        and not bool(safety.get("stores_private_hashes"))
+        and not bool(safety.get("stores_source_headers"))
+        and not bool(safety.get("stores_source_rows"))
+        and not bool(safety.get("stores_amounts_or_totals"))
+        and not bool(safety.get("stores_partner_names"))
+        and not bool(safety.get("stores_taxpayer_identifiers"))
+        and not bool(safety.get("stores_credentials"))
+        and not bool(safety.get("stores_certificates"))
+        and not bool(safety.get("stores_private_keys"))
+        and not bool(safety.get("imports_files"))
+        and not bool(safety.get("connects_to_odoo"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("clears_owner_gates"))
+        and not bool(safety.get("approves_chart"))
+        and not bool(safety.get("approves_tax_mapping"))
+        and not bool(safety.get("files_tax_returns"))
+        and not bool(safety.get("signs_or_submits_einvoices"))
+        and not bool(safety.get("publishes_reports"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("calls_taxservice"))
+        and not bool(safety.get("calls_external_services"))
+        and not bool(safety.get("calls_ai_models"))
+    )
+    disk_matches_shape = (
+        bool(loaded.get("exists"))
+        and not loaded.get("error")
+        and comparable_private_review_receipt_contract(disk)
+        == comparable_private_review_receipt_contract(generated)
+    )
+    ready = (
+        disk.get("schema") == PRIVATE_REVIEW_RECEIPT_CONTRACT_SCHEMA_VERSION
+        and disk.get("source_placement_status") == "ready_for_private_evidence_collection"
+        and disk.get("contract_status") == "ready_for_private_receipt_authoring"
+        and disk_summary.get("contract_count") == generated_summary.get("contract_count")
+        and disk_summary.get("bundle_count") == 3
+        and disk_summary.get("blocked_gate_count") == 9
+        and disk_summary.get("required_evidence_slot_count") == 15
+        and disk_summary.get("approval_phrase_required_count") == 3
+        and disk_summary.get("regulated_bundle_count") == 2
+        and disk_summary.get("private_data_bundle_count") == 1
+        and disk_summary.get("allowed_public_receipt_field_count") >= 60
+        and disk_summary.get("forbidden_public_receipt_field_count") >= 20
+        and disk_summary.get("receipt_lifecycle_step_count") >= 5
+        and disk_summary.get("public_refresh_command_count") >= 6
+        and disk_summary.get("odoo_surface_count") >= 10
+        and disk_summary.get("receipt_ready_count") == 0
+        and disk_summary.get("can_clear_gate_from_contract_count") == 0
+        and not bool(disk_summary.get("production_ready"))
+        and len(disk.get("contracts") or []) == disk_summary.get("contract_count")
+        and len(disk.get("blocked_gates") or []) == disk_summary.get("blocked_gate_count")
+        and len(disk.get("forbidden_public_receipt_fields") or []) == disk_summary.get("forbidden_public_receipt_field_count")
+        and len(disk.get("receipt_lifecycle") or []) == disk_summary.get("receipt_lifecycle_step_count")
+        and safety_matches
+        and disk_matches_shape
+    )
+    return {
+        "path": str(contract_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(ready),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "safety_matches": bool(safety_matches),
+        "generated": generated,
+        "disk": disk,
+        "generated_summary": generated_summary,
+        "disk_summary": disk_summary,
+    }
+
+
+def add_private_review_receipt_contract_gate(report: dict, root: Path) -> None:
+    status = private_review_receipt_contract_status(root, report)
+    report["private_review_receipt_contract"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "private_review_receipt_contract_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, contract={status['disk'].get('contract_status') or 'none'}, "
+            f"placement={status['disk'].get('source_placement_status') or 'none'}, "
+            f"bundles={summary.get('bundle_count', 0)}, gates={summary.get('blocked_gate_count', 0)}, "
+            f"slots={summary.get('required_evidence_slot_count', 0)}, "
+            f"allowed_fields={summary.get('allowed_public_receipt_field_count', 0)}, "
+            f"forbidden_fields={summary.get('forbidden_public_receipt_field_count', 0)}, "
+            f"receipt_ready={summary.get('receipt_ready_count', 0)}, "
+            f"clearable={summary.get('can_clear_gate_from_contract_count', 0)}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
+def private_review_receipt_template_status(root: Path, report: dict) -> dict:
+    template_path = root / "docs" / "odoo-armenia-private-review-receipt-template-latest.json"
+    loaded = read_json(template_path)
+    disk = loaded.get("data") or {}
+    contract = report.get("private_review_receipt_contract", {}).get("disk") or {}
+    generated = build_private_review_receipt_template(contract)
+    disk_summary = disk.get("summary") or {}
+    generated_summary = generated.get("summary") or {}
+    safety = disk.get("safety") or {}
+    safety_matches = (
+        bool(safety.get("read_only"))
+        and bool(safety.get("filesystem_only"))
+        and bool(safety.get("metadata_only"))
+        and bool(safety.get("blank_template"))
+        and bool(safety.get("public_template_only"))
+        and bool(safety.get("uses_private_location_templates_only"))
+        and not bool(safety.get("creates_directories"))
+        and not bool(safety.get("creates_files"))
+        and not bool(safety.get("reads_private_files"))
+        and not bool(safety.get("lists_private_file_names"))
+        and not bool(safety.get("stores_filled_receipt_values"))
+        and not bool(safety.get("stores_filled_evidence"))
+        and not bool(safety.get("stores_private_file_paths"))
+        and not bool(safety.get("stores_private_file_names"))
+        and not bool(safety.get("stores_private_hashes"))
+        and not bool(safety.get("stores_source_headers"))
+        and not bool(safety.get("stores_source_rows"))
+        and not bool(safety.get("stores_amounts_or_totals"))
+        and not bool(safety.get("stores_partner_names"))
+        and not bool(safety.get("stores_taxpayer_identifiers"))
+        and not bool(safety.get("stores_credentials"))
+        and not bool(safety.get("stores_certificates"))
+        and not bool(safety.get("stores_private_keys"))
+        and not bool(safety.get("imports_files"))
+        and not bool(safety.get("connects_to_odoo"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("clears_owner_gates"))
+        and not bool(safety.get("approves_chart"))
+        and not bool(safety.get("approves_tax_mapping"))
+        and not bool(safety.get("files_tax_returns"))
+        and not bool(safety.get("signs_or_submits_einvoices"))
+        and not bool(safety.get("publishes_reports"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("calls_taxservice"))
+        and not bool(safety.get("calls_external_services"))
+        and not bool(safety.get("calls_ai_models"))
+    )
+    disk_matches_shape = (
+        bool(loaded.get("exists"))
+        and not loaded.get("error")
+        and comparable_private_review_receipt_template(disk)
+        == comparable_private_review_receipt_template(generated)
+    )
+    ready = (
+        disk.get("schema") == PRIVATE_REVIEW_RECEIPT_TEMPLATE_SCHEMA_VERSION
+        and disk.get("source_contract_schema") == PRIVATE_REVIEW_RECEIPT_CONTRACT_SCHEMA_VERSION
+        and disk.get("source_contract_status") == "ready_for_private_receipt_authoring"
+        and disk.get("template_status") == "blank_template_waiting_for_private_receipts"
+        and disk_summary.get("receipt_count") == generated_summary.get("receipt_count")
+        and disk_summary.get("bundle_count") == 3
+        and disk_summary.get("blocked_gate_count") == 9
+        and disk_summary.get("required_evidence_slot_count") == 15
+        and disk_summary.get("allowed_public_receipt_field_count") >= 60
+        and disk_summary.get("blank_public_receipt_value_count") == disk_summary.get("allowed_public_receipt_field_count")
+        and disk_summary.get("filled_public_receipt_value_count") == 0
+        and disk_summary.get("forbidden_public_receipt_field_count") >= 20
+        and disk_summary.get("receipt_ready_count") == 0
+        and disk_summary.get("can_clear_gate_from_template_count") == 0
+        and not bool(disk_summary.get("production_ready"))
+        and len(disk.get("receipts") or []) == disk_summary.get("receipt_count")
+        and len(disk.get("blocked_gates") or []) == disk_summary.get("blocked_gate_count")
+        and safety_matches
+        and disk_matches_shape
+    )
+    return {
+        "path": str(template_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(ready),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "safety_matches": bool(safety_matches),
+        "generated": generated,
+        "disk": disk,
+        "generated_summary": generated_summary,
+        "disk_summary": disk_summary,
+    }
+
+
+def add_private_review_receipt_template_gate(report: dict, root: Path) -> None:
+    status = private_review_receipt_template_status(root, report)
+    report["private_review_receipt_template"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "private_review_receipt_template_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, template={status['disk'].get('template_status') or 'none'}, "
+            f"contract={status['disk'].get('source_contract_status') or 'none'}, "
+            f"receipts={summary.get('receipt_count', 0)}, gates={summary.get('blocked_gate_count', 0)}, "
+            f"allowed_fields={summary.get('allowed_public_receipt_field_count', 0)}, "
+            f"filled_values={summary.get('filled_public_receipt_value_count', 0)}, "
+            f"receipt_ready={summary.get('receipt_ready_count', 0)}, "
+            f"clearable={summary.get('can_clear_gate_from_template_count', 0)}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
+def armosphera_private_preflight_receipt_bridge_status(root: Path, report: dict) -> dict:
+    bridge_path = root / "docs" / "odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json"
+    bridge_validation_path = root / "docs" / "odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json"
+    preflight = report.get("armosphera_private_export_preflight", {}).get("disk") or {}
+    template = report.get("private_review_receipt_template", {}).get("disk") or {}
+    generated = build_armosphera_preflight_receipt_bridge(preflight, template)
+    loaded = read_json(bridge_path)
+    validation_loaded = read_json(bridge_validation_path)
+    disk = loaded.get("data") or {}
+    validation_disk = validation_loaded.get("data") or {}
+    bridge = disk.get("armosphera_preflight_receipt_bridge") or {}
+    bridge_safety = bridge.get("safety") or {}
+    disk_summary = disk.get("summary") or {}
+    generated_summary = generated.get("summary") or {}
+    validation = validate_private_review_receipt_payload(
+        json.dumps(disk, ensure_ascii=False, indent=2) + "\n"
+    ) if loaded.get("exists") and not loaded.get("error") else {}
+    validation["payload_path"] = str(bridge_path) if validation else ""
+    validation_summary = validation.get("summary") or {}
+    validation_disk_summary = validation_disk.get("summary") or {}
+    armosphera_receipt = {}
+    for receipt in disk.get("receipts") or []:
+        if receipt.get("bundle_id") == "armosphera_current_tb_gl_bundle":
+            armosphera_receipt = receipt
+            break
+    disk_matches_shape = (
+        bool(loaded.get("exists"))
+        and not loaded.get("error")
+        and comparable_armosphera_preflight_receipt_bridge(disk)
+        == comparable_armosphera_preflight_receipt_bridge(generated)
+    )
+    validation_disk_matches_shape = (
+        bool(validation_loaded.get("exists"))
+        and not validation_loaded.get("error")
+        and comparable_private_review_receipt_validation(validation_disk)
+        == comparable_private_review_receipt_validation(validation)
+    )
+    bridge_safety_matches = (
+        bool(bridge_safety.get("aggregate_receipt_values_only"))
+        and bool(bridge_safety.get("does_not_copy_input_names"))
+        and bool(bridge_safety.get("does_not_copy_hashes"))
+        and bool(bridge_safety.get("does_not_copy_headers"))
+        and bool(bridge_safety.get("does_not_copy_rows"))
+        and bool(bridge_safety.get("does_not_copy_amount_values"))
+        and bool(bridge_safety.get("does_not_copy_counterparty_labels"))
+        and not bool(bridge_safety.get("creates_odoo_records"))
+        and not bool(bridge_safety.get("imports_files"))
+        and not bool(bridge_safety.get("posts_journals"))
+        and not bool(bridge_safety.get("publishes_reports"))
+        and not bool(bridge_safety.get("clears_owner_gates"))
+        and not bool(bridge_safety.get("calls_external_services"))
+        and not bool(bridge_safety.get("calls_ai_models"))
+        and not bool(bridge_safety.get("production_ready"))
+    )
+    ready = (
+        disk.get("schema") == PRIVATE_REVIEW_RECEIPT_TEMPLATE_SCHEMA_VERSION
+        and bridge.get("bridge_schema") == ARMOSPHERA_PREFLIGHT_RECEIPT_BRIDGE_SCHEMA_VERSION
+        and disk.get("template_status") == "armosphera_receipt_values_prepared_not_ready"
+        and bridge.get("source_preflight_status") == "waiting_for_private_exports"
+        and bridge.get("source_preflight_supplied_file_count") == 0
+        and bridge.get("source_preflight_header_ready_count") == 0
+        and bridge.get("source_preflight_sample_ready_count") == 0
+        and bridge.get("prepared_receipt_value_count") == 9
+        and bridge.get("reviewed_evidence_slot_count") == 0
+        and bridge.get("missing_evidence_slot_count") == 5
+        and not bool(bridge.get("private_preflight_ready"))
+        and not bool(bridge.get("odoo_pair_preflight_ready"))
+        and not bool(bridge.get("armosphera_receipt_ready"))
+        and "odoo_armosphera_private_preflight_receipt_bridge.py" in (bridge.get("command_template") or "")
+        and disk_summary.get("allowed_public_receipt_field_count") == generated_summary.get("allowed_public_receipt_field_count")
+        and disk_summary.get("filled_public_receipt_value_count") == 9
+        and disk_summary.get("receipt_ready_count") == 0
+        and not bool(disk_summary.get("production_ready"))
+        and armosphera_receipt.get("receipt_status") == "receipt_values_present_but_not_ready"
+        and armosphera_receipt.get("receipt_ready") is False
+        and armosphera_receipt.get("can_clear_gate_from_template") is False
+        and validation.get("validation_status") == "missing_receipt_values"
+        and validation_summary.get("unsafe_key_count") == 0
+        and validation_summary.get("receipt_ready_count") == 0
+        and validation_summary.get("can_clear_gate_from_validation_count") == 0
+        and validation_disk.get("schema") == PRIVATE_REVIEW_RECEIPT_VALIDATION_SCHEMA_VERSION
+        and validation_disk.get("validation_status") == "missing_receipt_values"
+        and validation_disk_summary.get("filled_public_receipt_field_count") == 9
+        and validation_disk_summary.get("unsafe_key_count") == 0
+        and validation_disk_summary.get("receipt_ready_count") == 0
+        and validation_disk_summary.get("can_clear_gate_from_validation_count") == 0
+        and validation_disk_matches_shape
+        and bridge_safety_matches
+        and disk_matches_shape
+    )
+    return {
+        "path": str(bridge_path),
+        "validation_path": str(bridge_validation_path),
+        "exists": bool(loaded.get("exists")),
+        "validation_exists": bool(validation_loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "validation_error": validation_loaded.get("error", ""),
+        "ready": bool(ready),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "validation_disk_matches_shape": bool(validation_disk_matches_shape),
+        "bridge_safety_matches": bool(bridge_safety_matches),
+        "generated": generated,
+        "disk": disk,
+        "validation_disk": validation_disk,
+        "bridge": bridge,
+        "disk_summary": disk_summary,
+        "generated_summary": generated_summary,
+        "validation": validation,
+        "validation_summary": validation_summary,
+        "validation_disk_summary": validation_disk_summary,
+    }
+
+
+def add_armosphera_private_preflight_receipt_bridge_gate(report: dict, root: Path) -> None:
+    status = armosphera_private_preflight_receipt_bridge_status(root, report)
+    report["armosphera_private_preflight_receipt_bridge"] = status
+    summary = status["disk_summary"] or {}
+    bridge = status["bridge"] or {}
+    validation_summary = status["validation_summary"] or {}
+    if not status["exists"] or status["error"] or not status["validation_exists"] or status["validation_error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "armosphera_private_preflight_receipt_bridge_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"validation_exists={status['validation_exists']}, "
+            f"validation_disk_matches_shape={status['validation_disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, "
+            f"bridge={bridge.get('bridge_schema') or 'none'}, "
+            f"status={status['disk'].get('template_status') or 'none'}, "
+            f"source_preflight={bridge.get('source_preflight_status') or 'none'}, "
+            f"prepared_values={bridge.get('prepared_receipt_value_count', 0)}, "
+            f"filled={summary.get('filled_public_receipt_value_count', 0)}/"
+            f"{summary.get('allowed_public_receipt_field_count', 0)}, "
+            f"slots={bridge.get('reviewed_evidence_slot_count', 0)}/5, "
+            f"missing={bridge.get('missing_evidence_slot_count', 0)}, "
+            f"receipt_ready={bridge.get('armosphera_receipt_ready')}, "
+            f"validation={status['validation'].get('validation_status') or 'none'}, "
+            f"unsafe={validation_summary.get('unsafe_key_count', 0)}, "
+            f"clearable={validation_summary.get('can_clear_gate_from_validation_count', 0)}, "
+            f"safety={status['bridge_safety_matches']}, path={Path(status['path']).name}, "
+            f"validation_path={Path(status['validation_path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
+def private_review_receipt_validation_status(root: Path, report: dict) -> dict:
+    validation_path = root / "docs" / "odoo-armenia-private-review-receipt-validation-latest.json"
+    receipt_path = root / "docs" / "odoo-armenia-private-review-receipt-template-latest.json"
+    loaded = read_json(validation_path)
+    disk = loaded.get("data") or {}
+    generated = validate_private_review_receipt_payload(receipt_path.read_text(encoding="utf-8"))
+    generated["payload_path"] = str(receipt_path)
+    disk_summary = disk.get("summary") or {}
+    generated_summary = generated.get("summary") or {}
+    safety = disk.get("safety") or {}
+    safety_matches = (
+        bool(safety.get("read_only"))
+        and bool(safety.get("metadata_only"))
+        and bool(safety.get("payload_hash_only"))
+        and bool(safety.get("does_not_echo_receipt_values"))
+        and not bool(safety.get("stores_filled_receipt_values"))
+        and not bool(safety.get("stores_private_file_paths"))
+        and not bool(safety.get("stores_private_file_names"))
+        and not bool(safety.get("stores_private_hashes"))
+        and not bool(safety.get("stores_source_headers"))
+        and not bool(safety.get("stores_source_rows"))
+        and not bool(safety.get("stores_amounts_or_totals"))
+        and not bool(safety.get("stores_partner_names"))
+        and not bool(safety.get("stores_taxpayer_identifiers"))
+        and not bool(safety.get("stores_credentials"))
+        and not bool(safety.get("stores_certificates"))
+        and not bool(safety.get("stores_private_keys"))
+        and not bool(safety.get("imports_files"))
+        and not bool(safety.get("connects_to_odoo"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("clears_owner_gates"))
+        and not bool(safety.get("approves_chart"))
+        and not bool(safety.get("approves_tax_mapping"))
+        and not bool(safety.get("files_tax_returns"))
+        and not bool(safety.get("signs_or_submits_einvoices"))
+        and not bool(safety.get("publishes_reports"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("calls_taxservice"))
+        and not bool(safety.get("calls_external_services"))
+        and not bool(safety.get("calls_ai_models"))
+    )
+    disk_matches_shape = (
+        bool(loaded.get("exists"))
+        and not loaded.get("error")
+        and comparable_private_review_receipt_validation(disk)
+        == comparable_private_review_receipt_validation(generated)
+    )
+    ready = (
+        disk.get("schema") == PRIVATE_REVIEW_RECEIPT_VALIDATION_SCHEMA_VERSION
+        and disk.get("source_template_schema") == PRIVATE_REVIEW_RECEIPT_TEMPLATE_SCHEMA_VERSION
+        and disk.get("source_contract_schema") == PRIVATE_REVIEW_RECEIPT_CONTRACT_SCHEMA_VERSION
+        and disk.get("source_contract_status") == "ready_for_private_receipt_authoring"
+        and disk.get("validation_status") == "missing_receipt_values"
+        and disk_summary.get("receipt_count") == generated_summary.get("receipt_count")
+        and disk_summary.get("matched_receipt_count") == 3
+        and disk_summary.get("unknown_receipt_count") == 0
+        and disk_summary.get("blocked_gate_count") == 9
+        and disk_summary.get("expected_public_receipt_field_count") >= 60
+        and disk_summary.get("provided_public_receipt_field_count") == disk_summary.get("expected_public_receipt_field_count")
+        and disk_summary.get("filled_public_receipt_field_count") == 0
+        and disk_summary.get("missing_public_receipt_field_value_count") == disk_summary.get("expected_public_receipt_field_count")
+        and disk_summary.get("unknown_public_receipt_field_count") == 0
+        and disk_summary.get("unsafe_key_count") == 0
+        and disk_summary.get("receipt_ready_count") == 0
+        and disk_summary.get("can_clear_gate_from_validation_count") == 0
+        and not bool(disk_summary.get("production_ready"))
+        and not disk.get("unknown_receipt_ids")
+        and not disk.get("unknown_public_receipt_field_keys")
+        and not disk.get("unsafe_key_paths")
+        and len(disk.get("receipts") or []) == disk_summary.get("receipt_count")
+        and safety_matches
+        and disk_matches_shape
+    )
+    return {
+        "path": str(validation_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(ready),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "safety_matches": bool(safety_matches),
+        "generated": generated,
+        "disk": disk,
+        "generated_summary": generated_summary,
+        "disk_summary": disk_summary,
+    }
+
+
+def add_private_review_receipt_validation_gate(report: dict, root: Path) -> None:
+    status = private_review_receipt_validation_status(root, report)
+    report["private_review_receipt_validation"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "private_review_receipt_validation_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, validation={status['disk'].get('validation_status') or 'none'}, "
+            f"receipts={summary.get('matched_receipt_count', 0)}/{summary.get('receipt_count', 0)}, "
+            f"gates={summary.get('blocked_gate_count', 0)}, "
+            f"fields={summary.get('filled_public_receipt_field_count', 0)}/{summary.get('expected_public_receipt_field_count', 0)}, "
+            f"missing={summary.get('missing_public_receipt_field_value_count', 0)}, "
+            f"unknown={summary.get('unknown_public_receipt_field_count', 0)}, "
+            f"unsafe={summary.get('unsafe_key_count', 0)}, "
+            f"receipt_ready={summary.get('receipt_ready_count', 0)}, "
+            f"clearable={summary.get('can_clear_gate_from_validation_count', 0)}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
+def goal_recommended_answer_synthesis_status(root: Path, report: dict) -> dict:
+    packet_path = root / "docs" / "odoo-armenia-goal-recommended-answer-synthesis-latest.json"
+    loaded = read_json(packet_path)
+    disk = loaded.get("data") or {}
+    generated = build_goal_recommended_answer_synthesis(report)
+    disk_summary = disk.get("summary") or {}
+    generated_summary = generated.get("summary") or {}
+    safety = disk.get("safety") or {}
+    questions = disk.get("questions") or []
+    safety_matches = (
+        bool(safety.get("read_only"))
+        and bool(safety.get("metadata_only"))
+        and bool(safety.get("contains_recommended_answer_values"))
+        and not bool(safety.get("stores_private_evidence"))
+        and not bool(safety.get("stores_private_receipt_values"))
+        and not bool(safety.get("stores_source_rows"))
+        and not bool(safety.get("stores_amounts"))
+        and not bool(safety.get("stores_credentials"))
+        and not bool(safety.get("stores_certificates"))
+        and not bool(safety.get("stores_private_keys"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("clears_owner_gates"))
+        and not bool(safety.get("approves_chart"))
+        and not bool(safety.get("approves_tax_mapping"))
+        and not bool(safety.get("imports_files"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("files_tax_returns"))
+        and not bool(safety.get("signs_or_submits_einvoices"))
+        and not bool(safety.get("calls_taxservice"))
+        and not bool(safety.get("calls_external_services"))
+        and not bool(safety.get("crawls_sources"))
+        and not bool(safety.get("indexes_sources"))
+        and not bool(safety.get("calls_ai_models"))
+        and not bool(safety.get("production_ready"))
+    )
+    disk_matches_shape = (
+        bool(loaded.get("exists"))
+        and not loaded.get("error")
+        and comparable_goal_recommended_answer_synthesis(disk)
+        == comparable_goal_recommended_answer_synthesis(generated)
+    )
+    ready = (
+        disk.get("schema") == GOAL_RECOMMENDED_ANSWER_SYNTHESIS_SCHEMA_VERSION
+        and disk.get("synthesis_status") == "development_ready_recommended_answers_recorded_production_blocked"
+        and disk_summary.get("question_count") == 12
+        and disk_summary.get("answered_question_count") == disk_summary.get("question_count")
+        and disk_summary.get("safe_evidence_question_count") == disk_summary.get("question_count")
+        and disk_summary.get("missing_evidence_gate_count") == 0
+        and disk_summary.get("active_production_blocker_count") == 9
+        and sorted(disk_summary.get("active_production_blockers") or [])
+        == sorted(generated_summary.get("active_production_blockers") or [])
+        and len(questions) == disk_summary.get("question_count")
+        and all(question.get("recommended_answer_filled") for question in questions)
+        and all(question.get("safe_evidence_statuses") for question in questions)
+        and all(question.get("evidence_gate_count", 0) > 0 for question in questions)
+        and any(question.get("key") == "armosphera_first_dataset" for question in questions)
+        and any(question.get("key") == "hayhashvapah_taxservice_connector" for question in questions)
+        and any(question.get("key") == "rag_source_policy" for question in questions)
+        and any(question.get("key") == "ai_copilot_path" for question in questions)
+        and safety_matches
+        and disk_matches_shape
+    )
+    return {
+        "path": str(packet_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(ready),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "safety_matches": bool(safety_matches),
+        "generated": generated,
+        "disk": disk,
+        "generated_summary": generated_summary,
+        "disk_summary": disk_summary,
+    }
+
+
+def add_goal_recommended_answer_synthesis_gate(report: dict, root: Path) -> None:
+    status = goal_recommended_answer_synthesis_status(root, report)
+    report["goal_recommended_answer_synthesis"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "goal_recommended_answer_synthesis_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, status={status['disk'].get('synthesis_status') or 'none'}, "
+            f"questions={summary.get('answered_question_count', 0)}/{summary.get('question_count', 0)}, "
+            f"safe={summary.get('safe_evidence_question_count', 0)}/{summary.get('question_count', 0)}, "
+            f"missing_evidence={summary.get('missing_evidence_gate_count', 0)}, "
+            f"production_blockers={summary.get('active_production_blocker_count', 0)}, "
             f"safety={status['safety_matches']}, path={Path(status['path']).name}"
         ),
     })
@@ -15244,6 +20739,113 @@ def add_remaining_blocker_evidence_intake_validation_gate(report: dict, root: Pa
         report["evaluation"]["overall"] = "ready"
 
 
+def remaining_blocker_private_review_runbook_status(root: Path, report: dict) -> dict:
+    runbook_path = root / "docs" / "odoo-armenia-remaining-blocker-private-review-runbook-latest.json"
+    packet = report.get("remaining_blocker_resolution_packet", {}).get("disk") or {}
+    intake = report.get("remaining_blocker_evidence_intake_template", {}).get("disk") or {}
+    validation = report.get("remaining_blocker_evidence_intake_validation", {}).get("disk") or {}
+    generated = build_remaining_blocker_private_review_runbook(packet, intake, validation)
+    loaded = read_json(runbook_path)
+    disk = loaded.get("data") or {}
+    disk_summary = disk.get("summary") or {}
+    generated_summary = generated.get("summary") or {}
+    safety = disk.get("safety") or {}
+    safety_matches = (
+        bool(safety.get("read_only"))
+        and bool(safety.get("metadata_only"))
+        and bool(safety.get("uses_private_location_templates_only"))
+        and not bool(safety.get("stores_filled_evidence"))
+        and not bool(safety.get("stores_private_file_paths"))
+        and not bool(safety.get("stores_private_file_names"))
+        and not bool(safety.get("stores_source_rows"))
+        and not bool(safety.get("stores_credentials"))
+        and not bool(safety.get("stores_certificates"))
+        and not bool(safety.get("stores_private_keys"))
+        and not bool(safety.get("imports_files"))
+        and not bool(safety.get("connects_to_odoo"))
+        and not bool(safety.get("creates_odoo_records"))
+        and not bool(safety.get("clears_owner_gates"))
+        and not bool(safety.get("approves_chart"))
+        and not bool(safety.get("approves_tax_mapping"))
+        and not bool(safety.get("publishes_reports"))
+        and not bool(safety.get("posts_journals"))
+        and not bool(safety.get("calls_external_services"))
+        and not bool(safety.get("calls_ai_models"))
+    )
+    disk_matches_shape = (
+        bool(loaded.get("exists"))
+        and not loaded.get("error")
+        and comparable_remaining_blocker_private_review_runbook(disk)
+        == comparable_remaining_blocker_private_review_runbook(generated)
+    )
+    ready = (
+        disk.get("schema") == REMAINING_BLOCKER_PRIVATE_REVIEW_RUNBOOK_SCHEMA_VERSION
+        and disk.get("runbook_status") in {"waiting_for_evidence", "ready_for_private_review"}
+        and disk_summary.get("bundle_count") == generated_summary.get("bundle_count")
+        and disk_summary.get("gate_count") == generated_summary.get("gate_count")
+        and disk_summary.get("evidence_slot_count") == generated_summary.get("evidence_slot_count")
+        and disk_summary.get("complete_evidence_slot_count") == generated_summary.get("complete_evidence_slot_count")
+        and disk_summary.get("missing_evidence_slot_count") == generated_summary.get("missing_evidence_slot_count")
+        and disk_summary.get("ready_for_private_review_bundle_count") == generated_summary.get("ready_for_private_review_bundle_count")
+        and disk_summary.get("regulated_bundle_count") == generated_summary.get("regulated_bundle_count")
+        and disk_summary.get("private_data_bundle_count") == generated_summary.get("private_data_bundle_count")
+        and disk_summary.get("command_template_count") == generated_summary.get("command_template_count")
+        and disk_summary.get("odoo_surface_count") == generated_summary.get("odoo_surface_count")
+        and disk_summary.get("can_clear_gate_from_runbook_count") == 0
+        and not bool(disk_summary.get("production_ready"))
+        and len(disk.get("steps") or []) == generated_summary.get("bundle_count")
+        and len(disk.get("public_refresh_sequence") or []) >= 5
+        and safety_matches
+        and disk_matches_shape
+    )
+    return {
+        "path": str(runbook_path),
+        "exists": bool(loaded.get("exists")),
+        "error": loaded.get("error", ""),
+        "ready": bool(ready),
+        "disk_matches_shape": bool(disk_matches_shape),
+        "safety_matches": bool(safety_matches),
+        "generated": generated,
+        "disk": disk,
+        "generated_summary": generated_summary,
+        "disk_summary": disk_summary,
+    }
+
+
+def add_remaining_blocker_private_review_runbook_gate(report: dict, root: Path) -> None:
+    status = remaining_blocker_private_review_runbook_status(root, report)
+    report["remaining_blocker_private_review_runbook"] = status
+    summary = status["disk_summary"] or {}
+    if not status["exists"] or status["error"]:
+        gate_status = "fail"
+    else:
+        gate_status = "pass" if status["ready"] else "fail"
+    report["evaluation"]["checks"].append({
+        "name": "remaining_blocker_private_review_runbook_gate",
+        "status": gate_status,
+        "detail": (
+            f"exists={status['exists']}, disk_matches_shape={status['disk_matches_shape']}, "
+            f"schema={status['disk'].get('schema') or 'none'}, runbook={status['disk'].get('runbook_status') or 'none'}, "
+            f"bundles={summary.get('bundle_count', 0)}, gates={summary.get('gate_count', 0)}, "
+            f"evidence_slots={summary.get('complete_evidence_slot_count', 0)}/{summary.get('evidence_slot_count', 0)}, "
+            f"missing={summary.get('missing_evidence_slot_count', 0)}, "
+            f"ready_bundles={summary.get('ready_for_private_review_bundle_count', 0)}, "
+            f"commands={summary.get('command_template_count', 0)}, "
+            f"odoo_surfaces={summary.get('odoo_surface_count', 0)}, "
+            f"clearable={summary.get('can_clear_gate_from_runbook_count', 0)}, "
+            f"safety={status['safety_matches']}, path={Path(status['path']).name}"
+        ),
+    })
+    hard_failures = [check for check in report["evaluation"]["checks"] if check["status"] == "fail"]
+    blockers = [check for check in report["evaluation"]["checks"] if check["status"] == "blocked"]
+    if hard_failures:
+        report["evaluation"]["overall"] = "failed"
+    elif blockers:
+        report["evaluation"]["overall"] = "development_ready_blocked_by_owner_gates"
+    else:
+        report["evaluation"]["overall"] = "ready"
+
+
 def external_file_preflight_status(root: Path) -> dict:
     preflight_path = root / "docs" / "odoo-armenia-external-file-header-preflight-latest.json"
     loaded = read_json(preflight_path)
@@ -15357,6 +20959,7 @@ def render_markdown(report: dict) -> str:
             f"- Reference localization catalog: references `{report.get('reference_localization_catalog', {}).get('disk_summary', {}).get('reference_modules_present', 0)}` / `{report.get('reference_localization_catalog', {}).get('disk_summary', {}).get('reference_module_count', 0)}`, Armenia modules `{report.get('reference_localization_catalog', {}).get('disk_summary', {}).get('armenia_modules_present', 0)}` / `{report.get('reference_localization_catalog', {}).get('disk_summary', {}).get('armenia_module_count', 0)}`, alignment `{report.get('reference_localization_catalog', {}).get('disk_summary', {}).get('alignment_passed_check_count', 0)}` / `{report.get('reference_localization_catalog', {}).get('disk_summary', {}).get('alignment_check_count', 0)}`, safety `{report.get('reference_localization_catalog', {}).get('safety_matches')}`, disk shape matches `{report.get('reference_localization_catalog', {}).get('disk_matches_shape')}`, path `{Path(report.get('reference_localization_catalog', {}).get('path', '')).name or 'none'}`",
             f"- Product surface catalog: status `{report.get('product_surface_catalog', {}).get('disk', {}).get('catalog_status') or 'none'}`, modules `{report.get('product_surface_catalog', {}).get('disk_summary', {}).get('upstream_module_count', 0)}`, installable `{report.get('product_surface_catalog', {}).get('disk_summary', {}).get('upstream_installable_count', 0)}`, apps `{report.get('product_surface_catalog', {}).get('disk_summary', {}).get('upstream_application_count', 0)}`, domains `{report.get('product_surface_catalog', {}).get('disk_summary', {}).get('business_domain_count', 0)}`, localizations `{report.get('product_surface_catalog', {}).get('disk_summary', {}).get('upstream_localization_count', 0)}`, accounting localizations `{report.get('product_surface_catalog', {}).get('disk_summary', {}).get('upstream_accounting_localization_count', 0)}`, Armenia areas `{report.get('product_surface_catalog', {}).get('disk_summary', {}).get('ready_custom_product_area_count', 0)}` / `{report.get('product_surface_catalog', {}).get('disk_summary', {}).get('custom_product_area_count', 0)}`, Community native AI modules `{report.get('product_surface_catalog', {}).get('disk_summary', {}).get('community_native_ai_named_module_count', 0)}`, safety `{report.get('product_surface_catalog', {}).get('safety_matches')}`, disk shape matches `{report.get('product_surface_catalog', {}).get('disk_matches_shape')}`, path `{Path(report.get('product_surface_catalog', {}).get('path', '')).name or 'none'}`",
             f"- GitHub product research catalog: repos `{report.get('github_product_research_catalog', {}).get('disk_summary', {}).get('repository_count', 0)}`, public/private metadata `{report.get('github_product_research_catalog', {}).get('disk_summary', {}).get('public_repository_count', 0)}` / `{report.get('github_product_research_catalog', {}).get('disk_summary', {}).get('private_metadata_repository_count', 0)}`, families `{report.get('github_product_research_catalog', {}).get('disk_summary', {}).get('product_family_count', 0)}`, recommendations `{report.get('github_product_research_catalog', {}).get('disk_summary', {}).get('fine_tuning_recommendation_count', 0)}`, high priority `{report.get('github_product_research_catalog', {}).get('disk_summary', {}).get('high_priority_recommendation_count', 0)}`, owner answers `{report.get('github_product_research_catalog', {}).get('disk_summary', {}).get('owner_question_count', 0)}`, standalone MCP `{report.get('github_product_research_catalog', {}).get('disk_summary', {}).get('standalone_hayhashvapah_mcp_repo_discovered')}`, safety `{report.get('github_product_research_catalog', {}).get('safety_matches')}`, disk shape matches `{report.get('github_product_research_catalog', {}).get('disk_matches_shape')}`, path `{Path(report.get('github_product_research_catalog', {}).get('path', '')).name or 'none'}`",
+            f"- HayHashvapah GitHub live discovery: status `{report.get('hayhashvapah_github_live_discovery', {}).get('disk', {}).get('discovery_status') or 'none'}`, auth `{report.get('hayhashvapah_github_live_discovery', {}).get('disk_summary', {}).get('auth_account') or 'none'}`, visible `{report.get('hayhashvapah_github_live_discovery', {}).get('disk_summary', {}).get('visible_repository_count', 0)}` (`{report.get('hayhashvapah_github_live_discovery', {}).get('disk_summary', {}).get('public_repository_count', 0)}` / `{report.get('hayhashvapah_github_live_discovery', {}).get('disk_summary', {}).get('private_repository_count', 0)}`), direct MCP `{report.get('hayhashvapah_github_live_discovery', {}).get('disk_summary', {}).get('direct_mcp_repo_resolved_count', 0)}` / `{report.get('hayhashvapah_github_live_discovery', {}).get('disk_summary', {}).get('direct_mcp_repo_probe_count', 0)}`, MCP path hits `{report.get('hayhashvapah_github_live_discovery', {}).get('disk_summary', {}).get('path_probe_mcp_hit_count', 0)}`, HayHashvapah/invoice paths `{report.get('hayhashvapah_github_live_discovery', {}).get('disk_summary', {}).get('path_probe_hayhash_or_invoice_hit_count', 0)}`, private app paths `{report.get('hayhashvapah_github_live_discovery', {}).get('disk_summary', {}).get('private_hayhashvapah_app_total_path_count', 0)}`, suite HayHashvapah paths `{report.get('hayhashvapah_github_live_discovery', {}).get('disk_summary', {}).get('private_suite_hayhashvapah_path_count', 0)}`, standalone MCP `{report.get('hayhashvapah_github_live_discovery', {}).get('disk_summary', {}).get('standalone_hayhashvapah_mcp_repo_discovered')}`, safety `{report.get('hayhashvapah_github_live_discovery', {}).get('safety_matches')}`, path `{Path(report.get('hayhashvapah_github_live_discovery', {}).get('path', '')).name or 'none'}`",
             "",
             "## Live Modules",
             "",
@@ -15378,13 +20981,15 @@ def render_markdown(report: dict) -> str:
             f"- Chart approval packets: `{report['runtime']['chart_approval_packets'].get('total', 0)}` total, blocked `{report['runtime']['chart_approval_packets'].get('blocked', 0)}`, ready `{report['runtime']['chart_approval_packets'].get('ready_for_source_apply', 0)}`, applied `{report['runtime']['chart_approval_packets'].get('applied_to_source', 0)}`, latest `{report['runtime']['chart_approval_packets'].get('latest_state') or 'none'}`, accounts `{report['runtime']['chart_approval_packets'].get('latest_account_template_rows', 0)}`, taxes `{report['runtime']['chart_approval_packets'].get('latest_tax_template_rows', 0)}`, missing required codes `{report['runtime']['chart_approval_packets'].get('latest_missing_required_code_count', 0)}`, account delta `{report['runtime']['chart_approval_packets'].get('latest_account_account_count_delta', 0)}`, tax delta `{report['runtime']['chart_approval_packets'].get('latest_account_tax_count_delta', 0)}`, journal posting `{report['runtime']['chart_approval_packets'].get('latest_journal_posting_attempted')}`.",
             f"- Chart replacement checklist: `{report['runtime']['chart_replacement_checklist'].get('total', 0)}` rows, development proven `{report['runtime']['chart_replacement_checklist'].get('development_replacement_proven', 0)}`, production ready `{report['runtime']['chart_replacement_checklist'].get('production_replacement_ready', 0)}`, proof `{report['runtime']['chart_replacement_checklist'].get('latest_proof_state') or 'none'}`, packet `{report['runtime']['chart_replacement_checklist'].get('latest_packet_state') or 'none'}`, accounts/taxes `{report['runtime']['chart_replacement_checklist'].get('latest_account_count', 0)}`/`{report['runtime']['chart_replacement_checklist'].get('latest_tax_count', 0)}`, POS receivable `{report['runtime']['chart_replacement_checklist'].get('latest_pos_receivable_code') or 'none'}`, rollback `{report['runtime']['chart_replacement_checklist'].get('latest_rollback_confirmed')}`, accounting deltas `{report['runtime']['chart_replacement_checklist'].get('latest_account_account_count_delta', 0)}`/`{report['runtime']['chart_replacement_checklist'].get('latest_account_tax_count_delta', 0)}`, next `{report['runtime']['chart_replacement_checklist'].get('latest_next_action') or 'none'}`.",
             f"- Chart replacement review package: review `{report.get('chart_replacement_review_package', {}).get('disk', {}).get('review_status') or 'none'}`, production `{report.get('chart_replacement_review_package', {}).get('disk', {}).get('production_status') or 'none'}`, accounts `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('account_count', 0)}`, groups `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('group_count', 0)}`, taxes `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('tax_count', 0)}`, required accounts `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('required_account_present_count', 0)}` / `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('required_account_count', 0)}`, required taxes `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('required_tax_present_count', 0)}` / `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('required_tax_count', 0)}`, Armenian account names `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('account_name_hy_count', 0)}` / `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('account_count', 0)}`, blockers `{report.get('chart_replacement_review_package', {}).get('disk_summary', {}).get('production_blocker_count', 0)}`, safety `{report.get('chart_replacement_review_package', {}).get('safety_matches')}`, disk shape matches `{report.get('chart_replacement_review_package', {}).get('disk_matches_shape')}`, path `{Path(report.get('chart_replacement_review_package', {}).get('path', '')).name or 'none'}`.",
+            f"- Chart A1 public parity: review `{report.get('chart_a1_public_parity', {}).get('disk', {}).get('review_status') or 'none'}`, production `{report.get('chart_a1_public_parity', {}).get('disk', {}).get('production_status') or 'none'}`, local/public accounts `{report.get('chart_a1_public_parity', {}).get('disk_summary', {}).get('local_account_count', 0)}`/`{report.get('chart_a1_public_parity', {}).get('disk_summary', {}).get('public_code_count', 0)}`, parent overlap `{report.get('chart_a1_public_parity', {}).get('disk_summary', {}).get('parent_code_overlap_count', 0)}` / `{report.get('chart_a1_public_parity', {}).get('disk_summary', {}).get('local_parent_code_count', 0)}`, rows with public parent `{report.get('chart_a1_public_parity', {}).get('disk_summary', {}).get('local_rows_with_public_parent_count', 0)}` / `{report.get('chart_a1_public_parity', {}).get('disk_summary', {}).get('local_account_count', 0)}`, local parents needing review `{report.get('chart_a1_public_parity', {}).get('disk_summary', {}).get('local_parent_missing_from_public_count', 0)}`, classes `{report.get('chart_a1_public_parity', {}).get('disk_summary', {}).get('covered_public_class_count', 0)}` / `{report.get('chart_a1_public_parity', {}).get('disk_summary', {}).get('public_class_count', 0)}`, local profile `{report.get('chart_a1_public_parity', {}).get('local_profile_matches')}`, source metadata `{report.get('chart_a1_public_parity', {}).get('source_metadata_matches')}`, safety `{report.get('chart_a1_public_parity', {}).get('safety_matches')}`, disk shape matches `{report.get('chart_a1_public_parity', {}).get('disk_matches_shape')}`, path `{Path(report.get('chart_a1_public_parity', {}).get('path', '')).name or 'none'}`.",
             f"- Tax report mappings: `{report['runtime']['tax_report_mappings'].get('total', 0)}` total, `{report['runtime']['tax_report_mappings'].get('vat', 0)}` VAT, `{report['runtime']['tax_report_mappings'].get('profit_tax', 0)}` profit tax, `{report['runtime']['tax_report_mappings'].get('employee_income_tax', 0)}` employee withholding, `{report['runtime']['tax_report_mappings'].get('needs_cpa_review', 0)}` needs CPA review, `{report['runtime']['tax_report_mappings'].get('approved', 0)}` approved, native account reports implemented `{report['runtime']['tax_report_mappings'].get('account_report_implemented', 0)}`.",
             f"- Tax return audit-only module: return models `{report['runtime']['tax_return_module'].get('return_models', 0)}`, line models `{report['runtime']['tax_return_module'].get('return_line_models', 0)}`, safety fields `{report['runtime']['tax_return_module'].get('safety_fields', 0)}`, filed state options `{report['runtime']['tax_return_module'].get('filed_state_options', 0)}`, report actions `{report['runtime']['tax_return_module'].get('report_actions', 0)}`, report templates `{report['runtime']['tax_return_module'].get('report_templates', 0)}`, wizard actions `{report['runtime']['tax_return_module'].get('wizard_actions', 0)}`, wizard views `{report['runtime']['tax_return_module'].get('wizard_views', 0)}`, unblocked rows `{report['runtime']['tax_return_module'].get('unblocked_return_rows', 0)}`, filing attempted rows `{report['runtime']['tax_return_module'].get('filing_attempted_rows', 0)}`.",
             f"- E-invoice local generator: document models `{report['runtime']['einvoice_module'].get('document_models', 0)}`, UBL generator models `{report['runtime']['einvoice_module'].get('ubl_generator_models', 0)}`, safety fields `{report['runtime']['einvoice_module'].get('safety_fields', 0)}`, documents `{report['runtime']['einvoice_module'].get('document_rows', 0)}`, operator-upload rows `{report['runtime']['einvoice_module'].get('operator_upload_rows', 0)}`, unblocked rows `{report['runtime']['einvoice_module'].get('unblocked_document_rows', 0)}`, SRC attempts `{report['runtime']['einvoice_module'].get('src_submission_attempted_rows', 0)}`, PKI attempts `{report['runtime']['einvoice_module'].get('pki_signing_attempted_rows', 0)}`, provider-upload attempts `{report['runtime']['einvoice_module'].get('provider_upload_attempted_rows', 0)}`, wizard actions `{report['runtime']['einvoice_module'].get('wizard_actions', 0)}`, safe access rules `{report['runtime']['einvoice_module'].get('safe_document_access_rules', 0)}`.",
-            f"- HayHashvapah MCP connector contract: profile models `{report['runtime']['einvoice_module'].get('mcp_profile_models', 0)}`, tool contract models `{report['runtime']['einvoice_module'].get('mcp_tool_contract_models', 0)}`, request models `{report['runtime']['einvoice_module'].get('mcp_request_models', 0)}`, answer preview models `{report['runtime']['einvoice_module'].get('mcp_answer_preview_models', 0)}`, answer preview wizards `{report['runtime']['einvoice_module'].get('mcp_answer_preview_wizard_models', 0)}`, API adapter models `{report['runtime']['einvoice_module'].get('mcp_api_adapter_candidate_models', 0)}`, API endpoint models `{report['runtime']['einvoice_module'].get('mcp_api_endpoint_contract_models', 0)}`, request safety fields `{report['runtime']['einvoice_module'].get('mcp_request_safety_fields', 0)}`, answer preview safety fields `{report['runtime']['einvoice_module'].get('mcp_answer_preview_safety_fields', 0)}`, API endpoint safety fields `{report['runtime']['einvoice_module'].get('mcp_api_endpoint_safety_fields', 0)}`, GitHub discovery fields profile/API `{report['runtime']['einvoice_module'].get('mcp_profile_github_discovery_fields', 0)}`/`{report['runtime']['einvoice_module'].get('mcp_api_adapter_discovery_fields', 0)}`, profiles `{report['runtime']['einvoice_module'].get('mcp_profile_rows', 0)}`, active `{report['runtime']['einvoice_module'].get('active_mcp_profile_rows', 0)}`, disabled/dry-run `{report['runtime']['einvoice_module'].get('disabled_or_dry_run_mcp_profile_rows', 0)}`, unsafe profiles `{report['runtime']['einvoice_module'].get('unsafe_mcp_profile_rows', 0)}`, fiscal source repo profiles `{report['runtime']['einvoice_module'].get('fiscal_source_repo_mcp_profile_rows', 0)}`, exact MCP repo profiles `{report['runtime']['einvoice_module'].get('exact_repo_mcp_profile_rows', 0)}`, GitHub discovery rows profile/API/safe/unsafe `{report['runtime']['einvoice_module'].get('mcp_profile_github_discovery_rows', 0)}`/`{report['runtime']['einvoice_module'].get('mcp_api_adapter_candidate_rows', 0)}`/`{report['runtime']['einvoice_module'].get('safe_mcp_api_adapter_candidate_rows', 0)}`/`{report['runtime']['einvoice_module'].get('unsafe_mcp_api_adapter_candidate_rows', 0)}`, API endpoint rows safe/unsafe/dry-run/blocked `{report['runtime']['einvoice_module'].get('mcp_api_endpoint_contract_rows', 0)}`/`{report['runtime']['einvoice_module'].get('safe_mcp_api_endpoint_contract_rows', 0)}`/`{report['runtime']['einvoice_module'].get('unsafe_mcp_api_endpoint_contract_rows', 0)}`/`{report['runtime']['einvoice_module'].get('dry_run_mcp_api_endpoint_contract_rows', 0)}`/`{report['runtime']['einvoice_module'].get('blocked_mcp_api_endpoint_contract_rows', 0)}`, tool contracts `{report['runtime']['einvoice_module'].get('mcp_tool_contract_rows', 0)}`, disabled tool contracts `{report['runtime']['einvoice_module'].get('disabled_mcp_tool_contract_rows', 0)}`, schema-backed tool contracts `{report['runtime']['einvoice_module'].get('schema_backed_mcp_tool_contract_rows', 0)}`, unsafe tool contracts `{report['runtime']['einvoice_module'].get('unsafe_mcp_tool_contract_rows', 0)}`, answer previews `{report['runtime']['einvoice_module'].get('mcp_answer_preview_rows', 0)}`, contract/dry-run/sandbox/live ready previews `{report['runtime']['einvoice_module'].get('contract_ready_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('dry_run_ready_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('sandbox_ready_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('live_ready_mcp_answer_preview_rows', 0)}`, rejected/stored-body/unsafe previews `{report['runtime']['einvoice_module'].get('rejected_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('stored_body_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('unsafe_mcp_answer_preview_rows', 0)}`, requests `{report['runtime']['einvoice_module'].get('mcp_request_rows', 0)}`, prepared `{report['runtime']['einvoice_module'].get('prepared_mcp_request_rows', 0)}`, payload rows `{report['runtime']['einvoice_module'].get('mcp_request_payload_rows', 0)}`, unblocked requests `{report['runtime']['einvoice_module'].get('unblocked_mcp_request_rows', 0)}`, attempted/secret requests `{report['runtime']['einvoice_module'].get('attempted_or_secret_mcp_request_rows', 0)}`, actions `{report['runtime']['einvoice_module'].get('mcp_actions', 0)}`, views `{report['runtime']['einvoice_module'].get('mcp_views', 0)}`, safe access rules `{report['runtime']['einvoice_module'].get('safe_mcp_access_rules', 0)}`, preview safe access rules `{report['runtime']['einvoice_module'].get('safe_mcp_answer_preview_access_rules', 0)}`, endpoint read-only access `{report['runtime']['einvoice_module'].get('readonly_mcp_api_endpoint_access_rules', 0)}`.",
+            f"- HayHashvapah MCP connector contract: profile models `{report['runtime']['einvoice_module'].get('mcp_profile_models', 0)}`, tool contract models `{report['runtime']['einvoice_module'].get('mcp_tool_contract_models', 0)}`, request models `{report['runtime']['einvoice_module'].get('mcp_request_models', 0)}`, answer preview models `{report['runtime']['einvoice_module'].get('mcp_answer_preview_models', 0)}`, answer preview wizards `{report['runtime']['einvoice_module'].get('mcp_answer_preview_wizard_models', 0)}`, API adapter models `{report['runtime']['einvoice_module'].get('mcp_api_adapter_candidate_models', 0)}`, API endpoint models `{report['runtime']['einvoice_module'].get('mcp_api_endpoint_contract_models', 0)}`, request safety fields `{report['runtime']['einvoice_module'].get('mcp_request_safety_fields', 0)}`, answer preview safety fields `{report['runtime']['einvoice_module'].get('mcp_answer_preview_safety_fields', 0)}`, API endpoint safety fields `{report['runtime']['einvoice_module'].get('mcp_api_endpoint_safety_fields', 0)}`, GitHub discovery fields profile/API `{report['runtime']['einvoice_module'].get('mcp_profile_github_discovery_fields', 0)}`/`{report['runtime']['einvoice_module'].get('mcp_api_adapter_discovery_fields', 0)}`, API runtime fields `{report['runtime']['einvoice_module'].get('mcp_api_adapter_runtime_entrypoint_fields', 0)}`, profiles `{report['runtime']['einvoice_module'].get('mcp_profile_rows', 0)}`, active `{report['runtime']['einvoice_module'].get('active_mcp_profile_rows', 0)}`, disabled/dry-run `{report['runtime']['einvoice_module'].get('disabled_or_dry_run_mcp_profile_rows', 0)}`, unsafe profiles `{report['runtime']['einvoice_module'].get('unsafe_mcp_profile_rows', 0)}`, fiscal source repo profiles `{report['runtime']['einvoice_module'].get('fiscal_source_repo_mcp_profile_rows', 0)}`, exact MCP repo profiles `{report['runtime']['einvoice_module'].get('exact_repo_mcp_profile_rows', 0)}`, GitHub/runtime discovery rows profile/API/safe/runtime/unsafe `{report['runtime']['einvoice_module'].get('mcp_profile_github_discovery_rows', 0)}`/`{report['runtime']['einvoice_module'].get('mcp_api_adapter_candidate_rows', 0)}`/`{report['runtime']['einvoice_module'].get('safe_mcp_api_adapter_candidate_rows', 0)}`/`{report['runtime']['einvoice_module'].get('runtime_mcp_api_adapter_candidate_rows', 0)}`/`{report['runtime']['einvoice_module'].get('unsafe_mcp_api_adapter_candidate_rows', 0)}`, API endpoint rows safe/unsafe/dry-run/blocked `{report['runtime']['einvoice_module'].get('mcp_api_endpoint_contract_rows', 0)}`/`{report['runtime']['einvoice_module'].get('safe_mcp_api_endpoint_contract_rows', 0)}`/`{report['runtime']['einvoice_module'].get('unsafe_mcp_api_endpoint_contract_rows', 0)}`/`{report['runtime']['einvoice_module'].get('dry_run_mcp_api_endpoint_contract_rows', 0)}`/`{report['runtime']['einvoice_module'].get('blocked_mcp_api_endpoint_contract_rows', 0)}`, tool contracts `{report['runtime']['einvoice_module'].get('mcp_tool_contract_rows', 0)}`, disabled tool contracts `{report['runtime']['einvoice_module'].get('disabled_mcp_tool_contract_rows', 0)}`, schema-backed tool contracts `{report['runtime']['einvoice_module'].get('schema_backed_mcp_tool_contract_rows', 0)}`, unsafe tool contracts `{report['runtime']['einvoice_module'].get('unsafe_mcp_tool_contract_rows', 0)}`, answer previews `{report['runtime']['einvoice_module'].get('mcp_answer_preview_rows', 0)}`, contract/dry-run/sandbox/live ready previews `{report['runtime']['einvoice_module'].get('contract_ready_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('dry_run_ready_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('sandbox_ready_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('live_ready_mcp_answer_preview_rows', 0)}`, rejected/stored-body/unsafe previews `{report['runtime']['einvoice_module'].get('rejected_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('stored_body_mcp_answer_preview_rows', 0)}`/`{report['runtime']['einvoice_module'].get('unsafe_mcp_answer_preview_rows', 0)}`, requests `{report['runtime']['einvoice_module'].get('mcp_request_rows', 0)}`, prepared `{report['runtime']['einvoice_module'].get('prepared_mcp_request_rows', 0)}`, payload rows `{report['runtime']['einvoice_module'].get('mcp_request_payload_rows', 0)}`, unblocked requests `{report['runtime']['einvoice_module'].get('unblocked_mcp_request_rows', 0)}`, attempted/secret requests `{report['runtime']['einvoice_module'].get('attempted_or_secret_mcp_request_rows', 0)}`, actions `{report['runtime']['einvoice_module'].get('mcp_actions', 0)}`, views `{report['runtime']['einvoice_module'].get('mcp_views', 0)}`, safe access rules `{report['runtime']['einvoice_module'].get('safe_mcp_access_rules', 0)}`, preview safe access rules `{report['runtime']['einvoice_module'].get('safe_mcp_answer_preview_access_rules', 0)}`, endpoint read-only access `{report['runtime']['einvoice_module'].get('readonly_mcp_api_endpoint_access_rules', 0)}`.",
             f"- AI sources: `{report['runtime']['ai_sources'].get('total', 0)}` total, `{report['runtime']['ai_sources'].get('ready', 0)}` ready, crawl allowed `{report['runtime']['ai_sources'].get('crawl_allowed', 0)}`, index allowed `{report['runtime']['ai_sources'].get('index_allowed', 0)}`.",
             f"- AI RAG source approval packets: `{report['runtime']['ai_source_approval_packets'].get('total', 0)}` total, `{report['runtime']['ai_source_approval_packets'].get('distinct_sources', 0)}` sources, blocked `{report['runtime']['ai_source_approval_packets'].get('blocked', 0)}`, ready for source update `{report['runtime']['ai_source_approval_packets'].get('ready_for_source_update', 0)}`, applied `{report['runtime']['ai_source_approval_packets'].get('applied_to_source', 0)}`, source writes applied `{report['runtime']['ai_source_approval_packets'].get('source_write_applied', 0)}`, crawl attempted `{report['runtime']['ai_source_approval_packets'].get('crawl_attempted', 0)}`, index attempted `{report['runtime']['ai_source_approval_packets'].get('index_attempted', 0)}`, model calls attempted `{report['runtime']['ai_source_approval_packets'].get('model_calls_attempted', 0)}`.",
             f"- AI RAG ingestion checklist: `{report['runtime']['ai_rag_ingestion_checklist'].get('total', 0)}` rows, `{report['runtime']['ai_rag_ingestion_checklist'].get('distinct_sources', 0)}` sources, packet rows `{report['runtime']['ai_rag_ingestion_checklist'].get('packet_rows', 0)}`, safe `{report['runtime']['ai_rag_ingestion_checklist'].get('safe_to_ingest', 0)}`, blocked `{report['runtime']['ai_rag_ingestion_checklist'].get('blocked', 0)}`, recommended sources `{report['runtime']['ai_rag_ingestion_checklist'].get('recommended_public_sources', 0)}`, metadata owner approved `{report['runtime']['ai_rag_ingestion_checklist'].get('metadata_only_owner_approved_sources', 0)}`, recommended policy `{report['runtime']['ai_rag_ingestion_checklist'].get('recommended_metadata_policy_approved_sources', 0)}`, recommended unsafe `{report['runtime']['ai_rag_ingestion_checklist'].get('recommended_metadata_policy_unsafe_sources', 0)}`, owner next `{report['runtime']['ai_rag_ingestion_checklist'].get('owner_approval_next', 0)}`, crawl/index allowed `{report['runtime']['ai_rag_ingestion_checklist'].get('crawl_allowed', 0)}`/`{report['runtime']['ai_rag_ingestion_checklist'].get('index_allowed', 0)}`, model calls attempted `{report['runtime']['ai_rag_ingestion_checklist'].get('model_calls_attempted', 0)}`, journal posting `{report['runtime']['ai_rag_ingestion_checklist'].get('journal_posting_allowed', 0)}`.",
+            f"- AI Community RAG activation queue: `{report['runtime']['ai_community_rag_activation_queue'].get('rows', 0)}` rows, source/backend/policy/proof `{report['runtime']['ai_community_rag_activation_queue'].get('source_rows', 0)}`/`{report['runtime']['ai_community_rag_activation_queue'].get('backend_rows', 0)}`/`{report['runtime']['ai_community_rag_activation_queue'].get('provider_policy_rows', 0)}`/`{report['runtime']['ai_community_rag_activation_queue'].get('synthetic_proof_rows', 0)}`, recommended sources `{report['runtime']['ai_community_rag_activation_queue'].get('recommended_public_sources', 0)}`, owner metadata `{report['runtime']['ai_community_rag_activation_queue'].get('owner_metadata_approved', 0)}`, waiting legal `{report['runtime']['ai_community_rag_activation_queue'].get('waiting_legal_review', 0)}`, ATE-2 `{report['runtime']['ai_community_rag_activation_queue'].get('ate2_rows', 0)}`, Armenian generation `{report['runtime']['ai_community_rag_activation_queue'].get('armenian_generation_rows', 0)}`, activation ready `{report['runtime']['ai_community_rag_activation_queue'].get('activation_ready', 0)}`, production ready `{report['runtime']['ai_community_rag_activation_queue'].get('production_ready', 0)}`, unsafe `{report['runtime']['ai_community_rag_activation_queue'].get('unsafe_rows', 0)}`.",
             f"- AI backends: `{report['runtime']['ai_backends'].get('total', 0)}` total, `{report['runtime']['ai_backends'].get('ready', 0)}` ready, model calls allowed `{report['runtime']['ai_backends'].get('model_calls_allowed', 0)}`.",
             f"- AI Hugging Face model catalog: status `{report.get('ai_hf_model_catalog', {}).get('disk', {}).get('catalog_status') or 'none'}`, required present `{len(report.get('ai_hf_model_catalog', {}).get('disk', {}).get('summary', {}).get('required_model_ids_present') or [])}` / `{len(AI_HF_REQUIRED_MODEL_IDS)}`, live verified `{report.get('ai_hf_model_catalog', {}).get('disk', {}).get('summary', {}).get('required_model_ids_live_found_count', 0)}` / `{len(AI_HF_REQUIRED_MODEL_IDS)}`, live check `{report.get('ai_hf_model_catalog', {}).get('disk', {}).get('summary', {}).get('live_check_performed')}`, unsafe backends `{report.get('ai_hf_model_catalog', {}).get('disk', {}).get('summary', {}).get('unsafe_backend_count', 0)}`, disk shape matches `{report.get('ai_hf_model_catalog', {}).get('disk_matches_shape')}`, path `{Path(report.get('ai_hf_model_catalog', {}).get('path', '')).name or 'none'}`.",
             f"- AI bridge/fallback catalog: status `{report.get('ai_bridge_fallback_catalog', {}).get('disk', {}).get('catalog_status') or 'none'}`, Enterprise backend `{report.get('ai_bridge_fallback_catalog', {}).get('disk_summary', {}).get('enterprise_backend_present')}`, ATE-2 `{report.get('ai_bridge_fallback_catalog', {}).get('disk_summary', {}).get('ate2_embedding_backend_present')}`, Armenian generation `{report.get('ai_bridge_fallback_catalog', {}).get('disk_summary', {}).get('armenian_generation_backend_present')}`, source domains `{len(report.get('ai_bridge_fallback_catalog', {}).get('disk_summary', {}).get('required_source_domains_present') or [])}` / `{len(report.get('ai_bridge_fallback_catalog', {}).get('disk_summary', {}).get('required_source_domains') or [])}`, unsafe backends `{report.get('ai_bridge_fallback_catalog', {}).get('disk_summary', {}).get('unsafe_backend_count', 0)}`, code ready `{report.get('ai_bridge_fallback_catalog', {}).get('disk_summary', {}).get('code_ready')}`, safety `{report.get('ai_bridge_fallback_catalog', {}).get('safety_matches')}`, disk shape matches `{report.get('ai_bridge_fallback_catalog', {}).get('disk_matches_shape')}`, path `{Path(report.get('ai_bridge_fallback_catalog', {}).get('path', '')).name or 'none'}`.",
@@ -15401,12 +21006,14 @@ def render_markdown(report: dict) -> str:
             f"- External onboarding packages: `{report['runtime']['external_onboarding_packages'].get('total', 0)}` total, `{report['runtime']['external_onboarding_packages'].get('active', 0)}` active, ready `{report['runtime']['external_onboarding_packages'].get('ready_for_operator', 0)}`, source-family coverage `{report['runtime']['external_onboarding_packages'].get('source_families', 0)}`, minimum questions `{report['runtime']['external_onboarding_packages'].get('min_questions', 0)}`, minimum required `{report['runtime']['external_onboarding_packages'].get('min_required', 0)}`, TB headers `{report['runtime']['external_onboarding_packages'].get('min_trial_balance_headers', 0)}`, GL headers `{report['runtime']['external_onboarding_packages'].get('min_general_ledger_headers', 0)}`, starter CSV packages `{report['runtime']['external_onboarding_packages'].get('packages_with_starter_csv', 0)}`, unsafe packages `{report['runtime']['external_onboarding_packages'].get('unsafe_packages', 0)}`.",
             f"- External source adapter catalog: schema `{report.get('external_source_adapter_catalog', {}).get('disk', {}).get('schema') or 'none'}`, ready families `{report.get('external_source_adapter_catalog', {}).get('disk_summary', {}).get('ready_source_family_count', 0)}` / `{report.get('external_source_adapter_catalog', {}).get('disk_summary', {}).get('source_family_count', 0)}`, TB coverage `{report.get('external_source_adapter_catalog', {}).get('disk_summary', {}).get('trial_balance_ready_family_count', 0)}` / `{report.get('external_source_adapter_catalog', {}).get('disk_summary', {}).get('source_family_count', 0)}`, GL coverage `{report.get('external_source_adapter_catalog', {}).get('disk_summary', {}).get('general_ledger_ready_family_count', 0)}` / `{report.get('external_source_adapter_catalog', {}).get('disk_summary', {}).get('source_family_count', 0)}`, unsafe profiles `{report.get('external_source_adapter_catalog', {}).get('disk_summary', {}).get('unsafe_profile_count', 0)}`, safety `{report.get('external_source_adapter_catalog', {}).get('safety_matches')}`, disk shape matches `{report.get('external_source_adapter_catalog', {}).get('disk_matches_shape')}`, path `{Path(report.get('external_source_adapter_catalog', {}).get('path', '')).name or 'none'}`.",
             f"- External source-of-record catalog: status `{report.get('external_source_of_record_catalog', {}).get('disk', {}).get('catalog_status') or 'none'}`, profiles `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('profile_ready_family_count', 0)}` / `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('source_family_count', 0)}`, adapter `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('adapter_ready_family_count', 0)}` / `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('source_family_count', 0)}`, TB `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('trial_balance_ready_family_count', 0)}` / `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('source_family_count', 0)}`, GL `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('general_ledger_ready_family_count', 0)}` / `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('source_family_count', 0)}`, questions `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('present_required_question_key_count', 0)}` / `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('required_question_key_count', 0)}`, views `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('read_only_sql_view_model_present_count', 0)}` / `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('read_only_sql_view_model_count', 0)}`, tests `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('test_file_ready_count', 0)}` / `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('test_file_count', 0)}`, unsafe profiles `{report.get('external_source_of_record_catalog', {}).get('disk_summary', {}).get('unsafe_profile_count', 0)}`, safety `{report.get('external_source_of_record_catalog', {}).get('safety_matches')}`, disk shape matches `{report.get('external_source_of_record_catalog', {}).get('disk_matches_shape')}`, path `{Path(report.get('external_source_of_record_catalog', {}).get('path', '')).name or 'none'}`.",
+            f"- External selected current dataset profile: selected `{report['runtime'].get('external_selected_current_dataset_profile', {}).get('selected_profiles', 0)}`, rollup ready `{report['runtime'].get('external_selected_current_dataset_profile', {}).get('rollup_ready_profiles', 0)}`, canonical requests `{report['runtime'].get('external_selected_current_dataset_profile', {}).get('linked_canonical_requests', 0)}`, private receipts `{report['runtime'].get('external_selected_current_dataset_profile', {}).get('linked_private_receipts', 0)}`, file requests `{report['runtime'].get('external_selected_current_dataset_profile', {}).get('private_file_request_lines', 0)}`, TB/GL `{report['runtime'].get('external_selected_current_dataset_profile', {}).get('trial_balance_request_lines', 0)}`/`{report['runtime'].get('external_selected_current_dataset_profile', {}).get('general_ledger_request_lines', 0)}`, pending `{report['runtime'].get('external_selected_current_dataset_profile', {}).get('pending_file_request_lines', 0)}`, safe `{report['runtime'].get('external_selected_current_dataset_profile', {}).get('safe_file_request_lines', 0)}`, unsafe `{report['runtime'].get('external_selected_current_dataset_profile', {}).get('unsafe_selected_profiles', 0)}`.",
             f"- External source adapter contracts: contracts `{report['runtime']['external_finance'].get('adapter_contract_rows', 0)}`, active `{report['runtime']['external_finance'].get('active_adapter_contract_rows', 0)}`, families `{report['runtime']['external_finance'].get('adapter_contract_source_families', 0)}`, TB/GL ready `{report['runtime']['external_finance'].get('adapter_contract_trial_balance_ready_rows', 0)}`/`{report['runtime']['external_finance'].get('adapter_contract_general_ledger_ready_rows', 0)}`, unsafe `{report['runtime']['external_finance'].get('unsafe_adapter_contract_rows', 0)}`, queue linked `{report['runtime']['external_finance'].get('daily_adapter_contract_linked_rows', 0)}`, queue manual ready `{report['runtime']['external_finance'].get('daily_adapter_contract_manual_ready_rows', 0)}`, queue auto fetch `{report['runtime']['external_finance'].get('daily_adapter_contract_automatic_fetch_rows', 0)}`.",
-            f"- External daily TB/GL pair readiness: expected `{report['runtime']['external_finance'].get('daily_pair_expected_rows', 0)}`, rows `{report['runtime']['external_finance'].get('daily_pair_rows', 0)}`, contract ready `{report['runtime']['external_finance'].get('daily_pair_contract_ready_rows', 0)}`, manual ready `{report['runtime']['external_finance'].get('daily_pair_manual_ready_rows', 0)}`, can preflight `{report['runtime']['external_finance'].get('daily_pair_can_preflight_rows', 0)}`, can import `{report['runtime']['external_finance'].get('daily_pair_can_import_rows', 0)}`, private receipts `{report['runtime']['external_finance'].get('daily_pair_private_receipt_rows', 0)}`, waiting private exports `{report['runtime']['external_finance'].get('daily_pair_waiting_private_export_rows', 0)}`, guarded import `{report['runtime']['external_finance'].get('daily_pair_guarded_import_rows', 0)}`, published ready `{report['runtime']['external_finance'].get('daily_pair_published_ready_rows', 0)}`, published missing `{report['runtime']['external_finance'].get('daily_pair_published_missing_rows', 0)}`, published period mismatch `{report['runtime']['external_finance'].get('daily_pair_published_period_mismatch_rows', 0)}`, unsafe `{report['runtime']['external_finance'].get('daily_pair_unsafe_rows', 0)}`.",
+            f"- External daily TB/GL pair readiness: expected `{report['runtime']['external_finance'].get('daily_pair_expected_rows', 0)}`, rows `{report['runtime']['external_finance'].get('daily_pair_rows', 0)}`, contract ready `{report['runtime']['external_finance'].get('daily_pair_contract_ready_rows', 0)}`, manual ready `{report['runtime']['external_finance'].get('daily_pair_manual_ready_rows', 0)}`, can preflight `{report['runtime']['external_finance'].get('daily_pair_can_preflight_rows', 0)}`, can import `{report['runtime']['external_finance'].get('daily_pair_can_import_rows', 0)}`, private receipts `{report['runtime']['external_finance'].get('daily_pair_private_receipt_rows', 0)}`, waiting private exports `{report['runtime']['external_finance'].get('daily_pair_waiting_private_export_rows', 0)}`, directory status `{report['runtime']['external_finance'].get('daily_pair_directory_status_rows', 0)}`, guarded import `{report['runtime']['external_finance'].get('daily_pair_guarded_import_rows', 0)}`, published ready `{report['runtime']['external_finance'].get('daily_pair_published_ready_rows', 0)}`, published missing `{report['runtime']['external_finance'].get('daily_pair_published_missing_rows', 0)}`, published period mismatch `{report['runtime']['external_finance'].get('daily_pair_published_period_mismatch_rows', 0)}`, unsafe `{report['runtime']['external_finance'].get('daily_pair_unsafe_rows', 0)}`.",
             f"- External file header preflight: schema `{report.get('external_file_header_preflight', {}).get('disk', {}).get('schema') or 'none'}`, packages `{report.get('external_file_header_preflight', {}).get('disk_summary', {}).get('package_count', 0)}`, starter headers ready `{report.get('external_file_header_preflight', {}).get('disk_summary', {}).get('starter_pass_count', 0)}` / `{report.get('external_file_header_preflight', {}).get('disk_summary', {}).get('starter_case_count', 0)}`, negative controls blocked `{report.get('external_file_header_preflight', {}).get('disk_summary', {}).get('negative_blocked_count', 0)}` / `{report.get('external_file_header_preflight', {}).get('disk_summary', {}).get('negative_case_count', 0)}`, all starter headers ready `{report.get('external_file_header_preflight', {}).get('disk_summary', {}).get('all_starter_headers_ready')}`, safety `{report.get('external_file_header_preflight', {}).get('safety_matches')}`, disk shape matches `{report.get('external_file_header_preflight', {}).get('disk_matches_shape')}`, path `{Path(report.get('external_file_header_preflight', {}).get('path', '')).name or 'none'}`.",
             f"- External first source requests: `{report['runtime']['external_finance'].get('first_source_request_rows', 0)}` rows, collect-answer `{report['runtime']['external_finance'].get('first_source_request_collect_answers', 0)}`, complete-answer `{report['runtime']['external_finance'].get('first_source_request_complete_answers', 0)}`, owner-review `{report['runtime']['external_finance'].get('first_source_request_owner_review', 0)}`, import-ready `{report['runtime']['external_finance'].get('first_source_request_import_ready', 0)}`, package-backed `{report['runtime']['external_finance'].get('first_source_request_packaged', 0)}`, template-backed `{report['runtime']['external_finance'].get('first_source_request_template_backed', 0)}`, unsafe `{report['runtime']['external_finance'].get('first_source_request_unsafe', 0)}`, min required `{report['runtime']['external_finance'].get('first_source_request_min_required', 0)}`, min TB/GL headers `{report['runtime']['external_finance'].get('first_source_request_min_tb_headers', 0)}`/`{report['runtime']['external_finance'].get('first_source_request_min_gl_headers', 0)}`.",
             f"- External daily import checklist: `{report['runtime']['external_finance'].get('daily_checklist_rows', 0)}` rows, collect-first-answers `{report['runtime']['external_finance'].get('daily_checklist_collect_answers', 0)}`, answer needed `{report['runtime']['external_finance'].get('daily_checklist_answer_needed', 0)}`, import needed `{report['runtime']['external_finance'].get('daily_checklist_import_needed', 0)}`, safe to import `{report['runtime']['external_finance'].get('daily_checklist_safe_to_import', 0)}`, owner review `{report['runtime']['external_finance'].get('daily_checklist_owner_review', 0)}`, package-backed `{report['runtime']['external_finance'].get('daily_checklist_packaged', 0)}`, unsafe `{report['runtime']['external_finance'].get('daily_checklist_unsafe', 0)}`.",
             f"- External daily import runbook: `{report['runtime']['external_finance'].get('daily_runbook_rows', 0)}` rows, collect-answer `{report['runtime']['external_finance'].get('daily_runbook_collect_answers', 0)}`, first-source collect `{report['runtime']['external_finance'].get('daily_runbook_first_source_collect_answers', 0)}`, refresh needed `{report['runtime']['external_finance'].get('daily_runbook_refresh_needed', 0)}`, ready `{report['runtime']['external_finance'].get('daily_runbook_ready', 0)}`, safe to import `{report['runtime']['external_finance'].get('daily_runbook_safe_to_import', 0)}`, external-only `{report['runtime']['external_finance'].get('daily_runbook_external_source_only', 0)}`, package-backed `{report['runtime']['external_finance'].get('daily_runbook_packaged', 0)}`, unsafe `{report['runtime']['external_finance'].get('daily_runbook_unsafe', 0)}`.",
+            f"- External daily import SLA queue: `{report['runtime']['external_finance'].get('daily_sla_rows', 0)}` rows, daily `{report['runtime']['external_finance'].get('daily_sla_daily_rows', 0)}`, collect-answer `{report['runtime']['external_finance'].get('daily_sla_collect_answers', 0)}`, first import waiting `{report['runtime']['external_finance'].get('daily_sla_first_import_waiting', 0)}`, refresh due `{report['runtime']['external_finance'].get('daily_sla_refresh_due', 0)}`, due today `{report['runtime']['external_finance'].get('daily_sla_due_today', 0)}`, overdue days `{report['runtime']['external_finance'].get('daily_sla_days_overdue_total', 0)}`, adapter-linked `{report['runtime']['external_finance'].get('daily_sla_adapter_linked_rows', 0)}`, pair rows `{report['runtime']['external_finance'].get('daily_sla_pair_rows', 0)}`, waiting private exports `{report['runtime']['external_finance'].get('daily_sla_waiting_private_exports', 0)}`, unsafe `{report['runtime']['external_finance'].get('daily_sla_unsafe', 0)}`.",
             f"- External daily import adapter queue: `{report['runtime']['external_finance'].get('daily_adapter_rows', 0)}` rows, TB/GL `{report['runtime']['external_finance'].get('daily_adapter_trial_balance_rows', 0)}`/`{report['runtime']['external_finance'].get('daily_adapter_general_ledger_rows', 0)}`, pending answers `{report['runtime']['external_finance'].get('daily_adapter_pending_answers', 0)}`, collect answers `{report['runtime']['external_finance'].get('daily_adapter_collect_answers', 0)}`, manual ready `{report['runtime']['external_finance'].get('daily_adapter_manual_ready', 0)}`, connector contract `{report['runtime']['external_finance'].get('daily_adapter_connector_contract', 0)}`, safe to prepare `{report['runtime']['external_finance'].get('daily_adapter_safe_to_prepare', 0)}`, automatic fetch `{report['runtime']['external_finance'].get('daily_adapter_automatic_fetch', 0)}`, unsafe `{report['runtime']['external_finance'].get('daily_adapter_unsafe', 0)}`.",
             f"- External answer import wizard: models `{report['runtime']['external_answer_import_wizard'].get('models', 0)}`, views `{report['runtime']['external_answer_import_wizard'].get('views', 0)}`, actions `{report['runtime']['external_answer_import_wizard'].get('actions', 0)}`, safe access rules `{report['runtime']['external_answer_import_wizard'].get('safe_access_rules', 0)}`.",
             f"- External file header preflight wizard: models `{report['runtime']['external_file_header_preflight_wizard'].get('models', 0)}`, views `{report['runtime']['external_file_header_preflight_wizard'].get('views', 0)}`, actions `{report['runtime']['external_file_header_preflight_wizard'].get('actions', 0)}`, safe access rules `{report['runtime']['external_file_header_preflight_wizard'].get('safe_access_rules', 0)}`.",
@@ -15431,7 +21038,17 @@ def render_markdown(report: dict) -> str:
             f"- Operator dashboard rollup: rows `{report['runtime']['operator_dashboard'].get('rows', 0)}`, answer requests `{report['runtime']['operator_dashboard'].get('current_answer_request_count', 0)}`, answer keys `{report['runtime']['operator_dashboard'].get('answer_key_count_total', 0)}`, bundles `{report['runtime']['operator_dashboard'].get('bundle_count', 0)}`, operator-ready previews `{report['runtime']['operator_dashboard'].get('operator_ready_bundle_preview_count', 0)}`, synthetic-ready previews `{report['runtime']['operator_dashboard'].get('synthetic_ready_bundle_preview_count', 0)}`, readiness `{report['runtime']['operator_dashboard'].get('readiness_status') or 'none'}`, owner evidence ready `{report['runtime']['operator_dashboard'].get('owner_evidence_ready')}`, unsafe `{report['runtime']['operator_dashboard'].get('unsafe_answer_request_count', 0)}/{report['runtime']['operator_dashboard'].get('unsafe_intake_preview_count', 0)}`, answer bodies stored `{report['runtime']['operator_dashboard'].get('answer_body_stored')}`.",
             f"- Operator notification rollup: rows `{report['runtime']['operator_notification_rollup'].get('rows', 0)}`, open `{report['runtime']['operator_notification_rollup'].get('open_item_count', 0)}`, overdue `{report['runtime']['operator_notification_rollup'].get('overdue_item_count', 0)}`, due soon `{report['runtime']['operator_notification_rollup'].get('due_soon_item_count', 0)}`, no due `{report['runtime']['operator_notification_rollup'].get('no_due_date_item_count', 0)}`, answer requests `{report['runtime']['operator_notification_rollup'].get('current_answer_request_count', 0)}`, status `{report['runtime']['operator_notification_rollup'].get('notification_status') or 'none'}`, sends email `{report['runtime']['operator_notification_rollup'].get('sends_email')}`, creates activities `{report['runtime']['operator_notification_rollup'].get('creates_activity')}`, clears owner gate `{report['runtime']['operator_notification_rollup'].get('clears_owner_gate')}`, unsafe `{report['runtime']['operator_notification_rollup'].get('unsafe_answer_request_count', 0)}`.",
             f"- Operator decision board: rows `{report['runtime']['operator_decision_board'].get('rows', 0)}`, blocked `{report['runtime']['operator_decision_board'].get('blocked_rows', 0)}`, evidence ready `{report['runtime']['operator_decision_board'].get('evidence_ready_rows', 0)}`, production evidence `{report['runtime']['operator_decision_board'].get('production_evidence_ready_rows', 0)}`, recommended evidence rows `{report['runtime']['operator_decision_board'].get('recommended_answer_evidence_rows', 0)}`, recommended board ready `{report['runtime']['operator_decision_board'].get('recommended_answer_ready_rows', 0)}`, recommended keys `{report['runtime']['operator_decision_board'].get('recommended_answer_evidence_answered_key_count_total', 0)}` / `{report['runtime']['operator_decision_board'].get('recommended_answer_evidence_answer_key_count_total', 0)}`, answer keys `{report['runtime']['operator_decision_board'].get('answer_key_count_total', 0)}`, blocked gates `{report['runtime']['operator_decision_board'].get('blocked_gate_count_total', 0)}`, open related items `{report['runtime']['operator_decision_board'].get('open_related_item_count_total', 0)}`, first-source evidence `{report['runtime']['operator_decision_board'].get('first_source_evidence_rows', 0)}`, chart replacement evidence `{report['runtime']['operator_decision_board'].get('chart_replacement_evidence_rows', 0)}`, RAG policy evidence `{report['runtime']['operator_decision_board'].get('rag_policy_evidence_rows', 0)}`, tax/e-invoice evidence `{report['runtime']['operator_decision_board'].get('tax_einvoice_evidence_rows', 0)}`, HayHashvapah MCP evidence `{report['runtime']['operator_decision_board'].get('hayhashvapah_mcp_evidence_rows', 0)}`, unsafe `{report['runtime']['operator_decision_board'].get('unsafe_decision_count', 0)}`, recommended unsafe `{report['runtime']['operator_decision_board'].get('recommended_answer_evidence_unsafe_rows', 0)}`, statuses `{report['runtime']['operator_decision_board'].get('decision_status_summary') or 'none'}`, recommended statuses `{report['runtime']['operator_decision_board'].get('recommended_answer_ready_summary') or 'none'}`.",
+            f"- Goal recommended answers: rows `{report['runtime']['operator_goal_recommended_answer'].get('rows', 0)}`, filled `{report['runtime']['operator_goal_recommended_answer'].get('filled_rows', 0)}`, safe `{report['runtime']['operator_goal_recommended_answer'].get('safe_evidence_rows', 0)}`, gates `{report['runtime']['operator_goal_recommended_answer'].get('evidence_pass_count_total', 0)}` / `{report['runtime']['operator_goal_recommended_answer'].get('evidence_gate_count_total', 0)}`, missing `{report['runtime']['operator_goal_recommended_answer'].get('evidence_missing_count_total', 0)}`, production-blocked rows `{report['runtime']['operator_goal_recommended_answer'].get('production_blocked_rows', 0)}`, AI/RAG/HayHashvapah/Armosphera/go-no-go `{report['runtime']['operator_goal_recommended_answer'].get('ai_path_rows', 0)}` / `{report['runtime']['operator_goal_recommended_answer'].get('rag_source_rows', 0)}` / `{report['runtime']['operator_goal_recommended_answer'].get('hayhashvapah_rows', 0)}` / `{report['runtime']['operator_goal_recommended_answer'].get('armosphera_rows', 0)}` / `{report['runtime']['operator_goal_recommended_answer'].get('production_go_no_go_rows', 0)}`, unsafe `{report['runtime']['operator_goal_recommended_answer'].get('unsafe_rows', 0)}`, statuses `{report['runtime']['operator_goal_recommended_answer'].get('status_summary') or 'none'}`.",
+            f"- Recommended answer review queue: rows `{report['runtime']['operator_recommended_answer_review_queue'].get('rows', 0)}`, review-ready `{report['runtime']['operator_recommended_answer_review_queue'].get('review_ready_rows', 0)}`, regulated/private/contract `{report['runtime']['operator_recommended_answer_review_queue'].get('regulated_rows', 0)}` / `{report['runtime']['operator_recommended_answer_review_queue'].get('private_tb_gl_rows', 0)}` / `{report['runtime']['operator_recommended_answer_review_queue'].get('contract_review_rows', 0)}`, decision/blocker/receipt links `{report['runtime']['operator_recommended_answer_review_queue'].get('decision_link_rows', 0)}` / `{report['runtime']['operator_recommended_answer_review_queue'].get('remaining_blocker_link_rows', 0)}` / `{report['runtime']['operator_recommended_answer_review_queue'].get('private_receipt_link_rows', 0)}`, receipt-ready `{report['runtime']['operator_recommended_answer_review_queue'].get('receipt_ready_rows', 0)}`, gates `{report['runtime']['operator_recommended_answer_review_queue'].get('evidence_pass_count_total', 0)}` / `{report['runtime']['operator_recommended_answer_review_queue'].get('evidence_gate_count_total', 0)}`, clearable/prod/unsafe `{report['runtime']['operator_recommended_answer_review_queue'].get('clearable_rows', 0)}` / `{report['runtime']['operator_recommended_answer_review_queue'].get('production_ready_rows', 0)}` / `{report['runtime']['operator_recommended_answer_review_queue'].get('unsafe_rows', 0)}`, statuses `{report['runtime']['operator_recommended_answer_review_queue'].get('status_summary') or 'none'}`.",
+            f"- Objective completion gap rows: rows `{report['runtime']['operator_objective_completion_gap'].get('rows', 0)}`, complete `{report['runtime']['operator_objective_completion_gap'].get('complete_for_development_rows', 0)}`, production-blocked `{report['runtime']['operator_objective_completion_gap'].get('development_ready_production_blocked_rows', 0)}`, incomplete `{report['runtime']['operator_objective_completion_gap'].get('incomplete_rows', 0)}`, safe `{report['runtime']['operator_objective_completion_gap'].get('safe_evidence_rows', 0)}`, proofs `{report['runtime']['operator_objective_completion_gap'].get('proof_gate_pass_count_total', 0)}` / `{report['runtime']['operator_objective_completion_gap'].get('proof_gate_count_total', 0)}`, blockers `{report['runtime']['operator_objective_completion_gap'].get('active_production_blocker_count_total', 0)}` / `{report['runtime']['operator_objective_completion_gap'].get('production_blocker_gate_count_total', 0)}`, chart/tax/external/completion `{report['runtime']['operator_objective_completion_gap'].get('chart_blocked_rows', 0)}` / `{report['runtime']['operator_objective_completion_gap'].get('tax_einvoice_blocked_rows', 0)}` / `{report['runtime']['operator_objective_completion_gap'].get('external_finance_blocked_rows', 0)}` / `{report['runtime']['operator_objective_completion_gap'].get('completion_handoff_blocked_rows', 0)}`, unsafe `{report['runtime']['operator_objective_completion_gap'].get('unsafe_rows', 0)}`, statuses `{report['runtime']['operator_objective_completion_gap'].get('status_summary') or 'none'}`.",
+            f"- Remaining blocker resolution rows: rows `{report['runtime']['operator_remaining_blocker_resolution'].get('rows', 0)}`, blocked `{report['runtime']['operator_remaining_blocker_resolution'].get('blocked_rows', 0)}`, handoff `{report['runtime']['operator_remaining_blocker_resolution'].get('handoff_ready_rows', 0)}`, regulated/private `{report['runtime']['operator_remaining_blocker_resolution'].get('regulated_rows', 0)}` / `{report['runtime']['operator_remaining_blocker_resolution'].get('private_data_rows', 0)}`, evidence `{report['runtime']['operator_remaining_blocker_resolution'].get('required_private_evidence_count_total', 0)}`, artifacts `{report['runtime']['operator_remaining_blocker_resolution'].get('public_artifact_count_total', 0)}`, Odoo actions `{report['runtime']['operator_remaining_blocker_resolution'].get('odoo_action_count_total', 0)}`, forbidden `{report['runtime']['operator_remaining_blocker_resolution'].get('forbidden_action_count_total', 0)}`, expected/chart/tax/external `{report['runtime']['operator_remaining_blocker_resolution'].get('expected_gate_rows', 0)}` / `{report['runtime']['operator_remaining_blocker_resolution'].get('chart_rows', 0)}` / `{report['runtime']['operator_remaining_blocker_resolution'].get('tax_rows', 0)}` / `{report['runtime']['operator_remaining_blocker_resolution'].get('external_rows', 0)}`, delegated/clear/prod `{report['runtime']['operator_remaining_blocker_resolution'].get('delegated_answer_rows', 0)}` / `{report['runtime']['operator_remaining_blocker_resolution'].get('clear_without_approval_rows', 0)}` / `{report['runtime']['operator_remaining_blocker_resolution'].get('production_ready_rows', 0)}`, unsafe `{report['runtime']['operator_remaining_blocker_resolution'].get('unsafe_rows', 0)}`, statuses `{report['runtime']['operator_remaining_blocker_resolution'].get('status_summary') or 'none'}`.",
+            f"- Production cutover rehearsal queue: rows `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('rows', 0)}`, safe-now `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('safe_now_rows', 0)}`, regulated/private/final `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('regulated_rows', 0)}` / `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('private_tb_gl_rows', 0)}` / `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('final_audit_rows', 0)}`, commands `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('command_template_count_total', 0)}`, safe-now commands `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('safe_now_command_count_total', 0)}`, post-approval `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('post_approval_action_count_total', 0)}`, negative controls `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('negative_control_count_total', 0)}`, blockers `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('remaining_blocker_count_max', 0)}`, chart/tax/external `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('chart_blocker_count_max', 0)}` / `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('tax_blocker_count_max', 0)}` / `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('external_data_blocker_count_max', 0)}`, ready receipts `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('ready_private_receipt_bundle_count_max', 0)}`, missing slots `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('missing_evidence_slot_count_max', 0)}`, clearable/prod/unsafe `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('clearable_rows', 0)}` / `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('production_ready_rows', 0)}` / `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('unsafe_rows', 0)}`, statuses `{report['runtime']['operator_production_cutover_rehearsal_queue'].get('status_summary') or 'none'}`.",
+            f"- Public evidence freeze commands: rows `{report['runtime']['operator_public_evidence_freeze_command'].get('rows', 0)}`, linked `{report['runtime']['operator_public_evidence_freeze_command'].get('phase_linked_rows', 0)}`, safe commands `{report['runtime']['operator_public_evidence_freeze_command'].get('safe_command_rows', 0)}`, safe-now templates `{report['runtime']['operator_public_evidence_freeze_command'].get('safe_now_template_rows', 0)}`, outputs `{report['runtime']['operator_public_evidence_freeze_command'].get('json_output_rows', 0)}` / `{report['runtime']['operator_public_evidence_freeze_command'].get('markdown_output_rows', 0)}`, sync/prod-refresh `{report['runtime']['operator_public_evidence_freeze_command'].get('sync_refresh_rows', 0)}` / `{report['runtime']['operator_public_evidence_freeze_command'].get('production_rehearsal_refresh_rows', 0)}`, unsafe `{report['runtime']['operator_public_evidence_freeze_command'].get('unsafe_rows', 0)}`, commands `{report['runtime']['operator_public_evidence_freeze_command'].get('command_summary') or 'none'}`.",
+            f"- Post-approval cutover actions: rows `{report['runtime']['operator_post_approval_cutover_action'].get('rows', 0)}`, linked `{report['runtime']['operator_post_approval_cutover_action'].get('phase_linked_rows', 0)}`, blocked `{report['runtime']['operator_post_approval_cutover_action'].get('blocked_rows', 0)}`, kinds `{report['runtime']['operator_post_approval_cutover_action'].get('odoo_action_rows', 0)}` / `{report['runtime']['operator_post_approval_cutover_action'].get('operator_action_rows', 0)}` / `{report['runtime']['operator_post_approval_cutover_action'].get('private_command_template_rows', 0)}` / `{report['runtime']['operator_post_approval_cutover_action'].get('safe_command_after_evidence_rows', 0)}`, evidence `{report['runtime']['operator_post_approval_cutover_action'].get('requires_evidence_rows', 0)}`, private/regulated/final `{report['runtime']['operator_post_approval_cutover_action'].get('private_evidence_rows', 0)}` / `{report['runtime']['operator_post_approval_cutover_action'].get('regulated_approval_rows', 0)}` / `{report['runtime']['operator_post_approval_cutover_action'].get('final_audit_rows', 0)}`, chart/tax/private/rag/final `{report['runtime']['operator_post_approval_cutover_action'].get('chart_action_rows', 0)}` / `{report['runtime']['operator_post_approval_cutover_action'].get('tax_action_rows', 0)}` / `{report['runtime']['operator_post_approval_cutover_action'].get('private_action_rows', 0)}` / `{report['runtime']['operator_post_approval_cutover_action'].get('rag_policy_action_rows', 0)}` / `{report['runtime']['operator_post_approval_cutover_action'].get('final_action_rows', 0)}`, HayHashvapah/Armosphera `{report['runtime']['operator_post_approval_cutover_action'].get('hayhashvapah_action_rows', 0)}` / `{report['runtime']['operator_post_approval_cutover_action'].get('armosphera_action_rows', 0)}`, clearable/prod/unsafe `{report['runtime']['operator_post_approval_cutover_action'].get('clearable_rows', 0)}` / `{report['runtime']['operator_post_approval_cutover_action'].get('production_ready_rows', 0)}` / `{report['runtime']['operator_post_approval_cutover_action'].get('unsafe_rows', 0)}`, actions `{report['runtime']['operator_post_approval_cutover_action'].get('action_summary') or 'none'}`.",
             f"- Operator evidence handoff queue: rows `{report['runtime']['operator_evidence_handoff'].get('rows', 0)}`, answer keys `{report['runtime']['operator_evidence_handoff'].get('answer_key_count_total', 0)}`, private references `{report['runtime']['operator_evidence_handoff'].get('private_reference_rows', 0)}`, latest bundle rows `{report['runtime']['operator_evidence_handoff'].get('latest_bundle_contains_item_rows', 0)}`, operator-ready previews `{report['runtime']['operator_evidence_handoff'].get('operator_ready_bundle_preview_count', 0)}`, synthetic-ready previews `{report['runtime']['operator_evidence_handoff'].get('synthetic_ready_bundle_preview_count', 0)}`, unsafe `{report['runtime']['operator_evidence_handoff'].get('unsafe_handoff_rows', 0)}`, statuses `{report['runtime']['operator_evidence_handoff'].get('handoff_status_summary') or 'none'}`.",
+            f"- Operator private review receipt status: rows `{report['runtime']['operator_private_review_receipt_status'].get('rows', 0)}`, expected bundles `{report['runtime']['operator_private_review_receipt_status'].get('expected_bundle_rows', 0)}`, gates `{report['runtime']['operator_private_review_receipt_status'].get('blocked_gate_count_total', 0)}`, fields `{report['runtime']['operator_private_review_receipt_status'].get('filled_public_receipt_field_count_total', 0)}` / `{report['runtime']['operator_private_review_receipt_status'].get('allowed_public_receipt_field_count_total', 0)}`, missing `{report['runtime']['operator_private_review_receipt_status'].get('missing_public_receipt_field_value_count_total', 0)}`, intakes `{report['runtime']['operator_private_review_receipt_status'].get('intake_preview_rows', 0)}`, intake lines `{report['runtime']['operator_private_review_receipt_status'].get('intake_line_rows', 0)}`, ready intakes `{report['runtime']['operator_private_review_receipt_status'].get('ready_intake_rows', 0)}`, unsafe keys `{report['runtime']['operator_private_review_receipt_status'].get('unsafe_key_count_total', 0)}`, unsafe intakes `{report['runtime']['operator_private_review_receipt_status'].get('unsafe_intake_rows', 0)}`, receipt ready `{report['runtime']['operator_private_review_receipt_status'].get('receipt_ready_rows', 0)}`, clearable `{report['runtime']['operator_private_review_receipt_status'].get('clearable_rows', 0)}`, intake clearable `{report['runtime']['operator_private_review_receipt_status'].get('intake_clearable_rows', 0)}`, unsafe rows `{report['runtime']['operator_private_review_receipt_status'].get('unsafe_receipt_status_rows', 0)}`, statuses `{report['runtime']['operator_private_review_receipt_status'].get('receipt_status_summary') or 'none'}`.",
+            f"- Operator private evidence placement queue: rows `{report['runtime']['operator_private_evidence_placement'].get('rows', 0)}`, bundles `{report['runtime']['operator_private_evidence_placement'].get('bundle_rows', 0)}`, waiting `{report['runtime']['operator_private_evidence_placement'].get('waiting_rows', 0)}`, aggregate ready `{report['runtime']['operator_private_evidence_placement'].get('aggregate_ready_rows', 0)}`, directories `{report['runtime']['operator_private_evidence_placement'].get('directory_ready_rows', 0)}`, missing items `{report['runtime']['operator_private_evidence_placement'].get('missing_item_rows', 0)}`, approval phrases `{report['runtime']['operator_private_evidence_placement'].get('approval_phrase_matched_rows', 0)}`, ready private review `{report['runtime']['operator_private_evidence_placement'].get('ready_for_private_review_rows', 0)}`, regulated/private `{report['runtime']['operator_private_evidence_placement'].get('regulated_rows', 0)}` / `{report['runtime']['operator_private_evidence_placement'].get('private_data_rows', 0)}`, gate refs `{report['runtime']['operator_private_evidence_placement'].get('blocked_gate_count_total', 0)}`, unsafe `{report['runtime']['operator_private_evidence_placement'].get('unsafe_rows', 0)}`, statuses `{report['runtime']['operator_private_evidence_placement'].get('placement_status_summary') or 'none'}`.",
+            f"- Operator private review runbook queue: rows `{report['runtime']['operator_private_review_runbook'].get('rows', 0)}`, bundles `{report['runtime']['operator_private_review_runbook'].get('bundle_rows', 0)}`, waiting `{report['runtime']['operator_private_review_runbook'].get('waiting_rows', 0)}`, ready `{report['runtime']['operator_private_review_runbook'].get('ready_rows', 0)}`, evidence slots `{report['runtime']['operator_private_review_runbook'].get('complete_evidence_slot_count_total', 0)}` / `{report['runtime']['operator_private_review_runbook'].get('evidence_slot_count_total', 0)}`, missing `{report['runtime']['operator_private_review_runbook'].get('missing_evidence_slot_count_total', 0)}`, commands `{report['runtime']['operator_private_review_runbook'].get('command_template_count_total', 0)}`, public refresh `{report['runtime']['operator_private_review_runbook'].get('public_refresh_command_count_total', 0)}`, Odoo surfaces `{report['runtime']['operator_private_review_runbook'].get('odoo_surface_count_total', 0)}`, outputs `{report['runtime']['operator_private_review_runbook'].get('expected_public_output_count_total', 0)}`, regulated/private `{report['runtime']['operator_private_review_runbook'].get('regulated_rows', 0)}` / `{report['runtime']['operator_private_review_runbook'].get('private_data_rows', 0)}`, gate refs `{report['runtime']['operator_private_review_runbook'].get('blocked_gate_count_total', 0)}`, unsafe `{report['runtime']['operator_private_review_runbook'].get('unsafe_rows', 0)}`, statuses `{report['runtime']['operator_private_review_runbook'].get('runbook_status_summary') or 'none'}`.",
             f"- Owner decision packet: generated decisions `{report.get('owner_decision_packet', {}).get('generated', {}).get('decision_count', 0)}`, blocked `{report.get('owner_decision_packet', {}).get('generated', {}).get('blocked_decision_count', 0)}`, disk shape matches `{report.get('owner_decision_packet', {}).get('disk_matches_shape')}`, path `{Path(report.get('owner_decision_packet', {}).get('path', '')).name or 'none'}`.",
             f"- Owner answer template: generated decisions `{report.get('owner_answer_template', {}).get('generated', {}).get('decision_count', 0)}`, answer keys `{report.get('owner_answer_template', {}).get('generated', {}).get('answer_key_count', 0)}`, filled answers `{report.get('owner_answer_template', {}).get('filled_answer_count', 0)}`, disk shape matches `{report.get('owner_answer_template', {}).get('disk_matches_shape')}`, path `{Path(report.get('owner_answer_template', {}).get('path', '')).name or 'none'}`.",
             f"- Operator evidence bundle template: generated items `{report.get('operator_evidence_bundle_template', {}).get('generated', {}).get('item_count', 0)}`, answer keys `{report.get('operator_evidence_bundle_template', {}).get('generated', {}).get('answer_key_count_total', 0)}`, filled answers `{report.get('operator_evidence_bundle_template', {}).get('filled_answer_count', 0)}`, disk shape matches `{report.get('operator_evidence_bundle_template', {}).get('disk_matches_shape')}`, source kind `{report.get('operator_evidence_bundle_template', {}).get('disk', {}).get('source_kind') or 'none'}`, path `{Path(report.get('operator_evidence_bundle_template', {}).get('path', '')).name or 'none'}`.",
@@ -15460,6 +21077,7 @@ def render_markdown(report: dict) -> str:
             f"- Tax/e-invoice recommended answers: status `{report.get('tax_einvoice_recommended_answer_packet', {}).get('disk', {}).get('recommendation_status') or 'none'}`, answered `{report.get('tax_einvoice_recommended_answer_packet', {}).get('filled_answer_count', 0)}` / `{report.get('tax_einvoice_recommended_answer_packet', {}).get('generated', {}).get('answer_key_count', 0)}`, research sources `{report.get('tax_einvoice_recommended_answer_packet', {}).get('research_source_count', 0)}`, safety `{report.get('tax_einvoice_recommended_answer_packet', {}).get('safety_matches')}`, disk shape matches `{report.get('tax_einvoice_recommended_answer_packet', {}).get('disk_matches_shape')}`, path `{Path(report.get('tax_einvoice_recommended_answer_packet', {}).get('path', '')).name or 'none'}`.",
             f"- Tax/e-invoice recommended validation: status `{report.get('tax_einvoice_recommended_answer_validation', {}).get('disk', {}).get('validation_status') or 'none'}`, answered `{report.get('tax_einvoice_recommended_answer_validation', {}).get('disk', {}).get('answered_key_count', 0)}` / `{report.get('tax_einvoice_recommended_answer_validation', {}).get('generated', {}).get('expected_answer_key_count', 0)}`, CPA/SRC ready `{report.get('tax_einvoice_recommended_answer_validation', {}).get('disk', {}).get('ready_for_cpa_src_review')}`, tax approval `{report.get('tax_einvoice_recommended_answer_validation', {}).get('disk', {}).get('ready_for_tax_mapping_approval_review')}`, SRC review `{report.get('tax_einvoice_recommended_answer_validation', {}).get('disk', {}).get('ready_for_src_einvoice_review')}`, production ready `{report.get('tax_einvoice_recommended_answer_validation', {}).get('disk', {}).get('ready_for_production_use')}`, safety `{report.get('tax_einvoice_recommended_answer_validation', {}).get('safety_matches')}`, disk shape matches `{report.get('tax_einvoice_recommended_answer_validation', {}).get('disk_matches_shape')}`, path `{Path(report.get('tax_einvoice_recommended_answer_validation', {}).get('path', '')).name or 'none'}`.",
             f"- Tax/e-invoice review package: review `{report.get('tax_einvoice_review_package', {}).get('disk', {}).get('review_status') or 'none'}`, production `{report.get('tax_einvoice_review_package', {}).get('disk', {}).get('production_status') or 'none'}`, mappings `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('mapping_count', 0)}`, VAT/profit/employee `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('vat_mapping_count', 0)}` / `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('profit_tax_mapping_count', 0)}` / `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('employee_income_tax_mapping_count', 0)}`, metadata-only `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('metadata_only_mapping_count', 0)}`, needs review `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('needs_cpa_review_count', 0)}`, tax-return audit-only `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('tax_return_audit_only_ready')}`, e-invoice local-only `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('einvoice_local_only_ready')}`, answers `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('answered_key_count', 0)}` / `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('expected_answer_key_count', 0)}`, blockers `{report.get('tax_einvoice_review_package', {}).get('disk_summary', {}).get('production_blocker_count', 0)}`, safety `{report.get('tax_einvoice_review_package', {}).get('safety_matches')}`, disk shape matches `{report.get('tax_einvoice_review_package', {}).get('disk_matches_shape')}`, path `{Path(report.get('tax_einvoice_review_package', {}).get('path', '')).name or 'none'}`.",
+            f"- Tax/e-invoice A1 public parity: review `{report.get('tax_einvoice_a1_public_parity', {}).get('disk', {}).get('review_status') or 'none'}`, production `{report.get('tax_einvoice_a1_public_parity', {}).get('disk', {}).get('production_status') or 'none'}`, public files `{report.get('tax_einvoice_a1_public_parity', {}).get('disk_summary', {}).get('public_source_file_count', 0)}`, public tests `{report.get('tax_einvoice_a1_public_parity', {}).get('disk_summary', {}).get('public_relevant_test_path_count', 0)}`, VAT lines `{report.get('tax_einvoice_a1_public_parity', {}).get('disk_summary', {}).get('covered_public_vat_line_count', 0)}` / `{report.get('tax_einvoice_a1_public_parity', {}).get('disk_summary', {}).get('public_vat_required_line_count', 0)}`, VAT missing `{report.get('tax_einvoice_a1_public_parity', {}).get('disk_summary', {}).get('missing_public_vat_line_count', 0)}`, e-invoice fields `{report.get('tax_einvoice_a1_public_parity', {}).get('disk_summary', {}).get('local_einvoice_covered_field_count', 0)}` / `{report.get('tax_einvoice_a1_public_parity', {}).get('disk_summary', {}).get('public_einvoice_validation_field_count', 0)}`, e-invoice review `{report.get('tax_einvoice_a1_public_parity', {}).get('disk_summary', {}).get('einvoice_field_review_needed_count', 0)}`, rates `{report.get('tax_einvoice_a1_public_parity', {}).get('disk_summary', {}).get('issued_invoice_rate_overlap_count', 0)}` / `{report.get('tax_einvoice_a1_public_parity', {}).get('disk_summary', {}).get('issued_invoice_rate_required_count', 0)}`, approved `{report.get('tax_einvoice_a1_public_parity', {}).get('disk_summary', {}).get('local_approved_mapping_count', 0)}`, local profile `{report.get('tax_einvoice_a1_public_parity', {}).get('local_profile_matches')}`, source metadata `{report.get('tax_einvoice_a1_public_parity', {}).get('public_metadata_matches')}`, safety `{report.get('tax_einvoice_a1_public_parity', {}).get('safety_matches')}`, disk shape matches `{report.get('tax_einvoice_a1_public_parity', {}).get('disk_matches_shape')}`, path `{Path(report.get('tax_einvoice_a1_public_parity', {}).get('path', '')).name or 'none'}`.",
             f"- Tax Service endpoint discovery catalog: status `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk', {}).get('catalog_status') or 'none'}`, integration `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk', {}).get('integration_status') or 'none'}`, required reachable `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_summary', {}).get('required_reachable_endpoint_count', 0)}` / `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_summary', {}).get('required_endpoint_count', 0)}`, reachable `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_summary', {}).get('reachable_endpoint_count', 0)}` / `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_summary', {}).get('endpoint_count', 0)}`, portal `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_summary', {}).get('portal_root_reachable')}`, guide `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_summary', {}).get('user_guide_pdf_reachable')}`, WSDL `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_summary', {}).get('invoice_wsdl_reachable')}`, WSDL parsed `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_summary', {}).get('invoice_wsdl_parse_ok')}`, WSDL operations `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_summary', {}).get('invoice_wsdl_operation_count', 0)}`, DNS errors `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_summary', {}).get('dns_error_count', 0)}`, HTTP errors `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_summary', {}).get('http_error_count', 0)}`, stored bodies `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_summary', {}).get('stored_response_body_count', 0)}`, SOAP requests `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_summary', {}).get('soap_request_count', 0)}`, submissions `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_summary', {}).get('submission_attempt_count', 0)}`, safety `{report.get('taxservice_endpoint_discovery_catalog', {}).get('safety_matches')}`, disk shape matches `{report.get('taxservice_endpoint_discovery_catalog', {}).get('disk_matches_shape')}`, path `{Path(report.get('taxservice_endpoint_discovery_catalog', {}).get('path', '')).name or 'none'}`.",
             f"- HayHashvapah MCP connector catalog: catalog `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk', {}).get('catalog_status') or 'none'}`, integration `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk', {}).get('integration_status') or 'none'}`, references `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('public_reference_count', 0)}`, fiscal source repo `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('fiscal_engine_repo_discovered')}`, MCP server repo `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('mcp_server_repo_discovered')}`, source fields `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('fiscal_source_fields_present')}`, payload source lineage `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('payload_source_lineage_present')}`, endpoint contracts `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('api_endpoint_contract_count', 0)}`, dry-run endpoint refs `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('api_endpoint_dry_run_reference_count', 0)}`, blocked endpoint refs `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('api_endpoint_blocked_count', 0)}`, endpoint no-call/read-only `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('api_endpoint_contract_no_call_guard_present')}` / `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('api_endpoint_contract_readonly_access_present')}`, disabled tools `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('disabled_tool_count', 0)}` / `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('tool_count', 0)}`, blocked methods `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('blocked_method_count', 0)}`, safety fields `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('safety_field_count', 0)}`, connector models `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('connector_model_present')}`, answer preview model/wizard `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('answer_preview_model_present')}` / `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('answer_preview_wizard_present')}`, answer preview safety fields `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('answer_preview_safety_field_count', 0)}`, answer preview no-body guard `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('answer_preview_no_body_guard_present')}`, payload contract `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('payload_contract_present')}`, focused tests `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('focused_tests_present')}`, answer preview tests `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('answer_preview_tests_present')}`, network hits `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('network_pattern_hit_count', 0)}`, answers `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('answered_key_count', 0)}` / `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('expected_answer_key_count', 0)}`, blockers `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_summary', {}).get('production_blocker_count', 0)}`, safety `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('safety_matches')}`, disk shape matches `{report.get('hayhashvapah_mcp_connector_catalog', {}).get('disk_matches_shape')}`, path `{Path(report.get('hayhashvapah_mcp_connector_catalog', {}).get('path', '')).name or 'none'}`.",
             f"- HayHashvapah MCP answer packet: answer keys `{report.get('hayhashvapah_mcp_answer_packet', {}).get('generated', {}).get('answer_key_count', 0)}`, blocking gates `{len(report.get('hayhashvapah_mcp_answer_packet', {}).get('generated', {}).get('blocking_gates') or [])}`, filled answers `{report.get('hayhashvapah_mcp_answer_packet', {}).get('filled_answer_count', 0)}`, disk shape matches `{report.get('hayhashvapah_mcp_answer_packet', {}).get('disk_matches_shape')}`, path `{Path(report.get('hayhashvapah_mcp_answer_packet', {}).get('path', '')).name or 'none'}`.",
@@ -15483,7 +21101,7 @@ def render_markdown(report: dict) -> str:
             f"- Armosphera private export preflight: status `{report.get('armosphera_private_export_preflight', {}).get('disk', {}).get('preflight_status') or 'none'}`, canonical ready `{report.get('armosphera_private_export_preflight', {}).get('disk', {}).get('canonical_export_request_ready')}`, supplied `{report.get('armosphera_private_export_preflight', {}).get('summary', {}).get('supplied_file_count', 0)}` / `{report.get('armosphera_private_export_preflight', {}).get('summary', {}).get('required_file_count', 0)}`, headers ready `{report.get('armosphera_private_export_preflight', {}).get('summary', {}).get('header_ready_count', 0)}` / `{report.get('armosphera_private_export_preflight', {}).get('summary', {}).get('required_file_count', 0)}`, samples ready `{report.get('armosphera_private_export_preflight', {}).get('summary', {}).get('sample_ready_count', 0)}` / `{report.get('armosphera_private_export_preflight', {}).get('summary', {}).get('required_file_count', 0)}`, guarded import review `{report.get('armosphera_private_export_preflight', {}).get('summary', {}).get('can_proceed_to_guarded_import_review')}`, can import `{report.get('armosphera_private_export_preflight', {}).get('summary', {}).get('can_import_now')}`, clears freshness `{report.get('armosphera_private_export_preflight', {}).get('summary', {}).get('can_clear_freshness_gate')}`, safety `{report.get('armosphera_private_export_preflight', {}).get('safety_matches')}`, disk shape matches `{report.get('armosphera_private_export_preflight', {}).get('disk_matches_shape')}`, path `{Path(report.get('armosphera_private_export_preflight', {}).get('path', '')).name or 'none'}`.",
             f"- External canonical export requests: active `{report['runtime']['external_canonical_export_request'].get('active_requests', 0)}`, Armosphera ready `{report['runtime']['external_canonical_export_request'].get('armosphera_ready_requests', 0)}`, safe `{report['runtime']['external_canonical_export_request'].get('armosphera_safe_requests', 0)}`, template contracts `{report['runtime']['external_canonical_export_request'].get('armosphera_template_contracts', 0)}`, linked private receipts `{report['runtime']['external_canonical_export_request'].get('linked_private_receipts', 0)}`.",
             f"- External private export receipts: active `{report['runtime']['external_private_export_receipt'].get('active_receipts', 0)}`, Armosphera pending `{report['runtime']['external_private_export_receipt'].get('armosphera_pending_receipts', 0)}`, pending counts `{report['runtime']['external_private_export_receipt'].get('armosphera_pending_counts', 0)}`, safe pending `{report['runtime']['external_private_export_receipt'].get('armosphera_safe_pending_receipts', 0)}`, handoff paths `{report['runtime']['external_private_export_receipt'].get('armosphera_handoff_paths', 0)}`, Odoo pair waiting `{report['runtime']['external_private_export_receipt'].get('armosphera_odoo_pair_preflight_waiting', 0)}`, Odoo pair ready `{report['runtime']['external_private_export_receipt'].get('armosphera_odoo_pair_preflight_ready', 0)}`, ready for review `{report['runtime']['external_private_export_receipt'].get('armosphera_ready_for_review_receipts', 0)}`.",
-            f"- External private export handoff queue: rows `{report['runtime']['external_private_export_handoff_line'].get('rows', 0)}`, Armosphera `{report['runtime']['external_private_export_handoff_line'].get('armosphera_rows', 0)}`, waiting export `{report['runtime']['external_private_export_handoff_line'].get('armosphera_waiting_export_rows', 0)}`, pair blocked `{report['runtime']['external_private_export_handoff_line'].get('armosphera_pair_blocked_rows', 0)}`, linked `{report['runtime']['external_private_export_handoff_line'].get('armosphera_linked_rows', 0)}`, unsafe `{report['runtime']['external_private_export_handoff_line'].get('unsafe_rows', 0)}`, receipt actions `{report['runtime']['external_private_export_handoff_line'].get('receipt_next_action_summary') or 'none'}`, pair actions `{report['runtime']['external_private_export_handoff_line'].get('pair_next_action_summary') or 'none'}`.",
+            f"- External private export handoff queue: rows `{report['runtime']['external_private_export_handoff_line'].get('rows', 0)}`, Armosphera `{report['runtime']['external_private_export_handoff_line'].get('armosphera_rows', 0)}`, waiting export `{report['runtime']['external_private_export_handoff_line'].get('armosphera_waiting_export_rows', 0)}`, pair blocked `{report['runtime']['external_private_export_handoff_line'].get('armosphera_pair_blocked_rows', 0)}`, linked `{report['runtime']['external_private_export_handoff_line'].get('armosphera_linked_rows', 0)}`, directory status `{report['runtime']['external_private_export_handoff_line'].get('armosphera_directory_status_rows', 0)}`, unsafe `{report['runtime']['external_private_export_handoff_line'].get('unsafe_rows', 0)}`, receipt actions `{report['runtime']['external_private_export_handoff_line'].get('receipt_next_action_summary') or 'none'}`, pair actions `{report['runtime']['external_private_export_handoff_line'].get('pair_next_action_summary') or 'none'}`.",
             f"- External private export receipt import wizard: models `{report['runtime']['external_private_export_receipt_import_wizard'].get('models', 0)}`, views `{report['runtime']['external_private_export_receipt_import_wizard'].get('views', 0)}`, actions `{report['runtime']['external_private_export_receipt_import_wizard'].get('actions', 0)}`, safe access rules `{report['runtime']['external_private_export_receipt_import_wizard'].get('safe_access_rules', 0)}`.",
             f"- External recommended first-source intake: matching `{report['runtime'].get('external_first_source_recommended_intake', {}).get('matching_intakes', 0)}`, latest `{report['runtime'].get('external_first_source_recommended_intake', {}).get('latest_intake_id', 0)}`, answers collected `{report['runtime'].get('external_first_source_recommended_intake', {}).get('answers_collected', 0)}`, owner review `{report['runtime'].get('external_first_source_recommended_intake', {}).get('needs_owner_review', 0)}`, zero missing `{report['runtime'].get('external_first_source_recommended_intake', {}).get('zero_missing', 0)}`, profile attached `{report['runtime'].get('external_first_source_recommended_intake', {}).get('profile_attached', 0)}`, profile allowed `{report['runtime'].get('external_first_source_recommended_intake', {}).get('profile_creation_allowed', 0)}`, matching profiles `{report['runtime'].get('external_first_source_recommended_intake', {}).get('matching_profiles', 0)}`.",
             f"- External finance: `{report['runtime']['external_finance'].get('source_profiles', 0)}` source profiles, `{report['runtime']['external_finance'].get('column_maps', 0)}` column maps, `{report['runtime']['external_finance'].get('confirmed_batches', 0)}` confirmed batches.",
@@ -15494,6 +21112,7 @@ def render_markdown(report: dict) -> str:
             f"- External financial analysis: `{report['runtime']['external_finance'].get('financial_analysis_metric_rows', 0)}` metric rows.",
             f"- External financial ratios: `{report['runtime']['external_finance'].get('financial_ratio_rows', 0)}` ratio rows.",
             f"- External financial trends: `{report['runtime']['external_finance'].get('financial_trend_rows', 0)}` trend rows.",
+            f"- External reporting activation queue: `{report['runtime']['external_finance'].get('reporting_activation_rows', 0)}` rows, gate refs `{report['runtime']['external_finance'].get('reporting_activation_gate_names', 0)}`, consumers `{report['runtime']['external_finance'].get('reporting_activation_consumer_keys', 0)}`, private-data rows `{report['runtime']['external_finance'].get('reporting_activation_private_data_rows', 0)}`, blocked refs `{report['runtime']['external_finance'].get('reporting_activation_blocked_gate_count_total', 0)}`, can activate `{report['runtime']['external_finance'].get('reporting_activation_can_activate_rows', 0)}`, unsafe `{report['runtime']['external_finance'].get('reporting_activation_unsafe_rows', 0)}`.",
             f"- External finance dashboard/cron: `{report['runtime']['external_finance'].get('finance_dashboard_rows', 0)}` dashboard rows, `{report['runtime']['external_finance'].get('freshness_cron_rows', 0)}` freshness cron rows.",
             "",
             "## Safety",
@@ -15525,9 +21144,156 @@ def render_markdown(report: dict) -> str:
         f"failures `{report.get('goal_readiness_audit_packet', {}).get('disk_summary', {}).get('sync_failure_count', 0)}`, "
         f"upstream synced `{report.get('goal_readiness_audit_packet', {}).get('disk_summary', {}).get('upstream_19_synced')}`, "
         f"operator answers `{report.get('goal_readiness_audit_packet', {}).get('disk_summary', {}).get('operator_recommended_answers_ready')}`, "
+        f"private runbook `{report.get('goal_readiness_audit_packet', {}).get('disk_summary', {}).get('private_review_runbook_ready')}`, "
+        f"private workspace `{report.get('goal_readiness_audit_packet', {}).get('disk_summary', {}).get('private_evidence_workspace_manifest_ready')}`, "
+        f"HayHashvapah live GitHub `{report.get('goal_readiness_audit_packet', {}).get('disk_summary', {}).get('hayhashvapah_github_live_discovery_ready')}`, "
+        f"chart A1 parity `{report.get('goal_readiness_audit_packet', {}).get('disk_summary', {}).get('chart_a1_public_parity_ready')}`, "
+        f"tax/e-invoice A1 parity `{report.get('goal_readiness_audit_packet', {}).get('disk_summary', {}).get('tax_einvoice_a1_public_parity_ready')}`, "
         f"safety `{report.get('goal_readiness_audit_packet', {}).get('safety_matches')}`, "
         f"disk shape matches `{report.get('goal_readiness_audit_packet', {}).get('disk_matches_shape')}`, "
         f"path `{Path(report.get('goal_readiness_audit_packet', {}).get('path', '')).name or 'none'}`."
+    )
+    lines.append(
+        f"- Objective completion gap audit: objective `{report.get('objective_completion_gap_audit', {}).get('disk', {}).get('objective_status') or 'none'}`, "
+        f"production `{report.get('objective_completion_gap_audit', {}).get('disk', {}).get('production_status') or 'none'}`, "
+        f"requirements `{report.get('objective_completion_gap_audit', {}).get('disk_summary', {}).get('complete_for_development_count', 0)}` + `{report.get('objective_completion_gap_audit', {}).get('disk_summary', {}).get('development_ready_production_blocked_count', 0)}` / `{report.get('objective_completion_gap_audit', {}).get('disk_summary', {}).get('requirement_count', 0)}`, "
+        f"incomplete `{report.get('objective_completion_gap_audit', {}).get('disk_summary', {}).get('incomplete_requirement_count', 0)}`, "
+        f"source pass/blocked/fail `{report.get('objective_completion_gap_audit', {}).get('disk_summary', {}).get('source_pass_count', 0)}` / `{report.get('objective_completion_gap_audit', {}).get('disk_summary', {}).get('source_blocked_count', 0)}` / `{report.get('objective_completion_gap_audit', {}).get('disk_summary', {}).get('source_fail_count', 0)}`, "
+        f"active blockers `{report.get('objective_completion_gap_audit', {}).get('disk_summary', {}).get('active_production_blocker_count', 0)}`, "
+        f"can complete `{(report.get('objective_completion_gap_audit', {}).get('disk', {}).get('completion_decision') or {}).get('can_mark_goal_complete')}`, "
+        f"safety `{report.get('objective_completion_gap_audit', {}).get('safety_matches')}`, "
+        f"disk shape matches `{report.get('objective_completion_gap_audit', {}).get('disk_matches_shape')}`, "
+        f"path `{Path(report.get('objective_completion_gap_audit', {}).get('path', '')).name or 'none'}`."
+    )
+    lines.append(
+        f"- Production cutover rehearsal packet: rehearsal `{report.get('production_cutover_rehearsal_packet', {}).get('disk', {}).get('rehearsal_status') or 'none'}`, "
+        f"production `{report.get('production_cutover_rehearsal_packet', {}).get('disk', {}).get('production_status') or 'none'}`, "
+        f"requirements `{report.get('production_cutover_rehearsal_packet', {}).get('disk_summary', {}).get('requirement_count', 0)}`, "
+        f"blockers `{report.get('production_cutover_rehearsal_packet', {}).get('disk_summary', {}).get('active_blocker_count', 0)}` / `{report.get('production_cutover_rehearsal_packet', {}).get('disk_summary', {}).get('expected_production_blocker_count', 0)}`, "
+        f"bundles `{report.get('production_cutover_rehearsal_packet', {}).get('disk_summary', {}).get('evidence_bundle_count', 0)}`, "
+        f"phases `{report.get('production_cutover_rehearsal_packet', {}).get('disk_summary', {}).get('phase_count', 0)}`, "
+        f"commands `{report.get('production_cutover_rehearsal_packet', {}).get('disk_summary', {}).get('command_template_count', 0)}`, "
+        f"safe now `{report.get('production_cutover_rehearsal_packet', {}).get('disk_summary', {}).get('safe_command_execute_now_count', 0)}`, "
+        f"post-approval `{report.get('production_cutover_rehearsal_packet', {}).get('disk_summary', {}).get('post_approval_action_count', 0)}`, "
+        f"negative controls `{report.get('production_cutover_rehearsal_packet', {}).get('disk_summary', {}).get('negative_control_count', 0)}`, "
+        f"source pass/blocked/fail `{report.get('production_cutover_rehearsal_packet', {}).get('disk_summary', {}).get('source_pass_count', 0)}` / `{report.get('production_cutover_rehearsal_packet', {}).get('disk_summary', {}).get('source_blocked_count', 0)}` / `{report.get('production_cutover_rehearsal_packet', {}).get('disk_summary', {}).get('source_fail_count', 0)}`, "
+        f"can execute `{report.get('production_cutover_rehearsal_packet', {}).get('disk_summary', {}).get('can_execute_cutover_now')}`, "
+        f"can clear `{report.get('production_cutover_rehearsal_packet', {}).get('disk_summary', {}).get('can_clear_gates_from_rehearsal')}`, "
+        f"safety `{report.get('production_cutover_rehearsal_packet', {}).get('safety_matches')}`, "
+        f"disk shape matches `{report.get('production_cutover_rehearsal_packet', {}).get('disk_matches_shape')}`, "
+        f"path `{Path(report.get('production_cutover_rehearsal_packet', {}).get('path', '')).name or 'none'}`."
+    )
+    lines.append(
+        f"- Goal recommended answer synthesis: status `{report.get('goal_recommended_answer_synthesis', {}).get('disk', {}).get('synthesis_status') or 'none'}`, "
+        f"questions `{report.get('goal_recommended_answer_synthesis', {}).get('disk_summary', {}).get('answered_question_count', 0)}` / `{report.get('goal_recommended_answer_synthesis', {}).get('disk_summary', {}).get('question_count', 0)}`, "
+        f"safe evidence `{report.get('goal_recommended_answer_synthesis', {}).get('disk_summary', {}).get('safe_evidence_question_count', 0)}` / `{report.get('goal_recommended_answer_synthesis', {}).get('disk_summary', {}).get('question_count', 0)}`, "
+        f"missing evidence `{report.get('goal_recommended_answer_synthesis', {}).get('disk_summary', {}).get('missing_evidence_gate_count', 0)}`, "
+        f"production blockers `{report.get('goal_recommended_answer_synthesis', {}).get('disk_summary', {}).get('active_production_blocker_count', 0)}`, "
+        f"safety `{report.get('goal_recommended_answer_synthesis', {}).get('safety_matches')}`, "
+        f"disk shape matches `{report.get('goal_recommended_answer_synthesis', {}).get('disk_matches_shape')}`, "
+        f"path `{Path(report.get('goal_recommended_answer_synthesis', {}).get('path', '')).name or 'none'}`."
+    )
+    lines.append(
+        f"- Private evidence workspace manifest: status `{report.get('private_evidence_workspace_manifest', {}).get('disk', {}).get('workspace_status') or 'none'}`, "
+        f"bundles `{report.get('private_evidence_workspace_manifest', {}).get('disk_summary', {}).get('bundle_count', 0)}`, "
+        f"locations `{report.get('private_evidence_workspace_manifest', {}).get('disk_summary', {}).get('private_location_count', 0)}`, "
+        f"directories `{report.get('private_evidence_workspace_manifest', {}).get('disk_summary', {}).get('directory_exists_count', 0)}` / `{report.get('private_evidence_workspace_manifest', {}).get('disk_summary', {}).get('private_location_count', 0)}`, "
+        f"blocked gates `{report.get('private_evidence_workspace_manifest', {}).get('disk_summary', {}).get('blocked_gate_count', 0)}`, "
+        f"evidence slots `{report.get('private_evidence_workspace_manifest', {}).get('disk_summary', {}).get('complete_evidence_slot_count', 0)}` / `{report.get('private_evidence_workspace_manifest', {}).get('disk_summary', {}).get('evidence_slot_count', 0)}`, "
+        f"missing `{report.get('private_evidence_workspace_manifest', {}).get('disk_summary', {}).get('missing_evidence_slot_count', 0)}`, "
+        f"ready bundles `{report.get('private_evidence_workspace_manifest', {}).get('disk_summary', {}).get('ready_for_private_review_bundle_count', 0)}`, "
+        f"private root gitignored `{report.get('private_evidence_workspace_manifest', {}).get('disk_summary', {}).get('private_root_gitignored')}`, "
+        f"allowed metadata `{report.get('private_evidence_workspace_manifest', {}).get('disk_summary', {}).get('allowed_public_metadata_count', 0)}`, "
+        f"forbidden public `{report.get('private_evidence_workspace_manifest', {}).get('disk_summary', {}).get('forbidden_public_field_count', 0)}`, "
+        f"safety `{report.get('private_evidence_workspace_manifest', {}).get('safety_matches')}`, "
+        f"disk shape matches `{report.get('private_evidence_workspace_manifest', {}).get('disk_matches_shape')}`, "
+        f"path `{Path(report.get('private_evidence_workspace_manifest', {}).get('path', '')).name or 'none'}`."
+    )
+    lines.append(
+        f"- Private evidence workspace bootstrap: status `{report.get('private_evidence_workspace_bootstrap', {}).get('disk', {}).get('bootstrap_status') or 'none'}`, "
+        f"targets `{report.get('private_evidence_workspace_bootstrap', {}).get('disk_summary', {}).get('target_directory_count', 0)}`, "
+        f"safe targets `{report.get('private_evidence_workspace_bootstrap', {}).get('disk_summary', {}).get('safe_target_directory_count', 0)}`, "
+        f"directories `{report.get('private_evidence_workspace_bootstrap', {}).get('disk_summary', {}).get('existing_directory_count', 0)}` / `{report.get('private_evidence_workspace_bootstrap', {}).get('disk_summary', {}).get('target_directory_count', 0)}`, "
+        f"missing directories `{report.get('private_evidence_workspace_bootstrap', {}).get('disk_summary', {}).get('missing_directory_count', 0)}`, "
+        f"blocked gates `{report.get('private_evidence_workspace_bootstrap', {}).get('disk_summary', {}).get('blocked_gate_count', 0)}`, "
+        f"missing evidence slots `{report.get('private_evidence_workspace_bootstrap', {}).get('disk_summary', {}).get('missing_evidence_slot_count', 0)}` / `{report.get('private_evidence_workspace_bootstrap', {}).get('disk_summary', {}).get('evidence_slot_count', 0)}`, "
+        f"ready bundles `{report.get('private_evidence_workspace_bootstrap', {}).get('disk_summary', {}).get('ready_for_private_review_bundle_count', 0)}`, "
+        f"private root gitignored `{report.get('private_evidence_workspace_bootstrap', {}).get('disk_summary', {}).get('private_root_gitignored')}`, "
+        f"clearable `{report.get('private_evidence_workspace_bootstrap', {}).get('disk_summary', {}).get('can_clear_gate_from_bootstrap_count', 0)}`, "
+        f"safety `{report.get('private_evidence_workspace_bootstrap', {}).get('safety_matches')}`, "
+        f"disk shape matches `{report.get('private_evidence_workspace_bootstrap', {}).get('disk_matches_shape')}`, "
+        f"path `{Path(report.get('private_evidence_workspace_bootstrap', {}).get('path', '')).name or 'none'}`."
+    )
+    lines.append(
+        f"- Private evidence placement packet: status `{report.get('private_evidence_placement_packet', {}).get('disk', {}).get('placement_status') or 'none'}`, "
+        f"bundles `{report.get('private_evidence_placement_packet', {}).get('disk_summary', {}).get('bundle_count', 0)}`, "
+        f"directories `{report.get('private_evidence_placement_packet', {}).get('disk_summary', {}).get('directory_ready_count', 0)}` / `{report.get('private_evidence_placement_packet', {}).get('disk_summary', {}).get('target_directory_count', 0)}`, "
+        f"blocked gates `{report.get('private_evidence_placement_packet', {}).get('disk_summary', {}).get('blocked_gate_count', 0)}`, "
+        f"evidence slots `{report.get('private_evidence_placement_packet', {}).get('disk_summary', {}).get('complete_evidence_slot_count', 0)}` / `{report.get('private_evidence_placement_packet', {}).get('disk_summary', {}).get('evidence_slot_count', 0)}`, "
+        f"missing `{report.get('private_evidence_placement_packet', {}).get('disk_summary', {}).get('missing_evidence_slot_count', 0)}`, "
+        f"approval phrases `{report.get('private_evidence_placement_packet', {}).get('disk_summary', {}).get('approval_phrase_match_count', 0)}` / `{report.get('private_evidence_placement_packet', {}).get('disk_summary', {}).get('approval_phrase_required_count', 0)}`, "
+        f"ready bundles `{report.get('private_evidence_placement_packet', {}).get('disk_summary', {}).get('ready_for_private_review_bundle_count', 0)}`, "
+        f"commands `{report.get('private_evidence_placement_packet', {}).get('disk_summary', {}).get('public_refresh_command_count', 0)}`, "
+        f"Odoo surfaces `{report.get('private_evidence_placement_packet', {}).get('disk_summary', {}).get('odoo_surface_count', 0)}`, "
+        f"clearable `{report.get('private_evidence_placement_packet', {}).get('disk_summary', {}).get('can_clear_gate_from_placement_count', 0)}`, "
+        f"safety `{report.get('private_evidence_placement_packet', {}).get('safety_matches')}`, "
+        f"disk shape matches `{report.get('private_evidence_placement_packet', {}).get('disk_matches_shape')}`, "
+        f"path `{Path(report.get('private_evidence_placement_packet', {}).get('path', '')).name or 'none'}`."
+    )
+    lines.append(
+        f"- Private review receipt contract: status `{report.get('private_review_receipt_contract', {}).get('disk', {}).get('contract_status') or 'none'}`, "
+        f"placement `{report.get('private_review_receipt_contract', {}).get('disk', {}).get('source_placement_status') or 'none'}`, "
+        f"bundles `{report.get('private_review_receipt_contract', {}).get('disk_summary', {}).get('bundle_count', 0)}`, "
+        f"gates `{report.get('private_review_receipt_contract', {}).get('disk_summary', {}).get('blocked_gate_count', 0)}`, "
+        f"slots `{report.get('private_review_receipt_contract', {}).get('disk_summary', {}).get('required_evidence_slot_count', 0)}`, "
+        f"allowed fields `{report.get('private_review_receipt_contract', {}).get('disk_summary', {}).get('allowed_public_receipt_field_count', 0)}`, "
+        f"forbidden fields `{report.get('private_review_receipt_contract', {}).get('disk_summary', {}).get('forbidden_public_receipt_field_count', 0)}`, "
+        f"receipt ready `{report.get('private_review_receipt_contract', {}).get('disk_summary', {}).get('receipt_ready_count', 0)}`, "
+        f"clearable `{report.get('private_review_receipt_contract', {}).get('disk_summary', {}).get('can_clear_gate_from_contract_count', 0)}`, "
+        f"safety `{report.get('private_review_receipt_contract', {}).get('safety_matches')}`, "
+        f"disk shape matches `{report.get('private_review_receipt_contract', {}).get('disk_matches_shape')}`, "
+        f"path `{Path(report.get('private_review_receipt_contract', {}).get('path', '')).name or 'none'}`."
+    )
+    lines.append(
+        f"- Private review receipt template: status `{report.get('private_review_receipt_template', {}).get('disk', {}).get('template_status') or 'none'}`, "
+        f"contract `{report.get('private_review_receipt_template', {}).get('disk', {}).get('source_contract_status') or 'none'}`, "
+        f"receipts `{report.get('private_review_receipt_template', {}).get('disk_summary', {}).get('receipt_count', 0)}`, "
+        f"gates `{report.get('private_review_receipt_template', {}).get('disk_summary', {}).get('blocked_gate_count', 0)}`, "
+        f"allowed fields `{report.get('private_review_receipt_template', {}).get('disk_summary', {}).get('allowed_public_receipt_field_count', 0)}`, "
+        f"filled values `{report.get('private_review_receipt_template', {}).get('disk_summary', {}).get('filled_public_receipt_value_count', 0)}`, "
+        f"receipt ready `{report.get('private_review_receipt_template', {}).get('disk_summary', {}).get('receipt_ready_count', 0)}`, "
+        f"clearable `{report.get('private_review_receipt_template', {}).get('disk_summary', {}).get('can_clear_gate_from_template_count', 0)}`, "
+        f"safety `{report.get('private_review_receipt_template', {}).get('safety_matches')}`, "
+        f"disk shape matches `{report.get('private_review_receipt_template', {}).get('disk_matches_shape')}`, "
+        f"path `{Path(report.get('private_review_receipt_template', {}).get('path', '')).name or 'none'}`."
+    )
+    lines.append(
+        f"- Armosphera private preflight receipt bridge: status `{report.get('armosphera_private_preflight_receipt_bridge', {}).get('disk', {}).get('template_status') or 'none'}`, "
+        f"source preflight `{report.get('armosphera_private_preflight_receipt_bridge', {}).get('bridge', {}).get('source_preflight_status') or 'none'}`, "
+        f"prepared values `{report.get('armosphera_private_preflight_receipt_bridge', {}).get('bridge', {}).get('prepared_receipt_value_count', 0)}`, "
+        f"fields `{report.get('armosphera_private_preflight_receipt_bridge', {}).get('disk_summary', {}).get('filled_public_receipt_value_count', 0)}` / `{report.get('armosphera_private_preflight_receipt_bridge', {}).get('disk_summary', {}).get('allowed_public_receipt_field_count', 0)}`, "
+        f"slots `{report.get('armosphera_private_preflight_receipt_bridge', {}).get('bridge', {}).get('reviewed_evidence_slot_count', 0)}` / `5`, "
+        f"missing `{report.get('armosphera_private_preflight_receipt_bridge', {}).get('bridge', {}).get('missing_evidence_slot_count', 0)}`, "
+        f"receipt ready `{report.get('armosphera_private_preflight_receipt_bridge', {}).get('bridge', {}).get('armosphera_receipt_ready')}`, "
+        f"validation `{report.get('armosphera_private_preflight_receipt_bridge', {}).get('validation', {}).get('validation_status') or 'none'}`, "
+        f"unsafe `{report.get('armosphera_private_preflight_receipt_bridge', {}).get('validation_summary', {}).get('unsafe_key_count', 0)}`, "
+        f"clearable `{report.get('armosphera_private_preflight_receipt_bridge', {}).get('validation_summary', {}).get('can_clear_gate_from_validation_count', 0)}`, "
+        f"safety `{report.get('armosphera_private_preflight_receipt_bridge', {}).get('bridge_safety_matches')}`, "
+        f"disk shape matches `{report.get('armosphera_private_preflight_receipt_bridge', {}).get('disk_matches_shape')}`, "
+        f"path `{Path(report.get('armosphera_private_preflight_receipt_bridge', {}).get('path', '')).name or 'none'}`."
+    )
+    lines.append(
+        f"- Private review receipt validation: status `{report.get('private_review_receipt_validation', {}).get('disk', {}).get('validation_status') or 'none'}`, "
+        f"receipts `{report.get('private_review_receipt_validation', {}).get('disk_summary', {}).get('matched_receipt_count', 0)}` / `{report.get('private_review_receipt_validation', {}).get('disk_summary', {}).get('receipt_count', 0)}`, "
+        f"fields `{report.get('private_review_receipt_validation', {}).get('disk_summary', {}).get('filled_public_receipt_field_count', 0)}` / `{report.get('private_review_receipt_validation', {}).get('disk_summary', {}).get('expected_public_receipt_field_count', 0)}`, "
+        f"missing `{report.get('private_review_receipt_validation', {}).get('disk_summary', {}).get('missing_public_receipt_field_value_count', 0)}`, "
+        f"unknown `{report.get('private_review_receipt_validation', {}).get('disk_summary', {}).get('unknown_public_receipt_field_count', 0)}`, "
+        f"unsafe `{report.get('private_review_receipt_validation', {}).get('disk_summary', {}).get('unsafe_key_count', 0)}`, "
+        f"receipt ready `{report.get('private_review_receipt_validation', {}).get('disk_summary', {}).get('receipt_ready_count', 0)}`, "
+        f"clearable `{report.get('private_review_receipt_validation', {}).get('disk_summary', {}).get('can_clear_gate_from_validation_count', 0)}`, "
+        f"safety `{report.get('private_review_receipt_validation', {}).get('safety_matches')}`, "
+        f"disk shape matches `{report.get('private_review_receipt_validation', {}).get('disk_matches_shape')}`, "
+        f"path `{Path(report.get('private_review_receipt_validation', {}).get('path', '')).name or 'none'}`."
     )
     lines.append(
         f"- Remaining blocker resolution packet: resolution `{report.get('remaining_blocker_resolution_packet', {}).get('disk', {}).get('resolution_status') or 'none'}`, "
@@ -15566,6 +21332,19 @@ def render_markdown(report: dict) -> str:
         f"disk shape matches `{report.get('remaining_blocker_evidence_intake_validation', {}).get('disk_matches_shape')}`, "
         f"path `{Path(report.get('remaining_blocker_evidence_intake_validation', {}).get('path', '')).name or 'none'}`."
     )
+    lines.append(
+        f"- Remaining blocker private review runbook: status `{report.get('remaining_blocker_private_review_runbook', {}).get('disk', {}).get('runbook_status') or 'none'}`, "
+        f"bundles `{report.get('remaining_blocker_private_review_runbook', {}).get('disk_summary', {}).get('bundle_count', 0)}`, "
+        f"gates `{report.get('remaining_blocker_private_review_runbook', {}).get('disk_summary', {}).get('gate_count', 0)}`, "
+        f"evidence slots `{report.get('remaining_blocker_private_review_runbook', {}).get('disk_summary', {}).get('complete_evidence_slot_count', 0)}` / `{report.get('remaining_blocker_private_review_runbook', {}).get('disk_summary', {}).get('evidence_slot_count', 0)}`, "
+        f"missing `{report.get('remaining_blocker_private_review_runbook', {}).get('disk_summary', {}).get('missing_evidence_slot_count', 0)}`, "
+        f"ready bundles `{report.get('remaining_blocker_private_review_runbook', {}).get('disk_summary', {}).get('ready_for_private_review_bundle_count', 0)}`, "
+        f"commands `{report.get('remaining_blocker_private_review_runbook', {}).get('disk_summary', {}).get('command_template_count', 0)}`, "
+        f"Odoo surfaces `{report.get('remaining_blocker_private_review_runbook', {}).get('disk_summary', {}).get('odoo_surface_count', 0)}`, "
+        f"safety `{report.get('remaining_blocker_private_review_runbook', {}).get('safety_matches')}`, "
+        f"disk shape matches `{report.get('remaining_blocker_private_review_runbook', {}).get('disk_matches_shape')}`, "
+        f"path `{Path(report.get('remaining_blocker_private_review_runbook', {}).get('path', '')).name or 'none'}`."
+    )
     return "\n".join(lines)
 
 
@@ -15589,6 +21368,7 @@ def main() -> int:
     add_reference_localization_catalog_gate(report, root)
     add_product_surface_catalog_gate(report, root)
     add_github_product_research_catalog_gate(report, root)
+    add_hayhashvapah_github_live_discovery_gate(report, root)
     add_operator_evidence_bundle_template_gate(report, root)
     add_operator_evidence_bundle_validation_gate(report, root)
     add_operator_evidence_bundle_recommended_gate(report, root)
@@ -15611,6 +21391,7 @@ def main() -> int:
     add_rag_source_approval_review_package_gate(report, root)
     add_rag_source_discovery_catalog_gate(report, root)
     add_chart_replacement_review_package_gate(report, root)
+    add_chart_a1_public_parity_gate(report, root)
     add_chart_approval_answer_packet_gate(report, root)
     add_chart_approval_answer_validation_gate(report, root)
     add_chart_approval_recommended_answer_packet_gate(report, root)
@@ -15620,6 +21401,7 @@ def main() -> int:
     add_tax_einvoice_recommended_answer_packet_gate(report, root)
     add_tax_einvoice_recommended_answer_validation_gate(report, root)
     add_tax_einvoice_review_package_gate(report, root)
+    add_tax_einvoice_a1_public_parity_gate(report, root)
     add_taxservice_endpoint_discovery_catalog_gate(report, root)
     add_hayhashvapah_mcp_connector_catalog_gate(report, root)
     add_hayhashvapah_mcp_answer_packet_gate(report, root)
@@ -15647,9 +21429,21 @@ def main() -> int:
     add_external_source_of_record_catalog_gate(report, root)
     add_external_finance_reporting_blueprint_gate(report, root)
     add_external_file_preflight_gate(report, root)
-    add_goal_readiness_audit_packet_gate(report, root)
     add_remaining_blocker_resolution_packet_gate(report, root)
     add_remaining_blocker_evidence_intake_template_gate(report, root)
+    add_remaining_blocker_evidence_intake_validation_gate(report, root)
+    add_remaining_blocker_private_review_runbook_gate(report, root)
+    add_private_evidence_workspace_manifest_gate(report, root)
+    add_private_evidence_workspace_bootstrap_gate(report, root)
+    add_private_evidence_placement_packet_gate(report, root)
+    add_private_review_receipt_contract_gate(report, root)
+    add_private_review_receipt_template_gate(report, root)
+    add_armosphera_private_preflight_receipt_bridge_gate(report, root)
+    add_private_review_receipt_validation_gate(report, root)
+    add_goal_readiness_audit_packet_gate(report, root)
+    add_objective_completion_gap_audit_gate(report, root)
+    add_production_cutover_rehearsal_packet_gate(report, root)
+    add_goal_recommended_answer_synthesis_gate(report, root)
 
     if args.json_out:
         args.json_out.parent.mkdir(parents=True, exist_ok=True)

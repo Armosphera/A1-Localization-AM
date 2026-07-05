@@ -12,6 +12,9 @@
                     <field name="import_mode"/>
                     <field name="source_of_record_role"/>
                     <field name="freshness_status"/>
+                    <field name="current_dataset_owner"/>
+                    <field name="current_dataset_receipt_status"/>
+                    <field name="current_dataset_next_action_code"/>
                     <field name="latest_published_period_end"/>
                     <field name="next_expected_import_date"/>
                     <field name="allow_odoo_journal_posting"/>
@@ -45,6 +48,14 @@
                                 type="object"
                                 string="Import TB/GL Pair"
                                 invisible="import_mode != 'both'"/>
+                        <button name="action_open_current_dataset_canonical_export_request"
+                                type="object"
+                                string="Current Export Request"
+                                invisible="not current_dataset_owner"/>
+                        <button name="action_open_current_dataset_private_export_receipt"
+                                type="object"
+                                string="Current Private Receipt"
+                                invisible="not current_dataset_owner"/>
                     </header>
                     <sheet>
                         <group>
@@ -74,6 +85,26 @@
                                 <field name="next_expected_import_date" readonly="1"/>
                                 <field name="freshness_message" readonly="1"/>
                             </group>
+                        </group>
+                        <group string="Selected Current Dataset">
+                            <group>
+                                <field name="current_dataset_owner" readonly="1"/>
+                                <field name="current_dataset_description" readonly="1"/>
+                                <field name="current_dataset_receipt_status" readonly="1"/>
+                                <field name="current_dataset_next_action_code" readonly="1"/>
+                                <field name="current_dataset_private_evidence_location" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="current_dataset_required_file_count" readonly="1"/>
+                                <field name="current_dataset_supplied_file_count" readonly="1"/>
+                                <field name="current_dataset_missing_file_count" readonly="1"/>
+                                <field name="current_dataset_ready_for_guarded_import_review" readonly="1"/>
+                                <field name="current_dataset_can_clear_freshness_gate" readonly="1"/>
+                                <field name="current_dataset_can_post_journals" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="Selected Current Dataset Safety">
+                            <field name="current_dataset_safety_message" nolabel="1" readonly="1"/>
                         </group>
                         <group>
                             <field name="notes"/>
@@ -618,6 +649,10 @@
                     <field name="source_family"/>
                     <field name="import_mode"/>
                     <field name="receipt_status"/>
+                    <field name="private_evidence_directory_status"/>
+                    <field name="private_evidence_directory_file_count"/>
+                    <field name="canonical_trial_balance_candidate_count"/>
+                    <field name="canonical_general_ledger_candidate_count"/>
                     <field name="supplied_file_count"/>
                     <field name="missing_file_count"/>
                     <field name="header_ready_count"/>
@@ -723,6 +758,22 @@
                                 </list>
                             </field>
                         </group>
+                        <group string="Private Drop Directory">
+                            <group>
+                                <field name="private_evidence_directory_status"/>
+                                <field name="private_evidence_directory_next_action_code"/>
+                                <field name="private_evidence_directory_exists"/>
+                                <field name="private_evidence_directory_is_directory"/>
+                                <field name="private_evidence_directory_gitignored"/>
+                            </group>
+                            <group>
+                                <field name="private_evidence_directory_file_count"/>
+                                <field name="canonical_trial_balance_candidate_count"/>
+                                <field name="canonical_general_ledger_candidate_count"/>
+                                <field name="canonical_pair_candidate_ready"/>
+                                <field name="private_evidence_directory_command"/>
+                            </group>
+                        </group>
                         <group string="Handoff Paths">
                             <field name="canonical_export_request_path"/>
                             <field name="preflight_json_path"/>
@@ -769,14 +820,19 @@
                     <field name="dataset_owner"/>
                     <field name="profile_id"/>
                     <field name="receipt_status"/>
+                    <field name="private_evidence_directory_status"/>
+                    <field name="private_evidence_directory_next_action_code"/>
                     <field name="source_family"/>
                     <filter name="pending_exports" string="Pending Exports" domain="[('receipt_status', '=', 'waiting_for_private_exports')]"/>
+                    <filter name="directory_waiting_files" string="Directory Waiting Files" domain="[('private_evidence_directory_status', '=', 'waiting_for_canonical_pair_files')]"/>
+                    <filter name="directory_pair_candidates" string="Directory Pair Candidates" domain="[('canonical_pair_candidate_ready', '=', True)]"/>
                     <filter name="ready_for_review" string="Ready for Review" domain="[('can_proceed_to_guarded_import_review', '=', True)]"/>
                     <filter name="active" string="Active" domain="[('active', '=', True)]"/>
                     <group name="groupby">
                         <filter name="group_owner" string="Dataset Owner" context="{'group_by': 'dataset_owner'}"/>
                         <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
                         <filter name="group_status" string="Status" context="{'group_by': 'receipt_status'}"/>
+                        <filter name="group_directory_status" string="Directory Status" context="{'group_by': 'private_evidence_directory_status'}"/>
                         <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
                     </group>
                 </search>
@@ -942,6 +998,11 @@
                     <field name="receipt_status"/>
                     <field name="receipt_next_action_code"/>
                     <field name="pair_next_action_code"/>
+                    <field name="private_evidence_directory_status"/>
+                    <field name="private_evidence_directory_file_count"/>
+                    <field name="canonical_trial_balance_candidate_count"/>
+                    <field name="canonical_general_ledger_candidate_count"/>
+                    <field name="canonical_pair_candidate_ready"/>
                     <field name="private_file_request_count"/>
                     <field name="pending_file_request_count"/>
                     <field name="ready_file_request_count"/>
@@ -1008,6 +1069,21 @@
                                 <field name="odoo_pair_preflight_ready"/>
                             </group>
                         </group>
+                        <group string="Private Drop Directory">
+                            <group>
+                                <field name="private_evidence_directory_status"/>
+                                <field name="private_evidence_directory_next_action_code"/>
+                                <field name="private_evidence_directory_exists"/>
+                                <field name="private_evidence_directory_is_directory"/>
+                                <field name="private_evidence_directory_gitignored"/>
+                            </group>
+                            <group>
+                                <field name="private_evidence_directory_file_count"/>
+                                <field name="canonical_trial_balance_candidate_count"/>
+                                <field name="canonical_general_ledger_candidate_count"/>
+                                <field name="canonical_pair_candidate_ready"/>
+                            </group>
+                        </group>
                         <group string="Pair Readiness">
                             <group>
                                 <field name="pair_contracts_ready"/>
@@ -1064,7 +1140,11 @@
                     <field name="receipt_status"/>
                     <field name="receipt_next_action_code"/>
                     <field name="pair_next_action_code"/>
+                    <field name="private_evidence_directory_status"/>
+                    <field name="private_evidence_directory_next_action_code"/>
                     <filter name="waiting_exports" string="Waiting Exports" domain="[('receipt_next_action_code', '=', 'export_canonical_pair')]"/>
+                    <filter name="directory_waiting_files" string="Directory Waiting Files" domain="[('private_evidence_directory_status', '=', 'waiting_for_canonical_pair_files')]"/>
+                    <filter name="directory_pair_candidates" string="Directory Pair Candidates" domain="[('canonical_pair_candidate_ready', '=', True)]"/>
                     <filter name="can_preflight" string="Can Pair Preflight" domain="[('safe_to_open_pair_preflight', '=', True)]"/>
                     <filter name="can_import" string="Can Import Review" domain="[('safe_to_open_pair_import', '=', True)]"/>
                     <filter name="safe" string="Safe" domain="[('unsafe_handoff', '=', False)]"/>
@@ -1073,6 +1153,7 @@
                         <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
                         <filter name="group_receipt_action" string="Receipt Action" context="{'group_by': 'receipt_next_action_code'}"/>
                         <filter name="group_pair_action" string="Pair Action" context="{'group_by': 'pair_next_action_code'}"/>
+                        <filter name="group_directory_status" string="Directory Status" context="{'group_by': 'private_evidence_directory_status'}"/>
                     </group>
                 </search>
             </field>
@@ -1789,6 +1870,146 @@
             </field>
         </record>
 
+        <record id="external_reporting_activation_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.reporting.activation.line.list</field>
+            <field name="model">l10n_am.external.reporting.activation.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="sequence"/>
+                    <field name="gate_name"/>
+                    <field name="consumer_label"/>
+                    <field name="activation_status"/>
+                    <field name="private_evidence_bundle_id"/>
+                    <field name="private_evidence_location_template"/>
+                    <field name="source_of_record_profile_count"/>
+                    <field name="current_source_profile_count"/>
+                    <field name="reporting_ready_count"/>
+                    <field name="current_consumer_row_count"/>
+                    <field name="required_consumer_row_count"/>
+                    <field name="blocked_gate_count"/>
+                    <field name="can_activate_reporting"/>
+                    <field name="can_clear_gate_from_queue"/>
+                    <field name="production_ready"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_reporting_activation_line_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.reporting.activation.line.form</field>
+            <field name="model">l10n_am.external.reporting.activation.line</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="gate_name"/>
+                                <field name="consumer_key"/>
+                                <field name="consumer_label"/>
+                                <field name="activation_status"/>
+                                <field name="blocked_gate_count"/>
+                            </group>
+                            <group>
+                                <field name="private_evidence_bundle_id"/>
+                                <field name="private_evidence_location_template"/>
+                                <field name="required_private_evidence_count"/>
+                                <field name="private_data_required"/>
+                                <field name="owner_review_required"/>
+                            </group>
+                        </group>
+                        <group string="Readiness Counters">
+                            <group>
+                                <field name="source_profile_count"/>
+                                <field name="source_of_record_profile_count"/>
+                                <field name="current_source_profile_count"/>
+                                <field name="missing_source_profile_count"/>
+                                <field name="stale_source_profile_count"/>
+                            </group>
+                            <group>
+                                <field name="reporting_readiness_row_count"/>
+                                <field name="reporting_ready_count"/>
+                                <field name="statement_summary_line_count"/>
+                                <field name="trial_balance_report_row_count"/>
+                                <field name="general_ledger_report_row_count"/>
+                            </group>
+                        </group>
+                        <group string="Consumer Counters">
+                            <group>
+                                <field name="balance_sheet_row_count"/>
+                                <field name="profit_loss_row_count"/>
+                                <field name="balance_sheet_presentation_row_count"/>
+                                <field name="financial_analysis_metric_count"/>
+                                <field name="financial_ratio_count"/>
+                            </group>
+                            <group>
+                                <field name="financial_trend_count"/>
+                                <field name="dashboard_row_count"/>
+                                <field name="dashboard_ready_count"/>
+                                <field name="current_consumer_row_count"/>
+                                <field name="required_consumer_row_count"/>
+                            </group>
+                        </group>
+                        <group string="Safety Flags">
+                            <group>
+                                <field name="can_activate_reporting"/>
+                                <field name="can_clear_gate_from_queue"/>
+                                <field name="imports_files"/>
+                                <field name="confirms_batches"/>
+                                <field name="publishes_reports"/>
+                                <field name="posts_journals"/>
+                                <field name="creates_odoo_accounting_records"/>
+                            </group>
+                            <group>
+                                <field name="stores_private_file_paths"/>
+                                <field name="stores_private_file_names"/>
+                                <field name="stores_private_hashes"/>
+                                <field name="stores_source_rows"/>
+                                <field name="stores_amounts_or_totals"/>
+                                <field name="calls_external_services"/>
+                                <field name="calls_ai_models"/>
+                                <field name="clears_owner_gates"/>
+                                <field name="production_ready"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Required Evidence">
+                                <field name="required_private_evidence_text" nolabel="1"/>
+                            </page>
+                            <page string="Odoo Surfaces">
+                                <field name="odoo_surface_text" nolabel="1"/>
+                            </page>
+                            <page string="Next Action">
+                                <field name="next_action" nolabel="1"/>
+                            </page>
+                            <page string="Refresh Artifacts">
+                                <field name="public_refresh_artifact_text" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_reporting_activation_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.reporting.activation.line.search</field>
+            <field name="model">l10n_am.external.reporting.activation.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="gate_name"/>
+                    <field name="consumer_key"/>
+                    <field name="consumer_label"/>
+                    <field name="activation_status"/>
+                    <filter name="waiting_current_tb_gl" string="Waiting Current TB/GL" domain="[('activation_status', '=', 'waiting_for_current_tb_gl')]"/>
+                    <filter name="blocked" string="Blocked" domain="[('blocked_gate_count', '&gt;', 0)]"/>
+                    <filter name="ready_for_activation" string="Ready for Activation" domain="[('can_activate_reporting', '=', True)]"/>
+                    <filter name="safe_flags" string="No Unsafe Flags" domain="[('imports_files', '=', False), ('posts_journals', '=', False), ('clears_owner_gates', '=', False)]"/>
+                    <group name="groupby">
+                        <filter name="group_status" string="Activation Status" context="{'group_by': 'activation_status'}"/>
+                        <filter name="group_consumer" string="Consumer" context="{'group_by': 'consumer_key'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
         <record id="external_daily_import_checklist_line_list" model="ir.ui.view">
             <field name="name">l10n_am.external.daily.import.checklist.line.list</field>
             <field name="model">l10n_am.external.daily.import.checklist.line</field>
@@ -1984,6 +2205,152 @@
                         <filter name="group_action" string="Next Action" context="{'group_by': 'next_action_code'}"/>
                         <filter name="group_freshness" string="Freshness" context="{'group_by': 'freshness_status'}"/>
                         <filter name="group_reporting" string="Reporting Readiness" context="{'group_by': 'reporting_readiness_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="external_daily_import_sla_line_list" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.import.sla.line.list</field>
+            <field name="model">l10n_am.external.daily.import.sla.line</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="profile_id"/>
+                    <field name="company_id"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="expected_import_frequency"/>
+                    <field name="sla_status"/>
+                    <field name="import_due_today"/>
+                    <field name="days_overdue"/>
+                    <field name="next_expected_import_date"/>
+                    <field name="freshness_status"/>
+                    <field name="reporting_readiness_status"/>
+                    <field name="reporting_ready"/>
+                    <field name="runbook_next_action_code"/>
+                    <field name="safe_to_import"/>
+                    <field name="adapter_row_count"/>
+                    <field name="manual_upload_ready_count"/>
+                    <field name="collect_answers_adapter_count"/>
+                    <field name="pair_waiting_private_export_count"/>
+                    <field name="published_pair_ready_count"/>
+                    <field name="posts_journals"/>
+                    <field name="sla_message"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="external_daily_import_sla_line_form" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.import.sla.line.form</field>
+            <field name="model">l10n_am.external.daily.import.sla.line</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <header>
+                        <button name="action_open_runbook"
+                                type="object"
+                                string="Open Runbook"/>
+                        <button name="action_open_adapter_queue"
+                                type="object"
+                                string="Open Adapter Queue"/>
+                        <button name="action_open_pair_readiness"
+                                type="object"
+                                string="Open Pair Readiness"
+                                invisible="not pair_row_count"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="profile_id"/>
+                                <field name="source_name"/>
+                                <field name="company_id"/>
+                                <field name="source_family"/>
+                                <field name="import_mode"/>
+                                <field name="source_of_record_role"/>
+                                <field name="expected_import_frequency"/>
+                                <field name="daily_schedule_active"/>
+                            </group>
+                            <group>
+                                <field name="sla_status"/>
+                                <field name="sla_message"/>
+                                <field name="import_due_today"/>
+                                <field name="days_overdue"/>
+                                <field name="safe_to_import"/>
+                            </group>
+                        </group>
+                        <group string="Freshness And Reporting">
+                            <group>
+                                <field name="latest_published_period_end"/>
+                                <field name="latest_published_at"/>
+                                <field name="next_expected_import_date"/>
+                                <field name="freshness_status"/>
+                                <field name="source_of_record_ready"/>
+                            </group>
+                            <group>
+                                <field name="reporting_readiness_status"/>
+                                <field name="reporting_ready"/>
+                                <field name="runbook_next_action_code"/>
+                                <field name="runbook_next_action_message"/>
+                            </group>
+                        </group>
+                        <group string="Source And Adapter Coverage">
+                            <group>
+                                <field name="source_intake_count"/>
+                                <field name="ready_source_intake_count"/>
+                                <field name="adapter_row_count"/>
+                                <field name="manual_upload_ready_count"/>
+                                <field name="collect_answers_adapter_count"/>
+                                <field name="unsafe_adapter_count"/>
+                            </group>
+                            <group>
+                                <field name="pair_row_count"/>
+                                <field name="pair_waiting_private_export_count"/>
+                                <field name="pair_preflight_ready_count"/>
+                                <field name="pair_import_ready_count"/>
+                                <field name="published_pair_ready_count"/>
+                            </group>
+                        </group>
+                        <group string="Safety">
+                            <field name="external_source_only"/>
+                            <field name="imports_files"/>
+                            <field name="creates_import_runs"/>
+                            <field name="confirms_batches"/>
+                            <field name="publishes_reports"/>
+                            <field name="posts_journals"/>
+                            <field name="calls_external_services"/>
+                            <field name="stores_credentials"/>
+                            <field name="clears_freshness_gate"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="external_daily_import_sla_line_search" model="ir.ui.view">
+            <field name="name">l10n_am.external.daily.import.sla.line.search</field>
+            <field name="model">l10n_am.external.daily.import.sla.line</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="profile_id"/>
+                    <field name="source_family"/>
+                    <field name="import_mode"/>
+                    <field name="sla_status"/>
+                    <field name="runbook_next_action_code"/>
+                    <field name="freshness_status"/>
+                    <field name="reporting_readiness_status"/>
+                    <filter name="due_today" string="Due Today" domain="[('import_due_today', '=', True)]"/>
+                    <filter name="overdue" string="Overdue" domain="[('days_overdue', '&gt;', 0)]"/>
+                    <filter name="collect_answers" string="Collect Answers" domain="[('sla_status', '=', 'collect_answers')]"/>
+                    <filter name="owner_review" string="Owner Review" domain="[('sla_status', '=', 'owner_review')]"/>
+                    <filter name="first_import" string="First Import" domain="[('sla_status', '=', 'first_import_waiting')]"/>
+                    <filter name="refresh_due" string="Refresh Due" domain="[('sla_status', '=', 'refresh_due')]"/>
+                    <filter name="reporting_ready" string="Reporting Ready" domain="[('sla_status', '=', 'reporting_ready')]"/>
+                    <filter name="unsafe" string="Unsafe" domain="['|', ('sla_status', '=', 'unsafe_configuration'), ('unsafe_adapter_count', '&gt;', 0)]"/>
+                    <group name="groupby">
+                        <filter name="group_profile" string="Profile" context="{'group_by': 'profile_id'}"/>
+                        <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
+                        <filter name="group_sla_status" string="SLA Status" context="{'group_by': 'sla_status'}"/>
+                        <filter name="group_freshness" string="Freshness" context="{'group_by': 'freshness_status'}"/>
+                        <filter name="group_reporting" string="Reporting" context="{'group_by': 'reporting_readiness_status'}"/>
                     </group>
                 </search>
             </field>
@@ -2230,6 +2597,11 @@
                     <field name="latest_private_export_receipt_id"/>
                     <field name="private_receipt_status"/>
                     <field name="private_receipt_next_action_code"/>
+                    <field name="private_evidence_directory_status"/>
+                    <field name="private_evidence_directory_file_count"/>
+                    <field name="canonical_trial_balance_candidate_count"/>
+                    <field name="canonical_general_ledger_candidate_count"/>
+                    <field name="canonical_pair_candidate_ready"/>
                     <field name="private_export_pair_ready"/>
                     <field name="odoo_pair_preflight_ready"/>
                     <field name="private_review_batch_count"/>
@@ -2317,6 +2689,21 @@
                                 <field name="private_review_batch_count"/>
                             </group>
                         </group>
+                        <group string="Private Drop Directory">
+                            <group>
+                                <field name="private_evidence_directory_status"/>
+                                <field name="private_evidence_directory_next_action_code"/>
+                                <field name="private_evidence_directory_exists"/>
+                                <field name="private_evidence_directory_is_directory"/>
+                                <field name="private_evidence_directory_gitignored"/>
+                            </group>
+                            <group>
+                                <field name="private_evidence_directory_file_count"/>
+                                <field name="canonical_trial_balance_candidate_count"/>
+                                <field name="canonical_general_ledger_candidate_count"/>
+                                <field name="canonical_pair_candidate_ready"/>
+                            </group>
+                        </group>
                         <group string="Published TB/GL Pair">
                             <group>
                                 <field name="latest_trial_balance_batch_id"/>
@@ -2367,6 +2754,8 @@
                     <field name="pair_next_action_code"/>
                     <field name="private_receipt_status"/>
                     <field name="private_receipt_next_action_code"/>
+                    <field name="private_evidence_directory_status"/>
+                    <field name="private_evidence_directory_next_action_code"/>
                     <field name="published_pair_status"/>
                     <field name="freshness_status"/>
                     <field name="reporting_readiness_status"/>
@@ -2377,6 +2766,8 @@
                     <filter name="published_pair_missing" string="Published Pair Needs Review" domain="[('published_pair_status', '!=', 'ready')]"/>
                     <filter name="private_receipt" string="Has Private Receipt" domain="[('latest_private_export_receipt_id', '!=', False)]"/>
                     <filter name="waiting_private_exports" string="Waiting Private Exports" domain="[('private_receipt_next_action_code', '=', 'export_canonical_pair')]"/>
+                    <filter name="directory_waiting_files" string="Directory Waiting Files" domain="[('private_evidence_directory_status', '=', 'waiting_for_canonical_pair_files')]"/>
+                    <filter name="directory_pair_candidates" string="Directory Pair Candidates" domain="[('canonical_pair_candidate_ready', '=', True)]"/>
                     <filter name="run_pair_preflight" string="Run Pair Preflight" domain="[('pair_next_action_code', '=', 'run_pair_preflight')]"/>
                     <filter name="guarded_import" string="Guarded Import" domain="[('pair_next_action_code', '=', 'run_guarded_pair_import')]"/>
                     <filter name="safe_flags" string="No Unsafe Flags" domain="[('automatic_fetch_enabled', '=', False), ('network_fetch_attempted', '=', False), ('stores_credentials', '=', False), ('posts_journals', '=', False)]"/>
@@ -2385,6 +2776,7 @@
                         <filter name="group_family" string="Source Family" context="{'group_by': 'source_family'}"/>
                         <filter name="group_next_action" string="Pair Next Action" context="{'group_by': 'pair_next_action_code'}"/>
                         <filter name="group_private_receipt" string="Private Receipt Status" context="{'group_by': 'private_receipt_status'}"/>
+                        <filter name="group_directory_status" string="Directory Status" context="{'group_by': 'private_evidence_directory_status'}"/>
                         <filter name="group_published_pair" string="Published Pair Status" context="{'group_by': 'published_pair_status'}"/>
                         <filter name="group_reporting" string="Reporting Readiness" context="{'group_by': 'reporting_readiness_status'}"/>
                     </group>
@@ -2813,6 +3205,13 @@
             <field name="search_view_id" ref="external_reporting_readiness_line_search"/>
         </record>
 
+        <record id="external_reporting_activation_line_action" model="ir.actions.act_window">
+            <field name="name">Reporting Activation Queue</field>
+            <field name="res_model">l10n_am.external.reporting.activation.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_reporting_activation_line_search"/>
+        </record>
+
         <record id="external_daily_import_checklist_line_action" model="ir.actions.act_window">
             <field name="name">Daily Import Checklist</field>
             <field name="res_model">l10n_am.external.daily.import.checklist.line</field>
@@ -2825,6 +3224,13 @@
             <field name="res_model">l10n_am.external.daily.import.runbook.line</field>
             <field name="view_mode">list,form</field>
             <field name="search_view_id" ref="external_daily_import_runbook_line_search"/>
+        </record>
+
+        <record id="external_daily_import_sla_line_action" model="ir.actions.act_window">
+            <field name="name">Daily Import SLA Queue</field>
+            <field name="res_model">l10n_am.external.daily.import.sla.line</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="external_daily_import_sla_line_search"/>
         </record>
 
         <record id="external_adapter_contract_action" model="ir.actions.act_window">
@@ -3020,12 +3426,24 @@
                   action="external_reporting_readiness_line_action"
                   groups="account.group_account_readonly"
                   sequence="43"/>
+        <menuitem id="external_reporting_activation_line_menu"
+                  name="Reporting Activation Queue"
+                  parent="external_finance_menu"
+                  action="external_reporting_activation_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="43"/>
         <menuitem id="external_daily_import_runbook_line_menu"
                   name="Daily Import Runbook"
                   parent="external_finance_menu"
                   action="external_daily_import_runbook_line_action"
                   groups="account.group_account_readonly"
                   sequence="44"/>
+        <menuitem id="external_daily_import_sla_line_menu"
+                  name="Daily Import SLA Queue"
+                  parent="external_finance_menu"
+                  action="external_daily_import_sla_line_action"
+                  groups="account.group_account_readonly"
+                  sequence="45"/>
         <menuitem id="external_adapter_contract_menu"
                   name="Source Adapter Contracts"
                   parent="external_finance_menu"

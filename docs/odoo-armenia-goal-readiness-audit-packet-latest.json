@@ -1,7 +1,7 @@
 {
   "schema": "odoo_armenia_goal_readiness_audit_packet.v1",
-  "generated_at": "2026-07-04T19:52:48.203810+00:00",
-  "source_sync_generated_at": "2026-07-04T19:52:19.415950+00:00",
+  "generated_at": "2026-07-05T05:19:35.948057+00:00",
+  "source_sync_generated_at": "2026-07-05T05:19:13.996672+00:00",
   "source_sync_overall": "development_ready_blocked_by_owner_gates",
   "audit_status": "development_ready_with_owner_private_data_blockers",
   "production_status": "blocked_pending_accountant_cpa_and_current_armosphera_tb_gl",
@@ -16,6 +16,17 @@
     "tax_blocker_count": 1,
     "external_data_blocker_count": 7,
     "operator_recommended_answers_ready": true,
+    "private_review_runbook_ready": true,
+    "private_evidence_workspace_manifest_ready": true,
+    "private_evidence_workspace_bootstrap_ready": true,
+    "private_evidence_placement_packet_ready": true,
+    "private_review_receipt_contract_ready": true,
+    "private_review_receipt_template_ready": true,
+    "private_review_receipt_validation_ready": true,
+    "operator_private_review_receipt_status_ready": true,
+    "hayhashvapah_github_live_discovery_ready": true,
+    "chart_a1_public_parity_ready": true,
+    "tax_einvoice_a1_public_parity_ready": true,
     "upstream_19_synced": true,
     "production_ready": false
   },
@@ -90,7 +101,7 @@
       "key": "armenian_numbered_chart",
       "label": "Armenian numbered Chart of Accounts replacement",
       "status": "development_ready",
-      "objective_coverage": "Provides the numbered Armenian chart, required account/tax coverage, chart-load proof, and a no-write accountant review packet.",
+      "objective_coverage": "Provides the numbered Armenian chart, required account/tax coverage, chart-load proof, a no-write accountant review packet, and public A1 lineage parity evidence.",
       "production_dependency": "Licensed accountant/CPA approval is still required.",
       "gates": [
         {
@@ -114,12 +125,17 @@
           "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_chart_replacement_review_package.v1, review=pass, production=blocked_pending_accountant_review, accounts=92, groups=24, tax_groups=4, taxes=4, fiscal_positions=2, required_accounts=10/10, required_taxes=2/2, hy_names=92/92, blockers=2, safety=True, path=odoo-armenia-chart-replacement-review-package-latest.json"
         },
         {
+          "name": "chart_a1_public_parity_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_chart_a1_public_parity.v1, review=review_ready_not_accountant_approved, production=blocked_pending_accountant_review, local_accounts=92, public_codes=623, parent_overlap=63/84, rows_with_public_parent=70/92, missing_local_parents=21, covered_public_classes=8/9, local_profile=True, source_metadata=True, safety=True, path=odoo-armenia-chart-a1-public-parity-latest.json"
+        },
+        {
           "name": "chart_approval_recommended_answer_validation_gate",
           "status": "pass",
           "detail": "exists=True, disk_matches_shape=True, status=ready_for_review, answered=7/7, accountant_ready=True, source_review=False, source_apply=False, production_ready=False, safety=True, path=odoo-armenia-chart-approval-recommended-answer-validation-latest.json"
         }
       ],
-      "pass_count": 5,
+      "pass_count": 6,
       "blocked_count": 0,
       "fail_count": 0,
       "missing_count": 0
@@ -252,7 +268,7 @@
       "key": "hayhashvapah_taxservice_connector",
       "label": "HayHashvapah MCP/TaxService e-invoice connector plan",
       "status": "development_ready",
-      "objective_coverage": "Provides disabled/no-call connector contracts, endpoint discovery, answer-preview evidence, API-adapter review surfaces, and TaxService safety gates.",
+      "objective_coverage": "Provides disabled/no-call connector contracts, endpoint discovery, answer-preview evidence, API-adapter review surfaces, public A1 VAT/e-invoice parity, and TaxService safety gates.",
       "production_dependency": "Exact MCP/runtime API contract, credentials, sandbox/SRC review, and live approval remain required.",
       "gates": [
         {
@@ -263,7 +279,7 @@
         {
           "name": "hayhashvapah_mcp_connector_catalog_gate",
           "status": "pass",
-          "detail": "exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_or_api_adapter_contract, references=6, fiscal_source_repo=True, mcp_server_repo=False, owner_reported_mcp=True, github_auth=Armosphera, samstep74_repos=10, armosphere_repos=20, armosphere_private=8, private_app=True, private_app_mcp=False, private_app_tree_paths=302, private_app_mcp_hits=0, suite_app_ref=Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1, suite_app_path=apps/hayhashvapah, suite_hh_paths=27, connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, connector_vault_paths=56/0, platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, platform_max_paths=2/0/0, api_adapter=blocked_pending_http_api_adapter_contract_review, api_transport=http_api, api_calls=False, api_taxservice=False, api_tree_paths=302, api_mcp_hits=0, api_connector_vault=metadata_review_only, api_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, api_endpoint_contracts=14, api_endpoint_table=14, api_endpoint_dry_run=8, api_endpoint_blocked=4, api_dry_run_review=local_payload_endpoint_contract_review_ready, api_dry_run_model=l10n_am.einvoice.api.dry.run.review, api_dry_run_default_endpoints=8, api_dry_run_calls=False/False, api_dry_run_taxservice=False, api_dry_run_response_body=False, api_contract_review=ready_for_owner_review_when_dry_run_ready, api_contract_model=l10n_am.einvoice.api.adapter.contract.review, api_contract_suite_path=apps/hayhashvapah, api_contract_calls=False/False, api_contract_mcp_server=False, api_contract_taxservice=False, api_contract_response_body=False, api_contract_clears_gates=False, api_contract_connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, api_contract_connector_vault_oauth=False, api_contract_connector_vault_live_calls=False, api_contract_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, exact_mcp_repo_required=True, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, api_adapter_model=True, api_adapter_views=True, api_adapter_seed=1, api_adapter_no_call=True, api_adapter_tests=True, api_endpoint_model=True, api_endpoint_views=True, api_endpoint_seed=14, api_endpoint_no_call=True, api_endpoint_readonly_access=True, api_endpoint_tests=True, api_dry_run_model_present=True, api_dry_run_views=True, api_dry_run_access=True, api_dry_run_no_call=True, api_dry_run_safety_fields=14, api_dry_run_tests=True, api_contract_model_present=True, api_contract_views=True, api_contract_access=True, api_contract_no_call=True, api_contract_safety_fields=24, api_contract_tests=True, tool_contract_model=True, seeded_tool_contracts=6, answer_preview_model=True, answer_preview_wizard=True, answer_preview_safety_fields=18, answer_preview_no_body_guard=True, tool_schema_guard=True, payload_tool_contract=True, source_fields=True, payload_source_lineage=True, private_source_fields=True, payload_private_lineage=True, platform_fields=True, platform_views=True, platform_tests=True, payload_platform_lineage=True, payload_contract=True, focused_tests=True, answer_preview_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json"
+          "detail": "exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_or_api_adapter_contract, references=6, fiscal_source_repo=True, mcp_server_repo=False, owner_reported_mcp=True, github_auth=Armosphera, samstep74_repos=10, armosphere_repos=20, armosphere_private=8, private_app=True, private_app_mcp=False, private_app_tree_paths=302, private_app_mcp_hits=0, suite_app_ref=Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1, suite_app_path=apps/hayhashvapah, suite_hh_paths=28, connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, connector_vault_paths=56/0, platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, platform_max_paths=2/0/0, api_adapter=blocked_pending_http_api_adapter_contract_review, api_transport=http_api, api_calls=False, api_taxservice=False, api_tree_paths=302, api_mcp_hits=0, api_connector_vault=metadata_review_only, api_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, api_endpoint_contracts=14, api_endpoint_table=14, api_endpoint_dry_run=8, api_endpoint_blocked=4, api_dry_run_review=local_payload_endpoint_contract_review_ready, api_dry_run_model=l10n_am.einvoice.api.dry.run.review, api_dry_run_default_endpoints=8, api_dry_run_calls=False/False, api_dry_run_taxservice=False, api_dry_run_response_body=False, api_contract_review=ready_for_owner_review_when_dry_run_ready, api_contract_model=l10n_am.einvoice.api.adapter.contract.review, api_contract_suite_path=apps/hayhashvapah, api_contract_calls=False/False, api_contract_mcp_server=False, api_contract_taxservice=False, api_contract_response_body=False, api_contract_clears_gates=False, api_contract_connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, api_contract_connector_vault_oauth=False, api_contract_connector_vault_live_calls=False, api_contract_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, exact_mcp_repo_required=True, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, api_adapter_model=True, api_adapter_views=True, api_adapter_seed=1, api_adapter_no_call=True, api_adapter_tests=True, api_endpoint_model=True, api_endpoint_views=True, api_endpoint_seed=14, api_endpoint_no_call=True, api_endpoint_readonly_access=True, api_endpoint_tests=True, api_dry_run_model_present=True, api_dry_run_views=True, api_dry_run_access=True, api_dry_run_no_call=True, api_dry_run_safety_fields=14, api_dry_run_tests=True, api_contract_model_present=True, api_contract_views=True, api_contract_access=True, api_contract_no_call=True, api_contract_safety_fields=24, api_contract_tests=True, tool_contract_model=True, seeded_tool_contracts=6, answer_preview_model=True, answer_preview_wizard=True, answer_preview_safety_fields=18, answer_preview_no_body_guard=True, tool_schema_guard=True, payload_tool_contract=True, source_fields=True, payload_source_lineage=True, private_source_fields=True, payload_private_lineage=True, platform_fields=True, platform_views=True, platform_tests=True, payload_platform_lineage=True, payload_contract=True, focused_tests=True, answer_preview_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json"
         },
         {
           "name": "hayhashvapah_mcp_recommended_answer_validation_gate",
@@ -273,15 +289,20 @@
         {
           "name": "einvoice_hayhashvapah_mcp_contract_gate",
           "status": "pass",
-          "detail": "profile_models=1, tool_contract_models=1, request_models=1, answer_preview_models=1, answer_preview_wizard_models=1, api_adapter_models=1, api_endpoint_models=1, api_dry_run_models=1, api_contract_review_models=1, request_safety_fields=6, answer_preview_safety_fields=18, profile_github_fields=9, api_adapter_discovery_fields=17, api_endpoint_safety_fields=13, api_dry_run_safety_fields=18, api_contract_review_safety_fields=33, profiles=1, active_profiles=1, disabled_or_dry_run_profiles=1, unsafe_profiles=0, fiscal_source_repo_profiles=1, exact_repo_profiles=0, profile_github_rows=1, api_adapter_rows=1, safe_api_adapter_rows=1, unsafe_api_adapter_rows=0, api_endpoint_rows=14, safe_api_endpoint_rows=14, unsafe_api_endpoint_rows=0, dry_run_api_endpoint_rows=8, blocked_api_endpoint_rows=4, expected_api_endpoint_routes=14, api_dry_run_reviews=0, ready_api_dry_run_reviews=0, blocked_api_dry_run_reviews=0, safe_endpoint_api_dry_run_reviews=0, stored_body_api_dry_run_reviews=0, unsafe_api_dry_run_reviews=0, api_contract_reviews=0, ready_api_contract_reviews=0, blocked_api_contract_reviews=0, suite_evidence_api_contract_reviews=0, connector_vault_api_contract_reviews=0, stored_body_api_contract_reviews=0, unsafe_api_contract_reviews=0, tool_contracts=6, active_tool_contracts=6, disabled_tool_contracts=6, production_only_tool_contracts=3, taxservice_domain_tool_contracts=3, schema_backed_tool_contracts=6, unsafe_tool_contracts=0, answer_previews=1, contract_ready_previews=1, dry_run_ready_previews=0, sandbox_ready_previews=0, live_ready_previews=0, rejected_previews=0, stored_body_previews=0, unsafe_previews=0, requests=0, prepared_requests=0, payload_rows=0, unblocked_requests=0, attempted_or_secret_requests=0, actions=9, views=21, safe_access_rules=6, preview_safe_access_rules=2, endpoint_readonly_access_rules=1"
+          "detail": "profile_models=1, tool_contract_models=1, request_models=1, answer_preview_models=1, answer_preview_wizard_models=1, api_adapter_models=1, api_endpoint_models=1, api_dry_run_models=1, api_contract_review_models=1, request_safety_fields=6, answer_preview_safety_fields=18, profile_github_fields=9, api_adapter_discovery_fields=17, api_adapter_runtime_fields=10, api_endpoint_safety_fields=13, api_dry_run_safety_fields=18, api_contract_review_safety_fields=33, profiles=1, active_profiles=1, disabled_or_dry_run_profiles=1, unsafe_profiles=0, fiscal_source_repo_profiles=1, exact_repo_profiles=0, profile_github_rows=1, api_adapter_rows=1, safe_api_adapter_rows=1, runtime_api_adapter_rows=1, unsafe_api_adapter_rows=0, api_endpoint_rows=14, safe_api_endpoint_rows=14, unsafe_api_endpoint_rows=0, dry_run_api_endpoint_rows=8, blocked_api_endpoint_rows=4, expected_api_endpoint_routes=14, api_dry_run_reviews=0, ready_api_dry_run_reviews=0, blocked_api_dry_run_reviews=0, safe_endpoint_api_dry_run_reviews=0, stored_body_api_dry_run_reviews=0, unsafe_api_dry_run_reviews=0, api_contract_reviews=0, ready_api_contract_reviews=0, blocked_api_contract_reviews=0, suite_evidence_api_contract_reviews=0, connector_vault_api_contract_reviews=0, stored_body_api_contract_reviews=0, unsafe_api_contract_reviews=0, private_github_queue_models=1, private_github_queue_fields=38, private_github_queue_rows=8, private_github_visible=5, private_github_unresolved_mcp=1, private_github_private_app=1, private_github_suite=1, private_github_connector_vault=1, private_github_platform=1, private_github_endpoint_catalog=1, private_github_tool_catalog=1, private_github_answer_status=1, private_github_unsafe=0, private_github_production_ready=0, private_github_views=3, private_github_actions=1, private_github_readonly=1, tool_contracts=6, active_tool_contracts=6, disabled_tool_contracts=6, production_only_tool_contracts=3, taxservice_domain_tool_contracts=3, schema_backed_tool_contracts=6, unsafe_tool_contracts=0, answer_previews=1, contract_ready_previews=1, dry_run_ready_previews=0, sandbox_ready_previews=0, live_ready_previews=0, rejected_previews=0, stored_body_previews=0, unsafe_previews=0, requests=0, prepared_requests=0, payload_rows=0, unblocked_requests=0, attempted_or_secret_requests=0, actions=9, views=21, safe_access_rules=6, preview_safe_access_rules=2, endpoint_readonly_access_rules=1"
         },
         {
           "name": "tax_einvoice_review_package_gate",
           "status": "pass",
           "detail": "exists=True, disk_matches_shape=True, safety=True, review=pass, production=blocked_pending_cpa_src_review, mappings=11, vat/profit/employee=6/4/1, metadata_only=11, needs_review=11, tax_return_audit_only=True, einvoice_local_only=True, answers=0/9, blockers=6, path=odoo-armenia-tax-einvoice-review-package-latest.json"
+        },
+        {
+          "name": "tax_einvoice_a1_public_parity_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_tax_einvoice_a1_public_parity.v1, review=review_ready_not_cpa_src_approved, production=blocked_pending_cpa_src_review, public_files=2, tests=7, vat_lines=6/9, vat_missing=3, einvoice_fields=10/13, einvoice_review=3, rates=2/2, mappings=11, approved=0, local_profile=True, source_metadata=True, safety=True, path=odoo-armenia-tax-einvoice-a1-public-parity-latest.json"
         }
       ],
-      "pass_count": 5,
+      "pass_count": 6,
       "blocked_count": 0,
       "fail_count": 0,
       "missing_count": 0
@@ -290,7 +311,7 @@
       "key": "github_product_research",
       "label": "SamStep74/Armosphera GitHub product research",
       "status": "development_ready",
-      "objective_coverage": "Records live GitHub product research and turns it into localization fine-tuning and parity-test recommendations without importing private code.",
+      "objective_coverage": "Records GitHub product research plus a current authenticated private-repo discovery snapshot, then turns it into localization fine-tuning and parity-test recommendations without importing private code.",
       "production_dependency": "License/owner review remains required before copying code or enabling runtime connectors.",
       "gates": [
         {
@@ -299,9 +320,14 @@
           "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_github_product_research_catalog.v1, repos=30, public=22, private_metadata=8, families=9, recommendations=13, high_priority=9, owner_answers=7, live=30 (22/8), live_mcp_repo_hits=0, live_path_probes=5, live_mcp_path_hits=0, standalone_mcp=False, owner_reported_mcp=True, exact_mcp_repo_required=True, safety=True, path=odoo-armenia-github-product-research-catalog-latest.json"
         },
         {
+          "name": "hayhashvapah_github_live_discovery_gate",
+          "status": "pass",
+          "detail": "exists=True, schema=odoo_armenia_hayhashvapah_github_live_discovery.v1, status=metadata_refresh_complete, auth=Armosphera, visible=30 (22/8), samstep74=10, armosphera=20 private=8, direct_mcp=0/6, repo_search_mcp=0, path_probes=6/6, private_path_probes=4, mcp_paths=0, hayhash_or_invoice_paths=60, private_app_paths=302, suite_hayhash_paths=28, standalone_mcp=False, safety=True, path=odoo-armenia-hayhashvapah-github-live-discovery-latest.json"
+        },
+        {
           "name": "hayhashvapah_mcp_connector_catalog_gate",
           "status": "pass",
-          "detail": "exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_or_api_adapter_contract, references=6, fiscal_source_repo=True, mcp_server_repo=False, owner_reported_mcp=True, github_auth=Armosphera, samstep74_repos=10, armosphere_repos=20, armosphere_private=8, private_app=True, private_app_mcp=False, private_app_tree_paths=302, private_app_mcp_hits=0, suite_app_ref=Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1, suite_app_path=apps/hayhashvapah, suite_hh_paths=27, connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, connector_vault_paths=56/0, platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, platform_max_paths=2/0/0, api_adapter=blocked_pending_http_api_adapter_contract_review, api_transport=http_api, api_calls=False, api_taxservice=False, api_tree_paths=302, api_mcp_hits=0, api_connector_vault=metadata_review_only, api_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, api_endpoint_contracts=14, api_endpoint_table=14, api_endpoint_dry_run=8, api_endpoint_blocked=4, api_dry_run_review=local_payload_endpoint_contract_review_ready, api_dry_run_model=l10n_am.einvoice.api.dry.run.review, api_dry_run_default_endpoints=8, api_dry_run_calls=False/False, api_dry_run_taxservice=False, api_dry_run_response_body=False, api_contract_review=ready_for_owner_review_when_dry_run_ready, api_contract_model=l10n_am.einvoice.api.adapter.contract.review, api_contract_suite_path=apps/hayhashvapah, api_contract_calls=False/False, api_contract_mcp_server=False, api_contract_taxservice=False, api_contract_response_body=False, api_contract_clears_gates=False, api_contract_connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, api_contract_connector_vault_oauth=False, api_contract_connector_vault_live_calls=False, api_contract_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, exact_mcp_repo_required=True, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, api_adapter_model=True, api_adapter_views=True, api_adapter_seed=1, api_adapter_no_call=True, api_adapter_tests=True, api_endpoint_model=True, api_endpoint_views=True, api_endpoint_seed=14, api_endpoint_no_call=True, api_endpoint_readonly_access=True, api_endpoint_tests=True, api_dry_run_model_present=True, api_dry_run_views=True, api_dry_run_access=True, api_dry_run_no_call=True, api_dry_run_safety_fields=14, api_dry_run_tests=True, api_contract_model_present=True, api_contract_views=True, api_contract_access=True, api_contract_no_call=True, api_contract_safety_fields=24, api_contract_tests=True, tool_contract_model=True, seeded_tool_contracts=6, answer_preview_model=True, answer_preview_wizard=True, answer_preview_safety_fields=18, answer_preview_no_body_guard=True, tool_schema_guard=True, payload_tool_contract=True, source_fields=True, payload_source_lineage=True, private_source_fields=True, payload_private_lineage=True, platform_fields=True, platform_views=True, platform_tests=True, payload_platform_lineage=True, payload_contract=True, focused_tests=True, answer_preview_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json"
+          "detail": "exists=True, disk_matches_shape=True, safety=True, catalog=pass, integration=blocked_pending_exact_mcp_or_api_adapter_contract, references=6, fiscal_source_repo=True, mcp_server_repo=False, owner_reported_mcp=True, github_auth=Armosphera, samstep74_repos=10, armosphere_repos=20, armosphere_private=8, private_app=True, private_app_mcp=False, private_app_tree_paths=302, private_app_mcp_hits=0, suite_app_ref=Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1, suite_app_path=apps/hayhashvapah, suite_hh_paths=28, connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, connector_vault_paths=56/0, platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, platform_max_paths=2/0/0, api_adapter=blocked_pending_http_api_adapter_contract_review, api_transport=http_api, api_calls=False, api_taxservice=False, api_tree_paths=302, api_mcp_hits=0, api_connector_vault=metadata_review_only, api_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, api_endpoint_contracts=14, api_endpoint_table=14, api_endpoint_dry_run=8, api_endpoint_blocked=4, api_dry_run_review=local_payload_endpoint_contract_review_ready, api_dry_run_model=l10n_am.einvoice.api.dry.run.review, api_dry_run_default_endpoints=8, api_dry_run_calls=False/False, api_dry_run_taxservice=False, api_dry_run_response_body=False, api_contract_review=ready_for_owner_review_when_dry_run_ready, api_contract_model=l10n_am.einvoice.api.adapter.contract.review, api_contract_suite_path=apps/hayhashvapah, api_contract_calls=False/False, api_contract_mcp_server=False, api_contract_taxservice=False, api_contract_response_body=False, api_contract_clears_gates=False, api_contract_connector_vault_ref=Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1, api_contract_connector_vault_oauth=False, api_contract_connector_vault_live_calls=False, api_contract_platform_max_ref=Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531, exact_mcp_repo_required=True, tools=6/6 disabled, blocked_methods=3, safety_fields=6, connector_models=True, api_adapter_model=True, api_adapter_views=True, api_adapter_seed=1, api_adapter_no_call=True, api_adapter_tests=True, api_endpoint_model=True, api_endpoint_views=True, api_endpoint_seed=14, api_endpoint_no_call=True, api_endpoint_readonly_access=True, api_endpoint_tests=True, api_dry_run_model_present=True, api_dry_run_views=True, api_dry_run_access=True, api_dry_run_no_call=True, api_dry_run_safety_fields=14, api_dry_run_tests=True, api_contract_model_present=True, api_contract_views=True, api_contract_access=True, api_contract_no_call=True, api_contract_safety_fields=24, api_contract_tests=True, tool_contract_model=True, seeded_tool_contracts=6, answer_preview_model=True, answer_preview_wizard=True, answer_preview_safety_fields=18, answer_preview_no_body_guard=True, tool_schema_guard=True, payload_tool_contract=True, source_fields=True, payload_source_lineage=True, private_source_fields=True, payload_private_lineage=True, platform_fields=True, platform_views=True, platform_tests=True, payload_platform_lineage=True, payload_contract=True, focused_tests=True, answer_preview_tests=True, network_hits=0, answers=0/9, blockers=7, path=odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json"
         },
         {
           "name": "reference_localization_catalog_gate",
@@ -309,7 +335,7 @@
           "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_reference_localization_catalog.v1, references=6/6, armenia=5/5, alignment=14/14, safety=True, path=odoo-armenia-reference-localization-catalog-latest.json"
         }
       ],
-      "pass_count": 3,
+      "pass_count": 4,
       "blocked_count": 0,
       "fail_count": 0,
       "missing_count": 0
@@ -318,7 +344,7 @@
       "key": "operator_recommended_answers",
       "label": "Recommended answers and operator evidence workflow",
       "status": "development_ready",
-      "objective_coverage": "Answers project questions on Sam's behalf with recommended no-body packets and keeps operator evidence synchronized across decision-board and handoff surfaces.",
+      "objective_coverage": "Answers project questions on Sam's behalf with recommended no-body packets and keeps operator evidence synchronized across decision-board, handoff, private-review runbook, and private evidence workspace, placement, public receipt-contract, receipt-validation, and Odoo-visible receipt-status surfaces.",
       "production_dependency": "Recommended answers are review evidence only; they do not replace regulated approvals.",
       "gates": [
         {
@@ -345,9 +371,49 @@
           "name": "focused_owner_answer_packet_coverage_gate",
           "status": "pass",
           "detail": "exists=True, disk_matches_shape=True, coverage_complete=True, covered_decisions=7/7, matched_keys=73/73, missing_decisions=0, missing_keys=0, extra_keys=0, side_effects=0/0, operator_bundle_ready=False, production_ready=False, path=odoo-armenia-focused-owner-answer-packet-coverage-latest.json"
+        },
+        {
+          "name": "remaining_blocker_private_review_runbook_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_remaining_blocker_private_review_runbook.v1, runbook=waiting_for_evidence, bundles=3, gates=9, evidence_slots=0/15, missing=15, ready_bundles=0, commands=12, odoo_surfaces=15, clearable=0, safety=True, path=odoo-armenia-remaining-blocker-private-review-runbook-latest.json"
+        },
+        {
+          "name": "private_evidence_workspace_manifest_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_private_evidence_workspace_manifest.v1, workspace=ready_for_private_workspace_handoff, bundles=3, locations=3, dirs=3/3, blocked_gates=9, evidence_slots=0/15, missing=15, ready_bundles=0, private_root_gitignored=True, allowed_metadata=8, forbidden_public=11, clearable=0, safety=True, path=odoo-armenia-private-evidence-workspace-manifest-latest.json"
+        },
+        {
+          "name": "private_evidence_workspace_bootstrap_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_private_evidence_workspace_bootstrap.v1, bootstrap=ready_for_operator_upload, targets=3, safe_targets=3, dirs=3/3, missing_dirs=0, blocked_gates=9, evidence_slots_missing=15/15, ready_bundles=0, private_root_gitignored=True, clearable=0, safety=True, path=odoo-armenia-private-evidence-workspace-bootstrap-latest.json"
+        },
+        {
+          "name": "private_evidence_placement_packet_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_private_evidence_placement_packet.v1, placement=ready_for_private_evidence_collection, bundles=3, dirs=3/3, blocked_gates=9, evidence_slots=0/15, missing=15, approval_phrases=0/3, ready_bundles=0, commands=9, odoo_surfaces=15, clearable=0, safety=True, path=odoo-armenia-private-evidence-placement-packet-latest.json"
+        },
+        {
+          "name": "private_review_receipt_contract_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_private_review_receipt_contract.v1, contract=ready_for_private_receipt_authoring, placement=ready_for_private_evidence_collection, bundles=3, gates=9, slots=15, allowed_fields=63, forbidden_fields=20, receipt_ready=0, clearable=0, safety=True, path=odoo-armenia-private-review-receipt-contract-latest.json"
+        },
+        {
+          "name": "private_review_receipt_template_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_private_review_receipt_template.v1, template=blank_template_waiting_for_private_receipts, contract=ready_for_private_receipt_authoring, receipts=3, gates=9, allowed_fields=63, filled_values=0, receipt_ready=0, clearable=0, safety=True, path=odoo-armenia-private-review-receipt-template-latest.json"
+        },
+        {
+          "name": "private_review_receipt_validation_gate",
+          "status": "pass",
+          "detail": "exists=True, disk_matches_shape=True, schema=odoo_armenia_private_review_receipt_validation.v1, validation=missing_receipt_values, receipts=3/3, gates=9, fields=0/63, missing=63, unknown=0, unsafe=0, receipt_ready=0, clearable=0, safety=True, path=odoo-armenia-private-review-receipt-validation-latest.json"
+        },
+        {
+          "name": "operator_private_review_receipt_status_gate",
+          "status": "pass",
+          "detail": "models=1, views=3, actions=1, read_only_access=1, intake_models=3, intake_views=6, intake_actions=2, intake_access=3, intakes=0, intake_lines=0, operator_intakes=0, ready_intakes=0, unsafe_intakes=0, intake_clearable=0, rows=3, expected_bundles=3, validation_routes=3, pending_routes=3, bridge_routes=1, gates=9, allowed=63, provided=63, filled=0, missing=63, unknown=0, unsafe_keys=0, receipt_ready=0, clearable=0, unsafe_rows=0, statuses=accountant_chart_approval_bundle:0/20,cpa_src_tax_and_e_invoice_approval_bundle:0/21,armosphera_current_tb_gl_bundle:0/22"
         }
       ],
-      "pass_count": 5,
+      "pass_count": 13,
       "blocked_count": 0,
       "fail_count": 0,
       "missing_count": 0
@@ -430,23 +496,29 @@
     {
       "question": "Is HayHashvapah MCP ready for runtime TaxService integration?",
       "recommended_answer": "No. Treat the available GitHub evidence as contract-review input; require exact MCP/API runtime contract, credentials policy, sandbox/SRC review, and live approval before use.",
-      "evidence": "standalone_mcp=False, exact_required=True"
+      "evidence": "catalog_standalone_mcp=False, exact_required=True, live_direct_mcp=0/6, live_mcp_paths=0, live_private_app_paths=302"
     },
     {
       "question": "Can the Armenian numbered chart be production approved now?",
       "recommended_answer": "No. Keep it as development-proven and accountant-review-ready until licensed accountant/CPA approval is recorded.",
-      "evidence": "Chart replacement review and recommended answer validation pass; chart_accountant_approval_gate remains blocked."
+      "evidence": "Chart replacement review, public A1 parity, and recommended answer validation pass; A1 parent overlap=63/84, rows_with_public_parent=70/92; chart_accountant_approval_gate remains blocked."
     },
     {
       "question": "Can tax/e-invoice production filing or submission be enabled now?",
       "recommended_answer": "No. Keep tax returns audit-only and e-invoices local/dry-run review-only until CPA/SRC approvals are complete.",
-      "evidence": "Tax/e-invoice review package passes as review evidence; tax_report_cpa_approval_gate remains blocked."
+      "evidence": "Tax/e-invoice review package and public A1 parity pass as review evidence; A1 VAT lines=6/9, e-invoice fields=10/13, rate overlap=2/2; tax_report_cpa_approval_gate remains blocked."
+    },
+    {
+      "question": "What is the next executable private-review path for the remaining blockers?",
+      "recommended_answer": "Use the remaining-blocker private review runbook, private workspace bootstrap, placement packet, receipt contract, blank receipt template, and receipt validator to route chart approval, CPA/SRC tax/e-invoice review, and Armosphera TB/GL evidence through no-write tools, private drop zones, Odoo review surfaces, and aggregate-only public receipts.",
+      "evidence": "runbook_bundles=3, command_templates=12, odoo_surfaces=15, workspace_bundles=3, workspace_locations=3, bootstrap_dirs=3/3, placement_slots_missing=15/15, placement_approval_phrases=0/3, receipt_contracts=3, receipt_allowed_fields=63, receipt_forbidden_fields=20, receipt_template_fields=63, receipt_validation_missing=63, receipt_validation_unsafe=0, workspace_gitignored=True, clearable=0/0/0/0/0/0"
     }
   ],
   "next_actions": [
     "Obtain licensed accountant/CPA chart approval or keep chart development-only.",
     "Obtain CPA/SRC approval for tax mappings, e-invoice schema/provider scope, and filing/submission policy.",
     "Export canonical Armosphera LLC trial-balance and general-ledger files, then run private preflight and guarded import review.",
+    "Use the remaining-blocker private review runbook, private evidence workspace bootstrap, placement packet, receipt contract, blank receipt template, and receipt validator to route all private evidence through the right no-write commands, private drop zones, Odoo review surfaces, and aggregate-only public receipt fields.",
     "Re-run upstream fetch, module catalog, generated packets, and full sync after any Odoo or custom-module change."
   ],
   "safety": {

@@ -2,7 +2,7 @@
 
 This add-on is the open-source fallback when Odoo Enterprise AI is unavailable.
 
-Status: 0.8.3. Carries Sam's recommended Community RAG source-policy answer into installed Odoo data as metadata-only owner approval for the four public Armenian source domains. Approved source/backend metadata can make policy packets ready without crawling, indexing, calling models, storing credentials, or mutating accounting records. Real public-domain ingestion and production use remain approval-blocked.
+Status: 0.9.0. Adds the installed read-only Community RAG Activation Queue, joining the four Armenian source-policy rows, ATE-2 embedding candidate, Armenian generation candidate, dedicated Community RAG provider policy, and synthetic RAG proof into one no-crawl/no-model-call development queue. Carries Sam's recommended Community RAG source-policy answer into installed Odoo data as metadata-only owner approval for the four public Armenian source domains. Approved source/backend metadata can make policy packets ready without crawling, indexing, calling models, storing credentials, or mutating accounting records. Real public-domain ingestion and production use remain approval-blocked.
 
 Initial policy:
 
@@ -24,6 +24,7 @@ Installed gates:
 - `AI Sources` records source approval, robots review, storage policy, crawl permission, index permission, and readiness.
 - `RAG Source Approvals` records the owner/legal/robots/storage/crawl/index checklist before any source can be promoted from metadata-only to ingestion-ready.
 - `RAG Ingestion Checklist` marks the four requested Armenian domains as recommended public sources and shows whether metadata-only owner approval has been recorded, without treating that as legal, crawl, index, storage, or production approval.
+- `Community RAG Activation Queue` shows the ordered Community RAG development path: four source-policy rows, ATE-2 embeddings, Armenian generation, Community RAG provider policy, and the synthetic proof. It keeps activation, content storage, embeddings, model calls, accounting mutation, journal posting, filing submission, and production flags false until source/legal/backend approvals are real.
 - `Record Recommended Metadata-Only Owner Approval` records Sam's approval of the four public Armenian source domains for metadata-only Community RAG planning. The same action is run during module install/update so dev databases stay synchronized with the owner answer. It leaves legal, robots/source, PII/retention, copyright/content, storage, crawl, and index gates blocked and does not apply source metadata.
 - `Backend Candidates` records Enterprise, local, Hugging Face inference, embedding, and translation candidates.
 - `tools/odoo_ai_hf_model_catalog.py` builds a metadata-only catalog for the seeded Hugging Face fallback candidates and verifies ATE-2/Tweeties model-card metadata without downloading weights or calling inference.

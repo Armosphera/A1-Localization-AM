@@ -1,6 +1,6 @@
 # Odoo Armenia HayHashvapah MCP Connector Catalog
 
-Generated: `2026-07-04T19:23:59.569519+00:00`
+Generated: `2026-07-05T04:59:16.766378+00:00`
 Schema: `odoo_armenia_hayhashvapah_mcp_connector_catalog.v1`
 Catalog status: `pass`
 Integration status: `blocked_pending_exact_mcp_or_api_adapter_contract`
@@ -15,12 +15,14 @@ Integration status: `blocked_pending_exact_mcp_or_api_adapter_contract`
 - GitHub visible repo counts: `SamStep74 visible repos: 10; Armosphera visible repos: 20 (8 private, 12 public) with current GitHub auth.`
 - Private HayHashvapah MAX app repo discovered: `true`
 - Private HayHashvapah MAX app ref: `Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e`
+- Private HayHashvapah runtime framework: `Fastify TypeScript API`
+- Private HayHashvapah runtime review status: `metadata_review_only`
 - Private app contains MCP server entrypoint: `false`
 - Private app tree path count: `302`
 - Private app MCP code-hit count: `0`
 - Private suite HayHashvapah app ref: `Armosphera/A1-Suite-Local-MAX@af8413b384299cb5292b066241dc5e7fedd6ace1`
 - Private suite HayHashvapah app path: `apps/hayhashvapah`
-- Private suite HayHashvapah app path count: `27`
+- Private suite HayHashvapah app path count: `28`
 - Connector-vault reference ref: `Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1`
 - Connector-vault integration/MCP paths: `56` / `0`
 - Platform MAX reference ref: `Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531`
@@ -65,6 +67,7 @@ Integration status: `blocked_pending_exact_mcp_or_api_adapter_contract`
 - Odoo API adapter candidate model present: `true`
 - Odoo API adapter candidate views present: `true`
 - Odoo API adapter candidate seed count: `1`
+- Odoo API adapter runtime entrypoint fields/views/tests present: `true` / `true` / `true`
 - Odoo API adapter no-call guard present: `true`
 - Odoo API adapter candidate tests present: `true`
 - Odoo API endpoint contract model present: `true`
@@ -109,7 +112,16 @@ Integration status: `blocked_pending_exact_mcp_or_api_adapter_contract`
 - Repo: [Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e](https://github.com/Armosphera/A1-SMB-HH-HY-MAX)
 - Default branch: `main`
 - Head SHA: `4f1dac9bf4763b267e07ef5a222fdff95a307d6e`
-- Discovery observed at: `2026-07-04`
+- Runtime framework: `Fastify TypeScript API`
+- Package name: `a1-smb-hh-hy-max`
+- Package manifest: `package.json`
+- Server entrypoint: `src/server.ts`
+- App factory: `src/app.ts`
+- OpenAPI docs route: `/docs`
+- Local docs URL: `http://localhost:8090/docs`
+- Dev/start commands recorded: `npm run dev` / `npm run start`
+- Runtime review status: `metadata_review_only`
+- Discovery observed at: `2026-07-05`
 - Discovery auth account: `Armosphera`
 - Discovery visible repo counts: `SamStep74 visible repos: 10; Armosphera visible repos: 20 (8 private, 12 public) with current GitHub auth.`
 - Tree path count: `302`
@@ -192,7 +204,7 @@ Private API app paths:
 ## GitHub Discovery
 
 - Owner searched: `SamStep74, Armosphera`
-- Observed at: `2026-07-04`
+- Observed at: `2026-07-05`
 - Method: `authenticated gh repo list/search/code/tree probes`
 - Auth account: `Armosphera`
 - Visible repo counts: `SamStep74 visible repos: 10; Armosphera visible repos: 20 (8 private, 12 public) with current GitHub auth.`
@@ -204,6 +216,8 @@ Private API app paths:
 - Owner-reported detail: Sam reported that HayHashvapah MCP is available on SamStep74 GitHub, then instructed Codex to search private SamStep74/Armosphera repos.
 - Private HayHashvapah app repo discovered: `true`
 - Private HayHashvapah app repo: [Armosphera/A1-SMB-HH-HY-MAX@4f1dac9bf4763b267e07ef5a222fdff95a307d6e](https://github.com/Armosphera/A1-SMB-HH-HY-MAX)
+- Private HayHashvapah app runtime: `Fastify TypeScript API` / `a1-smb-hh-hy-max`
+- Private HayHashvapah app entrypoints: `src/server.ts` / `src/app.ts` / `/docs`
 - Private HayHashvapah app contains MCP server entrypoint: `false`
 - Private HayHashvapah app tree path count: `302`
 - Private HayHashvapah app MCP code-hit count: `0`
@@ -279,7 +293,7 @@ GitHub search probes:
 - `mcp repo:Armosphera/A1-SMB-HH-HY-MAX`: `0` result(s); no explicit MCP code-search hits in the private HayHashvapah MAX app
 - `tree repo:Armosphera/A1-SMB-HH-HY-MAX (?i)mcp`: `0` result(s); direct recursive tree read found 302 blob paths and 0 MCP paths in the private HayHashvapah MAX app
 - `tree repo:Armosphera/A1-SMB-HH-HY-MAX (?i)(taxservice|tiknik|signum|einvoice|provider)`: `0` result(s); direct recursive tree read found no provider-specific source paths; README/env still expose mock/tiknik/signum provider config
-- `tree repo:Armosphera/A1-Suite-Local-MAX apps/hayhashvapah`: `27` result(s); private suite contains a HayHashvapah product app and integration routes, but no explicit MCP server path
+- `tree repo:Armosphera/A1-Suite-Local-MAX apps/hayhashvapah`: `28` result(s); private suite contains a HayHashvapah product app and integration routes, but no explicit MCP server path
 - `tree repo:Armosphera/A1-SMB-CRM-HY-MAX (?i)(integration|config-vault|oauth|provider)`: `56` result(s); private CRM MAX integration-vault/OAuth/provider-registry patterns are reference-only connector configuration evidence
 - `tree repo:Armosphera/A1-Platform-MAX (?i)(integration|product|hayhashvapah|mcp)`: `2` result(s); private platform MAX has integration/product module routes, but 0 HayHashvapah paths and 0 MCP paths
 
@@ -331,6 +345,7 @@ Relevant paths:
 | `private_hayhashvapah_api_adapter_candidate_present` | `pass` |
 | `private_hayhashvapah_api_adapter_contract_review_surface_present` | `pass` |
 | `private_hayhashvapah_api_adapter_no_call_guard_present` | `pass` |
+| `private_hayhashvapah_api_adapter_runtime_entrypoints_recorded` | `pass` |
 | `private_hayhashvapah_api_dry_run_review_surface_present` | `pass` |
 | `private_hayhashvapah_api_endpoint_contract_no_call_guard_present` | `pass` |
 | `private_hayhashvapah_api_endpoint_contract_register_present` | `pass` |

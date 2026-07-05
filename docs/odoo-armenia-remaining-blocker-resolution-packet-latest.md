@@ -1,6 +1,6 @@
 # Odoo Armenia Remaining Blocker Resolution Packet
 
-Generated: `2026-07-04T20:08:31.966643+00:00`
+Generated: `2026-07-05T05:18:46.735099+00:00`
 Schema: `odoo_armenia_remaining_blocker_resolution_packet.v1`
 Resolution status: `ready_for_operator_handoff`
 Production status: `blocked_pending_regulated_approval_and_private_tb_gl`

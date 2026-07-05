@@ -51,6 +51,16 @@
             <field name="preflight_markdown_path">docs/odoo-armenia-armosphera-private-export-preflight-latest.md</field>
             <field name="private_evidence_location">private/armosphera-llc-tb-gl/</field>
             <field name="private_preflight_command_template">python3 tools/odoo_armosphera_private_export_preflight.py --root "$ODOO_ARMENIA_ROOT" --trial-balance-file "$PRIVATE_TB_CSV" --general-ledger-file "$PRIVATE_GL_CSV" --period-start YYYY-MM-DD --period-end YYYY-MM-DD --json-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json" --markdown-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md"</field>
+            <field name="private_evidence_directory_status">waiting_for_canonical_pair_files</field>
+            <field name="private_evidence_directory_next_action_code">place_canonical_private_exports</field>
+            <field name="private_evidence_directory_exists" eval="True"/>
+            <field name="private_evidence_directory_is_directory" eval="True"/>
+            <field name="private_evidence_directory_gitignored" eval="True"/>
+            <field name="private_evidence_directory_file_count" eval="0"/>
+            <field name="canonical_trial_balance_candidate_count" eval="0"/>
+            <field name="canonical_general_ledger_candidate_count" eval="0"/>
+            <field name="canonical_pair_candidate_ready" eval="False"/>
+            <field name="private_evidence_directory_command">mkdir -p "$ODOO_ARMENIA_ROOT/private/armosphera-llc-tb-gl"</field>
             <field name="required_file_count" eval="2"/>
             <field name="supplied_file_count" eval="0"/>
             <field name="missing_file_count" eval="2"/>

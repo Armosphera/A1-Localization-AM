@@ -56,7 +56,7 @@
     "approval_status"
   ],
   "owner_notes_present": false,
-  "payload_hash": "af2ea4b74c5760d9c7d600cc3a392ffaacdeac9b94fdfb2f8752e487e05e9c2d",
+  "payload_hash": "947f1632bf87bae407ea438e028cf89dbcf6e64536a7dbd80e7b232319d0f6e2",
   "payload_path": "/Users/samvelstepanyan/Documents/Odoo Arm/docs/odoo-armenia-ai-copilot-path-answer-packet-latest.json",
   "payload_stored": false,
   "posts_journals": false,
@@ -73,6 +73,6 @@
   "title": "Choose Enterprise AI bridge or Community RAG primary path",
   "unknown_key_count": 0,
   "unknown_keys": [],
-  "validated_at": "2026-07-04T12:03:14.288579+00:00",
+  "validated_at": "2026-07-05T01:47:28.027007+00:00",
   "validation_status": "missing_answers"
 }

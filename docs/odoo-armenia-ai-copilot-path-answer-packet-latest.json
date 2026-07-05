@@ -27,7 +27,7 @@
     "ai_copilot_request_gate",
     "ai_rag_activation_gate"
   ],
-  "generated_at": "2026-07-04T12:03:14.143032+00:00",
+  "generated_at": "2026-07-05T01:47:27.958669+00:00",
   "live_evidence": {
     "ai_backends": {
       "model_calls_allowed": "2",
@@ -84,7 +84,7 @@
       "total": "2"
     },
     "ai_provider_policies": {
-      "blocked": "0",
+      "blocked": "1",
       "latest_accounting_record_mutation_allowed": "false",
       "latest_backend_policy_status": "ready_for_model_calls",
       "latest_crawl_attempted": "false",
@@ -102,7 +102,7 @@
       "query_ok": true,
       "ready_for_activation": "1",
       "ready_metadata_only": "0",
-      "total": "1"
+      "total": "2"
     },
     "ai_rag_pipeline_proof": {
       "latest_account_move_count_delta": "0",
@@ -152,7 +152,7 @@
       "journal_posting_allowed": "0",
       "legal_approved": "1",
       "model_calls_attempted": "0",
-      "owner_approved": "1",
+      "owner_approved": "5",
       "query_ok": true,
       "ready_for_source_update": "0",
       "robots_allowed": "1",
@@ -168,8 +168,8 @@
       "ready": "1",
       "total": "5"
     },
-    "decision_board_status_summary": "first_external_source:blocked,chart_approval:blocked,enterprise_ai_path:ready_for_review,rag_source_policy:blocked,tax_einvoice_scope:blocked,hayhashvapah_mcp_connector_contract:blocked,answer_body_storage:ready_for_review",
-    "decision_board_summary": "AI provider policies: 1; latest=ready_for_activation; source/backend policy=ready_for_ingestion/ready_for_model_calls; ready sources/embedding/generation/enterprise=1/1/1/0; copilot requests=2; latest request=ready; model/crawl/index attempts=false/false/false; guardrail=passed language=hy; guardrail cleanup=true; RAG sample=passed; fallback embedding=Metric-AI/armenian-text-embeddings-2-base; fallback generation=Tweeties/tweety-7b-armenian-v24a; ready AI sources/backends=1/2; next: community_rag_primary_selected_provider_activation_blocked"
+    "decision_board_status_summary": "first_external_source:ready_for_review,chart_approval:ready_for_review,enterprise_ai_path:ready_for_review,rag_source_policy:ready_for_review,tax_einvoice_scope:ready_for_review,hayhashvapah_mcp_connector_contract:ready_for_review,answer_body_storage:ready_for_review",
+    "decision_board_summary": "AI provider policies: 2; latest=ready_for_activation; source/backend policy=ready_for_ingestion/ready_for_model_calls; ready sources/embedding/generation/enterprise=1/1/1/0; copilot requests=2; latest request=ready; model/crawl/index attempts=false/false/false; guardrail=passed language=hy; guardrail cleanup=true; RAG sample=passed; fallback embedding=Metric-AI/armenian-text-embeddings-2-base; fallback generation=Tweeties/tweety-7b-armenian-v24a; ready AI sources/backends=1/2; next: community_rag_primary_selected_provider_activation_blocked"
   },
   "overall_status": "failed",
   "question": "Do we have lawful Odoo Enterprise/Odoo Online AI access for this project, or should the open-source Armenian RAG path stay primary?",
@@ -278,7 +278,7 @@
     "stores_filled_answer_bodies": false
   },
   "source_kind": "operator_supplied",
-  "source_owner_decision_packet_generated_at": "2026-07-04T12:03:14.142843+00:00",
-  "source_sync_check_generated_at": "2026-07-04T12:02:30.346714+00:00",
+  "source_owner_decision_packet_generated_at": "2026-07-05T01:47:27.958450+00:00",
+  "source_sync_check_generated_at": "2026-07-05T01:44:24.811230+00:00",
   "title": "Choose Enterprise AI bridge or Community RAG primary path"
 }

@@ -1,4 +1,5 @@
 from . import test_copilot_guardrail_proof
+from . import test_community_rag_activation_queue
 from . import test_copilot_request
 from . import test_provider_facade
 from . import test_provider_policy

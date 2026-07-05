@@ -8,5 +8,12 @@
             <field name="state">blocked</field>
             <field name="notes">Read-only provider facade for Odoo Enterprise AI or community RAG fallback. Evaluation records readiness only; it does not crawl, index, call models, store credentials, post journals, submit filings, or mutate accounting records.</field>
         </record>
+        <record id="ai_provider_policy_community_rag" model="l10n_am.ai.provider.policy">
+            <field name="sequence">20</field>
+            <field name="name">Armenia Community RAG Provider Policy</field>
+            <field name="provider_kind">community_rag</field>
+            <field name="state">blocked</field>
+            <field name="notes">Sam selected Community RAG as the primary path. This policy tracks ATE-2 embeddings plus a local Armenian generation candidate for development review only; it does not crawl, index, call models, store credentials, post journals, submit filings, or mutate accounting records.</field>
+        </record>
     </data>
 </odoo>

@@ -19,6 +19,11 @@ from pathlib import Path
 SCHEMA_VERSION = "odoo_armenia_goal_readiness_audit_packet.v1"
 DEFAULT_SYNC_JSON = Path("docs/odoo-armenia-sync-check-latest.json")
 SELF_GATE = "goal_readiness_audit_packet_gate"
+DOWNSTREAM_GATES = (
+    "objective_completion_gap_audit_gate",
+    "production_cutover_rehearsal_packet_gate",
+    "goal_recommended_answer_synthesis_gate",
+)
 
 REQUIREMENTS = (
     {
@@ -59,11 +64,12 @@ REQUIREMENTS = (
             "chart_development_integrity",
             "chart_load_proof_gate",
             "chart_replacement_review_package_gate",
+            "chart_a1_public_parity_gate",
             "chart_approval_recommended_answer_validation_gate",
         ),
         "objective_coverage": (
             "Provides the numbered Armenian chart, required account/tax coverage, chart-load proof, "
-            "and a no-write accountant review packet."
+            "a no-write accountant review packet, and public A1 lineage parity evidence."
         ),
         "production_dependency": "Licensed accountant/CPA approval is still required.",
     },
@@ -126,10 +132,11 @@ REQUIREMENTS = (
             "hayhashvapah_mcp_recommended_answer_validation_gate",
             "einvoice_hayhashvapah_mcp_contract_gate",
             "tax_einvoice_review_package_gate",
+            "tax_einvoice_a1_public_parity_gate",
         ),
         "objective_coverage": (
             "Provides disabled/no-call connector contracts, endpoint discovery, answer-preview "
-            "evidence, API-adapter review surfaces, and TaxService safety gates."
+            "evidence, API-adapter review surfaces, public A1 VAT/e-invoice parity, and TaxService safety gates."
         ),
         "production_dependency": "Exact MCP/runtime API contract, credentials, sandbox/SRC review, and live approval remain required.",
     },
@@ -138,12 +145,14 @@ REQUIREMENTS = (
         "label": "SamStep74/Armosphera GitHub product research",
         "required_gates": (
             "github_product_research_catalog_gate",
+            "hayhashvapah_github_live_discovery_gate",
             "hayhashvapah_mcp_connector_catalog_gate",
             "reference_localization_catalog_gate",
         ),
         "objective_coverage": (
-            "Records live GitHub product research and turns it into localization fine-tuning and "
-            "parity-test recommendations without importing private code."
+            "Records GitHub product research plus a current authenticated private-repo discovery "
+            "snapshot, then turns it into localization fine-tuning and parity-test recommendations "
+            "without importing private code."
         ),
         "production_dependency": "License/owner review remains required before copying code or enabling runtime connectors.",
     },
@@ -156,10 +165,20 @@ REQUIREMENTS = (
             "operator_answer_bundle_operator_evidence_gate",
             "operator_evidence_handoff_gate",
             "focused_owner_answer_packet_coverage_gate",
+            "remaining_blocker_private_review_runbook_gate",
+            "private_evidence_workspace_manifest_gate",
+            "private_evidence_workspace_bootstrap_gate",
+            "private_evidence_placement_packet_gate",
+            "private_review_receipt_contract_gate",
+            "private_review_receipt_template_gate",
+            "private_review_receipt_validation_gate",
+            "operator_private_review_receipt_status_gate",
         ),
         "objective_coverage": (
             "Answers project questions on Sam's behalf with recommended no-body packets and keeps "
-            "operator evidence synchronized across decision-board and handoff surfaces."
+            "operator evidence synchronized across decision-board, handoff, private-review runbook, and "
+            "private evidence workspace, placement, public receipt-contract, receipt-validation, and "
+            "Odoo-visible receipt-status surfaces."
         ),
         "production_dependency": "Recommended answers are review evidence only; they do not replace regulated approvals.",
     },
@@ -175,6 +194,7 @@ def check_rows(report: dict) -> list[dict]:
         check
         for check in (report.get("evaluation") or {}).get("checks") or []
         if check.get("name") != SELF_GATE
+        and check.get("name") not in DOWNSTREAM_GATES
     ]
 
 
@@ -247,7 +267,17 @@ def blocker_category(name: str) -> str:
 
 def question_answers(report: dict) -> list[dict]:
     github_summary = ((report.get("github_product_research_catalog") or {}).get("disk_summary") or {})
+    github_live_summary = ((report.get("hayhashvapah_github_live_discovery") or {}).get("disk_summary") or {})
+    chart_parity_summary = ((report.get("chart_a1_public_parity") or {}).get("disk_summary") or {})
+    tax_parity_summary = ((report.get("tax_einvoice_a1_public_parity") or {}).get("disk_summary") or {})
     external_summary = ((report.get("external_finance_reporting_blueprint") or {}).get("disk_summary") or {})
+    runbook_summary = ((report.get("remaining_blocker_private_review_runbook") or {}).get("disk_summary") or {})
+    workspace_summary = ((report.get("private_evidence_workspace_manifest") or {}).get("disk_summary") or {})
+    bootstrap_summary = ((report.get("private_evidence_workspace_bootstrap") or {}).get("disk_summary") or {})
+    placement_summary = ((report.get("private_evidence_placement_packet") or {}).get("disk_summary") or {})
+    receipt_contract_summary = ((report.get("private_review_receipt_contract") or {}).get("disk_summary") or {})
+    receipt_template_summary = ((report.get("private_review_receipt_template") or {}).get("disk_summary") or {})
+    receipt_validation_summary = ((report.get("private_review_receipt_validation") or {}).get("disk_summary") or {})
     release = ((report.get("odoo_release_channel") or {}).get("disk") or {}).get("summary") or {}
     return [
         {
@@ -278,17 +308,70 @@ def question_answers(report: dict) -> list[dict]:
         {
             "question": "Is HayHashvapah MCP ready for runtime TaxService integration?",
             "recommended_answer": "No. Treat the available GitHub evidence as contract-review input; require exact MCP/API runtime contract, credentials policy, sandbox/SRC review, and live approval before use.",
-            "evidence": f"standalone_mcp={github_summary.get('standalone_hayhashvapah_mcp_repo_discovered')}, exact_required={github_summary.get('hayhashvapah_exact_mcp_repo_url_required')}",
+            "evidence": (
+                f"catalog_standalone_mcp={github_summary.get('standalone_hayhashvapah_mcp_repo_discovered')}, "
+                f"exact_required={github_summary.get('hayhashvapah_exact_mcp_repo_url_required')}, "
+                f"live_direct_mcp={github_live_summary.get('direct_mcp_repo_resolved_count', 0)}/"
+                f"{github_live_summary.get('direct_mcp_repo_probe_count', 0)}, "
+                f"live_mcp_paths={github_live_summary.get('path_probe_mcp_hit_count', 0)}, "
+                f"live_private_app_paths={github_live_summary.get('private_hayhashvapah_app_total_path_count', 0)}"
+            ),
         },
         {
             "question": "Can the Armenian numbered chart be production approved now?",
             "recommended_answer": "No. Keep it as development-proven and accountant-review-ready until licensed accountant/CPA approval is recorded.",
-            "evidence": "Chart replacement review and recommended answer validation pass; chart_accountant_approval_gate remains blocked.",
+            "evidence": (
+                "Chart replacement review, public A1 parity, and recommended answer validation pass; "
+                f"A1 parent overlap={chart_parity_summary.get('parent_code_overlap_count', 0)}/"
+                f"{chart_parity_summary.get('local_parent_code_count', 0)}, "
+                f"rows_with_public_parent={chart_parity_summary.get('local_rows_with_public_parent_count', 0)}/"
+                f"{chart_parity_summary.get('local_account_count', 0)}; "
+                "chart_accountant_approval_gate remains blocked."
+            ),
         },
         {
             "question": "Can tax/e-invoice production filing or submission be enabled now?",
             "recommended_answer": "No. Keep tax returns audit-only and e-invoices local/dry-run review-only until CPA/SRC approvals are complete.",
-            "evidence": "Tax/e-invoice review package passes as review evidence; tax_report_cpa_approval_gate remains blocked.",
+            "evidence": (
+                "Tax/e-invoice review package and public A1 parity pass as review evidence; "
+                f"A1 VAT lines={tax_parity_summary.get('covered_public_vat_line_count', 0)}/"
+                f"{tax_parity_summary.get('public_vat_required_line_count', 0)}, "
+                f"e-invoice fields={tax_parity_summary.get('local_einvoice_covered_field_count', 0)}/"
+                f"{tax_parity_summary.get('public_einvoice_validation_field_count', 0)}, "
+                f"rate overlap={tax_parity_summary.get('issued_invoice_rate_overlap_count', 0)}/"
+                f"{tax_parity_summary.get('issued_invoice_rate_required_count', 0)}; "
+                "tax_report_cpa_approval_gate remains blocked."
+            ),
+        },
+        {
+            "question": "What is the next executable private-review path for the remaining blockers?",
+            "recommended_answer": "Use the remaining-blocker private review runbook, private workspace bootstrap, placement packet, receipt contract, blank receipt template, and receipt validator to route chart approval, CPA/SRC tax/e-invoice review, and Armosphera TB/GL evidence through no-write tools, private drop zones, Odoo review surfaces, and aggregate-only public receipts.",
+            "evidence": (
+                f"runbook_bundles={runbook_summary.get('bundle_count', 0)}, "
+                f"command_templates={runbook_summary.get('command_template_count', 0)}, "
+                f"odoo_surfaces={runbook_summary.get('odoo_surface_count', 0)}, "
+                f"workspace_bundles={workspace_summary.get('bundle_count', 0)}, "
+                f"workspace_locations={workspace_summary.get('private_location_count', 0)}, "
+                f"bootstrap_dirs={bootstrap_summary.get('existing_directory_count', 0)}/"
+                f"{bootstrap_summary.get('target_directory_count', 0)}, "
+                f"placement_slots_missing={placement_summary.get('missing_evidence_slot_count', 0)}/"
+                f"{placement_summary.get('evidence_slot_count', 0)}, "
+                f"placement_approval_phrases={placement_summary.get('approval_phrase_match_count', 0)}/"
+                f"{placement_summary.get('approval_phrase_required_count', 0)}, "
+                f"receipt_contracts={receipt_contract_summary.get('contract_count', 0)}, "
+                f"receipt_allowed_fields={receipt_contract_summary.get('allowed_public_receipt_field_count', 0)}, "
+                f"receipt_forbidden_fields={receipt_contract_summary.get('forbidden_public_receipt_field_count', 0)}, "
+                f"receipt_template_fields={receipt_template_summary.get('allowed_public_receipt_field_count', 0)}, "
+                f"receipt_validation_missing={receipt_validation_summary.get('missing_public_receipt_field_value_count', 0)}, "
+                f"receipt_validation_unsafe={receipt_validation_summary.get('unsafe_key_count', 0)}, "
+                f"workspace_gitignored={workspace_summary.get('private_root_gitignored')}, "
+                f"clearable={runbook_summary.get('can_clear_gate_from_runbook_count', 0)}/"
+                f"{workspace_summary.get('can_clear_gate_from_manifest_count', 0)}/"
+                f"{placement_summary.get('can_clear_gate_from_placement_count', 0)}/"
+                f"{receipt_contract_summary.get('can_clear_gate_from_contract_count', 0)}/"
+                f"{receipt_template_summary.get('can_clear_gate_from_template_count', 0)}/"
+                f"{receipt_validation_summary.get('can_clear_gate_from_validation_count', 0)}"
+            ),
         },
     ]
 
@@ -304,6 +387,11 @@ def build_packet(report: dict) -> dict:
         for check in check_rows(report)
         if check.get("status") == "fail"
     ]
+    source_sync_overall = "ready"
+    if failures:
+        source_sync_overall = "failed"
+    elif blockers:
+        source_sync_overall = "development_ready_blocked_by_owner_gates"
     development_ready = not failures and all(
         row["status"] in {"development_ready", "review_ready_with_blockers"}
         for row in requirements
@@ -319,7 +407,7 @@ def build_packet(report: dict) -> dict:
         "schema": SCHEMA_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source_sync_generated_at": report.get("generated_at", ""),
-        "source_sync_overall": (report.get("evaluation") or {}).get("overall", ""),
+        "source_sync_overall": source_sync_overall,
         "audit_status": audit_status,
         "production_status": production_status,
         "summary": {
@@ -335,6 +423,39 @@ def build_packet(report: dict) -> dict:
             "operator_recommended_answers_ready": (
                 checks_by_name(report).get("operator_evidence_bundle_recommended_validation_gate", {}).get("status") == "pass"
             ),
+            "private_review_runbook_ready": (
+                checks_by_name(report).get("remaining_blocker_private_review_runbook_gate", {}).get("status") == "pass"
+            ),
+            "private_evidence_workspace_manifest_ready": (
+                checks_by_name(report).get("private_evidence_workspace_manifest_gate", {}).get("status") == "pass"
+            ),
+            "private_evidence_workspace_bootstrap_ready": (
+                checks_by_name(report).get("private_evidence_workspace_bootstrap_gate", {}).get("status") == "pass"
+            ),
+            "private_evidence_placement_packet_ready": (
+                checks_by_name(report).get("private_evidence_placement_packet_gate", {}).get("status") == "pass"
+            ),
+            "private_review_receipt_contract_ready": (
+                checks_by_name(report).get("private_review_receipt_contract_gate", {}).get("status") == "pass"
+            ),
+            "private_review_receipt_template_ready": (
+                checks_by_name(report).get("private_review_receipt_template_gate", {}).get("status") == "pass"
+            ),
+            "private_review_receipt_validation_ready": (
+                checks_by_name(report).get("private_review_receipt_validation_gate", {}).get("status") == "pass"
+            ),
+            "operator_private_review_receipt_status_ready": (
+                checks_by_name(report).get("operator_private_review_receipt_status_gate", {}).get("status") == "pass"
+            ),
+            "hayhashvapah_github_live_discovery_ready": (
+                checks_by_name(report).get("hayhashvapah_github_live_discovery_gate", {}).get("status") == "pass"
+            ),
+            "chart_a1_public_parity_ready": (
+                checks_by_name(report).get("chart_a1_public_parity_gate", {}).get("status") == "pass"
+            ),
+            "tax_einvoice_a1_public_parity_ready": (
+                checks_by_name(report).get("tax_einvoice_a1_public_parity_gate", {}).get("status") == "pass"
+            ),
             "upstream_19_synced": bool((report.get("git") or {}).get("synchronized_with_remote_19")),
             "production_ready": development_ready and not blockers,
         },
@@ -346,6 +467,7 @@ def build_packet(report: dict) -> dict:
             "Obtain licensed accountant/CPA chart approval or keep chart development-only.",
             "Obtain CPA/SRC approval for tax mappings, e-invoice schema/provider scope, and filing/submission policy.",
             "Export canonical Armosphera LLC trial-balance and general-ledger files, then run private preflight and guarded import review.",
+            "Use the remaining-blocker private review runbook, private evidence workspace bootstrap, placement packet, receipt contract, blank receipt template, and receipt validator to route all private evidence through the right no-write commands, private drop zones, Odoo review surfaces, and aggregate-only public receipt fields.",
             "Re-run upstream fetch, module catalog, generated packets, and full sync after any Odoo or custom-module change.",
         ],
         "safety": {
@@ -390,6 +512,17 @@ def render_markdown(packet: dict) -> str:
         f"Requirements ready: `{summary['development_ready_requirement_count']}` development-ready, `{summary['review_ready_with_blocker_requirement_count']}` review-ready with blockers, `{summary['incomplete_requirement_count']}` incomplete",
         f"Remaining sync blockers: `{summary['sync_blocker_count']}`",
         f"Sync failures: `{summary['sync_failure_count']}`",
+        f"Private review runbook ready: `{str(summary['private_review_runbook_ready']).lower()}`",
+        f"Private evidence workspace manifest ready: `{str(summary['private_evidence_workspace_manifest_ready']).lower()}`",
+        f"Private evidence workspace bootstrap ready: `{str(summary['private_evidence_workspace_bootstrap_ready']).lower()}`",
+        f"Private evidence placement packet ready: `{str(summary['private_evidence_placement_packet_ready']).lower()}`",
+        f"Private review receipt contract ready: `{str(summary['private_review_receipt_contract_ready']).lower()}`",
+        f"Private review receipt template ready: `{str(summary['private_review_receipt_template_ready']).lower()}`",
+        f"Private review receipt validation ready: `{str(summary['private_review_receipt_validation_ready']).lower()}`",
+        f"Odoo private review receipt status ready: `{str(summary['operator_private_review_receipt_status_ready']).lower()}`",
+        f"HayHashvapah GitHub live discovery ready: `{str(summary['hayhashvapah_github_live_discovery_ready']).lower()}`",
+        f"Chart A1 public parity ready: `{str(summary['chart_a1_public_parity_ready']).lower()}`",
+        f"Tax/e-invoice A1 public parity ready: `{str(summary['tax_einvoice_a1_public_parity_ready']).lower()}`",
         "",
         "## Requirements",
         "",

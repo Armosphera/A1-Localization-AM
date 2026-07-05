@@ -21,6 +21,28 @@ class TestExternalPrivateExportReceipt(TransactionCase):
             "canonical_export_request_ready": True,
             "canonical_production_status": "blocked_until_private_exports_preflight_and_review_pass",
             "preflight_status": "private_exports_ready_for_guarded_import_review",
+            "private_evidence_location": "private/armosphera-llc-tb-gl/",
+            "private_evidence_directory": {
+                "location": "private/armosphera-llc-tb-gl/",
+                "location_is_gitignored": True,
+                "directory_exists": True,
+                "directory_is_directory": True,
+                "top_level_file_count": 2,
+                "canonical_trial_balance_candidate_count": 1,
+                "canonical_general_ledger_candidate_count": 1,
+                "canonical_pair_candidate_ready": True,
+                "status": "canonical_pair_candidates_present",
+                "next_action_code": "run_private_preflight_with_explicit_paths",
+                "create_directory_command": 'mkdir -p "$ODOO_ARMENIA_ROOT/private/armosphera-llc-tb-gl"',
+                "stores_directory_path": False,
+                "stores_file_names": False,
+                "stores_file_hashes": False,
+                "reads_file_bodies": False,
+                "stores_source_rows": False,
+                "stores_row_values": False,
+                "stores_numeric_totals": False,
+                "stores_partner_names": False,
+            },
             "period": {
                 "period_start": "2026-07-01",
                 "period_end": "2026-07-31",
@@ -194,7 +216,35 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         self.assertIn("$PRIVATE_TB_CSV", receipt.private_preflight_command_template)
         self.assertIn("$PRIVATE_GL_CSV", receipt.private_preflight_command_template)
         self.assertIn("--json-out", receipt.private_preflight_command_template)
+        self.assertEqual(receipt.private_evidence_directory_status, "waiting_for_canonical_pair_files")
+        self.assertEqual(receipt.private_evidence_directory_next_action_code, "place_canonical_private_exports")
+        self.assertTrue(receipt.private_evidence_directory_exists)
+        self.assertTrue(receipt.private_evidence_directory_is_directory)
+        self.assertTrue(receipt.private_evidence_directory_gitignored)
+        self.assertEqual(receipt.private_evidence_directory_file_count, 0)
+        self.assertEqual(receipt.canonical_trial_balance_candidate_count, 0)
+        self.assertEqual(receipt.canonical_general_ledger_candidate_count, 0)
+        self.assertFalse(receipt.canonical_pair_candidate_ready)
+        self.assertIn("armosphera-llc-tb-gl", receipt.private_evidence_directory_command)
         self.assertEqual(receipt.next_action_code, "export_canonical_pair")
+
+        profile = receipt.profile_id
+        profile.invalidate_recordset()
+        self.assertEqual(profile.current_dataset_owner, "Armosphera LLC")
+        self.assertEqual(
+            profile.current_dataset_description,
+            "Armosphera LLC trial balance and general ledger",
+        )
+        self.assertEqual(profile.current_dataset_receipt_status, "waiting_for_private_exports")
+        self.assertEqual(profile.current_dataset_next_action_code, "export_canonical_pair")
+        self.assertEqual(profile.current_dataset_required_file_count, 2)
+        self.assertEqual(profile.current_dataset_supplied_file_count, 0)
+        self.assertEqual(profile.current_dataset_missing_file_count, 2)
+        self.assertEqual(profile.current_dataset_private_evidence_location, "private/armosphera-llc-tb-gl/")
+        self.assertFalse(profile.current_dataset_ready_for_guarded_import_review)
+        self.assertFalse(profile.current_dataset_can_clear_freshness_gate)
+        self.assertFalse(profile.current_dataset_can_post_journals)
+        self.assertIn("Public pending receipt", profile.current_dataset_safety_message)
 
         request_lines = self.env["l10n_am.external.private.export.request.line"].search([
             ("receipt_id", "=", receipt.id),
@@ -244,6 +294,12 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         line_action = request_lines[0].action_open_receipt()
         self.assertEqual(line_action["res_model"], "l10n_am.external.private.export.receipt")
         self.assertEqual(line_action["res_id"], receipt.id)
+        current_request_action = profile.action_open_current_dataset_canonical_export_request()
+        current_receipt_action = profile.action_open_current_dataset_private_export_receipt()
+        self.assertEqual(current_request_action["res_model"], "l10n_am.external.canonical.export.request")
+        self.assertEqual(current_request_action["res_id"], receipt.canonical_export_request_id.id)
+        self.assertEqual(current_receipt_action["res_model"], "l10n_am.external.private.export.receipt")
+        self.assertEqual(current_receipt_action["res_id"], receipt.id)
 
     def test_private_export_handoff_queue_rolls_up_receipt_and_pair_state(self):
         receipt = self.env.ref(
@@ -272,6 +328,15 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         self.assertEqual(handoff.required_file_count, 2)
         self.assertEqual(handoff.supplied_file_count, 0)
         self.assertEqual(handoff.missing_file_count, 2)
+        self.assertEqual(handoff.private_evidence_directory_status, "waiting_for_canonical_pair_files")
+        self.assertEqual(handoff.private_evidence_directory_next_action_code, "place_canonical_private_exports")
+        self.assertTrue(handoff.private_evidence_directory_exists)
+        self.assertTrue(handoff.private_evidence_directory_is_directory)
+        self.assertTrue(handoff.private_evidence_directory_gitignored)
+        self.assertEqual(handoff.private_evidence_directory_file_count, 0)
+        self.assertEqual(handoff.canonical_trial_balance_candidate_count, 0)
+        self.assertEqual(handoff.canonical_general_ledger_candidate_count, 0)
+        self.assertFalse(handoff.canonical_pair_candidate_ready)
         self.assertEqual(handoff.private_file_request_count, 2)
         self.assertEqual(handoff.pending_file_request_count, 2)
         self.assertEqual(handoff.ready_file_request_count, 0)
@@ -395,6 +460,19 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         self.assertEqual(receipt.next_action_code, "export_canonical_pair")
         self.assertEqual(request.private_evidence_location, "private/armosphera-llc-tb-gl/")
         self.assertEqual(receipt.private_evidence_location, "private/armosphera-llc-tb-gl/")
+        profile.invalidate_recordset()
+        self.assertEqual(profile.current_dataset_owner, "Armosphera LLC")
+        self.assertEqual(profile.current_dataset_receipt_status, "waiting_for_private_exports")
+        self.assertEqual(profile.current_dataset_next_action_code, "export_canonical_pair")
+        self.assertEqual(profile.current_dataset_required_file_count, 2)
+        self.assertEqual(profile.current_dataset_supplied_file_count, 0)
+        self.assertEqual(profile.current_dataset_missing_file_count, 2)
+        self.assertFalse(profile.current_dataset_can_clear_freshness_gate)
+        self.assertFalse(profile.current_dataset_can_post_journals)
+        self.assertEqual(
+            profile.action_open_current_dataset_private_export_receipt()["res_id"],
+            receipt.id,
+        )
         self.assertIn("$PRIVATE_TB_CSV", request.private_preflight_command_template)
         self.assertIn("$PRIVATE_GL_CSV", receipt.private_preflight_command_template)
         self.assertFalse(receipt.can_import_now)
@@ -534,6 +612,15 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         self.assertFalse(receipt.stores_row_values)
         self.assertFalse(receipt.stores_numeric_totals)
         self.assertFalse(receipt.stores_partner_names)
+        self.assertEqual(receipt.private_evidence_directory_status, "canonical_pair_candidates_present")
+        self.assertEqual(receipt.private_evidence_directory_next_action_code, "run_private_preflight_with_explicit_paths")
+        self.assertTrue(receipt.private_evidence_directory_exists)
+        self.assertTrue(receipt.private_evidence_directory_is_directory)
+        self.assertTrue(receipt.private_evidence_directory_gitignored)
+        self.assertEqual(receipt.private_evidence_directory_file_count, 2)
+        self.assertEqual(receipt.canonical_trial_balance_candidate_count, 1)
+        self.assertEqual(receipt.canonical_general_ledger_candidate_count, 1)
+        self.assertTrue(receipt.canonical_pair_candidate_ready)
         self.assertEqual(receipt.next_action_code, "run_odoo_pair_preflight")
         self.assertIn("not copied", receipt.safety_message)
         with self.assertRaisesRegex(UserError, "Odoo TB/GL pair preflight is not ready"):
@@ -633,3 +720,23 @@ class TestExternalPrivateExportReceipt(TransactionCase):
         self.assertEqual(receipt.receipt_status, "waiting_for_private_exports")
         self.assertEqual(receipt.supplied_file_count, 0)
         self.assertFalse(receipt.can_proceed_to_guarded_import_review)
+
+    def test_import_private_preflight_rejects_directory_private_names(self):
+        receipt = self.env.ref(
+            "l10n_am_external_finance.external_private_export_receipt_armosphera_pending"
+        )
+        packet = self._private_preflight_packet(
+            private_evidence_directory={"stores_file_names": True},
+        )
+        wizard = self.env["l10n_am.external.private.export.receipt.import.wizard"].create({
+            "receipt_id": receipt.id,
+            "receipt_json_file": self._encoded_packet(packet),
+            "receipt_json_file_name": "unsafe-private-directory.json",
+        })
+
+        with self.assertRaisesRegex(UserError, "cannot store private file names"), self.cr.savepoint():
+            wizard.action_import_private_preflight_receipt()
+
+        receipt.invalidate_recordset()
+        self.assertEqual(receipt.private_evidence_directory_status, "waiting_for_canonical_pair_files")
+        self.assertEqual(receipt.private_evidence_directory_file_count, 0)

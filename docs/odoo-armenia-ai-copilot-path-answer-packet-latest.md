@@ -1,7 +1,7 @@
 # Odoo Armenia AI Copilot Path Answer Packet
 
-Generated: `2026-07-04T12:03:14.143032+00:00`
-Source sync check generated: `2026-07-04T12:02:30.346714+00:00`
+Generated: `2026-07-05T01:47:27.958669+00:00`
+Source sync check generated: `2026-07-05T01:44:24.811230+00:00`
 Overall status: `failed`
 Decision: `ai_copilot_path`
 Recommended default: `community_rag_primary`
@@ -11,7 +11,7 @@ Answer these questions in the JSON artifact. This packet prepares the AI copilot
 
 ## Live Evidence
 
-AI provider policies: 1; latest=ready_for_activation; source/backend policy=ready_for_ingestion/ready_for_model_calls; ready sources/embedding/generation/enterprise=1/1/1/0; copilot requests=2; latest request=ready; model/crawl/index attempts=false/false/false; guardrail=passed language=hy; guardrail cleanup=true; RAG sample=passed; fallback embedding=Metric-AI/armenian-text-embeddings-2-base; fallback generation=Tweeties/tweety-7b-armenian-v24a; ready AI sources/backends=1/2; next: community_rag_primary_selected_provider_activation_blocked
+AI provider policies: 2; latest=ready_for_activation; source/backend policy=ready_for_ingestion/ready_for_model_calls; ready sources/embedding/generation/enterprise=1/1/1/0; copilot requests=2; latest request=ready; model/crawl/index attempts=false/false/false; guardrail=passed language=hy; guardrail cleanup=true; RAG sample=passed; fallback embedding=Metric-AI/armenian-text-embeddings-2-base; fallback generation=Tweeties/tweety-7b-armenian-v24a; ready AI sources/backends=1/2; next: community_rag_primary_selected_provider_activation_blocked
 
 ## Questions
 

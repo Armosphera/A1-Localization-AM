@@ -1,6 +1,6 @@
 # Odoo Armenia Remaining Blocker Evidence Intake Template
 
-Generated: `2026-07-04T20:08:32.019623+00:00`
+Generated: `2026-07-05T05:18:50.463083+00:00`
 Schema: `odoo_armenia_remaining_blocker_evidence_intake_template.v1`
 Intake status: `blank_template_waiting_for_operator_evidence`
 Source sync overall: `development_ready_blocked_by_owner_gates`

@@ -268,8 +268,10 @@
                     <field name="adapter_kind"/>
                     <field name="repo_ref"/>
                     <field name="github_discovery_observed_at"/>
+                    <field name="runtime_framework"/>
                     <field name="proposed_transport"/>
                     <field name="adapter_status"/>
+                    <field name="server_entrypoint_path"/>
                     <field name="contains_mcp_server_entrypoint"/>
                     <field name="tree_path_count"/>
                     <field name="mcp_code_hit_count"/>
@@ -314,6 +316,22 @@
                                 <field name="mcp_code_hit_count"/>
                                 <field name="connector_vault_review_status"/>
                                 <field name="endpoint_contract_count"/>
+                            </group>
+                        </group>
+                        <group string="Runtime Entrypoints">
+                            <group>
+                                <field name="runtime_framework"/>
+                                <field name="package_name"/>
+                                <field name="package_manifest_path"/>
+                                <field name="server_entrypoint_path"/>
+                                <field name="app_factory_path"/>
+                            </group>
+                            <group>
+                                <field name="openapi_docs_route"/>
+                                <field name="local_docs_url"/>
+                                <field name="dev_command"/>
+                                <field name="start_command"/>
+                                <field name="runtime_review_status"/>
                             </group>
                         </group>
                         <group string="GitHub Discovery Snapshot">
@@ -1228,10 +1246,165 @@
             </field>
         </record>
 
+        <record id="einvoice_private_github_discovery_queue_list" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.private.github.discovery.queue.list</field>
+            <field name="model">l10n_am.einvoice.private.github.discovery.queue</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0"
+                      decoration-success="discovery_status in ('private_app_visible', 'reference_visible', 'contract_catalog_ready')"
+                      decoration-warning="discovery_status in ('not_resolved', 'owner_packet_waiting')"
+                      decoration-danger="calls_private_api or starts_mcp_server or connects_to_taxservice or stores_credentials or stores_private_keys or submits_einvoices or posts_journals or clears_owner_gates">
+                    <field name="sequence" optional="hide"/>
+                    <field name="name"/>
+                    <field name="evidence_type"/>
+                    <field name="repo_ref"/>
+                    <field name="discovery_status"/>
+                    <field name="review_status"/>
+                    <field name="next_action_code"/>
+                    <field name="tree_path_count"/>
+                    <field name="mcp_path_count"/>
+                    <field name="hayhashvapah_path_count"/>
+                    <field name="mcp_code_hit_count"/>
+                    <field name="endpoint_contract_count"/>
+                    <field name="dry_run_endpoint_count"/>
+                    <field name="blocked_endpoint_count"/>
+                    <field name="tool_contract_count"/>
+                    <field name="answer_preview_count"/>
+                    <field name="exact_mcp_repo_resolved"/>
+                    <field name="contains_mcp_server_entrypoint"/>
+                    <field name="ready_for_production_use"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="einvoice_private_github_discovery_queue_form" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.private.github.discovery.queue.form</field>
+            <field name="model">l10n_am.einvoice.private.github.discovery.queue</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0">
+                    <header>
+                        <button name="action_open_profile" type="object" string="Open Profile"/>
+                        <button name="action_open_candidate" type="object" string="Open Adapter Candidate"/>
+                        <button name="action_open_endpoint_contracts" type="object" string="Open Endpoint Contracts"/>
+                        <button name="action_open_tool_contracts" type="object" string="Open Tool Contracts"/>
+                        <button name="action_open_answer_previews" type="object" string="Open Answer Previews"/>
+                    </header>
+                    <sheet>
+                        <div class="alert alert-warning" role="alert">
+                            <strong>NO PRIVATE REPO CLONE OR TAX SERVICE CALL.</strong>
+                            <p>This queue is metadata only. It does not store source bodies, credentials, tokens, certificates, private keys, response bodies, or enable MCP/API/Tax Service execution.</p>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="queue_key"/>
+                                <field name="evidence_type"/>
+                                <field name="profile_id"/>
+                                <field name="candidate_id"/>
+                            </group>
+                            <group>
+                                <field name="discovery_observed_at"/>
+                                <field name="source_scope"/>
+                                <field name="discovery_status"/>
+                                <field name="review_status"/>
+                                <field name="next_action_code"/>
+                            </group>
+                        </group>
+                        <group string="Repository Evidence">
+                            <group>
+                                <field name="repo_url"/>
+                                <field name="repo_ref"/>
+                                <field name="private_repo_visible"/>
+                                <field name="visible_private_repo_count"/>
+                            </group>
+                            <group>
+                                <field name="tree_path_count"/>
+                                <field name="mcp_path_count"/>
+                                <field name="hayhashvapah_path_count"/>
+                                <field name="mcp_code_hit_count"/>
+                            </group>
+                        </group>
+                        <group string="Contract Evidence">
+                            <group>
+                                <field name="endpoint_contract_count"/>
+                                <field name="dry_run_endpoint_count"/>
+                                <field name="blocked_endpoint_count"/>
+                            </group>
+                            <group>
+                                <field name="tool_contract_count"/>
+                                <field name="disabled_tool_contract_count"/>
+                                <field name="answer_preview_count"/>
+                            </group>
+                        </group>
+                        <group string="Readiness">
+                            <group>
+                                <field name="exact_mcp_repo_resolved"/>
+                                <field name="contains_mcp_server_entrypoint"/>
+                                <field name="owner_review_required"/>
+                            </group>
+                            <group>
+                                <field name="ready_for_contract_review"/>
+                                <field name="ready_for_dry_run_review"/>
+                                <field name="ready_for_production_use"/>
+                            </group>
+                        </group>
+                        <group string="Safety">
+                            <group>
+                                <field name="calls_private_api"/>
+                                <field name="starts_mcp_server"/>
+                                <field name="connects_to_taxservice"/>
+                                <field name="reads_credentials"/>
+                                <field name="stores_credentials"/>
+                            </group>
+                            <group>
+                                <field name="stores_private_keys"/>
+                                <field name="signs_einvoices"/>
+                                <field name="submits_einvoices"/>
+                                <field name="posts_journals"/>
+                                <field name="creates_odoo_records"/>
+                                <field name="clears_owner_gates"/>
+                            </group>
+                        </group>
+                        <group string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="einvoice_private_github_discovery_queue_search" model="ir.ui.view">
+            <field name="name">l10n_am.einvoice.private.github.discovery.queue.search</field>
+            <field name="model">l10n_am.einvoice.private.github.discovery.queue</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="queue_key"/>
+                    <field name="repo_ref"/>
+                    <field name="evidence_type"/>
+                    <filter name="not_resolved" string="MCP not resolved"
+                            domain="[('exact_mcp_repo_resolved', '=', False)]"/>
+                    <filter name="private_visible" string="Private repo visible"
+                            domain="[('private_repo_visible', '=', True)]"/>
+                    <filter name="contract_catalog" string="Contract catalog"
+                            domain="[('discovery_status', '=', 'contract_catalog_ready')]"/>
+                    <filter name="unsafe" string="Unsafe flags"
+                            domain="['|', '|', '|', '|', '|', ('calls_private_api', '=', True), ('starts_mcp_server', '=', True), ('connects_to_taxservice', '=', True), ('stores_credentials', '=', True), ('stores_private_keys', '=', True), ('submits_einvoices', '=', True)]"/>
+                </search>
+            </field>
+        </record>
+
         <record id="einvoice_mcp_profile_action" model="ir.actions.act_window">
             <field name="name">HayHashvapah MCP Profiles</field>
             <field name="res_model">l10n_am.einvoice.mcp.profile</field>
             <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="einvoice_private_github_discovery_queue_action" model="ir.actions.act_window">
+            <field name="name">HayHashvapah Private GitHub Discovery</field>
+            <field name="res_model">l10n_am.einvoice.private.github.discovery.queue</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="einvoice_private_github_discovery_queue_search"/>
         </record>
 
         <record id="einvoice_mcp_request_action" model="ir.actions.act_window">
@@ -1316,6 +1489,12 @@
                   action="einvoice_api_adapter_candidate_action"
                   groups="account.group_account_user"
                   sequence="32"/>
+        <menuitem id="einvoice_private_github_discovery_queue_menu"
+                  name="HayHashvapah Private GitHub Discovery"
+                  parent="einvoice_menu"
+                  action="einvoice_private_github_discovery_queue_action"
+                  groups="account.group_account_user"
+                  sequence="33"/>
         <menuitem id="einvoice_api_endpoint_contract_menu"
                   name="HayHashvapah API Endpoint Contracts"
                   parent="einvoice_menu"

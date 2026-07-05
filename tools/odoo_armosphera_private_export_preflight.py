@@ -18,6 +18,7 @@ import hashlib
 import io
 import json
 import re
+import sys
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -43,6 +44,12 @@ PRIVATE_PREFLIGHT_COMMAND_TEMPLATE = (
     'python3 tools/odoo_armosphera_private_export_preflight.py --root "$ODOO_ARMENIA_ROOT" '
     '--trial-balance-file "$PRIVATE_TB_CSV" --general-ledger-file "$PRIVATE_GL_CSV" '
     '--period-start YYYY-MM-DD --period-end YYYY-MM-DD '
+    '--json-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json" '
+    '--markdown-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md"'
+)
+PRIVATE_AUTO_DETECT_PREFLIGHT_COMMAND_TEMPLATE = (
+    'python3 tools/odoo_armosphera_private_export_preflight.py --root "$ODOO_ARMENIA_ROOT" '
+    "--auto-detect-private-pair --period-start YYYY-MM-DD --period-end YYYY-MM-DD "
     '--json-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json" '
     '--markdown-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md"'
 )
@@ -172,6 +179,99 @@ def _private_evidence_directory_status(root: Path, canonical_request: dict) -> d
         "stores_numeric_totals": False,
         "stores_partner_names": False,
     }
+
+
+def _canonical_candidate_paths(root: Path, canonical_request: dict) -> tuple[Path, dict[str, list[Path]]]:
+    directory = root / PRIVATE_EVIDENCE_LOCATION
+    candidates = {import_kind: [] for import_kind in IMPORT_KINDS}
+    if not directory.exists() or not directory.is_dir():
+        return directory, candidates
+    patterns = {
+        import_kind: _file_name_pattern_regex(
+            (canonical_request.get(import_kind) or {}).get("file_name_pattern", "")
+        )
+        for import_kind in IMPORT_KINDS
+    }
+    for child in sorted(directory.iterdir(), key=lambda item: item.name.casefold()):
+        if not child.is_file():
+            continue
+        for import_kind, pattern in patterns.items():
+            if pattern.match(child.name):
+                candidates[import_kind].append(child)
+    return directory, candidates
+
+
+def _auto_detect_private_pair(
+    root: Path,
+    canonical_request: dict,
+    enabled: bool,
+) -> tuple[dict[str, Path | None], dict]:
+    directory, candidates = _canonical_candidate_paths(root, canonical_request)
+    candidate_counts = {
+        import_kind: len(paths)
+        for import_kind, paths in candidates.items()
+    }
+    result = {
+        "enabled": bool(enabled),
+        "location": PRIVATE_EVIDENCE_LOCATION,
+        "directory_exists": directory.exists(),
+        "directory_is_directory": directory.is_dir() if directory.exists() else False,
+        "candidate_counts": candidate_counts,
+        "selected_file_count": 0,
+        "status": "disabled",
+        "next_action_code": "use_explicit_paths_or_enable_auto_detect",
+        "stores_selected_file_names": False,
+        "stores_selected_full_paths": False,
+        "stores_selected_file_hashes": False,
+        "stores_source_rows": False,
+        "stores_row_values": False,
+        "stores_numeric_totals": False,
+        "stores_partner_names": False,
+    }
+    files: dict[str, Path | None] = {import_kind: None for import_kind in IMPORT_KINDS}
+    if not enabled:
+        return files, result
+    if not directory.exists():
+        result.update({
+            "status": "missing_private_evidence_directory",
+            "next_action_code": "create_private_evidence_directory",
+        })
+        return files, result
+    if not directory.is_dir():
+        result.update({
+            "status": "blocked_private_evidence_location_not_directory",
+            "next_action_code": "replace_private_evidence_location_with_directory",
+        })
+        return files, result
+
+    missing = [import_kind for import_kind, count in candidate_counts.items() if count == 0]
+    ambiguous = [import_kind for import_kind, count in candidate_counts.items() if count > 1]
+    if missing:
+        result.update({
+            "status": "waiting_for_canonical_pair_files",
+            "next_action_code": "place_canonical_private_exports",
+            "missing_import_kinds": missing,
+        })
+        return files, result
+    if ambiguous:
+        result.update({
+            "status": "blocked_ambiguous_canonical_pair_candidates",
+            "next_action_code": "leave_exactly_one_canonical_file_per_kind",
+            "ambiguous_import_kinds": ambiguous,
+        })
+        return files, result
+
+    files = {
+        import_kind: paths[0]
+        for import_kind, paths in candidates.items()
+    }
+    result.update({
+        "status": "canonical_pair_auto_detected",
+        "next_action_code": "run_private_preflight",
+        "selected_file_count": len(files),
+        "stores_selected_file_names": True,
+    })
+    return files, result
 
 
 def _candidate_headers(aliases_by_field: dict, *fields: str) -> list[str]:
@@ -637,6 +737,7 @@ def build_packet(
     root: Path,
     trial_balance_file: Path | None = None,
     general_ledger_file: Path | None = None,
+    auto_detect_private_pair: bool = False,
     period_start: str = "",
     period_end: str = "",
     delimiter: str = "auto",
@@ -648,9 +749,14 @@ def build_packet(
     canonical_request = canonical.get("export_request") or {}
     base_aliases = load_literal_constant(root / MODEL_PY, "BASE_COLUMN_ALIASES")
     family_aliases = load_literal_constant(root / MODEL_PY, "SOURCE_FAMILY_COLUMN_ALIASES")
+    auto_detected_files, auto_detect_result = _auto_detect_private_pair(
+        root,
+        canonical_request,
+        enabled=auto_detect_private_pair,
+    )
     files = {
-        "trial_balance": trial_balance_file,
-        "general_ledger": general_ledger_file,
+        "trial_balance": trial_balance_file or auto_detected_files["trial_balance"],
+        "general_ledger": general_ledger_file or auto_detected_files["general_ledger"],
     }
     slots = {}
     for import_kind in IMPORT_KINDS:
@@ -700,6 +806,8 @@ def build_packet(
         "private_evidence_location": PRIVATE_EVIDENCE_LOCATION,
         "private_evidence_directory": private_evidence_directory,
         "private_preflight_command_template": PRIVATE_PREFLIGHT_COMMAND_TEMPLATE,
+        "private_auto_detect_preflight_command_template": PRIVATE_AUTO_DETECT_PREFLIGHT_COMMAND_TEMPLATE,
+        "auto_detect_private_pair": auto_detect_result,
         "preflight_status": overall_status,
         "period": {
             "period_start": period_start or "",
@@ -724,7 +832,7 @@ def build_packet(
         "next_steps": [
             "Create the private evidence directory if it is missing.",
             "Place the private Armosphera LLC trial-balance and general-ledger CSV exports outside git.",
-            "Run this preflight tool with both private file paths and the matching closed period.",
+            "Run this preflight tool with both private file paths, or use auto-detect after placing exactly one canonical TB file and one canonical GL file in the private directory.",
             "If both files are ready, run the Odoo header preflight wizard for the same files.",
             "Then run bounded Odoo sample preflight, guarded manual import, mapping/classification review, and read-only confirmation.",
             "Only a confirmed published import can clear external-finance freshness/reporting gates.",
@@ -762,14 +870,30 @@ def build_packet(
             "scans_private_evidence_directory_names": True,
             "stores_private_evidence_directory_names": False,
             "stores_private_evidence_directory_counts_only": True,
+            "auto_detects_private_pair_only_when_enabled": True,
+            "auto_detect_requires_single_candidate_per_kind": True,
             "production_ready": False,
         },
     }
 
 
+def _path_is_under(child: Path, parent: Path) -> bool:
+    try:
+        child.resolve().relative_to(parent.resolve())
+        return True
+    except ValueError:
+        return False
+
+
+def _private_file_metadata_output_allowed(root: Path, *output_paths: Path) -> bool:
+    private_root = root / "private"
+    return all(_path_is_under(output_path, private_root) for output_path in output_paths)
+
+
 def render_markdown(packet: dict) -> str:
     summary = packet["summary"]
     directory = packet["private_evidence_directory"]
+    auto_detect = packet["auto_detect_private_pair"]
     lines = [
         "# Odoo Armenia Armosphera Private Export Preflight",
         "",
@@ -782,6 +906,7 @@ def render_markdown(packet: dict) -> str:
         f"Canonical production status: `{packet['canonical_production_status']}`",
         f"Private evidence location: `{packet['private_evidence_location']}`",
         f"Private evidence directory status: `{directory['status']}`",
+        f"Auto-detect private pair: `{auto_detect['status']}`",
         f"Supplied files: `{summary['supplied_file_count']}` / `{summary['required_file_count']}`",
         f"Headers ready: `{summary['header_ready_count']}` / `{summary['required_file_count']}`",
         f"Samples ready: `{summary['sample_ready_count']}` / `{summary['required_file_count']}`",
@@ -818,6 +943,18 @@ def render_markdown(packet: dict) -> str:
             f"`{directory['next_action_code']}` |"
         ),
         "",
+        "## Auto-Detect Private Pair",
+        "",
+        "| Enabled | Status | Selected Files | TB Candidates | GL Candidates | Next Action |",
+        "| --- | --- | ---: | ---: | ---: | --- |",
+        (
+            f"| `{str(auto_detect['enabled']).lower()}` | `{auto_detect['status']}` | "
+            f"`{auto_detect['selected_file_count']}` | "
+            f"`{auto_detect['candidate_counts'].get('trial_balance', 0)}` | "
+            f"`{auto_detect['candidate_counts'].get('general_ledger', 0)}` | "
+            f"`{auto_detect['next_action_code']}` |"
+        ),
+        "",
         "## Slots",
         "",
         "| Kind | Expected File | Supplied | Status | Header Ready | Sample Ready |",
@@ -847,12 +984,14 @@ def render_markdown(packet: dict) -> str:
         "```bash",
         directory["create_directory_command"],
         packet["private_preflight_command_template"],
+        packet["private_auto_detect_preflight_command_template"],
         "```",
         "",
         "## Safety",
         "",
         "- Public pending receipt stores no private file names, paths, hashes, source rows, row values, numeric totals, partner names, credentials, or private exports.",
         "- Private drop-directory scan stores only counts and expected-pattern status; it does not store file names or read file bodies.",
+        "- Auto-detect mode is opt-in and only selects files when exactly one canonical trial-balance candidate and one canonical general-ledger candidate exist.",
         "- Real file mode inspects headers and bounded sample rows in memory, then discards row values.",
         "- Does not create Odoo records, source profiles, mappings, import runs, batches, reports, journal entries, external calls, AI calls, staging, or commits.",
         "",
@@ -865,20 +1004,25 @@ def main() -> int:
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--trial-balance-file", type=Path)
     parser.add_argument("--general-ledger-file", type=Path)
+    parser.add_argument("--auto-detect-private-pair", action="store_true")
     parser.add_argument("--period-start", default="")
     parser.add_argument("--period-end", default="")
     parser.add_argument("--delimiter", choices=("auto", "comma", "semicolon", "tab"), default="auto")
     parser.add_argument("--sample-row-limit", type=int, default=DEFAULT_SAMPLE_ROW_LIMIT)
     parser.add_argument("--include-private-file-hash", action="store_true")
+    parser.add_argument("--allow-non-private-output-for-private-file-metadata", action="store_true")
     parser.add_argument("--json-out", type=Path, default=Path("docs/odoo-armenia-armosphera-private-export-preflight-latest.json"))
     parser.add_argument("--markdown-out", type=Path, default=Path("docs/odoo-armenia-armosphera-private-export-preflight-latest.md"))
     args = parser.parse_args()
+    if args.auto_detect_private_pair and (args.trial_balance_file or args.general_ledger_file):
+        parser.error("--auto-detect-private-pair cannot be combined with explicit private file paths")
 
     root = args.root.resolve()
     packet = build_packet(
         root=root,
         trial_balance_file=args.trial_balance_file,
         general_ledger_file=args.general_ledger_file,
+        auto_detect_private_pair=args.auto_detect_private_pair,
         period_start=args.period_start,
         period_end=args.period_end,
         delimiter=args.delimiter,
@@ -887,6 +1031,19 @@ def main() -> int:
     )
     json_out = root / args.json_out
     markdown_out = root / args.markdown_out
+    supplied_file_count = int((packet.get("summary") or {}).get("supplied_file_count") or 0)
+    if (
+        supplied_file_count
+        and not args.allow_non_private_output_for_private_file_metadata
+        and not _private_file_metadata_output_allowed(root, json_out, markdown_out)
+    ):
+        print(
+            "Refusing to write private file metadata outside the private/ evidence tree. "
+            "Use --json-out/--markdown-out under private/ or pass "
+            "--allow-non-private-output-for-private-file-metadata after review.",
+            file=sys.stderr,
+        )
+        return 2
     json_out.parent.mkdir(parents=True, exist_ok=True)
     markdown_out.parent.mkdir(parents=True, exist_ok=True)
     json_out.write_text(json.dumps(packet, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

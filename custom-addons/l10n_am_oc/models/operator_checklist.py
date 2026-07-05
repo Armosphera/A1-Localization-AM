@@ -14,9 +14,10 @@
 import hashlib
 import json
 from datetime import timedelta
+from pathlib import Path
 
 from odoo import _, api, fields, models, tools
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 
 _CATEGORY = [
@@ -51,6 +52,57 @@ _BUNDLE_PREVIEW_SOURCE_KIND = [
     ("synthetic_proof", "Synthetic proof"),
     ("legacy_unknown", "Legacy unknown"),
 ]
+
+_PRIVATE_REVIEW_RECEIPT_SOURCE_KIND = [
+    ("operator_supplied", "Operator supplied"),
+    ("public_generated", "Public generated"),
+    ("synthetic_proof", "Synthetic proof"),
+    ("legacy_unknown", "Legacy unknown"),
+]
+
+_PUBLIC_VALIDATION_DOCS_ROOT = Path("/workspace/odoo-armenia-docs")
+_PUBLIC_VALIDATION_ARTIFACT_PREFIX = "docs/odoo-armenia-"
+
+_PRIVATE_REVIEW_RECEIPT_VALIDATION_STATUS = [
+    ("invalid_json", "Invalid JSON"),
+    ("invalid_shape", "Invalid shape"),
+    ("schema_mismatch", "Schema mismatch"),
+    ("unsafe_or_invalid_receipt_shape", "Unsafe or invalid receipt shape"),
+    ("missing_receipt_values", "Missing receipt values"),
+    ("receipt_values_present_but_not_ready", "Receipt values present but not ready"),
+    ("ready_for_public_sync_review", "Ready for public sync review"),
+]
+
+_PRIVATE_REVIEW_RECEIPT_STATUS = [
+    ("unknown", "Unknown"),
+    ("blank_waiting_for_private_review", "Blank waiting for private review"),
+    ("missing_receipt_values", "Missing receipt values"),
+    ("receipt_values_present_but_not_ready", "Receipt values present but not ready"),
+    ("ready_for_private_review_receipt", "Ready for private receipt review"),
+    ("ready_for_public_sync", "Ready for public sync"),
+    ("reviewed_ready", "Reviewed ready"),
+]
+
+_PRIVATE_REVIEW_VALIDATION_ROUTE_STATUS = [
+    ("import_pending", "Import pending"),
+    ("imported_needs_review", "Imported needs review"),
+    ("imported_metadata_ready", "Imported metadata ready"),
+]
+
+
+def _sql_view_exists(env, table_name):
+    env.cr.execute("SELECT to_regclass(%s)", (table_name,))
+    return bool(env.cr.fetchone()[0])
+
+
+def _ensure_sql_view(env, model_name):
+    model = env[model_name]
+    if _sql_view_exists(env, model._table):
+        return
+    init = getattr(model, "init", None)
+    if init:
+        init()
+
 
 _SEEDED_ANSWER_REQUESTS = {
     "item_chart_cpa_signoff": {
@@ -1328,6 +1380,1227 @@ class ArmeniaOperatorEvidenceHandoff(models.Model):
         }
 
 
+class ArmeniaPrivateReviewReceiptIntake(models.Model):
+    _name = "l10n_am_oc.private.review.receipt.intake"
+    _description = "Armenia Private Review Receipt Intake Preview"
+    _order = "received_at desc, id desc"
+
+    name = fields.Char(required=True)
+    received_at = fields.Datetime(default=fields.Datetime.now, required=True)
+    received_by = fields.Many2one("res.users", default=lambda self: self.env.user, required=True)
+    source_kind = fields.Selection(
+        _PRIVATE_REVIEW_RECEIPT_SOURCE_KIND,
+        default="operator_supplied",
+        required=True,
+        readonly=True,
+        index=True,
+        help="Classifies whether this aggregate-only receipt validation came from a real operator import, a generated public validation packet, a synthetic proof, or legacy data.",
+    )
+    validation_status = fields.Selection(
+        _PRIVATE_REVIEW_RECEIPT_VALIDATION_STATUS,
+        required=True,
+        index=True,
+    )
+    payload_hash = fields.Char(readonly=True)
+    source_template_schema = fields.Char(readonly=True)
+    source_contract_schema = fields.Char(readonly=True)
+    source_contract_status = fields.Char(readonly=True)
+    source_placement_status = fields.Char(readonly=True)
+    receipt_count = fields.Integer(readonly=True)
+    matched_receipt_count = fields.Integer(readonly=True)
+    unknown_receipt_count = fields.Integer(readonly=True)
+    blocked_gate_count = fields.Integer(readonly=True)
+    expected_public_receipt_field_count = fields.Integer(readonly=True)
+    provided_public_receipt_field_count = fields.Integer(readonly=True)
+    filled_public_receipt_field_count = fields.Integer(readonly=True)
+    missing_public_receipt_field_value_count = fields.Integer(readonly=True)
+    unknown_public_receipt_field_count = fields.Integer(readonly=True)
+    unsafe_key_count = fields.Integer(readonly=True)
+    receipt_ready_count = fields.Integer(readonly=True)
+    can_clear_gate_from_validation_count = fields.Integer(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    unknown_receipt_ids = fields.Text(readonly=True)
+    unknown_public_receipt_field_keys = fields.Text(readonly=True)
+    unsafe_key_paths = fields.Text(readonly=True)
+    line_ids = fields.One2many(
+        "l10n_am_oc.private.review.receipt.intake.line",
+        "intake_id",
+        readonly=True,
+    )
+    payload_stored = fields.Boolean(default=False, readonly=True)
+    receipt_value_body_stored = fields.Boolean(default=False, readonly=True)
+    stores_private_file_paths = fields.Boolean(default=False, readonly=True)
+    stores_private_file_names = fields.Boolean(default=False, readonly=True)
+    stores_private_hashes = fields.Boolean(default=False, readonly=True)
+    stores_source_headers = fields.Boolean(default=False, readonly=True)
+    stores_source_rows = fields.Boolean(default=False, readonly=True)
+    stores_amounts_or_totals = fields.Boolean(default=False, readonly=True)
+    stores_partner_names = fields.Boolean(default=False, readonly=True)
+    stores_taxpayer_identifiers = fields.Boolean(default=False, readonly=True)
+    stores_credentials = fields.Boolean(default=False, readonly=True)
+    stores_certificates = fields.Boolean(default=False, readonly=True)
+    stores_private_keys = fields.Boolean(default=False, readonly=True)
+    imports_files = fields.Boolean(default=False, readonly=True)
+    clears_owner_gates = fields.Boolean(default=False, readonly=True)
+    approves_chart = fields.Boolean(default=False, readonly=True)
+    approves_tax_mapping = fields.Boolean(default=False, readonly=True)
+    files_tax_returns = fields.Boolean(default=False, readonly=True)
+    signs_or_submits_einvoices = fields.Boolean(default=False, readonly=True)
+    publishes_reports = fields.Boolean(default=False, readonly=True)
+    posts_journals = fields.Boolean(default=False, readonly=True)
+    calls_taxservice = fields.Boolean(default=False, readonly=True)
+    calls_external_services = fields.Boolean(default=False, readonly=True)
+    calls_ai_models = fields.Boolean(default=False, readonly=True)
+
+    def action_open_lines(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Receipt Intake Lines"),
+            "res_model": "l10n_am_oc.private.review.receipt.intake.line",
+            "view_mode": "list,form",
+            "domain": [("intake_id", "=", self.id)],
+            "target": "current",
+        }
+
+
+class ArmeniaPrivateReviewReceiptIntakeLine(models.Model):
+    _name = "l10n_am_oc.private.review.receipt.intake.line"
+    _description = "Armenia Private Review Receipt Intake Line"
+    _order = "sequence, id"
+
+    intake_id = fields.Many2one(
+        "l10n_am_oc.private.review.receipt.intake",
+        required=True,
+        ondelete="cascade",
+    )
+    sequence = fields.Integer(default=10, readonly=True)
+    bundle_id = fields.Char(required=True, readonly=True)
+    bundle_name = fields.Char(readonly=True)
+    public_receipt_schema_id = fields.Char(readonly=True)
+    blocked_gate_count = fields.Integer(readonly=True)
+    expected_public_receipt_field_count = fields.Integer(readonly=True)
+    provided_public_receipt_field_count = fields.Integer(readonly=True)
+    filled_public_receipt_field_count = fields.Integer(readonly=True)
+    missing_public_receipt_field_value_count = fields.Integer(readonly=True)
+    unknown_public_receipt_field_count = fields.Integer(readonly=True)
+    missing_public_receipt_field_keys = fields.Text(readonly=True)
+    receipt_status = fields.Selection(_PRIVATE_REVIEW_RECEIPT_STATUS, readonly=True)
+    receipt_ready = fields.Boolean(readonly=True)
+    can_clear_gate_from_validation = fields.Boolean(readonly=True)
+
+    def action_open_intake(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Receipt Intake"),
+            "res_model": "l10n_am_oc.private.review.receipt.intake",
+            "res_id": self.intake_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+
+class ArmeniaPrivateReviewReceiptStatus(models.Model):
+    _name = "l10n_am_oc.private.review.receipt.status"
+    _description = "Armenia Private Review Receipt Status"
+    _auto = False
+    _order = "sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    bundle_id = fields.Char(readonly=True)
+    bundle_name = fields.Char(readonly=True)
+    receipt_status = fields.Selection(_PRIVATE_REVIEW_RECEIPT_STATUS, readonly=True)
+    validation_status = fields.Selection(_PRIVATE_REVIEW_RECEIPT_VALIDATION_STATUS, readonly=True)
+    latest_intake_id = fields.Many2one(
+        "l10n_am_oc.private.review.receipt.intake",
+        readonly=True,
+    )
+    latest_intake_line_id = fields.Many2one(
+        "l10n_am_oc.private.review.receipt.intake.line",
+        readonly=True,
+    )
+    latest_intake_source_kind = fields.Selection(
+        _PRIVATE_REVIEW_RECEIPT_SOURCE_KIND,
+        readonly=True,
+    )
+    latest_payload_hash = fields.Char(readonly=True)
+    latest_received_at = fields.Datetime(readonly=True)
+    private_evidence_location_template = fields.Char(readonly=True)
+    private_receipt_output_template = fields.Char(readonly=True)
+    public_validation_artifact_path = fields.Char(readonly=True)
+    public_validation_markdown_path = fields.Char(readonly=True)
+    public_validation_command_template = fields.Text(readonly=True)
+    validation_route_status = fields.Selection(
+        _PRIVATE_REVIEW_VALIDATION_ROUTE_STATUS,
+        readonly=True,
+    )
+    safe_public_output = fields.Text(readonly=True)
+    blocked_gate_text = fields.Text(readonly=True)
+    blocked_gate_count = fields.Integer(readonly=True)
+    allowed_public_receipt_field_count = fields.Integer(readonly=True)
+    provided_public_receipt_field_count = fields.Integer(readonly=True)
+    filled_public_receipt_field_count = fields.Integer(readonly=True)
+    missing_public_receipt_field_value_count = fields.Integer(readonly=True)
+    unknown_public_receipt_field_count = fields.Integer(readonly=True)
+    unsafe_key_count = fields.Integer(readonly=True)
+    receipt_ready = fields.Boolean(readonly=True)
+    can_clear_gate_from_receipt = fields.Boolean(readonly=True)
+    next_action = fields.Text(readonly=True)
+    stores_private_file_paths = fields.Boolean(readonly=True)
+    stores_private_file_names = fields.Boolean(readonly=True)
+    stores_private_hashes = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_amounts_or_totals = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_certificates = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    imports_files = fields.Boolean(readonly=True)
+    clears_owner_gates = fields.Boolean(readonly=True)
+    approves_chart = fields.Boolean(readonly=True)
+    approves_tax_mapping = fields.Boolean(readonly=True)
+    publishes_reports = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    calls_taxservice = fields.Boolean(readonly=True)
+    calls_external_services = fields.Boolean(readonly=True)
+    calls_ai_models = fields.Boolean(readonly=True)
+    snapshot_at = fields.Datetime(readonly=True)
+
+    def action_open_public_generated_intake_wizard(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Import Public Generated Receipt Validation"),
+            "res_model": "l10n_am_oc.private.review.receipt.intake.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_source_kind": "public_generated",
+                "default_validation_payload": self._read_public_validation_artifact(),
+            },
+        }
+
+    def _read_public_validation_artifact(self):
+        self.ensure_one()
+        artifact_path = str(self.public_validation_artifact_path or "").strip()
+        if not (
+            artifact_path.startswith(_PUBLIC_VALIDATION_ARTIFACT_PREFIX)
+            and artifact_path.endswith(".json")
+        ):
+            raise UserError(
+                _(
+                    "Only public docs/odoo-armenia-*.json validation artifacts can be loaded."
+                )
+            )
+        relative_path = Path(artifact_path.removeprefix("docs/"))
+        if any(part in ("", ".", "..") for part in relative_path.parts):
+            raise UserError(_("Public validation artifact paths cannot contain traversal segments."))
+        docs_root = _PUBLIC_VALIDATION_DOCS_ROOT.resolve()
+        artifact_file = (docs_root / relative_path).resolve()
+        try:
+            artifact_file.relative_to(docs_root)
+        except ValueError as exc:
+            raise UserError(_("Public validation artifact must stay inside the read-only docs mount.")) from exc
+        if not artifact_file.exists():
+            raise UserError(
+                _(
+                    "Public validation artifact is not mounted in Odoo. Expected %s."
+                )
+                % artifact_file
+            )
+        if artifact_file.stat().st_size > 1024 * 1024:
+            raise UserError(_("Public validation artifact is too large for receipt-preview import."))
+        return artifact_file.read_text(encoding="utf-8")
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_oc_private_review_receipt_status AS (
+                WITH receipt_rows AS (
+                    SELECT *
+                    FROM (
+                        VALUES
+                        (
+                            1,
+                            'accountant_chart_approval_bundle',
+                            'Accountant chart approval bundle',
+                            'chart_accountant_approval_gate',
+                            20,
+                            'private/accountant-chart-approval/',
+                            'private/accountant-chart-approval/private-review-receipt.json',
+                            'docs/odoo-armenia-private-review-receipt-validation-latest.json',
+                            'docs/odoo-armenia-private-review-receipt-validation-latest.md',
+                            'python3 tools/odoo_private_review_receipt_validate.py --json-out docs/odoo-armenia-private-review-receipt-validation-latest.json --markdown-out docs/odoo-armenia-private-review-receipt-validation-latest.md',
+                            'updated chart review package and sync-check counters only'
+                        ),
+                        (
+                            2,
+                            'cpa_src_tax_and_e_invoice_approval_bundle',
+                            'CPA/SRC tax and e-invoice approval bundle',
+                            'tax_report_cpa_approval_gate',
+                            21,
+                            'private/cpa-src-tax-einvoice-approval/',
+                            'private/cpa-src-tax-einvoice-approval/private-review-receipt.json',
+                            'docs/odoo-armenia-private-review-receipt-validation-latest.json',
+                            'docs/odoo-armenia-private-review-receipt-validation-latest.md',
+                            'python3 tools/odoo_private_review_receipt_validate.py --json-out docs/odoo-armenia-private-review-receipt-validation-latest.json --markdown-out docs/odoo-armenia-private-review-receipt-validation-latest.md',
+                            'updated tax/e-invoice review package and connector-contract counters only'
+                        ),
+                        (
+                            3,
+                            'armosphera_current_tb_gl_bundle',
+                            'Armosphera current TB/GL bundle',
+                            'external_finance_freshness_gate,external_finance_reporting_readiness_gate,external_finance_statement_consumer_gate,external_finance_balance_sheet_presentation_gate,external_finance_analysis_metric_gate,external_finance_ratio_gate,external_finance_trend_gate',
+                            22,
+                            'private/armosphera-llc-tb-gl/',
+                            'private/armosphera-llc-tb-gl/private-review-receipt.json',
+                            'docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json',
+                            'docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md',
+                            'python3 tools/odoo_private_review_receipt_validate.py --receipt-json docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json --json-out docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json --markdown-out docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md',
+                            'private preflight aggregate counts, guarded import-review counters, and no-posting reporting readiness counters'
+                        )
+                    ) AS row(
+                        sequence,
+                        bundle_id,
+                        bundle_name,
+                        blocked_gate_text,
+                        allowed_public_receipt_field_count,
+                        private_evidence_location_template,
+                        private_receipt_output_template,
+                        public_validation_artifact_path,
+                        public_validation_markdown_path,
+                        public_validation_command_template,
+                        safe_public_output
+                    )
+                ),
+                latest_receipt_lines AS (
+                    SELECT *
+                    FROM (
+                        SELECT
+                            line.id AS intake_line_id,
+                            line.intake_id,
+                            line.bundle_id,
+                            intake.source_kind,
+                            intake.validation_status,
+                            intake.payload_hash,
+                            intake.received_at,
+                            line.receipt_status,
+                            line.provided_public_receipt_field_count,
+                            line.filled_public_receipt_field_count,
+                            line.missing_public_receipt_field_value_count,
+                            line.unknown_public_receipt_field_count,
+                            intake.unsafe_key_count,
+                            line.receipt_ready,
+                            line.can_clear_gate_from_validation,
+                            row_number() OVER (
+                                PARTITION BY line.bundle_id
+                                ORDER BY intake.received_at DESC NULLS LAST, intake.id DESC, line.id DESC
+                            ) AS rank
+                        FROM l10n_am_oc_private_review_receipt_intake_line line
+                        JOIN l10n_am_oc_private_review_receipt_intake intake
+                          ON intake.id = line.intake_id
+                    ) ranked
+                    WHERE rank = 1
+                )
+                SELECT
+                    receipt_rows.sequence AS id,
+                    receipt_rows.sequence,
+                    receipt_rows.bundle_id::varchar,
+                    receipt_rows.bundle_name::varchar,
+                    coalesce(latest_receipt_lines.receipt_status, 'blank_waiting_for_private_review')::varchar AS receipt_status,
+                    coalesce(latest_receipt_lines.validation_status, 'missing_receipt_values')::varchar AS validation_status,
+                    latest_receipt_lines.intake_id AS latest_intake_id,
+                    latest_receipt_lines.intake_line_id AS latest_intake_line_id,
+                    latest_receipt_lines.source_kind::varchar AS latest_intake_source_kind,
+                    latest_receipt_lines.payload_hash::varchar AS latest_payload_hash,
+                    latest_receipt_lines.received_at::timestamp AS latest_received_at,
+                    private_evidence_location_template::varchar,
+                    private_receipt_output_template::varchar,
+                    public_validation_artifact_path::varchar,
+                    public_validation_markdown_path::varchar,
+                    public_validation_command_template,
+                    CASE
+                        WHEN latest_receipt_lines.intake_id IS NULL THEN 'import_pending'
+                        WHEN coalesce(latest_receipt_lines.unsafe_key_count, 0) > 0
+                          OR coalesce(latest_receipt_lines.unknown_public_receipt_field_count, 0) > 0 THEN
+                            'imported_needs_review'
+                        ELSE 'imported_metadata_ready'
+                    END::varchar AS validation_route_status,
+                    safe_public_output,
+                    blocked_gate_text,
+                    coalesce(array_length(string_to_array(blocked_gate_text, ','), 1), 0)::int AS blocked_gate_count,
+                    allowed_public_receipt_field_count,
+                    coalesce(latest_receipt_lines.provided_public_receipt_field_count, allowed_public_receipt_field_count)::int AS provided_public_receipt_field_count,
+                    coalesce(latest_receipt_lines.filled_public_receipt_field_count, 0)::int AS filled_public_receipt_field_count,
+                    coalesce(latest_receipt_lines.missing_public_receipt_field_value_count, allowed_public_receipt_field_count)::int AS missing_public_receipt_field_value_count,
+                    coalesce(latest_receipt_lines.unknown_public_receipt_field_count, 0)::int AS unknown_public_receipt_field_count,
+                    coalesce(latest_receipt_lines.unsafe_key_count, 0)::int AS unsafe_key_count,
+                    coalesce(latest_receipt_lines.receipt_ready, false) AS receipt_ready,
+                    false AS can_clear_gate_from_receipt,
+                    CASE
+                        WHEN latest_receipt_lines.intake_id IS NULL THEN
+                            'Fill the private aggregate receipt outside public git, run the metadata-only validator, and import only its aggregate validation JSON.'
+                        WHEN coalesce(latest_receipt_lines.unsafe_key_count, 0) > 0
+                          OR coalesce(latest_receipt_lines.unknown_public_receipt_field_count, 0) > 0 THEN
+                            'Fix unsafe or unknown receipt metadata in the private review flow, rerun validation, and import a clean aggregate validation JSON.'
+                        WHEN coalesce(latest_receipt_lines.receipt_ready, false) THEN
+                            'Review the imported aggregate receipt metadata and regenerate the public proof packets; approval gates remain controlled by their native chart, tax, and external-finance evidence.'
+                        ELSE
+                            'Continue private review, rerun metadata-only validation, and import the refreshed aggregate validation JSON.'
+                    END AS next_action,
+                    false AS stores_private_file_paths,
+                    false AS stores_private_file_names,
+                    false AS stores_private_hashes,
+                    false AS stores_source_rows,
+                    false AS stores_amounts_or_totals,
+                    false AS stores_credentials,
+                    false AS stores_certificates,
+                    false AS stores_private_keys,
+                    false AS imports_files,
+                    false AS clears_owner_gates,
+                    false AS approves_chart,
+                    false AS approves_tax_mapping,
+                    false AS publishes_reports,
+                    false AS posts_journals,
+                    false AS calls_taxservice,
+                    false AS calls_external_services,
+                    false AS calls_ai_models,
+                    now()::timestamp AS snapshot_at
+                FROM receipt_rows
+                LEFT JOIN latest_receipt_lines
+                  ON latest_receipt_lines.bundle_id = receipt_rows.bundle_id
+            )
+        """)
+
+    def action_open_latest_intake(self):
+        self.ensure_one()
+        if self.latest_intake_id:
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Private Receipt Intake Preview"),
+                "res_model": "l10n_am_oc.private.review.receipt.intake",
+                "res_id": self.latest_intake_id.id,
+                "view_mode": "form",
+                "target": "current",
+            }
+        return self.action_open_intake_wizard()
+
+    def action_open_intake_wizard(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Import Receipt Validation"),
+            "res_model": "l10n_am_oc.private.review.receipt.intake.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_source_kind": "operator_supplied"},
+        }
+
+
+class ArmeniaPublicValidationArtifactQueue(models.Model):
+    _name = "l10n_am_oc.public.validation.artifact.queue"
+    _description = "Armenia Public Validation Artifact Queue"
+    _auto = False
+    _order = "sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    bundle_id = fields.Char(readonly=True)
+    bundle_name = fields.Char(readonly=True)
+    receipt_status = fields.Selection(_PRIVATE_REVIEW_RECEIPT_STATUS, readonly=True)
+    validation_status = fields.Selection(_PRIVATE_REVIEW_RECEIPT_VALIDATION_STATUS, readonly=True)
+    latest_intake_id = fields.Many2one(
+        "l10n_am_oc.private.review.receipt.intake",
+        readonly=True,
+    )
+    latest_intake_source_kind = fields.Selection(
+        _PRIVATE_REVIEW_RECEIPT_SOURCE_KIND,
+        readonly=True,
+    )
+    public_validation_artifact_path = fields.Char(readonly=True)
+    public_validation_markdown_path = fields.Char(readonly=True)
+    public_validation_command_template = fields.Text(readonly=True)
+    validation_route_status = fields.Selection(
+        _PRIVATE_REVIEW_VALIDATION_ROUTE_STATUS,
+        readonly=True,
+    )
+    artifact_route_status = fields.Selection(
+        [
+            ("loadable_public_artifact", "Loadable public artifact"),
+            ("missing_public_artifact", "Missing public artifact"),
+        ],
+        readonly=True,
+    )
+    blocked_gate_count = fields.Integer(readonly=True)
+    allowed_public_receipt_field_count = fields.Integer(readonly=True)
+    filled_public_receipt_field_count = fields.Integer(readonly=True)
+    missing_public_receipt_field_value_count = fields.Integer(readonly=True)
+    unsafe_key_count = fields.Integer(readonly=True)
+    receipt_ready = fields.Boolean(readonly=True)
+    can_clear_gate_from_receipt = fields.Boolean(readonly=True)
+    next_action = fields.Text(readonly=True)
+    stores_private_file_paths = fields.Boolean(readonly=True)
+    stores_private_file_names = fields.Boolean(readonly=True)
+    stores_private_hashes = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_amounts_or_totals = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_certificates = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    imports_files = fields.Boolean(readonly=True)
+    clears_owner_gates = fields.Boolean(readonly=True)
+    approves_chart = fields.Boolean(readonly=True)
+    approves_tax_mapping = fields.Boolean(readonly=True)
+    publishes_reports = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    calls_taxservice = fields.Boolean(readonly=True)
+    calls_external_services = fields.Boolean(readonly=True)
+    calls_ai_models = fields.Boolean(readonly=True)
+    snapshot_at = fields.Datetime(readonly=True)
+
+    def action_load_public_validation(self):
+        self.ensure_one()
+        return self._receipt_status_record().action_open_public_generated_intake_wizard()
+
+    def action_open_receipt_status(self):
+        self.ensure_one()
+        receipt_status = self._receipt_status_record()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Review Receipt Status"),
+            "res_model": "l10n_am_oc.private.review.receipt.status",
+            "res_id": receipt_status.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def _receipt_status_record(self):
+        self.ensure_one()
+        receipt_status = self.env["l10n_am_oc.private.review.receipt.status"].search([
+            ("bundle_id", "=", self.bundle_id),
+        ], limit=1)
+        if not receipt_status:
+            raise UserError(_("No private review receipt status row exists for %s.") % self.bundle_id)
+        return receipt_status
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_oc_public_validation_artifact_queue AS (
+                SELECT
+                    status.id,
+                    status.sequence,
+                    status.bundle_id,
+                    status.bundle_name,
+                    status.receipt_status,
+                    status.validation_status,
+                    status.latest_intake_id,
+                    status.latest_intake_source_kind,
+                    status.public_validation_artifact_path,
+                    status.public_validation_markdown_path,
+                    status.public_validation_command_template,
+                    status.validation_route_status,
+                    CASE
+                        WHEN status.public_validation_artifact_path LIKE 'docs/odoo-armenia-%.json'
+                         AND status.public_validation_command_template ILIKE '%odoo_private_review_receipt_validate.py%'
+                        THEN 'loadable_public_artifact'
+                        ELSE 'missing_public_artifact'
+                    END::varchar AS artifact_route_status,
+                    status.blocked_gate_count,
+                    status.allowed_public_receipt_field_count,
+                    status.filled_public_receipt_field_count,
+                    status.missing_public_receipt_field_value_count,
+                    status.unsafe_key_count,
+                    status.receipt_ready,
+                    false AS can_clear_gate_from_receipt,
+                    CASE
+                        WHEN status.public_validation_artifact_path LIKE 'docs/odoo-armenia-%.json' THEN
+                            'Open Load Public Validation to preload this generated aggregate validation artifact as public_generated metadata; it does not clear gates or import private values.'
+                        ELSE
+                            'Regenerate the public metadata-only validation artifact before loading this receipt route.'
+                    END AS next_action,
+                    false AS stores_private_file_paths,
+                    false AS stores_private_file_names,
+                    false AS stores_private_hashes,
+                    false AS stores_source_rows,
+                    false AS stores_amounts_or_totals,
+                    false AS stores_credentials,
+                    false AS stores_certificates,
+                    false AS stores_private_keys,
+                    false AS imports_files,
+                    false AS clears_owner_gates,
+                    false AS approves_chart,
+                    false AS approves_tax_mapping,
+                    false AS publishes_reports,
+                    false AS posts_journals,
+                    false AS calls_taxservice,
+                    false AS calls_external_services,
+                    false AS calls_ai_models,
+                    status.snapshot_at
+                FROM l10n_am_oc_private_review_receipt_status status
+            )
+        """)
+
+
+class ArmeniaPrivateEvidencePlacement(models.Model):
+    _name = "l10n_am_oc.private.evidence.placement"
+    _description = "Armenia Private Evidence Placement Queue"
+    _auto = False
+    _order = "sequence, item_sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    item_sequence = fields.Integer(readonly=True)
+    bundle_id = fields.Char(readonly=True)
+    bundle_name = fields.Char(readonly=True)
+    phase = fields.Selection(
+        [
+            ("regulated_chart_review", "Regulated chart review"),
+            ("regulated_tax_einvoice_review", "Regulated tax/e-invoice review"),
+            ("private_armosphera_tb_gl_review", "Private Armosphera TB/GL review"),
+        ],
+        readonly=True,
+    )
+    evidence_key = fields.Char(readonly=True)
+    evidence_label = fields.Char(readonly=True)
+    placement_status = fields.Selection(
+        [
+            ("waiting_for_private_evidence", "Waiting for private evidence"),
+            ("unsafe_or_unknown_receipt_metadata", "Unsafe or unknown receipt metadata"),
+            ("aggregate_receipt_ready", "Aggregate receipt ready"),
+        ],
+        readonly=True,
+    )
+    private_evidence_location_template = fields.Char(readonly=True)
+    directory_ready = fields.Boolean(readonly=True)
+    safe_private_directory_template = fields.Boolean(readonly=True)
+    approval_phrase_required = fields.Text(readonly=True)
+    approval_phrase_entered_present = fields.Boolean(readonly=True)
+    approval_phrase_matches_required = fields.Boolean(readonly=True)
+    regulated_approval_required = fields.Boolean(readonly=True)
+    private_data_required = fields.Boolean(readonly=True)
+    blocked_gate_text = fields.Text(readonly=True)
+    blocked_gate_count = fields.Integer(readonly=True)
+    odoo_surfaces_text = fields.Text(readonly=True)
+    forbidden_until_validated_text = fields.Text(readonly=True)
+    safe_public_output = fields.Text(readonly=True)
+    receipt_status_row_id = fields.Many2one(
+        "l10n_am_oc.private.review.receipt.status",
+        readonly=True,
+    )
+    receipt_status = fields.Selection(_PRIVATE_REVIEW_RECEIPT_STATUS, readonly=True)
+    receipt_ready = fields.Boolean(readonly=True)
+    receipt_missing_public_value_count = fields.Integer(readonly=True)
+    receipt_unknown_public_field_count = fields.Integer(readonly=True)
+    receipt_unsafe_key_count = fields.Integer(readonly=True)
+    evidence_item_present = fields.Boolean(readonly=True)
+    evidence_item_missing = fields.Boolean(readonly=True)
+    ready_for_private_review = fields.Boolean(readonly=True)
+    can_clear_gate_from_placement = fields.Boolean(readonly=True)
+    next_action = fields.Text(readonly=True)
+    stores_private_evidence = fields.Boolean(readonly=True)
+    stores_private_receipt_values = fields.Boolean(readonly=True)
+    stores_private_file_paths = fields.Boolean(readonly=True)
+    stores_private_file_names = fields.Boolean(readonly=True)
+    stores_private_hashes = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_amounts_or_totals = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_certificates = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    imports_files = fields.Boolean(readonly=True)
+    clears_owner_gates = fields.Boolean(readonly=True)
+    approves_chart = fields.Boolean(readonly=True)
+    approves_tax_mapping = fields.Boolean(readonly=True)
+    files_tax_returns = fields.Boolean(readonly=True)
+    signs_or_submits_einvoices = fields.Boolean(readonly=True)
+    publishes_reports = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    calls_taxservice = fields.Boolean(readonly=True)
+    calls_external_services = fields.Boolean(readonly=True)
+    calls_ai_models = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    snapshot_at = fields.Datetime(readonly=True)
+
+    def init(self):
+        _ensure_sql_view(self.env, "l10n_am_oc.private.review.receipt.status")
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_oc_private_evidence_placement AS (
+                WITH bundle_rows AS (
+                    SELECT *
+                    FROM (
+                        VALUES
+                        (
+                            1,
+                            'accountant_chart_approval_bundle',
+                            'Accountant chart approval bundle',
+                            'regulated_chart_review',
+                            'private/accountant-chart-approval/',
+                            true,
+                            true,
+                            'I approve this Armenian chart source for production review',
+                            false,
+                            false,
+                            true,
+                            false,
+                            'chart_accountant_approval_gate',
+                            $txt$Armenia Chart Review > Import Chart Source
+Armenia Chart Review > Run Chart Load Proof
+Armenia Chart Review > Chart Replacement Checklist
+Armenia Chart Review > Chart Approval Packets$txt$,
+                            $txt$clear accountant approval gates from delegated recommendations alone
+create production accounts from the unapproved chart
+mark chart approval packets production-ready
+post journals against the draft chart as production evidence
+replace the production chart source$txt$,
+                            'updated chart review package and sync-check counters only'
+                        ),
+                        (
+                            2,
+                            'cpa_src_tax_and_e_invoice_approval_bundle',
+                            'CPA/SRC tax and e-invoice approval bundle',
+                            'regulated_tax_einvoice_review',
+                            'private/cpa-src-tax-einvoice-approval/',
+                            true,
+                            true,
+                            'I approve this Armenian tax and e-invoice scope for production review',
+                            false,
+                            false,
+                            true,
+                            false,
+                            'tax_report_cpa_approval_gate',
+                            $txt$Armenia Chart Review > Tax Report Mappings
+Armenia Tax > DRAFT tax return wizards and reports
+Armenia E-Invoice > HayHashvapah MCP Tool Contracts
+Armenia E-Invoice > API Adapter Candidates
+Armenia E-Invoice > Answer Previews$txt$,
+                            $txt$enable TaxService or HayHashvapah runtime calls
+file tax returns
+post journals or mutate accounting records through tax/e-invoice workflows
+sign or submit e-invoices
+store credentials, private keys, or certificates in Odoo$txt$,
+                            'updated tax/e-invoice review package and connector-contract counters only'
+                        ),
+                        (
+                            3,
+                            'armosphera_current_tb_gl_bundle',
+                            'Armosphera current TB/GL bundle',
+                            'private_armosphera_tb_gl_review',
+                            'private/armosphera-llc-tb-gl/',
+                            true,
+                            true,
+                            'I confirm the Armosphera current TB/GL evidence is complete for guarded import review',
+                            false,
+                            false,
+                            false,
+                            true,
+                            'external_finance_freshness_gate,external_finance_reporting_readiness_gate,external_finance_statement_consumer_gate,external_finance_balance_sheet_presentation_gate,external_finance_analysis_metric_gate,external_finance_ratio_gate,external_finance_trend_gate',
+                            $txt$External Finance > Canonical Export Requests
+External Finance > Private Export Receipts
+External Finance > Private Export File Requests
+External Finance > Daily TB/GL Pair Readiness
+External Finance > Import Private Preflight JSON
+External Finance > paired TB/GL import-for-review wizard$txt$,
+                            $txt$clear freshness/reporting gates without a current reviewed TB/GL pair
+create Odoo accounting journal entries from the external import lane
+publish financial statements from stale or missing source data
+store private source rows in git or public artifacts
+treat management-balance or bank-statement files as canonical TB/GL$txt$,
+                            'private preflight aggregate counts, guarded import-review counters, and no-posting reporting readiness counters'
+                        )
+                    ) AS row(
+                        sequence,
+                        bundle_id,
+                        bundle_name,
+                        phase,
+                        private_evidence_location_template,
+                        directory_ready,
+                        safe_private_directory_template,
+                        approval_phrase_required,
+                        approval_phrase_entered_present,
+                        approval_phrase_matches_required,
+                        regulated_approval_required,
+                        private_data_required,
+                        blocked_gate_text,
+                        odoo_surfaces_text,
+                        forbidden_until_validated_text,
+                        safe_public_output
+                    )
+                ),
+                evidence_rows AS (
+                    SELECT *
+                    FROM (
+                        VALUES
+                        ('accountant_chart_approval_bundle', 1, 'approved_chart_source_file_or_signed_accountant_review_reference', 'approved chart source file or signed accountant review reference'),
+                        ('accountant_chart_approval_bundle', 2, 'reviewer_identity_licence_or_firm_reference', 'reviewer identity/licence or firm reference'),
+                        ('accountant_chart_approval_bundle', 3, 'approval_date_and_scope_covering_production_chart_replacement', 'approval date and scope covering production chart replacement'),
+                        ('accountant_chart_approval_bundle', 4, 'source_csv_template_checksum_and_validation_output', 'source CSV/template checksum and validation output'),
+                        ('accountant_chart_approval_bundle', 5, 'chart_load_proof_after_the_approved_source_is_applied_in_a_non_production_review', 'chart-load proof after the approved source is applied in a non-production review database'),
+                        ('cpa_src_tax_and_e_invoice_approval_bundle', 1, 'cpa_approved_tax_mapping_and_return_line_review', 'CPA-approved tax mapping and return-line review'),
+                        ('cpa_src_tax_and_e_invoice_approval_bundle', 2, 'src_or_authorized_provider_sandbox_approval_evidence', 'SRC or authorized provider sandbox approval evidence'),
+                        ('cpa_src_tax_and_e_invoice_approval_bundle', 3, 'credential_certificate_and_signing_custody_policy', 'credential, certificate, and signing custody policy'),
+                        ('cpa_src_tax_and_e_invoice_approval_bundle', 4, 'taxservice_hayhashvapah_adapter_or_mcp_contract_review', 'TaxService/HayHashvapah adapter or MCP contract review'),
+                        ('cpa_src_tax_and_e_invoice_approval_bundle', 5, 'explicit_live_filing_submission_approval_for_the_pilot_company_and_period', 'explicit live filing/submission approval for the pilot company and period'),
+                        ('armosphera_current_tb_gl_bundle', 1, 'current_closed_period_canonical_trial_balance_csv', 'current closed-period canonical trial balance CSV'),
+                        ('armosphera_current_tb_gl_bundle', 2, 'current_closed_period_canonical_general_ledger_csv', 'current closed-period canonical general ledger CSV'),
+                        ('armosphera_current_tb_gl_bundle', 3, 'private_preflight_aggregate_json_with_header_and_bounded_sample_status_only', 'private preflight aggregate JSON with header and bounded sample status only'),
+                        ('armosphera_current_tb_gl_bundle', 4, 'odoo_pair_preflight_receipt_showing_both_files_are_ready', 'Odoo pair-preflight receipt showing both files are ready'),
+                        ('armosphera_current_tb_gl_bundle', 5, 'guarded_import_review_batches_and_reviewer_approval_to_publish_source_of_record_', 'guarded import-review batches and reviewer approval to publish source-of-record summaries')
+                    ) AS row(
+                        bundle_id,
+                        item_sequence,
+                        evidence_key,
+                        evidence_label
+                    )
+                )
+                SELECT
+                    (bundle_rows.sequence * 100 + evidence_rows.item_sequence) AS id,
+                    (bundle_rows.sequence * 10) AS sequence,
+                    evidence_rows.item_sequence,
+                    bundle_rows.bundle_id::varchar,
+                    bundle_rows.bundle_name::varchar,
+                    bundle_rows.phase::varchar,
+                    evidence_rows.evidence_key::varchar,
+                    evidence_rows.evidence_label::varchar,
+                    CASE
+                        WHEN coalesce(receipt_status.unsafe_key_count, 0) > 0
+                          OR coalesce(receipt_status.unknown_public_receipt_field_count, 0) > 0
+                            THEN 'unsafe_or_unknown_receipt_metadata'
+                        WHEN coalesce(receipt_status.receipt_ready, false)
+                            THEN 'aggregate_receipt_ready'
+                        ELSE 'waiting_for_private_evidence'
+                    END::varchar AS placement_status,
+                    bundle_rows.private_evidence_location_template::varchar,
+                    bundle_rows.directory_ready,
+                    bundle_rows.safe_private_directory_template,
+                    bundle_rows.approval_phrase_required,
+                    bundle_rows.approval_phrase_entered_present,
+                    bundle_rows.approval_phrase_matches_required,
+                    bundle_rows.regulated_approval_required,
+                    bundle_rows.private_data_required,
+                    bundle_rows.blocked_gate_text,
+                    coalesce(array_length(string_to_array(bundle_rows.blocked_gate_text, ','), 1), 0)::int AS blocked_gate_count,
+                    bundle_rows.odoo_surfaces_text,
+                    bundle_rows.forbidden_until_validated_text,
+                    bundle_rows.safe_public_output,
+                    receipt_status.id AS receipt_status_row_id,
+                    coalesce(receipt_status.receipt_status, 'blank_waiting_for_private_review')::varchar AS receipt_status,
+                    coalesce(receipt_status.receipt_ready, false) AS receipt_ready,
+                    coalesce(receipt_status.missing_public_receipt_field_value_count, 0)::int AS receipt_missing_public_value_count,
+                    coalesce(receipt_status.unknown_public_receipt_field_count, 0)::int AS receipt_unknown_public_field_count,
+                    coalesce(receipt_status.unsafe_key_count, 0)::int AS receipt_unsafe_key_count,
+                    coalesce(receipt_status.receipt_ready, false) AS evidence_item_present,
+                    (NOT coalesce(receipt_status.receipt_ready, false)) AS evidence_item_missing,
+                    (
+                        coalesce(receipt_status.receipt_ready, false)
+                        AND bundle_rows.approval_phrase_matches_required
+                    ) AS ready_for_private_review,
+                    false AS can_clear_gate_from_placement,
+                    CASE
+                        WHEN coalesce(receipt_status.unsafe_key_count, 0) > 0
+                          OR coalesce(receipt_status.unknown_public_receipt_field_count, 0) > 0 THEN
+                            'Fix unsafe or unknown aggregate receipt metadata outside public git, rerun validation, and import a clean aggregate preview.'
+                        WHEN coalesce(receipt_status.receipt_ready, false)
+                          AND NOT bundle_rows.approval_phrase_matches_required THEN
+                            'Review the aggregate receipt and confirm the required approval phrase privately before public sync review.'
+                        WHEN coalesce(receipt_status.receipt_ready, false) THEN
+                            'Regenerate public aggregate packets and keep native production gates blocked until their verification gates pass.'
+                        ELSE
+                            'Place or review this evidence in the private drop zone, then run the bundle-specific validator and import only aggregate validation JSON.'
+                    END AS next_action,
+                    false AS stores_private_evidence,
+                    false AS stores_private_receipt_values,
+                    false AS stores_private_file_paths,
+                    false AS stores_private_file_names,
+                    false AS stores_private_hashes,
+                    false AS stores_source_rows,
+                    false AS stores_amounts_or_totals,
+                    false AS stores_credentials,
+                    false AS stores_certificates,
+                    false AS stores_private_keys,
+                    false AS imports_files,
+                    false AS clears_owner_gates,
+                    false AS approves_chart,
+                    false AS approves_tax_mapping,
+                    false AS files_tax_returns,
+                    false AS signs_or_submits_einvoices,
+                    false AS publishes_reports,
+                    false AS posts_journals,
+                    false AS calls_taxservice,
+                    false AS calls_external_services,
+                    false AS calls_ai_models,
+                    false AS production_ready,
+                    now()::timestamp AS snapshot_at
+                FROM evidence_rows
+                JOIN bundle_rows
+                  ON bundle_rows.bundle_id = evidence_rows.bundle_id
+                LEFT JOIN l10n_am_oc_private_review_receipt_status receipt_status
+                  ON receipt_status.bundle_id = bundle_rows.bundle_id
+            )
+        """)
+
+    def action_open_receipt_status(self):
+        self.ensure_one()
+        if self.receipt_status_row_id:
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Private Review Receipt Status"),
+                "res_model": "l10n_am_oc.private.review.receipt.status",
+                "res_id": self.receipt_status_row_id.id,
+                "view_mode": "form",
+                "target": "current",
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Review Receipt Status"),
+            "res_model": "l10n_am_oc.private.review.receipt.status",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+
+class ArmeniaPrivateReviewRunbook(models.Model):
+    _name = "l10n_am_oc.private.review.runbook"
+    _description = "Armenia Private Review Runbook Queue"
+    _auto = False
+    _order = "sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    bundle_id = fields.Char(readonly=True)
+    bundle_name = fields.Char(readonly=True)
+    phase = fields.Selection(
+        [
+            ("regulated_chart_review", "Regulated chart review"),
+            ("regulated_tax_einvoice_review", "Regulated tax/e-invoice review"),
+            ("private_armosphera_tb_gl_review", "Private Armosphera TB/GL review"),
+        ],
+        readonly=True,
+    )
+    runbook_status = fields.Selection(
+        [
+            ("waiting_for_evidence", "Waiting for evidence"),
+            ("unsafe_or_unknown_receipt_metadata", "Unsafe or unknown receipt metadata"),
+            ("ready_for_private_review", "Ready for private review"),
+        ],
+        readonly=True,
+    )
+    private_evidence_location_template = fields.Char(readonly=True)
+    safe_private_directory_template = fields.Boolean(readonly=True)
+    private_directory_command = fields.Text(readonly=True)
+    private_directory_command_count = fields.Integer(readonly=True)
+    private_review_goal = fields.Text(readonly=True)
+    public_refresh_commands_text = fields.Text(readonly=True)
+    public_refresh_command_count = fields.Integer(readonly=True)
+    command_template_count = fields.Integer(readonly=True)
+    odoo_surfaces_text = fields.Text(readonly=True)
+    odoo_surface_count = fields.Integer(readonly=True)
+    expected_public_outputs_text = fields.Text(readonly=True)
+    expected_public_output_count = fields.Integer(readonly=True)
+    blocked_gate_text = fields.Text(readonly=True)
+    blocked_gate_count = fields.Integer(readonly=True)
+    evidence_slot_count = fields.Integer(readonly=True)
+    complete_evidence_slot_count = fields.Integer(readonly=True)
+    missing_evidence_slot_count = fields.Integer(readonly=True)
+    approval_phrase_required = fields.Text(readonly=True)
+    approval_phrase_matches_required = fields.Boolean(readonly=True)
+    regulated_approval_required = fields.Boolean(readonly=True)
+    private_data_required = fields.Boolean(readonly=True)
+    receipt_status_row_id = fields.Many2one(
+        "l10n_am_oc.private.review.receipt.status",
+        readonly=True,
+    )
+    receipt_status = fields.Selection(_PRIVATE_REVIEW_RECEIPT_STATUS, readonly=True)
+    validation_status = fields.Selection(_PRIVATE_REVIEW_RECEIPT_VALIDATION_STATUS, readonly=True)
+    receipt_ready = fields.Boolean(readonly=True)
+    receipt_missing_public_value_count = fields.Integer(readonly=True)
+    receipt_unknown_public_field_count = fields.Integer(readonly=True)
+    receipt_unsafe_key_count = fields.Integer(readonly=True)
+    ready_for_private_review = fields.Boolean(readonly=True)
+    can_clear_gate_from_runbook = fields.Boolean(readonly=True)
+    next_action = fields.Text(readonly=True)
+    safe_public_output = fields.Text(readonly=True)
+    forbidden_until_validated_text = fields.Text(readonly=True)
+    stores_private_evidence = fields.Boolean(readonly=True)
+    stores_private_receipt_values = fields.Boolean(readonly=True)
+    stores_private_file_paths = fields.Boolean(readonly=True)
+    stores_private_file_names = fields.Boolean(readonly=True)
+    stores_private_hashes = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_amounts_or_totals = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_certificates = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    imports_files = fields.Boolean(readonly=True)
+    creates_odoo_records = fields.Boolean(readonly=True)
+    clears_owner_gates = fields.Boolean(readonly=True)
+    approves_chart = fields.Boolean(readonly=True)
+    approves_tax_mapping = fields.Boolean(readonly=True)
+    files_tax_returns = fields.Boolean(readonly=True)
+    signs_or_submits_einvoices = fields.Boolean(readonly=True)
+    publishes_reports = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    calls_taxservice = fields.Boolean(readonly=True)
+    calls_external_services = fields.Boolean(readonly=True)
+    calls_ai_models = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    snapshot_at = fields.Datetime(readonly=True)
+
+    def init(self):
+        _ensure_sql_view(self.env, "l10n_am_oc.private.review.receipt.status")
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_oc_private_review_runbook AS (
+                WITH runbook_rows AS (
+                    SELECT *
+                    FROM (
+                        VALUES
+                        (
+                            1,
+                            'accountant_chart_approval_bundle',
+                            'Accountant chart approval bundle',
+                            'regulated_chart_review',
+                            'private/accountant-chart-approval/',
+                            true,
+                            'mkdir -p "$ODOO_ARMENIA_ROOT/private/accountant-chart-approval"',
+                            'A licensed Armenian accountant/CPA approves the numbered chart source, source checksum, review scope, and non-production chart-load proof.',
+                            $txt$./tools/odoo_chart_replacement_review_package.py --root "$ODOO_ARMENIA_ROOT" --json-out docs/odoo-armenia-chart-replacement-review-package-latest.json --markdown-out docs/odoo-armenia-chart-replacement-review-package-latest.md$txt$,
+                            1,
+                            $txt$Armenia Chart Review > Import Chart Source
+Armenia Chart Review > Run Chart Load Proof
+Armenia Chart Review > Chart Replacement Checklist
+Armenia Chart Review > Chart Approval Packets$txt$,
+                            4,
+                            $txt$docs/odoo-armenia-chart-replacement-review-package-latest.json
+docs/odoo-armenia-chart-replacement-review-package-latest.md
+docs/odoo-armenia-sync-check-latest.json
+docs/odoo-armenia-sync-check-latest.md$txt$,
+                            4,
+                            'chart_accountant_approval_gate',
+                            'I approve this Armenian chart source for production review',
+                            true,
+                            false,
+                            $txt$clear accountant approval gates from delegated recommendations alone
+create production accounts from the unapproved chart
+mark chart approval packets production-ready
+post journals against the draft chart as production evidence
+replace the production chart source$txt$,
+                            'updated chart review package and sync-check counters only'
+                        ),
+                        (
+                            2,
+                            'cpa_src_tax_and_e_invoice_approval_bundle',
+                            'CPA/SRC tax and e-invoice approval bundle',
+                            'regulated_tax_einvoice_review',
+                            'private/cpa-src-tax-einvoice-approval/',
+                            true,
+                            'mkdir -p "$ODOO_ARMENIA_ROOT/private/cpa-src-tax-einvoice-approval"',
+                            'A CPA/SRC reviewer approves tax mappings, filing/submission scope, credential custody, and the TaxService/HayHashvapah contract path.',
+                            $txt$./tools/odoo_tax_einvoice_review_package.py --root "$ODOO_ARMENIA_ROOT" --sync-check docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-tax-einvoice-review-package-latest.json --markdown-out docs/odoo-armenia-tax-einvoice-review-package-latest.md
+./tools/odoo_hayhashvapah_mcp_connector_catalog.py --root "$ODOO_ARMENIA_ROOT" --json-out docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json --markdown-out docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.md$txt$,
+                            2,
+                            $txt$Armenia Chart Review > Tax Report Mappings
+Armenia Tax > DRAFT tax return wizards and reports
+Armenia E-Invoice > HayHashvapah MCP Tool Contracts
+Armenia E-Invoice > API Adapter Candidates
+Armenia E-Invoice > Answer Previews$txt$,
+                            5,
+                            $txt$docs/odoo-armenia-tax-einvoice-review-package-latest.json
+docs/odoo-armenia-tax-einvoice-review-package-latest.md
+docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json
+docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.md
+docs/odoo-armenia-sync-check-latest.json
+docs/odoo-armenia-sync-check-latest.md$txt$,
+                            6,
+                            'tax_report_cpa_approval_gate',
+                            'I approve this Armenian tax and e-invoice scope for production review',
+                            true,
+                            false,
+                            $txt$enable TaxService or HayHashvapah runtime calls
+file tax returns
+post journals or mutate accounting records through tax/e-invoice workflows
+sign or submit e-invoices
+store credentials, private keys, or certificates in Odoo$txt$,
+                            'updated tax/e-invoice review package and connector-contract counters only'
+                        ),
+                        (
+                            3,
+                            'armosphera_current_tb_gl_bundle',
+                            'Armosphera current TB/GL bundle',
+                            'private_armosphera_tb_gl_review',
+                            'private/armosphera-llc-tb-gl/',
+                            true,
+                            'mkdir -p "$ODOO_ARMENIA_ROOT/private/armosphera-llc-tb-gl"',
+                            'The current Armosphera LLC canonical TB/GL pair is privately preflighted, Odoo pair-preflighted, imported to draft review batches, reviewed, and published through the no-posting external source-of-record lane.',
+                            $txt$python3 tools/odoo_armosphera_private_export_preflight.py --root "$ODOO_ARMENIA_ROOT" --json-out docs/odoo-armenia-armosphera-private-export-preflight-latest.json --markdown-out docs/odoo-armenia-armosphera-private-export-preflight-latest.md
+python3 tools/odoo_armosphera_private_export_preflight.py --root "$ODOO_ARMENIA_ROOT" --auto-detect-private-pair --period-start YYYY-MM-DD --period-end YYYY-MM-DD --json-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json" --markdown-out "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md"
+Import the private preflight aggregate JSON through External Finance > Private Export Receipts > Import Private Preflight JSON.
+Run External Finance > Daily TB/GL Pair Readiness > Preflight TB/GL Pair, then Import TB/GL Pair only after both private and Odoo pair preflights are ready.
+python3 tools/odoo_armosphera_private_preflight_receipt_bridge.py --root "$ODOO_ARMENIA_ROOT" --preflight-json "private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json" --odoo-pair-preflight-status odoo_pair_preflight_ready --draft-import-review-batch-count "$DRAFT_IMPORT_REVIEW_BATCH_COUNT" --private-review-completed --approval-phrase-matched --review-date-present --safety-flags-confirmed --json-out "private/armosphera-llc-tb-gl/private-review-receipt-from-preflight-YYYY-MM-DD.json" --markdown-out "private/armosphera-llc-tb-gl/private-review-receipt-from-preflight-YYYY-MM-DD.md"
+python3 tools/odoo_private_review_receipt_validate.py --receipt-json docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json --json-out docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json --markdown-out docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md$txt$,
+                            6,
+                            $txt$External Finance > Canonical Export Requests
+External Finance > Private Export Receipts
+External Finance > Private Export File Requests
+External Finance > Daily TB/GL Pair Readiness
+External Finance > Import Private Preflight JSON
+External Finance > paired TB/GL import-for-review wizard$txt$,
+                            6,
+                            $txt$docs/odoo-armenia-armosphera-private-export-preflight-latest.json
+docs/odoo-armenia-armosphera-private-export-preflight-latest.md
+docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json
+docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.md
+docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json
+docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md
+docs/odoo-armenia-sync-check-latest.json
+docs/odoo-armenia-sync-check-latest.md$txt$,
+                            8,
+                            'external_finance_freshness_gate,external_finance_reporting_readiness_gate,external_finance_statement_consumer_gate,external_finance_balance_sheet_presentation_gate,external_finance_analysis_metric_gate,external_finance_ratio_gate,external_finance_trend_gate',
+                            'I confirm the Armosphera current TB/GL evidence is complete for guarded import review',
+                            false,
+                            true,
+                            $txt$clear freshness/reporting gates without a current reviewed TB/GL pair
+create Odoo accounting journal entries from the external import lane
+publish financial statements from stale or missing source data
+store private source rows in git or public artifacts
+treat management-balance or bank-statement files as canonical TB/GL$txt$,
+                            'private preflight aggregate counts, guarded import-review counters, and no-posting reporting readiness counters'
+                        )
+                    ) AS row(
+                        sequence,
+                        bundle_id,
+                        bundle_name,
+                        phase,
+                        private_evidence_location_template,
+                        safe_private_directory_template,
+                        private_directory_command,
+                        private_review_goal,
+                        public_refresh_commands_text,
+                        public_refresh_command_count,
+                        odoo_surfaces_text,
+                        odoo_surface_count,
+                        expected_public_outputs_text,
+                        expected_public_output_count,
+                        blocked_gate_text,
+                        approval_phrase_required,
+                        regulated_approval_required,
+                        private_data_required,
+                        forbidden_until_validated_text,
+                        safe_public_output
+                    )
+                )
+                SELECT
+                    runbook_rows.sequence AS id,
+                    (runbook_rows.sequence * 10) AS sequence,
+                    runbook_rows.bundle_id::varchar,
+                    runbook_rows.bundle_name::varchar,
+                    runbook_rows.phase::varchar,
+                    CASE
+                        WHEN coalesce(receipt_status.unsafe_key_count, 0) > 0
+                          OR coalesce(receipt_status.unknown_public_receipt_field_count, 0) > 0
+                            THEN 'unsafe_or_unknown_receipt_metadata'
+                        ELSE 'waiting_for_evidence'
+                    END::varchar AS runbook_status,
+                    runbook_rows.private_evidence_location_template::varchar,
+                    runbook_rows.safe_private_directory_template,
+                    runbook_rows.private_directory_command,
+                    1::int AS private_directory_command_count,
+                    runbook_rows.private_review_goal,
+                    runbook_rows.public_refresh_commands_text,
+                    runbook_rows.public_refresh_command_count,
+                    (1 + runbook_rows.public_refresh_command_count)::int AS command_template_count,
+                    runbook_rows.odoo_surfaces_text,
+                    runbook_rows.odoo_surface_count,
+                    runbook_rows.expected_public_outputs_text,
+                    runbook_rows.expected_public_output_count,
+                    runbook_rows.blocked_gate_text,
+                    coalesce(array_length(string_to_array(runbook_rows.blocked_gate_text, ','), 1), 0)::int AS blocked_gate_count,
+                    5::int AS evidence_slot_count,
+                    CASE WHEN coalesce(receipt_status.receipt_ready, false) THEN 5 ELSE 0 END::int AS complete_evidence_slot_count,
+                    CASE WHEN coalesce(receipt_status.receipt_ready, false) THEN 0 ELSE 5 END::int AS missing_evidence_slot_count,
+                    runbook_rows.approval_phrase_required,
+                    false AS approval_phrase_matches_required,
+                    runbook_rows.regulated_approval_required,
+                    runbook_rows.private_data_required,
+                    receipt_status.id AS receipt_status_row_id,
+                    coalesce(receipt_status.receipt_status, 'blank_waiting_for_private_review')::varchar AS receipt_status,
+                    coalesce(receipt_status.validation_status, 'missing_receipt_values')::varchar AS validation_status,
+                    coalesce(receipt_status.receipt_ready, false) AS receipt_ready,
+                    coalesce(receipt_status.missing_public_receipt_field_value_count, 0)::int AS receipt_missing_public_value_count,
+                    coalesce(receipt_status.unknown_public_receipt_field_count, 0)::int AS receipt_unknown_public_field_count,
+                    coalesce(receipt_status.unsafe_key_count, 0)::int AS receipt_unsafe_key_count,
+                    false AS ready_for_private_review,
+                    false AS can_clear_gate_from_runbook,
+                    CASE
+                        WHEN coalesce(receipt_status.unsafe_key_count, 0) > 0
+                          OR coalesce(receipt_status.unknown_public_receipt_field_count, 0) > 0 THEN
+                            'Fix unsafe or unknown aggregate receipt metadata, rerun validation, then refresh this public runbook.'
+                        WHEN NOT coalesce(receipt_status.receipt_ready, false) THEN
+                            'Collect the missing private evidence slots, validate outside public git, and import only aggregate validation metadata.'
+                        ELSE
+                            'Review the aggregate receipt privately, confirm the required approval phrase outside public git, and keep native gates authoritative.'
+                    END AS next_action,
+                    runbook_rows.safe_public_output,
+                    runbook_rows.forbidden_until_validated_text,
+                    false AS stores_private_evidence,
+                    false AS stores_private_receipt_values,
+                    false AS stores_private_file_paths,
+                    false AS stores_private_file_names,
+                    false AS stores_private_hashes,
+                    false AS stores_source_rows,
+                    false AS stores_amounts_or_totals,
+                    false AS stores_credentials,
+                    false AS stores_certificates,
+                    false AS stores_private_keys,
+                    false AS imports_files,
+                    false AS creates_odoo_records,
+                    false AS clears_owner_gates,
+                    false AS approves_chart,
+                    false AS approves_tax_mapping,
+                    false AS files_tax_returns,
+                    false AS signs_or_submits_einvoices,
+                    false AS publishes_reports,
+                    false AS posts_journals,
+                    false AS calls_taxservice,
+                    false AS calls_external_services,
+                    false AS calls_ai_models,
+                    false AS production_ready,
+                    now()::timestamp AS snapshot_at
+                FROM runbook_rows
+                LEFT JOIN l10n_am_oc_private_review_receipt_status receipt_status
+                  ON receipt_status.bundle_id = runbook_rows.bundle_id
+            )
+        """)
+
+    def action_open_evidence_placement(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Evidence Placement"),
+            "res_model": "l10n_am_oc.private.evidence.placement",
+            "view_mode": "list,form",
+            "target": "current",
+            "domain": [("bundle_id", "=", self.bundle_id)],
+        }
+
+    def action_open_receipt_status(self):
+        self.ensure_one()
+        if self.receipt_status_row_id:
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Private Review Receipt Status"),
+                "res_model": "l10n_am_oc.private.review.receipt.status",
+                "res_id": self.receipt_status_row_id.id,
+                "view_mode": "form",
+                "target": "current",
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Review Receipt Status"),
+            "res_model": "l10n_am_oc.private.review.receipt.status",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+
 class ArmeniaRecommendedAnswerEvidence(models.Model):
     _name = "l10n_am_oc.recommended.answer.evidence"
     _description = "Armenia Recommended Answer Evidence"
@@ -1432,6 +2705,2273 @@ class ArmeniaRecommendedAnswerEvidence(models.Model):
                 raise ValidationError(
                     _("Recommended answer evidence cannot store bodies or allow runtime actions.")
                 )
+
+
+class ArmeniaGoalRecommendedAnswer(models.Model):
+    _name = "l10n_am_oc.goal.recommended.answer"
+    _description = "Armenia Goal Recommended Answer"
+    _order = "sequence, key, id"
+
+    sequence = fields.Integer(default=10, readonly=True)
+    key = fields.Char(required=True, readonly=True)
+    question = fields.Text(required=True, readonly=True)
+    recommended_answer = fields.Text(required=True, readonly=True)
+    answer_status = fields.Selection(
+        [
+            ("development_answer_accepted", "Development answer accepted"),
+            (
+                "development_answer_accepted_activation_blocked",
+                "Development answer accepted, activation blocked",
+            ),
+            (
+                "development_answer_accepted_private_data_blocked",
+                "Development answer accepted, private data blocked",
+            ),
+            (
+                "development_answer_accepted_code_import_blocked",
+                "Development answer accepted, code import blocked",
+            ),
+            (
+                "review_ready_regulated_approval_blocked",
+                "Review ready, regulated approval blocked",
+            ),
+            (
+                "metadata_only_answer_accepted_crawl_blocked",
+                "Metadata-only answer accepted, crawl blocked",
+            ),
+            (
+                "contract_review_ready_runtime_blocked",
+                "Contract review ready, runtime blocked",
+            ),
+            (
+                "selected_dataset_private_evidence_blocked",
+                "Selected dataset, private evidence blocked",
+            ),
+            ("metadata_only_answer_accepted", "Metadata-only answer accepted"),
+            ("not_complete_production_blocked", "Not complete, production blocked"),
+        ],
+        required=True,
+        readonly=True,
+    )
+    residual_gate = fields.Char(readonly=True)
+    evidence_gate_text = fields.Text(readonly=True)
+    evidence_gate_count = fields.Integer(readonly=True)
+    evidence_pass_count = fields.Integer(readonly=True)
+    evidence_blocked_count = fields.Integer(readonly=True)
+    evidence_missing_count = fields.Integer(readonly=True)
+    safe_evidence_statuses = fields.Boolean(readonly=True)
+    recommended_answer_filled = fields.Boolean(readonly=True)
+    production_blocker_count = fields.Integer(readonly=True)
+    packet_path = fields.Char(readonly=True)
+    sync_path = fields.Char(readonly=True)
+    safety_message = fields.Text(readonly=True)
+    stores_private_evidence = fields.Boolean(readonly=True)
+    stores_private_receipt_values = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_amounts = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_certificates = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    creates_odoo_record = fields.Boolean(readonly=True)
+    clears_owner_gate = fields.Boolean(readonly=True)
+    approves_chart = fields.Boolean(readonly=True)
+    approves_tax_mapping = fields.Boolean(readonly=True)
+    imports_files = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    files_tax_returns = fields.Boolean(readonly=True)
+    signs_or_submits_einvoices = fields.Boolean(readonly=True)
+    calls_taxservice = fields.Boolean(readonly=True)
+    calls_external_services = fields.Boolean(readonly=True)
+    crawls_sources = fields.Boolean(readonly=True)
+    indexes_sources = fields.Boolean(readonly=True)
+    calls_ai_models = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+
+    @api.constrains(
+        "recommended_answer",
+        "recommended_answer_filled",
+        "evidence_gate_count",
+        "evidence_pass_count",
+        "evidence_blocked_count",
+        "evidence_missing_count",
+        "safe_evidence_statuses",
+        "production_ready",
+        "stores_private_evidence",
+        "stores_private_receipt_values",
+        "stores_source_rows",
+        "stores_amounts",
+        "stores_credentials",
+        "stores_certificates",
+        "stores_private_keys",
+        "creates_odoo_record",
+        "clears_owner_gate",
+        "approves_chart",
+        "approves_tax_mapping",
+        "imports_files",
+        "posts_journals",
+        "files_tax_returns",
+        "signs_or_submits_einvoices",
+        "calls_taxservice",
+        "calls_external_services",
+        "crawls_sources",
+        "indexes_sources",
+        "calls_ai_models",
+    )
+    def _check_goal_recommended_answer_safety(self):
+        for answer in self:
+            if not (answer.recommended_answer or "").strip():
+                raise ValidationError(_("Goal recommended answers cannot be blank."))
+            if not answer.recommended_answer_filled:
+                raise ValidationError(_("Goal recommended answer rows must be marked filled."))
+            if (
+                answer.evidence_pass_count < 0
+                or answer.evidence_blocked_count < 0
+                or answer.evidence_missing_count < 0
+                or answer.evidence_gate_count < 0
+            ):
+                raise ValidationError(_("Goal evidence counters cannot be negative."))
+            if (
+                answer.evidence_pass_count
+                + answer.evidence_blocked_count
+                + answer.evidence_missing_count
+                > answer.evidence_gate_count
+            ):
+                raise ValidationError(_("Goal evidence counters exceed the declared gate count."))
+            if answer.safe_evidence_statuses and answer.evidence_missing_count:
+                raise ValidationError(_("Safe goal evidence cannot have missing gates."))
+            if answer.production_ready:
+                raise ValidationError(_("Goal recommended answers are review-only and not production-ready."))
+            if (
+                answer.stores_private_evidence
+                or answer.stores_private_receipt_values
+                or answer.stores_source_rows
+                or answer.stores_amounts
+                or answer.stores_credentials
+                or answer.stores_certificates
+                or answer.stores_private_keys
+                or answer.creates_odoo_record
+                or answer.clears_owner_gate
+                or answer.approves_chart
+                or answer.approves_tax_mapping
+                or answer.imports_files
+                or answer.posts_journals
+                or answer.files_tax_returns
+                or answer.signs_or_submits_einvoices
+                or answer.calls_taxservice
+                or answer.calls_external_services
+                or answer.crawls_sources
+                or answer.indexes_sources
+                or answer.calls_ai_models
+            ):
+                raise ValidationError(
+                    _("Goal recommended answer rows cannot enable private, external, or production actions.")
+                )
+
+
+class ArmeniaObjectiveCompletionGap(models.Model):
+    _name = "l10n_am_oc.objective.completion.gap"
+    _description = "Armenia Objective Completion Gap"
+    _order = "sequence, key, id"
+
+    sequence = fields.Integer(default=10, readonly=True)
+    key = fields.Char(required=True, readonly=True)
+    label = fields.Char(required=True, readonly=True)
+    objective_text = fields.Text(required=True, readonly=True)
+    completion_standard = fields.Text(required=True, readonly=True)
+    completion_status = fields.Selection(
+        [
+            ("complete_for_development", "Complete for development"),
+            (
+                "development_ready_production_blocked",
+                "Development ready, production blocked",
+            ),
+            ("incomplete", "Incomplete"),
+        ],
+        required=True,
+        readonly=True,
+    )
+    proof_gate_text = fields.Text(readonly=True)
+    production_blocker_gate_text = fields.Text(readonly=True)
+    proof_gate_count = fields.Integer(readonly=True)
+    proof_gate_pass_count = fields.Integer(readonly=True)
+    production_blocker_gate_count = fields.Integer(readonly=True)
+    active_production_blocker_count = fields.Integer(readonly=True)
+    safe_evidence_statuses = fields.Boolean(readonly=True)
+    development_complete = fields.Boolean(readonly=True)
+    production_blocked = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    packet_path = fields.Char(readonly=True)
+    sync_path = fields.Char(readonly=True)
+    safety_message = fields.Text(readonly=True)
+    stores_private_evidence = fields.Boolean(readonly=True)
+    stores_private_receipt_values = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_amounts = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_certificates = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    creates_odoo_record = fields.Boolean(readonly=True)
+    clears_owner_gate = fields.Boolean(readonly=True)
+    approves_chart = fields.Boolean(readonly=True)
+    approves_tax_mapping = fields.Boolean(readonly=True)
+    imports_files = fields.Boolean(readonly=True)
+    publishes_reports = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    files_tax_returns = fields.Boolean(readonly=True)
+    signs_or_submits_einvoices = fields.Boolean(readonly=True)
+    calls_taxservice = fields.Boolean(readonly=True)
+    calls_external_services = fields.Boolean(readonly=True)
+    crawls_sources = fields.Boolean(readonly=True)
+    indexes_sources = fields.Boolean(readonly=True)
+    calls_ai_models = fields.Boolean(readonly=True)
+
+    @api.constrains(
+        "label",
+        "objective_text",
+        "completion_standard",
+        "completion_status",
+        "proof_gate_count",
+        "proof_gate_pass_count",
+        "production_blocker_gate_count",
+        "active_production_blocker_count",
+        "safe_evidence_statuses",
+        "development_complete",
+        "production_blocked",
+        "production_ready",
+        "stores_private_evidence",
+        "stores_private_receipt_values",
+        "stores_source_rows",
+        "stores_amounts",
+        "stores_credentials",
+        "stores_certificates",
+        "stores_private_keys",
+        "creates_odoo_record",
+        "clears_owner_gate",
+        "approves_chart",
+        "approves_tax_mapping",
+        "imports_files",
+        "publishes_reports",
+        "posts_journals",
+        "files_tax_returns",
+        "signs_or_submits_einvoices",
+        "calls_taxservice",
+        "calls_external_services",
+        "crawls_sources",
+        "indexes_sources",
+        "calls_ai_models",
+    )
+    def _check_objective_completion_gap_safety(self):
+        for row in self:
+            if not (row.label or "").strip():
+                raise ValidationError(_("Objective completion rows must have a label."))
+            if not (row.objective_text or "").strip():
+                raise ValidationError(_("Objective completion rows must have objective text."))
+            if not (row.completion_standard or "").strip():
+                raise ValidationError(_("Objective completion rows must have a completion standard."))
+            if row.proof_gate_count < 0 or row.proof_gate_pass_count < 0:
+                raise ValidationError(_("Objective proof counters cannot be negative."))
+            if row.production_blocker_gate_count < 0 or row.active_production_blocker_count < 0:
+                raise ValidationError(_("Objective blocker counters cannot be negative."))
+            if row.proof_gate_pass_count > row.proof_gate_count:
+                raise ValidationError(_("Objective proof passes cannot exceed proof gates."))
+            if row.active_production_blocker_count > row.production_blocker_gate_count:
+                raise ValidationError(_("Active blockers cannot exceed declared blocker gates."))
+            if row.safe_evidence_statuses and row.proof_gate_pass_count != row.proof_gate_count:
+                raise ValidationError(_("Safe objective evidence requires all proof gates to pass."))
+            if row.completion_status == "complete_for_development":
+                if not row.development_complete or row.production_blocked or row.active_production_blocker_count:
+                    raise ValidationError(_("Development-complete objective rows cannot carry active production blockers."))
+            if row.completion_status == "development_ready_production_blocked":
+                if not row.development_complete or not row.production_blocked or not row.active_production_blocker_count:
+                    raise ValidationError(_("Production-blocked objective rows must remain development-complete and blocked."))
+            if row.completion_status == "incomplete" and row.development_complete:
+                raise ValidationError(_("Incomplete objective rows cannot be marked development-complete."))
+            if row.production_ready:
+                raise ValidationError(_("Objective completion rows are not production-ready gate clearances."))
+            if (
+                row.stores_private_evidence
+                or row.stores_private_receipt_values
+                or row.stores_source_rows
+                or row.stores_amounts
+                or row.stores_credentials
+                or row.stores_certificates
+                or row.stores_private_keys
+                or row.creates_odoo_record
+                or row.clears_owner_gate
+                or row.approves_chart
+                or row.approves_tax_mapping
+                or row.imports_files
+                or row.publishes_reports
+                or row.posts_journals
+                or row.files_tax_returns
+                or row.signs_or_submits_einvoices
+                or row.calls_taxservice
+                or row.calls_external_services
+                or row.crawls_sources
+                or row.indexes_sources
+                or row.calls_ai_models
+            ):
+                raise ValidationError(
+                    _("Objective completion rows cannot enable private, external, or production actions.")
+                )
+
+
+class ArmeniaRemainingBlockerResolution(models.Model):
+    _name = "l10n_am_oc.remaining.blocker.resolution"
+    _description = "Armenia Remaining Blocker Resolution"
+    _order = "sequence, gate_name, id"
+
+    sequence = fields.Integer(default=10, readonly=True)
+    gate_name = fields.Char(required=True, readonly=True)
+    category = fields.Selection(
+        [
+            ("accountant_chart_approval", "Accountant chart approval"),
+            ("cpa_tax_einvoice_approval", "CPA/SRC tax and e-invoice approval"),
+            ("private_external_tb_gl_data", "Private external TB/GL data"),
+        ],
+        required=True,
+        readonly=True,
+    )
+    category_label = fields.Char(required=True, readonly=True)
+    current_status = fields.Selection(
+        [
+            ("blocked", "Blocked"),
+            ("resolved", "Resolved"),
+        ],
+        required=True,
+        readonly=True,
+    )
+    current_detail = fields.Text(readonly=True)
+    owner_question = fields.Text(required=True, readonly=True)
+    recommended_answer = fields.Text(required=True, readonly=True)
+    required_private_evidence_text = fields.Text(readonly=True)
+    required_private_evidence_count = fields.Integer(readonly=True)
+    public_artifacts_to_refresh_text = fields.Text(readonly=True)
+    public_artifact_count = fields.Integer(readonly=True)
+    odoo_actions_or_views_text = fields.Text(readonly=True)
+    odoo_action_count = fields.Integer(readonly=True)
+    verification_gate_to_clear = fields.Char(required=True, readonly=True)
+    forbidden_until_cleared_text = fields.Text(readonly=True)
+    forbidden_action_count = fields.Integer(readonly=True)
+    ready_for_operator_handoff = fields.Boolean(readonly=True)
+    regulated_approval_required = fields.Boolean(readonly=True)
+    private_data_required = fields.Boolean(readonly=True)
+    can_be_answered_by_sam_delegated_recommendation = fields.Boolean(readonly=True)
+    can_clear_without_private_or_regulated_approval = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    packet_path = fields.Char(readonly=True)
+    sync_path = fields.Char(readonly=True)
+    safety_message = fields.Text(readonly=True)
+    stores_private_evidence = fields.Boolean(readonly=True)
+    stores_private_receipt_values = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_amounts = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_certificates = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    creates_odoo_record = fields.Boolean(readonly=True)
+    clears_owner_gate = fields.Boolean(readonly=True)
+    approves_chart = fields.Boolean(readonly=True)
+    approves_tax_mapping = fields.Boolean(readonly=True)
+    imports_files = fields.Boolean(readonly=True)
+    publishes_reports = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    files_tax_returns = fields.Boolean(readonly=True)
+    signs_or_submits_einvoices = fields.Boolean(readonly=True)
+    calls_taxservice = fields.Boolean(readonly=True)
+    calls_external_services = fields.Boolean(readonly=True)
+    crawls_sources = fields.Boolean(readonly=True)
+    indexes_sources = fields.Boolean(readonly=True)
+    calls_ai_models = fields.Boolean(readonly=True)
+
+    @api.constrains(
+        "gate_name",
+        "category",
+        "category_label",
+        "current_status",
+        "owner_question",
+        "recommended_answer",
+        "required_private_evidence_count",
+        "public_artifact_count",
+        "odoo_action_count",
+        "verification_gate_to_clear",
+        "forbidden_action_count",
+        "ready_for_operator_handoff",
+        "regulated_approval_required",
+        "private_data_required",
+        "can_be_answered_by_sam_delegated_recommendation",
+        "can_clear_without_private_or_regulated_approval",
+        "production_ready",
+        "stores_private_evidence",
+        "stores_private_receipt_values",
+        "stores_source_rows",
+        "stores_amounts",
+        "stores_credentials",
+        "stores_certificates",
+        "stores_private_keys",
+        "creates_odoo_record",
+        "clears_owner_gate",
+        "approves_chart",
+        "approves_tax_mapping",
+        "imports_files",
+        "publishes_reports",
+        "posts_journals",
+        "files_tax_returns",
+        "signs_or_submits_einvoices",
+        "calls_taxservice",
+        "calls_external_services",
+        "crawls_sources",
+        "indexes_sources",
+        "calls_ai_models",
+    )
+    def _check_remaining_blocker_resolution_safety(self):
+        for row in self:
+            if not (row.gate_name or "").strip():
+                raise ValidationError(_("Remaining blocker rows must have a gate name."))
+            if not (row.category_label or "").strip():
+                raise ValidationError(_("Remaining blocker rows must have a category label."))
+            if not (row.owner_question or "").strip():
+                raise ValidationError(_("Remaining blocker rows must have an owner question."))
+            if not (row.recommended_answer or "").strip():
+                raise ValidationError(_("Remaining blocker rows must have a recommended answer."))
+            if row.gate_name != row.verification_gate_to_clear:
+                raise ValidationError(_("Remaining blocker rows must target their own verification gate."))
+            if (
+                row.required_private_evidence_count < 1
+                or row.public_artifact_count < 1
+                or row.odoo_action_count < 1
+                or row.forbidden_action_count < 1
+            ):
+                raise ValidationError(
+                    _("Remaining blocker rows must keep evidence, artifact, action, and forbidden-action counts.")
+                )
+            if row.current_status == "blocked" and not row.ready_for_operator_handoff:
+                raise ValidationError(_("Blocked remaining rows must be ready for operator handoff."))
+            if row.category == "private_external_tb_gl_data":
+                if not row.private_data_required or row.regulated_approval_required:
+                    raise ValidationError(_("Private TB/GL rows must require private data only."))
+            else:
+                if not row.regulated_approval_required or row.private_data_required:
+                    raise ValidationError(_("Chart and tax rows must require regulated approval only."))
+            if row.can_be_answered_by_sam_delegated_recommendation:
+                raise ValidationError(_("Remaining blockers cannot be cleared by delegated recommendations."))
+            if row.can_clear_without_private_or_regulated_approval:
+                raise ValidationError(_("Remaining blockers cannot clear without private or regulated approval."))
+            if row.production_ready:
+                raise ValidationError(_("Remaining blocker rows are not production-ready gate clearances."))
+            if (
+                row.stores_private_evidence
+                or row.stores_private_receipt_values
+                or row.stores_source_rows
+                or row.stores_amounts
+                or row.stores_credentials
+                or row.stores_certificates
+                or row.stores_private_keys
+                or row.creates_odoo_record
+                or row.clears_owner_gate
+                or row.approves_chart
+                or row.approves_tax_mapping
+                or row.imports_files
+                or row.publishes_reports
+                or row.posts_journals
+                or row.files_tax_returns
+                or row.signs_or_submits_einvoices
+                or row.calls_taxservice
+                or row.calls_external_services
+                or row.crawls_sources
+                or row.indexes_sources
+                or row.calls_ai_models
+            ):
+                raise ValidationError(
+                    _("Remaining blocker rows cannot enable private, external, or production actions.")
+                )
+
+
+class ArmeniaRecommendedAnswerReviewQueue(models.Model):
+    _name = "l10n_am_oc.recommended.answer.review.queue"
+    _description = "Armenia Recommended Answer Review Queue"
+    _auto = False
+    _order = "sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    key = fields.Char(readonly=True)
+    question = fields.Text(readonly=True)
+    recommended_answer = fields.Text(readonly=True)
+    answer_status = fields.Char(readonly=True)
+    review_status = fields.Selection(
+        [
+            ("ready_for_development_review", "Ready for development review"),
+            ("waiting_regulated_approval", "Waiting regulated approval"),
+            ("waiting_private_tb_gl_evidence", "Waiting private TB/GL evidence"),
+            ("waiting_contract_security_review", "Waiting contract/security review"),
+            ("not_complete_production_blocked", "Not complete, production blocked"),
+        ],
+        readonly=True,
+    )
+    residual_gate = fields.Char(readonly=True)
+    decision_key = fields.Char(readonly=True)
+    goal_recommended_answer_id = fields.Many2one(
+        "l10n_am_oc.goal.recommended.answer",
+        readonly=True,
+    )
+    decision_board_id = fields.Many2one(
+        "l10n_am_oc.decision.board",
+        readonly=True,
+    )
+    recommended_answer_evidence_id = fields.Many2one(
+        "l10n_am_oc.recommended.answer.evidence",
+        readonly=True,
+    )
+    remaining_blocker_id = fields.Many2one(
+        "l10n_am_oc.remaining.blocker.resolution",
+        readonly=True,
+    )
+    private_receipt_status_id = fields.Many2one(
+        "l10n_am_oc.private.review.receipt.status",
+        readonly=True,
+    )
+    decision_board_status = fields.Char(readonly=True)
+    decision_board_evidence_ready = fields.Boolean(readonly=True)
+    decision_board_recommended_ready = fields.Boolean(readonly=True)
+    recommended_answer_validation_path = fields.Char(readonly=True)
+    blocker_status = fields.Char(readonly=True)
+    required_private_evidence_count = fields.Integer(readonly=True)
+    public_artifact_count = fields.Integer(readonly=True)
+    odoo_action_count = fields.Integer(readonly=True)
+    receipt_status = fields.Char(readonly=True)
+    receipt_ready = fields.Boolean(readonly=True)
+    missing_public_receipt_field_value_count = fields.Integer(readonly=True)
+    selected_source_profile_id = fields.Many2one(
+        "l10n_am.external.source.profile",
+        readonly=True,
+    )
+    selected_canonical_export_request_id = fields.Many2one(
+        "l10n_am.external.canonical.export.request",
+        readonly=True,
+    )
+    selected_private_export_receipt_id = fields.Many2one(
+        "l10n_am.external.private.export.receipt",
+        readonly=True,
+    )
+    current_dataset_owner = fields.Char(readonly=True)
+    current_dataset_receipt_status = fields.Char(readonly=True)
+    current_dataset_next_action_code = fields.Char(readonly=True)
+    current_dataset_required_file_count = fields.Integer(readonly=True)
+    current_dataset_supplied_file_count = fields.Integer(readonly=True)
+    current_dataset_missing_file_count = fields.Integer(readonly=True)
+    current_dataset_request_line_count = fields.Integer(readonly=True)
+    current_dataset_trial_balance_line_count = fields.Integer(readonly=True)
+    current_dataset_general_ledger_line_count = fields.Integer(readonly=True)
+    current_dataset_pending_file_line_count = fields.Integer(readonly=True)
+    current_dataset_unsafe_line_count = fields.Integer(readonly=True)
+    current_dataset_private_evidence_location = fields.Char(readonly=True)
+    current_dataset_ready_for_guarded_import_review = fields.Boolean(readonly=True)
+    current_dataset_can_clear_freshness_gate = fields.Boolean(readonly=True)
+    current_dataset_can_post_journals = fields.Boolean(readonly=True)
+    selected_current_dataset_bridge_ready = fields.Boolean(readonly=True)
+    unsafe_selected_current_dataset_bridge = fields.Boolean(readonly=True)
+    current_dataset_safety_message = fields.Text(readonly=True)
+    evidence_gate_count = fields.Integer(readonly=True)
+    evidence_pass_count = fields.Integer(readonly=True)
+    evidence_blocked_count = fields.Integer(readonly=True)
+    evidence_missing_count = fields.Integer(readonly=True)
+    production_blocker_count = fields.Integer(readonly=True)
+    safe_evidence_statuses = fields.Boolean(readonly=True)
+    recommended_answer_filled = fields.Boolean(readonly=True)
+    recommended_review_ready = fields.Boolean(readonly=True)
+    requires_regulated_approval = fields.Boolean(readonly=True)
+    requires_private_tb_gl_evidence = fields.Boolean(readonly=True)
+    requires_contract_review = fields.Boolean(readonly=True)
+    metadata_only = fields.Boolean(readonly=True)
+    packet_path = fields.Char(readonly=True)
+    sync_path = fields.Char(readonly=True)
+    next_action = fields.Text(readonly=True)
+    stores_answer_body = fields.Boolean(readonly=True)
+    stores_private_evidence = fields.Boolean(readonly=True)
+    stores_private_receipt_values = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_amounts = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_certificates = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    creates_odoo_record = fields.Boolean(readonly=True)
+    clears_owner_gate = fields.Boolean(readonly=True)
+    approves_chart = fields.Boolean(readonly=True)
+    approves_tax_mapping = fields.Boolean(readonly=True)
+    imports_files = fields.Boolean(readonly=True)
+    publishes_reports = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    files_tax_returns = fields.Boolean(readonly=True)
+    signs_or_submits_einvoices = fields.Boolean(readonly=True)
+    calls_taxservice = fields.Boolean(readonly=True)
+    calls_external_services = fields.Boolean(readonly=True)
+    crawls_sources = fields.Boolean(readonly=True)
+    indexes_sources = fields.Boolean(readonly=True)
+    calls_ai_models = fields.Boolean(readonly=True)
+    can_clear_gate_from_queue = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    snapshot_at = fields.Datetime(readonly=True)
+
+    @api.constrains(
+        "recommended_answer",
+        "recommended_answer_filled",
+        "evidence_gate_count",
+        "evidence_pass_count",
+        "evidence_blocked_count",
+        "evidence_missing_count",
+        "required_private_evidence_count",
+        "public_artifact_count",
+        "odoo_action_count",
+        "safe_evidence_statuses",
+        "recommended_review_ready",
+        "can_clear_gate_from_queue",
+        "production_ready",
+        "selected_current_dataset_bridge_ready",
+        "unsafe_selected_current_dataset_bridge",
+        "current_dataset_required_file_count",
+        "current_dataset_supplied_file_count",
+        "current_dataset_missing_file_count",
+        "current_dataset_request_line_count",
+        "current_dataset_trial_balance_line_count",
+        "current_dataset_general_ledger_line_count",
+        "current_dataset_pending_file_line_count",
+        "current_dataset_unsafe_line_count",
+        "current_dataset_can_clear_freshness_gate",
+        "current_dataset_can_post_journals",
+        "stores_answer_body",
+        "stores_private_evidence",
+        "stores_private_receipt_values",
+        "stores_source_rows",
+        "stores_amounts",
+        "stores_credentials",
+        "stores_certificates",
+        "stores_private_keys",
+        "creates_odoo_record",
+        "clears_owner_gate",
+        "approves_chart",
+        "approves_tax_mapping",
+        "imports_files",
+        "publishes_reports",
+        "posts_journals",
+        "files_tax_returns",
+        "signs_or_submits_einvoices",
+        "calls_taxservice",
+        "calls_external_services",
+        "crawls_sources",
+        "indexes_sources",
+        "calls_ai_models",
+    )
+    def _check_recommended_answer_review_queue_safety(self):
+        for row in self:
+            if not (row.recommended_answer or "").strip():
+                raise ValidationError(_("Recommended answer review rows cannot be blank."))
+            if not row.recommended_answer_filled:
+                raise ValidationError(_("Recommended answer review rows must be filled."))
+            if (
+                row.evidence_gate_count < 0
+                or row.evidence_pass_count < 0
+                or row.evidence_blocked_count < 0
+                or row.evidence_missing_count < 0
+                or row.required_private_evidence_count < 0
+                or row.public_artifact_count < 0
+                or row.odoo_action_count < 0
+                or row.current_dataset_required_file_count < 0
+                or row.current_dataset_supplied_file_count < 0
+                or row.current_dataset_missing_file_count < 0
+                or row.current_dataset_request_line_count < 0
+                or row.current_dataset_trial_balance_line_count < 0
+                or row.current_dataset_general_ledger_line_count < 0
+                or row.current_dataset_pending_file_line_count < 0
+                or row.current_dataset_unsafe_line_count < 0
+            ):
+                raise ValidationError(_("Recommended answer review counters cannot be negative."))
+            if row.evidence_pass_count + row.evidence_blocked_count + row.evidence_missing_count > row.evidence_gate_count:
+                raise ValidationError(_("Recommended answer review evidence counters exceed gate count."))
+            if row.selected_source_profile_id and (
+                row.current_dataset_supplied_file_count + row.current_dataset_missing_file_count
+                > row.current_dataset_required_file_count
+            ):
+                raise ValidationError(_("Selected dataset file counters exceed the required file count."))
+            if row.safe_evidence_statuses and row.evidence_missing_count:
+                raise ValidationError(_("Safe recommended review evidence cannot have missing gates."))
+            if row.production_ready or row.can_clear_gate_from_queue:
+                raise ValidationError(_("Recommended answer review rows cannot clear gates or mark production-ready."))
+            if (
+                row.unsafe_selected_current_dataset_bridge
+                or row.current_dataset_can_clear_freshness_gate
+                or row.current_dataset_can_post_journals
+            ):
+                raise ValidationError(_("Selected current dataset bridge cannot enable posting or gate clearing."))
+            if (
+                row.stores_answer_body
+                or row.stores_private_evidence
+                or row.stores_private_receipt_values
+                or row.stores_source_rows
+                or row.stores_amounts
+                or row.stores_credentials
+                or row.stores_certificates
+                or row.stores_private_keys
+                or row.creates_odoo_record
+                or row.clears_owner_gate
+                or row.approves_chart
+                or row.approves_tax_mapping
+                or row.imports_files
+                or row.publishes_reports
+                or row.posts_journals
+                or row.files_tax_returns
+                or row.signs_or_submits_einvoices
+                or row.calls_taxservice
+                or row.calls_external_services
+                or row.crawls_sources
+                or row.indexes_sources
+                or row.calls_ai_models
+            ):
+                raise ValidationError(
+                    _("Recommended answer review rows cannot store private data or enable runtime actions.")
+                )
+
+    def init(self):
+        _ensure_sql_view(self.env, "l10n_am_oc.private.review.receipt.status")
+        _ensure_sql_view(self.env, "l10n_am_oc.decision.board")
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_oc_recommended_answer_review_queue AS (
+                WITH mapped AS (
+                    SELECT
+                        answer.*,
+                        CASE answer.key
+                            WHEN 'armenian_numbered_chart' THEN 'chart_approval'
+                            WHEN 'ai_copilot_path' THEN 'enterprise_ai_path'
+                            WHEN 'rag_source_policy' THEN 'rag_source_policy'
+                            WHEN 'hayhashvapah_taxservice_connector' THEN 'hayhashvapah_mcp_connector_contract'
+                            WHEN 'external_finance_substitute_accounting' THEN 'first_external_source'
+                            WHEN 'armosphera_first_dataset' THEN 'first_external_source'
+                            WHEN 'private_evidence_and_answer_storage' THEN 'answer_body_storage'
+                            ELSE ''
+                        END::varchar AS decision_key,
+                        CASE answer.key
+                            WHEN 'armenian_numbered_chart' THEN 'accountant_chart_approval_bundle'
+                            WHEN 'hayhashvapah_taxservice_connector' THEN 'cpa_src_tax_and_e_invoice_approval_bundle'
+                            WHEN 'external_finance_substitute_accounting' THEN 'armosphera_current_tb_gl_bundle'
+                            WHEN 'armosphera_first_dataset' THEN 'armosphera_current_tb_gl_bundle'
+                            ELSE ''
+                        END::varchar AS private_bundle_id,
+                        CASE
+                            WHEN answer.key = 'production_go_no_go' THEN 'not_complete_production_blocked'
+                            WHEN answer.key = 'hayhashvapah_taxservice_connector' THEN 'waiting_contract_security_review'
+                            WHEN answer.answer_status = 'review_ready_regulated_approval_blocked' THEN 'waiting_regulated_approval'
+                            WHEN answer.answer_status IN (
+                                'development_answer_accepted_private_data_blocked',
+                                'selected_dataset_private_evidence_blocked'
+                            ) THEN 'waiting_private_tb_gl_evidence'
+                            ELSE 'ready_for_development_review'
+                        END::varchar AS review_status,
+                        (
+                            answer.answer_status = 'review_ready_regulated_approval_blocked'
+                            OR answer.key = 'hayhashvapah_taxservice_connector'
+                        ) AS requires_regulated_approval,
+                        (
+                            answer.answer_status IN (
+                                'development_answer_accepted_private_data_blocked',
+                                'selected_dataset_private_evidence_blocked'
+                            )
+                        ) AS requires_private_tb_gl_evidence,
+                        (
+                            answer.key IN (
+                                'hayhashvapah_taxservice_connector',
+                                'samstep74_armosphera_product_research'
+                            )
+                        ) AS requires_contract_review,
+                        (
+                            answer.answer_status IN (
+                                'metadata_only_answer_accepted',
+                                'metadata_only_answer_accepted_crawl_blocked'
+                            )
+                        ) AS metadata_only
+                    FROM l10n_am_oc_goal_recommended_answer answer
+                ),
+                selected_profile AS (
+                    SELECT profile.*
+                    FROM l10n_am_external_source_profile profile
+                    WHERE profile.active
+                      AND profile.name = 'Armosphera LLC TB/GL export (source software pending)'
+                      AND profile.current_dataset_owner = 'Armosphera LLC'
+                      AND profile.source_family = 'armenian_software'
+                      AND profile.import_mode = 'both'
+                      AND profile.source_of_record_role = 'primary_external'
+                ),
+                selected_receipt AS (
+                    SELECT *
+                    FROM (
+                        SELECT
+                            receipt.*,
+                            row_number() OVER (
+                                PARTITION BY receipt.profile_id
+                                ORDER BY receipt.id DESC
+                            ) AS rank
+                        FROM l10n_am_external_private_export_receipt receipt
+                        JOIN selected_profile profile
+                          ON profile.id = receipt.profile_id
+                        WHERE receipt.active
+                          AND receipt.dataset_owner = 'Armosphera LLC'
+                          AND receipt.source_family = 'armenian_software'
+                          AND receipt.import_mode = 'both'
+                    ) ranked
+                    WHERE rank = 1
+                ),
+                request_line_counts AS (
+                    SELECT
+                        line.receipt_id,
+                        count(*)::integer AS request_line_count,
+                        count(*) FILTER (WHERE line.import_kind = 'trial_balance')::integer AS trial_balance_line_count,
+                        count(*) FILTER (WHERE line.import_kind = 'general_ledger')::integer AS general_ledger_line_count,
+                        count(*) FILTER (WHERE line.slot_status = 'pending_private_export')::integer AS pending_file_line_count,
+                        count(*) FILTER (
+                            WHERE coalesce(line.reads_private_files, false)
+                               OR coalesce(line.stores_full_private_paths, false)
+                               OR coalesce(line.stores_private_file_names, false)
+                               OR coalesce(line.stores_private_file_hashes, false)
+                               OR coalesce(line.stores_source_rows, false)
+                               OR coalesce(line.stores_row_values, false)
+                               OR coalesce(line.stores_numeric_totals, false)
+                               OR coalesce(line.stores_partner_names, false)
+                               OR coalesce(line.creates_import_runs, false)
+                               OR coalesce(line.creates_import_batches, false)
+                               OR coalesce(line.creates_import_lines, false)
+                               OR coalesce(line.can_import_now, false)
+                               OR coalesce(line.can_clear_freshness_gate, false)
+                               OR coalesce(line.can_publish_reports, false)
+                               OR coalesce(line.can_post_journals, false)
+                               OR coalesce(line.automatic_fetch_enabled, false)
+                        )::integer AS unsafe_line_count
+                    FROM l10n_am_external_private_export_request_line line
+                    GROUP BY line.receipt_id
+                ),
+                selected_current_dataset AS (
+                    SELECT
+                        profile.id AS source_profile_id,
+                        receipt.canonical_export_request_id,
+                        receipt.id AS private_export_receipt_id,
+                        profile.current_dataset_owner,
+                        profile.current_dataset_receipt_status,
+                        profile.current_dataset_next_action_code,
+                        coalesce(profile.current_dataset_required_file_count, 0)::integer AS required_file_count,
+                        coalesce(profile.current_dataset_supplied_file_count, 0)::integer AS supplied_file_count,
+                        coalesce(profile.current_dataset_missing_file_count, 0)::integer AS missing_file_count,
+                        coalesce(lines.request_line_count, 0)::integer AS request_line_count,
+                        coalesce(lines.trial_balance_line_count, 0)::integer AS trial_balance_line_count,
+                        coalesce(lines.general_ledger_line_count, 0)::integer AS general_ledger_line_count,
+                        coalesce(lines.pending_file_line_count, 0)::integer AS pending_file_line_count,
+                        coalesce(lines.unsafe_line_count, 0)::integer AS unsafe_line_count,
+                        profile.current_dataset_private_evidence_location,
+                        coalesce(profile.current_dataset_ready_for_guarded_import_review, false) AS ready_for_guarded_import_review,
+                        coalesce(profile.current_dataset_can_clear_freshness_gate, false) AS can_clear_freshness_gate,
+                        coalesce(profile.current_dataset_can_post_journals, false) AS can_post_journals,
+                        (
+                            profile.id IS NOT NULL
+                            AND receipt.id IS NOT NULL
+                            AND receipt.canonical_export_request_id IS NOT NULL
+                            AND coalesce(profile.current_dataset_required_file_count, 0) >= 2
+                            AND coalesce(lines.request_line_count, 0) >= 2
+                            AND coalesce(lines.trial_balance_line_count, 0) >= 1
+                            AND coalesce(lines.general_ledger_line_count, 0) >= 1
+                            AND NOT coalesce(profile.allow_odoo_journal_posting, false)
+                            AND NOT coalesce(profile.current_dataset_can_clear_freshness_gate, false)
+                            AND NOT coalesce(profile.current_dataset_can_post_journals, false)
+                            AND coalesce(lines.unsafe_line_count, 0) = 0
+                        ) AS bridge_ready,
+                        (
+                            coalesce(profile.allow_odoo_journal_posting, false)
+                            OR coalesce(profile.current_dataset_can_clear_freshness_gate, false)
+                            OR coalesce(profile.current_dataset_can_post_journals, false)
+                            OR coalesce(receipt.can_import_now, false)
+                            OR coalesce(receipt.can_publish_reports, false)
+                            OR coalesce(receipt.can_post_journals, false)
+                            OR coalesce(receipt.reads_private_files, false)
+                            OR coalesce(receipt.stores_full_private_paths, false)
+                            OR coalesce(receipt.stores_private_file_names, false)
+                            OR coalesce(receipt.stores_private_file_hashes, false)
+                            OR coalesce(receipt.stores_source_rows, false)
+                            OR coalesce(receipt.stores_row_values, false)
+                            OR coalesce(receipt.stores_numeric_totals, false)
+                            OR coalesce(receipt.stores_partner_names, false)
+                            OR coalesce(lines.unsafe_line_count, 0) > 0
+                        ) AS unsafe_bridge,
+                        profile.current_dataset_safety_message
+                    FROM selected_profile profile
+                    LEFT JOIN selected_receipt receipt
+                      ON receipt.profile_id = profile.id
+                    LEFT JOIN request_line_counts lines
+                      ON lines.receipt_id = receipt.id
+                )
+                SELECT
+                    mapped.id,
+                    mapped.sequence,
+                    mapped.key,
+                    mapped.question,
+                    mapped.recommended_answer,
+                    mapped.answer_status::varchar,
+                    mapped.review_status,
+                    mapped.residual_gate,
+                    mapped.decision_key,
+                    mapped.id AS goal_recommended_answer_id,
+                    board.id AS decision_board_id,
+                    board.recommended_answer_evidence_id,
+                    blocker.id AS remaining_blocker_id,
+                    receipt.id AS private_receipt_status_id,
+                    coalesce(board.status, '')::varchar AS decision_board_status,
+                    coalesce(board.evidence_ready, false) AS decision_board_evidence_ready,
+                    coalesce(board.recommended_answer_ready, false) AS decision_board_recommended_ready,
+                    coalesce(board.recommended_answer_validation_path, '')::varchar AS recommended_answer_validation_path,
+                    coalesce(blocker.current_status, '')::varchar AS blocker_status,
+                    coalesce(blocker.required_private_evidence_count, 0)::integer AS required_private_evidence_count,
+                    coalesce(blocker.public_artifact_count, 0)::integer AS public_artifact_count,
+                    coalesce(blocker.odoo_action_count, 0)::integer AS odoo_action_count,
+                    coalesce(receipt.receipt_status, '')::varchar AS receipt_status,
+                    coalesce(receipt.receipt_ready, false) AS receipt_ready,
+                    coalesce(receipt.missing_public_receipt_field_value_count, 0)::integer AS missing_public_receipt_field_value_count,
+                    dataset.source_profile_id AS selected_source_profile_id,
+                    dataset.canonical_export_request_id AS selected_canonical_export_request_id,
+                    dataset.private_export_receipt_id AS selected_private_export_receipt_id,
+                    dataset.current_dataset_owner::varchar,
+                    dataset.current_dataset_receipt_status::varchar,
+                    dataset.current_dataset_next_action_code::varchar,
+                    coalesce(dataset.required_file_count, 0)::integer AS current_dataset_required_file_count,
+                    coalesce(dataset.supplied_file_count, 0)::integer AS current_dataset_supplied_file_count,
+                    coalesce(dataset.missing_file_count, 0)::integer AS current_dataset_missing_file_count,
+                    coalesce(dataset.request_line_count, 0)::integer AS current_dataset_request_line_count,
+                    coalesce(dataset.trial_balance_line_count, 0)::integer AS current_dataset_trial_balance_line_count,
+                    coalesce(dataset.general_ledger_line_count, 0)::integer AS current_dataset_general_ledger_line_count,
+                    coalesce(dataset.pending_file_line_count, 0)::integer AS current_dataset_pending_file_line_count,
+                    coalesce(dataset.unsafe_line_count, 0)::integer AS current_dataset_unsafe_line_count,
+                    dataset.current_dataset_private_evidence_location::varchar,
+                    coalesce(dataset.ready_for_guarded_import_review, false) AS current_dataset_ready_for_guarded_import_review,
+                    coalesce(dataset.can_clear_freshness_gate, false) AS current_dataset_can_clear_freshness_gate,
+                    coalesce(dataset.can_post_journals, false) AS current_dataset_can_post_journals,
+                    coalesce(dataset.bridge_ready, false) AS selected_current_dataset_bridge_ready,
+                    coalesce(dataset.unsafe_bridge, false) AS unsafe_selected_current_dataset_bridge,
+                    dataset.current_dataset_safety_message,
+                    coalesce(mapped.evidence_gate_count, 0)::integer AS evidence_gate_count,
+                    coalesce(mapped.evidence_pass_count, 0)::integer AS evidence_pass_count,
+                    coalesce(mapped.evidence_blocked_count, 0)::integer AS evidence_blocked_count,
+                    coalesce(mapped.evidence_missing_count, 0)::integer AS evidence_missing_count,
+                    coalesce(mapped.production_blocker_count, 0)::integer AS production_blocker_count,
+                    coalesce(mapped.safe_evidence_statuses, false) AS safe_evidence_statuses,
+                    coalesce(mapped.recommended_answer_filled, false) AS recommended_answer_filled,
+                    (
+                        coalesce(mapped.recommended_answer_filled, false)
+                        AND coalesce(mapped.safe_evidence_statuses, false)
+                        AND coalesce(mapped.evidence_missing_count, 0) = 0
+                        AND (
+                            mapped.decision_key = ''
+                            OR coalesce(board.recommended_answer_ready, false)
+                        )
+                    ) AS recommended_review_ready,
+                    mapped.requires_regulated_approval,
+                    mapped.requires_private_tb_gl_evidence,
+                    mapped.requires_contract_review,
+                    mapped.metadata_only,
+                    mapped.packet_path,
+                    mapped.sync_path,
+                    CASE
+                        WHEN mapped.key = 'production_go_no_go' THEN
+                            'Do not mark the project complete; clear the nine regulated/private evidence gates first.'
+                        WHEN mapped.key = 'hayhashvapah_taxservice_connector' THEN
+                            'Review the HayHashvapah MCP/API contract and keep MCP, Tax Service, credentials, certificates, signing, and live submission disabled.'
+                        WHEN mapped.private_bundle_id != '' AND NOT coalesce(receipt.receipt_ready, false) THEN
+                            concat('Review recommended answer, then complete private receipt bundle ', mapped.private_bundle_id, ' before any gate can clear.')
+                        WHEN mapped.decision_key != '' AND coalesce(board.recommended_answer_ready, false) THEN
+                            coalesce(board.recommended_answer_next_action, 'Review recommended answer with the owner.')
+                        WHEN mapped.residual_gate IS NOT NULL AND mapped.residual_gate NOT IN ('', 'none') THEN
+                            concat('Review recommended answer; residual gate remains ', mapped.residual_gate, '.')
+                        ELSE
+                            'Review recommended answer as development policy evidence.'
+                    END AS next_action,
+                    false AS stores_answer_body,
+                    false AS stores_private_evidence,
+                    false AS stores_private_receipt_values,
+                    false AS stores_source_rows,
+                    false AS stores_amounts,
+                    false AS stores_credentials,
+                    false AS stores_certificates,
+                    false AS stores_private_keys,
+                    false AS creates_odoo_record,
+                    false AS clears_owner_gate,
+                    false AS approves_chart,
+                    false AS approves_tax_mapping,
+                    false AS imports_files,
+                    false AS publishes_reports,
+                    false AS posts_journals,
+                    false AS files_tax_returns,
+                    false AS signs_or_submits_einvoices,
+                    false AS calls_taxservice,
+                    false AS calls_external_services,
+                    false AS crawls_sources,
+                    false AS indexes_sources,
+                    false AS calls_ai_models,
+                    false AS can_clear_gate_from_queue,
+                    false AS production_ready,
+                    now()::timestamp AS snapshot_at
+                FROM mapped
+                LEFT JOIN l10n_am_oc_decision_board board
+                  ON board.decision_key = mapped.decision_key
+                LEFT JOIN l10n_am_oc_remaining_blocker_resolution blocker
+                  ON blocker.gate_name = mapped.residual_gate
+                LEFT JOIN l10n_am_oc_private_review_receipt_status receipt
+                  ON receipt.bundle_id = mapped.private_bundle_id
+                LEFT JOIN selected_current_dataset dataset
+                  ON mapped.key = 'armosphera_first_dataset'
+            )
+        """)
+
+    def action_open_goal_answer(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Goal Recommended Answer"),
+            "res_model": "l10n_am_oc.goal.recommended.answer",
+            "res_id": self.goal_recommended_answer_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def action_open_decision_board(self):
+        self.ensure_one()
+        if self.decision_board_id:
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Owner Decision Board"),
+                "res_model": "l10n_am_oc.decision.board",
+                "res_id": self.decision_board_id.id,
+                "view_mode": "form",
+                "target": "current",
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Owner Decision Board"),
+            "res_model": "l10n_am_oc.decision.board",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+    def action_open_remaining_blocker(self):
+        self.ensure_one()
+        if self.remaining_blocker_id:
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Remaining Blocker Resolution"),
+                "res_model": "l10n_am_oc.remaining.blocker.resolution",
+                "res_id": self.remaining_blocker_id.id,
+                "view_mode": "form",
+                "target": "current",
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Remaining Blocker Resolution"),
+            "res_model": "l10n_am_oc.remaining.blocker.resolution",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+    def action_open_receipt_status(self):
+        self.ensure_one()
+        if self.private_receipt_status_id:
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Private Review Receipt Status"),
+                "res_model": "l10n_am_oc.private.review.receipt.status",
+                "res_id": self.private_receipt_status_id.id,
+                "view_mode": "form",
+                "target": "current",
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Review Receipt Status"),
+            "res_model": "l10n_am_oc.private.review.receipt.status",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+    def action_open_selected_source_profile(self):
+        self.ensure_one()
+        if self.selected_source_profile_id:
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Selected Source Profile"),
+                "res_model": "l10n_am.external.source.profile",
+                "res_id": self.selected_source_profile_id.id,
+                "view_mode": "form",
+                "target": "current",
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Selected Source Profiles"),
+            "res_model": "l10n_am.external.source.profile",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+    def action_open_selected_canonical_export_request(self):
+        self.ensure_one()
+        if self.selected_canonical_export_request_id:
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Selected Canonical Export Request"),
+                "res_model": "l10n_am.external.canonical.export.request",
+                "res_id": self.selected_canonical_export_request_id.id,
+                "view_mode": "form",
+                "target": "current",
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Canonical Export Requests"),
+            "res_model": "l10n_am.external.canonical.export.request",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+    def action_open_selected_private_export_receipt(self):
+        self.ensure_one()
+        if self.selected_private_export_receipt_id:
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Selected Private Export Receipt"),
+                "res_model": "l10n_am.external.private.export.receipt",
+                "res_id": self.selected_private_export_receipt_id.id,
+                "view_mode": "form",
+                "target": "current",
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Export Receipts"),
+            "res_model": "l10n_am.external.private.export.receipt",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+
+class ArmeniaProductionCutoverRehearsalQueue(models.Model):
+    _name = "l10n_am_oc.production.cutover.rehearsal.queue"
+    _description = "Armenia Production Cutover Rehearsal Queue"
+    _auto = False
+    _order = "sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    phase_key = fields.Char(readonly=True)
+    phase_name = fields.Char(readonly=True)
+    phase_kind = fields.Selection(
+        [
+            ("public_refresh", "Public refresh"),
+            ("regulated_chart", "Regulated chart approval"),
+            ("regulated_tax_einvoice", "Regulated tax/e-invoice approval"),
+            ("private_tb_gl", "Private TB/GL evidence"),
+            ("community_rag_policy", "Community RAG policy"),
+            ("final_completion_audit", "Final completion audit"),
+        ],
+        readonly=True,
+    )
+    rehearsal_status = fields.Selection(
+        [
+            ("safe_now_public_refresh", "Safe now: public refresh"),
+            ("blocked_until_regulated_approval", "Blocked until regulated approval"),
+            ("blocked_until_private_evidence", "Blocked until private evidence"),
+            ("blocked_until_final_audit", "Blocked until final audit"),
+        ],
+        readonly=True,
+    )
+    production_status = fields.Selection(
+        [
+            (
+                "development_ready_blocked_by_owner_gates",
+                "Development ready, blocked by owner gates",
+            ),
+            ("ready_after_owner_gate_receipts", "Ready after owner gate receipts"),
+        ],
+        readonly=True,
+    )
+    bundle_id = fields.Char(readonly=True)
+    blocker_gate_name = fields.Char(readonly=True)
+    private_review_runbook_id = fields.Many2one(
+        "l10n_am_oc.private.review.runbook",
+        readonly=True,
+    )
+    remaining_blocker_id = fields.Many2one(
+        "l10n_am_oc.remaining.blocker.resolution",
+        readonly=True,
+    )
+    command_template_count = fields.Integer(readonly=True)
+    safe_now_command_count = fields.Integer(readonly=True)
+    post_approval_action_count = fields.Integer(readonly=True)
+    negative_control_count = fields.Integer(readonly=True)
+    public_refresh_commands_text = fields.Text(readonly=True)
+    post_approval_actions_text = fields.Text(readonly=True)
+    negative_controls_text = fields.Text(readonly=True)
+    next_action = fields.Text(readonly=True)
+    requires_regulated_approval = fields.Boolean(readonly=True)
+    requires_private_tb_gl_evidence = fields.Boolean(readonly=True)
+    can_execute_now = fields.Boolean(readonly=True)
+    can_clear_gates = fields.Boolean(readonly=True)
+    requirement_count = fields.Integer(readonly=True)
+    complete_requirement_count = fields.Integer(readonly=True)
+    production_blocked_requirement_count = fields.Integer(readonly=True)
+    remaining_blocker_count = fields.Integer(readonly=True)
+    chart_blocker_count = fields.Integer(readonly=True)
+    tax_blocker_count = fields.Integer(readonly=True)
+    external_data_blocker_count = fields.Integer(readonly=True)
+    evidence_bundle_count = fields.Integer(readonly=True)
+    ready_private_receipt_bundle_count = fields.Integer(readonly=True)
+    missing_evidence_slot_count = fields.Integer(readonly=True)
+    public_refresh_command_count = fields.Integer(readonly=True)
+    odoo_surface_count = fields.Integer(readonly=True)
+    expected_public_output_count = fields.Integer(readonly=True)
+    packet_path = fields.Char(readonly=True)
+    sync_path = fields.Char(readonly=True)
+    safety_message = fields.Text(readonly=True)
+    stores_private_evidence = fields.Boolean(readonly=True)
+    stores_private_receipt_values = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_amounts = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_certificates = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    runs_commands = fields.Boolean(readonly=True)
+    inspects_private_directories = fields.Boolean(readonly=True)
+    creates_odoo_records = fields.Boolean(readonly=True)
+    clears_owner_gates = fields.Boolean(readonly=True)
+    approves_chart = fields.Boolean(readonly=True)
+    approves_tax_mapping = fields.Boolean(readonly=True)
+    imports_files = fields.Boolean(readonly=True)
+    publishes_reports = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    files_tax_returns = fields.Boolean(readonly=True)
+    signs_or_submits_einvoices = fields.Boolean(readonly=True)
+    calls_taxservice = fields.Boolean(readonly=True)
+    calls_external_services = fields.Boolean(readonly=True)
+    crawls_sources = fields.Boolean(readonly=True)
+    indexes_sources = fields.Boolean(readonly=True)
+    calls_ai_models = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    snapshot_at = fields.Datetime(readonly=True)
+
+    @api.constrains(
+        "phase_key",
+        "phase_name",
+        "command_template_count",
+        "safe_now_command_count",
+        "post_approval_action_count",
+        "negative_control_count",
+        "requires_regulated_approval",
+        "requires_private_tb_gl_evidence",
+        "can_execute_now",
+        "can_clear_gates",
+        "production_ready",
+        "stores_private_evidence",
+        "stores_private_receipt_values",
+        "stores_source_rows",
+        "stores_amounts",
+        "stores_credentials",
+        "stores_certificates",
+        "stores_private_keys",
+        "runs_commands",
+        "inspects_private_directories",
+        "creates_odoo_records",
+        "clears_owner_gates",
+        "approves_chart",
+        "approves_tax_mapping",
+        "imports_files",
+        "publishes_reports",
+        "posts_journals",
+        "files_tax_returns",
+        "signs_or_submits_einvoices",
+        "calls_taxservice",
+        "calls_external_services",
+        "crawls_sources",
+        "indexes_sources",
+        "calls_ai_models",
+    )
+    def _check_production_cutover_rehearsal_queue_safety(self):
+        for row in self:
+            if not (row.phase_key or "").strip():
+                raise ValidationError(_("Cutover rehearsal rows must have a phase key."))
+            if not (row.phase_name or "").strip():
+                raise ValidationError(_("Cutover rehearsal rows must have a phase name."))
+            if (
+                row.command_template_count < 0
+                or row.safe_now_command_count < 0
+                or row.post_approval_action_count < 0
+                or row.negative_control_count < 0
+            ):
+                raise ValidationError(_("Cutover rehearsal counters cannot be negative."))
+            if row.safe_now_command_count + row.post_approval_action_count > row.command_template_count:
+                raise ValidationError(_("Cutover rehearsal action counters exceed command templates."))
+            if row.can_execute_now and row.phase_key != "public_evidence_freeze":
+                raise ValidationError(_("Only the public evidence freeze phase can be marked safe-now."))
+            if row.phase_kind in ("regulated_chart", "regulated_tax_einvoice") and not row.requires_regulated_approval:
+                raise ValidationError(_("Regulated cutover phases must require regulated approval."))
+            if row.phase_kind == "private_tb_gl" and not row.requires_private_tb_gl_evidence:
+                raise ValidationError(_("Private TB/GL cutover phases must require private evidence."))
+            if row.can_clear_gates or row.production_ready:
+                raise ValidationError(_("Cutover rehearsal rows cannot clear gates or mark production ready."))
+            if (
+                row.stores_private_evidence
+                or row.stores_private_receipt_values
+                or row.stores_source_rows
+                or row.stores_amounts
+                or row.stores_credentials
+                or row.stores_certificates
+                or row.stores_private_keys
+                or row.runs_commands
+                or row.inspects_private_directories
+                or row.creates_odoo_records
+                or row.clears_owner_gates
+                or row.approves_chart
+                or row.approves_tax_mapping
+                or row.imports_files
+                or row.publishes_reports
+                or row.posts_journals
+                or row.files_tax_returns
+                or row.signs_or_submits_einvoices
+                or row.calls_taxservice
+                or row.calls_external_services
+                or row.crawls_sources
+                or row.indexes_sources
+                or row.calls_ai_models
+            ):
+                raise ValidationError(
+                    _("Cutover rehearsal rows cannot execute commands or enable private, external, or production actions.")
+                )
+
+    def init(self):
+        _ensure_sql_view(self.env, "l10n_am_oc.private.review.runbook")
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_oc_production_cutover_rehearsal_queue AS (
+                WITH phases AS (
+                    SELECT *
+                    FROM (
+                        VALUES
+                        (
+                            1, 10, 'public_evidence_freeze',
+                            'Public evidence freeze',
+                            'public_refresh',
+                            'safe_now_public_refresh',
+                            '', '',
+                            14, 14, 0, 0,
+                            false, false,
+                            $txt$./tools/odoo_armenia_sync_check.py --root "$ODOO_ARMENIA_ROOT" --json-out docs/odoo-armenia-sync-check-latest.json --markdown-out docs/odoo-armenia-sync-check-latest.md
+./tools/odoo_goal_readiness_audit_packet.py --sync-json docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-goal-readiness-audit-packet-latest.json --markdown-out docs/odoo-armenia-goal-readiness-audit-packet-latest.md
+./tools/odoo_objective_completion_gap_audit.py --sync-json docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-objective-completion-gap-audit-latest.json --markdown-out docs/odoo-armenia-objective-completion-gap-audit-latest.md
+./tools/odoo_goal_recommended_answer_synthesis.py --sync-json docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-goal-recommended-answer-synthesis-latest.json --markdown-out docs/odoo-armenia-goal-recommended-answer-synthesis-latest.md$txt$,
+                            $txt$$txt$,
+                            $txt$$txt$,
+                            'Refresh public development evidence only; do not clear owner gates.'
+                        ),
+                        (
+                            2, 20, 'accountant_chart_activation_review',
+                            'Accountant chart activation review',
+                            'regulated_chart',
+                            'blocked_until_regulated_approval',
+                            'accountant_chart_approval_bundle',
+                            'chart_accountant_approval_gate',
+                            2, 0, 2, 2,
+                            true, false,
+                            $txt$$txt$,
+                            $txt$Import the approved Armenian chart source in review mode.
+Run the non-production chart load proof and refresh the chart review package.$txt$,
+                            $txt$Do not create production accounts from an unapproved chart.
+Do not post journals against the draft chart as production evidence.$txt$,
+                            'Wait for accountant approval receipt, then rerun chart review proof in review mode.'
+                        ),
+                        (
+                            3, 30, 'cpa_src_tax_einvoice_review',
+                            'CPA/SRC tax and e-invoice review',
+                            'regulated_tax_einvoice',
+                            'blocked_until_regulated_approval',
+                            'cpa_src_tax_and_e_invoice_approval_bundle',
+                            'tax_report_cpa_approval_gate',
+                            2, 0, 2, 2,
+                            true, false,
+                            $txt$$txt$,
+                            $txt$Review tax mappings, TaxService/HayHashvapah adapter contract, and e-invoice no-call dry-run evidence.
+Refresh tax/e-invoice review outputs after CPA/SRC approval receipt.$txt$,
+                            $txt$Do not sign or submit e-invoices.
+Do not call TaxService, HayHashvapah MCP, or external tax endpoints.$txt$,
+                            'Wait for CPA/SRC approval receipt and contract/security review before any live tax or e-invoice action.'
+                        ),
+                        (
+                            4, 40, 'private_armosphera_tb_gl_preflight',
+                            'Private Armosphera TB/GL preflight',
+                            'private_tb_gl',
+                            'blocked_until_private_evidence',
+                            'armosphera_current_tb_gl_bundle',
+                            'external_finance_reporting_readiness_gate',
+                            4, 0, 4, 3,
+                            false, true,
+                            $txt$$txt$,
+                            $txt$Place the current Armosphera LLC TB and GL in the private drop-zone.
+Run private export receipt validation.
+Run paired TB/GL import-for-review against approved source intake.
+Refresh external-finance reporting evidence after reviewer approval.$txt$,
+                            $txt$Do not import files without owner-approved source intake and reviewer receipt.
+Do not publish financial statements from stale or missing source data.
+Do not post journals from the external-source review lane.$txt$,
+                            'Wait for private Armosphera TB/GL receipt evidence before import-for-review.'
+                        ),
+                        (
+                            5, 50, 'community_rag_policy_review',
+                            'Community RAG policy review',
+                            'community_rag_policy',
+                            'blocked_until_final_audit',
+                            '', '',
+                            1, 0, 1, 1,
+                            false, false,
+                            $txt$$txt$,
+                            $txt$Review Community RAG source-policy evidence and metadata-only source approvals before enabling retrieval jobs.$txt$,
+                            $txt$Do not crawl, index, or call AI models from the cutover queue.$txt$,
+                            'Keep Community RAG as the primary AI path; enable ingestion only after source-policy review.'
+                        ),
+                        (
+                            6, 60, 'final_completion_audit',
+                            'Final completion audit',
+                            'final_completion_audit',
+                            'blocked_until_final_audit',
+                            '', '',
+                            2, 0, 2, 2,
+                            true, true,
+                            $txt$$txt$,
+                            $txt$Rerun full Odoo upgrade/tests and sync after every regulated/private receipt is public-safe.
+Review objective completion and remaining blocker surfaces before production go/no-go.$txt$,
+                            $txt$Do not mark the project complete while any of the nine blocker gates remain blocked.
+Do not treat delegated recommended answers as production approval.$txt$,
+                            'Clear the nine accountant/CPA/private-data blockers first, then run final completion audit.'
+                        )
+                    ) AS phase(
+                        id,
+                        sequence,
+                        phase_key,
+                        phase_name,
+                        phase_kind,
+                        rehearsal_status,
+                        bundle_id,
+                        blocker_gate_name,
+                        command_template_count,
+                        safe_now_command_count,
+                        post_approval_action_count,
+                        negative_control_count,
+                        requires_regulated_approval,
+                        requires_private_tb_gl_evidence,
+                        public_refresh_commands_text,
+                        post_approval_actions_text,
+                        negative_controls_text,
+                        next_action
+                    )
+                ),
+                objective AS (
+                    SELECT
+                        count(*)::integer AS requirement_count,
+                        count(*) FILTER (
+                            WHERE completion_status = 'complete_for_development'
+                        )::integer AS complete_requirement_count,
+                        count(*) FILTER (
+                            WHERE completion_status = 'development_ready_production_blocked'
+                        )::integer AS production_blocked_requirement_count
+                    FROM l10n_am_oc_objective_completion_gap
+                ),
+                remaining AS (
+                    SELECT
+                        count(*) FILTER (WHERE current_status = 'blocked')::integer AS remaining_blocker_count,
+                        count(*) FILTER (
+                            WHERE current_status = 'blocked'
+                              AND category = 'accountant_chart_approval'
+                        )::integer AS chart_blocker_count,
+                        count(*) FILTER (
+                            WHERE current_status = 'blocked'
+                              AND category = 'cpa_tax_einvoice_approval'
+                        )::integer AS tax_blocker_count,
+                        count(*) FILTER (
+                            WHERE current_status = 'blocked'
+                              AND category = 'private_external_tb_gl_data'
+                        )::integer AS external_data_blocker_count
+                    FROM l10n_am_oc_remaining_blocker_resolution
+                ),
+                runbook_totals AS (
+                    SELECT
+                        count(*)::integer AS evidence_bundle_count,
+                        coalesce(sum(missing_evidence_slot_count), 0)::integer AS missing_evidence_slot_count,
+                        coalesce(sum(odoo_surface_count), 0)::integer AS odoo_surface_count,
+                        coalesce(sum(expected_public_output_count), 0)::integer AS expected_public_output_count
+                    FROM l10n_am_oc_private_review_runbook
+                ),
+                receipt_totals AS (
+                    SELECT
+                        count(*) FILTER (WHERE receipt_ready)::integer AS ready_private_receipt_bundle_count
+                    FROM l10n_am_oc_private_review_receipt_status
+                )
+                SELECT
+                    phase.id,
+                    phase.sequence,
+                    phase.phase_key::varchar,
+                    phase.phase_name::varchar,
+                    phase.phase_kind::varchar,
+                    phase.rehearsal_status::varchar,
+                    CASE
+                        WHEN remaining.remaining_blocker_count = 0
+                         AND receipt_totals.ready_private_receipt_bundle_count = runbook_totals.evidence_bundle_count
+                        THEN 'ready_after_owner_gate_receipts'
+                        ELSE 'development_ready_blocked_by_owner_gates'
+                    END::varchar AS production_status,
+                    phase.bundle_id::varchar,
+                    phase.blocker_gate_name::varchar,
+                    runbook.id AS private_review_runbook_id,
+                    blocker.id AS remaining_blocker_id,
+                    phase.command_template_count::integer,
+                    phase.safe_now_command_count::integer,
+                    phase.post_approval_action_count::integer,
+                    phase.negative_control_count::integer,
+                    phase.public_refresh_commands_text::text,
+                    phase.post_approval_actions_text::text,
+                    phase.negative_controls_text::text,
+                    phase.next_action::text,
+                    phase.requires_regulated_approval,
+                    phase.requires_private_tb_gl_evidence,
+                    (phase.phase_key = 'public_evidence_freeze') AS can_execute_now,
+                    false AS can_clear_gates,
+                    objective.requirement_count,
+                    objective.complete_requirement_count,
+                    objective.production_blocked_requirement_count,
+                    remaining.remaining_blocker_count,
+                    remaining.chart_blocker_count,
+                    remaining.tax_blocker_count,
+                    remaining.external_data_blocker_count,
+                    CASE
+                        WHEN phase.bundle_id != '' THEN 1
+                        WHEN phase.phase_key = 'final_completion_audit' THEN runbook_totals.evidence_bundle_count
+                        ELSE 0
+                    END::integer AS evidence_bundle_count,
+                    receipt_totals.ready_private_receipt_bundle_count,
+                    CASE
+                        WHEN runbook.id IS NOT NULL THEN coalesce(runbook.missing_evidence_slot_count, 0)
+                        WHEN phase.phase_key = 'final_completion_audit' THEN runbook_totals.missing_evidence_slot_count
+                        ELSE 0
+                    END::integer AS missing_evidence_slot_count,
+                    phase.safe_now_command_count::integer AS public_refresh_command_count,
+                    CASE
+                        WHEN runbook.id IS NOT NULL THEN coalesce(runbook.odoo_surface_count, 0)
+                        WHEN phase.phase_key = 'final_completion_audit' THEN runbook_totals.odoo_surface_count
+                        ELSE 0
+                    END::integer AS odoo_surface_count,
+                    CASE
+                        WHEN runbook.id IS NOT NULL THEN coalesce(runbook.expected_public_output_count, 0)
+                        WHEN phase.phase_key = 'final_completion_audit' THEN runbook_totals.expected_public_output_count
+                        ELSE 0
+                    END::integer AS expected_public_output_count,
+                    'docs/odoo-armenia-production-cutover-rehearsal-latest.json'::varchar AS packet_path,
+                    'docs/odoo-armenia-sync-check-latest.json'::varchar AS sync_path,
+                    'Read-only rehearsal metadata only: no commands, approvals, imports, records, journals, TaxService calls, external calls, crawling, indexing, or AI calls are performed by this queue.'::text AS safety_message,
+                    false AS stores_private_evidence,
+                    false AS stores_private_receipt_values,
+                    false AS stores_source_rows,
+                    false AS stores_amounts,
+                    false AS stores_credentials,
+                    false AS stores_certificates,
+                    false AS stores_private_keys,
+                    false AS runs_commands,
+                    false AS inspects_private_directories,
+                    false AS creates_odoo_records,
+                    false AS clears_owner_gates,
+                    false AS approves_chart,
+                    false AS approves_tax_mapping,
+                    false AS imports_files,
+                    false AS publishes_reports,
+                    false AS posts_journals,
+                    false AS files_tax_returns,
+                    false AS signs_or_submits_einvoices,
+                    false AS calls_taxservice,
+                    false AS calls_external_services,
+                    false AS crawls_sources,
+                    false AS indexes_sources,
+                    false AS calls_ai_models,
+                    false AS production_ready,
+                    now()::timestamp AS snapshot_at
+                FROM phases phase
+                CROSS JOIN objective
+                CROSS JOIN remaining
+                CROSS JOIN runbook_totals
+                CROSS JOIN receipt_totals
+                LEFT JOIN l10n_am_oc_private_review_runbook runbook
+                  ON runbook.bundle_id = phase.bundle_id
+                LEFT JOIN l10n_am_oc_remaining_blocker_resolution blocker
+                  ON blocker.gate_name = phase.blocker_gate_name
+            )
+        """)
+
+    def action_open_private_review_runbook(self):
+        self.ensure_one()
+        if self.private_review_runbook_id:
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Private Review Runbook"),
+                "res_model": "l10n_am_oc.private.review.runbook",
+                "res_id": self.private_review_runbook_id.id,
+                "view_mode": "form",
+                "target": "current",
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Review Runbook"),
+            "res_model": "l10n_am_oc.private.review.runbook",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+    def action_open_remaining_blockers(self):
+        self.ensure_one()
+        domain = [("current_status", "=", "blocked")]
+        if self.remaining_blocker_id:
+            domain = [("id", "=", self.remaining_blocker_id.id)]
+        elif self.phase_kind == "private_tb_gl":
+            domain = [
+                ("current_status", "=", "blocked"),
+                ("category", "=", "private_external_tb_gl_data"),
+            ]
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Remaining Blocker Resolution"),
+            "res_model": "l10n_am_oc.remaining.blocker.resolution",
+            "view_mode": "list,form",
+            "domain": domain,
+            "target": "current",
+        }
+
+    def action_open_objective_gaps(self):
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Objective Completion Gap"),
+            "res_model": "l10n_am_oc.objective.completion.gap",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+    def action_open_recommended_answer_review_queue(self):
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Recommended Answer Review Queue"),
+            "res_model": "l10n_am_oc.recommended.answer.review.queue",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+
+class ArmeniaPublicEvidenceFreezeCommand(models.Model):
+    _name = "l10n_am_oc.public.evidence.freeze.command"
+    _description = "Armenia Public Evidence Freeze Command"
+    _auto = False
+    _order = "sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    command_key = fields.Char(readonly=True)
+    phase_key = fields.Char(readonly=True)
+    phase_id = fields.Many2one(
+        "l10n_am_oc.production.cutover.rehearsal.queue",
+        readonly=True,
+    )
+    command_kind = fields.Selection(
+        [("safe_command", "Safe command")],
+        readonly=True,
+    )
+    command_text = fields.Text(readonly=True)
+    expected_json_path = fields.Char(readonly=True)
+    expected_markdown_path = fields.Char(readonly=True)
+    execution_status = fields.Selection(
+        [("safe_now_template", "Safe now template")],
+        readonly=True,
+    )
+    can_execute_now = fields.Boolean(readonly=True)
+    requires_private_or_regulated_evidence = fields.Boolean(readonly=True)
+    requires_private_evidence = fields.Boolean(readonly=True)
+    requires_regulated_approval = fields.Boolean(readonly=True)
+    can_clear_gates = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    packet_path = fields.Char(readonly=True)
+    sync_path = fields.Char(readonly=True)
+    safety_message = fields.Text(readonly=True)
+    stores_private_evidence = fields.Boolean(readonly=True)
+    stores_private_receipt_values = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_amounts = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_certificates = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    runs_commands = fields.Boolean(readonly=True)
+    inspects_private_directories = fields.Boolean(readonly=True)
+    creates_odoo_records = fields.Boolean(readonly=True)
+    clears_owner_gates = fields.Boolean(readonly=True)
+    approves_chart = fields.Boolean(readonly=True)
+    approves_tax_mapping = fields.Boolean(readonly=True)
+    imports_files = fields.Boolean(readonly=True)
+    publishes_reports = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    files_tax_returns = fields.Boolean(readonly=True)
+    signs_or_submits_einvoices = fields.Boolean(readonly=True)
+    calls_taxservice = fields.Boolean(readonly=True)
+    calls_external_services = fields.Boolean(readonly=True)
+    crawls_sources = fields.Boolean(readonly=True)
+    indexes_sources = fields.Boolean(readonly=True)
+    calls_ai_models = fields.Boolean(readonly=True)
+    snapshot_at = fields.Datetime(readonly=True)
+
+    @api.constrains(
+        "command_key",
+        "phase_key",
+        "command_text",
+        "expected_json_path",
+        "expected_markdown_path",
+        "can_execute_now",
+        "requires_private_or_regulated_evidence",
+        "requires_private_evidence",
+        "requires_regulated_approval",
+        "can_clear_gates",
+        "production_ready",
+        "stores_private_evidence",
+        "stores_private_receipt_values",
+        "stores_source_rows",
+        "stores_amounts",
+        "stores_credentials",
+        "stores_certificates",
+        "stores_private_keys",
+        "runs_commands",
+        "inspects_private_directories",
+        "creates_odoo_records",
+        "clears_owner_gates",
+        "approves_chart",
+        "approves_tax_mapping",
+        "imports_files",
+        "publishes_reports",
+        "posts_journals",
+        "files_tax_returns",
+        "signs_or_submits_einvoices",
+        "calls_taxservice",
+        "calls_external_services",
+        "crawls_sources",
+        "indexes_sources",
+        "calls_ai_models",
+    )
+    def _check_public_evidence_freeze_command_safety(self):
+        for row in self:
+            if not (row.command_key or "").strip():
+                raise ValidationError(_("Public evidence command rows must have a command key."))
+            if row.phase_key != "public_evidence_freeze":
+                raise ValidationError(_("Public evidence command rows must stay in the public evidence phase."))
+            if not (row.command_text or "").strip():
+                raise ValidationError(_("Public evidence command rows must include command text."))
+            if not (row.expected_json_path or "").endswith(".json"):
+                raise ValidationError(_("Public evidence command rows must include a JSON output path."))
+            if not (row.expected_markdown_path or "").endswith(".md"):
+                raise ValidationError(_("Public evidence command rows must include a Markdown output path."))
+            if not row.can_execute_now:
+                raise ValidationError(_("Public evidence command rows are the safe-now command templates."))
+            if (
+                row.requires_private_or_regulated_evidence
+                or row.requires_private_evidence
+                or row.requires_regulated_approval
+                or row.can_clear_gates
+                or row.production_ready
+            ):
+                raise ValidationError(_("Public evidence command rows cannot require approvals or clear gates."))
+            if (
+                row.stores_private_evidence
+                or row.stores_private_receipt_values
+                or row.stores_source_rows
+                or row.stores_amounts
+                or row.stores_credentials
+                or row.stores_certificates
+                or row.stores_private_keys
+                or row.runs_commands
+                or row.inspects_private_directories
+                or row.creates_odoo_records
+                or row.clears_owner_gates
+                or row.approves_chart
+                or row.approves_tax_mapping
+                or row.imports_files
+                or row.publishes_reports
+                or row.posts_journals
+                or row.files_tax_returns
+                or row.signs_or_submits_einvoices
+                or row.calls_taxservice
+                or row.calls_external_services
+                or row.crawls_sources
+                or row.indexes_sources
+                or row.calls_ai_models
+            ):
+                raise ValidationError(
+                    _("Public evidence command rows cannot execute commands or enable private, external, or production actions.")
+                )
+
+    def init(self):
+        _ensure_sql_view(self.env, "l10n_am_oc.production.cutover.rehearsal.queue")
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_oc_public_evidence_freeze_command AS (
+                WITH commands AS (
+                    SELECT *
+                    FROM (
+                        VALUES
+                        (101, 10, 'refresh_sync_check', 'public_evidence_freeze', 'safe_command', $txt$./tools/odoo_armenia_sync_check.py --json-out docs/odoo-armenia-sync-check-latest.json --markdown-out docs/odoo-armenia-sync-check-latest.md$txt$, 'docs/odoo-armenia-sync-check-latest.json', 'docs/odoo-armenia-sync-check-latest.md'),
+                        (102, 20, 'refresh_goal_readiness_audit', 'public_evidence_freeze', 'safe_command', $txt$./tools/odoo_goal_readiness_audit_packet.py --sync-json docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-goal-readiness-audit-packet-latest.json --markdown-out docs/odoo-armenia-goal-readiness-audit-packet-latest.md$txt$, 'docs/odoo-armenia-goal-readiness-audit-packet-latest.json', 'docs/odoo-armenia-goal-readiness-audit-packet-latest.md'),
+                        (103, 30, 'refresh_objective_completion_gap_audit', 'public_evidence_freeze', 'safe_command', $txt$./tools/odoo_objective_completion_gap_audit.py --sync-json docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-objective-completion-gap-audit-latest.json --markdown-out docs/odoo-armenia-objective-completion-gap-audit-latest.md$txt$, 'docs/odoo-armenia-objective-completion-gap-audit-latest.json', 'docs/odoo-armenia-objective-completion-gap-audit-latest.md'),
+                        (104, 40, 'refresh_remaining_blocker_resolution_packet', 'public_evidence_freeze', 'safe_command', $txt$./tools/odoo_remaining_blocker_resolution_packet.py --sync-json docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-remaining-blocker-resolution-packet-latest.json --markdown-out docs/odoo-armenia-remaining-blocker-resolution-packet-latest.md$txt$, 'docs/odoo-armenia-remaining-blocker-resolution-packet-latest.json', 'docs/odoo-armenia-remaining-blocker-resolution-packet-latest.md'),
+                        (105, 50, 'refresh_remaining_blocker_intake_template', 'public_evidence_freeze', 'safe_command', $txt$./tools/odoo_remaining_blocker_evidence_intake_template.py --packet-json docs/odoo-armenia-remaining-blocker-resolution-packet-latest.json --json-out docs/odoo-armenia-remaining-blocker-evidence-intake-template-latest.json --markdown-out docs/odoo-armenia-remaining-blocker-evidence-intake-template-latest.md$txt$, 'docs/odoo-armenia-remaining-blocker-evidence-intake-template-latest.json', 'docs/odoo-armenia-remaining-blocker-evidence-intake-template-latest.md'),
+                        (106, 60, 'refresh_remaining_blocker_intake_validation', 'public_evidence_freeze', 'safe_command', $txt$./tools/odoo_remaining_blocker_evidence_intake_validate.py --intake-json docs/odoo-armenia-remaining-blocker-evidence-intake-template-latest.json --json-out docs/odoo-armenia-remaining-blocker-evidence-intake-validation-latest.json --markdown-out docs/odoo-armenia-remaining-blocker-evidence-intake-validation-latest.md$txt$, 'docs/odoo-armenia-remaining-blocker-evidence-intake-validation-latest.json', 'docs/odoo-armenia-remaining-blocker-evidence-intake-validation-latest.md'),
+                        (107, 70, 'refresh_remaining_blocker_private_review_runbook', 'public_evidence_freeze', 'safe_command', $txt$./tools/odoo_remaining_blocker_private_review_runbook.py --packet-json docs/odoo-armenia-remaining-blocker-resolution-packet-latest.json --intake-json docs/odoo-armenia-remaining-blocker-evidence-intake-template-latest.json --validation-json docs/odoo-armenia-remaining-blocker-evidence-intake-validation-latest.json --json-out docs/odoo-armenia-remaining-blocker-private-review-runbook-latest.json --markdown-out docs/odoo-armenia-remaining-blocker-private-review-runbook-latest.md$txt$, 'docs/odoo-armenia-remaining-blocker-private-review-runbook-latest.json', 'docs/odoo-armenia-remaining-blocker-private-review-runbook-latest.md'),
+                        (108, 80, 'refresh_private_evidence_workspace_manifest', 'public_evidence_freeze', 'safe_command', $txt$./tools/odoo_private_evidence_workspace_manifest.py --json-out docs/odoo-armenia-private-evidence-workspace-manifest-latest.json --markdown-out docs/odoo-armenia-private-evidence-workspace-manifest-latest.md$txt$, 'docs/odoo-armenia-private-evidence-workspace-manifest-latest.json', 'docs/odoo-armenia-private-evidence-workspace-manifest-latest.md'),
+                        (109, 90, 'refresh_private_evidence_workspace_bootstrap', 'public_evidence_freeze', 'safe_command', $txt$./tools/odoo_private_evidence_workspace_bootstrap.py --json-out docs/odoo-armenia-private-evidence-workspace-bootstrap-latest.json --markdown-out docs/odoo-armenia-private-evidence-workspace-bootstrap-latest.md$txt$, 'docs/odoo-armenia-private-evidence-workspace-bootstrap-latest.json', 'docs/odoo-armenia-private-evidence-workspace-bootstrap-latest.md'),
+                        (110, 100, 'refresh_private_evidence_placement_packet', 'public_evidence_freeze', 'safe_command', $txt$./tools/odoo_private_evidence_placement_packet.py --json-out docs/odoo-armenia-private-evidence-placement-packet-latest.json --markdown-out docs/odoo-armenia-private-evidence-placement-packet-latest.md$txt$, 'docs/odoo-armenia-private-evidence-placement-packet-latest.json', 'docs/odoo-armenia-private-evidence-placement-packet-latest.md'),
+                        (111, 110, 'refresh_private_review_receipt_contract', 'public_evidence_freeze', 'safe_command', $txt$./tools/odoo_private_review_receipt_contract.py --json-out docs/odoo-armenia-private-review-receipt-contract-latest.json --markdown-out docs/odoo-armenia-private-review-receipt-contract-latest.md$txt$, 'docs/odoo-armenia-private-review-receipt-contract-latest.json', 'docs/odoo-armenia-private-review-receipt-contract-latest.md'),
+                        (112, 120, 'refresh_private_review_receipt_template', 'public_evidence_freeze', 'safe_command', $txt$./tools/odoo_private_review_receipt_template.py --json-out docs/odoo-armenia-private-review-receipt-template-latest.json --markdown-out docs/odoo-armenia-private-review-receipt-template-latest.md$txt$, 'docs/odoo-armenia-private-review-receipt-template-latest.json', 'docs/odoo-armenia-private-review-receipt-template-latest.md'),
+                        (113, 130, 'refresh_private_review_receipt_validation', 'public_evidence_freeze', 'safe_command', $txt$./tools/odoo_private_review_receipt_validate.py --json-out docs/odoo-armenia-private-review-receipt-validation-latest.json --markdown-out docs/odoo-armenia-private-review-receipt-validation-latest.md$txt$, 'docs/odoo-armenia-private-review-receipt-validation-latest.json', 'docs/odoo-armenia-private-review-receipt-validation-latest.md'),
+                        (114, 140, 'refresh_production_cutover_rehearsal', 'public_evidence_freeze', 'safe_command', $txt$./tools/odoo_production_cutover_rehearsal_packet.py --sync-json docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-production-cutover-rehearsal-latest.json --markdown-out docs/odoo-armenia-production-cutover-rehearsal-latest.md$txt$, 'docs/odoo-armenia-production-cutover-rehearsal-latest.json', 'docs/odoo-armenia-production-cutover-rehearsal-latest.md')
+                    ) AS command(
+                        id,
+                        sequence,
+                        command_key,
+                        phase_key,
+                        command_kind,
+                        command_text,
+                        expected_json_path,
+                        expected_markdown_path
+                    )
+                )
+                SELECT
+                    command.id,
+                    command.sequence,
+                    command.command_key::varchar,
+                    command.phase_key::varchar,
+                    phase.id AS phase_id,
+                    command.command_kind::varchar,
+                    command.command_text::text,
+                    command.expected_json_path::varchar,
+                    command.expected_markdown_path::varchar,
+                    'safe_now_template'::varchar AS execution_status,
+                    true AS can_execute_now,
+                    false AS requires_private_or_regulated_evidence,
+                    false AS requires_private_evidence,
+                    false AS requires_regulated_approval,
+                    false AS can_clear_gates,
+                    false AS production_ready,
+                    'docs/odoo-armenia-production-cutover-rehearsal-latest.json'::varchar AS packet_path,
+                    'docs/odoo-armenia-sync-check-latest.json'::varchar AS sync_path,
+                    'Read-only command template only: Odoo does not execute this command, inspect private directories, clear gates, import data, call services, crawl sources, or call AI models.'::text AS safety_message,
+                    false AS stores_private_evidence,
+                    false AS stores_private_receipt_values,
+                    false AS stores_source_rows,
+                    false AS stores_amounts,
+                    false AS stores_credentials,
+                    false AS stores_certificates,
+                    false AS stores_private_keys,
+                    false AS runs_commands,
+                    false AS inspects_private_directories,
+                    false AS creates_odoo_records,
+                    false AS clears_owner_gates,
+                    false AS approves_chart,
+                    false AS approves_tax_mapping,
+                    false AS imports_files,
+                    false AS publishes_reports,
+                    false AS posts_journals,
+                    false AS files_tax_returns,
+                    false AS signs_or_submits_einvoices,
+                    false AS calls_taxservice,
+                    false AS calls_external_services,
+                    false AS crawls_sources,
+                    false AS indexes_sources,
+                    false AS calls_ai_models,
+                    now()::timestamp AS snapshot_at
+                FROM commands command
+                LEFT JOIN l10n_am_oc_production_cutover_rehearsal_queue phase
+                  ON phase.phase_key = command.phase_key
+            )
+        """)
+
+    def action_open_cutover_phase(self):
+        self.ensure_one()
+        if self.phase_id:
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Production Cutover Rehearsal Queue"),
+                "res_model": "l10n_am_oc.production.cutover.rehearsal.queue",
+                "res_id": self.phase_id.id,
+                "view_mode": "form",
+                "target": "current",
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Production Cutover Rehearsal Queue"),
+            "res_model": "l10n_am_oc.production.cutover.rehearsal.queue",
+            "view_mode": "list,form",
+            "domain": [("phase_key", "=", "public_evidence_freeze")],
+            "target": "current",
+        }
+
+
+class ArmeniaPostApprovalCutoverAction(models.Model):
+    _name = "l10n_am_oc.post.approval.cutover.action"
+    _description = "Armenia Post-Approval Cutover Action"
+    _auto = False
+    _order = "sequence, id"
+
+    sequence = fields.Integer(readonly=True)
+    action_key = fields.Char(readonly=True)
+    phase_key = fields.Char(readonly=True)
+    phase_id = fields.Many2one(
+        "l10n_am_oc.production.cutover.rehearsal.queue",
+        readonly=True,
+    )
+    action_kind = fields.Selection(
+        [
+            ("odoo_action", "Odoo review action"),
+            ("operator_action", "Operator review action"),
+            ("private_command_template", "Private command template"),
+            ("safe_command_after_evidence", "Safe command after evidence"),
+        ],
+        readonly=True,
+    )
+    action_text = fields.Text(readonly=True)
+    action_status = fields.Selection(
+        [("blocked_until_evidence", "Blocked until evidence")],
+        readonly=True,
+    )
+    requires_private_or_regulated_evidence = fields.Boolean(readonly=True)
+    requires_private_evidence = fields.Boolean(readonly=True)
+    requires_regulated_approval = fields.Boolean(readonly=True)
+    requires_final_audit = fields.Boolean(readonly=True)
+    private_review_runbook_id = fields.Many2one(
+        "l10n_am_oc.private.review.runbook",
+        readonly=True,
+    )
+    remaining_blocker_id = fields.Many2one(
+        "l10n_am_oc.remaining.blocker.resolution",
+        readonly=True,
+    )
+    blocker_gate_name = fields.Char(readonly=True)
+    can_execute_now = fields.Boolean(readonly=True)
+    can_clear_gates = fields.Boolean(readonly=True)
+    production_ready = fields.Boolean(readonly=True)
+    packet_path = fields.Char(readonly=True)
+    sync_path = fields.Char(readonly=True)
+    safety_message = fields.Text(readonly=True)
+    stores_private_evidence = fields.Boolean(readonly=True)
+    stores_private_receipt_values = fields.Boolean(readonly=True)
+    stores_source_rows = fields.Boolean(readonly=True)
+    stores_amounts = fields.Boolean(readonly=True)
+    stores_credentials = fields.Boolean(readonly=True)
+    stores_certificates = fields.Boolean(readonly=True)
+    stores_private_keys = fields.Boolean(readonly=True)
+    runs_commands = fields.Boolean(readonly=True)
+    inspects_private_directories = fields.Boolean(readonly=True)
+    creates_odoo_records = fields.Boolean(readonly=True)
+    clears_owner_gates = fields.Boolean(readonly=True)
+    approves_chart = fields.Boolean(readonly=True)
+    approves_tax_mapping = fields.Boolean(readonly=True)
+    imports_files = fields.Boolean(readonly=True)
+    publishes_reports = fields.Boolean(readonly=True)
+    posts_journals = fields.Boolean(readonly=True)
+    files_tax_returns = fields.Boolean(readonly=True)
+    signs_or_submits_einvoices = fields.Boolean(readonly=True)
+    calls_taxservice = fields.Boolean(readonly=True)
+    calls_external_services = fields.Boolean(readonly=True)
+    crawls_sources = fields.Boolean(readonly=True)
+    indexes_sources = fields.Boolean(readonly=True)
+    calls_ai_models = fields.Boolean(readonly=True)
+    snapshot_at = fields.Datetime(readonly=True)
+
+    @api.constrains(
+        "action_key",
+        "phase_key",
+        "action_text",
+        "action_status",
+        "requires_private_or_regulated_evidence",
+        "requires_private_evidence",
+        "requires_regulated_approval",
+        "requires_final_audit",
+        "can_execute_now",
+        "can_clear_gates",
+        "production_ready",
+        "stores_private_evidence",
+        "stores_private_receipt_values",
+        "stores_source_rows",
+        "stores_amounts",
+        "stores_credentials",
+        "stores_certificates",
+        "stores_private_keys",
+        "runs_commands",
+        "inspects_private_directories",
+        "creates_odoo_records",
+        "clears_owner_gates",
+        "approves_chart",
+        "approves_tax_mapping",
+        "imports_files",
+        "publishes_reports",
+        "posts_journals",
+        "files_tax_returns",
+        "signs_or_submits_einvoices",
+        "calls_taxservice",
+        "calls_external_services",
+        "crawls_sources",
+        "indexes_sources",
+        "calls_ai_models",
+    )
+    def _check_post_approval_cutover_action_safety(self):
+        for row in self:
+            if not (row.action_key or "").strip():
+                raise ValidationError(_("Post-approval cutover rows must have an action key."))
+            if not (row.phase_key or "").strip():
+                raise ValidationError(_("Post-approval cutover rows must have a phase key."))
+            if row.phase_key == "public_evidence_freeze":
+                raise ValidationError(_("Post-approval cutover rows cannot stay in the safe-now public phase."))
+            if not (row.action_text or "").strip():
+                raise ValidationError(_("Post-approval cutover rows must include action text."))
+            if row.action_status != "blocked_until_evidence":
+                raise ValidationError(_("Post-approval cutover rows must remain blocked until evidence."))
+            if not row.requires_private_or_regulated_evidence:
+                raise ValidationError(_("Post-approval cutover rows must require private, regulated, or final evidence."))
+            if row.can_execute_now or row.can_clear_gates or row.production_ready:
+                raise ValidationError(_("Post-approval cutover rows cannot execute, clear gates, or mark production ready."))
+            if (
+                row.stores_private_evidence
+                or row.stores_private_receipt_values
+                or row.stores_source_rows
+                or row.stores_amounts
+                or row.stores_credentials
+                or row.stores_certificates
+                or row.stores_private_keys
+                or row.runs_commands
+                or row.inspects_private_directories
+                or row.creates_odoo_records
+                or row.clears_owner_gates
+                or row.approves_chart
+                or row.approves_tax_mapping
+                or row.imports_files
+                or row.publishes_reports
+                or row.posts_journals
+                or row.files_tax_returns
+                or row.signs_or_submits_einvoices
+                or row.calls_taxservice
+                or row.calls_external_services
+                or row.crawls_sources
+                or row.indexes_sources
+                or row.calls_ai_models
+            ):
+                raise ValidationError(
+                    _("Post-approval cutover rows cannot execute commands or enable private, external, or production actions.")
+                )
+
+    def init(self):
+        _ensure_sql_view(self.env, "l10n_am_oc.production.cutover.rehearsal.queue")
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        self.env.cr.execute(r"""
+            CREATE OR REPLACE VIEW l10n_am_oc_post_approval_cutover_action AS (
+                WITH actions AS (
+                    SELECT *
+                    FROM (
+                        VALUES
+                        (
+                            201, 10, 'chart_source_import_review',
+                            'accountant_chart_activation_review',
+                            'odoo_action',
+                            $txt$Odoo UI: Armenia Chart Review > Import Chart Source, then Run Chart Load Proof in a non-production review database.$txt$,
+                            false, true, false
+                        ),
+                        (
+                            202, 20, 'chart_replacement_apply_review',
+                            'accountant_chart_activation_review',
+                            'operator_action',
+                            $txt$Replace the draft chart source only after signed accountant/CPA approval, source checksum capture, and a passing chart-load proof.$txt$,
+                            false, true, false
+                        ),
+                        (
+                            203, 30, 'tax_einvoice_mapping_review',
+                            'cpa_src_tax_einvoice_review',
+                            'odoo_action',
+                            $txt$Odoo UI: Armenia Chart Review > Tax Report Mappings and Armenia E-Invoice review menus; approve mappings only after CPA/SRC evidence is attached outside public docs.$txt$,
+                            false, true, false
+                        ),
+                        (
+                            204, 40, 'taxservice_hayhashvapah_sandbox_review',
+                            'cpa_src_tax_einvoice_review',
+                            'operator_action',
+                            $txt$Review exact HayHashvapah MCP or HTTP/API adapter contract, sandbox scope, credential custody, certificate custody, and live-submission approval before enabling any runtime connector.$txt$,
+                            false, true, false
+                        ),
+                        (
+                            205, 50, 'armosphera_private_preflight_after_exports',
+                            'private_armosphera_tb_gl_preflight',
+                            'private_command_template',
+                            $txt$Explicit paths: ./tools/odoo_armosphera_private_export_preflight.py --trial-balance-file "$PRIVATE_TB_CSV" --general-ledger-file "$PRIVATE_GL_CSV" --period-start "$PERIOD_START" --period-end "$PERIOD_END" --json-out private/armosphera-llc-tb-gl/private-preflight-latest.json --markdown-out private/armosphera-llc-tb-gl/private-preflight-latest.md; auto-detect when exactly one canonical TB and GL file are in the private drop zone: ./tools/odoo_armosphera_private_export_preflight.py --auto-detect-private-pair --period-start "$PERIOD_START" --period-end "$PERIOD_END" --json-out private/armosphera-llc-tb-gl/private-preflight-latest.json --markdown-out private/armosphera-llc-tb-gl/private-preflight-latest.md$txt$,
+                            true, false, false
+                        ),
+                        (
+                            206, 60, 'odoo_pair_preflight_receipt_review',
+                            'private_armosphera_tb_gl_preflight',
+                            'odoo_action',
+                            $txt$Odoo UI: External Finance > Private Export Receipts > Preflight TB/GL Pair; store only aggregate count/status receipt fields.$txt$,
+                            true, false, false
+                        ),
+                        (
+                            207, 70, 'guarded_pair_import_review',
+                            'private_armosphera_tb_gl_preflight',
+                            'odoo_action',
+                            $txt$Odoo UI: External Finance > Private Export Receipts > Import TB/GL Pair for Review; create draft review batches only, with no confirmed publication and no journal posting.$txt$,
+                            true, false, false
+                        ),
+                        (
+                            208, 80, 'publish_external_source_summaries',
+                            'private_armosphera_tb_gl_preflight',
+                            'odoo_action',
+                            $txt$After private review approval, publish source-of-record summaries for statements, analysis, ratios, trends, and dashboard consumers without creating Odoo accounting moves.$txt$,
+                            true, false, false
+                        ),
+                        (
+                            209, 90, 'rag_ai_policy_activation_review',
+                            'community_rag_policy_review',
+                            'operator_action',
+                            $txt$Before any Community RAG activation, approve source terms, robots/crawl scope, storage policy, provider/model policy, and no-private-data guardrails.$txt$,
+                            false, false, true
+                        ),
+                        (
+                            210, 100, 'final_sync_after_private_review',
+                            'final_completion_audit',
+                            'safe_command_after_evidence',
+                            $txt$./tools/odoo_armenia_sync_check.py --json-out docs/odoo-armenia-sync-check-latest.json --markdown-out docs/odoo-armenia-sync-check-latest.md$txt$,
+                            true, true, true
+                        ),
+                        (
+                            211, 110, 'final_objective_completion_audit',
+                            'final_completion_audit',
+                            'safe_command_after_evidence',
+                            $txt$./tools/odoo_objective_completion_gap_audit.py --sync-json docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-objective-completion-gap-audit-latest.json --markdown-out docs/odoo-armenia-objective-completion-gap-audit-latest.md$txt$,
+                            true, true, true
+                        )
+                    ) AS action(
+                        id,
+                        sequence,
+                        action_key,
+                        phase_key,
+                        action_kind,
+                        action_text,
+                        requires_private_evidence,
+                        requires_regulated_approval,
+                        requires_final_audit
+                    )
+                )
+                SELECT
+                    action.id,
+                    action.sequence,
+                    action.action_key::varchar,
+                    action.phase_key::varchar,
+                    phase.id AS phase_id,
+                    action.action_kind::varchar,
+                    action.action_text::text,
+                    'blocked_until_evidence'::varchar AS action_status,
+                    true AS requires_private_or_regulated_evidence,
+                    action.requires_private_evidence,
+                    action.requires_regulated_approval,
+                    action.requires_final_audit,
+                    phase.private_review_runbook_id,
+                    phase.remaining_blocker_id,
+                    phase.blocker_gate_name::varchar,
+                    false AS can_execute_now,
+                    false AS can_clear_gates,
+                    false AS production_ready,
+                    'docs/odoo-armenia-production-cutover-rehearsal-latest.json'::varchar AS packet_path,
+                    'docs/odoo-armenia-sync-check-latest.json'::varchar AS sync_path,
+                    'Read-only post-approval action template only: Odoo does not execute this action, inspect private directories, clear gates, import data, call services, crawl sources, or call AI models.'::text AS safety_message,
+                    false AS stores_private_evidence,
+                    false AS stores_private_receipt_values,
+                    false AS stores_source_rows,
+                    false AS stores_amounts,
+                    false AS stores_credentials,
+                    false AS stores_certificates,
+                    false AS stores_private_keys,
+                    false AS runs_commands,
+                    false AS inspects_private_directories,
+                    false AS creates_odoo_records,
+                    false AS clears_owner_gates,
+                    false AS approves_chart,
+                    false AS approves_tax_mapping,
+                    false AS imports_files,
+                    false AS publishes_reports,
+                    false AS posts_journals,
+                    false AS files_tax_returns,
+                    false AS signs_or_submits_einvoices,
+                    false AS calls_taxservice,
+                    false AS calls_external_services,
+                    false AS crawls_sources,
+                    false AS indexes_sources,
+                    false AS calls_ai_models,
+                    now()::timestamp AS snapshot_at
+                FROM actions action
+                LEFT JOIN l10n_am_oc_production_cutover_rehearsal_queue phase
+                  ON phase.phase_key = action.phase_key
+            )
+        """)
+
+    def action_open_cutover_phase(self):
+        self.ensure_one()
+        if self.phase_id:
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Production Cutover Rehearsal Queue"),
+                "res_model": "l10n_am_oc.production.cutover.rehearsal.queue",
+                "res_id": self.phase_id.id,
+                "view_mode": "form",
+                "target": "current",
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Production Cutover Rehearsal Queue"),
+            "res_model": "l10n_am_oc.production.cutover.rehearsal.queue",
+            "view_mode": "list,form",
+            "domain": [("phase_key", "=", self.phase_key)],
+            "target": "current",
+        }
+
+    def action_open_private_review_runbook(self):
+        self.ensure_one()
+        if self.private_review_runbook_id:
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Private Review Runbook"),
+                "res_model": "l10n_am_oc.private.review.runbook",
+                "res_id": self.private_review_runbook_id.id,
+                "view_mode": "form",
+                "target": "current",
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Review Runbook"),
+            "res_model": "l10n_am_oc.private.review.runbook",
+            "view_mode": "list,form",
+            "target": "current",
+        }
+
+    def action_open_remaining_blocker(self):
+        self.ensure_one()
+        if self.remaining_blocker_id:
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Remaining Blocker Resolution"),
+                "res_model": "l10n_am_oc.remaining.blocker.resolution",
+                "res_id": self.remaining_blocker_id.id,
+                "view_mode": "form",
+                "target": "current",
+            }
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Remaining Blocker Resolution"),
+            "res_model": "l10n_am_oc.remaining.blocker.resolution",
+            "view_mode": "list,form",
+            "domain": [("current_status", "=", "blocked")],
+            "target": "current",
+        }
 
 
 class ArmeniaOperatorDecisionBoard(models.Model):
@@ -2249,6 +5789,216 @@ class ArmeniaOperatorAnswerBundleWizard(models.TransientModel):
             "view_mode": "form",
             "target": "current",
         }
+
+
+class ArmeniaPrivateReviewReceiptIntakeWizard(models.TransientModel):
+    _name = "l10n_am_oc.private.review.receipt.intake.wizard"
+    _description = "Armenia Private Review Receipt Intake Preview Wizard"
+
+    validation_payload = fields.Text(
+        required=True,
+        help="Paste the JSON output from tools/odoo_private_review_receipt_validate.py. Do not paste private receipt values or evidence files.",
+    )
+    source_kind = fields.Selection(
+        _PRIVATE_REVIEW_RECEIPT_SOURCE_KIND,
+        default="operator_supplied",
+        required=True,
+        help="Use public generated for checked validation packets generated by project tools; it still does not count as private operator evidence.",
+    )
+
+    def action_create_preview(self):
+        self.ensure_one()
+        preview = self.env["l10n_am_oc.private.review.receipt.intake"].create(
+            self._prepare_preview_values()
+        )
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Private Receipt Intake Preview"),
+            "res_model": "l10n_am_oc.private.review.receipt.intake",
+            "res_id": preview.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
+    def _prepare_preview_values(self):
+        self.ensure_one()
+        payload_text = self.validation_payload or ""
+        payload_hash = hashlib.sha256(payload_text.encode("utf-8")).hexdigest()
+        base_values = {
+            "name": _("Private review receipt validation preview"),
+            "source_kind": self.source_kind or "operator_supplied",
+            "validation_status": "invalid_json",
+            "payload_hash": payload_hash,
+            "source_template_schema": "",
+            "source_contract_schema": "",
+            "source_contract_status": "",
+            "source_placement_status": "",
+            "receipt_count": 0,
+            "matched_receipt_count": 0,
+            "unknown_receipt_count": 0,
+            "blocked_gate_count": 0,
+            "expected_public_receipt_field_count": 0,
+            "provided_public_receipt_field_count": 0,
+            "filled_public_receipt_field_count": 0,
+            "missing_public_receipt_field_value_count": 0,
+            "unknown_public_receipt_field_count": 0,
+            "unsafe_key_count": 0,
+            "receipt_ready_count": 0,
+            "can_clear_gate_from_validation_count": 0,
+            "production_ready": False,
+            "unknown_receipt_ids": "",
+            "unknown_public_receipt_field_keys": "",
+            "unsafe_key_paths": "",
+            "payload_stored": False,
+            "receipt_value_body_stored": False,
+            "stores_private_file_paths": False,
+            "stores_private_file_names": False,
+            "stores_private_hashes": False,
+            "stores_source_headers": False,
+            "stores_source_rows": False,
+            "stores_amounts_or_totals": False,
+            "stores_partner_names": False,
+            "stores_taxpayer_identifiers": False,
+            "stores_credentials": False,
+            "stores_certificates": False,
+            "stores_private_keys": False,
+            "imports_files": False,
+            "clears_owner_gates": False,
+            "approves_chart": False,
+            "approves_tax_mapping": False,
+            "files_tax_returns": False,
+            "signs_or_submits_einvoices": False,
+            "publishes_reports": False,
+            "posts_journals": False,
+            "calls_taxservice": False,
+            "calls_external_services": False,
+            "calls_ai_models": False,
+            "line_ids": [],
+        }
+        try:
+            payload = json.loads(payload_text)
+        except (TypeError, ValueError):
+            return {
+                **base_values,
+                "unknown_receipt_ids": "valid_json",
+            }
+        if not isinstance(payload, dict):
+            return {
+                **base_values,
+                "validation_status": "invalid_shape",
+                "unknown_receipt_ids": "json_object",
+            }
+
+        schema = str(payload.get("schema") or "").strip()
+        summary = payload.get("summary") if isinstance(payload.get("summary"), dict) else {}
+        validation_status = self._validation_status(payload.get("validation_status"))
+        if schema != "odoo_armenia_private_review_receipt_validation.v1":
+            validation_status = "schema_mismatch"
+
+        line_commands = []
+        if schema == "odoo_armenia_private_review_receipt_validation.v1":
+            for sequence, receipt in enumerate(payload.get("receipts") or [], start=1):
+                if not isinstance(receipt, dict):
+                    continue
+                bundle_id = str(receipt.get("bundle_id") or "").strip()
+                if not bundle_id:
+                    continue
+                line_commands.append((0, 0, {
+                    "sequence": sequence * 10,
+                    "bundle_id": bundle_id,
+                    "bundle_name": str(receipt.get("bundle_name") or "").strip(),
+                    "public_receipt_schema_id": str(
+                        receipt.get("public_receipt_schema_id") or ""
+                    ).strip(),
+                    "blocked_gate_count": self._int(receipt.get("blocked_gate_count")),
+                    "expected_public_receipt_field_count": self._int(
+                        receipt.get("expected_public_receipt_field_count")
+                    ),
+                    "provided_public_receipt_field_count": self._int(
+                        receipt.get("provided_public_receipt_field_count")
+                    ),
+                    "filled_public_receipt_field_count": self._int(
+                        receipt.get("filled_public_receipt_field_count")
+                    ),
+                    "missing_public_receipt_field_value_count": self._int(
+                        receipt.get("missing_public_receipt_field_value_count")
+                    ),
+                    "unknown_public_receipt_field_count": self._int(
+                        receipt.get("unknown_public_receipt_field_count")
+                    ),
+                    "missing_public_receipt_field_keys": "\n".join(
+                        self._list(receipt.get("missing_public_receipt_field_keys"))
+                    ),
+                    "receipt_status": self._receipt_status(receipt.get("receipt_status")),
+                    "receipt_ready": bool(receipt.get("receipt_ready")),
+                    "can_clear_gate_from_validation": False,
+                }))
+
+        return {
+            **base_values,
+            "name": _("Private review receipt validation %s") % fields.Date.context_today(self),
+            "validation_status": validation_status,
+            "source_template_schema": str(payload.get("source_template_schema") or "").strip(),
+            "source_contract_schema": str(payload.get("source_contract_schema") or "").strip(),
+            "source_contract_status": str(payload.get("source_contract_status") or "").strip(),
+            "source_placement_status": str(payload.get("source_placement_status") or "").strip(),
+            "receipt_count": self._int(summary.get("receipt_count")),
+            "matched_receipt_count": self._int(summary.get("matched_receipt_count")),
+            "unknown_receipt_count": self._int(summary.get("unknown_receipt_count")),
+            "blocked_gate_count": self._int(summary.get("blocked_gate_count")),
+            "expected_public_receipt_field_count": self._int(
+                summary.get("expected_public_receipt_field_count")
+            ),
+            "provided_public_receipt_field_count": self._int(
+                summary.get("provided_public_receipt_field_count")
+            ),
+            "filled_public_receipt_field_count": self._int(
+                summary.get("filled_public_receipt_field_count")
+            ),
+            "missing_public_receipt_field_value_count": self._int(
+                summary.get("missing_public_receipt_field_value_count")
+            ),
+            "unknown_public_receipt_field_count": self._int(
+                summary.get("unknown_public_receipt_field_count")
+            ),
+            "unsafe_key_count": self._int(summary.get("unsafe_key_count")),
+            "receipt_ready_count": self._int(summary.get("receipt_ready_count")),
+            "can_clear_gate_from_validation_count": 0,
+            "production_ready": False,
+            "unknown_receipt_ids": "\n".join(self._list(payload.get("unknown_receipt_ids"))),
+            "unknown_public_receipt_field_keys": "\n".join(
+                self._list(payload.get("unknown_public_receipt_field_keys"))
+            ),
+            "unsafe_key_paths": "\n".join(self._list(payload.get("unsafe_key_paths"))),
+            "line_ids": line_commands,
+        }
+
+    @staticmethod
+    def _int(value):
+        try:
+            return int(value or 0)
+        except (TypeError, ValueError):
+            return 0
+
+    @staticmethod
+    def _list(value):
+        if isinstance(value, list):
+            return [str(item).strip() for item in value if str(item).strip()]
+        if isinstance(value, str) and value.strip():
+            return [value.strip()]
+        return []
+
+    @staticmethod
+    def _validation_status(value):
+        value = str(value or "").strip()
+        known = {status for status, _label in _PRIVATE_REVIEW_RECEIPT_VALIDATION_STATUS}
+        return value if value in known else "unsafe_or_invalid_receipt_shape"
+
+    @staticmethod
+    def _receipt_status(value):
+        value = str(value or "").strip()
+        known = {status for status, _label in _PRIVATE_REVIEW_RECEIPT_STATUS}
+        return value if value in known else "unknown"
 
 
 class ArmeniaOperatorAnswerBundleIntakeWizard(models.TransientModel):

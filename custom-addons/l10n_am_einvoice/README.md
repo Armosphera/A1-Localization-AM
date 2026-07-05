@@ -1,6 +1,6 @@
 # Armenia E-Invoice (UBL 2.1)
 
-Status: **0.1.11 (Phase 8) — DRAFT / local review only**
+Status: **0.1.12 (Phase 8) — DRAFT / local review only**
 
 Local UBL 2.1 e-invoice generator for Armenian compliance.
 
@@ -83,6 +83,15 @@ What it does:
   allowed. This evidence keeps the private app classified as a blocked
   HTTP/API adapter candidate until an exact MCP repo/server path or reviewed
   API adapter contract exists.
+- The `HayHashvapah Private GitHub Discovery` menu rolls those private
+  discovery signals into one read-only queue. It exposes direct MCP repo
+  probes, the private MAX app/API candidate, Suite Local HayHashvapah app,
+  connector-vault reference, Platform MAX reference, endpoint contracts,
+  tool contracts, and answer-preview status as aggregate metadata rows. It
+  stores no source bodies, secrets, credentials, certificates, private keys,
+  response bodies, or tokens, and it cannot start MCP, call private APIs,
+  connect to taxservice.am, clear owner gates, submit invoices, file returns,
+  post journals, or create records.
 - The API adapter candidate and contract-review forms also expose the
   private CRM MAX connector-vault reference
   `Armosphera/A1-SMB-CRM-HY-MAX@28bcdac5da896e4cbe9a661c409e207f3db997f1`
@@ -91,7 +100,7 @@ What it does:
   mutate provider registries, or make live calls from this reference.
 - The disabled profile, API adapter candidate, and contract-review forms also
   expose the private `Armosphera/A1-Platform-MAX@b3cb33a128fad2d97aeb8878119360e035f1e531`
-  platform/product/integration reference as metadata-only evidence: 53 paths
+  platform/product/integration reference as metadata-only evidence: 75 paths
   inspected, 2 integration/product paths, 0 HayHashvapah paths, and 0 MCP paths.
   It is not treated as a runnable connector, MCP server, OAuth source, or
   approval-gate substitute.
@@ -150,10 +159,12 @@ Implementation modules:
 - ``models/einvoice_document.py``: state machine and party/total fields.
 - ``models/hayhashvapah_mcp.py``: disabled HayHashvapah MCP profile,
   public fiscal-engine source lineage, authenticated GitHub discovery
-  snapshot, private HayHashvapah MAX API adapter candidate, read-only
-  private API endpoint contracts, API dry-run review records, disabled
-  tool-contract schemas, local payload request, payload schema, no-body
-  answer-preview intake, and blocked external actions.
+  snapshot, private HayHashvapah MAX API adapter candidate with pinned
+  Fastify runtime entrypoint metadata, read-only private API endpoint
+  contracts, API dry-run review records, disabled
+  tool-contract schemas, read-only private GitHub discovery queue, local
+  payload request, payload schema, no-body answer-preview intake, and
+  blocked external actions.
 - ``models/ubl_generator.py``: DRAFT UBL 2.1 XML emitter.
 - ``data/hayhashvapah_mcp_profile.xml``: disabled seed connector profile,
   private API adapter candidate, private API endpoint contract rows, and

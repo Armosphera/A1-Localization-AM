@@ -1,6 +1,6 @@
 # Odoo Armenia Goal Readiness Audit Packet
 
-Generated: `2026-07-04T19:52:48.203810+00:00`
+Generated: `2026-07-05T05:19:35.948057+00:00`
 Schema: `odoo_armenia_goal_readiness_audit_packet.v1`
 Audit status: `development_ready_with_owner_private_data_blockers`
 Production status: `blocked_pending_accountant_cpa_and_current_armosphera_tb_gl`
@@ -8,6 +8,17 @@ Source sync overall: `development_ready_blocked_by_owner_gates`
 Requirements ready: `9` development-ready, `0` review-ready with blockers, `0` incomplete
 Remaining sync blockers: `9`
 Sync failures: `0`
+Private review runbook ready: `true`
+Private evidence workspace manifest ready: `true`
+Private evidence workspace bootstrap ready: `true`
+Private evidence placement packet ready: `true`
+Private review receipt contract ready: `true`
+Private review receipt template ready: `true`
+Private review receipt validation ready: `true`
+Odoo private review receipt status ready: `true`
+HayHashvapah GitHub live discovery ready: `true`
+Chart A1 public parity ready: `true`
+Tax/e-invoice A1 public parity ready: `true`
 
 ## Requirements
 
@@ -15,13 +26,13 @@ Sync failures: `0`
 | --- | --- | --- | --- |
 | Latest Odoo Community source and addable module inventory | `development_ready` | `5/5` | None for development; re-run after every upstream fetch. |
 | Separate updateable Armenia localization modules | `development_ready` | `3/3` | Owner approvals remain separate from module updateability. |
-| Armenian numbered Chart of Accounts replacement | `development_ready` | `5/5` | Licensed accountant/CPA approval is still required. |
+| Armenian numbered Chart of Accounts replacement | `development_ready` | `6/6` | Licensed accountant/CPA approval is still required. |
 | Community Armenian RAG copilot path | `development_ready` | `6/6` | Provider/source policy approval remains required before real use. |
 | Armenian legal/accounting/tax RAG source plan | `development_ready` | `4/4` | Legal/source-policy, robots, storage, crawl, and index approvals remain required. |
 | External TB/GL source-of-record substitute for Odoo Accounting | `development_ready` | `7/7` | Current Armosphera private TB/GL exports and guarded import review are still missing. |
-| HayHashvapah MCP/TaxService e-invoice connector plan | `development_ready` | `5/5` | Exact MCP/runtime API contract, credentials, sandbox/SRC review, and live approval remain required. |
-| SamStep74/Armosphera GitHub product research | `development_ready` | `3/3` | License/owner review remains required before copying code or enabling runtime connectors. |
-| Recommended answers and operator evidence workflow | `development_ready` | `5/5` | Recommended answers are review evidence only; they do not replace regulated approvals. |
+| HayHashvapah MCP/TaxService e-invoice connector plan | `development_ready` | `6/6` | Exact MCP/runtime API contract, credentials, sandbox/SRC review, and live approval remain required. |
+| SamStep74/Armosphera GitHub product research | `development_ready` | `4/4` | License/owner review remains required before copying code or enabling runtime connectors. |
+| Recommended answers and operator evidence workflow | `development_ready` | `13/13` | Recommended answers are review evidence only; they do not replace regulated approvals. |
 
 ## Remaining Blockers
 
@@ -42,9 +53,10 @@ Sync failures: `0`
 - Which RAG sources should be used first? `Use accountant.am, arlis.am, datalex.am, and petekamutner.am as recommended public sources after legal/source-policy approval.` Evidence: RAG discovery and source approval review packages cover all four domains with no crawl/index/content storage.
 - What is the first external finance source? `Use Armosphera LLC trial balance and general ledger under the Armenian software source family.` Evidence: Armosphera LLC / armenian_software / both
 - Can the external source replace Odoo Accounting postings for reporting? `Yes for the review-only source-of-record reporting lane, but not for live reporting until current TB/GL data is imported and reviewed.` Evidence: consumers=11/11, private_files=0/2
-- Is HayHashvapah MCP ready for runtime TaxService integration? `No. Treat the available GitHub evidence as contract-review input; require exact MCP/API runtime contract, credentials policy, sandbox/SRC review, and live approval before use.` Evidence: standalone_mcp=False, exact_required=True
-- Can the Armenian numbered chart be production approved now? `No. Keep it as development-proven and accountant-review-ready until licensed accountant/CPA approval is recorded.` Evidence: Chart replacement review and recommended answer validation pass; chart_accountant_approval_gate remains blocked.
-- Can tax/e-invoice production filing or submission be enabled now? `No. Keep tax returns audit-only and e-invoices local/dry-run review-only until CPA/SRC approvals are complete.` Evidence: Tax/e-invoice review package passes as review evidence; tax_report_cpa_approval_gate remains blocked.
+- Is HayHashvapah MCP ready for runtime TaxService integration? `No. Treat the available GitHub evidence as contract-review input; require exact MCP/API runtime contract, credentials policy, sandbox/SRC review, and live approval before use.` Evidence: catalog_standalone_mcp=False, exact_required=True, live_direct_mcp=0/6, live_mcp_paths=0, live_private_app_paths=302
+- Can the Armenian numbered chart be production approved now? `No. Keep it as development-proven and accountant-review-ready until licensed accountant/CPA approval is recorded.` Evidence: Chart replacement review, public A1 parity, and recommended answer validation pass; A1 parent overlap=63/84, rows_with_public_parent=70/92; chart_accountant_approval_gate remains blocked.
+- Can tax/e-invoice production filing or submission be enabled now? `No. Keep tax returns audit-only and e-invoices local/dry-run review-only until CPA/SRC approvals are complete.` Evidence: Tax/e-invoice review package and public A1 parity pass as review evidence; A1 VAT lines=6/9, e-invoice fields=10/13, rate overlap=2/2; tax_report_cpa_approval_gate remains blocked.
+- What is the next executable private-review path for the remaining blockers? `Use the remaining-blocker private review runbook, private workspace bootstrap, placement packet, receipt contract, blank receipt template, and receipt validator to route chart approval, CPA/SRC tax/e-invoice review, and Armosphera TB/GL evidence through no-write tools, private drop zones, Odoo review surfaces, and aggregate-only public receipts.` Evidence: runbook_bundles=3, command_templates=12, odoo_surfaces=15, workspace_bundles=3, workspace_locations=3, bootstrap_dirs=3/3, placement_slots_missing=15/15, placement_approval_phrases=0/3, receipt_contracts=3, receipt_allowed_fields=63, receipt_forbidden_fields=20, receipt_template_fields=63, receipt_validation_missing=63, receipt_validation_unsafe=0, workspace_gitignored=True, clearable=0/0/0/0/0/0
 
 ## Safety
 

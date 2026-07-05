@@ -1,6 +1,6 @@
 {
   "schema": "odoo_armenia_ai_bridge_fallback_catalog.v1",
-  "generated_at": "2026-07-04T18:19:21.955879+00:00",
+  "generated_at": "2026-07-05T01:47:27.892190+00:00",
   "catalog_status": "pass",
   "public_odoo_references": [
     {
@@ -88,6 +88,7 @@
     "approval_packet_metadata_owner_approved_count": 4,
     "approval_packet_unsafe_count": 0,
     "seeded_provider_kinds": [
+      "community_rag",
       "hybrid_review"
     ],
     "required_provider_kinds": [
@@ -373,6 +374,13 @@
   },
   "provider_policy": {
     "seeded_policies": [
+      {
+        "xml_id": "ai_provider_policy_community_rag",
+        "name": "Armenia Community RAG Provider Policy",
+        "provider_kind": "community_rag",
+        "state": "blocked",
+        "notes": "Sam selected Community RAG as the primary path. This policy tracks ATE-2 embeddings plus a local Armenian generation candidate for development review only; it does not crawl, index, call models, store credentials, post journals, submit filings, or mutate accounting records."
+      },
       {
         "xml_id": "ai_provider_policy_hybrid",
         "name": "Armenia AI Copilot Provider Policy",
