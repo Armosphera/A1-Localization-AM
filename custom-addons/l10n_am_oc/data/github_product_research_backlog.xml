@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="github_product_research_chart_validator_parity" model="l10n_am_oc.github.product.research.backlog">
+            <field name="sequence">10</field>
+            <field name="key">chart_validator_parity</field>
+            <field name="priority">high</field>
+            <field name="research_status">blocked_pending_accountant_license_review</field>
+            <field name="implementation_lane">chart_validator_parity</field>
+            <field name="target_module_text">l10n_am</field>
+            <field name="target_module_count">1</field>
+            <field name="recommendation">Compare Armenian chart account code families, required accounts, and data-file test expectations against A1 Localization and A1 Validator before production chart approval.</field>
+            <field name="safe_next_action">Generate a review-only parity checklist; do not replace chart CSVs until accountant approval.</field>
+            <field name="evidence_source_text">A1-Localization-AM, A1-Validator, public A1 chart parity packet, chart approval recommended answer validation.</field>
+            <field name="goal_answer_key">armenian_numbered_chart</field>
+            <field name="catalog_path">docs/odoo-armenia-github-product-research-catalog-latest.json</field>
+            <field name="high_priority">1</field>
+            <field name="safe_evidence_statuses">1</field>
+            <field name="metadata_only">1</field>
+            <field name="review_only">1</field>
+            <field name="blocked_by_regulated_review">1</field>
+        </record>
+
+        <record id="github_product_research_hhvh_phone_region_identity_validators" model="l10n_am_oc.github.product.research.backlog">
+            <field name="sequence">20</field>
+            <field name="key">hhvh_phone_region_identity_validators</field>
+            <field name="priority">high</field>
+            <field name="research_status">development_candidate</field>
+            <field name="implementation_lane">identity_validator_parity</field>
+            <field name="target_module_text">l10n_am, l10n_am_external_finance</field>
+            <field name="target_module_count">2</field>
+            <field name="recommendation">Add Odoo-native metadata validators for Armenian taxpayer ID, phone normalization, and region values before partner, company, or source-intake approval.</field>
+            <field name="safe_next_action">Create review-only validator records and tests; avoid blocking existing imports until owners approve policy.</field>
+            <field name="evidence_source_text">A1-Localization-AM, A1-Validator, external source intake profiles, and source-of-record adapter catalog.</field>
+            <field name="goal_answer_key">samstep74_armosphera_product_research</field>
+            <field name="catalog_path">docs/odoo-armenia-github-product-research-catalog-latest.json</field>
+            <field name="high_priority">1</field>
+            <field name="safe_evidence_statuses">1</field>
+            <field name="metadata_only">1</field>
+            <field name="review_only">1</field>
+            <field name="development_candidate">1</field>
+        </record>
+
+        <record id="github_product_research_vat_return_reconciliation_parity" model="l10n_am_oc.github.product.research.backlog">
+            <field name="sequence">30</field>
+            <field name="key">vat_return_reconciliation_parity</field>
+            <field name="priority">high</field>
+            <field name="research_status">blocked_pending_cpa_review</field>
+            <field name="implementation_lane">vat_reconciliation_parity</field>
+            <field name="target_module_text">l10n_am_tax, l10n_am</field>
+            <field name="target_module_count">2</field>
+            <field name="recommendation">Use A1 VAT return tests as candidate reconciliation cases for Odoo VAT box mappings.</field>
+            <field name="safe_next_action">Keep all VAT report mappings metadata-only until CPA/SRC approval.</field>
+            <field name="evidence_source_text">A1 VAT return references, local tax mapping catalog, tax/e-invoice review package, and public tax/e-invoice parity packet.</field>
+            <field name="goal_answer_key">hayhashvapah_taxservice_connector</field>
+            <field name="catalog_path">docs/odoo-armenia-github-product-research-catalog-latest.json</field>
+            <field name="high_priority">1</field>
+            <field name="safe_evidence_statuses">1</field>
+            <field name="metadata_only">1</field>
+            <field name="review_only">1</field>
+            <field name="blocked_by_regulated_review">1</field>
+        </record>
+
+        <record id="github_product_research_einvoice_schema_and_line_consistency" model="l10n_am_oc.github.product.research.backlog">
+            <field name="sequence">40</field>
+            <field name="key">einvoice_schema_and_line_consistency</field>
+            <field name="priority">high</field>
+            <field name="research_status">contract_review_only</field>
+            <field name="implementation_lane">einvoice_payload_validation</field>
+            <field name="target_module_text">l10n_am_einvoice</field>
+            <field name="target_module_count">1</field>
+            <field name="recommendation">Use A1 e-invoice line-consistency and validator surfaces to harden local payload checks before any HayHashvapah MCP or taxservice.am call.</field>
+            <field name="safe_next_action">Extend local-only checksum and payload validation; keep connector calls blocked.</field>
+            <field name="evidence_source_text">A1 e-invoice lineage, HayHashvapah connector catalog, tax/e-invoice parity packet, and local UBL/e-invoice tests.</field>
+            <field name="goal_answer_key">hayhashvapah_taxservice_connector</field>
+            <field name="catalog_path">docs/odoo-armenia-github-product-research-catalog-latest.json</field>
+            <field name="high_priority">1</field>
+            <field name="safe_evidence_statuses">1</field>
+            <field name="metadata_only">1</field>
+            <field name="review_only">1</field>
+            <field name="blocked_by_contract_review">1</field>
+        </record>
+
+        <record id="github_product_research_hayhashvapah_mcp_exact_contract_pin" model="l10n_am_oc.github.product.research.backlog">
+            <field name="sequence">50</field>
+            <field name="key">hayhashvapah_mcp_exact_contract_pin</field>
+            <field name="priority">high</field>
+            <field name="research_status">private_app_found_mcp_contract_blocked</field>
+            <field name="implementation_lane">hayhashvapah_connector_contract</field>
+            <field name="target_module_text">l10n_am_einvoice, l10n_am_release</field>
+            <field name="target_module_count">2</field>
+            <field name="recommendation">Use the authenticated discovery result as follows: private HayHashvapah MAX API app found at Armosphera/A1-SMB-HH-HY-MAX@4f1dac9, but no explicit MCP server entrypoint was found; require an API-adapter approval or a separate exact MCP repo/path before runtime use.</field>
+            <field name="safe_next_action">Keep Odoo MCP calls disabled; either approve an HTTP/API adapter contract for the private app or provide/grant access to a separate MCP server repo.</field>
+            <field name="evidence_source_text">HayHashvapah GitHub live discovery, connector catalog, private GitHub queue, endpoint discovery queue, and recommended answer validation.</field>
+            <field name="goal_answer_key">hayhashvapah_taxservice_connector</field>
+            <field name="catalog_path">docs/odoo-armenia-github-product-research-catalog-latest.json</field>
+            <field name="high_priority">1</field>
+            <field name="safe_evidence_statuses">1</field>
+            <field name="metadata_only">1</field>
+            <field name="review_only">1</field>
+            <field name="blocked_by_contract_review">1</field>
+        </record>
+
+        <record id="github_product_research_payroll_future_module_boundary" model="l10n_am_oc.github.product.research.backlog">
+            <field name="sequence">60</field>
+            <field name="key">payroll_future_module_boundary</field>
+            <field name="priority">medium</field>
+            <field name="research_status">future_module_candidate</field>
+            <field name="implementation_lane">future_payroll_boundary</field>
+            <field name="target_module_text">future_l10n_am_payroll</field>
+            <field name="target_module_count">1</field>
+            <field name="recommendation">Treat Armenian payroll as a future separate add-on or HR integration slice rather than mixing it into base chart/tax modules.</field>
+            <field name="safe_next_action">Record payroll assumptions only; do not calculate payroll liabilities without legal review.</field>
+            <field name="evidence_source_text">A1 Localization AM, ERP product surface research, and payroll boundary notes.</field>
+            <field name="goal_answer_key">samstep74_armosphera_product_research</field>
+            <field name="catalog_path">docs/odoo-armenia-github-product-research-catalog-latest.json</field>
+            <field name="safe_evidence_statuses">1</field>
+            <field name="metadata_only">1</field>
+            <field name="review_only">1</field>
+            <field name="future_module_candidate">1</field>
+        </record>
+
+        <record id="github_product_research_ai_provider_policy_alignment" model="l10n_am_oc.github.product.research.backlog">
+            <field name="sequence">70</field>
+            <field name="key">ai_provider_policy_alignment</field>
+            <field name="priority">high</field>
+            <field name="research_status">metadata_gate_ready</field>
+            <field name="implementation_lane">ai_provider_policy</field>
+            <field name="target_module_text">l10n_am_ai</field>
+            <field name="target_module_count">1</field>
+            <field name="recommendation">Align Odoo AI provider policy, fallback model catalog, source policy, and product-research review gates with A1 AI Core patterns.</field>
+            <field name="safe_next_action">Keep real model calls blocked until source/legal/provider approvals exist.</field>
+            <field name="evidence_source_text">A1-AI-Core, AI model catalog, bridge fallback catalog, provider policy, and RAG source approval gates.</field>
+            <field name="goal_answer_key">ai_copilot_path</field>
+            <field name="catalog_path">docs/odoo-armenia-github-product-research-catalog-latest.json</field>
+            <field name="high_priority">1</field>
+            <field name="safe_evidence_statuses">1</field>
+            <field name="metadata_only">1</field>
+            <field name="review_only">1</field>
+            <field name="development_candidate">1</field>
+        </record>
+
+        <record id="github_product_research_external_finance_opening_balance_and_statement_cases" model="l10n_am_oc.github.product.research.backlog">
+            <field name="sequence">80</field>
+            <field name="key">external_finance_opening_balance_and_statement_cases</field>
+            <field name="priority">high</field>
+            <field name="research_status">development_candidate</field>
+            <field name="implementation_lane">external_finance_statement_cases</field>
+            <field name="target_module_text">l10n_am_external_finance</field>
+            <field name="target_module_count">1</field>
+            <field name="recommendation">Use A1 accounting statements, opening-balance, ledger, and reporting tests as references for external TB/GL source-of-record reporting cases.</field>
+            <field name="safe_next_action">Add synthetic Odoo proof cases only; do not import real customer rows or post journals.</field>
+            <field name="evidence_source_text">A1 Suite accounting references, external finance reporting blueprint, statement package proof, and current consumer proof snapshot.</field>
+            <field name="goal_answer_key">external_finance_substitute_accounting</field>
+            <field name="catalog_path">docs/odoo-armenia-github-product-research-catalog-latest.json</field>
+            <field name="high_priority">1</field>
+            <field name="safe_evidence_statuses">1</field>
+            <field name="metadata_only">1</field>
+            <field name="review_only">1</field>
+            <field name="development_candidate">1</field>
+        </record>
+
+        <record id="github_product_research_connector_config_vault_safety_alignment" model="l10n_am_oc.github.product.research.backlog">
+            <field name="sequence">90</field>
+            <field name="key">connector_config_vault_safety_alignment</field>
+            <field name="priority">high</field>
+            <field name="research_status">development_candidate</field>
+            <field name="implementation_lane">connector_config_vault_safety</field>
+            <field name="target_module_text">l10n_am_einvoice, l10n_am_external_finance</field>
+            <field name="target_module_count">2</field>
+            <field name="recommendation">Mirror the CRM/MAX config-vault and integration-admin patterns as Odoo connector-contract review surfaces: no credentials stored, no automatic OAuth, no live connector call until explicit owner approval.</field>
+            <field name="safe_next_action">Add or extend review-only connector contract checks; keep Tax Service, MCP, and external accounting connectors disabled.</field>
+            <field name="evidence_source_text">A1-Platform-MAX, A1-SMB-CRM-HY-MAX, integration config-vault paths, endpoint discovery, and connector catalog gates.</field>
+            <field name="goal_answer_key">hayhashvapah_taxservice_connector</field>
+            <field name="catalog_path">docs/odoo-armenia-github-product-research-catalog-latest.json</field>
+            <field name="high_priority">1</field>
+            <field name="safe_evidence_statuses">1</field>
+            <field name="metadata_only">1</field>
+            <field name="review_only">1</field>
+            <field name="development_candidate">1</field>
+        </record>
+
+        <record id="github_product_research_erp_hy_product_surface_backlog" model="l10n_am_oc.github.product.research.backlog">
+            <field name="sequence">100</field>
+            <field name="key">erp_hy_product_surface_backlog</field>
+            <field name="priority">medium</field>
+            <field name="research_status">comparison_only</field>
+            <field name="implementation_lane">erp_product_surface_backlog</field>
+            <field name="target_module_text">l10n_am_release, l10n_am_ai, l10n_am_external_finance</field>
+            <field name="target_module_count">3</field>
+            <field name="recommendation">Use A1 ERP HY and SBOS ERP product surfaces for future UX/RBAC/reporting backlog comparison while keeping the Odoo localization module boundary clean.</field>
+            <field name="safe_next_action">Track as product backlog evidence only; do not merge ERP UI or RBAC code into Odoo add-ons.</field>
+            <field name="evidence_source_text">A1-ERP-HY, SBOS-A1-ERP, SBOSS-ERPNEXT-AM, and product surface catalog.</field>
+            <field name="goal_answer_key">samstep74_armosphera_product_research</field>
+            <field name="catalog_path">docs/odoo-armenia-github-product-research-catalog-latest.json</field>
+            <field name="safe_evidence_statuses">1</field>
+            <field name="metadata_only">1</field>
+            <field name="review_only">1</field>
+            <field name="comparison_only">1</field>
+        </record>
+
+        <record id="github_product_research_frappe_app_separation_to_odoo_addons" model="l10n_am_oc.github.product.research.backlog">
+            <field name="sequence">110</field>
+            <field name="key">frappe_app_separation_to_odoo_addons</field>
+            <field name="priority">high</field>
+            <field name="research_status">already_aligned_continue</field>
+            <field name="implementation_lane">separate_addon_updateability</field>
+            <field name="target_module_text">l10n_am, l10n_am_tax, l10n_am_einvoice, l10n_am_ai, l10n_am_external_finance</field>
+            <field name="target_module_count">5</field>
+            <field name="recommendation">Continue the separate add-on model instead of forking upstream Odoo core, matching the ERPNext/Frappe app separation pattern.</field>
+            <field name="safe_next_action">Preserve sync/release gates across all Armenia add-ons.</field>
+            <field name="evidence_source_text">frappe_armenia, frappe_uae, frappe_ai_local, Odoo manifest/version alignment, and release snapshot gates.</field>
+            <field name="goal_answer_key">separate_updateable_localization</field>
+            <field name="catalog_path">docs/odoo-armenia-github-product-research-catalog-latest.json</field>
+            <field name="high_priority">1</field>
+            <field name="safe_evidence_statuses">1</field>
+            <field name="metadata_only">1</field>
+            <field name="review_only">1</field>
+            <field name="development_candidate">1</field>
+        </record>
+
+        <record id="github_product_research_uae_and_ru_sibling_comparative_patterns" model="l10n_am_oc.github.product.research.backlog">
+            <field name="sequence">120</field>
+            <field name="key">uae_and_ru_sibling_comparative_patterns</field>
+            <field name="priority">medium</field>
+            <field name="research_status">comparison_only</field>
+            <field name="implementation_lane">sibling_localization_comparison</field>
+            <field name="target_module_text">l10n_am_tax, l10n_am_external_finance, l10n_am_bank_import</field>
+            <field name="target_module_count">3</field>
+            <field name="recommendation">Use UAE and RU sibling localization products for comparison of VAT, tax identity, opening-balance, bank import, and e-invoice extension patterns.</field>
+            <field name="safe_next_action">Document differences; do not copy country-specific rules into Armenia.</field>
+            <field name="evidence_source_text">frappe_uae, A1-Localization-RU, Odoo reference localization catalog, and Armenia-specific tax/e-invoice packets.</field>
+            <field name="goal_answer_key">samstep74_armosphera_product_research</field>
+            <field name="catalog_path">docs/odoo-armenia-github-product-research-catalog-latest.json</field>
+            <field name="safe_evidence_statuses">1</field>
+            <field name="metadata_only">1</field>
+            <field name="review_only">1</field>
+            <field name="comparison_only">1</field>
+        </record>
+
+        <record id="github_product_research_cross_repo_sync_and_artifact_sweeps" model="l10n_am_oc.github.product.research.backlog">
+            <field name="sequence">130</field>
+            <field name="key">cross_repo_sync_and_artifact_sweeps</field>
+            <field name="priority">medium</field>
+            <field name="research_status">development_candidate</field>
+            <field name="implementation_lane">cross_repo_sync_governance</field>
+            <field name="target_module_text">l10n_am_release, tools</field>
+            <field name="target_module_count">2</field>
+            <field name="recommendation">Adopt cross-link sweeps and keep-or-revert style evidence for generated docs, module manifests, release snapshots, and owner gates.</field>
+            <field name="safe_next_action">Keep the sweep read-only until it is wired as a sync-check sub-gate.</field>
+            <field name="evidence_source_text">A1-portfolio, autoresearch-sboss, a1-cross-link-sweep, release snapshot gate, and sync checker output.</field>
+            <field name="goal_answer_key">samstep74_armosphera_product_research</field>
+            <field name="catalog_path">docs/odoo-armenia-github-product-research-catalog-latest.json</field>
+            <field name="safe_evidence_statuses">1</field>
+            <field name="metadata_only">1</field>
+            <field name="review_only">1</field>
+            <field name="development_candidate">1</field>
+        </record>
+    </data>
+</odoo>

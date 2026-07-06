@@ -1,0 +1,548 @@
+{
+  "comparison": {
+    "class_coverage": [
+      {
+        "class": "1",
+        "local_account_count": 22,
+        "local_parent_code_count": 18,
+        "local_parent_overlap_ratio": 0.7778,
+        "parent_overlap_count": 14,
+        "public_code_count": 110
+      },
+      {
+        "class": "2",
+        "local_account_count": 15,
+        "local_parent_code_count": 11,
+        "local_parent_overlap_ratio": 0.8182,
+        "parent_overlap_count": 9,
+        "public_code_count": 127
+      },
+      {
+        "class": "3",
+        "local_account_count": 11,
+        "local_parent_code_count": 11,
+        "local_parent_overlap_ratio": 0.5455,
+        "parent_overlap_count": 6,
+        "public_code_count": 43
+      },
+      {
+        "class": "4",
+        "local_account_count": 4,
+        "local_parent_code_count": 4,
+        "local_parent_overlap_ratio": 1.0,
+        "parent_overlap_count": 4,
+        "public_code_count": 20
+      },
+      {
+        "class": "5",
+        "local_account_count": 6,
+        "local_parent_code_count": 6,
+        "local_parent_overlap_ratio": 0.8333,
+        "parent_overlap_count": 5,
+        "public_code_count": 68
+      },
+      {
+        "class": "6",
+        "local_account_count": 9,
+        "local_parent_code_count": 9,
+        "local_parent_overlap_ratio": 0.7778,
+        "parent_overlap_count": 7,
+        "public_code_count": 65
+      },
+      {
+        "class": "7",
+        "local_account_count": 21,
+        "local_parent_code_count": 21,
+        "local_parent_overlap_ratio": 0.6667,
+        "parent_overlap_count": 14,
+        "public_code_count": 91
+      },
+      {
+        "class": "8",
+        "local_account_count": 0,
+        "local_parent_code_count": 0,
+        "local_parent_overlap_ratio": 0.0,
+        "parent_overlap_count": 0,
+        "public_code_count": 64
+      },
+      {
+        "class": "9",
+        "local_account_count": 4,
+        "local_parent_code_count": 4,
+        "local_parent_overlap_ratio": 1.0,
+        "parent_overlap_count": 4,
+        "public_code_count": 35
+      }
+    ],
+    "samples": {
+      "exact_code_overlap_codes": [
+        "1111",
+        "1311",
+        "1312",
+        "2141",
+        "2151"
+      ],
+      "local_parent_missing_from_public_codes": [
+        "161",
+        "162",
+        "163",
+        "191",
+        "213",
+        "219",
+        "315",
+        "316",
+        "317",
+        "318",
+        "319",
+        "519",
+        "613",
+        "623",
+        "723",
+        "734",
+        "735",
+        "736",
+        "739",
+        "759",
+        "761"
+      ],
+      "local_rows_with_public_parent_codes": [
+        "1110",
+        "1111",
+        "1120",
+        "1210",
+        "1211",
+        "1220",
+        "1310",
+        "1311",
+        "1312",
+        "1320",
+        "1410",
+        "1420",
+        "1430",
+        "1440",
+        "1510",
+        "1520",
+        "1530",
+        "1540",
+        "2110",
+        "2120",
+        "2121",
+        "2140",
+        "2141",
+        "2150",
+        "2151",
+        "2210",
+        "2220",
+        "2230",
+        "2310",
+        "2410",
+        "3110",
+        "3120",
+        "3130",
+        "3140",
+        "3210",
+        "3220",
+        "4110",
+        "4120",
+        "4130",
+        "4140"
+      ],
+      "parent_code_overlap_codes": [
+        "111",
+        "112",
+        "121",
+        "122",
+        "131",
+        "132",
+        "141",
+        "142",
+        "143",
+        "144",
+        "151",
+        "152",
+        "153",
+        "154",
+        "211",
+        "212",
+        "214",
+        "215",
+        "221",
+        "222",
+        "223",
+        "231",
+        "241",
+        "311",
+        "312",
+        "313",
+        "314",
+        "321",
+        "322",
+        "411",
+        "412",
+        "413",
+        "414",
+        "511",
+        "512",
+        "513",
+        "514",
+        "515",
+        "611",
+        "612"
+      ],
+      "public_codes_not_represented_by_local_parent_codes": [
+        "1111",
+        "1112",
+        "1113",
+        "1114",
+        "1115",
+        "1116",
+        "1119",
+        "1121",
+        "1122",
+        "1123",
+        "1124",
+        "1125",
+        "1126",
+        "1129",
+        "115",
+        "116",
+        "1161",
+        "1162",
+        "1163",
+        "1164",
+        "1165",
+        "1166",
+        "117",
+        "1171",
+        "1172",
+        "1173",
+        "1174",
+        "1175",
+        "1176",
+        "118",
+        "1181",
+        "1182",
+        "1183",
+        "1184",
+        "1185",
+        "1186",
+        "1189",
+        "119",
+        "1221",
+        "1222"
+      ]
+    },
+    "summary": {
+      "covered_public_class_count": 8,
+      "exact_code_overlap_count": 5,
+      "local_parent_code_count": 84,
+      "local_parent_missing_from_public_count": 21,
+      "local_parent_overlap_ratio": 0.75,
+      "local_row_public_parent_ratio": 0.7609,
+      "local_rows_with_public_parent_count": 70,
+      "parent_code_overlap_count": 63,
+      "public_class_count": 9,
+      "public_codes_not_represented_by_local_parent_count": 560
+    }
+  },
+  "gates": {
+    "local_account_codes_four_digit_numeric": "pass",
+    "local_chart_file_present": "pass",
+    "local_duplicate_codes_absent": "pass",
+    "local_parent_overlap_review_ready": "pass",
+    "public_a1_codes_present": "pass",
+    "public_a1_source_hash_present": "pass",
+    "public_a1_source_metadata_present": "pass",
+    "public_body_not_stored": "pass",
+    "required_local_classes_present": "pass"
+  },
+  "generated_at": "2026-07-04T20:54:52.513263+00:00",
+  "local_chart": {
+    "class_counts": [
+      {
+        "class": "1",
+        "count": 22
+      },
+      {
+        "class": "2",
+        "count": 15
+      },
+      {
+        "class": "3",
+        "count": 11
+      },
+      {
+        "class": "4",
+        "count": 4
+      },
+      {
+        "class": "5",
+        "count": 6
+      },
+      {
+        "class": "6",
+        "count": 9
+      },
+      {
+        "class": "7",
+        "count": 21
+      },
+      {
+        "class": "9",
+        "count": 4
+      }
+    ],
+    "code_samples": {
+      "duplicate_codes": [],
+      "first_codes": [
+        "1110",
+        "1111",
+        "1120",
+        "1210",
+        "1211",
+        "1220",
+        "1310",
+        "1311",
+        "1312",
+        "1320",
+        "1410",
+        "1420",
+        "1430",
+        "1440",
+        "1510",
+        "1520",
+        "1530",
+        "1540",
+        "1610",
+        "1620"
+      ],
+      "last_codes": [
+        "7240",
+        "7250",
+        "7260",
+        "7270",
+        "7280",
+        "7290",
+        "7310",
+        "7320",
+        "7330",
+        "7340",
+        "7350",
+        "7360",
+        "7390",
+        "7510",
+        "7590",
+        "7610",
+        "9110",
+        "9120",
+        "9130",
+        "9140"
+      ]
+    },
+    "exists": true,
+    "parent_class_counts": [
+      {
+        "class": "1",
+        "count": 18
+      },
+      {
+        "class": "2",
+        "count": 11
+      },
+      {
+        "class": "3",
+        "count": 11
+      },
+      {
+        "class": "4",
+        "count": 4
+      },
+      {
+        "class": "5",
+        "count": 6
+      },
+      {
+        "class": "6",
+        "count": 9
+      },
+      {
+        "class": "7",
+        "count": 21
+      },
+      {
+        "class": "9",
+        "count": 4
+      }
+    ],
+    "path": "/Users/samvelstepanyan/Documents/Odoo Arm/custom-addons/l10n_am/data/template/account.account-am.csv",
+    "sha256": "7bdf698412c3a7d440b2fb2541d7e25062cb227a56d6e610da2f295b3f075949",
+    "summary": {
+      "account_count": 92,
+      "class_count": 8,
+      "code_count": 92,
+      "duplicate_code_count": 0,
+      "four_digit_code_count": 92,
+      "numeric_code_count": 92,
+      "parent_code_count": 84,
+      "required_class_count": 8,
+      "required_class_present_count": 8
+    }
+  },
+  "production_blockers": [
+    "accountant_approval_missing",
+    "public_lineage_is_not_a_signed_chart_approval"
+  ],
+  "production_status": "blocked_pending_accountant_review",
+  "public_a1_chart": {
+    "class_counts": [
+      {
+        "class": "1",
+        "count": 110
+      },
+      {
+        "class": "2",
+        "count": 127
+      },
+      {
+        "class": "3",
+        "count": 43
+      },
+      {
+        "class": "4",
+        "count": 20
+      },
+      {
+        "class": "5",
+        "count": 68
+      },
+      {
+        "class": "6",
+        "count": 65
+      },
+      {
+        "class": "7",
+        "count": 91
+      },
+      {
+        "class": "8",
+        "count": 64
+      },
+      {
+        "class": "9",
+        "count": 35
+      }
+    ],
+    "code_samples": {
+      "duplicate_codes": [],
+      "first_codes": [
+        "111",
+        "1111",
+        "1112",
+        "1113",
+        "1114",
+        "1115",
+        "1116",
+        "1119",
+        "112",
+        "1121",
+        "1122",
+        "1123",
+        "1124",
+        "1125",
+        "1126",
+        "1129",
+        "115",
+        "116",
+        "1161",
+        "1162"
+      ],
+      "last_codes": [
+        "9231",
+        "9232",
+        "9233",
+        "9234",
+        "924",
+        "9241",
+        "9242",
+        "925",
+        "926",
+        "9261",
+        "9262",
+        "931",
+        "932",
+        "941",
+        "942",
+        "943",
+        "944",
+        "945",
+        "946",
+        "947"
+      ]
+    },
+    "metadata": {
+      "api_path": "repos/SamStep74/A1-Localization-AM/contents/src/armeniaChartOfAccounts.data.js?ref=main",
+      "blob_sha": "cf34884482d90d20329c692d22d080bde1ad9243",
+      "download_url": "https://raw.githubusercontent.com/SamStep74/A1-Localization-AM/main/src/armeniaChartOfAccounts.data.js",
+      "html_url": "https://github.com/SamStep74/A1-Localization-AM/blob/main/src/armeniaChartOfAccounts.data.js",
+      "path": "src/armeniaChartOfAccounts.data.js",
+      "ref": "main",
+      "repo": "SamStep74/A1-Localization-AM",
+      "repo_url": "https://github.com/SamStep74/A1-Localization-AM",
+      "size": 95700,
+      "source_kind": "github_public_content_api"
+    },
+    "source_text_sha256": "f23f291eb5a0f54715aeef260fa2b5044415ae38bf908c45cdd301bde617e001",
+    "summary": {
+      "class_count": 9,
+      "code_count": 623,
+      "duplicate_code_count": 0,
+      "four_digit_code_count": 433,
+      "mentions_accountant_am": true,
+      "mentions_arlis": true,
+      "numeric_code_count": 623,
+      "three_digit_code_count": 190,
+      "unique_code_count": 623
+    }
+  },
+  "review_notes": [
+    "Public A1 chart lineage is useful for code-family parity review, not production approval.",
+    "The Odoo draft uses four-digit operational accounts, while the public source includes a broader statutory code list.",
+    "Local parent-code gaps must be reviewed by an accountant before any production chart-source substitution."
+  ],
+  "review_status": "review_ready_not_accountant_approved",
+  "root": "/Users/samvelstepanyan/Documents/Odoo Arm",
+  "safety": {
+    "applies_chart_source": false,
+    "approves_chart": false,
+    "calls_ai_models": false,
+    "clones_repositories": false,
+    "copies_external_code": false,
+    "creates_accounts": false,
+    "creates_odoo_records": false,
+    "creates_taxes": false,
+    "database_mutation": false,
+    "github_public_file_fetch": true,
+    "loads_chart": false,
+    "metadata_only_artifact": true,
+    "posts_journals": false,
+    "read_only": true,
+    "stores_public_account_names": false,
+    "stores_public_source_body": false
+  },
+  "schema": "odoo_armenia_chart_a1_public_parity.v1",
+  "summary": {
+    "covered_public_class_count": 8,
+    "exact_code_overlap_count": 5,
+    "local_account_count": 92,
+    "local_four_digit_code_count": 92,
+    "local_parent_code_count": 84,
+    "local_parent_missing_from_public_count": 21,
+    "local_rows_with_public_parent_count": 70,
+    "parent_code_overlap_count": 63,
+    "production_blocker_count": 2,
+    "public_class_count": 9,
+    "public_code_count": 623,
+    "public_four_digit_code_count": 433,
+    "public_three_digit_code_count": 190
+  }
+}

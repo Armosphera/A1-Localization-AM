@@ -1,0 +1,698 @@
+{
+  "schema": "odoo_armenia_private_review_receipt_contract.v1",
+  "generated_at": "2026-07-05T14:20:06.773125+00:00",
+  "source_placement_generated_at": "2026-07-05T14:20:06.717712+00:00",
+  "source_placement_status": "ready_for_private_evidence_collection",
+  "contract_status": "ready_for_private_receipt_authoring",
+  "summary": {
+    "contract_count": 3,
+    "bundle_count": 3,
+    "blocked_gate_count": 9,
+    "required_evidence_slot_count": 15,
+    "approval_phrase_required_count": 3,
+    "regulated_bundle_count": 2,
+    "private_data_bundle_count": 1,
+    "allowed_public_receipt_field_count": 63,
+    "forbidden_public_receipt_field_count": 20,
+    "receipt_lifecycle_step_count": 5,
+    "public_refresh_command_count": 9,
+    "odoo_surface_count": 15,
+    "expected_public_output_count": 18,
+    "receipt_ready_count": 0,
+    "can_clear_gate_from_contract_count": 0,
+    "production_ready": false
+  },
+  "blocked_gates": [
+    "chart_accountant_approval_gate",
+    "external_finance_analysis_metric_gate",
+    "external_finance_balance_sheet_presentation_gate",
+    "external_finance_freshness_gate",
+    "external_finance_ratio_gate",
+    "external_finance_reporting_readiness_gate",
+    "external_finance_statement_consumer_gate",
+    "external_finance_trend_gate",
+    "tax_report_cpa_approval_gate"
+  ],
+  "contracts": [
+    {
+      "bundle_id": "accountant_chart_approval_bundle",
+      "bundle_name": "Accountant chart approval bundle",
+      "phase": "regulated_chart_review",
+      "public_receipt_schema_id": "odoo_armenia_private_review_receipt.accountant_chart_approval_bundle.v1",
+      "private_evidence_location_template": "private/accountant-chart-approval/",
+      "private_receipt_output_template": "private/accountant-chart-approval/private-review-receipt.json",
+      "safe_public_output": "updated chart review package and sync-check counters only",
+      "blocked_gates": [
+        "chart_accountant_approval_gate"
+      ],
+      "required_evidence_items": [
+        {
+          "key": "approved_chart_source_file_or_signed_accountant_review_reference",
+          "label": "approved chart source file or signed accountant review reference"
+        },
+        {
+          "key": "reviewer_identity_licence_or_firm_reference",
+          "label": "reviewer identity/licence or firm reference"
+        },
+        {
+          "key": "approval_date_and_scope_covering_production_chart_replacement",
+          "label": "approval date and scope covering production chart replacement"
+        },
+        {
+          "key": "source_csv_template_checksum_and_validation_output",
+          "label": "source CSV/template checksum and validation output"
+        },
+        {
+          "key": "chart_load_proof_after_the_approved_source_is_applied_in_a_non_production_review",
+          "label": "chart-load proof after the approved source is applied in a non-production review database"
+        }
+      ],
+      "required_evidence_slot_count": 5,
+      "approval_phrase_required": true,
+      "regulated_approval_required": true,
+      "private_data_required": false,
+      "allowed_public_receipt_fields": [
+        {
+          "key": "receipt_schema",
+          "label": "Receipt schema id",
+          "reason": "Lets the public validator identify the private receipt contract without exposing private evidence."
+        },
+        {
+          "key": "bundle_id",
+          "label": "Evidence bundle id",
+          "reason": "Links the receipt to the public blocked-gate bundle."
+        },
+        {
+          "key": "receipt_status",
+          "label": "Aggregate private review status",
+          "reason": "Reports pending, reviewed, rejected, or ready states without evidence bodies."
+        },
+        {
+          "key": "private_review_completed",
+          "label": "Private review completion flag",
+          "reason": "Shows whether a reviewer completed the private checklist."
+        },
+        {
+          "key": "reviewed_evidence_slot_count",
+          "label": "Reviewed evidence slot count",
+          "reason": "Counts reviewed slots without listing files, rows, or approvals."
+        },
+        {
+          "key": "missing_evidence_slot_count",
+          "label": "Missing evidence slot count",
+          "reason": "Keeps remaining gaps visible without storing private details."
+        },
+        {
+          "key": "approval_phrase_matched",
+          "label": "Approval phrase matched flag",
+          "reason": "Confirms the required private approval phrase matched without storing a signature."
+        },
+        {
+          "key": "reviewer_role_code",
+          "label": "Reviewer role code",
+          "reason": "Allows accountant, CPA/SRC, or operator role classification without storing names."
+        },
+        {
+          "key": "review_date_present",
+          "label": "Review date present flag",
+          "reason": "Confirms dated review evidence exists without publishing the date if it is private."
+        },
+        {
+          "key": "public_output_references",
+          "label": "Safe public output references",
+          "reason": "Points to regenerated public aggregate artifacts only."
+        },
+        {
+          "key": "odoo_review_surface_references",
+          "label": "Odoo review surface references",
+          "reason": "Links the review to Odoo menus or review records without private payloads."
+        },
+        {
+          "key": "safety_flags_confirmed",
+          "label": "No-private-data safety confirmation",
+          "reason": "Confirms the receipt avoided forbidden fields."
+        },
+        {
+          "key": "accountant_approval_recorded",
+          "label": "Accountant approval recorded privately",
+          "reason": "Confirms approval evidence exists outside public git."
+        },
+        {
+          "key": "chart_source_reviewed",
+          "label": "Chart source reviewed",
+          "reason": "Confirms the chart source was reviewed without publishing the source file."
+        },
+        {
+          "key": "source_checksum_recorded_privately",
+          "label": "Source checksum recorded privately",
+          "reason": "Confirms integrity evidence exists without exposing a private hash publicly."
+        },
+        {
+          "key": "non_production_chart_load_proof_passed",
+          "label": "Non-production chart-load proof passed",
+          "reason": "Links approval to a safe proof before any production replacement."
+        },
+        {
+          "key": "account_template_count",
+          "label": "Reviewed account-template count",
+          "reason": "Publishes aggregate chart coverage only."
+        },
+        {
+          "key": "tax_template_count",
+          "label": "Reviewed tax-template count",
+          "reason": "Publishes aggregate tax coverage only."
+        },
+        {
+          "key": "missing_required_code_count",
+          "label": "Missing required chart code count",
+          "reason": "Keeps chart gaps visible without publishing private source rows."
+        },
+        {
+          "key": "rollback_confirmed",
+          "label": "Rollback confirmed",
+          "reason": "Confirms the non-production proof did not leave accounting mutations behind."
+        }
+      ],
+      "forbidden_public_receipt_fields": [
+        "private file paths",
+        "private file names",
+        "private hashes or checksums",
+        "signed approval bodies",
+        "reviewer personal names",
+        "licence document bodies",
+        "private contract bodies",
+        "source row values",
+        "source headers",
+        "sample row values",
+        "amount totals",
+        "partner names",
+        "taxpayer identifiers from private exports",
+        "bank account numbers",
+        "credentials",
+        "certificates",
+        "private keys",
+        "API tokens",
+        "Tax Service session data",
+        "AI prompts or completions containing private evidence"
+      ],
+      "public_refresh_commands": [
+        "./tools/odoo_chart_replacement_review_package.py --root \"$ODOO_ARMENIA_ROOT\" --json-out docs/odoo-armenia-chart-replacement-review-package-latest.json --markdown-out docs/odoo-armenia-chart-replacement-review-package-latest.md"
+      ],
+      "odoo_surfaces": [
+        "Armenia Chart Review > Import Chart Source",
+        "Armenia Chart Review > Run Chart Load Proof",
+        "Armenia Chart Review > Chart Replacement Checklist",
+        "Armenia Chart Review > Chart Approval Packets"
+      ],
+      "expected_public_outputs": [
+        "docs/odoo-armenia-chart-replacement-review-package-latest.json",
+        "docs/odoo-armenia-chart-replacement-review-package-latest.md",
+        "docs/odoo-armenia-sync-check-latest.json",
+        "docs/odoo-armenia-sync-check-latest.md"
+      ],
+      "receipt_lifecycle": [
+        "Collect the evidence only inside the private drop zone for the bundle.",
+        "Run the private review or preflight flow outside public git.",
+        "Create a private receipt using this contract and keep the full receipt private if it contains sensitive context.",
+        "Publish only the allowed aggregate fields into public Odoo/sync evidence.",
+        "Regenerate the public blocker, goal, objective, and cutover packets after the normal Odoo gates change."
+      ],
+      "receipt_ready_now": false,
+      "can_clear_gate_from_contract": false
+    },
+    {
+      "bundle_id": "cpa_src_tax_and_e_invoice_approval_bundle",
+      "bundle_name": "CPA/SRC tax and e-invoice approval bundle",
+      "phase": "regulated_tax_einvoice_review",
+      "public_receipt_schema_id": "odoo_armenia_private_review_receipt.cpa_src_tax_and_e_invoice_approval_bundle.v1",
+      "private_evidence_location_template": "private/cpa-src-tax-einvoice-approval/",
+      "private_receipt_output_template": "private/cpa-src-tax-einvoice-approval/private-review-receipt.json",
+      "safe_public_output": "updated tax/e-invoice review package and connector-contract counters only",
+      "blocked_gates": [
+        "tax_report_cpa_approval_gate"
+      ],
+      "required_evidence_items": [
+        {
+          "key": "cpa_approved_tax_mapping_and_return_line_review",
+          "label": "CPA-approved tax mapping and return-line review"
+        },
+        {
+          "key": "src_or_authorized_provider_sandbox_approval_evidence",
+          "label": "SRC or authorized provider sandbox approval evidence"
+        },
+        {
+          "key": "credential_certificate_and_signing_custody_policy",
+          "label": "credential, certificate, and signing custody policy"
+        },
+        {
+          "key": "taxservice_hayhashvapah_adapter_or_mcp_contract_review",
+          "label": "TaxService/HayHashvapah adapter or MCP contract review"
+        },
+        {
+          "key": "explicit_live_filing_submission_approval_for_the_pilot_company_and_period",
+          "label": "explicit live filing/submission approval for the pilot company and period"
+        }
+      ],
+      "required_evidence_slot_count": 5,
+      "approval_phrase_required": true,
+      "regulated_approval_required": true,
+      "private_data_required": false,
+      "allowed_public_receipt_fields": [
+        {
+          "key": "receipt_schema",
+          "label": "Receipt schema id",
+          "reason": "Lets the public validator identify the private receipt contract without exposing private evidence."
+        },
+        {
+          "key": "bundle_id",
+          "label": "Evidence bundle id",
+          "reason": "Links the receipt to the public blocked-gate bundle."
+        },
+        {
+          "key": "receipt_status",
+          "label": "Aggregate private review status",
+          "reason": "Reports pending, reviewed, rejected, or ready states without evidence bodies."
+        },
+        {
+          "key": "private_review_completed",
+          "label": "Private review completion flag",
+          "reason": "Shows whether a reviewer completed the private checklist."
+        },
+        {
+          "key": "reviewed_evidence_slot_count",
+          "label": "Reviewed evidence slot count",
+          "reason": "Counts reviewed slots without listing files, rows, or approvals."
+        },
+        {
+          "key": "missing_evidence_slot_count",
+          "label": "Missing evidence slot count",
+          "reason": "Keeps remaining gaps visible without storing private details."
+        },
+        {
+          "key": "approval_phrase_matched",
+          "label": "Approval phrase matched flag",
+          "reason": "Confirms the required private approval phrase matched without storing a signature."
+        },
+        {
+          "key": "reviewer_role_code",
+          "label": "Reviewer role code",
+          "reason": "Allows accountant, CPA/SRC, or operator role classification without storing names."
+        },
+        {
+          "key": "review_date_present",
+          "label": "Review date present flag",
+          "reason": "Confirms dated review evidence exists without publishing the date if it is private."
+        },
+        {
+          "key": "public_output_references",
+          "label": "Safe public output references",
+          "reason": "Points to regenerated public aggregate artifacts only."
+        },
+        {
+          "key": "odoo_review_surface_references",
+          "label": "Odoo review surface references",
+          "reason": "Links the review to Odoo menus or review records without private payloads."
+        },
+        {
+          "key": "safety_flags_confirmed",
+          "label": "No-private-data safety confirmation",
+          "reason": "Confirms the receipt avoided forbidden fields."
+        },
+        {
+          "key": "cpa_src_review_recorded",
+          "label": "CPA/SRC review recorded privately",
+          "reason": "Confirms regulated review evidence exists outside public git."
+        },
+        {
+          "key": "tax_mapping_review_status",
+          "label": "Tax mapping review status",
+          "reason": "Publishes only the aggregate mapping review outcome."
+        },
+        {
+          "key": "required_mapping_count",
+          "label": "Required tax mapping count",
+          "reason": "Keeps review coverage measurable."
+        },
+        {
+          "key": "approved_mapping_count",
+          "label": "Approved tax mapping count",
+          "reason": "Reports approval coverage without storing approval bodies."
+        },
+        {
+          "key": "einvoice_schema_scope_reviewed",
+          "label": "E-invoice schema scope reviewed",
+          "reason": "Confirms schema scope review without publishing private contracts."
+        },
+        {
+          "key": "taxservice_scope_reviewed",
+          "label": "Tax Service scope reviewed",
+          "reason": "Confirms sandbox/live scope review without enabling calls."
+        },
+        {
+          "key": "credential_custody_reviewed",
+          "label": "Credential custody reviewed",
+          "reason": "Confirms custody policy review without storing credentials."
+        },
+        {
+          "key": "certificate_custody_reviewed",
+          "label": "Certificate custody reviewed",
+          "reason": "Confirms certificate policy review without storing certificates or keys."
+        },
+        {
+          "key": "hayhashvapah_contract_review_status",
+          "label": "HayHashvapah contract review status",
+          "reason": "Reports reviewed, blocked, or approved contract state without source bodies."
+        }
+      ],
+      "forbidden_public_receipt_fields": [
+        "private file paths",
+        "private file names",
+        "private hashes or checksums",
+        "signed approval bodies",
+        "reviewer personal names",
+        "licence document bodies",
+        "private contract bodies",
+        "source row values",
+        "source headers",
+        "sample row values",
+        "amount totals",
+        "partner names",
+        "taxpayer identifiers from private exports",
+        "bank account numbers",
+        "credentials",
+        "certificates",
+        "private keys",
+        "API tokens",
+        "Tax Service session data",
+        "AI prompts or completions containing private evidence"
+      ],
+      "public_refresh_commands": [
+        "./tools/odoo_tax_einvoice_review_package.py --root \"$ODOO_ARMENIA_ROOT\" --sync-check docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-tax-einvoice-review-package-latest.json --markdown-out docs/odoo-armenia-tax-einvoice-review-package-latest.md",
+        "./tools/odoo_hayhashvapah_mcp_connector_catalog.py --root \"$ODOO_ARMENIA_ROOT\" --json-out docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json --markdown-out docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.md"
+      ],
+      "odoo_surfaces": [
+        "Armenia Chart Review > Tax Report Mappings",
+        "Armenia Tax > DRAFT tax return wizards and reports",
+        "Armenia E-Invoice > HayHashvapah MCP Tool Contracts",
+        "Armenia E-Invoice > API Adapter Candidates",
+        "Armenia E-Invoice > Answer Previews"
+      ],
+      "expected_public_outputs": [
+        "docs/odoo-armenia-tax-einvoice-review-package-latest.json",
+        "docs/odoo-armenia-tax-einvoice-review-package-latest.md",
+        "docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.json",
+        "docs/odoo-armenia-hayhashvapah-mcp-connector-catalog-latest.md",
+        "docs/odoo-armenia-sync-check-latest.json",
+        "docs/odoo-armenia-sync-check-latest.md"
+      ],
+      "receipt_lifecycle": [
+        "Collect the evidence only inside the private drop zone for the bundle.",
+        "Run the private review or preflight flow outside public git.",
+        "Create a private receipt using this contract and keep the full receipt private if it contains sensitive context.",
+        "Publish only the allowed aggregate fields into public Odoo/sync evidence.",
+        "Regenerate the public blocker, goal, objective, and cutover packets after the normal Odoo gates change."
+      ],
+      "receipt_ready_now": false,
+      "can_clear_gate_from_contract": false
+    },
+    {
+      "bundle_id": "armosphera_current_tb_gl_bundle",
+      "bundle_name": "Armosphera current TB/GL bundle",
+      "phase": "private_armosphera_tb_gl_review",
+      "public_receipt_schema_id": "odoo_armenia_private_review_receipt.armosphera_current_tb_gl_bundle.v1",
+      "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+      "private_receipt_output_template": "private/armosphera-llc-tb-gl/private-review-receipt.json",
+      "safe_public_output": "private preflight aggregate counts, guarded import-review counters, and no-posting reporting readiness counters",
+      "blocked_gates": [
+        "external_finance_freshness_gate",
+        "external_finance_reporting_readiness_gate",
+        "external_finance_statement_consumer_gate",
+        "external_finance_balance_sheet_presentation_gate",
+        "external_finance_analysis_metric_gate",
+        "external_finance_ratio_gate",
+        "external_finance_trend_gate"
+      ],
+      "required_evidence_items": [
+        {
+          "key": "current_closed_period_canonical_trial_balance_csv",
+          "label": "current closed-period canonical trial balance CSV"
+        },
+        {
+          "key": "current_closed_period_canonical_general_ledger_csv",
+          "label": "current closed-period canonical general ledger CSV"
+        },
+        {
+          "key": "private_preflight_aggregate_json_with_header_and_bounded_sample_status_only",
+          "label": "private preflight aggregate JSON with header and bounded sample status only"
+        },
+        {
+          "key": "odoo_pair_preflight_receipt_showing_both_files_are_ready",
+          "label": "Odoo pair-preflight receipt showing both files are ready"
+        },
+        {
+          "key": "guarded_import_review_batches_and_reviewer_approval_to_publish_source_of_record_",
+          "label": "guarded import-review batches and reviewer approval to publish source-of-record summaries"
+        }
+      ],
+      "required_evidence_slot_count": 5,
+      "approval_phrase_required": true,
+      "regulated_approval_required": false,
+      "private_data_required": true,
+      "allowed_public_receipt_fields": [
+        {
+          "key": "receipt_schema",
+          "label": "Receipt schema id",
+          "reason": "Lets the public validator identify the private receipt contract without exposing private evidence."
+        },
+        {
+          "key": "bundle_id",
+          "label": "Evidence bundle id",
+          "reason": "Links the receipt to the public blocked-gate bundle."
+        },
+        {
+          "key": "receipt_status",
+          "label": "Aggregate private review status",
+          "reason": "Reports pending, reviewed, rejected, or ready states without evidence bodies."
+        },
+        {
+          "key": "private_review_completed",
+          "label": "Private review completion flag",
+          "reason": "Shows whether a reviewer completed the private checklist."
+        },
+        {
+          "key": "reviewed_evidence_slot_count",
+          "label": "Reviewed evidence slot count",
+          "reason": "Counts reviewed slots without listing files, rows, or approvals."
+        },
+        {
+          "key": "missing_evidence_slot_count",
+          "label": "Missing evidence slot count",
+          "reason": "Keeps remaining gaps visible without storing private details."
+        },
+        {
+          "key": "approval_phrase_matched",
+          "label": "Approval phrase matched flag",
+          "reason": "Confirms the required private approval phrase matched without storing a signature."
+        },
+        {
+          "key": "reviewer_role_code",
+          "label": "Reviewer role code",
+          "reason": "Allows accountant, CPA/SRC, or operator role classification without storing names."
+        },
+        {
+          "key": "review_date_present",
+          "label": "Review date present flag",
+          "reason": "Confirms dated review evidence exists without publishing the date if it is private."
+        },
+        {
+          "key": "public_output_references",
+          "label": "Safe public output references",
+          "reason": "Points to regenerated public aggregate artifacts only."
+        },
+        {
+          "key": "odoo_review_surface_references",
+          "label": "Odoo review surface references",
+          "reason": "Links the review to Odoo menus or review records without private payloads."
+        },
+        {
+          "key": "safety_flags_confirmed",
+          "label": "No-private-data safety confirmation",
+          "reason": "Confirms the receipt avoided forbidden fields."
+        },
+        {
+          "key": "trial_balance_present",
+          "label": "Trial balance export present privately",
+          "reason": "Confirms the TB file exists without publishing its path or name."
+        },
+        {
+          "key": "general_ledger_present",
+          "label": "General ledger export present privately",
+          "reason": "Confirms the GL file exists without publishing its path or name."
+        },
+        {
+          "key": "closed_period_present",
+          "label": "Closed period present flag",
+          "reason": "Confirms the private receipt ties both files to a closed period."
+        },
+        {
+          "key": "tb_header_ready",
+          "label": "Trial balance header ready",
+          "reason": "Publishes parser readiness without storing headers."
+        },
+        {
+          "key": "gl_header_ready",
+          "label": "General ledger header ready",
+          "reason": "Publishes parser readiness without storing headers."
+        },
+        {
+          "key": "tb_reviewed_row_count",
+          "label": "Reviewed TB row count",
+          "reason": "Publishes aggregate row count only, with no row values."
+        },
+        {
+          "key": "gl_reviewed_row_count",
+          "label": "Reviewed GL row count",
+          "reason": "Publishes aggregate row count only, with no row values."
+        },
+        {
+          "key": "private_preflight_status",
+          "label": "Private preflight status",
+          "reason": "Shows whether private preflight passed without exposing source data."
+        },
+        {
+          "key": "odoo_pair_preflight_status",
+          "label": "Odoo pair-preflight status",
+          "reason": "Shows whether Odoo aggregate review accepted the pair."
+        },
+        {
+          "key": "draft_import_review_batch_count",
+          "label": "Draft import review batch count",
+          "reason": "Reports aggregate draft review batches without publishing lines or amounts."
+        }
+      ],
+      "forbidden_public_receipt_fields": [
+        "private file paths",
+        "private file names",
+        "private hashes or checksums",
+        "signed approval bodies",
+        "reviewer personal names",
+        "licence document bodies",
+        "private contract bodies",
+        "source row values",
+        "source headers",
+        "sample row values",
+        "amount totals",
+        "partner names",
+        "taxpayer identifiers from private exports",
+        "bank account numbers",
+        "credentials",
+        "certificates",
+        "private keys",
+        "API tokens",
+        "Tax Service session data",
+        "AI prompts or completions containing private evidence"
+      ],
+      "public_refresh_commands": [
+        "python3 tools/odoo_armosphera_private_export_preflight.py --root \"$ODOO_ARMENIA_ROOT\" --trial-balance-file \"$PRIVATE_TB_CSV\" --general-ledger-file \"$PRIVATE_GL_CSV\" --period-start YYYY-MM-DD --period-end YYYY-MM-DD --json-out \"private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json\" --markdown-out \"private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md\"",
+        "python3 tools/odoo_armosphera_private_export_preflight.py --root \"$ODOO_ARMENIA_ROOT\" --auto-detect-private-pair --period-start YYYY-MM-DD --period-end YYYY-MM-DD --json-out \"private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json\" --markdown-out \"private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.md\"",
+        "Import the private preflight aggregate JSON through External Finance > Private Export Receipts > Import Private Preflight JSON.",
+        "Run External Finance > Daily TB/GL Pair Readiness > Preflight TB/GL Pair, then Import TB/GL Pair only after both private and Odoo pair preflights are ready.",
+        "python3 tools/odoo_armosphera_private_preflight_receipt_bridge.py --root \"$ODOO_ARMENIA_ROOT\" --preflight-json \"private/armosphera-llc-tb-gl/armosphera-private-export-preflight-YYYY-MM-DD.json\" --odoo-pair-preflight-status odoo_pair_preflight_ready --draft-import-review-batch-count \"$DRAFT_IMPORT_REVIEW_BATCH_COUNT\" --private-review-completed --approval-phrase-matched --review-date-present --safety-flags-confirmed --json-out \"private/armosphera-llc-tb-gl/private-review-receipt-from-preflight-YYYY-MM-DD.json\" --markdown-out \"private/armosphera-llc-tb-gl/private-review-receipt-from-preflight-YYYY-MM-DD.md\"",
+        "python3 tools/odoo_private_review_receipt_validate.py --receipt-json docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json --json-out docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json --markdown-out docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md"
+      ],
+      "odoo_surfaces": [
+        "External Finance > Canonical Export Requests",
+        "External Finance > Private Export Receipts",
+        "External Finance > Private Export File Requests",
+        "External Finance > Daily TB/GL Pair Readiness",
+        "External Finance > Import Private Preflight JSON",
+        "External Finance > paired TB/GL import-for-review wizard"
+      ],
+      "expected_public_outputs": [
+        "docs/odoo-armenia-armosphera-private-export-preflight-latest.json",
+        "docs/odoo-armenia-armosphera-private-export-preflight-latest.md",
+        "docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.json",
+        "docs/odoo-armenia-armosphera-private-preflight-receipt-bridge-latest.md",
+        "docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.json",
+        "docs/odoo-armenia-armosphera-private-preflight-receipt-validation-latest.md",
+        "docs/odoo-armenia-sync-check-latest.json",
+        "docs/odoo-armenia-sync-check-latest.md"
+      ],
+      "receipt_lifecycle": [
+        "Collect the evidence only inside the private drop zone for the bundle.",
+        "Run the private review or preflight flow outside public git.",
+        "Create a private receipt using this contract and keep the full receipt private if it contains sensitive context.",
+        "Publish only the allowed aggregate fields into public Odoo/sync evidence.",
+        "Regenerate the public blocker, goal, objective, and cutover packets after the normal Odoo gates change."
+      ],
+      "receipt_ready_now": false,
+      "can_clear_gate_from_contract": false
+    }
+  ],
+  "forbidden_public_receipt_fields": [
+    "private file paths",
+    "private file names",
+    "private hashes or checksums",
+    "signed approval bodies",
+    "reviewer personal names",
+    "licence document bodies",
+    "private contract bodies",
+    "source row values",
+    "source headers",
+    "sample row values",
+    "amount totals",
+    "partner names",
+    "taxpayer identifiers from private exports",
+    "bank account numbers",
+    "credentials",
+    "certificates",
+    "private keys",
+    "API tokens",
+    "Tax Service session data",
+    "AI prompts or completions containing private evidence"
+  ],
+  "receipt_lifecycle": [
+    "Collect the evidence only inside the private drop zone for the bundle.",
+    "Run the private review or preflight flow outside public git.",
+    "Create a private receipt using this contract and keep the full receipt private if it contains sensitive context.",
+    "Publish only the allowed aggregate fields into public Odoo/sync evidence.",
+    "Regenerate the public blocker, goal, objective, and cutover packets after the normal Odoo gates change."
+  ],
+  "safety": {
+    "read_only": true,
+    "filesystem_only": true,
+    "metadata_only": true,
+    "public_contract_only": true,
+    "receipt_schema_only": true,
+    "uses_private_location_templates_only": true,
+    "creates_directories": false,
+    "creates_files": false,
+    "reads_private_files": false,
+    "lists_private_file_names": false,
+    "stores_filled_evidence": false,
+    "stores_private_file_paths": false,
+    "stores_private_file_names": false,
+    "stores_private_hashes": false,
+    "stores_source_headers": false,
+    "stores_source_rows": false,
+    "stores_amounts_or_totals": false,
+    "stores_partner_names": false,
+    "stores_taxpayer_identifiers": false,
+    "stores_credentials": false,
+    "stores_certificates": false,
+    "stores_private_keys": false,
+    "imports_files": false,
+    "connects_to_odoo": false,
+    "creates_odoo_records": false,
+    "clears_owner_gates": false,
+    "approves_chart": false,
+    "approves_tax_mapping": false,
+    "files_tax_returns": false,
+    "signs_or_submits_einvoices": false,
+    "publishes_reports": false,
+    "posts_journals": false,
+    "calls_taxservice": false,
+    "calls_external_services": false,
+    "calls_ai_models": false
+  }
+}

@@ -1,0 +1,777 @@
+{
+  "schema": "odoo_armenia_production_cutover_rehearsal_packet.v1",
+  "generated_at": "2026-07-05T18:03:39.005357+00:00",
+  "source_sync_generated_at": "2026-07-05T18:03:08.570177+00:00",
+  "source_sync_overall": "development_ready_blocked_by_owner_gates",
+  "rehearsal_status": "ready_for_post_approval_rehearsal",
+  "production_status": "blocked_pending_accountant_cpa_and_current_armosphera_tb_gl",
+  "summary": {
+    "requirement_count": 11,
+    "active_blocker_count": 9,
+    "active_blockers": [
+      "chart_accountant_approval_gate",
+      "tax_report_cpa_approval_gate",
+      "external_finance_freshness_gate",
+      "external_finance_reporting_readiness_gate",
+      "external_finance_statement_consumer_gate",
+      "external_finance_balance_sheet_presentation_gate",
+      "external_finance_analysis_metric_gate",
+      "external_finance_ratio_gate",
+      "external_finance_trend_gate"
+    ],
+    "expected_production_blocker_count": 9,
+    "evidence_bundle_count": 3,
+    "phase_count": 6,
+    "command_template_count": 25,
+    "safe_command_execute_now_count": 14,
+    "post_approval_action_count": 11,
+    "negative_control_count": 10,
+    "source_check_count": 195,
+    "source_pass_count": 186,
+    "source_blocked_count": 9,
+    "source_fail_count": 0,
+    "source_count_scope": "filtered_nonvolatile_completion_gates",
+    "source_excluded_gate_names": [
+      "objective_completion_gap_audit_gate",
+      "production_cutover_rehearsal_packet_gate",
+      "goal_recommended_answer_synthesis_gate"
+    ],
+    "source_excluded_gate_count": 3,
+    "source_excluded_present_count": 3,
+    "source_full_check_count": 198,
+    "source_full_pass_count": 186,
+    "source_full_blocked_count": 9,
+    "source_full_fail_count": 3,
+    "sync_failure_count": 0,
+    "external_consumer_proof_query_ok": true,
+    "external_consumer_proof_row_count": 10,
+    "external_consumer_proof_gate_count": 7,
+    "external_consumer_proof_expected_row_count": 30,
+    "external_consumer_proof_current_row_count": 0,
+    "external_consumer_proof_missing_row_count": 30,
+    "external_consumer_proof_available_count": 0,
+    "external_consumer_proof_development_engine_available_count": 10,
+    "external_consumer_proof_clearable_count": 0,
+    "external_consumer_proof_production_ready_count": 0,
+    "external_consumer_proof_unsafe_count": 0,
+    "can_execute_cutover_now": false,
+    "can_clear_gates_from_rehearsal": false,
+    "production_ready": false
+  },
+  "preconditions": [
+    {
+      "key": "accountant_chart_approval_bundle",
+      "label": "Accountant chart approval bundle",
+      "blocked_gates": [
+        {
+          "name": "chart_accountant_approval_gate",
+          "status": "blocked",
+          "detail": "0 accountant-approved validated chart source(s)"
+        }
+      ],
+      "required_evidence": [
+        "signed accountant/CPA approval for production chart replacement",
+        "approved chart source CSV/template reference and checksum",
+        "reviewer identity/licence or firm reference",
+        "approval date and scope",
+        "non-production chart-load proof after applying the approved source"
+      ],
+      "odoo_surfaces": [
+        "Armenia Chart Review > Import Chart Source",
+        "Armenia Chart Review > Run Chart Load Proof",
+        "Armenia Chart Review > Chart Replacement Checklist",
+        "Armenia Chart Review > Chart Approval Packets"
+      ],
+      "can_be_supplied_by_delegated_recommendation": false
+    },
+    {
+      "key": "cpa_src_tax_einvoice_approval_bundle",
+      "label": "CPA/SRC tax and e-invoice approval bundle",
+      "blocked_gates": [
+        {
+          "name": "tax_report_cpa_approval_gate",
+          "status": "blocked",
+          "detail": "required=11, approved=0, needs_review=11, account_report_implemented=0, blocks_production=11"
+        }
+      ],
+      "required_evidence": [
+        "CPA-approved tax mapping and return-line review",
+        "SRC or authorized provider sandbox scope",
+        "credential, certificate, and signing custody policy",
+        "HayHashvapah MCP or HTTP/API adapter contract review matched to the contract-review request packet",
+        "explicit live filing/submission approval for the pilot company and period"
+      ],
+      "odoo_surfaces": [
+        "Armenia Chart Review > Tax Report Mappings",
+        "Armenia Tax > DRAFT tax return wizards and reports",
+        "Armenia E-Invoice > HayHashvapah MCP Tool Contracts",
+        "Armenia E-Invoice > API Adapter Candidates",
+        "Armenia E-Invoice > Answer Previews"
+      ],
+      "can_be_supplied_by_delegated_recommendation": false
+    },
+    {
+      "key": "armosphera_current_tb_gl_bundle",
+      "label": "Armosphera current TB/GL bundle",
+      "blocked_gates": [
+        {
+          "name": "external_finance_freshness_gate",
+          "status": "blocked",
+          "detail": "source-of-record profiles=6, current=0, missing=6, stale=0"
+        },
+        {
+          "name": "external_finance_reporting_readiness_gate",
+          "status": "blocked",
+          "detail": "rows=6, ready=0, missing_source=6, stale_source=0, missing_summary=0"
+        },
+        {
+          "name": "external_finance_statement_consumer_gate",
+          "status": "blocked",
+          "detail": "reporting_ready=0, balance_sheet_rows=0, profit_loss_rows=0"
+        },
+        {
+          "name": "external_finance_balance_sheet_presentation_gate",
+          "status": "blocked",
+          "detail": "reporting_ready=0, balance_sheet_presentation_rows=0"
+        },
+        {
+          "name": "external_finance_analysis_metric_gate",
+          "status": "blocked",
+          "detail": "reporting_ready=0, financial_analysis_metric_rows=0"
+        },
+        {
+          "name": "external_finance_ratio_gate",
+          "status": "blocked",
+          "detail": "reporting_ready=0, financial_ratio_rows=0"
+        },
+        {
+          "name": "external_finance_trend_gate",
+          "status": "blocked",
+          "detail": "reporting_ready=0, financial_trend_rows=0"
+        }
+      ],
+      "consumer_proof_summary": {
+        "query_ok": true,
+        "row_count": 10,
+        "linked_blocker_count": 7,
+        "expected_row_count": 30,
+        "current_row_count": 0,
+        "missing_row_count": 30,
+        "available_count": 0,
+        "development_engine_available_count": 10,
+        "clearable_count": 0,
+        "production_ready_count": 0,
+        "unsafe_count": 0
+      },
+      "required_evidence": [
+        "current closed-period canonical trial-balance CSV",
+        "current closed-period canonical general-ledger CSV",
+        "private preflight aggregate JSON with headers and bounded sample status only",
+        "Odoo pair-preflight aggregate receipt",
+        "guarded import-review batch approval and published source-of-record summaries"
+      ],
+      "odoo_surfaces": [
+        "External Finance > Canonical Export Requests",
+        "External Finance > Private Export Receipts",
+        "External Finance > Private Export File Requests",
+        "External Finance > Daily TB/GL Pair Readiness",
+        "External Finance > paired TB/GL import-for-review wizard"
+      ],
+      "can_be_supplied_by_delegated_recommendation": false
+    }
+  ],
+  "external_consumer_proof_snapshot": {
+    "source": "runtime.external_reporting_consumer_proof_rows",
+    "query_ok": true,
+    "row_count": 10,
+    "gate_count": 7,
+    "consumer_count": 10,
+    "linked_blocker_count": 7,
+    "linked_proof_count": 10,
+    "expected_row_count": 30,
+    "current_row_count": 0,
+    "missing_row_count": 30,
+    "available_count": 0,
+    "development_engine_available_count": 10,
+    "clearable_count": 0,
+    "production_ready_count": 0,
+    "unsafe_count": 0,
+    "proof_status_counts": {
+      "waiting_for_current_tb_gl": 10
+    },
+    "gate_names": [
+      "external_finance_analysis_metric_gate",
+      "external_finance_balance_sheet_presentation_gate",
+      "external_finance_freshness_gate",
+      "external_finance_ratio_gate",
+      "external_finance_reporting_readiness_gate",
+      "external_finance_statement_consumer_gate",
+      "external_finance_trend_gate"
+    ],
+    "consumer_keys": [
+      "balance_sheet",
+      "balance_sheet_presentation",
+      "dashboard",
+      "financial_analysis",
+      "financial_ratios",
+      "financial_trends",
+      "freshness",
+      "profit_loss",
+      "reporting_readiness",
+      "statement_summary"
+    ],
+    "metadata_only": true,
+    "public_safe": true,
+    "stores_source_rows": false,
+    "stores_amounts": false,
+    "stores_private_file_paths": false,
+    "stores_private_file_names": false,
+    "can_clear_gates_from_snapshot": false,
+    "rows": [
+      {
+        "proof_key": "current_source_profiles",
+        "proof_label": "Current source-of-record profiles",
+        "gate_name": "external_finance_freshness_gate",
+        "consumer_key": "freshness",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 6,
+        "current_row_count": 0,
+        "missing_row_count": 6,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "reporting_ready_profiles",
+        "proof_label": "Reporting-ready source profiles",
+        "gate_name": "external_finance_reporting_readiness_gate",
+        "consumer_key": "reporting_readiness",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 6,
+        "current_row_count": 0,
+        "missing_row_count": 6,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "statement_summary_rows",
+        "proof_label": "Financial statement summary rows",
+        "gate_name": "external_finance_reporting_readiness_gate",
+        "consumer_key": "statement_summary",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 6,
+        "current_row_count": 0,
+        "missing_row_count": 6,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "balance_sheet_rows",
+        "proof_label": "External Balance Sheet rows",
+        "gate_name": "external_finance_statement_consumer_gate",
+        "consumer_key": "balance_sheet",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 1,
+        "current_row_count": 0,
+        "missing_row_count": 1,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "profit_loss_rows",
+        "proof_label": "External Profit and Loss rows",
+        "gate_name": "external_finance_statement_consumer_gate",
+        "consumer_key": "profit_loss",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 1,
+        "current_row_count": 0,
+        "missing_row_count": 1,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "balance_sheet_presentation_rows",
+        "proof_label": "Balance Sheet presentation rows",
+        "gate_name": "external_finance_balance_sheet_presentation_gate",
+        "consumer_key": "balance_sheet_presentation",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 1,
+        "current_row_count": 0,
+        "missing_row_count": 1,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "financial_analysis_metrics",
+        "proof_label": "Financial analysis metrics",
+        "gate_name": "external_finance_analysis_metric_gate",
+        "consumer_key": "financial_analysis",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 1,
+        "current_row_count": 0,
+        "missing_row_count": 1,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "financial_ratio_rows",
+        "proof_label": "Financial ratio rows",
+        "gate_name": "external_finance_ratio_gate",
+        "consumer_key": "financial_ratios",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 1,
+        "current_row_count": 0,
+        "missing_row_count": 1,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "financial_trend_rows",
+        "proof_label": "Financial trend rows",
+        "gate_name": "external_finance_trend_gate",
+        "consumer_key": "financial_trends",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 1,
+        "current_row_count": 0,
+        "missing_row_count": 1,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      },
+      {
+        "proof_key": "dashboard_ready_rows",
+        "proof_label": "Finance dashboard ready rows",
+        "gate_name": "external_finance_reporting_readiness_gate",
+        "consumer_key": "dashboard",
+        "proof_status": "waiting_for_current_tb_gl",
+        "expected_row_count": 6,
+        "current_row_count": 0,
+        "missing_row_count": 6,
+        "proof_available": false,
+        "private_evidence_bundle_id": "armosphera_current_tb_gl_bundle",
+        "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+        "can_clear_gate_from_proof": false,
+        "production_ready": false,
+        "development_engine_proof_available": true,
+        "sample_pipeline_state": "passed",
+        "development_engine_proof_message": "Development sample pipeline proof covers this consumer using temporary external TB/GL records and deletes them afterward; current Armosphera private TB/GL evidence is still required for production proof.",
+        "proof_safe": true
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase_key": "public_evidence_freeze",
+      "label": "Freeze and refresh public evidence",
+      "status": "safe_to_rehearse_now",
+      "blocked_by": [],
+      "goal": "Regenerate public, no-private-data evidence so the post-approval work starts from a current baseline.",
+      "exit_criteria": [
+        "sync check has zero failed gates",
+        "goal readiness audit, objective gap audit, blocker packets, and this rehearsal packet match disk"
+      ],
+      "can_execute_now": true
+    },
+    {
+      "phase_key": "accountant_chart_activation_review",
+      "label": "Accountant-approved chart activation review",
+      "status": "blocked_until_accountant_approval",
+      "blocked_by": [
+        "chart_accountant_approval_gate"
+      ],
+      "goal": "Apply only the approved Armenian numbered chart source in non-production review first, then refresh chart proof.",
+      "exit_criteria": [
+        "accountant approval bundle is complete",
+        "approved chart source checksum is recorded outside public docs",
+        "chart-load proof passes after approved source review",
+        "chart_accountant_approval_gate clears through the normal sync checker"
+      ],
+      "can_execute_now": false
+    },
+    {
+      "phase_key": "cpa_src_tax_einvoice_review",
+      "label": "CPA/SRC tax and e-invoice review",
+      "status": "blocked_until_cpa_src_approval",
+      "blocked_by": [
+        "tax_report_cpa_approval_gate"
+      ],
+      "goal": "Approve tax mappings and connector scope only after CPA/SRC review, sandbox scope, and credential/certificate custody are documented.",
+      "exit_criteria": [
+        "tax mapping and e-invoice review evidence is complete",
+        "HayHashvapah MCP or HTTP/API adapter contract is approved",
+        "Tax Service sandbox/live-scope policy is approved",
+        "tax_report_cpa_approval_gate clears through the normal sync checker"
+      ],
+      "can_execute_now": false
+    },
+    {
+      "phase_key": "private_armosphera_tb_gl_preflight",
+      "label": "Private Armosphera TB/GL preflight and import review",
+      "status": "blocked_until_current_private_tb_gl_pair",
+      "blocked_by": [
+        "external_finance_freshness_gate",
+        "external_finance_reporting_readiness_gate",
+        "external_finance_statement_consumer_gate",
+        "external_finance_balance_sheet_presentation_gate",
+        "external_finance_analysis_metric_gate",
+        "external_finance_ratio_gate",
+        "external_finance_trend_gate"
+      ],
+      "goal": "Use current canonical Armosphera trial-balance and general-ledger exports to publish no-posting source-of-record summaries.",
+      "exit_criteria": [
+        "private TB and GL exports are present outside git",
+        "private preflight and Odoo pair-preflight receipts are ready",
+        "draft import-review batches are reviewed and published as source-of-record summaries",
+        "all seven external_finance_* gates clear through the normal sync checker"
+      ],
+      "can_execute_now": false
+    },
+    {
+      "phase_key": "community_rag_policy_review",
+      "label": "Community RAG policy activation review",
+      "status": "optional_policy_gated_activation",
+      "blocked_by": [],
+      "goal": "Keep ATE-2/Hugging Face Community RAG as the primary copilot path, but activate it only after source/provider policy approval.",
+      "exit_criteria": [
+        "source crawl/index/storage policy is approved",
+        "model/provider policy is approved",
+        "private-data guardrails are proven before any live copilot call"
+      ],
+      "can_execute_now": false
+    },
+    {
+      "phase_key": "final_completion_audit",
+      "label": "Final sync and completion audit",
+      "status": "blocked_until_all_prior_gates_clear",
+      "blocked_by": [
+        "chart_accountant_approval_gate",
+        "tax_report_cpa_approval_gate",
+        "external_finance_freshness_gate",
+        "external_finance_reporting_readiness_gate",
+        "external_finance_statement_consumer_gate",
+        "external_finance_balance_sheet_presentation_gate",
+        "external_finance_analysis_metric_gate",
+        "external_finance_ratio_gate",
+        "external_finance_trend_gate"
+      ],
+      "goal": "Regenerate the full sync and objective audit after all approval/private-data evidence has been processed.",
+      "exit_criteria": [
+        "sync check has zero failed gates",
+        "sync check has zero blocked gates",
+        "objective completion gap audit says the original goal can be marked complete"
+      ],
+      "can_execute_now": false
+    }
+  ],
+  "command_sequence": [
+    {
+      "key": "refresh_sync_check",
+      "phase_key": "public_evidence_freeze",
+      "kind": "safe_command",
+      "command": "./tools/odoo_armenia_sync_check.py --json-out docs/odoo-armenia-sync-check-latest.json --markdown-out docs/odoo-armenia-sync-check-latest.md",
+      "execute_now": true,
+      "requires_private_or_regulated_evidence": false
+    },
+    {
+      "key": "refresh_goal_readiness_audit",
+      "phase_key": "public_evidence_freeze",
+      "kind": "safe_command",
+      "command": "./tools/odoo_goal_readiness_audit_packet.py --sync-json docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-goal-readiness-audit-packet-latest.json --markdown-out docs/odoo-armenia-goal-readiness-audit-packet-latest.md",
+      "execute_now": true,
+      "requires_private_or_regulated_evidence": false
+    },
+    {
+      "key": "refresh_objective_completion_gap_audit",
+      "phase_key": "public_evidence_freeze",
+      "kind": "safe_command",
+      "command": "./tools/odoo_objective_completion_gap_audit.py --sync-json docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-objective-completion-gap-audit-latest.json --markdown-out docs/odoo-armenia-objective-completion-gap-audit-latest.md",
+      "execute_now": true,
+      "requires_private_or_regulated_evidence": false
+    },
+    {
+      "key": "refresh_remaining_blocker_resolution_packet",
+      "phase_key": "public_evidence_freeze",
+      "kind": "safe_command",
+      "command": "./tools/odoo_remaining_blocker_resolution_packet.py --sync-json docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-remaining-blocker-resolution-packet-latest.json --markdown-out docs/odoo-armenia-remaining-blocker-resolution-packet-latest.md",
+      "execute_now": true,
+      "requires_private_or_regulated_evidence": false
+    },
+    {
+      "key": "refresh_remaining_blocker_intake_template",
+      "phase_key": "public_evidence_freeze",
+      "kind": "safe_command",
+      "command": "./tools/odoo_remaining_blocker_evidence_intake_template.py --packet-json docs/odoo-armenia-remaining-blocker-resolution-packet-latest.json --json-out docs/odoo-armenia-remaining-blocker-evidence-intake-template-latest.json --markdown-out docs/odoo-armenia-remaining-blocker-evidence-intake-template-latest.md",
+      "execute_now": true,
+      "requires_private_or_regulated_evidence": false
+    },
+    {
+      "key": "refresh_remaining_blocker_intake_validation",
+      "phase_key": "public_evidence_freeze",
+      "kind": "safe_command",
+      "command": "./tools/odoo_remaining_blocker_evidence_intake_validate.py --intake-json docs/odoo-armenia-remaining-blocker-evidence-intake-template-latest.json --json-out docs/odoo-armenia-remaining-blocker-evidence-intake-validation-latest.json --markdown-out docs/odoo-armenia-remaining-blocker-evidence-intake-validation-latest.md",
+      "execute_now": true,
+      "requires_private_or_regulated_evidence": false
+    },
+    {
+      "key": "refresh_remaining_blocker_private_review_runbook",
+      "phase_key": "public_evidence_freeze",
+      "kind": "safe_command",
+      "command": "./tools/odoo_remaining_blocker_private_review_runbook.py --packet-json docs/odoo-armenia-remaining-blocker-resolution-packet-latest.json --intake-json docs/odoo-armenia-remaining-blocker-evidence-intake-template-latest.json --validation-json docs/odoo-armenia-remaining-blocker-evidence-intake-validation-latest.json --json-out docs/odoo-armenia-remaining-blocker-private-review-runbook-latest.json --markdown-out docs/odoo-armenia-remaining-blocker-private-review-runbook-latest.md",
+      "execute_now": true,
+      "requires_private_or_regulated_evidence": false
+    },
+    {
+      "key": "refresh_private_evidence_workspace_manifest",
+      "phase_key": "public_evidence_freeze",
+      "kind": "safe_command",
+      "command": "./tools/odoo_private_evidence_workspace_manifest.py --json-out docs/odoo-armenia-private-evidence-workspace-manifest-latest.json --markdown-out docs/odoo-armenia-private-evidence-workspace-manifest-latest.md",
+      "execute_now": true,
+      "requires_private_or_regulated_evidence": false
+    },
+    {
+      "key": "refresh_private_evidence_workspace_bootstrap",
+      "phase_key": "public_evidence_freeze",
+      "kind": "safe_command",
+      "command": "./tools/odoo_private_evidence_workspace_bootstrap.py --json-out docs/odoo-armenia-private-evidence-workspace-bootstrap-latest.json --markdown-out docs/odoo-armenia-private-evidence-workspace-bootstrap-latest.md",
+      "execute_now": true,
+      "requires_private_or_regulated_evidence": false
+    },
+    {
+      "key": "refresh_private_evidence_placement_packet",
+      "phase_key": "public_evidence_freeze",
+      "kind": "safe_command",
+      "command": "./tools/odoo_private_evidence_placement_packet.py --json-out docs/odoo-armenia-private-evidence-placement-packet-latest.json --markdown-out docs/odoo-armenia-private-evidence-placement-packet-latest.md",
+      "execute_now": true,
+      "requires_private_or_regulated_evidence": false
+    },
+    {
+      "key": "refresh_private_review_receipt_contract",
+      "phase_key": "public_evidence_freeze",
+      "kind": "safe_command",
+      "command": "./tools/odoo_private_review_receipt_contract.py --json-out docs/odoo-armenia-private-review-receipt-contract-latest.json --markdown-out docs/odoo-armenia-private-review-receipt-contract-latest.md",
+      "execute_now": true,
+      "requires_private_or_regulated_evidence": false
+    },
+    {
+      "key": "refresh_private_review_receipt_template",
+      "phase_key": "public_evidence_freeze",
+      "kind": "safe_command",
+      "command": "./tools/odoo_private_review_receipt_template.py --json-out docs/odoo-armenia-private-review-receipt-template-latest.json --markdown-out docs/odoo-armenia-private-review-receipt-template-latest.md",
+      "execute_now": true,
+      "requires_private_or_regulated_evidence": false
+    },
+    {
+      "key": "refresh_private_review_receipt_validation",
+      "phase_key": "public_evidence_freeze",
+      "kind": "safe_command",
+      "command": "./tools/odoo_private_review_receipt_validate.py --json-out docs/odoo-armenia-private-review-receipt-validation-latest.json --markdown-out docs/odoo-armenia-private-review-receipt-validation-latest.md",
+      "execute_now": true,
+      "requires_private_or_regulated_evidence": false
+    },
+    {
+      "key": "refresh_production_cutover_rehearsal",
+      "phase_key": "public_evidence_freeze",
+      "kind": "safe_command",
+      "command": "./tools/odoo_production_cutover_rehearsal_packet.py --sync-json docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-production-cutover-rehearsal-latest.json --markdown-out docs/odoo-armenia-production-cutover-rehearsal-latest.md",
+      "execute_now": true,
+      "requires_private_or_regulated_evidence": false
+    },
+    {
+      "key": "chart_source_import_review",
+      "phase_key": "accountant_chart_activation_review",
+      "kind": "odoo_action",
+      "command": "Odoo UI: Armenia Chart Review > Import Chart Source, then Run Chart Load Proof in a non-production review database.",
+      "execute_now": false,
+      "requires_private_or_regulated_evidence": true
+    },
+    {
+      "key": "chart_replacement_apply_review",
+      "phase_key": "accountant_chart_activation_review",
+      "kind": "operator_action",
+      "command": "Replace the draft chart source only after signed accountant/CPA approval, source checksum capture, and a passing chart-load proof.",
+      "execute_now": false,
+      "requires_private_or_regulated_evidence": true
+    },
+    {
+      "key": "tax_einvoice_mapping_review",
+      "phase_key": "cpa_src_tax_einvoice_review",
+      "kind": "odoo_action",
+      "command": "Odoo UI: Armenia Chart Review > Tax Report Mappings and Armenia E-Invoice review menus; approve mappings only after CPA/SRC evidence is attached outside public docs.",
+      "execute_now": false,
+      "requires_private_or_regulated_evidence": true
+    },
+    {
+      "key": "taxservice_hayhashvapah_sandbox_review",
+      "phase_key": "cpa_src_tax_einvoice_review",
+      "kind": "operator_action",
+      "command": "Use docs/odoo-armenia-hayhashvapah-contract-review-request-latest.md as the review intake, then approve the exact HayHashvapah MCP or HTTP/API adapter contract, sandbox scope, credential custody, certificate custody, and live-submission approval before enabling any runtime connector.",
+      "execute_now": false,
+      "requires_private_or_regulated_evidence": true
+    },
+    {
+      "key": "armosphera_private_preflight_after_exports",
+      "phase_key": "private_armosphera_tb_gl_preflight",
+      "kind": "private_command_template",
+      "command": "Use docs/odoo-armenia-armosphera-pilot-period-recommendation-latest.md for the recommended closed period, then run explicit paths: ./tools/odoo_armosphera_private_export_preflight.py --trial-balance-file \"$PRIVATE_TB_CSV\" --general-ledger-file \"$PRIVATE_GL_CSV\" --period-start \"$PERIOD_START\" --period-end \"$PERIOD_END\" --json-out private/armosphera-llc-tb-gl/private-preflight-latest.json --markdown-out private/armosphera-llc-tb-gl/private-preflight-latest.md; auto-detect when exactly one canonical TB and GL file are in the private drop zone: ./tools/odoo_armosphera_private_export_preflight.py --auto-detect-private-pair --period-start \"$PERIOD_START\" --period-end \"$PERIOD_END\" --json-out private/armosphera-llc-tb-gl/private-preflight-latest.json --markdown-out private/armosphera-llc-tb-gl/private-preflight-latest.md",
+      "execute_now": false,
+      "requires_private_or_regulated_evidence": true
+    },
+    {
+      "key": "odoo_pair_preflight_receipt_review",
+      "phase_key": "private_armosphera_tb_gl_preflight",
+      "kind": "odoo_action",
+      "command": "Odoo UI: External Finance > Private Export Receipts > Preflight TB/GL Pair; store only aggregate count/status receipt fields.",
+      "execute_now": false,
+      "requires_private_or_regulated_evidence": true
+    },
+    {
+      "key": "guarded_pair_import_review",
+      "phase_key": "private_armosphera_tb_gl_preflight",
+      "kind": "odoo_action",
+      "command": "Odoo UI: External Finance > Private Export Receipts > Import TB/GL Pair for Review; create draft review batches only, with no confirmed publication and no journal posting.",
+      "execute_now": false,
+      "requires_private_or_regulated_evidence": true
+    },
+    {
+      "key": "publish_external_source_summaries",
+      "phase_key": "private_armosphera_tb_gl_preflight",
+      "kind": "odoo_action",
+      "command": "After private review approval, publish source-of-record summaries for statements, analysis, ratios, trends, and dashboard consumers without creating Odoo accounting moves.",
+      "execute_now": false,
+      "requires_private_or_regulated_evidence": true
+    },
+    {
+      "key": "rag_ai_policy_activation_review",
+      "phase_key": "community_rag_policy_review",
+      "kind": "operator_action",
+      "command": "Before any Community RAG activation, approve source terms, robots/crawl scope, storage policy, provider/model policy, and no-private-data guardrails.",
+      "execute_now": false,
+      "requires_private_or_regulated_evidence": true
+    },
+    {
+      "key": "final_sync_after_private_review",
+      "phase_key": "final_completion_audit",
+      "kind": "safe_command_after_evidence",
+      "command": "./tools/odoo_armenia_sync_check.py --json-out docs/odoo-armenia-sync-check-latest.json --markdown-out docs/odoo-armenia-sync-check-latest.md",
+      "execute_now": false,
+      "requires_private_or_regulated_evidence": true
+    },
+    {
+      "key": "final_objective_completion_audit",
+      "phase_key": "final_completion_audit",
+      "kind": "safe_command_after_evidence",
+      "command": "./tools/odoo_objective_completion_gap_audit.py --sync-json docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-objective-completion-gap-audit-latest.json --markdown-out docs/odoo-armenia-objective-completion-gap-audit-latest.md",
+      "execute_now": false,
+      "requires_private_or_regulated_evidence": true
+    }
+  ],
+  "negative_controls": [
+    "Do not apply or replace the production chart source until licensed accountant/CPA approval and a passing non-production chart-load proof exist.",
+    "Do not create production accounts, taxes, account moves, or journal entries from the draft chart or cutover rehearsal.",
+    "Do not approve tax mappings, file returns, sign invoices, submit invoices, or call Tax Service/HayHashvapah runtime connectors until CPA/SRC evidence and live-scope approval exist.",
+    "Do not store credentials, certificates, private keys, private file paths, private file names, source-row values, totals, partner names, or private hashes in public docs or git.",
+    "Do not treat management-balance workbooks, bank statements, or stale local files as canonical Armosphera trial-balance/general-ledger exports.",
+    "Do not publish statements, analysis, ratios, trends, or dashboard source-of-record results until current reviewed TB/GL summaries exist for the same closed period.",
+    "Do not let the external-finance import lane post Odoo journals; it remains a source-of-record reporting lane only.",
+    "Do not crawl, index, embed, store source content, or call AI models for accountant.am, arlis.am, datalex.am, or petekamutner.am until source/provider policy approval is complete.",
+    "Do not copy private SamStep74/Armosphera code into Odoo without license, owner, security, and integration-contract review.",
+    "Do not mark the original project goal complete until the final sync check has zero failed gates and zero blocked gates."
+  ],
+  "failures": [],
+  "cutover_decision": {
+    "can_execute_cutover_now": false,
+    "can_clear_gates_from_rehearsal": false,
+    "reason": "Cutover cannot run from this packet because accountant/CPA approvals and current Armosphera TB/GL evidence are still required; the external consumer proof snapshot has 0 available / 10 total rows and 30 missing."
+  },
+  "safety": {
+    "read_only": true,
+    "filesystem_only": true,
+    "metadata_only": true,
+    "command_templates_only": true,
+    "connects_to_odoo": false,
+    "stores_filled_evidence": false,
+    "stores_private_file_paths": false,
+    "stores_private_file_names": false,
+    "stores_source_rows": false,
+    "stores_credentials": false,
+    "stores_certificates": false,
+    "stores_private_keys": false,
+    "imports_files": false,
+    "creates_odoo_records": false,
+    "creates_accounts": false,
+    "creates_account_moves": false,
+    "creates_account_move_lines": false,
+    "clears_owner_gates": false,
+    "approves_chart": false,
+    "approves_tax_mapping": false,
+    "files_tax_returns": false,
+    "signs_or_submits_einvoices": false,
+    "publishes_reports": false,
+    "posts_journals": false,
+    "calls_taxservice": false,
+    "calls_external_services": false,
+    "calls_ai_models": false,
+    "crawls_or_indexes_sources": false
+  }
+}

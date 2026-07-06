@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="identity_rule_hvhh_8_digit_candidate" model="l10n_am.identity.validation.rule">
+        <field name="sequence">10</field>
+        <field name="key">am_hvhh_8_digit_candidate</field>
+        <field name="name">Armenia taxpayer identifier candidate: 8 digits</field>
+        <field name="validator_kind">taxpayer_id</field>
+        <field name="target_module_text">l10n_am, l10n_am_external_finance, l10n_am_einvoice</field>
+        <field name="regex_pattern">^[0-9]{8}$</field>
+        <field name="normalisation_note">Trim spaces and separators before candidate matching; do not store real taxpayer identifiers in public artifacts.</field>
+        <field name="valid_example">01234567</field>
+        <field name="invalid_example">0123456A</field>
+        <field name="source_domain">arlis.am</field>
+        <field name="source_reference">https://www.arlis.am/hy/acts/64642</field>
+        <field name="secondary_source_reference">https://iravaban.net/32090.html</field>
+        <field name="source_status">mixed_official_secondary</field>
+    </record>
+
+    <record id="identity_rule_phone_e164_candidate" model="l10n_am.identity.validation.rule">
+        <field name="sequence">20</field>
+        <field name="key">am_phone_e164_country_code_candidate</field>
+        <field name="name">Armenia phone candidate: +374 E.164 country code</field>
+        <field name="validator_kind">phone_e164</field>
+        <field name="target_module_text">l10n_am, l10n_am_external_finance, l10n_am_einvoice</field>
+        <field name="regex_pattern">^\+374[0-9]{8,9}$</field>
+        <field name="normalisation_note">Accept synthetic +374 examples only after stripping spaces, hyphens, and parentheses.</field>
+        <field name="valid_example">+374 10 123456</field>
+        <field name="invalid_example">+373 10 123456</field>
+        <field name="source_domain">itu.int</field>
+        <field name="source_reference">https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-OB.1291-2024-OAS-PDF-E.pdf</field>
+        <field name="source_status">official_reference</field>
+    </record>
+
+    <record id="identity_rule_yerevan_fixed_candidate" model="l10n_am.identity.validation.rule">
+        <field name="sequence">30</field>
+        <field name="key">am_yerevan_fixed_phone_candidate</field>
+        <field name="name">Armenia fixed phone candidate: Yerevan 10/11/12/15</field>
+        <field name="validator_kind">phone_fixed_region</field>
+        <field name="target_module_text">l10n_am, l10n_am_external_finance</field>
+        <field name="regex_pattern">^\+374(10|11|12|15)[0-9]{6}$</field>
+        <field name="normalisation_note">Yerevan fixed-line candidate based on published national numbering plan codes.</field>
+        <field name="valid_example">+374 10 123456</field>
+        <field name="invalid_example">+374 14 123456</field>
+        <field name="source_domain">itu.int</field>
+        <field name="source_reference">https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-OB.1291-2024-OAS-PDF-E.pdf</field>
+        <field name="source_status">official_reference</field>
+    </record>
+
+    <record id="identity_rule_region_fixed_candidate" model="l10n_am.identity.validation.rule">
+        <field name="sequence">40</field>
+        <field name="key">am_region_fixed_phone_candidate</field>
+        <field name="name">Armenia fixed phone candidate: regional destination codes</field>
+        <field name="validator_kind">phone_fixed_region</field>
+        <field name="target_module_text">l10n_am, l10n_am_external_finance</field>
+        <field name="regex_pattern">^\+374(222|223|224|226|231|232|233|234|235|236|237|238|242|244|245|246|252|253|254|255|256|261|262|263|264|265|266|267|268|269|281|282|283|284|285|286|287|312|322)[0-9]{5}$</field>
+        <field name="normalisation_note">Regional fixed-line candidate; keep disabled until numbering policy review approves strict enforcement.</field>
+        <field name="valid_example">+374 312 12345</field>
+        <field name="invalid_example">+374 999 12345</field>
+        <field name="source_domain">itu.int</field>
+        <field name="source_reference">https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-OB.1291-2024-OAS-PDF-E.pdf</field>
+        <field name="source_status">official_reference</field>
+    </record>
+
+    <record id="identity_rule_mobile_phone_candidate" model="l10n_am.identity.validation.rule">
+        <field name="sequence">50</field>
+        <field name="key">am_mobile_phone_candidate</field>
+        <field name="name">Armenia mobile phone candidate: common published prefixes</field>
+        <field name="validator_kind">phone_mobile</field>
+        <field name="target_module_text">l10n_am, l10n_am_external_finance, l10n_am_einvoice</field>
+        <field name="regex_pattern">^\+374(33|41|43|44|50|55|66|77|91|93|94|95|96|97|98|99)[0-9]{6}$</field>
+        <field name="normalisation_note">Mobile prefix candidate only; portability and provider allocation review must happen before enforcement.</field>
+        <field name="valid_example">+374 93 123456</field>
+        <field name="invalid_example">+374 90 123456</field>
+        <field name="source_domain">itu.int</field>
+        <field name="source_reference">https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-OB.1291-2024-OAS-PDF-E.pdf</field>
+        <field name="secondary_source_reference">https://en.wikipedia.org/wiki/Telephone_numbers_in_Armenia</field>
+        <field name="source_status">mixed_official_secondary</field>
+    </record>
+</odoo>

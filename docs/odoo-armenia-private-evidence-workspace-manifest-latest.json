@@ -1,0 +1,232 @@
+{
+  "schema": "odoo_armenia_private_evidence_workspace_manifest.v1",
+  "generated_at": "2026-07-05T18:02:08.476611+00:00",
+  "source_resolution_packet_generated_at": "2026-07-05T18:02:08.250980+00:00",
+  "source_intake_template_generated_at": "2026-07-05T18:02:08.301134+00:00",
+  "source_validation_generated_at": "2026-07-05T18:02:08.357751+00:00",
+  "source_runbook_generated_at": "2026-07-05T18:02:08.422430+00:00",
+  "source_sync_overall": "development_ready_blocked_by_owner_gates",
+  "workspace_status": "ready_for_private_workspace_handoff",
+  "summary": {
+    "bundle_count": 3,
+    "private_location_count": 3,
+    "directory_exists_count": 3,
+    "directory_missing_count": 0,
+    "blocked_gate_count": 9,
+    "evidence_slot_count": 15,
+    "complete_evidence_slot_count": 0,
+    "missing_evidence_slot_count": 15,
+    "ready_for_private_review_bundle_count": 0,
+    "regulated_bundle_count": 2,
+    "private_data_bundle_count": 1,
+    "private_root_gitignored": true,
+    "allowed_public_metadata_count": 8,
+    "forbidden_public_field_count": 11,
+    "can_clear_gate_from_manifest_count": 0,
+    "production_ready": false
+  },
+  "blocked_gates": [
+    "chart_accountant_approval_gate",
+    "external_finance_analysis_metric_gate",
+    "external_finance_balance_sheet_presentation_gate",
+    "external_finance_freshness_gate",
+    "external_finance_ratio_gate",
+    "external_finance_reporting_readiness_gate",
+    "external_finance_statement_consumer_gate",
+    "external_finance_trend_gate",
+    "tax_report_cpa_approval_gate"
+  ],
+  "bundles": [
+    {
+      "bundle_id": "accountant_chart_approval_bundle",
+      "bundle_name": "Accountant chart approval bundle",
+      "phase": "regulated_chart_review",
+      "private_evidence_location_template": "private/accountant-chart-approval/",
+      "directory_exists_now": true,
+      "directory_creation_command": "mkdir -p \"$ODOO_ARMENIA_ROOT/private/accountant-chart-approval\"",
+      "blocked_gates": [
+        "chart_accountant_approval_gate"
+      ],
+      "verification_gates": [
+        "chart_accountant_approval_gate"
+      ],
+      "evidence_slot_count": 5,
+      "complete_evidence_slot_count": 0,
+      "missing_evidence_slot_count": 5,
+      "approval_phrase_required": true,
+      "approval_phrase_matches_required": false,
+      "ready_for_private_review": false,
+      "regulated_approval_required": true,
+      "private_data_required": false,
+      "allowed_public_metadata": [
+        "bundle id",
+        "blocked gate names",
+        "private evidence location template",
+        "evidence slot count",
+        "missing evidence slot count",
+        "approval phrase match count",
+        "aggregate preflight status/counts",
+        "safe public output path"
+      ],
+      "forbidden_public_fields": [
+        "private file paths",
+        "private file names",
+        "source row values",
+        "source row counts beyond aggregate reviewed counts",
+        "amount totals from private exports",
+        "partner names",
+        "credentials",
+        "certificates",
+        "private keys",
+        "full signed approvals",
+        "full private contracts"
+      ],
+      "safe_public_output": "updated chart review package and sync-check counters only",
+      "can_clear_gate_from_manifest": false
+    },
+    {
+      "bundle_id": "cpa_src_tax_and_e_invoice_approval_bundle",
+      "bundle_name": "CPA/SRC tax and e-invoice approval bundle",
+      "phase": "regulated_tax_einvoice_review",
+      "private_evidence_location_template": "private/cpa-src-tax-einvoice-approval/",
+      "directory_exists_now": true,
+      "directory_creation_command": "mkdir -p \"$ODOO_ARMENIA_ROOT/private/cpa-src-tax-einvoice-approval\"",
+      "blocked_gates": [
+        "tax_report_cpa_approval_gate"
+      ],
+      "verification_gates": [
+        "tax_report_cpa_approval_gate"
+      ],
+      "evidence_slot_count": 5,
+      "complete_evidence_slot_count": 0,
+      "missing_evidence_slot_count": 5,
+      "approval_phrase_required": true,
+      "approval_phrase_matches_required": false,
+      "ready_for_private_review": false,
+      "regulated_approval_required": true,
+      "private_data_required": false,
+      "allowed_public_metadata": [
+        "bundle id",
+        "blocked gate names",
+        "private evidence location template",
+        "evidence slot count",
+        "missing evidence slot count",
+        "approval phrase match count",
+        "aggregate preflight status/counts",
+        "safe public output path"
+      ],
+      "forbidden_public_fields": [
+        "private file paths",
+        "private file names",
+        "source row values",
+        "source row counts beyond aggregate reviewed counts",
+        "amount totals from private exports",
+        "partner names",
+        "credentials",
+        "certificates",
+        "private keys",
+        "full signed approvals",
+        "full private contracts"
+      ],
+      "safe_public_output": "updated tax/e-invoice review package and connector-contract counters only",
+      "can_clear_gate_from_manifest": false
+    },
+    {
+      "bundle_id": "armosphera_current_tb_gl_bundle",
+      "bundle_name": "Armosphera current TB/GL bundle",
+      "phase": "private_armosphera_tb_gl_review",
+      "private_evidence_location_template": "private/armosphera-llc-tb-gl/",
+      "directory_exists_now": true,
+      "directory_creation_command": "mkdir -p \"$ODOO_ARMENIA_ROOT/private/armosphera-llc-tb-gl\"",
+      "blocked_gates": [
+        "external_finance_freshness_gate",
+        "external_finance_reporting_readiness_gate",
+        "external_finance_statement_consumer_gate",
+        "external_finance_balance_sheet_presentation_gate",
+        "external_finance_analysis_metric_gate",
+        "external_finance_ratio_gate",
+        "external_finance_trend_gate"
+      ],
+      "verification_gates": [
+        "external_finance_analysis_metric_gate",
+        "external_finance_balance_sheet_presentation_gate",
+        "external_finance_freshness_gate",
+        "external_finance_ratio_gate",
+        "external_finance_reporting_readiness_gate",
+        "external_finance_statement_consumer_gate",
+        "external_finance_trend_gate"
+      ],
+      "evidence_slot_count": 5,
+      "complete_evidence_slot_count": 0,
+      "missing_evidence_slot_count": 5,
+      "approval_phrase_required": true,
+      "approval_phrase_matches_required": false,
+      "ready_for_private_review": false,
+      "regulated_approval_required": false,
+      "private_data_required": true,
+      "allowed_public_metadata": [
+        "bundle id",
+        "blocked gate names",
+        "private evidence location template",
+        "evidence slot count",
+        "missing evidence slot count",
+        "approval phrase match count",
+        "aggregate preflight status/counts",
+        "safe public output path"
+      ],
+      "forbidden_public_fields": [
+        "private file paths",
+        "private file names",
+        "source row values",
+        "source row counts beyond aggregate reviewed counts",
+        "amount totals from private exports",
+        "partner names",
+        "credentials",
+        "certificates",
+        "private keys",
+        "full signed approvals",
+        "full private contracts"
+      ],
+      "safe_public_output": "private preflight aggregate counts, guarded import-review counters, and no-posting reporting readiness counters",
+      "can_clear_gate_from_manifest": false
+    }
+  ],
+  "public_refresh_after_private_review": [
+    "./tools/odoo_remaining_blocker_resolution_packet.py --sync-json docs/odoo-armenia-sync-check-latest.json --json-out docs/odoo-armenia-remaining-blocker-resolution-packet-latest.json --markdown-out docs/odoo-armenia-remaining-blocker-resolution-packet-latest.md",
+    "./tools/odoo_remaining_blocker_evidence_intake_template.py --packet-json docs/odoo-armenia-remaining-blocker-resolution-packet-latest.json --json-out docs/odoo-armenia-remaining-blocker-evidence-intake-template-latest.json --markdown-out docs/odoo-armenia-remaining-blocker-evidence-intake-template-latest.md",
+    "./tools/odoo_remaining_blocker_evidence_intake_validate.py --intake-json docs/odoo-armenia-remaining-blocker-evidence-intake-template-latest.json --json-out docs/odoo-armenia-remaining-blocker-evidence-intake-validation-latest.json --markdown-out docs/odoo-armenia-remaining-blocker-evidence-intake-validation-latest.md",
+    "./tools/odoo_remaining_blocker_private_review_runbook.py --json-out docs/odoo-armenia-remaining-blocker-private-review-runbook-latest.json --markdown-out docs/odoo-armenia-remaining-blocker-private-review-runbook-latest.md",
+    "python3 tools/odoo_armenia_sync_check.py --root \"$ODOO_ARMENIA_ROOT\" --json-out docs/odoo-armenia-sync-check-latest.json --markdown-out docs/odoo-armenia-sync-check-latest.md"
+  ],
+  "operator_rules": [
+    "Use the listed private evidence locations as templates only; public artifacts may cite the template path but not filled private paths or filenames.",
+    "Keep signed chart approvals, CPA/SRC review evidence, credentials, certificates, and Armosphera TB/GL exports outside public git.",
+    "Record only aggregate preflight status/counts and reviewed public output paths after private review.",
+    "Re-run the remaining-blocker validator, private-review runbook, production cutover rehearsal, and full sync after private evidence changes."
+  ],
+  "safety": {
+    "read_only": true,
+    "filesystem_only": true,
+    "metadata_only": true,
+    "directory_templates_only": true,
+    "creates_directories": false,
+    "reads_private_files": false,
+    "stores_filled_evidence": false,
+    "stores_private_file_paths": false,
+    "stores_private_file_names": false,
+    "stores_source_rows": false,
+    "stores_credentials": false,
+    "stores_certificates": false,
+    "stores_private_keys": false,
+    "imports_files": false,
+    "connects_to_odoo": false,
+    "creates_odoo_records": false,
+    "clears_owner_gates": false,
+    "approves_chart": false,
+    "approves_tax_mapping": false,
+    "publishes_reports": false,
+    "posts_journals": false,
+    "calls_external_services": false,
+    "calls_ai_models": false
+  }
+}

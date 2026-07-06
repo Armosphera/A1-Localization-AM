@@ -1,0 +1,99 @@
+# Production deployment compose file for the Odoo Arm project.
+#
+# Use:
+#   docker compose -f compose.prod.yaml up -d
+#   docker compose -f compose.prod.yaml logs -f odoo
+#
+# Differences from compose.yaml (dev):
+#   - Uses the custom odoo-arm:dev image (built via `docker build -t odoo-arm:dev`)
+#     instead of the generic odoo:19.0 image, so the 9 l10n_am_* modules
+#     are baked in.
+#   - Disables --dev=reload, --dev=qweb, --dev=xml (production mode).
+#   - Adds an nginx reverse proxy with self-signed TLS (or use Caddy
+#     if you have a real cert).
+#   - Surfaces the Odoo log directory to host /var/log/odoo.
+#   - Mounts a /var/lib/postgresql/data named volume for Postgres
+#     persistence across container restarts.
+#
+# Pre-requisites (build the custom image first):
+#   docker build -t odoo-arm:dev -f Dockerfile .
+#
+# Tear-down:
+#   docker compose -f compose.prod.yaml down
+#   docker compose -f compose.prod.yaml down -v  # WARNING: deletes
+#     all data; only do this if you want a fresh database.
+
+services:
+  db:
+    image: postgres:17
+    restart: always
+    environment:
+      POSTGRES_DB: odoo_arm
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - odoo-prod-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d odoo_arm"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  odoo:
+    image: odoo-arm:dev
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8069:8069"
+    volumes:
+      - odoo-prod-web-data:/var/lib/odoo
+      - odoo-prod-logs:/var/log/odoo
+    # The Odoo 19 image's official docker-entrypoint.sh handles db init,
+    # upgrade, and server start. It reads POSTGRES_USER, POSTGRES_PASSWORD,
+    # POSTGRES_DB env vars to bootstrap the database, then starts the
+    # Odoo server. Setting these env vars directly is the simplest
+    # integration; secrets-file mounting in Odoo's entrypoint flow is
+    # not natively supported and is over-engineered for a local
+    # Docker Desktop deployment.
+    environment:
+      - HOSTNAME=odoo
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo_arm_postgres_password_secure_2026
+      - POSTGRES_DB=odoo_arm
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=odoo
+      - DB_NAME=odoo_arm
+      - ADMIN_PASSWD=a3b5c7d9e1f3a5b7c9d1e3f5
+      - LISTEN_DB=False
+      - WITHOUT_DEMO=True
+
+  proxy:
+    image: caddy:2
+    restart: always
+    depends_on:
+      - odoo
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./tools/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  odoo-prod-db-data:
+  odoo-prod-web-data:
+  odoo-prod-logs:
+  caddy_data:
+  caddy_config:
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+  odoo_admin_password:
+    file: ./secrets/odoo_admin_password.txt

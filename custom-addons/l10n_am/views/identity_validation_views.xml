@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="identity_validation_rule_list" model="ir.ui.view">
+            <field name="name">l10n_am.identity.validation.rule.list</field>
+            <field name="model">l10n_am.identity.validation.rule</field>
+            <field name="arch" type="xml">
+                <list create="0" edit="0" delete="0">
+                    <field name="sequence"/>
+                    <field name="key"/>
+                    <field name="validator_kind"/>
+                    <field name="source_domain"/>
+                    <field name="review_status"/>
+                    <field name="implementation_state"/>
+                    <field name="metadata_only"/>
+                    <field name="review_only"/>
+                    <field name="enforcement_blocked"/>
+                    <field name="sample_validation_status"/>
+                    <field name="production_ready"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="identity_validation_rule_form" model="ir.ui.view">
+            <field name="name">l10n_am.identity.validation.rule.form</field>
+            <field name="model">l10n_am.identity.validation.rule</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="active"/>
+                                <field name="sequence"/>
+                                <field name="key"/>
+                                <field name="name"/>
+                                <field name="validator_kind"/>
+                                <field name="target_module_text"/>
+                            </group>
+                            <group>
+                                <field name="source_domain"/>
+                                <field name="source_status"/>
+                                <field name="source_reference"/>
+                                <field name="secondary_source_reference"/>
+                                <field name="review_status"/>
+                                <field name="implementation_state"/>
+                            </group>
+                        </group>
+                        <group string="Candidate Pattern">
+                            <field name="regex_pattern"/>
+                            <field name="normalisation_note"/>
+                            <field name="valid_example"/>
+                            <field name="invalid_example"/>
+                            <field name="valid_example_matches"/>
+                            <field name="invalid_example_rejected"/>
+                            <field name="sample_validation_status"/>
+                        </group>
+                        <group string="Safety">
+                            <field name="metadata_only"/>
+                            <field name="review_only"/>
+                            <field name="enforcement_blocked"/>
+                            <field name="enforce_on_partner"/>
+                            <field name="enforce_on_import"/>
+                            <field name="stores_identifier_values"/>
+                            <field name="stores_phone_values"/>
+                            <field name="stores_private_data"/>
+                            <field name="production_ready"/>
+                            <field name="safety_message"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="identity_validation_rule_search" model="ir.ui.view">
+            <field name="name">l10n_am.identity.validation.rule.search</field>
+            <field name="model">l10n_am.identity.validation.rule</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="key"/>
+                    <field name="name"/>
+                    <field name="validator_kind"/>
+                    <field name="source_domain"/>
+                    <filter name="candidate" string="Needs Review" domain="[('review_status', '=', 'candidate_needs_owner_review')]"/>
+                    <filter name="metadata_only" string="Metadata Only" domain="[('implementation_state', '=', 'metadata_only')]"/>
+                    <filter name="blocked" string="Enforcement Blocked" domain="[('enforcement_blocked', '=', True)]"/>
+                    <group name="groupby">
+                        <filter name="group_kind" string="Kind" context="{'group_by': 'validator_kind'}"/>
+                        <filter name="group_source" string="Source" context="{'group_by': 'source_domain'}"/>
+                        <filter name="group_review" string="Review" context="{'group_by': 'review_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="identity_validation_rule_action" model="ir.actions.act_window">
+            <field name="name">Armenia Identity Validation Rules</field>
+            <field name="res_model">l10n_am.identity.validation.rule</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="identity_validation_rule_search"/>
+        </record>
+
+        <menuitem id="identity_validation_rule_menu"
+                  name="Identity Validation Rules"
+                  parent="l10n_am_chart_menu"
+                  action="identity_validation_rule_action"
+                  groups="account.group_account_manager"
+                  sequence="55"/>
+    </data>
+</odoo>

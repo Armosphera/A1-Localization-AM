@@ -1,0 +1,73 @@
+{
+  "schema": "odoo_armenia_armosphera_pilot_period_recommendation.v1",
+  "generated_at": "2026-07-05T14:02:02.640287+00:00",
+  "dataset_owner": "Armosphera LLC",
+  "source_family": "armenian_software",
+  "import_mode": "both",
+  "recommendation_status": "recommended_closed_period_selected",
+  "production_status": "blocked_until_private_exports_preflight_and_review_pass",
+  "recommendation_policy": "latest_fully_closed_calendar_month",
+  "as_of_month": "2026-07",
+  "timezone": "Asia/Yerevan",
+  "recommended_period": {
+    "period_label": "2026-06",
+    "period_start": "2026-06-01",
+    "period_end": "2026-06-30",
+    "period_is_closed": true,
+    "period_is_partial_current_month": false,
+    "same_company_and_period_pair_required": true,
+    "trial_balance_and_general_ledger_required": true
+  },
+  "operator_answer": {
+    "question": "What closed period should the first Armosphera LLC TB/GL export cover?",
+    "recommended_answer": "Use 2026-06-01 through 2026-06-30 as the first pilot export period, because it is the latest fully closed calendar month before the current planning month.",
+    "answer_source": "sam_delegated_recommended_answer",
+    "requires_operator_review": true,
+    "can_be_supplied_without_private_data": true
+  },
+  "export_request": {
+    "canonical_export_request_path": "docs/odoo-armenia-armosphera-canonical-export-request-latest.json",
+    "private_preflight_reference_path": "docs/odoo-armenia-armosphera-private-export-preflight-latest.json",
+    "private_evidence_location": "private/armosphera-llc-tb-gl/",
+    "trial_balance_filename": "armosphera_llc_trial_balance_2026-06-30.csv",
+    "general_ledger_filename": "armosphera_llc_general_ledger_2026-06-30.csv",
+    "explicit_private_preflight_command": "python3 tools/odoo_armosphera_private_export_preflight.py --root \"$ODOO_ARMENIA_ROOT\" --trial-balance-file \"$PRIVATE_TB_CSV\" --general-ledger-file \"$PRIVATE_GL_CSV\" --period-start 2026-06-01 --period-end 2026-06-30 --json-out \"private/armosphera-llc-tb-gl/armosphera-private-export-preflight-2026-06-30.json\" --markdown-out \"private/armosphera-llc-tb-gl/armosphera-private-export-preflight-2026-06-30.md\"",
+    "auto_detect_private_preflight_command": "python3 tools/odoo_armosphera_private_export_preflight.py --root \"$ODOO_ARMENIA_ROOT\" --auto-detect-private-pair --period-start 2026-06-01 --period-end 2026-06-30 --json-out \"private/armosphera-llc-tb-gl/armosphera-private-export-preflight-2026-06-30.json\" --markdown-out \"private/armosphera-llc-tb-gl/armosphera-private-export-preflight-2026-06-30.md\"",
+    "next_action": "export_canonical_pair_for_recommended_period"
+  },
+  "review_requirements": [
+    "Use one Armosphera LLC company scope for both files.",
+    "Use the same closed period start and end for both files.",
+    "Export a true trial balance and a true general ledger, not a management balance workbook or bank statement.",
+    "Place private files only in the approved git-ignored private evidence location.",
+    "Run private preflight before Odoo pair preflight or guarded import review."
+  ],
+  "source_artifacts": [
+    "docs/odoo-armenia-armosphera-canonical-export-request-latest.json",
+    "docs/odoo-armenia-armosphera-private-export-preflight-latest.json",
+    "docs/odoo-armenia-armosphera-tb-gl-import-decision-packet-latest.json",
+    "docs/odoo-armenia-goal-recommended-answer-synthesis-latest.json"
+  ],
+  "safety": {
+    "read_only": true,
+    "metadata_only": true,
+    "stores_recommended_period_only": true,
+    "stores_private_file_names": false,
+    "stores_private_file_paths": false,
+    "stores_private_file_hashes": false,
+    "reads_private_files": false,
+    "stores_source_rows": false,
+    "stores_row_values": false,
+    "stores_amounts": false,
+    "stores_partner_names": false,
+    "imports_files": false,
+    "creates_odoo_records": false,
+    "creates_import_batches": false,
+    "publishes_reports": false,
+    "clears_external_freshness_gate": false,
+    "posts_journals": false,
+    "calls_external_services": false,
+    "calls_ai_models": false,
+    "production_ready": false
+  }
+}
