@@ -11,6 +11,12 @@ semver is the minor component (the second digit).
 
 ## [Unreleased]
 
+_Nothing yet. New changes land here first; promote to a dated version section at release time._
+
+## [0.2.0] — 2026-07-06
+
+**Release cut for the 9-module `feature/changelog` branch.** Promotes the previously-`[Unreleased]` block into a dated version, reflecting work landed in commits `99b1a84..7025af2`. Operators cutting a real release should still run `tools/release.sh --tag --version v0.2.0` (which requires Docker for the pre-release smoke and creates the git tag).
+
 ### Added
 - `l10n_am` v0.2.x — Armenian chart of accounts (92 DRAFT accounts), taxes, fiscal positions.
 - `l10n_am_external_finance` v0.2.x — source-of-record TB/GL importer (read-only) with 12 SQL views (TB report, GL report, GL diagnostics, financial-statement summary, reporting readiness, balance sheet, balance sheet presentation, profit & loss, financial analysis metric, financial trend, financial ratio, finance dashboard) plus a daily freshness-check cron.
