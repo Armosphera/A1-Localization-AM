@@ -24,3 +24,12 @@ upstream/
 
 # Private operator evidence and real financial exports; never commit source rows.
 /private/
+
+# Docker secrets for production compose; never commit plaintext credentials.
+# A tracked secrets/*.txt at 7025af2 was a regression — this rule prevents
+# re-adding them. Operators create these locally via:
+#   mkdir -p secrets
+#   openssl rand -hex 16 > secrets/db_password.txt
+#   openssl rand -hex 16 > secrets/odoo_admin_password.txt
+# (or any other value the operator chooses; the files must never be committed)
+/secrets/*.txt

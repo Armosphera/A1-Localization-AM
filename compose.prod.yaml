@@ -52,23 +52,29 @@ services:
     volumes:
       - odoo-prod-web-data:/var/lib/odoo
       - odoo-prod-logs:/var/log/odoo
-    # The Odoo 19 image's official docker-entrypoint.sh handles db init,
-    # upgrade, and server start. It reads POSTGRES_USER, POSTGRES_PASSWORD,
-    # POSTGRES_DB env vars to bootstrap the database, then starts the
-    # Odoo server. Setting these env vars directly is the simplest
-    # integration; secrets-file mounting in Odoo's entrypoint flow is
-    # not natively supported and is over-engineered for a local
-    # Docker Desktop deployment.
+    secrets:
+      - odoo_admin_password
+      - db_password
+    # Wrapper: read secret files into env vars, then exec the Odoo
+    # 19 image's official entrypoint script (not the binary directly)
+    # so the entrypoint's first-run db init / user switching still
+    # works correctly.
+    command:
+      - sh
+      - -c
+      - |
+        export DB_PASSWORD="$$(cat /run/secrets/db_password)"
+        export POSTGRES_PASSWORD="$$(cat /run/secrets/db_password)"
+        export ADMIN_PASSWD="$$(cat /run/secrets/odoo_admin_password)"
+        exec /entrypoint.sh odoo
     environment:
       - HOSTNAME=odoo
       - POSTGRES_USER=odoo
-      - POSTGRES_PASSWORD=odoo_arm_postgres_password_secure_2026
       - POSTGRES_DB=odoo_arm
       - DB_HOST=db
       - DB_PORT=5432
       - DB_USER=odoo
       - DB_NAME=odoo_arm
-      - ADMIN_PASSWD=a3b5c7d9e1f3a5b7c9d1e3f5
       - LISTEN_DB=False
       - WITHOUT_DEMO=True
 
