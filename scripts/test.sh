@@ -98,7 +98,21 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
     tests/test_legacy_discovery_probe.py \
-    tests/test_legacy_field_mapping_and_staging.py
+    tests/test_legacy_field_mapping_and_staging.py \
+    tests/test_mcp_security.py
+elif python3 -m pytest --version >/dev/null 2>&1; then
+  python3 -m pytest -q \
+    tests/test_extract_arlis_coa.py \
+    tests/test_coa_review.py \
+    tests/test_finance_import_validator.py \
+    tests/test_finance_import_multiformat.py \
+    tests/test_legal_rag_engine.py \
+    tests/test_odoo_json2_client.py \
+    tests/test_validate_armsoft_journal.py \
+    tests/test_validate_translations.py \
+    tests/test_legacy_discovery_probe.py \
+    tests/test_legacy_field_mapping_and_staging.py \
+    tests/test_mcp_security.py
 else
   echo "pytest not available; CLI smoke tests passed"
 fi

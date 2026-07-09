@@ -1,5 +1,33 @@
 # Changelog
 
+## v0.6 — MCP security & threat-model pack
+
+This release hardens both MCP servers under a single security model and ships
+the threat documentation that defines it.
+
+- Added `docs/v0.6/SECURITY-MODEL.md`, `docs/v0.6/MCP-THREAT-MODEL.md`,
+  `docs/v0.6/AUDIT-LOG-SCHEMA.md`, `docs/v0.6/TOOL-ALLOWLIST.md`, and
+  `docs/v0.6/SECRETS-REDACTION.md`. The v0.3 threat draft
+  (`docs/mcp_security_threat_model.md`) is superseded by the STRIDE expansion
+  in `MCP-THREAT-MODEL.md`.
+- Added audit, redaction, config, and role-allowlist modules to the Legal RAG
+  MCP, achieving parity with the Legacy ERP MCP.
+- Added role-based tool allowlist (default deny) to both MCPs. Three roles:
+  `viewer`, `operator`, `admin`. Set via `A1_ROLE`.
+- Added transport enforcement helper. stdio is the default; `streamable_http`
+  requires explicit `A1_MCP_NETWORK_EXPOSED=true`, and bind host must stay
+  `127.0.0.1` or `localhost` when network exposure is off.
+- Added local-studio-mode flag (`A1_LOCAL_STUDIO_MODE=true` by default) and
+  free-form `A1_CALLER` identity on every audit event.
+- Added `tests/test_mcp_security.py` (offline smoke) and
+  `mcp/*/tests/security.test.ts` (vitest, runs after `npm install`).
+- Added audit fixture at `tests/fixtures/audit/sample_audit.jsonl`.
+- Bumped both MCP packages to `0.6.0`.
+- Updated `.env.example` with the new env vars.
+
+No real connection to the local legacy ERP is performed from this environment.
+No real credentials are committed. Odoo accounting remains import-only/read-only.
+
 ## v0.5 — Supervised LAN discovery and Odoo staging UAT pack
 
 This release prepares the first local operator-run discovery cycle and the first non-accounting Odoo staging UAT.

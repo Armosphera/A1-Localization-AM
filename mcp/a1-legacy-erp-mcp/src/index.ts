@@ -4,17 +4,19 @@ import { z } from 'zod';
 import { audit, stableHash } from './audit.js';
 import { loadConfig, redactConfig } from './config.js';
 import { createLegacyAdapter } from './adapters/factory.js';
-import { assertOdooStagingAllowed, assertReadOnlyTool, discoveryStatus } from './security/approval.js';
+import { assertOdooStagingAllowed } from './security/approval.js';
+import { assertReadOnlyTool, assertRoleAllowed, discoveryStatus } from './security/allowlist.js';
+import { redactObject } from './security/redaction.js';
 import { OdooJson2Client } from './OdooJson2Client.js';
 
 const config = loadConfig();
 const adapter = createLegacyAdapter(config);
 const odoo = new OdooJson2Client({ baseUrl: config.odooUrl, database: config.odooDatabase, apiKey: config.odooApiKey });
 
-const server = new McpServer({ name: 'a1-legacy-erp-mcp', version: '0.5.0' });
+const server = new McpServer({ name: 'a1-legacy-erp-mcp', version: '0.6.0' });
 
 function text(payload: unknown) {
-  return { content: [{ type: 'text' as const, text: JSON.stringify(payload, null, 2) }] };
+  return { content: [{ type: 'text' as const, text: JSON.stringify(redactObject(payload), null, 2) }] };
 }
 
 function safeTool<T extends z.ZodRawShape>(
@@ -24,14 +26,17 @@ function safeTool<T extends z.ZodRawShape>(
   handler: (args: z.infer<z.ZodObject<T>>) => Promise<unknown>,
 ): void {
   server.tool(name, description, schema, async (args) => {
-    assertReadOnlyTool(name, config);
-    audit({ tool: name, status: 'started', inputHash: stableHash(args) });
+    assertReadOnlyTool(name);
+    assertRoleAllowed(name, config.role);
+    const start = Date.now();
+    audit({ tool: name, role: config.role, status: 'started', inputHash: stableHash(args), caller: config.caller });
     try {
       const result = await handler(args);
-      audit({ tool: name, status: 'success', inputHash: stableHash(args) });
+      audit({ tool: name, role: config.role, status: 'success', inputHash: stableHash(args), durationMs: Date.now() - start, caller: config.caller });
       return text(result);
     } catch (error) {
-      audit({ tool: name, status: 'error', inputHash: stableHash(args), message: error instanceof Error ? error.message : String(error) });
+      const message = error instanceof Error ? error.message : String(error);
+      audit({ tool: name, role: config.role, status: 'error', inputHash: stableHash(args), durationMs: Date.now() - start, caller: config.caller, message });
       throw error;
     }
   });
@@ -119,5 +124,10 @@ safeTool(
     return odoo.applyBatch(batchId, approved);
   },
 );
+
+// Transport — stdio only by default; streamable_http requires A1_MCP_NETWORK_EXPOSED=true.
+if (config.transport === 'streamable_http') {
+  throw new Error('streamable_http transport not yet wired in v0.6. Keep MCP_TRANSPORT=stdio for now.');
+}
 
 await server.connect(new StdioServerTransport());

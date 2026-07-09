@@ -4,6 +4,8 @@ from datetime import date
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+import pytest
+
 from a1_finance_import.parser import detect_journal_format, parse_journal_file, parse_journal_xml, parse_journal_xlsx
 from a1_finance_import.validator import load_account_mapping, validate_batch
 from scripts.project_journal_file_to_ledger import project_file
@@ -75,6 +77,7 @@ def test_xml_import_validates_with_aliases():
 
 
 def test_xlsx_import_validates(tmp_path):
+    pytest.importorskip("openpyxl", reason="XLSX import requires the optional openpyxl runtime dep")
     path = tmp_path / "armsoft.xlsx"
     write_minimal_xlsx(path)
     assert detect_journal_format(path) == "xlsx"

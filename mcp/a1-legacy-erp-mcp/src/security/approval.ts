@@ -1,10 +1,13 @@
 import type { LegacyConfig } from '../config.js';
+import type { Role } from '../config.js';
+import { isWriteTool } from './allowlist.js';
 
-export function assertReadOnlyTool(toolName: string, config: LegacyConfig): void {
-  if (toolName.includes('apply') || toolName.includes('write') || toolName.includes('delete') || toolName.includes('update')) {
-    if (!config.writeToolsEnabled) {
-      throw new Error(`Tool ${toolName} is blocked: write/destructive tools are disabled in A1 Legacy MCP Phase 1/2.`);
-    }
+// Re-export for callers that imported from approval.ts before the v0.6 split.
+export { isWriteTool };
+
+export function assertReadOnlyTool(toolName: string, _config?: LegacyConfig | Role): void {
+  if (isWriteTool(toolName)) {
+    throw new Error(`Tool ${toolName} is blocked: write/destructive tools are disabled in A1 Legacy MCP v0.6.`);
   }
 }
 
@@ -15,15 +18,4 @@ export function assertOdooStagingAllowed(config: LegacyConfig): void {
   if (!config.odooApiKey || config.odooApiKey === 'change_me') {
     throw new Error('ODOO_API_KEY is not configured. Use a limited A1 staging service API key.');
   }
-}
-
-export function discoveryStatus(config: LegacyConfig): Record<string, unknown> {
-  return {
-    adapter: config.adapter,
-    realDiscoveryApproved: config.realDiscoveryApproved,
-    browserAutomationEnabled: config.browserAutomationEnabled,
-    writeToolsEnabled: config.writeToolsEnabled,
-    odooStagingEnabled: config.odooStagingEnabled,
-    allowedMode: config.adapter === 'mock' ? 'mock_only' : 'approved_read_only_discovery',
-  };
 }
