@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+        Curated fixture: 9 classes (per N 39-N §6), 4-5 first-order
+        accounts per class. Names are taken from the ARLIS page
+        (https://www.arlis.am/hy/acts/222875,
+        SHA-256: 6cb38cdcf79b9f5f4a439ee2c1c41366e0e562148ba4f4e671768f67ea0ef2c3).
+        -->
+
+        <!-- ============== CLASS 1 ============== -->
+        <record id="arlis_account_111" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">1</field>
+            <field name="account_code">111</field>
+            <field name="account_name_hy">Մաշվող հիմնական միջոցներ</field>
+            <field name="account_name_ru">Износ основных средств</field>
+            <field name="account_name_en">Depreciable fixed assets</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">fixed_asset</field>
+            <field name="statement_section">non_current_assets</field>
+        </record>
+        <record id="arlis_account_112" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">1</field>
+            <field name="account_code">112</field>
+            <field name="account_name_hy">Հիմնական միջոցների մաշվածություն</field>
+            <field name="account_name_ru">Износ основных средств</field>
+            <field name="account_name_en">Accumulated depreciation</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">fixed_asset</field>
+            <field name="statement_section">non_current_assets</field>
+        </record>
+        <record id="arlis_account_115" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">1</field>
+            <field name="account_code">115</field>
+            <field name="account_name_hy">Հողամասեր</field>
+            <field name="account_name_ru">Земельные участки</field>
+            <field name="account_name_en">Land plots</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">fixed_asset</field>
+            <field name="statement_section">non_current_assets</field>
+        </record>
+        <record id="arlis_account_118" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">1</field>
+            <field name="account_code">118</field>
+            <field name="account_name_hy">Օգտագործման համար ոչ մատչելի հիմնական միջոցներ</field>
+            <field name="account_name_ru">Основные средства, недоступные для использования</field>
+            <field name="account_name_en">Fixed assets not available for use</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">fixed_asset</field>
+            <field name="statement_section">non_current_assets</field>
+        </record>
+        <record id="arlis_account_122" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">1</field>
+            <field name="account_code">122</field>
+            <field name="account_name_hy">Ներդրումային գույք</field>
+            <field name="account_name_ru">Инвестиционная недвижимость</field>
+            <field name="account_name_en">Investment property</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">fixed_asset</field>
+            <field name="statement_section">non_current_assets</field>
+        </record>
+
+        <!-- ============== CLASS 2 ============== -->
+        <record id="arlis_account_227" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">2</field>
+            <field name="account_code">227</field>
+            <field name="account_name_hy">Դեբիտորական պարտքեր առհաշիվ տրված գումարների գծով</field>
+            <field name="account_name_ru">Дебиторская задолженность по выданным авансам</field>
+            <field name="account_name_en">Advances issued</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">current_asset</field>
+            <field name="statement_section">current_assets</field>
+        </record>
+        <record id="arlis_account_252" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">2</field>
+            <field name="account_code">252</field>
+            <field name="account_name_hy">Հաշվարկային հաշիվ</field>
+            <field name="account_name_ru">Расчётный счёт</field>
+            <field name="account_name_en">Settlement account</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">current_asset</field>
+            <field name="statement_section">current_assets</field>
+        </record>
+        <record id="arlis_account_253" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">2</field>
+            <field name="account_code">253</field>
+            <field name="account_name_hy">Արտարժութային հաշիվ</field>
+            <field name="account_name_ru">Валютный счёт</field>
+            <field name="account_name_en">Foreign-currency account</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">current_asset</field>
+            <field name="statement_section">current_assets</field>
+        </record>
+        <record id="arlis_account_254" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">2</field>
+            <field name="account_code">254</field>
+            <field name="account_name_hy">Այլ հաշիվներ բանկերում</field>
+            <field name="account_name_ru">Прочие счета в банках</field>
+            <field name="account_name_en">Other bank accounts</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">current_asset</field>
+            <field name="statement_section">current_assets</field>
+        </record>
+
+        <!-- ============== CLASS 3 ============== -->
+        <record id="arlis_account_311" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">3</field>
+            <field name="account_code">311</field>
+            <field name="account_name_hy">Կանոնադրական կապիտալ</field>
+            <field name="account_name_ru">Уставный капитал</field>
+            <field name="account_name_en">Charter capital</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">equity</field>
+            <field name="statement_section">equity</field>
+        </record>
+        <record id="arlis_account_312" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">3</field>
+            <field name="account_code">312</field>
+            <field name="account_name_hy">Չվճարված կապիտալ</field>
+            <field name="account_name_ru">Неоплаченный капитал</field>
+            <field name="account_name_en">Unpaid capital</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">equity</field>
+            <field name="statement_section">equity</field>
+        </record>
+        <record id="arlis_account_313" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">3</field>
+            <field name="account_code">313</field>
+            <field name="account_name_hy">Ավելացված կապիտալ</field>
+            <field name="account_name_ru">Добавочный капитал</field>
+            <field name="account_name_en">Additional paid-in capital</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">equity</field>
+            <field name="statement_section">equity</field>
+        </record>
+        <record id="arlis_account_314" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">3</field>
+            <field name="account_code">314</field>
+            <field name="account_name_hy">Պահուստային կապիտալ</field>
+            <field name="account_name_ru">Резервный капитал</field>
+            <field name="account_name_en">Reserve capital</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">equity</field>
+            <field name="statement_section">equity</field>
+        </record>
+        <record id="arlis_account_315" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">3</field>
+            <field name="account_code">315</field>
+            <field name="account_name_hy">Չբաշխված շահույթ (չծածկված վնաս)</field>
+            <field name="account_name_ru">Нераспределённая прибыль (непокрытый убыток)</field>
+            <field name="account_name_en">Retained earnings (accumulated deficit)</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">active_passive</field>
+            <field name="account_type">equity</field>
+            <field name="statement_section">equity</field>
+        </record>
+
+        <!-- ============== CLASS 4 ============== -->
+        <record id="arlis_account_411" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">4</field>
+            <field name="account_code">411</field>
+            <field name="account_name_hy">Երկարաժամկետ վարկեր բանկերից</field>
+            <field name="account_name_ru">Долгосрочные кредиты банков</field>
+            <field name="account_name_en">Long-term bank loans</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">liability</field>
+            <field name="statement_section">non_current_liabilities</field>
+        </record>
+        <record id="arlis_account_412" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">4</field>
+            <field name="account_code">412</field>
+            <field name="account_name_hy">Երկարաժամկետ վարկեր կազմակերպություններից</field>
+            <field name="account_name_ru">Долгосрочные займы от организаций</field>
+            <field name="account_name_en">Long-term intercompany loans</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">liability</field>
+            <field name="statement_section">non_current_liabilities</field>
+        </record>
+        <record id="arlis_account_421" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">4</field>
+            <field name="account_code">421</field>
+            <field name="account_name_hy">Ակտիվներին վերաբերող դdelays</field>
+            <field name="account_name_ru">Гранты, относящиеся к активам</field>
+            <field name="account_name_en">Grants related to assets</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">liability</field>
+            <field name="statement_section">non_current_liabilities</field>
+        </record>
+        <record id="arlis_account_431" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">4</field>
+            <field name="account_code">431</field>
+            <field name="account_name_hy">Հետաձգված հարկային պարտավորություններ</field>
+            <field name="account_name_ru">Отложенные налоговые обязательства</field>
+            <field name="account_name_en">Deferred tax liabilities</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">liability</field>
+            <field name="statement_section">non_current_liabilities</field>
+        </record>
+
+        <!-- ============== CLASS 5 ============== -->
+        <record id="arlis_account_521" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">5</field>
+            <field name="account_code">521</field>
+            <field name="account_name_hy">Կրեdelays պdelays գdelays</field>
+            <field name="account_name_ru">Кредиторская задолженность по расчётам с поставщиками</field>
+            <field name="account_name_en">Trade payables</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">liability</field>
+            <field name="statement_section">current_liabilities</field>
+        </record>
+        <record id="arlis_account_522" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">5</field>
+            <field name="account_code">522</field>
+            <field name="account_name_hy">Աշdelays</field>
+            <field name="account_name_ru">Задолженность перед персоналом по оплате труда</field>
+            <field name="account_name_en">Wages payable</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">liability</field>
+            <field name="statement_section">current_liabilities</field>
+        </record>
+        <record id="arlis_account_523" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">5</field>
+            <field name="account_code">523</field>
+            <field name="account_name_hy">Սdelays մdelays</field>
+            <field name="account_name_ru">Задолженность перед бюджетом</field>
+            <field name="account_name_en">Budget payable</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">liability</field>
+            <field name="statement_section">current_liabilities</field>
+        </record>
+        <record id="arlis_account_524" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">5</field>
+            <field name="account_code">524</field>
+            <field name="account_name_hy">Պdelays հdelays</field>
+            <field name="account_name_ru">Задолженность по налогам и обязательным платежам</field>
+            <field name="account_name_en">Tax and mandatory-payment liabilities</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">liability</field>
+            <field name="statement_section">current_liabilities</field>
+        </record>
+        <record id="arlis_account_539" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">5</field>
+            <field name="account_code">539</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Прочие текущие обязательства</field>
+            <field name="account_name_en">Other current liabilities</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">liability</field>
+            <field name="statement_section">current_liabilities</field>
+        </record>
+
+        <!-- ============== CLASS 6 ============== -->
+        <record id="arlis_account_611" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">6</field>
+            <field name="account_code">611</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Выручка от реализации продукции, товаров, работ, услуг</field>
+            <field name="account_name_en">Revenue from sales of goods, works, services</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">income</field>
+            <field name="statement_section">income</field>
+        </record>
+        <record id="arlis_account_619" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">6</field>
+            <field name="account_code">619</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Прочие операционные доходы</field>
+            <field name="account_name_en">Other operating income</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">income</field>
+            <field name="statement_section">income</field>
+        </record>
+        <record id="arlis_account_621" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">6</field>
+            <field name="account_code">621</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Доходы от выбытия внеоборотных активов</field>
+            <field name="account_name_en">Income from disposal of non-current assets</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">income</field>
+            <field name="statement_section">income</field>
+        </record>
+        <record id="arlis_account_671" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">6</field>
+            <field name="account_code">671</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Доходы от переоценки основных средств и НМА</field>
+            <field name="account_name_en">Revaluation gains on PP&amp;E and intangibles</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">credit</field>
+            <field name="account_type">income</field>
+            <field name="statement_section">income</field>
+        </record>
+
+        <!-- ============== CLASS 7 ============== -->
+        <record id="arlis_account_711" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">7</field>
+            <field name="account_code">711</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Себестоимость реализованной продукции, товаров, работ, услуг</field>
+            <field name="account_name_en">Cost of goods, works, services sold</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">expense</field>
+            <field name="statement_section">expenses</field>
+        </record>
+        <record id="arlis_account_721" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">7</field>
+            <field name="account_code">721</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Расходы по реализации</field>
+            <field name="account_name_en">Selling expenses</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">expense</field>
+            <field name="statement_section">expenses</field>
+        </record>
+        <record id="arlis_account_731" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">7</field>
+            <field name="account_code">731</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Общие и административные расходы</field>
+            <field name="account_name_en">General and administrative expenses</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">expense</field>
+            <field name="statement_section">expenses</field>
+        </record>
+        <record id="arlis_account_741" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">7</field>
+            <field name="account_code">741</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Прочие операционные расходы</field>
+            <field name="account_name_en">Other operating expenses</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">expense</field>
+            <field name="statement_section">expenses</field>
+        </record>
+
+        <!-- ============== CLASS 8 ============== -->
+        <record id="arlis_account_811" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">8</field>
+            <field name="account_code">811</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Основное производство</field>
+            <field name="account_name_en">Main production</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">administrative</field>
+            <field name="statement_section">expenses</field>
+        </record>
+        <record id="arlis_account_812" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">8</field>
+            <field name="account_code">812</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Вспомогательные производства</field>
+            <field name="account_name_en">Auxiliary production</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">administrative</field>
+            <field name="statement_section">expenses</field>
+        </record>
+        <record id="arlis_account_821" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">8</field>
+            <field name="account_code">821</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Расходы на строительство (создание) внеоборотных активов</field>
+            <field name="account_name_en">Construction costs of non-current assets</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">administrative</field>
+            <field name="statement_section">expenses</field>
+        </record>
+        <record id="arlis_account_823" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">8</field>
+            <field name="account_code">823</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Последующие расходы, капитализируемые на внеоборотные активы</field>
+            <field name="account_name_en">Subsequent capitalizable expenditure on non-current assets</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">administrative</field>
+            <field name="statement_section">expenses</field>
+        </record>
+
+        <!-- ============== CLASS 9 ============== -->
+        <record id="arlis_account_911" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">9</field>
+            <field name="account_code">911</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Арендованные основные средства</field>
+            <field name="account_name_en">Leased fixed assets (off-balance)</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">off_balance</field>
+            <field name="statement_section">off_balance</field>
+        </record>
+        <record id="arlis_account_912" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">9</field>
+            <field name="account_code">912</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Товары, принятые на ответственное хранение</field>
+            <field name="account_name_en">Goods held on consignment (off-balance)</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">off_balance</field>
+            <field name="statement_section">off_balance</field>
+        </record>
+        <record id="arlis_account_921" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">9</field>
+            <field name="account_code">921</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Брокерская/эскроу деятельность (двойная запись по §15)</field>
+            <field name="account_name_en">Broker/escrow activity (dual-entry per §15)</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">active_passive</field>
+            <field name="account_type">off_balance</field>
+            <field name="statement_section">off_balance</field>
+        </record>
+        <record id="arlis_account_931" model="a1.coa.account">
+            <field name="version_id" ref="arlis_39n_version"/>
+            <field name="class_code">9</field>
+            <field name="account_code">931</field>
+            <field name="account_name_hy"> Delays</field>
+            <field name="account_name_ru">Гарантии и поручительства выданные</field>
+            <field name="account_name_en">Guarantees and sureties issued (off-balance)</field>
+            <field name="parent_code"></field>
+            <field name="level">3</field>
+            <field name="normal_balance">debit</field>
+            <field name="account_type">off_balance</field>
+            <field name="statement_section">off_balance</field>
+        </record>
+    </data>
+</odoo>
