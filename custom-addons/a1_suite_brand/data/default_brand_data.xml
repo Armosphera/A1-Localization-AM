@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!--
+            favicon: register the A1 favicon as the Odoo asset URL. Done by
+            creating an ir.attachment pointing at the file in the module's
+            static dir. The web controller serves the file via its binary
+            handler.
+        -->
+        <record id="default_favicon_attachment" model="ir.attachment">
+            <field name="name">A1 Favicon</field>
+            <field name="res_model">ir.ui.view</field>
+            <field name="res_id">0</field>
+            <field name="public">True</field>
+            <field name="type">binary</field>
+            <field name="url">/a1_suite_brand/static/src/img/favicon.ico</field>
+        </record>
+
+    </data>
+</odoo>
