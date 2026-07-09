@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://a1suite.local/schemas/legal.source.json",
+  "title": "LegalSource",
+  "description": "Coverage stats for one legal-RAG source (ingestor).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_name", "document_count", "chunk_count", "in_force_count", "last_ingested_at"],
+  "properties": {
+    "source_name": {
+      "type": "string",
+      "enum": [
+        "arlis",
+        "src_tax",
+        "src_customs",
+        "ministry_economy",
+        "export_docs",
+        "national_single_window"
+      ]
+    },
+    "document_count": { "type": "integer", "minimum": 0 },
+    "chunk_count": { "type": "integer", "minimum": 0 },
+    "in_force_count": { "type": "integer", "minimum": 0 },
+    "expired_count": { "type": "integer", "minimum": 0 },
+    "repealed_count": { "type": "integer", "minimum": 0 },
+    "draft_count": { "type": "integer", "minimum": 0 },
+    "last_ingested_at": { "type": "string", "format": "date-time" }
+  }
+}

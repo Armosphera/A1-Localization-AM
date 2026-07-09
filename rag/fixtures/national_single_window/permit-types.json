@@ -1,0 +1,39 @@
+{
+  "document_id": "national-single-window-permit-types",
+  "source_name": "national_single_window",
+  "source_url": "https://nsw.gov.am/permits",
+  "source_type": "procedure",
+  "jurisdiction": "RA",
+  "authority": "National Single Window Coordinating Body",
+  "act_number": "NSW-PT-2026",
+  "title_hy": "Ազգային միասնական պատուհան — Թույլտվությունների տեսակների ցանկ",
+  "title_ru": "Национальное единое окно — Перечень типов разрешений",
+  "title_en": "National Single Window — List of Permit Types",
+  "adopted_date": "2026-01-10",
+  "effective_date": "2026-02-01",
+  "status": "in_force",
+  "version_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "language": "mixed",
+  "topic_tags": ["single-window", "permits", "procedure"],
+  "export_tags": ["import-permit", "export-permit"],
+  "business_function_tags": ["licensing", "permits"],
+  "sector_tags": ["cross-sector"],
+  "retrieved_at": "2026-07-09T10:00:00.000Z",
+  "content_sections": [
+    {
+      "article_number": "1",
+      "section_title": "Ընդհանուր դրույթներ",
+      "text": "Ազգային միասնական պատուհանի համակարգը տրամադրում է միասնական մուտք դեպի պետական ծառայություններ՝ կապված արտաքին առևտրի գործարքների հետ: Համակարգը ներառում է թույլտվությունների, լիցենզիաների և հավաստագրերի տրամադրման ընթացակարգեր:"
+    },
+    {
+      "article_number": "2",
+      "section_title": "Թույլտվությունների հիմնական տեսակները",
+      "text": "Համակարգի շրջանակներում տրամադրվող հիմնական թույլտվությունների տեսակներն են. (ա) արտահանման լիցենզիա (սահմանափակ ցանկով ապրանքների համար), (բ) ներմուծման լիցենզիա, (գ) սանիտարական վկայական, (դ) ֆիտոսանիտարական վկայական, (ե) որակի հավաստագիր, (զ) ծագման վկայագիր, (է) մաքսային բroкер ծառայություն:"
+    },
+    {
+      "article_number": "3",
+      "section_title": "Դիմումի ընթացակարգը",
+      "text": "Թույլտվության ստացման համար անհրաժեշտ է ներկայացնել դիմում էլեկտրոնային հարթակի միջոցով: Դիմումի քննարկման ժամկետը կախված է թույլտվության տեսակից և տևում է 3-ից 30 աշխատանքային օր:"
+    }
+  ]
+}

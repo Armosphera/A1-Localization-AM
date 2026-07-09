@@ -1,0 +1,39 @@
+{
+  "document_id": "src-customs-eaeu-excerpt",
+  "source_name": "src_customs",
+  "source_url": "https://www.petekamutner.am/Content.aspx?itn=EAEU-CUST-2025",
+  "source_type": "procedure",
+  "jurisdiction": "RA",
+  "authority": "State Revenue Committee of the Republic of Armenia (Customs Department)",
+  "act_number": "EAEU-CUST-2025-EX",
+  "title_hy": "ԵԱՏՄ մաքսային օրենսգրքի հատված — Արտահանման մաքսատուրքերի կիրառումը գյուղատնտեսական ապրանքների համար",
+  "title_ru": "Выдержка из Таможенного кодекса ЕАЭС — Применение экспортных таможенных пошлин на сельскохозяйственную продукцию",
+  "title_en": "EAEU Customs Code Excerpt — Application of Export Customs Duties on Agricultural Products",
+  "adopted_date": "2025-06-01",
+  "effective_date": "2025-07-01",
+  "status": "in_force",
+  "version_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "language": "mixed",
+  "topic_tags": ["customs", "eaeu", "export-duty", "agriculture"],
+  "export_tags": ["eaeu-export", "agricultural-export"],
+  "business_function_tags": ["customs", "export-compliance"],
+  "sector_tags": ["agriculture", "food-processing"],
+  "retrieved_at": "2026-07-09T10:00:00.000Z",
+  "content_sections": [
+    {
+      "article_number": "47",
+      "section_title": "Արտահանման մաքսատուրքերի կիրառման ընդհանուր կանոնները",
+      "text": "Արտահանման մաքսատուրքերը ԵԱՏՄ շրջանակներում կիրառվում են համաձայն ԵԱՏՄ Մաքսային օրենսգրքի և Հայաստանի Հանրապետության կառավարության որոշումների: Որոշ գյուղատնտեսական ապրանքների համար կարող են կիրառվել սեզոնային մաքսատուրքեր:"
+    },
+    {
+      "article_number": "48",
+      "section_title": "Մեղրի արտահանումը",
+      "text": "Բնական մեղրի արտահանումը ԵԱՏՄ անդամ պետություններ (Ռուսաստանի Դաշնություն, Բելառուսի Հանրապետություն, Ղազախստանի Հանրապետություն, Ղրղզստանի Հանրապետություն) իրականացվում է առանց մաքսատուրքի, պայմանով, որ ապրանքը ուղեկցվում է որակի սերտիֆիկատով և անասնաբուժական տեստավորման արդյունքներով: Որակի սերտիֆիկատը տրամադրվում է Հայաստանի Հանրապետության Սննդամթերքի անվտանգության տեսչության կողմից:"
+    },
+    {
+      "article_number": "49",
+      "section_title": "Գինու արտահանումը ԵՄ երկրներ",
+      "text": "Գինու արտահանումը Եվրոպական Միության երկրներ պահանջում է GSP+ կարգավիճակի շրջանակներում արտոնյալ մաքսատուրքերի կիրառում: Անհրաժեշտ է ներկայացնել ծագման վկայագիր (EORI համակարգով), որակի սերտիֆիկատ և խմիչքի արտադրանքի համապատասխանության հայտարարություն:"
+    }
+  ]
+}
