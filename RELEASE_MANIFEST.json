@@ -1,0 +1,963 @@
+{
+  "project": "A1 Suite by Odoo",
+  "version": "0.5",
+  "generated_at": "2026-07-09T16:47:21Z",
+  "file_count": 191,
+  "files": [
+    {
+      "path": ".env.example",
+      "size": 1033,
+      "sha256": "28d6fd27fe2a0d37fd2801f0fc1c1e5389369e5c617d73f0cdc319854bab96fd"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "size": 296,
+      "sha256": "d24c070b48b1b4d9e8fbf63e9776a5eb1ad70ef60c77b6dee1b7c9e4ddecfef1"
+    },
+    {
+      "path": ".gitignore",
+      "size": 317,
+      "sha256": "1a203b948ca0677c4ae1a51888046d577e75f475b15b494437d263d95e6e5996"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "size": 4010,
+      "sha256": "116f02b39cdca79bb8325bf1e899c4fb2a27ae2c9b16f7677b1efac5b3bc615d"
+    },
+    {
+      "path": "README.md",
+      "size": 4967,
+      "sha256": "497d939f69406648d12e3318319a87cb8f90363b3c4715b9964c0f72ffedfd97"
+    },
+    {
+      "path": "addons_a1/a1_armsoft_import/__init__.py",
+      "size": 43,
+      "sha256": "d17369c444e015d571143130d373bca0bdcdb534a4df07be1c4656dac3cacc85"
+    },
+    {
+      "path": "addons_a1/a1_armsoft_import/__manifest__.py",
+      "size": 538,
+      "sha256": "b044aef84ffe9fa9ef42660d213f25d5d34d8bb9a3cbe83d6f65d3af4abe72be"
+    },
+    {
+      "path": "addons_a1/a1_armsoft_import/models/__init__.py",
+      "size": 27,
+      "sha256": "43f2d148d6e90687a742c6118fc312bfed87051a214c43daad571b40b3cf32da"
+    },
+    {
+      "path": "addons_a1/a1_armsoft_import/models/import_batch.py",
+      "size": 7081,
+      "sha256": "14194254012dda085de2cb427ae933ac7dcff0aeae62577e32535843ba00c6fd"
+    },
+    {
+      "path": "addons_a1/a1_armsoft_import/security/ir.model.access.csv",
+      "size": 1017,
+      "sha256": "698588e19402aaa75c4b44b4a8f28c886dcf2f1c44b70ec1f4fce944b14a6f60"
+    },
+    {
+      "path": "addons_a1/a1_armsoft_import/views/import_views.xml",
+      "size": 3260,
+      "sha256": "8ba1f234e464e81f67c76f421786b0dcf1fe1045d9f553548d1f04312fd23ffa"
+    },
+    {
+      "path": "addons_a1/a1_armsoft_import/views/import_wizard_views.xml",
+      "size": 1611,
+      "sha256": "659d5b43cd69f5f46aeb581929994129bb8fa8ca33d61e17cc932cfb7646a062"
+    },
+    {
+      "path": "addons_a1/a1_armsoft_import/wizards/__init__.py",
+      "size": 28,
+      "sha256": "a609e4863d0aa6dc2d16734e17800ae374f5f6401b96a5629140947b542b3c46"
+    },
+    {
+      "path": "addons_a1/a1_armsoft_import/wizards/import_wizard.py",
+      "size": 9780,
+      "sha256": "b4d4db20f1875e35cd547d5d621cdfe23fbfabeed36a1a84789cf57a5ec5587c"
+    },
+    {
+      "path": "addons_a1/a1_armsoft_import/wizards/import_wizard_views.xml",
+      "size": 1611,
+      "sha256": "659d5b43cd69f5f46aeb581929994129bb8fa8ca33d61e17cc932cfb7646a062"
+    },
+    {
+      "path": "addons_a1/a1_base_branding/README.md",
+      "size": 48,
+      "sha256": "49120332da7a56e8fe865e75a9f441fa204c8b94a51c2ebed11a9878ce19ec0a"
+    },
+    {
+      "path": "addons_a1/a1_base_branding/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "addons_a1/a1_base_branding/__manifest__.py",
+      "size": 359,
+      "sha256": "eb15d74393261a379c34ff81cc270e29a168fda06753b328c1402d292df2c188"
+    },
+    {
+      "path": "addons_a1/a1_finance_reporting_readonly/__init__.py",
+      "size": 21,
+      "sha256": "5fd10918e1361ad65b4b41bcd8fb525e659267f47c8c4334ae52530e58908e9e"
+    },
+    {
+      "path": "addons_a1/a1_finance_reporting_readonly/__manifest__.py",
+      "size": 502,
+      "sha256": "89bf9087a07bb10c47deecdccec6e2d78fcbb3e83d9faddea8e4b8b200005813"
+    },
+    {
+      "path": "addons_a1/a1_finance_reporting_readonly/models/__init__.py",
+      "size": 21,
+      "sha256": "25d3d23959dc76734eb613b55dc768ab00e55cc47c7342ad62c406d845c6ce7e"
+    },
+    {
+      "path": "addons_a1/a1_finance_reporting_readonly/models/ledger.py",
+      "size": 2848,
+      "sha256": "9dc193c1e8135cb6047aa5f0427038199f411693d3169c32a64320e9b85296fc"
+    },
+    {
+      "path": "addons_a1/a1_finance_reporting_readonly/security/ir.model.access.csv",
+      "size": 303,
+      "sha256": "2e93ee6586c2e89bd3052b6de732b75cc5fa21815424ff36a1b9866d51981b37"
+    },
+    {
+      "path": "addons_a1/a1_finance_reporting_readonly/views/reporting_views.xml",
+      "size": 1285,
+      "sha256": "a82604600f9a9eeb218bab0b1f9608a2f6b31d51cc07bf4e7f342bb6348da214"
+    },
+    {
+      "path": "addons_a1/a1_hy_translation_pack/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "addons_a1/a1_hy_translation_pack/__manifest__.py",
+      "size": 372,
+      "sha256": "5d3a92e2ce048b48e10e797bf2d069fdccb2064a3e11be5c8d0ed9bb1334f105"
+    },
+    {
+      "path": "addons_a1/a1_hy_translation_pack/i18n/hy.po",
+      "size": 697,
+      "sha256": "4722de5a4523cf5003a5295a4ec95702fb6cbd44b2cb9e4c6082b4ec39fd9fbe"
+    },
+    {
+      "path": "addons_a1/a1_hy_translation_pack/i18n/hy_AM.po",
+      "size": 270,
+      "sha256": "db94ae3a2cf9fcdff2673bfa531b49f3167b3d6d8594758727949c59a01c98f9"
+    },
+    {
+      "path": "addons_a1/a1_l10n_am/README.md",
+      "size": 42,
+      "sha256": "ecdc306c91b09fa1ebed9f60d3bf69be41f7f1a119d185dce39fa56b5574e476"
+    },
+    {
+      "path": "addons_a1/a1_l10n_am/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "addons_a1/a1_l10n_am/__manifest__.py",
+      "size": 385,
+      "sha256": "90821951008f9e849a405d0650ddc9aad11ac0b22829951753d488a74be7a8aa"
+    },
+    {
+      "path": "addons_a1/a1_l10n_am_coa_reference/__init__.py",
+      "size": 21,
+      "sha256": "5fd10918e1361ad65b4b41bcd8fb525e659267f47c8c4334ae52530e58908e9e"
+    },
+    {
+      "path": "addons_a1/a1_l10n_am_coa_reference/__manifest__.py",
+      "size": 507,
+      "sha256": "e25ebb00b008bb4bfdc92c6a7c1111e6ea461c936e20cb9887228949e5700de2"
+    },
+    {
+      "path": "addons_a1/a1_l10n_am_coa_reference/data/coa_classes.csv",
+      "size": 1744,
+      "sha256": "6d4c5e7dc63235df4244e7661fe9c7ac13c7fb24f64df3ba3950851e1b65c62f"
+    },
+    {
+      "path": "addons_a1/a1_l10n_am_coa_reference/data/coa_source.xml",
+      "size": 1365,
+      "sha256": "ebafda136d83f0a34d5051b75c6a9ad61470c38150e97e49a2faae445980d1af"
+    },
+    {
+      "path": "addons_a1/a1_l10n_am_coa_reference/models/__init__.py",
+      "size": 18,
+      "sha256": "edca05c821a10147d9a56f0d1b0a23c77cb0e1a3c77b61e5fc34e42c8759e752"
+    },
+    {
+      "path": "addons_a1/a1_l10n_am_coa_reference/models/coa.py",
+      "size": 4167,
+      "sha256": "6396cae25d3f140c6e5312262d30ddff5fcb6a8e141e5167cfc6810beeefa1ea"
+    },
+    {
+      "path": "addons_a1/a1_l10n_am_coa_reference/security/ir.model.access.csv",
+      "size": 823,
+      "sha256": "ee24e0f63cb0ff47cb008e16152f579f91e79d16439eb6159f6fbd226b21ba87"
+    },
+    {
+      "path": "addons_a1/a1_l10n_am_coa_reference/views/coa_views.xml",
+      "size": 1104,
+      "sha256": "f3e92e7b765a333d63e4902b9c8a1eda6eff7d95eec9cc7c1e7f809386e2e9dc"
+    },
+    {
+      "path": "addons_a1/a1_legacy_bridge/__init__.py",
+      "size": 21,
+      "sha256": "5fd10918e1361ad65b4b41bcd8fb525e659267f47c8c4334ae52530e58908e9e"
+    },
+    {
+      "path": "addons_a1/a1_legacy_bridge/__manifest__.py",
+      "size": 442,
+      "sha256": "879405452091eb44a76359c3ae0beab10d01f01537052e4b6c3cfbc2e44a3e85"
+    },
+    {
+      "path": "addons_a1/a1_legacy_bridge/models/__init__.py",
+      "size": 29,
+      "sha256": "873d254761c8225361891b39ce3419358e1f266decf46a696b38d56c169fa98b"
+    },
+    {
+      "path": "addons_a1/a1_legacy_bridge/models/staging_record.py",
+      "size": 8378,
+      "sha256": "e809f4eaf3c28edd5c3f986a9511a502055bafd8cf899df878fee0ffcf312141"
+    },
+    {
+      "path": "addons_a1/a1_legacy_bridge/security/ir.model.access.csv",
+      "size": 553,
+      "sha256": "f3b1981032af6a1953d7d8d90e287a5af5bc63e182280e3d5449902789da29e5"
+    },
+    {
+      "path": "addons_a1/a1_legacy_bridge/views/staging_views.xml",
+      "size": 3786,
+      "sha256": "9ec711c73263327d3b708763c144cfb8ce0cebc135f1fc697aef589a0424fd40"
+    },
+    {
+      "path": "addons_a1/a1_security_lockdown/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "addons_a1/a1_security_lockdown/__manifest__.py",
+      "size": 494,
+      "sha256": "7ef4f6bf9fc5567492e5372e54d08d66ba7d9308916a2cf355626941b4a3b29f"
+    },
+    {
+      "path": "addons_a1/a1_security_lockdown/security/a1_groups.xml",
+      "size": 633,
+      "sha256": "216a86c6922b83718d86af80b6f5dea835a3d36e7af775177e2d25f2e108610c"
+    },
+    {
+      "path": "addons_a1/a1_security_lockdown/security/ir.model.access.csv",
+      "size": 77,
+      "sha256": "feb4a952d89d43dd7b0134de9536e5c06769e3985d37e68808af4abbcefbc733"
+    },
+    {
+      "path": "addons_oca/README.md",
+      "size": 338,
+      "sha256": "d41d1004099f69666ff4365dc5bef42698944abc59c6ce1491985517593e24d8"
+    },
+    {
+      "path": "addons_oca/pins.yml.example",
+      "size": 710,
+      "sha256": "26dc7f174dd20f996672b2c73cdb5f0f7a2ef378c8d0fde5f93327fa4732354f"
+    },
+    {
+      "path": "clients/odoo_json2/README.md",
+      "size": 404,
+      "sha256": "df7c54b299d96a6f51105a3e4ecaf81a02f75245969abb5a98669134470ad0ef"
+    },
+    {
+      "path": "clients/odoo_json2/__init__.py",
+      "size": 148,
+      "sha256": "f69c797d29e116df1cb8d65c3a7a1c33ffca9b08ee5c720daff49bc0742db00e"
+    },
+    {
+      "path": "clients/odoo_json2/odoo_json2_client.py",
+      "size": 3132,
+      "sha256": "a7c17ea17da155c9ac4a88b55860e2b9d523c6f89fe548fd6996048916f543e8"
+    },
+    {
+      "path": "data/discovery/README.md",
+      "size": 293,
+      "sha256": "0a737818e45f2ea97ab07c5b46fc777c1b232da0b5601eeb400efe8eac4b2017"
+    },
+    {
+      "path": "data/discovery/local/.gitkeep",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/discovery/templates/legacy_field_map_template.csv",
+      "size": 142,
+      "sha256": "ea1e81ede01104019547b570198afe7530474ba08f941097c104d13abd5ef97b"
+    },
+    {
+      "path": "data/processed/arlis_39n_excerpt_accounts.csv",
+      "size": 6003,
+      "sha256": "5e3f1965459b9d18733db29581342205b20073c5cacc593d0453c845a8a535ad"
+    },
+    {
+      "path": "data/processed/arlis_39n_excerpt_accounts.json",
+      "size": 18894,
+      "sha256": "6fc5ac88c20097b3111e9189feac0ee09ebe407139e7618f7f0dbdf844b3e3d1"
+    },
+    {
+      "path": "data/review/arlis_39n_coa_review_template.csv",
+      "size": 673,
+      "sha256": "ab9bc054146119e0884bf1068ffb257acb1853be0768dd1421cd2284d72801f8"
+    },
+    {
+      "path": "data/staging/README.md",
+      "size": 155,
+      "sha256": "0e1244acf6dc20fae8f2be651f6070e0f557c5ef4629bb2e89449d58875aaae5"
+    },
+    {
+      "path": "data/staging/templates/.gitkeep",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docker-compose.yml",
+      "size": 1012,
+      "sha256": "d44ac04b53331a40ca0167c87c87867380fb2f7085dce5e338fbb5868e4e994f"
+    },
+    {
+      "path": "docs/approved_scope.md",
+      "size": 1451,
+      "sha256": "70bcbe4bd63641b6f3b8d3f3c9324875e6d841d2fa4b1dfec4e7343c1fdfdc50"
+    },
+    {
+      "path": "docs/architecture.md",
+      "size": 1245,
+      "sha256": "64fd487ec73f4b31e9c7045e3735c7f2e99c516b9121dbe048daf6803865828d"
+    },
+    {
+      "path": "docs/armenian_coa.md",
+      "size": 1249,
+      "sha256": "297ecc70ae9af99f5e3e866424a7f2f714e8367e0a680ac35617c33a343ff868"
+    },
+    {
+      "path": "docs/armenian_translation_audit.md",
+      "size": 4683,
+      "sha256": "77cea5d91e137522c710f467bbab84dd597503de9f0a8f0d9752768f25527d52"
+    },
+    {
+      "path": "docs/armenian_translation_plan.md",
+      "size": 1036,
+      "sha256": "db97d48d861a5b13591e54b1795642d870f35330d7ac5f6041d0189e020922df"
+    },
+    {
+      "path": "docs/armsoft_daily_journal_format.md",
+      "size": 1768,
+      "sha256": "77ce576e2a055d425cfc5691279a662acdd987c3c902857bdd3157cd843bc8ae"
+    },
+    {
+      "path": "docs/armsoft_import_only_finance.md",
+      "size": 1112,
+      "sha256": "964595b3a490bb8d741a9e04de0ba9c576d447fad4c1bd3880ae6f143eaa9115"
+    },
+    {
+      "path": "docs/branding_assets_audit.md",
+      "size": 929,
+      "sha256": "56b1053fb9c35e362bd3e285217ab9498143cb7e255375a74b5f78a3550f22cb"
+    },
+    {
+      "path": "docs/coa_extraction_spec.md",
+      "size": 4195,
+      "sha256": "b5920a7e4c9330b3bc2c80849aa8ef586a6d2c01beab55f10937f30a966ecccb"
+    },
+    {
+      "path": "docs/coa_review_workflow_v0.4.md",
+      "size": 1184,
+      "sha256": "bff807543802f3e490f214c91f6282dd403e69212c5f6241e63dbb06d627cd29"
+    },
+    {
+      "path": "docs/deliverable_002_research_and_specs.md",
+      "size": 2814,
+      "sha256": "f3ab661ebd084656ea758a397e5a68a5e24c3b867ae212570d6edd2899ce307c"
+    },
+    {
+      "path": "docs/deliverable_003_core_pipeline.md",
+      "size": 2539,
+      "sha256": "8508bf8166c0db39798f6cab0473e3833d3f2ed0e473ab3313600c0d887b9029"
+    },
+    {
+      "path": "docs/deliverable_003_offline_validation_and_safe_adapters.md",
+      "size": 3871,
+      "sha256": "4df3ee2e0bb5bfb304b1a88edd9cbdf82d3dd7fbe6aa7c823893ebc25b5fa58e"
+    },
+    {
+      "path": "docs/deliverable_004_multiformat_and_staging.md",
+      "size": 1332,
+      "sha256": "3430802b25f32d78d0b94922861faeb20dc4b5d77c61f498ff0cee35083c1444"
+    },
+    {
+      "path": "docs/deliverable_005_supervised_lan_discovery_and_staging_uat.md",
+      "size": 2903,
+      "sha256": "75323629be1d171a11ac0c44da15f10a343ad31409aae319be65625300379b12"
+    },
+    {
+      "path": "docs/deployment.md",
+      "size": 644,
+      "sha256": "ac4dabe7348bd2b024fc997337eb2182f40ea8b65f0f22b9561c35acb97dda5f"
+    },
+    {
+      "path": "docs/finance_import_data_contract.md",
+      "size": 4283,
+      "sha256": "36e46db576dcfb15aaedd1e52c954b92eba82f6fd9a0f4f25a006dff715bb91b"
+    },
+    {
+      "path": "docs/integration_flow_v0_3.md",
+      "size": 1399,
+      "sha256": "be75598e94b1f7d978d7545c0c6263fb6e1f6f5276c4b0054ff2933dddcefb67"
+    },
+    {
+      "path": "docs/legacy_erp_mcp.md",
+      "size": 4861,
+      "sha256": "020605e788aa548115f5421b562dc2d55c5331a252d896d032d0a7bafcca1f9c"
+    },
+    {
+      "path": "docs/legacy_erp_mcp_discovery_checklist.md",
+      "size": 2970,
+      "sha256": "a3adfcf65d4bd968ce0ec23d5541179d88812f86e991da72d7652dba26afd55d"
+    },
+    {
+      "path": "docs/legacy_field_mapping_spec.md",
+      "size": 1289,
+      "sha256": "31c1e99b45883bba85908af91d0818b5a3f9023e10210f1e78cc9eb2c4cf5430"
+    },
+    {
+      "path": "docs/legal_rag_mcp.md",
+      "size": 2324,
+      "sha256": "90a87b825eeb1835cc7979c1dcdcd9be2d7564d1a1f88adb4e54e0b0b6e0ad3a"
+    },
+    {
+      "path": "docs/local_discovery_runbook_v0.4.md",
+      "size": 2255,
+      "sha256": "5690c9882d43cce9ef9073c239bfb8b721a0dc49446a80efe906d97a3c44e28b"
+    },
+    {
+      "path": "docs/local_discovery_runbook_v0.5.md",
+      "size": 2584,
+      "sha256": "c4f67d42c084c15910f852401e6e009ec91b10e97e16be0d55ece802b8b4ce92"
+    },
+    {
+      "path": "docs/mcp_security_threat_model.md",
+      "size": 1667,
+      "sha256": "42a10b3ee93e7489066fa6a9ab7aaf3cd40a240785208f35030400a03fde1fd0"
+    },
+    {
+      "path": "docs/next_deliverable_004_plan.md",
+      "size": 2867,
+      "sha256": "67c3b6c9d04abcb794f50987ffc9b0d317783deeaca06fc63778073c53540eeb"
+    },
+    {
+      "path": "docs/oca_parity_matrix.md",
+      "size": 5534,
+      "sha256": "ba27333bb4210d4edb13b2759ceaef9f7d3cbbcbe555b2133c8ae27b661b258b"
+    },
+    {
+      "path": "docs/odoo_json2_integration.md",
+      "size": 1441,
+      "sha256": "5e723f81ae8d7312669f48457324be4977c85bcbb8e55d2967f95a3acc7d656d"
+    },
+    {
+      "path": "docs/odoo_staging_uat_runbook_v0.5.md",
+      "size": 1526,
+      "sha256": "f11bd461d6af8768ca9aac5537c7ad89d642eae54e1d59b99a84e95496480069"
+    },
+    {
+      "path": "docs/project_goal_prompt_codex_5_6.md",
+      "size": 8327,
+      "sha256": "2a0ecd1b6ef7bc50b19eeca90ec242da7943965cbcc01fbce3c76f05e93980c8"
+    },
+    {
+      "path": "docs/release_notes_v0.3.md",
+      "size": 1540,
+      "sha256": "20d792f37fe2e869f1638326d8cb8f4e57253e7528aad7ac67bbbdc94d2dbc75"
+    },
+    {
+      "path": "docs/release_notes_v0.4.md",
+      "size": 752,
+      "sha256": "5f11af4e4706d0897ca87dc2c173d63e8ff4fec18cd1360b4edf9914c9a01928"
+    },
+    {
+      "path": "docs/release_notes_v0.5.md",
+      "size": 883,
+      "sha256": "ea1e95881441940e6301ee40b95acecf39e3e410d8fd4db5e69e390ffaff5635"
+    },
+    {
+      "path": "docs/security.md",
+      "size": 727,
+      "sha256": "adef4d65b1faccfb468bf2e47343ecfc08c715841e9647e8bc2a124392eb8556"
+    },
+    {
+      "path": "docs/sources.md",
+      "size": 2436,
+      "sha256": "3063802d24b364349dfef460b803325380e6a2b68fbd5bb7b952933ffe318a2b"
+    },
+    {
+      "path": "docs/uat_test_plan_v0.3.md",
+      "size": 1599,
+      "sha256": "6701d5fe2d82a59e42986b5be0995b69e707aba145a6bff80adae08a8389d514"
+    },
+    {
+      "path": "libs/a1_finance_import/README.md",
+      "size": 683,
+      "sha256": "9cb9c674a39bf08d28367209f0ab3b616b453a5bf3baae2e36991f8a738ae268"
+    },
+    {
+      "path": "libs/a1_finance_import/a1_finance_import/__init__.py",
+      "size": 796,
+      "sha256": "75e1c61916b73567c9e223b2caef9b69274a962aa97308de1b68e89bd93ce232"
+    },
+    {
+      "path": "libs/a1_finance_import/a1_finance_import/cli.py",
+      "size": 2032,
+      "sha256": "621a6963d8f7ef856abc44ebe43542570d3dcc36688477644f603043da484809"
+    },
+    {
+      "path": "libs/a1_finance_import/a1_finance_import/models.py",
+      "size": 2836,
+      "sha256": "787c5dc1f58e9532bae524710c64f9e4ba6c8c088b38e115e87d3c3297447fa1"
+    },
+    {
+      "path": "libs/a1_finance_import/a1_finance_import/parser.py",
+      "size": 11926,
+      "sha256": "822cf36fde8fb3119cfac9dbe850768edfcbdfbc7bec5c6833c18a3f49ef6891"
+    },
+    {
+      "path": "libs/a1_finance_import/a1_finance_import/validator.py",
+      "size": 3861,
+      "sha256": "cec5f4a4c602ac2e9053c63aedb64101f20df21d86c58d28a8fe98efde73f75d"
+    },
+    {
+      "path": "libs/a1_legacy_discovery/a1_legacy_discovery/__init__.py",
+      "size": 266,
+      "sha256": "9bc218eea8cd590dea1f86d182e37d523f53baf909cd4f41097588696e54868d"
+    },
+    {
+      "path": "libs/a1_legacy_discovery/a1_legacy_discovery/html_probe.py",
+      "size": 7267,
+      "sha256": "fd9b62c0cc3eb677b936dd7fb733e1b34985324189d635b46bfc3d4a3a3da33f"
+    },
+    {
+      "path": "libs/a1_legacy_discovery/a1_legacy_discovery/redaction.py",
+      "size": 2898,
+      "sha256": "2e8ef7340ac8b5b1091adee3da1f483d18f1316bae2a83f45b9ae0ba870f3553"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/README.md",
+      "size": 355,
+      "sha256": "565307e3d39b86fba33a5a9b87ee1fea150e7d2615c95e02e81a551a82a4d765"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/package.json",
+      "size": 499,
+      "sha256": "fef0d6817161d996f3aa39957edd281e1d9ed595c7abb7c58e823f859d5ccd39"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/src/OdooJson2Client.ts",
+      "size": 2013,
+      "sha256": "48e7ae5ba85d8fb6ad0b8ad01b81c67a49b1ff4b34b25f07792d763e9c398ded"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/src/adapters/AspNetWebFormsAdapter.ts",
+      "size": 6294,
+      "sha256": "89091f577c1f23507fe491bea25508defd61ad9524d97c88c111bad42ef7c469"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/src/adapters/LegacyAdapter.ts",
+      "size": 862,
+      "sha256": "1e5fed1992945b34b6d213ce17b38cc2c0129c0d7fe70d54f51902877e52661b"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/src/adapters/MockAdapter.ts",
+      "size": 2524,
+      "sha256": "70c7c81e271bef5371f0eda532b7c27f5b32118a6521aae73301428384a50f02"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/src/adapters/factory.ts",
+      "size": 786,
+      "sha256": "69ea58eceed9513679da7ad702bcf8f47cfc1b69f25ae5ebd39334a1c7e53084"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/src/audit.ts",
+      "size": 1214,
+      "sha256": "9af84efd885f6fc5d5eeff0df26d080d2d4ea5e5d150276743c8f36162bedbbf"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/src/config.ts",
+      "size": 2700,
+      "sha256": "aed63e4967fd7e4406fddcaeef661897ab452107537e7e058bfbe97546878036"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/src/index.ts",
+      "size": 5163,
+      "sha256": "d779223ab1d68265dbdb064066f93e2aecde1b1e66946576cbc56665d58f884b"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/src/security/approval.ts",
+      "size": 1276,
+      "sha256": "672cbcca5f53b99265bd3ffaa346536974a229d9ee792a3870eda5ebe64071d6"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/src/security/redaction.ts",
+      "size": 954,
+      "sha256": "0ebcc74761dfa767b483e6af8ac47a154ad1a798101566400793bb3fbb94ec0f"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/src/staging.ts",
+      "size": 484,
+      "sha256": "a49940d8ffea1d1e11a5f73c3ef59d417c9c39ac61cd63e11e21a6676f631959"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/tests/aspnet_adapter.test.ts",
+      "size": 1094,
+      "sha256": "bedbc6defcfaa906f302cded3125cd509218464ed721e5801f25a4f981134502"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/tests/config.test.ts",
+      "size": 883,
+      "sha256": "1ecebb748a68fe5716b202e4a9859058e42d21fa4aacde9f0a73388a985594bf"
+    },
+    {
+      "path": "mcp/a1-legacy-erp-mcp/tsconfig.json",
+      "size": 306,
+      "sha256": "90dda413f69fe1c307b4c1c7345149b6769e2cf20d98f993b8be9f38ae407b4e"
+    },
+    {
+      "path": "mcp/a1-legal-rag-mcp/README.md",
+      "size": 282,
+      "sha256": "0ec5151bc29c21e3036c896887da5a36e2e5f591581e19b92fe9eaf2b9c33c36"
+    },
+    {
+      "path": "mcp/a1-legal-rag-mcp/package.json",
+      "size": 498,
+      "sha256": "4c92c7cc3f074104b96aa4bbefed78b005ffd1512ab46aca65a4ef89b86563c0"
+    },
+    {
+      "path": "mcp/a1-legal-rag-mcp/src/index.ts",
+      "size": 3599,
+      "sha256": "464047bb07d999bcf5bb35999965b8d7469265f25cb5322d1ab3fee3f4ed37e3"
+    },
+    {
+      "path": "mcp/a1-legal-rag-mcp/src/policy.ts",
+      "size": 506,
+      "sha256": "3a5bff9a8117d1bd2ab021cedd2e41441799e52014cb3be26d1bd553364e63a2"
+    },
+    {
+      "path": "mcp/a1-legal-rag-mcp/src/sources.ts",
+      "size": 1798,
+      "sha256": "9470f494698499d846fb262aca973df0e66c6425155d30ca02ed8ce19a75ab2a"
+    },
+    {
+      "path": "mcp/a1-legal-rag-mcp/src/store/LegalStore.ts",
+      "size": 4396,
+      "sha256": "3e050e3e4f3851b198b82e752b727fcb829a8c606d80cfbb17957b48ee8e1f7f"
+    },
+    {
+      "path": "mcp/a1-legal-rag-mcp/tests/citation.test.ts",
+      "size": 287,
+      "sha256": "f4a40e7da7d307cb0b549062db0500dcb1c3a0045879c15a0e704ca25246b98f"
+    },
+    {
+      "path": "mcp/a1-legal-rag-mcp/tests/store.test.ts",
+      "size": 559,
+      "sha256": "e24473c6ca01fe22f37cec6cf276603cce06795ddfa1323ca3e706f1a398938e"
+    },
+    {
+      "path": "mcp/a1-legal-rag-mcp/tsconfig.json",
+      "size": 306,
+      "sha256": "90dda413f69fe1c307b4c1c7345149b6769e2cf20d98f993b8be9f38ae407b4e"
+    },
+    {
+      "path": "packaging/odoo/odoo.conf",
+      "size": 314,
+      "sha256": "86204b6b4c6eb5aef8a2f72677d5fbe4e7877944e2eff9da838bcc964d994edb"
+    },
+    {
+      "path": "rag/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rag/engine/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rag/engine/legal_rag_engine.py",
+      "size": 5499,
+      "sha256": "5583d5c99febed6a3009bdb495531d5c4fc23d2bd603f4e40da3d3df9517a5f3"
+    },
+    {
+      "path": "rag/fixtures/initial_legal_fixture.json",
+      "size": 2075,
+      "sha256": "c7732ec3d808298ef08d722871f44d0368502fec32709710bf2a4a745f4dfbc2"
+    },
+    {
+      "path": "rag/ingestors/arlis/README.md",
+      "size": 441,
+      "sha256": "ef1a68a678497227082fc9e92f205500bb0e5de41e8b5558e2760482cda3f150"
+    },
+    {
+      "path": "rag/ingestors/export_docs/README.md",
+      "size": 102,
+      "sha256": "4e2b6ede635c16371eecf3f4970467d1a1487c3db2edb33c4c372af00315475e"
+    },
+    {
+      "path": "rag/ingestors/ministry_economy/README.md",
+      "size": 101,
+      "sha256": "0f569acd6aa5b255e585378c03dfa7b6e2408c9aba4ed0b4eb86aa2f45c1702c"
+    },
+    {
+      "path": "rag/ingestors/src_customs/README.md",
+      "size": 92,
+      "sha256": "69038ed4562655814d5e7a00c882150f589478ba72b25d8c584332e04693792a"
+    },
+    {
+      "path": "rag/ingestors/src_tax/README.md",
+      "size": 84,
+      "sha256": "b14c18e34b17c429f5e797b7aa903a36a7f5393e7384036351e76675156aa307"
+    },
+    {
+      "path": "rag/schemas/legal_document.schema.json",
+      "size": 1432,
+      "sha256": "8ec1cc561d947744d2ebf45792b0be49e5a0e30bc6b8f02a8d795897819c0a20"
+    },
+    {
+      "path": "rag/schemas/legal_rag_postgres.sql",
+      "size": 2771,
+      "sha256": "c503da20cd9a33beefc211eb55c704d9e3eec2ee4820a46c27984fb64a70cd3f"
+    },
+    {
+      "path": "rag/sources/initial_legal_sources.yaml",
+      "size": 1879,
+      "sha256": "aa66625b6642cc805a4e25b532c5433666eff33607eb7840de4d297d2185ac39"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 184,
+      "sha256": "e571e53faa4afc5b6aa423523b622816162a9bb57db339aa96f885a50a74f868"
+    },
+    {
+      "path": "scripts/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "scripts/backup.sh",
+      "size": 198,
+      "sha256": "67dc9c9d5fa6d7866c19878fef3dc8b5e47f5d5f39e4b9d89c6ffc7e1985b62c"
+    },
+    {
+      "path": "scripts/build.sh",
+      "size": 296,
+      "sha256": "d4129542fe8195218089bd5171295ed7a0a3e102838a1f3fa14fd8d01f1c0ca7"
+    },
+    {
+      "path": "scripts/build_odoo_staging_payload.py",
+      "size": 2821,
+      "sha256": "00b415be27ea0a376e64c9deec5a52efa61b3de3b06e9cbfba909f27c09c3359"
+    },
+    {
+      "path": "scripts/build_release_manifest.py",
+      "size": 1953,
+      "sha256": "281d049743d9c2980002f8ef0f45ade0e737382265ed0998b4a8dfe89581590a"
+    },
+    {
+      "path": "scripts/check_no_secrets.py",
+      "size": 1952,
+      "sha256": "4ca4c7df38a2b9dc52d31379136c9c03b6339dd23f0ea8c682ef4b1703231e36"
+    },
+    {
+      "path": "scripts/check_po_quality.py",
+      "size": 2166,
+      "sha256": "3ac59c4a8ea9d093294e7c944a2baf414406cf7a21ca210179b560c2a5fb138f"
+    },
+    {
+      "path": "scripts/extract_arlis_coa.py",
+      "size": 7574,
+      "sha256": "709b0b3d51bc9b10e24e446811261112cbfcab1fc60e9b506e57e4d61a26a1aa"
+    },
+    {
+      "path": "scripts/generate_legacy_field_map.py",
+      "size": 3051,
+      "sha256": "7635bc2f465dfe6c6f47929a9de8cf0a49cf8fc8235689f489495a7b2fb32f12"
+    },
+    {
+      "path": "scripts/import_armsoft_daily.sh",
+      "size": 290,
+      "sha256": "0d0bd7eca79658ead22d6f54fc6f0d882fbcf85bbf817bd2e6bdebf520af1b95"
+    },
+    {
+      "path": "scripts/project_journal_file_to_ledger.py",
+      "size": 3435,
+      "sha256": "38e22d26842289fc01a199914207a93aad5c8b41909d84d6e1e7f89b46131320"
+    },
+    {
+      "path": "scripts/project_journal_to_ledger.py",
+      "size": 3298,
+      "sha256": "bf6842c035a64ffe1933c1b0decf88c6803372ed2671e1dd59d463e754dd8118"
+    },
+    {
+      "path": "scripts/restore_test.sh",
+      "size": 132,
+      "sha256": "d97ae81ff2daf633fe85d1425a2c7a7d60155694380041f8920c8fc287fc5c2b"
+    },
+    {
+      "path": "scripts/review_arlis_coa.py",
+      "size": 3984,
+      "sha256": "86d1907bfb4710f6cf8cec881fc7bcce8c9f3774d31d49e41b5a6fc75f372102"
+    },
+    {
+      "path": "scripts/run_legacy_discovery_probe.py",
+      "size": 3426,
+      "sha256": "f72944663905d204fb145741568af8d9954ca34d4807133f63f343526f7d84c6"
+    },
+    {
+      "path": "scripts/test.sh",
+      "size": 4596,
+      "sha256": "2352abdb06b7b5605a3aa34de5cc8b20ebc1279f684975d6e419427988d8f9dc"
+    },
+    {
+      "path": "scripts/update_translations.sh",
+      "size": 431,
+      "sha256": "facc8f729ae352a9f8b577248508fee21df668e25b42fc172b4770fb94213e97"
+    },
+    {
+      "path": "scripts/validate_armsoft_file.py",
+      "size": 382,
+      "sha256": "cb64d41adec29d24ce05eb9249f6a44e7a43f60a6359baf885fadc38aa5a394e"
+    },
+    {
+      "path": "scripts/validate_armsoft_journal.py",
+      "size": 13176,
+      "sha256": "d3e6f77b56359576a6260b108dbbd6a40cd5dcc2612e0bce55ad533b66e38776"
+    },
+    {
+      "path": "scripts/validate_legacy_field_map.py",
+      "size": 2290,
+      "sha256": "2be3b79d19bd124f63b9b38e5e56c5540aabd750447dd6681d491d5ae27aad48"
+    },
+    {
+      "path": "scripts/validate_odoo_staging_payload.py",
+      "size": 1587,
+      "sha256": "94a6a54df117b83c36c86358b31401424bc26dd0652398c40e767e6e3099b9b8"
+    },
+    {
+      "path": "scripts/validate_translations.py",
+      "size": 5864,
+      "sha256": "e9dee73c4c48a7dfe521aa6732c4dc51501a3b40ab4f22257fb6e0e9eb605f60"
+    },
+    {
+      "path": "tests/README.md",
+      "size": 69,
+      "sha256": "ecd4d7381c41eebb990171d6e36749d006339a1c16839484cc8da36c1840cb73"
+    },
+    {
+      "path": "tests/fixtures/arlis_coa_39n_excerpt.txt",
+      "size": 1132,
+      "sha256": "60aec30c58db278140d808ac341695e6528376d964298864b75abe12546429dd"
+    },
+    {
+      "path": "tests/fixtures/armsoft_accounts_mapping.csv",
+      "size": 300,
+      "sha256": "a8356330d702e5731ec000d7dd0ed82e54f461fcf3304bc1e08c6315044c0f8e"
+    },
+    {
+      "path": "tests/fixtures/armsoft_balanced_journal.csv",
+      "size": 242,
+      "sha256": "05b0abe38ca073ea1d8f6669c4a1914b7c58151cb99b732aafdcd17130c1254a"
+    },
+    {
+      "path": "tests/fixtures/armsoft_balanced_journal.xml",
+      "size": 649,
+      "sha256": "a7347c906ca12df9461448fb3e132de13b24a13f4cecfa75262f9d069c47847e"
+    },
+    {
+      "path": "tests/fixtures/armsoft_unbalanced_journal.csv",
+      "size": 243,
+      "sha256": "b47c9083de7a4f55055c7d04f6c575a198ef311439d33901e2cbf870f6db120c"
+    },
+    {
+      "path": "tests/fixtures/legacy_html/main_aspx_login_fixture.html",
+      "size": 364,
+      "sha256": "8d8ac39f466202706411d50c68d975351aa531a2d2c0bcc4e741aa921ba4aacd"
+    },
+    {
+      "path": "tests/fixtures/legacy_html/main_aspx_record_fixture.html",
+      "size": 1267,
+      "sha256": "b8d7a3b585ac34ddca0331a61a4916598393ed61f43d9cd6d182954ac7aacaf5"
+    },
+    {
+      "path": "tests/fixtures/legacy_mapping/field_map_partner_approved.csv",
+      "size": 559,
+      "sha256": "1904aef7a6f458687d6574fe805cf9f9576e8e1e11882b362d7bbaf4b0c377ab"
+    },
+    {
+      "path": "tests/fixtures/legacy_records/partner_records.json",
+      "size": 155,
+      "sha256": "555dc131c503d9f053065130ced0e8515cd88707a91d8e94a0b2857d8660df04"
+    },
+    {
+      "path": "tests/fixtures/translations/hy_invalid.po",
+      "size": 198,
+      "sha256": "fe8c271ebc6be19026cb6a7af0d792a95404cc47103717dceaa4e606036b50f2"
+    },
+    {
+      "path": "tests/fixtures/translations/hy_valid.po",
+      "size": 215,
+      "sha256": "b88120cca1d8bc9896e7f54de8993752714e85300899d6c206eb35e81215ebec"
+    },
+    {
+      "path": "tests/test_coa_review.py",
+      "size": 1503,
+      "sha256": "c05e9a5cb0cc5cc69acd30b089f0197ce2acc45b9c2cb0681f246fefafb00588"
+    },
+    {
+      "path": "tests/test_extract_arlis_coa.py",
+      "size": 1010,
+      "sha256": "416fed6addfc2d4caa9fa6dd285cd53ff544ea0569b6976c836e2426772ddd5c"
+    },
+    {
+      "path": "tests/test_finance_import_multiformat.py",
+      "size": 5095,
+      "sha256": "f92806e1c385c93dce0f9c3876e5121b5af72e9ca36a84054d7d3e1dc4040220"
+    },
+    {
+      "path": "tests/test_finance_import_validator.py",
+      "size": 1807,
+      "sha256": "0baad53df27a608f7fd8050a242d2cb92500ae1c011f42c107e39a14a10daae6"
+    },
+    {
+      "path": "tests/test_legacy_discovery_probe.py",
+      "size": 1435,
+      "sha256": "475881a5046a9139985fd8309917562d6cda5075515488fb5b37e734d02b17b5"
+    },
+    {
+      "path": "tests/test_legacy_field_mapping_and_staging.py",
+      "size": 1798,
+      "sha256": "e5b74cc0b2d9d7a721378ec567d3b7120525fc8952b31c23c64de445749a4510"
+    },
+    {
+      "path": "tests/test_legal_rag_engine.py",
+      "size": 681,
+      "sha256": "8fa18ba002689fb98395a88c7159dbefc7577da32c5733c530078c1b0e7cd45d"
+    },
+    {
+      "path": "tests/test_odoo_json2_client.py",
+      "size": 679,
+      "sha256": "0d94e651c1c53ea527b74ce8065f8425ebd3280886a6196a5dc0861cbe9d3407"
+    },
+    {
+      "path": "tests/test_validate_armsoft_journal.py",
+      "size": 664,
+      "sha256": "6734974032bdfd24a4f625d02513562ca5e81d19688fb63b6d5dbc4e35b15c2c"
+    },
+    {
+      "path": "tests/test_validate_translations.py",
+      "size": 618,
+      "sha256": "2a8677034d7ad2fa488d49a4837c225f171e47001532593844fe6a42e1072bc8"
+    }
+  ]
+}

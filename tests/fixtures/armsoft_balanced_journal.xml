@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<JournalExport source="Armsoft" period="2026-07">
+  <JournalLine>
+    <source_row_no>1</source_row_no>
+    <journal_code>GJ</journal_code>
+    <document_no>AS-0001</document_no>
+    <document_date>2026-07-01</document_date>
+    <debit_account>1111</debit_account>
+    <credit_account>521</credit_account>
+    <debit_amount>1000.00</debit_amount>
+    <credit_amount>1000.00</credit_amount>
+    <currency>AMD</currency>
+    <fx_rate>1</fx_rate>
+    <partner_code>P001</partner_code>
+    <department>FIN</department>
+    <project>A1</project>
+    <memo>XML fixture import</memo>
+  </JournalLine>
+</JournalExport>

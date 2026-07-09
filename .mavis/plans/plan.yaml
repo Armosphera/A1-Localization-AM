@@ -1,0 +1,1344 @@
+version: 1
+plan:
+  name: "A1 Suite v2 — 48h parallel build (5 tracks + integration gate)"
+  max_concurrency: 8
+  max_consecutive_failures: 3
+  max_cycles: 12
+  auto_reject_retries: 1
+  verifier_config:
+    default_verifiers: [verifier]
+    audit_sample_rate: 0.0
+tasks:
+  # ============================================================
+  # Track 1 — Brand layer + Translation infrastructure
+  # ============================================================
+  - id: track-1-brand-translation
+    title: "Brand layer (a1_suite_brand) + Translation infrastructure (l10n_am_i18n) + rename am.po → hy.po"
+    prompt: |
+      Build two new Odoo 19 Community modules + the Weblate pull pipeline, and
+      fix the existing translation filename bug. All paths are isolated —
+      other tracks do NOT touch these.
+
+      ## Required reading before coding
+      - `docs/a1-suite-by-odoo-plan-20260709-v2.md` — Phase 1 + Phase 2
+      - `docs/armenian-translation-audit.md` — language code resolution,
+        Weblate-first pipeline, priority order for `l10n_am_*` translations
+      - `custom-addons/l10n_am/__manifest__.py` — base chart module layout
+      - `custom-addons/l10n_am_oc/__manifest__.py` — owner checklist
+        module (priority-1 translation target)
+      - `custom-addons/l10n_am_external_finance/__manifest__.py` —
+        priority-2 translation target
+      - `compose.yaml` and `Dockerfile` — runtime
+
+      ## Files to create / modify
+
+      ### 1. Rename `custom-addons/l10n_am/i18n/am.po` → `custom-addons/l10n_am/i18n/hy.po`
+      - Same content, only filename change
+      - Update header if any internal reference mentions `am.po`
+      - Verify: `find custom-addons -name "*.po"` shows `hy.po`, not `am.po`
+
+      ### 2. New module `custom-addons/a1_suite_brand/`
+      Self-contained brand rebrand. Zero behavioral changes.
+
+      ```
+      custom-addons/a1_suite_brand/
+      ├── __manifest__.py        (name="A1 Suite by Odoo - Brand",
+      │                            version="0.1.0",
+      │                            category="Tools",
+      │                            depends=["web", "base"],
+      │                            data=["views/brand_views.xml",
+      │                                  "views/web_login.xml",
+      │                                  "data/default_brand_data.xml",
+      │                                  "security/ir.model.access.csv"],
+      │                            assets={"web.assets_backend":
+      │                              ["a1_suite_brand/static/src/scss/a1_brand.scss"]},
+      │                            installable=True, application=False,
+      │                            license="LGPL-3",
+      │                            author="Samvel Stepanyan / Armosphera")
+      ├── __init__.py            (from . import models)
+      ├── models/
+      │   ├── __init__.py
+      │   └── res_company.py     (extends res.company with:
+      │                            a1_logo = fields.Binary,
+      │                            a1_brand_color_primary = fields.Char(default="#1E3A3A"),
+      │                            a1_brand_color_accent = fields.Char(default="#6D28D9"),
+      │                            a1_document_footer_text = fields.Char)
+      ├── views/
+      │   ├── brand_views.xml    (inherits res.company form view)
+      │   └── web_login.xml      (inherits web.login — adds A1 mark above
+      │                            the login form, with "by Odoo" caption)
+      ├── data/
+      │   └── default_brand_data.xml (system parameter
+      │                                web_debranding.icon_url pointing to
+      │                                a default SVG)
+      ├── static/
+      │   ├── src/scss/a1_brand.scss   (uses a1_brand_color_primary/accent
+      │                                 as CSS vars; injects into web.layout)
+      │   └── src/img/
+      │       ├── a1-mark.svg         (create a simple placeholder SVG mark
+      │                                 if dev/A1-Suite-Local-ANT/brand/a1-mark.svg
+      │                                 is not readable; do NOT fail if missing)
+      │       └── favicon.ico         (placeholder 1x1 transparent PNG renamed
+      │                                 to .ico is acceptable for now)
+      ├── security/
+      │   └── ir.model.access.csv (allow res.company write for base.user_admin)
+      └── tests/
+          ├── __init__.py
+          └── test_brand.py       (6 tests per audit acceptance A-...)
+      ```
+
+      Brand tests must verify:
+      1. Login page renders A1 mark (assert xpath in rendered HTML)
+      2. Favicon URL returns 200 from system parameter
+      3. Company-scoped color override (set company.a1_brand_color_primary,
+         verify it propagates to web.assets_frontend compilation)
+      4. Letterhead contains A1 mark + "by Odoo"
+      5. Non-company paths (e.g. /web/database/manager) are unaffected
+      6. Default values come from system parameters, not hardcoded
+
+      ### 3. New module `custom-addons/l10n_am_i18n/`
+      Armenian locale registration + Weblate pull config. No module-string
+      translations here (those are in each `l10n_am_*` module's `i18n/hy.po`).
+
+      ```
+      custom-addons/l10n_am_i18n/
+      ├── __manifest__.py   (name="Armenia - Armenian i18n",
+      │                       version="0.1.0",
+      │                       depends=["base"],
+      │                       data=["data/res.lang.csv"],
+      │                       installable=True, application=False,
+      │                       license="LGPL-3",
+      │                       author="Samvel Stepanyan / Armosphera")
+      ├── __init__.py
+      ├── data/
+      │   └── res.lang.csv  (single row registering hy_AM locale:
+      │                       "id","name","code","iso_code","direction",
+      │                       "grouping","decimal_point","thousands_sep",
+      │                       "date_format","time_format","week_start"
+      │                       "base.lang_hy_am","Armenian (Armenia) / Հայերեն",
+      │                       "hy_AM","hy_AM","left-to-right","[3,0]",
+      │                       ".",",","%d.%m.%Y","%H:%M:%S","1")
+      └── tests/
+          ├── __init__.py
+          └── test_locale.py
+      ```
+
+      Tests must verify:
+      - hy_AM locale is registered in res.lang
+      - default date format is DD.MM.YYYY
+      - decimal point is "." and thousands sep is ","
+
+      ### 4. New scripts under `tools/i18n/`
+
+      **`tools/i18n/pull_weblate.sh`** — pulls hy.po from Odoo + OCA Weblate
+      into `vendor/translations/`. Spec from translation audit §4.2:
+      - Args: `<odoo|oca> <version>`
+      - Module list from `find custom-addons -name __manifest__.py`
+      - Curl each URL, save to `vendor/translations/<kind>/<version>/<module>/hy.po`
+      - Make executable
+      - On curl failure: log "[skip] ${module}: no Weblate hy.po" and continue
+      - Exit 0 even if some pulls failed (don't fail CI on coverage gaps)
+
+      **`tools/i18n/coverage_report.py`** — generates
+      `docs/armenian-translation-coverage-latest.md`:
+      - Walks `custom-addons/*/i18n/hy.po` (if present)
+      - For each, runs `msgfmt --statistics -o /dev/null <po>` and parses output
+      - Reports: translated N / fuzzy M / untranslated K / total T per module
+      - Markdown table + rollup summary
+
+      ### 5. Initial `hy.po` for priority modules
+
+      For `l10n_am_oc` and `l10n_am_external_finance`:
+      - Generate `.pot` via `odoo-bin -p <module>` syntax (manually if needed;
+        just compile a representative set of view/wizard labels)
+      - Translate top 30-50 strings (menu items, wizard titles, button labels)
+        using natural Armenian phrasing. **Do NOT machine-translate** — use
+        Armenian terminology from existing CPA-facing vocabulary in the repo.
+      - Mark uncertain translations as `#, fuzzy`
+      - Validate: `msgfmt -c <po>` must exit 0
+
+      Minimum acceptable: `l10n_am_oc/i18n/hy.po` has at least 15 strings
+      translated. `l10n_am_external_finance/i18n/hy.po` has at least 10.
+
+      ### 6. Add CI gate to `tools/ci.sh`
+
+      Append (do not replace existing phases):
+      ```bash
+      # Phase G — Translation coverage gate (NEW v2)
+      log "Phase G: translation coverage gate"
+      failed=0
+      for po in $(find custom-addons -name "hy.po" 2>/dev/null); do
+        if ! msgfmt -c -o /dev/null "$po" 2>/dev/null; then
+          log "FAIL: msgfmt check failed for $po"
+          failed=1
+        fi
+      done
+      if [[ $failed -ne 0 ]]; then
+        log "Phase G: FAIL"
+        exit 1
+      fi
+      log "Phase G: PASS"
+      ```
+
+      ## Acceptance criteria (must all pass)
+
+      - `find custom-addons -name "*.po" | xargs grep -L "Language: hy"` is empty
+        (every .po has Language: hy in header)
+      - `docker compose build` succeeds (no manifest errors)
+      - `docker compose run --rm -T odoo odoo -d a1suite_dev -i a1_suite_brand,l10n_am_i18n --test-enable --stop-after-init --no-http` exits 0 with all 6+ tests green
+      - `tools/ci.sh` extended phase G green
+      - `tools/i18n/pull_weblate.sh odoo 19.0` runs without error (zero or
+        more modules pulled, no fatal failures)
+      - `tools/i18n/coverage_report.py` generates the markdown report
+      - `msgfmt -c` passes on every `hy.po`
+
+      ## Out of scope (DO NOT TOUCH)
+
+      - Any file under `custom-addons/l10n_am_arlis_coa_reference/` (Track 2)
+      - Any file under `custom-addons/l10n_am_external_finance_contract/` (Track 2)
+      - Any file under `mcp/` (Tracks 3, 4)
+      - `README.md`, `A1_SUITE_OPERATIONS.md`, `A1_SUITE_ADMIN_GUIDE.md` (Track 5)
+      - Other agents' work-in-progress files
+
+      ## Coordination rule
+      Touch ONLY these paths:
+      - `custom-addons/a1_suite_brand/` (new)
+      - `custom-addons/l10n_am_i18n/` (new)
+      - `custom-addons/l10n_am/i18n/hy.po` (rename from am.po)
+      - `custom-addons/l10n_am_oc/i18n/hy.po` (new or initial)
+      - `custom-addons/l10n_am_external_finance/i18n/hy.po` (new or initial)
+      - `tools/i18n/` (new)
+      - `tools/ci.sh` (append only — do not edit existing phases)
+      - `vendor/translations/` (new, gitignored if large; OK to commit small files)
+
+      ## Reporting
+      At the end of your work, write a one-paragraph summary to the scratchpad
+      describing what shipped + how to verify. Include exact file paths created,
+      test counts, and any deviations from this spec.
+
+      Commit your changes to the current branch (`feature/a1-suite-v2`) with a
+      descriptive message. Do NOT push.
+    assigned_to: coder
+    verified_by: verifier
+    max_retries: 2
+    verify_prompt: |
+      Independently verify the brand + translation track. Do NOT re-read the
+      producer's diff description — re-derive from primary evidence.
+
+      ## Re-derivation steps
+
+      1. **Filename fix**: run `find custom-addons -name "am.po"`. Must be
+         empty. Run `find custom-addons -name "hy.po"`. Must list at least 3
+         files (l10n_am, l10n_am_oc, l10n_am_external_finance).
+
+      2. **Module manifests valid**: parse each `__manifest__.py` with Python's
+         ast.literal_eval; assert `installable=True`, `license="LGPL-3"`, and
+         the `depends` list is non-empty.
+
+      3. **Manifest deps reachable**: `a1_suite_brand` depends on `web`,`base`;
+         `l10n_am_i18n` depends on `base`. Both must exist in the
+         upstream/odoo path or be in custom-addons.
+
+      4. **Locale CSV valid**: parse `l10n_am_i18n/data/res.lang.csv`; assert
+         at least one row with `code=hy_AM`, `iso_code=hy_AM`, decimal=".",
+         thousands=",", date="%d.%m.%Y".
+
+      5. **msgfmt gate**: `for po in $(find custom-addons -name "hy.po");
+         do msgfmt -c -o /dev/null "$po" || echo FAIL $po; done` must
+         produce zero FAIL lines.
+
+      6. **Pull script runnable**: `bash -n tools/i18n/pull_weblate.sh` exits 0
+         (syntax only). `bash tools/i18n/pull_weblate.sh odoo 19.0` exits 0
+         (live run; some skips OK, no fatal errors).
+
+      7. **Coverage report exists**: `ls -la docs/armenian-translation-coverage-latest.md`
+         exists and contains at least one row with translated count > 0.
+
+      8. **CI gate wired**: `grep -A2 "Phase G" tools/ci.sh` shows the new
+         translation gate appended. `bash -n tools/ci.sh` exits 0.
+
+      9. **Scope isolation**: `git diff main --stat` on the worker's branch
+         shows changes ONLY in the allowed paths (see coord rule). Any change
+         to other agents' paths = automatic FAIL.
+
+      ## PASS / FAIL standard
+      All 9 steps must pass. Report exact failures with file paths + command
+      output. If the producer deviated from the spec but the deviation is
+      reasonable (e.g. used a different SCSS organization), note it but do
+      not fail solely for style.
+
+  # ============================================================
+  # Track 2 — Import-only contract + ARLIS COA reference
+  # ============================================================
+  - id: track-2-contract-coa
+    title: "l10n_am_external_finance_contract (runtime no-posting gate) + l10n_am_arlis_coa_reference (N 39-Ն chart)"
+    prompt: |
+      Build two Odoo 19 modules: one codifies the existing import-only invariant
+      as a runtime-enforced contract; the other adds ARLIS N 39-Ն as a
+      reference chart + mapping layer. All paths are isolated — other tracks
+      do NOT touch these.
+
+      ## Required reading before coding
+      - `docs/a1-suite-by-odoo-plan-20260709-v2.md` — Phase 4 + Phase 5
+      - `docs/arlis-coa-extraction-spec.md` — full schema for ARLIS module
+      - `custom-addons/l10n_am/__manifest__.py` — base chart module
+      - `custom-addons/l10n_am_external_finance/models/external_finance.py`
+        — read `_BLOCKED_MUTATIONS` and existing `_compute_totals` to
+        understand the current invariant you are codifying
+      - `custom-addons/REVIEW.md` — security invariants already enforced
+
+      ## Files to create
+
+      ### 1. `custom-addons/l10n_am_external_finance_contract/`
+
+      Codify the existing "no posting outside import wizard" rule.
+
+      ```
+      custom-addons/l10n_am_external_finance_contract/
+      ├── __manifest__.py   (name="Armenia - External Finance Contract",
+      │                       version="0.1.0",
+      │                       depends=["l10n_am_external_finance",
+      │                                "l10n_am", "account"],
+      │                       data=["security/ir.model.access.csv",
+      │                             "views/account_mode_views.xml",
+      │                             "data/default_mode.xml"],
+      │                       installable=True, application=False,
+      │                       license="LGPL-3",
+      │                       author="Samvel Stepanyan / Armosphera")
+      ├── __init__.py       (from . import models)
+      ├── models/
+      │   ├── __init__.py
+      │   ├── res_company.py   (adds:
+      │                          a1_accounting_mode = Selection([
+      │                            ('import_only', 'Import-Only (recommended)'),
+      │                            ('dual', 'Dual (CPA-approved override)')],
+      │                            default='import_only'),
+      │                          a1_accounting_mode_changed_by = Many2one(res.users),
+      │                          a1_accounting_mode_changed_date = Datetime)
+      │   ├── account_move.py  (overrides create() + write():
+      │                          if company.a1_accounting_mode == 'import_only'
+      │                          and self.env.cr.execute caller is not
+      │                          l10n_am_external_finance.* module:
+      │                          raise UserError + log to audit)
+      │   ├── account_journal.py (overrides create() in import_only mode
+      │                            unless journal code is in seed allowlist)
+      │   └── contract_audit.py (transient model:
+      │                          a1_accounting_audit_log(
+      │                            timestamp, user_id, attempted_model,
+      │                            attempted_operation, blocked,
+      │                            caller_module, json payload))
+      ├── views/
+      │   └── account_mode_views.xml (inherits res.company form to add
+      │                                "A1 Accounting Mode" section with
+      │                                last 50 audit entries)
+      ├── data/
+      │   └── default_mode.xml (sets default a1_accounting_mode=import_only
+      │                         for new companies)
+      ├── security/
+      │   └── ir.model.access.csv (groups:
+      │                            a1_finance_analyst_ro (read-only),
+      │                            a1_finance_import_operator (import),
+      │                            a1_finance_admin (CPA override))
+      └── tests/
+          ├── __init__.py
+          └── test_contract.py
+      ```
+
+      Contract tests must verify:
+      1. `account.move.create()` from test context (NOT external_finance.*)
+         is rejected with UserError when mode=import_only
+      2. `account.move.create()` succeeds when caller is
+         `l10n_am_external_finance.*` (use a test that imports a fixture
+         and checks the batch creates lines)
+      3. `account.journal.create()` is blocked in import_only unless the
+         journal code matches seeded allowlist
+      4. CPA override: setting mode=dual then attempting `account.move.create()`
+         succeeds (and is logged)
+      5. Audit log row created on every blocked attempt with caller module
+         extracted from `sys._getframe().f_globals.get('__name__')`
+      6. Audit log NOT created for successful whitelisted writes
+      7. Bulk import (1000 lines) succeeds in import_only mode with 0 audit
+         rows
+      8. Manual `account.move.create()` blocked attempt creates exactly 1
+         audit row even when called in a loop 100 times
+
+      ### 2. `custom-addons/l10n_am_arlis_coa_reference/`
+
+      Per spec in `docs/arlis-coa-extraction-spec.md` §4. Reference chart +
+      mapping layer. Coexists with `l10n_am`, does NOT replace it.
+
+      ```
+      custom-addons/l10n_am_arlis_coa_reference/
+      ├── __manifest__.py   (name="Armenia - ARLIS N 39-Ն COA Reference",
+      │                       version="0.1.0",
+      │                       depends=["l10n_am"],
+      │                       data=["security/ir.model.access.csv",
+      │                             "data/arlis_source.xml",
+      │                             "data/arlis_chart_39n.xml",
+      │                             "views/arlis_coa_views.xml"],
+      │                       installable=True, application=False,
+      │                       license="LGPL-3",
+      │                       author="Samvel Stepanyan / Armosphera")
+      ├── __init__.py       (from . import models)
+      ├── models/
+      │   ├── __init__.py
+      │   ├── a1_coa_source.py   (fields per spec §4.4)
+      │   ├── a1_coa_version.py
+      │   ├── a1_coa_account.py
+      │   └── a1_coa_mapping.py
+      ├── data/
+      │   ├── arlis_source.xml   (seeds one ARLIS N 39-Ն source record)
+      │   └── arlis_chart_39n.xml (seeds 9 classes + curated accounts)
+      ├── views/
+      │   └── arlis_coa_views.xml
+      ├── security/
+      │   └── ir.model.access.csv
+      └── tests/
+          ├── __init__.py
+          └── test_arlis_coa.py
+      ```
+
+      **Data seeding**: you must produce a curated CSV/XML fixture for ARLIS
+      N 39-Ն. The ARLIS page is at https://www.arlis.am/hy/acts/222875
+      (verify with curl). You do NOT need to scrape the full document
+      exhaustively. Minimum fixture must include:
+      - All 9 class headers (each with class_name_hy + class_name_en)
+      - At least 30 first-order accounts (3-5 per class), seeded with
+        hy/ru/en names from the ARLIS text
+      - Each account has class_code, account_code, parent_code, level,
+        normal_balance, account_type, statement_section
+
+      If you cannot reach the ARLIS URL, populate fixture from the verified
+      class structure documented in `docs/arlis-coa-extraction-spec.md` §2.
+      Do NOT block on URL fetch — the spec contains enough authoritative
+      structure to seed the 9 classes + sample accounts.
+
+      Compute `document_hash` as SHA-256 of whatever HTML you fetched (or
+      `unreachable-2026-07-09` if unreachable). Log the value used.
+
+      ARLIS tests must verify:
+      1. After install, exactly 1 active `a1.coa.source` exists with
+         arlis_act_number="N 39-Ն"
+      2. After install, exactly 1 active `a1.coa.version` exists with
+         version_code="39N-2026"
+      3. All 9 classes (1-9) are represented by at least one account each
+      4. account_name_hy / ru / en populated for at least 10 sample accounts
+      5. document_hash is non-empty (any SHA-256 hex or documented fallback)
+      6. a1.coa.mapping write without approved_by raises ValidationError
+      7. a1.coa.mapping can be created with approved_by
+      8. l10n_am 92 DRAFT accounts still present (this module does not
+         delete them) — query `account.account.template` and assert count ≥ 92
+
+      ### 3. `tools/coa/coverage.py`
+      Generates `docs/armenian-coa-coverage-latest.md`:
+      - % of A1 DRAFT accounts (l10n_am.account.account.template) mapped
+        to ARLIS via a1.coa.mapping
+      - % of ARLIS accounts referenced by any mapping
+      - Markdown table per class
+
+      ## Acceptance criteria
+
+      - `docker compose build` succeeds
+      - `docker compose run --rm -T odoo odoo -d a1suite_dev
+        -i l10n_am_external_finance_contract,l10n_am_arlis_coa_reference
+        --test-enable --stop-after-init --no-http` exits 0 with all 16
+        tests green
+      - Existing 141 tests in the 9 `l10n_am_*` modules still pass (run
+        `tools/ci.sh` and assert exit 0)
+      - `l10n_am_external_finance_contract` overrides actually fire:
+        a manual `account.move.create()` in `import_only` mode raises
+        UserError (write a tiny Python script to verify, save it as
+        `tools/verify_contract.py`)
+      - ARLIS module installs and seeds the 9 classes
+
+      ## Out of scope (DO NOT TOUCH)
+      - Any file under `custom-addons/a1_suite_brand/`, `l10n_am_i18n/` (Track 1)
+      - Any file under `mcp/` (Tracks 3, 4)
+      - `README.md`, `A1_SUITE_*.md` (Track 5)
+      - `tools/ci.sh` (Track 1 owns the append-only edits)
+      - Existing 9 `l10n_am_*` modules (their tests must continue passing,
+        but do not modify their code)
+
+      ## Coordination rule
+      Touch ONLY these paths:
+      - `custom-addons/l10n_am_external_finance_contract/` (new)
+      - `custom-addons/l10n_am_arlis_coa_reference/` (new)
+      - `tools/coa/coverage.py` (new)
+      - `tools/verify_contract.py` (new — verification helper)
+
+      ## Reporting
+      Write a one-paragraph summary to the scratchpad with: files created,
+      test counts, document_hash used (with source), any deviations from
+      spec.
+
+      Commit to `feature/a1-suite-v2`. Do NOT push.
+    assigned_to: coder
+    verified_by: verifier
+    max_retries: 2
+    verify_prompt: |
+      Independently verify the contract + ARLIS track. Re-derive from primary
+      evidence, not the producer's diff.
+
+      ## Re-derivation steps
+
+      1. **Manifest sanity**: parse both `__manifest__.py` files; assert
+         installable=True, license=LGPL-3, depends list non-empty and
+         dependencies exist.
+
+      2. **Contract override fires**: write a tiny inline Python check using
+         `python3 -c` that imports the Odoo registry path
+         (`upstream/odoo/odoo/addons/account/models/account_move.py`) and
+         confirms the override monkey-patch or `_inherit` is wired. Do NOT
+         need a full Odoo boot — static AST inspection of the override is
+         sufficient. Look for `a1_accounting_mode` reference in the override.
+
+      3. **Live contract test**: spin up Odoo via
+         `docker compose run --rm -T odoo odoo -d a1suite_test_contract
+          -i l10n_am_external_finance_contract --test-enable
+          --test-tags /l10n_am_external_finance_contract
+          --stop-after-init --no-http`. Assert exit 0 and 8 tests run.
+
+      4. **Live ARLIS test**:
+         `docker compose run --rm -T odoo odoo -d a1suite_test_arlis
+          -i l10n_am_arlis_coa_reference --test-enable
+          --test-tags /l10n_am_arlis_coa_reference
+          --stop-after-init --no-http`. Assert 8 tests green.
+
+      5. **ARLIS data sanity**: SQL query through Odoo shell
+         (`docker compose exec db psql -U odoo -d a1suite_test_arlis
+          -c "SELECT class_code, COUNT(*) FROM a1_coa_account GROUP BY class_code
+              ORDER BY class_code;"`).
+         Assert exactly 9 distinct class_code values: 1,2,3,4,5,6,7,8,9.
+
+      6. **Source metadata**: SQL query
+         `SELECT arlis_act_number, status, document_hash FROM a1_coa_source;`
+         Assert arlis_act_number='N 39-Ն', status='in_force', document_hash
+         is non-empty SHA-256 hex OR documented fallback value.
+
+      7. **No-accounting-deletion**: SQL query
+         `SELECT COUNT(*) FROM account_account_template;` on the test DB
+         after install. Must be >= 92 (the existing DRAFT chart is intact).
+
+      8. **Audit log present**: SQL query
+         `SELECT to_regclass('a1_accounting_audit_log');`. Must return a
+         non-empty regclass (table exists).
+
+      9. **Coverage script runnable**: `python3 tools/coa/coverage.py`
+         exits 0 and produces `docs/armenian-coa-coverage-latest.md`.
+
+      10. **Scope isolation**: `git diff main --stat` shows changes ONLY in
+          allowed paths.
+
+      11. **No mutation of existing modules**: `git diff main --stat` does
+          NOT show any changes to `custom-addons/l10n_am*/` other than
+          `l10n_am_external_finance_contract/` and
+          `l10n_am_arlis_coa_reference/`.
+
+      ## PASS / FAIL standard
+      All 11 steps must pass. Report exact failures. If tests are flaky
+      due to Odoo boot issues, re-run once before failing.# ============================================================
+  # Track 3 — Legacy ERP MCP (TypeScript)
+  # ============================================================
+  - id: track-3-legacy-erp-mcp
+    title: "mcp/a1-legacy-erp-mcp — TypeScript MCP server with mock legacy ERP + audit + transports"
+    prompt: |
+      Build a TypeScript MCP server that provides read-only discovery
+      connectors for the SPAYKACRM legacy ERP. NO real LAN connection —
+      only a mock server for tests. All paths are isolated.
+
+      ## Required reading before coding
+      - `docs/a1-suite-by-odoo-plan-20260709-v2.md` — Phase 6
+      - `docs/mcp-discovery-spec-template.md` — operator probe template
+      - MCP spec basics: JSON-RPC, stdio + Streamable HTTP transports,
+        tools/resources/prompts, authorization model
+
+      ## Stack
+      - TypeScript 5.x with strict mode
+      - `@modelcontextprotocol/typescript-sdk` (the official MCP SDK)
+      - `zod` for input validation
+      - `node:test` for tests (Node 20+)
+      - No external HTTP clients except `fetch` (Node 20 native)
+      - No real browser automation dependencies (Playwright is out of scope
+        for v0.1; BrowserAdapter is a stub that throws "not enabled")
+
+      ## Files to create
+
+      ```
+      mcp/a1-legacy-erp-mcp/
+      ├── package.json         (name: "@a1/legacy-erp-mcp",
+      │                         version: "0.1.0",
+      │                         type: "module",
+      │                         main: "dist/index.js",
+      │                         bin: { "a1-legacy-erp-mcp": "dist/index.js" },
+      │                         scripts: {
+      │                           "build": "tsc",
+      │                           "start": "node dist/index.js",
+      │                           "start:http": "A1_MCP_TRANSPORT=http node dist/index.js",
+      │                           "test": "node --test --import tsx tests/*.test.ts",
+      │                           "lint": "tsc --noEmit" },
+      │                         dependencies: {
+      │                           "@modelcontextprotocol/sdk": "^1.0.0",
+      │                           "zod": "^3.23.0" },
+      │                         devDependencies: {
+      │                           "typescript": "^5.6.0",
+      │                           "tsx": "^4.19.0",
+      │                           "@types/node": "^22.0.0" })
+      ├── tsconfig.json         (target ES2022, module NodeNext,
+      │                          moduleResolution NodeNext, strict: true,
+      │                          outDir dist, rootDir src)
+      ├── README.md             (purpose, install, run modes, tool list,
+      │                          security model, adapter priority order)
+      ├── .env.example          (LEGACY_ERP_URL=http://172.16.10.111/...,
+      │                          LEGACY_ERP_USER=a1mcp_ro,
+      │                          LEGACY_ERP_PASSWORD=change_me,
+      │                          A1_MCP_TRANSPORT=stdio|http,
+      │                          A1_MCP_BIND_HOST=127.0.0.1,
+      │                          A1_MCP_LEGACY_PORT=7411,
+      │                          LEGACY_ERP_BROWSER_AUTOMATION_ENABLED=false,
+      │                          A1_AUDIT_LOG_PATH=./audit.log)
+      ├── src/
+      │   ├── index.ts          (entry; reads A1_MCP_TRANSPORT env,
+      │                          dispatches to transports/stdio.ts or
+      │                          transports/http.ts)
+      │   ├── config.ts         (loads + validates env via zod;
+      │                          rejects if LEGACY_ERP_PASSWORD missing;
+      │                          never logs the password — only logs
+      │                          "password=<set|missing>")
+      │   ├── audit.ts          (AuditLogger class with append-only JSONL
+      │                          writer to A1_AUDIT_LOG_PATH; records
+      │                          {timestamp, tool_name, args_redacted,
+      │                          result_status, duration_ms, caller})
+      │   ├── transports/
+      │   │   ├── stdio.ts      (creates MCP server, attaches tools,
+      │                          connects to StdioServerTransport)
+      │   │   └── http.ts       (HTTP transport bound to A1_MCP_BIND_HOST
+      │                          only — refuses 0.0.0.0; uses
+      │                          StreamableHTTPServerTransport from SDK)
+      │   ├── adapters/
+      │   │   ├── types.ts      (LegacyAdapter interface:
+      │                          health(), loginCheck(),
+      │                          searchPartner(), getPartner(),
+      │                          searchProduct(), getProduct(),
+      │                          getStockBalance(), getSalesOrders(),
+      │                          getShipments(), getInvoicesReadonly(),
+      │                          exportTable(), getRecordByFragment(),
+      │                          discoverCurrentScreen())
+      │   │   ├── adapter-priority.ts (chooses highest-priority adapter
+      │                          based on LEGACY_ERP_ADAPTER env or
+      │                          auto-detect; logs which adapter is used)
+      │   │   ├── ApiAdapter.ts (stub: throws "API adapter not yet
+      │                          configured; requires vendor docs")
+      │   │   ├── DatabaseAdapter.ts (stub: same)
+      │   │   ├── ExportFileAdapter.ts (stub: same)
+      │   │   ├── HttpFormAdapter.ts (stub: same; reads form pages,
+      │                          parses ASP.NET WebForms payload —
+      │                          provides HtmlFormParser utility that
+      │                          extracts __VIEWSTATE, __EVENTVALIDATION,
+      │                          form fields from raw HTML, but no
+      │                          live calls)
+      │   │   ├── BrowserAdapter.ts (stub: throws "browser automation
+      │                          disabled — set
+      │                          LEGACY_ERP_BROWSER_AUTOMATION_ENABLED=true
+      │                          and accept the risk")
+      │   │   └── MockAdapter.ts (full implementation for tests:
+      │                          serves from in-memory fixture including
+      │                          fragment #5781982 → partner #42 named
+      │                          "Test Partner LLC")
+      │   ├── tools/
+      │   │   ├── index.ts      (exports registerTools(server, adapter))
+      │   │   ├── health.ts     (legacy.health_check)
+      │   │   ├── login.ts      (legacy.login_check — NEVER logs password,
+      │                          returns only {ok: bool})
+      │   │   ├── discovery.ts  (legacy.discover_current_screen,
+      │                          legacy.get_record_by_fragment)
+      │   │   ├── partners.ts   (legacy.search_partner, legacy.get_partner)
+      │   │   ├── products.ts   (legacy.search_product, legacy.get_product)
+      │   │   ├── stock.ts      (legacy.get_stock_balance)
+      │   │   ├── sales.ts      (legacy.get_sales_orders,
+      │                          legacy.get_shipments,
+      │                          legacy.get_invoices_readonly)
+      │   │   ├── odooStage.ts  (odoo.stage_records, odoo.preview_batch,
+      │                          odoo.apply_batch — stubs that record
+      │                          staging payloads; do NOT call real Odoo)
+      │   │   └── exporter.ts   (legacy.export_table, legacy.delta_since,
+      │                          legacy.map_preview)
+      │   └── util/
+      │       └── redactor.ts   (strips password, session token, cookie
+      │                          values from any string before logging)
+      └── tests/
+          ├── mock-legacy-server.ts (sets up MockAdapter + sample fixtures
+          │                          including partner #42, product
+          │                          "SKU-001", invoice INV-2026-001,
+          │                          fragment #5781982)
+          ├── helpers.ts            (startServer, sendRequest,
+          │                          readAuditLog helpers)
+          ├── test-config.ts        (config loads; missing password fails
+          │                          safely without leaking any value)
+          ├── test-health.ts        (health_check against mock)
+          ├── test-login.ts         (login_check succeeds and password
+          │                          string never appears in any log line)
+          ├── test-discovery.ts     (get_record_by_fragment #5781982
+          │                          returns correct partner)
+          ├── test-audit.ts         (every MCP tool call appends to
+          │                          audit log; payload redacted)
+          ├── test-destructive-absent.ts (asserts no tool exists with
+          │                                "delete", "drop", "truncate",
+          │                                "post_journal", "create_invoice"
+          │                                in name or implementation)
+          ├── test-redactor.ts      (redactor strips password + cookies
+          │                          from arbitrary strings)
+          └── test-transport-http.ts (HTTP transport refuses to bind to
+                                     0.0.0.0; binds to 127.0.0.1 only)
+      ```
+
+      ## Adapter priority logic
+
+      adapter-priority.ts chooses in this order:
+      1. If `LEGACY_ERP_ADAPTER=mock` → MockAdapter
+      2. If `LEGACY_ERP_ADAPTER=api` → ApiAdapter (currently stub-throws)
+      3. If `LEGACY_ERP_ADAPTER=database` → DatabaseAdapter (stub)
+      4. If `LEGACY_ERP_ADAPTER=export` → ExportFileAdapter (stub)
+      5. If `LEGACY_ERP_ADAPTER=form` → HttpFormAdapter (stub)
+      6. If `LEGACY_ERP_ADAPTER=browser` → BrowserAdapter (refuses unless
+         `LEGACY_ERP_BROWSER_AUTOMATION_ENABLED=true` is set AND
+         operator_approval=true env flag is set; otherwise throws)
+      7. Default: try MockAdapter (for tests); log warning if env says
+         "production"
+
+      ## Critical security rules
+
+      1. **NEVER log the password.** config.ts logs
+         `password_set: true|false`, never the value. redactor.ts strips
+         any string matching the password from log output.
+      2. **HTTP transport binds to 127.0.0.1 only.** Reject any attempt
+         to bind 0.0.0.0 with a clear error.
+      3. **No destructive tools.** grep the tools/ directory; assert no
+         tool name contains delete/drop/truncate/post/create_invoice.
+      4. **All calls audited.** Every tool invocation appends to audit
+         log with redacted args.
+      5. **Mock adapter is the default** for tests; production callers
+         must explicitly opt into a real adapter.
+
+      ## Acceptance criteria
+
+      - `cd mcp/a1-legacy-erp-mcp && npm install` succeeds
+      - `npm run build` produces `dist/index.js` with no TS errors
+      - `npm test` exits 0 with all tests green (8-10 tests)
+      - `node dist/index.js` starts on stdio and accepts a JSON-RPC
+        `initialize` request, responds with server capabilities
+      - `LEGACY_ERP_PASSWORD=secret123 npm test 2>&1 | grep -c secret123`
+        returns 0 (password never appears in test output)
+      - `node dist/index.js` with `A1_MCP_TRANSPORT=http
+        A1_MCP_BIND_HOST=0.0.0.0` refuses to start with clear error
+      - `git diff main --stat` shows changes ONLY in `mcp/a1-legacy-erp-mcp/`
+        and `.mavis/plans/` (the plan file)
+
+      ## Out of scope (DO NOT TOUCH)
+      - `mcp/a1-legal-rag-mcp/` (Track 4)
+      - Any Odoo module under `custom-addons/`
+      - `tools/ci.sh` (Track 1 owns)
+      - `README.md`, `A1_SUITE_*.md` (Track 5)
+
+      ## Coordination rule
+      Touch ONLY `mcp/a1-legacy-erp-mcp/`. Do not create files at repo
+      root unless absolutely necessary (a single top-level `.gitignore`
+      addendum is OK if it covers `mcp/**/dist/` and `mcp/**/node_modules/`).
+
+      ## Reporting
+      Write a one-paragraph summary to the scratchpad with: file count,
+      test count, npm install duration, any deviations from spec.
+
+      Commit to `feature/a1-suite-v2`. Do NOT push.
+    assigned_to: coder
+    verified_by: verifier
+    max_retries: 2
+    verify_prompt: |
+      Independently verify the legacy ERP MCP server. Re-derive from primary
+      evidence.
+
+      ## Re-derivation steps
+
+      1. **Build clean**: `cd mcp/a1-legacy-erp-mcp && rm -rf dist node_modules
+         && npm install 2>&1 | tail -5` shows successful install. `npm run
+         build` exits 0; `ls dist/index.js` exists.
+
+      2. **Tests pass**: `npm test 2>&1 | tail -20` shows all tests green.
+         Count test files: `ls tests/*.test.ts | wc -l` >= 8.
+
+      3. **Password never leaks**: `LEGACY_ERP_PASSWORD=secret123
+         A1_MCP_AUDIT_LOG_PATH=/tmp/audit.jsonl npm test 2>&1 | grep -c
+         secret123` returns 0. Also `cat /tmp/audit.jsonl | grep -c
+         secret123` returns 0.
+
+      4. **HTTP transport refuses 0.0.0.0**: with
+         `A1_MCP_TRANSPORT=http A1_MCP_BIND_HOST=0.0.0.0 node dist/index.js`
+         the process exits non-zero with an error message about 127.0.0.1
+         binding. Capture stderr and assert the message contains
+         "127.0.0.1".
+
+      5. **Destructive tools absent**: `grep -rE "(delete|drop|truncate|
+         post_journal|create_invoice)" mcp/a1-legacy-erp-mcp/src/tools/`
+         returns zero matches in tool names or implemented handlers
+         (comments are OK; flag actual code).
+
+      6. **Mock adapter works**: `LEGACY_ERP_ADAPTER=mock node
+         dist/index.js` starts. Send a JSON-RPC `tools/call` for
+         `legacy.get_record_by_fragment` with `{"fragment": "#5781982"}`
+         via stdio. Assert the response includes partner #42 data.
+
+      7. **Audit log populated**: after running mock calls, the audit log
+         JSONL has at least 3 entries with `tool_name`, `timestamp`,
+         `result_status` fields.
+
+      8. **Adapter priority logged**: starting the server with each
+         `LEGACY_ERP_ADAPTER` value produces a log line naming which
+         adapter was selected.
+
+      9. **Scope isolation**: `git diff main --stat -- mcp/ | head -20`
+         shows changes ONLY under `mcp/a1-legacy-erp-mcp/`.
+
+      10. **README exists**: `cat mcp/a1-legacy-erp-mcp/README.md | wc -l`
+          >= 50.
+
+      ## PASS / FAIL standard
+      All 10 steps must pass. Report exact failures with command output.
+
+  # ============================================================
+  # Track 4 — Legal RAG MCP (TypeScript)
+  # ============================================================
+  - id: track-4-legal-rag-mcp
+    title: "mcp/a1-legal-rag-mcp — TypeScript MCP server with schemas + 6 fixture sources + citation enforcement"
+    prompt: |
+      Build a TypeScript MCP server for Armenian legal RAG. The answer engine
+      MUST refuse any answer without citations and MUST include a "not legal
+      advice" disclaimer. NO real network ingest — only fixture documents.
+      All paths are isolated.
+
+      ## Required reading before coding
+      - `docs/a1-suite-by-odoo-plan-20260709-v2.md` — Phase 7
+      - MCP spec basics (same as Track 3)
+      - ARLIS structure: https://www.arlis.am/hy/acts/222875 (N 39-Ն as
+        example of how acts are structured)
+
+      ## Stack
+      Same as Track 3: TypeScript 5.x, `@modelcontextprotocol/typescript-sdk`,
+      `zod`, `node:test`. Plus: simple in-memory vector store (no pgvector
+      dependency for v0.1 — use cosine similarity on plain `number[]`
+      embeddings stored in a Map; the Embedding interface allows swap to
+      pgvector later).
+
+      ## Files to create
+
+      ```
+      mcp/a1-legal-rag-mcp/
+      ├── package.json         (name: "@a1/legal-rag-mcp", version "0.1.0",
+      │                         type "module", same scripts as Track 3)
+      ├── tsconfig.json         (same as Track 3)
+      ├── README.md             (purpose, sources, schema, MCP tools,
+      │                          citation rules, disclaimer policy)
+      ├── src/
+      │   ├── index.ts          (entry; loads fixtures + starts stdio MCP)
+      │   ├── config.ts         (loads env: A1_VECTOR_BACKEND=memory|pgvector,
+      │                          A1_LEGAL_RAG_DB_URL,
+      │                          A1_FIXTURES_PATH=./rag/fixtures,
+      │                          A1_MCP_BIND_HOST=127.0.0.1,
+      │                          A1_MCP_LEGAL_PORT=7412)
+      │   ├── schemas/
+      │   │   ├── legal-document.ts      (TypeScript type matching
+      │   │                              rag/schemas/legal.document.json)
+      │   │   ├── legal-chunk.ts
+      │   │   ├── legal-source.ts
+      │   │   ├── legal-ingestion-run.ts
+      │   │   └── legal-answer-log.ts
+      │   ├── ingestors/
+      │   │   ├── types.ts               (Ingestor interface:
+      │   │                              sourceId, fetch(), normalize())
+      │   │   ├── arlis.ts               (stub: reads from
+      │   │                              rag/fixtures/arlis/*.json;
+      │   │                              ready for real scrape later)
+      │   │   ├── srcTax.ts              (same pattern)
+      │   │   ├── srcCustoms.ts          (same)
+      │   │   ├── ministryEconomy.ts     (same)
+      │   │   ├── exportDocs.ts          (same)
+      │   │   └── nationalSingleWindow.ts (same)
+      │   ├── normalizer.ts    (DocumentNormalizer: takes raw ingestor
+      │                         output → Document[] with required fields)
+      │   ├── chunker.ts       (chunks documents by section boundaries;
+      │                         default max 512 tokens per chunk;
+      │                         preserves article_number + section_title
+      │                         in chunk metadata)
+      │   ├── embedding/
+      │   │   ├── types.ts              (EmbeddingProvider interface:
+      │   │                              embed(text: string): number[])
+      │   │   └── mock.ts               (deterministic mock: hashes text
+      │   │                              to a fixed-dim vector; same input
+      │   │                              → same vector; sufficient for
+      │   │                              fixture tests)
+      │   ├── vector-store/
+      │   │   ├── types.ts              (VectorStore interface:
+      │   │                              upsert(id, vec, metadata),
+      │   │                              query(vec, k): ScoredResult[])
+      │   │   └── memory.ts             (in-memory Map + cosine
+      │   │                              similarity; k-NN top-k)
+      │   ├── citation.ts      (CitationValidator: given answer text +
+      │                         cited document IDs, asserts each cited
+      │                         ID exists in legal.document store, status
+      │                         not in [repealed, expired], and freshness
+      │                         within max_age_days; returns
+      │                         {valid: bool, issues: string[]})
+      │   ├── answer.ts        (AnswerEngine:
+      │                         1. retrieve top-k chunks from vector store
+      │                         2. assemble answer with mandatory sections:
+      │                            short conclusion + normative basis
+      │                            + practical checklist + risks + sources
+      │                            + "NOT LEGAL ADVICE" disclaimer
+      │                         3. citation-validate; if invalid, refuse
+      │                            with refusal reason)
+      │   ├── audit.ts         (answer log: writes to
+      │                         ./legal-answer-audit.jsonl)
+      │   ├── transports/
+      │   │   ├── stdio.ts
+      │   │   └── http.ts             (127.0.0.1 only)
+      │   └── tools/
+      │       ├── index.ts            (registers all tools)
+      │       ├── search.ts           (legal.search: pure vector query,
+      │                                no answer generation)
+      │       ├── answer.ts           (legal.answer: full AnswerEngine)
+      │       ├── getAct.ts           (legal.get_act: returns document by
+      │                                act_number)
+      │       ├── compareVersions.ts  (legal.compare_versions: 2 docs,
+      │                                diffs article by article)
+      │       ├── exportChecklist.ts  (legal.check_export_requirements:
+      │                                given {product, destination_country}
+      │                                returns checklist from export docs
+      │                                corpus)
+      │       ├── listSources.ts      (legal.list_sources: returns
+      │                                coverage stats per source)
+      │       ├── refreshSource.ts    (legal.refresh_source: triggers
+      │                                ingestion for one source; in v0.1
+      │                                just re-reads fixtures)
+      │       └── validateCitations.ts (legal.validate_citations: standalone
+      │                                 validator)
+      └── tests/
+          ├── fixtures-loader.ts     (loads all rag/fixtures into memory)
+          ├── test-schema.ts         (legal.document JSON schema validates
+          │                            sample fixtures)
+          ├── test-ingestion.ts      (all 6 ingestors load their fixtures
+          │                            without error)
+          ├── test-chunker.ts        (chunk boundaries preserved;
+          │                            article_number survives)
+          ├── test-embedding.ts      (mock embedder deterministic;
+          │                            cosine similarity > 0.99 for
+          │                            near-identical inputs)
+          ├── test-vector-store.ts   (top-k retrieval correct on tiny
+          │                            fixture corpus)
+          ├── test-citation.ts       (validator catches: missing citation,
+          │                            repealed act, expired act)
+          ├── test-answer-refusal.ts (legal.answer with NO matching
+          │                            chunks returns refusal; refusal
+          │                            reason does NOT itself contain
+          │                            citations because there are none;
+          │                            response explicitly marked
+          │                            "refused: no evidence")
+          ├── test-answer-disclaimer.ts (every successful legal.answer
+          │                              contains literal string
+          │                              "NOT LEGAL ADVICE" or Armenian
+          │                              equivalent; test fails if missing)
+          ├── test-answer-expired.ts  (legal.answer against an act with
+          │                             status=expired returns warning +
+          │                             refuses)
+          ├── test-export-checklist.ts (legal.check_export_requirements
+          │                              for {product: "honey", country: "RU"}
+          │                              returns checklist with ≥ 3 items
+          │                              from export docs corpus)
+          └── test-transport-http.ts  (same as Track 3)
+
+      rag/
+      ├── schemas/
+      │   ├── legal.document.json     (matches src/schemas/legal-document.ts)
+      │   ├── legal.chunk.json
+      │   ├── legal.source.json
+      │   ├── legal.ingestion_run.json
+      │   └── legal.answer_log.json
+      └── fixtures/
+          ├── arlis/
+          │   ├── act-n39n-2026.json   (one fixture: ARLIS N 39-Ն, simplified)
+          │   └── tax-code-2024.json   (Tax Code article sample)
+          ├── src_tax/
+          │   └── vat-clarification-2025.json
+          ├── src_customs/
+          │   └── eaeu-customs-code-excerpt.json
+          ├── ministry_economy/
+          │   └── sme-support-2026.json
+          ├── export_docs/
+          │   ├── checklist-honey-ru.json
+          │   └── checklist-wine-eu.json
+          └── national_single_window/
+              └── permit-types.json
+      ```
+
+      Each fixture must have the full structure per `src/schemas/legal-document.ts`:
+      ```typescript
+      interface LegalDocument {
+        document_id: string;
+        source_name: string;
+        source_url: string;
+        source_type: 'law' | 'decree' | 'clarification' | 'procedure';
+        jurisdiction: 'RA';
+        authority: string;
+        act_number: string;
+        title_hy: string;
+        title_ru: string;
+        title_en: string;
+        adopted_date: string;       // ISO
+        effective_date: string;
+        status: 'in_force' | 'repealed' | 'expired' | 'draft';
+        version_hash: string;       // SHA-256 of content
+        language: 'hy' | 'ru' | 'en' | 'mixed';
+        topic_tags: string[];
+        export_tags: string[];
+        business_function_tags: string[];
+        sector_tags: string[];
+        retrieved_at: string;
+        content_sections: Array<{
+          article_number: string;
+          section_title: string;
+          text: string;
+        }>;
+      }
+      ```
+
+      ## Acceptance criteria
+
+      - `cd mcp/a1-legal-rag-mcp && npm install` succeeds
+      - `npm run build` exits 0; `dist/index.js` exists
+      - `npm test` exits 0 with all tests green
+      - All 6 fixtures load via their respective ingestors
+      - `legal.answer` with a question matching fixture content returns
+        a citation-validated answer with disclaimer
+      - `legal.answer` with a question matching NO content returns a
+        structured refusal
+      - `legal.answer` against a fixture with `status: 'expired'` returns
+        warning + refuses to answer
+
+      ## Out of scope (DO NOT TOUCH)
+      - `mcp/a1-legacy-erp-mcp/` (Track 3)
+      - Any Odoo module
+      - `tools/ci.sh`
+      - `README.md`, `A1_SUITE_*.md`
+
+      ## Coordination rule
+      Touch ONLY `mcp/a1-legal-rag-mcp/` and `rag/`.
+
+      ## Reporting
+      Write a one-paragraph summary to scratchpad. Commit to
+      `feature/a1-suite-v2`. Do NOT push.
+    assigned_to: coder
+    verified_by: verifier
+    max_retries: 2
+    verify_prompt: |
+      Independently verify the legal RAG MCP server.
+
+      ## Re-derivation steps
+
+      1. **Build clean**: `cd mcp/a1-legal-rag-mcp && rm -rf dist
+         node_modules && npm install && npm run build` exits 0.
+
+      2. **Tests pass**: `npm test` exits 0 with all tests green. At least
+         8 test files: `ls tests/*.test.ts | wc -l`.
+
+      3. **Fixtures exist**: `ls rag/fixtures/*/  | head -20` shows at
+         least 6 fixture files (one per source).
+
+      4. **Schemas valid**: parse `rag/schemas/legal.document.json`; it
+         is valid JSON Schema (draft-07+) with required fields:
+         document_id, source_name, act_number, status, content_sections.
+
+      5. **Disclaimer present**: `node -e "
+           import('./dist/index.js').then(async m => {
+             // ... send a legal.answer with known question ...
+           })" 2>&1 | grep -c "NOT LEGAL ADVICE"` returns >= 1.
+
+      6. **Refusal without citations**: send a legal.answer with a
+         question that matches NO fixture content. Assert response
+         contains literal text "refused" or "no evidence".
+
+      7. **Expired act warning**: temporarily edit one fixture to
+         status="expired", ask a question matching its content, assert
+         response contains "warning" or "expired". Revert the edit.
+
+      8. **HTTP transport refuses 0.0.0.0**: same check as Track 3.
+
+      9. **No network egress in tests**: `npm test 2>&1 | grep -i
+         "ENOTFOUND\\|ECONNREFUSED\\|fetch failed"` returns 0 lines
+         (tests must not hit any external URL).
+
+      10. **Audit log populated**: after running tests, the audit log
+          file has at least 1 entry per `legal.answer` call.
+
+      11. **Scope isolation**: `git diff main --stat` shows changes ONLY
+          under `mcp/a1-legal-rag-mcp/` and `rag/`.
+
+      ## PASS / FAIL standard
+      All 11 steps must pass. Report exact failures.
+
+  # ============================================================
+  # Track 5 — Docs + CI + Packaging glue
+  # ============================================================
+  - id: track-5-docs-ci
+    title: "A1 Suite operator/admin docs + README rewrite + ci.sh Phase H gate"
+    prompt: |
+      Produce operator-facing documentation, CFO-facing guide, and extend
+      `tools/ci.sh` with a final integration smoke gate. All paths are
+      isolated.
+
+      ## Required reading before coding
+      - `docs/a1-suite-by-odoo-plan-20260709-v2.md` — full context
+      - `OPERATIONS.md` (existing) — current operator docs to be replaced
+      - `README.md` (existing, 95KB) — current project intro to be
+        rewritten as "A1 Suite by Odoo"
+      - `tools/ci.sh` (existing) — append-only edits; do NOT modify
+        existing phases
+
+      ## Files to create / modify
+
+      ### 1. `README.md` (rewrite, replace existing)
+      New top-level README for "A1 Suite by Odoo". Target: 200-300 lines.
+      Sections:
+      - What is A1 Suite by Odoo (1 paragraph)
+      - What's in v0.2.x (existing 9 `l10n_am_*` modules, 141 tests)
+      - What's planned for v1.0 (Phase 1-9 from master plan v2)
+      - Quickstart: `docker compose up -d` + first-login steps
+      - Module manifest (table)
+      - Documentation index (link to OPERATIONS, ADMIN, plan v2, audits)
+      - Architecture diagram (ASCII; reference the diagram in plan v2 §3)
+      - License (LGPL-3 + Odoo LGPL-3 acknowledgment + OCA AGPL-3 modules
+        documented as separate)
+      - Brand attribution ("Odoo" is a trademark of Odoo S.A.; A1 Suite
+        is an independent product built on Odoo Community + OCA)
+
+      ### 2. `A1_SUITE_OPERATIONS.md` (new)
+      Replaces `OPERATIONS.md`. Per plan v2 §4 Phase 8.
+      Sections:
+      - Quickstart (Docker compose up/down)
+      - The 3 operator scripts (ci.sh, smoke.sh, release.sh)
+      - Per-module workflows (one section per module: what it does, when
+        to use it, common gotchas)
+      - Translation workflow (how to add a new string, how to run
+        `tools/i18n/pull_weblate.sh`, how to update `hy.po`)
+      - ARLIS COA workflow (CPA approval, mapping updates)
+      - MCP operational notes (when to enable browser automation,
+        how to read audit log)
+      - Legal RAG operational notes (how to add a fixture, how to
+        trigger a refresh, how to inspect the answer audit log)
+      - Troubleshooting (Odoo won't start, MCP won't connect, RAG
+        refuses all answers, etc.)
+      - Backup/restore (link to tools/backup.sh and tools/restore.sh)
+
+      ### 3. `A1_SUITE_ADMIN_GUIDE.md` (new)
+      For CFO/CEO, not developer. 50-100 lines, plain language.
+      Sections:
+      - What you get (1 paragraph)
+      - What you DON'T get (accounting is in Armsoft/Armenian Software,
+        not in Odoo; this is for reporting + dashboards + analysis only)
+      - First 30 minutes (install, login, change password, pick language)
+      - Daily workflow (import daily journal from Armsoft, view
+        dashboards, export TB/GL)
+      - Monthly workflow (review Trial Balance, run P&L, compare to
+        budget)
+      - CPA interaction (chart review, tax-rate review)
+      - When to call support / when to escalate
+
+      ### 4. Per-feature docs (each ~80-150 lines)
+      - `docs/legacy_erp_mcp.md` — what it does, adapter priority,
+        security model, audit log format, troubleshooting
+      - `docs/legal_rag_mcp.md` — what it does, sources, citation rules,
+        disclaimer policy, how to add a source
+      - `docs/armenian_coa.md` — DRAFT chart + ARLIS reference +
+        mapping layer; **explicitly state** that ARLIS N 39-Ն is reference
+        not authoritative, A1's authoritative chart is the operator's
+        CPA-approved `l10n_am` chart
+      - `docs/armsoft_import_only_finance.md` — daily TB/GL import from
+        Armenian Software / Armsoft / SPAYKACRM; reuses
+        `l10n_am_external_finance`; explains import-only contract
+      - `docs/security.md` — security model: import-only contract,
+        MCP audit log, RAG audit log, password rotation policy, no
+        real-LAN connection in tests
+      - `docs/deployment.md` — on-prem install, Caddy + Docker secrets,
+        WireGuard/Tailscale for MCP, backup/restore
+
+      ### 5. Extend `tools/ci.sh` (append only)
+      Append a new Phase H:
+      ```bash
+      # Phase H — MCP + RAG smoke (NEW v2)
+      log "Phase H: MCP smoke"
+      if [[ -d mcp/a1-legacy-erp-mcp ]]; then
+        (cd mcp/a1-legacy-erp-mcp && npm install --silent && npm test --silent) \
+          || { log "Phase H legacy: FAIL"; exit 1; }
+      fi
+      log "Phase H: RAG smoke"
+      if [[ -d mcp/a1-legal-rag-mcp ]]; then
+        (cd mcp/a1-legal-rag-mcp && npm install --silent && npm test --silent) \
+          || { log "Phase H rag: FAIL"; exit 1; }
+      fi
+      log "Phase H: PASS"
+      ```
+
+      Do NOT modify any existing phase in `tools/ci.sh`. Use shellcheck
+      if available.
+
+      ## Acceptance criteria
+
+      - `wc -l README.md` between 200-400
+      - All required docs exist with required sections (per spec)
+      - `bash -n tools/ci.sh` exits 0
+      - `shellcheck tools/ci.sh` exits 0 if shellcheck installed
+      - `git diff main --stat` shows changes ONLY in allowed paths
+
+      ## Out of scope (DO NOT TOUCH)
+      - Any `custom-addons/l10n_am_*/` source code
+      - Any `mcp/` source code (Tracks 3, 4)
+      - `tools/i18n/` (Track 1) — but you may reference it in docs
+      - `tools/coa/` (Track 2) — but you may reference it in docs
+
+      ## Coordination rule
+      Touch ONLY:
+      - `README.md` (rewrite in place)
+      - `A1_SUITE_OPERATIONS.md` (new)
+      - `A1_SUITE_ADMIN_GUIDE.md` (new)
+      - `docs/legacy_erp_mcp.md` (new)
+      - `docs/legal_rag_mcp.md` (new)
+      - `docs/armenian_coa.md` (new)
+      - `docs/armsoft_import_only_finance.md` (new)
+      - `docs/security.md` (new)
+      - `docs/deployment.md` (new)
+      - `tools/ci.sh` (append only — do not edit existing phases)
+
+      Commit to `feature/a1-suite-v2`. Do NOT push.
+    assigned_to: coder
+    verified_by: verifier
+    max_retries: 2
+    verify_prompt: |
+      Independently verify the docs + CI track.
+
+      ## Re-derivation steps
+
+      1. **README rewritten**: `wc -l README.md` between 200-400.
+         `grep -c "A1 Suite by Odoo" README.md` >= 1.
+         `grep -c "Armenian Software\\|Armsoft" README.md` >= 1.
+
+      2. **All required docs exist** with non-trivial content:
+         - `A1_SUITE_OPERATIONS.md` >= 150 lines
+         - `A1_SUITE_ADMIN_GUIDE.md` >= 50 lines, contains "What you DON'T
+           get" or similar
+         - `docs/legacy_erp_mcp.md` >= 80 lines, mentions adapter priority
+         - `docs/legal_rag_mcp.md` >= 80 lines, mentions disclaimer
+         - `docs/armenian_coa.md` >= 80 lines, mentions "reference" or
+           "не authoritative" or "reference-only"
+         - `docs/armsoft_import_only_finance.md` >= 80 lines, mentions
+           "import-only"
+         - `docs/security.md` >= 80 lines, mentions password rotation
+         - `docs/deployment.md` >= 80 lines, mentions WireGuard or
+           Tailscale
+
+      3. **CI gate appended**: `grep -c "Phase H" tools/ci.sh` >= 2
+         (definition + invocation). `bash -n tools/ci.sh` exits 0.
+
+      4. **No edit of existing CI phases**: `git diff main -- tools/ci.sh
+         | grep "^-[^-]"` shows ONLY new lines (no deletions of existing
+         phases). Use `git log -p` if needed to verify append-only.
+
+      5. **Scope isolation**: `git diff main --stat` shows changes ONLY
+         in allowed paths.
+
+      ## PASS / FAIL standard
+      All 5 steps must pass. Report exact failures.
+
+  # ============================================================
+  # Final integration gate
+  # ============================================================
+  - id: final-integration-check
+    title: "Final integration check — all 5 tracks merged, full smoke, audit cross-checks"
+    role: verify-as-task
+    prompt: |
+      All 5 producer tracks have completed. Run the full integration smoke
+      and verify that the A1 Suite v2 deliverable is coherent end-to-end.
+
+      ## What to verify (each must PASS)
+
+      1. **Git state**: `git status` clean (other than expected untracked
+         `node_modules/` / `dist/`). `git log --oneline main..HEAD` shows
+         at least 5 commits (one per track + Phase 0).
+
+      2. **All new modules install on Odoo 19**:
+         ```bash
+         docker compose down -v
+         docker compose build
+         docker compose run --rm -T odoo odoo -d a1suite_final \
+           -i a1_suite_brand,l10n_am_i18n,l10n_am_external_finance_contract,\
+         l10n_am_arlis_coa_reference \
+           --test-enable --stop-after-init --no-http
+         ```
+         Exits 0 with all tests green.
+
+      3. **No regression on existing 9 `l10n_am_*` modules**:
+         ```bash
+         docker compose run --rm -T odoo odoo -d a1suite_final \
+           -u l10n_am,l10n_am_external_finance,l10n_am_ai,\
+         l10n_am_bank_import,l10n_am_tax,l10n_am_einvoice,l10n_am_oc,\
+         l10n_am_release,l10n_am_demo \
+           --test-enable --stop-after-init --no-http
+         ```
+         Exits 0 with 141 (or more) tests green.
+
+      4. **MCP servers build and test**:
+         ```bash
+         for mcp in mcp/a1-legacy-erp-mcp mcp/a1-legal-rag-mcp; do
+           (cd "$mcp" && npm install --silent && npm run build && npm test --silent) \
+             || { echo "FAIL: $mcp"; exit 1; }
+         done
+         ```
+
+      5. **MCP smoke (mock mode)**:
+         ```bash
+         LEGACY_ERP_ADAPTER=mock echo '{"jsonrpc":"2.0","id":1,
+           "method":"tools/list"}' \
+           | node mcp/a1-legacy-erp-mcp/dist/index.js
+         ```
+         Returns a JSON-RPC response listing the legacy.* tools.
+
+      6. **RAG smoke (fixtures)**:
+         ```bash
+         echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' \
+           | node mcp/a1-legal-rag-mcp/dist/index.js
+         ```
+         Returns a JSON-RPC response listing the legal.* tools.
+
+      7. **All required docs present** (per Track 5 spec).
+
+      8. **CI script valid**: `bash -n tools/ci.sh` exits 0.
+
+      9. **No leaked secrets in repo**: `grep -rE "(password|secret|token)"
+         --include="*.py" --include="*.ts" --include="*.js" --include="*.sh"
+         --include="*.md" custom-addons/ mcp/ rag/ tools/ \
+         | grep -v ".test\.\|fixture\|LEGACY_ERP_PASSWORD=\$\|change_me\|placeholder"`
+         returns zero lines matching actual credential values.
+
+      10. **Phase 0 deliverables still present**:
+          `ls docs/{a1-suite-by-odoo-plan-20260709-v2.md,
+          armenian-translation-audit.md,oca-parity-matrix.md,
+          mcp-discovery-spec-template.md,arlis-coa-extraction-spec.md}`
+          shows all 5 files.
+
+      ## PASS / FAIL standard
+      All 10 checks must pass. If any FAIL, list the exact check + the
+      command output. If a test fails due to environment (not code),
+      mark SKIP with a reason — but do not mark PASS.
+    assigned_to: verifier
+    depends_on:
+      - track-1-brand-translation
+      - track-2-contract-coa
+      - track-3-legacy-erp-mcp
+      - track-4-legal-rag-mcp
+      - track-5-docs-ci
+    max_retries: 1

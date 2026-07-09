@@ -1,0 +1,33 @@
+# Rename to pins.yml only after each OCA module passes the approval gate.
+# Do not install all OCA modules blindly.
+
+repositories:
+  - name: OCA/web
+    branch: '19.0'
+    commit: 'PIN_AFTER_APPROVAL'
+    modules:
+      - web_responsive
+      - web_dialog_size
+      - web_refresher
+    status: APPROVE-LATER
+
+  - name: OCA/server-tools
+    branch: '19.0'
+    commit: 'PIN_AFTER_APPROVAL'
+    modules:
+      - auditlog
+    status: APPROVE-LATER
+
+  - name: OCA/queue
+    branch: '19.0'
+    commit: 'PIN_AFTER_APPROVAL'
+    modules:
+      - queue_job
+    status: WATCH
+
+  - name: OCA/reporting-engine
+    branch: '19.0'
+    commit: 'PIN_AFTER_APPROVAL'
+    modules:
+      - report_xlsx
+    status: APPROVE-LATER

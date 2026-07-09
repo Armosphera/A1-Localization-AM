@@ -1,5 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_a1_accounting_audit_log_analyst,a1.accounting.audit.log analyst,model_a1_accounting_audit_log,group_a1_finance_analyst_ro,1,0,0,0
-access_a1_accounting_audit_log_import,a1.accounting.audit.log import,model_a1_accounting_audit_log,group_a1_finance_import_operator,1,0,0,0
-access_a1_accounting_audit_log_admin,a1.accounting.audit.log admin,model_a1_accounting_audit_log,group_a1_finance_admin,1,1,1,1
-access_res_company_a1_mode_admin,res.company a1 mode admin,model_res_company,group_a1_finance_admin,1,1,0,0

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A1 Legal Document",
+  "type": "object",
+  "required": [
+    "source_name",
+    "source_url",
+    "title_hy",
+    "status",
+    "retrieved_at"
+  ],
+  "properties": {
+    "source_name": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "source_type": {
+      "type": "string"
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "authority": {
+      "type": "string"
+    },
+    "act_number": {
+      "type": "string"
+    },
+    "title_hy": {
+      "type": "string"
+    },
+    "title_ru": {
+      "type": "string"
+    },
+    "title_en": {
+      "type": "string"
+    },
+    "adopted_date": {
+      "type": "string"
+    },
+    "effective_date": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "version_hash": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "topic_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "export_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "business_function_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sector_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "retrieved_at": {
+      "type": "string"
+    }
+  }
+}

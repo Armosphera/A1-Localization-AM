@@ -1,173 +1,183 @@
-# Legacy ERP MCP Connector
+# Legacy ERP MCP — Local Server Discovery and Integration Plan
 
-> **Status:** Phase 6 of master plan v2. **Module path:** `mcp/a1-legacy-erp-mcp/`
-> **Audience:** DevOps engineers, security reviewers, and operators
-> supervising the LAN probe.
-> **Owner:** Mavis (for Samvel Stepanyan, CFO).
+## Conclusion
 
----
+The legacy ERP MCP is a **local-only, read-only-first integration bridge** between A1 Suite and the existing internal ERP/CRM system. It must run inside the customer's LAN, because private addresses such as `172.16.10.111` are not reachable from the outside. The first real connection phase is discovery only; no destructive or accounting-posting tools are allowed.
 
-## What it does
+## Security rule for credentials
 
-The Legacy ERP MCP is a **read-only discovery connector** to an existing
-Armenian legacy ERP — most commonly an ASP.NET WebForms application such
-as SPAYKACRM running at `http://172.16.10.111/SPAYKACRM/main.aspx`. It
-exposes a stable, MCP-compliant tool surface that the rest of A1 Suite
-(including the Odoo copilot facade) can call to:
+The service account credentials are never stored in code, docs, commits, logs, screenshots, test fixtures, or prompt files.
 
-- **Discover** what entities the legacy ERP exposes (partners, products,
-  stock, sales orders, shipments, invoices).
-- **Read** specific records (e.g., `legacy.get_partner`, `legacy.get_product`,
-  `legacy.get_invoices_readonly`).
-- **Export** a table snapshot via the highest-feasible adapter.
+Use only environment variables:
 
-It is **not** a sync engine. Phase 1 (and the only phase shipped in v1.0)
-is strictly read-only. Bidirectional sync to Odoo is **out of scope** for
-v1.0 — see master plan v2 §6 risk "MCP discovery probe accidentally
-writes to legacy ERP".
+```env
+LEGACY_ERP_URL=http://172.16.10.111/SPAYKACRM/main.aspx
+LEGACY_ERP_USER=Finance
+LEGACY_ERP_PASSWORD=change_me_do_not_commit
+LEGACY_ERP_BROWSER_AUTOMATION_ENABLED=false
+```
 
----
+After the first discovery prototype, rotate the password used during planning.
 
-## Adapter priority
+## MCP transport policy
 
-The connector ships with five priority-ordered adapters. Only the
-highest-feasible path is implemented per target. The priority is:
+Default transport:
 
-| Priority | Adapter | When to use |
-|---|---|---|
-| 1 | `ApiAdapter` | Vendor publishes a documented REST/JSON API. **First choice.** |
-| 2 | `DatabaseAdapter` | Direct DB access via a read-only credential. Fast and reliable; needs DBA + firewall approval. |
-| 3 | `ExportFileAdapter` | The vendor can export to CSV/Excel; we parse the file. **Most common path for Armenian systems today.** |
-| 4 | `HttpFormAdapter` | The vendor has no API but exposes a documented HTTP form (ASP.NET WebForms postbacks, classic ASP, etc.). Slow; needs careful session management. |
-| 5 | `BrowserAdapter` (Playwright) | **Last resort.** Browser automation. Only enabled with explicit operator approval. Default off. |
+```text
+stdio
+```
 
-The default posture is to **stop at Priority 3**. Priority 4 + 5 require
-operator signoff per session.
+Optional local HTTP transport:
 
----
+```text
+bind host: 127.0.0.1 only
+authentication: required
+origin validation: required
+no 0.0.0.0 binding
+```
 
-## Security model
+## Adapter selection order
 
-### 1. Read-only by construction
+```text
+1. Official API, if available
+2. Read-only database view/replica, if approved
+3. Scheduled XML/XLSX/CSV exports
+4. HTTP form/session adapter
+5. Playwright/browser automation only as last resort and behind feature flag
+```
 
-The tool surface contains zero destructive tools. The grep gate
-(`grep -nE 'legacy\.(update|delete|post|create|patch)' mcp/a1-legacy-erp-mcp/src/tools/`)
-must return zero matches. CI enforces this.
+## Phase 1 — Local discovery checklist
 
-### 2. LAN isolation
+Run only from a workstation/server inside the same LAN as the legacy ERP.
 
-The connector reaches the legacy ERP over the operator's private
-network. In production this is a **WireGuard or Tailscale tunnel** between
-the A1 Suite host and the legacy ERP host. The connector never opens a
-public port.
+```text
+[ ] Confirm DNS/IP reachability from MCP host.
+[ ] Confirm `legacy.health_check` returns HTTP status without credentials.
+[ ] Confirm login page technology: ASP.NET WebForms, MVC, custom JS, etc.
+[ ] Confirm whether fragment `#5781982` is client-side route or server record ID.
+[ ] Use browser devtools/network tab to detect API endpoints, form posts, viewstate, cookies.
+[ ] Identify session timeout and CSRF tokens.
+[ ] Identify export buttons or report URLs.
+[ ] Confirm whether read-only role can access partners/products/stock/orders/invoices.
+[ ] Confirm whether database read-only access is possible and approved.
+[ ] Capture field mapping screenshots only after redaction.
+[ ] Do not run write/update/delete actions.
+```
 
-In dev, the connector is bound to `127.0.0.1` only (`A1_MCP_BIND_HOST=127.0.0.1`).
-HTTP transport on `0.0.0.0` is rejected at startup.
+## Phase 2 — MCP read-only tools
 
-### 3. Credentials
+```text
+legacy.health_check
+legacy.login_check
+legacy.discover_current_screen
+legacy.get_record_by_fragment
+legacy.search_partner
+legacy.get_partner
+legacy.search_product
+legacy.get_product
+legacy.get_stock_balance
+legacy.get_sales_orders
+legacy.get_shipments
+legacy.get_invoices_readonly
+legacy.export_table
+legacy.delta_since
+legacy.map_preview
+```
 
-- Service account `a1mcp_ro` (read-only) on the legacy ERP.
-- Password rotated on a 90-day schedule (see [`docs/security.md`](docs/security.md)).
-- Password is in `.env` only; never in code, never in chat, never in
-  committed files.
-- The MCP redacts the password from every log line and every audit-log
-  payload. Tests assert this (e.g.,
-  `login_check never logs password`).
+## Phase 3 — A1/Odoo staging tools
 
-### 4. Audit log
+```text
+odoo.stage_records
+odoo.preview_batch
+odoo.apply_batch_non_accounting
+odoo.import_daily_journal_batch
+odoo.reconcile_import_totals
+```
 
-Every MCP call is recorded in `logs/legacy-erp-mcp/audit.log` as JSON
-Lines:
+`odoo.apply_batch_non_accounting` must reject accounting/journal write attempts. Finance entries must go through `a1_armsoft_import` or another approved import-only source pipeline.
+
+## Fragment `#5781982` discovery
+
+The URL fragment must be resolved safely:
+
+```text
+1. Load the base URL after login.
+2. Navigate to fragment #5781982.
+3. Observe whether it triggers a network request.
+4. Capture record type, primary key, visible title, tabs, and related records.
+5. Save a normalized read-only JSON fixture.
+6. Add a mock fixture test before enabling real adapter use.
+```
+
+Expected fixture shape:
 
 ```json
 {
-  "ts": "2026-07-09T12:34:56.789Z",
-  "user": "a1mcp_ro",
-  "tool": "legacy.get_partner",
-  "args": {"partner_id": 5781982},
-  "adapter": "ExportFileAdapter",
-  "duration_ms": 412,
-  "result_shape": "object",
-  "result_size_bytes": 1024,
-  "error": null
+  "source": "legacy_spaykacrm",
+  "fragment": "#5781982",
+  "record_type": "unknown_until_discovery",
+  "record_id": "5781982",
+  "display_name": "redacted",
+  "fields": {},
+  "links": [],
+  "captured_at": "ISO_TIMESTAMP",
+  "adapter": "mock|http_form|database|browser"
 }
 ```
 
-Fields with sensitive content (passwords, session cookies) are
-**never** logged. Tests assert the absence of any field matching
-`password|token|cookie|secret`.
+## Forbidden tools in MVP
 
-### 5. Feature flags
+```text
+legacy.create_*
+legacy.update_*
+legacy.delete_*
+legacy.post_journal
+legacy.approve_payment
+legacy.close_period
+legacy.modify_invoice
+legacy.modify_stock
+```
 
-| Flag | Default | Effect |
-|---|---|---|
-| `LEGACY_ERP_BROWSER_AUTOMATION_ENABLED` | `false` | Disables `BrowserAdapter` entirely. |
-| `LEGACY_ERP_LAN_PROBE_ENABLED` | `true` (dev) / `false` (prod) | Allows real-LAN probe; never on in prod. |
-| `LEGACY_ERP_WRITE_TOOLS_ENABLED` | `false` | Reserved for v1.x bidirectional sync; must remain false in v1.0. |
+## Audit log requirements
 
----
+Each MCP call records:
 
-## Tool surface (v1.0)
+```text
+timestamp
+tool name
+redacted arguments
+operator or process identity
+adapter name
+status
+elapsed ms
+record count
+error code if any
+```
 
-| Tool | Adapter priority | Notes |
-|---|---|---|
-| `legacy.health_check` | 1, 2, 3, 4 | Returns `{ok, latency_ms, adapter_used}`. Never logs credentials. |
-| `legacy.login_check` | 1, 2, 3, 4 | Verifies credentials are valid; returns a sanitized session token. Never logs the password. |
-| `legacy.discover_current_screen` | 4, 5 | For WebForms-style UIs; returns the current form's title and visible fields. |
-| `legacy.get_record_by_fragment` | 4, 5 | URL fragment lookup (e.g., `#5781982`); returns the matching record. |
-| `legacy.search_partner` | 1, 2, 3 | Search by name, tax ID, or fragment. |
-| `legacy.get_partner` | 1, 2, 3 | Read a single partner record. |
-| `legacy.search_product` | 1, 2, 3 | Search products by name or SKU. |
-| `legacy.get_product` | 1, 2, 3 | Read a single product. |
-| `legacy.get_stock_balance` | 1, 2, 3 | Current stock per warehouse. |
-| `legacy.get_sales_orders` | 1, 2, 3 | List sales orders in a date range. |
-| `legacy.get_shipments` | 1, 2, 3 | List shipments in a date range. |
-| `legacy.get_invoices_readonly` | 1, 2, 3 | List invoices in a date range. |
-| `legacy.export_table` | 3 | Trigger the legacy ERP's built-in export to CSV. |
-| `legacy.delta_since` | 1, 2, 3 | Return rows modified since a given timestamp. |
-| `legacy.map_preview` | 3, 4 | Preview a column mapping before a bulk export. |
+Never record:
 
-Destructive operations (`update`, `delete`, `create`, `post`, `patch`)
-are **not in the surface** in v1.0.
+```text
+password
+session cookie
+CSRF token
+raw HTML with credentials
+unredacted screenshots
+```
 
----
+## Odoo integration route
 
-## Tests
+Use Odoo 19 JSON-2 for new Odoo integration code. Avoid new XML-RPC/JSON-RPC code unless an explicitly approved temporary fallback is required.
 
-The test suite ships with a **mock legacy ERP server** that simulates
-SPAYKACRM-style WebForms + CSV export. The test contract is:
+## Acceptance criteria for first LAN discovery
 
-| Test | Asserts |
-|---|---|
-| `config loads` | All required env vars are read; missing vars fail safely. |
-| `missing password fails safely` | If `LEGACY_ERP_PASSWORD` is unset, the server refuses to start and never logs an empty credential. |
-| `health check against mock` | Returns `{ok: true, adapter_used: 'MockApiAdapter'}`. |
-| `login check never logs password` | Reads the audit log, asserts no line contains the password substring. |
-| `fragment lookup with #5781982` | `legacy.get_record_by_fragment({fragment: '5781982'})` returns the seeded partner. |
-| `audit log records calls` | Every call appears in `audit.log` with the expected schema. |
-| `destructive calls absent` | Grep gate: no `legacy.(update|delete|post|create|patch)` in `src/tools/`. |
-| `HTTP transport binds 127.0.0.1 only` | Boot with `A1_MCP_BIND_HOST=0.0.0.0` exits non-zero. |
-| `password redacted from all logs` | Inject a known password; assert it never appears in any captured log stream. |
-
----
-
-## Troubleshooting
-
-| Symptom | Cause | Fix |
-|---|---|---|
-| `EHOSTUNREACH` to `172.16.10.111` | Not on the LAN; VPN/tunnel down | Bring up WireGuard/Tailscale; verify route with `traceroute 172.16.10.111` |
-| `401 Unauthorized` | Password rotated | Update `LEGACY_ERP_PASSWORD` in `.env`; restart MCP container |
-| `BrowserAdapter disabled by config` | `LEGACY_ERP_BROWSER_AUTOMATION_ENABLED=false` | Confirm the operator has signed off; flip the flag; restart |
-| Health check hangs > 30s | Adapter is timing out | Check the legacy ERP's HTTP response; check adapter logs; reduce timeout in `legacy.health_check` |
-| Audit log missing entries | MCP crashed before flushing | Check `logs/legacy-erp-mcp/mcp.log`; restart container |
-| `destructive call refused` from a tool that should be allowed | Tool doesn't exist in v1.0 surface | Confirm you're on v1.0 (no write tools); if v1.x with bidirectional sync, see the separate runbook |
-
----
-
-## Where to read more
-
-- **Master plan v2 §6 risk + Phase 6:** [`docs/a1-suite-by-odoo-plan-20260709-v2.md`](docs/a1-suite-by-odoo-plan-20260709-v2.md)
-- **Security model:** [`docs/security.md`](docs/security.md)
-- **MCP discovery spec template:** [`docs/mcp-discovery-spec-template.md`](docs/mcp-discovery-spec-template.md)
-- **Operator runbook (when to enable browser automation, how to read the audit log):** [`A1_SUITE_OPERATIONS.md` §7](../A1_SUITE_OPERATIONS.md)
-- **On-prem deployment (WireGuard/Tailscale):** [`docs/deployment.md`](docs/deployment.md)
+```text
+[ ] MCP starts locally with mock adapter.
+[ ] MCP starts locally with real URL configured but no password logs.
+[ ] `legacy.health_check` succeeds inside LAN.
+[ ] `legacy.login_check` confirms login without printing secrets.
+[ ] Fragment #5781982 is classified.
+[ ] At least one read-only entity mapping is created.
+[ ] No write endpoints are called.
+[ ] Audit log exists and is redacted.
+[ ] Findings are converted into adapter implementation tasks.
+```

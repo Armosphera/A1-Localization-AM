@@ -1,100 +1,65 @@
-import { z } from 'zod';
+import 'dotenv/config';
 
-/**
- * Zod schema for the Legacy ERP MCP environment.
- *
- * Security contract:
- *   - LEGACY_ERP_PASSWORD is REQUIRED.
- *   - The value is NEVER logged. The summary in `summarizeConfig`
- *     exposes `password_set: true|false` only.
- */
-const envSchema = z
-  .object({
-    LEGACY_ERP_URL: z.string().url().default('http://172.16.10.111/SPAYKACRM/main.aspx'),
-    LEGACY_ERP_USER: z.string().min(1).default('a1mcp_ro'),
-    LEGACY_ERP_PASSWORD: z.string().min(1, 'LEGACY_ERP_PASSWORD is required'),
-    LEGACY_ERP_ADAPTER: z
-      .enum(['mock', 'api', 'database', 'export', 'form', 'browser'])
-      .default('mock'),
-    LEGACY_ERP_OPERATOR_APPROVED: z
-      .string()
-      .optional()
-      .transform((v) => v === 'true' || v === '1'),
-    LEGACY_ERP_BROWSER_AUTOMATION_ENABLED: z
-      .string()
-      .optional()
-      .transform((v) => v === 'true' || v === '1'),
-    A1_MCP_TRANSPORT: z.enum(['stdio', 'http']).default('stdio'),
-    A1_MCP_BIND_HOST: z.string().default('127.0.0.1'),
-    A1_MCP_LEGACY_PORT: z.coerce.number().int().min(1).max(65535).default(7411),
-    A1_AUDIT_LOG_PATH: z.string().default('./audit.log'),
-    NODE_ENV: z.string().default('development'),
-  })
-  .superRefine((cfg, ctx) => {
-    if (cfg.LEGACY_ERP_ADAPTER === 'browser') {
-      if (!cfg.LEGACY_ERP_BROWSER_AUTOMATION_ENABLED) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message:
-            'LEGACY_ERP_ADAPTER=browser requires LEGACY_ERP_BROWSER_AUTOMATION_ENABLED=true',
-          path: ['LEGACY_ERP_BROWSER_AUTOMATION_ENABLED'],
-        });
-      }
-      if (!cfg.LEGACY_ERP_OPERATOR_APPROVED) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message:
-            'LEGACY_ERP_ADAPTER=browser requires LEGACY_ERP_OPERATOR_APPROVED=true (operator must explicitly approve browser automation)',
-          path: ['LEGACY_ERP_OPERATOR_APPROVED'],
-        });
-      }
-    }
-    if (cfg.A1_MCP_TRANSPORT === 'http' && cfg.A1_MCP_BIND_HOST !== '127.0.0.1') {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message:
-          'A1_MCP_BIND_HOST must be 127.0.0.1; binding to 0.0.0.0 or public interfaces is forbidden for this MCP',
-        path: ['A1_MCP_BIND_HOST'],
-      });
-    }
-  });
+export type LegacyAdapterKind = 'mock' | 'aspnet_webforms' | 'export_file' | 'database';
 
-export type LegacyErpConfig = z.infer<typeof envSchema>;
-
-/**
- * Load and validate config from `process.env`.
- *
- * Throws `ZodError` if required values are missing or invalid.
- * NEVER logs the password value.
- */
-export function loadConfig(env: NodeJS.ProcessEnv = process.env): LegacyErpConfig {
-  const parsed = envSchema.safeParse(env);
-  if (!parsed.success) {
-    const issues = parsed.error.issues
-      .map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`)
-      .join('; ');
-    // Surface the validation error message only — never echo env values.
-    throw new Error(`Invalid configuration: ${issues}`);
-  }
-  return parsed.data;
+export interface LegacyConfig {
+  legacyUrl: string;
+  legacyUser: string;
+  legacyPassword: string;
+  adapter: LegacyAdapterKind;
+  realDiscoveryApproved: boolean;
+  browserAutomationEnabled: boolean;
+  writeToolsEnabled: boolean;
+  odooUrl: string;
+  odooDatabase?: string;
+  odooApiKey: string;
+  odooStagingEnabled: boolean;
+  bindHost: string;
+  port: number;
 }
 
-/**
- * Return a JSON-safe summary of the config with the password REMOVED.
- * Use this when logging or auditing config state.
- */
-export function summarizeConfig(cfg: LegacyErpConfig): Record<string, unknown> {
+function boolEnv(name: string, defaultValue = false): boolean {
+  const value = process.env[name];
+  if (value === undefined) return defaultValue;
+  return ['1', 'true', 'yes', 'y'].includes(value.toLowerCase());
+}
+
+export function loadConfig(): LegacyConfig {
+  const adapter = (process.env.LEGACY_ERP_ADAPTER ?? 'mock') as LegacyAdapterKind;
+  const config: LegacyConfig = {
+    legacyUrl: process.env.LEGACY_ERP_URL ?? 'http://127.0.0.1/mock-legacy-erp',
+    legacyUser: process.env.LEGACY_ERP_USER ?? 'mock',
+    legacyPassword: process.env.LEGACY_ERP_PASSWORD ?? '',
+    adapter,
+    realDiscoveryApproved: boolEnv('LEGACY_ERP_REAL_DISCOVERY_APPROVED'),
+    browserAutomationEnabled: boolEnv('LEGACY_ERP_BROWSER_AUTOMATION_ENABLED'),
+    writeToolsEnabled: boolEnv('LEGACY_ERP_WRITE_TOOLS_ENABLED'),
+    odooUrl: process.env.ODOO_URL ?? 'http://127.0.0.1:8069',
+    odooDatabase: process.env.ODOO_DB,
+    odooApiKey: process.env.ODOO_API_KEY ?? '',
+    odooStagingEnabled: boolEnv('ODOO_STAGING_ENABLED'),
+    bindHost: process.env.A1_MCP_BIND_HOST ?? '127.0.0.1',
+    port: Number(process.env.A1_MCP_LEGACY_PORT ?? '7411'),
+  };
+  if (config.adapter !== 'mock' && (!config.legacyUrl || !config.legacyUser || !config.legacyPassword)) {
+    throw new Error('Missing legacy ERP configuration for non-mock adapter. Check .env/vault.');
+  }
+  if (config.adapter !== 'mock' && !config.realDiscoveryApproved) {
+    throw new Error('Real legacy ERP discovery is blocked. Set LEGACY_ERP_REAL_DISCOVERY_APPROVED=true only during an approved local discovery window.');
+  }
+  if (config.bindHost !== '127.0.0.1' && config.bindHost !== 'localhost') {
+    throw new Error('MCP HTTP bind host must remain localhost in this package stage.');
+  }
+  if (config.writeToolsEnabled) {
+    throw new Error('Write tools are not allowed in Phase 1/2. Keep LEGACY_ERP_WRITE_TOOLS_ENABLED=false.');
+  }
+  return config;
+}
+
+export function redactConfig(config: LegacyConfig): Omit<LegacyConfig, 'legacyPassword' | 'odooApiKey'> & { legacyPassword: string; odooApiKey: string } {
   return {
-    LEGACY_ERP_URL: cfg.LEGACY_ERP_URL,
-    LEGACY_ERP_USER: cfg.LEGACY_ERP_USER,
-    password_set: cfg.LEGACY_ERP_PASSWORD.length > 0,
-    LEGACY_ERP_ADAPTER: cfg.LEGACY_ERP_ADAPTER,
-    LEGACY_ERP_OPERATOR_APPROVED: cfg.LEGACY_ERP_OPERATOR_APPROVED,
-    LEGACY_ERP_BROWSER_AUTOMATION_ENABLED: cfg.LEGACY_ERP_BROWSER_AUTOMATION_ENABLED,
-    A1_MCP_TRANSPORT: cfg.A1_MCP_TRANSPORT,
-    A1_MCP_BIND_HOST: cfg.A1_MCP_BIND_HOST,
-    A1_MCP_LEGACY_PORT: cfg.A1_MCP_LEGACY_PORT,
-    A1_AUDIT_LOG_PATH: cfg.A1_AUDIT_LOG_PATH,
-    NODE_ENV: cfg.NODE_ENV,
+    ...config,
+    legacyPassword: config.legacyPassword ? '***REDACTED***' : '',
+    odooApiKey: config.odooApiKey ? '***REDACTED***' : '',
   };
 }

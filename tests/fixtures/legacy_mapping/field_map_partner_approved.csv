@@ -1,0 +1,5 @@
+source_field,source_label,source_control_type,source_candidate_entity,sample_hash,target_model,target_field,transform,required,approved,notes
+txtPartnerCode,Partner code,text,partner,hash,res.partner,ref,strip,true,true,Approved fixture mapping
+txtPartnerName,Partner name,text,partner,hash,res.partner,name,strip,true,true,Approved fixture mapping
+txtPartnerTIN,Partner TIN,text,partner,hash,res.partner,vat,strip,false,true,Approved fixture mapping
+txtPartnerPhone,Partner phone,text,partner,hash,res.partner,phone,strip,false,true,Approved fixture mapping

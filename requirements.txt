@@ -1,0 +1,3 @@
+# Optional runtime dependencies for A1 import utilities and Odoo wizard adapters.
+# Odoo itself has its own dependency set; this file is for A1 helper scripts/modules.
+openpyxl>=3.1.0

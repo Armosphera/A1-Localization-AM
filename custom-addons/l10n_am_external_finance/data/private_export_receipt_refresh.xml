@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<odoo>
-    <function model="l10n_am.external.private.export.receipt" name="action_prepare_armosphera_private_export_receipts"/>
-</odoo>

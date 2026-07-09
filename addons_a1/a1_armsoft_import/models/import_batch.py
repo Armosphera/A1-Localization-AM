@@ -1,0 +1,159 @@
+import base64
+import hashlib
+from odoo import api, fields, models
+from odoo.exceptions import UserError, ValidationError
+from odoo.tools.float_utils import float_compare
+
+
+class A1ArmsoftImportBatch(models.Model):
+    _name = "a1.armsoft.import.batch"
+    _description = "A1 Armsoft Daily Journal Import Batch"
+    _inherit = ["mail.thread"]
+    _order = "accounting_date desc, id desc"
+
+    source_system = fields.Selection([
+        ("armsoft", "Armenian Software / Armsoft"),
+        ("legacy_erp", "Legacy ERP/CRM"),
+        ("manual_fixture", "Manual test fixture"),
+    ], required=True, default="armsoft", tracking=True)
+    company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company)
+    file_name = fields.Char(required=True)
+    file_data = fields.Binary(string="Source file", attachment=True)
+    file_hash = fields.Char(index=True, readonly=True)
+    import_date = fields.Datetime(default=fields.Datetime.now, readonly=True)
+    accounting_date = fields.Date(required=True, tracking=True)
+    period = fields.Char(required=True, index=True)
+    line_count = fields.Integer(compute="_compute_totals", store=True)
+    debit_total = fields.Monetary(compute="_compute_totals", store=True, currency_field="company_currency_id")
+    credit_total = fields.Monetary(compute="_compute_totals", store=True, currency_field="company_currency_id")
+    company_currency_id = fields.Many2one(related="company_id.currency_id", store=True)
+    status = fields.Selection([
+        ("draft", "Draft"),
+        ("validated", "Validated"),
+        ("imported", "Imported"),
+        ("quarantined", "Quarantined"),
+        ("reversed", "Reversed"),
+    ], default="draft", required=True, tracking=True)
+    imported_by = fields.Many2one("res.users", readonly=True)
+    line_ids = fields.One2many("a1.armsoft.import.line.raw", "batch_id")
+    error_ids = fields.One2many("a1.armsoft.import.error", "batch_id")
+
+    _sql_constraints = [
+        ("file_hash_unique", "unique(file_hash)", "This file has already been imported or staged."),
+    ]
+
+    @api.depends("line_ids.debit_amount", "line_ids.credit_amount")
+    def _compute_totals(self):
+        for batch in self:
+            batch.line_count = len(batch.line_ids)
+            batch.debit_total = sum(batch.line_ids.mapped("debit_amount"))
+            batch.credit_total = sum(batch.line_ids.mapped("credit_amount"))
+
+    @api.onchange("file_data")
+    def _onchange_file_data_hash(self):
+        for batch in self:
+            if batch.file_data:
+                raw = base64.b64decode(batch.file_data)
+                batch.file_hash = hashlib.sha256(raw).hexdigest()
+
+    def action_validate(self):
+        for batch in self:
+            if not batch.line_ids:
+                raise UserError("Cannot validate an empty import batch.")
+            if float_compare(batch.debit_total, batch.credit_total, precision_digits=2) != 0:
+                batch.status = "quarantined"
+                self.env["a1.armsoft.import.error"].create({
+                    "batch_id": batch.id,
+                    "severity": "blocking",
+                    "message": "Debit total does not equal credit total.",
+                })
+                raise ValidationError("Debit and credit totals must match.")
+            unmapped = batch.line_ids.filtered(lambda l: not l.account_debit or not l.account_credit)
+            if unmapped:
+                batch.status = "quarantined"
+                raise ValidationError("All lines must have debit and credit account codes before validation.")
+            batch.status = "validated"
+
+    def action_import_to_reporting_ledger(self):
+        Ledger = self.env["a1.finance.ledger.line"].with_context(a1_importer=True)
+        for batch in self:
+            if batch.status != "validated":
+                raise UserError("Only validated batches can be imported into reporting ledger.")
+            for line in batch.line_ids:
+                common = {
+                    "company_id": batch.company_id.id,
+                    "source_batch_id": batch.id,
+                    "source_line_id": line.id,
+                    "accounting_date": line.document_date or batch.accounting_date,
+                    "partner_code": line.partner_code,
+                    "department": line.department,
+                    "project": line.project,
+                    "memo": line.memo,
+                }
+                if line.debit_amount:
+                    Ledger.create({
+                        **common,
+                        "entry_side": "debit",
+                        "reporting_account_code": line.account_debit,
+                        "amount_debit": line.debit_amount,
+                        "amount_credit": 0.0,
+                    })
+                if line.credit_amount:
+                    Ledger.create({
+                        **common,
+                        "entry_side": "credit",
+                        "reporting_account_code": line.account_credit,
+                        "amount_debit": 0.0,
+                        "amount_credit": line.credit_amount,
+                    })
+            batch.status = "imported"
+            batch.imported_by = self.env.user
+
+
+class A1ArmsoftImportLineRaw(models.Model):
+    _name = "a1.armsoft.import.line.raw"
+    _description = "A1 Armsoft Raw Import Line"
+    _order = "batch_id, source_row_no"
+
+    batch_id = fields.Many2one("a1.armsoft.import.batch", required=True, ondelete="cascade")
+    source_row_no = fields.Integer(required=True)
+    journal_code = fields.Char()
+    document_no = fields.Char(index=True)
+    document_date = fields.Date(index=True)
+    account_debit = fields.Char(required=True, index=True)
+    account_credit = fields.Char(required=True, index=True)
+    debit_amount = fields.Monetary(currency_field="currency_id")
+    credit_amount = fields.Monetary(currency_field="currency_id")
+    currency_id = fields.Many2one("res.currency", default=lambda self: self.env.company.currency_id)
+    fx_rate = fields.Float(default=1.0)
+    partner_code = fields.Char(index=True)
+    cost_center = fields.Char(index=True)
+    department = fields.Char(index=True)
+    project = fields.Char(index=True)
+    memo = fields.Text()
+    raw_payload = fields.Text()
+
+
+class A1ArmsoftImportError(models.Model):
+    _name = "a1.armsoft.import.error"
+    _description = "A1 Armsoft Import Error"
+    _order = "id desc"
+
+    batch_id = fields.Many2one("a1.armsoft.import.batch", required=True, ondelete="cascade")
+    line_id = fields.Many2one("a1.armsoft.import.line.raw", ondelete="cascade")
+    severity = fields.Selection([
+        ("info", "Info"),
+        ("warning", "Warning"),
+        ("blocking", "Blocking"),
+    ], default="blocking", required=True)
+    message = fields.Text(required=True)
+
+
+class A1ArmsoftImportMapping(models.Model):
+    _name = "a1.armsoft.import.mapping"
+    _description = "A1 Armsoft Import Mapping"
+
+    source_field = fields.Char(required=True)
+    target_field = fields.Char(required=True)
+    active = fields.Boolean(default=True)
+    notes = fields.Text()

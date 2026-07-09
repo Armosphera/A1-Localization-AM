@@ -1,5 +1,0 @@
-"id","name","country_id","tax_receivable_account_id","tax_payable_account_id","name@hy"
-"am_tax_group_vat","VAT (ԱԱՀ)","base.am","am_account_1910","am_account_3130","ԱԱՀ"
-"am_tax_group_vat_zero","VAT Zero-rated","base.am","am_account_1910","am_account_3130","ԱԱՀ զրոյական դրույքաչափ"
-"am_tax_group_profit","Profit Tax","base.am","am_account_3140","am_account_3140","Շահութահարկ"
-"am_tax_group_employee_income","Employee Income Tax (withheld)","base.am","am_account_3150","am_account_3150","Աշխատակիցների եկամտային հարկ (պահված)"

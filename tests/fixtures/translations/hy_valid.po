@@ -1,0 +1,9 @@
+msgid ""
+msgstr ""
+"Language: hy\\n"
+
+msgid "Import %(count)s journal entries"
+msgstr "Ներմուծել %(count)s մատյանային գրառում"
+
+msgid "Open <b>{name}</b>"
+msgstr "Բացել <b>{name}</b>"

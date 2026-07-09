@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM Council Report — Odoo 19 Follow-up Angle</title>
+<style>
+  :root { --accent: #6366f1; --warn: #ef4444; --good: #10b981; --muted: #6b7280; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f9fafb; color: #111827; line-height: 1.6; padding: 24px; max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 32px; }
+  .verdict { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 28px; margin-bottom: 24px; }
+  .verdict h2 { font-size: 1.1rem; margin-bottom: 12px; color: var(--accent); }
+  .verdict h2:not(:first-child) { margin-top: 24px; }
+  .verdict p, .verdict li { font-size: 0.95rem; }
+  .verdict ul { padding-left: 20px; }
+  .verdict strong { color: #111827; }
+  .recommendation { background: var(--accent); color: white; }
+  .recommendation h2 { color: white; }
+  .recommendation strong { color: #fbbf24; }
+  .one-thing { background: #fef3c7; border: 1px solid #fcd34d; }
+  .one-thing h2 { color: #92400e; }
+  .advisor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  .advisor-card { background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; }
+  .advisor-card h3 { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .advisor-card .pick { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+  .pick-a { color: var(--good); }
+  .pick-b { color: var(--warn); }
+  .pick-c { color: var(--accent); }
+  .pick-none { color: var(--muted); }
+  .advisor-card .summary { font-size: 0.85rem; color: var(--muted); }
+  details { background: white; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 12px; }
+  summary { padding: 14px 18px; cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--accent); }
+  summary:hover { background: #f3f4f6; }
+  details[open] summary { border-bottom: 1px solid #e5e7eb; border-radius: 8px 8px 0 0; }
+  .advisor-full { padding: 18px; font-size: 0.9rem; white-space: pre-wrap; }
+  .advisor-full strong { color: var(--accent); }
+  .peer-review { padding: 14px 18px; font-size: 0.85rem; border-bottom: 1px solid #f3f4f6; }
+  .peer-review:last-child { border-bottom: none; }
+  .peer-review .label { font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 32px; padding-top: 16px; border-top: 1px solid #e5e7eb; }
+</style>
+</head>
+<body>
+
+<h1>LLM Council Report</h1>
+<p class="subtitle">Question: v18&rarr;v19 migration pain (A), AI agent architecture (B), or vertical-module ecosystem (C)? &middot; 2026-07-07</p>
+
+<div class="advisor-grid">
+  <div class="advisor-card">
+    <h3>The Outsider</h3>
+    <div class="pick pick-a">Pick: A</div>
+    <div class="summary">Time-bound advantage. Reputation window is open now. Cost of getting A wrong is permanent.</div>
+  </div>
+  <div class="advisor-card">
+    <h3>The Executor</h3>
+    <div class="pick pick-a">Pick: A</div>
+    <div class="summary">Ship a fix Monday. 141&rarr;160 tests by week's end. No rate limits needed.</div>
+  </div>
+  <div class="advisor-card">
+    <h3>The First Principles Thinker</h3>
+    <div class="pick pick-none">Pick: None of the three</div>
+    <div class="summary">All three are research. Build a test harness instead. Fix the class of bug.</div>
+  </div>
+  <div class="advisor-card">
+    <h3>The Contrarian</h3>
+    <div class="pick pick-c">Pick: C</div>
+    <div class="summary">The business survival question. Are Armenian firms buying verticals at all?</div>
+  </div>
+  <div class="advisor-card" style="grid-column: span 2;">
+    <h3>The Expansionist</h3>
+    <div class="pick pick-b">Pick: B</div>
+    <div class="summary">Become the Armenian AI knowledge-routing layer. Category template for every underserved jurisdiction. (Flagged as biggest blind spot by all 3 peer reviewers.)</div>
+  </div>
+</div>
+
+<div class="verdict">
+  <h2>Where the Council Agrees</h2>
+  <p><strong>B is the trap right now.</strong> Three advisors explicitly flagged it as seductive but premature. All three peer reviewers flagged the Expansionist's "category template" framing as the biggest blind spot: it prescribes building a speculative platform on a foundation with a known unresolved bug class.</p>
+  <p style="margin-top: 8px;"><strong>The user's own bug is the strongest signal.</strong> The init-order bug is concrete, confirmed, and 141 tests missed it. Every action-oriented advisor anchored here.</p>
+</div>
+
+<div class="verdict">
+  <h2>Where the Council Clashes</h2>
+  <p><strong>A (harden) vs C (validate the business).</strong> The Contrarian argues C is the survival question. The Outsider and Executor argue A is the immediately executable play. The First Principles Thinker rejected both in favor of building a test harness.</p>
+  <p style="margin-top: 8px;"><strong>Key disagreement:</strong> is the bottleneck <em>technical debt</em> or <em>market validation</em>? The answer depends on a fact the council didn't have: how many paying customers you have right now.</p>
+</div>
+
+<div class="verdict">
+  <h2>Blind Spots the Council Caught</h2>
+  <ul>
+    <li><strong>Nobody asked about your actual customers.</strong> Whether you have 5 free users or 50 paying firms changes everything.</li>
+    <li><strong>The angles aren't mutually exclusive.</strong> Ship the test harness in 2-3 days, then do A's GitHub mining or C's calls with the rest of the week.</li>
+    <li><strong>Nobody checked competing localizations.</strong> What are the French/German/Saudi Odoo localizations doing right now? That resolves A-vs-C in a day.</li>
+  </ul>
+</div>
+
+<div class="verdict recommendation">
+  <h2>The Recommendation</h2>
+  <p style="margin-bottom: 12px;"><strong>Do not pick A, B, or C as framed. Build a v18&rarr;v19 upgrade test harness for your own modules this week.</strong></p>
+  <p style="margin-bottom: 8px;">This is Angle A actionized - hardening against YOUR migration pain, not abstract "community pain." It's free of the rate-limit constraints that made all three original angles frustrating. It produces a concrete deliverable ("Odoo 19 migration-hardened, 141 &rarr; 160 tests"). And it defers B correctly: you can't build an AI knowledge-routing layer on modules with latent init-order bugs.</p>
+  <p>The Contrarian's C (customer validation calls) is the right <em>next</em> action - but only if you don't already know whether firms are buying. If you have paying customers hitting bugs right now, the test harness IS customer validation.</p>
+</div>
+
+<div class="verdict one-thing">
+  <h2>The One Thing to Do First</h2>
+  <p><strong>Audit your 9 modules' SQL view dependency chains today.</strong> You know the bug class: <code>_auto = False</code> views referencing tables registered later (41 view classes across 5 files). Write a test that installs modules in reverse dependency order and asserts every view resolves. 2-3 hours, zero external dependencies, immediate signal on whether you have 1 latent bug or 15.</p>
+</div>
+
+<details>
+  <summary>The Outsider (Pick: A) - Full Response</summary>
+  <div class="advisor-full">Angle A, and it's not close. The init-order bug you hit is concrete, confirmed proof this matters. B and C are research projects; A is a hardening project. For a solo developer whose entire value proposition is "this works correctly for Armenian businesses," if a v18&rarr;v19 migration regression corrupts someone's tax filing, no amount of native-AI integration strategy saves you.
+
+Your 141 passing tests didn't catch that SQL view bug. Community migration pain points will surface exactly the categories of regressions that green test suites hide: load-order dependencies, data migration edge cases, schema changes that don't error but silently produce wrong values. The thin public corpus is itself a tell: v19 is early, the window where being rock-solid on migration earns reputation is open right now. B and C will still exist in a month. The cost of getting A wrong is permanent.</div>
+</details>
+
+<details>
+  <summary>The Executor (Pick: A) - Full Response</summary>
+  <div class="advisor-full">Angle A. Here's what you do Monday. You already have the bug and the source code - ship a fix and a regression test before lunch, no WebSearch, no X, no waiting.
+
+1. Grep the Odoo 19 source for _auto_init, init, module-load ordering, and ir.model.access timing.
+2. Find every SQL view in your 9 modules. Check each one's dependency chain. Write a test that installs modules in reverse dependency order and asserts the views resolve.
+3. Search the Odoo GitHub repo issues for "v19" + "init" + "view" + "order." That's your community pain corpus - and it's free, not rate-limited.
+
+B opens a new front before the existing one is hardened. C (cold outreach as a solo dev with no distribution leverage) is radio silence. Make 141 tests into 160 by week's end, all targeting init-order edge cases.</div>
+</details>
+
+<details>
+  <summary>The First Principles Thinker (Pick: None of the three) - Full Response</summary>
+  <div class="advisor-full">You're asking the wrong question. All three angles are research, and research is not your bottleneck.
+
+You already hit an init-order bug - that's a signal your testing harness catches some ordering problems but you found that one manually. How many more are latent? Reading 30 forum posts about other people's init-order problems won't fix YOUR init-order problems. Auditing your own module load order against v19's registry changes will.
+
+The real answer: none of the three. Take this week and write a v18&rarr;v19 upgrade test harness for your own modules - automated manifest dependency resolution checks, registry load-order assertions, and a migration smoke test. Fix the class of bug, not the instance.</div>
+</details>
+
+<details>
+  <summary>The Contrarian (Pick: C) - Full Response</summary>
+  <div class="advisor-full">All three angles are research. None of them ship code. That's the flaw nobody's naming.
+
+B is the trap. A is the luxury. C is the only one with a business survival question.
+
+B seduces and kills: "should I integrate, compete, or find the gap" is three strategic questions dressed as one, and competing with Odoo's native AI as a solo dev is always no. The only winning move is localize their surface (Armenian prompts, Armenian tax law grounding), which is a weekend sprint, not a research week.
+
+A is comfortable because it feels like hardening. But you already found and fixed your init-order bug. The broader community corpus is thin because v19 just shipped - you'll mine a ghost town.
+
+C is uncomfortable because it's about whether your business model works. ProbuseCS and Kodershop aren't your competitors - they're your distribution channel proof. The real question: are Armenian firms buying third-party verticals at all, or rolling their own? Frame it as customer validation calls, not web searches.</div>
+</details>
+
+<details>
+  <summary>The Expansionist (Pick: B) - Full Response</summary>
+  <div class="advisor-full">Angle B, and the upside is bigger than anyone's framing it.
+
+You're sitting on a provider-agnostic AI facade for Odoo 19, and Odoo 19 just shipped native AI Chat Agents with "Restrict to Source." Nobody has connected those two things for any localization. Your l10n_am_ai becomes the Armenian knowledge-and-routing layer that sits between native v19 agents and Armenian business reality.
+
+The ceiling nobody sees: this creates a category template. Every Odoo localization author - Georgian, Kazakh, Uzbek, any underserved jurisdiction - needs the exact same pattern. You ship the reference implementation.
+
+A hardens what exists. C optimizes distribution of what exists. B invents a new product surface that didn't exist last month, on a platform that just gave you the API for it. First mover defines the pattern.
+
+(Editor's note: all three peer reviewers flagged this as the biggest blind spot - speculative, unvalidated, building on an unstable foundation.)</div>
+</details>
+
+<details>
+  <summary>Peer Review Highlights</summary>
+  <div class="peer-review">
+    <div class="label">Strongest response (consensus): First Principles Thinker</div>
+    <p>"Fix the class of bug, not the instance" is the highest-leverage insight. It correctly diagnoses the framing error - all three options are research, and research isn't the bottleneck.</p>
+  </div>
+  <div class="peer-review">
+    <div class="label">Biggest blind spot (unanimous): The Expansionist</div>
+    <p>Prescribes building a speculative AI platform on modules with a confirmed unresolved bug class. "First mover defines the pattern" is ambition theater applied to a solo dev with an unstable foundation.</p>
+  </div>
+  <div class="peer-review">
+    <div class="label">What ALL missed (consensus):</div>
+    <p>Nobody asked about the developer's actual customer situation. Are there 5 free users or 50 paying firms currently blocked? That single fact inverts the priority. Additionally, none suggested sequencing - the test harness this week, then A or C next week, rather than treating the three as mutually exclusive.</p>
+  </div>
+</details>
+
+<footer>
+  LLM Council v1 &middot; Methodology by <a href="https://x.com/karpathy">Andrej Karpathy</a> &middot; Claude Code adaptation by <a href="https://x.com/olelehmann">@olelehmann</a> &middot; Skill by <a href="https://instagram.com/tenfoldmarc">@tenfoldmarc</a><br>
+  Generated: 2026-07-07 20:21 &middot; 5 advisors &middot; 5 peer reviews &middot; 1 chairman synthesis
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+<odoo noupdate="1">
+    <record id="a1_coa_source_arlis_39n_2026" model="a1.coa.source">
+        <field name="source_name">ARLIS official Armenian chart of accounts, Ministry of Finance Order N 39-Ն</field>
+        <field name="source_url">https://www.arlis.am/hy/acts/222875</field>
+        <field name="arlis_act_number">N 39-Ն</field>
+        <field name="ministry">ՀՀ ֆինանսների նախարար</field>
+        <field name="adopted_date">2026-03-19</field>
+        <field name="effective_date">2026-03-25</field>
+        <field name="status">Գործում է</field>
+        <field name="document_hash">pending_full_extraction_hash</field>
+        <field name="notes">Seed contains class-level structure only. Full account extraction must be generated from ARLIS source and reviewed.</field>
+    </record>
+    <record id="a1_coa_version_arlis_39n_2026" model="a1.coa.version">
+        <field name="source_id" ref="a1_coa_source_arlis_39n_2026"/>
+        <field name="version_code">ARLIS-39N-2026</field>
+        <field name="valid_from">2026-03-25</field>
+        <field name="is_active">1</field>
+        <field name="applicability">Official reference chart of accounts for IFRS-based standalone/non-consolidated financial statements. Used by A1 Suite as mapping/reporting reference, not as legal accounting engine.</field>
+    </record>
+</odoo>

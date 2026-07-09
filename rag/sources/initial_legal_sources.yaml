@@ -1,0 +1,54 @@
+sources:
+  - source_key: arlis
+    source_name: ARLIS official legal acts
+    base_url: https://www.arlis.am/
+    authority: Ministry of Justice / official legal publication system
+    jurisdiction: AM
+    source_type: official_law
+    update_policy: scheduled_with_hash_check
+    priority: 1
+
+  - source_key: arlis_coa_39n
+    source_name: ARLIS Ministry of Finance N 39-Ն chart of accounts
+    base_url: https://old.arlis.am/DocumentView.aspx?docid=222875
+    authority: Ministry of Finance of Armenia
+    jurisdiction: AM
+    source_type: official_accounting_reference
+    update_policy: scheduled_with_hash_check
+    priority: 1
+
+  - source_key: src_tax_customs
+    source_name: State Revenue Committee tax and customs legislation
+    base_url: https://www.src.am/en
+    authority: State Revenue Committee of Armenia
+    jurisdiction: AM
+    source_type: tax_customs
+    update_policy: scheduled_with_hash_check
+    priority: 1
+
+  - source_key: food_safety_export
+    source_name: Food Safety Inspection Body export requirements
+    base_url: https://snund.am/en/page/evrvopakan-mivouthyvoun/246
+    authority: Food Safety Inspection Body of Armenia
+    jurisdiction: AM
+    source_type: export_documentation
+    update_policy: scheduled_with_hash_check
+    priority: 2
+
+  - source_key: national_single_window
+    source_name: National Single Window of Foreign Trade
+    base_url: https://sw.gov.am/en
+    authority: Government of Armenia / foreign trade permission platform
+    jurisdiction: AM
+    source_type: permit_documents
+    update_policy: scheduled_with_hash_check
+    priority: 2
+
+  - source_key: trade_gov_am
+    source_name: Trade.gov.am service catalog
+    base_url: https://trade.gov.am/
+    authority: Government trade services catalog
+    jurisdiction: AM
+    source_type: export_import_services
+    update_policy: scheduled_with_hash_check
+    priority: 2

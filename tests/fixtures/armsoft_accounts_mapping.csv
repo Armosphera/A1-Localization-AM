@@ -1,0 +1,7 @@
+source_system,source_account_code,official_coa_account_code,a1_reporting_account_code,active,approved_by
+armsoft,211,211,211,1,fixture
+armsoft,521,521,521,1,fixture
+legacy_erp,211,211,211,1,fixture
+legacy_erp,521,521,521,1,fixture
+armsoft,1111,1111,1111,1,fixture
+legacy_erp,1111,1111,1111,1,fixture

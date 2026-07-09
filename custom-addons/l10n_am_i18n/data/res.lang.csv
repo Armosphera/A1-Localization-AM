@@ -1,2 +1,0 @@
-id,name,code,iso_code,direction,grouping,decimal_point,thousands_sep,date_format,time_format,week_start
-base.lang_hy_am,Armenian (Armenia) / Հայերեն (Հայաստան),hy_AM,hy_AM,left-to-right,[3,0],.,",",%d.%m.%Y,%H:%M:%S,1

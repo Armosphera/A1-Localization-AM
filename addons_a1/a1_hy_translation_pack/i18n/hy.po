@@ -1,0 +1,19 @@
+# Armenian base translation placeholder for A1 Suite by Odoo.
+msgid ""
+msgstr ""
+"Project-Id-Version: A1 Suite by Odoo 19.0\n"
+"Language: hy\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: a1_l10n_am_coa_reference
+msgid "A1 Official COA Reference"
+msgstr "A1 պաշտոնական հաշվային պլանի տեղեկատու"
+
+#. module: a1_armsoft_import
+msgid "Daily Journal Imports"
+msgstr "Օրական հաշվապահական գրանցումների ներմուծումներ"
+
+#. module: a1_finance_reporting_readonly
+msgid "Read-Only Reporting Ledger"
+msgstr "Միայն ընթերցման հաշվետվական մատյան"

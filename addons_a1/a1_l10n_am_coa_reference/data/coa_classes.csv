@@ -1,0 +1,10 @@
+id,version_id:id,class_code,account_code,account_name_hy,account_name_ru,account_name_en,parent_code,level,normal_balance,account_type,statement_section
+a1_coa_class_1,a1_coa_version_arlis_39n_2026,1,1,Ոչ ընթացիկ ակտիվներ,Внеоборотные активы,Non-current assets,,1,debit,class,balance_sheet_assets
+a1_coa_class_2,a1_coa_version_arlis_39n_2026,2,2,Ընթացիկ ակտիվներ,Оборотные активы,Current assets,,1,debit,class,balance_sheet_assets
+a1_coa_class_3,a1_coa_version_arlis_39n_2026,3,3,Սեփական կապիտալ,Собственный капитал,Equity,,1,credit,class,balance_sheet_equity
+a1_coa_class_4,a1_coa_version_arlis_39n_2026,4,4,Ոչ ընթացիկ պարտավորություններ,Долгосрочные обязательства,Non-current liabilities,,1,credit,class,balance_sheet_liabilities
+a1_coa_class_5,a1_coa_version_arlis_39n_2026,5,5,Ընթացիկ պարտավորություններ,Текущие обязательства,Current liabilities,,1,credit,class,balance_sheet_liabilities
+a1_coa_class_6,a1_coa_version_arlis_39n_2026,6,6,Եկամուտներ,Доходы,Income,,1,credit,class,profit_and_loss
+a1_coa_class_7,a1_coa_version_arlis_39n_2026,7,7,Ծախսեր,Расходы,Expenses,,1,debit,class,profit_and_loss
+a1_coa_class_8,a1_coa_version_arlis_39n_2026,8,8,Կառավարչական հաշվառման հաշիվներ,Счета управленческого учета,Management accounting accounts,,1,both,class,management_accounting
+a1_coa_class_9,a1_coa_version_arlis_39n_2026,9,9,Արտահաշվեկշռային հաշիվներ,Забалансовые счета,Off-balance accounts,,1,off_balance,class,off_balance

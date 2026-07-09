@@ -1,0 +1,33 @@
+<odoo>
+    <record id="a1_armsoft_import_wizard_form" model="ir.ui.view">
+        <field name="name">a1.armsoft.import.wizard.form</field>
+        <field name="model">a1.armsoft.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stage Daily Journal File">
+                <sheet>
+                    <group>
+                        <field name="source_system"/>
+                        <field name="company_id"/>
+                        <field name="accounting_date"/>
+                        <field name="period"/>
+                        <field name="input_format"/>
+                        <field name="file_name"/>
+                        <field name="file_data" filename="file_name"/>
+                        <field name="strict_accounts"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_stage_file" type="object" string="Stage File" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="a1_armsoft_import_wizard_action" model="ir.actions.act_window">
+        <field name="name">Stage Daily Journal File</field>
+        <field name="res_model">a1.armsoft.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="a1_armsoft_import_wizard_menu" name="Stage Daily Journal File" parent="a1_l10n_am_coa_reference.a1_finance_menu" action="a1_armsoft_import_wizard_action" sequence="19"/>
+</odoo>

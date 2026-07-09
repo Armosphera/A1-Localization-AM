@@ -1,0 +1,2 @@
+source_row_no,journal_code,document_no,document_date,account_debit,account_credit,debit_amount,credit_amount,currency,partner_code,department,project,memo
+1,DAY,JV-002,2026-07-01,211,521,1000.00,900.00,AMD,P001,FIN,ERP,Fixture unbalanced line

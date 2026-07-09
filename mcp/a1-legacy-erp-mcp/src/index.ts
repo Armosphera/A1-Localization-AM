@@ -1,86 +1,123 @@
-import { loadConfig, summarizeConfig, type LegacyErpConfig } from './config.js';
-import { AuditLogger } from './audit.js';
-import { selectAdapter } from './adapters/adapter-priority.js';
-import type { LegacyAdapter } from './adapters/types.js';
-import { startStdio } from './transports/stdio.js';
-import { startHttp } from './transports/http.js';
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { z } from 'zod';
+import { audit, stableHash } from './audit.js';
+import { loadConfig, redactConfig } from './config.js';
+import { createLegacyAdapter } from './adapters/factory.js';
+import { assertOdooStagingAllowed, assertReadOnlyTool, discoveryStatus } from './security/approval.js';
+import { OdooJson2Client } from './OdooJson2Client.js';
 
-/**
- * Entry point — selects an adapter, wires the audit logger, and
- * dispatches to the configured transport.
- *
- * The password is read into a local variable and passed explicitly
- * to `AuditLogger` (for redaction) and to the login-tool's response
- * scrubber. It is never logged in plain text. The summary printed
- * here shows `password_set: true|false` only.
- */
-async function main(): Promise<void> {
-  const cfg = loadConfig();
+const config = loadConfig();
+const adapter = createLegacyAdapter(config);
+const odoo = new OdooJson2Client({ baseUrl: config.odooUrl, database: config.odooDatabase, apiKey: config.odooApiKey });
 
-  // eslint-disable-next-line no-console
-  console.error('[a1-legacy-erp-mcp] config:', JSON.stringify(summarizeConfig(cfg)));
+const server = new McpServer({ name: 'a1-legacy-erp-mcp', version: '0.5.0' });
 
-  const audit = new AuditLogger({
-    path: cfg.A1_AUDIT_LOG_PATH,
-    password: cfg.LEGACY_ERP_PASSWORD,
-  });
-
-  const adapter: LegacyAdapter = selectAdapter(cfg);
-  // eslint-disable-next-line no-console
-  console.error(`[a1-legacy-erp-mcp] adapter selected: ${adapter.name}`);
-
-  if (cfg.A1_MCP_TRANSPORT === 'http') {
-    await startHttp({
-      host: cfg.A1_MCP_BIND_HOST,
-      port: cfg.A1_MCP_LEGACY_PORT,
-      adapter,
-      audit,
-      password: cfg.LEGACY_ERP_PASSWORD,
-    });
-    return;
-  }
-  // Default: stdio.
-  await startStdio({ adapter, audit, password: cfg.LEGACY_ERP_PASSWORD });
+function text(payload: unknown) {
+  return { content: [{ type: 'text' as const, text: JSON.stringify(payload, null, 2) }] };
 }
 
-/**
- * Programmatic entry — used by tests to spin up the server in-process
- * without going through stdio. Accepts an explicit adapter so tests
- * can inject the MockAdapter.
- */
-export async function runWithAdapter(
-  cfg: LegacyErpConfig,
-  adapter: LegacyAdapter,
-): Promise<{ audit_path: string; stop: () => Promise<void> }> {
-  const audit = new AuditLogger({
-    path: cfg.A1_AUDIT_LOG_PATH,
-    password: cfg.LEGACY_ERP_PASSWORD,
+function safeTool<T extends z.ZodRawShape>(
+  name: string,
+  description: string,
+  schema: T,
+  handler: (args: z.infer<z.ZodObject<T>>) => Promise<unknown>,
+): void {
+  server.tool(name, description, schema, async (args) => {
+    assertReadOnlyTool(name, config);
+    audit({ tool: name, status: 'started', inputHash: stableHash(args) });
+    try {
+      const result = await handler(args);
+      audit({ tool: name, status: 'success', inputHash: stableHash(args) });
+      return text(result);
+    } catch (error) {
+      audit({ tool: name, status: 'error', inputHash: stableHash(args), message: error instanceof Error ? error.message : String(error) });
+      throw error;
+    }
   });
-
-  if (cfg.A1_MCP_TRANSPORT === 'http') {
-    const http = await startHttp({
-      host: cfg.A1_MCP_BIND_HOST,
-      port: cfg.A1_MCP_LEGACY_PORT,
-      adapter,
-      audit,
-      password: cfg.LEGACY_ERP_PASSWORD,
-    });
-    return {
-      audit_path: audit.filePath,
-      stop: () =>
-        new Promise<void>((resolve) => {
-          http.close(() => resolve());
-        }),
-    };
-  }
-
-  // stdio: never resolves on its own. Caller should not invoke
-  // startStdio in tests; instead, use the per-tool unit tests.
-  throw new Error('runWithAdapter does not support stdio mode; use per-tool tests instead');
 }
 
-main().catch((err) => {
-  // eslint-disable-next-line no-console
-  console.error('[a1-legacy-erp-mcp] fatal:', err);
-  process.exit(1);
-});
+safeTool('legacy.health_check', 'Check local legacy ERP reachability without logging secrets.', {}, async () => adapter.healthCheck());
+safeTool('legacy.login_check', 'Check service-account login using the configured adapter.', {}, async () => adapter.loginCheck());
+safeTool('legacy.discovery_status', 'Show read-only discovery and approval state.', {}, async () => discoveryStatus(config));
+safeTool('legacy.config_redacted', 'Show redacted MCP configuration for diagnostics.', {}, async () => redactConfig(config));
+
+safeTool(
+  'legacy.get_record_by_fragment',
+  'Read a legacy ERP record by URL fragment, e.g. #5781982. Read-only.',
+  { fragment: z.string().min(1) },
+  async ({ fragment }) => adapter.getRecordByFragment(fragment),
+);
+
+safeTool(
+  'legacy.search_partner',
+  'Search partner/customer/supplier records in legacy ERP. Read-only.',
+  { query: z.string().min(2), limit: z.number().int().positive().max(50).default(10) },
+  async ({ query, limit }) => adapter.searchPartner(query, limit),
+);
+
+safeTool(
+  'legacy.search_product',
+  'Search products/items in legacy ERP. Read-only.',
+  { query: z.string().min(2), limit: z.number().int().positive().max(50).default(10) },
+  async ({ query, limit }) => adapter.searchProduct(query, limit),
+);
+
+safeTool(
+  'legacy.get_stock_balance',
+  'Read stock balance from legacy ERP. Read-only.',
+  { productCode: z.string().optional(), warehouseCode: z.string().optional() },
+  async ({ productCode, warehouseCode }) => adapter.getStockBalance(productCode, warehouseCode),
+);
+
+safeTool(
+  'legacy.export_table',
+  'Export an approved read-only table sample from legacy ERP. Fixture mode by default.',
+  { table: z.string().min(1), format: z.enum(['csv', 'json', 'xml']).default('csv') },
+  async ({ table, format }) => adapter.exportTable(table, format),
+);
+
+safeTool(
+  'odoo.stage_records_preview',
+  'Preview Odoo staging payload. Does not write to Odoo.',
+  { entity: z.string().min(1), recordsJson: z.string().min(2) },
+  async ({ entity, recordsJson }) => {
+    const parsed = JSON.parse(recordsJson);
+    if (!Array.isArray(parsed)) throw new Error('recordsJson must be a JSON array');
+    return { status: 'preview_only', entity, recordCount: parsed.length, note: 'No Odoo write occurs in preview tool.' };
+  },
+);
+
+safeTool(
+  'odoo.stage_records',
+  'Stage legacy records into Odoo a1_legacy_bridge via JSON-2. Non-accounting staging only; gated by ODOO_STAGING_ENABLED.',
+  { entity: z.string().min(1), recordsJson: z.string().min(2), sourceFragment: z.string().optional(), batchName: z.string().optional() },
+  async ({ entity, recordsJson, sourceFragment, batchName }) => {
+    assertOdooStagingAllowed(config);
+    const parsed = JSON.parse(recordsJson);
+    if (!Array.isArray(parsed)) throw new Error('recordsJson must be a JSON array');
+    return odoo.stageLegacyRecords(entity, parsed, sourceFragment, batchName);
+  },
+);
+
+safeTool(
+  'odoo.preview_batch',
+  'Ask Odoo to mark a staging batch as previewed via JSON-2.',
+  { batchId: z.number().int().positive() },
+  async ({ batchId }) => {
+    assertOdooStagingAllowed(config);
+    return odoo.previewBatch(batchId);
+  },
+);
+
+safeTool(
+  'odoo.apply_batch',
+  'Guarded placeholder for future non-accounting apply actions. Blocked unless write tools are explicitly enabled.',
+  { batchId: z.number().int().positive(), approved: z.boolean().default(false) },
+  async ({ batchId, approved }) => {
+    assertOdooStagingAllowed(config);
+    return odoo.applyBatch(batchId, approved);
+  },
+);
+
+await server.connect(new StdioServerTransport());

@@ -1,4 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_l10n_am_release_user,l10n_am.release user,model_l10n_am_release,base.group_user,1,1,1,0
-access_l10n_am_release_line_user,l10n_am.release.line user,model_l10n_am_release_line,base.group_user,1,1,1,0
-access_l10n_am_release_snapshot_wizard_user,l10n_am.release.snapshot.wizard user,model_l10n_am_release_snapshot_wizard,base.group_user,1,1,1,0

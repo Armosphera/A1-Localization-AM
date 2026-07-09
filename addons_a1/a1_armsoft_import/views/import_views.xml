@@ -1,0 +1,67 @@
+<odoo>
+    <record id="a1_armsoft_batch_tree" model="ir.ui.view">
+        <field name="name">a1.armsoft.import.batch.tree</field>
+        <field name="model">a1.armsoft.import.batch</field>
+        <field name="arch" type="xml">
+            <list string="Daily Journal Import Batches">
+                <field name="accounting_date"/>
+                <field name="source_system"/>
+                <field name="file_name"/>
+                <field name="line_count"/>
+                <field name="debit_total"/>
+                <field name="credit_total"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+    <record id="a1_armsoft_batch_form" model="ir.ui.view">
+        <field name="name">a1.armsoft.import.batch.form</field>
+        <field name="model">a1.armsoft.import.batch</field>
+        <field name="arch" type="xml">
+            <form string="Daily Journal Import Batch">
+                <header>
+                    <button name="action_validate" type="object" string="Validate"/>
+                    <button name="action_import_to_reporting_ledger" type="object" string="Import to Reporting Ledger"/>
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="source_system"/>
+                        <field name="company_id"/>
+                        <field name="accounting_date"/>
+                        <field name="period"/>
+                        <field name="file_name"/>
+                        <field name="file_data"/>
+                        <field name="file_hash" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Lines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="source_row_no"/>
+                                    <field name="document_date"/>
+                                    <field name="account_debit"/>
+                                    <field name="account_credit"/>
+                                    <field name="debit_amount"/>
+                                    <field name="credit_amount"/>
+                                    <field name="partner_code"/>
+                                    <field name="department"/>
+                                    <field name="project"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Errors">
+                            <field name="error_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="a1_armsoft_batch_action" model="ir.actions.act_window">
+        <field name="name">Daily Journal Imports</field>
+        <field name="res_model">a1.armsoft.import.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="a1_armsoft_import_menu" name="Daily Journal Imports" parent="a1_l10n_am_coa_reference.a1_finance_menu" action="a1_armsoft_batch_action" sequence="20"/>
+</odoo>

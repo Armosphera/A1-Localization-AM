@@ -1,0 +1,23 @@
+<odoo>
+    <record id="a1_coa_account_tree" model="ir.ui.view">
+        <field name="name">a1.coa.account.tree</field>
+        <field name="model">a1.coa.account</field>
+        <field name="arch" type="xml">
+            <list string="A1 COA Accounts">
+                <field name="account_code"/>
+                <field name="account_name_hy"/>
+                <field name="account_name_en"/>
+                <field name="class_code"/>
+                <field name="statement_section"/>
+            </list>
+        </field>
+    </record>
+    <record id="a1_coa_account_action" model="ir.actions.act_window">
+        <field name="name">A1 Official COA Reference</field>
+        <field name="res_model">a1.coa.account</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="a1_suite_root_menu" name="A1 Suite" sequence="10"/>
+    <menuitem id="a1_finance_menu" name="A1 Finance" parent="a1_suite_root_menu" sequence="20"/>
+    <menuitem id="a1_coa_account_menu" name="Official COA Reference" parent="a1_finance_menu" action="a1_coa_account_action" sequence="10"/>
+</odoo>
