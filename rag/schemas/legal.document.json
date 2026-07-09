@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://a1suite.local/schemas/legal.document.json",
+  "title": "LegalDocument",
+  "description": "A normalized Armenian legal document ingested from any source (ARLIS, SRC, customs, ministry, export, single-window). Required fields are enforced so the citation validator can trust it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document_id",
+    "source_name",
+    "source_url",
+    "source_type",
+    "jurisdiction",
+    "authority",
+    "act_number",
+    "title_hy",
+    "title_ru",
+    "title_en",
+    "adopted_date",
+    "effective_date",
+    "status",
+    "version_hash",
+    "language",
+    "retrieved_at",
+    "content_sections"
+  ],
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Globally unique document identifier (slug-style)."
+    },
+    "source_name": {
+      "type": "string",
+      "enum": [
+        "arlis",
+        "src_tax",
+        "src_customs",
+        "ministry_economy",
+        "export_docs",
+        "national_single_window"
+      ]
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Canonical source URL where the document was retrieved from."
+    },
+    "source_type": {
+      "type": "string",
+      "enum": ["law", "decree", "clarification", "procedure"]
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": ["RA"]
+    },
+    "authority": {
+      "type": "string",
+      "description": "Issuing authority (e.g. National Assembly, SRC, Government)."
+    },
+    "act_number": {
+      "type": "string",
+      "description": "Official act number (e.g. N 39-Ն)."
+    },
+    "title_hy": {
+      "type": "string"
+    },
+    "title_ru": {
+      "type": "string"
+    },
+    "title_en": {
+      "type": "string"
+    },
+    "adopted_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "effective_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["in_force", "repealed", "expired", "draft"]
+    },
+    "version_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 hex digest of canonical content."
+    },
+    "language": {
+      "type": "string",
+      "enum": ["hy", "ru", "en", "mixed"]
+    },
+    "topic_tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "export_tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "business_function_tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "sector_tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "content_sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["article_number", "section_title", "text"],
+        "properties": {
+          "article_number": { "type": "string" },
+          "section_title": { "type": "string" },
+          "text": { "type": "string" }
+        }
+      }
+    }
+  }
+}

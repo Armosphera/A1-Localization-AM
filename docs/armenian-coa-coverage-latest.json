@@ -1,0 +1,187 @@
+{
+  "arlis_coverage": {
+    "mapped_count": 0,
+    "mapping_pending_count": 39,
+    "percent_mapped": 0.0,
+    "total_accounts": 39
+  },
+  "arlis_source": {
+    "adopted_date": "2026-03-19",
+    "arlis_act_number": "N 39-Ն",
+    "document_hash": "6cb38cdcf79b9f5f4a439ee2c1c41366e0e562148ba4f4e671768f67ea0ef2c3",
+    "effective_date": "2026-03-20",
+    "source_name": "ARLIS N 39-Ն",
+    "source_url": "https://www.arlis.am/hy/acts/222875"
+  },
+  "arlis_summary": {
+    "by_class": [
+      {
+        "class": "1",
+        "count": 5
+      },
+      {
+        "class": "2",
+        "count": 4
+      },
+      {
+        "class": "3",
+        "count": 5
+      },
+      {
+        "class": "4",
+        "count": 4
+      },
+      {
+        "class": "5",
+        "count": 5
+      },
+      {
+        "class": "6",
+        "count": 4
+      },
+      {
+        "class": "7",
+        "count": 4
+      },
+      {
+        "class": "8",
+        "count": 4
+      },
+      {
+        "class": "9",
+        "count": 4
+      }
+    ],
+    "total_accounts": 39
+  },
+  "generated_at": "2026-07-09T16:55:54.025550+00:00",
+  "l10n_am_summary": {
+    "by_class": [
+      {
+        "class": "1",
+        "count": 22
+      },
+      {
+        "class": "2",
+        "count": 15
+      },
+      {
+        "class": "3",
+        "count": 11
+      },
+      {
+        "class": "4",
+        "count": 4
+      },
+      {
+        "class": "5",
+        "count": 6
+      },
+      {
+        "class": "6",
+        "count": 9
+      },
+      {
+        "class": "7",
+        "count": 21
+      },
+      {
+        "class": "8",
+        "count": 0
+      },
+      {
+        "class": "9",
+        "count": 4
+      }
+    ],
+    "total_accounts": 92
+  },
+  "mapping_summary": {
+    "buckets": {
+      "exact_match_sample": [],
+      "no_match_count": 74,
+      "no_match_sample": [
+        "1210",
+        "1211",
+        "1310",
+        "1311",
+        "1312",
+        "1320",
+        "1410",
+        "1420",
+        "1430",
+        "1440",
+        "1510",
+        "1520",
+        "1530",
+        "1540",
+        "1610",
+        "1620",
+        "1630",
+        "1910",
+        "2110",
+        "2120"
+      ],
+      "parent_match_sample": [
+        "1110",
+        "1111",
+        "1120",
+        "1220",
+        "3110",
+        "3120",
+        "3130",
+        "3140",
+        "3150",
+        "4110",
+        "4120",
+        "6110",
+        "6210",
+        "7110",
+        "7210",
+        "7310",
+        "9110",
+        "9120"
+      ]
+    },
+    "counts": {
+      "exact_match": 0,
+      "no_match": 74,
+      "parent_match": 18,
+      "total": 92
+    },
+    "per_class": {
+      "1": {
+        "no_match": 18,
+        "parent_match": 4
+      },
+      "2": {
+        "no_match": 15
+      },
+      "3": {
+        "no_match": 6,
+        "parent_match": 5
+      },
+      "4": {
+        "no_match": 2,
+        "parent_match": 2
+      },
+      "5": {
+        "no_match": 6
+      },
+      "6": {
+        "no_match": 7,
+        "parent_match": 2
+      },
+      "7": {
+        "no_match": 18,
+        "parent_match": 3
+      },
+      "9": {
+        "no_match": 2,
+        "parent_match": 2
+      }
+    }
+  },
+  "root": "/Users/samvelstepanyan/Documents/Odoo Arm",
+  "schema": "odoo_armenia_arlis_coa_coverage.v1"
+}

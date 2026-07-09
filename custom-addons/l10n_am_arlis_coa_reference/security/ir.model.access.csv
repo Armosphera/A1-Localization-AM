@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_a1_coa_source_user,a1.coa.source user,model_a1_coa_source,base.group_user,1,0,0,0
+access_a1_coa_source_manager,a1.coa.source manager,model_a1_coa_source,base.group_system,1,1,1,1
+access_a1_coa_version_user,a1.coa.version user,model_a1_coa_version,base.group_user,1,0,0,0
+access_a1_coa_version_manager,a1.coa.version manager,model_a1_coa_version,base.group_system,1,1,1,1
+access_a1_coa_account_user,a1.coa.account user,model_a1_coa_account,base.group_user,1,0,0,0
+access_a1_coa_account_manager,a1.coa.account manager,model_a1_coa_account,base.group_system,1,1,1,1
+access_a1_coa_mapping_user,a1.coa.mapping user,model_a1_coa_mapping,base.group_user,1,0,0,0
+access_a1_coa_mapping_manager,a1.coa.mapping manager,model_a1_coa_mapping,base.group_system,1,1,1,1

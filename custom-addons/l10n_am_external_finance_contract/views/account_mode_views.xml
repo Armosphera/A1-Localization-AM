@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- res.company form — add the A1 Accounting Mode section with the
+             last 50 audit entries. -->
+        <record id="view_res_company_form_a1_mode" model="ir.ui.view">
+            <field name="name">res.company.form.a1.accounting.mode</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="A1 Accounting Mode" name="a1_accounting_mode">
+                        <group>
+                            <group>
+                                <field name="a1_accounting_mode"
+                                       groups="l10n_am_external_finance_contract.group_a1_finance_admin"/>
+                                <field name="a1_accounting_mode_changed_by" readonly="1"/>
+                                <field name="a1_accounting_mode_changed_date" readonly="1"/>
+                            </group>
+                            <group>
+                                <div class="text-muted">
+                                    <p>
+                                        When <strong>import_only</strong>, any
+                                        <code>account.move</code> or
+                                        <code>account.journal</code> write
+                                        from a caller outside
+                                        <code>l10n_am_external_finance</code>
+                                        is rejected and logged here.
+                                    </p>
+                                    <p>
+                                        Switching to <strong>dual</strong>
+                                        requires CPA approval and is
+                                        tracked here.
+                                    </p>
+                                </div>
+                            </group>
+                        </group>
+                        <separator string="Last 50 Blocked Attempts"/>
+                        <field name="a1_accounting_audit_ids" nolabel="1" readonly="1">
+                            <list limit="50">
+                                <field name="timestamp"/>
+                                <field name="user_id"/>
+                                <field name="attempted_model"/>
+                                <field name="attempted_operation"/>
+                                <field name="caller_module"/>
+                                <field name="blocked"/>
+                                <field name="payload" optional="hide"/>
+                            </list>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

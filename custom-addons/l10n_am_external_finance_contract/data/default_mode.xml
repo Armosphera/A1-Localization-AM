@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Default the existing main company to import_only on install. -->
+        <function model="res.company" name="write">
+            <value model="res.company" search="[('id', '>', 0)]"/>
+            <value eval="{'a1_accounting_mode': 'import_only'}"/>
+        </function>
+    </data>
+</odoo>

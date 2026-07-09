@@ -1,0 +1,38 @@
+/*
+ * A1 Suite by Odoo — Brand SCSS
+ *
+ * Reads brand colors from the CSS custom properties injected by the
+ * `res.company` field defaults on render. Falls back to the Odoo brand
+ * palette if the variables are missing (e.g. before any company is
+ * loaded).
+ *
+ * Hook points:
+ *   - `.o_main_navbar`: subtle accent border on the top edge so the
+ *      A1 brand reads consistently on every backend page load.
+ *   - `.a1-suit-brand-login-mark`: the A1 mark wrapper on the login
+ *      page; kept under our own namespace so future Odoo CSS changes
+ *      don't accidentally collapse our selector.
+ */
+:root {
+    --a1-brand-primary: #1E3A3A;
+    --a1-brand-accent: #6D28D9;
+}
+
+.o_main_navbar {
+    border-top: 3px solid var(--a1-brand-primary) !important;
+}
+
+.a1-suit-brand-login-mark-wrapper {
+    padding-top: 1rem;
+}
+
+.a1-suit-brand-login-mark {
+    display: inline-block;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.a1-suit-brand-login-caption {
+    margin-top: 0.25rem;
+    letter-spacing: 0.03em;
+}

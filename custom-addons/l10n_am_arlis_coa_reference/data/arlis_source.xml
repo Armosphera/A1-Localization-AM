@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="arlis_39n_source" model="a1.coa.source">
+            <field name="source_name">ARLIS N 39-Ն</field>
+            <field name="source_url">https://www.arlis.am/hy/acts/222875</field>
+            <field name="arlis_act_number">N 39-Ն</field>
+            <field name="ministry">ՀՀ ֆինանսների նախարար / Ministry of Finance of Armenia</field>
+            <field name="adopted_date">2026-03-19</field>
+            <field name="effective_date">2026-03-20</field>
+            <field name="status">in_force</field>
+            <field name="document_hash">6cb38cdcf79b9f5f4a439ee2c1c41366e0e562148ba4f4e671768f67ea0ef2c3</field>
+            <field name="notes">Exemplary / օրինակելի chart per §2 of the act; not mandatory. Source HTML fetched 2026-07-09 from https://www.arlis.am/hy/acts/222875. SHA-256 verified.</field>
+        </record>
+
+        <record id="arlis_39n_version" model="a1.coa.version">
+            <field name="source_id" ref="arlis_39n_source"/>
+            <field name="version_code">39N-2026</field>
+            <field name="valid_from">2026-03-20</field>
+            <field name="valid_to"></field>
+            <field name="is_active">True</field>
+            <field name="applicability">reference</field>
+        </record>
+    </data>
+</odoo>

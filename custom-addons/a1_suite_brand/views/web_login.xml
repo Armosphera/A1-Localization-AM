@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!--
+            Inject the A1 mark above the login form on web.login.
+
+            We xpath-inject the A1 mark into the existing login template so
+            Odoo's standard login form (username + password + DB selector,
+            2FA, OAuth, etc.) is preserved. The "by Odoo" caption is the
+            co-brand signal required by D1 of the A1 Suite v2 plan — never
+            de-brand, always co-brand.
+
+            The image is sourced from the system parameter
+            ``web_debranding.icon_url`` set in
+            ``data/default_brand_data.xml``. If that parameter is missing
+            (e.g. operator removed it), the test catches it.
+        -->
+        <template id="login_layout_inherit_a1_mark"
+                  inherit_id="web.login_layout">
+            <xpath expr="//div[@t-attf-class='card-body']" position="before">
+                <div class="text-center mb-3 a1-suit-brand-login-mark-wrapper">
+                    <img t-att-src="request.env['ir.config_parameter'].sudo().get_param('web_debranding.icon_url', '/a1_suite_brand/static/src/img/a1-mark.svg')"
+                         alt="A1"
+                         class="a1-suit-brand-login-mark"
+                         style="width:64px;height:64px;"/>
+                    <div class="a1-suit-brand-login-caption small text-muted">
+                        A1 Suite <span class="text-muted">by Odoo</span>
+                    </div>
+                </div>
+            </xpath>
+        </template>
+
+    </data>
+</odoo>

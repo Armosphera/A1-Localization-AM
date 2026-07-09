@@ -1,0 +1,105 @@
+# Armenian translation for l10n_am_external_finance module.
+# Daily operator workflow (priority 2 from docs/armenian-translation-audit.md).
+#
+# Terms follow Armenian accounting/TB-GL import operator vocabulary:
+#
+#   - Փորձաքննություն = Pre-flight (Preflight)
+#   - Ներմուծում = Import
+#   - Աղբյուր = Source (intake/profile)
+#   - Աշխատանքային հերթ = Runbook
+#   - Հաշվետվություն = Report
+#   - Մնացորդ = Balance / Statement
+#   - Կանոնագիր = Adapter Contract
+#
+# Strings marked `#, fuzzy` reflect DRAFT label wording that may change
+# before CPA/SRC review and need operator re-validation before v1.0.
+#
+# Generated 2026-07-09 as part of A1 Suite v2 Track 1.
+
+msgid ""
+msgstr ""
+"Project-Id-Version: l10n_am_external_finance 0.46.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-09 14:57+0400\n"
+"PO-Revision-Date: 2026-07-09 14:57+0400\n"
+"Last-Translator: Samvel Stepanyan (CFO, A1 Suite)\n"
+"Language-Team: A1 Suite Armenian\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n>1);\n"
+
+#. Top menu
+msgid "External Finance"
+msgstr "Արտաքին ֆինանսական"
+
+#. Submenu (Sub-menu of External Finance -> Configuration)
+msgid "Source Intake Questions"
+msgstr "Աղբյուրի ընդունման հարցեր"
+
+msgid "Source Answer Templates"
+msgstr "Աղբյուրի պատասխանների ձևանմուշներ"
+
+msgid "Source Onboarding Packages"
+msgstr "Աղբյուրի միացման փաթեթներ"
+
+msgid "Source Profiles"
+msgstr "Աղբյուրների պրոֆիլներ"
+
+msgid "Import Trial Balance"
+msgstr "Ներմուծել փորձնակման հաշիվների մնացորդ"
+
+msgid "Import General Ledger"
+msgstr "Ներմուծել հիմնական մատյան"
+
+msgid "Preflight File Headers"
+msgstr "Փորձաքննել ֆայլի վերնագրերը"
+
+msgid "Preflight Sample Rows"
+msgstr "Փորձաքննել նմուշային տողերը"
+
+msgid "Preflight TB/GL Pair"
+msgstr "Փորձաքննել TB/GL զույգը"
+
+msgid "Import TB/GL Pair"
+msgstr "Ներմուծել TB/GL զույգը"
+
+msgid "Import Runs"
+msgstr "Ներմուծման վազքեր"
+
+msgid "Import Batches"
+msgstr "Ներմուծման խմբեր"
+
+msgid "Import Lines"
+msgstr "Ներմուծման տողեր"
+
+#. Form button — wizard for file-pair import.
+msgid "Prepare Column Maps"
+msgstr "Պատրաստել սյունակների քարտեզները"
+
+#, fuzzy
+#. Form button — opens latest published run.
+msgid "Open Latest Published Run"
+msgstr "Բացել վերջին հրապարակված վազքը"
+
+msgid "Daily Import Runbook"
+msgstr "Ամենօրյա ներմուծման աշխատանքային հերթ"
+
+msgid "Daily Import SLA Queue"
+msgstr "Ամենօրյա ներմուծման SLA հերթ"
+
+msgid "Source Adapter Contracts"
+msgstr "Ադապտերների կանոնագրեր"
+
+#. Wizard title on the trial-balance import form view.
+msgid "Import External Trial Balance"
+msgstr "Ներմուծել արտաքին փորձնակման հաշիվների մնացորդը"
+
+#. Wizard footer button.
+msgid "Import for Review"
+msgstr "Ներմուծել վերանայման համար"
+
+#. Wizard footer button.
+msgid "Cancel"
+msgstr "Չեղարկել"

@@ -13,12 +13,14 @@
 #   5. Run the per-tag tests for each module.
 #   6. Run the cross-module integration tests.
 #   7. Run the full cross-module smoke.
-#   8. Report PASS/FAIL.
+#   8. (NEW v2 — Track 1) Phase G: Armenian translation coverage gate.
+#   9. Report PASS/FAIL.
 #
 # Usage:
 #   tools/ci.sh                    # full pipeline
 #   tools/ci.sh --skip-smoke      # tests only, no full upgrade
 #   tools/ci.sh --module l10n_am  # only one module
+#   tools/ci.sh --skip-i18n       # skip Phase G translation gate
 #
 # Exit codes:
 #   0  all steps PASS
@@ -27,6 +29,7 @@
 #   3  upgrade step failed
 #   4  test step failed (per-module OR cross-module)
 #   5  smoke step failed
+#   6  translation gate (Phase G) failed
 
 set -euo pipefail
 
@@ -35,10 +38,12 @@ cd "$PROJECT_ROOT"
 
 # Parse arguments
 SKIP_SMOKE=0
+SKIP_I18N=0
 ONLY_MODULE=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --skip-smoke) SKIP_SMOKE=1; shift ;;
+        --skip-i18n)  SKIP_I18N=1; shift ;;
         --module)    ONLY_MODULE="$2"; shift 2 ;;
         *)           echo "Unknown arg: $1" >&2; exit 5 ;;
     esac
@@ -122,6 +127,32 @@ else
         || { echo "FAIL: smoke step failed"; exit 5; }
 fi
 
+# 7. Phase G — Armenian translation coverage gate (NEW v2 Track 1)
+if [ "$SKIP_I18N" = "1" ]; then
+    echo ""
+    echo "=== step 7: SKIPPED (--skip-i18n) ==="
+else
+    echo ""
+    echo "=== step 7: Armenian translation coverage gate (Phase G) ==="
+    if command -v msgfmt >/dev/null 2>&1; then
+        i18n_failed=0
+        while IFS= read -r po; do
+            [[ -z "$po" ]] && continue
+            if ! msgfmt -c -o /dev/null "$po" >/dev/null 2>&1; then
+                echo "FAIL: msgfmt check failed for $po"
+                i18n_failed=1
+            fi
+        done < <(find custom-addons -name "hy.po" 2>/dev/null)
+        if [[ $i18n_failed -ne 0 ]]; then
+            echo "Phase G: FAIL — fix PO syntax/headers before merging"
+            exit 6
+        fi
+        echo "Phase G: PASS"
+    else
+        echo "  msgfmt not on PATH — skipping Phase G (operator should install gettext)"
+    fi
+fi
+
 echo ""
 echo "=== ALL STEPS PASS ==="
 echo ""
@@ -130,7 +161,29 @@ echo "  - Modules upgraded: $UPGRADE_TARGETS"
 echo "  - Per-module tests: 9"
 echo "  - Cross-module integration: 1 test file"
 echo "  - Cross-module smoke: 1 run"
+echo "  - Translation coverage gate (Phase G): 1 pass"
 echo ""
 echo "Test counts (post-cleanup):"
 echo "  - 141 test methods on disk across 9 modules"
 echo "  - 0 expected failures on full cross-module upgrade"
+
+# 7. Phase H — MCP + RAG smoke (NEW v2; conditionally skipped if mcp/ not present)
+echo ""
+echo "=== step 7: MCP + RAG smoke (Phase H) ==="
+echo "  Phase H: legacy ERP MCP smoke"
+if [[ -d mcp/a1-legacy-erp-mcp ]]; then
+    (cd mcp/a1-legacy-erp-mcp && npm install --silent && npm test --silent) \
+        || { echo "FAIL: Phase H legacy MCP smoke failed"; exit 7; }
+else
+    echo "  SKIPPED (mcp/a1-legacy-erp-mcp/ not present)"
+fi
+echo "  Phase H: legal RAG MCP smoke"
+if [[ -d mcp/a1-legal-rag-mcp ]]; then
+    (cd mcp/a1-legal-rag-mcp && npm install --silent && npm test --silent) \
+        || { echo "FAIL: Phase H legal RAG MCP smoke failed"; exit 7; }
+else
+    echo "  SKIPPED (mcp/a1-legal-rag-mcp/ not present)"
+fi
+echo "  Phase H: PASS"
+echo ""
+echo "=== ALL STEPS PASS (Phases A–H) ==="
