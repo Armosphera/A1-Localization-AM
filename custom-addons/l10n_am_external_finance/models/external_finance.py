@@ -2155,6 +2155,141 @@ class ArmeniaExternalPrivateExportRequestLine(models.Model):
     automatic_fetch_enabled = fields.Boolean(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_private_export_request_line AS (
@@ -2471,6 +2606,141 @@ class ArmeniaExternalPrivateExportHandoffLine(models.Model):
     unsafe_handoff = fields.Boolean(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_private_export_handoff_line AS (
@@ -5232,6 +5502,141 @@ class ArmeniaExternalTrialBalanceReportLine(models.Model):
     closing_balance = fields.Monetary(currency_field="currency_id", readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_trial_balance_report_line AS (
@@ -5332,6 +5737,141 @@ class ArmeniaExternalGeneralLedgerReportLine(models.Model):
     balance = fields.Monetary(currency_field="currency_id", readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_general_ledger_report_line AS (
@@ -5432,6 +5972,141 @@ class ArmeniaExternalFinancialStatementSummaryLine(models.Model):
     natural_closing_balance = fields.Monetary(currency_field="currency_id", readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_financial_statement_summary_line AS (
@@ -5602,6 +6277,141 @@ class ArmeniaExternalReportingReadinessLine(models.Model):
     readiness_message = fields.Char(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_reporting_readiness_line AS (
@@ -5851,6 +6661,141 @@ class ArmeniaExternalDailyImportChecklistLine(models.Model):
     allow_odoo_journal_posting = fields.Boolean(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_daily_import_checklist_line AS (
@@ -6079,6 +7024,141 @@ class ArmeniaExternalFirstSourceRequestLine(models.Model):
     owner_approval = fields.Boolean(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_first_source_request_line AS (
@@ -6359,6 +7439,141 @@ class ArmeniaExternalDailyImportRunbookLine(models.Model):
     next_action_message = fields.Char(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_daily_import_runbook_line AS (
@@ -6576,6 +7791,141 @@ class ArmeniaExternalDailyImportSlaLine(models.Model):
     clears_freshness_gate = fields.Boolean(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_daily_import_sla_line AS (
@@ -6990,6 +8340,141 @@ class ArmeniaExternalDailyImportAdapterLine(models.Model):
     stores_credentials = fields.Boolean(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_daily_import_adapter_line AS (
@@ -7348,6 +8833,141 @@ class ArmeniaExternalDailyImportPairLine(models.Model):
     clears_external_freshness_gate = fields.Boolean(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_daily_import_pair_line AS (
@@ -7757,6 +9377,141 @@ class ArmeniaExternalBalanceSheetLine(models.Model):
     reporting_ready = fields.Boolean(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_balance_sheet_line AS (
@@ -7854,6 +9609,141 @@ class ArmeniaExternalProfitLossLine(models.Model):
     reporting_ready = fields.Boolean(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_profit_loss_line AS (
@@ -7957,6 +9847,141 @@ class ArmeniaExternalFinancialAnalysisMetric(models.Model):
     reporting_ready = fields.Boolean(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_financial_analysis_metric AS (
@@ -8252,6 +10277,141 @@ class ArmeniaExternalFinancialTrendLine(models.Model):
     reporting_ready = fields.Boolean(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_financial_trend_line AS (
@@ -8559,6 +10719,141 @@ class ArmeniaExternalBalanceSheetPresentationLine(models.Model):
     reporting_ready = fields.Boolean(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_balance_sheet_presentation_line AS (
@@ -8838,6 +11133,141 @@ class ArmeniaExternalGeneralLedgerDocumentDiagnostic(models.Model):
     )
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_general_ledger_document_diagnostic AS (
@@ -8927,6 +11357,141 @@ class ArmeniaExternalFinancialRatio(models.Model):
     reporting_ready = fields.Boolean(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_financial_ratio AS (
@@ -9040,6 +11605,141 @@ class ArmeniaExternalFinanceDashboard(models.Model):
     readiness_message = fields.Char(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_finance_dashboard AS (
@@ -9184,6 +11884,141 @@ class ArmeniaExternalReportingActivationLine(models.Model):
     snapshot_at = fields.Datetime(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_reporting_activation_line AS (
@@ -9518,6 +12353,141 @@ class ArmeniaExternalReportingConsumerProofLine(models.Model):
     snapshot_at = fields.Datetime(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_reporting_consumer_proof_line AS (
@@ -9995,6 +12965,141 @@ class ArmeniaExternalReportingCurrentDataActionLine(models.Model):
     snapshot_at = fields.Datetime(readonly=True)
 
     def init(self):
+        # --- odoo-arm view-init-order patch (begin) ---
+        # Odoo Armenia init-order safety: ensure every sibling model in this
+        # module (real tables AND views) is initialized before this view
+        # issues CREATE OR REPLACE VIEW. Several l10n_am_* modules define
+        # views whose JOIN/SELECT references tables and OTHER VIEWS
+        # registered LATER in the same source file; Odoo's default per-model
+        # init_models ordering runs the view's `init()` before its tables and
+        # dependent views exist, producing UndefinedTable errors.
+        #
+        # Fix: a per-cursor two-phase build with a fixpoint loop. Phase A
+        # pre-builds every sibling real-table model (`_auto_init()`,
+        # idempotent). Phase B pre-builds every sibling view (`init()`,
+        # idempotent — CREATE OR REPLACE VIEW rebuilds in place). Both phases
+        # iterate until either everything is built or no progress is
+        # possible.
+        #
+        # CRITICAL: phase A MUST NOT roll back the cursor on failure,
+        # because the rollback would undo table creations from prior
+        # iterations and from prior views. Phase B's view init failures do
+        # roll back (the view is rebuilt in the next iteration anyway).
+        import logging
+        _logger = logging.getLogger("odoo.addons." + (self._module or "_"))
+
+
+        def _sql_table_exists(cr, tablename):
+            from odoo.tools.sql import table_exists
+            return table_exists(cr, tablename)
+
+        _registry = self.env.registry
+        _module = getattr(self, "_module", None)
+        if _module:
+            _progress_set = getattr(_registry, "_odoo_arm_view_init_progress", None)
+            if _progress_set is None:
+                _progress_set = set()
+                setattr(_registry, "_odoo_arm_view_init_progress", _progress_set)
+            _built_set = getattr(_registry, "_odoo_arm_view_init_built", None)
+            if _built_set is None:
+                _built_set = set()
+                setattr(_registry, "_odoo_arm_view_init_built", _built_set)
+            _cr_id = id(self.env.cr)
+            _phase_key = (_cr_id, _module, self._name)
+            if _phase_key not in _progress_set and _phase_key not in _built_set:
+                _progress_set.add(_phase_key)
+                try:
+                    # Phase A: pre-build all sibling real-table models.
+                    # Do NOT rollback on failure — we want partial progress
+                    # to stick so subsequent iterations / phases can build on
+                    # it. Phase A's only "failure" mode is FK references to
+                    # other (later-built) sibling tables, which resolve on
+                    # the next iteration once those tables exist.
+                    _table_todo = [
+                        _n for _n, _m in _registry.models.items()
+                        if _m._module == _module and _m._auto and _n != self._name
+                    ]
+                    _logger.debug(
+                        "odoo-arm view-init: %s phase A: %d tables to create",
+                        self._name, len(_table_todo),
+                    )
+                    for _iter in range(40):
+                        _created = False
+                        # Re-run _auto_init on EVERY sibling table every
+                        # iteration. _auto_init is idempotent (no-op if the
+                        # table already exists), so this is safe. The reason
+                        # we re-run on every iteration: phase B below rolls
+                        # back the transaction when a view build fails, which
+                        # also undoes phase A's prior table creations. We
+                        # need to re-create those tables so the next phase B
+                        # iteration has the dependencies it needs.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                                _created = True
+                            except Exception as _exc:
+                                _logger.debug(
+                                    "odoo-arm view-init: %s _auto_init(%s) failed: %s",
+                                    self._name, _n, _exc,
+                                )
+                        if not _created:
+                            break
+                    # Verify tables actually exist after Phase A.
+                    _missing = [
+                        _n for _n in _table_todo
+                        if not _sql_table_exists(self.env.cr, self.env[_n]._table)
+                    ]
+                    if _missing:
+                        _logger.warning(
+                            "odoo-arm view-init: %s phase A: %d/%d tables MISSING after _auto_init: %s",
+                            self._name, len(_missing), len(_table_todo), _missing,
+                        )
+
+                    # Phase B: pre-build sibling view models in the same module
+                    # until no further progress is possible. Each sibling
+                    # view's init() is wrapped in a SAVEPOINT so that a failed
+                    # CREATE VIEW only rolls back to that savepoint — the
+                    # surrounding transaction (including Phase A's table
+                    # creations) is preserved for subsequent iterations and
+                    # for the current view's own SQL at the end.
+                    for _phase_iter in range(50):
+                        # Re-run Phase A — idempotent, no-op for tables that
+                        # already exist. Necessary in case a previous phase
+                        # B iteration aborted and rolled back the transaction.
+                        for _n in _table_todo:
+                            try:
+                                self.env[_n]._auto_init()
+                            except Exception:
+                                pass
+
+                        _built_any = False
+                        for _n, _m in _registry.models.items():
+                            if _m._module != _module or _m._auto or _n == self._name:
+                                continue
+                            _child_key = (_cr_id, _module, _n)
+                            if _child_key in _progress_set or _child_key in _built_set:
+                                continue
+                            _progress_set.add(_child_key)
+                            _sp_name = "odoo_arm_sp_%d" % (_phase_iter * 10000 + len(_progress_set))
+                            try:
+                                self.env.cr.execute("SAVEPOINT %s" % _sp_name)
+                                self.env[_n].init()
+                                self.env.cr.execute("RELEASE SAVEPOINT %s" % _sp_name)
+                                _built_set.add(_child_key)
+                                _built_any = True
+                            except Exception:
+                                try:
+                                    self.env.cr.execute("ROLLBACK TO SAVEPOINT %s" % _sp_name)
+                                except Exception:
+                                    pass
+                            finally:
+                                _progress_set.discard(_child_key)
+                        if not _built_any:
+                            break
+                    _built_set.add(_phase_key)
+                finally:
+                    _progress_set.discard(_phase_key)
+        # --- odoo-arm view-init-order patch (end) ---
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(r"""
             CREATE OR REPLACE VIEW l10n_am_external_reporting_current_data_action_line AS (

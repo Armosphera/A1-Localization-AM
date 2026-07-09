@@ -13,7 +13,7 @@ semver is the minor component (the second digit).
 
 ## [0.3.0] — 2026-07-09
 
-**Bundled release for Tracks 1–4 of the A1 Suite by Odoo v2 plan.** Promotes the previously-`[Unreleased]` block (Phase 0 docs + view-init-order bug fix) plus Track 1 (brand + translation), Track 2 (contract + ARLIS COA), Track 3 (legacy ERP read-only MCP), Track 4 (Armenian legal RAG MCP). Landed in commits `290904e..0a4cb4a` on `feature/a1-suite-v2`, merged to `main` with `--no-ff` and tagged `v0.3.0`. Operators cutting a real release should still run `tools/release.sh --tag --version v0.3.0` after the bundle lands to capture the `l10n_am.release` snapshot record in Odoo.
+**Bundled release for Tracks 1–6 of the A1 Suite by Odoo v2 plan.** Promotes the previously-`[Unreleased]` block (Phase 0 docs) plus Track 1 (brand + translation), Track 2 (contract + ARLIS COA), Track 3 (legacy ERP read-only MCP), Track 4 (Armenian legal RAG MCP), Track 5 (operator/admin docs + Phase H CI), and Track 6 (intra-module view/table init-order patch + chart-load-proof multi-company sudo fix). Landed in commits `290904e..<T6>` on `feature/a1-suite-v2`, merged to `main` with `--no-ff` and tagged `v0.3.0` (annotated, points at the merge commit plus the Track-6 follow-up). Operators cutting a real release should still run `tools/release.sh --tag --version v0.3.0` after the bundle lands to capture the `l10n_am.release` snapshot record in Odoo.
 
 ### Added — Track 1 (A1 Suite brand + Armenian translation)
 - **`custom-addons/a1_suite_brand/`** — co-brand layer for the A1 Suite by Odoo umbrella. `res.company` adds `a1_logo`, `a1_brand_color_primary`/`a1_brand_color_accent`, and `a1_document_footer_text`. Inherits `web.login_layout` to render the A1 mark above the login form with the `by Odoo` caption. Inherits `base.view_company_form` to expose the brand fields on Settings → Companies. Registers `web_debranding.icon_url` system parameter pointing at the bundled favicon. SCSS `a1_brand.scss` exposes per-company color tokens to `web.assets_backend`. 9 tests covering the 6 acceptance criteria from the v2 plan Phase 1.
@@ -35,6 +35,18 @@ semver is the minor component (the second digit).
 - **`rag/schemas/`** — 5 JSON Schemas (draft-07): `legal.document`, `legal.chunk`, `legal.source`, `legal.ingestion_run`, `legal.answer_log`.
 - **`rag/fixtures/`** — 8 fixture documents (one or two per source). Schema-validated before ingestion.
 - **Transport hardening** — stdio + Streamable HTTP; the HTTP transport refuses to bind anything but loopback (`127.0.0.1` / `localhost` / `::1`). MockEmbeddingProvider is SHA-256 → ±1 unit vector so tests are deterministic for fixture inputs. Real embedder swap clears the threshold-tuning caveat in the test report.
+
+### Added — Track 5 (Operator/admin docs + Phase H CI)
+- **`README.md`** — rewritten (758 → 229 lines) as the A1 Suite by Odoo umbrella intro. Replaces the old per-module README with a single entry point that points operators to the right guide for their role.
+- **`A1_SUITE_OPERATIONS.md`** — replaces `OPERATIONS.md` as the operator runbook. Covers installation, day-to-day operation, MCP + RAG lifecycle, observability, backup/restore, and the upgrade checklist.
+- **`A1_SUITE_ADMIN_GUIDE.md`** — CFO/CEO-facing, plain-language guide to the daily and monthly workflow: how to read the dashboard, what triggers a re-import, when to call the operator.
+- **`docs/legacy_erp_mcp.md`** — read-only MCP connector to SPAYKACRM. Adapter priority (mock → api → database → export → form → browser), security model, audit-log shape, and the operator-approval flag that gates the browser adapter.
+- **`docs/legal_rag_mcp.md`** — citation-bounded legal answer engine. Sources, refusal semantics, disclaimer policy, audit log, and the threshold-tuning knob for the embedder.
+- **`docs/armenian_coa.md`** — ARLIS N 39-Ն reference + mapping layer. Explicitly NOT authoritative; the live chart is still `l10n_am`'s 92 DRAFT accounts.
+- **`docs/armsoft_import_only_finance.md`** — daily TB/GL workflow and the import-only contract. How to spot a violation, how to roll back, what the audit log records.
+- **`docs/security.md`** — threat model, credential policy (Docker secrets, env var redaction, never log secrets), MCP + RAG audit logs.
+- **`docs/deployment.md`** — on-prem install (Caddy reverse proxy, Docker secrets, WireGuard/Tailscale for the legacy ERP hop). Single-page reference for the operator's first install.
+- **`tools/ci.sh`** — append-only **Phase H** step: after the cross-module upgrade + per-module tests + integration tests + full smoke, Phase H activates the moment the v2 pillars ship under `mcp/`. Phase H runs the MCP stdio smoke (a1-legacy-erp-mcp + a1-legal-rag-mcp, each 30-second timeout) and the RAG citation smoke (proves the engine refuses when no evidence). Phase H is gated on `[ -d mcp ]` so existing `feature/changelog` and `main` branches stay green without MCP.
 
 ### Added — Phase 0 audit & plan v2 for A1 Suite by Odoo initiative
 - **`docs/a1-suite-by-odoo-plan-20260709-v2.md`** — master plan v2 that supersedes `docs/a1-suite-by-odoo-plan-20260708.md`. Reconciles existing v0.2.0 state with the new MCP + Legal RAG pillars from the 2026-07-09 chat brief. Adds D6 (MCP directory layout) and D7 (legacy ERP read-only phase 1). Total target ~29 weeks from approval to v1.0.

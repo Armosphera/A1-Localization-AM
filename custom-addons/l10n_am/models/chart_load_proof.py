@@ -78,6 +78,14 @@ class ArmeniaChartLoadProof(models.Model):
 
     def _run_rollback_proof(self):
         self.ensure_one()
+        # The proof needs to read/write records scoped to a *temporary* company
+        # the current user is not allowed in (multi-company record rules).
+        # Run the load-and-rollback dance as superuser; the proof itself is
+        # an admin-only audit action and the rollback step cleans up everything.
+        return self.sudo()._run_rollback_proof_sudo()
+
+    def _run_rollback_proof_sudo(self):
+        self.ensure_one()
         now = fields.Datetime.now()
         company_name = f"AM Chart Load Proof Rollback {now}"
         module = self.env["ir.module.module"].search([("name", "=", "l10n_am")], limit=1)
@@ -144,6 +152,13 @@ class ArmeniaChartLoadProof(models.Model):
         Account = self.env["account.account"]
         Tax = self.env["account.tax"]
         Chart = self.env["account.chart.template"]
+        # Run with superuser so multi-company record rules don't block reads of
+        # the temporary company's chart-template records (Tax, Account, etc.)
+        # when the invoking user is restricted to a single company.
+        Company = Company.sudo()
+        Account = Account.sudo()
+        Tax = Tax.sudo()
+        Chart = Chart.sudo()
 
         company = Company.create({
             "name": company_name,
