@@ -33,3 +33,11 @@ upstream/
 #   openssl rand -hex 16 > secrets/odoo_admin_password.txt
 # (or any other value the operator chooses; the files must never be committed)
 /secrets/*.txt
+
+# MCP server build/runtime artifacts — TypeScript build output and
+# installed deps. Owned by Track-3 (a1-legacy-erp-mcp) and Track-4
+# (a1-legal-rag-mcp); each track regenerates locally with npm install
+# and npm run build.
+/mcp/**/dist/
+/mcp/**/node_modules/
+/mcp/**/audit.log
