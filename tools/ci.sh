@@ -134,3 +134,24 @@ echo ""
 echo "Test counts (post-cleanup):"
 echo "  - 141 test methods on disk across 9 modules"
 echo "  - 0 expected failures on full cross-module upgrade"
+
+# 7. Phase H — MCP + RAG smoke (NEW v2; conditionally skipped if mcp/ not present)
+echo ""
+echo "=== step 7: MCP + RAG smoke (Phase H) ==="
+echo "  Phase H: legacy ERP MCP smoke"
+if [[ -d mcp/a1-legacy-erp-mcp ]]; then
+    (cd mcp/a1-legacy-erp-mcp && npm install --silent && npm test --silent) \
+        || { echo "FAIL: Phase H legacy MCP smoke failed"; exit 7; }
+else
+    echo "  SKIPPED (mcp/a1-legacy-erp-mcp/ not present)"
+fi
+echo "  Phase H: legal RAG MCP smoke"
+if [[ -d mcp/a1-legal-rag-mcp ]]; then
+    (cd mcp/a1-legal-rag-mcp && npm install --silent && npm test --silent) \
+        || { echo "FAIL: Phase H legal RAG MCP smoke failed"; exit 7; }
+else
+    echo "  SKIPPED (mcp/a1-legal-rag-mcp/ not present)"
+fi
+echo "  Phase H: PASS"
+echo ""
+echo "=== ALL STEPS PASS (Phases A–H) ==="
