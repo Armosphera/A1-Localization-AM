@@ -1,0 +1,26 @@
+{
+  "version": "0.7",
+  "format": "CycloneDX JSON",
+  "minimum_spec_version": "1.5",
+  "preferred_spec_version": "1.6",
+  "required_release_artifacts": [
+    "bom/cyclonedx-sbom.generated.json",
+    "RELEASE_MANIFEST.json",
+    "docs/release_evidence_generated.md"
+  ],
+  "component_sources": [
+    "requirements.txt",
+    "mcp/**/package.json",
+    "addons_a1/**/__manifest__.py",
+    "addons_oca/pins.yml.example",
+    "addons_oca/oca_candidates.json"
+  ],
+  "must_include": [
+    "component name",
+    "component type",
+    "version or NOASSERTION",
+    "license or NOASSERTION",
+    "source path"
+  ],
+  "production_gate": "SBOM must be regenerated from the final release candidate and archived with the signed release artifact."
+}

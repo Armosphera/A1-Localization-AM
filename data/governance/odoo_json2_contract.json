@@ -1,0 +1,94 @@
+{
+  "version": "0.6",
+  "base": "/json/2",
+  "auth": "Bearer API key plus database selector when required",
+  "endpoints": [
+    {
+      "name": "stage_records",
+      "method": "POST",
+      "path": "/json/2/a1.legacy.bridge/json2_stage_records",
+      "mode": "staging",
+      "default_enabled": false,
+      "env_gate": "ODOO_STAGING_ENABLED",
+      "allowed_targets": [
+        "res.partner",
+        "product.template",
+        "stock.quant.readonly",
+        "sale.order.readonly"
+      ],
+      "denied_targets": [
+        "account.move",
+        "account.move.line",
+        "account.account",
+        "account.journal",
+        "account.tax"
+      ]
+    },
+    {
+      "name": "preview_batch",
+      "method": "POST",
+      "path": "/json/2/a1.legacy.bridge/json2_preview_batch",
+      "mode": "preview",
+      "default_enabled": true,
+      "env_gate": null,
+      "allowed_targets": [
+        "a1.legacy.staging.batch"
+      ]
+    },
+    {
+      "name": "apply_batch",
+      "method": "POST",
+      "path": "/json/2/a1.legacy.bridge/json2_apply_batch",
+      "mode": "controlled_apply",
+      "default_enabled": false,
+      "env_gate": "A1_STAGING_APPLY_APPROVED",
+      "allowed_targets": [
+        "res.partner",
+        "product.template"
+      ],
+      "denied_targets": [
+        "account.move",
+        "account.move.line",
+        "account.account",
+        "account.journal",
+        "account.tax"
+      ]
+    },
+    {
+      "name": "reject_batch",
+      "method": "POST",
+      "path": "/json/2/a1.legacy.bridge/json2_reject_batch",
+      "mode": "governance",
+      "default_enabled": true,
+      "env_gate": null,
+      "allowed_targets": [
+        "a1.legacy.staging.batch"
+      ]
+    },
+    {
+      "name": "import_daily_journal",
+      "method": "POST",
+      "path": "/json/2/a1.armsoft.import.batch/json2_import_file",
+      "mode": "finance_import",
+      "default_enabled": false,
+      "env_gate": "A1_FINANCE_IMPORT_APPROVED",
+      "allowed_targets": [
+        "a1.armsoft.import.batch"
+      ],
+      "denied_targets": [
+        "manual_accounting_post"
+      ]
+    },
+    {
+      "name": "read_reporting_ledger",
+      "method": "POST",
+      "path": "/json/2/a1.finance.reporting.ledger/search_read",
+      "mode": "read_only",
+      "default_enabled": true,
+      "env_gate": null,
+      "allowed_targets": [
+        "a1.finance.reporting.ledger"
+      ]
+    }
+  ]
+}

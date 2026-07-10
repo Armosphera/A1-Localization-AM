@@ -1,0 +1,41 @@
+{
+  "version": "0.7",
+  "rules": [
+    {
+      "id": "DEP-001",
+      "title": "No production floating dependencies",
+      "severity": "high",
+      "gate": "production",
+      "description": "Versions like latest, *, x, >= without upper bound or unpinned Git refs require approval before production."
+    },
+    {
+      "id": "DEP-002",
+      "title": "OCA pins required",
+      "severity": "high",
+      "gate": "production",
+      "description": "Each OCA repository must be pinned by branch and commit hash in addons_oca/pins.yml or equivalent manifest."
+    },
+    {
+      "id": "DEP-003",
+      "title": "No Enterprise source",
+      "severity": "critical",
+      "gate": "all",
+      "description": "Odoo Enterprise repositories or copied Enterprise modules are not allowed in the A1 Suite repository."
+    },
+    {
+      "id": "DEP-004",
+      "title": "SBOM required",
+      "severity": "medium",
+      "gate": "release",
+      "description": "Each release candidate must generate a CycloneDX JSON SBOM and release evidence packet."
+    }
+  ],
+  "prototype_exceptions": [
+    {
+      "path": "mcp/*/package.json",
+      "pattern": "@modelcontextprotocol/sdk: latest",
+      "expires_at_gate": "pre-production",
+      "reason": "SDK pin must be selected after local install compatibility check."
+    }
+  ]
+}

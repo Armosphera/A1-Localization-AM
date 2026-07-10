@@ -1,0 +1,4 @@
+candidate_repository,candidate_module,odoo_version,license,license_source_url,compatibility_status,security_score,decision,reviewer,review_date,notes
+OCA/server-tools,auditlog,19.0,AGPL-3,https://github.com/OCA/server-tools,pending,pending,pending,,,
+OCA/web,web_responsive,19.0,LGPL-3,https://github.com/OCA/web,pending,pending,pending,,,
+OCA/reporting-engine,report_xlsx,19.0,AGPL-3,https://github.com/OCA/reporting-engine,pending,pending,pending,,,

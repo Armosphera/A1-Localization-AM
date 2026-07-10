@@ -1,0 +1,23 @@
+{
+  "version": "0.7",
+  "release_candidate_evidence_required": [
+    "release manifest with SHA-256 hashes",
+    "SBOM",
+    "license policy report",
+    "secret scan output",
+    "test summary",
+    "translation QA report",
+    "finance import validation report",
+    "COA source/review status",
+    "Legal RAG citation validation status",
+    "MCP tool allowlist status",
+    "known blocked gates"
+  ],
+  "signoff_roles": [
+    "project owner",
+    "technical lead",
+    "finance process owner",
+    "security owner",
+    "legal/compliance reviewer for legal RAG and licensing"
+  ]
+}

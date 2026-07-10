@@ -1,0 +1,487 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:a1-suite-a873e989-11e4-ab93-d7a9-026f9dace966",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-09T18:05:42Z",
+    "component": {
+      "type": "application",
+      "name": "A1 Suite by Odoo",
+      "version": "0.7"
+    },
+    "properties": [
+      {
+        "name": "a1:accounting_mode",
+        "value": "import-only/read-only"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "@modelcontextprotocol/sdk",
+      "version": "latest",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legacy-erp-mcp/package.json"
+        }
+      ],
+      "purl": "pkg:npm/@modelcontextprotocol/sdk"
+    },
+    {
+      "type": "library",
+      "name": "@modelcontextprotocol/sdk",
+      "version": "latest",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legal-rag-mcp/package.json"
+        }
+      ],
+      "purl": "pkg:npm/@modelcontextprotocol/sdk"
+    },
+    {
+      "type": "library",
+      "name": "@types/node",
+      "version": "^22.10.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legacy-erp-mcp/package.json"
+        }
+      ],
+      "purl": "pkg:npm/@types/node"
+    },
+    {
+      "type": "library",
+      "name": "@types/node",
+      "version": "^22.10.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legal-rag-mcp/package.json"
+        }
+      ],
+      "purl": "pkg:npm/@types/node"
+    },
+    {
+      "type": "application",
+      "name": "A1 Armenia Base Localization",
+      "version": "19.0.1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "addons_a1/a1_l10n_am/__manifest__.py"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "A1 Armenia Official COA Reference",
+      "version": "19.0.1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "addons_a1/a1_l10n_am_coa_reference/__manifest__.py"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "A1 Armenian Translation Pack",
+      "version": "19.0.1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "addons_a1/a1_hy_translation_pack/__manifest__.py"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "A1 Armsoft Import-Only Finance",
+      "version": "19.0.1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "addons_a1/a1_armsoft_import/__manifest__.py"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "A1 Base Branding",
+      "version": "19.0.1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "addons_a1/a1_base_branding/__manifest__.py"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "A1 Legacy Bridge Staging",
+      "version": "19.0.1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "addons_a1/a1_legacy_bridge/__manifest__.py"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "A1 Read-Only Finance Reporting",
+      "version": "19.0.1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "addons_a1/a1_finance_reporting_readonly/__manifest__.py"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "A1 Security Lockdown",
+      "version": "19.0.1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "addons_a1/a1_security_lockdown/__manifest__.py"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "a1-legacy-erp-mcp",
+      "version": "0.5.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legacy-erp-mcp/package.json"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "a1-legal-rag-mcp",
+      "version": "0.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legal-rag-mcp/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dotenv",
+      "version": "^16.4.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legacy-erp-mcp/package.json"
+        }
+      ],
+      "purl": "pkg:npm/dotenv"
+    },
+    {
+      "type": "library",
+      "name": "dotenv",
+      "version": "^16.4.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legal-rag-mcp/package.json"
+        }
+      ],
+      "purl": "pkg:npm/dotenv"
+    },
+    {
+      "type": "library",
+      "name": "openpyxl",
+      "version": ">=3.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/openpyxl"
+    },
+    {
+      "type": "library",
+      "name": "tsx",
+      "version": "^4.19.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legacy-erp-mcp/package.json"
+        }
+      ],
+      "purl": "pkg:npm/tsx"
+    },
+    {
+      "type": "library",
+      "name": "tsx",
+      "version": "^4.19.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legal-rag-mcp/package.json"
+        }
+      ],
+      "purl": "pkg:npm/tsx"
+    },
+    {
+      "type": "library",
+      "name": "typescript",
+      "version": "^5.7.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legacy-erp-mcp/package.json"
+        }
+      ],
+      "purl": "pkg:npm/typescript"
+    },
+    {
+      "type": "library",
+      "name": "typescript",
+      "version": "^5.7.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legal-rag-mcp/package.json"
+        }
+      ],
+      "purl": "pkg:npm/typescript"
+    },
+    {
+      "type": "library",
+      "name": "vitest",
+      "version": "^2.1.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legacy-erp-mcp/package.json"
+        }
+      ],
+      "purl": "pkg:npm/vitest"
+    },
+    {
+      "type": "library",
+      "name": "vitest",
+      "version": "^2.1.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legal-rag-mcp/package.json"
+        }
+      ],
+      "purl": "pkg:npm/vitest"
+    },
+    {
+      "type": "library",
+      "name": "zod",
+      "version": "^3.24.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legacy-erp-mcp/package.json"
+        }
+      ],
+      "purl": "pkg:npm/zod"
+    },
+    {
+      "type": "library",
+      "name": "zod",
+      "version": "^3.24.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOASSERTION"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "mcp/a1-legal-rag-mcp/package.json"
+        }
+      ],
+      "purl": "pkg:npm/zod"
+    }
+  ]
+}

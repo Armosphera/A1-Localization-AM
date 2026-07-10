@@ -1,0 +1,69 @@
+{
+  "version": "0.7",
+  "sprints": [
+    {
+      "id": "SPRINT-001",
+      "title": "Repository hardening and CI gates",
+      "objective": "Make the skeleton continuously testable before live LAN discovery.",
+      "tasks": [
+        "Wire Makefile commands into CI",
+        "Run secret scan and tool policy validation",
+        "Generate release gate report",
+        "Update README for developer setup"
+      ],
+      "acceptance": [
+        "make test passes",
+        "CI workflow runs smoke/e2e/policy checks",
+        "no secrets detected"
+      ]
+    },
+    {
+      "id": "SPRINT-002",
+      "title": "Finance import fixtures and edge cases",
+      "objective": "Harden CSV/XML/XLSX daily journal import validation.",
+      "tasks": [
+        "Add edge case fixtures",
+        "Expand validation error catalog",
+        "Add duplicate hash and locked period tests",
+        "Confirm two-sided ledger projection"
+      ],
+      "acceptance": [
+        "invalid fixtures quarantine",
+        "balanced fixtures pass",
+        "ledger rows have immutable hashes"
+      ]
+    },
+    {
+      "id": "SPRINT-003",
+      "title": "Legacy ERP discovery and Odoo staging UAT",
+      "objective": "Run supervised LAN discovery and stage non-accounting records into Odoo test DB.",
+      "tasks": [
+        "Run discovery probe inside LAN",
+        "Approve anonymized field map",
+        "Run mock E2E",
+        "Run Odoo test staging via JSON-2"
+      ],
+      "acceptance": [
+        "redacted discovery artifact stored",
+        "approved map validated",
+        "no accounting target models"
+      ]
+    },
+    {
+      "id": "SPRINT-004",
+      "title": "Legal RAG citation governance",
+      "objective": "Make legal answers source-bound and stale-source aware.",
+      "tasks": [
+        "Expand source registry",
+        "Add version hash checks",
+        "Add citation validator",
+        "Create export checklist templates"
+      ],
+      "acceptance": [
+        "answers without citations refused",
+        "stale sources warned",
+        "export checklist includes source basis"
+      ]
+    }
+  ]
+}

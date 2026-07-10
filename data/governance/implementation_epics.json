@@ -1,0 +1,189 @@
+{
+  "version": "0.6",
+  "epics": [
+    {
+      "id": "EPIC-001",
+      "title": "Odoo 19 Community base package",
+      "priority": "P0",
+      "owner": "backend",
+      "status": "planned",
+      "objective": "Create a reproducible on-premise Odoo 19 Community base with A1/OCA add-on paths, PostgreSQL, filestore, backup hooks and smoke tests.",
+      "files": [
+        "docker-compose.yml",
+        "packaging/odoo/odoo.conf",
+        "packaging/systemd/a1-odoo.service"
+      ],
+      "tests": [
+        "bash scripts/test.sh",
+        "manual docker compose startup",
+        "restore dry run"
+      ],
+      "acceptance_gate": "GATE-01-BASE-BUILD"
+    },
+    {
+      "id": "EPIC-002",
+      "title": "OCA parity governance",
+      "priority": "P0",
+      "owner": "technical_lead",
+      "status": "planned",
+      "objective": "Convert the OCA candidate matrix into explicit approvals, pins and compatibility test decisions for Odoo 19.",
+      "files": [
+        "addons_oca/oca_candidates.json",
+        "docs/oca_parity_matrix.md",
+        "addons_oca/pins.yml.example"
+      ],
+      "tests": [
+        "scripts/verify_oca_19_compatibility.py when repositories are available"
+      ],
+      "acceptance_gate": "GATE-02-OCA"
+    },
+    {
+      "id": "EPIC-003",
+      "title": "Armenian localization",
+      "priority": "P0",
+      "owner": "translation",
+      "status": "planned",
+      "objective": "Produce reviewed Armenian translation pack using Odoo/OCA Weblate as baseline and A1 fallback PO files for missing strings.",
+      "files": [
+        "addons_a1/a1_hy_translation_pack",
+        "scripts/update_translations.sh",
+        "scripts/check_po_quality.py"
+      ],
+      "tests": [
+        "PO placeholder checks",
+        "Armenian UI smoke test"
+      ],
+      "acceptance_gate": "GATE-03-TRANSLATION"
+    },
+    {
+      "id": "EPIC-004",
+      "title": "Official Armenian COA reference",
+      "priority": "P0",
+      "owner": "finance",
+      "status": "planned",
+      "objective": "Extract, review and approve ARLIS N 39-Ն chart of accounts as a reference/mapping layer only.",
+      "files": [
+        "addons_a1/a1_l10n_am_coa_reference",
+        "scripts/extract_arlis_coa.py",
+        "scripts/review_arlis_coa.py"
+      ],
+      "tests": [
+        "COA class validation",
+        "mapping immutability validation"
+      ],
+      "acceptance_gate": "GATE-04-COA"
+    },
+    {
+      "id": "EPIC-005",
+      "title": "Import-only finance",
+      "priority": "P0",
+      "owner": "finance/backend",
+      "status": "in_progress_skeleton",
+      "objective": "Implement canonical CSV/XML/XLSX daily journal import, validation, quarantine, immutable ledger projection and reporting views.",
+      "files": [
+        "libs/a1_finance_import",
+        "addons_a1/a1_armsoft_import",
+        "addons_a1/a1_finance_reporting_readonly"
+      ],
+      "tests": [
+        "balanced/unbalanced/duplicate/missing mapping fixtures",
+        "read-only ledger permissions"
+      ],
+      "acceptance_gate": "GATE-05-IMPORT"
+    },
+    {
+      "id": "EPIC-006",
+      "title": "Legacy ERP MCP",
+      "priority": "P1",
+      "owner": "integration",
+      "status": "in_progress_skeleton",
+      "objective": "Run local read-only discovery against the existing ASP.NET WebForms ERP/CRM, produce redacted field maps and staged non-accounting payloads.",
+      "files": [
+        "mcp/a1-legacy-erp-mcp",
+        "libs/a1_legacy_discovery",
+        "docs/local_discovery_runbook_v0.5.md"
+      ],
+      "tests": [
+        "mock adapter tests",
+        "redaction tests",
+        "non-accounting payload validation"
+      ],
+      "acceptance_gate": "GATE-06-LEGACY-DISCOVERY"
+    },
+    {
+      "id": "EPIC-007",
+      "title": "Odoo JSON-2 integration contract",
+      "priority": "P1",
+      "owner": "integration",
+      "status": "planned",
+      "objective": "Use Odoo 19 JSON-2 for staging and read-only reporting integrations, avoiding new XML-RPC/legacy JSON-RPC implementation.",
+      "files": [
+        "clients/odoo_json2",
+        "docs/odoo_json2_contract.md",
+        "data/governance/odoo_json2_contract.json"
+      ],
+      "tests": [
+        "JSON-2 client unit tests",
+        "staging preview tests"
+      ],
+      "acceptance_gate": "GATE-07-ODOO-STAGING"
+    },
+    {
+      "id": "EPIC-008",
+      "title": "Legal RAG MCP",
+      "priority": "P1",
+      "owner": "rag/legal",
+      "status": "in_progress_skeleton",
+      "objective": "Build separate cited Armenian legislation RAG for business operations, tax/customs/export documents and source version tracking.",
+      "files": [
+        "mcp/a1-legal-rag-mcp",
+        "rag/",
+        "docs/legal_rag_governance.md"
+      ],
+      "tests": [
+        "citation validation",
+        "stale source warning tests",
+        "fixture indexing tests"
+      ],
+      "acceptance_gate": "GATE-08-LEGAL-RAG"
+    },
+    {
+      "id": "EPIC-009",
+      "title": "Security and operations hardening",
+      "priority": "P0",
+      "owner": "security/devops",
+      "status": "planned",
+      "objective": "Implement deployment hardening, MCP threat controls, backup encryption, audit logging, release gates and rollback procedures.",
+      "files": [
+        "docs/security.md",
+        "docs/production_readiness_checklist.md",
+        "packaging/",
+        "data/governance/security_threat_catalog.json"
+      ],
+      "tests": [
+        "secrets scan",
+        "restore drill",
+        "control pack validation"
+      ],
+      "acceptance_gate": "GATE-09-SECURITY"
+    },
+    {
+      "id": "EPIC-010",
+      "title": "UAT and controlled release",
+      "priority": "P0",
+      "owner": "business_owner",
+      "status": "planned",
+      "objective": "Execute UAT scripts, reconcile finance imports, validate translations, validate staging and approve go-live with rollback plan.",
+      "files": [
+        "docs/acceptance_gate_matrix.md",
+        "docs/release_upgrade_governance.md",
+        "docs/odoo_staging_uat_runbook_v0.5.md"
+      ],
+      "tests": [
+        "signed UAT evidence",
+        "release gate report"
+      ],
+      "acceptance_gate": "GATE-10-UAT"
+    }
+  ]
+}

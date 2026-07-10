@@ -1,0 +1,158 @@
+{
+  "version": "0.6",
+  "project": "A1 Suite by Odoo",
+  "principles": [
+    "Odoo Community and OCA/custom modules only; no Odoo Enterprise code.",
+    "Official accounting remains outside Odoo; Odoo finance is import-only/read-only.",
+    "Legacy ERP discovery starts read-only and local-only.",
+    "Legal RAG answers must be cited and version-aware.",
+    "No real secrets in repository or logs."
+  ],
+  "gates": [
+    {
+      "id": "GATE-00-SCOPE",
+      "phase": "project",
+      "owner": "project_owner",
+      "decision": "manual",
+      "mandatory": true,
+      "criteria": [
+        "approved scope document exists",
+        "import-only finance rule is documented",
+        "Enterprise-code exclusion is documented"
+      ]
+    },
+    {
+      "id": "GATE-01-BASE-BUILD",
+      "phase": "odoo",
+      "owner": "technical_lead",
+      "decision": "automated+manual",
+      "mandatory": true,
+      "criteria": [
+        "Odoo 19 Community build starts",
+        "addons paths are configured",
+        "PostgreSQL version meets Odoo 19 minimum",
+        "restore test dry run exists"
+      ]
+    },
+    {
+      "id": "GATE-02-OCA",
+      "phase": "oca",
+      "owner": "technical_lead",
+      "decision": "manual",
+      "mandatory": true,
+      "criteria": [
+        "OCA candidate has 19.0 compatibility decision",
+        "license reviewed",
+        "security impact reviewed",
+        "module explicitly approved"
+      ]
+    },
+    {
+      "id": "GATE-03-TRANSLATION",
+      "phase": "localization",
+      "owner": "translation_reviewer",
+      "decision": "manual",
+      "mandatory": true,
+      "criteria": [
+        "hy/hy_AM code decision recorded",
+        "critical Armenian UI strings reviewed",
+        "PO quality checks pass",
+        "glossary terms approved"
+      ]
+    },
+    {
+      "id": "GATE-04-COA",
+      "phase": "finance",
+      "owner": "finance_admin",
+      "decision": "manual",
+      "mandatory": true,
+      "criteria": [
+        "ARLIS source metadata stored",
+        "extraction reviewed by accountant",
+        "classes 1-9 validated",
+        "mapping changes audited"
+      ]
+    },
+    {
+      "id": "GATE-05-IMPORT",
+      "phase": "finance",
+      "owner": "finance_admin",
+      "decision": "automated+manual",
+      "mandatory": true,
+      "criteria": [
+        "balanced batch accepted",
+        "unbalanced batch rejected",
+        "duplicate hash rejected",
+        "quarantine report produced",
+        "ledger remains immutable"
+      ]
+    },
+    {
+      "id": "GATE-06-LEGACY-DISCOVERY",
+      "phase": "mcp",
+      "owner": "local_operator",
+      "decision": "manual",
+      "mandatory": true,
+      "criteria": [
+        "real discovery flag enabled only locally",
+        "redacted discovery artifact reviewed",
+        "field map approved per field",
+        "no accounting target models selected"
+      ]
+    },
+    {
+      "id": "GATE-07-ODOO-STAGING",
+      "phase": "integration",
+      "owner": "technical_lead",
+      "decision": "manual",
+      "mandatory": true,
+      "criteria": [
+        "JSON-2 staging endpoint uses API key",
+        "preview reviewed",
+        "apply disabled unless approved",
+        "non-accounting model allowlist passes"
+      ]
+    },
+    {
+      "id": "GATE-08-LEGAL-RAG",
+      "phase": "rag",
+      "owner": "legal_reviewer",
+      "decision": "automated+manual",
+      "mandatory": true,
+      "criteria": [
+        "sources registered",
+        "retrieval timestamps stored",
+        "citations validated",
+        "outdated/repealed source warnings implemented"
+      ]
+    },
+    {
+      "id": "GATE-09-SECURITY",
+      "phase": "security",
+      "owner": "security_reviewer",
+      "decision": "manual",
+      "mandatory": true,
+      "criteria": [
+        "secrets scan passes",
+        "MCP exposed only locally/private network",
+        "audit log configured",
+        "backup encryption configured",
+        "access roles reviewed"
+      ]
+    },
+    {
+      "id": "GATE-10-UAT",
+      "phase": "uat",
+      "owner": "business_owner",
+      "decision": "manual",
+      "mandatory": true,
+      "criteria": [
+        "finance tie-out completed",
+        "translation UAT passed",
+        "staging UAT passed",
+        "restore drill passed",
+        "go-live rollback plan signed"
+      ]
+    }
+  ]
+}

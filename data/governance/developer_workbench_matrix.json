@@ -1,0 +1,40 @@
+{
+  "version": "0.7",
+  "title": "A1 Suite by Odoo Developer Workbench Matrix",
+  "workbench_profiles": [
+    {
+      "id": "offline-default",
+      "description": "Default developer profile using fixtures and mock services only.",
+      "lan_access": false,
+      "real_credentials_required": false,
+      "allowed_commands": ["make doctor", "make test", "make contract-test", "make sprint-board", "make translation-report"]
+    },
+    {
+      "id": "lan-discovery-supervised",
+      "description": "Operator-run profile for future local ERP discovery inside LAN.",
+      "lan_access": true,
+      "real_credentials_required": true,
+      "requires_approval_documents": ["docs/local_discovery_runbook_v0.5.md"],
+      "blocked_in_ci": true
+    },
+    {
+      "id": "odoo-staging-uat",
+      "description": "Isolated test database profile for non-accounting staging UAT.",
+      "lan_access": false,
+      "real_credentials_required": true,
+      "requires_approval_documents": ["docs/odoo_staging_uat_runbook_v0.5.md"],
+      "blocked_in_ci": true
+    }
+  ],
+  "required_files": [
+    "Makefile",
+    "pyproject.toml",
+    ".pre-commit-config.yaml",
+    ".devcontainer/devcontainer.json",
+    "tools/mock_odoo_json2_server.py",
+    "scripts/run_json2_contract_tests.py",
+    "scripts/generate_implementation_sprint_board.py",
+    "scripts/generate_translation_coverage_report.py",
+    "scripts/validate_v07_workbench.py"
+  ]
+}

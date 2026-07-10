@@ -1,0 +1,37 @@
+{
+  "version": "0.7",
+  "project": "A1 Suite by Odoo",
+  "purpose": "License governance for Odoo Community, OCA add-ons, A1 custom modules, MCP packages and helper libraries.",
+  "allowed_without_extra_review": [
+    "LGPL-3",
+    "LGPL-3.0",
+    "AGPL-3",
+    "AGPL-3.0",
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "MPL-2.0"
+  ],
+  "requires_legal_review": [
+    "GPL-2.0",
+    "GPL-3.0",
+    "SSPL-1.0",
+    "BUSL-1.1",
+    "Elastic-2.0",
+    "Commercial",
+    "Proprietary",
+    "NOASSERTION",
+    "UNKNOWN"
+  ],
+  "blocked_for_repository_commit": [
+    "Odoo Enterprise source code",
+    "unlicensed copied code",
+    "passwords/secrets",
+    "customer personal data fixtures"
+  ],
+  "a1_default_module_license": "LGPL-3",
+  "oca_review_rule": "OCA modules can be approved only after branch/version compatibility, license, dependency and functional gap review.",
+  "enterprise_code_rule": "Do not copy or redistribute Odoo Enterprise source code. Enterprise parity must be implemented with Community/OCA/custom code only."
+}

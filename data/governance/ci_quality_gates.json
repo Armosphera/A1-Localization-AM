@@ -1,0 +1,23 @@
+{
+  "version": "0.7",
+  "required_checks": [
+    "offline-control-tests",
+    "python-unit-tests",
+    "secret scan",
+    "translation QA",
+    "finance import validation",
+    "COA review validation",
+    "Legal RAG citation validation",
+    "SBOM generation",
+    "license policy validation"
+  ],
+  "github_actions_controls": {
+    "permissions": "contents: read by default",
+    "forbidden_events": [
+      "pull_request_target"
+    ],
+    "self_hosted_runner": "forbidden unless approved for isolated internal repository",
+    "network_to_legacy_erp": "forbidden in CI",
+    "secrets_in_ci": "forbidden until private deployment pipeline is separately approved"
+  }
+}

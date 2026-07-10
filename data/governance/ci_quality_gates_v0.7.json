@@ -1,0 +1,41 @@
+{
+  "version": "0.7",
+  "title": "CI Quality Gates v0.7",
+  "gates": [
+    {
+      "id": "CI-001",
+      "name": "Offline structure and syntax",
+      "command": "bash scripts/test.sh",
+      "mandatory": true,
+      "live_system_access": false
+    },
+    {
+      "id": "CI-002",
+      "name": "JSON-2 contract test",
+      "command": "python3 scripts/run_json2_contract_tests.py --contract data/governance/odoo_json2_contract.json --mock",
+      "mandatory": true,
+      "live_system_access": false
+    },
+    {
+      "id": "CI-003",
+      "name": "Workbench control validation",
+      "command": "python3 scripts/validate_v07_workbench.py .",
+      "mandatory": true,
+      "live_system_access": false
+    },
+    {
+      "id": "CI-004",
+      "name": "Secret hygiene",
+      "command": "python3 scripts/check_no_secrets.py .",
+      "mandatory": true,
+      "live_system_access": false
+    },
+    {
+      "id": "CI-005",
+      "name": "Translation coverage report generation",
+      "command": "python3 scripts/generate_translation_coverage_report.py --root addons_a1 --output /tmp/a1_translation_coverage.md",
+      "mandatory": true,
+      "live_system_access": false
+    }
+  ]
+}

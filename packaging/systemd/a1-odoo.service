@@ -1,0 +1,20 @@
+[Unit]
+Description=A1 Suite by Odoo 19 Community
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=odoo
+Group=odoo
+EnvironmentFile=-/etc/a1-suite/a1-suite.env
+ExecStart=/opt/a1-suite/venv/bin/python /opt/a1-suite/odoo/odoo-bin -c /etc/a1-suite/odoo.conf
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/odoo /var/log/odoo /etc/a1-suite
+
+[Install]
+WantedBy=multi-user.target

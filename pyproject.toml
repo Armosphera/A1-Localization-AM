@@ -1,0 +1,26 @@
+[project]
+name = "a1-suite-by-odoo"
+version = "0.7.0"
+description = "Armenian on-premise ERP distribution skeleton based on Odoo 19 Community"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+pythonpath = [".", "libs/a1_finance_import", "libs/a1_legacy_discovery"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+exclude = ["odoo", "addons_oca", "node_modules", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_configs = true
+exclude = "(odoo|addons_oca|node_modules|dist)"

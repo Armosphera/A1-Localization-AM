@@ -1,5 +1,35 @@
 # Changelog
 
+## v0.7 — Developer workbench, CI, supply-chain & offline mock E2E pack
+
+This release bundles the v0.6 governance layer with a developer workbench, CI gates, supply-chain controls, and an offline mock Odoo JSON-2 E2E pipeline. MCP security (v0.6) and finance / accounting import-only invariants are preserved.
+
+- Added `Makefile`, `pyproject.toml`, `.pre-commit-config.yaml`, `.github/workflows/ci.yml`, and `scripts/run_v07_offline_checks.py` as the canonical developer workbench entry points.
+- Added `scripts/run_mock_odoo_json2_server.py` and `scripts/e2e_mock_legacy_to_odoo_staging.py` for an offline mock JSON-2 E2E pipeline (legacy fixture → approved field map → non-accounting staging payload → mock Odoo JSON-2 server → `a1.legacy.bridge/json2_stage_records` → E2E report).
+- Added `tests/test_v07_tool_policy_and_e2e.py` covering the offline E2E flow.
+- Added `data/governance/tool_policy_v0.7.json` and `data/governance/accounting_blocklist.json` enforcing: default-deny write, stdio/local-first for legacy MCP, localhost-only HTTP MCP unless explicitly approved, `odoo.apply_batch` disabled by default, `legal.answer` citations required, accounting models blocked.
+- Added `data/governance/codex_sprint_backlog_v0.7.json`, `scripts/generate_codex_sprint_prompts.py`, `prompts/codex/`, and `docs/codex_sprint_prompts_v0.7.md` for the first 4 sprint prompts (repository hardening, finance import fixtures, legacy ERP discovery + Odoo staging UAT, Legal RAG citation governance).
+- Added ADRs under `docs/adr/` covering JSON-2 for new Odoo integrations, import-only finance, MCP local-first transport, Weblate-first Armenian translation, and Legal RAG citations required.
+- Added supply-chain / release-evidence layer: `scripts/generate_cyclonedx_sbom.py`, `validate_sbom.py`, `validate_license_policy.py`, `validate_ci_workflows.py`, `validate_source_pins.py`, `generate_release_evidence.py`, `validate_release_evidence.py`, `bom/cyclonedx-sbom.generated.json`, and `docs/release_evidence_generated.md`.
+- Layered in v0.6 governance (`packaging/{nginx,systemd,backup,postgres}`, `data/governance/*`, `data/uat/*`, `data/backup/*`, `validate_control_pack.py`, `validate_env_profile.py`, `validate_governance_gates.py`, `validate_uat_scenarios.py`, `backup_manifest.py`, `generate_codex_task_plan.py`, `render_release_gate_report.py`).
+- Manual-merged `.env.example`, `scripts/test.sh`, and CI workflow to preserve v0.6 MCP-security env vars + run all v0.5/v0.6/v0.7 validators + tests.
+- Kept v0.6 MCP code (legal-rag parity + role-allowlist + transport enforcement) over sibling v0.6/v0.7 MCP code which was at v0.5/v0.3 — security model is strictly ahead.
+- Updated `tests/test.sh` to gate `pytest` behind `A1_RUN_PYTEST=1` and run all v0.7 + v0.6 governance + v0.6 MCP-security validations in offline mode by default.
+
+No live call to the local legacy ERP is performed. No real credentials are committed. Odoo accounting remains import-only/read-only.
+
+## v0.6 — production governance pack
+
+This release ships the production-side governance layer that pairs with v0.6 MCP security.
+
+- Added `docs/acceptance_gate_matrix.md`, `docs/backup_restore_dr_runbook.md`, `docs/backup_restore_runbook_v0.6.md`, `docs/deployment_hardening_checklist.md`, `docs/disaster_recovery_plan_v0.6.md`, `docs/environment_matrix.md`, `docs/environment_profile_v0.6.md`, `docs/finance_import_governance.md` (+ `_v0.6.md`), `docs/legal_rag_governance.md` (+ `_v0.6.md`), `docs/odoo_json2_contract.md` (+ `_v0.6.md`), `docs/production_readiness_checklist.md` (+ `_v0.6.md`), `docs/release_gate_report_template_v0.6.md`, `docs/release_notes_v0.6.md`, `docs/release_upgrade_governance.md`, `docs/sources_v0.6.md`, `docs/system_sizing_template_v0.6.md`, `docs/translation_governance.md` (+ `_v0.6.md`), `docs/uat_scenarios_v0.6.md`, `docs/upgrade_rollback_runbook_v0.6.md`, `docs/uat/`, `docs/codex_task_plan_generated.md`, `docs/codex_work_breakdown_v0.6.md`, `docs/implementation_backlog_epics.md`, and `docs/deliverable_006_*`.
+- Added `data/governance/`, `data/uat/`, and `data/backup/` JSON / YAML control files.
+- Added `packaging/{backup,checklists,nginx,postgres,profiles,systemd}` templates including `packaging/profiles/.env.production.example`.
+- Added scripts: `backup_manifest.py`, `generate_codex_task_plan.py`, `render_release_gate_report.py`, `validate_control_pack.py`, `validate_env_profile.py`, `validate_governance_gates.py`, `validate_uat_scenarios.py`.
+- Added tests: `tests/test_v06_backup_manifest.py`, `tests/test_v06_env_and_governance.py`.
+
+No live call to the local legacy ERP is performed. No real credentials are committed. Odoo accounting remains import-only/read-only.
+
 ## v0.6 — MCP security & threat-model pack
 
 This release hardens both MCP servers under a single security model and ships

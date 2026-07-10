@@ -1,0 +1,22 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-json
+      - id: check-yaml
+      - id: check-added-large-files
+        args: ["--maxkb=2048"]
+  - repo: local
+    hooks:
+      - id: a1-no-secrets
+        name: A1 no obvious committed secrets
+        entry: python3 scripts/check_no_secrets.py .
+        language: system
+        pass_filenames: false
+      - id: a1-tool-policy
+        name: A1 MCP/Odoo tool policy
+        entry: python3 scripts/validate_tool_policy.py data/governance/tool_policy_v0.7.json
+        language: system
+        pass_filenames: false

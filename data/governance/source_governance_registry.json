@@ -1,0 +1,61 @@
+{
+  "version": "0.6",
+  "sources": [
+    {
+      "id": "SRC-ARLIS",
+      "name": "ARLIS official legal information system",
+      "usage": "legal acts, chart of accounts source metadata",
+      "freshness_days": 30,
+      "requires_status_check": true,
+      "requires_citation": true
+    },
+    {
+      "id": "SRC-SRC-TAX",
+      "name": "State Revenue Committee tax legislation",
+      "usage": "tax rules and official clarifications",
+      "freshness_days": 14,
+      "requires_status_check": true,
+      "requires_citation": true
+    },
+    {
+      "id": "SRC-SRC-CUSTOMS",
+      "name": "State Revenue Committee customs legislation",
+      "usage": "customs, EAEU customs references, export/import rules",
+      "freshness_days": 14,
+      "requires_status_check": true,
+      "requires_citation": true
+    },
+    {
+      "id": "SRC-FOOD-SAFETY",
+      "name": "Food Safety Inspection Body",
+      "usage": "export certificates and food export requirements",
+      "freshness_days": 14,
+      "requires_status_check": true,
+      "requires_citation": true
+    },
+    {
+      "id": "SRC-ODOO",
+      "name": "Odoo official documentation",
+      "usage": "Odoo 19 install and JSON-2 integration behavior",
+      "freshness_days": 30,
+      "requires_status_check": false,
+      "requires_citation": true
+    },
+    {
+      "id": "SRC-MCP",
+      "name": "Model Context Protocol official specification",
+      "usage": "MCP transport/security architecture",
+      "freshness_days": 30,
+      "requires_status_check": false,
+      "requires_citation": true
+    },
+    {
+      "id": "SRC-OCA",
+      "name": "Odoo Community Association",
+      "usage": "OCA modules and translations",
+      "freshness_days": 30,
+      "requires_status_check": false,
+      "requires_citation": true
+    }
+  ]
+}

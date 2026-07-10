@@ -1,0 +1,121 @@
+{
+  "version": "0.7",
+  "default_mode": "deny_write_unless_explicitly_approved",
+  "accounting_model_blocklist": [
+    "account.move",
+    "account.move.line",
+    "account.account",
+    "account.journal",
+    "account.tax"
+  ],
+  "mcp_servers": {
+    "a1-legacy-erp-mcp": {
+      "transport_default": "stdio",
+      "http_bind_default": "127.0.0.1",
+      "tools": [
+        {
+          "name": "legacy.health_check",
+          "risk": "low",
+          "allowed_in_phase": "discovery",
+          "write": false
+        },
+        {
+          "name": "legacy.login_check",
+          "risk": "medium",
+          "allowed_in_phase": "discovery",
+          "write": false,
+          "redact": [
+            "cookies",
+            "viewstate",
+            "password"
+          ]
+        },
+        {
+          "name": "legacy.get_record_by_fragment",
+          "risk": "medium",
+          "allowed_in_phase": "discovery",
+          "write": false,
+          "redact": [
+            "pii",
+            "tokens"
+          ]
+        },
+        {
+          "name": "legacy.export_table",
+          "risk": "medium",
+          "allowed_in_phase": "discovery",
+          "write": false,
+          "requires_operator_approval": true
+        },
+        {
+          "name": "odoo.stage_records_preview",
+          "risk": "medium",
+          "allowed_in_phase": "uat",
+          "write": false
+        },
+        {
+          "name": "odoo.stage_records",
+          "risk": "high",
+          "allowed_in_phase": "uat",
+          "write": true,
+          "requires_env": "ODOO_STAGING_ENABLED=true",
+          "forbidden_models": [
+            "account.move",
+            "account.move.line",
+            "account.account",
+            "account.journal",
+            "account.tax"
+          ]
+        },
+        {
+          "name": "odoo.apply_batch",
+          "risk": "critical",
+          "allowed_in_phase": "post_uat_only",
+          "write": true,
+          "disabled_by_default": true,
+          "requires_approval_gate": "GATE-RELEASE-APPROVAL"
+        }
+      ]
+    },
+    "a1-legal-rag-mcp": {
+      "transport_default": "stdio",
+      "http_bind_default": "127.0.0.1",
+      "tools": [
+        {
+          "name": "legal.list_sources",
+          "risk": "low",
+          "write": false
+        },
+        {
+          "name": "legal.search",
+          "risk": "low",
+          "write": false
+        },
+        {
+          "name": "legal.get_act",
+          "risk": "low",
+          "write": false
+        },
+        {
+          "name": "legal.answer",
+          "risk": "medium",
+          "write": false,
+          "requires_citations": true
+        },
+        {
+          "name": "legal.check_export_requirements",
+          "risk": "medium",
+          "write": false,
+          "requires_citations": true
+        },
+        {
+          "name": "legal.refresh_source",
+          "risk": "high",
+          "write": true,
+          "disabled_by_default": true,
+          "requires_approval_gate": "GATE-SOURCE-REFRESH"
+        }
+      ]
+    }
+  }
+}

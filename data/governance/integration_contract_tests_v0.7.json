@@ -1,0 +1,30 @@
+{
+  "version": "0.7",
+  "title": "Integration Contract Tests v0.7",
+  "accounting_denylist": [
+    "account.move",
+    "account.move.line",
+    "account.account",
+    "account.journal",
+    "account.tax"
+  ],
+  "contract_files": [
+    "data/governance/odoo_json2_contract.json"
+  ],
+  "mock_services": [
+    {
+      "id": "mock-odoo-json2",
+      "script": "tools/mock_odoo_json2_server.py",
+      "default_host": "127.0.0.1",
+      "default_port": 8765,
+      "live_system": false
+    }
+  ],
+  "required_contract_assertions": [
+    "base_path_is_json_2",
+    "write_like_endpoints_disabled_by_default",
+    "accounting_targets_denied",
+    "declared_endpoints_return_mock_response",
+    "unknown_endpoints_return_404"
+  ]
+}

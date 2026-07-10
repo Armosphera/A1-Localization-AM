@@ -1,0 +1,106 @@
+{
+  "version": "0.6",
+  "threats": [
+    {
+      "id": "SEC-001",
+      "area": "secrets",
+      "threat": "real credentials committed to repository",
+      "impact": "critical",
+      "controls": [
+        ".env.example placeholders only",
+        "scripts/check_no_secrets.py",
+        "operator secret rotation after discovery"
+      ],
+      "gate": "GATE-09-SECURITY"
+    },
+    {
+      "id": "SEC-002",
+      "area": "mcp",
+      "threat": "Legacy ERP MCP exposed to public network",
+      "impact": "critical",
+      "controls": [
+        "default 127.0.0.1 binding",
+        "private LAN/VPN only",
+        "HTTP transport requires explicit configuration"
+      ],
+      "gate": "GATE-09-SECURITY"
+    },
+    {
+      "id": "SEC-003",
+      "area": "mcp",
+      "threat": "tool call modifies legacy ERP unexpectedly",
+      "impact": "high",
+      "controls": [
+        "no destructive tools in phase 1",
+        "write tool guard",
+        "manual approval gates",
+        "audit log"
+      ],
+      "gate": "GATE-06-LEGACY-DISCOVERY"
+    },
+    {
+      "id": "SEC-004",
+      "area": "finance",
+      "threat": "invalid journal batch enters reporting ledger",
+      "impact": "high",
+      "controls": [
+        "debit/credit validation",
+        "duplicate hash rejection",
+        "mapping validation",
+        "quarantine workflow"
+      ],
+      "gate": "GATE-05-IMPORT"
+    },
+    {
+      "id": "SEC-005",
+      "area": "finance",
+      "threat": "Odoo is accidentally used as official accounting system",
+      "impact": "critical",
+      "controls": [
+        "manual posting disabled",
+        "accounting target denylist",
+        "documentation and role lock-down"
+      ],
+      "gate": "GATE-05-IMPORT"
+    },
+    {
+      "id": "SEC-006",
+      "area": "rag",
+      "threat": "legal answer cites stale or repealed source without warning",
+      "impact": "high",
+      "controls": [
+        "source status metadata",
+        "retrieved_at tracking",
+        "citation validator",
+        "manual source review"
+      ],
+      "gate": "GATE-08-LEGAL-RAG"
+    },
+    {
+      "id": "SEC-007",
+      "area": "backup",
+      "threat": "backup exists but cannot be restored",
+      "impact": "critical",
+      "controls": [
+        "monthly restore drill",
+        "restore_test.sh",
+        "backup manifest",
+        "offsite copy"
+      ],
+      "gate": "GATE-09-SECURITY"
+    },
+    {
+      "id": "SEC-008",
+      "area": "browser_discovery",
+      "threat": "ASP.NET hidden tokens or PII leak into artifact",
+      "impact": "high",
+      "controls": [
+        "strict redaction",
+        "sample hashes only",
+        "no raw cookies",
+        "artifact local-only"
+      ],
+      "gate": "GATE-06-LEGACY-DISCOVERY"
+    }
+  ]
+}

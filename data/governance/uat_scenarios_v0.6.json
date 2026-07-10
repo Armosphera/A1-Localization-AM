@@ -1,0 +1,82 @@
+{
+  "version": "0.6",
+  "scenarios": [
+    {
+      "id": "UAT-001",
+      "title": "Armenian UI critical navigation",
+      "gate": "GATE-03-TRANSLATION",
+      "steps": [
+        "login as test user",
+        "open CRM, Sales, Inventory and Reporting menus",
+        "record untranslated critical strings"
+      ],
+      "expected": "critical navigation is usable in Armenian"
+    },
+    {
+      "id": "UAT-002",
+      "title": "Daily journal balanced import",
+      "gate": "GATE-05-IMPORT",
+      "steps": [
+        "upload balanced fixture",
+        "validate batch",
+        "project ledger",
+        "open trial balance"
+      ],
+      "expected": "batch is imported to immutable reporting ledger and totals tie out"
+    },
+    {
+      "id": "UAT-003",
+      "title": "Daily journal invalid import quarantine",
+      "gate": "GATE-05-IMPORT",
+      "steps": [
+        "upload unbalanced fixture",
+        "run validation"
+      ],
+      "expected": "batch is rejected or quarantined with visible error"
+    },
+    {
+      "id": "UAT-004",
+      "title": "Legacy ERP redacted discovery",
+      "gate": "GATE-06-LEGACY-DISCOVERY",
+      "steps": [
+        "run fixture probe",
+        "generate field map",
+        "confirm sample values are redacted"
+      ],
+      "expected": "field map can be reviewed without exposing raw PII or tokens"
+    },
+    {
+      "id": "UAT-005",
+      "title": "Non-accounting Odoo staging preview",
+      "gate": "GATE-07-ODOO-STAGING",
+      "steps": [
+        "build partner payload",
+        "validate target model",
+        "preview batch"
+      ],
+      "expected": "payload targets allowed non-accounting models only"
+    },
+    {
+      "id": "UAT-006",
+      "title": "Legal RAG cited export answer",
+      "gate": "GATE-08-LEGAL-RAG",
+      "steps": [
+        "ask export documentation question",
+        "inspect citations"
+      ],
+      "expected": "answer contains citations and practical checklist"
+    },
+    {
+      "id": "UAT-007",
+      "title": "Restore drill",
+      "gate": "GATE-09-SECURITY",
+      "steps": [
+        "restore backup to isolated host",
+        "open Odoo",
+        "open sample report",
+        "run test script"
+      ],
+      "expected": "restore succeeds and smoke checks pass"
+    }
+  ]
+}

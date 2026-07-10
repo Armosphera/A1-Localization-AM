@@ -1,6 +1,6 @@
 # A1 Suite by Odoo
 
-Current package: **v0.5 supervised LAN discovery and Odoo staging UAT pack**
+Current package: **v0.7 developer workbench, CI, supply-chain & offline mock E2E pack**
 
 **Conclusion:** this repository is the approved implementation foundation for **A1 Suite by Odoo**, an Armenian on-premise ERP distribution based on **Odoo 19 Community**, OCA-compatible extensions, A1 custom modules, Armenian localization, import-only finance reporting, a local legacy ERP MCP bridge, and a separate Armenian legal RAG MCP.
 

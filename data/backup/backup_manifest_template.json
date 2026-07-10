@@ -1,0 +1,33 @@
+{
+  "site": "a1suite-prod",
+  "release": "0.6",
+  "created_at": "YYYY-MM-DDTHH:MM:SSZ",
+  "backup_id": "a1suite-prod-YYYYMMDD-HHMMSS",
+  "components": {
+    "postgres_dump": {
+      "path": "backups/postgres/a1suite.sql.zst.age",
+      "sha256": "to_be_filled",
+      "required": true
+    },
+    "filestore_archive": {
+      "path": "backups/filestore/a1suite-filestore.tar.zst.age",
+      "sha256": "to_be_filled",
+      "required": true
+    },
+    "config_snapshot": {
+      "path": "backups/config/a1suite-config.tar.zst.age",
+      "sha256": "to_be_filled",
+      "required": true
+    },
+    "release_manifest": {
+      "path": "RELEASE_MANIFEST.json",
+      "sha256": "to_be_filled",
+      "required": true
+    }
+  },
+  "restore_test": {
+    "required": true,
+    "last_tested_at": null,
+    "result": "pending"
+  }
+}

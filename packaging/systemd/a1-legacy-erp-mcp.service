@@ -1,0 +1,23 @@
+[Unit]
+Description=A1 Legacy ERP MCP Server
+After=network.target
+
+[Service]
+Type=simple
+User=a1mcp
+Group=a1mcp
+WorkingDirectory=/opt/a1-suite/mcp/a1-legacy-erp-mcp
+EnvironmentFile=-/etc/a1-suite/a1-suite.env
+Environment=LEGACY_ERP_WRITE_TOOLS_ENABLED=false
+Environment=LEGACY_ERP_BROWSER_AUTOMATION_ENABLED=false
+ExecStart=/usr/bin/node dist/index.js
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/a1-suite /var/lib/a1-suite
+
+[Install]
+WantedBy=multi-user.target

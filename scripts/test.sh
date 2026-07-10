@@ -7,7 +7,7 @@ cd "${ROOT_DIR}"
 export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${PYTHONPATH:-}"
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 
-echo "[A1] Running v0.5 supervised discovery and staging validation tests"
+echo "[A1] Running v0.7 developer workbench, v0.6 governance, v0.6 MCP-security, and v0.5 staging validation tests"
 python3 -m py_compile \
   scripts/extract_arlis_coa.py \
   scripts/review_arlis_coa.py \
@@ -17,6 +17,23 @@ python3 -m py_compile \
   scripts/project_journal_file_to_ledger.py \
   scripts/validate_translations.py \
   scripts/check_no_secrets.py \
+  scripts/run_v07_offline_checks.py \
+  scripts/run_mock_odoo_json2_server.py \
+  scripts/e2e_mock_legacy_to_odoo_staging.py \
+  scripts/validate_tool_policy.py \
+  scripts/generate_codex_sprint_prompts.py \
+  scripts/validate_control_pack.py \
+  scripts/validate_env_profile.py \
+  scripts/validate_governance_gates.py \
+  scripts/validate_uat_scenarios.py \
+  scripts/validate_v07_workbench.py \
+  scripts/validate_sbom.py \
+  scripts/validate_ci_workflows.py \
+  scripts/validate_source_pins.py \
+  scripts/validate_license_policy.py \
+  scripts/validate_release_evidence.py \
+  scripts/generate_cyclonedx_sbom.py \
+  scripts/generate_release_evidence.py \
   clients/odoo_json2/odoo_json2_client.py \
   rag/engine/legal_rag_engine.py \
   libs/a1_finance_import/a1_finance_import/*.py \
@@ -87,6 +104,45 @@ assert payload['citations'], 'legal answer must include citations'
 print('[A1] Legal RAG fixture engine OK')
 PYCODE
 
+# v0.7 developer workbench offline
+python3 scripts/run_v07_offline_checks.py >/tmp/a1_v07_offline.log 2>&1 || { echo "v0.7 offline checks failed; see /tmp/a1_v07_offline.log" >&2; tail -40 /tmp/a1_v07_offline.log >&2; exit 1; }
+echo "[A1] v0.7 developer workbench offline checks OK"
+
+python3 scripts/generate_codex_sprint_prompts.py --out-dir /tmp/a1_v07_codex_prompts >/tmp/a1_v07_codex_prompts.log 2>&1
+if [[ "$(find /tmp/a1_v07_codex_prompts -type f -name '*.md' | wc -l)" -lt 4 ]]; then
+  echo "Expected generated v0.7 Codex sprint prompts" >&2
+  exit 1
+fi
+echo "[A1] Codex sprint prompt generator OK"
+
+python3 scripts/validate_tool_policy.py data/governance/tool_policy_v0.7.json >/tmp/a1_tool_policy.log 2>&1 || { echo "tool policy validator failed" >&2; tail -40 /tmp/a1_tool_policy.log >&2; exit 1; }
+echo "[A1] MCP/Odoo tool policy validator OK"
+
+# v0.6 governance validators
+python3 scripts/validate_v07_workbench.py . >/tmp/a1_workbench.log 2>&1 || { echo "v0.7 workbench validator failed" >&2; tail -40 /tmp/a1_workbench.log >&2; exit 1; }
+echo "[A1] v0.7 developer workbench validator OK"
+
+python3 scripts/validate_control_pack.py . >/tmp/a1_control_pack.log 2>&1 || { echo "control pack validator failed" >&2; tail -40 /tmp/a1_control_pack.log >&2; exit 1; }
+echo "[A1] v0.6 control pack validator OK"
+
+python3 scripts/validate_sbom.py bom/cyclonedx-sbom.generated.json >/tmp/a1_sbom.log 2>&1 || { echo "SBOM validator failed" >&2; tail -40 /tmp/a1_sbom.log >&2; exit 1; }
+echo "[A1] CycloneDX SBOM validator OK"
+
+python3 scripts/validate_release_evidence.py docs/release_evidence_generated.md >/tmp/a1_release_evidence.log 2>&1 || { echo "release evidence validator failed" >&2; tail -40 /tmp/a1_release_evidence.log >&2; exit 1; }
+echo "[A1] Release evidence validator OK"
+
+python3 scripts/validate_ci_workflows.py .github/workflows/ci.yml >/tmp/a1_ci_workflows.log 2>&1 || { echo "CI workflow validator failed" >&2; tail -40 /tmp/a1_ci_workflows.log >&2; exit 1; }
+echo "[A1] CI workflow validator OK"
+
+python3 scripts/validate_source_pins.py >/tmp/a1_source_pins.log 2>&1 || { echo "source pins validator failed" >&2; tail -40 /tmp/a1_source_pins.log >&2; exit 1; }
+echo "[A1] Source pins validator OK"
+
+python3 scripts/validate_license_policy.py >/tmp/a1_license.log 2>&1 || { echo "license policy validator failed" >&2; tail -40 /tmp/a1_license.log >&2; exit 1; }
+echo "[A1] License policy validator OK"
+
+python3 scripts/validate_env_profile.py packaging/profiles/.env.production.example >/tmp/a1_env_profile.log 2>&1 || { echo "env profile validator failed" >&2; tail -40 /tmp/a1_env_profile.log >&2; exit 1; }
+echo "[A1] Environment profile validator OK"
+
 if command -v pytest >/dev/null 2>&1; then
   pytest -q \
     tests/test_extract_arlis_coa.py \
@@ -99,7 +155,9 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_validate_translations.py \
     tests/test_legacy_discovery_probe.py \
     tests/test_legacy_field_mapping_and_staging.py \
-    tests/test_mcp_security.py
+    tests/test_mcp_security.py \
+    tests/test_v06_backup_manifest.py \
+    tests/test_v06_env_and_governance.py
 elif python3 -m pytest --version >/dev/null 2>&1; then
   python3 -m pytest -q \
     tests/test_extract_arlis_coa.py \
@@ -112,7 +170,9 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_validate_translations.py \
     tests/test_legacy_discovery_probe.py \
     tests/test_legacy_field_mapping_and_staging.py \
-    tests/test_mcp_security.py
+    tests/test_mcp_security.py \
+    tests/test_v06_backup_manifest.py \
+    tests/test_v06_env_and_governance.py
 else
   echo "pytest not available; CLI smoke tests passed"
 fi
@@ -120,4 +180,4 @@ fi
 python3 scripts/check_no_secrets.py .
 
 echo "[A1] MCP TypeScript tests require npm install inside each MCP package. Dependency install is skipped in offline skeleton mode."
-echo "[A1] v0.5 supervised discovery and staging validation tests OK"
+echo "[A1] v0.7 developer workbench + v0.6 governance + v0.6 MCP-security + v0.5 staging validation tests OK"

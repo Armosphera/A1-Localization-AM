@@ -1,0 +1,36 @@
+version: '0.6'
+project: A1 Suite by Odoo
+gates:
+  - id: GATE-00-SCOPE
+    owner: project_owner
+    evidence: approved_scope.md
+  - id: GATE-01-BASE-BUILD
+    owner: technical_lead
+    evidence: deployment_smoke_test
+  - id: GATE-02-OCA
+    owner: technical_lead
+    evidence: oca_parity_matrix
+  - id: GATE-03-TRANSLATION
+    owner: translation_reviewer
+    evidence: armenian_ui_smoke_test
+  - id: GATE-04-COA
+    owner: finance_admin
+    evidence: arlis_coa_review
+  - id: GATE-05-IMPORT
+    owner: finance_admin
+    evidence: finance_import_tie_out
+  - id: GATE-06-LEGACY-DISCOVERY
+    owner: local_operator
+    evidence: redacted_discovery_artifact
+  - id: GATE-07-ODOO-STAGING
+    owner: technical_lead
+    evidence: json2_staging_preview
+  - id: GATE-08-LEGAL-RAG
+    owner: legal_reviewer
+    evidence: cited_answer_samples
+  - id: GATE-09-SECURITY
+    owner: security_reviewer
+    evidence: restore_drill_and_secret_scan
+  - id: GATE-10-UAT
+    owner: business_owner
+    evidence: signed_uat_report

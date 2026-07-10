@@ -1,0 +1,22 @@
+{
+  "version": "0.7",
+  "blocked_models": [
+    "account.move",
+    "account.move.line",
+    "account.account",
+    "account.journal",
+    "account.tax"
+  ],
+  "blocked_field_prefixes": [
+    "account_"
+  ],
+  "blocked_fields": [
+    "debit",
+    "credit",
+    "account_id",
+    "journal_id",
+    "tax_ids",
+    "move_id",
+    "account_code"
+  ]
+}

@@ -1,0 +1,10 @@
+# PostgreSQL hardening/sizing starter snippet for review only.
+# Do not apply blindly; tune after sizing tests.
+
+# listen_addresses = '127.0.0.1,10.0.0.0/8'
+# shared_buffers = 25% of RAM
+# effective_cache_size = 50-75% of RAM
+# work_mem = tune per workload
+# maintenance_work_mem = tune per maintenance window
+# log_min_duration_statement = 1000
+# log_line_prefix = '%m [%p] %u@%d %h '

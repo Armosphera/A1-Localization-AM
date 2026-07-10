@@ -4,13 +4,26 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
-  skeleton-tests:
+  offline-quality-gates:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Run skeleton tests
+      - name: Offline validation suite
         run: bash scripts/test.sh
+      - name: Workbench validation
+        run: python3 scripts/validate_v07_workbench.py .
+      - name: Odoo JSON-2 contract tests
+        run: python3 scripts/run_json2_contract_tests.py --contract data/governance/odoo_json2_contract.json --mock
+      - name: Translation coverage report smoke test
+        run: python3 scripts/generate_translation_coverage_report.py --root addons_a1 --output /tmp/a1_translation_coverage.md
+      - name: Sprint board smoke test
+        run: python3 scripts/generate_implementation_sprint_board.py --output /tmp/a1_sprint_board.md
+      - name: Secret hygiene
+        run: python3 scripts/check_no_secrets.py .

@@ -66,6 +66,7 @@ def create_index(db_path: Path, docs: Iterable[LegalDocument]) -> None:
                 "INSERT INTO legal_fts VALUES (?, ?, ?, ?)",
                 (doc.id, doc.title, doc.text, " ".join(doc.tags)),
             )
+        con.commit()
 
 
 def search(db_path: Path, query: str, limit: int = 5) -> list[dict]:

@@ -1,0 +1,46 @@
+{
+  "version": "0.6",
+  "rpo_target": "24h for pilot; tighten after production sizing",
+  "rto_target": "4h for pilot; tighten after production sizing",
+  "backup_items": [
+    "PostgreSQL database",
+    "Odoo filestore",
+    "A1 addons and configuration",
+    "MCP configuration",
+    "Legal RAG document store",
+    "release manifest"
+  ],
+  "drills": [
+    {
+      "id": "DRILL-001",
+      "frequency": "before go-live",
+      "scenario": "restore latest backup to isolated test host",
+      "evidence": [
+        "restore log",
+        "database login screenshot or command output",
+        "Odoo module list",
+        "sample report open"
+      ]
+    },
+    {
+      "id": "DRILL-002",
+      "frequency": "monthly",
+      "scenario": "random date backup restore",
+      "evidence": [
+        "backup selected by operator",
+        "checksum verification",
+        "finance batch count matched"
+      ]
+    },
+    {
+      "id": "DRILL-003",
+      "frequency": "quarterly",
+      "scenario": "simulate failed upgrade rollback",
+      "evidence": [
+        "rollback commands",
+        "pre-upgrade manifest",
+        "post-rollback smoke tests"
+      ]
+    }
+  ]
+}

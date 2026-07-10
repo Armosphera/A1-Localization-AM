@@ -1,0 +1,21 @@
+[Unit]
+Description=A1 Legal RAG MCP Server
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=a1mcp
+Group=a1mcp
+WorkingDirectory=/opt/a1-suite/mcp/a1-legal-rag-mcp
+EnvironmentFile=-/etc/a1-suite/a1-suite.env
+ExecStart=/usr/bin/node dist/index.js
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/a1-suite /var/lib/a1-suite
+
+[Install]
+WantedBy=multi-user.target
