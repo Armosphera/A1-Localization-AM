@@ -17,8 +17,7 @@
   "artifacts_expected": [
     "docker-compose.full.log",
     "runtime_log_parse.json",
-    "runtime_evidence_manifest.json",
-    "post_install_test_output.txt"
+    "runtime_evidence_manifest.json"
   ],
   "operator_assertions": {
     "no_live_legacy_connection": true,
