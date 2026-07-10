@@ -1,43 +1,32 @@
 # Armenian Translation Governance
 
-Conclusion: Armenian localization must be reviewed as product content, not treated as a one-time machine translation. Odoo/OCA Weblate should be checked first, and A1 fallback translations should cover missing or incomplete Armenian strings.
+Armenian localization is release-controlled product content. Use `hy_AM` for the Odoo locale and module-owned `i18n/hy.po` catalogs because the locale ISO code is `hy`.
 
-## Source order
+## Source Order
 
-1. Check Odoo Weblate for Armenian entries and Odoo 19 coverage.
-2. Check OCA Weblate for selected OCA modules.
-3. Use existing Armenian strings as translation memory where quality is acceptable.
-4. Generate A1 fallback `hy` or `hy_AM` `.po` files for missing strings.
-5. Run QA and human review.
+1. Reviewed Odoo Weblate translation for the exact Odoo 19 source term.
+2. Reviewed OCA Weblate translation for the exact approved OCA module and branch.
+3. A1-controlled translation memory for A1-owned source terms or verified gaps.
+4. Human Armenian review for finance, legal, tax, payroll, and safety-critical wording.
 
-## Language code decision
+## Rules
 
-Do not hardcode the final language code before checking Odoo 19 language registry. The expected candidates are:
+- Keep Odoo core untouched and independently updatable.
+- Keep translations with the module that owns each source string.
+- Do not use an aggregate PO to translate records owned by another module.
+- Do not create `hy_AM.po`; the catalog gate rejects it.
+- Do not count A1-owned coverage as Odoo core or OCA coverage.
+- Preserve placeholders, markup, model identifiers, acronyms, and technical values.
 
-```text
-hy
-hy_AM
+## Commands
+
+```bash
+bash scripts/update_translations.sh
+python3 scripts/sync_a1_hy_catalogs.py
+python3 scripts/validate_translations.py addons_a1 --strict-empty
+python3 scripts/generate_translation_coverage_report.py \
+  --root addons_a1 \
+  --output docs/translation_coverage_report_generated_v0.7.md
 ```
 
-The final decision must be recorded in the release gate evidence.
-
-## Reviewer roles
-
-- Product reviewer: menu and workflow clarity.
-- Finance reviewer: accounting/reporting terminology.
-- Legal reviewer: legal/export terminology.
-- Technical reviewer: placeholders, XML/HTML tags and module loading.
-
-## QA checklist
-
-- [ ] `msgfmt --check` passes where available.
-- [ ] Placeholders are preserved.
-- [ ] XML/HTML tags are preserved.
-- [ ] Critical menus are not empty.
-- [ ] Financial terms match glossary.
-- [ ] Legal/export terms match glossary.
-- [ ] Armenian UI smoke test passes.
-
-## Glossary governance
-
-The glossary must track Armenian, Russian and English variants for core ERP terms. Any change to a critical term must be reviewed because the same term may appear in UI labels, reports, imports, legal docs and training materials.
+The release gate requires both automated checks and Armenian reviewer sign-off.

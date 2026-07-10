@@ -1,159 +1,54 @@
-# Armenian Translation Audit — Odoo/OCA Weblate First, A1 Fallback
+# Armenian Translation Audit
 
-## Conclusion
+## Current Finding
 
-The Armenian localization strategy for **A1 Suite by Odoo** is **Weblate-first but A1-controlled**. The implementation must check Odoo Weblate and OCA Weblate before generating or importing any custom Armenian PO files. The public Odoo language list reviewed during planning did not visibly show Armenian as a ready language entry, so the project must keep an A1 fallback translation pack under source control until a running Odoo 19 database confirms the final language code and coverage.
+The official Odoo 19 runtime inspected for this project did not include an active Armenian language record. `a1_l10n_am` now creates and activates a release-controlled `hy_AM` locale before dependent modules install. Odoo then loads each module's canonical `i18n/hy.po` catalog because that locale uses ISO code `hy`.
 
-## Confirmed translation facts
+Odoo's documented module layout is `i18n/<module>.pot` plus `i18n/<language>.po`, and its CLI supports per-module POT export. The implemented workflow follows those boundaries rather than the earlier aggregate translation-pack placeholder.
 
-1. Odoo translations are managed through Odoo Weblate and synchronized with `.pot` source files.
-2. OCA uses Weblate at `translation.odoo-community.org`.
-3. Odoo modules support the standard `.pot/.po` workflow: export translatable terms, store PO files in `module/i18n/`, install/update language.
-4. Public language discovery is insufficient for production acceptance; Armenian coverage must be verified against the exact installed module set.
+## Verified A1-Owned Baseline
 
-## Language code policy
-
-Use this order of preference:
-
-```text
-1. hy        Armenian master language, preferred if Odoo/Weblate supports it.
-2. hy_AM     Armenia-specific fallback only if Odoo language registry accepts it.
-3. Never use am for Armenian; am is commonly used for Amharic.
-```
-
-The final code must be checked in a live Odoo 19 database:
-
-```python
-# run from odoo shell
-langs = env['res.lang'].search([])
-[(l.code, l.name) for l in langs if 'Armen' in l.name or 'Հայ' in l.name or l.code.startswith('hy')]
-```
-
-## Audit workflow
-
-### Step 1 — Odoo Weblate audit
-
-Check:
-
-```text
-https://translate.odoo.com/languages/
-https://translate.odoo.com/projects/odoo-19/
-https://translate.odoo.com/projects/odoo-19-l10n/
-```
-
-Search for:
-
-```text
-Armenian
-Հայերեն
-hy
-hy_AM
-hye
-```
-
-Outcome categories:
-
-| Result | Action |
+| Check | Result |
 |---|---|
-| Armenian exists and is maintained | Use it as baseline, export installed-module translations after Odoo setup. |
-| Armenian exists but is partial | Pull as translation memory, not as complete localization. |
-| Armenian absent | Request language addition through Odoo translation process and maintain A1 local pack. |
-| Only localized variant exists | Use only if compatible with Odoo language registry; otherwise normalize to `hy`. |
+| Odoo locale | `hy_AM`, active, LTR |
+| Gettext catalog | `hy.po` |
+| Module catalogs | 6 |
+| Catalog entries | 285 |
+| Unique source terms | 217 |
+| Empty/fuzzy terms | 0 / 0 |
+| Placeholder QA | Passing |
+| Disposable Odoo runtime assertions | Implemented; rerun required after every catalog change |
 
-### Step 2 — OCA Weblate audit
+The generated coverage report is `docs/translation_coverage_report_generated_v0.7.md`.
 
-Check OCA Weblate for the exact OCA modules selected in the parity matrix. Do not assume that a language present in one OCA repository covers another repository.
+## Upstream Audit Policy
 
-Required output per OCA module:
+For every Odoo core area or approved OCA add-on, record repository/module, exact 19.0 ref, upstream language code, translated and reviewed percentages, last update, PO location, license, risk, and A1 action. Partial upstream content may seed translation memory but is not release-ready without local QA and reviewer acceptance.
 
-```text
-repository
-module
-branch
-language code
-translated %
-reviewed %
-last update date
-PO file location
-risk
-A1 action
-```
+The current 100% figure covers A1-owned terms only. Full Odoo Community and the future OCA install graph remain separate workstreams.
 
-### Step 3 — Build local translation baseline
-
-For each installed module:
-
-```bash
-# Preferred CLI after Odoo database is available
-odoo-bin i18n export <module_names> --languages hy
-odoo-bin i18n export <module_names> --languages hy_AM
-
-# Alternative UI path
-Settings -> Translations -> Import / Export -> Export Translations
-```
-
-Expected result:
+## Controlled Files
 
 ```text
-module/i18n/module.pot
-module/i18n/hy.po
-module/i18n/hy_AM.po only if approved as fallback
+addons_a1/a1_l10n_am/models/res_lang.py
+addons_a1/a1_l10n_am/data/res_lang_data.xml
+addons_a1/<owning_module>/i18n/<owning_module>.pot
+addons_a1/<owning_module>/i18n/hy.po
+addons_a1/a1_hy_translation_pack/glossary/a1_hy_translation_memory.json
+scripts/update_translations.sh
+scripts/sync_a1_hy_catalogs.py
+scripts/validate_translations.py
 ```
 
-### Step 4 — Translation QA gates
+## Remaining Manual Acceptance
 
-Each PO file must pass:
+1. Armenian accountant review of chart, debit/credit, import, quarantine, reversal, and ledger terminology.
+2. Armenian UI smoke at desktop and mobile widths after the operational frontend exists.
+3. Separate Odoo core and approved OCA Weblate audits.
+4. Upstream contribution of reusable translations where project licensing and contributor approval allow it.
 
-```text
-msgfmt --check
-placeholder preservation: %s, %(name)s, {name}, ${name}
-HTML/XML tag preservation
-Odoo technical variable preservation
-no translated model IDs
-no broken QWeb
-no empty critical menu/action/report strings
-glossary consistency
-review of finance/legal/accounting terms by human reviewer
-```
+## References
 
-## Glossary domains
-
-Minimum glossary domains:
-
-```text
-ERP core
-CRM
-sales
-purchase
-inventory
-manufacturing
-agriculture
-finance reporting
-import-only accounting terminology
-HR
-legal/export documentation
-security/audit
-```
-
-## Output files
-
-```text
-addons_a1/a1_hy_translation_pack/i18n/hy.po
-addons_a1/a1_hy_translation_pack/i18n/hy_AM.po
-addons_a1/a1_hy_translation_pack/glossary/a1_armenian_glossary.yml
-reports/translation_audit.csv
-reports/untranslated_critical_strings.csv
-```
-
-## Acceptance criteria
-
-1. Odoo/OCA Weblate check completed and documented.
-2. Final language code selected after checking Odoo 19 `res.lang`.
-3. A1 translation pack installs without breaking Odoo module updates.
-4. Critical Armenian UI screens have no untranslated menu/action/report labels.
-5. Placeholder/tag QA passes.
-6. Human review completed for finance, import, legal, export, and accounting terminology.
-
-## Implementation note
-
-A1 Suite should submit reusable Armenian translations upstream to Odoo/OCA where possible, but production clients must not depend on upstream synchronization timing. The local A1 translation pack remains the release-controlled baseline.
+- Odoo 19 developer documentation: translating modules.
+- Odoo 19 developer documentation: `odoo i18n export` CLI.
+- OCA Weblate for the exact selected repository and 19.0 branch.

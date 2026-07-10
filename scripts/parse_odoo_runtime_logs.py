@@ -8,9 +8,10 @@ import sys
 from pathlib import Path
 
 ERROR_PATTERNS = [
-    re.compile(r"\bERROR\b"),
+    re.compile(r"\d{2}:\d{2}:\d{2},\d+\s+\d+\s+ERROR\b"),
     re.compile(r"Traceback \(most recent call last\)"),
     re.compile(r"\bCRITICAL\b"),
+    re.compile(r"Database connection failure", re.I),
     re.compile(r"Failed to load registry", re.I),
     re.compile(r"Modules loading failed", re.I),
     re.compile(r"ModuleNotFoundError"),
@@ -27,8 +28,11 @@ BLOCKED_RUNTIME_PATTERNS = [
     re.compile(r"enterprise", re.I),
     re.compile(r"account\.move"),
 ]
-MODULE_RE = re.compile(r"loading\s+(a1_[a-zA-Z0-9_]+)\b")
-TEST_RE = re.compile(r"odoo\.addons\.(a1_[a-zA-Z0-9_]+\.tests\.[a-zA-Z0-9_]+):\s*ok")
+MODULE_RE = re.compile(r"(?:Loading module|loading)\s+(a1_[a-zA-Z0-9_]+)\b", re.I)
+TEST_RE = re.compile(
+    r"odoo\.addons\.(a1_[a-zA-Z0-9_]+\.tests\.[a-zA-Z0-9_]+):\s*(?:ok|Starting\s+[^.]+\.test_[^ ]+)",
+    re.I,
+)
 
 
 def parse_log(path: Path) -> dict:

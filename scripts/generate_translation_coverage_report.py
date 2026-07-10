@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import argparse
-import re
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-MSGID = re.compile(r'^msgid\s+"(.*)"')
-MSGSTR = re.compile(r'^msgstr\s+"(.*)"')
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.validate_translations import parse_po as parse_po_entries
 
 
 @dataclass
@@ -27,37 +30,11 @@ def parse_po(path: Path, root: Path) -> PoStats:
     module = parts[0] if parts else path.parent.name
     language = path.stem
     stats = PoStats(file=path, module=module, language=language)
-    current_msgid: str | None = None
-    current_msgstr: str | None = None
-    fuzzy_next = False
-
-    for raw in path.read_text(encoding='utf-8', errors='replace').splitlines():
-        line = raw.strip()
-        if line.startswith('#,') and 'fuzzy' in line:
-            fuzzy_next = True
-        m_id = MSGID.match(line)
-        if m_id:
-            if current_msgid is not None and current_msgid != '':
-                stats.strings += 1
-                if fuzzy_next:
-                    stats.fuzzy += 1
-                if current_msgstr:
-                    stats.translated += 1
-                else:
-                    stats.empty += 1
-            current_msgid = m_id.group(1)
-            current_msgstr = None
-            fuzzy_next = False
-            continue
-        m_str = MSGSTR.match(line)
-        if m_str and current_msgid is not None:
-            current_msgstr = m_str.group(1)
-
-    if current_msgid is not None and current_msgid != '':
+    for entry in parse_po_entries(path):
         stats.strings += 1
-        if fuzzy_next:
+        if entry.fuzzy:
             stats.fuzzy += 1
-        if current_msgstr:
+        elif entry.msgstr.strip():
             stats.translated += 1
         else:
             stats.empty += 1
@@ -69,12 +46,19 @@ def find_po_files(root: Path) -> list[Path]:
 
 
 def render(stats: list[PoStats]) -> str:
+    total_strings = sum(item.strings for item in stats)
+    total_translated = sum(item.translated for item in stats)
+    total_empty = sum(item.empty for item in stats)
+    total_fuzzy = sum(item.fuzzy for item in stats)
+    total_coverage = (total_translated / total_strings * 100) if total_strings else 100.0
     lines = [
         '# A1 Armenian Translation Coverage Report',
         '',
         '## Conclusion',
         '',
-        'This report is generated from local `.po` files. It does not replace Weblate audit or human review, but it gives the release manager a quick view of empty and fuzzy strings before UAT.',
+        f'The current A1-owned catalogs contain {total_strings} entries: {total_translated} translated, {total_empty} empty, and {total_fuzzy} fuzzy ({total_coverage:.1f}% automated coverage).',
+        '',
+        'This scope excludes Odoo Community core and OCA modules. It does not replace Weblate audit or Armenian human review.',
         '',
         '| Module | Language | PO file | Strings | Translated | Empty | Fuzzy | Coverage |',
         '|---|---|---|---:|---:|---:|---:|---:|',
@@ -88,7 +72,7 @@ def render(stats: list[PoStats]) -> str:
         '',
         '## Review rule',
         '',
-        'Critical finance, security, import and legal-warning strings must be manually reviewed before release.',
+        'Critical finance, security, import and legal-warning strings must be manually reviewed before production release.',
     ])
     return '\n'.join(lines) + '\n'
 

@@ -11,7 +11,7 @@ class A1LegacyStagingBatch(models.Model):
     _inherit = ["mail.thread"]
     _order = "create_date desc"
 
-    name = fields.Char(required=True, default="Legacy ERP staging batch")
+    name = fields.Char(required=True, default=lambda self: self.env._("Legacy ERP staging batch"))
     source_system = fields.Char(required=True, default="legacy_erp")
     source_fragment = fields.Char(index=True)
     status = fields.Selection([
@@ -51,20 +51,20 @@ class A1LegacyStagingBatch(models.Model):
         with JSON body: {"entity": "partner", "records": [{...}], ...}
         """
         if not isinstance(records, list):
-            raise UserError("records must be a list")
+            raise UserError(self.env._("Records must be a list."))
         if len(records) > 1000:
-            raise UserError("Refusing to stage more than 1000 records in one batch")
+            raise UserError(self.env._("Refusing to stage more than 1,000 records in one batch."))
         batch = self.create({
-            "name": batch_name or "Legacy ERP staging: %s" % entity,
+            "name": batch_name or self.env._("Legacy ERP staging: %(entity)s", entity=entity),
             "source_system": "legacy_erp",
             "source_fragment": source_fragment or "",
             "status": "staged",
-            "notes": notes or "Created through A1 Legacy ERP MCP JSON-2 staging method.",
+            "notes": notes or self.env._("Created through the A1 Legacy ERP MCP JSON-2 staging method."),
         })
         record_values = []
         for index, payload in enumerate(records, start=1):
             if not isinstance(payload, dict):
-                raise UserError("Each staged record must be a JSON object")
+                raise UserError(self.env._("Each staged record must be a JSON object."))
             source_key = self._extract_source_key(payload, index)
             record_values.append({
                 "batch_id": batch.id,
@@ -84,7 +84,7 @@ class A1LegacyStagingBatch(models.Model):
     def json2_preview_batch(self, batch_id):
         batch = self.browse(int(batch_id)).exists()
         if not batch:
-            raise UserError("Staging batch not found")
+            raise UserError(self.env._("Staging batch not found."))
         batch.action_preview()
         return self._json2_batch_payload(batch)
 
@@ -98,9 +98,15 @@ class A1LegacyStagingBatch(models.Model):
         """
         batch = self.browse(int(batch_id)).exists()
         if not batch:
-            raise UserError("Staging batch not found")
+            raise UserError(self.env._("Staging batch not found."))
         if not approved:
-            return {**self._json2_batch_payload(batch), "status": "requires_approval", "message": "Pass approved=true after local operator approval. No business records were changed."}
+            return {
+                **self._json2_batch_payload(batch),
+                "status": "requires_approval",
+                "message": self.env._(
+                    "Pass approved=true after local operator approval. No business records were changed."
+                ),
+            }
         batch.status = "applied"
         batch.record_ids.write({"status": "applied"})
         return self._json2_batch_payload(batch)
@@ -109,8 +115,9 @@ class A1LegacyStagingBatch(models.Model):
     def json2_reject_batch(self, batch_id, reason=None):
         batch = self.browse(int(batch_id)).exists()
         if not batch:
-            raise UserError("Staging batch not found")
-        batch.notes = (batch.notes or "") + "\nRejected via JSON-2. %s" % (reason or "")
+            raise UserError(self.env._("Staging batch not found."))
+        rejection_note = self.env._("Rejected through JSON-2. %(reason)s", reason=reason or "")
+        batch.notes = (batch.notes or "") + "\n" + rejection_note
         batch.action_reject()
         return self._json2_batch_payload(batch)
 
@@ -179,9 +186,10 @@ class A1LegacyStagingRecord(models.Model):
     ], default="staged", required=True, index=True)
     notes = fields.Text()
 
-    _sql_constraints = [
-        ("source_key_model_unique", "unique(source_system, source_model, source_record_key, payload_hash)", "This exact legacy payload is already staged."),
-    ]
+    _source_key_model_unique = models.Constraint(
+        "UNIQUE (source_system, source_model, source_record_key, payload_hash)",
+        "This exact legacy payload is already staged.",
+    )
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -191,7 +199,9 @@ class A1LegacyStagingRecord(models.Model):
 
     def write(self, vals):
         if any(rec.status == "applied" for rec in self) and set(vals) - {"notes", "status"}:
-            raise UserError("Applied staging records are immutable except controlled status/notes changes.")
+            raise UserError(self.env._(
+                "Applied staging records are immutable except controlled status and notes changes."
+            ))
         if "payload_json" in vals:
             vals["payload_hash"] = self._hash_payload(vals.get("payload_json") or "")
         return super().write(vals)

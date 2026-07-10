@@ -54,7 +54,7 @@
       "decision": "manual",
       "mandatory": true,
       "criteria": [
-        "hy/hy_AM code decision recorded",
+        "Odoo locale hy_AM and gettext catalog hy decision recorded",
         "critical Armenian UI strings reviewed",
         "PO quality checks pass",
         "glossary terms approved"

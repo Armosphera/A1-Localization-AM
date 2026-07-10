@@ -89,6 +89,40 @@ def validate_manifest(addon: Addon, all_addons: set[str]) -> None:
         addon.errors.append("manifest/module path name mismatch")
 
 
+def validate_data_csv_models(addon: Addon) -> None:
+    for data_file in addon.manifest.get("data", []):
+        path = Path(data_file)
+        if path.suffix != ".csv" or path.parent.name == "security":
+            continue
+        model_name = path.name.removesuffix(".csv")
+        if model_name not in addon.declared_models and "." not in model_name:
+            addon.errors.append(
+                f"{data_file}: CSV filename resolves to unknown model {model_name!r}; "
+                "Odoo data CSV files must be named <model.name>.csv"
+            )
+
+
+def validate_odoo19_python(addon: Addon) -> None:
+    for py_file in addon.path.rglob("*.py"):
+        if "__pycache__" in py_file.parts:
+            continue
+        try:
+            tree = ast.parse(py_file.read_text(encoding="utf-8"))
+        except SyntaxError:
+            continue
+        assignments = (
+            target
+            for node in ast.walk(tree)
+            if isinstance(node, ast.Assign)
+            for target in node.targets
+        )
+        if any(isinstance(target, ast.Name) and target.id == "_sql_constraints" for target in assignments):
+            addon.errors.append(
+                f"{py_file.relative_to(addon.path)}: _sql_constraints is unsupported in Odoo 19; "
+                "use models.Constraint"
+            )
+
+
 def validate_security_csv(addon: Addon) -> None:
     model_ids = {expected_model_xml_id(m) for m in addon.declared_models}
     for csv_file in (addon.path / "security").glob("ir.model.access.csv"):
@@ -115,6 +149,14 @@ def validate_xml_refs(addon: Addon) -> None:
             root = ET.parse(xml_file).getroot()
         except ET.ParseError:
             continue
+        for record in root.iter("record"):
+            if record.attrib.get("model") != "res.groups":
+                continue
+            if any(field.attrib.get("name") == "category_id" for field in record.findall("field")):
+                addon.errors.append(
+                    f"{xml_file.relative_to(addon.path)}: res.groups.category_id was removed in Odoo 19; "
+                    "define res.groups.privilege and use privilege_id"
+                )
         for elem in root.iter():
             if elem.tag == "menuitem":
                 if elem.attrib.get("parent") == "base.module_category_accounting":
@@ -190,6 +232,8 @@ def lint(root: Path, addons_path: Path) -> dict[str, Any]:
     all_addons = set(addons)
     for addon in addons.values():
         validate_manifest(addon, all_addons)
+        validate_data_csv_models(addon)
+        validate_odoo19_python(addon)
         validate_security_csv(addon)
         validate_xml_refs(addon)
         validate_legacy_blocklist(addon)

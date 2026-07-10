@@ -26,13 +26,14 @@ class A1FinanceLedgerLine(models.Model):
     memo = fields.Text()
     immutable_hash = fields.Char(index=True, readonly=True)
 
-    _sql_constraints = [
-        ("immutable_hash_unique", "unique(immutable_hash)", "This immutable ledger side has already been imported."),
-    ]
+    _immutable_hash_unique = models.Constraint(
+        "UNIQUE (immutable_hash)",
+        "This immutable ledger side has already been imported.",
+    )
 
     def _check_import_context(self):
         if not self.env.context.get("a1_importer"):
-            raise AccessError("Reporting ledger is read-only. Use approved import pipeline.")
+            raise AccessError(self.env._("Reporting ledger is read-only. Use approved import pipeline."))
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -43,12 +44,16 @@ class A1FinanceLedgerLine(models.Model):
 
     def write(self, vals):
         if not self.env.context.get("a1_admin_override"):
-            raise AccessError("Reporting ledger lines are immutable. Use reversal/reimport workflow, not edits.")
+            raise AccessError(self.env._(
+                "Reporting ledger lines are immutable. Use reversal/reimport workflow, not edits."
+            ))
         return super().write(vals)
 
     def unlink(self):
         if not self.env.context.get("a1_admin_override"):
-            raise AccessError("Reporting ledger lines are immutable. Use reversal/reimport workflow, not deletion.")
+            raise AccessError(self.env._(
+                "Reporting ledger lines are immutable. Use reversal/reimport workflow, not deletion."
+            ))
         return super().unlink()
 
     @staticmethod

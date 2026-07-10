@@ -32,9 +32,10 @@ class A1CoaVersion(models.Model):
     applicability = fields.Text()
     account_ids = fields.One2many("a1.coa.account", "version_id")
 
-    _sql_constraints = [
-        ("version_code_unique", "unique(version_code)", "COA version code must be unique."),
-    ]
+    _version_code_unique = models.Constraint(
+        "UNIQUE (version_code)",
+        "COA version code must be unique.",
+    )
 
     @api.constrains("is_active")
     def _check_only_one_active(self):
@@ -42,7 +43,7 @@ class A1CoaVersion(models.Model):
             if rec.is_active:
                 domain = [("is_active", "=", True), ("id", "!=", rec.id)]
                 if self.search_count(domain):
-                    raise UserError("Only one official COA version may be active at a time.")
+                    raise UserError(self.env._("Only one official COA version may be active at a time."))
 
 
 class A1CoaAccount(models.Model):
@@ -67,9 +68,10 @@ class A1CoaAccount(models.Model):
     account_type = fields.Char(index=True)
     statement_section = fields.Char(index=True)
 
-    _sql_constraints = [
-        ("version_account_unique", "unique(version_id, account_code)", "Account code must be unique per COA version."),
-    ]
+    _version_account_unique = models.Constraint(
+        "UNIQUE (version_id, account_code)",
+        "Account code must be unique per COA version.",
+    )
 
 
 class A1CoaMapping(models.Model):
@@ -96,12 +98,13 @@ class A1CoaMapping(models.Model):
     active_to = fields.Date()
     approved_by = fields.Many2one("res.users", readonly=True)
 
-    _sql_constraints = [
-        ("mapping_unique", "unique(source_system, source_account_code, active_from)", "Mapping already exists for this system, account and start date."),
-    ]
+    _mapping_unique = models.Constraint(
+        "UNIQUE (source_system, source_account_code, active_from)",
+        "Mapping already exists for this system, account and start date.",
+    )
 
     def write(self, vals):
         sensitive = {"source_account_code", "a1_reporting_account_code", "official_coa_account_code"}
         if sensitive.intersection(vals) and not self.env.context.get("a1_mapping_approval"):
-            raise UserError("COA mappings cannot be overwritten without approval context.")
+            raise UserError(self.env._("COA mappings cannot be overwritten without approval context."))
         return super().write(vals)

@@ -1,7 +1,0 @@
-# Armenian-Armenia locale placeholder. Final code depends on Odoo 19 language registry audit.
-msgid ""
-msgstr ""
-"Project-Id-Version: A1 Suite by Odoo 19.0\n"
-"Language: hy_AM\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"

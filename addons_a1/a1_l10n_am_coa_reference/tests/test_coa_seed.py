@@ -8,3 +8,10 @@ class TestA1CoaSeed(TransactionCase):
         self.assertTrue(version, "An active Armenian COA reference version must be loaded")
         classes = self.env["a1.coa.account"].search([("version_id", "=", version.id)]).mapped("class_code")
         self.assertEqual(set(classes), set(str(i) for i in range(1, 10)))
+
+    def test_armenian_coa_action_translation_is_loaded(self):
+        action = self.env.ref(
+            "a1_l10n_am_coa_reference.a1_coa_account_action"
+        ).with_context(lang="hy_AM")
+
+        self.assertEqual(action.name, "A1 պաշտոնական հաշվային պլանի տեղեկատու")

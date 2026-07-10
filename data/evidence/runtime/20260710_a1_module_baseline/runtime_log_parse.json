@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.9",
+  "ok": true,
+  "error_count": 0,
+  "warning_count": 1,
+  "errors": [],
+  "warnings": [
+    {
+      "line": 297,
+      "text": "odoo-runtime-uat-1  | <string>:43: (WARNING/2) Block quote ends without a blank line; unexpected unindent."
+    }
+  ],
+  "a1_modules_seen": [
+    "a1_hy_translation_pack",
+    "a1_l10n_am",
+    "a1_base_branding",
+    "a1_l10n_am_coa_reference",
+    "a1_legacy_bridge",
+    "a1_armsoft_import",
+    "a1_finance_reporting_readonly",
+    "a1_security_lockdown"
+  ],
+  "post_install_tests_seen": [
+    "a1_l10n_am_coa_reference.tests.test_coa_seed",
+    "a1_legacy_bridge.tests.test_json2_staging",
+    "a1_armsoft_import.tests.test_import_batch",
+    "a1_finance_reporting_readonly.tests.test_readonly_ledger"
+  ],
+  "blocked_patterns_seen": [],
+  "lines_scanned": 539
+}

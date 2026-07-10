@@ -1,0 +1,594 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* a1_armsoft_import
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-10 09:45+0000\n"
+"PO-Revision-Date: 2026-07-10 09:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: a1_armsoft_import
+#: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_batch
+msgid "A1 Armsoft Daily Journal Import Batch"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_error
+msgid "A1 Armsoft Import Error"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_mapping
+msgid "A1 Armsoft Import Mapping"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_line_raw
+msgid "A1 Armsoft Raw Import Line"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_wizard
+msgid "A1 Daily Journal File Import Wizard"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__account_credit
+msgid "Account Credit"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__account_debit
+msgid "Account Debit"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__accounting_date
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__accounting_date
+msgid "Accounting Date"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__active
+msgid "Active"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "All lines must have debit and credit account codes before validation."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__source_system__armsoft
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__source_system__armsoft
+msgid "Armenian Software / Armsoft"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__auto
+msgid "Auto-detect"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__batch_id
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__batch_id
+msgid "Batch"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Batch quarantined"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Batch validated"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_error__severity__blocking
+msgid "Blocking"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__csv
+msgid "CSV"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_import_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Cannot validate an empty import batch."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__company_id
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__company_id
+msgid "Company"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__cost_center
+msgid "Cost Center"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__create_uid
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__create_uid
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__create_uid
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__create_uid
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__create_date
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__create_date
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__create_date
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__create_date
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__credit_amount
+msgid "Credit Amount"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__credit_total
+msgid "Credit Total"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__company_currency_id
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
+msgid "Daily Journal Import Batch"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_tree
+msgid "Daily Journal Import Batches"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.actions.act_window,name:a1_armsoft_import.a1_armsoft_batch_action
+#: model:ir.ui.menu,name:a1_armsoft_import.a1_armsoft_import_menu
+msgid "Daily Journal Imports"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__debit_amount
+msgid "Debit Amount"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__debit_total
+msgid "Debit Total"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Debit total does not equal credit total."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__department
+msgid "Department"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__display_name
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__display_name
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__display_name
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__display_name
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__document_date
+msgid "Document Date"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__document_no
+msgid "Document No"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__draft
+msgid "Draft"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__error_ids
+msgid "Error"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
+msgid "Errors"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__file_data
+msgid "File Data"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__file_hash
+msgid "File Hash"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__file_name
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__file_name
+msgid "File Name"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__fx_rate
+msgid "Fx Rate"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__id
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__id
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__id
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__id
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__import_date
+msgid "Import Date"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
+msgid "Import to Reporting Ledger"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__imported
+msgid "Imported"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__imported_by
+msgid "Imported By"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_error__severity__info
+msgid "Info"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__input_format
+msgid "Input Format"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Invalid document date: %(date)s"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__journal_code
+msgid "Journal Code"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__write_uid
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__write_uid
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__write_uid
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__write_uid
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__write_date
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__write_date
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__write_date
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__write_date
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__source_system__legacy_erp
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__source_system__legacy_erp
+msgid "Legacy ERP/CRM"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__line_ids
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__line_id
+msgid "Line"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__line_count
+msgid "Line Count"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
+msgid "Lines"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__source_system__manual_fixture
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__source_system__manual_fixture
+msgid "Manual test fixture"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__memo
+msgid "Memo"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__message
+msgid "Message"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__notes
+msgid "Notes"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Only validated batches can be imported into reporting ledger."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__partner_code
+msgid "Partner Code"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__period
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__period
+msgid "Period"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__project
+msgid "Project"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__quarantined
+msgid "Quarantined"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__raw_payload
+msgid "Raw Payload"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__reversed
+msgid "Reversed"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Row %(row)s missing required fields: %(fields)s"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__severity
+msgid "Severity"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__source_field
+msgid "Source Field"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__source_row_no
+msgid "Source Row No"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__source_system
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__source_system
+msgid "Source System"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__file_data
+msgid "Source file"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.actions.act_window,name:a1_armsoft_import.a1_armsoft_import_wizard_action
+#: model:ir.ui.menu,name:a1_armsoft_import.a1_armsoft_import_wizard_menu
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_import_wizard_form
+msgid "Stage Daily Journal File"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_import_wizard_form
+msgid "Stage File"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__status
+msgid "Status"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__strict_accounts
+msgid "Strict Accounts"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__target_field
+msgid "Target Field"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The daily journal batch is ready for reporting-ledger import."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "The file contains no journal lines."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.constraint,message:a1_armsoft_import.constraint_a1_armsoft_import_batch_file_hash_unique
+msgid "This file has already been imported or staged."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "This file hash has already been staged/imported."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Unsupported import format: %(format)s"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
+msgid "Validate"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__validated
+msgid "Validated"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_error__severity__warning
+msgid "Warning"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__xlsx
+msgid "XLSX"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid ""
+"XLSX import requires the optional Python dependency openpyxl on the Odoo "
+"server."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__xml
+msgid "XML"
+msgstr ""

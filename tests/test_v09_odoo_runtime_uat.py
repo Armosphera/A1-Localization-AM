@@ -19,7 +19,8 @@ def test_runtime_uat_matrix_declares_disposable_odoo19():
 
 
 def test_runtime_compose_is_local_disposable_and_blocks_legacy():
-    compose = (ROOT / "packaging/odoo_runtime_uat/docker-compose.runtime-uat.yml").read_text(encoding="utf-8")
+    compose_path = ROOT / "packaging/odoo_runtime_uat/docker-compose.runtime-uat.yml"
+    compose = compose_path.read_text(encoding="utf-8")
     assert "image: odoo:19" in compose
     assert "image: postgres:15" in compose
     assert "--stop-after-init" in compose
@@ -28,6 +29,24 @@ def test_runtime_compose_is_local_disposable_and_blocks_legacy():
     assert "A1_DISABLE_LEGACY_LIVE_CONNECTORS" in compose
     assert "172.16.10.111" not in compose
     assert "enterprise" not in compose.lower()
+
+    assert compose.count("      - a1_odoo_runtime_uat_net") == 2
+    assert "      - --test-tags\n      - a1_install\n" in compose
+    assert "post_install,-at_install,a1_install" not in compose
+
+
+def test_translation_export_uses_disposable_runtime_and_writable_addons_mount():
+    override = (
+        ROOT / "packaging/odoo_runtime_uat/docker-compose.translation-export.yml"
+    ).read_text(encoding="utf-8")
+    script = (ROOT / "scripts/update_translations.sh").read_text(encoding="utf-8")
+
+    assert "../../addons_a1:/mnt/extra-addons:rw" in override
+    assert "odoo i18n export" in script
+    assert "odoo_install_matrix_v0.8.json" in script
+    assert "sync_a1_hy_catalogs.py" in script
+    assert "validate_translations.py" in script
+    assert "down -v --remove-orphans" in script
 
 
 def test_parse_sample_runtime_log(tmp_path):
@@ -42,6 +61,19 @@ def test_parse_sample_runtime_log(tmp_path):
     assert data["error_count"] == 0
     assert "a1_armsoft_import" in data["a1_modules_seen"]
     assert any("a1_finance_reporting_readonly" in test for test in data["post_install_tests_seen"])
+
+
+def test_runtime_parser_ignores_upstream_docutils_noise_but_catches_connection_failure(tmp_path):
+    from scripts.parse_odoo_runtime_logs import parse_log
+
+    log = tmp_path / "runtime.log"
+    log.write_text("<string>:38: (ERROR/3) Unexpected indentation.\n", encoding="utf-8")
+    assert parse_log(log)["ok"] is True
+
+    log.write_text("Database connection failure: host db not found\n", encoding="utf-8")
+    parsed = parse_log(log)
+    assert parsed["ok"] is False
+    assert parsed["error_count"] == 1
 
 
 def test_runtime_evidence_sample_validates():

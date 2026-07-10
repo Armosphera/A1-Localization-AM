@@ -16,6 +16,8 @@ python3 -m py_compile \
   scripts/project_journal_to_ledger.py \
   scripts/project_journal_file_to_ledger.py \
   scripts/validate_translations.py \
+  scripts/sync_a1_hy_catalogs.py \
+  scripts/generate_translation_coverage_report.py \
   scripts/check_no_secrets.py \
   scripts/run_v07_offline_checks.py \
   scripts/run_mock_odoo_json2_server.py \
@@ -131,6 +133,10 @@ echo "[A1] MCP/Odoo tool policy validator OK"
 # v0.6 governance validators
 python3 scripts/validate_v07_workbench.py . >/tmp/a1_workbench.log 2>&1 || { echo "v0.7 workbench validator failed" >&2; tail -40 /tmp/a1_workbench.log >&2; exit 1; }
 echo "[A1] v0.7 developer workbench validator OK"
+
+python3 scripts/sync_a1_hy_catalogs.py >/tmp/a1_hy_catalog_sync.log 2>&1 || { echo "A1 Armenian catalog sync failed" >&2; tail -40 /tmp/a1_hy_catalog_sync.log >&2; exit 1; }
+python3 scripts/validate_translations.py addons_a1 --strict-empty >/tmp/a1_hy_translation_qa.log 2>&1 || { echo "A1 Armenian translation QA failed" >&2; tail -40 /tmp/a1_hy_translation_qa.log >&2; exit 1; }
+echo "[A1] Armenian module catalogs synchronized and placeholder-safe"
 
 python3 scripts/validate_control_pack.py . >/tmp/a1_control_pack.log 2>&1 || { echo "control pack validator failed" >&2; tail -40 /tmp/a1_control_pack.log >&2; exit 1; }
 echo "[A1] v0.6 control pack validator OK"

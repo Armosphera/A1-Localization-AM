@@ -1,7 +1,7 @@
 {
     'name': 'A1 Armsoft Import-Only Finance',
     'summary': 'Daily journal import pipeline from Armenian accounting systems.',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'category': 'A1 Suite',
     'author': 'A1 Suite',
     'website': 'https://example.local/a1-suite',

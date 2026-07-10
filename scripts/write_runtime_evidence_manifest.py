@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 
 A1_MODULES = [
-    "a1_base_branding",
     "a1_l10n_am",
+    "a1_base_branding",
     "a1_hy_translation_pack",
     "a1_l10n_am_coa_reference",
     "a1_armsoft_import",

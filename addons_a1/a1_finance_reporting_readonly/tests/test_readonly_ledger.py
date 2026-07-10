@@ -23,3 +23,10 @@ class TestA1ReadonlyLedger(TransactionCase):
                 "amount_debit": 100.0,
                 "amount_credit": 0.0,
             })
+
+    def test_armenian_reporting_action_translation_is_loaded(self):
+        action = self.env.ref(
+            "a1_finance_reporting_readonly.a1_finance_ledger_action"
+        ).with_context(lang="hy_AM")
+
+        self.assertEqual(action.name, "Միայն ընթերցման հաշվետվական մատյան")

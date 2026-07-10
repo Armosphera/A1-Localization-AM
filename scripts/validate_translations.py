@@ -8,6 +8,7 @@ HTML/XML tags in translated strings.
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import re
 import sys
@@ -34,6 +35,7 @@ class PoEntry:
     line: int
     msgid: str
     msgstr: str
+    fuzzy: bool = False
 
 
 def unquote_po(value: str) -> str:
@@ -41,8 +43,9 @@ def unquote_po(value: str) -> str:
     if not value.startswith('"'):
         return ""
     try:
-        return bytes(value[1:-1], "utf-8").decode("unicode_escape")
-    except UnicodeDecodeError:
+        decoded = ast.literal_eval(value)
+        return decoded if isinstance(decoded, str) else ""
+    except (SyntaxError, ValueError):
         return value[1:-1]
 
 
@@ -50,13 +53,40 @@ def parse_po(path: Path) -> list[PoEntry]:
     entries: list[PoEntry] = []
     current: dict[str, object] | None = None
     active: str | None = None
+
+    pending_fuzzy = False
+
+    def finish_entry() -> None:
+        nonlocal current, active
+        if current is not None and current.get("msgid") not in (None, ""):
+            entries.append(
+                PoEntry(
+                    int(current["line"]),
+                    str(current.get("msgid", "")),
+                    str(current.get("msgstr", "")),
+                    bool(current.get("fuzzy", False)),
+                )
+            )
+        current = None
+        active = None
+
     with path.open("r", encoding="utf-8") as f:
         for lineno, raw in enumerate(f, start=1):
             line = raw.rstrip("\n")
-            if line.startswith("msgid "):
-                if current is not None and current.get("msgid") not in (None, ""):
-                    entries.append(PoEntry(int(current["line"]), str(current.get("msgid", "")), str(current.get("msgstr", ""))))
-                current = {"line": lineno, "msgid": unquote_po(line[5:].strip()), "msgstr": ""}
+            if line.startswith("#,") and "fuzzy" in {flag.strip() for flag in line[2:].split(",")}:
+                if current is None:
+                    pending_fuzzy = True
+                else:
+                    current["fuzzy"] = True
+            elif line.startswith("msgid "):
+                finish_entry()
+                current = {
+                    "line": lineno,
+                    "msgid": unquote_po(line[5:].strip()),
+                    "msgstr": "",
+                    "fuzzy": pending_fuzzy,
+                }
+                pending_fuzzy = False
                 active = "msgid"
             elif line.startswith("msgstr ") and current is not None:
                 current["msgstr"] = unquote_po(line[6:].strip())
@@ -64,12 +94,9 @@ def parse_po(path: Path) -> list[PoEntry]:
             elif line.strip().startswith('"') and current is not None and active:
                 current[active] = str(current.get(active, "")) + unquote_po(line.strip())
             elif not line.strip() and current is not None:
-                if current.get("msgid") not in (None, ""):
-                    entries.append(PoEntry(int(current["line"]), str(current.get("msgid", "")), str(current.get("msgstr", ""))))
-                current = None
-                active = None
-        if current is not None and current.get("msgid") not in (None, ""):
-            entries.append(PoEntry(int(current["line"]), str(current.get("msgid", "")), str(current.get("msgstr", ""))))
+                finish_entry()
+                pending_fuzzy = False
+        finish_entry()
     return entries
 
 

@@ -1,7 +1,7 @@
 import base64
 import hashlib
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import UserError
 from odoo.tools.float_utils import float_compare
 
 
@@ -38,9 +38,10 @@ class A1ArmsoftImportBatch(models.Model):
     line_ids = fields.One2many("a1.armsoft.import.line.raw", "batch_id")
     error_ids = fields.One2many("a1.armsoft.import.error", "batch_id")
 
-    _sql_constraints = [
-        ("file_hash_unique", "unique(file_hash)", "This file has already been imported or staged."),
-    ]
+    _file_hash_unique = models.Constraint(
+        "UNIQUE (file_hash)",
+        "This file has already been imported or staged.",
+    )
 
     @api.depends("line_ids.debit_amount", "line_ids.credit_amount")
     def _compute_totals(self):
@@ -57,28 +58,50 @@ class A1ArmsoftImportBatch(models.Model):
                 batch.file_hash = hashlib.sha256(raw).hexdigest()
 
     def action_validate(self):
-        for batch in self:
-            if not batch.line_ids:
-                raise UserError("Cannot validate an empty import batch.")
-            if float_compare(batch.debit_total, batch.credit_total, precision_digits=2) != 0:
-                batch.status = "quarantined"
-                self.env["a1.armsoft.import.error"].create({
-                    "batch_id": batch.id,
-                    "severity": "blocking",
-                    "message": "Debit total does not equal credit total.",
-                })
-                raise ValidationError("Debit and credit totals must match.")
-            unmapped = batch.line_ids.filtered(lambda l: not l.account_debit or not l.account_credit)
-            if unmapped:
-                batch.status = "quarantined"
-                raise ValidationError("All lines must have debit and credit account codes before validation.")
-            batch.status = "validated"
+        self.ensure_one()
+        if not self.line_ids:
+            raise UserError(self.env._("Cannot validate an empty import batch."))
+        if float_compare(self.debit_total, self.credit_total, precision_digits=2) != 0:
+            return self._quarantine(self.env._("Debit total does not equal credit total."))
+        unmapped = self.line_ids.filtered(lambda line: not line.account_debit or not line.account_credit)
+        if unmapped:
+            return self._quarantine(self.env._("All lines must have debit and credit account codes before validation."))
+        self.status = "validated"
+        return self._notification(
+            self.env._("Batch validated"),
+            self.env._("The daily journal batch is ready for reporting-ledger import."),
+            "success",
+        )
+
+    def _quarantine(self, message):
+        self.ensure_one()
+        self.status = "quarantined"
+        if not self.error_ids.filtered(lambda error: error.severity == "blocking" and error.message == message):
+            self.env["a1.armsoft.import.error"].create({
+                "batch_id": self.id,
+                "severity": "blocking",
+                "message": message,
+            })
+        return self._notification(self.env._("Batch quarantined"), message, "danger", sticky=True)
+
+    @staticmethod
+    def _notification(title, message, notification_type, sticky=False):
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "title": title,
+                "message": message,
+                "type": notification_type,
+                "sticky": sticky,
+            },
+        }
 
     def action_import_to_reporting_ledger(self):
         Ledger = self.env["a1.finance.ledger.line"].with_context(a1_importer=True)
         for batch in self:
             if batch.status != "validated":
-                raise UserError("Only validated batches can be imported into reporting ledger.")
+                raise UserError(self.env._("Only validated batches can be imported into reporting ledger."))
             for line in batch.line_ids:
                 common = {
                     "company_id": batch.company_id.id,

@@ -1,0 +1,42 @@
+# Translation of A1 Suite by Odoo.
+# This file contains the translation of the following modules:
+# 	* a1_security_lockdown
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: A1 Suite by Odoo 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Armenian\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: a1_security_lockdown
+#: model:res.groups,name:a1_security_lockdown.group_a1_finance_admin
+msgid "A1 Finance Admin"
+msgstr "A1 ֆինանսների կառավարիչ"
+
+#. module: a1_security_lockdown
+#: model:res.groups,name:a1_security_lockdown.group_a1_finance_analyst
+msgid "A1 Finance Analyst Read-Only"
+msgstr "A1 ֆինանսական վերլուծաբան (միայն ընթերցման)"
+
+#. module: a1_security_lockdown
+#: model:res.groups,name:a1_security_lockdown.group_a1_import_operator
+msgid "A1 Import Operator"
+msgstr "A1 ներմուծման օպերատոր"
+
+#. module: a1_security_lockdown
+#: model:ir.module.category,name:a1_security_lockdown.module_category_a1_suite
+#: model:res.groups.privilege,name:a1_security_lockdown.res_groups_privilege_a1_suite
+msgid "A1 Suite"
+msgstr "A1 Suite"
+
+#. module: a1_security_lockdown
+#: model:ir.module.category,description:a1_security_lockdown.module_category_a1_suite
+msgid "A1 Suite security roles and operational controls."
+msgstr "A1 Suite-ի անվտանգության դերեր և գործառնական վերահսկողություններ։"

@@ -12,3 +12,10 @@ class TestA1Json2Staging(TransactionCase):
         )
         self.assertEqual(result["record_count"], 1)
         self.assertEqual(result["records"][0]["target_model"], "res.partner")
+
+    def test_armenian_staging_action_translation_is_loaded(self):
+        action = self.env.ref(
+            "a1_legacy_bridge.a1_legacy_staging_batch_action"
+        ).with_context(lang="hy_AM")
+
+        self.assertEqual(action.name, "Legacy ERP նախապատրաստման փաթեթներ")

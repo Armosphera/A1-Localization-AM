@@ -1,7 +1,7 @@
 {
     'name': 'A1 Security Lockdown',
     'summary': 'Groups, access rules and safety defaults for A1 Suite.',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'category': 'A1 Suite',
     'author': 'A1 Suite',
     'website': 'https://example.local/a1-suite',

@@ -13,6 +13,8 @@ services:
       retries: 30
     volumes:
       - a1_odoo_runtime_uat_db:/var/lib/postgresql/data
+    networks:
+      - a1_odoo_runtime_uat_net
 
   odoo-runtime-uat:
     image: odoo:19
@@ -32,11 +34,11 @@ services:
       - -d
       - a1_runtime_uat
       - -i
-      - a1_base_branding,a1_l10n_am,a1_hy_translation_pack,a1_l10n_am_coa_reference,a1_armsoft_import,a1_finance_reporting_readonly,a1_legacy_bridge,a1_security_lockdown
-      - --without-demo=all
+      - a1_l10n_am,a1_base_branding,a1_hy_translation_pack,a1_l10n_am_coa_reference,a1_armsoft_import,a1_finance_reporting_readonly,a1_legacy_bridge,a1_security_lockdown
+      - --without-demo
       - --test-enable
       - --test-tags
-      - post_install,-at_install,a1_install
+      - a1_install
       - --stop-after-init
       - --log-level=test
     volumes:

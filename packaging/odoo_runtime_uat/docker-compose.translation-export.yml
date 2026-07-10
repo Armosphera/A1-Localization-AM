@@ -1,0 +1,4 @@
+services:
+  odoo-runtime-uat:
+    volumes:
+      - ../../addons_a1:/mnt/extra-addons:rw

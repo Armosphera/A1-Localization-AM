@@ -68,10 +68,10 @@ class A1ArmsoftImportWizard(models.TransientModel):
         file_hash = hashlib.sha256(raw).hexdigest()
         existing = self.env["a1.armsoft.import.batch"].search([("file_hash", "=", file_hash)], limit=1)
         if existing:
-            raise UserError("This file hash has already been staged/imported.")
+            raise UserError(self.env._("This file hash has already been staged/imported."))
         rows = list(self._iter_rows(raw))
         if not rows:
-            raise UserError("The file contains no journal lines.")
+            raise UserError(self.env._("The file contains no journal lines."))
         batch = self.env["a1.armsoft.import.batch"].create({
             "source_system": self.source_system,
             "company_id": self.company_id.id,
@@ -88,7 +88,11 @@ class A1ArmsoftImportWizard(models.TransientModel):
             normalized = self._canonical_row(row)
             missing = sorted(_REQUIRED - set(normalized))
             if missing:
-                errors.append("Row %s missing required fields: %s" % (index, ", ".join(missing)))
+                errors.append(self.env._(
+                    "Row %(row)s missing required fields: %(fields)s",
+                    row=index,
+                    fields=", ".join(missing),
+                ))
                 continue
             line_values.append({
                 "batch_id": batch.id,
@@ -112,8 +116,8 @@ class A1ArmsoftImportWizard(models.TransientModel):
             batch.status = "quarantined"
             for message in errors:
                 self.env["a1.armsoft.import.error"].create({"batch_id": batch.id, "severity": "blocking", "message": message})
-            raise UserError("Import file was quarantined: %s" % errors[0])
-        self.env["a1.armsoft.import.line.raw"].create(line_values)
+        else:
+            self.env["a1.armsoft.import.line.raw"].create(line_values)
         return {
             "type": "ir.actions.act_window",
             "res_model": "a1.armsoft.import.batch",
@@ -160,7 +164,9 @@ class A1ArmsoftImportWizard(models.TransientModel):
             try:
                 from openpyxl import load_workbook  # type: ignore
             except Exception as exc:
-                raise UserError("XLSX import requires the optional Python dependency openpyxl on the Odoo server.") from exc
+                raise UserError(self.env._(
+                    "XLSX import requires the optional Python dependency openpyxl on the Odoo server."
+                )) from exc
             workbook = load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
             sheet = workbook[workbook.sheetnames[0]]
             rows = sheet.iter_rows(values_only=True)
@@ -173,7 +179,7 @@ class A1ArmsoftImportWizard(models.TransientModel):
                     continue
                 yield {headers[index]: value for index, value in enumerate(values) if index < len(headers) and headers[index]}
             return
-        raise UserError("Unsupported import format: %s" % fmt)
+        raise UserError(self.env._("Unsupported import format: %(format)s", format=fmt))
 
     @staticmethod
     def _canonical_row(row):
@@ -203,8 +209,7 @@ class A1ArmsoftImportWizard(models.TransientModel):
             text = text.replace(",", "")
         return float(text or 0)
 
-    @staticmethod
-    def _parse_date(value):
+    def _parse_date(self, value):
         value = (value or "").strip()
         if not value:
             return False
@@ -213,4 +218,4 @@ class A1ArmsoftImportWizard(models.TransientModel):
                 return datetime.strptime(value, fmt).date().isoformat()
             except ValueError:
                 continue
-        raise UserError("Invalid document date: %s" % value)
+        raise UserError(self.env._("Invalid document date: %(date)s", date=value))

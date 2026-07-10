@@ -44,3 +44,7 @@ def test_rc1_report_generator(tmp_path):
     assert 'v1.0 RC1 Release Gate Report' in text
     assert 'Decision:' in text
     assert 'RC1-GATE-005' in text
+    assert 'Automated evidence status: **PASS (development/UAT only)**' in text
+    assert 'data/evidence/runtime/' in text
+    assert '/runtime_evidence_manifest.json' in text
+    assert 'This does not set the reviewer decision or authorize production deployment.' in text

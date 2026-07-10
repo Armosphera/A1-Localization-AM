@@ -62,21 +62,24 @@ def docker_run(root: Path, evidence_dir: Path, keep_volumes: bool) -> int:
     evidence_dir.mkdir(parents=True, exist_ok=True)
     stdout_path = evidence_dir / "docker-compose.stdout.log"
     stderr_path = evidence_dir / "docker-compose.stderr.log"
-    code = run(
-        [docker, "compose", "-f", str(compose_file), "up", "--abort-on-container-exit", "--exit-code-from", "odoo-runtime-uat", "odoo-runtime-uat"],
-        root,
-        stdout_path=stdout_path,
-        stderr_path=stderr_path,
-    )
-    run([docker, "compose", "-f", str(compose_file), "logs", "--no-color"], root, stdout_path=evidence_dir / "docker-compose.full.log")
-    subprocess.call([sys.executable, "scripts/parse_odoo_runtime_logs.py", str(evidence_dir / "docker-compose.full.log"), "--json-out", str(evidence_dir / "runtime_log_parse.json")], cwd=str(root))
-    subprocess.call([sys.executable, "scripts/write_runtime_evidence_manifest.py", "--root", str(root), "--evidence-dir", str(evidence_dir), "--exit-code", str(code)], cwd=str(root))
-    manifest = evidence_dir / "runtime_evidence_manifest.json"
-    if manifest.exists():
-        subprocess.call([sys.executable, "scripts/validate_runtime_evidence.py", str(manifest)], cwd=str(root))
-    if not keep_volumes:
-        run([docker, "compose", "-f", str(compose_file), "down", "-v"], root)
-    return code
+    code = 130
+    try:
+        code = run(
+            [docker, "compose", "-f", str(compose_file), "up", "--abort-on-container-exit", "--exit-code-from", "odoo-runtime-uat", "odoo-runtime-uat"],
+            root,
+            stdout_path=stdout_path,
+            stderr_path=stderr_path,
+        )
+        run([docker, "compose", "-f", str(compose_file), "logs", "--no-color"], root, stdout_path=evidence_dir / "docker-compose.full.log")
+        subprocess.call([sys.executable, "scripts/parse_odoo_runtime_logs.py", str(evidence_dir / "docker-compose.full.log"), "--json-out", str(evidence_dir / "runtime_log_parse.json")], cwd=str(root))
+        subprocess.call([sys.executable, "scripts/write_runtime_evidence_manifest.py", "--root", str(root), "--evidence-dir", str(evidence_dir), "--exit-code", str(code)], cwd=str(root))
+        manifest = evidence_dir / "runtime_evidence_manifest.json"
+        if manifest.exists():
+            subprocess.call([sys.executable, "scripts/validate_runtime_evidence.py", str(manifest)], cwd=str(root))
+        return code
+    finally:
+        if not keep_volumes:
+            run([docker, "compose", "-f", str(compose_file), "down", "-v"], root)
 
 
 def main(argv: list[str] | None = None) -> int:

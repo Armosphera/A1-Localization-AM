@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Added and runtime-tested the Armenian `hy_AM` locale, with canonical ISO/gettext code `hy`, Armenian date/number formats, and deterministic installation before dependent A1 modules.
+- Replaced the ineffective aggregate translation placeholders with six module-owned `hy.po` catalogs generated from one controlled 217-term Armenian memory; 285 A1 catalog entries now pass exact POT parity, Unicode/multiline parsing, empty/fuzzy, and placeholder gates. Odoo core/OCA coverage and Armenian accountant review remain separate production requirements.
+- Repaired the disposable Odoo 19 runtime UAT network, narrowed execution to the A1 post-install tag, hardened interrupt cleanup, and taught the evidence parser to recognize Odoo 19 module/test logs without treating upstream docutils noise as a registry failure.
+- Fixed Odoo 19 install compatibility for the Armenian COA seed CSV, A1 security privileges, and model constraints; static add-on lint now rejects each obsolete pattern before Docker UAT.
+- Made unbalanced or malformed Armenian accounting imports persist as quarantined batches with blocking evidence instead of rolling back the quarantine transaction, while keeping reporting-ledger import unavailable until validation succeeds.
+- Attached a passing synthetic Odoo 19 runtime evidence set under `data/evidence/runtime/20260710_a1_module_baseline/` and surfaced it as an automated development/UAT pass in RC1 Gate 004 without setting reviewer or production decisions.
+
+No live legacy ERP connection, private accounting data, Odoo Enterprise code, accounting posting, production deployment, staging, or commit was performed.
+
 ## v1.0 RC1 — Release Candidate Control Pack
 
 This release bundles v0.8 install harness + v0.9 runtime/UAT + RC1 release gates on top of v0.7 workbench, v0.6 governance, and v0.6 MCP security. First formal release-candidate layer: GO/NO-GO decision record, blocker catalog, production cutover runbook, UAT signoff forms, operator quickstart, developer handoff, RC1 validation scripts.
