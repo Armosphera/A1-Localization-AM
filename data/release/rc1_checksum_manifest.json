@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "release": "1.0.0-rc1",
-  "generated_at": "2026-07-10T07:30:32Z",
+  "generated_at": "2026-07-10T10:45:39Z",
   "files": [
     {
       "path": "VERSION",
@@ -35,8 +35,8 @@
     },
     {
       "path": "docs/release_gate_report_rc1.md",
-      "sha256": "e2696df04be689d4ce0945e53086de5ad3463b86a039108245d75ec44987c3f9",
-      "size": 7293
+      "sha256": "747823aac34c29cf320e7de1cdfff2f44e57ba950c4f9a922866f6cffa1b9557",
+      "size": 7741
     },
     {
       "path": "docs/release_candidate_rc1_plan_v1.0.md",
