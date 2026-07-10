@@ -100,3 +100,59 @@ timestamp and updates the auto-detected latest runtime evidence directory
 (the script picks the manifest with the most recent mtime, which is now the
 translation baseline run). Gate IDs, owners, blocking conditions, decision
 template and required signoffs are unchanged.
+
+## Closure status (post-audit gap-closure pass)
+
+This section was added by the close-handoff-gaps task (`feature/rc1-handoff-gap-closure`).
+For every GAP listed above, the table below records the final disposition:
+CLOSED (with commit hash on the feature branch), SCRIPT-READY (with the
+script path the operator runs), or BLOCKED (with the concrete reason).
+Total = 11; no GAP is silently dropped.
+
+| # | Item | Status | Where | Commit / script | Blocked on |
+|---|------|--------|-------|-----------------|------------|
+| G1 | Re-run Docker Odoo runtime UAT | SCRIPT-READY | `scripts/operator/run_odoo_runtime_uat_evidence_intake.sh` | feature commit | Docker-enabled dev/UAT host + `odoo:19` + `postgres:15` reachable |
+| G2 | Fill in runtime evidence intake template | SCRIPT-READY | `scripts/operator/fill_runtime_evidence_intake.py` | feature commit | G1 must produce a run dir first |
+| G3 | Capture backup drill evidence | SCRIPT-READY | `scripts/operator/capture_backup_drill.py` | feature commit | operator must run DRILL-001/002/003 on a host with PostgreSQL + filestore in scope |
+| G4 | Capture restore drill evidence | SCRIPT-READY | `scripts/operator/capture_restore_drill.py` | feature commit | operator must perform the restore against an isolated host + supply source manifest from G3 |
+| G5 | Mark RC1-GATE-011 reviewer decision | BLOCKED | `docs/release_gate_report_rc1.md` §RC1-GATE-011 | `scripts/operator/render_reviewer_decisions.py` | operations_owner reviewing G3+G4 evidence; reviewer judgment, not scriptable |
+| G6 | Mark RC1-GATE-004 reviewer decision | BLOCKED | `docs/release_gate_report_rc1.md` §RC1-GATE-004 | same helper as G5 | odoo_technical_lead reviewing G1+G2 evidence; reviewer judgment |
+| G7 | Mark all reviewer decisions for GATE-001..010 | BLOCKED | every gate section in `docs/release_gate_report_rc1.md` | same helper as G5 | each gate's named owner reviewing its `required_evidence`; 11 distinct human judgments |
+| G8 | Obtain all six signoffs in the signoff form | BLOCKED | `docs/rc1_uat_signoff_forms_v1.0.md` | `scripts/operator/validate_signoff_form.py` (fails closed) | the six role owners (project_owner, odoo_technical_lead, finance_product_owner, security_owner, operations_owner, legal_knowledge_owner) each ticking boxes + writing name/date |
+| G9 | Update go/no-go decision record | BLOCKED | `data/release/rc1_go_no_go_decision_record.json` field `decision` | `scripts/operator/set_go_no_go_decision.py` (refuses to flip until G8 is signed) | G8 must be fully signed AND project_owner choosing `go / conditional_go / no_go`; the script writes a backup and `decision_metadata` block on success |
+| G10 | Complete human review of Armenian translations | BLOCKED | `docs/translation_governance.md` + Weblate | none — content review | localization_owner approving critical Armenian strings, glossary, and review memo; offline QA infra already in place |
+| G11 | Complete human review of full ARLIS COA extraction | BLOCKED | `docs/coa_review_workflow_v0.4.md` | none — content review | finance_product_owner approving per-post COA entries with source hashes; extraction + review scripts already exist |
+
+### Patterns noticed during closure
+
+1. **4 of 11 GAPs share the "operator script" pattern** (G1–G4). They are
+   the same shape: an operator action that produces one or more artifacts
+   (intake template, drill manifest, restore manifest). Centralised under
+   `scripts/operator/`, each script is pure stdlib, idempotent, fails
+   closed, and leaves the original template/form untouched.
+2. **3 of 11 GAPs share the "reviewer decision" pattern** (G5–G7). They
+   all need a Markdown edit in `docs/release_gate_report_rc1.md` to flip
+   a `[ ]` checkbox. The helper renders a per-gate decision template the
+   reviewer fills in, then merges back. The script does not make the
+   judgment; the human does.
+3. **2 of 11 GAPs are coordination-gated human actions** (G8, G9). G9
+   has a fail-closed safety net: the helper script refuses to flip the
+   decision record until G8 is fully signed. This means GAP G8 cannot
+   be silently skipped without the G9 script catching it.
+4. **2 of 11 GAPs are content reviews with no automation** (G10, G11).
+   They reference the relevant governance docs and the existing QA
+   scripts (`scripts/validate_translations.py`,
+   `scripts/review_arlis_coa.py`). The closure path is human review +
+   signoff, not script.
+
+### Verification (post-closure)
+
+- `make rc1-validate` → `A1 v1.0-rc1 release package validation OK`
+- `python3 scripts/operator/validate_signoff_form.py` → exit 1, GAP G8
+  still BLOCKED (expected: per-role signatures are human actions)
+- `python3 scripts/operator/render_reviewer_decisions.py --all` →
+  renders 11-gate template covering every RC1 gate
+
+The new operator scripts are pure stdlib, idempotent, and add no new
+runtime dependencies. They live under `scripts/operator/` so the
+existing `make` targets and the `rc1-validate` gate are unchanged.
