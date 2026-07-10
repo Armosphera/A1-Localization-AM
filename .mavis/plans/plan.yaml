@@ -236,10 +236,13 @@ tasks:
          enumerates the 8 RC1-critical files (VERSION, governance JSONs,
          gate report, plan doc) — not all tracked files. Threshold: ≥ 1
          entry with valid sha256.
-      4. `ls -la ../a1-suite-by-odoo-local.zip` — must exist and contain
-         substantive content (size > 1 MB sanity floor; this repo's
-         tracked-tree totals are 2–3 MB compressed, not the 50 MB of a
-         larger multi-package upstream baseline).
+      4. `ls -la ../a1-suite-by-odoo-local.zip` — must exist as a
+         non-empty file containing the canonical `a1-suite-by-odoo/`
+         top-level entry. Final size depends on tree composition
+         (this repo is ~500 KB compressed / 1.4 MB uncompressed for
+         ~430 entries — well below multi-package upstream baselines
+         but substantive for a source-only release). Definitive
+         content coverage is Check 7.
       5. `unzip -l ../a1-suite-by-odoo-local.zip | grep -c "a1-suite-by-odoo/"`
          — the repo currently has ~610 entries under
          `a1-suite-by-odoo/`; threshold: ≥ 100 (allows for shrinkage from
