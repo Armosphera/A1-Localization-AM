@@ -1,11 +1,11 @@
 # A1 Suite by Odoo — v1.0 RC1 Release Gate Report
 
-Generated: 2026-07-10T08:45:26Z
+Generated: 2026-07-10T10:33:05Z
 Release: **1.0.0-rc1**
 
 ## Executive status
 
-RC1 is ready for controlled developer/UAT execution after the listed runtime and operator evidence is attached. It is not a production go-live approval by itself.
+The disposable Odoo 19 runtime gate is an automated development/UAT pass. Human reviewer decisions, operator drills, localization/OCA completion, and production signoffs remain pending.
 
 ## Non-negotiable controls
 
@@ -82,9 +82,13 @@ Owner: **odoo_technical_lead**
 Status class: **Requires Docker/Odoo runtime evidence**
 
 Required evidence:
-- [ ] docker-compose.full.log
-- [ ] runtime_log_parse.json
-- [ ] runtime_evidence_manifest.json
+- [x] docker-compose.full.log — `data/evidence/runtime/20260710_a1_armenian_translation_baseline/docker-compose.full.log`
+- [x] runtime_log_parse.json — `data/evidence/runtime/20260710_a1_armenian_translation_baseline/runtime_log_parse.json`
+- [x] runtime_evidence_manifest.json — `data/evidence/runtime/20260710_a1_armenian_translation_baseline/runtime_evidence_manifest.json`
+
+Automated evidence status: **PASS (development/UAT only)**
+
+This does not set the reviewer decision or authorize production deployment.
 
 Blocking conditions:
 - `registry_failure`
