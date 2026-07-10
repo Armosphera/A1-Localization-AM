@@ -54,7 +54,7 @@ release-report:
 
 package:
 	$(PYTHON) scripts/build_release_manifest.py --root . --out RELEASE_MANIFEST.json || true
-	cd .. && zip -qr a1-suite-by-odoo-local.zip a1-suite-by-odoo
+	$(PYTHON) scripts/build_release_zip.py
 
 clean:
 	rm -rf .pytest_cache **/__pycache__ /tmp/a1_v07_e2e_report.json

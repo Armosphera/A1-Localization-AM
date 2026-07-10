@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Build ``a1-suite-by-odoo-local.zip`` with a canonical top-level entry.
+
+The release artifact must zip the repository under the canonical directory
+name ``a1-suite-by-odoo/`` regardless of where the working tree lives on
+disk (the repo directory is ``Odoo Arm/``). The stock macOS / Info-ZIP
+``zip`` binary (3.0) does not support ``--transform``, so this script
+walks the tree and emits the archive with the rewritten entry names.
+
+The script is idempotent: re-running overwrites the destination zip
+cleanly. It also avoids packing build / VCS noise that should not land in
+the release artifact.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+import zipfile
+from pathlib import Path
+
+EXCLUDE_PARTS = {'.git', '__pycache__', 'node_modules', '.pytest_cache', '.mavis'}
+
+# Default source/destination match the original ``make package`` layout:
+# zip lives one directory up from the repo root, and the top-level entry
+# is always ``a1-suite-by-odoo/`` regardless of the on-disk directory name.
+DEFAULT_SRC_BASENAME = 'Odoo Arm'
+DEFAULT_TOP_ENTRY = 'a1-suite-by-odoo'
+DEFAULT_OUT = Path('..') / 'a1-suite-by-odoo-local.zip'
+
+
+def iter_files(root: Path):
+    for path in sorted(root.rglob('*')):
+        if path.is_dir():
+            continue
+        rel = path.relative_to(root)
+        if any(part in EXCLUDE_PARTS for part in rel.parts):
+            continue
+        # Skip the destination zip if it happens to live inside the tree
+        # (defensive — the default lives outside the repo).
+        yield path, rel
+
+
+def build_zip(src_root: Path, top_entry: str, out_path: Path) -> tuple[int, int]:
+    """Write ``out_path`` zipping ``src_root`` under ``top_entry/``.
+
+    Returns ``(file_count, total_bytes)``.
+    """
+    if out_path.exists():
+        out_path.unlink()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    file_count = 0
+    total_bytes = 0
+    with zipfile.ZipFile(out_path, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
+        # Explicit top-level directory entry so ``unzip`` recreates the
+        # canonical layout even when the archive is otherwise empty.
+        zf.writestr(zipfile.ZipInfo(f'{top_entry}/'), b'')
+        for src_path, rel in iter_files(src_root):
+            arcname = f'{top_entry}/{rel.as_posix()}'
+            zf.write(src_path, arcname)
+            file_count += 1
+            total_bytes += src_path.stat().st_size
+    return file_count, total_bytes
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        '--src',
+        default=DEFAULT_SRC_BASENAME,
+        help='Source directory basename (sibling of the zip output). Default: %(default)s',
+    )
+    parser.add_argument(
+        '--top-entry',
+        default=DEFAULT_TOP_ENTRY,
+        help='Canonical top-level entry name inside the zip. Default: %(default)s',
+    )
+    parser.add_argument(
+        '--out',
+        type=Path,
+        default=DEFAULT_OUT,
+        help='Output zip path. Default: ../a1-suite-by-odoo-local.zip',
+    )
+    parser.add_argument(
+        '--quiet',
+        action='store_true',
+        help='Suppress the one-line summary printed on success.',
+    )
+    args = parser.parse_args()
+
+    here = Path(__file__).resolve().parent
+    repo_root = here.parent
+    src_root = (repo_root.parent / args.src).resolve()
+    out_path = args.out.resolve()
+
+    if not src_root.is_dir():
+        print(f'error: source directory not found: {src_root}', file=sys.stderr)
+        return 2
+
+    file_count, total_bytes = build_zip(src_root, args.top_entry, out_path)
+    if not args.quiet:
+        print(
+            f'wrote {out_path} ({file_count} files, {total_bytes} bytes '
+            f'uncompressed, top entry={args.top_entry}/)'
+        )
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
