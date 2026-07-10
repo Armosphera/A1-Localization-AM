@@ -53,7 +53,7 @@ release-report:
 	$(PYTHON) scripts/render_release_gate_report.py --output docs/release_gate_report_generated.md
 
 package:
-	$(PYTHON) scripts/build_release_manifest.py --root . --out RELEASE_MANIFEST.json || true
+	$(PYTHON) scripts/build_release_manifest.py --root . --output RELEASE_MANIFEST.json
 	$(PYTHON) scripts/build_release_zip.py
 
 clean:

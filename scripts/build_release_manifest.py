@@ -8,7 +8,41 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-EXCLUDE_PARTS = {'.git', '__pycache__', 'node_modules', '.pytest_cache'}
+EXCLUDE_PARTS = {
+    '.git',
+    '.gstack',
+    '.mavis',
+    '.pytest_cache',
+    '.remember',
+    '.venv',
+    '__pycache__',
+    'coverage',
+    'dist',
+    'filestore',
+    'node_modules',
+    'postgres_data',
+    'private',
+    'secrets',
+    'venv',
+}
+EXCLUDE_NAMES = {'.DS_Store', '.env'}
+
+
+def should_exclude(rel: Path) -> bool:
+    return (
+        any(part in EXCLUDE_PARTS for part in rel.parts)
+        or rel.name in EXCLUDE_NAMES
+        or rel.suffix == '.pyc'
+    )
+
+
+def default_version(root: Path) -> str:
+    version_file = root / 'VERSION'
+    if version_file.exists():
+        version = version_file.read_text(encoding='utf-8').strip()
+        if version:
+            return version
+    return '0.9'
 
 
 def sha256(path: Path) -> str:
@@ -24,7 +58,7 @@ def iter_files(root: Path):
         if path.is_dir():
             continue
         rel = path.relative_to(root)
-        if any(part in EXCLUDE_PARTS for part in rel.parts):
+        if should_exclude(rel):
             continue
         if rel.as_posix() in {'RELEASE_MANIFEST.json'}:
             continue
@@ -34,10 +68,11 @@ def iter_files(root: Path):
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--root', default='.', help='Repository root')
-    parser.add_argument('--version', default='0.9')
+    parser.add_argument('--version', default=None, help='Release version; defaults to VERSION file content')
     parser.add_argument('--output', default='RELEASE_MANIFEST.json')
     args = parser.parse_args()
     root = Path(args.root).resolve()
+    version = args.version or default_version(root)
     files = []
     for path in iter_files(root):
         stat = path.stat()
@@ -48,7 +83,7 @@ def main() -> int:
         })
     payload = {
         'project': 'A1 Suite by Odoo',
-        'version': args.version,
+        'version': version,
         'generated_at': datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z'),
         'file_count': len(files),
         'files': files,

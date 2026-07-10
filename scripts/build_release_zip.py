@@ -8,8 +8,8 @@ disk (the repo directory is ``Odoo Arm/``). The stock macOS / Info-ZIP
 walks the tree and emits the archive with the rewritten entry names.
 
 The script is idempotent: re-running overwrites the destination zip
-cleanly. It also avoids packing build / VCS noise that should not land in
-the release artifact.
+cleanly. It also avoids packing build / VCS / local-private noise that
+should not land in the release artifact.
 """
 from __future__ import annotations
 
@@ -19,7 +19,32 @@ import sys
 import zipfile
 from pathlib import Path
 
-EXCLUDE_PARTS = {'.git', '__pycache__', 'node_modules', '.pytest_cache', '.mavis'}
+EXCLUDE_PARTS = {
+    '.git',
+    '.gstack',
+    '.mavis',
+    '.pytest_cache',
+    '.remember',
+    '.venv',
+    '__pycache__',
+    'coverage',
+    'dist',
+    'filestore',
+    'node_modules',
+    'postgres_data',
+    'private',
+    'secrets',
+    'venv',
+}
+EXCLUDE_NAMES = {'.DS_Store', '.env'}
+
+
+def should_exclude(rel: Path) -> bool:
+    return (
+        any(part in EXCLUDE_PARTS for part in rel.parts)
+        or rel.name in EXCLUDE_NAMES
+        or rel.suffix == '.pyc'
+    )
 
 # Default source/destination match the original ``make package`` layout:
 # zip lives one directory up from the repo root, and the top-level entry
@@ -34,7 +59,7 @@ def iter_files(root: Path):
         if path.is_dir():
             continue
         rel = path.relative_to(root)
-        if any(part in EXCLUDE_PARTS for part in rel.parts):
+        if should_exclude(rel):
             continue
         # Skip the destination zip if it happens to live inside the tree
         # (defensive — the default lives outside the repo).
