@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.9",
+  "categories": [
+    {
+      "id": "missing_dependency",
+      "patterns": [
+        "ModuleNotFoundError",
+        "ImportError",
+        "external dependency"
+      ],
+      "action": "Add Python dependency to requirements and Odoo runtime image profile."
+    },
+    {
+      "id": "manifest_or_xml",
+      "patterns": [
+        "ParseError",
+        "while parsing",
+        "External ID not found",
+        "not a valid action"
+      ],
+      "action": "Fix manifest data order, XML IDs, security CSV and view definitions."
+    },
+    {
+      "id": "registry_load",
+      "patterns": [
+        "Failed to load registry",
+        "Registry loading failed",
+        "Modules loading failed"
+      ],
+      "action": "Read preceding stack trace and rerun static addon lint."
+    },
+    {
+      "id": "security_acl",
+      "patterns": [
+        "AccessError",
+        "ir.model.access",
+        "You are not allowed"
+      ],
+      "action": "Review security groups and read-only finance policy."
+    },
+    {
+      "id": "accounting_guard",
+      "patterns": [
+        "blocked accounting target",
+        "account.move",
+        "manual posting disabled"
+      ],
+      "action": "Confirm violation is expected guard behavior or remove disallowed target."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_runtime_uat_matrix_declares_disposable_odoo19():
+    matrix = json.loads((ROOT / "data/governance/odoo_runtime_uat_matrix_v0.9.json").read_text(encoding="utf-8"))
+    assert matrix["schema_version"] == "0.9"
+    assert matrix["docker_runtime"]["odoo_image"] == "odoo:19"
+    assert matrix["docker_runtime"]["postgres_image"] == "postgres:15"
+    assert matrix["docker_runtime"]["database"] == "a1_runtime_uat"
+    assert "a1_security_lockdown" in matrix["install_order"]
+    assert "live call to 172.16.10.111" in matrix["blocked_runtime_behaviors"]
+
+
+def test_runtime_compose_is_local_disposable_and_blocks_legacy():
+    compose = (ROOT / "packaging/odoo_runtime_uat/docker-compose.runtime-uat.yml").read_text(encoding="utf-8")
+    assert "image: odoo:19" in compose
+    assert "image: postgres:15" in compose
+    assert "--stop-after-init" in compose
+    assert "--test-enable" in compose
+    assert "a1_install" in compose
+    assert "A1_DISABLE_LEGACY_LIVE_CONNECTORS" in compose
+    assert "172.16.10.111" not in compose
+    assert "enterprise" not in compose.lower()
+
+
+def test_parse_sample_runtime_log(tmp_path):
+    out = tmp_path / "parse.json"
+    subprocess.run(
+        [sys.executable, "scripts/parse_odoo_runtime_logs.py", "data/evidence/sample_v0.9/docker-compose.full.log", "--json-out", str(out)],
+        cwd=ROOT,
+        check=True,
+    )
+    data = json.loads(out.read_text(encoding="utf-8"))
+    assert data["ok"] is True
+    assert data["error_count"] == 0
+    assert "a1_armsoft_import" in data["a1_modules_seen"]
+    assert any("a1_finance_reporting_readonly" in test for test in data["post_install_tests_seen"])
+
+
+def test_runtime_evidence_sample_validates():
+    subprocess.run(
+        [sys.executable, "scripts/validate_runtime_evidence.py", "data/evidence/sample_v0.9/runtime_evidence_manifest.json"],
+        cwd=ROOT,
+        check=True,
+    )
+
+
+def test_runtime_dry_run_writes_plan(tmp_path):
+    subprocess.run(
+        [sys.executable, "scripts/run_odoo_runtime_uat.py", "--mode", "dry-run", "--evidence-dir", str(tmp_path)],
+        cwd=ROOT,
+        check=True,
+    )
+    plan = json.loads((tmp_path / "runtime_uat_dry_run_plan.json").read_text(encoding="utf-8"))
+    assert plan["mode"] == "dry-run"
+    assert "no legacy ERP live connection" in plan["guards"]
+
+
+def test_error_triage_has_expected_categories():
+    triage = json.loads((ROOT / "data/governance/odoo_runtime_error_triage_v0.9.json").read_text(encoding="utf-8"))
+    ids = {item["id"] for item in triage["categories"]}
+    assert {"missing_dependency", "manifest_or_xml", "registry_load", "security_acl", "accounting_guard"}.issubset(ids)

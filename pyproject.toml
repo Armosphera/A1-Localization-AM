@@ -1,6 +1,6 @@
 [project]
 name = "a1-suite-by-odoo"
-version = "0.7.0"
+version = "0.9.0"
 description = "Armenian on-premise ERP distribution skeleton based on Odoo 19 Community"
 requires-python = ">=3.10"
 readme = "README.md"

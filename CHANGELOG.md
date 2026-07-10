@@ -1,5 +1,27 @@
 # Changelog
 
+## v1.0 RC1 — Release Candidate Control Pack
+
+This release bundles v0.8 install harness + v0.9 runtime/UAT + RC1 release gates on top of v0.7 workbench, v0.6 governance, and v0.6 MCP security. First formal release-candidate layer: GO/NO-GO decision record, blocker catalog, production cutover runbook, UAT signoff forms, operator quickstart, developer handoff, RC1 validation scripts.
+
+- Added `scripts/static_odoo_addon_lint.py`, `scripts/run_odoo_install_harness.py`, `scripts/generate_odoo_install_plan.py`, `data/governance/odoo_install_matrix_v0.8.json`, `packaging/odoo_install_test/{docker-compose,conf}`, `docs/odoo_module_install_test_harness_v0.8.md`, `docs/odoo_module_static_lint_rules_v0.8.md`, `docs/odoo_static_lint_report_v0.8.json`, `docs/odoo_install_plan_generated_v0.8.md` for the v0.8 install-test harness (static mode runs without Odoo runtime; Docker mode prepared for `odoo:19` + `postgres:15`).
+- Added Odoo module post_install tests under `addons_a1/a1_{l10n_am_coa_reference,armsoft_import,finance_reporting_readonly,legacy_bridge}/tests/` covering COA reference seed, import batch quarantine, reporting ledger immutability, and legacy JSON-2 staging.
+- Hardened `addons_a1/a1_security_lockdown/security/a1_groups.xml`: replaced `base.module_category_accounting` reference with a dedicated `A1 Suite` category, removing the implicit dependency on Odoo's accounting app for the security group.
+- Hardened `addons_a1/a1_finance_reporting_readonly/security/ir.model.access.csv`: ledger line admin gets `read=1, create=1, write=0, unlink=0`; ledger remains immutable for manual operations because the model blocks creation outside `a1_importer=True` context.
+- Added `packaging/odoo_runtime_uat/{docker-compose.runtime-uat.yml, odoo-runtime-uat.conf, run-runtime-uat.sh}` for the v0.9 disposable Odoo runtime harness.
+- Added `scripts/run_odoo_runtime_uat.py`, `scripts/parse_odoo_runtime_logs.py`, `scripts/write_runtime_evidence_manifest.py`, `scripts/validate_runtime_evidence.py` for the runtime log parser + evidence manifest gate.
+- Added `data/governance/{odoo_runtime_uat_matrix_v0.9.json, odoo_runtime_error_triage_v0.9.json, uat_acceptance_matrix_v0.9.json}` and `data/evidence/sample_v0.9/` sample runtime evidence.
+- Added v0.9 docs: `odoo_runtime_uat_runbook_v0.9.md`, `odoo_runtime_evidence_schema_v0.9.md`, `odoo_module_registry_troubleshooting_v0.9.md`, `runtime_uat_evidence_example_v0.9.md`, `deliverable_009_odoo_runtime_uat.md`, `release_notes_v0.9.md`.
+- Added `data/governance/{rc1_release_gate_matrix_v1.0.json, release_blockers_v1.0.json}` and `data/release/{rc1_go_no_go_decision_record.json, rc1_deployment_checklist.json, rc1_runtime_evidence_intake_template.json, rc1_checksum_manifest.json}` for RC1.
+- Added `scripts/generate_rc1_gate_report.py`, `scripts/validate_rc1_release_package.py`, `scripts/build_rc1_checksum_manifest.py` and `docs/release_gate_report_rc1.md`.
+- Added `docs/production_cutover_runbook_v1.0.md`, `docs/rc1_uat_signoff_forms_v1.0.md`, `docs/operator_quickstart_v1.0.md`, `docs/developer_handoff_v1.0.md`, `docs/known_limits_rc1_v1.0.md`, `docs/release_candidate_rc1_plan_v1.0.md`, `docs/release_notes_v1.0.md`, `docs/deliverable_010_release_candidate_pack.md`.
+- Updated `scripts/test.sh` to run all v0.8/v0.9/v1.0-rc1 validators on top of v0.5/v0.6/v0.7 layers; restored `pytest.importorskip("openpyxl")` guard in `tests/test_finance_import_multiformat.py` so the XLSX test skips gracefully when openpyxl is not installed.
+- Kept v0.6 MCP code (legal-rag parity + role-allowlist + transport enforcement) over sibling v0.8/v0.9/v1.0-rc1 MCP code (which was unchanged from sibling v0.6/v0.7 at v0.5/v0.3).
+- Kept `docs/v0.6/MCP-THREAT-MODEL.md` as canonical threat model; sibling's `docs/mcp_security_threat_model_v0.6.md` not copied.
+- Restored v0.6 MCP-security `.env.example` vars (`A1_ROLE`, `A1_LOCAL_STUDIO_MODE`, `A1_MCP_NETWORK_EXPOSED`, `A1_CALLER`); sibling v1.0-rc1 had dropped them.
+
+No live call to the local legacy ERP. No real credentials committed. Odoo accounting remains import-only/read-only. No Odoo Enterprise source code. No public MCP exposure. No production go-live approval.
+
 ## v0.7 — Developer workbench, CI, supply-chain & offline mock E2E pack
 
 This release bundles the v0.6 governance layer with a developer workbench, CI gates, supply-chain controls, and an offline mock Odoo JSON-2 E2E pipeline. MCP security (v0.6) and finance / accounting import-only invariants are preserved.

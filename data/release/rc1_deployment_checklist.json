@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "release": "1.0.0-rc1",
+  "checklist": [
+    {
+      "id": "DEP-001",
+      "item": "Install only on dev/UAT first",
+      "required": true
+    },
+    {
+      "id": "DEP-002",
+      "item": "Load secrets from env/vault only",
+      "required": true
+    },
+    {
+      "id": "DEP-003",
+      "item": "Run static addon lint",
+      "required": true
+    },
+    {
+      "id": "DEP-004",
+      "item": "Run disposable Odoo runtime UAT",
+      "required": true
+    },
+    {
+      "id": "DEP-005",
+      "item": "Run finance import fixture tests",
+      "required": true
+    },
+    {
+      "id": "DEP-006",
+      "item": "Validate JSON-2 contract with mock",
+      "required": true
+    },
+    {
+      "id": "DEP-007",
+      "item": "Keep legacy MCP in read-only discovery mode",
+      "required": true
+    },
+    {
+      "id": "DEP-008",
+      "item": "Validate backup and restore drill",
+      "required": true
+    },
+    {
+      "id": "DEP-009",
+      "item": "Attach release evidence and signoffs",
+      "required": true
+    }
+  ]
+}

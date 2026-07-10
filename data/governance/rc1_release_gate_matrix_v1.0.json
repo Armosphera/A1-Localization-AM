@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "product": "A1 Suite by Odoo",
+  "release": "1.0.0-rc1",
+  "release_type": "release_candidate",
+  "policy": {
+    "enterprise_code_allowed": false,
+    "legacy_live_connection_required_for_offline_rc": false,
+    "accounting_write_allowed": false,
+    "real_credentials_allowed": false,
+    "legal_answers_require_citations": true,
+    "mcp_default_transport": "stdio-local-first"
+  },
+  "gates": [
+    {
+      "id": "RC1-GATE-001",
+      "name": "Repository integrity and release manifest",
+      "owner": "release_manager",
+      "status": "offline_passable",
+      "required_evidence": [
+        "RELEASE_MANIFEST.json",
+        "data/release/rc1_checksum_manifest.json"
+      ],
+      "blocking_conditions": [
+        "missing_release_manifest",
+        "checksum_mismatch"
+      ]
+    },
+    {
+      "id": "RC1-GATE-002",
+      "name": "No committed secrets",
+      "owner": "security_owner",
+      "status": "offline_passable",
+      "required_evidence": [
+        "scripts/check_no_secrets.py output"
+      ],
+      "blocking_conditions": [
+        "real_credentials_present",
+        "secret_like_content"
+      ]
+    },
+    {
+      "id": "RC1-GATE-003",
+      "name": "Odoo static addon install readiness",
+      "owner": "odoo_technical_lead",
+      "status": "offline_passable",
+      "required_evidence": [
+        "static_odoo_addon_lint output",
+        "docs/odoo_install_plan_generated_v0.8.md"
+      ],
+      "blocking_conditions": [
+        "manifest_error",
+        "xml_error",
+        "security_acl_error",
+        "missing_dependency"
+      ]
+    },
+    {
+      "id": "RC1-GATE-004",
+      "name": "Odoo runtime UAT evidence",
+      "owner": "odoo_technical_lead",
+      "status": "requires_docker_runtime",
+      "required_evidence": [
+        "docker-compose.full.log",
+        "runtime_log_parse.json",
+        "runtime_evidence_manifest.json"
+      ],
+      "blocking_conditions": [
+        "registry_failure",
+        "traceback",
+        "runtime_error",
+        "post_install_tests_missing"
+      ]
+    },
+    {
+      "id": "RC1-GATE-005",
+      "name": "Import-only finance controls",
+      "owner": "finance_product_owner",
+      "status": "offline_passable",
+      "required_evidence": [
+        "finance import tests",
+        "accounting blocklist",
+        "immutable ledger tests"
+      ],
+      "blocking_conditions": [
+        "accounting_write_enabled",
+        "manual_journal_posting_enabled",
+        "unbalanced_batch_accepted",
+        "missing_quarantine"
+      ]
+    },
+    {
+      "id": "RC1-GATE-006",
+      "name": "Legacy ERP MCP safety",
+      "owner": "integration_owner",
+      "status": "offline_passable_then_lan_discovery_required",
+      "required_evidence": [
+        "tool policy validation",
+        "mock E2E staging report",
+        "LAN discovery artifact after local run"
+      ],
+      "blocking_conditions": [
+        "destructive_legacy_tool_present",
+        "credentials_logged",
+        "real_discovery_without_approval",
+        "accounting_target_in_staging"
+      ]
+    },
+    {
+      "id": "RC1-GATE-007",
+      "name": "Odoo JSON-2 integration contract",
+      "owner": "integration_owner",
+      "status": "offline_passable",
+      "required_evidence": [
+        "run_json2_contract_tests.py --mock",
+        "data/governance/odoo_json2_contract.json"
+      ],
+      "blocking_conditions": [
+        "legacy_rpc_required_for_new_code",
+        "missing_database_header_policy",
+        "accounting_model_endpoint"
+      ]
+    },
+    {
+      "id": "RC1-GATE-008",
+      "name": "Legal RAG citation governance",
+      "owner": "legal_knowledge_owner",
+      "status": "offline_passable",
+      "required_evidence": [
+        "legal RAG fixture tests",
+        "source registry",
+        "citation refusal tests"
+      ],
+      "blocking_conditions": [
+        "uncited_answer_allowed",
+        "source_status_missing",
+        "stale_act_warning_missing"
+      ]
+    },
+    {
+      "id": "RC1-GATE-009",
+      "name": "Armenian localization governance",
+      "owner": "localization_owner",
+      "status": "offline_passable_then_human_review_required",
+      "required_evidence": [
+        "translation QA",
+        "glossary",
+        "Weblate audit decision memo"
+      ],
+      "blocking_conditions": [
+        "critical_untranslated_strings",
+        "placeholder_damage",
+        "wrong_language_code_assumed"
+      ]
+    },
+    {
+      "id": "RC1-GATE-010",
+      "name": "ARLIS COA governance",
+      "owner": "finance_product_owner",
+      "status": "offline_passable_then_human_review_required",
+      "required_evidence": [
+        "COA extraction review CSV",
+        "source metadata",
+        "mapping approval trail"
+      ],
+      "blocking_conditions": [
+        "unreviewed_coa_seed_promoted",
+        "source_hash_missing",
+        "old_coa_used_as_current"
+      ]
+    },
+    {
+      "id": "RC1-GATE-011",
+      "name": "Deployment, backup, rollback readiness",
+      "owner": "operations_owner",
+      "status": "requires_operator_drill",
+      "required_evidence": [
+        "backup dry-run",
+        "restore drill",
+        "rollback plan",
+        "cutover checklist"
+      ],
+      "blocking_conditions": [
+        "restore_not_tested",
+        "rollback_missing",
+        "public_exposure_without_review"
+      ]
+    }
+  ]
+}

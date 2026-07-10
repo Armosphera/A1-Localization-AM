@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.9",
+  "uat_tracks": [
+    {
+      "id": "UAT-ODOO-001",
+      "title": "Install all A1 modules on disposable Odoo 19 DB",
+      "evidence": [
+        "runtime_evidence_manifest.json",
+        "docker-compose.full.log"
+      ],
+      "must_pass": true
+    },
+    {
+      "id": "UAT-FIN-001",
+      "title": "Balanced Armsoft daily journal imports to immutable reporting ledger",
+      "evidence": [
+        "runtime_log_parse.json"
+      ],
+      "must_pass": true
+    },
+    {
+      "id": "UAT-FIN-002",
+      "title": "Unbalanced daily journal quarantines batch",
+      "evidence": [
+        "runtime_log_parse.json"
+      ],
+      "must_pass": true
+    },
+    {
+      "id": "UAT-BRIDGE-001",
+      "title": "Odoo JSON-2 staging accepts non-accounting payload only",
+      "evidence": [
+        "runtime_log_parse.json"
+      ],
+      "must_pass": true
+    },
+    {
+      "id": "UAT-SEC-001",
+      "title": "No live legacy ERP call and no real secrets in evidence",
+      "evidence": [
+        "runtime_evidence_manifest.json"
+      ],
+      "must_pass": true
+    }
+  ]
+}

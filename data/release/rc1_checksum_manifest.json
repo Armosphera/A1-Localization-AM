@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "release": "1.0.0-rc1",
+  "generated_at": "2026-07-10T07:30:32Z",
+  "files": [
+    {
+      "path": "VERSION",
+      "sha256": "627c3715dbd8d4505f82d6d11a9c6a4ddf7a5107360578e30ce6bafc1c150d56",
+      "size": 10
+    },
+    {
+      "path": "data/governance/rc1_release_gate_matrix_v1.0.json",
+      "sha256": "9c4833dafb1c076c367f157b0bfd22a0b72dcd321029e61ff3a4c3e4c1df6411",
+      "size": 5357
+    },
+    {
+      "path": "data/governance/release_blockers_v1.0.json",
+      "sha256": "de156daedb807545018e68d69cb009fdf9ee34265081aab44353008ce6106c83",
+      "size": 2556
+    },
+    {
+      "path": "data/governance/odoo_json2_contract.json",
+      "sha256": "8ac1c8ad222037a29288cebe75b91c41cf6885e769063e1fca5e401011e170dc",
+      "size": 2405
+    },
+    {
+      "path": "data/governance/tool_policy_v0.7.json",
+      "sha256": "aadbe91e5982f5e5f09c28c44b3c5885697d66f3bff7ac3177cc90dab93c94ca",
+      "size": 3045
+    },
+    {
+      "path": "data/governance/accounting_blocklist.json",
+      "sha256": "c0594ad2975215cabe0c42e1191adddf2609d146461868268b058501e91706c7",
+      "size": 348
+    },
+    {
+      "path": "docs/release_gate_report_rc1.md",
+      "sha256": "e2696df04be689d4ce0945e53086de5ad3463b86a039108245d75ec44987c3f9",
+      "size": 7293
+    },
+    {
+      "path": "docs/release_candidate_rc1_plan_v1.0.md",
+      "sha256": "b493ca163ddad3a53bb701372129691c62410864909cac5d4dfb6fab5cb581c7",
+      "size": 2299
+    }
+  ]
+}

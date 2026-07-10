@@ -1,0 +1,61 @@
+# A1 Suite by Odoo — Production Cutover Runbook v1.0 RC1
+
+## Conclusion
+
+Production cutover is blocked until RC1 runtime evidence, restore drill evidence and business signoffs are attached. The cutover process must be treated as a controlled pilot, not a silent replacement of the existing ERP/accounting landscape.
+
+## Cutover phases
+
+### Phase 1 — Preparation
+
+- Confirm approved release artifact and SHA-256.
+- Confirm no real secrets are stored in the repository.
+- Confirm target environment profile: CPU, RAM, disk, PostgreSQL version, backup location, network exposure.
+- Confirm Odoo database name and admin access policy.
+- Confirm legacy ERP MCP remains read-only.
+- Confirm finance module remains import-only/read-only.
+
+### Phase 2 — Dry run
+
+- Deploy to a disposable UAT database.
+- Install A1 modules in the controlled order.
+- Run post-install tests.
+- Run finance import fixtures.
+- Run JSON-2 mock contract tests.
+- Validate Legal RAG fixture responses and citation refusal behavior.
+
+### Phase 3 — Restore drill
+
+- Create a backup.
+- Restore to a separate database/server.
+- Confirm Odoo starts after restore.
+- Confirm filestore consistency.
+- Confirm MCP services remain disabled unless intentionally started.
+- Attach restore evidence to RC1 gate report.
+
+### Phase 4 — Pilot launch
+
+- Enable only approved users.
+- Import only approved test or pilot journal exports.
+- Keep accounting source of truth outside Odoo.
+- Monitor logs, import quarantine, and user access changes daily.
+
+### Phase 5 — Rollback
+
+Rollback must be possible without affecting legal accounting because A1/Odoo does not own official accounting postings. Rollback actions:
+
+1. stop Odoo service;
+2. preserve logs and evidence;
+3. restore previous Odoo DB snapshot if needed;
+4. disable MCP service units;
+5. communicate pilot pause to users;
+6. record root cause and corrective action.
+
+## Hard blockers
+
+- Runtime registry error.
+- Restore drill failure.
+- Accounting write path enabled.
+- Real credentials committed.
+- Legacy ERP destructive operation present.
+- Public MCP exposure without security review.

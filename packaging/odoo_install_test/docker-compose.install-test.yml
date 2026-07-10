@@ -1,0 +1,52 @@
+name: a1-suite-odoo-install-test
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - a1_odoo_install_db:/var/lib/postgresql/data
+
+  odoo-install:
+    image: odoo:19
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    command:
+      - odoo
+      - -c
+      - /etc/odoo/odoo.conf
+      - -d
+      - a1_install_test
+      - -i
+      - a1_base_branding,a1_l10n_am,a1_hy_translation_pack,a1_l10n_am_coa_reference,a1_armsoft_import,a1_finance_reporting_readonly,a1_legacy_bridge,a1_security_lockdown
+      - --without-demo=all
+      - --test-enable
+      - --stop-after-init
+      - --log-level=test
+    volumes:
+      - ../../addons_a1:/mnt/extra-addons:ro
+      - ../../addons_oca:/mnt/oca-addons:ro
+      - ./odoo-install-test.conf:/etc/odoo/odoo.conf:ro
+      - a1_odoo_install_filestore:/var/lib/odoo
+    networks:
+      - a1_odoo_install_net
+
+volumes:
+  a1_odoo_install_db:
+  a1_odoo_install_filestore:
+
+networks:
+  a1_odoo_install_net:
+    driver: bridge

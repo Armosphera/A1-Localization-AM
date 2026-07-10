@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "release": "1.0.0-rc1",
+  "evidence_type": "runtime_evidence_intake",
+  "operator": "<name>",
+  "environment": "dev-uat-local",
+  "run_timestamp_utc": "<YYYY-MM-DDTHH:MM:SSZ>",
+  "inputs": {
+    "zip_sha256": "<archive-sha256>",
+    "odoo_image": "odoo:19",
+    "postgres_image": "postgres:15",
+    "addons_paths": [
+      "addons_a1",
+      "addons_oca"
+    ]
+  },
+  "artifacts_expected": [
+    "docker-compose.full.log",
+    "runtime_log_parse.json",
+    "runtime_evidence_manifest.json",
+    "post_install_test_output.txt"
+  ],
+  "operator_assertions": {
+    "no_live_legacy_connection": true,
+    "no_real_credentials_used": true,
+    "no_enterprise_code_used": true,
+    "no_accounting_write_enabled": true
+  },
+  "result": "pending",
+  "notes": "Attach real runtime evidence after Docker UAT."
+}

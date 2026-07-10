@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "release": "1.0.0-rc1",
+  "decision": "pending",
+  "allowed_decisions": [
+    "go",
+    "conditional_go",
+    "no_go"
+  ],
+  "required_signoffs": [
+    "project_owner",
+    "odoo_technical_lead",
+    "finance_product_owner",
+    "security_owner",
+    "operations_owner",
+    "legal_knowledge_owner"
+  ],
+  "go_conditions": [
+    "all critical gates passed",
+    "no release blockers open",
+    "runtime UAT evidence attached",
+    "restore drill evidence attached",
+    "finance import-only controls verified",
+    "legacy ERP MCP remains read-only or separately approved"
+  ],
+  "open_items": [
+    "Run Docker-based Odoo runtime UAT on developer machine",
+    "Run supervised LAN discovery later when approved",
+    "Complete human review of Armenian translations",
+    "Complete human review of full ARLIS COA extraction"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.9",
+  "purpose": "Runtime UAT matrix for disposable Odoo 19 Community install, module registry load, post-install tests and evidence collection.",
+  "run_modes": [
+    "dry-run",
+    "docker"
+  ],
+  "default_mode": "dry-run",
+  "docker_runtime": {
+    "compose_file": "packaging/odoo_runtime_uat/docker-compose.runtime-uat.yml",
+    "odoo_image": "odoo:19",
+    "postgres_image": "postgres:15",
+    "database": "a1_runtime_uat",
+    "network_policy": "local Docker bridge only; no legacy ERP connection; no public exposure",
+    "destructive_scope": "disposable test database and Docker volumes only"
+  },
+  "install_order": [
+    "a1_base_branding",
+    "a1_l10n_am",
+    "a1_hy_translation_pack",
+    "a1_l10n_am_coa_reference",
+    "a1_armsoft_import",
+    "a1_finance_reporting_readonly",
+    "a1_legacy_bridge",
+    "a1_security_lockdown"
+  ],
+  "post_install_test_tags": [
+    "post_install",
+    "a1_install"
+  ],
+  "required_evidence_files": [
+    "docker-compose.full.log",
+    "runtime_log_parse.json",
+    "runtime_evidence_manifest.json"
+  ],
+  "blocked_runtime_behaviors": [
+    "live call to 172.16.10.111",
+    "real credential in log",
+    "Odoo Enterprise addon path",
+    "manual accounting posting enablement",
+    "legacy ERP destructive tool"
+  ],
+  "success_criteria": [
+    "Odoo registry loads with all A1 modules installed on a disposable database.",
+    "Odoo post-install test tags execute without Traceback or ERROR entries.",
+    "Finance reporting ledger remains immutable except importer context.",
+    "Legacy staging blocks accounting target models.",
+    "Evidence manifest validates and contains no committed secrets."
+  ]
+}

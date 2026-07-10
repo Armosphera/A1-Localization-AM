@@ -7,7 +7,7 @@ cd "${ROOT_DIR}"
 export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${PYTHONPATH:-}"
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 
-echo "[A1] Running v0.7 developer workbench, v0.6 governance, v0.6 MCP-security, and v0.5 staging validation tests"
+echo "[A1] Running v1.0 RC1 release-candidate, v0.9 runtime/UAT, v0.8 install-harness, v0.7 workbench, v0.6 governance/MCP-security, v0.5 staging validation tests"
 python3 -m py_compile \
   scripts/extract_arlis_coa.py \
   scripts/review_arlis_coa.py \
@@ -34,6 +34,16 @@ python3 -m py_compile \
   scripts/validate_release_evidence.py \
   scripts/generate_cyclonedx_sbom.py \
   scripts/generate_release_evidence.py \
+  scripts/static_odoo_addon_lint.py \
+  scripts/generate_odoo_install_plan.py \
+  scripts/run_odoo_install_harness.py \
+  scripts/run_odoo_runtime_uat.py \
+  scripts/parse_odoo_runtime_logs.py \
+  scripts/write_runtime_evidence_manifest.py \
+  scripts/validate_runtime_evidence.py \
+  scripts/generate_rc1_gate_report.py \
+  scripts/validate_rc1_release_package.py \
+  scripts/build_rc1_checksum_manifest.py \
   clients/odoo_json2/odoo_json2_client.py \
   rag/engine/legal_rag_engine.py \
   libs/a1_finance_import/a1_finance_import/*.py \
@@ -143,6 +153,26 @@ echo "[A1] License policy validator OK"
 python3 scripts/validate_env_profile.py packaging/profiles/.env.production.example >/tmp/a1_env_profile.log 2>&1 || { echo "env profile validator failed" >&2; tail -40 /tmp/a1_env_profile.log >&2; exit 1; }
 echo "[A1] Environment profile validator OK"
 
+# v0.8 Odoo install test harness (static mode — no Docker needed)
+python3 scripts/static_odoo_addon_lint.py --root . >/tmp/a1_v08_lint.log 2>&1 || { echo "v0.8 static addon lint failed" >&2; tail -40 /tmp/a1_v08_lint.log >&2; exit 1; }
+echo "[A1] v0.8 Odoo static addon lint OK"
+
+python3 scripts/generate_odoo_install_plan.py --output /tmp/a1_v08_install_plan.md >/tmp/a1_v08_install_plan.log 2>&1
+echo "[A1] v0.8 Odoo install plan generator OK"
+
+# v0.9 Odoo runtime UAT dry-run + sample evidence
+python3 scripts/run_odoo_runtime_uat.py --mode dry-run --evidence-dir /tmp/a1_v09_runtime_dry_run >/tmp/a1_v09_runtime_dry_run.log 2>&1
+python3 scripts/parse_odoo_runtime_logs.py data/evidence/sample_v0.9/docker-compose.full.log --json-out /tmp/a1_v09_runtime_log_parse.json >/tmp/a1_v09_runtime_parse.log 2>&1 || { echo "v0.9 runtime log parse failed" >&2; tail -40 /tmp/a1_v09_runtime_parse.log >&2; exit 1; }
+python3 scripts/validate_runtime_evidence.py data/evidence/sample_v0.9/runtime_evidence_manifest.json >/tmp/a1_v09_runtime_evidence.log 2>&1 || { echo "v0.9 runtime evidence validator failed" >&2; tail -40 /tmp/a1_v09_runtime_evidence.log >&2; exit 1; }
+echo "[A1] v0.9 Odoo runtime UAT dry-run + sample evidence OK"
+
+# v1.0 RC1 release gates
+python3 scripts/generate_rc1_gate_report.py >/tmp/a1_v10_rc1_gate.log 2>&1 || { echo "RC1 gate report generator failed" >&2; tail -40 /tmp/a1_v10_rc1_gate.log >&2; exit 1; }
+echo "[A1] v1.0 RC1 gate report generator OK"
+
+python3 scripts/validate_rc1_release_package.py . >/tmp/a1_v10_rc1_validate.log 2>&1 || { echo "RC1 release package validator failed" >&2; tail -40 /tmp/a1_v10_rc1_validate.log >&2; exit 1; }
+echo "[A1] v1.0 RC1 release package validator OK"
+
 if command -v pytest >/dev/null 2>&1; then
   pytest -q \
     tests/test_extract_arlis_coa.py \
@@ -157,7 +187,13 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_legacy_field_mapping_and_staging.py \
     tests/test_mcp_security.py \
     tests/test_v06_backup_manifest.py \
-    tests/test_v06_env_and_governance.py
+    tests/test_v06_env_and_governance.py \
+    tests/test_v07_tool_policy_and_e2e.py \
+    tests/test_v07_workbench.py \
+    tests/test_v07_supply_chain.py \
+    tests/test_v08_odoo_install_harness.py \
+    tests/test_v09_odoo_runtime_uat.py \
+    tests/test_v10_release_candidate_pack.py
 elif python3 -m pytest --version >/dev/null 2>&1; then
   python3 -m pytest -q \
     tests/test_extract_arlis_coa.py \
@@ -172,7 +208,13 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_legacy_field_mapping_and_staging.py \
     tests/test_mcp_security.py \
     tests/test_v06_backup_manifest.py \
-    tests/test_v06_env_and_governance.py
+    tests/test_v06_env_and_governance.py \
+    tests/test_v07_tool_policy_and_e2e.py \
+    tests/test_v07_workbench.py \
+    tests/test_v07_supply_chain.py \
+    tests/test_v08_odoo_install_harness.py \
+    tests/test_v09_odoo_runtime_uat.py \
+    tests/test_v10_release_candidate_pack.py
 else
   echo "pytest not available; CLI smoke tests passed"
 fi
@@ -180,4 +222,4 @@ fi
 python3 scripts/check_no_secrets.py .
 
 echo "[A1] MCP TypeScript tests require npm install inside each MCP package. Dependency install is skipped in offline skeleton mode."
-echo "[A1] v0.7 developer workbench + v0.6 governance + v0.6 MCP-security + v0.5 staging validation tests OK"
+echo "[A1] v1.0 RC1 release-candidate + v0.9 runtime/UAT + v0.8 install-harness + v0.7 workbench + v0.6 governance/MCP-security + v0.5 staging validation tests OK"

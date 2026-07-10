@@ -1,0 +1,58 @@
+{
+  "schema_version": "0.8",
+  "purpose": "A1 Suite by Odoo 19 Community module install-test matrix for offline static checks and optional Docker-based Odoo registry test.",
+  "odoo_major_version": "19.0",
+  "install_test_mode_default": "static",
+  "optional_docker_runtime": {
+    "odoo_image": "odoo:19",
+    "postgres_image": "postgres:15",
+    "compose_file": "packaging/odoo_install_test/docker-compose.install-test.yml",
+    "requires_real_odoo_container": true,
+    "network_policy": "local Docker network only; no legacy ERP connection"
+  },
+  "install_order": [
+    "a1_base_branding",
+    "a1_l10n_am",
+    "a1_hy_translation_pack",
+    "a1_l10n_am_coa_reference",
+    "a1_armsoft_import",
+    "a1_finance_reporting_readonly",
+    "a1_legacy_bridge",
+    "a1_security_lockdown"
+  ],
+  "module_groups": {
+    "base_localization": ["a1_base_branding", "a1_l10n_am", "a1_hy_translation_pack"],
+    "finance_import_only": ["a1_l10n_am_coa_reference", "a1_armsoft_import", "a1_finance_reporting_readonly", "a1_security_lockdown"],
+    "legacy_bridge": ["a1_legacy_bridge"],
+    "full_suite": [
+      "a1_base_branding",
+      "a1_l10n_am",
+      "a1_hy_translation_pack",
+      "a1_l10n_am_coa_reference",
+      "a1_armsoft_import",
+      "a1_finance_reporting_readonly",
+      "a1_legacy_bridge",
+      "a1_security_lockdown"
+    ]
+  },
+  "external_dependencies": {
+    "python_optional": ["openpyxl"],
+    "python_required_for_static_harness": [],
+    "system_optional": ["docker", "docker compose"]
+  },
+  "blocked_odoo_models_for_legacy_staging": [
+    "account.move",
+    "account.move.line",
+    "account.account",
+    "account.journal",
+    "account.tax"
+  ],
+  "acceptance_criteria": [
+    "Every A1 addon manifest parses with ast.literal_eval and declares license, version, depends, data and installable flag.",
+    "Every manifest data file exists and all XML files are well-formed.",
+    "A1 addon dependency graph has no cycles and install_order satisfies internal dependencies.",
+    "Security CSV files reference models declared in Python _name fields or TransientModel classes.",
+    "No legacy staging payload or JSON-2 contract target uses blocked accounting models.",
+    "Optional Docker harness can run Odoo 19 Community with PostgreSQL and install the full A1 suite on a disposable test DB."
+  ]
+}

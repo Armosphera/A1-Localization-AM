@@ -2,7 +2,7 @@ SHELL := /usr/bin/env bash
 PYTHON ?= python3
 ROOT := $(CURDIR)
 
-.PHONY: help test smoke pytest secrets control e2e policy release-report codex-plan package clean
+.PHONY: help test smoke pytest secrets control e2e policy release-report codex-plan package clean odoo-static odoo-install-plan odoo-install-docker odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums
 
 help:
 	@echo "A1 Suite by Odoo developer commands"
@@ -15,6 +15,15 @@ help:
 	@echo "  make codex-plan    Generate Codex task plan"
 	@echo "  make release-report Generate release gate report"
 	@echo "  make package       Build local zip release artifact"
+	@echo "  make odoo-static   Run offline Odoo addon install-readiness lint"
+	@echo "  make odoo-install-plan Generate Odoo install plan"
+	@echo "  make odoo-install-docker Run optional disposable Odoo 19 install test"
+	@echo "  make odoo-runtime-dry-run Generate runtime UAT dry-run plan"
+	@echo "  make odoo-runtime-uat Run optional disposable Odoo runtime UAT"
+	@echo "  make runtime-evidence-sample Validate sample runtime UAT evidence"
+	@echo "  make rc1-report    Generate v1.0 RC1 release gate report"
+	@echo "  make rc1-validate  Validate v1.0 RC1 control package"
+	@echo "  make rc1-checksums Build v1.0 RC1 checksum manifest"
 
 smoke:
 	bash scripts/test.sh
@@ -64,3 +73,34 @@ sprint-board:
 
 translation-report:
 	$(PYTHON) scripts/generate_translation_coverage_report.py --root addons_a1 --output docs/translation_coverage_report_generated_v0.7.md
+
+
+odoo-static:
+	$(PYTHON) scripts/static_odoo_addon_lint.py --root .
+
+odoo-install-plan:
+	$(PYTHON) scripts/generate_odoo_install_plan.py --output docs/odoo_install_plan_generated_v0.8.md
+
+odoo-install-docker:
+	$(PYTHON) scripts/run_odoo_install_harness.py --mode docker
+
+
+odoo-runtime-dry-run:
+	$(PYTHON) scripts/run_odoo_runtime_uat.py --mode dry-run --evidence-dir /tmp/a1_runtime_uat_dry_run
+
+odoo-runtime-uat:
+	$(PYTHON) scripts/run_odoo_runtime_uat.py --mode docker --evidence-dir data/evidence/runtime/$$(date +%Y%m%d_%H%M%S)
+
+runtime-evidence-sample:
+	$(PYTHON) scripts/parse_odoo_runtime_logs.py data/evidence/sample_v0.9/docker-compose.full.log --json-out /tmp/a1_runtime_log_parse_sample.json
+	$(PYTHON) scripts/validate_runtime_evidence.py data/evidence/sample_v0.9/runtime_evidence_manifest.json
+
+
+rc1-report:
+	$(PYTHON) scripts/generate_rc1_gate_report.py --output docs/release_gate_report_rc1.md
+
+rc1-validate:
+	$(PYTHON) scripts/validate_rc1_release_package.py .
+
+rc1-checksums:
+	$(PYTHON) scripts/build_rc1_checksum_manifest.py --root . --output data/release/rc1_checksum_manifest.json

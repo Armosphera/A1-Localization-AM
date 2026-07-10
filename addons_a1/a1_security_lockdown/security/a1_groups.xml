@@ -1,14 +1,19 @@
 <odoo>
+    <record id="module_category_a1_suite" model="ir.module.category">
+        <field name="name">A1 Suite</field>
+        <field name="description">A1 Suite security roles and operational controls.</field>
+        <field name="sequence">45</field>
+    </record>
     <record id="group_a1_finance_analyst" model="res.groups">
         <field name="name">A1 Finance Analyst Read-Only</field>
-        <field name="category_id" ref="base.module_category_accounting"/>
+        <field name="category_id" ref="module_category_a1_suite"/>
     </record>
     <record id="group_a1_import_operator" model="res.groups">
         <field name="name">A1 Import Operator</field>
-        <field name="category_id" ref="base.module_category_accounting"/>
+        <field name="category_id" ref="module_category_a1_suite"/>
     </record>
     <record id="group_a1_finance_admin" model="res.groups">
         <field name="name">A1 Finance Admin</field>
-        <field name="category_id" ref="base.module_category_accounting"/>
+        <field name="category_id" ref="module_category_a1_suite"/>
     </record>
 </odoo>

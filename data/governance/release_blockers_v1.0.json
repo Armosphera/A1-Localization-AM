@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "release": "1.0.0-rc1",
+  "blocker_policy": "any blocker prevents production pilot approval",
+  "blockers": [
+    {
+      "id": "BLK-001",
+      "severity": "critical",
+      "name": "Real credentials committed",
+      "signals": [
+        "real_credentials_present",
+        "secret_like_content"
+      ],
+      "required_action": "remove secret, rotate credential, rebuild artifact"
+    },
+    {
+      "id": "BLK-002",
+      "severity": "critical",
+      "name": "Odoo accounting write path enabled",
+      "signals": [
+        "accounting_write_enabled",
+        "account.move write target",
+        "manual journal posting"
+      ],
+      "required_action": "disable path, add regression test, rerun evidence"
+    },
+    {
+      "id": "BLK-003",
+      "severity": "critical",
+      "name": "Odoo Enterprise code or dependency introduced",
+      "signals": [
+        "enterprise_code_present",
+        "enterprise addon path"
+      ],
+      "required_action": "remove enterprise source and rebuild from Community/OCA/custom"
+    },
+    {
+      "id": "BLK-004",
+      "severity": "critical",
+      "name": "Legacy ERP destructive tool present",
+      "signals": [
+        "delete",
+        "update",
+        "post",
+        "approve",
+        "cancel",
+        "write"
+      ],
+      "required_action": "remove or feature-gate tool behind separate approval"
+    },
+    {
+      "id": "BLK-005",
+      "severity": "high",
+      "name": "Runtime registry failure",
+      "signals": [
+        "Traceback",
+        "Failed to load registry",
+        "Modules loading failed"
+      ],
+      "required_action": "triage Odoo runtime log, fix module, rerun runtime UAT"
+    },
+    {
+      "id": "BLK-006",
+      "severity": "high",
+      "name": "Legal RAG answer without citations",
+      "signals": [
+        "uncited legal answer",
+        "citation validator fail"
+      ],
+      "required_action": "enforce refusal or citation-backed answer"
+    },
+    {
+      "id": "BLK-007",
+      "severity": "high",
+      "name": "Unreviewed ARLIS COA promoted to production seed",
+      "signals": [
+        "review_status not approved",
+        "missing source hash"
+      ],
+      "required_action": "complete COA review workflow"
+    },
+    {
+      "id": "BLK-008",
+      "severity": "high",
+      "name": "Restore drill not completed before production pilot",
+      "signals": [
+        "restore_not_tested",
+        "missing_restore_evidence"
+      ],
+      "required_action": "perform restore drill and attach manifest"
+    }
+  ]
+}

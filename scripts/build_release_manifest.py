@@ -34,7 +34,7 @@ def iter_files(root: Path):
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--root', default='.', help='Repository root')
-    parser.add_argument('--version', default='0.3')
+    parser.add_argument('--version', default='0.9')
     parser.add_argument('--output', default='RELEASE_MANIFEST.json')
     args = parser.parse_args()
     root = Path(args.root).resolve()
