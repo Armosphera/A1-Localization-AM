@@ -1,6 +1,6 @@
 # A1 Suite by Odoo — v1.0 RC1 Release Gate Report
 
-Generated: 2026-07-10T10:45:39Z
+Generated: 2026-07-10T13:53:22Z
 Release: **1.0.0-rc1**
 
 ## Executive status
