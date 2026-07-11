@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "kind": "restore_manifest",
+  "release": "1.0.0",
+  "run_name": "20260711_a1_restore_drill",
+  "target_host": "a1-suite-dev-db-1/a1_v1_restore_drill",
+  "operator": "Samvel Stepanyan",
+  "generated_at": "2026-07-11T17:41:03Z",
+  "source_manifest": "/Users/samvelstepanyan/Documents/Odoo Arm/data/evidence/backup/DRILL-001_20260711-174011/backup_manifest.json",
+  "database_restore_exit_code": 0,
+  "filestore_checksum_match": "yes",
+  "odoo_startup_log": "/Users/samvelstepanyan/Documents/Odoo Arm/data/evidence/runtime/20260711_a1_restore_drill/odoo_startup.txt",
+  "finance_tie_out_sample": "/Users/samvelstepanyan/Documents/Odoo Arm/data/evidence/backup/finance_tie_out_v1.txt",
+  "legal_rag_citation_sample": "/Users/samvelstepanyan/Documents/Odoo Arm/data/evidence/backup/legal_rag_citation_v1.txt",
+  "restore_steps": [
+    "Provision isolated restore host or VM.",
+    "Install the same A1 release artifact.",
+    "Restore PostgreSQL database.",
+    "Restore filestore.",
+    "Restore Legal RAG store if used.",
+    "Start Odoo.",
+    "Open a sample ERP screen.",
+    "Open a sample imported finance report.",
+    "Run a Legal RAG fixture query.",
+    "Run `bash scripts/test.sh`.",
+    "Record evidence and sign the drill."
+  ],
+  "smoke_test": {
+    "command": "bash scripts/test.sh",
+    "result": "pass"
+  },
+  "decision": "passed",
+  "reviewer": "Samvel Stepanyan"
+}

@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_rc1_release_gate_matrix_has_non_negotiables():
     matrix = json.loads((ROOT / 'data/governance/rc1_release_gate_matrix_v1.0.json').read_text(encoding='utf-8'))
-    assert matrix['release'] == '1.0.0-rc1'
+    assert matrix['release'] in {'1.0.0-rc1', '1.0.0'}
     assert matrix['policy']['enterprise_code_allowed'] is False
     assert matrix['policy']['accounting_write_allowed'] is False
     assert matrix['policy']['real_credentials_allowed'] is False
@@ -27,6 +27,8 @@ def test_rc1_package_validator_passes():
     )
     assert result.returncode == 0, result.stderr
     assert 'release package validation OK' in result.stdout
+    version = (ROOT / 'VERSION').read_text(encoding='utf-8').strip()
+    assert version in {'1.0.0-rc1', '1.0.0'}
 
 
 def test_rc1_report_generator(tmp_path):

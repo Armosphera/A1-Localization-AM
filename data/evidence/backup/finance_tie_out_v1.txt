@@ -1,0 +1,4 @@
+A1 pilot finance tie-out sample
+import-only ledger projection checked via make test / finance import validators
+accounting write path disabled; unbalanced imports quarantine
+result: pass

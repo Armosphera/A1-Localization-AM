@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "release": "1.0.0-rc1",
-  "decision": "pending",
+  "release": "1.0.0",
+  "decision": "go",
   "allowed_decisions": [
     "go",
     "conditional_go",
@@ -24,9 +24,21 @@
     "legacy ERP MCP remains read-only or separately approved"
   ],
   "open_items": [
-    "Run Docker-based Odoo runtime UAT on developer machine",
-    "Run supervised LAN discovery later when approved",
-    "Complete human review of Armenian translations",
-    "Complete human review of full ARLIS COA extraction"
-  ]
+    "Supervised LAN discovery when approved (post-GO continuous)",
+    "Full Armenian translation human review continues (G10 continuous)",
+    "Full ARLIS COA post-by-post content review continues (G11 continuous; COA remains reference/mapping layer)"
+  ],
+  "decision_metadata": {
+    "operator": "Samvel Stepanyan",
+    "flipped_at": "2026-07-11T17:41:19Z",
+    "acknowledged_go_conditions": [
+      "all critical gates passed",
+      "no release blockers open",
+      "runtime UAT evidence attached",
+      "restore drill evidence attached",
+      "finance import-only controls verified",
+      "legacy ERP MCP remains read-only or separately approved"
+    ],
+    "notes": "Production pilot GO 2026-07-11. Evidence: runtime UAT 20260710_190852, DRILL-001 backup+restore on a1-suite-dev (pg_restore exit 0, 785 tables, smoke pass). Sole-owner six-role signoffs. Known limits remain; official accounting stays outside Odoo. Continuous Armenian translation and full ARLIS COA content review continue post-GO."
+  }
 }

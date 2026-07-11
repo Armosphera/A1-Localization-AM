@@ -1,0 +1,26 @@
+{
+  "site": "pilot-local-docker-a1-dev",
+  "release": "1.0.0",
+  "generated_at": "2026-07-11T17:41:03Z",
+  "components": [
+    {
+      "path": "/private/tmp/a1-v1-drill/db.dump",
+      "exists": true,
+      "sha256": "122107dbed1efd9da5c2e97c4551c50a66ae13b99181d497e5e9070e66ab2c2f",
+      "size": 10908884
+    },
+    {
+      "path": "/private/tmp/a1-v1-drill/filestore.tgz",
+      "exists": true,
+      "sha256": "1f30a97655ac9d3af1676ae7ff3809edca6e0f4101262f9b5d8a8c6b719811fd",
+      "size": 169236784
+    },
+    {
+      "path": "/private/tmp/a1-v1-drill/a1-suite-by-odoo.zip",
+      "exists": true,
+      "sha256": "fac5121601c50859e88125a38f77500332798c6e07a6150759f612e74e0a5be8",
+      "size": 576247
+    }
+  ],
+  "restore_required": true
+}

@@ -1,0 +1,28 @@
+[A1] Running v1.0 RC1 release-candidate, v0.9 runtime/UAT, v0.8 install-harness, v0.7 workbench, v0.6 governance/MCP-security, v0.5 staging validation tests
+[A1] Python syntax OK
+[A1] Multi-format finance import validator OK
+[A1] Ledger projection OK
+[A1] Legacy discovery and non-accounting staging payload checks OK
+[A1] Legal RAG fixture engine OK
+[A1] v0.7 developer workbench offline checks OK
+[A1] Codex sprint prompt generator OK
+[A1] MCP/Odoo tool policy validator OK
+[A1] v0.7 developer workbench validator OK
+[A1] Armenian module catalogs synchronized and placeholder-safe
+[A1] v0.6 control pack validator OK
+[A1] CycloneDX SBOM validator OK
+[A1] Release evidence validator OK
+[A1] CI workflow validator OK
+[A1] Source pins validator OK
+[A1] License policy validator OK
+[A1] Environment profile validator OK
+[A1] v0.8 Odoo static addon lint OK
+[A1] v0.8 Odoo install plan generator OK
+[A1] v0.9 Odoo runtime UAT dry-run + sample evidence OK
+[A1] v1.0 RC1 gate report generator OK
+[A1] v1.0 RC1 release package validator OK
+........s............................................................... [ 68%]
+.................................                                        [100%]
+No obvious committed secrets found
+[A1] MCP TypeScript tests require npm install inside each MCP package. Dependency install is skipped in offline skeleton mode.
+[A1] v1.0 RC1 release-candidate + v0.9 runtime/UAT + v0.8 install-harness + v0.7 workbench + v0.6 governance/MCP-security + v0.5 staging validation tests OK

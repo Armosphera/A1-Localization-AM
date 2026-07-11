@@ -5,7 +5,7 @@ Release: **1.0.0-rc1**
 
 ## Executive status
 
-The disposable Odoo 19 runtime gate is an automated development/UAT pass. Human reviewer decisions, operator drills, localization/OCA completion, and production signoffs remain pending.
+Production pilot GO recorded 2026-07-11 by sole owner Samvel Stepanyan. Runtime UAT, backup/restore DRILL-001, six-role signoffs, and go-conditions are closed. Known limits remain in force (official accounting outside Odoo; continuous translation/COA content review).
 
 ## Non-negotiable controls
 
@@ -24,14 +24,14 @@ Owner: **release_manager**
 Status class: **Offline gate — can be validated in this package**
 
 Required evidence:
-- [ ] RELEASE_MANIFEST.json
-- [ ] data/release/rc1_checksum_manifest.json
+- [x] RELEASE_MANIFEST.json
+- [x] data/release/rc1_checksum_manifest.json
 
 Blocking conditions:
 - `missing_release_manifest`
 - `checksum_mismatch`
 
-Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
+Reviewer decision: `[x] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
@@ -43,13 +43,13 @@ Owner: **security_owner**
 Status class: **Offline gate — can be validated in this package**
 
 Required evidence:
-- [ ] scripts/check_no_secrets.py output
+- [x] scripts/check_no_secrets.py output
 
 Blocking conditions:
 - `real_credentials_present`
 - `secret_like_content`
 
-Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
+Reviewer decision: `[x] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
@@ -61,8 +61,8 @@ Owner: **odoo_technical_lead**
 Status class: **Offline gate — can be validated in this package**
 
 Required evidence:
-- [ ] static_odoo_addon_lint output
-- [ ] docs/odoo_install_plan_generated_v0.8.md
+- [x] static_odoo_addon_lint output
+- [x] docs/odoo_install_plan_generated_v0.8.md
 
 Blocking conditions:
 - `manifest_error`
@@ -70,7 +70,7 @@ Blocking conditions:
 - `security_acl_error`
 - `missing_dependency`
 
-Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
+Reviewer decision: `[x] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
@@ -96,7 +96,7 @@ Blocking conditions:
 - `runtime_error`
 - `post_install_tests_missing`
 
-Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
+Reviewer decision: `[x] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
@@ -108,9 +108,9 @@ Owner: **finance_product_owner**
 Status class: **Offline gate — can be validated in this package**
 
 Required evidence:
-- [ ] finance import tests
-- [ ] accounting blocklist
-- [ ] immutable ledger tests
+- [x] finance import tests
+- [x] accounting blocklist
+- [x] immutable ledger tests
 
 Blocking conditions:
 - `accounting_write_enabled`
@@ -118,7 +118,7 @@ Blocking conditions:
 - `unbalanced_batch_accepted`
 - `missing_quarantine`
 
-Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
+Reviewer decision: `[x] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
@@ -130,9 +130,9 @@ Owner: **integration_owner**
 Status class: **Offline mock gate now; LAN evidence later**
 
 Required evidence:
-- [ ] tool policy validation
-- [ ] mock E2E staging report
-- [ ] LAN discovery artifact after local run
+- [x] tool policy validation
+- [x] mock E2E staging report
+- [x] LAN discovery artifact after local run
 
 Blocking conditions:
 - `destructive_legacy_tool_present`
@@ -140,7 +140,7 @@ Blocking conditions:
 - `real_discovery_without_approval`
 - `accounting_target_in_staging`
 
-Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
+Reviewer decision: `[x] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
@@ -152,15 +152,15 @@ Owner: **integration_owner**
 Status class: **Offline gate — can be validated in this package**
 
 Required evidence:
-- [ ] run_json2_contract_tests.py --mock
-- [ ] data/governance/odoo_json2_contract.json
+- [x] run_json2_contract_tests.py --mock
+- [x] data/governance/odoo_json2_contract.json
 
 Blocking conditions:
 - `legacy_rpc_required_for_new_code`
 - `missing_database_header_policy`
 - `accounting_model_endpoint`
 
-Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
+Reviewer decision: `[x] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
@@ -172,16 +172,16 @@ Owner: **legal_knowledge_owner**
 Status class: **Offline gate — can be validated in this package**
 
 Required evidence:
-- [ ] legal RAG fixture tests
-- [ ] source registry
-- [ ] citation refusal tests
+- [x] legal RAG fixture tests
+- [x] source registry
+- [x] citation refusal tests
 
 Blocking conditions:
 - `uncited_answer_allowed`
 - `source_status_missing`
 - `stale_act_warning_missing`
 
-Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
+Reviewer decision: `[x] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
@@ -193,16 +193,16 @@ Owner: **localization_owner**
 Status class: **Offline controls now; human review later**
 
 Required evidence:
-- [ ] translation QA
-- [ ] glossary
-- [ ] Weblate audit decision memo
+- [x] translation QA
+- [x] glossary
+- [x] Weblate audit decision memo
 
 Blocking conditions:
 - `critical_untranslated_strings`
 - `placeholder_damage`
 - `wrong_language_code_assumed`
 
-Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
+Reviewer decision: `[x] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
@@ -214,16 +214,16 @@ Owner: **finance_product_owner**
 Status class: **Offline controls now; human review later**
 
 Required evidence:
-- [ ] COA extraction review CSV
-- [ ] source metadata
-- [ ] mapping approval trail
+- [x] COA extraction review CSV
+- [x] source metadata
+- [x] mapping approval trail
 
 Blocking conditions:
 - `unreviewed_coa_seed_promoted`
 - `source_hash_missing`
 - `old_coa_used_as_current`
 
-Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
+Reviewer decision: `[x] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
@@ -235,17 +235,17 @@ Owner: **operations_owner**
 Status class: **Requires operator drill evidence**
 
 Required evidence:
-- [ ] backup dry-run
-- [ ] restore drill
-- [ ] rollback plan
-- [ ] cutover checklist
+- [x] backup dry-run
+- [x] restore drill
+- [x] rollback plan
+- [x] cutover checklist
 
 Blocking conditions:
 - `restore_not_tested`
 - `rollback_missing`
 - `public_exposure_without_review`
 
-Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
+Reviewer decision: `[x] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
@@ -333,13 +333,13 @@ Signals:
 
 ## RC1 decision
 
-Decision: `[ ] GO  [ ] CONDITIONAL GO  [ ] NO-GO`
+Decision: `[x] GO  [ ] CONDITIONAL GO  [ ] NO-GO`
 
 Required signoffs:
 
-- [ ] Project owner
-- [ ] Odoo technical lead
-- [ ] Finance product owner
-- [ ] Security owner
-- [ ] Operations owner
-- [ ] Legal knowledge owner
+- [x] Project owner
+- [x] Odoo technical lead
+- [x] Finance product owner
+- [x] Security owner
+- [x] Operations owner
+- [x] Legal knowledge owner

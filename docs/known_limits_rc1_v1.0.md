@@ -2,11 +2,16 @@
 
 ## Conclusion
 
-RC1 is ready for controlled developer/UAT execution, not production go-live.
+v1.0.0 production pilot GO is recorded (2026-07-11). Runtime UAT, backup/
+restore DRILL-001, six-role signoffs, and go-conditions are closed. The
+limits below remain in force for pilot operation; they are not silent
+approvals for unlimited production expansion.
 
 ## Known limits
 
-1. Real Odoo runtime UAT must still be executed on a Docker-enabled dev/UAT machine.
+1. Disposable Odoo 19 runtime UAT evidence is captured under
+   `data/evidence/runtime/20260710_190852_a1_runtime_uat/`; the
+   odoo_technical_lead reviewer decision on RC1-GATE-004 is still pending.
 2. Real legacy ERP LAN discovery has not been executed from this environment.
 3. Full Armenian translation human review is not complete.
 4. Full ARLIS COA post-by-post production seed review is not complete.

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "release": "1.0.0-rc1",
+  "release": "1.0.0",
   "blocker_policy": "any blocker prevents production pilot approval",
   "blockers": [
     {

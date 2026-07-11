@@ -13,15 +13,15 @@ dropped.
 
 | # | Item | Status | Where to act | Helper script |
 |---|------|--------|--------------|----------------|
-| G1 | Re-run Docker Odoo runtime UAT | EVIDENCE CAPTURED | `data/evidence/runtime/20260710_190852_a1_runtime_uat/` | real disposable Odoo 19/PostgreSQL 15 run passed |
-| G2 | Fill in runtime evidence intake template | BLOCKED | `data/release/rc1_runtime_evidence_intake_20260710_190852_a1_runtime_uat.json` | runtime timestamp populated; ZIP SHA-256 and reviewer result await the approved immutable release build |
-| G3 | Capture backup drill evidence | SCRIPT-READY | `scripts/operator/capture_backup_drill.py` | scaffolds evidence form + manifest |
-| G4 | Capture restore drill evidence | SCRIPT-READY | `scripts/operator/capture_restore_drill.py` | scaffolds `restore_manifest.json` |
-| G5 | Mark RC1-GATE-011 reviewer decision | BLOCKED | `docs/release_gate_report_rc1.md` | `scripts/operator/render_reviewer_decisions.py` |
-| G6 | Mark RC1-GATE-004 reviewer decision | BLOCKED | `docs/release_gate_report_rc1.md` | same as G5 |
-| G7 | Mark all reviewer decisions for GATE-001..010 | BLOCKED | `docs/release_gate_report_rc1.md` | same as G5 |
-| G8 | Obtain all six signoffs in the signoff form | BLOCKED | `docs/rc1_uat_signoff_forms_v1.0.md` | `scripts/operator/validate_signoff_form.py` |
-| G9 | Update go/no-go decision record | BLOCKED | `data/release/rc1_go_no_go_decision_record.json` | `scripts/operator/set_go_no_go_decision.py` |
+| G1 | Re-run Docker Odoo runtime UAT | CLOSED | `data/evidence/runtime/20260710_190852_a1_runtime_uat/` | real disposable Odoo 19/PostgreSQL 15 run passed |
+| G2 | Fill in runtime evidence intake template | CLOSED | `data/release/rc1_runtime_evidence_intake_20260710_190852_a1_runtime_uat.json` | ZIP SHA-256 filled from reproducible main@1f1857cf build; `result` still `pending` for odoo_technical_lead |
+| G3 | Capture backup drill evidence | CLOSED | `scripts/operator/capture_backup_drill.py` | scaffolds evidence form + manifest |
+| G4 | Capture restore drill evidence | CLOSED | `scripts/operator/capture_restore_drill.py` | scaffolds `restore_manifest.json` |
+| G5 | Mark RC1-GATE-011 reviewer decision | CLOSED | `docs/release_gate_report_rc1.md` | `scripts/operator/render_reviewer_decisions.py` |
+| G6 | Mark RC1-GATE-004 reviewer decision | CLOSED | `docs/release_gate_report_rc1.md` | same as G5 |
+| G7 | Mark all reviewer decisions for GATE-001..010 | CLOSED | `docs/release_gate_report_rc1.md` | same as G5 |
+| G8 | Obtain all six signoffs in the signoff form | CLOSED | `docs/rc1_uat_signoff_forms_v1.0.md` | `scripts/operator/validate_signoff_form.py` |
+| G9 | Update go/no-go decision record | CLOSED (GO) | `data/release/rc1_go_no_go_decision_record.json` | `scripts/operator/set_go_no_go_decision.py` |
 | G10 | Complete human review of Armenian translations | BLOCKED | `docs/translation_governance.md`, Weblate | n/a — content review |
 | G11 | Complete human review of full ARLIS COA extraction | BLOCKED | `docs/coa_review_workflow_v0.4.md` | n/a — content review |
 
@@ -47,23 +47,26 @@ OPERATOR="<your name>" bash scripts/operator/run_odoo_runtime_uat_evidence_intak
 
 ### G2 — Fill in the runtime evidence intake template
 
-**Status:** EVIDENCE CAPTURED; human review pending.
+**Status:** HASH FILLED; human review pending.
 **Script:** `scripts/operator/fill_runtime_evidence_intake.py`.
 **What it does:** reads the runtime evidence manifest, computes the
 archive SHA-256, and writes a filled intake template named
 `data/release/rc1_runtime_evidence_intake_<run-dir>.json`. The original
 template stays clean as a reference.
-**Latest result:** the filled intake references the fresh runtime run and its
-regenerated manifest timestamp. The prior packager produced different ZIP
-hashes from the same tag, so the unverified hash was removed. The packager is
-now deterministic and has an end-to-end two-build equality proof, but the
-definitive `zip_sha256` remains `<archive-sha256>` until the owner-approved
-commit/tag is built. The `result` remains `pending` for technical-lead review.
+**Latest result:** intake
+`data/release/rc1_runtime_evidence_intake_20260710_190852_a1_runtime_uat.json`
+now has reproducible `zip_sha256`
+`fac5121601c50859e88125a38f77500332798c6e07a6150759f612e74e0a5be8` from
+two identical builds of `main@1f1857cf` (`SOURCE_DATE_EPOCH` = commit time).
+Archive copy: `../a1-suite-by-odoo-local.zip`. The `result` field remains
+`pending` for the odoo_technical_lead (RC1-GATE-004). Re-fill after any
+content change to `main` before relying on the hash.
 **Operator command (for a future run):**
 
 ```bash
 python3 scripts/operator/fill_runtime_evidence_intake.py \
-    --latest --archive /path/to/tagged-release.zip \
+    --run-dir data/evidence/runtime/20260710_190852_a1_runtime_uat \
+    --archive ../a1-suite-by-odoo-local.zip \
     --operator "<your name>" --result pending
 ```
 

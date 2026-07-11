@@ -1,5 +1,98 @@
 # A1 Suite by Odoo — Model Transfer Handoff
 
+## Final v1.0.0 production pilot GO — 2026-07-11 21:50 Asia/Yerevan
+
+**Decision: GO** (production pilot). Recorded by sole owner Samvel Stepanyan.
+
+| Item | Value |
+|------|--------|
+| VERSION | `1.0.0` |
+| Decision | `go` in `data/release/rc1_go_no_go_decision_record.json` |
+| Signoffs | all six roles closed in `docs/rc1_uat_signoff_forms_v1.0.md` |
+| Runtime UAT | `data/evidence/runtime/20260710_190852_a1_runtime_uat/` (exit 0) |
+| Backup drill | `data/evidence/backup/DRILL-001_20260711-174011/` |
+| Restore drill | `data/evidence/runtime/20260711_a1_restore_drill/` (`pg_restore` exit 0, 785 tables, smoke pass) |
+| Final ZIP | `../a1-suite-by-odoo-v1.0.0.zip` |
+| ZIP SHA-256 | see `data/release/rc1_runtime_evidence_intake_20260710_190852_a1_runtime_uat.json` |
+| Tag target | annotated `v1.0.0` on the GO commit (after local commit) |
+
+Known limits remain in force (`docs/known_limits_rc1_v1.0.md`). Official accounting
+stays outside Odoo. Continuous translation/COA content review continues post-GO.
+Large dump/filestore binaries stay under `/tmp/a1-v1-drill/` (hashes in backup
+manifest); they are not committed.
+
+## Continuation — 2026-07-11 21:40 Asia/Yerevan
+
+Picked up after closeout. Verified live state and advanced the next
+automatable RC1 items. Superseded by the final GO section above.
+
+### Verified live state
+
+| Item | Value |
+|------|--------|
+| Branch | `main` (clean before this continuation; dirty with G2/review pack below) |
+| HEAD | `1f1857cf` — docs(handoff): record merged and pushed rc1 state |
+| Remote | `origin` → `https://github.com/Armosphera/A1-Suite-by-Odoo.git` |
+| Divergence | `origin/main...main` = `0 0` |
+| Tags | `v0.2.0` … `v0.7.0`, `v1.0.0-rc1` (no stale `v1.0.0` / `v1.1.0`) |
+| Gates | `make test` green; `make rc1-validate` green; `make secrets` green |
+| Docker | available |
+
+D/E remote reconcile, merge, push, and RC1 tag push are **done**. Do not
+re-open the pension-am origin story; `legacy-origin` preserves it.
+
+### Advanced this session
+
+1. **G2 ZIP hash filled** from a reproducible two-build of clean
+   `main@1f1857cf` (`SOURCE_DATE_EPOCH` = commit time). Identical SHA-256:
+   `fac5121601c50859e88125a38f77500332798c6e07a6150759f612e74e0a5be8`.
+   Archive: `../a1-suite-by-odoo-local.zip` (sibling of the repo).
+   Intake:
+   `data/release/rc1_runtime_evidence_intake_20260710_190852_a1_runtime_uat.json`
+   — `result` still `pending` (human reviewer).
+2. **G5–G7 reviewer pack generated:**
+   `docs/rc1_reviewer_decisions_template.md` (11 gates).
+3. **Docs aligned with reality:** gap runbook G2, known limits §1,
+   go/no-go `open_items` (runtime UAT no longer listed as “not run”).
+4. **G8 probe:** all six signoff roles still open
+   (`validate_signoff_form.py` exit 1).
+
+### Still blocked on humans (cannot script judgment)
+
+| ID | Owner | Action |
+|----|-------|--------|
+| G3/G4 | operations_owner | Real backup + restore drills with host evidence |
+| G5–G7 | named gate owners | Fill reviewer template → merge into gate report |
+| G8 | six role owners | Sign `docs/rc1_uat_signoff_forms_v1.0.md` |
+| G9 | project_owner | `set_go_no_go_decision.py` after G8 |
+| G10 | localization_owner | Armenian translation review (Weblate) |
+| G11 | finance_product_owner | ARLIS COA post-by-post review |
+| T4 | release_manager | Cut annotated `v1.0.0` **only after** GO / CONDITIONAL GO |
+| T5 | verifier | Final package + checksum regen on the immutable tag tip |
+
+### Recommended owner next move
+
+1. Assign the six signoff roles (or self-sign if single-owner pilot).
+2. Odoo technical lead: review runtime evidence + intake hash →
+   RC1-GATE-004 pass/conditional/fail.
+3. Operations: run G3/G4 on a real backup host when ready.
+4. Do **not** cut `v1.0.0` or claim production GO until G8+G9 close.
+5. After GO: bump `VERSION` → regen checksums/package on that commit →
+   annotated `v1.0.0` → owner push.
+
+### Uncommitted work from this continuation (owner review before commit)
+
+```text
+ M data/release/rc1_go_no_go_decision_record.json
+ M data/release/rc1_runtime_evidence_intake_20260710_190852_a1_runtime_uat.json
+ M docs/known_limits_rc1_v1.0.md
+ M docs/rc1_gap_closure_runbook.md
+ M docs/MODEL_TRANSFER_HANDOFF.md
+?? docs/rc1_reviewer_decisions_template.md
+```
+
+Suggested commit (not created): `docs(rc1): fill G2 intake hash and reviewer pack`.
+
 ## Closeout — 2026-07-11 19:40 Asia/Yerevan
 
 - Owner approved commit, merge, push, cleanup, and closeout.

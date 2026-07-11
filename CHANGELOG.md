@@ -2,17 +2,11 @@
 
 ## Unreleased
 
-- Hardened RC1 operator handoff tooling: exact-root path handling, deterministic runtime evidence selection, fail-closed backup/restore capture, strict six-role signoff parsing, and no go/no-go force bypass. Added focused regression coverage and captured a fresh disposable Odoo 19/PostgreSQL 15 runtime pass while leaving every human reviewer decision pending.
-- Made all-files pre-commit reproducible by fixing generator whitespace/final-newline output and normalizing the historical files covered by the pinned hooks.
-- Made release packages reproducible: manifest and ZIP timestamps now derive from `SOURCE_DATE_EPOCH` or the checked-out Git commit, ZIP metadata is canonical, and focused tests prove byte-identical archives across source-mtime changes.
-- Added and runtime-tested the Armenian `hy_AM` locale, with canonical ISO/gettext code `hy`, Armenian date/number formats, and deterministic installation before dependent A1 modules.
-- Replaced the ineffective aggregate translation placeholders with six module-owned `hy.po` catalogs generated from one controlled 217-term Armenian memory; 285 A1 catalog entries now pass exact POT parity, Unicode/multiline parsing, empty/fuzzy, and placeholder gates. Odoo core/OCA coverage and Armenian accountant review remain separate production requirements.
-- Repaired the disposable Odoo 19 runtime UAT network, narrowed execution to the A1 post-install tag, hardened interrupt cleanup, and taught the evidence parser to recognize Odoo 19 module/test logs without treating upstream docutils noise as a registry failure.
-- Fixed Odoo 19 install compatibility for the Armenian COA seed CSV, A1 security privileges, and model constraints; static add-on lint now rejects each obsolete pattern before Docker UAT.
-- Made unbalanced or malformed Armenian accounting imports persist as quarantined batches with blocking evidence instead of rolling back the quarantine transaction, while keeping reporting-ledger import unavailable until validation succeeds.
-- Attached a passing synthetic Odoo 19 runtime evidence set under `data/evidence/runtime/20260710_a1_module_baseline/` and surfaced it as an automated development/UAT pass in RC1 Gate 004 without setting reviewer or production decisions.
+## v1.0.0 — Production pilot GO
 
-No live legacy ERP connection, private accounting data, Odoo Enterprise code, accounting posting, production deployment, staging, or commit was performed.
+Final release after RC1 control pack. Decision **GO** recorded 2026-07-11 (sole-owner six-role signoffs). Runtime UAT evidence, DRILL-001 backup/restore on pilot Docker (`a1_dev` → isolated restore DB, exit 0, smoke pass), reproducible ZIP packaging, and release-control validator updates for final `1.0.0`.
+
+Known limits remain: official accounting outside Odoo; continuous Armenian translation and full ARLIS COA content review; no public MCP exposure; no Enterprise.
 
 ## v1.0 RC1 — Release Candidate Control Pack
 

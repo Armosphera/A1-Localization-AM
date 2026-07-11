@@ -2,7 +2,7 @@
 
 ## Conclusion
 
-Production cutover is blocked until RC1 runtime evidence, restore drill evidence and business signoffs are attached. The cutover process must be treated as a controlled pilot, not a silent replacement of the existing ERP/accounting landscape.
+v1.0.0 production pilot GO is recorded with runtime UAT, restore-drill evidence, and six-role signoffs attached. Cutover remains a controlled pilot: official accounting stays outside Odoo/A1; do not treat pilot enablement as a silent replacement of the existing ERP/accounting landscape.
 
 ## Cutover phases
 

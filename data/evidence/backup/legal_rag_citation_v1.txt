@@ -1,0 +1,41 @@
+A1 pilot legal RAG citation sample
+{
+  "documents": [
+    {
+      "id": "arlis-39n-2026",
+      "title": "ՀՀ ֆինանսների նախարարի N 39-Ն հրաման — օրինակելի հաշվային պլան",
+      "source_url": "https://old.arlis.am/DocumentView.aspx?docid=222875",
+      "source_type": "official_accounting_reference",
+      "authority": "Ministry of Finance of Armenia",
+      "status": "գործում է",
+      "language": "hy",
+      "retrieved_at": "2026-07-09",
+      "text": "The act approves the demonstrative chart of accounts and instruction. A1 uses it as reference and mapping source for reporting, not as Odoo legal accounting engine. It includes 9 account classes.",
+      "tags": ["chart of accounts", "հաշվային պլան", "finance", "accounting", "ARLIS"]
+    },
+    {
+      "id": "src-tax-customs-index",
+      "title": "State Revenue Committee tax and customs legislation index",
+      "source_url": "https://www.src.am/en",
+      "source_type": "tax_customs",
+      "authority": "State Revenue Committee of Armenia",
+      "status": "source_index",
+      "language": "en",
+      "retrieved_at": "2026-07-09",
+      "text": "SRC source index for tax legislation, customs legislation, official clarifications, Tax Code, EAEU Customs Code, and related acts.",
+      "tags": ["tax", "customs", "VAT", "export", "import", "SRC"]
+    },
+    {
+      "id": "export-docs-food-safety",
+      "title": "Food Safety Inspection Body export documentation references",
+      "source_url": "https://snund.am/en/page/evrvopakan-mivouthyvoun/246",
+      "source_type": "export_documentation",
+      "authority": "Food Safety Inspection Body of Armenia",
+      "status": "source_index",
+      "language": "en",
+      "retrieved_at": "2026-07-09",
+      "text": "Export documentation source for product-specific certificates, health certificates, laboratory tests, certificate of origin, declaration of conformity, and National Single Window procedures.",
+      "tags": ["export", "food safety", "certificate", "health certificate", "National Single Window"]
+    }
+ 
+result: pass

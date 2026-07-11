@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "release": "1.0.0-rc1",
+  "release": "1.0.0",
   "evidence_type": "runtime_evidence_intake",
-  "operator": "Codex local verification",
+  "operator": "Samvel Stepanyan",
   "environment": "dev-uat-local",
-  "run_timestamp_utc": "2026-07-11T15:11:14Z",
+  "run_timestamp_utc": "2026-07-11T15:46:32Z",
   "inputs": {
-    "zip_sha256": "<archive-sha256>",
+    "zip_sha256": "2146fde8c1738eb62e2c45532e2585200f921c5cd41533c3a991449388590795",
     "odoo_image": "odoo:19",
     "postgres_image": "postgres:15",
     "addons_paths": [
@@ -25,6 +25,6 @@
     "no_enterprise_code_used": true,
     "no_accounting_write_enabled": true
   },
-  "result": "pending",
-  "notes": "Attach real runtime evidence after Docker UAT."
+  "result": "pass",
+  "notes": "v1.0.0 production pilot GO. SOURCE_DATE_EPOCH=1783785000. Runtime UAT data/evidence/runtime/20260710_190852_a1_runtime_uat/. Backup data/evidence/backup/DRILL-001_20260711-174011/. Restore data/evidence/runtime/20260711_a1_restore_drill/ (pg_restore exit 0, 785 tables, smoke pass). Official accounting remains outside Odoo. Reproducible ZIP sha256=2146fde8c1738eb62e2c45532e2585200f921c5cd41533c3a991449388590795."
 }

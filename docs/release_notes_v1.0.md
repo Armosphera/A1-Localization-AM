@@ -1,27 +1,41 @@
-# A1 Suite by Odoo — Release Notes v1.0 RC1
+# A1 Suite by Odoo — Release Notes v1.0.0
 
 ## Conclusion
 
-v1.0 RC1 is a controlled release-candidate package for developer/UAT execution. It consolidates architecture, import-only finance, Armenian localization governance, ARLIS COA reference governance, MCP safety, Legal RAG citation governance, Odoo runtime UAT harness and release controls.
+**v1.0.0** is the first final release of A1 Suite by Odoo for **production pilot** operation under known limits. Production pilot GO was recorded on 2026-07-11 by project owner Samvel Stepanyan after RC1 evidence closure.
+
+## Decision
+
+- Decision: **GO** (production pilot)
+- Decision record: `data/release/rc1_go_no_go_decision_record.json`
+- Signoffs: `docs/rc1_uat_signoff_forms_v1.0.md` (six roles, sole-owner pilot)
+- Runtime UAT: `data/evidence/runtime/20260710_190852_a1_runtime_uat/`
+- Backup drill: `data/evidence/backup/DRILL-001_20260711-174011/`
+- Restore drill: `data/evidence/runtime/20260711_a1_restore_drill/`
 
 ## Highlights
 
-- Added RC1 release gate matrix.
-- Added release blocker catalog.
-- Added GO / CONDITIONAL GO / NO-GO decision record.
-- Added production cutover runbook.
-- Added RC1 UAT signoff forms.
-- Added operator quickstart.
-- Added developer handoff guide.
-- Added RC1 validation script and gate report generator.
-- Preserved all finance import-only restrictions.
-- Preserved MCP local-first safety model.
-- Preserved Legal RAG citation-required behavior.
+- Odoo 19 Community + A1 custom modules + pinned OCA path only (no Enterprise).
+- Import-only finance reporting; Armenian accounting never posted into Odoo.
+- Disposable Odoo 19 runtime UAT evidence with all four runtime checks true.
+- Real pilot backup + restore drill (pg_dump `a1_dev` → isolated restore DB, 785 tables, smoke pass).
+- MCP local-first / read-only legacy discovery defaults preserved.
+- Legal RAG citation-required policy preserved.
+- Reproducible release ZIP packaging (`SOURCE_DATE_EPOCH` / Git commit time).
+
+## Known limits still in force
+
+See `docs/known_limits_rc1_v1.0.md`. Notably:
+
+- Full Armenian translation human review continues post-GO.
+- Full ARLIS COA post-by-post production seed review continues; COA remains reference/mapping.
+- Real legacy ERP LAN discovery is not part of this release gate.
+- Public internet exposure is not approved.
+- Official accounting system remains outside A1/Odoo.
 
 ## Not included
 
-- No real legacy ERP connection.
-- No real credentials.
-- No production go-live approval.
 - No Odoo Enterprise code.
-- No Odoo accounting write workflow.
+- No Odoo accounting write/posting workflow.
+- No real credentials in the repository.
+- No public MCP exposure.
