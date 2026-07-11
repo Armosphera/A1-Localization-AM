@@ -1,0 +1,74 @@
+# AGENTS.md
+
+A1 Suite by Odoo — Armenian on-premise ERP distribution based on Odoo 19
+Community, OCA-compatible extensions, A1 custom modules, Armenian
+localization, import-only finance reporting, a local legacy-ERP MCP bridge,
+and a separate Armenian legal RAG MCP. See `README.md` for the full
+non-negotiable constraints (no Odoo Enterprise, finance is import-only, real
+secrets never committed, MCP services stay local, etc.).
+
+## Setup commands
+
+- Copy env template:        `cp .env.example .env`
+- Install Python deps:      `pip install -r requirements.txt` (and `pip install -e .` for the libs in `libs/`)
+- Smoke / governance tests: `make test`   (runs `bash scripts/test.sh` + `make policy` + `make e2e`)
+- Python unit tests:        `make pytest` (also run by `scripts/test.sh` when pytest is installed)
+- Release-candidate gate:   `make rc1-validate`
+- Build local release zip:  `make package`
+- Bring up local stack:     `docker compose up -d` (Odoo 19 + Postgres 15; dev only)
+
+## Project layout
+
+- `addons_a1/`     — A1 custom Odoo 19 modules (l10n_am, finance reporting, legacy bridge, security lockdown, translation pack, Armsoft import, base branding, COA reference).
+- `addons_oca/`    — pinned OCA repositories; do not add unpinned OCA code.
+- `libs/`          — standalone Python libraries (`a1_finance_import`, `a1_legacy_discovery`) consumed by scripts and addons.
+- `mcp/`           — local MCP services: `a1-legacy-erp-mcp`, `a1-legal-rag-mcp` (default transport `stdio`, bind `127.0.0.1`).
+- `rag/`           — Armenian legal RAG schemas, ingestion, fixtures, sources.
+- `scripts/`       — build, test, validation, governance, import, SBOM, and E2E helpers (one file per concern).
+- `tests/`         — pytest fixtures and offline acceptance tests.
+- `data/`          — governance matrices, UAT scenarios, evidence samples, intake templates; never live customer data.
+- `docs/`          — architecture, ADRs, runbooks, sprint plans, RC1 signoff and gate reports.
+- `packaging/`     — deployment templates (nginx, systemd, backup, postgres, Odoo runtime UAT).
+- `bom/`, `tools/`, `prompts/`, `council/`, `clients/`, `integrations/`, `secrets/`, `private/` — supporting scaffolding.
+- `RELEASE_MANIFEST.json`, `CHANGELOG.md`, `VERSION`, `Makefile`, `pyproject.toml`, `.pre-commit-config.yaml` — repo-level governance.
+
+## Code style
+
+- Python 3.10+ (`pyproject.toml` `requires-python = ">=3.10"`).
+- Ruff: `line-length = 120`, target `py310`, rules `E, F, I, UP, B, SIM` (E501 ignored). Excludes `odoo`, `addons_oca`, `node_modules`, `dist`.
+- Mypy: `python_version = "3.10"`, `ignore_missing_imports = true`.
+- Odoo module layout: `__manifest__.py`, `__init__.py`, `models/`, `views/`, `security/`, `i18n/`, `tests/`.
+- Never hand-edit generated artifacts under `data/evidence/`, `bom/`, or `docs/*_generated.*` — regenerate via the matching script.
+- Odoo Enterprise source code, AGPL-Enterprise features, and any non-Community code are forbidden.
+
+## Testing instructions
+
+- Default gate: `make test` (smoke + policy + offline mock E2E). Runs entirely offline.
+- Heavy gates: `make rc1-validate`, `make odoo-static`, `make odoo-runtime-uat` (Docker), `make e2e` (mock JSON-2).
+- Python unit tests: `make pytest` or `pytest -q` from the repo root. Pytest config sets `pythonpath` to `libs/a1_finance_import` and `libs/a1_legacy_discovery`.
+- Add unit tests under `tests/` for any new Python behavior; add Odoo post-install tests under the relevant `addons_a1/<module>/tests/`.
+- `scripts/test.sh` runs its focused pytest list whenever pytest is installed; `make pytest` runs the complete test suite explicitly.
+- No live legacy ERP, real Armenian accounting data, or production deployment in any test path. `LEGACY_ERP_ADAPTER=mock`, `LEGACY_ERP_REAL_DISCOVERY_APPROVED=false`, `A1_FINANCE_IMPORT_APPROVED=false` are the default posture.
+
+## PR & commit conventions
+
+- Default branch: `main`. Feature branches: `feature/<scope>` (current example: `feature/rc1-handoff-gap-closure`).
+- Commit style follows existing log: `feat(...):`, `fix(...):`, `docs(...):`, `chore(...):`, `refactor(...):`. Mirror the wording of recent commits in `git log --oneline`.
+- Every release layer (v0.5 → v0.6 → v0.7 → v0.8 → v0.9 → v1.0 RC1) gets its own section in `CHANGELOG.md` plus a tag and matching `RELEASE_MANIFEST.json` regenerator run.
+- Release manifest is rebuilt via `make package`; checksum manifest via `make rc1-checksums`. Both MUST be regenerated from the tagged commit, not the working tree.
+- Do not push directly to `main`; open a PR. CI runs `.github/workflows/ci.yml` (ruff / pytest / policy / RC1 validate).
+- Pre-commit (`pre-commit run --all-files`) must pass before push.
+
+## Security
+
+- Never commit real secrets. `.env` is in `.gitignore`; `.env.example` only contains `change_me` placeholders. `make secrets` (or `python3 scripts/check_no_secrets.py .`) MUST stay green.
+- MCP services default to `MCP_TRANSPORT=stdio` and `A1_MCP_BIND_HOST=127.0.0.1`. `A1_MCP_NETWORK_EXPOSED=false` is the only safe default. Setting it to `true` requires a written operator approval recorded in the audit log.
+- `A1_ROLE=viewer` is the only safe default for MCP. `operator` unlocks staging tools but is still gated by `ODOO_STAGING_ENABLED`, `A1_STAGING_APPLY_APPROVED`, and `A1_FINANCE_IMPORT_APPROVED`.
+- Armenian accounting is **never** mirrored into Odoo accounting models — finance imports are quarantined, not posted. The accounting blocklist lives in `data/governance/accounting_blocklist.json` and is enforced by `scripts/validate_tool_policy.py`.
+- Legacy ERP discovery is read-only by default; `LEGACY_ERP_BROWSER_AUTOMATION_ENABLED=false` and `LEGACY_ERP_WRITE_TOOLS_ENABLED=false` must hold unless an explicit operator approval note exists.
+- Public network exposure of any local service is forbidden; production deployment requires TLS, reverse proxy, backups, and the `docs/production_cutover_runbook_v1.0.md` checklist.
+
+## Layout reminders
+
+- This file (`AGENTS.md`) is for every AI coding agent that opens the repo (OpenCode, Codex, Cursor, Aider, Devin, Gemini CLI, Mavis, …). Do not inject vendor-specific sections.
+- The Mavis multi-agent team lives in `.harness/` (orchestrator at `.harness/agent.md`, reins under `.harness/reins/`). It is one consumer of `AGENTS.md`, not the only one.
