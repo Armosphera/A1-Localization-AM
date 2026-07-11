@@ -12,19 +12,26 @@
   and general rein identities/frontmatter are structurally valid. Root
   `AGENTS.md` was corrected to match the current pytest behavior.
 - `CHANGELOG.md` now records the operator-safety and pre-commit work.
-- Final gates remain green: `make test` (103 passed, 1 skipped),
+- Final gates remain green: `make test` (104 passed, 1 skipped),
   `make rc1-validate`, `make secrets`, `make odoo-static`, pre-commit,
   scoped Ruff, Python compile, shell syntax, and `git diff --check`.
-- Nothing is staged or committed. The checksum manifest is still intentionally
-  stale for `docs/release_gate_report_rc1.md`; regenerate it only after an
-  owner-approved immutable commit/tag exists. The fresh remote URL and human
-  reviewer/signoff actions remain external blockers.
+- Owner-approved commits now exist for RC1 hardening (`5122b4d1`), baseline
+  normalization (`a3c64369`), and the shared harness (`17d51eb8`). The checksum
+  manifest in the source tree remains intentionally stale; regenerate it in
+  the release worktree after the final immutable tag exists. The fresh remote
+  URL and human reviewer/signoff actions remain external blockers.
 - A same-tag rebuild exposed nondeterministic package timestamps. The release
   manifest and ZIP builders now derive time from `SOURCE_DATE_EPOCH` or the Git
   commit and emit fixed ZIP metadata; focused tests and an isolated two-build
   proof produced byte-identical archives. This fix is uncommitted, so the
   current runtime intake deliberately holds `<archive-sha256>` until the
   owner-approved immutable release build exists.
+- The full isolated release sequence (`rc1-report`, `rc1-checksums`, `package`)
+  was executed twice with the final generator changes and produced identical
+  archive SHA-256 values:
+  `858e9b02a6cfe0f4e49718607441c9a820d67417470570b80207be8496df2c1b`.
+  Ordinary `make test` now renders its gate report under `/tmp` and leaves the
+  tracked release report unchanged.
 
 ## Codex continuation — 2026-07-10 23:15 Asia/Yerevan
 
@@ -50,8 +57,8 @@ the original Mavis transfer remains intact as historical context.
   The earlier rebuilt ZIP hash was invalidated after same-tag builds proved
   nondeterministic. The current intake correctly leaves `<archive-sha256>` and
   reviewer result `pending` until an approved immutable build exists.
-- Verification: `make test` green (103 passed, 1 skipped), `make rc1-validate`
-  green, `make secrets` green, focused safety/reproducibility tests 12/12 green.
+- Verification: `make test` green (104 passed, 1 skipped), `make rc1-validate`
+  green, `make secrets` green, focused safety/reproducibility tests 13/13 green.
 - `data/release/rc1_checksum_manifest.json` is intentionally not regenerated
   from this dirty working tree. Its gate-report hash is therefore stale until
   the owner-approved commit/tag is created and release artifacts are rebuilt

@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime, timezone
 from pathlib import Path
+
+from release_time import release_datetime
 
 STATUS_LABELS = {
     "offline_passable": "Offline gate — can be validated in this package",
@@ -56,7 +57,7 @@ def render(matrix_path: Path, blockers_path: Path, root: Path) -> str:
     matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
     blockers = json.loads(blockers_path.read_text(encoding="utf-8"))
     runtime = latest_runtime_evidence(root)
-    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    now = release_datetime(root).isoformat().replace("+00:00", "Z")
     lines = [
         "# A1 Suite by Odoo — v1.0 RC1 Release Gate Report",
         "",

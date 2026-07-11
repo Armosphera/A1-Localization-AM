@@ -5,8 +5,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from datetime import datetime, timezone
 from pathlib import Path
+
+from release_time import release_datetime
 
 CRITICAL_FILES = [
     "VERSION",
@@ -42,7 +43,7 @@ def main() -> int:
     payload = {
         "schema_version": "1.0",
         "release": "1.0.0-rc1",
-        "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "generated_at": release_datetime(root).isoformat().replace("+00:00", "Z"),
         "files": files,
     }
     out = root / args.output

@@ -46,6 +46,7 @@ python3 -m py_compile \
   scripts/generate_rc1_gate_report.py \
   scripts/validate_rc1_release_package.py \
   scripts/build_rc1_checksum_manifest.py \
+  scripts/release_time.py \
   scripts/operator/capture_backup_drill.py \
   scripts/operator/capture_restore_drill.py \
   scripts/operator/fill_runtime_evidence_intake.py \
@@ -179,7 +180,7 @@ python3 scripts/validate_runtime_evidence.py data/evidence/sample_v0.9/runtime_e
 echo "[A1] v0.9 Odoo runtime UAT dry-run + sample evidence OK"
 
 # v1.0 RC1 release gates
-python3 scripts/generate_rc1_gate_report.py >/tmp/a1_v10_rc1_gate.log 2>&1 || { echo "RC1 gate report generator failed" >&2; tail -40 /tmp/a1_v10_rc1_gate.log >&2; exit 1; }
+python3 scripts/generate_rc1_gate_report.py --output /tmp/a1_v10_rc1_gate_report.md >/tmp/a1_v10_rc1_gate.log 2>&1 || { echo "RC1 gate report generator failed" >&2; tail -40 /tmp/a1_v10_rc1_gate.log >&2; exit 1; }
 echo "[A1] v1.0 RC1 gate report generator OK"
 
 python3 scripts/validate_rc1_release_package.py . >/tmp/a1_v10_rc1_validate.log 2>&1 || { echo "RC1 release package validator failed" >&2; tail -40 /tmp/a1_v10_rc1_validate.log >&2; exit 1; }

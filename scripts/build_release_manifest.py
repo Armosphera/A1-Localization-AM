@@ -5,10 +5,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
-import subprocess
-from datetime import datetime, timezone
 from pathlib import Path
+
+from release_time import release_datetime
 
 EXCLUDE_PARTS = {
     '.git',
@@ -35,6 +34,11 @@ def should_exclude(rel: Path) -> bool:
         any(part in EXCLUDE_PARTS for part in rel.parts)
         or rel.name in EXCLUDE_NAMES
         or rel.suffix == '.pyc'
+        or (
+            rel.parent == Path('data/release')
+            and rel.name.startswith('rc1_runtime_evidence_intake_')
+            and rel.name != 'rc1_runtime_evidence_intake_template.json'
+        )
     )
 
 
@@ -65,27 +69,6 @@ def iter_files(root: Path):
         if rel.as_posix() in {'RELEASE_MANIFEST.json'}:
             continue
         yield path
-
-
-def release_datetime(root: Path) -> datetime:
-    """Return a reproducible build timestamp from SOURCE_DATE_EPOCH or Git."""
-    raw_epoch = os.environ.get("SOURCE_DATE_EPOCH")
-    if raw_epoch is None:
-        proc = subprocess.run(
-            ["git", "-C", str(root), "log", "-1", "--format=%ct"],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        if proc.returncode == 0 and proc.stdout.strip().isdigit():
-            raw_epoch = proc.stdout.strip()
-    if raw_epoch is None:
-        raise SystemExit("SOURCE_DATE_EPOCH is required when the source tree has no Git commit")
-    try:
-        epoch = int(raw_epoch)
-    except ValueError as exc:
-        raise SystemExit("SOURCE_DATE_EPOCH must be an integer Unix timestamp") from exc
-    return datetime.fromtimestamp(epoch, tz=timezone.utc).replace(microsecond=0)
 
 
 def main() -> int:
