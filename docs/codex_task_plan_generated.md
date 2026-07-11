@@ -4,9 +4,9 @@ Use this task plan after reading `docs/project_goal_prompt_codex_5_6.md`. Every 
 
 ## EPIC-001 — Odoo 19 Community base package
 
-Priority: **P0**  
-Owner: **backend**  
-Status: **planned**  
+Priority: **P0**
+Owner: **backend**
+Status: **planned**
 Acceptance gate: **GATE-01-BASE-BUILD**
 
 Objective: Create a reproducible on-premise Odoo 19 Community base with A1/OCA add-on paths, PostgreSQL, filestore, backup hooks and smoke tests.
@@ -23,9 +23,9 @@ Tests / evidence:
 
 ## EPIC-002 — OCA parity governance
 
-Priority: **P0**  
-Owner: **technical_lead**  
-Status: **planned**  
+Priority: **P0**
+Owner: **technical_lead**
+Status: **planned**
 Acceptance gate: **GATE-02-OCA**
 
 Objective: Convert the OCA candidate matrix into explicit approvals, pins and compatibility test decisions for Odoo 19.
@@ -40,9 +40,9 @@ Tests / evidence:
 
 ## EPIC-003 — Armenian localization
 
-Priority: **P0**  
-Owner: **translation**  
-Status: **planned**  
+Priority: **P0**
+Owner: **translation**
+Status: **planned**
 Acceptance gate: **GATE-03-TRANSLATION**
 
 Objective: Produce reviewed Armenian translation pack using Odoo/OCA Weblate as baseline and A1 fallback PO files for missing strings.
@@ -58,9 +58,9 @@ Tests / evidence:
 
 ## EPIC-004 — Official Armenian COA reference
 
-Priority: **P0**  
-Owner: **finance**  
-Status: **planned**  
+Priority: **P0**
+Owner: **finance**
+Status: **planned**
 Acceptance gate: **GATE-04-COA**
 
 Objective: Extract, review and approve ARLIS N 39-Ն chart of accounts as a reference/mapping layer only.
@@ -76,9 +76,9 @@ Tests / evidence:
 
 ## EPIC-005 — Import-only finance
 
-Priority: **P0**  
-Owner: **finance/backend**  
-Status: **in_progress_skeleton**  
+Priority: **P0**
+Owner: **finance/backend**
+Status: **in_progress_skeleton**
 Acceptance gate: **GATE-05-IMPORT**
 
 Objective: Implement canonical CSV/XML/XLSX daily journal import, validation, quarantine, immutable ledger projection and reporting views.
@@ -94,9 +94,9 @@ Tests / evidence:
 
 ## EPIC-006 — Legacy ERP MCP
 
-Priority: **P1**  
-Owner: **integration**  
-Status: **in_progress_skeleton**  
+Priority: **P1**
+Owner: **integration**
+Status: **in_progress_skeleton**
 Acceptance gate: **GATE-06-LEGACY-DISCOVERY**
 
 Objective: Run local read-only discovery against the existing ASP.NET WebForms ERP/CRM, produce redacted field maps and staged non-accounting payloads.
@@ -113,9 +113,9 @@ Tests / evidence:
 
 ## EPIC-007 — Odoo JSON-2 integration contract
 
-Priority: **P1**  
-Owner: **integration**  
-Status: **planned**  
+Priority: **P1**
+Owner: **integration**
+Status: **planned**
 Acceptance gate: **GATE-07-ODOO-STAGING**
 
 Objective: Use Odoo 19 JSON-2 for staging and read-only reporting integrations, avoiding new XML-RPC/legacy JSON-RPC implementation.
@@ -131,9 +131,9 @@ Tests / evidence:
 
 ## EPIC-008 — Legal RAG MCP
 
-Priority: **P1**  
-Owner: **rag/legal**  
-Status: **in_progress_skeleton**  
+Priority: **P1**
+Owner: **rag/legal**
+Status: **in_progress_skeleton**
 Acceptance gate: **GATE-08-LEGAL-RAG**
 
 Objective: Build separate cited Armenian legislation RAG for business operations, tax/customs/export documents and source version tracking.
@@ -150,9 +150,9 @@ Tests / evidence:
 
 ## EPIC-009 — Security and operations hardening
 
-Priority: **P0**  
-Owner: **security/devops**  
-Status: **planned**  
+Priority: **P0**
+Owner: **security/devops**
+Status: **planned**
 Acceptance gate: **GATE-09-SECURITY**
 
 Objective: Implement deployment hardening, MCP threat controls, backup encryption, audit logging, release gates and rollback procedures.
@@ -170,9 +170,9 @@ Tests / evidence:
 
 ## EPIC-010 — UAT and controlled release
 
-Priority: **P0**  
-Owner: **business_owner**  
-Status: **planned**  
+Priority: **P0**
+Owner: **business_owner**
+Status: **planned**
 Acceptance gate: **GATE-10-UAT**
 
 Objective: Execute UAT scripts, reconcile finance imports, validate translations, validate staging and approve go-live with rollback plan.
@@ -185,4 +185,3 @@ Files to touch:
 Tests / evidence:
 - signed UAT evidence
 - release gate report
-

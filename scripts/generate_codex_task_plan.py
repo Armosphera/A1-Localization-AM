@@ -23,9 +23,9 @@ def main() -> int:
         lines.extend([
             f"## {epic['id']} — {epic['title']}",
             '',
-            f"Priority: **{epic['priority']}**  ",
-            f"Owner: **{epic['owner']}**  ",
-            f"Status: **{epic['status']}**  ",
+            f"Priority: **{epic['priority']}**",
+            f"Owner: **{epic['owner']}**",
+            f"Status: **{epic['status']}**",
             f"Acceptance gate: **{epic['acceptance_gate']}**",
             '',
             f"Objective: {epic['objective']}",
@@ -38,7 +38,7 @@ def main() -> int:
         for test in epic['tests']:
             lines.append(f'- {test}')
         lines.append('')
-    Path(args.output).write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    Path(args.output).write_text('\n'.join(lines).rstrip() + '\n', encoding='utf-8')
     print(f'Generated {args.output}')
     return 0
 

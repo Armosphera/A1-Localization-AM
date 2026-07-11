@@ -158,9 +158,8 @@ def validate_xml_refs(addon: Addon) -> None:
                     "define res.groups.privilege and use privilege_id"
                 )
         for elem in root.iter():
-            if elem.tag == "menuitem":
-                if elem.attrib.get("parent") == "base.module_category_accounting":
-                    addon.errors.append(f"{xml_file.relative_to(addon.path)}: menu parent should not reference accounting category")
+            if elem.tag == "menuitem" and elem.attrib.get("parent") == "base.module_category_accounting":
+                addon.errors.append(f"{xml_file.relative_to(addon.path)}: menu parent should not reference accounting category")
             if elem.tag == "field" and elem.attrib.get("name") == "category_id":
                 ref = elem.attrib.get("ref") or ""
                 if ref == "base.module_category_accounting":
@@ -264,7 +263,7 @@ def main() -> int:
     root = Path(args.root).resolve()
     report = lint(root, root / args.addons)
     if args.json_out:
-        Path(args.json_out).write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+        Path(args.json_out).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if report["ok"]:
         print(f"A1 Odoo static addon lint OK ({report['addon_count']} addons)")
         return 0

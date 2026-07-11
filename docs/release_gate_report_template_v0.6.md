@@ -6,8 +6,8 @@ Each gate must be signed by the listed owner before production pilot.
 
 ## GATE-00-SCOPE — project
 
-Owner: **project_owner**  
-Decision type: **manual**  
+Owner: **project_owner**
+Decision type: **manual**
 Status: `[ ] Not started  [ ] In review  [ ] Passed  [ ] Rejected`
 
 Criteria:
@@ -17,16 +17,16 @@ Criteria:
 
 Evidence:
 
-- 
+-
 
 Reviewer notes:
 
-- 
+-
 
 ## GATE-01-BASE-BUILD — odoo
 
-Owner: **technical_lead**  
-Decision type: **automated+manual**  
+Owner: **technical_lead**
+Decision type: **automated+manual**
 Status: `[ ] Not started  [ ] In review  [ ] Passed  [ ] Rejected`
 
 Criteria:
@@ -37,16 +37,16 @@ Criteria:
 
 Evidence:
 
-- 
+-
 
 Reviewer notes:
 
-- 
+-
 
 ## GATE-02-OCA — oca
 
-Owner: **technical_lead**  
-Decision type: **manual**  
+Owner: **technical_lead**
+Decision type: **manual**
 Status: `[ ] Not started  [ ] In review  [ ] Passed  [ ] Rejected`
 
 Criteria:
@@ -57,16 +57,16 @@ Criteria:
 
 Evidence:
 
-- 
+-
 
 Reviewer notes:
 
-- 
+-
 
 ## GATE-03-TRANSLATION — localization
 
-Owner: **translation_reviewer**  
-Decision type: **manual**  
+Owner: **translation_reviewer**
+Decision type: **manual**
 Status: `[ ] Not started  [ ] In review  [ ] Passed  [ ] Rejected`
 
 Criteria:
@@ -77,16 +77,16 @@ Criteria:
 
 Evidence:
 
-- 
+-
 
 Reviewer notes:
 
-- 
+-
 
 ## GATE-04-COA — finance
 
-Owner: **finance_admin**  
-Decision type: **manual**  
+Owner: **finance_admin**
+Decision type: **manual**
 Status: `[ ] Not started  [ ] In review  [ ] Passed  [ ] Rejected`
 
 Criteria:
@@ -97,16 +97,16 @@ Criteria:
 
 Evidence:
 
-- 
+-
 
 Reviewer notes:
 
-- 
+-
 
 ## GATE-05-IMPORT — finance
 
-Owner: **finance_admin**  
-Decision type: **automated+manual**  
+Owner: **finance_admin**
+Decision type: **automated+manual**
 Status: `[ ] Not started  [ ] In review  [ ] Passed  [ ] Rejected`
 
 Criteria:
@@ -118,16 +118,16 @@ Criteria:
 
 Evidence:
 
-- 
+-
 
 Reviewer notes:
 
-- 
+-
 
 ## GATE-06-LEGACY-DISCOVERY — mcp
 
-Owner: **local_operator**  
-Decision type: **manual**  
+Owner: **local_operator**
+Decision type: **manual**
 Status: `[ ] Not started  [ ] In review  [ ] Passed  [ ] Rejected`
 
 Criteria:
@@ -138,16 +138,16 @@ Criteria:
 
 Evidence:
 
-- 
+-
 
 Reviewer notes:
 
-- 
+-
 
 ## GATE-07-ODOO-STAGING — integration
 
-Owner: **technical_lead**  
-Decision type: **manual**  
+Owner: **technical_lead**
+Decision type: **manual**
 Status: `[ ] Not started  [ ] In review  [ ] Passed  [ ] Rejected`
 
 Criteria:
@@ -158,16 +158,16 @@ Criteria:
 
 Evidence:
 
-- 
+-
 
 Reviewer notes:
 
-- 
+-
 
 ## GATE-08-LEGAL-RAG — rag
 
-Owner: **legal_reviewer**  
-Decision type: **automated+manual**  
+Owner: **legal_reviewer**
+Decision type: **automated+manual**
 Status: `[ ] Not started  [ ] In review  [ ] Passed  [ ] Rejected`
 
 Criteria:
@@ -178,16 +178,16 @@ Criteria:
 
 Evidence:
 
-- 
+-
 
 Reviewer notes:
 
-- 
+-
 
 ## GATE-09-SECURITY — security
 
-Owner: **security_reviewer**  
-Decision type: **manual**  
+Owner: **security_reviewer**
+Decision type: **manual**
 Status: `[ ] Not started  [ ] In review  [ ] Passed  [ ] Rejected`
 
 Criteria:
@@ -199,16 +199,16 @@ Criteria:
 
 Evidence:
 
-- 
+-
 
 Reviewer notes:
 
-- 
+-
 
 ## GATE-10-UAT — uat
 
-Owner: **business_owner**  
-Decision type: **manual**  
+Owner: **business_owner**
+Decision type: **manual**
 Status: `[ ] Not started  [ ] In review  [ ] Passed  [ ] Rejected`
 
 Criteria:
@@ -220,8 +220,8 @@ Criteria:
 
 Evidence:
 
-- 
+-
 
 Reviewer notes:
 
-- 
+-
