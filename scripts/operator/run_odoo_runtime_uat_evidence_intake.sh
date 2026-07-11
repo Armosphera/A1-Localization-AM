@@ -10,7 +10,7 @@
 # coder CAN do is produce a one-shot bash wrapper that:
 #
 #  1. Checks Docker is available.
-#  2. Runs `make odoo-runtime-uat` with a timestamped evidence dir.
+#  2. Runs the Docker runtime harness with an exact timestamped evidence dir.
 #  3. Validates the resulting evidence manifest via
 #     `scripts/validate_runtime_evidence.py`.
 #  4. Invokes `scripts/operator/fill_runtime_evidence_intake.py` to stamp
@@ -56,17 +56,21 @@ fi
 
 RUN_DIR="data/evidence/runtime/$(date -u +%Y%m%d_%H%M%S)_a1_runtime_uat"
 echo ">> running odoo runtime UAT into $RUN_DIR"
-EXTRA=""
+UAT_ARGS=(
+  python3 scripts/run_odoo_runtime_uat.py
+  --mode docker
+  --evidence-dir "$RUN_DIR"
+)
 if [[ -n "$KEEP_VOLUMES" ]]; then
-  EXTRA="--keep-docker-volumes"
+  UAT_ARGS+=(--keep-docker-volumes)
 fi
-make odoo-runtime-uat
+"${UAT_ARGS[@]}"
 
 echo
 echo ">> validating the runtime evidence manifest"
-LATEST_MANIFEST="$(ls -1t data/evidence/runtime/*/runtime_evidence_manifest.json 2>/dev/null | head -n1 || true)"
-if [[ -z "$LATEST_MANIFEST" ]]; then
-  echo "ERROR: no runtime_evidence_manifest.json produced under data/evidence/runtime/" >&2
+LATEST_MANIFEST="$RUN_DIR/runtime_evidence_manifest.json"
+if [[ ! -f "$LATEST_MANIFEST" ]]; then
+  echo "ERROR: no runtime_evidence_manifest.json produced at $LATEST_MANIFEST" >&2
   exit 3
 fi
 python3 scripts/validate_runtime_evidence.py "$LATEST_MANIFEST"

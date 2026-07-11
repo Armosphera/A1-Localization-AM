@@ -1,0 +1,599 @@
+odoo-runtime-uat-1  | 2026-07-11 15:11:01,553 1 INFO ? odoo: Odoo version 19.0-20260630 
+odoo-runtime-uat-1  | 2026-07-11 15:11:01,553 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+odoo-runtime-uat-1  | 2026-07-11 15:11:01,553 1 INFO ? odoo: addons paths: _NamespacePath(['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/addons/19.0', '/mnt/extra-addons', '/usr/lib/python3/dist-packages/addons']) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:01,553 1 INFO ? odoo: database: odoo@db:5432 
+odoo-runtime-uat-1  | 2026-07-11 15:11:01,743 1 INFO ? odoo.service.server: HTTP service (werkzeug) running on localhost:8069 
+odoo-runtime-uat-1  | 2026-07-11 15:11:01,767 1 INFO a1_runtime_uat odoo.tests.common: Importing test framework 
+odoo-runtime-uat-1  | Stack (most recent call last):
+odoo-runtime-uat-1  |   File "/usr/bin/odoo", line 6, in <module>
+odoo-runtime-uat-1  |     odoo.cli.main()
+odoo-runtime-uat-1  |   File "/usr/lib/python3/dist-packages/odoo/cli/command.py", line 133, in main
+odoo-runtime-uat-1  |     command().run(args)
+odoo-runtime-uat-1  |   File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 127, in run
+odoo-runtime-uat-1  |     main(args)
+odoo-runtime-uat-1  |   File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 118, in main
+odoo-runtime-uat-1  |     rc = server.start(preload=config['db_name'], stop=stop)
+odoo-runtime-uat-1  |   File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1638, in start
+odoo-runtime-uat-1  |     rc = server.run(preload, stop)
+odoo-runtime-uat-1  |   File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 691, in run
+odoo-runtime-uat-1  |     rc = preload_registries(preload)
+odoo-runtime-uat-1  |   File "/usr/lib/python3/dist-packages/odoo/service/server.py", line 1552, in preload_registries
+odoo-runtime-uat-1  |     registry = Registry.new(dbname, update_module=update_module, install_modules=config['init'], upgrade_modules=config['update'], reinit_modules=config['reinit'])
+odoo-runtime-uat-1  |   File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 88, in locked
+odoo-runtime-uat-1  |     return func(inst, *args, **kwargs)
+odoo-runtime-uat-1  |   File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 148, in new
+odoo-runtime-uat-1  |     registry.init(db_name)
+odoo-runtime-uat-1  |   File "/usr/lib/python3/dist-packages/odoo/orm/registry.py", line 227, in init
+odoo-runtime-uat-1  |     from odoo.tests.result import OdooTestResult  # noqa: PLC0415
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+odoo-runtime-uat-1  |   File "/usr/lib/python3/dist-packages/odoo/tests/__init__.py", line 8, in <module>
+odoo-runtime-uat-1  |     from . import common
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap>", line 1415, in _handle_fromlist
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+db-1                | The files belonging to this database system will be owned by user "postgres".
+db-1                | This user must also own the server process.
+db-1                | 
+db-1                | The database cluster will be initialized with locale "en_US.utf8".
+db-1                | The default database encoding has accordingly been set to "UTF8".
+db-1                | The default text search configuration will be set to "english".
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+odoo-runtime-uat-1  |   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+odoo-runtime-uat-1  |   File "/usr/lib/python3/dist-packages/odoo/tests/common.py", line 89, in <module>
+odoo-runtime-uat-1  |     _logger.info("Importing test framework", stack_info=_logger.isEnabledFor(logging.DEBUG))
+odoo-runtime-uat-1  | 2026-07-11 15:11:01,787 1 INFO a1_runtime_uat odoo.modules.loading: Initializing database a1_runtime_uat 
+db-1                | 
+odoo-runtime-uat-1  | 2026-07-11 15:11:02,693 1 INFO a1_runtime_uat odoo.modules.loading: loading 1 modules... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:02,694 1 INFO a1_runtime_uat odoo.modules.loading: Loading module base (1/1) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:02,708 1 INFO a1_runtime_uat odoo.registry: module base: creating or updating database tables 
+db-1                | Data page checksums are disabled.
+db-1                | 
+db-1                | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+db-1                | creating subdirectories ... ok
+db-1                | selecting dynamic shared memory implementation ... posix
+db-1                | selecting default max_connections ... 100
+db-1                | selecting default shared_buffers ... 128MB
+db-1                | selecting default time zone ... Etc/UTC
+db-1                | creating configuration files ... ok
+db-1                | running bootstrap script ... ok
+db-1                | performing post-bootstrap initialization ... ok
+db-1                | syncing data to disk ... ok
+db-1                | 
+db-1                | initdb: warning: enabling "trust" authentication for local connections
+odoo-runtime-uat-1  | 2026-07-11 15:11:02,917 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.module.module.menus_by_module 
+odoo-runtime-uat-1  | 2026-07-11 15:11:02,917 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.module.module.reports_by_module 
+odoo-runtime-uat-1  | 2026-07-11 15:11:02,917 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.module.module.views_by_module 
+odoo-runtime-uat-1  | 2026-07-11 15:11:02,983 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.partner.user_id 
+odoo-runtime-uat-1  | 2026-07-11 15:11:02,984 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.partner.commercial_partner_id 
+odoo-runtime-uat-1  | 2026-07-11 15:11:02,984 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.partner.complete_name 
+odoo-runtime-uat-1  | 2026-07-11 15:11:02,984 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.partner.lang 
+odoo-runtime-uat-1  | 2026-07-11 15:11:02,984 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.partner.company_registry 
+odoo-runtime-uat-1  | 2026-07-11 15:11:02,984 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.partner.commercial_company_name 
+odoo-runtime-uat-1  | 2026-07-11 15:11:02,984 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.partner.properties 
+odoo-runtime-uat-1  | 2026-07-11 15:11:02,984 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.partner.partner_share 
+odoo-runtime-uat-1  | 2026-07-11 15:11:03,003 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.currency.decimal_places 
+odoo-runtime-uat-1  | 2026-07-11 15:11:03,015 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.company.uses_default_logo 
+odoo-runtime-uat-1  | 2026-07-11 15:11:03,015 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.company.logo_web 
+odoo-runtime-uat-1  | 2026-07-11 15:11:03,017 1 INFO a1_runtime_uat odoo.models: Computing parent_path for table res_company... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:03,033 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.users.signature 
+odoo-runtime-uat-1  | 2026-07-11 15:11:03,033 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.users.share 
+odoo-runtime-uat-1  | 2026-07-11 15:11:03,807 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/res_bank.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:03,810 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/res.lang.csv 
+db-1                | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db-1                | 
+db-1                | Success. You can now start the database server using:
+db-1                | 
+db-1                |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+db-1                | 
+db-1                | waiting for server to start....2026-07-11 15:10:56.175 UTC [48] LOG:  starting PostgreSQL 15.18 (Debian 15.18-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1                | 2026-07-11 15:10:56.175 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1                | 2026-07-11 15:10:56.178 UTC [51] LOG:  database system was shut down at 2026-07-11 15:10:56 UTC
+db-1                | 2026-07-11 15:10:56.180 UTC [48] LOG:  database system is ready to accept connections
+db-1                |  done
+db-1                | server started
+db-1                | 
+odoo-runtime-uat-1  | 2026-07-11 15:11:03,831 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/res_lang_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:03,851 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/res_partner_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:03,875 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/res_currency_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:04,178 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/res_company_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:04,184 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/res_users_data.xml 
+db-1                | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db-1                | 
+odoo-runtime-uat-1  | 2026-07-11 15:11:04,640 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/report_paperformat_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:04,646 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/res_country_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:04,988 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/ir_demo_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:04,997 1 INFO a1_runtime_uat odoo.modules.loading: loading base/security/base_groups.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,129 1 INFO a1_runtime_uat odoo.modules.loading: loading base/security/base_security.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,233 1 INFO a1_runtime_uat odoo.modules.loading: loading base/wizard/wizard_ir_model_menu_create_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,241 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/base_menus.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,286 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/decimal_precision_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,296 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/res_config_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,300 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/res.country.state.csv 
+db-1                | waiting for server to shut down...2026-07-11 15:10:56.293 UTC [48] LOG:  received fast shutdown request
+db-1                | .2026-07-11 15:10:56.294 UTC [48] LOG:  aborting any active transactions
+db-1                | 2026-07-11 15:10:56.295 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+db-1                | 2026-07-11 15:10:56.295 UTC [49] LOG:  shutting down
+db-1                | 2026-07-11 15:10:56.297 UTC [49] LOG:  checkpoint starting: shutdown immediate
+db-1                | 2026-07-11 15:10:56.302 UTC [49] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.007 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB
+db-1                | 2026-07-11 15:10:56.303 UTC [48] LOG:  database system is shut down
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,496 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_actions_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,602 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_asset_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,613 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_config_parameter_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,624 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_cron_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,642 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_cron_trigger_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,653 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_filters_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,668 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_mail_server_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,681 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_model_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,756 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_attachment_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,769 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_rule_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,781 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_sequence_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,794 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_ui_menu_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,806 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_ui_view_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,832 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_default_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,843 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/ir_config_parameter_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,845 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/ir_cron_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,851 1 INFO a1_runtime_uat odoo.modules.loading: loading base/report/ir_model_report.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,854 1 INFO a1_runtime_uat odoo.modules.loading: loading base/report/ir_model_templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,858 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_logging_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,869 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_qweb_widget_templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,876 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_module_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,905 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/ir_module_category_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,925 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/ir_module_module.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,955 1 INFO a1_runtime_uat odoo.modules.loading: loading base/report/ir_module_reports.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,957 1 INFO a1_runtime_uat odoo.modules.loading: loading base/report/ir_module_report_templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,961 1 INFO a1_runtime_uat odoo.modules.loading: loading base/wizard/base_module_update_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,970 1 INFO a1_runtime_uat odoo.modules.loading: loading base/wizard/base_language_install_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,979 1 INFO a1_runtime_uat odoo.modules.loading: loading base/wizard/base_import_language_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,984 1 INFO a1_runtime_uat odoo.modules.loading: loading base/wizard/base_module_upgrade_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,993 1 INFO a1_runtime_uat odoo.modules.loading: loading base/wizard/base_module_uninstall_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:05,998 1 INFO a1_runtime_uat odoo.modules.loading: loading base/wizard/base_export_language_views.xml 
+db-1                |  done
+db-1                | server stopped
+db-1                | 
+db-1                | PostgreSQL init process complete; ready for start up.
+db-1                | 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,004 1 INFO a1_runtime_uat odoo.modules.loading: loading base/wizard/base_partner_merge_views.xml 
+db-1                | 2026-07-11 15:10:56.411 UTC [1] LOG:  starting PostgreSQL 15.18 (Debian 15.18-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1                | 2026-07-11 15:10:56.412 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1                | 2026-07-11 15:10:56.412 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1                | 2026-07-11 15:10:56.415 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1                | 2026-07-11 15:10:56.417 UTC [62] LOG:  database system was shut down at 2026-07-11 15:10:56 UTC
+db-1                | 2026-07-11 15:10:56.420 UTC [1] LOG:  database system is ready to accept connections
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,012 1 INFO a1_runtime_uat odoo.modules.loading: loading base/data/ir_demo_failure_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,020 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/ir_profile_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,032 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/res_company_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,043 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/res_lang_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,053 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/res_partner_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,098 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/res_bank_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,115 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/res_country_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,137 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/res_currency_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,157 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/res_groups_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,181 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/res_users_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,235 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/res_users_apikeys_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,239 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/res_device_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,252 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/res_users_identitycheck_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,257 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/res_config_settings_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,262 1 INFO a1_runtime_uat odoo.modules.loading: loading base/views/report_paperformat_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,278 1 INFO a1_runtime_uat odoo.modules.loading: loading base/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,485 1 INFO a1_runtime_uat odoo.modules.loading: Module base loaded in 3.79s, 8410 queries (+8410 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,485 1 INFO a1_runtime_uat odoo.modules.loading: 1 modules loaded in 3.79s, 8410 queries (+8410 extra) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,487 1 INFO a1_runtime_uat odoo.modules.loading: updating modules list 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,488 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+odoo-runtime-uat-1  | 2026-07-11 15:11:06,970 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: ALLOW access to module.button_install on ['A1 Armsoft Import-Only Finance', 'A1 Base Branding', 'A1 Read-Only Finance Reporting', 'A1 Armenian Translation Pack', 'A1 Armenia Base Localization', 'A1 Armenia Official COA Reference', 'A1 Legacy Bridge Staging', 'A1 Security Lockdown'] to user __system__ #1 via n/a 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,017 1 INFO a1_runtime_uat odoo.modules.loading: loading 35 modules... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,017 1 INFO a1_runtime_uat odoo.modules.loading: Loading module a1_l10n_am (2/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,023 1 INFO a1_runtime_uat odoo.registry: module a1_l10n_am: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,039 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_l10n_am/data/res_lang_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,046 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module a1_l10n_am: loading translation file /mnt/extra-addons/a1_l10n_am/i18n/hy.po for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,055 1 INFO a1_runtime_uat odoo.modules.loading: Module a1_l10n_am loaded in 0.04s, 45 queries (+45 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,055 1 INFO a1_runtime_uat odoo.modules.loading: Loading module rpc (3/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,061 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module rpc: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,065 1 INFO a1_runtime_uat odoo.modules.loading: Module rpc loaded in 0.01s, 10 queries (+10 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,065 1 INFO a1_runtime_uat odoo.modules.loading: Loading module web (4/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,081 1 INFO a1_runtime_uat odoo.registry: module web: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,347 1 INFO a1_runtime_uat odoo.modules.loading: loading web/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,352 1 INFO a1_runtime_uat odoo.modules.loading: loading web/security/web_security.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,360 1 INFO a1_runtime_uat odoo.modules.loading: loading web/views/webclient_templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,394 1 INFO a1_runtime_uat odoo.modules.loading: loading web/views/report_templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,450 1 INFO a1_runtime_uat odoo.modules.loading: loading web/views/base_document_layout_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,460 1 INFO a1_runtime_uat odoo.modules.loading: loading web/views/partner_view.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,465 1 INFO a1_runtime_uat odoo.modules.loading: loading web/views/speedscope_template.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,468 1 INFO a1_runtime_uat odoo.modules.loading: loading web/views/memory_template.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,471 1 INFO a1_runtime_uat odoo.modules.loading: loading web/views/speedscope_config_wizard.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,475 1 INFO a1_runtime_uat odoo.modules.loading: loading web/views/neutralize_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,480 1 INFO a1_runtime_uat odoo.modules.loading: loading web/views/ir_ui_view_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,486 1 INFO a1_runtime_uat odoo.modules.loading: loading web/data/ir_attachment.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,489 1 INFO a1_runtime_uat odoo.modules.loading: loading web/data/report_layout.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,512 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module web: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,530 1 INFO a1_runtime_uat odoo.modules.loading: Module web loaded in 0.47s, 1232 queries (+1232 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,530 1 INFO a1_runtime_uat odoo.modules.loading: Loading module a1_base_branding (5/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,538 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module a1_base_branding: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,542 1 INFO a1_runtime_uat odoo.modules.loading: Module a1_base_branding loaded in 0.01s, 10 queries (+10 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,542 1 INFO a1_runtime_uat odoo.modules.loading: Loading module a1_hy_translation_pack (6/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,550 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module a1_hy_translation_pack: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,553 1 INFO a1_runtime_uat odoo.modules.loading: Module a1_hy_translation_pack loaded in 0.01s, 10 queries (+10 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,553 1 INFO a1_runtime_uat odoo.modules.loading: Loading module api_doc (7/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,559 1 INFO a1_runtime_uat odoo.registry: module api_doc: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,573 1 INFO a1_runtime_uat odoo.modules.loading: loading api_doc/security/res_groups.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,589 1 INFO a1_runtime_uat odoo.modules.loading: loading api_doc/views/docclient.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,595 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module api_doc: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,602 1 INFO a1_runtime_uat odoo.modules.loading: Module api_doc loaded in 0.05s, 63 queries (+63 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,602 1 INFO a1_runtime_uat odoo.modules.loading: Loading module auth_totp (8/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,614 1 INFO a1_runtime_uat odoo.registry: module auth_totp: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,658 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_totp/security/security.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,669 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_totp/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,673 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_totp/data/ir_action_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,677 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_totp/views/res_users_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,692 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_totp/views/templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,695 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_totp/wizard/auth_totp_wizard_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,701 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module auth_totp: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,709 1 INFO a1_runtime_uat odoo.modules.loading: Module auth_totp loaded in 0.11s, 218 queries (+218 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,709 1 INFO a1_runtime_uat odoo.modules.loading: Loading module base_import (9/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,729 1 INFO a1_runtime_uat odoo.registry: module base_import: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,974 1 INFO a1_runtime_uat odoo.modules.loading: loading base_import/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,981 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module base_import: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,983 1 INFO a1_runtime_uat odoo.modules.loading: Module base_import loaded in 0.27s, 956 queries (+956 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,983 1 INFO a1_runtime_uat odoo.modules.loading: Loading module base_import_module (10/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:07,988 1 INFO a1_runtime_uat odoo.registry: module base_import_module: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,024 1 INFO a1_runtime_uat odoo.modules.loading: loading base_import_module/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,028 1 INFO a1_runtime_uat odoo.modules.loading: loading base_import_module/views/base_import_module_view.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,041 1 INFO a1_runtime_uat odoo.modules.loading: loading base_import_module/views/ir_module_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,064 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module base_import_module: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,070 1 INFO a1_runtime_uat odoo.modules.loading: Module base_import_module loaded in 0.09s, 172 queries (+172 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,070 1 INFO a1_runtime_uat odoo.modules.loading: Loading module base_setup (11/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,075 1 INFO a1_runtime_uat odoo.registry: module base_setup: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,103 1 INFO a1_runtime_uat odoo.modules.loading: loading base_setup/data/base_setup_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,106 1 INFO a1_runtime_uat odoo.modules.loading: loading base_setup/views/res_config_settings_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,125 1 INFO a1_runtime_uat odoo.modules.loading: loading base_setup/views/res_partner_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,133 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module base_setup: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_setup/i18n/hy.po for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,146 1 INFO a1_runtime_uat odoo.modules.loading: Module base_setup loaded in 0.08s, 158 queries (+158 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,146 1 INFO a1_runtime_uat odoo.modules.loading: Loading module bus (12/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,156 1 INFO a1_runtime_uat odoo.registry: module bus: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,210 1 INFO a1_runtime_uat odoo.modules.loading: loading bus/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,216 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module bus: loading translation file /usr/lib/python3/dist-packages/odoo/addons/bus/i18n/hy.po for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,223 1 INFO a1_runtime_uat odoo.modules.loading: Module bus loaded in 0.08s, 157 queries (+157 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,223 1 INFO a1_runtime_uat odoo.modules.loading: Loading module web_tour (13/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,228 1 INFO a1_runtime_uat odoo.registry: module web_tour: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,231 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.users.tour_enabled 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,279 1 INFO a1_runtime_uat odoo.modules.loading: loading web_tour/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,283 1 INFO a1_runtime_uat odoo.modules.loading: loading web_tour/views/tour_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,302 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module web_tour: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,309 1 INFO a1_runtime_uat odoo.modules.loading: Module web_tour loaded in 0.09s, 180 queries (+180 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,309 1 INFO a1_runtime_uat odoo.modules.loading: Loading module auth_passkey (14/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,334 1 INFO a1_runtime_uat odoo.registry: module auth_passkey: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,376 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_passkey/views/auth_passkey_key_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,388 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_passkey/views/auth_passkey_login_templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,396 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_passkey/views/res_users_identitycheck_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,401 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_passkey/views/res_users_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,410 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_passkey/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,414 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_passkey/security/security.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,426 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module auth_passkey: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,429 1 INFO a1_runtime_uat odoo.modules.loading: Module auth_passkey loaded in 0.12s, 218 queries (+218 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,429 1 INFO a1_runtime_uat odoo.modules.loading: Loading module html_editor (15/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,513 1 INFO a1_runtime_uat odoo.registry: module html_editor: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,787 1 INFO a1_runtime_uat odoo.modules.loading: loading html_editor/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,793 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module html_editor: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,799 1 INFO a1_runtime_uat odoo.modules.loading: Module html_editor loaded in 0.37s, 1034 queries (+1034 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,799 1 INFO a1_runtime_uat odoo.modules.loading: Loading module iap (16/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,801 1 INFO a1_runtime_uat odoo.registry: module iap: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,841 1 INFO a1_runtime_uat odoo.modules.loading: loading iap/data/services.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,844 1 INFO a1_runtime_uat odoo.modules.loading: loading iap/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,848 1 INFO a1_runtime_uat odoo.modules.loading: loading iap/security/ir_rule.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,852 1 INFO a1_runtime_uat odoo.modules.loading: loading iap/views/iap_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,865 1 INFO a1_runtime_uat odoo.modules.loading: loading iap/views/res_config_settings.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,874 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module iap: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,879 1 INFO a1_runtime_uat odoo.modules.loading: Module iap loaded in 0.08s, 182 queries (+182 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,879 1 INFO a1_runtime_uat odoo.modules.loading: Loading module mail (17/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:08,911 1 INFO a1_runtime_uat odoo.registry: module mail: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,103 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.partner_ids 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,103 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.activity_user_id 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,103 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.activity_type_id 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,103 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.template_id 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,103 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.activity_date_deadline_range 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,103 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.activity_summary 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,103 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.followers_type 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,103 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.followers_partner_field_name 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,103 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.mail_post_method 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,103 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.activity_date_deadline_range_type 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,104 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.activity_user_type 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,104 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.activity_user_field_name 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,104 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.activity_note 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,104 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.mail_post_autofollow 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,139 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.users.notification_type 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,182 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.partner.email_normalized 
+odoo-runtime-uat-1  | <string>:38: (ERROR/3) Unexpected indentation.
+odoo-runtime-uat-1  | <string>:43: (WARNING/2) Block quote ends without a blank line; unexpected unindent.
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,925 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/mail_groups.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,938 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/wizard/mail_activity_schedule_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,945 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/wizard/mail_blacklist_remove_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,949 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/wizard/mail_compose_message_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,958 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/wizard/mail_template_preview_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,963 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/wizard/mail_followers_edit_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,969 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/wizard/mail_template_reset_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,973 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/fetchmail_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,982 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/ir_cron_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,988 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/ir_filters_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:09,997 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/ir_mail_server_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,002 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_message_subtype_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,009 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_tracking_value_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,016 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_notification_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,022 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_message_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,038 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_message_schedule_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,046 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_mail_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,058 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_followers_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,065 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_ice_server_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,075 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/discuss_channel_member_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,082 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/discuss_channel_rtc_session_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,090 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_link_preview_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,100 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/discuss/discuss_gif_favorite_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,106 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/discuss_channel_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,124 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_canned_response_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,138 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/res_role_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,148 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_activity_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,201 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_activity_plan_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,225 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_activity_plan_template_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,233 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/res_config_settings_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,255 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/ir_config_parameter_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,260 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/res_partner_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,301 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/mail_message_subtype_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,306 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/mail_templates_chatter.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,318 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/mail_templates_email_layouts.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,329 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/mail_templates_mailgateway.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,338 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/discuss_channel_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,360 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/mail_activity_type_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,368 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/security_notifications_templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,371 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/ir_cron_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,426 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/ir_actions_client.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,429 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/security/mail_security.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,503 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,527 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/discuss_public_templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,531 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_alias_domain_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,539 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_alias_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,550 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_gateway_allowed_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,557 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_guest_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,564 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_message_reaction_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,570 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_templates_public.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,574 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/res_users_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,589 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/res_users_settings_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,597 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_template_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,608 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/ir_actions_server_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,617 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/ir_model_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,632 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/res_partner_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,656 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_blacklist_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,665 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_menus.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,732 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/discuss/discuss_menus.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,734 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/discuss/discuss_call_history_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,743 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/res_company_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,749 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/views/mail_scheduled_message_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,753 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/mail_canned_response_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,759 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/mail_templates_invite.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,765 1 INFO a1_runtime_uat odoo.modules.loading: loading mail/data/web_tour_tour.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,776 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module mail: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,815 1 INFO a1_runtime_uat odoo.modules.loading: Module mail loaded in 1.94s, 4985 queries (+4986 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,815 1 INFO a1_runtime_uat odoo.modules.loading: Loading module web_unsplash (18/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,824 1 INFO a1_runtime_uat odoo.registry: module web_unsplash: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,850 1 INFO a1_runtime_uat odoo.modules.loading: loading web_unsplash/views/res_config_settings_view.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,867 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module web_unsplash: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,870 1 INFO a1_runtime_uat odoo.modules.loading: Module web_unsplash loaded in 0.05s, 103 queries (+103 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,870 1 INFO a1_runtime_uat odoo.modules.loading: Loading module a1_l10n_am_coa_reference (19/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,876 1 INFO a1_runtime_uat odoo.registry: module a1_l10n_am_coa_reference: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,953 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_l10n_am_coa_reference/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,959 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_l10n_am_coa_reference/data/coa_source.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,969 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_l10n_am_coa_reference/data/a1.coa.account.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,976 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_l10n_am_coa_reference/views/coa_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:10,988 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module a1_l10n_am_coa_reference: loading translation file /mnt/extra-addons/a1_l10n_am_coa_reference/i18n/hy.po for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,004 1 INFO a1_runtime_uat odoo.modules.loading: Module a1_l10n_am_coa_reference loaded in 0.13s, 282 queries (+282 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,004 1 INFO a1_runtime_uat odoo.modules.loading: Loading module a1_legacy_bridge (20/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,010 1 INFO a1_runtime_uat odoo.registry: module a1_legacy_bridge: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,051 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_legacy_bridge/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,056 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_legacy_bridge/views/staging_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,074 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module a1_legacy_bridge: loading translation file /mnt/extra-addons/a1_legacy_bridge/i18n/hy.po for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,088 1 INFO a1_runtime_uat odoo.modules.loading: Module a1_legacy_bridge loaded in 0.08s, 172 queries (+172 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,088 1 INFO a1_runtime_uat odoo.modules.loading: Loading module auth_signup (21/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,097 1 INFO a1_runtime_uat odoo.registry: module auth_signup: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,136 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_signup/data/ir_config_parameter_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,138 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_signup/data/ir_cron_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,150 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_signup/data/mail_template_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,193 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_signup/views/res_config_settings_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,201 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_signup/views/res_users_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,216 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_signup/views/auth_signup_login_templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,226 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_signup/views/auth_signup_templates_email.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,230 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_signup/views/webclient_templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,235 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module auth_signup: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,245 1 INFO a1_runtime_uat odoo.modules.loading: Module auth_signup loaded in 0.16s, 255 queries (+255 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,245 1 INFO a1_runtime_uat odoo.modules.loading: Loading module auth_totp_mail (22/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,252 1 INFO a1_runtime_uat odoo.registry: module auth_totp_mail: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,279 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_totp_mail/data/ir_action_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,292 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_totp_mail/data/mail_template_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,312 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_totp_mail/data/security_notifications_template.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,316 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_totp_mail/views/res_config_settings_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,325 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_totp_mail/views/res_users_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,335 1 INFO a1_runtime_uat odoo.modules.loading: loading auth_totp_mail/views/templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,340 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module auth_totp_mail: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,350 1 INFO a1_runtime_uat odoo.modules.loading: Module auth_totp_mail loaded in 0.11s, 189 queries (+189 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,350 1 INFO a1_runtime_uat odoo.modules.loading: Loading module base_install_request (23/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,353 1 INFO a1_runtime_uat odoo.registry: module base_install_request: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,390 1 INFO a1_runtime_uat odoo.modules.loading: loading base_install_request/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,417 1 INFO a1_runtime_uat odoo.modules.loading: loading base_install_request/wizard/base_module_install_request_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,427 1 INFO a1_runtime_uat odoo.modules.loading: loading base_install_request/data/mail_template_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,430 1 INFO a1_runtime_uat odoo.modules.loading: loading base_install_request/data/mail_templates_module_install.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,433 1 INFO a1_runtime_uat odoo.modules.loading: loading base_install_request/views/ir_module_module_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,442 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module base_install_request: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,446 1 INFO a1_runtime_uat odoo.modules.loading: Module base_install_request loaded in 0.10s, 154 queries (+154 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,446 1 INFO a1_runtime_uat odoo.modules.loading: Loading module google_gmail (24/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,454 1 INFO a1_runtime_uat odoo.registry: module google_gmail: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,485 1 INFO a1_runtime_uat odoo.modules.loading: loading google_gmail/views/fetchmail_server_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,494 1 INFO a1_runtime_uat odoo.modules.loading: loading google_gmail/views/ir_mail_server_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,501 1 INFO a1_runtime_uat odoo.modules.loading: loading google_gmail/views/res_config_settings_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,512 1 INFO a1_runtime_uat odoo.modules.loading: loading google_gmail/views/templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,517 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module google_gmail: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,520 1 INFO a1_runtime_uat odoo.modules.loading: Module google_gmail loaded in 0.07s, 155 queries (+155 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,520 1 INFO a1_runtime_uat odoo.modules.loading: Loading module iap_mail (25/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,523 1 INFO a1_runtime_uat odoo.registry: module iap_mail: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,540 1 INFO a1_runtime_uat odoo.modules.loading: loading iap_mail/data/mail_templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,549 1 INFO a1_runtime_uat odoo.modules.loading: loading iap_mail/views/iap_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,557 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module iap_mail: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,560 1 INFO a1_runtime_uat odoo.modules.loading: Module iap_mail loaded in 0.04s, 70 queries (+70 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,560 1 INFO a1_runtime_uat odoo.modules.loading: Loading module mail_bot (26/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,567 1 INFO a1_runtime_uat odoo.registry: module mail_bot: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,595 1 INFO a1_runtime_uat odoo.modules.loading: loading mail_bot/views/res_users_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,605 1 INFO a1_runtime_uat odoo.modules.loading: loading mail_bot/data/mailbot_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,610 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module mail_bot: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,614 1 INFO a1_runtime_uat odoo.modules.loading: Module mail_bot loaded in 0.05s, 109 queries (+109 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,614 1 INFO a1_runtime_uat odoo.modules.loading: Loading module microsoft_outlook (27/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,623 1 INFO a1_runtime_uat odoo.registry: module microsoft_outlook: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,656 1 INFO a1_runtime_uat odoo.modules.loading: loading microsoft_outlook/views/fetchmail_server_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,666 1 INFO a1_runtime_uat odoo.modules.loading: loading microsoft_outlook/views/ir_mail_server_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,672 1 INFO a1_runtime_uat odoo.modules.loading: loading microsoft_outlook/views/res_config_settings_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,683 1 INFO a1_runtime_uat odoo.modules.loading: loading microsoft_outlook/views/templates.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,687 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module microsoft_outlook: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,690 1 INFO a1_runtime_uat odoo.modules.loading: Module microsoft_outlook loaded in 0.08s, 158 queries (+158 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,690 1 INFO a1_runtime_uat odoo.modules.loading: Loading module phone_validation (28/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,740 1 INFO a1_runtime_uat odoo.registry: module phone_validation: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:11,750 1 INFO a1_runtime_uat odoo.models: Prepare computation of res.partner.phone_sanitized 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,159 1 INFO a1_runtime_uat odoo.modules.loading: loading phone_validation/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,164 1 INFO a1_runtime_uat odoo.modules.loading: loading phone_validation/views/phone_blacklist_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,180 1 INFO a1_runtime_uat odoo.modules.loading: loading phone_validation/views/res_partner_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,186 1 INFO a1_runtime_uat odoo.modules.loading: loading phone_validation/wizard/phone_blacklist_remove_view.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,192 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module phone_validation: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,199 1 INFO a1_runtime_uat odoo.modules.loading: Module phone_validation loaded in 0.51s, 1675 queries (+1675 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,199 1 INFO a1_runtime_uat odoo.modules.loading: Loading module privacy_lookup (29/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,207 1 INFO a1_runtime_uat odoo.registry: module privacy_lookup: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,268 1 INFO a1_runtime_uat odoo.modules.loading: loading privacy_lookup/wizard/privacy_lookup_wizard_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,296 1 INFO a1_runtime_uat odoo.modules.loading: loading privacy_lookup/views/privacy_log_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,305 1 INFO a1_runtime_uat odoo.modules.loading: loading privacy_lookup/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,313 1 INFO a1_runtime_uat odoo.modules.loading: loading privacy_lookup/data/ir_actions_server_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,325 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module privacy_lookup: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,335 1 INFO a1_runtime_uat odoo.modules.loading: Module privacy_lookup loaded in 0.14s, 294 queries (+294 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,335 1 INFO a1_runtime_uat odoo.modules.loading: Loading module a1_armsoft_import (30/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,344 1 INFO a1_runtime_uat odoo.registry: module a1_armsoft_import: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,421 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_armsoft_import/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,426 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_armsoft_import/wizards/import_wizard_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,440 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_armsoft_import/views/import_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,456 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module a1_armsoft_import: loading translation file /mnt/extra-addons/a1_armsoft_import/i18n/hy.po for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,477 1 INFO a1_runtime_uat odoo.modules.loading: Module a1_armsoft_import loaded in 0.14s, 265 queries (+265 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,477 1 INFO a1_runtime_uat odoo.modules.loading: Loading module partner_autocomplete (31/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,491 1 INFO a1_runtime_uat odoo.registry: module partner_autocomplete: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,535 1 INFO a1_runtime_uat odoo.modules.loading: loading partner_autocomplete/views/res_company_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,544 1 INFO a1_runtime_uat odoo.modules.loading: loading partner_autocomplete/views/res_config_settings_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,553 1 INFO a1_runtime_uat odoo.modules.loading: loading partner_autocomplete/data/iap_service_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,557 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module partner_autocomplete: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,562 1 INFO a1_runtime_uat odoo.modules.loading: Module partner_autocomplete loaded in 0.09s, 142 queries (+142 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,562 1 INFO a1_runtime_uat odoo.modules.loading: Loading module sms (32/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,610 1 INFO a1_runtime_uat odoo.registry: module sms: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,617 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.sms_template_id 
+odoo-runtime-uat-1  | 2026-07-11 15:11:12,617 1 INFO a1_runtime_uat odoo.models: Prepare computation of ir.actions.server.sms_method 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,176 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/data/iap_service_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,179 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/data/ir_cron_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,192 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/wizard/sms_account_code_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,198 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/wizard/sms_account_phone_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,202 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/wizard/sms_account_sender_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,204 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/wizard/sms_composer_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,211 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/wizard/sms_template_preview_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,217 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/wizard/sms_template_reset_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,220 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/views/ir_actions_server_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,229 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/views/mail_notification_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,235 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/views/res_config_settings_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,243 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/views/res_partner_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,251 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/views/iap_account_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,256 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/views/sms_sms_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,271 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/views/sms_template_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,281 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,293 1 INFO a1_runtime_uat odoo.modules.loading: loading sms/security/sms_security.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,301 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module sms: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,309 1 INFO a1_runtime_uat odoo.modules.loading: Module sms loaded in 0.75s, 2115 queries (+2115 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,309 1 INFO a1_runtime_uat odoo.modules.loading: Loading module snailmail (33/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,368 1 INFO a1_runtime_uat odoo.registry: module snailmail: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,485 1 INFO a1_runtime_uat odoo.modules.loading: loading snailmail/data/iap_service_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,487 1 INFO a1_runtime_uat odoo.modules.loading: loading snailmail/data/snailmail_data.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,499 1 INFO a1_runtime_uat odoo.modules.loading: loading snailmail/views/report_assets.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,505 1 INFO a1_runtime_uat odoo.modules.loading: loading snailmail/views/snailmail_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,514 1 INFO a1_runtime_uat odoo.modules.loading: loading snailmail/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,524 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module snailmail: no translation for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,529 1 INFO a1_runtime_uat odoo.modules.loading: Module snailmail loaded in 0.22s, 442 queries (+442 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,529 1 INFO a1_runtime_uat odoo.modules.loading: Loading module a1_finance_reporting_readonly (34/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,535 1 INFO a1_runtime_uat odoo.registry: module a1_finance_reporting_readonly: creating or updating database tables 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,573 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_finance_reporting_readonly/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,577 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_finance_reporting_readonly/views/reporting_views.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,589 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module a1_finance_reporting_readonly: loading translation file /mnt/extra-addons/a1_finance_reporting_readonly/i18n/hy.po for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,600 1 INFO a1_runtime_uat odoo.modules.loading: Module a1_finance_reporting_readonly loaded in 0.07s, 153 queries (+153 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,600 1 INFO a1_runtime_uat odoo.modules.loading: Loading module a1_security_lockdown (35/35) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,606 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_security_lockdown/security/a1_groups.xml 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,630 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_security_lockdown/security/ir.model.access.csv 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,633 1 INFO a1_runtime_uat odoo.addons.base.models.ir_module: module a1_security_lockdown: loading translation file /mnt/extra-addons/a1_security_lockdown/i18n/hy.po for language hy_AM 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,640 1 INFO a1_runtime_uat odoo.modules.loading: Module a1_security_lockdown loaded in 0.04s, 52 queries (+52 other) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,640 1 INFO a1_runtime_uat odoo.modules.loading: 35 modules loaded in 6.62s, 16415 queries (+16416 extra) 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,835 1 INFO a1_runtime_uat odoo.modules.loading: Modules loaded. 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,841 1 INFO a1_runtime_uat odoo.registry: Registry changed, signaling through the database 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,842 1 INFO a1_runtime_uat odoo.registry: Registry loaded in 12.099s 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,842 1 INFO a1_runtime_uat odoo.service.server: Starting post tests 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,857 1 INFO a1_runtime_uat odoo.addons.a1_l10n_am.tests.test_armenian_language: Starting TestA1ArmenianLanguage.test_armenian_locale_is_active_and_release_controlled ... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,859 1 INFO a1_runtime_uat odoo.addons.a1_l10n_am.tests.test_armenian_language: Starting TestA1ArmenianLanguage.test_armenian_translation_is_loaded_for_locale_model ... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,863 1 INFO a1_runtime_uat odoo.addons.base.models.ir_attachment: filestore gc 14 checked, 0 removed 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,864 1 INFO a1_runtime_uat odoo.addons.a1_l10n_am_coa_reference.tests.test_coa_seed: Starting TestA1CoaSeed.test_active_coa_version_and_classes_exist ... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,866 1 INFO a1_runtime_uat odoo.addons.a1_l10n_am_coa_reference.tests.test_coa_seed: Starting TestA1CoaSeed.test_armenian_coa_action_translation_is_loaded ... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,869 1 INFO a1_runtime_uat odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,869 1 INFO a1_runtime_uat odoo.addons.a1_legacy_bridge.tests.test_json2_staging: Starting TestA1Json2Staging.test_armenian_staging_action_translation_is_loaded ... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,872 1 INFO a1_runtime_uat odoo.addons.a1_legacy_bridge.tests.test_json2_staging: Starting TestA1Json2Staging.test_json2_stage_records_non_accounting_partner ... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,883 1 INFO a1_runtime_uat odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,884 1 INFO a1_runtime_uat odoo.addons.a1_armsoft_import.tests.test_import_batch: Starting TestA1ArmsoftImportBatch.test_armenian_action_and_python_error_translations_are_loaded ... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,899 1 INFO a1_runtime_uat odoo.addons.a1_armsoft_import.tests.test_import_batch: Starting TestA1ArmsoftImportBatch.test_malformed_file_staging_persists_quarantine ... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,912 1 INFO a1_runtime_uat odoo.addons.a1_armsoft_import.tests.test_import_batch: Starting TestA1ArmsoftImportBatch.test_unbalanced_batch_quarantines ... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,923 1 INFO a1_runtime_uat odoo.addons.base.models.ir_attachment: filestore gc 1 checked, 1 removed 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,924 1 INFO a1_runtime_uat odoo.addons.a1_finance_reporting_readonly.tests.test_readonly_ledger: Starting TestA1ReadonlyLedger.test_armenian_reporting_action_translation_is_loaded ... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,926 1 INFO a1_runtime_uat odoo.addons.a1_finance_reporting_readonly.tests.test_readonly_ledger: Starting TestA1ReadonlyLedger.test_ledger_requires_import_context ... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,934 1 INFO a1_runtime_uat odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,935 1 INFO a1_runtime_uat odoo.addons.a1_security_lockdown.tests.test_security_translations: Starting TestA1SecurityTranslations.test_armenian_security_group_translation_is_loaded ... 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,937 1 INFO a1_runtime_uat odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,938 1 INFO a1_runtime_uat odoo.service.server: 12 post-tests in 0.10s, 166 queries 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,938 1 DEBUG a1_runtime_uat odoo.tests.stats: Detailed Tests Report:
+odoo-runtime-uat-1  | 	a1_armsoft_import: 0.04s 71 queries
+odoo-runtime-uat-1  | 	a1_armsoft_import.test_import_batch.TestA1ArmsoftImportBatch: 0.04s 71 queries
+odoo-runtime-uat-1  | 	a1_armsoft_import.test_import_batch.TestA1ArmsoftImportBatch.setUpClass: 0.00s 0 queries
+odoo-runtime-uat-1  | 	a1_armsoft_import.test_import_batch.TestA1ArmsoftImportBatch.tearDownClass: 0.00s 1 queries
+odoo-runtime-uat-1  | 	a1_armsoft_import.test_import_batch.TestA1ArmsoftImportBatch.test_armenian_action_and_python_error_translations_are_loaded: 0.02s 21 queries
+odoo-runtime-uat-1  | 	a1_armsoft_import.test_import_batch.TestA1ArmsoftImportBatch.test_malformed_file_staging_persists_quarantine: 0.01s 27 queries
+odoo-runtime-uat-1  | 	a1_armsoft_import.test_import_batch.TestA1ArmsoftImportBatch.test_unbalanced_batch_quarantines: 0.01s 22 queries
+odoo-runtime-uat-1  | 	a1_finance_reporting_readonly: 0.01s 31 queries
+odoo-runtime-uat-1  | 	a1_finance_reporting_readonly.test_readonly_ledger.TestA1ReadonlyLedger: 0.01s 31 queries
+odoo-runtime-uat-1  | 	a1_finance_reporting_readonly.test_readonly_ledger.TestA1ReadonlyLedger.setUpClass: 0.00s 0 queries
+odoo-runtime-uat-1  | 	a1_finance_reporting_readonly.test_readonly_ledger.TestA1ReadonlyLedger.tearDownClass: 0.00s 0 queries
+odoo-runtime-uat-1  | 	a1_finance_reporting_readonly.test_readonly_ledger.TestA1ReadonlyLedger.test_armenian_reporting_action_translation_is_loaded: 0.00s 8 queries
+odoo-runtime-uat-1  | 	a1_finance_reporting_readonly.test_readonly_ledger.TestA1ReadonlyLedger.test_ledger_requires_import_context: 0.01s 23 queries
+odoo-runtime-uat-1  | 	a1_l10n_am: 0.01s 14 queries
+odoo-runtime-uat-1  | 	a1_l10n_am.test_armenian_language.TestA1ArmenianLanguage: 0.01s 14 queries
+odoo-runtime-uat-1  | 	a1_l10n_am.test_armenian_language.TestA1ArmenianLanguage.setUpClass: 0.00s 0 queries
+odoo-runtime-uat-1  | 	a1_l10n_am.test_armenian_language.TestA1ArmenianLanguage.tearDownClass: 0.00s 1 queries
+odoo-runtime-uat-1  | 	a1_l10n_am.test_armenian_language.TestA1ArmenianLanguage.test_armenian_locale_is_active_and_release_controlled: 0.00s 5 queries
+odoo-runtime-uat-1  | 	a1_l10n_am.test_armenian_language.TestA1ArmenianLanguage.test_armenian_translation_is_loaded_for_locale_model: 0.00s 8 queries
+odoo-runtime-uat-1  | 	a1_l10n_am_coa_reference: 0.01s 14 queries
+odoo-runtime-uat-1  | 	a1_l10n_am_coa_reference.test_coa_seed.TestA1CoaSeed: 0.01s 14 queries
+odoo-runtime-uat-1  | 	a1_l10n_am_coa_reference.test_coa_seed.TestA1CoaSeed.setUpClass: 0.00s 0 queries
+odoo-runtime-uat-1  | 	a1_l10n_am_coa_reference.test_coa_seed.TestA1CoaSeed.tearDownClass: 0.00s 0 queries
+odoo-runtime-uat-1  | 	a1_l10n_am_coa_reference.test_coa_seed.TestA1CoaSeed.test_active_coa_version_and_classes_exist: 0.00s 6 queries
+odoo-runtime-uat-1  | 	a1_l10n_am_coa_reference.test_coa_seed.TestA1CoaSeed.test_armenian_coa_action_translation_is_loaded: 0.00s 8 queries
+odoo-runtime-uat-1  | 	a1_legacy_bridge: 0.01s 28 queries
+odoo-runtime-uat-1  | 	a1_legacy_bridge.test_json2_staging.TestA1Json2Staging: 0.01s 28 queries
+odoo-runtime-uat-1  | 	a1_legacy_bridge.test_json2_staging.TestA1Json2Staging.setUpClass: 0.00s 0 queries
+odoo-runtime-uat-1  | 	a1_legacy_bridge.test_json2_staging.TestA1Json2Staging.tearDownClass: 0.00s 0 queries
+odoo-runtime-uat-1  | 	a1_legacy_bridge.test_json2_staging.TestA1Json2Staging.test_armenian_staging_action_translation_is_loaded: 0.00s 8 queries
+odoo-runtime-uat-1  | 	a1_legacy_bridge.test_json2_staging.TestA1Json2Staging.test_json2_stage_records_non_accounting_partner: 0.01s 20 queries
+odoo-runtime-uat-1  | 	a1_security_lockdown: 0.00s 8 queries
+odoo-runtime-uat-1  | 	a1_security_lockdown.test_security_translations.TestA1SecurityTranslations: 0.00s 8 queries
+odoo-runtime-uat-1  | 	a1_security_lockdown.test_security_translations.TestA1SecurityTranslations.setUpClass: 0.00s 0 queries
+odoo-runtime-uat-1  | 	a1_security_lockdown.test_security_translations.TestA1SecurityTranslations.tearDownClass: 0.00s 0 queries
+odoo-runtime-uat-1  | 	a1_security_lockdown.test_security_translations.TestA1SecurityTranslations.test_armenian_security_group_translation_is_loaded: 0.00s 8 queries
+odoo-runtime-uat-1  |  
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,938 1 INFO a1_runtime_uat odoo.tests.result: 0 failed, 0 error(s) of 12 tests when loading database 'a1_runtime_uat' 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,938 1 INFO a1_runtime_uat odoo.service.server: Initiating shutdown 
+odoo-runtime-uat-1  | 2026-07-11 15:11:13,938 1 INFO a1_runtime_uat odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+odoo-runtime-uat-1  | 2026-07-11 15:11:14,300 1 INFO a1_runtime_uat odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections  

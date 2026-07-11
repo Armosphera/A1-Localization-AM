@@ -50,6 +50,14 @@ ROLE_HEADINGS = [
     "Operations owner signoff",
     "Legal knowledge owner signoff",
 ]
+ROLE_KEYS = {
+    "project_owner": "Project owner signoff",
+    "finance_product_owner": "Finance product owner signoff",
+    "odoo_technical_lead": "Odoo technical lead signoff",
+    "security_owner": "Security owner signoff",
+    "operations_owner": "Operations owner signoff",
+    "legal_knowledge_owner": "Legal knowledge owner signoff",
+}
 
 
 def parse_form(path: Path) -> dict[str, dict]:
@@ -70,13 +78,13 @@ def parse_form(path: Path) -> dict[str, dict]:
             # The signoff form uses inline ` [ ] ` or ` [x] ` checkbox markers anywhere on a
             # `- …` list line. Look for the first ` [ ] ` (open) or ` [x] / [X] ` (ticked) and
             # treat it as the role's checkbox for that line.
-            ticked_match = re.search(r"\[[xX]\]", stripped)
-            open_match = re.search(r"\[ \]", stripped)
-            if ticked_match and (not open_match or ticked_match.start() < open_match.start()):
-                checkboxes.append((stripped, True))
-            elif open_match:
-                checkboxes.append((stripped, False))
-            elif stripped.lower().startswith("name/date"):
+            ticked_count = len(re.findall(r"\[[xX]\]", stripped))
+            open_count = len(re.findall(r"\[ \]", stripped))
+            if ticked_count or open_count:
+                # Normal assertions contain one box; the project-owner decision row
+                # contains three choices and is complete only when exactly one is selected.
+                checkboxes.append((stripped, ticked_count == 1))
+            elif stripped.lstrip("- ").lower().startswith("name/date"):
                 value = stripped.split(":", 1)[1].strip() if ":" in stripped else ""
                 name_date = value or None
         sections[heading] = {"checkboxes": checkboxes, "name_date": name_date}
@@ -105,7 +113,8 @@ def main(argv: list[str] | None = None) -> int:
         sec = sections.get(role, {"checkboxes": [], "name_date": None})
         open_checkboxes = [t for (t, ticked) in sec["checkboxes"] if not ticked]
         signed = (
-            len(open_checkboxes) == 0
+            bool(sec["checkboxes"])
+            and len(open_checkboxes) == 0
             and bool(sec["name_date"])
             and sec["name_date"] != "<name>"
         )
@@ -118,15 +127,14 @@ def main(argv: list[str] | None = None) -> int:
             }
         )
 
+    missing_role_sections = [r for r in required if ROLE_KEYS.get(r) not in sections]
     summary = {
         "form_path": str(form_path),
         "required_signoffs_in_decision_record": required,
         "roles_in_form": list(sections.keys()),
-        "missing_role_sections": [
-            r for r in required if r.replace("_", " ").title() + " signoff" not in sections
-        ],
+        "missing_role_sections": missing_role_sections,
         "per_role": report,
-        "fully_signed": all(r["signed"] for r in report),
+        "fully_signed": not missing_role_sections and all(r["signed"] for r in report),
     }
 
     if args.json:

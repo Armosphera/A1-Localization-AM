@@ -50,10 +50,15 @@ FORM_PATH = Path("docs/rc1_uat_signoff_forms_v1.0.md")
 ALLOWED = {"go", "conditional_go", "no_go"}
 
 
-def validate_signoff_blocking() -> tuple[bool, str]:
+def validate_signoff_blocking(root: Path) -> tuple[bool, str]:
     """Run the signoff validator as a subprocess and refuse to flip if it returns non-zero."""
-    cmd = [sys.executable, "scripts/operator/validate_signoff_form.py", "--root", "."]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    cmd = [
+        sys.executable,
+        str(root / "scripts/operator/validate_signoff_form.py"),
+        "--root",
+        str(root),
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True, cwd=root)
     if proc.returncode != 0:
         return False, proc.stdout + proc.stderr
     return True, proc.stdout
@@ -74,11 +79,6 @@ def main(argv: list[str] | None = None) -> int:
         "--notes",
         default="",
         help="free-form note to add to the decision record",
-    )
-    parser.add_argument(
-        "--force",
-        action="store_true",
-        help="override the signoff-form gate (DANGEROUS — operator-only override)",
     )
     args = parser.parse_args(argv)
 
@@ -113,16 +113,15 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 3
 
-    if not args.force:
-        ok, msg = validate_signoff_blocking()
-        if not ok:
-            print(
-                "ERROR: signoff form is not fully signed.\n"
-                "GAP G8 must be closed before GAP G9 can be flipped.\n\n"
-                + msg,
-                file=sys.stderr,
-            )
-            return 4
+    ok, msg = validate_signoff_blocking(root)
+    if not ok:
+        print(
+            "ERROR: signoff form is not fully signed.\n"
+            "GAP G8 must be closed before GAP G9 can be flipped.\n\n"
+            + msg,
+            file=sys.stderr,
+        )
+        return 4
 
     backup = record_path.with_suffix(record_path.suffix + ".bak")
     shutil.copyfile(record_path, backup)
@@ -137,7 +136,6 @@ def main(argv: list[str] | None = None) -> int:
         .replace("+00:00", "Z"),
         "acknowledged_go_conditions": list(args.acknowledge),
         "notes": args.notes,
-        "force_override_used": bool(args.force),
     }
     record_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"updated: {record_path}")

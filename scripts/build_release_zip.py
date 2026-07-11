@@ -15,8 +15,11 @@ from __future__ import annotations
 
 import argparse
 import os
+import stat
+import subprocess
 import sys
 import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 EXCLUDE_PARTS = {
@@ -66,7 +69,38 @@ def iter_files(root: Path):
         yield path, rel
 
 
-def build_zip(src_root: Path, top_entry: str, out_path: Path) -> tuple[int, int]:
+def release_epoch(root: Path) -> int:
+    """Return SOURCE_DATE_EPOCH, falling back to the checked-out Git commit."""
+    raw_epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if raw_epoch is None:
+        proc = subprocess.run(
+            ["git", "-C", str(root), "log", "-1", "--format=%ct"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout.strip().isdigit():
+            raw_epoch = proc.stdout.strip()
+    if raw_epoch is None:
+        raise SystemExit("SOURCE_DATE_EPOCH is required when the source tree has no Git commit")
+    try:
+        return int(raw_epoch)
+    except ValueError as exc:
+        raise SystemExit("SOURCE_DATE_EPOCH must be an integer Unix timestamp") from exc
+
+
+def zip_info(name: str, epoch: int, mode: int) -> zipfile.ZipInfo:
+    # ZIP cannot represent timestamps before 1980-01-01.
+    safe_epoch = max(epoch, 315532800)
+    timestamp = datetime.fromtimestamp(safe_epoch, tz=timezone.utc)
+    info = zipfile.ZipInfo(name, timestamp.timetuple()[:6])
+    info.create_system = 3
+    info.external_attr = mode << 16
+    info.compress_type = zipfile.ZIP_DEFLATED
+    return info
+
+
+def build_zip(src_root: Path, top_entry: str, out_path: Path, epoch: int | None = None) -> tuple[int, int]:
     """Write ``out_path`` zipping ``src_root`` under ``top_entry/``.
 
     Returns ``(file_count, total_bytes)``.
@@ -77,13 +111,17 @@ def build_zip(src_root: Path, top_entry: str, out_path: Path) -> tuple[int, int]
 
     file_count = 0
     total_bytes = 0
-    with zipfile.ZipFile(out_path, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
+    build_epoch = release_epoch(src_root) if epoch is None else epoch
+    with zipfile.ZipFile(out_path, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         # Explicit top-level directory entry so ``unzip`` recreates the
         # canonical layout even when the archive is otherwise empty.
-        zf.writestr(zipfile.ZipInfo(f'{top_entry}/'), b'')
+        directory_mode = stat.S_IFDIR | 0o755
+        zf.writestr(zip_info(f'{top_entry}/', build_epoch, directory_mode), b'')
         for src_path, rel in iter_files(src_root):
             arcname = f'{top_entry}/{rel.as_posix()}'
-            zf.write(src_path, arcname)
+            permissions = src_path.stat().st_mode & 0o777
+            file_mode = stat.S_IFREG | permissions
+            zf.writestr(zip_info(arcname, build_epoch, file_mode), src_path.read_bytes())
             file_count += 1
             total_bytes += src_path.stat().st_size
     return file_count, total_bytes

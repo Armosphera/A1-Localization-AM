@@ -46,6 +46,12 @@ python3 -m py_compile \
   scripts/generate_rc1_gate_report.py \
   scripts/validate_rc1_release_package.py \
   scripts/build_rc1_checksum_manifest.py \
+  scripts/operator/capture_backup_drill.py \
+  scripts/operator/capture_restore_drill.py \
+  scripts/operator/fill_runtime_evidence_intake.py \
+  scripts/operator/render_reviewer_decisions.py \
+  scripts/operator/set_go_no_go_decision.py \
+  scripts/operator/validate_signoff_form.py \
   clients/odoo_json2/odoo_json2_client.py \
   rag/engine/legal_rag_engine.py \
   libs/a1_finance_import/a1_finance_import/*.py \
@@ -199,7 +205,9 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_v07_supply_chain.py \
     tests/test_v08_odoo_install_harness.py \
     tests/test_v09_odoo_runtime_uat.py \
-    tests/test_v10_release_candidate_pack.py
+    tests/test_v10_release_candidate_pack.py \
+    tests/test_release_package_reproducibility.py \
+    tests/test_rc1_operator_helpers.py
 elif python3 -m pytest --version >/dev/null 2>&1; then
   python3 -m pytest -q \
     tests/test_extract_arlis_coa.py \
@@ -220,7 +228,9 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_v07_supply_chain.py \
     tests/test_v08_odoo_install_harness.py \
     tests/test_v09_odoo_runtime_uat.py \
-    tests/test_v10_release_candidate_pack.py
+    tests/test_v10_release_candidate_pack.py \
+    tests/test_release_package_reproducibility.py \
+    tests/test_rc1_operator_helpers.py
 else
   echo "pytest not available; CLI smoke tests passed"
 fi

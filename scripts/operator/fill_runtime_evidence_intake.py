@@ -73,15 +73,16 @@ def find_archive(root: Path) -> Path | None:
 
 
 def pick_latest_run(root: Path) -> Path:
-    if not RESULTS_DIR.exists():
-        raise FileNotFoundError(f"no evidence dir at {RESULTS_DIR}")
+    results_dir = root / RESULTS_DIR
+    if not results_dir.exists():
+        raise FileNotFoundError(f"no evidence dir at {results_dir}")
     runs = sorted(
-        (p for p in RESULTS_DIR.iterdir() if p.is_dir()),
+        (p for p in results_dir.iterdir() if p.is_dir()),
         key=lambda p: p.stat().st_mtime,
         reverse=True,
     )
     if not runs:
-        raise FileNotFoundError(f"no run subdirs under {RESULTS_DIR}")
+        raise FileNotFoundError(f"no run subdirs under {results_dir}")
     return runs[0]
 
 
@@ -107,6 +108,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--out",
         help="output path (default: data/release/rc1_runtime_evidence_intake_<run>.json)",
+    )
+    parser.add_argument(
+        "--archive",
+        help="release archive to checksum (absolute or relative to --root; otherwise auto-detected)",
     )
     args = parser.parse_args(argv)
 
@@ -136,7 +141,17 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 2
 
-    archive = find_archive(root)
+    requested_archive = Path(args.archive) if args.archive else None
+    archive = (
+        requested_archive.resolve()
+        if requested_archive and requested_archive.is_absolute()
+        else (root / requested_archive).resolve()
+        if requested_archive
+        else find_archive(root)
+    )
+    if requested_archive and (archive is None or not archive.is_file()):
+        print(f"release archive not found: {archive}", file=sys.stderr)
+        return 2
     if archive is None:
         print(
             f"warning: no local archive found in {root} "
@@ -149,9 +164,10 @@ def main(argv: list[str] | None = None) -> int:
         archive_sha = sha256(archive)
         print(f"archive {archive.name} sha256={archive_sha}")
 
-    # Run timestamp = max(mtime of run dir) — round to seconds.
+    # Use the generated manifest timestamp. Directory mtime does not change
+    # when an existing run is regenerated in place.
     run_ts = datetime.fromtimestamp(
-        run_dir.stat().st_mtime, tz=timezone.utc
+        manifest.stat().st_mtime, tz=timezone.utc
     ).replace(microsecond=0)
     run_ts_str = run_ts.isoformat().replace("+00:00", "Z")
 

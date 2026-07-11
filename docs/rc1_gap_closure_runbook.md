@@ -13,8 +13,8 @@ dropped.
 
 | # | Item | Status | Where to act | Helper script |
 |---|------|--------|--------------|----------------|
-| G1 | Re-run Docker Odoo runtime UAT | SCRIPT-READY | `scripts/operator/run_odoo_runtime_uat_evidence_intake.sh` | wraps `make odoo-runtime-uat` + intake fill |
-| G2 | Fill in runtime evidence intake template | SCRIPT-READY | `scripts/operator/fill_runtime_evidence_intake.py` | reads manifest, writes filled template |
+| G1 | Re-run Docker Odoo runtime UAT | EVIDENCE CAPTURED | `data/evidence/runtime/20260710_190852_a1_runtime_uat/` | real disposable Odoo 19/PostgreSQL 15 run passed |
+| G2 | Fill in runtime evidence intake template | BLOCKED | `data/release/rc1_runtime_evidence_intake_20260710_190852_a1_runtime_uat.json` | runtime timestamp populated; ZIP SHA-256 and reviewer result await the approved immutable release build |
 | G3 | Capture backup drill evidence | SCRIPT-READY | `scripts/operator/capture_backup_drill.py` | scaffolds evidence form + manifest |
 | G4 | Capture restore drill evidence | SCRIPT-READY | `scripts/operator/capture_restore_drill.py` | scaffolds `restore_manifest.json` |
 | G5 | Mark RC1-GATE-011 reviewer decision | BLOCKED | `docs/release_gate_report_rc1.md` | `scripts/operator/render_reviewer_decisions.py` |
@@ -29,14 +29,16 @@ dropped.
 
 ### G1 — Re-run Docker Odoo runtime UAT
 
-**Status:** SCRIPT-READY.
+**Status:** PARTIALLY CAPTURED; immutable release build and human review pending.
 **Script:** `scripts/operator/run_odoo_runtime_uat_evidence_intake.sh`.
-**What it does:** runs `make odoo-runtime-uat`, validates the produced
+**What it does:** runs the Docker runtime harness, validates the produced
 manifest, and stamps the operator name + archive SHA-256 into a filled
 intake template.
-**Blocked on:** a Docker-enabled dev/UAT machine with the `odoo:19` and
-`postgres:15` images reachable. The script fails closed with a clear
-error if `docker info` is not reachable.
+**Latest result:** the evidence was regenerated through the Docker harness on
+2026-07-11 at 15:11 UTC and passed with
+exit code 0; all four runtime checks are true; live legacy connection,
+real credentials, accounting writes, and Enterprise code are all false.
+The remaining blocker is the Odoo technical lead's reviewer decision.
 **Operator command:**
 
 ```bash
@@ -45,33 +47,37 @@ OPERATOR="<your name>" bash scripts/operator/run_odoo_runtime_uat_evidence_intak
 
 ### G2 — Fill in the runtime evidence intake template
 
-**Status:** SCRIPT-READY.
+**Status:** EVIDENCE CAPTURED; human review pending.
 **Script:** `scripts/operator/fill_runtime_evidence_intake.py`.
 **What it does:** reads the runtime evidence manifest, computes the
 archive SHA-256, and writes a filled intake template named
 `data/release/rc1_runtime_evidence_intake_<run-dir>.json`. The original
 template stays clean as a reference.
-**Blocked on:** G1 must produce a run dir first. If no local zip is
-present, the script writes `<archive-sha256>` as a placeholder and the
-operator supplies it manually.
-**Operator command (after G1):**
+**Latest result:** the filled intake references the fresh runtime run and its
+regenerated manifest timestamp. The prior packager produced different ZIP
+hashes from the same tag, so the unverified hash was removed. The packager is
+now deterministic and has an end-to-end two-build equality proof, but the
+definitive `zip_sha256` remains `<archive-sha256>` until the owner-approved
+commit/tag is built. The `result` remains `pending` for technical-lead review.
+**Operator command (for a future run):**
 
 ```bash
 python3 scripts/operator/fill_runtime_evidence_intake.py \
-    --latest --operator "<your name>" --result pass
+    --latest --archive /path/to/tagged-release.zip \
+    --operator "<your name>" --result pending
 ```
 
 ### G3 — Capture backup drill evidence
 
 **Status:** SCRIPT-READY.
 **Script:** `scripts/operator/capture_backup_drill.py`.
-**What it does:** scaffolds an evidence form with the 13 fields from
+**What it does:** generates a complete evidence form with the 13 fields from
 `docs/backup_restore_dr_runbook.md` §"Evidence template", and a
 machine-generated `backup_manifest.json` from `scripts/backup_manifest.py`.
 **Blocked on:** the operator must run DRILL-001 (or DRILL-002/003) on a
 host with PostgreSQL + Odoo filestore + the release artifact in scope,
-and supply the resulting component files (db dump, filestore archive)
-as `--components` arguments.
+and supply the real component and review-evidence files. The helper rejects
+missing files and never asks the operator to hand-edit generated evidence.
 **Operator command:**
 
 ```bash
@@ -80,7 +86,15 @@ python3 scripts/operator/capture_backup_drill.py \
     --operator "<your name>" \
     --site pilot-uam-01 \
     --release 1.0.0-rc1 \
-    --components /var/backups/a1/db.dump /var/backups/a1/filestore.tgz
+    --database-dump /var/backups/a1/db.dump \
+    --filestore-archive /var/backups/a1/filestore.tgz \
+    --release-artifact /var/backups/a1/a1-suite-by-odoo.zip \
+    --source-backup-timestamp 2026-07-10T18:00:00Z \
+    --target-host backup-vault-01 \
+    --smoke-test-result pass \
+    --finance-tie-out-sample /path/to/finance-tie-out.txt \
+    --legal-rag-citation-sample /path/to/legal-rag.txt \
+    --decision passed --reviewer "<operations owner>"
 ```
 
 ### G4 — Capture restore drill evidence
@@ -90,6 +104,9 @@ python3 scripts/operator/capture_backup_drill.py \
 **What it does:** creates `data/evidence/runtime/<run>/restore_manifest.json`
 plus a matching evidence form, in the format the validator expects
 (`restore drill evidence attached` is one of the go_conditions).
+All captured results are command arguments; the generated evidence is not
+hand-edited. A `passed` decision fails closed unless the database exit code
+is 0, the filestore checksum matches, and the smoke test passes.
 **Blocked on:** the operator must perform the restore against an isolated
 host and supply the source backup manifest from G3.
 **Operator command:**
@@ -98,7 +115,14 @@ host and supply the source backup manifest from G3.
 python3 scripts/operator/capture_restore_drill.py \
     --source-manifest data/evidence/backup/DRILL-001_<ts>/backup_manifest.json \
     --target-host pilot-restore-01 \
-    --operator "<your name>"
+    --operator "<your name>" \
+    --database-restore-exit-code 0 \
+    --filestore-checksum-match yes \
+    --odoo-startup-log /path/to/odoo.log \
+    --finance-tie-out-sample /path/to/finance-tie-out.txt \
+    --legal-rag-citation-sample /path/to/legal-rag.txt \
+    --smoke-test-result pass \
+    --decision passed --reviewer "<operations owner>"
 ```
 
 ### G5 — Mark RC1-GATE-011 reviewer decision

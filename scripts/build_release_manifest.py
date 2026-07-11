@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -65,6 +67,27 @@ def iter_files(root: Path):
         yield path
 
 
+def release_datetime(root: Path) -> datetime:
+    """Return a reproducible build timestamp from SOURCE_DATE_EPOCH or Git."""
+    raw_epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if raw_epoch is None:
+        proc = subprocess.run(
+            ["git", "-C", str(root), "log", "-1", "--format=%ct"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout.strip().isdigit():
+            raw_epoch = proc.stdout.strip()
+    if raw_epoch is None:
+        raise SystemExit("SOURCE_DATE_EPOCH is required when the source tree has no Git commit")
+    try:
+        epoch = int(raw_epoch)
+    except ValueError as exc:
+        raise SystemExit("SOURCE_DATE_EPOCH must be an integer Unix timestamp") from exc
+    return datetime.fromtimestamp(epoch, tz=timezone.utc).replace(microsecond=0)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--root', default='.', help='Repository root')
@@ -84,7 +107,7 @@ def main() -> int:
     payload = {
         'project': 'A1 Suite by Odoo',
         'version': version,
-        'generated_at': datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z'),
+        'generated_at': release_datetime(root).isoformat().replace('+00:00', 'Z'),
         'file_count': len(files),
         'files': files,
     }

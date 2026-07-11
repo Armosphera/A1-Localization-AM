@@ -83,7 +83,7 @@ def render(matrix_path: Path, blockers_path: Path, root: Path) -> str:
         lines.extend([
             f"### {gate['id']} — {gate['name']}",
             "",
-            f"Owner: **{gate['owner']}**  ",
+            f"Owner: **{gate['owner']}**",
             f"Status class: **{STATUS_LABELS.get(gate['status'], gate['status'])}**",
             "",
             "Required evidence:",
@@ -110,13 +110,13 @@ def render(matrix_path: Path, blockers_path: Path, root: Path) -> str:
         lines.append("Blocking conditions:")
         for item in gate["blocking_conditions"]:
             lines.append(f"- `{item}`")
-        lines.extend(["", "Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`", "", "Notes:", "", "- ", ""])
+        lines.extend(["", "Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`", "", "Notes:", "", "-", ""])
     lines.extend(["## Release blockers", ""])
     for blocker in blockers["blockers"]:
         lines.extend([
             f"### {blocker['id']} — {blocker['name']}",
             "",
-            f"Severity: **{blocker['severity']}**  ",
+            f"Severity: **{blocker['severity']}**",
             f"Required action: {blocker['required_action']}",
             "",
             "Signals:",
@@ -157,8 +157,11 @@ def main() -> int:
     if not blockers_path.is_absolute():
         blockers_path = root / blockers_path
     report = render(matrix_path, blockers_path, root)
-    Path(args.output).write_text(report + "\n", encoding="utf-8")
-    print(f"Rendered {args.output}")
+    output_path = Path(args.output)
+    if not output_path.is_absolute():
+        output_path = root / output_path
+    output_path.write_text(report.rstrip() + "\n", encoding="utf-8")
+    print(f"Rendered {output_path}")
     return 0
 
 

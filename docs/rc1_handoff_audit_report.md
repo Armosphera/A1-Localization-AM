@@ -41,7 +41,7 @@ without warnings.
 |------|------:|:--------:|------|
 | `docs/release_gate_report_rc1.md` | 10–17 | PASS | Non-negotiable controls match `rc1_release_gate_matrix_v1.0.json::policy` exactly (6 keys, same values). |
 | `docs/release_gate_report_rc1.md` | 21–251 | PASS | All 11 gate IDs / owners / status-class labels / required-evidence bullets / blocking-condition tokens mirror `rc1_release_gate_matrix_v1.0.json::gates` 1-for-1. |
-| `docs/release_gate_report_rc1.md` | 85–87 | PASS | Runtime evidence paths `data/evidence/runtime/20260710_a1_armenian_translation_baseline/{docker-compose.full.log, runtime_log_parse.json, runtime_evidence_manifest.json}` exist on disk and are checked in. (Was `20260710_a1_module_baseline/` before the regen — both exist; the generator picks the most recently modified manifest, which is now the translation baseline.) |
+| `docs/release_gate_report_rc1.md` | 85–87 | PASS | Runtime evidence paths now point to the fresh real run at `data/evidence/runtime/20260710_190852_a1_runtime_uat/`; its manifest validates, exit code is 0, and all four runtime checks are true. |
 | `docs/release_gate_report_rc1.md` | 256–332 | PASS | All 8 release blockers (BLK-001…BLK-008) match `data/governance/release_blockers_v1.0.json` in id, severity, name, signals and required action. |
 | `docs/release_gate_report_rc1.md` | 334–346 | PASS | Required signoffs list the same 6 roles as `data/release/rc1_go_no_go_decision_record.json::required_signoffs` and `docs/rc1_uat_signoff_forms_v1.0.md`. |
 | `docs/release_candidate_rc1_plan_v1.0.md` | 36–44 | PASS | References `data/governance/rc1_release_gate_matrix_v1.0.json` and `docs/release_gate_report_rc1.md` — both exist. |
@@ -111,8 +111,8 @@ Total = 11; no GAP is silently dropped.
 
 | # | Item | Status | Where | Commit / script | Blocked on |
 |---|------|--------|-------|-----------------|------------|
-| G1 | Re-run Docker Odoo runtime UAT | SCRIPT-READY | `scripts/operator/run_odoo_runtime_uat_evidence_intake.sh` | feature commit | Docker-enabled dev/UAT host + `odoo:19` + `postgres:15` reachable |
-| G2 | Fill in runtime evidence intake template | SCRIPT-READY | `scripts/operator/fill_runtime_evidence_intake.py` | feature commit | G1 must produce a run dir first |
+| G1 | Re-run Docker Odoo runtime UAT | EVIDENCE CAPTURED | `data/evidence/runtime/20260710_190852_a1_runtime_uat/` | `scripts/operator/run_odoo_runtime_uat_evidence_intake.sh` | Odoo technical lead reviewer decision only; automated run passed |
+| G2 | Fill in runtime evidence intake template | BLOCKED | `data/release/rc1_runtime_evidence_intake_20260710_190852_a1_runtime_uat.json` | `scripts/operator/fill_runtime_evidence_intake.py` | Runtime timestamp is populated; definitive ZIP hash requires the owner-approved immutable release build, then reviewer result remains human-owned |
 | G3 | Capture backup drill evidence | SCRIPT-READY | `scripts/operator/capture_backup_drill.py` | feature commit | operator must run DRILL-001/002/003 on a host with PostgreSQL + filestore in scope |
 | G4 | Capture restore drill evidence | SCRIPT-READY | `scripts/operator/capture_restore_drill.py` | feature commit | operator must perform the restore against an isolated host + supply source manifest from G3 |
 | G5 | Mark RC1-GATE-011 reviewer decision | BLOCKED | `docs/release_gate_report_rc1.md` §RC1-GATE-011 | `scripts/operator/render_reviewer_decisions.py` | operations_owner reviewing G3+G4 evidence; reviewer judgment, not scriptable |
@@ -153,6 +153,6 @@ Total = 11; no GAP is silently dropped.
 - `python3 scripts/operator/render_reviewer_decisions.py --all` →
   renders 11-gate template covering every RC1 gate
 
-The new operator scripts are pure stdlib, idempotent, and add no new
-runtime dependencies. They live under `scripts/operator/` so the
-existing `make` targets and the `rc1-validate` gate are unchanged.
+The operator scripts are pure stdlib, fail closed on missing or inconsistent
+evidence, and add no new runtime dependencies. Focused regression tests live
+in `tests/test_rc1_operator_helpers.py` and run inside `make test`.

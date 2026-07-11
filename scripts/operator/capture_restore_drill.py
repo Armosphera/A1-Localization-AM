@@ -12,9 +12,9 @@ cannot perform those hands. What the coder CAN do is produce a
 deterministic scaffold that:
 
 1. Asks for the source run dir (typically a backup-drill evidence dir).
-2. Creates ``data/evidence/runtime/<run>/restore_manifest.json`` with the
-   expected fields (timestamp, operator, source manifest, target host,
-   smoke-test result) — the operator only has to edit the values.
+2. Creates ``data/evidence/runtime/<run>/restore_manifest.json`` from
+   explicit operator-supplied results (timestamp, operator, source manifest,
+   target host and smoke-test result), without placeholder edits.
 3. Writes a matching ``restore_evidence_form.md`` with the 11 evidence
    lines from ``docs/backup_restore_dr_runbook.md`` §"Restore drill
    procedure".
@@ -64,7 +64,21 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
-def write_form(out: Path, run_name: str, target_host: str, operator: str) -> None:
+def write_form(
+    out: Path,
+    run_name: str,
+    target_host: str,
+    operator: str,
+    source_manifest: Path,
+    database_restore_exit_code: int,
+    filestore_checksum_match: str,
+    odoo_startup_log: Path,
+    finance_tie_out_sample: Path,
+    legal_rag_citation_sample: Path,
+    smoke_test_result: str,
+    reviewer: str,
+    decision: str,
+) -> None:
     lines: list[str] = [
         f"# Restore drill evidence — {run_name}",
         "",
@@ -81,15 +95,15 @@ def write_form(out: Path, run_name: str, target_host: str, operator: str) -> Non
             f"- Date/time: {now_iso()}",
             f"- Operator: {operator}",
             f"- Target host: {target_host}",
-            f"- Source manifest: <path to backup_manifest.json>",
-            f"- Database restored (psql/pg_restore exit code): <code>",
-            f"- Filestore restored (checksum match): <yes/no>",
-            f"- Odoo startup log: <path>",
-            f"- Finance tie-out sample: <path>",
-            f"- Legal RAG citation sample: <path>",
-            f"- scripts/test.sh result: pass / fail",
-            f"- Reviewer: <name>",
-            f"- Decision: passed / failed",
+            f"- Source manifest: {source_manifest}",
+            f"- Database restored (psql/pg_restore exit code): {database_restore_exit_code}",
+            f"- Filestore restored (checksum match): {filestore_checksum_match}",
+            f"- Odoo startup log: {odoo_startup_log}",
+            f"- Finance tie-out sample: {finance_tie_out_sample}",
+            f"- Legal RAG citation sample: {legal_rag_citation_sample}",
+            f"- scripts/test.sh result: {smoke_test_result}",
+            f"- Reviewer: {reviewer}",
+            f"- Decision: {decision}",
             "",
         ]
     )
@@ -102,6 +116,14 @@ def write_manifest(
     target_host: str,
     operator: str,
     source_manifest: Path,
+    database_restore_exit_code: int,
+    filestore_checksum_match: str,
+    odoo_startup_log: Path,
+    finance_tie_out_sample: Path,
+    legal_rag_citation_sample: Path,
+    smoke_test_result: str,
+    reviewer: str,
+    decision: str,
 ) -> None:
     payload = {
         "schema_version": "1.0",
@@ -112,14 +134,18 @@ def write_manifest(
         "operator": operator,
         "generated_at": now_iso(),
         "source_manifest": str(source_manifest),
+        "database_restore_exit_code": database_restore_exit_code,
+        "filestore_checksum_match": filestore_checksum_match,
+        "odoo_startup_log": str(odoo_startup_log),
+        "finance_tie_out_sample": str(finance_tie_out_sample),
+        "legal_rag_citation_sample": str(legal_rag_citation_sample),
         "restore_steps": RESTORE_STEPS,
         "smoke_test": {
             "command": "bash scripts/test.sh",
-            "result": "<pass/fail — operator fills in>",
+            "result": smoke_test_result,
         },
-        "decision": "<passed/failed — operator fills in>",
-        "reviewer": "<name>",
-        "notes": "<operator notes>",
+        "decision": decision,
+        "reviewer": reviewer,
     }
     out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -130,6 +156,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--source-manifest", required=True, help="path to backup_manifest.json")
     parser.add_argument("--target-host", required=True)
     parser.add_argument("--operator", required=True)
+    parser.add_argument("--database-restore-exit-code", required=True, type=int)
+    parser.add_argument("--filestore-checksum-match", required=True, choices=["yes", "no"])
+    parser.add_argument("--odoo-startup-log", required=True)
+    parser.add_argument("--finance-tie-out-sample", required=True)
+    parser.add_argument("--legal-rag-citation-sample", required=True)
+    parser.add_argument("--smoke-test-result", required=True, choices=["pass", "fail"])
+    parser.add_argument("--reviewer", required=True)
+    parser.add_argument("--decision", required=True, choices=["passed", "failed"])
     parser.add_argument(
         "--run-name",
         default=None,
@@ -138,28 +172,82 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = Path(args.root).resolve()
-    source_manifest = Path(args.source_manifest).resolve()
+    requested_manifest = Path(args.source_manifest)
+    source_manifest = (
+        requested_manifest.resolve()
+        if requested_manifest.is_absolute()
+        else (root / requested_manifest).resolve()
+    )
     if not source_manifest.exists():
         print(f"source manifest not found: {source_manifest}", file=sys.stderr)
         return 2
 
+    evidence_paths = []
+    for value in [args.odoo_startup_log, args.finance_tie_out_sample, args.legal_rag_citation_sample]:
+        requested = Path(value)
+        evidence_paths.append(requested.resolve() if requested.is_absolute() else (root / requested).resolve())
+    missing_evidence = [str(path) for path in evidence_paths if not path.is_file()]
+    if missing_evidence:
+        print(f"restore evidence files not found: {missing_evidence}", file=sys.stderr)
+        return 2
+    odoo_log, finance_sample, legal_sample = evidence_paths
+
+    if args.decision == "passed" and (
+        args.database_restore_exit_code != 0
+        or args.filestore_checksum_match != "yes"
+        or args.smoke_test_result != "pass"
+    ):
+        print("cannot record a passed restore drill with failed restore evidence", file=sys.stderr)
+        return 2
+
     run_name = args.run_name or datetime.now(timezone.utc).strftime("%Y%m%d") + "_a1_restore_drill"
+    if Path(run_name).name != run_name:
+        print("run name must be a single directory name", file=sys.stderr)
+        return 2
     run_dir = root / EVIDENCE_ROOT / run_name
     run_dir.mkdir(parents=True, exist_ok=True)
 
     manifest_path = run_dir / "restore_manifest.json"
-    write_manifest(manifest_path, run_name, args.target_host, args.operator, source_manifest)
+    write_manifest(
+        manifest_path,
+        run_name,
+        args.target_host,
+        args.operator,
+        source_manifest,
+        args.database_restore_exit_code,
+        args.filestore_checksum_match,
+        odoo_log,
+        finance_sample,
+        legal_sample,
+        args.smoke_test_result,
+        args.reviewer,
+        args.decision,
+    )
     print(f"wrote {manifest_path}")
 
     form_path = run_dir / "restore_evidence_form.md"
-    write_form(form_path, run_name, args.target_host, args.operator)
+    write_form(
+        form_path,
+        run_name,
+        args.target_host,
+        args.operator,
+        source_manifest,
+        args.database_restore_exit_code,
+        args.filestore_checksum_match,
+        odoo_log,
+        finance_sample,
+        legal_sample,
+        args.smoke_test_result,
+        args.reviewer,
+        args.decision,
+    )
     print(f"wrote {form_path}")
 
     print(
         "\nnext steps (operator):\n"
         f"  1. perform the restore drill against {args.target_host}\n"
-        f"  2. edit {form_path} with the captured checksums and timestamps\n"
-        f"  3. open {manifest_path} and replace <placeholders>\n"
+        f"  2. review {form_path}; regenerate it with corrected arguments if needed\n"
+        f"  3. review {manifest_path}; do not hand-edit generated evidence\n"
         f"  4. attach both files to docs/release_gate_report_rc1.md GATE-011\n"
         f"  5. confirm go/no-go decision record references this manifest path\n"
     )

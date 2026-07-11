@@ -44,8 +44,8 @@ REPORT_PATH = Path("docs/release_gate_report_rc1.md")
 OUTPUT_PATH = Path("docs/rc1_reviewer_decisions_template.md")
 
 
-def load_matrix() -> dict:
-    return json.loads(MATRIX_PATH.read_text(encoding="utf-8"))
+def load_matrix(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -69,7 +69,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = Path(args.root).resolve()
-    matrix = load_matrix()
+    matrix = load_matrix(root / MATRIX_PATH)
     gates = matrix.get("gates", [])
     by_id = {g["id"]: g for g in gates}
 
@@ -106,7 +106,8 @@ def main(argv: list[str] | None = None) -> int:
         lines.append("")
         lines.append("- ")
         lines.append("")
-    out_path = Path(args.out).resolve() if not Path(args.out).is_absolute() else Path(args.out)
+    requested_out = Path(args.out)
+    out_path = requested_out.resolve() if requested_out.is_absolute() else (root / requested_out).resolve()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote {out_path} covering {len(selected)} gate(s)")
