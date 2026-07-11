@@ -1,5 +1,26 @@
 # A1 Suite by Odoo — Model Transfer Handoff
 
+## Closeout — 2026-07-11 19:40 Asia/Yerevan
+
+- Owner approved commit, merge, push, cleanup, and closeout.
+- Local `main` was fast-forwarded to the completed RC1 handoff work and pushed
+  to the new private repository:
+  `https://github.com/Armosphera/A1-Suite-by-Odoo`.
+- The former unrelated remote is preserved as `legacy-origin` and was not
+  rewritten. New `origin/main` pointed to `dd76f013` before this closeout-doc
+  commit.
+- Valid tags `v0.2.0`, `v0.3.0`, `v0.5.0`, `v0.6.0`, `v0.7.0`, and
+  `v1.0.0-rc1` were pushed. Stale local `v1.0.0` and unrelated `v1.1.0`
+  were deleted and were not pushed.
+- The merged feature branch was deleted locally. All `backup/*` branches were
+  preserved. The worktree was clean after merge/push cleanup.
+- Final `v1.0.0`, definitive runtime-intake ZIP hash, regenerated release
+  checksums, and production GO remain intentionally pending on the human
+  reviewer/signoff gates. RC1 is pushed; production is not certified.
+- The obsolete Mavis owner-decision reminder could not be deleted because the
+  Mavis daemon is not running and `mavis start` stalled at its port check. No
+  scheduler files were edited manually.
+
 ## Codex continuation — 2026-07-11 19:09 Asia/Yerevan
 
 - Formal `pre-commit run --all-files` now passes all seven configured hooks
@@ -18,14 +39,14 @@
 - Owner-approved commits now exist for RC1 hardening (`5122b4d1`), baseline
   normalization (`a3c64369`), and the shared harness (`17d51eb8`). The checksum
   manifest in the source tree remains intentionally stale; regenerate it in
-  the release worktree after the final immutable tag exists. The fresh remote
-  URL and human reviewer/signoff actions remain external blockers.
+  the release worktree after the final immutable tag exists. The remote
+  blocker is resolved; human reviewer/signoff actions remain external blockers.
 - A same-tag rebuild exposed nondeterministic package timestamps. The release
   manifest and ZIP builders now derive time from `SOURCE_DATE_EPOCH` or the Git
   commit and emit fixed ZIP metadata; focused tests and an isolated two-build
-  proof produced byte-identical archives. This fix is uncommitted, so the
-  current runtime intake deliberately holds `<archive-sha256>` until the
-  owner-approved immutable release build exists.
+  proof produced byte-identical archives. The fix is committed as `dd76f013`;
+  the runtime intake deliberately holds `<archive-sha256>` until the final
+  immutable release build exists.
 - The full isolated release sequence (`rc1-report`, `rc1-checksums`, `package`)
   was executed twice with the final generator changes and produced identical
   archive SHA-256 values:
