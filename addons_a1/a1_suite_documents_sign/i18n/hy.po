@@ -1,0 +1,1211 @@
+# Translation of A1 Suite, built on Odoo Community 19.
+# This file contains the translation of the following modules:
+# 	* a1_suite_documents_sign
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: A1 Suite, built on Odoo Community 19\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Armenian\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "A controlled document is required."
+msgstr "Պահանջվում է վերահսկվող փաստաթուղթ։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_audit_event_chain_link_unique
+msgid "A controlled-document audit chain cannot branch."
+msgstr "Վերահսկվող փաստաթղթի աուդիտի շղթան չի կարող ճյուղավորվել։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "A document folder and its parent must use the same company."
+msgstr "Փաստաթղթերի պանակը և դրա վերադաս պանակը պետք է պատկանեն նույն ընկերությանը։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "A document folder cannot contain itself."
+msgstr "Փաստաթղթերի պանակը չի կարող պարունակել ինքն իրեն։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/wizards/signature_decision.py:0
+msgid "A valid sign-off decision is required."
+msgstr "Պահանջվում է ստորագրային հաստատման վավեր որոշում։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_signature_request
+msgid "A1 Authenticated Internal Document Sign-Off"
+msgstr "A1 նույնականացված ներքին փաստաթղթի ստորագրային հաստատում"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document
+msgid "A1 Controlled Document"
+msgstr "A1 վերահսկվող փաստաթուղթ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_category
+msgid "A1 Controlled Document Category"
+msgstr "A1 վերահսկվող փաստաթղթի կատեգորիա"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_folder
+msgid "A1 Controlled Document Folder"
+msgstr "A1 վերահսկվող փաստաթղթերի պանակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_signature_decision_wizard
+msgid "A1 Document Sign-Off Decision"
+msgstr "A1 փաստաթղթի ստորագրային հաստատման որոշում"
+
+#. module: a1_suite_documents_sign
+#: model:ir.module.category,name:a1_suite_documents_sign.module_category_a1_documents
+msgid "A1 Documents"
+msgstr "A1 Փաստաթղթեր"
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.server,name:a1_suite_documents_sign.ir_cron_a1_document_expire_signoffs_ir_actions_server
+msgid "A1 Documents: expire sign-off requests"
+msgstr "A1 Փաստաթղթեր․ ժամկետանց դարձնել ստորագրային հաստատման հարցումները"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_audit_event
+msgid "A1 Immutable Controlled Document Audit Event"
+msgstr "A1 վերահսկվող փաստաթղթի անփոփոխելի աուդիտի իրադարձություն"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_version
+msgid "A1 Immutable Controlled Document Version"
+msgstr "A1 վերահսկվող փաստաթղթի անփոփոխելի տարբերակ"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid ""
+"A1 sign-off is an authenticated internal acknowledgement bound to an "
+"immutable document version. It is not a qualified electronic signature."
+msgstr "A1 ստորագրային հաստատումը նույնականացված ներքին հաստատում է՝ կապված փաստաթղթի անփոփոխելի տարբերակին։ Այն որակավորված էլեկտրոնային ստորագրություն չէ։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_needaction
+msgid "Action Needed"
+msgstr "Գործողություն է պահանջվում"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__active
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__active
+msgid "Active"
+msgstr "Ակտիվ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_ids
+msgid "Activities"
+msgstr "Գործունեություն"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Գործունեության բացառության ձևավորում"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_state
+msgid "Activity State"
+msgstr "Գործունեության վիճակը"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Գործունեության տեսակի պատկերանշան"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__actor_user_id
+msgid "Actor User"
+msgstr "Գործող օգտատեր"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Add a controlled document version before publication."
+msgstr "Հրապարակելուց առաջ ավելացրեք վերահսկվող փաստաթղթի տարբերակ։"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Archive"
+msgstr "Արխիվացնել"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document__state__archived
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__archived
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Archived"
+msgstr "Արխիվացված"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Archived documents cannot receive new versions."
+msgstr "Արխիվացված փաստաթղթերին նոր տարբերակներ ավելացնել չի թույլատրվում։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__assurance_level
+msgid "Assurance Level"
+msgstr "Հավաստիության մակարդակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_attachment_count
+msgid "Attachment Count"
+msgstr "Կցորդների քանակ"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Audit"
+msgstr "Աուդիտ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__audit_event_ids
+msgid "Audit Event"
+msgstr "Աուդիտային իրադարձություն"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__assurance_level__internal_authenticated
+msgid "Authenticated internal acknowledgement"
+msgstr "Նույնականացված ներքին հաստատում"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Bound Evidence"
+msgstr "Կապակցված ապացույց"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_decision_wizard_form
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__cancellation_reason
+msgid "Cancellation Reason"
+msgstr "Չեղարկման պատճառ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__cancelled
+msgid "Cancelled"
+msgstr "Չեղարկված"
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_categories
+msgid "Categories"
+msgstr "Կատեգորիաներ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__category_id
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Category"
+msgstr "Կատեգորիա"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__child_ids
+msgid "Child"
+msgstr "Ենթապանակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__code
+msgid "Code"
+msgstr "Կոդ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__company_id
+msgid "Company"
+msgstr "Ընկերություն"
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_configuration
+msgid "Configuration"
+msgstr "Կարգավորումներ"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_decision_wizard_form
+msgid "Confirm"
+msgstr "Հաստատել"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__consent
+msgid "Consent"
+msgstr "Համաձայնություն"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__consent_policy
+msgid "Consent Policy"
+msgstr "Համաձայնության քաղաքականություն"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__published_content_sha256
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__content_sha256
+msgid "Content Sha256"
+msgstr "Բովանդակության SHA-256"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Controlled Document"
+msgstr "Վերահսկվող փաստաթուղթ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_documents
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_documents
+#: model:res.groups.privilege,name:a1_suite_documents_sign.privilege_a1_documents
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Controlled Documents"
+msgstr "Վերահսկվող փաստաթղթեր"
+
+#. module: a1_suite_documents_sign
+#: model:ir.module.category,description:a1_suite_documents_sign.module_category_a1_documents
+msgid "Controlled company documents and authenticated internal sign-off."
+msgstr "Ընկերության վերահսկվող փաստաթղթեր և նույնականացված ներքին ստորագրային հաստատում։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Controlled document access is required."
+msgstr "Պահանջվում է վերահսկվող փաստաթղթերի հասանելիություն։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Controlled document versions are immutable."
+msgstr "Վերահսկվող փաստաթղթի տարբերակներն անփոփոխելի են։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Controlled document versions are retained and cannot be deleted."
+msgstr "Վերահսկվող փաստաթղթի տարբերակները պահպանվում են և չեն կարող ջնջվել։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Controlled documents are retained and cannot be deleted."
+msgstr "Վերահսկվող փաստաթղթերը պահպանվում են և չեն կարող ջնջվել։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__created
+msgid "Created"
+msgstr "Ստեղծված է"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__created_at
+msgid "Created At"
+msgstr "Ստեղծման ամսաթիվ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__created_by
+msgid "Created By"
+msgstr "Ստեղծող"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__create_uid
+msgid "Created by"
+msgstr "Ստեղծող"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__create_date
+msgid "Created on"
+msgstr "Ստեղծման ամսաթիվ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__decision
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Decision"
+msgstr "Որոշում"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__decision_hash
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__decision_hash
+msgid "Decision Hash"
+msgstr "Որոշման հեշ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_decision_wizard__decision__decline
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Decline"
+msgstr "Մերժել"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__decline_reason
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__decline_reason
+msgid "Decline Reason"
+msgstr "Մերժման պատճառ"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Decline sign-off"
+msgstr "Մերժել ստորագրային հաստատումը"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__declined
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__declined
+msgid "Declined"
+msgstr "Մերժված"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__default_validity_days
+msgid "Default Validity Days"
+msgstr "Վավերականության լռելյայն օրեր"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__description
+msgid "Description"
+msgstr "Նկարագրություն"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__display_name
+msgid "Display Name"
+msgstr "Ցուցադրվող անվանում"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__document_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__document_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__document_id
+msgid "Document"
+msgstr "Փաստաթուղթ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_document_categories
+msgid "Document Categories"
+msgstr "Փաստաթղթերի կատեգորիաներ"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_category_form
+msgid "Document Category"
+msgstr "Փաստաթղթի կատեգորիա"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_folder_form
+msgid "Document Folder"
+msgstr "Փաստաթղթերի պանակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_document_folders
+msgid "Document Folders"
+msgstr "Փաստաթղթերի պանակներ"
+
+#. module: a1_suite_documents_sign
+#: model:res.groups,name:a1_suite_documents_sign.group_a1_document_manager
+msgid "Document Manager"
+msgstr "Փաստաթղթերի կառավարիչ"
+
+#. module: a1_suite_documents_sign
+#: model:res.groups,name:a1_suite_documents_sign.group_a1_document_owner
+msgid "Document Owner Approver"
+msgstr "Փաստաթղթերի վերջնական հաստատող"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Document Sign-Off"
+msgstr "Փաստաթղթի ստորագրային հաստատում"
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_document_signoffs
+msgid "Document Sign-Offs"
+msgstr "Փաստաթղթերի ստորագրային հաստատումներ"
+
+#. module: a1_suite_documents_sign
+#: model:res.groups,name:a1_suite_documents_sign.group_a1_document_user
+msgid "Document User"
+msgstr "Փաստաթղթերի օգտատեր"
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_document_versions
+msgid "Document Versions"
+msgstr "Փաստաթղթերի տարբերակներ"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document audit events are created only by the controlled workflow."
+msgstr "Փաստաթղթերի աուդիտի իրադարձությունները ստեղծվում են միայն վերահսկվող աշխատանքային հոսքով։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document audit events are immutable."
+msgstr "Փաստաթղթերի աուդիտի իրադարձություններն անփոփոխելի են։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document audit events are retained and cannot be deleted."
+msgstr "Փաստաթղթերի աուդիտի իրադարձությունները պահպանվում են և չեն կարող ջնջվել։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document manager access is required to request sign-off."
+msgstr "Ստորագրային հաստատում պահանջելու համար անհրաժեշտ է փաստաթղթերի կառավարչի հասանելիություն։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document owner approval access is required."
+msgstr "Պահանջվում է փաստաթղթերի վերջնական հաստատողի հասանելիություն։"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_decision_wizard_form
+msgid "Document sign-off"
+msgstr "Փաստաթղթի ստորագրային հաստատում"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document sign-off requests are controlled and immutable."
+msgstr "Փաստաթղթերի ստորագրային հաստատման հարցումները վերահսկվում են և անփոփոխելի են։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document sign-off requests are retained and cannot be deleted."
+msgstr "Փաստաթղթերի ստորագրային հաստատման հարցումները պահպանվում են և չեն կարող ջնջվել։"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Document title"
+msgstr "Փաստաթղթի վերնագիր"
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_documents_root
+msgid "Documents"
+msgstr "Փաստաթղթեր"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document__state__draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Draft"
+msgstr "Սևագիր"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__event_hash
+msgid "Event Hash"
+msgstr "Իրադարձության հեշ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__event_type
+msgid "Event Type"
+msgstr "Իրադարձության տեսակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__evidence_hash
+msgid "Evidence Hash"
+msgstr "Ապացույցի հեշ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__evidence_uuid
+msgid "Evidence Uuid"
+msgstr "Ապացույցի UUID"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__expired
+msgid "Expired"
+msgstr "Ժամկետանց"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__expires_at
+msgid "Expires At"
+msgstr "Վավեր է մինչև"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Explicit acknowledgement consent is required."
+msgstr "Պահանջվում է հաստատման բացահայտ համաձայնություն։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__file_data
+msgid "File Data"
+msgstr "Ֆայլի տվյալներ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__file_name
+msgid "File Name"
+msgstr "Ֆայլի անվանում"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__folder_id
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Folder"
+msgstr "Պանակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_folders
+msgid "Folders"
+msgstr "Պանակներ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_follower_ids
+msgid "Followers"
+msgstr "Հետևորդներ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Հետևորդներ (գործընկերներ)"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome նշան, օրինակ՝ fa-tasks"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__has_message
+msgid "Has Message"
+msgstr "Առկա է հաղորդագրություն"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__consent
+msgid ""
+"I acknowledge that I reviewed the exact document version shown in this "
+"request."
+msgstr "Հաստատում եմ, որ ուսումնասիրել եմ այս հարցման մեջ ներկայացված փաստաթղթի ճշգրիտ տարբերակը։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__id
+msgid "ID"
+msgstr "Նույնացուցիչ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_exception_icon
+msgid "Icon"
+msgstr "Իլյուստրացիա"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Իլյուստրացիա, որը ցույց է տալիս բացառության գործողություն:"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Նշված լինելու դեպքում նոր հաղորդագրությունները պահանջում են ձեր ուշադրությունը։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_has_error
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Նշված լինելու դեպքում որոշ հաղորդագրությունների առաքման ժամանակ սխալ է առաջացել։"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_version_form
+msgid "Immutable Document Version"
+msgstr "Փաստաթղթի անփոփոխելի տարբերակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_is_follower
+msgid "Is Follower"
+msgstr "Հետևորդ է"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__write_uid
+msgid "Last Updated by"
+msgstr "Վերջին թարմացնող"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__write_date
+msgid "Last Updated on"
+msgstr "Վերջին թարմացման ամսաթիվ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__latest_version_id
+msgid "Latest Version"
+msgstr "Վերջին տարբերակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_has_error
+msgid "Message Delivery error"
+msgstr "Հաղորդագրության առաքման սխալ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_ids
+msgid "Messages"
+msgstr "Հաղորդագրություններ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__mimetype
+msgid "Mimetype"
+msgstr "MIME տեսակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Իմ գործունեության ժամկետը"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "My Documents"
+msgstr "Իմ փաստաթղթերը"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__name
+msgid "Name"
+msgstr "Անվանում"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Հաջորդ գործունեության վերջնաժամկետ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_summary
+msgid "Next Activity Summary"
+msgstr "Հաջորդ գործունեության ամփոփում"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_type_id
+msgid "Next Activity Type"
+msgstr "Հաջորդ գործունեության տեսակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Գործողությունների քանակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_has_error_counter
+msgid "Number of errors"
+msgstr "Սխալների քանակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Գործողություն պահանջող հաղորդագրությունների քանակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Առաքման սխալով հաղորդագրությունների քանակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__occurred_at
+msgid "Occurred At"
+msgstr "Տեղի ունենալու ամսաթիվ"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a document manager may assign another document owner."
+msgstr "Միայն փաստաթղթերի կառավարիչը կարող է նշանակել այլ փաստաթղթի սեփականատեր։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a document manager may reassign a document owner."
+msgstr "Միայն փաստաթղթերի կառավարիչը կարող է փոխել փաստաթղթի սեփականատիրոջը։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a draft or published document may be published."
+msgstr "Կարելի է հրապարակել միայն սևագիր կամ արդեն հրապարակված փաստաթուղթ։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a pending sign-off request may be decided."
+msgstr "Որոշում կարելի է ընդունել միայն սպասող ստորագրային հաստատման հարցման վերաբերյալ։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a published document may be archived."
+msgstr "Կարելի է արխիվացնել միայն հրապարակված փաստաթուղթ։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only an archived document may return to draft."
+msgstr "Սևագիր վիճակի կարելի է վերադարձնել միայն արխիվացված փաստաթուղթը։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the assigned signer may complete this sign-off."
+msgstr "Այս ստորագրային հաստատումը կարող է ավարտել միայն նշանակված ստորագրողը։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the assigned signer may decline this sign-off."
+msgstr "Այս ստորագրային հաստատումը կարող է մերժել միայն նշանակված ստորագրողը։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the current published document version may be signed."
+msgstr "Կարելի է ստորագրել միայն փաստաթղթի ընթացիկ հրապարակված տարբերակը։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the document owner or a document manager may add a version."
+msgstr "Տարբերակ կարող է ավելացնել միայն փաստաթղթի սեփականատերը կամ փաստաթղթերի կառավարիչը։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the document owner or a document manager may edit this draft."
+msgstr "Այս սևագիրը կարող է խմբագրել միայն փաստաթղթի սեփականատերը կամ փաստաթղթերի կառավարիչը։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__owner_id
+msgid "Owner"
+msgstr "Սեփականատեր"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__parent_id
+msgid "Parent"
+msgstr "Վերադաս պանակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__pending
+msgid "Pending"
+msgstr "Սպասող"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__pending_key
+msgid "Pending Key"
+msgstr "Սպասող հարցման բանալի"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__previous_event_hash
+msgid "Previous Event Hash"
+msgstr "Նախորդ իրադարձության հեշ"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Publish"
+msgstr "Հրապարակել"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document__state__published
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__published
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Published"
+msgstr "Հրապարակված"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__published_version_id
+msgid "Published Version"
+msgstr "Հրապարակված տարբերակ"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Published and archived document metadata is immutable."
+msgstr "Հրապարակված և արխիվացված փաստաթղթերի մետատվյալներն անփոփոխելի են։"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Purpose, scope, and controlled-use notes"
+msgstr "Նպատակ, կիրառման շրջանակ և վերահսկվող օգտագործման նշումներ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__rating_ids
+msgid "Ratings"
+msgstr "Գնահատականներ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__reference
+msgid "Reference"
+msgstr "Հղում"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__request_id
+msgid "Request"
+msgstr "Հայտ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__request_uuid
+msgid "Request Uuid"
+msgstr "Հարցման UUID"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__requested_at
+msgid "Requested At"
+msgstr "Հարցման ամսաթիվ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__requested_by
+msgid "Requested By"
+msgstr "Հարցող"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__requires_signoff
+msgid "Requires Signoff"
+msgstr "Պահանջում է ստորագրային հաստատում"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_user_id
+msgid "Responsible User"
+msgstr "Պատասխանատու օգտատեր"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Restore to Draft"
+msgstr "Վերադարձնել սևագիր վիճակի"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__restored_to_draft
+msgid "Restored to draft"
+msgstr "Վերադարձված է սևագիր վիճակի"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS-ի առաքման սխալ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__sequence
+msgid "Sequence"
+msgstr "Հաջորդականություն"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_decision_wizard__decision__sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Sign"
+msgstr "Ստորագրել"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Sign document"
+msgstr "Ստորագրել փաստաթուղթը"
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_signoffs
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Sign-Offs"
+msgstr "Ստորագրային հաստատումներ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__signoff_cancelled
+msgid "Sign-off cancelled"
+msgstr "Ստորագրային հաստատումը չեղարկված է"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__signoff_expired
+msgid "Sign-off expired"
+msgstr "Ստորագրային հաստատման ժամկետը լրացել է"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__signoff_requested
+msgid "Sign-off requested"
+msgstr "Ստորագրային հաստատումը պահանջված է"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__signature_request_ids
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__signature_request_id
+msgid "Signature Request"
+msgstr "Ստորագրային հաստատման հարցում"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__signed
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__signed
+msgid "Signed"
+msgstr "Ստորագրված"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__signed_at
+msgid "Signed At"
+msgstr "Ստորագրման ամսաթիվ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__signed_by_user_id
+msgid "Signed By User"
+msgstr "Ստորագրած օգտատեր"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__signer_user_id
+msgid "Signer User"
+msgstr "Ստորագրող օգտատեր"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__size_bytes
+msgid "Size Bytes"
+msgstr "Չափը՝ բայթերով"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__state
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__state
+msgid "State"
+msgstr "Կարգավիճակ"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Status"
+msgstr "Կարգավիճակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Կարգավիճակը՝ ըստ գործունեության\nԲաց է. վերջնաժամկետն անցած է\nԱյսօր. գործունեության ամսաթիվը այսօր է\nՆախատեսված. ապագա գործունեություն:"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The bound document evidence no longer matches the request."
+msgstr "Կապակցված փաստաթղթային ապացույցն այլևս չի համապատասխանում հարցմանը։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_audit_event_event_hash_unique
+msgid "The controlled-document audit event hash must be unique."
+msgstr "Վերահսկվող փաստաթղթի աուդիտի իրադարձության հեշը պետք է եզակի լինի։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_category_code_company_unique
+msgid "The controlled-document category code must be unique for the company."
+msgstr "Վերահսկվող փաստաթղթի կատեգորիայի կոդը պետք է եզակի լինի ընկերության համար։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_version_evidence_uuid_unique
+msgid "The controlled-document evidence identity must be unique."
+msgstr "Վերահսկվող փաստաթղթային ապացույցի նույնականացուցիչը պետք է եզակի լինի։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_reference_company_unique
+msgid "The controlled-document reference must be unique for the company."
+msgstr "Վերահսկվող փաստաթղթի հղումը պետք է եզակի լինի ընկերության համար։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_version_version_unique
+msgid "The controlled-document version number must be unique."
+msgstr "Վերահսկվող փաստաթղթի տարբերակի համարը պետք է եզակի լինի։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The document MIME type is not approved."
+msgstr "Փաստաթղթի MIME տեսակը հաստատված չէ։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The document and category must use the same company."
+msgstr "Փաստաթուղթը և կատեգորիան պետք է պատկանեն նույն ընկերությանը։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The document and folder must use the same company."
+msgstr "Փաստաթուղթը և պանակը պետք է պատկանեն նույն ընկերությանը։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The document owner must have access to the document company."
+msgstr "Փաստաթղթի սեփականատերը պետք է հասանելիություն ունենա փաստաթղթի ընկերությանը։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_signature_request_request_uuid_unique
+msgid "The document sign-off request identity must be unique."
+msgstr "Փաստաթղթի ստորագրային հաստատման հարցման նույնականացուցիչը պետք է եզակի լինի։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The sign-off expiry must be within the next 365 days."
+msgstr "Ստորագրային հաստատման ժամկետը պետք է լինի առաջիկա 365 օրվա սահմաններում։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The sign-off must bind an exact version of the document."
+msgstr "Ստորագրային հաստատումը պետք է կապակցված լինի փաստաթղթի ճշգրիտ տարբերակին։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_category_validity_nonnegative
+msgid "The sign-off validity must be between 0 and 365 days."
+msgstr "Ստորագրային հաստատման վավերականությունը պետք է լինի 0-ից 365 օր։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The signer must be an active user of the document company."
+msgstr "Ստորագրողը պետք է լինի փաստաթղթի ընկերության ակտիվ օգտատեր։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "This document sign-off request has expired."
+msgstr "Փաստաթղթի ստորագրային հաստատման այս հարցման ժամկետը լրացել է։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_version_content_unique
+msgid "This exact document content is already registered for the document."
+msgstr "Փաստաթղթի այս ճշգրիտ բովանդակությունն արդեն գրանցված է։"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_decision_wizard_form
+msgid ""
+"This records an authenticated internal acknowledgement of the exact "
+"published version. It is not a qualified electronic signature."
+msgstr "Սա գրանցում է ճշգրիտ հրապարակված տարբերակի նույնականացված ներքին հաստատումը։ Այն որակավորված էլեկտրոնային ստորագրություն չէ։"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_signature_request_pending_key_unique
+msgid "This user already has a pending sign-off for the version."
+msgstr "Այս օգտատերն արդեն ունի տվյալ տարբերակի սպասող ստորագրային հաստատման հարցում։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Գրառման բացառության գործողության տեսակը։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__typed_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__typed_name
+msgid "Typed Name"
+msgstr "Մուտքագրված անուն"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Use the controlled document workflow for protected fields."
+msgstr "Պաշտպանված դաշտերի համար օգտագործեք վերահսկվող փաստաթղթի աշխատանքային հոսքը։"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__version_ids
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__version_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__version_id
+msgid "Version"
+msgstr "Տարբերակ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__version_content_sha256
+msgid "Version Content Sha256"
+msgstr "Տարբերակի բովանդակության SHA-256"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__version_evidence_hash
+msgid "Version Evidence Hash"
+msgstr "Տարբերակի ապացույցի հեշ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__version_no
+msgid "Version No"
+msgstr "Տարբերակի համարը"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__version_added
+msgid "Version added"
+msgstr "Տարբերակն ավելացված է"
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_versions
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Versions"
+msgstr "Տարբերակներ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__website_message_ids
+msgid "Website Messages"
+msgstr "Կայքի հաղորդագրություններ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__website_message_ids
+msgid "Website communication history"
+msgstr "Կայքի հաղորդակցության պատմություն"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/pdf
+msgid "application/pdf"
+msgstr "application/pdf"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/vnd_openxmlformats-officedocument_spreadsheetml_sheet
+msgid "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+msgstr "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/vnd_openxmlformats-officedocument_wordprocessingml_document
+msgid ""
+"application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+msgstr "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__image/jpeg
+msgid "image/jpeg"
+msgstr "image/jpeg"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__image/png
+msgid "image/png"
+msgstr "image/png"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__text/csv
+msgid "text/csv"
+msgstr "text/csv"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__text/plain
+msgid "text/plain"
+msgstr "text/plain"

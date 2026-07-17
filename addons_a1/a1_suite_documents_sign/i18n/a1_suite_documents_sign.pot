@@ -1,0 +1,1211 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* a1_suite_documents_sign
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-17 14:43+0000\n"
+"PO-Revision-Date: 2026-07-17 14:43+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "A controlled document is required."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_audit_event_chain_link_unique
+msgid "A controlled-document audit chain cannot branch."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "A document folder and its parent must use the same company."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "A document folder cannot contain itself."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/wizards/signature_decision.py:0
+msgid "A valid sign-off decision is required."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_signature_request
+msgid "A1 Authenticated Internal Document Sign-Off"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document
+msgid "A1 Controlled Document"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_category
+msgid "A1 Controlled Document Category"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_folder
+msgid "A1 Controlled Document Folder"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_signature_decision_wizard
+msgid "A1 Document Sign-Off Decision"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.module.category,name:a1_suite_documents_sign.module_category_a1_documents
+msgid "A1 Documents"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.server,name:a1_suite_documents_sign.ir_cron_a1_document_expire_signoffs_ir_actions_server
+msgid "A1 Documents: expire sign-off requests"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_audit_event
+msgid "A1 Immutable Controlled Document Audit Event"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_version
+msgid "A1 Immutable Controlled Document Version"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid ""
+"A1 sign-off is an authenticated internal acknowledgement bound to an "
+"immutable document version. It is not a qualified electronic signature."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__active
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__active
+msgid "Active"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__actor_user_id
+msgid "Actor User"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Add a controlled document version before publication."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Archive"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document__state__archived
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__archived
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Archived"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Archived documents cannot receive new versions."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__assurance_level
+msgid "Assurance Level"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Audit"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__audit_event_ids
+msgid "Audit Event"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__assurance_level__internal_authenticated
+msgid "Authenticated internal acknowledgement"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Bound Evidence"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_decision_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__cancellation_reason
+msgid "Cancellation Reason"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_categories
+msgid "Categories"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__category_id
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Category"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__child_ids
+msgid "Child"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__code
+msgid "Code"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__company_id
+msgid "Company"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_configuration
+msgid "Configuration"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_decision_wizard_form
+msgid "Confirm"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__consent
+msgid "Consent"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__consent_policy
+msgid "Consent Policy"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__published_content_sha256
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__content_sha256
+msgid "Content Sha256"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Controlled Document"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_documents
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_documents
+#: model:res.groups.privilege,name:a1_suite_documents_sign.privilege_a1_documents
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Controlled Documents"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.module.category,description:a1_suite_documents_sign.module_category_a1_documents
+msgid "Controlled company documents and authenticated internal sign-off."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Controlled document access is required."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Controlled document versions are immutable."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Controlled document versions are retained and cannot be deleted."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Controlled documents are retained and cannot be deleted."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__created
+msgid "Created"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__created_at
+msgid "Created At"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__created_by
+msgid "Created By"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__decision
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Decision"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__decision_hash
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__decision_hash
+msgid "Decision Hash"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_decision_wizard__decision__decline
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Decline"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__decline_reason
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__decline_reason
+msgid "Decline Reason"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Decline sign-off"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__declined
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__declined
+msgid "Declined"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__default_validity_days
+msgid "Default Validity Days"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__description
+msgid "Description"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__document_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__document_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__document_id
+msgid "Document"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_document_categories
+msgid "Document Categories"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_category_form
+msgid "Document Category"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_folder_form
+msgid "Document Folder"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_document_folders
+msgid "Document Folders"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:res.groups,name:a1_suite_documents_sign.group_a1_document_manager
+msgid "Document Manager"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:res.groups,name:a1_suite_documents_sign.group_a1_document_owner
+msgid "Document Owner Approver"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Document Sign-Off"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_document_signoffs
+msgid "Document Sign-Offs"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:res.groups,name:a1_suite_documents_sign.group_a1_document_user
+msgid "Document User"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_document_versions
+msgid "Document Versions"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document audit events are created only by the controlled workflow."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document audit events are immutable."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document audit events are retained and cannot be deleted."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document manager access is required to request sign-off."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document owner approval access is required."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_decision_wizard_form
+msgid "Document sign-off"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document sign-off requests are controlled and immutable."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document sign-off requests are retained and cannot be deleted."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Document title"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_documents_root
+msgid "Documents"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document__state__draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Draft"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__event_hash
+msgid "Event Hash"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__event_type
+msgid "Event Type"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__evidence_hash
+msgid "Evidence Hash"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__evidence_uuid
+msgid "Evidence Uuid"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__expired
+msgid "Expired"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__expires_at
+msgid "Expires At"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Explicit acknowledgement consent is required."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__file_data
+msgid "File Data"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__file_name
+msgid "File Name"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__folder_id
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Folder"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_folders
+msgid "Folders"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__consent
+msgid ""
+"I acknowledge that I reviewed the exact document version shown in this "
+"request."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__id
+msgid "ID"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_has_error
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_version_form
+msgid "Immutable Document Version"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__latest_version_id
+msgid "Latest Version"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__mimetype
+msgid "Mimetype"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "My Documents"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__name
+msgid "Name"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__occurred_at
+msgid "Occurred At"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a document manager may assign another document owner."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a document manager may reassign a document owner."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a draft or published document may be published."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a pending sign-off request may be decided."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a published document may be archived."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only an archived document may return to draft."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the assigned signer may complete this sign-off."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the assigned signer may decline this sign-off."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the current published document version may be signed."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the document owner or a document manager may add a version."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the document owner or a document manager may edit this draft."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__owner_id
+msgid "Owner"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__parent_id
+msgid "Parent"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__pending
+msgid "Pending"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__pending_key
+msgid "Pending Key"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__previous_event_hash
+msgid "Previous Event Hash"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Publish"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document__state__published
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__published
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Published"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__published_version_id
+msgid "Published Version"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Published and archived document metadata is immutable."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Purpose, scope, and controlled-use notes"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__reference
+msgid "Reference"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__request_id
+msgid "Request"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__request_uuid
+msgid "Request Uuid"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__requested_at
+msgid "Requested At"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__requested_by
+msgid "Requested By"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__requires_signoff
+msgid "Requires Signoff"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Restore to Draft"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__restored_to_draft
+msgid "Restored to draft"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_decision_wizard__decision__sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Sign"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Sign document"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_signoffs
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Sign-Offs"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__signoff_cancelled
+msgid "Sign-off cancelled"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__signoff_expired
+msgid "Sign-off expired"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__signoff_requested
+msgid "Sign-off requested"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__signature_request_ids
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__signature_request_id
+msgid "Signature Request"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__signed
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__signed
+msgid "Signed"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__signed_at
+msgid "Signed At"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__signed_by_user_id
+msgid "Signed By User"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__signer_user_id
+msgid "Signer User"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__size_bytes
+msgid "Size Bytes"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__state
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__state
+msgid "State"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Status"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The bound document evidence no longer matches the request."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_audit_event_event_hash_unique
+msgid "The controlled-document audit event hash must be unique."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_category_code_company_unique
+msgid "The controlled-document category code must be unique for the company."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_version_evidence_uuid_unique
+msgid "The controlled-document evidence identity must be unique."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_reference_company_unique
+msgid "The controlled-document reference must be unique for the company."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_version_version_unique
+msgid "The controlled-document version number must be unique."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The document MIME type is not approved."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The document and category must use the same company."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The document and folder must use the same company."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The document owner must have access to the document company."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_signature_request_request_uuid_unique
+msgid "The document sign-off request identity must be unique."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The sign-off expiry must be within the next 365 days."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The sign-off must bind an exact version of the document."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_category_validity_nonnegative
+msgid "The sign-off validity must be between 0 and 365 days."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The signer must be an active user of the document company."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "This document sign-off request has expired."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_version_content_unique
+msgid "This exact document content is already registered for the document."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_decision_wizard_form
+msgid ""
+"This records an authenticated internal acknowledgement of the exact "
+"published version. It is not a qualified electronic signature."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_signature_request_pending_key_unique
+msgid "This user already has a pending sign-off for the version."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__typed_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__typed_name
+msgid "Typed Name"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Use the controlled document workflow for protected fields."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__version_ids
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__version_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__version_id
+msgid "Version"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__version_content_sha256
+msgid "Version Content Sha256"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__version_evidence_hash
+msgid "Version Evidence Hash"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__version_no
+msgid "Version No"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__version_added
+msgid "Version added"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_versions
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Versions"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/pdf
+msgid "application/pdf"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/vnd_openxmlformats-officedocument_spreadsheetml_sheet
+msgid "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/vnd_openxmlformats-officedocument_wordprocessingml_document
+msgid ""
+"application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__image/jpeg
+msgid "image/jpeg"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__image/png
+msgid "image/png"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__text/csv
+msgid "text/csv"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__text/plain
+msgid "text/plain"
+msgstr ""
