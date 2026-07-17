@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_a1_copilot_conversation_user,a1.copilot.conversation user,model_a1_copilot_conversation,group_a1_copilot_user,1,1,1,0
+access_a1_copilot_message_user,a1.copilot.message user,model_a1_copilot_message,group_a1_copilot_user,1,0,0,0
+access_a1_copilot_task_owner,a1.copilot.task owner,model_a1_copilot_task,group_a1_copilot_owner,1,0,0,0
+access_a1_copilot_audit_owner,a1.copilot.audit owner,model_a1_copilot_audit_event,group_a1_copilot_owner,1,0,0,0

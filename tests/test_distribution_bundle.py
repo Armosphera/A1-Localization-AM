@@ -1,0 +1,217 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import stat
+import sys
+import zipfile
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+
+import build_distribution_bundle as builder  # noqa: E402
+import release_files  # noqa: E402
+import validate_distribution_bundle as validator  # noqa: E402
+
+
+def _policy() -> dict:
+    return {
+        "schema_version": 1,
+        "product": builder.PRODUCT,
+        "artifact_kind": "source-distribution",
+        "archive_top_format": "a1-suite-{version}-source",
+        "required_source_paths": [],
+        "required_metadata_paths": [
+            "distribution/CORRESPONDING_SOURCE_NOTICE.md",
+            "distribution/DISTRIBUTION_MANIFEST.json",
+            "distribution/LICENSE_INVENTORY.json",
+            "distribution/SBOM.cdx.json",
+            "distribution/CHECKSUMS.sha256",
+        ],
+        "production_evidence": {
+            "armenian_h2_report": "h2.md",
+            "signed_release_tuple": "tuple.json",
+            "odoo_source_lock": "odoo.lock.json",
+        },
+        "upstream_odoo": {
+            "edition": "Community",
+            "major_version": "19",
+            "license": "LGPL-3.0-only",
+            "image_lock_path": "image-lock.json",
+            "official_license_url": "https://www.odoo.com/documentation/19.0/legal/licenses.html",
+            "source_repository": "https://github.com/odoo/odoo",
+        },
+        "maximum_archive_entries": 100000,
+        "maximum_uncompressed_bytes": 4294967296,
+    }
+
+
+def _sbom() -> dict:
+    return {
+        "bomFormat": "CycloneDX",
+        "specVersion": "1.6",
+        "metadata": {
+            "component": {
+                "type": "application",
+                "name": builder.PRODUCT,
+                "version": "1.0.0",
+            }
+        },
+        "components": [],
+    }
+
+
+def _fixture_root(tmp_path: Path) -> Path:
+    root = tmp_path / "source-tree"
+    (root / "data/governance").mkdir(parents=True)
+    (root / "data/governance/distribution_bundle_policy.json").write_text(
+        json.dumps(_policy()), encoding="utf-8"
+    )
+    (root / "VERSION").write_text("1.0.0\n", encoding="utf-8")
+    (root / "README.md").write_text("A1 Suite fixture\n", encoding="utf-8")
+    (root / "AGENTS.md").write_text("A1 Suite fixture\n", encoding="utf-8")
+    (root / "pyproject.toml").write_text("[project]\nname='a1-suite'\nversion='1.0.0'\n", encoding="utf-8")
+    (root / "requirements.txt").write_text("fixture==1.0.0\n", encoding="utf-8")
+    required_files = {
+        "addons_a1/a1_fixture/__manifest__.py": "{'name': 'fixture', 'license': 'LGPL-3'}\n",
+        "addons_oca/pins.yml": "schema_version: 1\n",
+        "addons_oca/fixture/__manifest__.py": "{'name': 'fixture', 'license': 'AGPL-3'}\n",
+        "data/governance/product_identity.json": "{}\n",
+        "data/governance/python_dependency_license_lock.json": "{}\n",
+        "mcp/a1-legacy-erp-mcp/package-lock.json": "{}\n",
+        "mcp/a1-legal-rag-mcp/package-lock.json": "{}\n",
+        "scripts/fixture.py": "pass\n",
+        "tests/test_fixture.py": "def test_fixture(): pass\n",
+        "vendor/python/fixture.whl": "fixture\n",
+        "vendor/source/fixture.tar.gz": "fixture\n",
+    }
+    for relative, content in required_files.items():
+        path = root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    return root
+
+
+def _candidate_bundle(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str = "candidate.zip") -> Path:
+    root = _fixture_root(tmp_path)
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1700000000")
+    monkeypatch.setattr(
+        builder,
+        "_production_holds",
+        lambda _root, _policy: (
+            [{"code": "armenian_h2_pending", "detail": "pending_decisions=1"}],
+            {"armenian_h2_pending": 1, "checks": {}, "dirty_path_count": 1},
+        ),
+    )
+    monkeypatch.setattr(builder, "_generate_sbom", lambda _root, _version, _temp: _sbom())
+    output = tmp_path / name
+    result = builder.build_bundle(root, output, candidate=True, epoch=1700000000)
+    assert not result["production_release_ready"]
+    return output
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "private/customer.dump",
+        "secrets/token",
+        "ArmSoftDB Armosphera/database.bak",
+        ".ruff_cache/cache",
+        "i18n/.runtime-addons/base/hy.po",
+        "i18n/.work/catalog.po",
+        "RELEASE_MANIFEST.json",
+        "data/release/rc1_runtime_evidence_intake_run-001.json",
+    ],
+)
+def test_release_selector_excludes_sensitive_and_generated_paths(path: str) -> None:
+    assert release_files.should_exclude(Path(path))
+
+
+def test_release_selector_keeps_runtime_intake_template() -> None:
+    assert not release_files.should_exclude(Path("data/release/rc1_runtime_evidence_intake_template.json"))
+
+
+def test_release_selector_rejects_included_symlink(tmp_path: Path) -> None:
+    target = tmp_path / "target.txt"
+    target.write_text("target", encoding="utf-8")
+    (tmp_path / "link.txt").symlink_to(target)
+    with pytest.raises(release_files.UnsafeReleasePath, match="symlink"):
+        list(release_files.iter_release_files(tmp_path))
+
+
+def test_candidate_bundle_is_reproducible_and_records_holds(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    first = _candidate_bundle(tmp_path, monkeypatch, "first.zip")
+    root = tmp_path / "source-tree"
+    os.utime(root / "README.md", (1800000000, 1800000000))
+    second = tmp_path / "second.zip"
+    builder.build_bundle(root, second, candidate=True, epoch=1700000000)
+
+    assert hashlib.sha256(first.read_bytes()).hexdigest() == hashlib.sha256(second.read_bytes()).hexdigest()
+    result = validator.validate(first)
+    assert result["status"] == "PASS_DISTRIBUTION_BUNDLE"
+    assert result["holds"] == [{"code": "armenian_h2_pending", "detail": "pending_decisions=1"}]
+    with pytest.raises(validator.DistributionValidationError, match="not production-release-ready"):
+        validator.validate(first, require_production_ready=True)
+
+
+def test_production_build_refuses_open_holds(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    root = _fixture_root(tmp_path)
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1700000000")
+    monkeypatch.setattr(
+        builder,
+        "_production_holds",
+        lambda _root, _policy: ([{"code": "open_gate", "detail": "review required"}], {}),
+    )
+    monkeypatch.setattr(builder, "_generate_sbom", lambda _root, _version, _temp: _sbom())
+    with pytest.raises(builder.DistributionBuildError, match="production bundle gates failed"):
+        builder.build_bundle(root, tmp_path / "production.zip", epoch=1700000000)
+
+
+def test_bundle_output_cannot_be_an_included_source_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    root = _fixture_root(tmp_path)
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1700000000")
+    with pytest.raises(builder.DistributionBuildError, match="inside the source tree"):
+        builder.build_bundle(root, root / "bundle.zip", candidate=True, epoch=1700000000)
+
+
+def test_validator_rejects_duplicate_and_tampered_members(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    source = _candidate_bundle(tmp_path, monkeypatch)
+    duplicate = tmp_path / "duplicate.zip"
+    duplicate.write_bytes(source.read_bytes())
+    with pytest.warns(UserWarning, match="Duplicate name"), zipfile.ZipFile(duplicate, "a") as archive:
+        archive.writestr("a1-suite-1.0.0-source/source/README.md", b"duplicate")
+    with pytest.raises(validator.DistributionValidationError, match="duplicate member"):
+        validator.validate(duplicate)
+
+    tampered = tmp_path / "tampered.zip"
+    with zipfile.ZipFile(source) as original, zipfile.ZipFile(tampered, "w") as rewritten:
+        for info in original.infolist():
+            payload = original.read(info)
+            if info.filename.endswith("/source/README.md"):
+                payload = b"tampered\n"
+            rewritten.writestr(info, payload)
+    with pytest.raises(validator.DistributionValidationError, match="payload hash or size mismatch"):
+        validator.validate(tampered)
+
+
+def test_validator_rejects_path_traversal_and_symlink(tmp_path: Path) -> None:
+    traversal = tmp_path / "traversal.zip"
+    with zipfile.ZipFile(traversal, "w") as archive:
+        archive.writestr("a1-suite-1.0.0-source/../escape", b"no")
+    with pytest.raises(validator.DistributionValidationError, match="not normalized"):
+        validator.validate(traversal)
+
+    symlink = tmp_path / "symlink.zip"
+    info = zipfile.ZipInfo("a1-suite-1.0.0-source/source/link")
+    info.create_system = 3
+    info.external_attr = (stat.S_IFLNK | 0o777) << 16
+    with zipfile.ZipFile(symlink, "w") as archive:
+        archive.writestr(info, b"target")
+    with pytest.raises(validator.DistributionValidationError, match="symlink"):
+        validator.validate(symlink)

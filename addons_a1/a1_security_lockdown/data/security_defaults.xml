@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="a1_password_min_length" model="ir.config_parameter">
+        <field name="key">a1_security.password_min_length</field>
+        <field name="value">15</field>
+    </record>
+    <record id="a1_password_max_length" model="ir.config_parameter">
+        <field name="key">a1_security.password_max_length</field>
+        <field name="value">1024</field>
+    </record>
+</odoo>

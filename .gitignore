@@ -16,8 +16,23 @@ private/
 secrets/
 # Virtualenv (created during integration testing only)
 .venv/
+# Vendored upstream OCA sources are reproducibly fetched from the exact lock.
+addons_oca/*/
+!addons_oca/README.md
+!addons_oca/pins.yml
+!addons_oca/pins.yml.example
 # Local discovery artifacts may contain client-derived metadata
 data/discovery/local/*.json
 data/discovery/local/*.csv
 data/staging/local/*.json
 !data/discovery/local/.gitkeep
+# Disposable exact-graph export archives and database-derived module list.
+i18n/.export/
+i18n/.work/
+i18n/.runtime-addons/
+i18n/.runtime/
+i18n/.runtime-code-report.json
+# The exact 228 MB Odoo source archive is fetched from the tracked SHA-256 lock
+# and embedded in release bundles, but is too large for ordinary Git hosting.
+vendor/source/odoo_19.0.20260630.tar.xz
+vendor/source/odoo_19.0.20260630.tar.xz.part

@@ -2,6 +2,162 @@
 
 ## Unreleased
 
+- Added a deterministic, independently validated source-distribution boundary
+  with strict private/cache exclusion, payload manifest, checksums, CycloneDX
+  SBOM, license inventory, candidate/production state, and fail-closed release
+  holds. Bound the pinned official Odoo 19 OCI index to Docker recipe commit
+  `6f3febcf4fc91b069d707b7b1bf93c77b019d0aa`, Debian package/source version
+  `19.0.20260630`, and Community commit
+  `a893a307689d17f4d0a59d96b566e1dcdf17707f`. The exact 228 MB corresponding
+  source is hash-fetched outside Git, embedded verbatim in release bundles,
+  and checked against OCI platform metadata, the official recipe, Debian
+  `.changes`/`.dsc`, archive license, changelog, and release metadata.
+- Added `a1_suite_approvals`, a reusable Community approval application on the
+  exact-pinned OCA `base_tier_validation` foundation. It provides
+  company-scoped category policy, typed request fields, ordered reviewer groups,
+  exclusive actors, bounded delegation, required decision rationale,
+  final-owner approval, immutable evidence/revisions/audit, and SHA-256 content
+  and policy binding. It exposes no arbitrary server actions and creates no
+  native accounting records. Added a hash-bound Armenian terminology QA layer
+  and fixed cross-module review-override scoping in the exact-graph translation
+  applicator.
+- Hardened default authentication without Enterprise code: added exact-pinned
+  Production/Stable OCA `auth_session_timeout` with a 7,200-second inactivity
+  default, an A1 Unicode/passphrase policy aligned with NIST SP 800-63B-4,
+  exact-hashed SecLists common-password denial, account-context rejection,
+  bounded configurable lengths, fail-closed blocklist integrity checks, and
+  Nginx per-IP throttling for authentication endpoints. Existing password
+  hashes are untouched; composition rules, forced rotation, and login-identifier
+  rewrites are deliberately absent. Clean install, clone-upgrade, 250 selected
+  upstream OCA tests, and A1 security invariants pass.
+- Added `a1_suite_budgeting` and `a1_suite_dynamic_cashflow`: versioned
+  budgets and rolling forecasts, company-scoped RBAC, independent tier review
+  and owner approval, immutable revisions, external-ledger variance analysis,
+  13/26/52-week and 12/18/24-month cash horizons, creditor and loan schedules,
+  and reconciliation-gated bank evidence. The supplied operator workbook is
+  supported through a customer-neutral, header-driven XLSX profile without
+  copying client data into the repository. Ameriabank XML/file intake is
+  supported through an exact certified schema; live read-only API activation
+  remains blocked pending the bank contract, sandbox, endpoint/schema,
+  IP allowlist, and secret-store evidence. Neither module creates native Odoo
+  accounting, payment, bank-statement, reconciliation, or valuation records.
+- Hardened bank-evidence publication so any schema, identity, FX, correction,
+  duplicate, or balance-reconciliation blocker quarantines the complete batch
+  before accepted bank-transaction, batch-link, or forecast rows are created.
+  Added `a1_bank_readonly`, a canonical mode-0600 Ameriabank sandbox-evidence
+  validator with exact schema/launcher hashes, GET-only data-path allowlists,
+  bounded cursor/network controls, and secret-store references without loading
+  credential values or enabling production synchronization.
+- Hardened exact-graph Armenian QA for generated OCA module descriptions:
+  RST directives, roles, substitutions, hashes, delimiters, links, and line
+  structure are now protected and validated. Added resumable segmented
+  recovery for truncated local-model responses, marker-safe repair prompts,
+  deterministic finance-terminology flags, and hash-bound automated-review
+  overrides that can never assert human approval. The 127-module graph now has
+  31,489 of 31,489 structurally valid Armenian candidates. A disposable Odoo
+  19 import/export certification passed 3,435 Python lookups, 8,824 JavaScript
+  lookups, and all 31,489 round-trip identities with zero drift; 11,619
+  candidates remain human-review-gated.
+- Added the Linux-only `a1_voice_stt` chain for OpenClaw Telegram and WhatsApp
+  voice notes: the exact Apache-2.0 Armenian Whisper large-v3-turbo fine-tune
+  is primary, full multilingual Whisper large-v3 is the deterministic fallback,
+  and known Russian/English traffic can route directly to the multilingual
+  model. Added source/conversion/runtime locks, bounded transcript-only CLI,
+  immutable artifact approvals, direct-chat OpenClaw fragment, supply/runtime
+  preflights, value-free audit, and regression tests. Production remains
+  fail-closed pending native amd64/arm64 and A1 Armenian corpus certification.
+- Added the exact-pinned OCA core operations profile with seven stable default
+  modules (`auth_session_timeout`, `base_exception`, `base_location`,
+  `base_tier_validation`, `queue_job`, `report_xlsx`, `web_responsive`) and
+  optional Beta `auditlog`.
+  Added deterministic fetch/content verification, install-profile invariants,
+  OCA-aware CI and SBOM metadata, and explicit corresponding-source controls.
+- Added the exact-pinned optional Barcode generation profile with OCA
+  `barcodes_generator_abstract` and `barcodes_generator_product`, vendored
+  `python-barcode` 0.16.1 wheel/source/license evidence, deterministic EAN-13
+  regression coverage, and zero native finance/valuation mutation invariants.
+  Both OCA modules are Beta and remain outside the default profile. The newest
+  reviewed upstream commit failed its own Odoo 19 test suite, so the lock uses
+  the immediately preceding passing commit. Added an optional clone-upgrade
+  gate that upgrades the A1 profiles and their exact OCA dependencies and
+  reruns 63 A1 invariants; scanner/mobile workflows remain deferred pending a
+  suitable OCA 19 implementation and device UAT.
+- Added a held-only Documents/Sign review lock for OCA `sign_oca`, an isolated
+  Odoo 19 install/test harness, and a deterministic source audit covering
+  document access, ACL/record-rule scope, token retention, log visibility,
+  PDF evidence, and unfinished OTP/certificate semantics. Six blockers keep
+  the module outside every product graph. The reviewed OCA `dms` 19.0 branch
+  has no installable module, so A1 makes no Documents/DMS or e-sign parity
+  claim.
+- Added a repository-wide product-identity policy and validator for the approved
+  public wording `A1 Suite, built on Odoo Community 19`, with SHA-256-bound
+  exceptions for immutable historical release evidence and a fail-closed guard
+  preventing generated release reports from overwriting signed human decisions.
+- Added `a1_suite_accounting_lockdown` to the governed Odoo 19 install graph.
+  It hides the native Accounting menu, removes mutation ACLs, blocks account,
+  payment, bank, reconciliation, posting, reversal and payment operations at
+  ORM level even for superuser, and stores only immutable value-free metadata
+  for blocked attempts in a separately committed audit record.
+- Added clean-install invariants proving zero native accounts, journals, moves,
+  payments and reconciliation rows, plus database-backed prevention of native
+  accounting bridges auto-installing outside an approved A1 guard.
+- Added `a1_suite_stock_account_lockdown` and a phased installer. Community
+  `purchase_stock`, `sale_stock`, and `stock_account` now support order,
+  picking, and quantity workflows while valuation cron/UI/ACL surfaces,
+  product values, valued moves, analytic lines, account moves, and cost
+  revaluation remain disabled. Clean-source, clone-upgrade, and optional OCA
+  profile Docker gates pass; `mrp_account` remains uninstalled.
+- Added the independently versioned `a1_armsoft_mirror` source-mirror engine:
+  append-only raw/entity versions, exact row/content hashes, persisted inclusive
+  cursors, full-snapshot correction detection, bounded retries, atomic
+  publication, and deterministic multi-issue quarantine fingerprints.
+- Added a checksummed 84-table inventory contract with 17 imported tables and
+  explicit `staged`, `analytics-only`, `excluded`, or `rejected` reasons for
+  every other known populated source table; unknown populated tables now block
+  publication as `requires-review`.
+- Added exact-key normalization and drill-down for supplier balance -> paired
+  journal -> document -> received invoice -> item/service line -> quantity,
+  unit, price, and warehouse, with amount-only linkage forbidden.
+- Added row-count, debit/credit, paired-journal, supplier-balance, invoice,
+  product-line, and document-link reconciliation gates. Failed runs retain
+  forensic evidence but cannot advance publication, cursors, or report inputs.
+- Added normalized-cardinality, lineage, and zero amount-only-link gates;
+  backwards source cursors now fail closed, and duplicate human-readable
+  document numbers require an exact Armsoft `fISN` when their graphs differ.
+- Added exact received-invoice line reconciliation by `fISN` + `fROWNUM`, plus
+  per-document invoice and per-document/item product controls so matching
+  global totals cannot hide swapped or duplicated line identities.
+- Serialized requests per source profile and added renewable worker leases,
+  exact-attempt completion, and transaction-level publication fencing so an
+  expired worker cannot publish over a newer retry.
+- Added owner-only local MCP/Unix-gateway controls for sync status, explicit
+  enqueue-only sync, document/supplier trace, reconciliation, and unmapped
+  records, plus the optional `a1_suite_armsoft_trace` Odoo cockpit.
+- Bound gateway calls to an explicit Odoo owner-user allowlist, audited denied
+  actors, made sync enqueue plus audit atomic, and made the shared socket
+  directory non-writable to its client group.
+- Added least-privilege SQL principal rendering/certification, systemd service
+  hardening, static contract validation, and regressions for duplicates,
+  schema drift, missing links, backdated/corrected rows, partial failures,
+  retries, lease loss, isolation, and reconciliation failure.
+- Replaced the daily scheduler's boolean-only production gate with a
+  customer-profile-specific Ed25519 activation receipt. It binds distinct
+  rights, production H5, principal, native-Linux, signed-tuple, and bilingual
+  H2 evidence hashes to the exact component/contract tuple and an immutable
+  fully reconciled baseline; every enqueue revalidates the latest publication.
+  The worker permits only one explicitly approved, evidence-complete
+  pre-publication reconciliation mode and requires the signed receipt after
+  the first publication, including for manually enqueued requests.
+- Added a deterministic 174-decision Armsoft trace H2 packet (87 Armenian and
+  87 Russian entries), strict reviewed-CSV/signoff validation, and owner-only
+  hash-bound evidence output while retaining the human-review HOLD.
+- Upgraded activation evidence to schema v2: source-rights, production-H5,
+  bilingual H2, customer-native Linux, principal, and connector-release
+  evidence are semantically profile-bound before signing. A separately trusted
+  Ed25519 release tuple binds the exact runtime tree, catalogs, source schema,
+  and selected ODBC driver/version/package/license evidence; generic Linux
+  engineering receipts and arbitrary hash-only placeholders are rejected.
+
 ## v1.0.0 — Production pilot GO
 
 Final release after RC1 control pack. Decision **GO** recorded 2026-07-11 (sole-owner six-role signoffs). Runtime UAT evidence, DRILL-001 backup/restore on pilot Docker (`a1_dev` → isolated restore DB, exit 0, smoke pass), reproducible ZIP packaging, and release-control validator updates for final `1.0.0`.

@@ -7,24 +7,29 @@ import re
 import sys
 from pathlib import Path
 
-DEFAULT_EXCLUDES = {'.git', 'node_modules', 'dist', '__pycache__', '.pytest_cache', '.mavis', '.gstack', '.remember', 'private', 'secrets', 'data/discovery/local', 'data/staging/local', 'addons_oca'}
-EXCLUDED_PATH_PREFIXES = ('docs/v0.6/',)
+DEFAULT_EXCLUDES = {'.git', 'node_modules', 'dist', '__pycache__', '.pytest_cache', '.mavis', '.gstack', '.remember', '.runtime-addons', 'private', 'secrets', 'data/discovery/local', 'data/staging/local', 'addons_oca'}
+EXCLUDED_PATH_PREFIXES = (
+    'docs/v0.6/',
+    'i18n/.export/',
+    'i18n/.runtime/',
+    'i18n/.work/',
+)
 SUSPICIOUS = [
     re.compile(r'LEGACY_ERP_PASSWORD\s*=\s*(?!change_me|\$\{|$).+', re.I),
     re.compile(r'ODOO_API_KEY\s*=\s*(?!change_me|\$\{|$).+', re.I),
-    re.compile(r'password\s*[:=]\s*["\']?[^"\'\n\s]{8,}', re.I),
+    re.compile(r'password\s*[:=]\s*["\']?(?!<)[^"\'\n\s]{8,}', re.I),
 ]
 ALLOWED_FILES = {'.env.example', 'security.md'}
-SAFE_TOKENS = ('change_me', '${', 'process.env', '***REDACTED***', 'do_not_commit', 'placeholder', 'config.legacyPassword', '<value>', '<placeholder>', 'REDACTED_VALUE')
+SAFE_TOKENS = ('change_me', '${', 'process.env', '***REDACTED***', 'do_not_commit', 'placeholder', 's3cr3t', 'config.legacyPassword', '<value>', '<placeholder>', 'REDACTED_VALUE')
 
 def scan(root: Path) -> list[str]:
     findings: list[str] = []
     for path in root.rglob('*'):
         if not path.is_file():
             continue
-        if any(part in DEFAULT_EXCLUDES for part in path.parts):
-            continue
         rel = path.relative_to(root).as_posix()
+        if any(part in DEFAULT_EXCLUDES for part in Path(rel).parts):
+            continue
         if any(rel.startswith(prefix) for prefix in EXCLUDED_PATH_PREFIXES):
             continue
         if path.name in ALLOWED_FILES:

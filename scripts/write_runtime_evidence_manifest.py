@@ -38,7 +38,7 @@ def main() -> int:
     tests_seen = parsed.get("post_install_tests_seen", [])
     manifest = {
         "schema_version": "0.9",
-        "product": "A1 Suite by Odoo",
+        "product": "A1 Suite, built on Odoo Community 19",
         "release": args.release,
         "run_mode": "docker",
         "odoo_image": "odoo:19",

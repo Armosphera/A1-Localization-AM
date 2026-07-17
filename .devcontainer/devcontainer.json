@@ -1,5 +1,5 @@
 {
-  "name": "A1 Suite by Odoo Workbench",
+  "name": "A1 Suite, built on Odoo Community 19 Workbench",
   "image": "mcr.microsoft.com/devcontainers/python:3.11-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/node:1": {

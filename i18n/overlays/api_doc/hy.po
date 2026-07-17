@@ -1,0 +1,283 @@
+# Armenian translation overlay for the exact A1 Suite installed graph.
+# Module: api_doc
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: hy_AM\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-A1-Module: api_doc\n"
+"X-A1-Source-POT-SHA256: f580b9f54ac500e74af56b81fa31b1b9842af93e9b2ebbc6ec9358193767eff2\n"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/api_action.js:0
+msgid "API Key Wizard"
+msgstr "API բանալու կառավարիչ"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_modal_api_key.xml:0
+msgid "API key"
+msgstr "API բանալի"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/api_doc/static/src/components/doc_modal_api_key.xml:0
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_request.xml:0
+msgid "Copied!"
+msgstr "Պատճենված է!"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_method.xml:0
+msgid "Description"
+msgstr "Նկարագրություն"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_model.xml:0
+msgid "Deselect all"
+msgstr "Անջատել բոլորը"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/api_doc/static/src/components/doc_request.xml:0
+msgid "Error"
+msgstr "Սխալ"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/api_doc/static/src/components/doc_request.xml:0
+msgid "Failed"
+msgstr "Ձախողված"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/api_doc/static/src/components/doc_model.xml:0
+msgid "Fields"
+msgstr "Դաշտեր"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_modal_search.xml:0 code:addons/api_doc/static/src/doc_client.xml:0
+msgid "Find anything..."
+msgstr "Գտնել ամեն ինչ..."
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_modal_api_key.xml:0
+msgid "Generate a new API key here"
+msgstr "Ստեղծել նոր API բանալի այստեղ"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/doc_client.xml:0
+msgid "Loading Models"
+msgstr "Տվյալների մոդելների բեռնում"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_model.xml:0
+msgid "Methods"
+msgstr "Մեթոդներ"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/api_doc/static/src/components/doc_model.xml:0
+msgid "Modules"
+msgstr "Մոդուլներ"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/api_doc/static/src/components/doc_table.xml:0
+msgid "No Data"
+msgstr "Տվյալներ չկան"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/doc_client.xml:0 model_terms:ir.ui.view,arch_db:api_doc.docclient
+msgid "Odoo Runtime Doc"
+msgstr "Odoo Վազքային փաստաթուղթ"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_model.xml:0
+msgid "On This Page"
+msgstr "Այս էջում"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/api_doc/static/src/components/doc_method.xml:0
+msgid "Parameters"
+msgstr "Պարամետրեր"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_request.xml:0
+msgid "Request"
+msgstr "Հարցում"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_request.xml:0
+msgid "Response"
+msgstr "Պատասխան"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/api_doc/static/src/components/doc_method.xml:0
+msgid "Return"
+msgstr "Վերադարձ"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/api_doc/static/src/components/doc_method.xml:0
+msgid "Route"
+msgstr "Ուղի"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_request.xml:0
+msgid "Run"
+msgstr "Գործարկել"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_request.xml:0
+msgid "Run to get a response"
+msgstr "Գործարկել պատասխան ստանալու համար"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/api_doc/static/src/components/doc_modal_api_key.xml:0
+msgid "Save"
+msgstr "Պահպանել"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_sidebar.xml:0
+msgid "Search for models..."
+msgstr "Որոնել մոդելներ..."
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/api_doc/static/src/components/doc_model.xml:0
+msgid "Select all"
+msgstr "Ընտրել բոլորը"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/api_doc/static/src/components/doc_request.xml:0
+msgid "Success"
+msgstr "Հաջողություն"
+
+#. module: api_doc
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:res.groups,name:api_doc.group_allow_doc
+msgid "Technical Documentation"
+msgstr "Տեխնիկական փաստաթղթեր"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_method.xml:0
+msgid "There's no parameters for this method"
+msgstr "Այս մեթոդի համար պարամետրեր չկան"
+
+#. module: api_doc
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/controllers/api_doc.py:0
+msgid "This page is only accessible to %s users."
+msgstr "Այս էջը հասանելի է միայն %s օգտատերերին:"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_modal_api_key.xml:0
+msgid "To try the API, please insert your API key here"
+msgstr "API-ն փորձելու համար, խնդրում ենք ներմուծել Ձեր API բանալին այստեղ"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_modal_search.xml:0
+msgid "results"
+msgstr "արդյունքներ"
+
+#. module: api_doc
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/api_doc/static/src/components/doc_request.xml:0
+msgid "while executing request"
+msgstr "հայցը կատարելիս"

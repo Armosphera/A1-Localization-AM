@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.validate_translations import parse_po, validate_po
+from scripts.validate_translations import parse_po, validate_po  # noqa: E402
 
 DEFAULT_ADDONS = ROOT / "addons_a1"
 DEFAULT_MEMORY = (
@@ -38,13 +38,13 @@ def load_memory(path: Path) -> dict[str, str]:
 def catalog_header(module: str) -> str:
     return "\n".join(
         [
-            "# Translation of A1 Suite by Odoo.",
+            "# Translation of A1 Suite, built on Odoo Community 19.",
             "# This file contains the translation of the following modules:",
             f"# \t* {module}",
             "#",
             'msgid ""',
             'msgstr ""',
-            '"Project-Id-Version: A1 Suite by Odoo 19.0\\n"',
+            '"Project-Id-Version: A1 Suite, built on Odoo Community 19\\n"',
             '"Report-Msgid-Bugs-To: \\n"',
             '"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\\n"',
             '"Last-Translator: \\n"',
@@ -74,7 +74,7 @@ def build_catalog(pot_path: Path, translations: dict[str, str]) -> str:
         if translation is None:
             raise KeyError(f"{pot_path}: missing Armenian translation for {entry.msgid!r}")
         replacement = f"msgstr {json.dumps(translation, ensure_ascii=False)}"
-        chunk, count = MSGSTR_EMPTY_RE.subn(replacement, chunk, count=1)
+        chunk, count = MSGSTR_EMPTY_RE.subn(lambda _match: replacement, chunk, count=1)
         if count != 1:
             raise ValueError(f"{pot_path}:{entry.line}: expected one empty msgstr")
         rendered.append(chunk)

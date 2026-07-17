@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_a1_approval_refresh_delegated_access" model="ir.cron">
+        <field name="name">A1 Approvals: refresh delegated access</field>
+        <field name="model_id" ref="model_a1_approval_request"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_refresh_delegated_access()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>
+

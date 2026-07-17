@@ -2,7 +2,7 @@
 
 ## Conclusion
 
-v0.7 converts the approved A1 Suite by Odoo foundation into a repeatable developer workbench. It adds local developer commands, CI quality gates, mock service contracts, JSON-2 contract tests, sprint board generation, translation coverage reporting, and a controlled way to test integrations without connecting to the real legacy ERP or enabling accounting writes in Odoo.
+v0.7 converts the approved A1 Suite, built on Odoo Community 19 foundation into a repeatable developer workbench. It adds local developer commands, CI quality gates, mock service contracts, JSON-2 contract tests, sprint board generation, translation coverage reporting, and a controlled way to test integrations without connecting to the real legacy ERP or enabling accounting writes in Odoo.
 
 ## Scope
 

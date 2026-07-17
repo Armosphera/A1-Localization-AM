@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sequence_a1_approval_request" model="ir.sequence">
+        <field name="name">A1 Approval Request</field>
+        <field name="code">a1.approval.request</field>
+        <field name="prefix">APR/%(year)s/</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
+

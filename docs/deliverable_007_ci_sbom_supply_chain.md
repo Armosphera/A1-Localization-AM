@@ -1,7 +1,7 @@
 # Deliverable 007 — CI, SBOM, license and release evidence pack
 
 ## Conclusion
-v0.7 adds an offline supply-chain governance layer around the existing A1 Suite by Odoo prototype. It does not connect to the legacy ERP, does not use real credentials, and does not enable accounting write functions.
+v0.7 adds an offline supply-chain governance layer around the existing A1 Suite, built on Odoo Community 19 prototype. It does not connect to the legacy ERP, does not use real credentials, and does not enable accounting write functions.
 
 ## Scope
 This deliverable adds:

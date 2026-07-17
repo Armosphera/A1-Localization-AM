@@ -1,4 +1,4 @@
-# A1 Suite by Odoo — Known Limits for v1.0 RC1
+# A1 Suite, built on Odoo Community 19 — Known Limits for v1.0 RC1
 
 ## Conclusion
 
@@ -20,7 +20,15 @@ approvals for unlimited production expansion.
 7. Browser automation for the legacy ERP remains disabled by default.
 8. Production backup and restore drill evidence is not attached until the operator performs it.
 9. Public internet exposure is not approved by RC1.
-10. Odoo accounting write/posting workflows remain outside project scope.
+10. Odoo accounting write/posting workflows remain outside project scope and
+    are blocked by `a1_suite_accounting_lockdown`. Community `purchase_stock`,
+    `sale_stock`, and `stock_account` are installed only behind the separately
+    tested `a1_suite_stock_account_lockdown`; all valuation surfaces and writes
+    remain disabled. `mrp_account` is still uninstalled.
+11. The default Manufacturing pack is certified only for the locked development
+    tuple. OCA `quality_control_oca` is an optional Beta manual-inspection
+    foundation; automated quality triggers and customer shop-floor activation
+    still require fit-gap, browser/device UAT, and native Linux certification.
 
 ## Accepted assumptions
 

@@ -2,7 +2,7 @@
 
 ## Conclusion
 
-A1 Suite by Odoo uses explicit environment profiles. Production must not inherit developer defaults, and MCP write-related flags remain disabled until a separate approval is recorded.
+A1 Suite, built on Odoo Community 19 uses explicit environment profiles. Production must not inherit developer defaults, and MCP write-related flags remain disabled until a separate approval is recorded.
 
 ## Required profile files
 

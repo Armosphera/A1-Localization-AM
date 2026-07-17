@@ -1,11 +1,11 @@
-# Architecture — A1 Suite by Odoo
+# Architecture — A1 Suite, built on Odoo Community 19
 
-**Conclusion:** A1 Suite by Odoo is split into Odoo ERP, A1 custom modules, local MCP integration, and a separate legal RAG MCP so accounting, legacy integration, and legal knowledge remain isolated and auditable.
+**Conclusion:** A1 Suite, built on Odoo Community 19 is split into Odoo ERP, A1 custom modules, local MCP integration, and a separate legal RAG MCP so accounting, legacy integration, and legal knowledge remain isolated and auditable.
 
 ## Components
 
 ```text
-A1 Suite by Odoo
+A1 Suite, built on Odoo Community 19
 ├── Odoo 19 Community
 ├── OCA add-ons, pinned and approved only
 ├── A1 custom Odoo modules
@@ -20,6 +20,8 @@ A1 Suite by Odoo
 - Odoo Enterprise code is not used.
 - Armenian accounting remains outside Odoo.
 - Odoo finance is import-only/read-only.
+- Sales, purchase, and warehouse quantity flows run behind
+  `a1_suite_stock_account_lockdown`; native stock valuation remains disabled.
 - Legal RAG is separate from ERP and always cites sources.
 - Legacy ERP integration is local-only and read-only during discovery.
 
@@ -31,6 +33,11 @@ Armenian Software / Armsoft / approved source
   -> A1 import validation
   -> immutable reporting ledger
   -> finance reports and dashboards
+
+Odoo Community Sales / Purchase / Warehouse
+  -> guarded order and picking workflows
+  -> operational quantities and traceability
+  -> zero native valuation, accounting, analytic, or cost-revaluation rows
 
 Legacy ERP / SPAYKACRM
   -> local MCP bridge

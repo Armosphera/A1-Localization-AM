@@ -2,7 +2,7 @@
 
 ## Conclusion
 
-Use this workbench to implement A1 Suite by Odoo in small, testable steps. The default workflow is offline-safe and exercises mock services, fixtures, validators, and governance gates before any local LAN discovery is attempted.
+Use this workbench to implement A1 Suite, built on Odoo Community 19 in small, testable steps. The default workflow is offline-safe and exercises mock services, fixtures, validators, and governance gates before any local LAN discovery is attempted.
 
 ## First setup
 

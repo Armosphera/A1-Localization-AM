@@ -1,0 +1,539 @@
+# Translation of A1 Suite, built on Odoo Community 19.
+# This file contains the translation of the following modules:
+# 	* a1_suite_armsoft_trace
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: A1 Suite, built on Odoo Community 19\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Armenian\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Account"
+msgstr "Հաշիվ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Account-balance trace"
+msgstr "Հաշվի մնացորդի հետագծում"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Amount"
+msgstr "Գումար"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Amount owed"
+msgstr "Պարտքի գումար"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+#: model:ir.actions.client,name:a1_suite_armsoft_trace.action_a1_armsoft_trace
+#: model:ir.ui.menu,name:a1_suite_armsoft_trace.menu_a1_armsoft_trace
+#: model:res.groups.privilege,name:a1_suite_armsoft_trace.privilege_a1_armsoft_trace
+msgid "Armsoft Source Trace"
+msgstr "Armsoft աղբյուրի հետագծում"
+
+#. module: a1_suite_armsoft_trace
+#: model:res.groups,name:a1_suite_armsoft_trace.group_a1_armsoft_owner
+msgid "Armsoft Trace Owner"
+msgstr "Armsoft հետագծման սեփականատեր"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Armsoft source trace is unavailable."
+msgstr "Armsoft աղբյուրի հետագծումը հասանելի չէ։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "Armsoft trace owner access is required."
+msgstr "Պահանջվում է Armsoft հետագծման սեփականատիրոջ հասանելիություն։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Armsoft trace views"
+msgstr "Armsoft հետագծման դիտումներ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Code"
+msgstr "Կոդ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "Confirm the Armsoft synchronization request."
+msgstr "Հաստատեք Armsoft համաժամացման հարցումը։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Credit"
+msgstr "Կրեդիտ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Date"
+msgstr "Ամսաթիվ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Debit"
+msgstr "Դեբետ"
+
+#. module: a1_suite_armsoft_trace
+#: model:ir.model.fields,field_description:a1_suite_armsoft_trace.field_res_users__display_name
+msgid "Display Name"
+msgstr "Ցուցադրվող անվանում"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Document"
+msgstr "Փաստաթուղթ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Document number or source identity"
+msgstr "Փաստաթղթի համար կամ աղբյուրի նույնականացուցիչ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Document trace could not be loaded."
+msgstr "Չհաջողվեց բեռնել փաստաթղթի հետագծումը։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Documents and invoices"
+msgstr "Փաստաթղթեր և հաշիվներ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Enter document number or source identity"
+msgstr "Մուտքագրեք փաստաթղթի համարը կամ աղբյուրի նույնականացուցիչը"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Exact source chain"
+msgstr "Սկզբնաղբյուրի ճշգրիտ շղթա"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Failed"
+msgstr "Չանցած"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Finding"
+msgstr "Հայտնաբերված խնդիր"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Fingerprint"
+msgstr "Թվային մատնահետք"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Gate"
+msgstr "Ստուգում"
+
+#. module: a1_suite_armsoft_trace
+#: model:ir.model.fields,field_description:a1_suite_armsoft_trace.field_res_users__id
+msgid "ID"
+msgstr "Նույնացուցիչ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Item identity"
+msgstr "Ապրանքի նույնականացուցիչ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Journal"
+msgstr "Հաշվապահական մատյան"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Payable balance reconciled"
+msgstr "Վճարման ենթակա մնացորդը համադրված է"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Loading"
+msgstr "Բեռնվում է"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Matched by account, supplier, analytics and currency. No open-item allocation is inferred."
+msgstr "Համադրումը կատարվել է ըստ հաշվի, մատակարարի, վերլուծականների և արժույթի։ Բաց դիրքերի բաշխում չի ենթադրվել։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Mirror"
+msgstr "Հայելային պատճեն"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "More than one Armsoft document uses this number. Search by the exact source identity (fISN)."
+msgstr "Այս համարը օգտագործվում է Armsoft-ի մեկից ավելի փաստաթղթերում։ Որոնեք աղբյուրի ճշգրիտ նույնականացուցիչով (fISN)։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "No reconciled publication"
+msgstr "Համադրված հրապարակում չկա"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "No supplier payable balances"
+msgstr "Մատակարարների կրեդիտորական մնացորդներ չկան"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Number"
+msgstr "Համար"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Open"
+msgstr "Բացել"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Open supplier trace"
+msgstr "Բացել մատակարարի հետագծումը"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Passed"
+msgstr "Անցած"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Product or service"
+msgstr "Ապրանք կամ ծառայություն"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Published"
+msgstr "Հրապարակված"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Purchased items"
+msgstr "Գնված ապրանքներ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Quantity"
+msgstr "Քանակ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Queue a read-only Armsoft synchronization now?"
+msgstr "Հերթագրե՞լ Armsoft-ի միայն ընթերցման համաժամացումը հիմա։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Ready"
+msgstr "Պատրաստ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Reason"
+msgstr "Պատճառ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Reconciliation"
+msgstr "Համադրում"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Reconciliation gates"
+msgstr "Համադրման ստուգումներ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Refresh"
+msgstr "Թարմացնել"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Row"
+msgstr "Տող"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Rows"
+msgstr "Տողեր"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Rule"
+msgstr "Կանոն"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Select a supplier or enter a document number or source identity"
+msgstr "Ընտրեք մատակարարին կամ մուտքագրեք փաստաթղթի համարը կամ աղբյուրի նույնականացուցիչը"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Severity"
+msgstr "Լրջության աստիճան"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Source"
+msgstr "Աղբյուր"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Source identity"
+msgstr "Սկզբնաղբյուրի նույնականացուցիչ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Source table inventory"
+msgstr "Աղբյուրի աղյուսակների գույքագրում"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Status"
+msgstr "Կարգավիճակ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Supplier"
+msgstr "Մատակարար"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Supplier payables"
+msgstr "Մատակարարների կրեդիտորական պարտքեր"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Supplier trace could not be loaded."
+msgstr "Չհաջողվեց բեռնել մատակարարի հետագծումը։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Suppliers"
+msgstr "Մատակարարներ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Synchronization could not be queued."
+msgstr "Չհաջողվեց հերթագրել համաժամացումը։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Synchronization is already queued"
+msgstr "Համաժամացումն արդեն հերթագրված է"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Synchronization queued"
+msgstr "Համաժամացումը հերթագրված է"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Synchronize"
+msgstr "Համաժամացնել"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Table"
+msgstr "Աղյուսակ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Disposition"
+msgstr "Դասակարգում"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "The %(label)s is invalid."
+msgstr "%(label)s դաշտը անվավեր է։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "The requested result limit is invalid."
+msgstr "Արդյունքների պահանջված սահմանաչափը անվավեր է։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Total"
+msgstr "Ընդամենը"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Trace"
+msgstr "Հետագծել"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Type"
+msgstr "Տեսակ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Unavailable"
+msgstr "Անհասանելի"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Unit"
+msgstr "Չափման միավոր"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Unit price"
+msgstr "Միավորի գին"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Unknown supplier"
+msgstr "Անհայտ մատակարար"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Unmapped"
+msgstr "Չհամապատասխանեցված"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Unmapped and quarantined records"
+msgstr "Չհամապատասխանեցված և կարանտինացված գրառումներ"
+
+#. module: a1_suite_armsoft_trace
+#: model:ir.model,name:a1_suite_armsoft_trace.model_res_users
+msgid "User"
+msgstr "Օգտատեր"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Warehouse"
+msgstr "Պահեստ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Warehouse movement"
+msgstr "Պահեստային շարժ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "document number or source identity"
+msgstr "փաստաթղթի համար կամ աղբյուրի նույնականացուցիչ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "idempotency key"
+msgstr "իդեմպոտենտության բանալի"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "records"
+msgstr "գրառում"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "run identity"
+msgstr "գործարկման նույնականացուցիչ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "supplier identity"
+msgstr "մատակարարի նույնականացուցիչ"

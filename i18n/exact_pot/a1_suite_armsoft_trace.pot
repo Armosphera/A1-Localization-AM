@@ -1,0 +1,528 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* a1_suite_armsoft_trace
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-17 01:37+0000\n"
+"PO-Revision-Date: 2026-07-17 01:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Account"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Account-balance trace"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Amount"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Amount owed"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+#: model:ir.actions.client,name:a1_suite_armsoft_trace.action_a1_armsoft_trace
+#: model:ir.ui.menu,name:a1_suite_armsoft_trace.menu_a1_armsoft_trace
+#: model:res.groups.privilege,name:a1_suite_armsoft_trace.privilege_a1_armsoft_trace
+msgid "Armsoft Source Trace"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#: model:res.groups,name:a1_suite_armsoft_trace.group_a1_armsoft_owner
+msgid "Armsoft Trace Owner"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Armsoft source trace is unavailable."
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "Armsoft trace owner access is required."
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Armsoft trace views"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Code"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "Confirm the Armsoft synchronization request."
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Credit"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Date"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Debit"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Disposition"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Document"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Document number or source identity"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Document trace could not be loaded."
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Documents and invoices"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Enter document number or source identity"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Exact source chain"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Failed"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Finding"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Fingerprint"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Gate"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Item identity"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Journal"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Loading"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid ""
+"Matched by account, supplier, analytics and currency. No open-item "
+"allocation is inferred."
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Mirror"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid ""
+"More than one Armsoft document uses this number. Search by the exact source "
+"identity (fISN)."
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "No reconciled publication"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "No supplier payable balances"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Number"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Open"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Open supplier trace"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Passed"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Payable balance reconciled"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Product or service"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Published"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Purchased items"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Quantity"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Queue a read-only Armsoft synchronization now?"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Ready"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Reason"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Reconciliation"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Reconciliation gates"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Refresh"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Row"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Rows"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Rule"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Select a supplier or enter a document number or source identity"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Severity"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Source"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Source identity"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Source table inventory"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Status"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Supplier"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Supplier payables"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Supplier trace could not be loaded."
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Suppliers"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Synchronization could not be queued."
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Synchronization is already queued"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Synchronization queued"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Synchronize"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Table"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "The %(label)s is invalid."
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "The requested result limit is invalid."
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Total"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Trace"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Type"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Unavailable"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Unit"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Unit price"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Unknown supplier"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Unmapped"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Unmapped and quarantined records"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Warehouse"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Warehouse movement"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "document number or source identity"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "idempotency key"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "records"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "run identity"
+msgstr ""
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "supplier identity"
+msgstr ""

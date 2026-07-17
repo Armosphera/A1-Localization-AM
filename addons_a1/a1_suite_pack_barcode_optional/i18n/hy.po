@@ -1,0 +1,26 @@
+# Translation of A1 Suite, built on Odoo Community 19.
+# This file contains the translation of the following modules:
+# 	* a1_suite_pack_barcode_optional
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: A1 Suite, built on Odoo Community 19\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Armenian\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: a1_suite_pack_barcode_optional
+#: model:ir.module.module,name:a1_suite_pack_barcode_optional.module_a1_suite_pack_barcode_optional
+msgid "A1 Suite Pack - Optional Barcode Generation"
+msgstr "A1 Suite փաթեթ - Շտրիխկոդերի ընտրովի գեներացում"
+
+#. module: a1_suite_pack_barcode_optional
+#: model:ir.module.module,summary:a1_suite_pack_barcode_optional.module_a1_suite_pack_barcode_optional
+msgid "Reviewed OCA product barcode generation outside the default profile"
+msgstr "OCA-ի ստուգված արտադրանքի շտրիխկոդերի գեներացում՝ հիմնական պրոֆիլից դուրս"

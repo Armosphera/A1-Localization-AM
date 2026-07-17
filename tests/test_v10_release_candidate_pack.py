@@ -50,3 +50,22 @@ def test_rc1_report_generator(tmp_path):
     assert 'data/evidence/runtime/' in text
     assert '/runtime_evidence_manifest.json' in text
     assert 'This does not set the reviewer decision or authorize production deployment.' in text
+
+
+def test_rc1_report_generator_refuses_to_overwrite_human_decisions(tmp_path):
+    out = tmp_path / 'signed_rc1_report.md'
+    original = '# Signed release report\n\nDecision: `[x] GO  [ ] CONDITIONAL GO  [ ] NO-GO`\n'
+    out.write_text(original, encoding='utf-8')
+
+    result = subprocess.run(
+        [sys.executable, 'scripts/generate_rc1_gate_report.py', '--output', str(out)],
+        cwd=ROOT,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+
+    assert result.returncode == 2
+    assert 'Refusing to overwrite human release decisions' in result.stderr
+    assert out.read_text(encoding='utf-8') == original

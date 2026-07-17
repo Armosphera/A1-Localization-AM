@@ -1,0 +1,20 @@
+{
+    "name": "A1 Suite Pack - Project and Service",
+    "summary": "Guarded projects, timesheets, helpdesk, and field service operations",
+    "version": "19.0.1.0.0",
+    "license": "LGPL-3",
+    "author": "A1 Suite",
+    "category": "A1 Suite/Profiles",
+    "depends": [
+        "a1_suite_pack_core_operations",
+        "base_territory",
+        "fieldservice",
+        "helpdesk_mgmt",
+        "hr_timesheet",
+        "project",
+    ],
+    "data": [],
+    "application": False,
+    "installable": True,
+    "auto_install": False,
+}

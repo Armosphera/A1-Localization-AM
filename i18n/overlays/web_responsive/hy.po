@@ -1,0 +1,220 @@
+# Armenian translation overlay for the exact A1 Suite installed graph.
+# Module: web_responsive
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: hy_AM\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-A1-Module: web_responsive\n"
+"X-A1-Source-POT-SHA256: 7ac642e4f6c8eecb508931803afa484c0ee80e1a62ef4109771af21fba3e44dd\n"
+
+#. module: web_responsive
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/web_responsive/static/src/components/menu_canonical_searchbar/searchbar.xml:0
+msgid "App Icon"
+msgstr "Ծրագրի պատկերակ"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.actions.act_window,name:web_responsive.res_users_view_form_apps_menu_preferences_action
+msgid "Apps Menu Preferences"
+msgstr "Ծրագրերի մենյուի նախընտրություններ"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:web_responsive.field_res_users__apps_menu_search_type model_terms:ir.ui.view,arch_db:web_responsive.res_users_view_form_apps_menu_preferences
+msgid "Apps Menu Search Type"
+msgstr "Ծրագրերի մենյուի որոնման տեսակ"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:web_responsive.field_res_users__apps_menu_theme model_terms:ir.ui.view,arch_db:web_responsive.res_users_view_form_apps_menu_preferences
+msgid "Apps Menu Theme"
+msgstr "Ծրագրերի մենյուի թեմա"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:web_responsive.selection__res_users__apps_menu_search_type__canonical model_terms:ir.ui.view,arch_db:web_responsive.res_users_view_form_apps_menu_preferences
+msgid "Canonical"
+msgstr "Կանոնավոր"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:web_responsive.selection__res_users__apps_menu_search_type__command_palette model_terms:ir.ui.view,arch_db:web_responsive.res_users_view_form_apps_menu_preferences
+msgid "Command Palette"
+msgstr "Հրամանների պանել"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:web_responsive.selection__res_users__apps_menu_theme__community
+msgid "Community"
+msgstr "Համայնք"
+
+#. module: web_responsive
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/web_responsive/static/src/legacy/xml/form_buttons.xml:0
+msgid "Discard"
+msgstr "Դադարեցնել"
+
+#. module: web_responsive
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/web_responsive/static/src/components/command_palette/main.xml:0
+msgid "Exit"
+msgstr "Դուրս գալ"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:web_responsive.selection__res_users__apps_menu_search_type__fuse model_terms:ir.ui.view,arch_db:web_responsive.res_users_view_form_apps_menu_preferences
+msgid "Fuse"
+msgstr "Ֆյուզ (Fuse)"
+
+#. module: web_responsive
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/web_responsive/static/src/components/apps_menu/apps_menu.xml:0
+msgid "Home Menu"
+msgstr "Գլխավոր ընտրացանկ"
+
+#. module: web_responsive
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/web_responsive/static/src/components/chatter/chatter.xml:0
+msgid "Log note"
+msgstr "Նշում գրել"
+
+#. module: web_responsive
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/web_responsive/static/src/components/file_viewer/file_viewer.xml:0
+msgid "Maximize"
+msgstr "Մեծացնել"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:web_responsive.selection__res_users__apps_menu_theme__milk
+msgid "Milk"
+msgstr "Կաթ"
+
+#. module: web_responsive
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/web_responsive/static/src/components/file_viewer/file_viewer.xml:0
+msgid "Minimize"
+msgstr "Փոքրացնել"
+
+#. module: web_responsive
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/web_responsive/static/src/legacy/xml/form_buttons.xml:0
+msgid "New"
+msgstr "Նոր"
+
+#. module: web_responsive
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/web_responsive/static/src/components/menu_canonical_searchbar/searchbar.xml:0
+msgid "Nothing to show"
+msgstr "Ցուցադրելու ոչինչ չկա"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:web_responsive.field_res_users__is_redirect_home
+msgid "Redirect to Home"
+msgstr "Վերահղում դեպի գլխավոր էջ"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:web_responsive.field_res_users__is_redirect_home
+msgid "Redirect to dashboard after signing in"
+msgstr "Վերահղել գլխավոր էջ՝ մուտք գործելուց հետո"
+
+#. module: web_responsive
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/web_responsive/static/src/legacy/xml/form_buttons.xml:0
+msgid "Save"
+msgstr "Պահպանել"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:web_responsive.res_users_view_form_apps_menu_preferences
+msgid "Search Type"
+msgstr "Որոնման տեսակ"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:web_responsive.res_users_view_form_apps_menu_preferences
+msgid "Search Type Help"
+msgstr "Որոնման տեսակի բացատրություն"
+
+#. module: web_responsive
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/web_responsive/static/src/components/menu_canonical_searchbar/searchbar.xml:0 code:addons/web_responsive/static/src/components/menu_odoo_searchbar/searchbar.xml:0
+msgid "Search menus..."
+msgstr "Որոնել մենյուներում..."
+
+#. module: web_responsive
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/web_responsive/static/src/components/chatter/chatter.xml:0
+msgid "Send message"
+msgstr "Հաղորդագրություն ուղարկել"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:web_responsive.res_users_view_form_apps_menu_preferences
+msgid "Theme"
+msgstr "Թեմա"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:web_responsive.res_users_view_form_apps_menu_preferences
+msgid "a new search algorithm is used"
+msgstr "օգտագործվում է նոր որոնման ալգորիթմ"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:web_responsive.res_users_view_form_apps_menu_preferences
+msgid "the standard odoo search tool"
+msgstr "ստանդարտ Odoo որոնման գործիքը"
+
+#. module: web_responsive
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:web_responsive.res_users_view_form_apps_menu_preferences
+msgid "uses a standard algorithm"
+msgstr "օգտագործում է ստանդարտ ալգորիթմ"

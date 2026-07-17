@@ -5,7 +5,7 @@
 ```json
 {
   "schema_version": "0.9",
-  "product": "A1 Suite by Odoo",
+  "product": "A1 Suite, built on Odoo Community 19",
   "release": "v0.9",
   "run_mode": "docker|dry-run|sample",
   "odoo_image": "odoo:19",

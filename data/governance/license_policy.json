@@ -1,6 +1,6 @@
 {
   "version": "0.7",
-  "project": "A1 Suite by Odoo",
+  "project": "A1 Suite, built on Odoo Community 19",
   "purpose": "License governance for Odoo Community, OCA add-ons, A1 custom modules, MCP packages and helper libraries.",
   "allowed_without_extra_review": [
     "LGPL-3",

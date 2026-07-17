@@ -1,4 +1,4 @@
-# A1 Suite by Odoo — v0.3 Prototype Release Notes
+# A1 Suite, built on Odoo Community 19 — v0.3 Prototype Release Notes
 
 ## Purpose
 

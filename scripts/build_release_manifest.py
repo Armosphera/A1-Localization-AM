@@ -7,39 +7,14 @@ import hashlib
 import json
 from pathlib import Path
 
+from release_files import iter_release_files
+from release_files import should_exclude as _should_exclude
 from release_time import release_datetime
-
-EXCLUDE_PARTS = {
-    '.git',
-    '.gstack',
-    '.mavis',
-    '.pytest_cache',
-    '.remember',
-    '.venv',
-    '__pycache__',
-    'coverage',
-    'dist',
-    'filestore',
-    'node_modules',
-    'postgres_data',
-    'private',
-    'secrets',
-    'venv',
-}
-EXCLUDE_NAMES = {'.DS_Store', '.env'}
 
 
 def should_exclude(rel: Path) -> bool:
-    return (
-        any(part in EXCLUDE_PARTS for part in rel.parts)
-        or rel.name in EXCLUDE_NAMES
-        or rel.suffix == '.pyc'
-        or (
-            rel.parent == Path('data/release')
-            and rel.name.startswith('rc1_runtime_evidence_intake_')
-            and rel.name != 'rc1_runtime_evidence_intake_template.json'
-        )
-    )
+    """Compatibility wrapper for callers of the legacy manifest builder."""
+    return _should_exclude(rel)
 
 
 def default_version(root: Path) -> str:
@@ -48,7 +23,7 @@ def default_version(root: Path) -> str:
         version = version_file.read_text(encoding='utf-8').strip()
         if version:
             return version
-    return '0.9'
+    return '1.0.0'
 
 
 def sha256(path: Path) -> str:
@@ -60,14 +35,7 @@ def sha256(path: Path) -> str:
 
 
 def iter_files(root: Path):
-    for path in sorted(root.rglob('*')):
-        if path.is_dir():
-            continue
-        rel = path.relative_to(root)
-        if should_exclude(rel):
-            continue
-        if rel.as_posix() in {'RELEASE_MANIFEST.json'}:
-            continue
+    for path, _relative in iter_release_files(root):
         yield path
 
 
@@ -88,7 +56,7 @@ def main() -> int:
             'sha256': sha256(path),
         })
     payload = {
-        'project': 'A1 Suite by Odoo',
+        'project': 'A1 Suite, built on Odoo Community 19',
         'version': version,
         'generated_at': release_datetime(root).isoformat().replace('+00:00', 'Z'),
         'file_count': len(files),

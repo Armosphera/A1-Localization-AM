@@ -1,6 +1,6 @@
 # Deployment Hardening Checklist
 
-Conclusion: A1 Suite by Odoo must be deployed as a private on-premise system with explicit network boundaries, hardened secrets handling, reverse proxy controls, backup encryption, and local-only MCP defaults.
+Conclusion: A1 Suite, built on Odoo Community 19 must be deployed as a private on-premise system with explicit network boundaries, hardened secrets handling, reverse proxy controls, backup encryption, and local-only MCP defaults.
 
 ## Network
 

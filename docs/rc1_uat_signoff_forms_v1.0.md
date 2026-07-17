@@ -1,4 +1,4 @@
-# A1 Suite by Odoo — RC1 UAT Signoff Forms
+# A1 Suite, built on Odoo Community 19 — RC1 UAT Signoff Forms
 
 ## Conclusion
 
@@ -9,7 +9,7 @@ Sole-owner pilot production GO recorded 2026-07-11. All six roles signed by the 
 ## Project owner signoff
 
 - Release artifact reviewed: `[x]`
-- Scope remains A1 Suite by Odoo on Odoo Community: `[x]`
+- Scope remains A1 Suite, built on Odoo Community 19: `[x]`
 - Enterprise code exclusion accepted: `[x]`
 - Known limits accepted: `[x]`
 - Decision: `[x] GO  [ ] CONDITIONAL GO  [ ] NO-GO`

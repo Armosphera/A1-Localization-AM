@@ -1,0 +1,259 @@
+# Armenian translation overlay for the exact A1 Suite installed graph.
+# Module: barcodes_gs1_nomenclature
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: hy_AM\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-A1-Module: barcodes_gs1_nomenclature\n"
+"X-A1-Source-POT-SHA256: be8a43d0911d65790b7a504669dffc557707f9c0ed6ab19503388c41fe27f174\n"
+
+#. module: barcodes_gs1_nomenclature
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: code:addons/barcodes_gs1_nomenclature/models/barcode_nomenclature.py:0
+msgid "A GS1 barcode nomenclature pattern was matched. However, the barcode failed to be converted to a valid date: '%(error_message)s'"
+msgstr "Համապատասխանեցվել է GS1 բարկոդի նոմենկլատուրայի ձևաչափին: Սակայն, բարկոդը ձախողվեց վերածել վավեր ամսաթվի՝ '%(error_message)s'"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:barcodes_gs1_nomenclature.selection__barcode_rule__gs1_content_type__alpha
+msgid "Alpha-Numeric Name"
+msgstr "Ալֆանումերիկ անուն"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:barcodes_gs1_nomenclature.field_barcode_nomenclature__gs1_separator_fnc1
+msgid "Alternative regex delimiter for the FNC1. The separator must not match the begin/end of any related rules pattern."
+msgstr "FNC1-ի համար այլընտրանքային կանոնավոր արտահայտության բաժանարար: Տարանջատիչը չպետք է համընկնի կապված կանոնների ձևաչափի սկզբին/վերջին:"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:barcodes_gs1_nomenclature.field_barcode_rule__associated_uom_id
+msgid "Associated Uom"
+msgstr "Կապակցված ՉՄ"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model,name:barcodes_gs1_nomenclature.model_barcode_nomenclature
+msgid "Barcode Nomenclature"
+msgstr "Բարկոդի նոմենկլատուրա"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:barcodes_gs1_nomenclature.selection__barcode_rule__type__use_date
+msgid "Best before Date"
+msgstr "Օգտագործման ժամկետը մինչև"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:barcodes_gs1_nomenclature.selection__barcode_rule__gs1_content_type__date
+msgid "Date"
+msgstr "Ամսաթիվ"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:barcodes_gs1_nomenclature.field_barcode_rule__gs1_decimal_usage
+msgid "Decimal"
+msgstr "Տասնորդական"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:barcodes_gs1_nomenclature.selection__barcode_rule__type__location_dest
+msgid "Destination location"
+msgstr "Նպատակակետային տեղադիրք"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
+#. A1 review-state: existing_unreviewed
+#: model:ir.model.fields,field_description:barcodes_gs1_nomenclature.field_barcode_nomenclature__display_name
+msgid "Display Name"
+msgstr "Ցուցադրվող անվանում"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:barcodes_gs1_nomenclature.field_barcode_rule__encoding
+msgid "Encoding"
+msgstr "Կոդավորում"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:barcodes_gs1_nomenclature.selection__barcode_rule__type__expiration_date
+msgid "Expiration Date"
+msgstr "Ավարտման ամսաթիվ"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:barcodes_gs1_nomenclature.field_barcode_nomenclature__gs1_separator_fnc1
+msgid "FNC1 Separator"
+msgstr "FNC1 բաժանարար"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:barcodes_gs1_nomenclature.field_barcode_rule__gs1_content_type
+msgid "GS1 Content Type"
+msgstr "GS1 բովանդակության տեսակ"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:barcodes_gs1_nomenclature.selection__barcode_rule__encoding__gs1-128
+msgid "GS1-128"
+msgstr "GS1-128"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
+#. A1 review-state: existing_unreviewed
+#: model:ir.model.fields,field_description:barcodes_gs1_nomenclature.field_barcode_nomenclature__id
+msgid "ID"
+msgstr "Նույնացուցիչ"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:barcodes_gs1_nomenclature.field_barcode_rule__gs1_decimal_usage
+msgid "If True, use the last digit of AI to determine where the first decimal is"
+msgstr "Եթե Ճիշտ է, օգտագործել AI-ի վերջին թվանշանը առաջին տասնորդականի դիրքը որոշելու համար"
+
+#. module: barcodes_gs1_nomenclature
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: code:addons/barcodes_gs1_nomenclature/static/src/js/barcode_parser.js:0
+msgid "Invalid barcode: can't be formated as date"
+msgstr "Սխալ բարկոդ. այն չի կարող ձևավորվել օրվա ժամանակով"
+
+#. module: barcodes_gs1_nomenclature
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: code:addons/barcodes_gs1_nomenclature/static/src/js/barcode_parser.js:0
+msgid "Invalid barcode: the check digit is incorrect"
+msgstr "Սխալ բարկոդ. ստուգման թվանշանը սխալ է"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:barcodes_gs1_nomenclature.field_barcode_nomenclature__is_gs1_nomenclature model:ir.model.fields,field_description:barcodes_gs1_nomenclature.field_barcode_rule__is_gs1_nomenclature
+msgid "Is GS1 Nomenclature"
+msgstr "GS1 նոմենկլատուրա է"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:barcodes_gs1_nomenclature.selection__barcode_rule__gs1_content_type__measure
+msgid "Measure"
+msgstr "Չափում"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:barcodes_gs1_nomenclature.selection__barcode_rule__gs1_content_type__identifier
+msgid "Numeric Identifier"
+msgstr "Թվային նույնականացուցիչ"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:barcodes_gs1_nomenclature.selection__barcode_rule__type__pack_date
+msgid "Pack Date"
+msgstr "Փաթեթավորման ամսաթիվ"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:barcodes_gs1_nomenclature.selection__barcode_rule__type__package_type
+msgid "Package Type"
+msgstr "Փաթեթի տեսակ"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:a1-research-finance-glossary
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:barcodes_gs1_nomenclature.selection__barcode_rule__type__quantity
+msgid "Quantity"
+msgstr "Քանակ"
+
+#. module: barcodes_gs1_nomenclature
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: code:addons/barcodes_gs1_nomenclature/models/barcode_nomenclature.py:0
+msgid "The FNC1 Separator Alternative is not a valid Regex: %(error)s"
+msgstr "FNC1 բաժանարարի այլընտրանքը վավեր կանոնավոր արտահայտություն չէ՝ %(error)s"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:barcodes_gs1_nomenclature.field_barcode_rule__gs1_content_type
+msgid "The GS1 content type defines what kind of data the rule will process the barcode as:        * Date: the barcode will be converted into a Odoo datetime;        * Measure: the barcode's value is related to a specific unit;        * Numeric Identifier: fixed length barcode following a specific encoding;        * Alpha-Numeric Name: variable length barcode."
+msgstr "GS1 բովանդակության տեսակը սահմանում է, թե ինչ տեսակի տվյալներով պետք է մշակել բարկոդը կանոնի կողմից՝        * Ամսաթիվ. բարկոդը վերածվելու է Odoo-ի ամսաթվի/ժամանակի;        * Չափում. բարկոդի արժեքը կապված է կոնկրետ միավորի հետ;        * Թվային նույնականացուցիչ. ֆիքսված երկարությամբ բարկոդ, որը հետևում է կոնկրետ կոդավորմանը;        * Ալֆանումերիկ անուն. փոփոխական երկարությամբ բարկոդ:"
+
+#. module: barcodes_gs1_nomenclature
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: code:addons/barcodes_gs1_nomenclature/models/barcode_rule.py:0
+msgid "The rule pattern \"%s\" is not valid, it needs two groups:\n\t- A first one for the Application Identifier (usually 2 to 4 digits);\n\t- A second one to catch the value."
+msgstr "Կանոնի ձևաչափը \"%s\"-ը վավեր չէ, այն պահանջում է երկու խումբ՝\n\t- Առաջինը՝ Գործողության նույնականացուցիչի համար (սովորաբար 2-4 թվանշան);\n\t- Երկրորդը՝ արժեքը բռնելու համար:"
+
+#. module: barcodes_gs1_nomenclature
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: code:addons/barcodes_gs1_nomenclature/models/barcode_rule.py:0
+msgid "The rule pattern '%(rule)s' is not a valid Regex: %(error)s"
+msgstr "Կանոնի ձևաչափը '%(rule)s\"-ը վավեր կանոնավոր արտահայտություն չէ: %(error)s"
+
+#. module: barcodes_gs1_nomenclature
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: code:addons/barcodes_gs1_nomenclature/models/barcode_nomenclature.py:0
+msgid "There is something wrong with the barcode rule \"%s\" pattern.\nIf this rule uses decimal, check it can't get sometime else than a digit as last char for the Application Identifier.\nCheck also the possible matched values can only be digits, otherwise the value can't be casted as a measure."
+msgstr "Բարկոդի կանոնում \"…\" սխալ կա:%s\" նմուշ:\nԵթե այս կանոնը օգտագործում է տասնորդական թվեր, համոզվեք, որ Առաջատար նույնացուցիչ-ի վերջին նիշը միայն թվանիշ կարող է լինել:\nՍտուգեք նաև, որ հնարավոր համընկնող արժեքները միայն թվանիշեր են, հակառակ դեպքում արժեքը չի կարող վերածվել չափման:"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:barcodes_gs1_nomenclature.field_barcode_nomenclature__is_gs1_nomenclature model:ir.model.fields,help:barcodes_gs1_nomenclature.field_barcode_rule__is_gs1_nomenclature
+msgid "This Nomenclature use the GS1 specification, only GS1-128 encoding rules is accepted is this kind of nomenclature."
+msgstr "Այս նոմենկլատուրան օգտագործում է GS1 սպեցիֆիկացիան, այս տեսակի նոմենկլատուրայում ընդունված է միայն GS1-128 կոդավորման կանոնները:"
+
+#. module: barcodes_gs1_nomenclature
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: code:addons/barcodes_gs1_nomenclature/static/src/js/barcode_parser.js:0
+msgid "This barcode can't be parsed by any barcode rules."
+msgstr "Այս բարկոդը չի կարող վերծանվել որևէ բարկոդի կանոնով:"
+
+#. module: barcodes_gs1_nomenclature
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: code:addons/barcodes_gs1_nomenclature/static/src/js/barcode_parser.js:0
+msgid "This barcode can't be partially or fully parsed."
+msgstr "Այս բարկոդը չի կարող մասամբ կամ ամբողջությամբ վերծանվել:"
+
+#. module: barcodes_gs1_nomenclature
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:barcodes_gs1_nomenclature.field_barcode_rule__encoding
+msgid "This rule will apply only if the barcode is encoded with the specified encoding"
+msgstr "Այս կանոնը կկիրառվի միայն այն դեպքում, եթե բարկոդը կոդավորված է նշված կոդավորմամբ"

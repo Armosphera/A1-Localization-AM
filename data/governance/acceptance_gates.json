@@ -1,6 +1,6 @@
 {
   "version": "0.6",
-  "project": "A1 Suite by Odoo",
+  "project": "A1 Suite, built on Odoo Community 19",
   "principles": [
     "Odoo Community and OCA/custom modules only; no Odoo Enterprise code.",
     "Official accounting remains outside Odoo; Odoo finance is import-only/read-only.",

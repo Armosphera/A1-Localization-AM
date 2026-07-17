@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "product": "A1 Suite, built on Odoo Community 19",
+  "artifact_kind": "source-distribution",
+  "archive_top_format": "a1-suite-{version}-source",
+  "required_source_paths": [
+    "AGENTS.md",
+    "README.md",
+    "VERSION",
+    "addons_a1",
+    "addons_oca/pins.yml",
+    "data/governance/product_identity.json",
+    "docs/oca_parity_matrix.md",
+    "packaging/odoo_install_test/docker-compose.install-test.yml",
+    "pyproject.toml",
+    "requirements.txt",
+    "scripts",
+    "tests",
+    "vendor/python",
+    "vendor/source",
+    "vendor/source/odoo-community-19-source.lock.json",
+    "vendor/source/odoo-19.0-20260630-image-index.json",
+    "vendor/source/odoo-docker-19.0-6f3febcf4fc91b069d707b7b1bf93c77b019d0aa.Dockerfile",
+    "vendor/source/odoo_19.0.20260630.dsc",
+    "vendor/source/odoo_19.0.20260630_amd64.changes",
+    "vendor/source/odoo_19.0.20260630.tar.xz"
+  ],
+  "required_metadata_paths": [
+    "distribution/CORRESPONDING_SOURCE_NOTICE.md",
+    "distribution/DISTRIBUTION_MANIFEST.json",
+    "distribution/LICENSE_INVENTORY.json",
+    "distribution/SBOM.cdx.json",
+    "distribution/CHECKSUMS.sha256"
+  ],
+  "production_evidence": {
+    "armenian_h2_report": "docs/translation_coverage_exact_graph_generated.md",
+    "signed_release_tuple": "release/a1-suite-release-tuple.json",
+    "odoo_source_lock": "vendor/source/odoo-community-19-source.lock.json"
+  },
+  "upstream_odoo": {
+    "edition": "Community",
+    "major_version": "19",
+    "license": "LGPL-3.0-only",
+    "image_lock_path": "data/governance/odoo_install_matrix_v0.8.json",
+    "official_license_url": "https://www.odoo.com/documentation/19.0/legal/licenses.html",
+    "source_repository": "https://github.com/odoo/odoo"
+  },
+  "maximum_archive_entries": 100000,
+  "maximum_uncompressed_bytes": 4294967296
+}

@@ -4,7 +4,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "${ROOT_DIR}"
 
-export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${PYTHONPATH:-}"
+export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${ROOT_DIR}/connectors/a1_bank_readonly:${ROOT_DIR}/services/a1_voice_stt:${ROOT_DIR}/services/a1_copilot_gateway:${PYTHONPATH:-}"
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 
 echo "[A1] Running v1.0 RC1 release-candidate, v0.9 runtime/UAT, v0.8 install-harness, v0.7 workbench, v0.6 governance/MCP-security, v0.5 staging validation tests"
@@ -16,6 +16,12 @@ python3 -m py_compile \
   scripts/project_journal_to_ledger.py \
   scripts/project_journal_file_to_ledger.py \
   scripts/validate_translations.py \
+  scripts/exact_translation_graph.py \
+  scripts/translate_graph_ollama.py \
+  scripts/mirror_translation_overlays.py \
+  scripts/install_translation_overlays.py \
+  scripts/verify_odoo_code_translations.py \
+  scripts/validate_translation_roundtrip.py \
   scripts/sync_a1_hy_catalogs.py \
   scripts/generate_translation_coverage_report.py \
   scripts/check_no_secrets.py \
@@ -31,9 +37,20 @@ python3 -m py_compile \
   scripts/validate_v07_workbench.py \
   scripts/validate_sbom.py \
   scripts/validate_ci_workflows.py \
+  scripts/fetch_oca.py \
+  scripts/audit_oca_sign_candidate.py \
+  scripts/validate_oca_module_policy.py \
   scripts/validate_source_pins.py \
+  scripts/validate_odoo_source_lock.py \
+  scripts/fetch_odoo_source.py \
+  scripts/release_files.py \
+  scripts/build_release_manifest.py \
+  scripts/build_release_zip.py \
+  scripts/build_distribution_bundle.py \
+  scripts/validate_distribution_bundle.py \
   scripts/validate_license_policy.py \
   scripts/validate_release_evidence.py \
+  scripts/validate_product_identity.py \
   scripts/generate_cyclonedx_sbom.py \
   scripts/generate_release_evidence.py \
   scripts/static_odoo_addon_lint.py \
@@ -46,6 +63,13 @@ python3 -m py_compile \
   scripts/generate_rc1_gate_report.py \
   scripts/validate_rc1_release_package.py \
   scripts/build_rc1_checksum_manifest.py \
+  scripts/validate_armsoft_mirror.py \
+  scripts/build_armsoft_trace_h2_packet.py \
+  scripts/armsoft_gate_evidence.py \
+  scripts/armsoft_release_tuple.py \
+  scripts/armsoft_sql_principal.py \
+  scripts/run_armsoft_linux_certification.py \
+  scripts/voice_stt_linux.py \
   scripts/release_time.py \
   scripts/operator/capture_backup_drill.py \
   scripts/operator/capture_restore_drill.py \
@@ -56,8 +80,17 @@ python3 -m py_compile \
   clients/odoo_json2/odoo_json2_client.py \
   rag/engine/legal_rag_engine.py \
   libs/a1_finance_import/a1_finance_import/*.py \
-  libs/a1_legacy_discovery/a1_legacy_discovery/*.py >/dev/null
+  libs/a1_legacy_discovery/a1_legacy_discovery/*.py \
+  connectors/a1_bank_readonly/a1_bank_readonly/*.py \
+  services/a1_voice_stt/a1_voice_stt/*.py \
+  services/a1_copilot_gateway/a1_copilot_gateway/*.py >/dev/null
 echo "[A1] Python syntax OK"
+
+python3 scripts/validate_product_identity.py --root . >/tmp/a1_product_identity.log
+echo "[A1] Approved product identity and historical exceptions OK"
+
+python3 scripts/voice_stt_linux.py validate >/tmp/a1_voice_stt_validate.log
+echo "[A1] Exact Armenian-primary and Whisper large-v3 fallback lock OK"
 
 python3 -m a1_finance_import.cli \
   --input tests/fixtures/armsoft_balanced_journal.csv \
@@ -157,7 +190,11 @@ echo "[A1] Release evidence validator OK"
 python3 scripts/validate_ci_workflows.py .github/workflows/ci.yml >/tmp/a1_ci_workflows.log 2>&1 || { echo "CI workflow validator failed" >&2; tail -40 /tmp/a1_ci_workflows.log >&2; exit 1; }
 echo "[A1] CI workflow validator OK"
 
-python3 scripts/validate_source_pins.py >/tmp/a1_source_pins.log 2>&1 || { echo "source pins validator failed" >&2; tail -40 /tmp/a1_source_pins.log >&2; exit 1; }
+python3 scripts/validate_source_pins.py --production >/tmp/a1_source_pins.log 2>&1 || { echo "production source pins validator failed" >&2; tail -40 /tmp/a1_source_pins.log >&2; exit 1; }
+python3 scripts/validate_odoo_source_lock.py --root . >/tmp/a1_odoo_source_lock.log 2>&1 || { echo "Odoo corresponding-source lock failed" >&2; tail -40 /tmp/a1_odoo_source_lock.log >&2; exit 1; }
+python3 scripts/fetch_oca.py --validate-only >/tmp/a1_oca_lock.log 2>&1 || { echo "OCA exact source lock failed" >&2; tail -40 /tmp/a1_oca_lock.log >&2; exit 1; }
+python3 scripts/validate_oca_module_policy.py >/tmp/a1_oca_module_policy.log 2>&1 || { echo "OCA module policy failed" >&2; tail -40 /tmp/a1_oca_module_policy.log >&2; exit 1; }
+python3 scripts/audit_oca_sign_candidate.py >/tmp/a1_oca_sign_audit.log 2>&1 || { echo "OCA Sign candidate audit failed" >&2; tail -40 /tmp/a1_oca_sign_audit.log >&2; exit 1; }
 echo "[A1] Source pins validator OK"
 
 python3 scripts/validate_license_policy.py >/tmp/a1_license.log 2>&1 || { echo "license policy validator failed" >&2; tail -40 /tmp/a1_license.log >&2; exit 1; }
@@ -169,6 +206,11 @@ echo "[A1] Environment profile validator OK"
 # v0.8 Odoo install test harness (static mode — no Docker needed)
 python3 scripts/static_odoo_addon_lint.py --root . >/tmp/a1_v08_lint.log 2>&1 || { echo "v0.8 static addon lint failed" >&2; tail -40 /tmp/a1_v08_lint.log >&2; exit 1; }
 echo "[A1] v0.8 Odoo static addon lint OK"
+
+python3 scripts/validate_armsoft_mirror.py >/tmp/a1_armsoft_mirror_validate.log 2>&1 || { echo "Armsoft mirror contract validation failed" >&2; tail -40 /tmp/a1_armsoft_mirror_validate.log >&2; exit 1; }
+python3 scripts/build_armsoft_trace_h2_packet.py check >/tmp/a1_armsoft_h2_validate.log 2>&1 || { echo "Armsoft trace H2 packet validation failed" >&2; tail -40 /tmp/a1_armsoft_h2_validate.log >&2; exit 1; }
+python3 scripts/armsoft_sql_principal.py check >/tmp/a1_armsoft_principal_validate.log 2>&1 || { echo "Armsoft least-privilege principal validation failed" >&2; tail -40 /tmp/a1_armsoft_principal_validate.log >&2; exit 1; }
+echo "[A1] Armsoft immutable mirror, bilingual H2 packet, and least-privilege SQL boundary OK"
 
 python3 scripts/generate_odoo_install_plan.py --output /tmp/a1_v08_install_plan.md >/tmp/a1_v08_install_plan.log 2>&1
 echo "[A1] v0.8 Odoo install plan generator OK"
@@ -196,6 +238,15 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_odoo_json2_client.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
+    tests/test_exact_translation_graph.py \
+    tests/test_translate_graph_ollama.py \
+    tests/test_translation_layer.py \
+    tests/test_install_translation_overlays.py \
+    tests/test_translation_roundtrip.py \
+    tests/test_verify_odoo_code_translations.py \
+    tests/test_product_identity.py \
+    tests/test_password_policy_supply_chain.py \
+    tests/test_check_no_secrets.py \
     tests/test_legacy_discovery_probe.py \
     tests/test_legacy_field_mapping_and_staging.py \
     tests/test_mcp_security.py \
@@ -204,11 +255,29 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_v07_tool_policy_and_e2e.py \
     tests/test_v07_workbench.py \
     tests/test_v07_supply_chain.py \
+    tests/test_fetch_oca.py \
+    tests/test_oca_module_policy.py \
+    tests/test_oca_sign_candidate_audit.py \
     tests/test_v08_odoo_install_harness.py \
     tests/test_v09_odoo_runtime_uat.py \
     tests/test_v10_release_candidate_pack.py \
     tests/test_release_package_reproducibility.py \
-    tests/test_rc1_operator_helpers.py
+    tests/test_distribution_bundle.py \
+    tests/test_rc1_operator_helpers.py \
+    tests/test_armsoft_mirror.py \
+    tests/test_armsoft_activation.py \
+    tests/test_armsoft_source.py \
+    tests/test_armsoft_mcp.py \
+    tests/test_copilot_gateway.py \
+    tests/test_armsoft_sql_principal.py \
+    tests/test_armsoft_mirror_validator.py \
+    tests/test_armsoft_trace_h2_packet.py \
+    tests/test_armsoft_release_evidence.py \
+    tests/test_armsoft_linux_certification.py \
+    tests/test_bank_api_onboarding.py \
+    tests/test_cashflow_bank_xml.py \
+    tests/test_cashflow_template_parser.py \
+    tests/test_voice_stt_linux.py
 elif python3 -m pytest --version >/dev/null 2>&1; then
   python3 -m pytest -q \
     tests/test_extract_arlis_coa.py \
@@ -219,6 +288,15 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_odoo_json2_client.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
+    tests/test_exact_translation_graph.py \
+    tests/test_translate_graph_ollama.py \
+    tests/test_translation_layer.py \
+    tests/test_install_translation_overlays.py \
+    tests/test_translation_roundtrip.py \
+    tests/test_verify_odoo_code_translations.py \
+    tests/test_product_identity.py \
+    tests/test_password_policy_supply_chain.py \
+    tests/test_check_no_secrets.py \
     tests/test_legacy_discovery_probe.py \
     tests/test_legacy_field_mapping_and_staging.py \
     tests/test_mcp_security.py \
@@ -227,11 +305,29 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_v07_tool_policy_and_e2e.py \
     tests/test_v07_workbench.py \
     tests/test_v07_supply_chain.py \
+    tests/test_fetch_oca.py \
+    tests/test_oca_module_policy.py \
+    tests/test_oca_sign_candidate_audit.py \
     tests/test_v08_odoo_install_harness.py \
     tests/test_v09_odoo_runtime_uat.py \
     tests/test_v10_release_candidate_pack.py \
     tests/test_release_package_reproducibility.py \
-    tests/test_rc1_operator_helpers.py
+    tests/test_distribution_bundle.py \
+    tests/test_rc1_operator_helpers.py \
+    tests/test_armsoft_mirror.py \
+    tests/test_armsoft_activation.py \
+    tests/test_armsoft_source.py \
+    tests/test_armsoft_mcp.py \
+    tests/test_copilot_gateway.py \
+    tests/test_armsoft_sql_principal.py \
+    tests/test_armsoft_mirror_validator.py \
+    tests/test_armsoft_trace_h2_packet.py \
+    tests/test_armsoft_release_evidence.py \
+    tests/test_armsoft_linux_certification.py \
+    tests/test_bank_api_onboarding.py \
+    tests/test_cashflow_bank_xml.py \
+    tests/test_cashflow_template_parser.py \
+    tests/test_voice_stt_linux.py
 else
   echo "pytest not available; CLI smoke tests passed"
 fi

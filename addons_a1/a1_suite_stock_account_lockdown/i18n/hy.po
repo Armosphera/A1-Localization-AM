@@ -1,0 +1,60 @@
+# Translation of A1 Suite, built on Odoo Community 19.
+# This file contains the translation of the following modules:
+# 	* a1_suite_stock_account_lockdown
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: A1 Suite, built on Odoo Community 19\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Armenian\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: a1_suite_stock_account_lockdown
+msgid "A1 Stock Lockdown Installation Receipt"
+msgstr "A1 պահեստային հաշվառման արգելափակման տեղադրման անդորրագիր"
+
+#. module: a1_suite_stock_account_lockdown
+msgid "A1 Suite Stock Accounting Lockdown"
+msgstr "A1 Suite պահեստային հաշվառման արգելափակում"
+
+#. module: a1_suite_stock_account_lockdown
+msgid "A1 Suite cannot enable the warehouse bridge because native-valued stock moves already exist."
+msgstr "A1 Suite-ը չի կարող միացնել պահեստային կապակցիչը, քանի որ արդեն կան Odoo-ում գնահատված պահեստային շարժեր։"
+
+#. module: a1_suite_stock_account_lockdown
+msgid "A1 Suite cannot enable the warehouse bridge because pre-existing native stock valuation evidence was found. Review and remove the bridge outside the production database."
+msgstr "A1 Suite-ը չի կարող միացնել պահեստային կապակցիչը, քանի որ հայտնաբերվել են Odoo-ի պահեստային գնահատման նախկին տվյալներ։ Ստուգեք և հեռացրեք կապակցիչը արտադրական տվյալների բազայից դուրս։"
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Bootstrap Rows SHA-256"
+msgstr "Սկզբնական տողերի SHA-256"
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Installed At"
+msgstr "Տեղադրման ամսաթիվը"
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Keeps order and warehouse flows while disabling native valuation"
+msgstr "Պահպանում է պատվերների և պահեստի հոսքերը՝ անջատելով Odoo-ի ներքին գնահատումը"
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Odoo Stock Accounting Version"
+msgstr "Odoo-ի պահեստային հաշվառման տարբերակը"
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Removed Bootstrap Rows"
+msgstr "Հեռացված սկզբնական տողերը"
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Stock lockdown receipts are immutable."
+msgstr "Պահեստային հաշվառման արգելափակման անդորրագրերն անփոփոխելի են։"
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Stock lockdown receipts are system-generated."
+msgstr "Պահեստային հաշվառման արգելափակման անդորրագրերը ստեղծվում են համակարգի կողմից։"

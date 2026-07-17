@@ -1,0 +1,27 @@
+# Translation of A1 Suite, built on Odoo Community 19.
+# This file contains the translation of the following modules:
+# 	* a1_suite_pack_core_operations
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: A1 Suite, built on Odoo Community 19\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-07-16 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. module: a1_suite_pack_core_operations
+#: model:ir.module.module,name:a1_suite_pack_core_operations.module_a1_suite_pack_core_operations
+msgid "A1 Suite Pack - Core Operations"
+msgstr "Пакет A1 Suite - Основные операции"
+
+#. module: a1_suite_pack_core_operations
+#: model:ir.module.module,summary:a1_suite_pack_core_operations.module_a1_suite_pack_core_operations
+msgid "Stable OCA operational foundations for A1 Suite"
+msgstr "Стабильная операционная основа OCA для A1 Suite"

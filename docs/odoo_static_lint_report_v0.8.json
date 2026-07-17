@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "addon_count": 8,
+  "addon_count": 10,
   "addons": [
     "a1_armsoft_import",
     "a1_base_branding",
@@ -9,7 +9,9 @@
     "a1_l10n_am",
     "a1_l10n_am_coa_reference",
     "a1_legacy_bridge",
-    "a1_security_lockdown"
+    "a1_security_lockdown",
+    "a1_suite_accounting_lockdown",
+    "a1_suite_armsoft_trace"
   ],
   "topological_order": [
     "a1_l10n_am",
@@ -19,7 +21,9 @@
     "a1_legacy_bridge",
     "a1_armsoft_import",
     "a1_finance_reporting_readonly",
-    "a1_security_lockdown"
+    "a1_security_lockdown",
+    "a1_suite_accounting_lockdown",
+    "a1_suite_armsoft_trace"
   ],
   "matrix_order": [
     "a1_l10n_am",
@@ -29,7 +33,9 @@
     "a1_armsoft_import",
     "a1_finance_reporting_readonly",
     "a1_legacy_bridge",
-    "a1_security_lockdown"
+    "a1_security_lockdown",
+    "a1_suite_accounting_lockdown",
+    "a1_suite_armsoft_trace"
   ],
   "errors": [],
   "warnings": []

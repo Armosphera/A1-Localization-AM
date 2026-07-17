@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_a1_document_folder_user,a1.document.folder user,model_a1_document_folder,group_a1_document_user,1,0,0,0
+access_a1_document_folder_manager,a1.document.folder manager,model_a1_document_folder,group_a1_document_manager,1,1,1,1
+access_a1_document_category_user,a1.document.category user,model_a1_document_category,group_a1_document_user,1,0,0,0
+access_a1_document_category_manager,a1.document.category manager,model_a1_document_category,group_a1_document_manager,1,1,1,1
+access_a1_document_user,a1.document user,model_a1_document,group_a1_document_user,1,1,1,0
+access_a1_document_manager,a1.document manager,model_a1_document,group_a1_document_manager,1,1,1,0
+access_a1_document_version_user,a1.document.version user,model_a1_document_version,group_a1_document_user,1,0,1,0
+access_a1_document_version_manager,a1.document.version manager,model_a1_document_version,group_a1_document_manager,1,0,1,0
+access_a1_document_signoff_user,a1.document.signature.request user,model_a1_document_signature_request,group_a1_document_user,1,0,0,0
+access_a1_document_signoff_manager,a1.document.signature.request manager,model_a1_document_signature_request,group_a1_document_manager,1,0,1,0
+access_a1_document_audit_user,a1.document.audit.event user,model_a1_document_audit_event,group_a1_document_user,1,0,0,0
+access_a1_document_signature_wizard,a1.document.signature.decision.wizard,model_a1_document_signature_decision_wizard,group_a1_document_user,1,1,1,1

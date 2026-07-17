@@ -1,5 +1,5 @@
 version: '0.6'
-project: A1 Suite by Odoo
+project: A1 Suite, built on Odoo Community 19
 gates:
   - id: GATE-00-SCOPE
     owner: project_owner

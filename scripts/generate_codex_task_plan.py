@@ -14,7 +14,7 @@ def main() -> int:
     args = parser.parse_args()
     payload = json.loads(Path(args.input).read_text(encoding='utf-8'))
     lines = [
-        '# Codex Task Plan — A1 Suite by Odoo v0.6',
+        '# Codex Task Plan - A1 Suite, built on Odoo Community 19 v0.6',
         '',
         'Use this task plan after reading `docs/project_goal_prompt_codex_5_6.md`. Every task must preserve the import-only finance rule, the no-Enterprise-code rule, and the local-only MCP discovery rule.',
         '',

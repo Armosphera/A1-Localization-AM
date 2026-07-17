@@ -1,0 +1,2 @@
+-c requirements.lock
+mcp==1.27.2

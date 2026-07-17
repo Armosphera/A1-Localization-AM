@@ -5,6 +5,10 @@ export interface AuditEvent {
   inputHash?: string;
   status: 'started' | 'success' | 'error' | 'blocked';
   message?: string;
+  decisionReason?: string;
+  role?: string;
+  caller?: string;
+  durationMs?: number;
   timestamp: string;
 }
 

@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "mirror_version": "0.1.0",
+  "source_family": "armsoft-accountant-onprem-source-mirror",
+  "source_access": "approved_read_only_only",
+  "armsoft_writes_permitted": false,
+  "native_odoo_accounting_permitted": false,
+  "amount_only_links_permitted": false,
+  "runtime": {
+    "full_scan_interval_days": 7,
+    "overlap_seconds": 86400,
+    "maximum_rows_per_table": 5000000,
+    "maximum_payload_bytes": 1073741824
+  },
+  "tables": {
+    "ACCCORRS": {
+      "disposition": "analytics-only",
+      "reason": "Advisory correspondence configuration is inventoried but never used to reject historical journal evidence."
+    },
+    "ACCOUNTSINBANK": {
+      "disposition": "excluded",
+      "reason": "Company bank-account details require a separately approved banking-data scope."
+    },
+    "ACCREPORTGROUPS": {
+      "disposition": "analytics-only",
+      "reason": "Legacy report-layout metadata is count-inventoried for future report migration only."
+    },
+    "ACCREPORTINSTANCES": {
+      "disposition": "analytics-only",
+      "reason": "Legacy report-instance metadata is count-inventoried and does not enter financial facts."
+    },
+    "ACCREPORTINSTANCESSHORT": {
+      "disposition": "analytics-only",
+      "reason": "Legacy short report-instance metadata is count-inventoried only."
+    },
+    "ACCREST": {
+      "disposition": "imported",
+      "reason": "Authoritative account and supplier balance controls are required for reconciliation.",
+      "identity": ["fACC", "fPARTID", "fANALYTIC1", "fANALYTIC2", "fCUR"],
+      "fields": ["fACC", "fPARTID", "fANALYTIC1", "fANALYTIC2", "fCUR", "fINITREM", "fINITCURREM", "fREM", "fCURREM"],
+      "change_strategy": "full-snapshot"
+    },
+    "BANKAM": {
+      "disposition": "excluded",
+      "reason": "Bank operations remain outside the Armsoft mirror until the separate bank-feed privacy and contractual gate passes."
+    },
+    "BASEDOCSLIST": {
+      "disposition": "staged",
+      "reason": "Additional base-document relationships are inventoried for a later schema-certified extension."
+    },
+    "CASHES": {
+      "disposition": "excluded",
+      "reason": "Cash-register configuration is outside the external reporting mirror."
+    },
+    "CHARTOFACC": {
+      "disposition": "imported",
+      "reason": "Source account identities and captions are required for traceability and mapping diagnostics.",
+      "identity": ["fACC"],
+      "fields": ["fACC", "fCAPTION", "fPATH", "fPARENT", "fLEAF", "fTYPE", "fIDENT", "fANALYTIC1", "fANALYTIC2", "fOFFBALANCE", "fCURRENCIES", "fTS", "fCAPTIONRU", "fACCISN"],
+      "change_strategy": "rowversion"
+    },
+    "COMPILEDSCRIPTS": {
+      "disposition": "rejected",
+      "reason": "Executable or compiled source-system content is never imported or evaluated."
+    },
+    "COUNTRIES": {
+      "disposition": "analytics-only",
+      "reason": "Country-directory coverage is count-inventoried for a future controlled reference adapter."
+    },
+    "CPACODES": {
+      "disposition": "analytics-only",
+      "reason": "CPA classification coverage is count-inventoried for future product analytics."
+    },
+    "CURR": {
+      "disposition": "imported",
+      "reason": "Currency identities are required to interpret journal and balance controls.",
+      "identity": ["fCUR"],
+      "fields": ["fCUR", "fCAPTION", "fUNITNAME", "fCENTNAME", "fTS"],
+      "change_strategy": "rowversion"
+    },
+    "CURREXCHG": {
+      "disposition": "analytics-only",
+      "reason": "Legacy exchange-rate history is inventoried; certified CBA rates remain the A1 reporting-rate source."
+    },
+    "DEPARTMENTS": {
+      "disposition": "analytics-only",
+      "reason": "Department directory is count-inventoried pending dimension-mapping approval."
+    },
+    "DIALOGVALUES": {
+      "disposition": "excluded",
+      "reason": "Local user-interface state has no reporting purpose."
+    },
+    "DICTIONARYTS": {
+      "disposition": "excluded",
+      "reason": "Internal source-system dictionary timestamps are not business evidence."
+    },
+    "DIRSLOG": {
+      "disposition": "staged",
+      "reason": "Directory change-log semantics require a separate schema review before row ingestion."
+    },
+    "DOCPARENTS": {
+      "disposition": "analytics-only",
+      "reason": "Supplemental document-parent counts are retained for linkage coverage diagnostics."
+    },
+    "DOCSORDERNUMBERS": {
+      "disposition": "excluded",
+      "reason": "Source numbering counters are operational state and must not be mirrored."
+    },
+    "DOCUMENTS": {
+      "disposition": "imported",
+      "reason": "Business-document identity, state, party, date, amount, base-document, and change evidence drive the trace graph.",
+      "identity": ["fISN"],
+      "fields": ["fISN", "fDOCTYPE", "fDOCSTATE", "fDATE", "fDOCNUM", "fCUR", "fSUMM", "fPARTNAME", "fBASEISN", "fPARTID", "fCRPARTID", "fMTID", "fINVN", "fINVDATE", "fENTRYSTATE", "fCHANGEDATE", "fTS"],
+      "change_strategy": "rowversion"
+    },
+    "DOCUMENTSLOG": {
+      "disposition": "staged",
+      "reason": "Document audit-log rows require a separately minimized schema contract."
+    },
+    "DRAFTENTRIES": {
+      "disposition": "excluded",
+      "reason": "Draft journal entries are not accepted accounting evidence."
+    },
+    "EMPLOYEES": {
+      "disposition": "excluded",
+      "reason": "Employee and payroll personal data require a separate expanded H5 gate."
+    },
+    "ENTRIES": {
+      "disposition": "imported",
+      "reason": "Two-sided journal correspondence is the authoritative reporting ledger source.",
+      "identity": ["fBASE", "fTRANS", "fDBCR"],
+      "fields": ["fDATE", "fACC", "fACCCOR", "fPARTID", "fPARTIDCOR", "fANALYTIC1", "fANALYTIC1COR", "fANALYTIC2", "fANALYTIC2COR", "fCUR", "fCURCOR", "fDBCR", "fSUMM", "fCURSUMM", "fBASE", "fDOCNUM", "fTRANS", "fOP", "fSYSTEMGENERATE"],
+      "change_strategy": "full-snapshot"
+    },
+    "FAAMTLIST": {
+      "disposition": "staged",
+      "reason": "Fixed-asset line semantics are retained at inventory level pending a dedicated external-asset analytics contract."
+    },
+    "FACALCLIST": {
+      "disposition": "staged",
+      "reason": "Fixed-asset calculation rows require a dedicated external-asset analytics contract."
+    },
+    "FADEPARTMENTS": {
+      "disposition": "analytics-only",
+      "reason": "Fixed-asset department coverage is count-inventoried only."
+    },
+    "FADRAFT5DOCS": {
+      "disposition": "excluded",
+      "reason": "Draft fixed-asset documents are not accepted accounting evidence."
+    },
+    "FADRAFTAMTLIST": {
+      "disposition": "excluded",
+      "reason": "Draft fixed-asset amount rows are not accepted accounting evidence."
+    },
+    "FADRAFTMOVELIST": {
+      "disposition": "excluded",
+      "reason": "Draft fixed-asset movement rows are not accepted accounting evidence."
+    },
+    "FAGROUPS": {
+      "disposition": "analytics-only",
+      "reason": "Fixed-asset group coverage is count-inventoried for future analytics."
+    },
+    "FAINITVALUES": {
+      "disposition": "staged",
+      "reason": "Fixed-asset opening values require a dedicated reconciliation contract."
+    },
+    "FAINVNUM": {
+      "disposition": "analytics-only",
+      "reason": "Fixed-asset inventory-number coverage is count-inventoried only."
+    },
+    "FAMOVELIST": {
+      "disposition": "staged",
+      "reason": "Fixed-asset movements require a dedicated external-asset trace contract."
+    },
+    "FAOPERATIONS": {
+      "disposition": "analytics-only",
+      "reason": "Fixed-asset operation definitions are count-inventoried only."
+    },
+    "FAREST": {
+      "disposition": "staged",
+      "reason": "Fixed-asset balances require a dedicated external-asset reconciliation contract."
+    },
+    "FATYPES": {
+      "disposition": "analytics-only",
+      "reason": "Fixed-asset type coverage is count-inventoried only."
+    },
+    "FORMULAS": {
+      "disposition": "rejected",
+      "reason": "Source-system formula or executable content is never evaluated by A1."
+    },
+    "INCOMETAX": {
+      "disposition": "excluded",
+      "reason": "Payroll and employee tax data require a separate expanded H5 and payroll workstream."
+    },
+    "INSURANCEFEESCALE": {
+      "disposition": "excluded",
+      "reason": "Payroll insurance scales are outside this finance mirror."
+    },
+    "LEGISLATIVEPARAMS": {
+      "disposition": "analytics-only",
+      "reason": "Legacy legislative-parameter counts are diagnostic only and do not replace authoritative legal sources."
+    },
+    "LOCATIONS": {
+      "disposition": "imported",
+      "reason": "Location identities support controlled operational trace labels.",
+      "identity": ["fCODE"],
+      "fields": ["fCODE", "fCAPTION", "fTYPE"],
+      "change_strategy": "full-snapshot"
+    },
+    "MANDATORYPENSIONSCALE": {
+      "disposition": "excluded",
+      "reason": "Employee pension scales are outside this finance mirror."
+    },
+    "MATERGRP": {
+      "disposition": "analytics-only",
+      "reason": "Material-group coverage is count-inventoried pending a category mapping contract."
+    },
+    "MATERIALS": {
+      "disposition": "imported",
+      "reason": "Material identity, code, name, unit, barcode, and accounting controls are required for item traceability.",
+      "identity": ["fMTID"],
+      "fields": ["fMTID", "fMTCODE", "fCAPTION", "fFULLCAPTION", "fUNIT", "fGROUP", "fCPACODE", "fACC", "fBARCODE", "fEXTERNALCODE", "fINCOMEACC", "fRETAILINCOMEACC", "fEXPENSEACC", "fTS", "fRETURNINCOMEACC"],
+      "change_strategy": "rowversion"
+    },
+    "MTEXPENSELIST": {
+      "disposition": "staged",
+      "reason": "Material-expense lines require a separately certified operational trace extension."
+    },
+    "MTHI": {
+      "disposition": "imported",
+      "reason": "Material history provides exact document, party, item, warehouse, row, and correspondence linkage.",
+      "identity": ["fBASE", "fTRANS", "fROWID", "fDBCR"],
+      "fields": ["fPARTYBASE", "fPARTYROW", "fDATE", "fMTID", "fSTORAGE", "fACC", "fANALYTIC1", "fANALYTIC2", "fQTY", "fCOSTSUMM", "fCOSTVATSUMM", "fSUMM", "fVATSUMM", "fCUR", "fCURCOSTSUMM", "fCURSUMM", "fDBCR", "fBASE", "fTRANS", "fROWID", "fDOCNUM", "fOP", "fPARTIDCOROBJECT", "fOTHERCOROBJECT"],
+      "change_strategy": "full-snapshot",
+      "row_number_field": "fROWID"
+    },
+    "MTINCOMELIST": {
+      "disposition": "imported",
+      "reason": "Material receipt lines provide exact item, quantity, cost, amount, and row linkage.",
+      "identity": ["fISN", "fROWID"],
+      "fields": ["fISN", "fROWNUM", "fMTID", "fINITIALCOST", "fDISCOUNT", "fCOST", "fCOSTVAT", "fVAT", "fQUANTITY", "fSUMMA", "fACC", "fCPACODE", "fROWID"],
+      "change_strategy": "full-snapshot",
+      "row_number_field": "fROWNUM"
+    },
+    "MTINVOICELIST": {
+      "disposition": "analytics-only",
+      "reason": "Outbound material invoice-line coverage is count-inventoried pending a sales-document extension."
+    },
+    "MTMOVELIST": {
+      "disposition": "imported",
+      "reason": "Material movement lines are required for document-to-item movement traceability.",
+      "identity": ["fISN", "fROWID"],
+      "fields": ["fISN", "fROWNUM", "fMTID", "fQUANTITY", "fSUMMA", "fACCINCEXP", "fEXPMETHOD", "fROWID", "fPARTYMETHOD"],
+      "change_strategy": "full-snapshot",
+      "row_number_field": "fROWNUM"
+    },
+    "PARAMS": {
+      "disposition": "excluded",
+      "reason": "Source application configuration may contain secrets or machine-specific state."
+    },
+    "PARTACCOUNTSINBANK": {
+      "disposition": "excluded",
+      "reason": "Partner bank-account details require a separate expanded H5 and bank-data gate."
+    },
+    "PARTIES": {
+      "disposition": "imported",
+      "reason": "Lot or party identity links exact document rows, materials, suppliers, costs, and transactions.",
+      "identity": ["fPARTYBASE", "fPARTYROW"],
+      "fields": ["fDATE", "fPARTYBASE", "fPARTYROW", "fMTID", "fPARTID", "fCOST", "fCOSTVAT", "fVAT", "fGLOBALPARTYBASE", "fGLOBALPARTYROW", "fTRANS", "fEXPIREDDATE", "fEXPDATEDOCISN"],
+      "change_strategy": "full-snapshot",
+      "row_number_field": "fPARTYROW"
+    },
+    "PARTNERS": {
+      "disposition": "imported",
+      "reason": "Minimized supplier identity is required to answer payable and document trace questions.",
+      "identity": ["fPARTID"],
+      "fields": ["fPARTID", "fPARTCODE", "fCAPTION", "fFULLCAPTION", "fTYPE", "fTAXCODE", "fVATPAYER", "fFOREIGN", "fPARTISN", "fTS"],
+      "change_strategy": "rowversion"
+    },
+    "PARTNERSMT": {
+      "disposition": "analytics-only",
+      "reason": "Partner-material relationship coverage is count-inventoried pending a dedicated commercial mapping."
+    },
+    "PARTTYPE": {
+      "disposition": "analytics-only",
+      "reason": "Partner-type directory coverage is count-inventoried only."
+    },
+    "PATTERNS": {
+      "disposition": "rejected",
+      "reason": "Source templates or patterns may contain executable behavior and are never evaluated."
+    },
+    "POSITIONS": {
+      "disposition": "excluded",
+      "reason": "Employee-position data requires a separate expanded H5 gate."
+    },
+    "QNTUNIT": {
+      "disposition": "imported",
+      "reason": "Unit code is the authoritative join key; numeric unit IDs are retained only as non-unique controls.",
+      "identity": ["fCODE"],
+      "fields": ["fCODE", "fCAPTION", "fBRIEF", "fFRACTION", "fUNITID", "fTS"],
+      "change_strategy": "rowversion"
+    },
+    "QWHI": {
+      "disposition": "analytics-only",
+      "reason": "Quantity history coverage is count-inventoried pending an inventory-snapshot contract."
+    },
+    "QWPARTIES": {
+      "disposition": "analytics-only",
+      "reason": "Quantity-party coverage is count-inventoried pending an inventory-snapshot contract."
+    },
+    "RECEIVEDSERVICELIST": {
+      "disposition": "imported",
+      "reason": "Received-service rows provide an exact source-document and service-line cross-check.",
+      "identity": ["fISN", "fROWNUM"],
+      "fields": ["fISN", "fROWNUM", "fSERVID", "fSERVNAME", "fQUANTITY", "fPRICE", "fPRICEVAT", "fVAT", "fSUMMA", "fACC"],
+      "change_strategy": "full-snapshot",
+      "row_number_field": "fROWNUM"
+    },
+    "RECEIVEDTAXINVOICELIST": {
+      "disposition": "imported",
+      "reason": "Received tax-invoice lines carry exact source invoice, row, item, quantity, unit, price, tax, and total evidence.",
+      "identity": ["fISN", "fROWNUM"],
+      "fields": ["fISN", "fROWNUM", "fITEMTYPE", "fITEMTYPECAPTION", "fITEMID", "fITEMCODE", "fITEMNAMEFROMDIRECTORY", "fITEMEXTERNALCODE", "fITEMNAME", "fUNITID", "fUNITBRIEF", "fVOLUME", "fQTY", "fPRICE", "fDISCOUNT", "fSUMMA", "fTAREPRICE", "fEXCISERATE", "fEXCISE", "fVAT", "fSUMMAVAT", "fTOTALSUM", "fDEALTYPE", "fCPACODE"],
+      "change_strategy": "full-snapshot",
+      "row_number_field": "fROWNUM"
+    },
+    "SALES": {
+      "disposition": "analytics-only",
+      "reason": "Sales configuration coverage is count-inventoried pending an operational-sales contract."
+    },
+    "SERVICES": {
+      "disposition": "imported",
+      "reason": "Service identity, code, name, unit, barcode, and account controls are required for invoice-line traceability.",
+      "identity": ["fSERVID"],
+      "fields": ["fSERVID", "fSERVCODE", "fCAPTION", "fFULLCAPTION", "fUNIT", "fCPACODE", "fACC", "fINCOMEACC", "fRETAILINCOMEACC", "fBARCODE", "fTS", "fRETURNINCOMEACC"],
+      "change_strategy": "rowversion"
+    },
+    "STAMPFEESCALE": {
+      "disposition": "excluded",
+      "reason": "Payroll-related fee scales are outside this finance mirror."
+    },
+    "STDCOMM": {
+      "disposition": "excluded",
+      "reason": "Source-system standard comments are UI configuration, not source accounting evidence."
+    },
+    "STORAGE": {
+      "disposition": "imported",
+      "reason": "Minimized warehouse identity and caption are required for item movement drill-down.",
+      "identity": ["fCODE"],
+      "fields": ["fCODE", "fCAPTION", "fDEFAULT", "fTS"],
+      "change_strategy": "rowversion"
+    },
+    "TAXINVOICESERIALNUMBERS": {
+      "disposition": "excluded",
+      "reason": "Source numbering counters are operational state and must not be mirrored."
+    },
+    "TEMPLATES": {
+      "disposition": "rejected",
+      "reason": "Source templates may contain executable or unrestricted content and are never evaluated."
+    },
+    "USERACCESS": {
+      "disposition": "excluded",
+      "reason": "Source-system access-control data and user identities are outside the mirror."
+    },
+    "USERPARAMS": {
+      "disposition": "excluded",
+      "reason": "User-specific configuration may contain sensitive or machine-specific data."
+    },
+    "WEMPLDEPHI": {
+      "disposition": "excluded",
+      "reason": "Employee department history requires a separate expanded H5 and payroll workstream."
+    },
+    "WEMPLPOSITIONHI": {
+      "disposition": "excluded",
+      "reason": "Employee position history requires a separate expanded H5 and payroll workstream."
+    },
+    "WENTRIES": {
+      "disposition": "excluded",
+      "reason": "Payroll journal data requires a separate expanded H5 and payroll workstream."
+    },
+    "WFEESHOLDS": {
+      "disposition": "excluded",
+      "reason": "Employee fee and withholding data requires a separate expanded H5 gate."
+    },
+    "WGAVERAGELIST": {
+      "disposition": "excluded",
+      "reason": "Employee average-pay data requires a separate expanded H5 gate."
+    },
+    "WGDOCSLIST": {
+      "disposition": "excluded",
+      "reason": "Payroll document rows require a separate expanded H5 gate."
+    },
+    "WGEMPLPARAMSHI": {
+      "disposition": "excluded",
+      "reason": "Employee parameter history requires a separate expanded H5 gate."
+    },
+    "WGFACTPERIOD": {
+      "disposition": "excluded",
+      "reason": "Employee fact-period data requires a separate expanded H5 gate."
+    },
+    "WORDERS": {
+      "disposition": "excluded",
+      "reason": "Payroll orders require a separate expanded H5 and payroll workstream."
+    },
+    "WTABELS": {
+      "disposition": "excluded",
+      "reason": "Employee time-sheet data requires a separate expanded H5 gate."
+    }
+  }
+}

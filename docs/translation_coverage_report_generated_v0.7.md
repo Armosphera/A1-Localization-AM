@@ -2,7 +2,7 @@
 
 ## Conclusion
 
-The current A1-owned catalogs contain 285 entries: 285 translated, 0 empty, and 0 fuzzy (100.0% automated coverage).
+The current A1-owned catalogs contain 421 entries: 421 translated, 0 empty, and 0 fuzzy (100.0% automated coverage).
 
 This scope excludes Odoo Community core and OCA modules. It does not replace Weblate audit or Armenian human review.
 
@@ -14,6 +14,14 @@ This scope excludes Odoo Community core and OCA modules. It does not replace Web
 | a1_l10n_am_coa_reference | hy | `addons_a1/a1_l10n_am_coa_reference/i18n/hy.po` | 81 | 81 | 0 | 0 | 100.0% |
 | a1_legacy_bridge | hy | `addons_a1/a1_legacy_bridge/i18n/hy.po` | 61 | 61 | 0 | 0 | 100.0% |
 | a1_security_lockdown | hy | `addons_a1/a1_security_lockdown/i18n/hy.po` | 5 | 5 | 0 | 0 | 100.0% |
+| a1_suite_accounting_lockdown | hy | `addons_a1/a1_suite_accounting_lockdown/i18n/hy.po` | 28 | 28 | 0 | 0 | 100.0% |
+| a1_suite_armsoft_trace | hy | `addons_a1/a1_suite_armsoft_trace/i18n/hy.po` | 87 | 87 | 0 | 0 | 100.0% |
+| a1_suite_pack_core_operations | hy | `addons_a1/a1_suite_pack_core_operations/i18n/hy.po` | 2 | 2 | 0 | 0 | 100.0% |
+| a1_suite_pack_manufacturing | hy | `addons_a1/a1_suite_pack_manufacturing/i18n/hy.po` | 2 | 2 | 0 | 0 | 100.0% |
+| a1_suite_pack_manufacturing_quality_optional | hy | `addons_a1/a1_suite_pack_manufacturing_quality_optional/i18n/hy.po` | 2 | 2 | 0 | 0 | 100.0% |
+| a1_suite_pack_sales_procurement_warehouse | hy | `addons_a1/a1_suite_pack_sales_procurement_warehouse/i18n/hy.po` | 2 | 2 | 0 | 0 | 100.0% |
+| a1_suite_pack_sales_procurement_warehouse_optional | hy | `addons_a1/a1_suite_pack_sales_procurement_warehouse_optional/i18n/hy.po` | 2 | 2 | 0 | 0 | 100.0% |
+| a1_suite_stock_account_lockdown | hy | `addons_a1/a1_suite_stock_account_lockdown/i18n/hy.po` | 11 | 11 | 0 | 0 | 100.0% |
 
 ## Review rule
 

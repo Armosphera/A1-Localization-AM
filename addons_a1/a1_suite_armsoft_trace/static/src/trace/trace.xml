@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="a1_suite_armsoft_trace.Workspace">
+        <div class="o_a1_armsoft_trace">
+            <header class="o_a1_armsoft_header">
+                <div>
+                    <h1>Armsoft Source Trace</h1>
+                    <span t-if="latestPublication">Published <t t-esc="latestPublication.published_at"/></span>
+                    <span t-else="">No reconciled publication</span>
+                </div>
+                <div class="o_a1_armsoft_header_actions">
+                    <span t-attf-class="o_a1_armsoft_state #{available ? 'is-ready' : 'is-offline'}">
+                        <i class="fa fa-circle" aria-hidden="true"/>
+                        <t t-if="available">Ready</t>
+                        <t t-else="">Unavailable</t>
+                    </span>
+                    <button type="button" class="btn btn-light" title="Refresh" t-on-click="refresh" t-att-disabled="state.busy">
+                        <i class="fa fa-refresh" aria-hidden="true"/>
+                    </button>
+                    <button type="button" class="btn btn-primary" t-on-click="requestSync" t-att-disabled="state.busy or !available">
+                        <i class="fa fa-play" aria-hidden="true"/>
+                        <span>Synchronize</span>
+                    </button>
+                </div>
+            </header>
+
+            <nav class="o_a1_armsoft_tabs" aria-label="Armsoft trace views">
+                <button type="button" t-att-class="state.activeView === 'suppliers' ? 'is-active' : ''" t-on-click="() => this.setView('suppliers')">
+                    Suppliers
+                </button>
+                <button type="button" t-att-class="state.activeView === 'reconciliation' ? 'is-active' : ''" t-on-click="() => this.setView('reconciliation')">
+                    Reconciliation
+                </button>
+                <button type="button" t-att-class="state.activeView === 'unmapped' ? 'is-active' : ''" t-on-click="() => this.setView('unmapped')">
+                    Unmapped
+                    <span t-if="state.unmapped" t-esc="(state.unmapped.issues || []).length"/>
+                </button>
+            </nav>
+
+            <main t-if="state.activeView === 'suppliers'" class="o_a1_armsoft_body">
+                <section class="o_a1_armsoft_supplier_panel">
+                    <div class="o_a1_armsoft_section_header">
+                        <h2>Supplier payables</h2>
+                        <span t-esc="payableBalances.length"/>
+                    </div>
+                    <div class="o_a1_armsoft_table_wrap">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Supplier</th>
+                                    <th>Account</th>
+                                    <th class="text-end">Amount owed</th>
+                                    <th aria-label="Open"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="payableBalances" t-as="balance" t-key="balance.entity_key" t-att-class="state.selectedBalanceKey === balance.entity_key ? 'is-selected' : ''">
+                                    <td>
+                                        <strong t-esc="partnerName(balance)"/>
+                                        <small t-esc="balance.partner?.code || balance.payload.partner_key"/>
+                                    </td>
+                                    <td t-esc="balance.payload.source_account"/>
+                                    <td class="text-end" t-esc="formatMoney(balance.payload.amount_owed, balance.payload.currency)"/>
+                                    <td>
+                                        <button type="button" class="btn btn-link" title="Open supplier trace" t-on-click="() => this.selectSupplier(balance)" t-att-disabled="state.busy">
+                                            <i class="fa fa-chevron-right" aria-hidden="true"/>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr t-if="!payableBalances.length">
+                                    <td colspan="4" class="o_a1_armsoft_empty">No supplier payable balances</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="o_a1_armsoft_trace_panel">
+                    <form class="o_a1_armsoft_document_search" t-on-submit.prevent="traceDocument">
+                        <label for="a1_armsoft_document_number">Document number or source identity</label>
+                        <div>
+                            <input id="a1_armsoft_document_number" class="form-control" t-model="state.documentNumber" maxlength="128" placeholder="Enter document number or source identity"/>
+                            <button type="submit" class="btn btn-secondary" t-att-disabled="state.busy or !state.documentNumber.trim()">
+                                <i class="fa fa-search" aria-hidden="true"/>
+                                <span>Trace</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div t-if="!state.trace" class="o_a1_armsoft_empty_trace">
+                        <i class="fa fa-link" aria-hidden="true"/>
+                        <strong>Select a supplier or enter a document number or source identity</strong>
+                    </div>
+                    <div t-else="" class="o_a1_armsoft_trace_results">
+                        <div class="o_a1_armsoft_section_header">
+                            <h2>Exact source chain</h2>
+                            <span><t t-esc="state.trace.records.length"/> records</span>
+                        </div>
+
+                        <div t-if="state.trace.balance_key" class="alert alert-info py-2" role="status">
+                            <strong>Account-balance trace</strong>
+                            <span t-if="state.trace.dimension_reconciled" class="text-success ms-2">
+                                <i class="fa fa-check" aria-hidden="true"/>
+                                Payable balance reconciled
+                            </span>
+                            <span t-else="" class="text-danger ms-2">
+                                <i class="fa fa-times" aria-hidden="true"/>
+                                Failed
+                            </span>
+                            <div>
+                                Matched by account, supplier, analytics and currency. No open-item allocation is inferred.
+                            </div>
+                        </div>
+
+                        <section t-if="records('journal').length" class="o_a1_armsoft_trace_group">
+                            <h3>Journal</h3>
+                            <div class="o_a1_armsoft_table_wrap">
+                                <table class="table">
+                                    <thead><tr><th>Date</th><th>Document</th><th>Debit</th><th>Credit</th><th class="text-end">Amount</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="records('journal')" t-as="record" t-key="record.entity_key">
+                                            <td t-esc="record.payload.date"/>
+                                            <td>
+                                                <button type="button" class="btn btn-link p-0" t-on-click="() => this.openDocument(record)">
+                                                    <t t-esc="record.payload.document_number"/>
+                                                </button>
+                                            </td>
+                                            <td t-esc="record.payload.debit_account"/>
+                                            <td t-esc="record.payload.credit_account"/>
+                                            <td class="text-end" t-esc="formatMoney(record.payload.amount, record.payload.currency)"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <section t-if="records('document').length" class="o_a1_armsoft_trace_group">
+                            <h3>Documents and invoices</h3>
+                            <div class="o_a1_armsoft_table_wrap">
+                                <table class="table">
+                                    <thead><tr><th>Date</th><th>Number</th><th>Type</th><th>Source identity</th><th class="text-end">Amount</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="records('document')" t-as="record" t-key="record.entity_key">
+                                            <td t-esc="record.payload.date"/>
+                                            <td t-esc="record.payload.document_number"/>
+                                            <td t-esc="record.payload.document_type"/>
+                                            <td><code t-esc="record.payload.source_isn"/></td>
+                                            <td class="text-end" t-esc="formatMoney(record.payload.amount, record.payload.currency)"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <section t-if="records('invoice_line').length" class="o_a1_armsoft_trace_group">
+                            <h3>Purchased items</h3>
+                            <div class="o_a1_armsoft_table_wrap">
+                                <table class="table">
+                                    <thead><tr><th>Code</th><th>Product or service</th><th class="text-end">Quantity</th><th>Unit</th><th class="text-end">Unit price</th><th class="text-end">Total</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="records('invoice_line')" t-as="record" t-key="record.entity_key">
+                                            <td><code t-esc="record.payload.item_code"/></td>
+                                            <td t-esc="record.item_display_label || record.payload.item_name"/>
+                                            <td class="text-end" t-esc="record.payload.quantity"/>
+                                            <td t-esc="record.unit_display_label || record.payload.unit_brief"/>
+                                            <td class="text-end" t-esc="formatMoney(record.payload.unit_price)"/>
+                                            <td class="text-end" t-esc="formatMoney(record.payload.total)"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <section t-if="records('material_history').length" class="o_a1_armsoft_trace_group">
+                            <h3>Warehouse movement</h3>
+                            <div class="o_a1_armsoft_table_wrap">
+                                <table class="table">
+                                    <thead><tr><th>Date</th><th>Item identity</th><th>Warehouse</th><th>Row</th><th class="text-end">Quantity</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="records('material_history')" t-as="record" t-key="record.entity_key">
+                                            <td t-esc="record.payload.date"/>
+                                            <td><code t-esc="record.payload.item_key"/></td>
+                                            <td t-esc="warehouseName(record.payload.warehouse_key)"/>
+                                            <td t-esc="record.payload.source_row_id"/>
+                                            <td class="text-end" t-esc="record.payload.quantity"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+            </main>
+
+            <main t-elif="state.activeView === 'reconciliation'" class="o_a1_armsoft_single_view">
+                <div class="o_a1_armsoft_section_header">
+                    <h2>Reconciliation gates</h2>
+                    <span t-if="state.reconcile" t-attf-class="#{state.reconcile.passed ? 'text-success' : 'text-danger'}">
+                        <t t-if="state.reconcile.passed">Passed</t><t t-else="">Failed</t>
+                    </span>
+                </div>
+                <div class="o_a1_armsoft_table_wrap">
+                    <table class="table">
+                        <thead><tr><th>Gate</th><th>Source</th><th>Mirror</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="state.reconcile?.results || []" t-as="gate" t-key="gate.gate">
+                                <td t-esc="gate.gate"/>
+                                <td t-esc="gate.source_value"/>
+                                <td t-esc="gate.mirror_value"/>
+                                <td><i t-attf-class="fa #{gate.passed ? 'fa-check text-success' : 'fa-times text-danger'}" aria-hidden="true"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <section t-if="state.unmapped?.inventory?.length" class="o_a1_armsoft_trace_group mt-4">
+                    <h3>Source table inventory</h3>
+                    <div class="o_a1_armsoft_table_wrap">
+                        <table class="table">
+                            <thead><tr><th>Table</th><th class="text-end">Rows</th><th>Disposition</th><th>Reason</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="state.unmapped.inventory" t-as="table" t-key="table.source_table">
+                                    <td><code t-esc="table.source_table"/></td>
+                                    <td class="text-end" t-esc="table.source_row_count"/>
+                                    <td t-esc="table.disposition"/>
+                                    <td t-esc="table.reason"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+
+            <main t-else="" class="o_a1_armsoft_single_view">
+                <div class="o_a1_armsoft_section_header">
+                    <h2>Unmapped and quarantined records</h2>
+                    <span t-esc="(state.unmapped?.issues || []).length"/>
+                </div>
+                <div class="o_a1_armsoft_table_wrap">
+                    <table class="table">
+                        <thead><tr><th>Table</th><th>Rule</th><th>Severity</th><th>Finding</th><th>Fingerprint</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="state.unmapped?.issues || []" t-as="issue" t-key="issue.fingerprint">
+                                <td t-esc="issue.table"/>
+                                <td t-esc="issue.rule_code"/>
+                                <td t-esc="issue.severity"/>
+                                <td t-esc="issue.message"/>
+                                <td><code t-esc="issue.fingerprint"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+
+            <div t-if="state.busy" class="o_a1_armsoft_busy" role="status">
+                <i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/>
+                <span>Loading</span>
+            </div>
+        </div>
+    </t>
+</templates>

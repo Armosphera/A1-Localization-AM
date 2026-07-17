@@ -1,6 +1,6 @@
 {
   "version": "0.7",
-  "title": "A1 Suite by Odoo Developer Workbench Matrix",
+  "title": "A1 Suite, built on Odoo Community 19 Developer Workbench Matrix",
   "workbench_profiles": [
     {
       "id": "offline-default",

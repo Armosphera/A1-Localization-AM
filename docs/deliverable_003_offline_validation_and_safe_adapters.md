@@ -2,7 +2,7 @@
 
 ## Conclusion
 
-v0.3 moves A1 Suite by Odoo from pure specification into the first implementation-grade offline validation layer. The package still does **not** connect to the live legacy ERP and still does **not** implement official accounting in Odoo. It adds pre-flight validators, safer MCP adapter scaffolding, JSON-2 client foundation, and RAG citation controls.
+v0.3 moves A1 Suite, built on Odoo Community 19 from pure specification into the first implementation-grade offline validation layer. The package still does **not** connect to the live legacy ERP and still does **not** implement official accounting in Odoo. It adds pre-flight validators, safer MCP adapter scaffolding, JSON-2 client foundation, and RAG citation controls.
 
 ## Added in v0.3
 

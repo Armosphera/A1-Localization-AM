@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_a1_approval_request_list" model="ir.ui.view">
+        <field name="name">a1.approval.request.list</field>
+        <field name="model">a1.approval.request</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'approved'"
+                  decoration-danger="state == 'rejected'"
+                  decoration-warning="is_overdue">
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="requester_id"/>
+                <field name="amount" sum="Amount" optional="show"/>
+                <field name="priority" widget="priority"/>
+                <field name="due_date"/>
+                <field name="validation_status" widget="badge" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="is_overdue" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_a1_approval_request_search" model="ir.ui.view">
+        <field name="name">a1.approval.request.search</field>
+        <field name="model">a1.approval.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="requester_id"/>
+                <field name="state"/>
+                <filter string="Waiting for me" name="waiting_for_me"
+                        domain="[('state', '=', 'submitted'), '|', ('reviewer_user_ids', 'in', [uid]), ('delegate_user_ids', 'in', [uid])]"/>
+                <filter string="Overdue" name="overdue" domain="[('is_overdue', '=', True)]"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Category" name="group_category" context="{'group_by': 'category_id'}"/>
+                <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                <filter string="Requester" name="group_requester" context="{'group_by': 'requester_id'}"/>
+                <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_a1_approval_request_form" model="ir.ui.view">
+        <field name="name">a1.approval.request.form</field>
+        <field name="model">a1.approval.request</field>
+        <field name="arch" type="xml">
+            <form string="Governed Approval Request">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('draft', 'submitted')"/>
+                    <button name="action_create_revision" type="object" string="Create revision"
+                            invisible="state not in ('approved', 'rejected', 'cancelled')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,rejected,approved,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Request title" readonly="state != 'draft'"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="reference"/>
+                            <field name="category_id" readonly="state != 'draft'"/>
+                            <field name="requester_id" readonly="state != 'draft'"/>
+                            <field name="priority" widget="priority" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount" readonly="state != 'draft'"/>
+                            <field name="due_date" readonly="state != 'draft'"/>
+                            <field name="revision_no"/>
+                            <field name="parent_request_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" readonly="state != 'draft'"
+                               placeholder="Decision requested, business context, constraints, and expected outcome"/>
+                    </group>
+                    <notebook>
+                        <page string="Request fields">
+                            <field name="answer_ids" readonly="state != 'draft'">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="field_id" readonly="1"/>
+                                    <field name="value_type" column_invisible="True"/>
+                                    <field name="value_text" invisible="value_type != 'text'"/>
+                                    <field name="value_number" invisible="value_type != 'number'"/>
+                                    <field name="value_date" invisible="value_type != 'date'"/>
+                                    <field name="value_boolean" invisible="value_type != 'boolean'"/>
+                                    <field name="display_value" readonly="1" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Evidence">
+                            <field name="evidence_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="mimetype"/>
+                                    <field name="data" filename="name"/>
+                                    <field name="byte_size" readonly="1"/>
+                                    <field name="sha256" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Approval trail">
+                            <group>
+                                <group>
+                                    <field name="validation_status" readonly="1"/>
+                                    <field name="submitted_by" readonly="1"/>
+                                    <field name="submitted_at" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="approved_by" readonly="1"/>
+                                    <field name="approved_at" readonly="1"/>
+                                    <field name="rejected_by" readonly="1"/>
+                                    <field name="rejected_at" readonly="1"/>
+                                </group>
+                            </group>
+                            <field name="review_ids" readonly="1">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="sequence"/>
+                                    <field name="a1_step_name"/>
+                                    <field name="status" widget="badge"/>
+                                    <field name="a1_snapshot_principal_ids" widget="many2many_tags"/>
+                                    <field name="done_by"/>
+                                    <field name="a1_acted_for_user_id"/>
+                                    <field name="a1_delegation_id" optional="show"/>
+                                    <field name="reviewed_date"/>
+                                    <field name="comment"/>
+                                </list>
+                            </field>
+                            <separator string="Immutable audit"/>
+                            <field name="audit_event_ids" readonly="1">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="event_at"/>
+                                    <field name="event_type"/>
+                                    <field name="actor_id"/>
+                                    <field name="principal_id"/>
+                                    <field name="comment" optional="show"/>
+                                    <field name="content_hash" optional="hide"/>
+                                    <field name="policy_hash" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Integrity">
+                            <group>
+                                <field name="content_hash" readonly="1"/>
+                                <field name="policy_hash" readonly="1"/>
+                                <field name="reviewer_user_ids" widget="many2many_tags" readonly="1"/>
+                                <field name="delegate_user_ids" widget="many2many_tags" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_a1_approval_category_list" model="ir.ui.view">
+        <field name="name">a1.approval.category.list</field>
+        <field name="model">a1.approval.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="requester_group_id"/>
+                <field name="owner_group_id"/>
+                <field name="default_due_days"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_a1_approval_category_form" model="ir.ui.view">
+        <field name="name">a1.approval.category.form</field>
+        <field name="model">a1.approval.category</field>
+        <field name="arch" type="xml">
+            <form string="Approval Category">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="requester_group_id"/>
+                            <field name="owner_group_id"/>
+                            <field name="default_due_days"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Approval steps">
+                            <field name="step_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="reviewer_group_id"/>
+                                    <field name="final_owner"/>
+                                    <field name="exclusive"/>
+                                    <field name="allow_delegation"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Request fields">
+                            <field name="field_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="value_type"/>
+                                    <field name="required"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_a1_approval_delegation_list" model="ir.ui.view">
+        <field name="name">a1.approval.delegation.list</field>
+        <field name="model">a1.approval.delegation</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="principal_id"/>
+                <field name="delegate_id"/>
+                <field name="valid_from"/>
+                <field name="valid_until"/>
+                <field name="reason"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_a1_approval_delegation_form" model="ir.ui.view">
+        <field name="name">a1.approval.delegation.form</field>
+        <field name="model">a1.approval.delegation</field>
+        <field name="arch" type="xml">
+            <form string="Approval Delegation">
+                <sheet>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="principal_id"/>
+                        <field name="delegate_id"/>
+                        <field name="valid_from"/>
+                        <field name="valid_until"/>
+                        <field name="reason"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_a1_approval_my_requests" model="ir.actions.act_window">
+        <field name="name">My Requests</field>
+        <field name="res_model">a1.approval.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_a1_approval_request_search"/>
+        <field name="domain">[('requester_id', '=', uid)]</field>
+        <field name="context">{'default_requester_id': uid}</field>
+    </record>
+    <record id="action_a1_approval_my_reviews" model="ir.actions.act_window">
+        <field name="name">My Approvals</field>
+        <field name="res_model">a1.approval.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_a1_approval_request_search"/>
+        <field name="domain">[('state', '=', 'submitted'), '|', ('reviewer_user_ids', 'in', [uid]), ('delegate_user_ids', 'in', [uid])]</field>
+    </record>
+    <record id="action_a1_approval_all_requests" model="ir.actions.act_window">
+        <field name="name">All Requests</field>
+        <field name="res_model">a1.approval.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_a1_approval_request_search"/>
+    </record>
+    <record id="action_a1_approval_categories" model="ir.actions.act_window">
+        <field name="name">Approval Categories</field>
+        <field name="res_model">a1.approval.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_a1_approval_delegations" model="ir.actions.act_window">
+        <field name="name">Delegations</field>
+        <field name="res_model">a1.approval.delegation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_a1_approvals_root" name="Approvals" sequence="43"
+              groups="group_a1_approval_user"/>
+    <menuitem id="menu_a1_approval_my_requests" name="My Requests"
+              parent="menu_a1_approvals_root" action="action_a1_approval_my_requests" sequence="10"/>
+    <menuitem id="menu_a1_approval_my_reviews" name="My Approvals"
+              parent="menu_a1_approvals_root" action="action_a1_approval_my_reviews" sequence="20"
+              groups="group_a1_approval_reviewer"/>
+    <menuitem id="menu_a1_approval_all_requests" name="All Requests"
+              parent="menu_a1_approvals_root" action="action_a1_approval_all_requests" sequence="30"
+              groups="group_a1_approval_manager"/>
+    <menuitem id="menu_a1_approval_configuration" name="Configuration"
+              parent="menu_a1_approvals_root" sequence="90" groups="group_a1_approval_manager"/>
+    <menuitem id="menu_a1_approval_categories" name="Categories"
+              parent="menu_a1_approval_configuration" action="action_a1_approval_categories" sequence="10"/>
+    <menuitem id="menu_a1_approval_delegations" name="Delegations"
+              parent="menu_a1_approval_configuration" action="action_a1_approval_delegations" sequence="20"/>
+</odoo>
+

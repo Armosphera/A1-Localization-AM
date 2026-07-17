@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily A1 Armsoft mirror request schedule
+
+[Timer]
+OnCalendar=*-*-* 02:05:00
+RandomizedDelaySec=5min
+Persistent=true
+Unit=a1-suite-armsoft-daily.service
+
+[Install]
+WantedBy=timers.target

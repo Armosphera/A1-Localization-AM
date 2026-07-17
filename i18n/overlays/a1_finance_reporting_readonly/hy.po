@@ -1,0 +1,225 @@
+# Armenian translation overlay for the exact A1 Suite installed graph.
+# Module: a1_finance_reporting_readonly
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: hy_AM\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-A1-Module: a1_finance_reporting_readonly\n"
+"X-A1-Source-POT-SHA256: 4d2c6bc3a462607fcbaa80c5411e3a901f63042319e1d4aa509f73d6181bc908\n"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model,name:a1_finance_reporting_readonly.model_a1_finance_ledger_line
+msgid "A1 Read-Only Reporting Ledger Line"
+msgstr "A1 միայն ընթերցման հաշվետվական մատյանի տող"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__accounting_date
+msgid "Accounting Date"
+msgstr "Հաշվապահական ամսաթիվ"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__amount_credit
+msgid "Amount Credit"
+msgstr "Կրեդիտային գումար"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__amount_debit
+msgid "Amount Debit"
+msgstr "Դեբետային գումար"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__company_id
+msgid "Company"
+msgstr "Ընկերություն"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__create_uid
+msgid "Created by"
+msgstr "Ստեղծող"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__create_date
+msgid "Created on"
+msgstr "Ստեղծման ամսաթիվ"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields.selection,name:a1_finance_reporting_readonly.selection__a1_finance_ledger_line__entry_side__credit
+msgid "Credit"
+msgstr "Կրեդիտ"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__company_currency_id
+msgid "Currency"
+msgstr "Արժույթ"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields.selection,name:a1_finance_reporting_readonly.selection__a1_finance_ledger_line__entry_side__debit
+msgid "Debit"
+msgstr "Դեբետ"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__department
+msgid "Department"
+msgstr "Բաժին"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__display_name
+msgid "Display Name"
+msgstr "Ցուցադրվող անվանում"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__entry_side
+msgid "Entry Side"
+msgstr "Գրառման կողմ"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__id
+msgid "ID"
+msgstr "Նույնացուցիչ"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__immutable_hash
+msgid "Immutable Hash"
+msgstr "Անփոփոխելի հեշ"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__write_uid
+msgid "Last Updated by"
+msgstr "Վերջին թարմացնող"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__write_date
+msgid "Last Updated on"
+msgstr "Վերջին թարմացման ամսաթիվ"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__memo
+msgid "Memo"
+msgstr "Նկարագրություն"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__official_coa_account_id
+msgid "Official Coa Account"
+msgstr "Պաշտոնական հաշվային պլանի հաշիվ"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__partner_code
+msgid "Partner Code"
+msgstr "Գործընկերոջ կոդ"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__project
+msgid "Project"
+msgstr "Նախագիծ"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.actions.act_window,name:a1_finance_reporting_readonly.a1_finance_ledger_action model_terms:ir.ui.view,arch_db:a1_finance_reporting_readonly.a1_finance_ledger_tree
+msgid "Read-Only Reporting Ledger"
+msgstr "Միայն ընթերցման հաշվետվական մատյան"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__reporting_account_code
+msgid "Reporting Account Code"
+msgstr "Հաշվետվական հաշվի կոդ"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.ui.menu,name:a1_finance_reporting_readonly.a1_finance_ledger_menu
+msgid "Reporting Ledger"
+msgstr "Հաշվետվական մատյան"
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "Reporting ledger is read-only. Use approved import pipeline."
+msgstr "Հաշվետվական մատյանը միայն ընթերցման համար է։ Օգտագործեք հաստատված ներմուծման հոսքը։"
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "Reporting ledger lines are immutable. Use reversal/reimport workflow, not deletion."
+msgstr "Հաշվետվական մատյանի տողերն անփոփոխելի են։ Օգտագործեք հակադարձման կամ վերաներմուծման ընթացակարգը, ոչ թե ջնջումը։"
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "Reporting ledger lines are immutable. Use reversal/reimport workflow, not edits."
+msgstr "Հաշվետվական մատյանի տողերն անփոփոխելի են։ Օգտագործեք հակադարձման կամ վերաներմուծման ընթացակարգը, ոչ թե խմբագրումը։"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__source_batch_id
+msgid "Source Batch"
+msgstr "Աղբյուր փաթեթ"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__source_line_id
+msgid "Source Line"
+msgstr "Աղբյուր տող"
+
+#. module: a1_finance_reporting_readonly
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.constraint,message:a1_finance_reporting_readonly.constraint_a1_finance_ledger_line_immutable_hash_unique
+msgid "This immutable ledger side has already been imported."
+msgstr "Մատյանի այս անփոփոխելի կողմն արդեն ներմուծվել է։"

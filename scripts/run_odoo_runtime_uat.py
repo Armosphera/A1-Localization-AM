@@ -83,7 +83,9 @@ def docker_run(root: Path, evidence_dir: Path, keep_volumes: bool) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="A1 Suite by Odoo v0.9 runtime UAT harness")
+    parser = argparse.ArgumentParser(
+        description="A1 Suite, built on Odoo Community 19 - v0.9 runtime UAT harness"
+    )
     parser.add_argument("--root", default=".")
     parser.add_argument("--mode", choices=["dry-run", "docker"], default="dry-run")
     parser.add_argument("--evidence-dir", default="data/evidence/runtime/dry-run")

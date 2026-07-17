@@ -1,0 +1,57 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* a1_suite_stock_account_lockdown
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-16 00:00+0000\n"
+"PO-Revision-Date: 2026-07-16 00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: a1_suite_stock_account_lockdown
+msgid "A1 Stock Lockdown Installation Receipt"
+msgstr ""
+
+#. module: a1_suite_stock_account_lockdown
+msgid "A1 Suite Stock Accounting Lockdown"
+msgstr ""
+
+#. module: a1_suite_stock_account_lockdown
+msgid "A1 Suite cannot enable the warehouse bridge because native-valued stock moves already exist."
+msgstr ""
+
+#. module: a1_suite_stock_account_lockdown
+msgid "A1 Suite cannot enable the warehouse bridge because pre-existing native stock valuation evidence was found. Review and remove the bridge outside the production database."
+msgstr ""
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Bootstrap Rows SHA-256"
+msgstr ""
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Installed At"
+msgstr ""
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Keeps order and warehouse flows while disabling native valuation"
+msgstr ""
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Odoo Stock Accounting Version"
+msgstr ""
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Removed Bootstrap Rows"
+msgstr ""
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Stock lockdown receipts are immutable."
+msgstr ""
+
+#. module: a1_suite_stock_account_lockdown
+msgid "Stock lockdown receipts are system-generated."
+msgstr ""

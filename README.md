@@ -1,10 +1,22 @@
-# A1 Suite by Odoo
+# A1 Suite, built on Odoo Community 19
 
 Current package: **v1.0 RC1 — Release Candidate Control Pack**
 
-**Conclusion:** this repository is the approved implementation foundation for **A1 Suite by Odoo**, an Armenian on-premise ERP distribution based on **Odoo 19 Community**, OCA-compatible extensions, A1 custom modules, Armenian localization, import-only finance reporting, a local legacy ERP MCP bridge, and a separate Armenian legal RAG MCP.
+**Conclusion:** **A1 Suite, built on Odoo Community 19**, is an Armenian
+on-premise ERP distribution with OCA-compatible extensions, A1 custom modules,
+Armenian localization, import-only finance reporting, a local legacy ERP MCP
+bridge, and a separate Armenian legal RAG MCP.
 
 The package is designed so that official accounting remains in Armenian Software/Armsoft or the client’s current accounting package. Odoo is used for ERP operations, imports, reporting, dashboards, financial analysis, and management views only.
+
+The install graph may carry Odoo's `account` models as dependencies, but
+`a1_suite_accounting_lockdown` hides their menus, strips mutation ACLs, blocks
+native accounting/payment operations at the ORM boundary even for superuser,
+and records value-free immutable audit evidence for every rejected attempt.
+`purchase_stock`, `sale_stock`, and `stock_account` are admitted only through
+`a1_suite_stock_account_lockdown`: they remain non-auto-installable while A1
+keeps order, picking, and quantity flows and suppresses every native valuation,
+cost-revaluation, analytic, and accounting write. `mrp_account` remains absent.
 
 ## Non-negotiable constraints
 
@@ -15,15 +27,19 @@ The package is designed so that official accounting remains in Armenian Software
 5. Legal RAG is a separate MCP service and must cite source documents.
 6. Real credentials must never be committed.
 7. Local services must not be exposed directly to the public internet.
+8. Voice transcription is local, listener-free, release-pinned, and must pass
+   without a cloud speech provider or language model.
 
 ## Repository layout
 
 ```text
-a1-suite-by-odoo/
+a1-suite/
 ├── addons_a1/                  # A1 custom Odoo modules
 ├── addons_oca/                 # pinned OCA repositories go here
+├── connectors/                 # independently versioned read-only source connectors
 ├── docs/                       # architecture and implementation specs
 ├── mcp/                        # local MCP services
+├── services/                   # owner-only optional local control-plane services
 ├── packaging/                  # deployment templates
 ├── rag/                        # legal RAG schemas and ingestion notes
 ├── scripts/                    # build/test/backup/import helpers
@@ -41,6 +57,92 @@ docker compose up -d
 
 The provided `docker-compose.yml` is a starter template. Before production, pin exact image digests, configure TLS/reverse proxy, backups, restore tests, and local network allowlists.
 
+## Optional Armsoft source mirror
+
+`connectors/a1_armsoft_mirror` is an independently versioned, read-only
+incremental mirror for exact source-document and purchased-item traceability.
+It inventories every source table, appends immutable row versions, links only
+by Armsoft identities, and publishes a normalized read graph only after row,
+journal, supplier-balance, invoice, product-line, and document-link controls
+reconcile.
+
+The owner-only `services/a1_armsoft_mcp` control plane and
+`a1_suite_armsoft_trace` Odoo app expose status, explicit enqueue-only sync,
+reconciliation, unmapped records, and supplier-to-item drill-down over local
+stdio/Unix-socket boundaries. They do not modify the existing daily-journal
+imports or create native Odoo accounting or valuation records. See
+`SOURCE_SPEC.md` and `docs/runbooks/armsoft_source_mirror_operations.md`.
+
+## Budgeting and dynamic cash flow
+
+`a1_suite_budgeting` provides company-scoped budget scenarios, versions,
+rolling forecasts, revisions, variance analysis over accepted external-finance
+actuals, tier review, and final owner approval. `a1_suite_dynamic_cashflow`
+adds reconciled 13/26/52-week and 12/18/24-month liquidity forecasts, creditor
+and loan schedules, immutable source evidence, and bank-transaction actuals.
+Approved plans remain immutable; corrections create linked revisions.
+
+The cash-flow workbook importer is header-driven and supports configurable
+Armenian, English, and Russian sheet/header aliases, including the familiar
+creditor and loan schedule layout from the supplied operator template. Bank
+files are accepted only through an exact certified read-only provider profile.
+Ameriabank live API synchronization is prepared but disabled until the bank
+supplies the customer entitlement, exact endpoint/schema, sandbox evidence,
+IP allowlisting, and a local secret-store receipt. Credentials never belong in
+Git, Odoo fields, chat, or fixtures. See
+`docs/budgeting_cashflow_benchmark_and_contract.md`.
+
+`connectors/a1_bank_readonly` validates that private onboarding evidence as a
+canonical owner-only receipt. It accepts only GET allowlists, exact hashes,
+bounded runtime controls, and a secret-store reference; it never reads the
+credential, contacts the bank, or enables production. See
+`docs/runbooks/ameriabank_readonly_onboarding.md`.
+
+## Governed approvals
+
+`a1_suite_approvals` provides reusable company-scoped requests with typed
+fields, ordered reviewer groups, exclusive steps, bounded delegation, required
+decision rationale, final-owner approval, immutable revisions, and SHA-256-bound
+content and policy evidence. It uses the exact-pinned OCA
+`base_tier_validation` foundation and contains no Enterprise source, arbitrary
+server actions, or native accounting writes. See
+`docs/a1_governed_approvals.md`.
+
+## Optional Armenian voice transcription
+
+`services/a1_voice_stt` provides one Linux-only CLI for Telegram and WhatsApp
+voice notes delivered through OpenClaw. It runs the exact Apache-2.0 Armenian
+fine-tune `Chillarmo/whisper-large-v3-turbo-armenian` first and uses full
+multilingual Whisper large-v3 only when the primary process or its Armenian
+language, script, and confidence gates fail. No listener, cloud STT endpoint,
+desktop companion, transcript store, or model download exists in the runtime.
+
+The compatibility tuple in `packaging/voice_stt_linux/lock.json` binds both
+model artifacts to `whisper.cpp` 1.8.6 and a checksummed offline conversion
+recipe. The OpenClaw template ships disabled. Customer production remains on
+HOLD until native `linux/amd64` and `linux/arm64` binaries, the A1 Armenian
+business-audio benchmark, and an owner-controlled deployment approval are all
+bound into the release lock. See
+`docs/runbooks/voice_stt_linux_operations.md`.
+
+## Optional Community copilot
+
+`a1_suite_copilot` and `services/a1_copilot_gateway` provide a Community-native
+A1 Copilot without Odoo Enterprise source or imitation code. The local gateway
+works with every language model disabled, requires official-source citations
+for legal answers, and exposes only curated Armsoft status, reconciliation,
+supplier-balance, and source-trace tools. The sole write-like capability is an
+owner-confirmed, idempotent request that enqueues the existing read-only Armsoft
+synchronization; it never fetches inline or approves a publication.
+
+Odoo conversations and messages are company/user scoped and immutable after
+creation. Audit records contain request/result hashes, not prompt or result
+values. Telegram and WhatsApp are represented by a strict channel contract but
+remain disabled until each customer completes provider registration, sender
+mapping, retention/privacy review, local bridge peer authorization, and owner
+activation. Provider and bank credentials never belong in Odoo fields, chat,
+Git, fixtures, or audit logs.
+
 ## Current deliverable status
 
 This is not a finished ERP product. It is the approved project foundation plus the v0.5 supervised discovery and safe-staging scaffold containing:
@@ -57,6 +159,27 @@ This is not a finished ERP product. It is the approved project foundation plus t
 - legal RAG MCP skeleton and answer contract;
 - Codex-ready implementation prompt.
 - offline Armsoft/Armenian Software journal validator;
+- optional immutable Armsoft source mirror and owner-only trace cockpit;
+- governed budgeting, rolling forecasts, external-ledger variance analysis,
+  and owner approval with immutable revisions;
+- dynamic cash-flow planning from creditor/loan workbooks and reconciled
+  read-only bank evidence, with live Ameriabank API activation held closed;
+- reusable governed approvals with ordered review, bounded delegation,
+  final-owner control, immutable evidence, and company-scoped RBAC;
+- optional local Armenian-first voice transcription with a deterministic
+  Whisper large-v3 fallback and fail-closed OpenClaw profile;
+- optional Community-native A1 Copilot with citation-first legal RAG, curated
+  Armsoft tools, immutable local evidence, and disabled-by-default messaging
+  channel contracts;
+- default authentication hardening with exact-pinned inactive-session expiry,
+  Unicode passphrases, hash-locked common-password denial, and edge throttling;
+- enforced native-accounting lockdown with durable blocked-attempt audit;
+- guarded Sales/Purchase/Warehouse operations with zero native valuation rows;
+- guarded Community Manufacturing/Maintenance/Repair with audited BOM changes,
+  quantity movement, and zero native finance/valuation rows;
+- optional Beta OCA Quality inspections, isolated from the default profile;
+- stable OCA Helpdesk and Field Service plus Community Project/Timesheets in a
+  guarded default profile, with prerelease extensions isolated as optional;
 - Armenian `.po` QA validator;
 - Odoo JSON-2 client foundation;
 - ASP.NET WebForms legacy ERP adapter scaffold behind explicit env gates;
@@ -70,7 +193,7 @@ This is not a finished ERP product. It is the approved project foundation plus t
 
 ## Security note
 
-The internal ERP URL may be configured in `.env`, but the real password must not be stored in this repository. The initial service account password should be rotated after the discovery prototype.
+The internal ERP URL may be configured in `.env`, but the real password must not be stored in this repository. The initial service account password should be rotated after the discovery prototype. See `docs/a1_authentication_hardening.md` for the default password, session, and rate-limit controls.
 
 ## Deliverable 002
 

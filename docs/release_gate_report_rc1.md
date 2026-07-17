@@ -1,4 +1,4 @@
-# A1 Suite by Odoo — v1.0 RC1 Release Gate Report
+# A1 Suite, built on Odoo Community 19 — v1.0 RC1 Release Gate Report
 
 Generated: 2026-07-11T15:15:17Z
 Release: **1.0.0-rc1**

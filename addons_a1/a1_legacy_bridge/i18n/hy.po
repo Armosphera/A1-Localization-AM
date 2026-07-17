@@ -1,10 +1,10 @@
-# Translation of A1 Suite by Odoo.
+# Translation of A1 Suite, built on Odoo Community 19.
 # This file contains the translation of the following modules:
 # 	* a1_legacy_bridge
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: A1 Suite by Odoo 19.0\n"
+"Project-Id-Version: A1 Suite, built on Odoo Community 19\n"
 "Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"

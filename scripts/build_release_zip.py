@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Build ``a1-suite-by-odoo-local.zip`` with a canonical top-level entry.
+"""Build a deterministic local A1 Suite source ZIP.
 
-The release artifact must zip the repository under the canonical directory
-name ``a1-suite-by-odoo/`` regardless of where the working tree lives on
-disk (the repo directory is ``Odoo Arm/``). The stock macOS / Info-ZIP
+The release artifact zips the repository under a caller-selected canonical
+directory regardless of where the working tree lives on disk. The stock macOS / Info-ZIP
 ``zip`` binary (3.0) does not support ``--transform``, so this script
 walks the tree and emits the archive with the rewritten entry names.
 
@@ -20,58 +19,25 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from release_files import iter_release_files
+from release_files import should_exclude as _should_exclude
 from release_time import release_epoch
-
-EXCLUDE_PARTS = {
-    '.git',
-    '.gstack',
-    '.mavis',
-    '.pytest_cache',
-    '.remember',
-    '.venv',
-    '__pycache__',
-    'coverage',
-    'dist',
-    'filestore',
-    'node_modules',
-    'postgres_data',
-    'private',
-    'secrets',
-    'venv',
-}
-EXCLUDE_NAMES = {'.DS_Store', '.env'}
 
 
 def should_exclude(rel: Path) -> bool:
-    return (
-        any(part in EXCLUDE_PARTS for part in rel.parts)
-        or rel.name in EXCLUDE_NAMES
-        or rel.suffix == '.pyc'
-        or (
-            rel.parent == Path('data/release')
-            and rel.name.startswith('rc1_runtime_evidence_intake_')
-            and rel.name != 'rc1_runtime_evidence_intake_template.json'
-        )
-    )
+    """Compatibility wrapper for callers of the legacy ZIP builder."""
+    return _should_exclude(rel)
 
 # Default source/destination match the original ``make package`` layout:
 # zip lives one directory up from the repo root, and the top-level entry
-# is always ``a1-suite-by-odoo/`` regardless of the on-disk directory name.
+# uses an approved A1 Suite identity regardless of the on-disk directory name.
 DEFAULT_SRC_BASENAME = 'Odoo Arm'
-DEFAULT_TOP_ENTRY = 'a1-suite-by-odoo'
-DEFAULT_OUT = Path('..') / 'a1-suite-by-odoo-local.zip'
+DEFAULT_TOP_ENTRY = 'a1-suite-source'
+DEFAULT_OUT = Path('..') / 'a1-suite-source-local.zip'
 
 
 def iter_files(root: Path):
-    for path in sorted(root.rglob('*')):
-        if path.is_dir():
-            continue
-        rel = path.relative_to(root)
-        if should_exclude(rel):
-            continue
-        # Skip the destination zip if it happens to live inside the tree
-        # (defensive — the default lives outside the repo).
-        yield path, rel
+    yield from iter_release_files(root)
 
 
 def zip_info(name: str, epoch: int, mode: int) -> zipfile.ZipInfo:
@@ -128,7 +94,7 @@ def main() -> int:
         '--out',
         type=Path,
         default=DEFAULT_OUT,
-        help='Output zip path. Default: ../a1-suite-by-odoo-local.zip',
+        help='Output zip path. Default: ../a1-suite-source-local.zip',
     )
     parser.add_argument(
         '--quiet',

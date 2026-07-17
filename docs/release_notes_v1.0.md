@@ -1,8 +1,8 @@
-# A1 Suite by Odoo — Release Notes v1.0.0
+# A1 Suite, built on Odoo Community 19 — Release Notes v1.0.0
 
 ## Conclusion
 
-**v1.0.0** is the first final release of A1 Suite by Odoo for **production pilot** operation under known limits. Production pilot GO was recorded on 2026-07-11 by project owner Samvel Stepanyan after RC1 evidence closure.
+**v1.0.0** is the first final release of A1 Suite, built on Odoo Community 19 for **production pilot** operation under known limits. Production pilot GO was recorded on 2026-07-11 by project owner Samvel Stepanyan after RC1 evidence closure.
 
 ## Decision
 

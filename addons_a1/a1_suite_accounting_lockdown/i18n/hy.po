@@ -1,0 +1,228 @@
+# Translation of A1 Suite, built on Odoo Community 19.
+# This file contains the translation of the following modules:
+# 	* a1_suite_accounting_lockdown
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: A1 Suite, built on Odoo Community 19\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Armenian\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: a1-exact-corrections
+# A1 review-state: machine_draft
+#: model:ir.model,name:a1_suite_accounting_lockdown.model_a1_lockdown_audit
+msgid "A1 Suite Blocked Accounting Attempt"
+msgstr "A1 Suite-ի արգելափակված հաշվապահական գործողության փորձ"
+
+#. module: a1_suite_accounting_lockdown
+#. odoo-python
+# A1 provenance:
+# ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v24;glossary:bb7c72d2aedcd32df809bf71b4d8940736a606635ce65ef40982e34ef9b1c162;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+# A1 review-state: machine_draft
+#: code:addons/a1_suite_accounting_lockdown/models/mixins.py:0
+msgid ""
+"A1 Suite uses external finance only. Odoo accounting mutations are blocked; "
+"correct the source system and import a reversal or replacement."
+msgstr "A1 Suite-ն օգտագործում է միայն արտաքին ֆինանսական համակարգը: Odoo-ի հաշվապահական հաշվառման փոփոխությունները արգելափակված են; ուղղեք աղբյուրային համակարգը և ներմուծեք հակադարձ կամ փոխարինող գրառում:"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: a1-exact-corrections
+# A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__attempt_size
+msgid "Attempt Size"
+msgstr "Փորձի ծավալ"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: a1-exact-corrections
+# A1 review-state: machine_draft
+#: model:ir.actions.act_window,name:a1_suite_accounting_lockdown.action_a1_lockdown_audit
+msgid "Blocked Accounting Attempts"
+msgstr "Արգելափակված հաշվապահական գործողությունների փորձեր"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: a1-exact-corrections
+# A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__operation
+msgid "Blocked Operation"
+msgstr "Արգելափակված գործողություն"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: rc1-exact-reference
+# A1 review-state: existing_unreviewed
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__company_id
+msgid "Company"
+msgstr "Ընկերություն"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: a1-research-finance-glossary
+# A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__company_name
+msgid "Company Name"
+msgstr "Ընկերության անվանում"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: a1-research-finance-glossary
+# A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__company_ref_id
+msgid "Company Reference ID"
+msgstr "Ընկերության նույնացուցիչ"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: rc1-exact-reference
+# A1 review-state: existing_unreviewed
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__create_uid
+msgid "Created by"
+msgstr "Ստեղծող"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: rc1-exact-reference
+# A1 review-state: existing_unreviewed
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__create_date
+msgid "Created on"
+msgstr "Ստեղծման ամսաթիվ"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: a1-exact-corrections
+# A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
+msgid "Day"
+msgstr "Օր"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: rc1-exact-reference
+# A1 review-state: existing_unreviewed
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__display_name
+msgid "Display Name"
+msgstr "Ցուցադրվող անվանում"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance:
+# ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v24;glossary:bb7c72d2aedcd32df809bf71b4d8940736a606635ce65ef40982e34ef9b1c162;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+# A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
+msgid "HTTP Requests"
+msgstr "HTTP հարցումներ"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: rc1-exact-reference
+# A1 review-state: existing_unreviewed
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__id
+msgid "ID"
+msgstr "Նույնացուցիչ"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: rc1-exact-reference
+# A1 review-state: existing_unreviewed
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__write_uid
+msgid "Last Updated by"
+msgstr "Վերջին թարմացնող"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: rc1-exact-reference
+# A1 review-state: existing_unreviewed
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__write_date
+msgid "Last Updated on"
+msgstr "Վերջին թարմացման ամսաթիվ"
+
+#. module: a1_suite_accounting_lockdown
+#. odoo-python
+# A1 provenance: a1-exact-corrections
+# A1 review-state: machine_draft
+#: code:addons/a1_suite_accounting_lockdown/models/audit.py:0
+msgid "Lockdown audit records are append-only."
+msgstr "Արգելափակման աուդիտային գրառումները միայն հավելման համար են։"
+
+#. module: a1_suite_accounting_lockdown
+#. odoo-python
+# A1 provenance: a1-exact-corrections
+# A1 review-state: machine_draft
+#: code:addons/a1_suite_accounting_lockdown/models/audit.py:0
+msgid "Lockdown audit records are immutable."
+msgstr "Արգելափակման աուդիտային գրառումներն անփոփոխելի են։"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance:
+# ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v24;glossary:bb7c72d2aedcd32df809bf71b4d8940736a606635ce65ef40982e34ef9b1c162;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+# A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__model_name
+#: model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
+msgid "Model"
+msgstr "Մոդել"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: a1-exact-corrections
+# A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__occurred_at
+msgid "Occurred At"
+msgstr "Տեղի ունենալու ամսաթիվ"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: a1-research-finance-glossary
+# A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
+msgid "Operation"
+msgstr "Գործառնություն"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance:
+# ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v24;glossary:bb7c72d2aedcd32df809bf71b4d8940736a606635ce65ef40982e34ef9b1c162;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+# A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__outcome
+msgid "Outcome"
+msgstr "Արդյունք"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance:
+# ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v24;glossary:bb7c72d2aedcd32df809bf71b4d8940736a606635ce65ef40982e34ef9b1c162;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+# A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__record_ids
+msgid "Record IDs"
+msgstr "Գրառման ID-ներ"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance:
+# ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v24;glossary:bb7c72d2aedcd32df809bf71b4d8940736a606635ce65ef40982e34ef9b1c162;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+# A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__request_path
+msgid "Request Path"
+msgstr "Հարցման ուղի"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: rc1-exact-reference
+# A1 review-state: existing_unreviewed
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__source
+msgid "Source"
+msgstr "Աղբյուր"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance:
+# ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v24;glossary:bb7c72d2aedcd32df809bf71b4d8940736a606635ce65ef40982e34ef9b1c162;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+# A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__user_id
+#: model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
+msgid "User"
+msgstr "Օգտատեր"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance:
+# ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v24;glossary:bb7c72d2aedcd32df809bf71b4d8940736a606635ce65ef40982e34ef9b1c162;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+# A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__user_login
+#: model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
+msgid "User Login"
+msgstr "Օգտատիրոջ մուտքի անուն"
+
+#. module: a1_suite_accounting_lockdown
+# A1 provenance: a1-research-finance-glossary
+# A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__user_ref_id
+msgid "User Reference ID"
+msgstr "Օգտատիրոջ նույնացուցիչ"

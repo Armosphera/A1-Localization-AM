@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "review_state": "automated_qa_only",
+  "reviewer": {
+    "process": "a1_automated_bilingual_finance_terminology_qa",
+    "supporting_model": "armenian-cfo:latest",
+    "supporting_model_digest": "7bb87a2d24eb47b2e3e139fb1bf02f8c8d8a810d2a7add5e50ace70b0d1fafce"
+  },
+  "entries": [
+    {
+      "task_id": "c6025d70a19e21f785824b25392eb1c716f1d7ea7dfe2c57f1ec42f31b112f4d:singular",
+      "source_sha256": "5e45229d9235cfd028d60cb839fbe854cf22d6db80d0117da61a6861796b66c9",
+      "translation": "Կայքի հաղորդագրություններ",
+      "reason": "Concise Odoo field label without a definite article."
+    },
+    {
+      "task_id": "0ba403f73897bd1fa178dd8e6f6cda85df5d05fe870e1560908f54b86b4bd039:singular",
+      "source_sha256": "b93c592f1b4058b5386e6fd1f232c15f52df8dae4284b01307e3ab9c1073f1ba",
+      "translation": "Վեբկայքի հաղորդակցության պատմություն",
+      "reason": "Natural Armenian UI help text with consistent communication terminology."
+    },
+    {
+      "task_id": "1bc40472e14d3b5f6d123703725b0697693e133faf8683a4ea8fe15682d355dc:singular",
+      "source_sha256": "23e409b4ee7bfd888a81e68f296250b5e631d34165be4bc0c564e2a8b13fcad4",
+      "translation": "Ameriabank բիզնես API",
+      "reason": "Preserves the bank brand and API acronym while localizing the provider label."
+    },
+    {
+      "task_id": "0b29a0088f36698e985da9e658c3ad60cf60d4c4da94aa84e18ccaa5c0ec1721:singular",
+      "source_sha256": "ef5aefb9d340ebb308f4eb7d455cb6d995e997e8b8a62c124920742985f8b315",
+      "translation": "Ameriabank ինտերնետ բանկի XML",
+      "reason": "Preserves the bank brand and XML acronym with correct Armenian genitive case."
+    },
+    {
+      "task_id": "86ec7cf814f0f4af5322af9876c6f465a0b576a0a43b0c2a66ea920d888b7f17:singular",
+      "source_sha256": "4d307e0666c6b492f48d1b02ba14f4e985f92f8b568313658d2397bc18271ec1",
+      "translation": "ISO 20022 CAMT.053",
+      "reason": "International banking standard identifier remains unchanged."
+    },
+    {
+      "task_id": "4df564a750d6d5a1e26a656d03639e8f72ea8203ba566a1bc53abe2dd5754622:singular",
+      "source_sha256": "3b34d83143b78eaa349ecbea828e6443426fb50b32a9e07b2e070957da541e59",
+      "translation": "SWIFT MT940",
+      "reason": "International banking standard identifier remains unchanged."
+    },
+    {
+      "task_id": "53026cea3941fb331f3defd5b24066d539bbac48e0a964b76a109a729f3fdcd3:singular",
+      "source_sha256": "2a4573436c580df265b2bdec92640f625c32f165a5c4dbd49a65c5c0388b0462",
+      "translation": "A1 բյուջետավորում և շեղումների վերլուծություն",
+      "reason": "Uses approved Armenian budgeting and variance terminology in sentence case."
+    },
+    {
+      "task_id": "e91a730122d0ddbc8f280b7edf307f720a241c4f0663ce7ff292614327ff82a4:singular",
+      "source_sha256": "c4de98fef5c31776548eb4a148d3aa7066018f079b9b2c9ff622b1775bc5c606",
+      "translation": "A1 դինամիկ դրամական հոսք",
+      "reason": "Concise Armenian module name in sentence case."
+    },
+    {
+      "task_id": "8b4ce61637b07a8f22a0630cbca34a003771ab7b02f6931354a722f6395ddda0:singular",
+      "source_sha256": "1c022f0fb4019edc4d60c06ffffb429218fc2ed2b8215fae83b76e132ef656cf",
+      "translation": "Արտաքին ֆինանսական տվյալների, պարտատերերի ժամանակացույցերի, վարկերի և բանկային քաղվածքների հետ համադրված՝ շարունակաբար թարմացվող դրամական հոսքերի կանխատեսումներ։",
+      "reason": "Corrects genitive agreement and expresses reconciled rolling cash forecasts in operator-facing Armenian."
+    },
+    {
+      "task_id": "0fa239e8c3f94ba641a49f524c0a2612781cdd00210057141c2657d14c10b256:singular",
+      "source_sha256": "bfb7476d8aea155da9fbc71f981cbf564983ae6566955a3eaa4740a057bd8c79",
+      "translation": "Տարբերակներով բյուջեներ, շարունակաբար թարմացվող կանխատեսումներ, սեփականատիրոջ հաստատումներ և արտաքին մատյանի նկատմամբ շեղումների վերլուծություն։",
+      "reason": "Uses natural Armenian for versioned budgets, rolling forecasts, owner approvals, and ledger variance."
+    }
+  ]
+}

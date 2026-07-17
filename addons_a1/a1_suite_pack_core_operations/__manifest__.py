@@ -1,0 +1,23 @@
+{
+    "name": "A1 Suite Pack - Core Operations",
+    "summary": "Stable OCA operational foundations for A1 Suite",
+    "version": "19.0.1.1.0",
+    "license": "LGPL-3",
+    "author": "A1 Suite",
+    "category": "A1 Suite/Profiles",
+    "depends": [
+        "a1_suite_accounting_lockdown",
+        "a1_suite_approvals",
+        "auth_session_timeout",
+        "base_exception",
+        "base_location",
+        "base_tier_validation",
+        "queue_job",
+        "report_xlsx",
+        "web_responsive",
+    ],
+    "data": [],
+    "application": False,
+    "installable": True,
+    "auto_install": False,
+}

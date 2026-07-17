@@ -1,0 +1,9 @@
+services:
+  odoo-runtime-uat:
+    image: a1-suite-translation-runtime:uat-local
+    build:
+      context: ../..
+      dockerfile: packaging/odoo/Dockerfile.translation-runtime
+      args:
+        ODOO_BASE_IMAGE: odoo:19
+        A1_TRANSLATION_ALLOW_REVIEW_PENDING: "true"

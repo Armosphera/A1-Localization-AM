@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "product": "A1 Suite by Odoo",
+  "product": "A1 Suite, built on Odoo Community 19",
   "release": "1.0.0",
   "release_type": "release_candidate",
   "policy": {

@@ -1,6 +1,6 @@
 # Deliverable 006 — Offline Production Governance & Implementation Control
 
-Conclusion: v0.6 turns the A1 Suite by Odoo prototype into a controlled implementation program. It does not require LAN access, does not connect to the legacy ERP, does not store real credentials, and does not enable accounting write functions in Odoo. Its purpose is to prepare the project for disciplined development, review, UAT, release and operations.
+Conclusion: v0.6 turns the A1 Suite, built on Odoo Community 19 prototype into a controlled implementation program. It does not require LAN access, does not connect to the legacy ERP, does not store real credentials, and does not enable accounting write functions in Odoo. Its purpose is to prepare the project for disciplined development, review, UAT, release and operations.
 
 ## Scope of v0.6
 
@@ -22,7 +22,7 @@ This deliverable adds governance and hardening assets around the existing v0.5 i
 
 ## What remains unchanged
 
-A1 Suite by Odoo continues to follow the same approved constraints:
+A1 Suite, built on Odoo Community 19 continues to follow the same approved constraints:
 
 1. Odoo 19 Community is the ERP foundation.
 2. OCA modules are used only after explicit compatibility and license review.

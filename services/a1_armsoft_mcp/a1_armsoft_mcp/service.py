@@ -1,0 +1,222 @@
+"""Bounded owner API over curated mirror projections and enqueue-only sync requests."""
+
+from __future__ import annotations
+
+import re
+from typing import Any, Callable
+
+from a1_armsoft_mirror import MirrorRepository
+from a1_armsoft_mirror.canonical import digest
+from .errors import RequestDenied
+from .labels import DisplayLabelCatalog
+from .policy import RuntimePolicy
+
+
+SAFE_REQUEST = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:@/-]{1,127}\Z")
+
+
+class ArmsoftMirrorService:
+    def __init__(
+        self,
+        *,
+        policy: RuntimePolicy,
+        repository: MirrorRepository | None = None,
+        labels: DisplayLabelCatalog | None = None,
+    ) -> None:
+        self.policy = policy
+        self.repository = repository or MirrorRepository(policy.mirror_database, create=False)
+        self.labels = labels or (
+            DisplayLabelCatalog.load(policy.display_labels_file, profile_id=policy.profile_id)
+            if policy.display_labels_file is not None
+            else DisplayLabelCatalog.empty(policy.profile_id)
+        )
+
+    def _call(self, tool: str, request: dict[str, Any], callback: Callable[[], dict[str, Any]]) -> dict[str, Any]:
+        request_hash = digest(request)
+        try:
+            self.policy.authorize(tool)
+            result = callback()
+            result_ids = self._result_ids(result)
+            self.repository.audit(
+                profile_id=self.policy.profile_id,
+                actor=self.policy.actor,
+                action=tool,
+                outcome="allowed",
+                request_sha256=request_hash,
+                result_ids=result_ids,
+            )
+            return {"schema_version": 1, "tool": tool, "profile_id": self.policy.profile_id, **result}
+        except Exception as exc:
+            self.repository.audit(
+                profile_id=self.policy.profile_id,
+                actor=self.policy.actor,
+                action=tool,
+                outcome="denied",
+                request_sha256=request_hash,
+                reason_code=type(exc).__name__,
+            )
+            raise
+
+    def sync_status(self) -> dict[str, Any]:
+        tool = "a1.armsoft.sync_status"
+        return self._call(tool, {}, lambda: self.repository.status(self.policy.profile_id))
+
+    def sync_now(self, *, confirm: bool, idempotency_key: str) -> dict[str, Any]:
+        tool = "a1.armsoft.sync_now"
+        request = {"confirm": confirm, "idempotency_key": idempotency_key}
+        request_hash = digest(request)
+        try:
+            self.policy.authorize(tool)
+            if confirm is not True:
+                raise RequestDenied("Armsoft sync_now requires explicit confirmation")
+            if not isinstance(idempotency_key, str) or not SAFE_REQUEST.fullmatch(idempotency_key):
+                raise RequestDenied("Armsoft sync_now idempotency key is invalid")
+            request_id, created = self.repository.enqueue_sync_audited(
+                profile_id=self.policy.profile_id,
+                actor=self.policy.actor,
+                idempotency_key=idempotency_key,
+                action=tool,
+                request_sha256=request_hash,
+            )
+            return {
+                "schema_version": 1,
+                "tool": tool,
+                "profile_id": self.policy.profile_id,
+                "request_id": request_id,
+                "queued": True,
+                "created": created,
+                "bulk_fetch_started_inline": False,
+                "approval_performed": False,
+            }
+        except Exception as exc:
+            self.repository.audit(
+                profile_id=self.policy.profile_id,
+                actor=self.policy.actor,
+                action=tool,
+                outcome="denied",
+                request_sha256=request_hash,
+                reason_code=type(exc).__name__,
+            )
+            raise
+
+    def trace_document(
+        self,
+        *,
+        document_number: str | None = None,
+        source_isn: str | None = None,
+        limit: int = 200,
+        locale: str | None = None,
+    ) -> dict[str, Any]:
+        tool = "a1.armsoft.trace_document"
+        return self._call(
+            tool,
+            {
+                "document_number": document_number,
+                "source_isn": source_isn,
+                "limit": limit,
+                "locale": locale,
+            },
+            lambda: self.labels.enrich(
+                self.repository.trace_document(
+                    self.policy.profile_id,
+                    document_number,
+                    source_isn=source_isn,
+                    limit=limit,
+                ),
+                locale=locale,
+            ),
+        )
+
+    def reconcile(self, *, run_id: str | None = None) -> dict[str, Any]:
+        tool = "a1.armsoft.reconcile"
+
+        def execute() -> dict[str, Any]:
+            selected = run_id
+            if selected is None:
+                status = self.repository.status(self.policy.profile_id)
+                latest = status.get("latest_run")
+                selected = str(latest["run_id"]) if latest else None
+            if selected is None or not isinstance(selected, str) or not SAFE_REQUEST.fullmatch(selected):
+                raise RequestDenied("Armsoft reconciliation requires a valid run identity")
+            run = self.repository.run(selected, profile_id=self.policy.profile_id)
+            if run is None:
+                raise RequestDenied("Armsoft reconciliation run is outside the authorized profile")
+            results = self.repository.reconciliations(selected)
+            if not results:
+                raise RequestDenied("Armsoft run has no reconciliation evidence")
+            return {
+                "run_id": selected,
+                "passed": all(item["passed"] for item in results),
+                "results": results,
+            }
+
+        return self._call(tool, {"run_id": run_id}, execute)
+
+    def unmapped_records(self, *, limit: int = 200) -> dict[str, Any]:
+        tool = "a1.armsoft.unmapped_records"
+        return self._call(
+            tool,
+            {"limit": limit},
+            lambda: self.repository.unmapped_records(self.policy.profile_id, limit=limit),
+        )
+
+    def supplier_balances(
+        self,
+        *,
+        partner_key: str | None = None,
+        limit: int = 200,
+        locale: str | None = None,
+    ) -> dict[str, Any]:
+        tool = "a1.armsoft.supplier_balances"
+        return self._call(
+            tool,
+            {"partner_key": partner_key, "limit": limit, "locale": locale},
+            lambda: self.labels.enrich(
+                {
+                    "records": self.repository.supplier_balances(
+                    self.policy.profile_id, partner_key=partner_key, limit=limit
+                    )
+                },
+                locale=locale,
+            ),
+        )
+
+    def trace_supplier(
+        self,
+        *,
+        partner_key: str,
+        balance_key: str | None = None,
+        limit: int = 200,
+        locale: str | None = None,
+    ) -> dict[str, Any]:
+        tool = "a1.armsoft.trace_supplier"
+        return self._call(
+            tool,
+            {
+                "partner_key": partner_key,
+                "balance_key": balance_key,
+                "limit": limit,
+                "locale": locale,
+            },
+            lambda: self.labels.enrich(
+                self.repository.trace_supplier(
+                    self.policy.profile_id,
+                    partner_key,
+                    balance_key=balance_key,
+                    limit=limit,
+                ),
+                locale=locale,
+            ),
+        )
+
+    @staticmethod
+    def _result_ids(result: dict[str, Any]) -> tuple[str, ...]:
+        values = []
+        for key in ("request_id", "run_id"):
+            value = result.get(key)
+            if isinstance(value, str):
+                values.append(value)
+        publication = result.get("latest_publication")
+        if isinstance(publication, dict) and isinstance(publication.get("run_id"), str):
+            values.append(publication["run_id"])
+        return tuple(values[:20])

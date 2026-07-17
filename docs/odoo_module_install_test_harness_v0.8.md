@@ -1,11 +1,13 @@
-# A1 Suite by Odoo v0.8 — Odoo module install test harness
+# A1 Suite, built on Odoo Community 19 v0.8 — Odoo module install test harness
 
 ## Вывод
 
-v0.8 добавляет первый контролируемый install-test слой для A1 Odoo modules. Он состоит из двух режимов:
+v0.8 добавляет контролируемый install-test слой для A1 Odoo modules. Основные режимы:
 
 1. `static` — полностью офлайн, без Odoo runtime и без Docker.
 2. `docker` — опциональный реальный Odoo 19 Community registry install на disposable PostgreSQL DB.
+3. `docker-upgrade` — клон БД и filestore с последующим upgrade полного locked graph.
+4. `docker-optional` — отдельная проверка явно подключаемого OCA operations profile.
 
 По умолчанию используется только `static`, чтобы исключить случайное подключение к legacy ERP, production DB или внешним сервисам.
 
@@ -49,11 +51,11 @@ packaging/odoo_install_test/odoo-install-test.conf
 Docker режим создает disposable services:
 
 ```text
-postgres:15
-odoo:19
+postgres:16.14 (exact digest)
+odoo:19.0-20260630 (exact digest)
 ```
 
-и выполняет установку:
+и выполняет двухфазную установку. Сначала external-finance foundation:
 
 ```text
 a1_base_branding,
@@ -63,7 +65,17 @@ a1_l10n_am_coa_reference,
 a1_armsoft_import,
 a1_finance_reporting_readonly,
 a1_legacy_bridge,
-a1_security_lockdown
+a1_security_lockdown,
+a1_suite_accounting_lockdown
+```
+
+Затем guarded operations:
+
+```text
+a1_suite_stock_account_lockdown,
+a1_suite_armsoft_trace,
+a1_suite_pack_core_operations,
+a1_suite_pack_sales_procurement_warehouse
 ```
 
 ## Безопасность
@@ -80,9 +92,25 @@ account.move.line
 account.account
 account.journal
 account.tax
+account.payment
+account.bank.statement
+account.bank.statement.line
+account.full.reconcile
+account.partial.reconcile
+account.reconcile.model
+account.reconcile.model.line
+payment.token
+payment.transaction
 ```
 
 Финансовый ledger создается только через import context `a1_importer=True`. Ручное создание ledger line обычным пользователем должно приводить к `AccessError`.
+`a1_suite_accounting_lockdown` скрывает Accounting menu, блокирует ORM
+mutations даже для superuser и сохраняет value-free audit независимо от
+rollback. Во второй фазе `a1_suite_stock_account_lockdown` допускает
+`purchase_stock`, `sale_stock` и `stock_account` только как guarded technical
+dependencies: auto-install выключен, valuation cron/views/ACL отключены,
+`product.value`, valued moves, analytic и account rows не создаются.
+`mrp_account` остается неустановленным.
 
 ## Acceptance criteria
 
@@ -91,3 +119,7 @@ account.tax
 - Docker compose использует Community image `odoo:19`, а не Enterprise source.
 - Odoo test tags `a1_install` присутствуют в ключевых модулях.
 - Odoo full suite install order соответствует dependency graph.
+- Clean-source post-tests: 19/19; clone-upgrade target: 40/40.
+- Optional operations profile: 2/2; zero `product.value` rows.
+- Purchase/sale confirmation и supplier receipt сохраняют operational quantity
+  flows без native finance/valuation rows.

@@ -204,13 +204,25 @@ def validate_install_matrix(root: Path, addons: dict[str, Addon], errors: list[s
         return None
     matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
     order = matrix.get("install_order", [])
-    missing = sorted(set(addons) - set(order))
-    extra = sorted(set(order) - set(addons))
+    optional_order = matrix.get("optional_install_order", [])
+    if not isinstance(optional_order, list) or not all(
+        isinstance(module, str) and module for module in optional_order
+    ):
+        errors.append("optional_install_order must be a list of module names")
+        optional_order = []
+    combined_order = [*order, *optional_order]
+    duplicates = sorted(
+        {name for name in combined_order if combined_order.count(name) > 1}
+    )
+    if duplicates:
+        errors.append(f"install matrix repeats addons: {', '.join(duplicates)}")
+    missing = sorted(set(addons) - set(combined_order))
+    extra = sorted(set(combined_order) - set(addons))
     if missing:
         errors.append(f"install matrix missing addons: {', '.join(missing)}")
     if extra:
         errors.append(f"install matrix has unknown addons: {', '.join(extra)}")
-    position = {name: idx for idx, name in enumerate(order)}
+    position = {name: idx for idx, name in enumerate(combined_order)}
     for name, addon in addons.items():
         for dep in addon.manifest.get("depends", []):
             if dep in addons and position.get(dep, 9999) > position.get(name, -1):
@@ -249,6 +261,7 @@ def lint(root: Path, addons_path: Path) -> dict[str, Any]:
         "addons": sorted(addons),
         "topological_order": topo_order,
         "matrix_order": matrix.get("install_order", []) if matrix else [],
+        "matrix_optional_order": matrix.get("optional_install_order", []) if matrix else [],
         "errors": errors,
         "warnings": warnings,
     }

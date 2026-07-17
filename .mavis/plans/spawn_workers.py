@@ -71,7 +71,7 @@ def main():
         # Add header to prompt with track ID so worker reports back with it
         full_prompt = (
             f"You are working on {title}.\n\n"
-            f"PROJECT: A1 Suite by Odoo — workspace /Users/samvelstepanyan/Documents/Odoo Arm\n"
+            f"PROJECT: A1 Suite, built on Odoo Community 19 — workspace /Users/samvelstepanyan/Documents/Odoo Arm\n"
             f"BRANCH: feature/a1-suite-v2 (already checked out; commit your work here)\n"
             f"PARENT SESSION: {PARENT}\n"
             f"REPORT BACK WHEN DONE: send `mavis communication send --from <YOUR_SESSION_ID> "

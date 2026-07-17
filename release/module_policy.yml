@@ -1,0 +1,89 @@
+schema_version: 1
+
+# Accounting modules may exist only when Community operational dependencies
+# require them. Their financial behavior remains blocked by an A1 companion.
+allowed_accounting_dependencies:
+  account: a1_suite_accounting_lockdown
+  account_payment: a1_suite_accounting_lockdown
+  stock_account: a1_suite_stock_account_lockdown
+
+# These Community bridge modules are installed only behind the A1 stock
+# accounting lockdown. Direct pack dependencies remain forbidden.
+native_valuation_bridges:
+  - purchase_stock
+  - sale_stock
+  - stock_account
+
+guarded_native_bridges:
+  purchase_stock: a1_suite_stock_account_lockdown
+  sale_stock: a1_suite_stock_account_lockdown
+  stock_account: a1_suite_stock_account_lockdown
+
+# Pins are retained for reproducibility and future reassessment. These modules
+# remain outside a pack until their complete operational flow is certified with
+# the stock-accounting guard and the external-finance invariants.
+held_module_reasons:
+  base_revision: upstream Odoo 19 test fails because base.revision.tester has no formatted_read_group on the pinned runtime
+  fieldservice_portal: public portal access requires a separate tenant privacy and record-rule review
+  fieldservice_recurring: recurring service automation requires separate idempotency ownership and scheduler certification
+  purchase_reception_status: guarded receipt-status flow is not yet individually certified
+  purchase_request: request-to-purchase flow is not yet certified against external-finance invariants
+  purchase_request_tier_validation: depends on held purchase_request
+  sale_order_revision: depends on held base_revision
+  sale_order_type: typed sale-to-picking flow is not yet individually certified
+  sign_oca: public and authenticated routes permit cross-record document access, own-document write rules are incomplete, access tokens are retained in logs, SHA-1/PDF integrity and OTP are unfinished, and Armenian legal-signature review is open
+  stock_request_purchase: request-to-purchase flow is not yet certified against external-finance invariants
+
+# These modules must never auto-install. Optional OCA pins are added to this
+# set automatically by scripts/validate_oca_module_policy.py.
+disable_auto_install:
+  - barcodes_generator_abstract
+  - barcodes_generator_product
+  - fieldservice_portal
+  - fieldservice_project
+  - fieldservice_stock
+  - fieldservice_timesheet
+  - helpdesk_product
+  - helpdesk_type
+  - mrp_account
+  - mrp_repair_order
+  - mrp_tag
+  - project_account
+  - project_mrp_account
+  - project_stock_account
+  - purchase_edi_ubl_bis3
+  - purchase_stock
+  - quality_control_oca
+  - sale_edi_ubl
+  - sale_project_stock_account
+  - sale_stock
+  - sign_oca
+  - spreadsheet_dashboard_stock_account
+  - stock_account
+  - web_chatter_position
+
+# Known upstream modules whose primary behavior belongs to external Armenian
+# accounting or would reconnect Odoo inventory to native valuation.
+forbidden_oca_modules:
+  - purchase_advance_payment
+  - purchase_auto_bill_on_receipt
+  - purchase_deposit
+  - purchase_force_invoiced
+  - purchase_invoice_method
+  - purchase_landed_cost
+  - purchase_stock_date_done_revaluation
+  - purchase_stock_picking_invoice_link
+  - purchase_stock_price_unit_sync
+  - sale_advance_payment
+  - sale_automatic_workflow
+  - sale_automatic_workflow_job
+  - sale_force_invoiced
+  - sale_fully_invoiced
+  - sale_invoice_frequency
+  - sale_invoice_to_partner
+  - sale_stock_picking_invoice_link
+  - sale_transaction_form_link
+  - stock_account_product_run_fifo_hook
+  - stock_landed_costs_purchase_auto
+  - stock_move_valuation_usage
+  - stock_picking_invoice_link

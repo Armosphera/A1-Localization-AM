@@ -25,6 +25,26 @@
 - Silent import corrections.
 - Overwriting closed/reconciled import batches.
 
+## Runtime enforcement
+
+`a1_suite_accounting_lockdown` permits Odoo accounting modules to exist only
+as technical dependencies. It deactivates the Accounting menu, removes
+create/write/delete permissions from protected finance models, blocks native
+posting/payment/reconciliation/reversal operations before business logic, and
+applies the same mutation boundary to the superuser. A rejected attempt writes
+only actor/company identifiers, model, operation, record IDs/count, request
+path and outcome to an append-only audit using an independent transaction; no
+attempted field values are retained.
+
+The clean-install gate requires zero native accounts, journals, moves,
+payments and reconciliation records. `purchase_stock`, `sale_stock`, and
+`stock_account` are permitted only behind `a1_suite_stock_account_lockdown`,
+which disables valuation cron/UI/ACL surfaces and suppresses product values,
+valued moves, analytic lines, account moves, and cost revaluation. The bridge
+modules remain non-auto-installable and `mrp_account` remains uninstalled.
+Imported external-finance batches and reporting-ledger lines are never
+rewritten by either lockdown.
+
 ## Import formats
 
 1. XML preferred.

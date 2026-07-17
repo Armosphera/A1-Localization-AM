@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
-"""Generate a lightweight CycloneDX JSON SBOM for the A1 skeleton.
+"""Generate a lightweight CycloneDX JSON SBOM for A1 Suite.
 
-This intentionally uses only the Python standard library so it can run offline.
-It is not a replacement for a full dependency resolver; it creates a release
-inventory from checked-in manifests and marks unresolved versions as NOASSERTION.
+This runs offline from checked-in manifests and the validated exact OCA lock. It
+is not a replacement for a full dependency resolver; unresolved versions remain
+explicitly marked as NOASSERTION.
 """
+
 from __future__ import annotations
-import argparse, ast, json, re, hashlib
-from datetime import datetime, timezone
+
+import argparse
+import ast
+import hashlib
+import json
+import re
 from pathlib import Path
 from typing import Any
+
+from fetch_oca import load_pins, load_runtime_dependencies
+from release_time import release_datetime
 
 
 def read_json(path: Path) -> Any:
@@ -26,11 +34,7 @@ def clean_req(line: str):
     if not m:
         return {'name': line, 'version': 'NOASSERTION'}
     name, spec = m.group(1), (m.group(2) or '').strip()
-    version = 'NOASSERTION'
-    if spec.startswith('=='):
-        version = spec[2:]
-    else:
-        version = spec or 'NOASSERTION'
+    version = spec[2:] if spec.startswith('==') else spec or 'NOASSERTION'
     return {'name': name, 'version': version}
 
 
@@ -47,13 +51,31 @@ def manifest_license(path: Path):
     return None
 
 
-def comp(name: str, version: str = 'NOASSERTION', typ: str = 'library', license_id: str = 'NOASSERTION', source: str = '', purl: str | None = None):
+def comp(
+    name: str,
+    version: str = 'NOASSERTION',
+    typ: str = 'library',
+    license_id: str = 'NOASSERTION',
+    source: str = '',
+    purl: str | None = None,
+    extra_properties: dict[str, str] | None = None,
+):
+    properties = [{'name': 'a1:source_path', 'value': source}]
+    properties.extend(
+        {'name': name, 'value': value}
+        for name, value in sorted((extra_properties or {}).items())
+    )
+    license_record = (
+        {'expression': license_id}
+        if ' OR ' in license_id or ' AND ' in license_id
+        else {'license': {'id': license_id or 'NOASSERTION'}}
+    )
     c = {
         'type': typ,
         'name': name,
         'version': version or 'NOASSERTION',
-        'licenses': [{'license': {'id': license_id or 'NOASSERTION'}}],
-        'properties': [{'name': 'a1:source_path', 'value': source}],
+        'licenses': [license_record],
+        'properties': properties,
     }
     if purl:
         c['purl'] = purl
@@ -69,6 +91,13 @@ def main() -> int:
     root = Path(args.root).resolve()
     components = []
 
+    python_license_lock_path = root / 'data/governance/python_dependency_license_lock.json'
+    python_license_lock = (
+        read_json(python_license_lock_path).get('packages', {})
+        if python_license_lock_path.exists()
+        else {}
+    )
+
     # A1 Odoo modules
     for mf in sorted((root / 'addons_a1').glob('*/__manifest__.py')):
         data = manifest_license(mf) or {}
@@ -83,15 +112,165 @@ def main() -> int:
         for line in req.read_text(encoding='utf-8').splitlines():
             item = clean_req(line)
             if item:
-                components.append(comp(item['name'], item['version'], 'library', 'NOASSERTION', 'requirements.txt', f"pkg:pypi/{item['name']}"))
+                locked_license = python_license_lock.get(
+                    f"{item['name']}=={item['version']}", {}
+                ).get('license_expression', 'NOASSERTION')
+                components.append(comp(item['name'], item['version'], 'library', locked_license, 'requirements.txt', f"pkg:pypi/{item['name']}@{item['version']}"))
 
     # MCP Node packages
     for pkg in sorted((root / 'mcp').glob('*/package.json')):
         data = read_json(pkg)
-        components.append(comp(data.get('name', pkg.parent.name), data.get('version', 'NOASSERTION'), 'application', 'NOASSERTION', pkg.relative_to(root).as_posix()))
-        for section, scope in [('dependencies', 'runtime'), ('devDependencies', 'dev')]:
+        lock_path = pkg.with_name('package-lock.json')
+        lock_packages = read_json(lock_path).get('packages', {}) if lock_path.exists() else {}
+        components.append(comp(data.get('name', pkg.parent.name), data.get('version', 'NOASSERTION'), 'application', data.get('license', 'NOASSERTION'), pkg.relative_to(root).as_posix()))
+        for section in ('dependencies', 'devDependencies'):
             for name, version in sorted((data.get(section) or {}).items()):
-                components.append(comp(name, str(version), 'library', 'NOASSERTION', pkg.relative_to(root).as_posix(), f"pkg:npm/{name}"))
+                dependency_license = lock_packages.get(f'node_modules/{name}', {}).get('license', 'NOASSERTION')
+                components.append(comp(name, str(version), 'library', dependency_license, pkg.relative_to(root).as_posix(), f"pkg:npm/{name}@{version}"))
+
+    # Exact OCA modules are installed dependencies, not merely candidates.
+    for pin in load_pins(root / 'addons_oca' / 'pins.yml'):
+        components.append(
+            comp(
+                f"OCA: {pin['module']}",
+                pin['manifest_version'],
+                'library',
+                pin['license'],
+                'addons_oca/pins.yml',
+                f"pkg:github/{pin['repo']}@{pin['commit']}#{pin['module']}",
+                {
+                    'a1:capability_pack': pin['pack'],
+                    'a1:content_sha256': pin['content_sha256'],
+                    'a1:corresponding_source_required': str(
+                        pin['corresponding_source_required']
+                    ).lower(),
+                    'a1:distribution_tier': pin['distribution_tier'],
+                    'a1:maturity': pin['maturity'],
+                    'a1:oca_commit': pin['commit'],
+                    'a1:oca_module_path': f"addons_oca/{pin['module']}",
+                    'a1:oca_repository': pin['repo'],
+                    'a1:oca_tree_sha': pin['tree_sha'],
+                },
+            )
+        )
+
+    for dependency in load_runtime_dependencies(root / 'addons_oca' / 'pins.yml'):
+        components.append(
+            comp(
+                dependency['name'],
+                dependency['version'],
+                'library',
+                dependency['license'],
+                dependency['wheel'],
+                f"pkg:pypi/{dependency['name']}@{dependency['version']}",
+                {
+                    'a1:distribution_mode': dependency['distribution_mode'],
+                    'a1:license_file': dependency['license_file'],
+                    'a1:required_by': ','.join(sorted(dependency['required_by'])),
+                    'a1:source_archive': dependency['source_archive'],
+                    'a1:source_archive_sha256': dependency['source_archive_sha256'],
+                    'a1:wheel_sha256': dependency['wheel_sha256'],
+                },
+            )
+        )
+
+    odoo_source_lock_path = root / 'vendor/source/odoo-community-19-source.lock.json'
+    if odoo_source_lock_path.exists():
+        odoo_source_lock = read_json(odoo_source_lock_path)
+        odoo = odoo_source_lock['odoo']
+        source = odoo_source_lock['corresponding_source']
+        binary = odoo_source_lock['binary_package']
+        runtime = odoo_source_lock['runtime_image']
+        components.append(
+            comp(
+                'Odoo Community',
+                odoo['package_version'],
+                'framework',
+                odoo['license'],
+                odoo_source_lock_path.relative_to(root).as_posix(),
+                f"pkg:github/odoo/odoo@{odoo['source_commit']}",
+                {
+                    'a1:binary_package_sha256': binary['sha256'],
+                    'a1:corresponding_source_path': source['path'],
+                    'a1:corresponding_source_sha256': source['sha256'],
+                    'a1:runtime_image_digest': runtime['index_digest'],
+                    'a1:source_commit': odoo['source_commit'],
+                    'a1:source_repository': odoo['source_repository'],
+                },
+            )
+        )
+
+    password_lock_path = (
+        root
+        / 'addons_a1'
+        / 'a1_security_lockdown'
+        / 'data'
+        / 'password_blocklist.lock.json'
+    )
+    if password_lock_path.exists():
+        password_lock = read_json(password_lock_path)
+        components.append(
+            comp(
+                'A1 password blocklist: SecLists 10k',
+                password_lock['commit'],
+                'file',
+                password_lock['license'],
+                password_lock_path.relative_to(root).as_posix(),
+                extra_properties={
+                    'a1:content_sha256': password_lock['sha256'],
+                    'a1:license_file': (
+                        'addons_a1/a1_security_lockdown/data/'
+                        + password_lock['license_file']
+                    ),
+                    'a1:license_sha256': password_lock['license_sha256'],
+                    'a1:rows': str(password_lock['lines']),
+                    'a1:source_commit': password_lock['commit'],
+                    'a1:source_repository': password_lock['repository'],
+                },
+            )
+        )
+
+    # Voice artifacts are exact release inputs but are intentionally not stored
+    # in Git. A distribution builder replaces the state after bundling and
+    # verifying the binary/model payload plus upstream license texts.
+    voice_lock_path = root / 'packaging' / 'voice_stt_linux' / 'lock.json'
+    if voice_lock_path.exists():
+        voice_lock = read_json(voice_lock_path)
+        runtime = voice_lock['runtime_engine']
+        runtime_source = runtime['source']
+        components.append(
+            comp(
+                'whisper.cpp runtime',
+                runtime['version'],
+                'library',
+                runtime['license'],
+                'packaging/voice_stt_linux/lock.json',
+                f"pkg:github/{runtime_source['repository']}@{runtime_source['commit']}",
+                {
+                    'a1:archive_sha256': runtime_source['archive_sha256'],
+                    'a1:distribution_state': 'external_locked_not_bundled',
+                    'a1:runtime_commit': runtime_source['commit'],
+                },
+            )
+        )
+        for profile in voice_lock['model_profiles']:
+            source = profile['source']
+            components.append(
+                comp(
+                    f"A1 Voice STT: {profile['role']}",
+                    source['snapshot_sha'],
+                    'library',
+                    profile['license'],
+                    'packaging/voice_stt_linux/lock.json',
+                    extra_properties={
+                        'a1:distribution_state': 'external_locked_not_bundled',
+                        'a1:model_repository': source['repository'],
+                        'a1:model_role': profile['role'],
+                        'a1:runtime_sha256': profile['runtime_sha256'],
+                        'a1:runtime_size': str(profile['runtime_size']),
+                    },
+                )
+            )
 
     # OCA candidates are inventory candidates, not installed dependencies.
     ocaj = root / 'addons_oca' / 'oca_candidates.json'
@@ -114,8 +293,12 @@ def main() -> int:
         'serialNumber': f"urn:uuid:a1-suite-{serial[:8]}-{serial[8:12]}-{serial[12:16]}-{serial[16:20]}-{serial[20:32]}",
         'version': 1,
         'metadata': {
-            'timestamp': datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00','Z'),
-            'component': {'type': 'application', 'name': 'A1 Suite by Odoo', 'version': args.version},
+            'timestamp': release_datetime(root).isoformat().replace('+00:00', 'Z'),
+            'component': {
+                'type': 'application',
+                'name': 'A1 Suite, built on Odoo Community 19',
+                'version': args.version,
+            },
             'properties': [{'name': 'a1:accounting_mode', 'value': 'import-only/read-only'}],
         },
         'components': components,

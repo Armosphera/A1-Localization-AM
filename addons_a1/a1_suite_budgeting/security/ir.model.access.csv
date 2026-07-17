@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_a1_budget_book_viewer,a1.budget.book viewer,model_a1_budget_book,group_a1_budget_viewer,1,0,0,0
+access_a1_budget_book_planner,a1.budget.book planner,model_a1_budget_book,group_a1_budget_planner,1,1,1,0
+access_a1_budget_book_owner,a1.budget.book owner,model_a1_budget_book,group_a1_budget_owner,1,1,1,1
+access_a1_budget_line_viewer,a1.budget.line viewer,model_a1_budget_line,group_a1_budget_viewer,1,0,0,0
+access_a1_budget_line_planner,a1.budget.line planner,model_a1_budget_line,group_a1_budget_planner,1,1,1,0
+access_a1_budget_line_owner,a1.budget.line owner,model_a1_budget_line,group_a1_budget_owner,1,1,1,1
+access_a1_budget_audit_viewer,a1.budget.audit.event viewer,model_a1_budget_audit_event,group_a1_budget_viewer,1,0,0,0

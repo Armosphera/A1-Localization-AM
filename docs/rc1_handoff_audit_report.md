@@ -1,4 +1,4 @@
-# A1 Suite by Odoo — RC1 Operator Handoff Audit Report
+# A1 Suite, built on Odoo Community 19 — RC1 Operator Handoff Audit Report
 
 Audit date: 2026-07-10 (Asia/Yerevan, UTC+4)
 Auditor: coder (branch session `mvs_b0573912dc904de490bcc67534a695f9`)

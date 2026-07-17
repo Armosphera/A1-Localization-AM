@@ -1,0 +1,12 @@
+# Armenian translation overlay for the exact A1 Suite installed graph.
+# Module: a1_suite_pack_sales_procurement_warehouse
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: hy_AM\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-A1-Module: a1_suite_pack_sales_procurement_warehouse\n"
+"X-A1-Source-POT-SHA256: 6d51a6fbaf3cee18c5cdfdadb501b8dc9178c1357e7a703b98b52420805d7ce0\n"

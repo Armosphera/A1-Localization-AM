@@ -1,0 +1,23 @@
+{
+    "name": "A1 Suite Pack - Optional Operations",
+    "summary": "Explicit prerelease OCA workflows with native valuation disabled",
+    "version": "19.0.1.0.1",
+    "license": "LGPL-3",
+    "author": "A1 Suite",
+    "category": "A1 Suite/Profiles",
+    "depends": [
+        "a1_suite_pack_sales_procurement_warehouse",
+        "purchase_order_type",
+        "purchase_tier_validation",
+        "sale_delivery_state",
+        "sale_exception",
+        "stock_inventory",
+        "stock_no_negative",
+        "stock_picking_tier_validation",
+        "stock_request",
+    ],
+    "data": [],
+    "application": False,
+    "installable": True,
+    "auto_install": False,
+}

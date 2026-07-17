@@ -1,0 +1,187 @@
+# Armenian translation overlay for the exact A1 Suite installed graph.
+# Module: base_address_extended
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: hy_AM\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-A1-Module: base_address_extended\n"
+"X-A1-Source-POT-SHA256: 592225341f28ad09f1a595e55212ac1085ea4d5242c87f8b86c366847b769597\n"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_address_extended.view_res_country_city_extended_form
+msgid "<span class=\"o_stat_text\">Cities</span>"
+msgstr "<span class=\"o_stat_text\">Քաղաքներ</span>"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_address_extended.address_street_extended_form
+msgid "<span> - </span>"
+msgstr "<span> - </span>"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:base_address_extended.field_res_country__enforce_cities model:ir.model.fields,help:base_address_extended.field_res_partner__country_enforce_cities model:ir.model.fields,help:base_address_extended.field_res_users__country_enforce_cities
+msgid "Check this box to ensure every address created in that country has a 'City' chosen in the list of the country's cities."
+msgstr "Նշեք այս տուփը՝ երաշխավորելու, որ այդ երկրում ստեղծված յուրաքանչյուր հասցեի դեպքում քաղաքների ցանկից ընտրված է լինում «Քաղաք» դաշտը։"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.actions.act_window,name:base_address_extended.action_res_city_tree model:ir.ui.menu,name:base_address_extended.menu_res_city
+msgid "Cities"
+msgstr "Քաղաքներ"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_address_extended.address_street_extended_city_form model_terms:ir.ui.view,arch_db:base_address_extended.address_street_extended_form model_terms:ir.ui.view,arch_db:base_address_extended.view_city_filter model_terms:ir.ui.view,arch_db:base_address_extended.view_city_tree
+msgid "City"
+msgstr "Քաղաք"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_address_extended.field_res_city__country_id model_terms:ir.ui.view,arch_db:base_address_extended.address_street_extended_form
+msgid "Country"
+msgstr "Երկիր"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_address_extended.field_res_city__create_uid
+msgid "Created by"
+msgstr "Ստեղծող"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_address_extended.field_res_city__create_date
+msgid "Created on"
+msgstr "Ստեղծման ամսաթիվ"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.actions.act_window,help:base_address_extended.action_res_city_tree
+msgid "Display and manage the list of all cities that can be assigned to\n                your partner records. Note that an option can be set on each country separately\n                to enforce any address of it to have a city in this list."
+msgstr "Ցույց տվեք և կառավարեք բոլոր այն քաղաքների ցանկը, որոնք կարող են վերագրվել ձեր գործընկերների գրառումներին։\n                Ձեր գործընկերների գրառումներին։ Նշենք, որ յուրաքանչյուր երկրի համար կարելի է առանձին սահմանել այս տարբերակը։\n                որպեսզի պարտադրվի, որ դրա ցանկացած հասցեում նշված լինի այս ցանկում առկա քաղաք։"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_address_extended.field_res_partner__street_number2 model:ir.model.fields,field_description:base_address_extended.field_res_users__street_number2
+msgid "Door"
+msgstr "Մուտք"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_address_extended.address_street_extended_form
+msgid "Door #"
+msgstr "Մուտք №"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_address_extended.field_res_country__enforce_cities model:ir.model.fields,field_description:base_address_extended.field_res_partner__country_enforce_cities model:ir.model.fields,field_description:base_address_extended.field_res_users__country_enforce_cities
+msgid "Enforce Cities"
+msgstr "Պարտադրել քաղաքները"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_address_extended.field_res_partner__street_number model:ir.model.fields,field_description:base_address_extended.field_res_users__street_number
+msgid "House"
+msgstr "Տուն"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_address_extended.address_street_extended_form
+msgid "House #"
+msgstr "Տուն №"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_address_extended.field_res_city__write_uid
+msgid "Last Updated by"
+msgstr "Վերջին թարմացնող"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_address_extended.field_res_city__write_date
+msgid "Last Updated on"
+msgstr "Վերջին թարմացման ամսաթիվ"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_address_extended.field_res_city__name
+msgid "Name"
+msgstr "Անվանում"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_address_extended.view_city_filter
+msgid "Search City"
+msgstr "Փնտրել քաղաք"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_address_extended.field_res_city__state_id model_terms:ir.ui.view,arch_db:base_address_extended.address_street_extended_form
+msgid "State"
+msgstr "Կարգավիճակ"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_address_extended.address_street_extended_form
+msgid "Street"
+msgstr "Փողոց"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_address_extended.address_street_extended_form
+msgid "Street 2..."
+msgstr "Փողոց 2..."
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_address_extended.field_res_partner__street_name model:ir.model.fields,field_description:base_address_extended.field_res_users__street_name
+msgid "Street Name"
+msgstr "Փողոցի անվանում"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_address_extended.address_street_extended_form
+msgid "Street..."
+msgstr "Փողոց..."
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_address_extended.address_street_extended_form
+msgid "ZIP"
+msgstr "ZIP"
+
+#. module: base_address_extended
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_address_extended.field_res_city__zipcode
+msgid "Zip"
+msgstr "Փոստային ինդեքս"

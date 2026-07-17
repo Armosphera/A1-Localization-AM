@@ -1,0 +1,111 @@
+# Ameriabank Read-Only API Onboarding
+
+## Current Status
+
+Ameriabank publicly documents Internet Bank transaction XML export and its
+corporate tariff identifies a business Internet Banking API. The public
+materials do not provide the account-data endpoint, OpenAPI/schema,
+authentication contract, sandbox, or redistribution terms. A1 therefore
+supports certified file intake now and keeps the live API data client disabled.
+
+Official public references:
+
+- https://online.ameriabank.am/InternetBank/Resources/Files/Help/hy-AM/AccountsList.htm
+- https://ameriabank.am/Portals/0/files/Business/Corporate_tariffs_eng.pdf
+
+Never infer an endpoint from VPOS, card-acquiring, browser traffic, or a nearby
+API version. Payment/acquiring APIs are a different product and are outside the
+A1 read-only cash-flow scope.
+
+## What Is Implemented
+
+`connectors/a1_bank_readonly` validates the private evidence packet after the
+bank-approved sandbox run and before that candidate can enter release review.
+The validator itself never reads a credential or connects to the bank. It:
+
+- opens one absolute, owner-owned, mode-0600, non-symlink regular file;
+- rejects duplicate JSON keys and non-canonical serialization;
+- accepts only the exact `ameriabank_business_api` sandbox profile;
+- requires `production_enabled: false`;
+- permits only exact HTTPS port-443 origins and GET request paths;
+- rejects wildcard, traversal, credential-bearing URL, and write-capable paths;
+- binds the exact bank contract/API version, schema and evidence hashes,
+  authentication method, globally routable egress IPs, IP allowlist evidence,
+  secret-store receipt, sandbox tie-out, launcher tuple, and owner approval;
+- enforces bounded timeout, response, rate, page, overlap, and validity values;
+- outputs hashes and status only, never endpoints, account identifiers, secret
+  references, credential values, or sandbox evidence values.
+
+A passing onboarding receipt is not an API activation. It proves that the
+exact bank-supplied sandbox adapter and its evidence are internally bound and
+ready for release review. Customer production requires a separate signed
+production receipt and reconciliation gate.
+
+## Evidence Needed From Ameriabank
+
+Request these items from the bank relationship/API manager:
+
+1. The exact API product and entitlement granted to the customer.
+2. The current API version/build and official OpenAPI, JSON schema, or equivalent
+   machine-readable contract.
+3. The sandbox tenant and official HTTPS origin.
+4. The exact authentication method, token lifetime, rotation process, and any
+   mTLS certificate requirements.
+5. The exact read-only account, balance, statement, and transaction endpoints,
+   pagination/cursor rules, date semantics, correction behavior, and rate limits.
+6. The public egress IP allowlist procedure and confirmation receipt.
+7. Data-use, retention, redistribution, support, incident, and deprecation terms.
+8. Written confirmation that the granted identity cannot initiate, approve,
+   cancel, refund, or otherwise mutate a payment or bank record.
+
+Do not provide an Internet Banking username/password as a substitute for an API
+entitlement. Do not use browser automation or screen scraping.
+
+## Credential Handoff Point
+
+Credentials are needed only after items 1-8 are received, the exact schema and
+GET allowlist are reviewed, and a sandbox launcher has been built. At that
+point the operator creates the credential directly in one approved local store:
+
+- Docker secret;
+- systemd credential;
+- macOS Keychain for development only.
+
+The A1 receipt contains only the store backend, a reference name, and a
+SHA-256 receipt. The value is never pasted into chat, committed to Git, stored
+in an Odoo field, written to fixtures, included in a command line, or emitted in
+logs. The connector process will receive the value at launch time from the
+approved store, and only after its exact launcher tuple is signed.
+
+## Validation Command
+
+```bash
+PYTHONPATH=connectors/a1_bank_readonly \
+  python3 -m a1_bank_readonly validate-onboarding \
+  --receipt /absolute/private/path/ameriabank-onboarding.json
+```
+
+Expected status for the metadata gate:
+
+```json
+{"credential_values_loaded":false,"production_enabled":false,"status":"PASS_SANDBOX_ONBOARDING_METADATA"}
+```
+
+The actual output also includes the receipt/profile hashes and validity window.
+It intentionally omits the private contract values.
+
+## Activation Sequence
+
+1. Validate the private onboarding receipt.
+2. Implement the exact bank-supplied schema adapter without generic fallbacks.
+3. Run the adapter against the sandbox with every write method absent.
+4. Reconcile source account counts, opening/closing balances, transaction
+   counts, currencies, debit/credit totals, corrections, and cursor overlap.
+5. Prove partial failure and retry do not advance the cursor or publish rows.
+6. Build and sign native Linux `amd64` and `arm64` launcher tuples.
+7. Perform H5/privacy review and owner approval for the customer profile.
+8. Issue a separate production receipt. Only that receipt may permit the local
+   scheduler to load the secret reference and run the GET-only connector.
+
+Payments, transfers, beneficiaries, refunds, approvals, and all other bank
+writes remain excluded from A1 Suite.

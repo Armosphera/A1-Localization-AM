@@ -1,4 +1,4 @@
-# A1 Suite by Odoo — Developer Handoff v1.0 RC1
+# A1 Suite, built on Odoo Community 19 — Developer Handoff v1.0 RC1
 
 ## Conclusion
 

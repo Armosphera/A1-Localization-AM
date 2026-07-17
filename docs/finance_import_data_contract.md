@@ -2,7 +2,7 @@
 
 ## Boundary
 
-A1 Suite by Odoo receives daily journal entries only for reporting and analysis. The official accounting package remains the source of truth. Odoo must not become the legal posting engine.
+A1 Suite, built on Odoo Community 19 receives daily journal entries only for reporting and analysis. The official accounting package remains the source of truth. Odoo must not become the legal posting engine.
 
 ## Supported file formats
 

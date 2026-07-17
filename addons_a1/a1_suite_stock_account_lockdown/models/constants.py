@@ -1,0 +1,1 @@
+INSTALL_RECEIPT_CONTEXT = "a1_stock_lockdown_receipt_write"

@@ -1,0 +1,2121 @@
+# Translation of A1 Suite, built on Odoo Community 19.
+# This file contains the translation of the following modules:
+# 	* a1_suite_dynamic_cashflow
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: A1 Suite, built on Odoo Community 19\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Armenian\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "%(name)s revision %(version)s"
+msgstr "%(name)s վերանայված տարբերակ %(version)s"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__rolling_window__12m
+msgid "12 months"
+msgstr "12 ամիս"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__rolling_window__13w
+msgid "13 weeks"
+msgstr "13 շաբաթ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "13-week cash forecast"
+msgstr "13-շաբաթյա դրամական հոսքերի կանխատեսում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__rolling_window__18m
+msgid "18 months"
+msgstr "18 ամիս"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__rolling_window__24m
+msgid "24 months"
+msgstr "24 ամիս"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__rolling_window__26w
+msgid "26 weeks"
+msgstr "26 շաբաթ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__rolling_window__52w
+msgid "52 weeks"
+msgstr "52 շաբաթ"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "A bank statement attachment is required."
+msgstr "Պահանջվում է բանկային քաղվածքի կցորդ։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "A bank statement batch must contain exactly one transaction currency."
+msgstr "Բանկային քաղվածքների փաթեթը պետք է պարունակի ճիշտ մեկ գործարքային արժույթ։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "A cash-flow plan cannot exceed ten years."
+msgstr "Դրամական հոսքերի պլանը չպետք է գերազանցի տասը տարին:"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "A certified file-based bank provider is required."
+msgstr "Պահանջվում է հավաստագրված, ֆայլային ընդունմամբ բանկային տվյալների մատակարար։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid ""
+"A foreign-currency bank transaction requires an approved AMD equivalent or "
+"FX rate."
+msgstr "Արտարժույթով բանկային գործարքը պահանջում է հաստատված AMD համարժեք կամ փոխարժեք։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid ""
+"A previously accepted bank transaction identity now has different content."
+msgstr "Նախկինում ընդունված բանկային գործարքի նույնականացումը այժմ ունի տարբեր բովանդակություն։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "A revision must start from an approved cash-flow plan."
+msgstr "Վերանայումը պետք է սկսվի հաստատված դրամական հոսքերի պլանից։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
+msgid "A workbook attachment is required."
+msgstr "Պահանջվում է աշխատաթերթի կցորդ։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_bank_issue
+msgid "A1 Bank Import Issue"
+msgstr "A1 բանկային ներմուծման խնդիր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_bank_transaction_batch
+msgid "A1 Bank Transaction Batch Link"
+msgstr "A1 բանկային գործարքների փաթեթի հղում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_plan_line
+msgid "A1 Cash-Flow Event"
+msgstr "A1 դրամական հոսքի իրադարձություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_import_issue
+msgid "A1 Cash-Flow Import Issue"
+msgstr "A1 դրամական հոսքի ներմուծման խնդիր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_import_batch
+msgid "A1 Cash-Flow Workbook Evidence Batch"
+msgstr "A1 դրամական հոսքի աշխատաթերթի ապացույցների փաթեթ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_audit_event
+msgid "A1 Cash-Flow Workflow Audit Event"
+msgstr "A1 դրամական հոսքի աշխատանքային հոսքի աուդիտի իրադարձություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_plan
+msgid "A1 Dynamic Cash-Flow Plan"
+msgstr "A1 դինամիկ դրամական հոսքի պլան"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_bank_batch
+msgid "A1 Immutable Bank Statement Batch"
+msgstr "A1 բանկային քաղվածքի անփոփոխելի փաթեթ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_bank_transaction
+msgid "A1 Immutable Bank Transaction Evidence"
+msgstr "A1 բանկային գործարքի անփոփոխելի ապացույց"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_facility
+msgid "A1 Loan or Lease Facility"
+msgstr "A1 վարկային կամ լիզինգային պայմանագիր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_bank_provider
+msgid "A1 Read-Only Bank Provider Contract"
+msgstr "A1 բանկային տվյալների մատակարարի միայն ընթերցման պայմանագիր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_bucket
+msgid "A1 Reconciled Cash-Flow Bucket"
+msgstr "A1 համադրված դրամական հոսքի ժամանակահատված"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "A1 bank providers must be read-only."
+msgstr "A1 բանկային տվյալների մատակարարները պետք է աշխատեն միայն ընթերցման ռեժիմով։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:tier.definition,name:a1_suite_dynamic_cashflow.tier_definition_a1_cashflow_owner
+msgid "A1 cash-flow owner approval"
+msgstr "A1 դրամական հոսքի սեփականատիրոջ հաստատում"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Accepted bank transaction evidence is immutable."
+msgstr "Ընդունված բանկային գործարքի ապացույցը անփոփոխելի է:"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__source_type__external_finance
+msgid "Accepted external finance"
+msgstr "Ընդունված արտաքին ֆինանսական տվյալներ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__account_reference_masked
+msgid "Account Reference Masked"
+msgstr "Քողարկված հաշվի հղում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_needaction
+msgid "Action Needed"
+msgstr "Գործողություն է պահանջվում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__activity_ids
+msgid "Activities"
+msgstr "Գործունեություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Գործունեության բացառության ձևավորում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__activity_state
+msgid "Activity State"
+msgstr "Գործունեության վիճակը"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Գործունեության տեսակի պատկերանշան"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__actor_id
+msgid "Actor"
+msgstr "Դերակատար"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_provider__provider__ameriabank_business_api
+msgid "Ameriabank Business API"
+msgstr "Ameriabank բիզնես API"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_provider__provider__ameriabank_xml
+msgid "Ameriabank Internet Bank XML"
+msgstr "Ameriabank ինտերնետ բանկի XML"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_provider_form
+msgid "Ameriabank XML profile"
+msgstr "Ameriabank XML պրոֆիլ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Amount"
+msgstr "Գումար"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__amount_company_currency
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__amount_company_currency
+msgid "Amount Company Currency"
+msgstr "Գումար ընկերության արժույթով"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__amount_currency
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__amount_currency
+msgid "Amount Currency"
+msgstr "Գումարի արժույթ"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "An exact lowercase SHA-256 schema fingerprint is required."
+msgstr "Անհրաժեշտ է SHA-256 սխեմայի ճշգրիտ, փոքրատառ գրված մատուցակը։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Approval"
+msgstr "Հաստատում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_audit_event__event_type__approved
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__state__approved
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_search
+msgid "Approved"
+msgstr "Հաստատված"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__approved_at
+msgid "Approved At"
+msgstr "Հաստատման ամսաթիվ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__approved_by
+msgid "Approved By"
+msgstr "Հաստատող"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Approved and superseded cash-flow plans are immutable."
+msgstr "Հաստատված և փոխարինված դրամական հոսքի պլանները անփոփոխելի են։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "At least one valid cash-flow event is required in the horizon."
+msgstr "Հորիզոնում պետք է լինի առնվազն մեկ վավեր դրամական հոսքի իրադարձություն։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_attachment_count
+msgid "Attachment Count"
+msgstr "Կցորդների քանակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__audit_event_ids
+msgid "Audit Event"
+msgstr "Աուդիտային իրադարձություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__bank_batch_ids
+msgid "Bank Batch"
+msgstr "Բանկային փաթեթ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.ui.menu,name:a1_suite_dynamic_cashflow.menu_a1_cashflow_bank_root
+msgid "Bank Evidence"
+msgstr "Բանկային ապացույց"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:res.groups,name:a1_suite_dynamic_cashflow.group_a1_cashflow_bank_owner
+msgid "Bank Feed Contract Owner"
+msgstr "Բանկային տվյալների հոսքի պայմանագրի սեփականատեր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_provider_form
+msgid "Bank Provider Contract"
+msgstr "Բանկային տվյալների մատակարարի պայմանագիր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.actions.act_window,name:a1_suite_dynamic_cashflow.action_a1_cashflow_bank_provider
+msgid "Bank Provider Contracts"
+msgstr "Բանկային տվյալների մատակարարների պայմանագրեր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.actions.act_window,name:a1_suite_dynamic_cashflow.action_a1_cashflow_bank_batch
+msgid "Bank Statement Batches"
+msgstr "Բանկային քաղվածքների փաթեթներ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_batch_form
+msgid "Bank Statement Evidence"
+msgstr "Բանկային քաղվածքի ապացույց"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__bank_transaction_id
+msgid "Bank Transaction"
+msgstr "Բանկային գործարք"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.actions.act_window,name:a1_suite_dynamic_cashflow.action_a1_cashflow_bank_transaction
+msgid "Bank Transactions"
+msgstr "Բանկային գործարքներ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__source_type__bank_actual
+msgid "Bank actual"
+msgstr "Բանկի փաստացի տվյալ"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Bank batch state is controlled by deterministic validation."
+msgstr "Բանկային փաթեթի կարգավիճակը կառավարվում է որոշարկված վավերացմամբ։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Bank evidence owner access is required."
+msgstr "Անհրաժեշտ է բանկային ապացույցների սեփականատիրոջ մուտք։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Bank issues are created only by deterministic validation."
+msgstr "Բանկային խնդիրները ստեղծվում են միայն որոշարկված վավերացման միջոցով։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Bank issues are immutable."
+msgstr "Բանկային խնդիրները անփոփոխելի են։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Bank transaction batch links are immutable."
+msgstr "Բանկային գործարքների փաթեթների հղումները անփոփոխելի են։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Bank transaction links are created only by deterministic import."
+msgstr "Բանկային գործարքների հղումները ստեղծվում են միայն որոշարկված ներմուծման միջոցով։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Bank transactions are created only by deterministic import."
+msgstr "Բանկային գործարքները ստեղծվում են միայն որոշարկված ներմուծման միջոցով։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__batch_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction_batch__batch_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__batch_id
+msgid "Batch"
+msgstr "Փաթեթ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__batch_link_ids
+msgid "Batch Link"
+msgstr "Փաթեթային հղում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_issue__severity__blocking
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_import_issue__severity__blocking
+msgid "Blocking"
+msgstr "Արգելափակող"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__booking_date
+msgid "Booking Date"
+msgstr "Հաշվառման ամսաթիվ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__borrower
+msgid "Borrower"
+msgstr "Վարկառու"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__bucket_ids
+msgid "Bucket"
+msgstr "Ժամանակահատված"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__bucket_end
+msgid "Bucket End"
+msgstr "Ժամանակահատվածի վերջ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__bucket_precision
+msgid "Bucket Precision"
+msgstr "Ժամանակահատվածի ճշգրտություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__bucket_start
+msgid "Bucket Start"
+msgstr "Ժամանակահատվածի սկիզբ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__source_type__budget_assumption
+msgid "Budget assumption"
+msgstr "Բյուջետային ենթադրություն"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid ""
+"Business API contracts remain blocked until the bank supplies an approved "
+"schema, sandbox evidence, and a separately signed launcher tuple."
+msgstr "Business API-ի պայմանագրերը մնում են արգելափակված, մինչև բանկը տրամադրի հաստատված սխեմա, փորձնական միջավայրի ապացույց և առանձին ստորագրված գործարկման կազմաձևման հավաքածու։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__can_review
+msgid "Can Review"
+msgstr "Կարող է վերանայել"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_import_wizard_form
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Cash events"
+msgstr "Դրամական իրադարձություններ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:res.groups.privilege,name:a1_suite_dynamic_cashflow.privilege_a1_cashflow_evidence
+msgid "Cash-Flow Evidence"
+msgstr "Դրամական հոսքի ապացույց"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:res.groups,name:a1_suite_dynamic_cashflow.group_a1_cashflow_evidence_owner
+msgid "Cash-Flow Evidence Owner"
+msgstr "Դրամական հոսքի ապացույցի սեփականատեր"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Cash-flow audit events are created only by the governed workflow."
+msgstr "Դրամական հոսքի աուդիտի իրադարձությունները ստեղծվում են միայն կառավարվող աշխատանքային հոսքով։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Cash-flow audit events are immutable."
+msgstr "Դրամական հոսքի աուդիտի իրադարձություններն անփոփոխելի են։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Cash-flow buckets are created only by reconciliation."
+msgstr "Դրամական հոսքի ժամանակահատվածները ստեղծվում են միայն համադրմամբ։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Cash-flow event FX rates must be positive."
+msgstr "Դրամական հոսքի իրադարձության փոխարժեքները պետք է լինեն դրական։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Cash-flow event amounts must be positive."
+msgstr "Դրամական հոսքի իրադարձության գումարները պետք է լինեն դրական։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Cash-flow events may be added only to a draft or rejected plan."
+msgstr "Դրամական հոսքի իրադարձությունները կարող են ավելացվել միայն սևագիր կամ մերժված պլանին։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/wizards/import_wizard.py:0
+msgid "Cash-flow evidence owner access is required."
+msgstr "Պահանջվում է դրամական հոսքի ապացույցի սեփականատիրոջ հասանելիություն։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
+msgid "Cash-flow import issues are created only by deterministic validation."
+msgstr "Դրամական հոսքի ներմուծման խնդիրները ստեղծվում են միայն որոշարկված վավերացման միջոցով։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
+msgid "Cash-flow import issues are immutable."
+msgstr "Դրամական հոսքի ներմուծման խնդիրները անփոփոխելի են։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Cash-flow source identities are too long."
+msgstr "Դրամական հոսքի աղբյուրի նույնականացումները չափազանց երկար են։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__certified_at
+msgid "Certified At"
+msgstr "Հավաստագրման ամսաթիվ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__certified_by
+msgid "Certified By"
+msgstr "Հավաստագրող"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Certified and disabled bank provider contracts cannot be deleted."
+msgstr "Հավաստագրված և անջատված բանկային տվյալների մատակարարի պայմանագրերը չեն կարող ջնջվել։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Certified bank provider contracts are immutable."
+msgstr "Բանկային տվյալների մատակարարի հավաստագրված պայմանագրերն անփոփոխելի են։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_provider__state__certified
+msgid "Certified contract"
+msgstr "Հավաստագրված պայմանագիր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_import_wizard_form
+msgid "Certified sheet selection"
+msgstr "Հավաստագրված թերթի ընտրություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_provider_form
+msgid "Certify file contract"
+msgstr "Հավաստագրել ֆայլային պայմանագիրը"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_list
+msgid "Closing"
+msgstr "Վերջնական"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__closing_balance
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__closing_balance
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__closing_balance
+msgid "Closing Balance"
+msgstr "Վերջնական մնացորդ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__code
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__code
+msgid "Code"
+msgstr "Կոդ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction_batch__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__company_id
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_search
+msgid "Company"
+msgstr "Ընկերություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__company_currency_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__company_currency_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__company_currency_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__company_currency_id
+msgid "Company Currency"
+msgstr "Ընկերության արժույթ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Company amount"
+msgstr "Գումար ընկերության արժույթով"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__content_hash
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__content_hash
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__content_hash
+msgid "Content Hash"
+msgstr "Բովանդակության հեշ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__contract_reference
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__contract_reference
+msgid "Contract Reference"
+msgstr "Պայմանագրի հղում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__counterparty
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__counterparty
+msgid "Counterparty"
+msgstr "Գործարքի կողմ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Create revision"
+msgstr "Ստեղծել վերանայում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction_batch__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_wizard__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__create_uid
+msgid "Created by"
+msgstr "Ստեղծող"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction_batch__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_wizard__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__create_date
+msgid "Created on"
+msgstr "Ստեղծման ամսաթիվ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__credit_total
+msgid "Credit Total"
+msgstr "Կրեդիտի հանրագումար"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__creditor_sheet
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_wizard__creditor_sheet
+msgid "Creditor Sheet"
+msgstr "Կրեդիտորական թերթ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_import_batch__profile__both
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_import_wizard__profile__both
+msgid "Creditor and loan schedules"
+msgstr "Կրեդիտորների և վարկերի ժամանակացույցեր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_import_batch__profile__creditor
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_import_wizard__profile__creditor
+msgid "Creditor calendar"
+msgstr "Կրեդիտորական պարտքերի ժամանակացույց"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__source_type__creditor_schedule
+msgid "Creditor schedule"
+msgstr "Կրեդիտորական պարտքերի ժամանակացույց"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__currency_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__currency_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__currency_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__currency_id
+msgid "Currency"
+msgstr "Արժույթ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__rolling_window__custom
+msgid "Custom"
+msgstr "Հատուկ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__granularity__day
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__bucket_precision__day
+msgid "Day"
+msgstr "Օր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__debit_total
+msgid "Debit Total"
+msgstr "Դեբետի հանրագումար"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__department
+msgid "Department"
+msgstr "Բաժին"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__direction
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__direction
+msgid "Direction"
+msgstr "Ուղղություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_provider_form
+msgid "Disable"
+msgstr "Անջատել"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_provider__state__disabled
+msgid "Disabled"
+msgstr "Անջատված"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction_batch__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_wizard__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_tier_definition__display_name
+msgid "Display Name"
+msgstr "Ցուցադրվող անվանում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__document_reference
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__document_reference
+msgid "Document Reference"
+msgstr "Փաստաթղթի հղում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_provider__state__draft
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__state__draft
+msgid "Draft"
+msgstr "Սևագիր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.actions.act_window,name:a1_suite_dynamic_cashflow.action_a1_cashflow_plan
+#: model:ir.ui.menu,name:a1_suite_dynamic_cashflow.menu_a1_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Dynamic Cash Flow"
+msgstr "Դինամիկ դրամական հոսք"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__endpoint_base
+msgid "Endpoint Base"
+msgstr "API-ի հիմնական վերջնակետ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__event_at
+msgid "Event At"
+msgstr "Իրադարձության ժամանակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__event_count
+msgid "Event Count"
+msgstr "Իրադարձությունների քանակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__event_date
+msgid "Event Date"
+msgstr "Իրադարձության ամսաթիվ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__event_type
+msgid "Event Type"
+msgstr "Իրադարձության տեսակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__exact_version
+msgid "Exact Version"
+msgstr "Ճշգրիտ տարբերակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__bucket_precision__exact
+msgid "Exact date"
+msgstr "Ճշգրիտ ամսաթիվ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_provider_form
+msgid "Exact schema contract"
+msgstr "Ճշգրիտ սխեմայի պայմանագիր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Facilities"
+msgstr "Վարկային և լիզինգային պայմանագրեր"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Facilities may be added only to a draft or rejected plan."
+msgstr "Վարկային կամ լիզինգային պայմանագրերը կարելի է ավելացնել միայն նախագծի կամ մերժված պլանին։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__facility_ids
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__facility_id
+msgid "Facility"
+msgstr "Վարկային կամ լիզինգային պայմանագիր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__facility_count
+msgid "Facility Count"
+msgstr "Պայմանագրերի քանակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__file_data
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__file_data
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_wizard__file_data
+msgid "File Data"
+msgstr "Ֆայլի տվյալներ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__file_hash
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__file_hash
+msgid "File Hash"
+msgstr "Ֆայլի հեշ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__file_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__file_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_wizard__file_name
+msgid "File Name"
+msgstr "Ֆայլի անվանում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_provider__input_mode__file
+msgid "File intake"
+msgstr "Ֆայլերի ընդունում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__fingerprint
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__fingerprint
+msgid "Fingerprint"
+msgstr "Թվային մատնահետք"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_follower_ids
+msgid "Followers"
+msgstr "Հետևորդներ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Հետևորդներ (գործընկերներ)"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome նշան, օրինակ՝ fa-tasks"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Forecast assumptions and reviewer context"
+msgstr "Կանխատեսման ենթադրություններ և վերանայողի համատեքստ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__fx_rate
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__fx_rate
+msgid "Fx Rate"
+msgstr "Փոխարժեք"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Gap"
+msgstr "Պակասուրդ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__granularity
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_search
+msgid "Granularity"
+msgstr "Մանրացման մակարդակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__has_comment
+msgid "Has Comment"
+msgstr "Ունի մեկնաբանություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__has_message
+msgid "Has Message"
+msgstr "Առկա է հաղորդագրություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__hide_reviews
+msgid "Hide Reviews"
+msgstr "Թաքցնել վերանայումները"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__horizon_end
+msgid "Horizon End"
+msgstr "Հորիզոնի ավարտ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__horizon_start
+msgid "Horizon Start"
+msgstr "Ժամանակահորիզոնի սկիզբ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction_batch__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_wizard__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_tier_definition__id
+msgid "ID"
+msgstr "Նույնացուցիչ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_provider__provider__camt053
+msgid "ISO 20022 CAMT.053"
+msgstr "ISO 20022 CAMT.053"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__activity_exception_icon
+msgid "Icon"
+msgstr "Իլյուստրացիա"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Իլյուստրացիա, որը ցույց է տալիս բացառության գործողություն:"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Նշված լինելու դեպքում նոր հաղորդագրությունները պահանջում են ձեր ուշադրությունը։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_has_error
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Նշված լինելու դեպքում որոշ հաղորդագրությունների առաքման ժամանակ սխալ է առաջացել։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__has_comment
+msgid "If set, Allow the reviewer to leave a comment on the review."
+msgstr "Եթե նշված է, թույլատրում է վերանայողին մեկնաբանություն թողնել վերանայման ընթացքում:"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__immutable_hash
+msgid "Immutable Hash"
+msgstr "Անփոփոխելի հեշ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__import_batch_ids
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__import_batch_id
+msgid "Import Batch"
+msgstr "Ներմուծման փաթեթ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.actions.act_window,name:a1_suite_dynamic_cashflow.action_a1_cashflow_import_wizard
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_import_wizard
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_import_wizard_form
+msgid "Import Cash-Flow Workbook"
+msgstr "Ներմուծել դրամական հոսքի աշխատաթերթ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Import workbook"
+msgstr "Ներմուծել աշխատաթերթ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__imported_at
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__imported_at
+msgid "Imported At"
+msgstr "Ներմուծված է"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__imported_by
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__imported_by
+msgid "Imported By"
+msgstr "Ներմուծող"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__inflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_transaction__direction__inflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__direction__inflow
+msgid "Inflow"
+msgstr "Մուտք"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__inflow_total
+msgid "Inflow Total"
+msgstr "Մուտքերի ընդհանուր գումար"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_list
+msgid "Inflows"
+msgstr "Մուտքեր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__input_mode
+msgid "Input Mode"
+msgstr "Մուտքագրման ռեժիմ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__installment_ids
+msgid "Installment"
+msgstr "Մասնավճար"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__interest_rate
+msgid "Interest Rate"
+msgstr "Տոկոսադրույք"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_is_follower
+msgid "Is Follower"
+msgstr "Հետևորդ է"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__issue_ids
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__issue_ids
+msgid "Issue"
+msgstr "Խնդիր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__issue_code
+msgid "Issue Code"
+msgstr "Խնդրի կոդ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__issue_count
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__issue_count
+msgid "Issue Count"
+msgstr "Խնդիրների քանակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__issue_date
+msgid "Issue Date"
+msgstr "Տրամադրման ամսաթիվ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_import_wizard_form
+msgid "Kreditor"
+msgstr "Կրեդիտոր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction_batch__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_wizard__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__write_uid
+msgid "Last Updated by"
+msgstr "Վերջին թարմացնող"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction_batch__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_wizard__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__write_date
+msgid "Last Updated on"
+msgstr "Վերջին թարմացման ամսաթիվ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_import_wizard__creditor_sheet
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_import_wizard__loan_sheet
+msgid "Leave empty to use the certified sheet-name aliases."
+msgstr "Դատարկ թողեք՝ հավաստագրված թերթերի անվան այլընտրանքներն օգտագործելու համար։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__lender
+msgid "Lender"
+msgstr "Վարկատու"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__line_ids
+msgid "Line"
+msgstr "Տող"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__liquidity_gap
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__liquidity_gap
+msgid "Liquidity Gap"
+msgstr "Իրացվելիության պակասուրդ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_list
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_search
+msgid "Liquidity gap"
+msgstr "Իրացվելիության պակասուրդ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Liquidity summary"
+msgstr "Իրացվելիության ամփոփում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__live_sync_enabled
+msgid "Live Sync Enabled"
+msgstr "Առցանց սինխրոնիզացիան միացված է"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid ""
+"Live bank synchronization requires a separately signed launcher tuple, bank "
+"sandbox evidence, IP allowlisting, and secret-store receipt."
+msgstr "Բանկի առցանց համաժամացումը պահանջում է առանձին ստորագրված գործարկման կազմաձևման հավաքածու, բանկի փորձնական միջավայրի ապացույց, IP հասցեների թույլատրելի ցանկ և գաղտնիքների պահոցի անդորրագիր։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__loan_sheet
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_wizard__loan_sheet
+msgid "Loan Sheet"
+msgstr "Վարկային թերթ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__source_type__loan_installment
+msgid "Loan installment"
+msgstr "Վարկի մասնավճար"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_import_batch__profile__loan
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_import_wizard__profile__loan
+msgid "Loan schedule"
+msgstr "Վարկի մարման ժամանակացույց"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__location_code
+msgid "Location Code"
+msgstr "Տեղամասի կոդ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__source_type__manual_assumption
+msgid "Manual approved assumption"
+msgstr "Ձեռքով հաստատված ենթադրություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__mapping_json
+msgid "Mapping Json"
+msgstr "JSON քարտեզագրում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__maturity_date
+msgid "Maturity Date"
+msgstr "Մարման ամսաթիվ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__message
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__message
+msgid "Message"
+msgstr "Հաղորդագրություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_has_error
+msgid "Message Delivery error"
+msgstr "Հաղորդագրության առաքման սխալ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_ids
+msgid "Messages"
+msgstr "Հաղորդագրություններ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__minimum_liquidity
+msgid "Minimum Liquidity"
+msgstr "Իրացվելիության նվազագույն մակարդակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__minimum_projected_balance
+msgid "Minimum Projected Balance"
+msgstr "Կանխատեսված նվազագույն մնացորդ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__granularity__month
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__bucket_precision__month
+msgid "Month"
+msgstr "Ամիս"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Իմ գործունեության ժամկետը"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__name
+msgid "Name"
+msgstr "Անվանում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__need_validation
+msgid "Need Validation"
+msgstr "Պահանջում է վավերացում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_search
+msgid "Needs my review"
+msgstr "Պահանջում է իմ վերանայումը"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Հաջորդ գործունեության վերջնաժամկետ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__activity_summary
+msgid "Next Activity Summary"
+msgstr "Հաջորդ գործունեության ամփոփում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__activity_type_id
+msgid "Next Activity Type"
+msgstr "Հաջորդ գործունեության տեսակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__next_review
+msgid "Next Review"
+msgstr "Հաջորդ վերանայում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__endpoint_base
+msgid ""
+"Non-secret private API base URL supplied by the bank; never an inferred or "
+"scraped endpoint."
+msgstr "Բանկի կողմից տրամադրված ոչ գաղտնի մասնավոր API-ի հիմնական URL: Երբեք չպետք է լինի ենթադրյալ կամ սքրեպինգով ստացված հասցե:"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__notes
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Notes"
+msgstr "Նշումներ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Գործողությունների քանակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_has_error_counter
+msgid "Number of errors"
+msgstr "Սխալների քանակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Գործողություն պահանջող հաղորդագրությունների քանակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Առաքման սխալով հաղորդագրությունների քանակ"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Only a draft bank provider contract may be certified."
+msgstr "Հավաստագրման ենթակա է միայն սևագիր վիճակում գտնվող բանկային պայմանագիրը։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Only a draft or rejected cash-flow plan may be reconciled."
+msgstr "Համադրման ենթակա է միայն սևագրության կամ մերժված դրամական հոսքի պլանը։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Only a draft or rejected cash-flow plan may be submitted."
+msgstr "Ներկայացման ենթակա է միայն սևագրության կամ մերժված դրամական հոսքի պլանը։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Only a planning owner may create a cash-flow revision."
+msgstr "Դրամական հոսքի վերանայումը կարող է ստեղծել միայն պլանավորման պատասխանատուն։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Only a planning owner may delete a draft cash-flow plan."
+msgstr "Դրամական հոսքի սևագիր պլանը կարող է ջնջել միայն պլանավորման սեփականատերը։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Only a planning owner may grant final approval."
+msgstr "Վերջնական հաստատումը կարող է տալ միայն պլանավորման սեփականատերը:"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Only a rejected cash-flow plan may be reopened."
+msgstr "Վերաբացումը հնարավոր է միայն մերժված դրամական հոսքի պլանի համար։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
+msgid "Only an evidence owner may delete an unparsed workbook batch."
+msgstr "Չմշակված աշխատաթերթի փաթեթը կարող է ջնջել միայն ապացույցի սեփականատերը։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_list
+msgid "Opening"
+msgstr "Սկզբնական"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__opening_balance
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__opening_balance
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__opening_balance
+msgid "Opening Balance"
+msgstr "Սկզբնական մնացորդ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__operation_code
+msgid "Operation Code"
+msgstr "Գործողության կոդ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__original_principal
+msgid "Original Principal"
+msgstr "Սկզբնական մայր գումար"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__outflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_transaction__direction__outflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__direction__outflow
+msgid "Outflow"
+msgstr "Ելք"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__outflow_total
+msgid "Outflow Total"
+msgstr "Ելքերի ընդհանուր գումար"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_list
+msgid "Outflows"
+msgstr "Ելքեր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Owner approve"
+msgstr "Սեփականատիրոջ հաստատում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__contract_reference
+msgid ""
+"Owner-controlled bank agreement/evidence reference. Do not store credentials"
+" here."
+msgstr "Սեփականատիրոջ վերահսկողության տակ գտնվող բանկային պայմանագրի/ապացույցի հղում։ Մի պահպանեք այստեղ մուտքի տվյալները։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__parent_version_id
+msgid "Parent Version"
+msgstr "Նախորդ տարբերակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_batch__status__parsed
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_import_batch__status__parsed
+msgid "Parsed"
+msgstr "Վերծանված"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Parsed and quarantined bank evidence cannot be deleted."
+msgstr "Վերծանված և կարանտինավորված բանկային ապացույցները հնարավոր չէ ջնջել։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
+msgid "Parsed and quarantined workbook evidence cannot be deleted."
+msgstr "Վերծանված և կարանտինավորված աշխատաթերթի ապացույցները չեն կարող ջնջվել:"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__plan_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__plan_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__plan_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__plan_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__plan_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__plan_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__plan_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_wizard__plan_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__plan_id
+msgid "Plan"
+msgstr "Պլան"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__plan_code
+msgid "Plan Code"
+msgstr "Պլանի կոդ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__planner_id
+msgid "Planner"
+msgstr "Պլանավորող"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+#: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
+msgid "Planning access is required."
+msgstr "Անհրաժեշտ է պլանավորման հասանելիություն։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Planning reviewer access is required."
+msgstr "Պահանջվում է պլանավորման ստուգողի հասանելիություն։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__product_code
+msgid "Product Code"
+msgstr "Ապրանքի կոդ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__profile
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_wizard__profile
+msgid "Profile"
+msgstr "Պրոֆիլ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__project
+msgid "Project"
+msgstr "Նախագիծ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__provider_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__provider
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__provider_id
+msgid "Provider"
+msgstr "Բանկային տվյալների մատակարար"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.ui.menu,name:a1_suite_dynamic_cashflow.menu_a1_cashflow_bank_provider
+msgid "Provider Contracts"
+msgstr "Մատակարարների պայմանագրեր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__purpose
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__purpose
+msgid "Purpose"
+msgstr "Նպատակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_batch__status__quarantined
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_import_batch__status__quarantined
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__status__quarantined
+msgid "Quarantined"
+msgstr "Մեկուսացված"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__read_only
+msgid "Read Only"
+msgstr "Միայն ընթերցման"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_provider__input_mode__api
+msgid "Read-only API"
+msgstr "Միայն ընթերցման API"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Reconcile"
+msgstr "Համադրել"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Reconcile the current cash-flow content before submission."
+msgstr "Համադրեք ներկայիս դրամական հոսքի բովանդակությունը ներկայացումից առաջ։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_audit_event__event_type__reconciled
+msgid "Reconciled"
+msgstr "Համադրված"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__reconciled_at
+msgid "Reconciled At"
+msgstr "Համադրման ամսաթիվ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__reconciled_content_hash
+msgid "Reconciled Content Hash"
+msgstr "Համադրված բովանդակության հեշ"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Reconciled cash-flow buckets are immutable."
+msgstr "Դրամական հոսքի համադրված ժամանակահատվածներն անփոփոխելի են։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__reconciliation_hash
+msgid "Reconciliation Hash"
+msgstr "Համադրման հեշ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__record_index
+msgid "Record Index"
+msgstr "Գրառման ինդեքս"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Reject the pending tier review before returning this cash-flow plan."
+msgstr "Մերժեք սպասարկման մակարդակի վերանայումը, այնուհետև վերադարձրեք դրամական հոսքի պլանը։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_audit_event__event_type__rejected
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__state__rejected
+msgid "Rejected"
+msgstr "Մերժված"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__rejected_message
+msgid "Rejected Message"
+msgstr "Մերժման հաղորդագրություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Reopen"
+msgstr "Վերաբացել"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_audit_event__event_type__reopened
+msgid "Reopened"
+msgstr "Կրկին բացված"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__reporting_account_code
+msgid "Reporting Account Code"
+msgstr "Հաշվետվական հաշվի կոդ"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Resolve all blocking cash-flow issues before reconciliation."
+msgstr "Համադրումից առաջ լուծեք դրամական հոսքի բոլոր արգելափակող խնդիրները։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Resolve all blocking cash-flow issues before submission."
+msgstr "Ներկայացնելուց առաջ լուծեք դրամական հոսքի բոլոր արգելափակող խնդիրները։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__activity_user_id
+msgid "Responsible User"
+msgstr "Պատասխանատու օգտատեր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Return rejected"
+msgstr "Վերադարձնել մերժված վիճակով"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__reused_transaction_count
+msgid "Reused Transaction Count"
+msgstr "Կրկնօգտագործված գործարքների թիվը"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__reviewer_ids
+msgid "Reviewers"
+msgstr "Վերանայողներ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__revision_ids
+msgid "Revision"
+msgstr "Վերանայում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_audit_event__event_type__revision_created
+msgid "Revision created"
+msgstr "Վերանայումը ստեղծված է"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__rolling_window
+msgid "Rolling Window"
+msgstr "Շարժական պատուհան"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Rolling buckets"
+msgstr "Շարժական ժամանակահատվածներ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__schema_fingerprint
+msgid "SHA-256 of the exact approved XML tag-path contract or API schema."
+msgstr "Հաստատված XML թեգերի ուղիների ճշգրիտ պայմանագրի կամ API սխեմայի SHA-256 հեշը։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS-ի առաքման սխալ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_provider__provider__mt940
+msgid "SWIFT MT940"
+msgstr "SWIFT MT940"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__schema_fingerprint
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__schema_fingerprint
+msgid "Schema Fingerprint"
+msgstr "Սխեմայի մատնահետք"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__severity
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__severity
+msgid "Severity"
+msgstr "Լրջության աստիճան"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__source_content_hash
+msgid "Source Content Hash"
+msgstr "Աղբյուրային բովանդակության հեշ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__source_field
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__source_field
+msgid "Source Field"
+msgstr "Աղբյուր դաշտ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__source_freshness_at
+msgid "Source Freshness At"
+msgstr "Աղբյուրային տվյալների թարմացման պահը"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__source_identity
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__source_identity
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__source_identity
+msgid "Source Identity"
+msgstr "Աղբյուրային նույնականացում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__source_row
+msgid "Source Row"
+msgstr "Աղբյուրային տող"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__source_sheet
+msgid "Source Sheet"
+msgstr "Աղբյուրային թերթ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__source_type
+msgid "Source Type"
+msgstr "Աղբյուրի տեսակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__source_version
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__source_version
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__source_version
+msgid "Source Version"
+msgstr "Աղբյուրային տարբերակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Source evidence"
+msgstr "Աղբյուրային ապացույց"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_import_wizard_form
+msgid "Stage and validate"
+msgstr "Նախապատրաստել և վավերացնել"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_batch__status__staged
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_import_batch__status__staged
+msgid "Staged"
+msgstr "Նախապատրաստված"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Staged bank statement evidence is immutable."
+msgstr "Նախապատրաստված բանկային քաղվածքի ապացույցը անփոփոխելի է։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
+msgid "Staged workbook evidence is immutable."
+msgstr "Նախապատրաստված աշխատաթերթի ապացույցը անփոփոխելի է։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__state
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__state
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_search
+msgid "State"
+msgstr "Կարգավիճակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.ui.menu,name:a1_suite_dynamic_cashflow.menu_a1_cashflow_bank_batch
+msgid "Statement Batches"
+msgstr "Բանկային քաղվածքների փաթեթներ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_batch_form
+msgid "Statement controls"
+msgstr "Բանկային քաղվածքի վերահսկիչ տվյալներ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__status
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__status
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__status
+msgid "Status"
+msgstr "Կարգավիճակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Կարգավիճակը՝ ըստ գործունեության\nԲաց է. վերջնաժամկետն անցած է\nԱյսօր. գործունեության ամսաթիվը այսօր է\nՆախատեսված. ապագա գործունեություն:"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
+msgid "Submit"
+msgstr "Ներկայացնել"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_audit_event__event_type__submitted
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__state__submitted
+msgid "Submitted"
+msgstr "Ներկայացված"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__submitted_at
+msgid "Submitted At"
+msgstr "Ներկայացման ամսաթիվը"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__submitted_by
+msgid "Submitted By"
+msgstr "Ներկայացրել է"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Submitted and approved cash-flow events are immutable."
+msgstr "Ներկայացված և հաստատված դրամական հոսքի իրադարձությունները անփոփոխելի են։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Submitted and approved cash-flow events cannot be deleted."
+msgstr "Ներկայացված և հաստատված դրամական հոսքի իրադարձությունները չեն կարող ջնջվել։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Submitted and approved facilities are immutable."
+msgstr "Ներկայացված և հաստատված վարկային կամ լիզինգային պայմանագրերը անփոփոխելի են։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Submitted and approved facilities cannot be deleted."
+msgstr "Ներկայացված և հաստատված վարկային կամ լիզինգային պայմանագրերը չեն կարող ջնջվել։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Submitted, approved, and superseded cash-flow plans cannot be deleted."
+msgstr "Ներկայացված, հաստատված և փոխարինված դրամական հոսքի պլանները չեն կարող ջնջվել։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_audit_event__event_type__superseded
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__state__superseded
+msgid "Superseded"
+msgstr "Փոխարինված"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "The bank field mapping contract is invalid."
+msgstr "Բանկային դաշտերի քարտեզագրման պայմանագիրը անվավեր է։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "The bank statement attachment is not valid base64 data."
+msgstr "Բանկային քաղվածքի կցորդը վավեր base64 տվյալ չէ։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "The bank statement currency is not installed in A1 Suite."
+msgstr "Բանկային քաղվածքի արժույթը A1 Suite-ում տեղադրված չէ:"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "The bank statement failed deterministic XML validation."
+msgstr "Բանկային քաղվածքը չի անցել որոշարկված XML վավերացումը։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid ""
+"The bank statement schema does not match the certified provider contract."
+msgstr "Բանկային քաղվածքի սխեման չի համապատասխանում վավերացված մատակարարի պայմանագրին։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "The cash-flow horizon start must not follow its end."
+msgstr "Դրամական հոսքի հորիզոնի սկիզբը չի կարող ավարտից ուշ լինել։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_plan_version_unique
+msgid "The cash-flow plan code and version must be unique for this company."
+msgstr "Դրամական հոսքերի պլանի կոդը և տարբերակը պետք է լինեն եզակի այս ընկերության համար։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid ""
+"The cash-flow plan must complete tier validation before owner approval."
+msgstr "Դրամական հոսքի պլանը պետք է ավարտի մակարդակային վավերացումը՝ սեփականատիրոջ հաստատումից առաջ։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
+msgid "The source currency is not installed in A1 Suite."
+msgstr "Աղբյուրային արժույթը տեղադրված չէ A1 Suite-ում:"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid ""
+"The submitted cash-flow content changed; reconcile and submit it again."
+msgstr "Ուղարկված դրամական հոսքերի բովանդակությունը փոխվել է. համադրեք և կրկին ուղարկեք այն։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
+msgid "The target cash-flow plan is no longer editable."
+msgstr "Թիրախային դրամական հոսքի պլանը այլևս խմբագրելի չէ։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "The target plan must be an editable plan for the provider company."
+msgstr "Թիրախային պլանը պետք է խմբագրելի լինի մատակարարի ընկերության համար։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
+msgid "The workbook attachment is not valid base64 data."
+msgstr "Աշխատաթերթի կցորդը վավեր base64 տվյալներ չեն։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
+msgid "The workbook failed deterministic container or schema validation."
+msgstr "Աշխատաթերթը չի անցել ֆայլային կառուցվածքի կամ սխեմայի որոշարկված վավերացումը։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_provider_provider_unique
+msgid "This bank provider contract is already registered for the company."
+msgstr "Այս բանկային մատակարարի պայմանագիրն արդեն գրանցված է ընկերության համար:"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_batch_batch_unique
+msgid "This bank statement file has already been staged for the provider."
+msgstr "Այս բանկային քաղվածքի ֆայլն արդեն նախապատրաստված է մատակարարի համար։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_transaction_batch_link_unique
+msgid "This bank transaction is already linked to the statement batch."
+msgstr "Այս բանկային գործարքն արդեն կապված է քաղվածքների փաթեթի հետ։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bucket_bucket_unique
+msgid "This cash-flow bucket already exists."
+msgstr "Այս դրամական հոսքի ժամանակահատվածն արդեն գոյություն ունի:"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_plan_line_source_unique
+msgid "This cash-flow source event is already present in the plan."
+msgstr "Այս դրամական հոսքի աղբյուրային իրադարձությունն արդեն ներկայացված է պլանում։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_issue_fingerprint_unique
+msgid "This deterministic bank issue already exists."
+msgstr "Այս որոշարկված բանկային խնդիրը արդեն գոյություն ունի։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_import_issue_fingerprint_unique
+msgid "This deterministic cash-flow issue already exists."
+msgstr "Այս որոշարկված դրամական հոսքի խնդիրն արդեն գոյություն ունի։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_transaction_source_unique
+msgid "This exact bank transaction identity already exists for the provider."
+msgstr "Այս բանկային գործարքի նույնականացումն արդեն գոյություն ունի մատակարարի համար։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_facility_source_unique
+msgid "This facility source version is already present in the plan."
+msgstr "Այս վարկային պայմանագրի աղբյուրի տարբերակն արդեն ներառված է պլանում։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_import_batch_batch_unique
+msgid ""
+"This workbook has already been staged for the cash-flow plan and profile."
+msgstr "Այս աշխատաթերթն արդեն նախապատրաստված է դրամական հոսքի պլանի և պրոֆիլի համար։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_tier_definition
+msgid "Tier Definition"
+msgstr "Քայլի սահմանում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__to_validate_message
+msgid "To Validate Message"
+msgstr "Վավերացման հաղորդագրություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction_batch__transaction_id
+msgid "Transaction"
+msgstr "Գործարք"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__transaction_count
+msgid "Transaction Count"
+msgstr "Գործարքների քանակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__transaction_link_ids
+msgid "Transaction Link"
+msgstr "Գործարքի հղում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.ui.menu,name:a1_suite_dynamic_cashflow.menu_a1_cashflow_bank_transaction
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_batch_form
+msgid "Transactions"
+msgstr "Գործարքներ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Գրառման բացառության գործողության տեսակը։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Use the governed cash-flow workflow to change state."
+msgstr "Վիճակը փոխելու համար օգտագործեք կառավարվող դրամական հոսքերի աշխատանքային հոսքը։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Use the governed provider certification workflow."
+msgstr "Օգտագործեք մատակարարի հավաստագրման կառավարվող աշխատանքային հոսքը։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__status__valid
+msgid "Valid"
+msgstr "Վավեր"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_batch_form
+msgid "Validate and stage"
+msgstr "Վավերացնել և նախապատրաստել"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__validated_message
+msgid "Validated Message"
+msgstr "Հաստատված հաղորդագրություն"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__validation_status
+msgid "Validation Status"
+msgstr "Վավերացման կարգավիճակ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_batch_form
+msgid "Validation issues"
+msgstr "Վավերացման խնդիրներ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__review_ids
+msgid "Validations"
+msgstr "Վավերացումներ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__value_date
+msgid "Value Date"
+msgstr "Արժեքավորման ամսաթիվ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_import_wizard_form
+msgid "Varker 2026"
+msgstr "Վարկեր 2026"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__version_no
+msgid "Version No"
+msgstr "Տարբերակի համարը"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__warehouse_code
+msgid "Warehouse Code"
+msgstr "Պահեստի կոդ"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_issue__severity__warning
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_import_issue__severity__warning
+msgid "Warning"
+msgstr "Նախազգուշացում"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__granularity__week
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__bucket_precision__week
+msgid "Week"
+msgstr "Շաբաթ"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
+msgid "Workbook batch state is controlled by the deterministic importer."
+msgstr "Աշխատաթղթի փաթեթի վիճակը կառավարվում է որոշարկված ներմուծողի կողմից։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/wizards/import_wizard.py:0
+msgid "Workbook evidence may be imported only into a draft or rejected plan."
+msgstr "Աշխատաթերթի ապացույցները կարելի է ներմուծել միայն նախագծված կամ մերժված պլանում։"
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
+msgid "Workbook evidence may be staged only for a draft or rejected plan."
+msgstr "Աշխատաթղթի ապացույցները կարելի է նախապատրաստել միայն նախագծի կամ մերժված պլանի համար։"
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__bucket_precision__year
+msgid "Year"
+msgstr "Տարի"

@@ -14,7 +14,7 @@ def main() -> int:
     args = parser.parse_args()
     payload = json.loads(Path(args.input).read_text(encoding='utf-8'))
     lines = [
-        '# A1 Suite by Odoo — Release Gate Report Template',
+        '# A1 Suite, built on Odoo Community 19 - Release Gate Report Template',
         '',
         f"Version: {payload.get('version')}",
         '',

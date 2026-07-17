@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="a1_suite_copilot.Workspace">
+        <div class="o_a1_copilot">
+            <header class="o_a1_copilot_header">
+                <div class="o_a1_copilot_identity">
+                    <span class="o_a1_copilot_mark">A1</span>
+                    <div>
+                        <h1>A1 Copilot</h1>
+                        <span t-if="available" class="is-ready"><i class="fa fa-circle" aria-hidden="true"/> Local services ready</span>
+                        <span t-else="" class="is-offline"><i class="fa fa-circle" aria-hidden="true"/> Local services unavailable</span>
+                    </div>
+                </div>
+                <div class="o_a1_copilot_header_actions">
+                    <button t-if="state.isOwner" type="button" class="btn btn-light" t-on-click="requestSync" t-att-disabled="state.busy" title="Queue read-only Armsoft synchronization">
+                        <i class="fa fa-refresh" aria-hidden="true"/>
+                    </button>
+                    <button type="button" class="btn btn-light" t-on-click="newConversation" t-att-disabled="state.busy" title="New conversation">
+                        <i class="fa fa-plus" aria-hidden="true"/>
+                    </button>
+                </div>
+            </header>
+
+            <div class="o_a1_copilot_toolbar">
+                <label for="a1-copilot-capability">Mode</label>
+                <select id="a1-copilot-capability" class="form-select" t-model="state.capability" t-att-disabled="state.busy">
+                    <option value="legal.answer">Armenian law and tax</option>
+                    <t t-if="state.isOwner">
+                        <option value="armsoft.sync_status">Armsoft synchronization status</option>
+                        <option value="armsoft.supplier_balances">Supplier payable balances</option>
+                        <option value="armsoft.trace_document">Document and item trace</option>
+                        <option value="armsoft.reconcile">Reconciliation gates</option>
+                        <option value="armsoft.unmapped_records">Unmapped records</option>
+                    </t>
+                </select>
+                <span t-if="state.status?.model_required === false" class="o_a1_copilot_model_state">Works with language models disabled</span>
+            </div>
+
+            <main class="o_a1_copilot_body">
+                <section class="o_a1_copilot_conversation" aria-label="Copilot conversation">
+                    <div class="o_a1_copilot_messages">
+                        <div t-if="!state.messages.length" class="o_a1_copilot_empty">
+                            <i class="fa fa-comments-o" aria-hidden="true"/>
+                            <strong>Conversation is empty</strong>
+                        </div>
+                        <article t-foreach="state.messages" t-as="message" t-key="message.id" t-attf-class="o_a1_copilot_message is-#{message.role}">
+                            <span class="o_a1_copilot_role"><t t-if="message.role === 'user'">You</t><t t-else="">A1</t></span>
+                            <p t-esc="message.content"/>
+                            <div t-if="message.citations?.length" class="o_a1_copilot_citations">
+                                <strong>Sources</strong>
+                                <a t-foreach="message.citations" t-as="citation" t-key="citation.source_url" t-att-href="citation.source_url" target="_blank" rel="noopener noreferrer" t-esc="citation.title"/>
+                            </div>
+                        </article>
+                        <div t-ref="messageEnd"/>
+                    </div>
+
+                    <div class="o_a1_copilot_composer">
+                        <textarea class="form-control" rows="3" t-model="state.input" t-att-placeholder="placeholder" t-att-disabled="state.busy || !available" t-on-keydown="onKeydown"/>
+                        <button type="button" class="btn btn-primary" t-on-click="send" t-att-disabled="state.busy || !available || (inputRequired &amp;&amp; !state.input.trim())" title="Send">
+                            <i class="fa fa-paper-plane" aria-hidden="true"/>
+                        </button>
+                    </div>
+                </section>
+
+                <aside class="o_a1_copilot_evidence" aria-label="Current evidence">
+                    <div class="o_a1_copilot_section_header">
+                        <h2>Current evidence</h2>
+                        <span>Bounded session view</span>
+                    </div>
+                    <pre t-if="state.lastDataText" t-esc="state.lastDataText"/>
+                    <div t-else="" class="o_a1_copilot_empty_evidence">Select an answer to inspect its sources and curated data.</div>
+                </aside>
+            </main>
+
+            <div t-if="state.busy" class="o_a1_copilot_busy" role="status">
+                <i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/>
+                <span>Working</span>
+            </div>
+        </div>
+    </t>
+</templates>

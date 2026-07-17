@@ -1,0 +1,350 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* a1_legacy_bridge
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-17 01:37+0000\n"
+"PO-Revision-Date: 2026-07-17 01:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: a1_legacy_bridge
+#: model:ir.model,name:a1_legacy_bridge.model_a1_legacy_staging_batch
+msgid "A1 Legacy ERP Staging Batch"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model,name:a1_legacy_bridge.model_a1_legacy_staging_record
+msgid "A1 Legacy ERP Staging Record"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__applied
+#: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_record__status__applied
+msgid "Applied"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid ""
+"Applied staging records are immutable except controlled status and notes "
+"changes."
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__batch_id
+msgid "Batch"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__create_uid
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__create_date
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Created through the A1 Legacy ERP MCP JSON-2 staging method."
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__display_name
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__draft
+msgid "Draft"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Each staged record must be a JSON object."
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__id
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__id
+msgid "ID"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,help:a1_legacy_bridge.field_a1_legacy_staging_batch__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,help:a1_legacy_bridge.field_a1_legacy_staging_batch__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__write_uid
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__write_date
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.ui.menu,name:a1_legacy_bridge.a1_legacy_bridge_root_menu
+msgid "Legacy ERP Bridge"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_form
+msgid "Legacy ERP Staging Batch"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.actions.act_window,name:a1_legacy_bridge.a1_legacy_staging_batch_action
+#: model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_tree
+msgid "Legacy ERP Staging Batches"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.actions.act_window,name:a1_legacy_bridge.a1_legacy_staging_record_action
+#: model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_record_tree
+msgid "Legacy ERP Staging Records"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Legacy ERP staging batch"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Legacy ERP staging: %(entity)s"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__name
+msgid "Name"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__notes
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__notes
+msgid "Notes"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,help:a1_legacy_bridge.field_a1_legacy_staging_batch__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,help:a1_legacy_bridge.field_a1_legacy_staging_batch__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid ""
+"Pass approved=true after local operator approval. No business records were "
+"changed."
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__payload_hash
+msgid "Payload Hash"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__payload_json
+msgid "Payload Json"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_form
+msgid "Preview"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__previewed
+#: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_record__status__previewed
+msgid "Previewed"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__record_ids
+msgid "Record"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__record_count
+msgid "Record Count"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_form
+msgid "Records"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Records must be a list."
+msgstr ""
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Refusing to stage more than 1,000 records in one batch."
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_form
+msgid "Reject"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__rejected
+#: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_record__status__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Rejected through JSON-2. %(reason)s"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__source_fragment
+msgid "Source Fragment"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__source_model
+msgid "Source Model"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__source_record_key
+msgid "Source Record Key"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__source_system
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__source_system
+msgid "Source System"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__staged
+#: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_record__status__staged
+msgid "Staged"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.ui.menu,name:a1_legacy_bridge.a1_legacy_staging_batch_menu
+msgid "Staging Batches"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.ui.menu,name:a1_legacy_bridge.a1_legacy_staging_record_menu
+msgid "Staging Records"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#. odoo-python
+#: code:addons/a1_legacy_bridge/models/staging_record.py:0
+msgid "Staging batch not found."
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__status
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__status
+msgid "Status"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__target_key
+msgid "Target Key"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__target_model
+msgid "Target Model"
+msgstr ""
+
+#. module: a1_legacy_bridge
+#: model:ir.model.constraint,message:a1_legacy_bridge.constraint_a1_legacy_staging_record_source_key_model_unique
+msgid "This exact legacy payload is already staged."
+msgstr ""

@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-ALLOWED_TRANSPORTS = {"stdio", "streamable_http"}
+ALLOWED_TRANSPORTS = {"stdio", "streamable_http", "unix_socket"}
 RISK_LEVELS = {"low", "medium", "high", "critical"}
 ACCOUNTING_MODELS = {"account.move", "account.move.line", "account.account", "account.journal", "account.tax"}
 
@@ -28,6 +28,8 @@ def validate(path: Path) -> list[str]:
             errors.append(f"{server_name}: unsupported transport_default {transport!r}")
         if server.get("http_bind_default") not in (None, "127.0.0.1", "localhost"):
             errors.append(f"{server_name}: http_bind_default must be localhost/private-reviewed")
+        if transport == "unix_socket" and server.get("network_exposed") is not False:
+            errors.append(f"{server_name}: unix_socket transport must declare network_exposed false")
         tools = server.get("tools")
         if not isinstance(tools, list) or not tools:
             errors.append(f"{server_name}: tools must be a non-empty array")
@@ -40,11 +42,22 @@ def validate(path: Path) -> list[str]:
             names.add(name)
             if tool.get("risk") not in RISK_LEVELS:
                 errors.append(f"{server_name}:{name}: invalid risk")
-            if tool.get("write") is True:
-                if not (tool.get("requires_env") or tool.get("requires_approval_gate") or tool.get("disabled_by_default")):
-                    errors.append(f"{server_name}:{name}: write tool must require env, approval gate, or disabled_by_default")
+            if tool.get("write") is True and not (
+                tool.get("requires_env")
+                or tool.get("requires_approval_gate")
+                or tool.get("disabled_by_default")
+            ):
+                errors.append(
+                    f"{server_name}:{name}: write tool must require env, approval gate, or disabled_by_default"
+                )
             if name == "legal.answer" and not tool.get("requires_citations"):
                 errors.append("legal.answer must require citations")
+            if name == "task.armsoft_sync" and not (
+                tool.get("owner_only")
+                and tool.get("explicit_confirmation")
+                and tool.get("enqueue_only")
+            ):
+                errors.append("task.armsoft_sync must be owner-only, confirmed, and enqueue-only")
             for model in tool.get("forbidden_models", []):
                 if model not in blocklist:
                     errors.append(f"{server_name}:{name}: forbidden model {model} not in blocklist")

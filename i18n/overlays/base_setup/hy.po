@@ -1,0 +1,725 @@
+# Armenian translation overlay for the exact A1 Suite installed graph.
+# Module: base_setup
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: hy_AM\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-A1-Module: base_setup\n"
+"X-A1-Source-POT-SHA256: 12e2f1abbd91b33cc6f9ae414cd57121cab4d9c97da6e0058542fadb24d476c2\n"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "<span class=\"fa fa-lg fa-users\" aria-label=\"Number of active users\"/>"
+msgstr "<span class=\"fa fa-lg fa-users\" aria-label=\"Number of active users\"/>"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "<span class=\"o_form_label\" invisible=\"active_user_count &gt; 1\">\n                                        Active User\n                                    </span>\n                                    <span class=\"o_form_label\" invisible=\"active_user_count &lt;= 1\">\n                                        Active Users\n                                    </span>"
+msgstr "<span class=\"o_form_label\" invisible=\"active_user_count &gt; 1\">\n                                        Ակտիվ օգտատեր\n                                    </span>\n                                    <span class=\"o_form_label\" invisible=\"active_user_count &lt;= 1\">\n                                        Ակտիվ օգտատերներ\n                                    </span>"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "<span class=\"o_form_label\" invisible=\"company_count &gt; 1\">\n                                        Company\n                                    </span>\n                                    <span class=\"o_form_label\" invisible=\"company_count &lt;= 1\">\n                                        Companies\n                                    </span>\n                                    <br/>"
+msgstr "<span class=\"o_form_label\" invisible=\"company_count &gt; 1\">\n                                        Ընկերություն\n                                    </span>\n                                    <span class=\"o_form_label\" invisible=\"company_count &lt;= 1\">\n                                        Ընկերություններ\n                                    </span>\n                                    <br/>"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "<span class=\"o_form_label\" invisible=\"language_count &gt; 1\">\n                                            Language\n                                        </span>\n                                        <span class=\"o_form_label\" invisible=\"language_count &lt;= 1\">\n                                            Languages\n                                        </span>"
+msgstr "<span class=\"o_form_label\" invisible=\"language_count &gt; 1\">\n                                            Լեզու\n                                        </span>\n                                        <span class=\"o_form_label\" invisible=\"language_count &lt;= 1\">\n                                            Լեզուներ\n                                        </span>"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "<strong>Save</strong> this page and come back here to choose your Geo Provider."
+msgstr "<strong>Պահպանել</strong> այս էջը և վերադառնալ այստեղ՝ Ձեր Geo Provider-ն ընտրելու համար:"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "<strong>Save</strong> this page and come back here to set up Cloudflare turnstile."
+msgstr "<strong>Պահպանել</strong> այս էջը և վերադառնալ այստեղ՝ Cloudflare turnstile-ը կարգավորելու համար:"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "<strong>Save</strong> this page and come back here to set up Google Places API key"
+msgstr "<strong>Պահպանել</strong> այս էջը և վերադառնալ այստեղ՝ Google Places API բանալին կարգավորելու համար"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "<strong>Save</strong> this page and come back here to set up reCaptcha."
+msgstr "<strong>Պահպանել</strong> այս էջը և վերադառնալ այստեղ՝ reCaptcha-ն կարգավորելու համար:"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "<strong>Save</strong> this page and come back here to set up the feature."
+msgstr "<strong>Պահպանել</strong> այս էջը և վերադառնալ այստեղ՝ առանձնահատկությունը կարգավորելու համար:"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "API Keys"
+msgstr "այս էջը և վերադառնալ այստեղ՝ առանձնահատկությունը կարգավորելու համար:"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "API Keys allow your users to access Odoo with external tools when multi-factor authentication is enabled."
+msgstr "API բանալիներ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "About"
+msgstr "API բանալիները թույլ են տալիս Ձեր օգտատերերին մուտք գործել Odoo դեպի արտաքին գործիքներ, երբ միակցված է բազմագործոն նույնականացումը:"
+
+#. module: base_setup
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/base_setup/controllers/main.py:0
+msgid "Access Denied"
+msgstr "Մասին"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Add Languages"
+msgstr "Հասանելիությունը մերժված է"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Add fun feedback and motivate your employees"
+msgstr "Ավելացնել լեզուներ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_mail_plugin
+msgid "Allow integration with the mail plugins"
+msgstr "Ավելացրեք հետաքրքիր արձագանքներ և ոգեշնչեք Ձեր աշխատակիցներին"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_google_calendar
+msgid "Allow the users to synchronize their calendar  with Google Calendar"
+msgstr "Թույլ տվեք օգտատերերին համաժամացնել իրենց օրացույցը Google Calendar-ի հետ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_microsoft_calendar
+msgid "Allow the users to synchronize their calendar with Outlook Calendar"
+msgstr "Թույլ տվեք օգտատերերին համաժամացնել իրենց օրացույցը Outlook Calendar-ի հետ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_base_import model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Allow users to import data from CSV/XLS/XLSX/ODS files"
+msgstr "Թույլ տվեք օգտատերերին ներմուծել տվյալներ CSV/XLS/XLSX/ODS ֆայլերից"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:base_setup.field_res_config_settings__group_multi_currency
+msgid "Allows to work in a multi currency environment"
+msgstr "Հնարավորություն է ընձեռում աշխատել բազմաարժույթ միջավայրում"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Autocomplete partner addresses with Google Places"
+msgstr "Թույլ է տալիս աշխատել բազմաարժույթ միջավայրում"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Automatically enrich your contact base with company data"
+msgstr "Ավտոմատ հարստացրեք Ձեր կոնտակտների բազան ընկերության տվյալներով"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "By default, new users get highest access rights for all installed apps. If unchecked, new users will only have basic employee access."
+msgstr "Ավտոմատ հարստացրեք Ձեր կապերի բազան ընկերությունների տվյալներով"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Choose the layout of your documents"
+msgstr "Ըստ սահմանման՝ նոր օգտատերերը ստանում են բոլոր տեղադրված հավելվածների առավելագույն մուտքի իրավունքներ։ Եթե այս տարբերակը հանված է, նոր օգտատերերը կունենան միայն հիմնական աշխատակցի մուտք:"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_website_cf_turnstile
+msgid "Cloudflare Turnstile"
+msgstr "Cloudflare Turnstile"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Companies"
+msgstr "Ընտրեք Ձեր փաստաթղթերի դասավորությունը"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__company_id
+msgid "Company"
+msgstr "Ընկերություն"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__company_country_code
+msgid "Company Country Code"
+msgstr "Ընկերության երկրի կոդ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__company_informations
+msgid "Company Informations"
+msgstr "Ընկերության տվյալներ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__company_name
+msgid "Company Name"
+msgstr "Ընկերության անվանում"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Configure Document Layout"
+msgstr "Փաստաթղթի դասավորությունը կարգավորել"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Configure company rules to automatically create SO/PO when one of your company sells/buys to another of your company."
+msgstr "Կարգավորեք ընկերության կանոնները SO/PO ավտոմատ ստեղծման համար, երբ ձեր ընկերություններից մեկը վաճառում է/գնում է մյուսին:"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Contacts"
+msgstr "Կապեր"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__company_country_group_codes
+msgid "Country Group Codes"
+msgstr "Երկրի խմբերի կոդեր"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Create corresponding in/out orders and bills when you sell/buy between your companies"
+msgstr "Ստեղծեք համապատասխան ներմուծված/արտահանված պատվերներ և հաշիվներ, երբ վաճառում եք/գնում եք ձեր ընկերությունների միջև"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__report_footer
+msgid "Custom Report Footer"
+msgstr "Հաշվետվության ստորագրահատվածի անհատականացում"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Default Access Rights"
+msgstr "Բնականոն մուտքի իրավունքներ"
+
+#. module: base_setup
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/base_setup/models/res_config_settings.py:0
+msgid "Default access for new users"
+msgstr "Նոր օգտատերերի բնականոն մուտքը"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_kpi_provider__display_name
+msgid "Display Name"
+msgstr "Ցուցադրվող անվանում"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Document Layout"
+msgstr "Փաստաթղթի դասավորություն"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__external_report_layout_id
+msgid "Document Template"
+msgstr "Փաստաթղթի նախագիծ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Edit Layout"
+msgstr "Խմբագրել դասավորությունը"
+
+#. module: base_setup
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/base_setup/models/res_config_settings.py:0
+msgid "Edit new user default group"
+msgstr "Խմբագրել նոր օգտատերի բնականոն խումբը"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Enable the profiling tool. Profiling may impact performance while being active."
+msgstr "Միացրեք պրոֆիլավորման գործիքը: Պրոֆիլավորումը կարող է ազդել արտադրողականության վրա, երբ այն ակտիվ է:"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Find free high-resolution images from Unsplash"
+msgstr "Գտեք ազատ բարձր լուծաչափով նկարներ Unsplash-ից"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:base_setup.field_res_config_settings__report_footer
+msgid "Footer text displayed at the bottom of all reports."
+msgstr "Տեքստ ստորագրահատվածում, որը ցուցադրվում է բոլոր հաշվետվությունների ստորին մասում:"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.ui.menu,name:base_setup.menu_config model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "General Settings"
+msgstr "ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_base_geolocalize
+msgid "GeoLocalize"
+msgstr "Աշխարհագրական դիրքի որոշում"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Geolocate your partners"
+msgstr "Ձեր գործընկերներին աշխարհագրորեն տեղակայել"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Geolocation"
+msgstr "Աշխարհագրական տեղադրում"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_google_address_autocomplete
+msgid "Google Address Autocomplete"
+msgstr "Google հասցեների ավտոլրացում"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_kpi_provider__id
+msgid "ID"
+msgstr "Նույնացուցիչ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Import & Export"
+msgstr "Ներմուծում & Արտահանում"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Integrate with mail client plugins"
+msgstr "Ինտեգրվել էլ. նամակի հավելվածների հետ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Integrations"
+msgstr "Ինտեգրումներ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Inter-Company Transactions"
+msgstr "Ընկերությունների միջև գործարքներ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__is_root_company
+msgid "Is Root Company"
+msgstr "Հիմնական ընկերություն է"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model,name:base_setup.model_kpi_provider
+msgid "KPI Provider"
+msgstr "KPI մատակարար"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_auth_ldap model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "LDAP Authentication"
+msgstr "LDAP հավաստագրում"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Languages"
+msgstr "Լեզուներ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Layout"
+msgstr "Դասավորություն"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Mail Plugin"
+msgstr "Էլ. նամակների հավելված"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Manage API Keys"
+msgstr "Կառավարել API բանալիները"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Manage Companies"
+msgstr "Կառավարել ընկերությունները"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_account_inter_company_rules
+msgid "Manage Inter Company"
+msgstr "Կառավարել ընկերությունների միջև գործարքները"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Manage Languages"
+msgstr "Լեզուներ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Manage Users"
+msgstr "Օգտատերեր"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__group_multi_currency
+msgid "Multi-Currencies"
+msgstr "Բազմաբանկային համակարգ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__active_user_count
+msgid "Number of Active Users"
+msgstr "Ակտիվ օգտատերերի թիվը"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__company_count
+msgid "Number of Companies"
+msgstr "Ընկերությունների թիվը"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__language_count
+msgid "Number of Languages"
+msgstr "Լեզուների թիվը"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "OAuth Authentication"
+msgstr "OAuth մուտք"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Odoo"
+msgstr "Odoo"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_partner_autocomplete
+msgid "Partner Autocomplete"
+msgstr "Մասնակցի ավտոմատ լրացում"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Performance"
+msgstr "Արդյունավետություն"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Permissions"
+msgstr "Իրավունքներ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_voip
+msgid "Phone"
+msgstr "Հեռախոս"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Preview Document"
+msgstr "Փաստաթղթի նախադիտում"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__profiling_enabled_until
+msgid "Profiling enabled until"
+msgstr "Պրոֆիլավորումը ակտիվ է մինչև"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Progressive Web App"
+msgstr "Զարգացող վեբ հավելված"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Protect your forms from spam and abuse."
+msgstr "Պաշտպանեք ձեր բջիջները սպամից և չարաշահումներից։"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Protect your forms with CF Turnstile."
+msgstr "Պաշտպանեք ձեր բջիջները CF Turnstile-ով։"
+
+#. module: base_setup
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/base_setup/static/src/views/module_views.xml:0
+msgid "Reset Updating States"
+msgstr "Վերականգնել թարմացման վիճակները"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_sms
+msgid "SMS"
+msgstr "SMS"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Send SMS"
+msgstr "Ուղարկել SMS"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Send texts to your contacts"
+msgstr "Ուղարկել տեքստային հաղորդագրություններ ձեր կոնտակտներին"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Set custom access rights for new users"
+msgstr "Սահմանեք ցանկացած մուտքի իրավունքներ նոր օգտատերերի համար"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.actions.act_window,name:base_setup.action_general_configuration
+msgid "Settings"
+msgstr "Կարգավորումներ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__show_effect
+msgid "Show Effect"
+msgstr "Ցույց տալ էֆեկտը"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:base_setup.field_res_config_settings__company_country_code
+msgid "The ISO country code in two chars. \nYou can use this field for quick search."
+msgstr "ISO երկրի կոդը երկու նշանով։ \nԱյս դաշտը կարող եք օգտագործել արագ որոնման համար։"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "This name will be used for the application when Odoo is installed through the browser."
+msgstr "Այս անունը կօգտագործվի հավելվածի համար, երբ Odoo-ն տեղադրվում է բրաուզերի միջոցով։"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_web_unsplash
+msgid "Unsplash Image Library"
+msgstr "Unsplash պատկերների գրադարան"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Update Info"
+msgstr "Թարմացնել տեղեկատվությունը"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Use LDAP credentials to log in"
+msgstr "Օգտագործել LDAP հավաստագրերը մուտք գործելու համար"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Use external accounts to log in (Google, Facebook, etc.)"
+msgstr "Օգտագործել արտաքին հաշիվներ մուտք գործելու համար (Google, Facebook և այլն)"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_auth_oauth
+msgid "Use external authentication providers (OAuth)"
+msgstr "Լեզուներ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Users"
+msgstr "Օգտատերեր"
+
+#. module: base_setup
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/base_setup/models/res_config_settings.py:0
+msgid "VAT"
+msgstr "ԱԱՀ"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "When populating your address book, Odoo provides a list of matching companies. When selecting one item, the company data and logo are auto-filled."
+msgstr "Ձեր հասցեների գրքույկը լրացնելիս Odoo-ն առաջարկում է համապատասխան ընկերությունների ցանկ։ Ընտրության դեպքում ընկերության տվյալները և լոգոն ավտոմատ կերպով լրացվում են։"
+
+#. module: base_setup
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/base_setup/models/res_users.py:0
+msgid "You have to install the Discuss application to use this feature."
+msgstr "Այս հնարավորությունը օգտագործելու համար անհրաժեշտ է տեղադրել Discuss հավելվածը։"
+
+#. module: base_setup
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:base_setup.field_res_config_settings__module_google_recaptcha
+msgid "reCAPTCHA"
+msgstr "reCAPTCHA"

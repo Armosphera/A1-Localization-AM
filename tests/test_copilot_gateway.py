@@ -1,0 +1,308 @@
+"""Security and deterministic-routing tests for the Community copilot gateway."""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SERVICE_ROOT = ROOT / "services" / "a1_copilot_gateway"
+sys.path.insert(0, str(SERVICE_ROOT))
+
+from a1_copilot_gateway import (  # noqa: E402
+    AuthorizationError,
+    ContractError,
+    CopilotService,
+    GatewayDispatcher,
+    RuntimePolicy,
+)
+from a1_copilot_gateway.audit import AuditEvent  # noqa: E402
+
+from scripts.validate_translations import parse_po  # noqa: E402
+
+
+class MemoryAudit:
+    def __init__(self) -> None:
+        self.events: list[AuditEvent] = []
+
+    def append(self, event: AuditEvent) -> None:
+        self.events.append(event)
+
+
+class LegalFixture:
+    available = True
+
+    def answer(self, question: str):
+        return {
+            "refusal": False,
+            "conclusion": "Grounded Armenian legal answer",
+            "basis": ["Official source excerpt"],
+            "citations": [
+                {
+                    "title": "Official act",
+                    "source_url": "https://www.arlis.am/example",
+                    "authority": "ARLIS",
+                    "status": "active",
+                }
+            ],
+            "question_length": len(question),
+        }
+
+
+class ArmsoftFixture:
+    available = True
+
+    def __init__(self) -> None:
+        self.calls = []
+
+    def call(self, action, payload, *, actor_id, company_id):
+        self.calls.append((action, payload, actor_id, company_id))
+        if action == "sync_now":
+            return {
+                "request_id": "sync-request-001",
+                "queued": True,
+                "created": True,
+                "bulk_fetch_started_inline": False,
+            }
+        return {"action": action, "records": [], "passed": True}
+
+
+@pytest.fixture
+def runtime():
+    audit = MemoryAudit()
+    armsoft = ArmsoftFixture()
+    policy = RuntimePolicy(
+        allowed_company_ids=frozenset({7}),
+        allowed_user_ids=frozenset({23, 24}),
+        owner_user_ids=frozenset({23}),
+        peer_uids=frozenset({501}),
+        enabled_channels=frozenset({"odoo", "telegram"}),
+    )
+    service = CopilotService(
+        policy=policy,
+        legal=LegalFixture(),
+        armsoft=armsoft,
+        audit=audit,
+    )
+    return service, armsoft, audit
+
+
+def request(**overrides):
+    payload = {
+        "request_id": "request-001",
+        "actor_id": 23,
+        "company_id": 7,
+        "role": "owner",
+        "channel": "odoo",
+        "capability": "copilot.status",
+        "payload": {},
+        "peer_uid": 501,
+    }
+    payload.update(overrides)
+    return payload
+
+
+def test_model_off_status_and_citation_first_legal_answer(runtime):
+    service, _, audit = runtime
+    status = service.handle(**request())
+    legal = service.handle(
+        **request(
+            request_id="request-legal-001",
+            role="viewer",
+            actor_id=24,
+            capability="legal.answer",
+            payload={"question": "What does Armenian tax law require?"},
+        )
+    )
+
+    assert status["data"]["model_required"] is False
+    assert status["model_used"] is False
+    assert legal["citations"][0]["authority"] == "ARLIS"
+    assert len(audit.events) == 2
+    assert all(event.outcome == "allowed" for event in audit.events)
+
+
+def test_legal_answer_without_citations_is_rejected(runtime):
+    service, _, audit = runtime
+    service.legal.answer = lambda question: {  # type: ignore[method-assign]
+        "refusal": False,
+        "conclusion": question,
+        "citations": [],
+    }
+    with pytest.raises(ContractError, match="no citations"):
+        service.handle(
+            **request(
+                request_id="request-legal-002",
+                capability="legal.answer",
+                payload={"question": "Give a grounded answer"},
+            )
+        )
+    assert audit.events[-1].outcome == "denied"
+
+
+@pytest.mark.parametrize(
+    "override",
+    [
+        {"company_id": 8},
+        {"actor_id": 25},
+        {"peer_uid": 502},
+        {"channel": "whatsapp"},
+        {"role": "owner", "actor_id": 24},
+    ],
+)
+def test_company_user_peer_channel_and_owner_boundaries_fail_closed(runtime, override):
+    service, _, audit = runtime
+    with pytest.raises(AuthorizationError):
+        service.handle(**request(request_id="request-denied-001", **override))
+    assert audit.events[-1].outcome == "denied"
+
+
+def test_armsoft_queries_are_owner_only_and_bounded(runtime):
+    service, armsoft, _ = runtime
+    result = service.handle(
+        **request(
+            request_id="request-armsoft-001",
+            capability="armsoft.trace_document",
+            payload={"document_number": "B8030260210", "limit": 50, "locale": "hy_AM"},
+        )
+    )
+    assert result["data"]["action"] == "trace_document"
+    assert armsoft.calls[-1][1] == {
+        "document_number": "B8030260210",
+        "limit": 50,
+        "locale": "hy_AM",
+    }
+
+    with pytest.raises(AuthorizationError, match="owner"):
+        service.handle(
+            **request(
+                request_id="request-armsoft-002",
+                actor_id=24,
+                role="viewer",
+                capability="armsoft.sync_status",
+            )
+        )
+    with pytest.raises(ContractError, match="limit"):
+        service.handle(
+            **request(
+                request_id="request-armsoft-003",
+                capability="armsoft.unmapped_records",
+                payload={"limit": 201},
+            )
+        )
+
+
+def test_sync_task_requires_owner_confirmation_and_only_enqueues(runtime):
+    service, armsoft, _ = runtime
+    with pytest.raises(ContractError, match="confirmation"):
+        service.handle(
+            **request(
+                request_id="request-sync-001",
+                capability="task.armsoft_sync",
+                payload={"confirm": False, "idempotency_key": "daily-2026-07-17"},
+            )
+        )
+    result = service.handle(
+        **request(
+            request_id="request-sync-002",
+            capability="task.armsoft_sync",
+            payload={"confirm": True, "idempotency_key": "daily-2026-07-17"},
+        )
+    )
+    assert result["data"]["queued"] is True
+    assert result["data"]["bulk_fetch_started_inline"] is False
+    assert armsoft.calls[-1][0] == "sync_now"
+
+
+@pytest.mark.parametrize(
+    "sensitive",
+    [
+        "mail me at owner@example.am",
+        "account 1234 5678 9012 3456",
+        "my password is enclosed",
+    ],
+)
+def test_external_channels_reject_sensitive_prompt_content(runtime, sensitive):
+    service, _, audit = runtime
+    with pytest.raises(AuthorizationError, match="sensitive"):
+        service.handle(
+            **request(
+                request_id="request-telegram-001",
+                actor_id=24,
+                role="viewer",
+                channel="telegram",
+                capability="legal.answer",
+                payload={"question": f"Please explain {sensitive}"},
+            )
+        )
+    assert audit.events[-1].reason_code == "AuthorizationError"
+
+
+def test_audit_contains_hashes_and_no_prompt_or_result_values(runtime):
+    service, _, audit = runtime
+    prompt = "Explain the official Armenian tax rule"
+    service.handle(
+        **request(
+            request_id="request-audit-001",
+            capability="legal.answer",
+            payload={"question": prompt},
+        )
+    )
+    serialized = json.dumps(audit.events[-1].materialize(), sort_keys=True)
+    assert prompt not in serialized
+    assert "Grounded Armenian legal answer" not in serialized
+    assert len(audit.events[-1].request_sha256) == 64
+    assert len(audit.events[-1].result_sha256) == 64
+
+
+def test_gateway_dispatcher_rejects_shape_drift_and_duplicate_context(runtime):
+    service, _, _ = runtime
+    dispatcher = GatewayDispatcher(service)
+    envelope = {
+        "protocol_version": 1,
+        "request_id": "gateway-001",
+        "actor_id": 23,
+        "company_id": 7,
+        "role": "owner",
+        "channel": "odoo",
+        "capability": "copilot.status",
+        "payload": {},
+    }
+    result = dispatcher.dispatch(envelope, peer=501)
+    assert result["data"]["model_used"] is False
+    with pytest.raises(ContractError, match="shape"):
+        dispatcher.dispatch({**envelope, "unexpected": True}, peer=501)
+    with pytest.raises(ContractError, match="context"):
+        dispatcher.dispatch({**envelope, "actor_id": True}, peer=501)
+
+
+def test_runtime_policy_requires_explicit_identity_sets_and_defaults_to_odoo_only():
+    env = {
+        "A1_COPILOT_ALLOWED_COMPANY_IDS": "7",
+        "A1_COPILOT_ALLOWED_USER_IDS": "23,24",
+        "A1_COPILOT_OWNER_USER_IDS": "23",
+        "A1_COPILOT_PEER_UIDS": str(os.getuid()),
+    }
+    policy = RuntimePolicy.from_env(env)
+    assert policy.enabled_channels == frozenset({"odoo"})
+    with pytest.raises(ContractError, match="must not be empty"):
+        RuntimePolicy.from_env({**env, "A1_COPILOT_OWNER_USER_IDS": ""})
+    with pytest.raises(ContractError, match="unsupported"):
+        RuntimePolicy.from_env({**env, "A1_COPILOT_ENABLED_CHANNELS": "odoo,email"})
+
+
+def test_copilot_catalogs_cover_the_exact_source_graph_without_drafts():
+    i18n_root = ROOT / "addons_a1" / "a1_suite_copilot" / "i18n"
+    source_entries = parse_po(i18n_root / "a1_suite_copilot.pot")
+    source_msgids = {entry.msgid for entry in source_entries}
+
+    assert source_msgids
+    for locale in ("hy", "ru"):
+        entries = parse_po(i18n_root / f"{locale}.po")
+        assert {entry.msgid for entry in entries} == source_msgids
+        assert all(entry.msgstr.strip() for entry in entries)
+        assert not any(entry.fuzzy for entry in entries)

@@ -1,0 +1,294 @@
+"""Owner-only control-plane tests for the Armsoft mirror MCP core."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import socket
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MIRROR_ROOT = ROOT / "connectors" / "a1_armsoft_mirror"
+SERVICE_ROOT = ROOT / "services" / "a1_armsoft_mcp"
+sys.path.insert(0, str(MIRROR_ROOT))
+sys.path.insert(0, str(SERVICE_ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
+
+from a1_armsoft_mcp import ArmsoftMirrorService, RequestDenied, RuntimePolicy  # noqa: E402
+from a1_armsoft_mcp.gateway import GatewayDispatcher, _peer_uid  # noqa: E402
+from a1_armsoft_mcp.labels import DisplayLabelCatalog  # noqa: E402
+from a1_armsoft_mirror import MirrorContract, MirrorRepository, SyncEngine  # noqa: E402
+from a1_armsoft_mirror.errors import AuthorizationError, ContractError  # noqa: E402
+from test_armsoft_mirror import PURCHASE_ISN, make_bundle  # noqa: E402
+
+
+class TestArmsoftMcp(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="a1-armsoft-mcp-")
+        root = Path(self.temp.name)
+        os.chmod(root, 0o700)
+        self.repository = MirrorRepository(root / "mirror.sqlite3")
+        self.contract = MirrorContract.load()
+        self.result = SyncEngine(self.repository, self.contract).sync(make_bundle(self.contract))
+        self.policy = RuntimePolicy(
+            actor="owner-001",
+            role="armsoft_owner",
+            profile_id="synthetic-profile",
+            allowed_profiles=frozenset({"synthetic-profile"}),
+            mirror_database=root / "mirror.sqlite3",
+            odoo_company_id=7,
+            odoo_owner_user_ids=frozenset({23}),
+            odoo_peer_uid=501,
+        )
+        self.service = ArmsoftMirrorService(policy=self.policy, repository=self.repository)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_mcp_server_exposes_bounded_supplier_query_and_trace_tools(self):
+        server_source = (SERVICE_ROOT / "a1_armsoft_mcp" / "server.py").read_text(
+            encoding="utf-8"
+        )
+        observed = set(re.findall(r'@server\.tool\(name="([^"]+)"', server_source))
+
+        self.assertEqual(
+            observed,
+            {
+                "a1.armsoft.reconcile",
+                "a1.armsoft.supplier_balances",
+                "a1.armsoft.sync_now",
+                "a1.armsoft.sync_status",
+                "a1.armsoft.trace_document",
+                "a1.armsoft.trace_supplier",
+                "a1.armsoft.unmapped_records",
+            },
+        )
+        self.assertIn("return active.supplier_balances(", server_source)
+        self.assertIn("return active.trace_supplier(", server_source)
+
+    def test_owner_can_query_status_trace_reconciliation_and_unmapped(self):
+        status = self.service.sync_status()
+        trace = self.service.trace_document(source_isn=PURCHASE_ISN, limit=100)
+        payable = self.repository.supplier_balances("synthetic-profile")[0]
+        supplier_trace = self.service.trace_supplier(
+            partner_key="partner:200",
+            balance_key=payable["entity_key"],
+            limit=100,
+        )
+        reconciliation = self.service.reconcile(run_id=self.result.run_id)
+        unmapped = self.service.unmapped_records(limit=100)
+
+        self.assertEqual(status["tool"], "a1.armsoft.sync_status")
+        self.assertEqual(status["latest_publication"]["run_id"], self.result.run_id)
+        self.assertEqual(status["cursor_count"], 17)
+        self.assertTrue(status["latest_reconciliation"]["passed"])
+        self.assertTrue(all("cursor_token" not in cursor for cursor in status["cursors"]))
+        self.assertFalse(trace["amount_only_link_used"])
+        self.assertEqual(supplier_trace["balance_key"], payable["entity_key"])
+        self.assertTrue(reconciliation["passed"])
+        self.assertEqual(unmapped["run_id"], self.result.run_id)
+        self.assertNotIn("raw_values", str(trace))
+
+    def test_sync_now_requires_confirmation_and_only_enqueues_idempotently(self):
+        with self.assertRaises(RequestDenied):
+            self.service.sync_now(confirm=False, idempotency_key="daily-2026-07-15")
+
+        first = self.service.sync_now(confirm=True, idempotency_key="daily-2026-07-15")
+        replay = self.service.sync_now(confirm=True, idempotency_key="daily-2026-07-15")
+
+        self.assertTrue(first["queued"])
+        self.assertTrue(first["created"])
+        self.assertFalse(first["bulk_fetch_started_inline"])
+        self.assertFalse(first["approval_performed"])
+        self.assertEqual(first["request_id"], replay["request_id"])
+        self.assertFalse(replay["created"])
+
+    def test_runtime_policy_denies_non_owner_network_and_cross_profile(self):
+        base = {
+            "A1_MCP_ACTOR": "owner-001",
+            "A1_MCP_ROLE": "armsoft_owner",
+            "A1_ARMSOFT_PROFILE": "synthetic-profile",
+            "A1_ARMSOFT_ALLOWED_PROFILES": "synthetic-profile",
+            "A1_ARMSOFT_MIRROR_DB": str(self.policy.mirror_database),
+            "A1_MCP_TRANSPORT": "stdio",
+            "A1_ARMSOFT_ODOO_COMPANY_ID": "7",
+            "A1_ARMSOFT_ODOO_OWNER_USER_IDS": "23",
+            "A1_ARMSOFT_ODOO_PEER_UID": "501",
+        }
+        valid = RuntimePolicy.from_env(base)
+        self.assertEqual(valid.profile_id, "synthetic-profile")
+
+        with self.assertRaises(AuthorizationError):
+            RuntimePolicy.from_env({**base, "A1_MCP_ROLE": "viewer"})
+        with self.assertRaises(AuthorizationError):
+            RuntimePolicy.from_env({**base, "A1_ARMSOFT_ALLOWED_PROFILES": "other-profile"})
+        with self.assertRaises(ContractError):
+            RuntimePolicy.from_env({**base, "A1_MCP_NETWORK_EXPOSED": "true"})
+        with self.assertRaises(ContractError):
+            RuntimePolicy.from_env({**base, "A1_ARMSOFT_WRITE_ENABLED": "true"})
+        with self.assertRaises(ContractError):
+            RuntimePolicy.from_env({key: value for key, value in base.items() if key != "A1_ARMSOFT_ODOO_PEER_UID"})
+
+    def test_gateway_reads_kernel_authenticated_peer_uid(self):
+        left, right = socket.socketpair()
+        try:
+            self.assertEqual(_peer_uid(left), os.getuid())
+        finally:
+            left.close()
+            right.close()
+
+    def test_gateway_binds_company_and_odoo_actor_and_rejects_cross_company(self):
+        dispatcher = GatewayDispatcher(self.service)
+        request = {
+            "protocol_version": 1,
+            "request_id": "gateway-request-001",
+            "action": "trace_document",
+            "actor_id": 23,
+            "company_id": 7,
+            "payload": {"source_isn": PURCHASE_ISN, "limit": 20},
+        }
+
+        result = dispatcher.dispatch(request, peer_uid=501)
+        payable = self.repository.supplier_balances("synthetic-profile")[0]
+        supplier_result = dispatcher.dispatch(
+            {
+                **request,
+                "request_id": "gateway-request-balance-001",
+                "action": "trace_supplier",
+                "payload": {
+                    "partner_key": "partner:200",
+                    "balance_key": payable["entity_key"],
+                    "limit": 20,
+                },
+            },
+            peer_uid=501,
+        )
+
+        self.assertTrue(result["ok"])
+        self.assertFalse(result["result"]["amount_only_link_used"])
+        self.assertEqual(supplier_result["result"]["balance_key"], payable["entity_key"])
+        with self.assertRaises(AuthorizationError):
+            dispatcher.dispatch(
+                {**request, "request_id": "gateway-request-002", "company_id": 8},
+                peer_uid=501,
+            )
+        with self.assertRaises(AuthorizationError):
+            dispatcher.dispatch(
+                {**request, "request_id": "gateway-request-003", "actor_id": 24},
+                peer_uid=501,
+            )
+        with self.assertRaises(AuthorizationError):
+            dispatcher.dispatch(
+                {**request, "request_id": "gateway-request-004"},
+                peer_uid=502,
+            )
+        with self.repository._connect() as connection:
+            gateway_audit = connection.execute(
+                "SELECT actor, action, outcome FROM audit_events "
+                "WHERE action='a1.armsoft.gateway.trace_document' ORDER BY occurred_at, rowid"
+            ).fetchall()
+        self.assertIn(
+            ("odoo-user-23", "allowed"),
+            {(row["actor"], row["outcome"]) for row in gateway_audit},
+        )
+        self.assertIn(
+            ("odoo-user-24", "denied"),
+            {(row["actor"], row["outcome"]) for row in gateway_audit},
+        )
+
+    def test_audit_is_append_only_and_value_redacted(self):
+        self.service.trace_document(source_isn=PURCHASE_ISN, limit=20)
+        with self.repository._connect() as connection:
+            audit = connection.execute("SELECT * FROM audit_events ORDER BY occurred_at").fetchall()
+        self.assertEqual(len(audit), 1)
+        self.assertEqual(audit[0]["action"], "a1.armsoft.trace_document")
+        self.assertNotIn("Synthetic supplier", str(dict(audit[0])))
+        self.assertNotIn("SYN-001", str(dict(audit[0])))
+        with self.assertRaises(Exception):
+            with self.repository._connect() as connection:
+                connection.execute("UPDATE audit_events SET outcome='changed'")
+
+    def test_unexpected_service_failure_is_denied_and_audited_without_values(self):
+        with mock.patch.object(
+            self.repository,
+            "trace_document",
+            side_effect=RuntimeError("sensitive source value"),
+        ):
+            with self.assertRaises(RuntimeError):
+                self.service.trace_document(document_number="SYN-001", limit=20)
+        with self.repository._connect() as connection:
+            audit = connection.execute(
+                "SELECT * FROM audit_events WHERE action='a1.armsoft.trace_document'"
+            ).fetchall()
+        self.assertEqual(len(audit), 1)
+        self.assertEqual(audit[0]["outcome"], "denied")
+        self.assertEqual(audit[0]["reason_code"], "RuntimeError")
+        self.assertNotIn("sensitive source value", str(dict(audit[0])))
+
+    def test_hash_bound_display_labels_enrich_reads_without_changing_source_values(self):
+        entities = self.repository.current_entities("synthetic-profile")
+        material = next(item for item in entities if item["entity_type"] == "material")
+        source_material_name = material["payload"]["name"]
+        partner = next(item for item in entities if item["entity_type"] == "partner")
+        unit = next(item for item in entities if item["entity_type"] == "unit")
+        path = Path(self.temp.name) / "display-labels.json"
+        path.write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "profile_id": "synthetic-profile",
+                    "approval_sha256": "a" * 64,
+                    "labels": [
+                        {
+                            "entity_type": item["entity_type"],
+                            "entity_key": item["entity_key"],
+                            "source_content_sha256": item["content_sha256"],
+                            "locale": "en_US",
+                            "label": label,
+                        }
+                        for item, label in (
+                            (material, "Localized item"),
+                            (partner, "Localized supplier"),
+                            (unit, "box"),
+                        )
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        os.chmod(path, 0o600)
+        labels = DisplayLabelCatalog.load(path, profile_id="synthetic-profile")
+        service = ArmsoftMirrorService(
+            policy=self.policy,
+            repository=self.repository,
+            labels=labels,
+        )
+
+        trace = service.trace_document(
+            source_isn=PURCHASE_ISN,
+            limit=100,
+            locale="en_US",
+        )
+        balances = service.supplier_balances(limit=100, locale="en_US")
+        line = next(item for item in trace["records"] if item["entity_type"] == "invoice_line")
+        raw_material = next(item for item in trace["records"] if item["entity_type"] == "material")
+
+        self.assertEqual(line["item_display_label"], "Localized item")
+        self.assertEqual(line["unit_display_label"], "box")
+        self.assertEqual(raw_material["display_label"], "Localized item")
+        self.assertEqual(raw_material["payload"]["name"], source_material_name)
+        self.assertTrue(trace["source_values_unchanged"])
+        self.assertIn(
+            "Localized supplier",
+            {item.get("partner_display_label") for item in balances["records"]},
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

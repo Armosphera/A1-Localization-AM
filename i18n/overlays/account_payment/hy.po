@@ -1,0 +1,881 @@
+# Armenian translation overlay for the exact A1 Suite installed graph.
+# Module: account_payment
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: hy_AM\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-A1-Module: account_payment\n"
+"X-A1-Source-POT-SHA256: 1e5c16b280dc74731abe123d10f3a635bb8b3c42f972152d32562bb313e8b6e0\n"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/wizards/payment_link_wizard.py:0
+msgid "#%(number)s - Installment of <strong>%(amount)s</strong> due on <strong class=\"text-primary\">%(date)s</strong>"
+msgstr "#%(number)s Վճարման մասնաբաժին <strong>%(amount)s</strong> վճարելիս <strong class=\"text-primary\">%(date)s</strong>"
+
+#. module: account_payment
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/static/src/interactions/portal_my_invoices_payment_list.js:0
+msgid "%s day(s) overdue"
+msgstr "%s օր(եր) ուշացած"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_success
+msgid "<b>Communication: </b>"
+msgstr "<b>Հաղորդագրություն. </b>"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_my_invoices_payment
+msgid "<i class=\"fa fa-arrow-circle-right\"/><span class=\"d-none d-md-inline\"> Pay Now</span>"
+msgstr "<i class=\"fa fa-arrow-circle-right\"/><span class=\"d-none d-md-inline\"> Վճարել հիմա</span>"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_page_inherit_payment
+msgid "<i class=\"fa fa-fw fa-arrow-circle-right\"/> Pay Now"
+msgstr "<i class=\"fa fa-fw fa-arrow-circle-right\"/> Վճարել հիմա"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_my_invoices_payment
+msgid "<i class=\"fa fa-fw fa-check\"/>\n                <span class=\"d-none d-md-inline\"> Authorized</span>"
+msgstr "<i class=\"fa fa-fw fa-check\"/>\n                <span class=\"d-none d-md-inline\"> Իրականացված</span>"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_my_invoices_payment
+msgid "<i class=\"fa fa-fw fa-check\"/>\n                <span class=\"d-none d-md-inline\"> Paid</span>"
+msgstr "<i class=\"fa fa-fw fa-check\"/>\n                <span class=\"d-none d-md-inline\"> Վճարված</span>"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_page_inherit_payment
+msgid "<i class=\"fa fa-fw fa-check-circle\"/> Paid"
+msgstr "<i class=\"fa fa-fw fa-check-circle\"/> Վճարված"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_page_inherit_payment
+msgid "<i class=\"fa fa-fw fa-check-circle\"/> Pending"
+msgstr "<i class=\"fa fa-fw fa-check-circle\"/> Սպասման մեջ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_page_inherit_payment
+msgid "<i class=\"fa fa-fw fa-check-circle\"/> Processing Payment"
+msgstr "<i class=\"fa fa-fw fa-check-circle\"/> Վճարումը մշակվում է"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_my_invoices_payment
+msgid "<span class=\"d-none d-md-inline\"> Pending</span>"
+msgstr "<span class=\"d-none d-md-inline\"> Սպասման մեջ</span>"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_payment
+msgid "<strong>Full Amount</strong><br/>"
+msgstr "<strong>Լրիվ գումար</strong><br/>"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_payment
+msgid "<strong>Installment</strong>\n                                        <br/>"
+msgstr "<strong>Վճարման մասնաբաժին</strong>\n                                        <br/>"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.payment_refund_wizard_view_form
+msgid "<strong>Warning!</strong> There is a refund pending for this payment.\n                        Wait a moment for it to be processed. If the refund is still pending in a\n                        few minutes, please check your payment provider configuration."
+msgstr "<strong>Զգուշացում։</strong> Այս վճարման համար կա վերադարձի դիմում, որը սպասման մեջ է։\n                        Սպասեք մի փոքր, մինչև այն մշակվի։ Եթե վերադարձը շարունակում է սպասման մեջ լինել մի քանի րոպեից հետո, խնդրում ենք ստուգել Ձեր վճարային մատակարարի կարգավորումները։\n                        րոպեից հետո, խնդրում ենք ստուգել Ձեր վճարային մատակարարի կարգավորումները։"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/wizards/payment_link_wizard.py:0
+msgid "A discount will be applied if the customer pays before %s included."
+msgstr "Եթե հաճախորդը վճարում է մինչև, կկիրառվի զեղչ %s included."
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_payment
+msgid "A payment has already been made on this invoice, please make sure to not pay twice."
+msgstr "Այս հաշիվ-ապրանքագրի վրա արդեն կատարվել է վճարում, խնդրում ենք համոզվել, որ երկու անգամ չեք վճարում։"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/account_payment.py:0
+msgid "A payment transaction with reference %s already exists."
+msgstr "Գոյություն ունի վճարային գործարք՝ %s հղումով արդեն գոյություն ունի։"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/account_payment.py:0
+msgid "A token is required to create a new payment transaction."
+msgstr "Նոր վճարային գործարք ստեղծելու համար անհրաժեշտ է թոկեն:"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_payment model_terms:ir.ui.view,arch_db:account_payment.portal_overdue_invoices_page
+msgid "Amount"
+msgstr "Գումար"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_payment__amount_available_for_refund
+msgid "Amount Available For Refund"
+msgstr "Վերադարձի համար հասանելի գումար"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_link_wizard__invoice_amount_due
+msgid "Amount Due"
+msgstr "Պահանջվող գումար"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_bank_statement_line__amount_paid model:ir.model.fields,field_description:account_payment.field_account_move__amount_paid
+msgid "Amount paid"
+msgstr "Վճարված գումար"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.account_invoice_view_form_inherit_payment
+msgid "Are you sure you want to void the authorized transaction? This action can't be undone."
+msgstr "Համոզված եք, որ ցանկանում եք չեղյալ հայտարարել իրականացված գործարքը։ Այս գործողությունը չի կարող վերականգնվել:"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_bank_statement_line__authorized_transaction_ids model:ir.model.fields,field_description:account_payment.field_account_move__authorized_transaction_ids
+msgid "Authorized Transactions"
+msgstr "Իրականացված գործարքներ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model,name:account_payment.model_account_bank_statement_line
+msgid "Bank Statement Line"
+msgstr "Բանկային հաշվեմատյանի տող"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.account_invoice_view_form_inherit_payment
+msgid "Capture Transaction"
+msgstr "Ձերքը առնել գործարքը"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.payment_refund_wizard_view_form model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_payment model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_payment_paid
+msgid "Close"
+msgstr "Փակել"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__create_uid
+msgid "Created by"
+msgstr "Ստեղծող"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__create_date
+msgid "Created on"
+msgstr "Ստեղծման ամսաթիվ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__currency_id
+msgid "Currency"
+msgstr "Արժույթ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_link_wizard__discount_date
+msgid "Discount Date"
+msgstr "Զեղչի ամսաթիվ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_bank_statement_line__display_name model:ir.model.fields,field_description:account_payment.field_account_journal__display_name model:ir.model.fields,field_description:account_payment.field_account_payment__display_name model:ir.model.fields,field_description:account_payment.field_account_payment_method__display_name model:ir.model.fields,field_description:account_payment.field_account_payment_method_line__display_name model:ir.model.fields,field_description:account_payment.field_account_payment_register__display_name model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__display_name
+msgid "Display Name"
+msgstr "Ցուցադրվող անվանում"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_link_wizard__display_open_installments
+msgid "Display Open Installments"
+msgstr "Ցուցադրել բաց վճարման մասնաբաժինները"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_success
+msgid "Done, your online payment has been successfully processed. Thank you for your order."
+msgstr "Կատարված, ձեր օնլայն վճարումը հաջողությամբ մշակվել է։ Շնորհակալություն Ձեր պատվերի համար:"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_link_wizard__epd_info
+msgid "Early Payment Discount Information"
+msgstr "Վաղ վճարման զեղչի տեղեկատվություն"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_payment
+msgid "Early Payment Discount of"
+msgstr "Վաղ վճարման զեղչը՝"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:account_payment.selection__payment_refund_wizard__support_refund__full_only
+msgid "Full Only"
+msgstr "Միայն ամբողջական"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.actions.act_window,name:account_payment.action_invoice_order_generate_link
+msgid "Generate a Payment Link"
+msgstr "Ստեղծել վճարման հղում"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_link_wizard__has_eligible_epd
+msgid "Has Eligible Epd"
+msgstr "Ունի առաջացած EPD"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__has_pending_refund
+msgid "Has a pending refund"
+msgstr "Այսպես կոչված սպասման մեջ գտնվող վերադարձ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_bank_statement_line__id model:ir.model.fields,field_description:account_payment.field_account_journal__id model:ir.model.fields,field_description:account_payment.field_account_payment__id model:ir.model.fields,field_description:account_payment.field_account_payment_method__id model:ir.model.fields,field_description:account_payment.field_account_payment_method_line__id model:ir.model.fields,field_description:account_payment.field_account_payment_register__id model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__id
+msgid "ID"
+msgstr "Նույնացուցիչ"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/controllers/payment.py:0
+msgid "Impossible to pay all the overdue invoices if they don't share the same currency."
+msgstr "Հնարավոր չէ վճարել բոլոր ուշացած հաշիվ-ապրանքագրերը, եթե դրանք տարբեր Արժույթ ունեն:"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:account_payment.field_account_payment_method_line__payment_provider_state
+msgid "In test mode, a fake payment is processed through a test payment interface.\nThis mode is advised when setting up the provider."
+msgstr "Թեստային ռեժիմում կատարվում է ֆիկտիվ վճարում թեստային վճարային միջանցքի միջոցով։\nԱյս ռեժիմը խորհուրդ է տրվ provider-ը կարգավորելիս:"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.res_config_settings_view_form
+msgid "Invoice Online Payment"
+msgstr "Հաշիվ-ապրանքագրի օնլայն վճարում"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.payment_transaction_form
+msgid "Invoice(s)"
+msgstr "Հաշիվ-ապրանքագիր(ներ)"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/payment_transaction.py:0 model:ir.model.fields,field_description:account_payment.field_payment_transaction__invoice_ids
+msgid "Invoices"
+msgstr "Հաշիվ-ապրանքագրեր"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_my_home_overdue_invoice
+msgid "Invoices &amp; Bills"
+msgstr "Հաշիվ-ապրանքագրեր &amp; Հաշվետվություններ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_transaction__invoices_count
+msgid "Invoices Count"
+msgstr "Հաշիվ-ապրանքագրերի քանակ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_my_home_account_payment
+msgid "Invoices to pay"
+msgstr "Վճարման ենթակա հաշիվ-ապրանքագրեր"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model,name:account_payment.model_account_journal
+msgid "Journal"
+msgstr "Մատյան"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Վերջին թարմացնող"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__write_date
+msgid "Last Updated on"
+msgstr "Վերջին թարմացման ամսաթիվ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__amount_available_for_refund
+msgid "Maximum Refund Allowed"
+msgstr "Թույլատրելի առավելագույն վերադարձ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.payment_link_wizard__form_inherit_account_payment
+msgid "Next Installments"
+msgstr "Հաջորդ անհրաժեշտ վճարումները"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:account_payment.field_account_payment__payment_token_id
+msgid "Note that only tokens from providers allowing to capture the amount are available."
+msgstr "Նշենք, որ հասանելի են միայն այն տրամադրողների թոկենները, ովքեր թույլ են տալիս գումարը բռնել (capture):"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:account_payment.field_account_payment_register__payment_token_id
+msgid "Note that tokens from providers set to only authorize transactions (instead of capturing the amount) are not available."
+msgstr "Նշենք, որ հասանելի չեն այն տրամադրողների թոկենները, որոնք կարգավորված են միայն գործարքները վավերացնելու (authorize) համար՝ փոխանակ գումարը բռնելու:"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/wizards/payment_link_wizard.py:0
+msgid "Online payment option is not enabled in Configuration."
+msgstr "Օնլայն վճարման տարբերակը միացված չէ Կարգավորումներում:"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/controllers/portal.py:0
+msgid "Overdue invoices should share the same company."
+msgstr "Ուշացած հաշիվ-ապրանքագրերը պետք է պատկանեն նույն ընկերությանը:"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/controllers/portal.py:0
+msgid "Overdue invoices should share the same currency."
+msgstr "Ուշացած հաշիվ-ապրանքագրերը պետք է ունենան նույն Արժույթը:"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/controllers/portal.py:0
+msgid "Overdue invoices should share the same partner."
+msgstr "Ուշացած հաշիվ-ապրանքագրերը պետք է պատկանեն նույն գործընկերոջը:"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:account_payment.selection__payment_refund_wizard__support_refund__partial
+msgid "Partial"
+msgstr "Մասնակի"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model,name:account_payment.model_account_payment_register model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_payment
+msgid "Pay"
+msgstr "Վճարել"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_payment_paid
+msgid "Pay Invoice"
+msgstr "Վճարել հաշիվ-ապրանքագիր"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_res_config_settings__pay_invoices_online
+msgid "Pay Invoices Online"
+msgstr "Հեռավար վճարումներ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_docs_entry model_terms:ir.ui.view,arch_db:account_payment.portal_my_invoices_payment
+msgid "Pay Now"
+msgstr "Վճարել այս պահին"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_my_invoices_payment
+msgid "Pay now"
+msgstr "Վճարել այս պահին"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_my_home_overdue_invoice
+msgid "Pay overdue"
+msgstr "Վճարել ուշացածը"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__payment_id model:ir.model.fields,field_description:account_payment.field_payment_transaction__payment_id
+msgid "Payment"
+msgstr "Վճարում"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__payment_amount
+msgid "Payment Amount"
+msgstr "Վճարման գումար"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_provider__journal_id
+msgid "Payment Journal"
+msgstr "Վճարման Մատյան"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model,name:account_payment.model_account_payment_method model:ir.model,name:account_payment.model_account_payment_method_line model:ir.ui.menu,name:account_payment.payment_method_menu
+msgid "Payment Methods"
+msgstr "Վճարման եղանակներ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_payment_method_line__payment_provider_id
+msgid "Payment Provider"
+msgstr "Վճարման Provider"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.ui.menu,name:account_payment.payment_provider_menu
+msgid "Payment Providers"
+msgstr "Վճարման տրամադրողներ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model,name:account_payment.model_payment_refund_wizard
+msgid "Payment Refund Wizard"
+msgstr "Վճարման վերադարձի օգնական"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.ui.menu,name:account_payment.payment_token_menu
+msgid "Payment Tokens"
+msgstr "Վճարման թոքեններ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_payment__payment_transaction_id model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__transaction_id model_terms:ir.ui.view,arch_db:account_payment.account_invoice_view_form_inherit_payment
+msgid "Payment Transaction"
+msgstr "Վճարման գործարք"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.ui.menu,name:account_payment.payment_transaction_menu
+msgid "Payment Transactions"
+msgstr "Վճարման գործարքներ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model,name:account_payment.model_account_payment
+msgid "Payments"
+msgstr "Վճարումներ"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/controllers/payment.py:0
+msgid "Please log in to pay your overdue invoices"
+msgstr "Խնդրում ենք մուտք գործել՝ ձեր ուշացած հաշիվ-ապրանքագրերը վճարելու համար"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/account_payment_method_line.py:0
+msgid "Provider"
+msgstr "Առաջատար"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_payment model_terms:ir.ui.view,arch_db:account_payment.portal_overdue_invoices_page
+msgid "Reference"
+msgstr "Հղում"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/account_payment.py:0 model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__support_refund model_terms:ir.ui.view,arch_db:account_payment.payment_refund_wizard_view_form model_terms:ir.ui.view,arch_db:account_payment.view_account_payment_form_inherit_payment
+msgid "Refund"
+msgstr "Անդորրագիր"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__amount_to_refund
+msgid "Refund Amount"
+msgstr "Վերադարձվող գումար"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_payment_refund_wizard__refunded_amount
+msgid "Refunded Amount"
+msgstr "Վերադարձված գումար"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.view_account_payment_form_inherit_payment
+msgid "Refunds"
+msgstr "Անդորրագրեր"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_payment__refunds_count
+msgid "Refunds Count"
+msgstr "Վերադարձների քանակը"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.view_account_journal_form
+msgid "SETUP"
+msgstr "ԿԱԶՄԱԿԵՐՊՈՒՄ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_payment__payment_token_id
+msgid "Saved Payment Token"
+msgstr "Պահպանված վճարման թոկեն"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_payment_register__payment_token_id
+msgid "Saved payment token"
+msgstr "Պահպանված վճարման թոկեն"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_payment__source_payment_id
+msgid "Source Payment"
+msgstr "Աղբյուրային վճարում"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_payment_method_line__payment_provider_state
+msgid "State"
+msgstr "Կարգավիճակ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_payment__suitable_payment_token_ids model:ir.model.fields,field_description:account_payment.field_account_payment_register__suitable_payment_token_ids
+msgid "Suitable Payment Token"
+msgstr "Համապատասխան վճարման թոկեններ"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/controllers/payment.py:0
+msgid "The access token is invalid."
+msgstr "Բացթողնված մուտքագրերը անվավեր են:"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/wizards/payment_refund_wizard.py:0
+msgid "The amount to be refunded must be positive and cannot be superior to %s."
+msgstr "Վերադարձվելիք գումարը պետք է լինի դրական և չգերազանցի … %s."
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:account_payment.field_payment_provider__journal_id
+msgid "The journal in which the successful transactions are posted."
+msgstr "Մատյան, որտեղ հաշվառվում են հաջող տրանզակցիաները:"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/payment_transaction.py:0
+msgid "The payment related to transaction %(ref)s has been posted: %(link)s"
+msgstr "… գործարքին վերաբերող վճարումը հաշվառվել է: %(ref)s հաշվառվել է: %(link)s"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/controllers/payment.py:0
+msgid "The provided parameters are invalid."
+msgstr "Առաջարկված պարամետրերը անվավեր են:"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:account_payment.field_account_payment__source_payment_id
+msgid "The source payment of related refund payments"
+msgstr "Կապված վերադարձային վճարումների աղբյուրային վճարումը"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/account_move.py:0
+msgid "There are pending transactions for this invoice."
+msgstr "Այս հաշիվ-ապրանքագրի համար կան սպասման մեջ գտնվող տրանզակցիաներ:"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/account_move.py:0
+msgid "There is no amount to be paid."
+msgstr "Վճարելու համար գումար չկա:"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_error
+msgid "There was an error processing your payment: invalid invoice."
+msgstr "Ձեր վճարումը մշակելիս սխալ է տեղի ունեցել՝ անվավեր հաշիվ-ապրանքագիր:"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_error
+msgid "There was an error processing your payment: issue with credit card ID validation."
+msgstr "Ձեր վճարումը մշակելիս սխալ է տեղի ունեցել՝ վճարային քարտի ID-ի վավերացման խնդիր:"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_error
+msgid "There was an error processing your payment: transaction failed.<br/>"
+msgstr "Ձեր վճարումը մշակելիս սխալ է տեղի ունեցել՝ գործարքը ձախողված է:<br/>"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_error
+msgid "There was en error processing your payment: invalid credit card ID."
+msgstr "Ձեր վճարումը մշակելիս սխալ է տեղի ունեցել՝ անվավեր վճարային քարտի ID:"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/account_move.py:0
+msgid "This invoice cannot be paid online."
+msgstr "Այս հաշիվ-ապրանքագիրը չի կարող վճարվել առցանց:"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/account_move.py:0
+msgid "This invoice has already been paid."
+msgstr "Այս հաշիվ-ապրանքագիրն արդեն վճարված է:"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/account_move.py:0
+msgid "This invoice isn't posted."
+msgstr "Այս հաշիվ-ապրանքագիրը դեռ չի հաշվառվել:"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/account_move.py:0
+msgid "This is not an outgoing invoice."
+msgstr "Սա ելքային հաշիվ-ապրանքագիր չէ:"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_bank_statement_line__transaction_count model:ir.model.fields,field_description:account_payment.field_account_move__transaction_count
+msgid "Transaction Count"
+msgstr "Գործարքների քանակը"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_bank_statement_line__transaction_ids model:ir.model.fields,field_description:account_payment.field_account_move__transaction_ids
+msgid "Transactions"
+msgstr "Գործարքներ"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:account_payment.selection__payment_refund_wizard__support_refund__none
+msgid "Unsupported"
+msgstr "Աջակցություն չկա"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:account_payment.field_account_payment__use_electronic_payment_method model:ir.model.fields,field_description:account_payment.field_account_payment_register__use_electronic_payment_method
+msgid "Use Electronic Payment Method"
+msgstr "Օգտագործել էլեկտրոնային վճարման եղանակը"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.account_invoice_view_form_inherit_payment
+msgid "Void Transaction"
+msgstr "Չեղյալ համարել գործարքը"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/account_payment_method_line.py:0
+msgid "You can't delete a payment method that is linked to a provider in the enabled or test state.\nLinked providers(s): %s"
+msgstr "Դուք չեք կարող ջնջել այն վճարման եղանակը, որը կապված է ակտիվ կամ թեստավորման վիճակում գտնվող առաջատարի հետ:\nԿապված մատակարար(ներ)՝ %s"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/payment_provider.py:0
+msgid "You cannot uninstall this module as payments using this payment method already exist."
+msgstr "Անհնար է հեռացնել այս մոդուլը, քանի որ այս վճարման եղանակով արդեն գոյություն ունեն վճարումներ:"
+
+#. module: account_payment
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/models/account_journal.py:0
+msgid "You must first deactivate a payment provider before deleting its journal.\nLinked providers: %s"
+msgstr "Մատյանը ջնջելուց առաջ նախ պետք է անջատեք վճարման մատակարարին:\nԿապված մատակարար(ներ)՝ %s"
+
+#. module: account_payment
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/static/src/interactions/portal_my_invoices_payment_list.js:0
+msgid "due in %s day(s)"
+msgstr "...-ից հետո %s օր(եր)"
+
+#. module: account_payment
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/account_payment/static/src/interactions/portal_my_invoices_payment_list.js:0
+msgid "due today"
+msgstr "այսօր է"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_payment
+msgid "has been applied."
+msgstr "կիրառվել է:"
+
+#. module: account_payment
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:account_payment.portal_my_invoices_payment
+msgid "overdue"
+msgstr "գերանցած"

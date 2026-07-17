@@ -7,6 +7,8 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -18,9 +20,25 @@ def test_static_odoo_addon_lint_passes(tmp_path):
         check=True,
     )
     data = json.loads(report.read_text(encoding="utf-8"))
+    expected_addons = {
+        path.parent.name
+        for path in (ROOT / "addons_a1").glob("*/__manifest__.py")
+    }
     assert data["ok"] is True
-    assert data["addon_count"] == 8
+    assert data["addon_count"] == len(expected_addons)
+    assert set(data["addons"]) == expected_addons
     assert "a1_security_lockdown" in data["addons"]
+    assert "a1_suite_accounting_lockdown" in data["addons"]
+    assert "a1_suite_stock_account_lockdown" in data["addons"]
+    assert "a1_suite_armsoft_trace" in data["addons"]
+    assert "a1_suite_pack_core_operations" in data["addons"]
+    assert "a1_suite_pack_sales_procurement_warehouse" in data["addons"]
+    assert "a1_suite_pack_sales_procurement_warehouse_optional" in data["addons"]
+    assert "a1_suite_pack_manufacturing" in data["addons"]
+    assert "a1_suite_pack_manufacturing_quality_optional" in data["addons"]
+    assert "a1_suite_pack_project_service" in data["addons"]
+    assert "a1_suite_pack_project_service_optional" in data["addons"]
+    assert "a1_suite_pack_barcode_optional" in data["addons"]
 
 
 def test_static_lint_rejects_data_csv_without_a_matching_model(tmp_path):
@@ -92,18 +110,148 @@ def test_static_lint_rejects_data_csv_without_a_matching_model(tmp_path):
 def test_install_matrix_covers_all_a1_addons():
     matrix = json.loads((ROOT / "data/governance/odoo_install_matrix_v0.8.json").read_text(encoding="utf-8"))
     addons = {p.name for p in (ROOT / "addons_a1").iterdir() if (p / "__manifest__.py").exists()}
-    assert set(matrix["install_order"]) == addons
-    assert matrix["optional_docker_runtime"]["odoo_image"] == "odoo:19"
-    assert matrix["optional_docker_runtime"]["postgres_image"] == "postgres:15"
+    assert set(matrix["install_order"]) | set(matrix["optional_install_order"]) == addons
+    assert not set(matrix["install_order"]).intersection(matrix["optional_install_order"])
+    phased = [
+        module
+        for phase in matrix["install_phases"]
+        for module in phase["modules"]
+    ]
+    assert phased == matrix["install_order"]
+    assert [phase["id"] for phase in matrix["install_phases"]] == [
+        "external_finance_foundation",
+        "guarded_operations",
+        "manufacturing",
+        "project_service",
+    ]
+    assert matrix["optional_docker_runtime"]["odoo_image"] == (
+        "odoo:19@sha256:f54272f31d5f77e4146b887efb3761c98480317daf687e4b4b5e76ed8bcc08c5"
+    )
+    assert matrix["optional_docker_runtime"]["postgres_image"] == (
+        "postgres:16.14@sha256:17e67d7b9890c99b055ba1e0d5c5be4ec27c9d3a72bda32db24a5e5d8a85af0c"
+    )
+
+
+def test_harness_exposes_isolated_oca_and_clone_upgrade_modes():
+    from scripts.run_odoo_install_harness import (
+        OCA_DEFAULT_MODULES,
+        OCA_HELD_SECURITY_REVIEW_MODULES,
+        OCA_OPTIONAL_SAFE_MODULES,
+        disposable_odoo_command,
+        install_modules,
+        install_phases,
+        optional_install_modules,
+    )
+
+    assert set(OCA_DEFAULT_MODULES) == {
+        "auth_session_timeout",
+        "base_exception",
+        "base_location",
+        "base_territory",
+        "base_tier_validation",
+        "fieldservice",
+        "helpdesk_mgmt",
+        "mrp_bom_tracking",
+        "mrp_warehouse_calendar",
+        "queue_job",
+        "report_xlsx",
+        "purchase_security",
+        "stock_warehouse_calendar",
+        "web_responsive",
+    }
+    assert "a1_suite_pack_core_operations" in install_modules(ROOT)
+    assert "a1_suite_pack_sales_procurement_warehouse" in install_modules(ROOT)
+    assert "a1_suite_pack_manufacturing" in install_modules(ROOT)
+    assert "a1_suite_pack_project_service" in install_modules(ROOT)
+    assert install_phases(ROOT)[0][0] == "external_finance_foundation"
+    assert install_phases(ROOT)[1][1][0] == "a1_suite_stock_account_lockdown"
+    assert optional_install_modules(ROOT) == [
+        "a1_suite_copilot",
+        "a1_suite_pack_sales_procurement_warehouse_optional",
+        "a1_suite_pack_manufacturing_quality_optional",
+        "a1_suite_pack_project_service_optional",
+        "a1_suite_pack_barcode_optional",
+    ]
+    assert set(OCA_OPTIONAL_SAFE_MODULES) == {
+        "barcodes_generator_abstract",
+        "barcodes_generator_product",
+        "fieldservice_calendar",
+        "fieldservice_kanban_info",
+        "helpdesk_product",
+        "helpdesk_type",
+        "purchase_order_type",
+        "quality_control_oca",
+        "purchase_tier_validation",
+        "sale_delivery_state",
+        "sale_exception",
+        "stock_inventory",
+        "stock_no_negative",
+        "stock_picking_tier_validation",
+        "stock_request",
+        "project_key",
+        "project_milestone_status",
+        "project_pivot",
+        "project_task_code",
+        "project_task_description_template",
+    }
+    assert OCA_HELD_SECURITY_REVIEW_MODULES == ("sign_oca",)
+    command = disposable_odoo_command(
+        "docker",
+        ROOT / "packaging/odoo_install_test/docker-compose.install-test.yml",
+        database="a1_test",
+        operation="-i",
+        modules=OCA_DEFAULT_MODULES,
+        test_tags=",".join(f"/{module}" for module in OCA_DEFAULT_MODULES),
+    )
+    assert "--test-enable" in command
+    assert "--test-tags=/auth_session_timeout,/base_exception,/base_location,/base_territory,/base_tier_validation,/fieldservice,/helpdesk_mgmt,/mrp_bom_tracking,/mrp_warehouse_calendar,/queue_job,/report_xlsx,/purchase_security,/stock_warehouse_calendar,/web_responsive" in command
+    source = (ROOT / "scripts/run_odoo_install_harness.py").read_text(encoding="utf-8")
+    assert "docker-oca" in source
+    assert "docker-oca-optional" in source
+    assert "docker-oca-sign-review" in source
+    assert "docker-optional" in source
+    assert "docker-optional-upgrade" in source
+    assert "docker-upgrade" in source
+    assert "include_optional=True" in source
+    assert "CREATE DATABASE" in source
+    assert "WITH TEMPLATE" in source
+    assert "shutil.copytree" in source
 
 
 def test_docker_compose_install_harness_is_community_and_disposable():
     compose = (ROOT / "packaging/odoo_install_test/docker-compose.install-test.yml").read_text(encoding="utf-8")
-    assert "image: odoo:19" in compose
-    assert "image: postgres:15" in compose
+    phased_installer = (
+        ROOT / "packaging/odoo_install_test/install-full-suite.sh"
+    ).read_text(encoding="utf-8")
+    parsed = yaml.safe_load(compose)
+    assert "image: odoo:19@sha256:f54272" in compose
+    assert "image: postgres:16.14@sha256:17e67" in compose
     assert "enterprise" not in compose.lower()
     assert "172.16.10.111" not in compose
-    assert "--stop-after-init" in compose
+    assert "a1_suite_accounting_lockdown" in phased_installer
+    assert "a1_suite_stock_account_lockdown" in phased_installer
+    assert "a1_suite_armsoft_trace" in phased_installer
+    assert "a1_suite_pack_core_operations" in phased_installer
+    assert "a1_suite_pack_sales_procurement_warehouse" in phased_installer
+    assert "a1_suite_pack_manufacturing" in phased_installer
+    assert "a1_suite_pack_project_service" in phased_installer
+    assert phased_installer.count("--stop-after-init") == 4
+    assert "--test-tags=a1_install" in phased_installer
+    assert phased_installer.count("--without-demo=true") == 4
+    assert parsed["services"]["odoo-install"]["command"] == [
+        "sh",
+        "/opt/a1/install-full-suite.sh",
+    ]
+    assert "../../addons_oca:/mnt/oca-addons:ro" in compose
+    assert "../../vendor/python:/opt/a1/vendor/python:ro" in compose
+    assert "openupgradelib-3.13.5-py2.py3-none-any.whl" in compose
+    assert "python_barcode-0.16.1-py3-none-any.whl" in compose
+    odoo_conf = (ROOT / "packaging/odoo_install_test/odoo-install-test.conf").read_text(
+        encoding="utf-8"
+    )
+    assert "/mnt/oca-addons" in odoo_conf
+    assert parsed["services"]["db"]["networks"] == ["a1_odoo_install_net"]
+    assert parsed["services"]["odoo-install"]["networks"] == ["a1_odoo_install_net"]
 
 
 def test_a1_security_groups_use_a1_category_not_accounting_category():
@@ -140,8 +288,22 @@ def test_odoo_module_post_install_tests_exist():
         "addons_a1/a1_armsoft_import/tests/test_import_batch.py",
         "addons_a1/a1_finance_reporting_readonly/tests/test_readonly_ledger.py",
         "addons_a1/a1_legacy_bridge/tests/test_json2_staging.py",
+        "addons_a1/a1_suite_accounting_lockdown/tests/test_accounting_lockdown.py",
+        "addons_a1/a1_suite_stock_account_lockdown/tests/test_stock_account_lockdown.py",
+        "addons_a1/a1_suite_armsoft_trace/tests/test_armsoft_trace.py",
+        "addons_a1/a1_suite_pack_core_operations/tests/test_core_operations_pack.py",
+        "addons_a1/a1_suite_pack_sales_procurement_warehouse/tests/test_sales_procurement_warehouse_pack.py",
+        "addons_a1/a1_suite_pack_sales_procurement_warehouse_optional/tests/test_optional_operations_pack.py",
+        "addons_a1/a1_suite_pack_manufacturing/tests/test_manufacturing_pack.py",
+        "addons_a1/a1_suite_pack_manufacturing_quality_optional/tests/test_manufacturing_quality_optional_pack.py",
+        "addons_a1/a1_suite_pack_project_service/tests/test_project_service_pack.py",
+        "addons_a1/a1_suite_pack_project_service_optional/tests/test_project_service_optional_pack.py",
+        "addons_a1/a1_suite_pack_barcode_optional/tests/test_barcode_optional_pack.py",
     ]
     for rel in expected:
-        text = (ROOT / rel).read_text(encoding="utf-8")
+        test_path = ROOT / rel
+        text = test_path.read_text(encoding="utf-8")
         assert "@tagged" in text
         assert "a1_install" in text
+        tests_init = (test_path.parent / "__init__.py").read_text(encoding="utf-8")
+        assert f"from . import {test_path.stem}" in tests_init

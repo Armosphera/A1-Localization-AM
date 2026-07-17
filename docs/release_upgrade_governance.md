@@ -1,6 +1,6 @@
 # Release, Upgrade and Rollback Governance
 
-Conclusion: every A1 Suite by Odoo release must be treated as a controlled artifact with a manifest, pre-release backup, acceptance gates, UAT evidence and rollback instructions.
+Conclusion: every A1 Suite, built on Odoo Community 19 release must be treated as a controlled artifact with a manifest, pre-release backup, acceptance gates, UAT evidence and rollback instructions.
 
 ## Release classes
 

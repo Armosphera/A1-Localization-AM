@@ -1,6 +1,6 @@
 # Finance Import Governance
 
-Conclusion: finance data in A1 Suite by Odoo is accepted only through controlled daily journal import, validation, quarantine and immutable reporting-ledger projection. Odoo must not be used as the official accounting engine.
+Conclusion: finance data in A1 Suite, built on Odoo Community 19 is accepted only through controlled daily journal import, validation, quarantine and immutable reporting-ledger projection. Odoo must not be used as the official accounting engine.
 
 ## Source of truth
 

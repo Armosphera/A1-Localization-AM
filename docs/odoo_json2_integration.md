@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A1 Suite by Odoo uses Odoo 19 JSON-2 for new external integrations. Legacy XML-RPC/JSON-RPC must not be used for new code unless a temporary fallback is explicitly approved.
+A1 Suite, built on Odoo Community 19 uses Odoo 19 JSON-2 for new external integrations. Legacy XML-RPC/JSON-RPC must not be used for new code unless a temporary fallback is explicitly approved.
 
 ## JSON-2 endpoint pattern
 

@@ -2,7 +2,7 @@
 
 ## Conclusion
 
-v0.6 converts the A1 Suite by Odoo prototype into an implementation-control package. It does not connect to the live LAN ERP, does not add real credentials, and does not introduce any accounting write workflow. The deliverable adds production readiness, release gates, backup/restore governance, MCP threat modeling, JSON-2 integration contracts, translation governance, finance-import governance, Legal RAG governance, UAT scenarios, and Codex work breakdown.
+v0.6 converts the A1 Suite, built on Odoo Community 19 prototype into an implementation-control package. It does not connect to the live LAN ERP, does not add real credentials, and does not introduce any accounting write workflow. The deliverable adds production readiness, release gates, backup/restore governance, MCP threat modeling, JSON-2 integration contracts, translation governance, finance-import governance, Legal RAG governance, UAT scenarios, and Codex work breakdown.
 
 ## Scope
 

@@ -1,4 +1,4 @@
-# Approved Scope — A1 Suite by Odoo
+# Approved Scope — A1 Suite, built on Odoo Community 19
 
 ## Conclusion
 
@@ -7,7 +7,8 @@ This scope was approved by the project owner and is the controlling design basel
 ## Product
 
 ```text
-Name: A1 Suite by Odoo
+Name: A1 Suite
+Public attribution: A1 Suite, built on Odoo Community 19
 Base: Odoo 19 Community
 Deployment: on-premise/private-network first
 Localization: full Armenian UI and Armenian business context
@@ -36,6 +37,8 @@ interfere with official accounting periods
 3. Official Armenian COA reference from ARLIS N 39-Ն.
 4. Separate Legal RAG MCP for Armenian legislation and export-oriented legal documentation.
 5. Codex-ready implementation prompt.
+6. Guarded Community/OCA sales, procurement, and warehouse operations with
+   native stock valuation disabled and external finance remaining authoritative.
 ```
 
 ## Secrets policy

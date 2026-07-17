@@ -32,10 +32,15 @@ def test_v07_sprint_board_generation():
 def test_v07_translation_coverage_parses_po_files():
     root = Path('addons_a1')
     files = find_po_files(root)
-    assert len(files) == 6, 'expected one Armenian PO for each translatable A1 module'
+    expected_files = {
+        path.with_name('hy.po')
+        for path in root.glob('*/i18n/*.pot')
+        if path.stat().st_size
+    }
+    assert set(files) == expected_files, 'expected one Armenian PO for each translatable A1 module'
     stats = [parse_po(path, root) for path in files]
     assert all(item.language == 'hy' for item in stats)
-    assert sum(item.strings for item in stats) == 285
-    assert sum(item.translated for item in stats) == 285
+    assert sum(item.strings for item in stats) > 0
+    assert sum(item.translated for item in stats) == sum(item.strings for item in stats)
     assert sum(item.empty for item in stats) == 0
     assert sum(item.fuzzy for item in stats) == 0

@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "review_state": "automated_qa_only",
+  "reviewer": {
+    "process": "a1_automated_approval_terminology_qa",
+    "supporting_model": "batiai/qwen3.6-35b:iq4",
+    "supporting_model_digest": "497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa"
+  },
+  "entries": [
+    {
+      "task_id": "07c6175773386c34b5d35aade528e698be27675464897a0fd47c4f7c02bb2365:singular",
+      "source_sha256": "71bf90935fc231d20126e2087eeb583c6aa419fc3dd1b6847bfe376b9200eaa0",
+      "translation": "Հղում",
+      "reason": "Uses the established concise Odoo label."
+    },
+    {
+      "task_id": "0b33f80697e96d353c69349056ea8f1b3c516c2ac9517bf30a177fb8c20c52d5:singular",
+      "source_sha256": "d68b6ee6edc72916a7a80c192b8d0b4b923de6d6bd22a18b0311e9b9a175d0c9",
+      "translation": "Հաստատման վերանայող",
+      "reason": "Standardizes approval and reviewer terminology."
+    },
+    {
+      "task_id": "10645545ad96735a28f4d520f115a3bca7a0ee03e8e9615ce07b89d0ec970e15:singular",
+      "source_sha256": "9f0a45af593ba7145ac0726f8d9125ff97c40e1f7697c8a0b89a2fc4920caa6a",
+      "translation": "A1 հաստատման աուդիտի իրադարձություն",
+      "reason": "Uses consistent approval-audit terminology."
+    },
+    {
+      "task_id": "12e72f5f30154e0fc0a5e53112efa4856dabae98af09861589ba2940f71a408c:singular",
+      "source_sha256": "943ed966f614314256511560ec4cda8e8df50a5b945f9c27a16b9cfd87a82ba0",
+      "translation": "Լռելյայն վերջնաժամկետ (օր)",
+      "reason": "Corrects the machine draft's accounting-specific due-date wording."
+    },
+    {
+      "task_id": "143b0a1e95b02e8688edb0aecd51f6f5385b4099215a4c1555f2ce4fbd802aeb:singular",
+      "source_sha256": "77432f83e87508d5425f2fb783c619d250f0dc798eaddc71e9d0965711bc5fd6",
+      "translation": "Կարգավիճակը փոխելու համար օգտագործեք հաստատման կառավարվող գործընթացը։",
+      "reason": "Uses the governed-workflow meaning without an acceptance-policy ambiguity."
+    },
+    {
+      "task_id": "17f79c450b576af5115219e2eda974cce7bb2194fa6cd5229116be809551f5d4:singular",
+      "source_sha256": "b332c3492d5eb10a118eb6d8b0dcd689bc2477ce2ae16b303753b942b54377bc",
+      "translation": "Կարգավորումներ",
+      "reason": "Uses the established Armenian settings label."
+    },
+    {
+      "task_id": "1a02ad31dc88af59036ad94d1dbfa4fa13f4cf1189a7ee72bac0ce34997fbfcd:singular",
+      "source_sha256": "adb2d005c0402d161e8c7efd568053f55eb634ea34c3220ae62bc028087da4a4",
+      "translation": "Պատասխանները կարելի է ավելացնել միայն հաստատման հայտի սևագրին։",
+      "reason": "Uses the correct request lifecycle term for draft."
+    },
+    {
+      "task_id": "1fac38ec0c4bae1ea8c49fb22d8b2519b4a89156ea2cf1d69ed5c8d23f6e8071:singular",
+      "source_sha256": "2fbf12d46e9ed3b8a7f5901bbe1836a0f5d01831af9848ef7345f63d12dd425a",
+      "translation": "Հաստատման ապացույցը գերազանցում է յուրաքանչյուր ֆայլի համար սահմանված 10 ՄիԲ սահմանաչափը։",
+      "reason": "Uses the binary-unit meaning and distinguishes evidence from approval."
+    },
+    {
+      "task_id": "2b0a5e2d8ab29eb8882384ecfb468f980dded34dac1336e191191027818ca74b:singular",
+      "source_sha256": "f5b752f6dea62574c0a91d13599adc234946d2e90fb44d2ee8e1da4aeab5aa97",
+      "translation": "Ներկայացնել կարելի է միայն հաստատման հայտի սևագիրը։",
+      "reason": "Uses the correct request lifecycle term for draft."
+    },
+    {
+      "task_id": "2cd3380049ff1e548475f41483571d52a44b2b37006d850d674c7bce065e3f6a:singular",
+      "source_sha256": "a14632e60ead54e19c686369fd3d168e1c6685b496f0f3317faf230c214174ce",
+      "translation": "Տրամաբանական արժեք",
+      "reason": "Uses the standard Armenian software term for a Boolean value."
+    },
+    {
+      "task_id": "294aacea16cb8e3141998f92e35a856eb3ded8117ce81e1832899575e64018b2:singular",
+      "source_sha256": "76088c352a9a95a0cbc6c5036b2fab85332e81accc466e4d02adaeac4f4486f0",
+      "translation": "Ընտրված հաստատման կատեգորիան ակտիվ չէ։",
+      "reason": "Removes the unrelated acceptance terminology."
+    },
+    {
+      "task_id": "38fe83fd3ff7e3b2a29d747d2c3184de256d4ea365e61c56fab4eef3af546c3a:singular",
+      "source_sha256": "715ef9ab615b712b9a3c6a66193c96d04a2516870cf67807612607f51508cf15",
+      "translation": "A1 հաստատման կատեգորիայի դաշտ",
+      "reason": "Corrects Armenian noun order."
+    },
+    {
+      "task_id": "4999f2d5c91471b02fe9d53d2d5866e3fd5728fbe6f00498b737b3d1fa18754a:singular",
+      "source_sha256": "f6c06b0caeb3b19e7841e375a47e0a880e4d62b6fc803b0449fa6399da1f8f31",
+      "translation": "Հաստատման հայտատու",
+      "reason": "Uses a concise role label."
+    },
+    {
+      "task_id": "49c099d95c76e1dd1b12581b720be9541e24e6c7e7b0fb3a21c197746e5a0fdf:singular",
+      "source_sha256": "916dc183919497cdac3e355cb43c59207f0945db68cc04a939ce0adf30f80b8c",
+      "translation": "A1 հաստատման պատասխան",
+      "reason": "Uses consistent approval terminology."
+    },
+    {
+      "task_id": "51b3b1136b90aca67c325c0997432db420d51b9ef389d4128cf22eddc83f502f:singular",
+      "source_sha256": "72adcec2dc6d80bdfa3efd776ed368e0175079b55e7978cddf3c6a929f36e2ef",
+      "translation": "Հաստատման քաղաքականությունը վերանայման որևէ քայլ չի ստեղծել։",
+      "reason": "Preserves the no-step failure condition."
+    },
+    {
+      "task_id": "5252bbd50fbb5fb584a8fc5b10219b39d158bc08734c3f191b9ccbbbe52a409e:singular",
+      "source_sha256": "d71e5fe8c2b9276902960750e22cf8ecdf6fee9b702ad82a7c4152748446fb50",
+      "translation": "Լիազորումներ",
+      "reason": "Uses the legal/operational delegation term rather than a loanword."
+    },
+    {
+      "task_id": "5d9961bc7392cd5b889fbd2da7d82865a4c83c4b7fcf01f67441a0001122efa7:singular",
+      "source_sha256": "5c65dc7c0be9ccf44dc1dfb8d012c5f27f750b6a371223083fbf7c2417321bd3",
+      "translation": "A1 լիազորում",
+      "reason": "Corrects the machine draft's unrelated return wording."
+    },
+    {
+      "task_id": "623aa18e3dd0995a44f7c545dd93c44b550919cd90181c7d9a4cae65d02a3233:singular",
+      "source_sha256": "617e909845efd26a14953437eb7d4e0b976b657034a881bcff37e125c97e9dbc",
+      "translation": "A1․ թույլատրել լիազորումը",
+      "reason": "Corrects the machine draft's unrelated return wording."
+    },
+    {
+      "task_id": "62f548b5919696e1d396014594b1e6072315a00a8fe8fb968e1a58a511f7f00e:singular",
+      "source_sha256": "e4b41c45ea397c4c5242de6e30008d0a643f979c3c81f25c26ba135b24e4753b",
+      "translation": "Ներկայացված հաստատման բովանդակությունն այլևս չի համապատասխանում ապացույցի հեշին։",
+      "reason": "Restores the missing negation in the machine draft."
+    },
+    {
+      "task_id": "677892a4d44f86de39a02839d187b21dcb727f0e7986ef448f6781a5ff57149f:singular",
+      "source_sha256": "b6db51735ca1905ed716cec88e8dab4d0b14a2a47dd67d36bea7f19a327897c6",
+      "translation": "A1 հաստատման լիազորում",
+      "reason": "Uses consistent delegation terminology."
+    },
+    {
+      "task_id": "6a2760ca96a2f850d8d929776f340ed787f60318425e7f5a58085bc868b201bc:singular",
+      "source_sha256": "a27ffa386aaf432b171a7db6b49012b6d0c836215cf8300e06daaab96e85f02a",
+      "translation": "Հաստատման կատեգորիայի կոդը պետք է եզակի լինի ընկերության համար։",
+      "reason": "Uses consistent approval terminology."
+    },
+    {
+      "task_id": "6b4cbcfcaccb028a8ef4a686ba61b37f35d71c91cc99a144eecc68fcff64d6af:singular",
+      "source_sha256": "ea9f4455a9398956fefc8ca5115c4bb6ecbd1ad18da717ee81704a6a8fadf682",
+      "translation": "Սպասում է իմ որոշմանը",
+      "reason": "Expresses the actionable queue meaning."
+    },
+    {
+      "task_id": "6caadbe25ccd72666ca930bc808fead525433947bd78a4df29a6b6a9902bebdd:singular",
+      "source_sha256": "44af057fadd2cd6c9399da158e8485d00f3444bcc33112298a1ccb371d264fc2",
+      "translation": "Հաստատման քաղաքականության քայլը բացակայում է կամ միանշանակ չէ։",
+      "reason": "Uses the exact missing-or-ambiguous policy meaning."
+    },
+    {
+      "task_id": "7018d4d02a915af665aed8e94e243337766daef90f6bfb372e502fcd786ea0d6:singular",
+      "source_sha256": "75cb9cf7e9318c5b890cd6a7534c27e2a7101dc15f7d5f7d7f5567246039e7d8",
+      "translation": "A1 հաստատման կատեգորիայի քայլ",
+      "reason": "Corrects Armenian noun order."
+    },
+    {
+      "task_id": "745890532a41e431ae6a741065978220861a52e635989a64da1d1d4dd1232b56:singular",
+      "source_sha256": "54954c49f9be8dabb1c04b7a094da61fddc8efe3aab9572bc4f8173458bed4f5",
+      "translation": "Սեփականատիրոջ որոշում",
+      "reason": "Corrects the possessive form."
+    },
+    {
+      "task_id": "79513b801742256814c49a3668b8b9db228a17cfaf2bf4e8793a56822c50dd88:singular",
+      "source_sha256": "2e95896e4033c10cd5734e3f84ffd810257e63dc40bb969e995e9eae6d6c0b19",
+      "translation": "Գրանցված հիմնական պատասխանատուներ",
+      "reason": "Avoids an unexplained English snapshot loanword."
+    },
+    {
+      "task_id": "806b9c32801f9bf3c73ba69406ab7da5d00c738538f8c9b289fbc7f7aacf5af9:singular",
+      "source_sha256": "06499a309e35886983d2574e8be399ad55b0fb21be008a9f3266f076b05ff7cb",
+      "translation": "Վերանայողներ",
+      "reason": "Standardizes reviewer terminology."
+    },
+    {
+      "task_id": "84b8ce4a4a844495f0700690765051711aa7c8e9b3adca721041b0d111d73652:singular",
+      "source_sha256": "7548f8ddd0196fd680f23b2b60a2115ea5d94ec6302e3452ed0a8b0cf7a6fed1",
+      "translation": "Հաստատման հայտում բացակայում է դաշտը՝ %s",
+      "reason": "Uses natural Armenian while preserving the placeholder."
+    },
+    {
+      "task_id": "8b1750e4500144ffcee88e959bb69041ca921e1b42fed53bcde682072a664d97:singular",
+      "source_sha256": "337bbf536e40564ff7ca281a7a736df7956f4369ef1a966584ff34bd8b82f3cc",
+      "translation": "Լռելյայն վերջնաժամկետի օրերի քանակը չի կարող բացասական լինել։",
+      "reason": "Corrects the machine draft's accounting-specific wording."
+    },
+    {
+      "task_id": "8fade368d9c4fd3b1b1fe7f21c0d8d89c107256c134b2380e7051319abc0697c:singular",
+      "source_sha256": "5f0a48308a9221f41398eed36adc02a12082fd294419e61573f3766ae648d348",
+      "translation": "Հաստատման քաղաքականությունը փոխվել է․ ստեղծեք և ներկայացրեք նոր վերանայում։",
+      "reason": "Uses consistent policy and revision terminology."
+    },
+    {
+      "task_id": "a4d07fde107b7e719616a0c90f922ace2a8c24c0581331949b853c8e7d87f013:singular",
+      "source_sha256": "e1a7c8bdea5c0ba65829cf6125ad13f44db5ff6c90a9a7a12ff7fa1634a26088",
+      "translation": "Հաստատման լիազորում",
+      "reason": "Uses the legal/operational delegation term."
+    },
+    {
+      "task_id": "a9bf5254e33c77b68d9290b873521cecdddf4c964358524f84aa0b529b81fb4c:singular",
+      "source_sha256": "3ac1a9ec4fa7a9fa612a30803f3d88fa479a45431f644190ebcc18d3eaafdb3a",
+      "translation": "Արժույթ",
+      "reason": "Uses the standard Armenian financial label."
+    },
+    {
+      "task_id": "abce06f48408a3d97594d8a69ee9811b83c72a750a069f31f0a00b330a7d27fa:singular",
+      "source_sha256": "f42dfcf2a3e668087a5a6e430f827ae403cac9bb879ded099d674011987a809a",
+      "translation": "Գրառման բացառության գործողության տեսակը։",
+      "reason": "Removes the incorrect audio-recording interpretation."
+    },
+    {
+      "task_id": "b8fd11f4aa9b3f01a7f59e3dda01cd0ea0a627b12366e5fbc696cba7d8594dec:singular",
+      "source_sha256": "0f1343f3b40db0c117f4c409af73584bb4f0ef576a6a7b1714cbe28e3dc98dc9",
+      "translation": "Հաստատման ապացույցը վավեր base64 տվյալ չէ։",
+      "reason": "Corrects grammar while preserving the encoding identifier."
+    },
+    {
+      "task_id": "bb3ed9138c4808da703e4862866dedfb046362851c8a2d87215da21bb4e1c198:singular",
+      "source_sha256": "d94f24fb4f58d2b2447f6a4b5e05f21e4f3581061cb7021956904f5096928eee",
+      "translation": "Քաղաքականության հեշ",
+      "reason": "Corrects the machine draft's malformed hash term."
+    },
+    {
+      "task_id": "c1ddc9980fddbda52b8bb2bb810164d32f5fc5075cedb44e872448c9222c0d20:singular",
+      "source_sha256": "ffe6b7669487e1b1cd88f0c29dfe8f577afca708d7c088127b921c7958633172",
+      "translation": "A1 հաստատման հայտ",
+      "reason": "Uses consistent request terminology."
+    },
+    {
+      "task_id": "c77249083d8f5485dff38dd471450680d2c526be5dbdc2987ac6482febbe9ef8:singular",
+      "source_sha256": "2fb95a1cb7a43385e025d82d30242867c7893c0e88e2008895345b458e9b352b",
+      "translation": "Հաստատման սեփականատեր",
+      "reason": "Uses a concise role label."
+    },
+    {
+      "task_id": "d0ccede8e6c53bcddaeaadc347cadbaf9d138a4ec5ee390df7f74b588da53eda:singular",
+      "source_sha256": "463efd553bc5769dab28641ae9c3146834b8cf1f2bd209cf4b4c388cfe2e777b",
+      "translation": "MIME տեսակ",
+      "reason": "Uses the standard MIME acronym and Armenian label."
+    },
+    {
+      "task_id": "e3d0883b8f70de001dfa06c1169edc9fc7b4c96ab31683f743f3b8e900edb462:singular",
+      "source_sha256": "cb8ef6d78035108f32f9e926932282f768245240c8138e496c9767c27a396997",
+      "translation": "Պատասխանատու օգտատեր",
+      "reason": "Corrects the machine draft's broken grammar."
+    },
+    {
+      "task_id": "fb63c2e58c089f69c2406448905c3428a708ab3186c68eacbc0b8b47ae6db0b9:singular",
+      "source_sha256": "a1d3f44e13a28fa2c8a073b3f4f4d314d4a8913624a8ab473e74812634eb44eb",
+      "translation": "A1 Հաստատումներ․ թարմացնել լիազորված մուտքը",
+      "reason": "Corrects delegation terminology in the scheduler label."
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "schema_version": "0.8",
-  "purpose": "A1 Suite by Odoo 19 Community module install-test matrix for offline static checks and optional Docker-based Odoo registry test.",
+  "purpose": "A1 Suite, built on Odoo Community 19 module install-test matrix for offline static checks and optional Docker-based Odoo registry test.",
   "odoo_major_version": "19.0",
   "install_test_mode_default": "static",
   "optional_docker_runtime": {
-    "odoo_image": "odoo:19",
-    "postgres_image": "postgres:15",
+    "odoo_image": "odoo:19@sha256:f54272f31d5f77e4146b887efb3761c98480317daf687e4b4b5e76ed8bcc08c5",
+    "postgres_image": "postgres:16.14@sha256:17e67d7b9890c99b055ba1e0d5c5be4ec27c9d3a72bda32db24a5e5d8a85af0c",
     "compose_file": "packaging/odoo_install_test/docker-compose.install-test.yml",
     "requires_real_odoo_container": true,
     "network_policy": "local Docker network only; no legacy ERP connection"
@@ -17,13 +17,89 @@
     "a1_l10n_am_coa_reference",
     "a1_armsoft_import",
     "a1_finance_reporting_readonly",
+    "a1_suite_budgeting",
+    "a1_suite_dynamic_cashflow",
     "a1_legacy_bridge",
-    "a1_security_lockdown"
+    "a1_security_lockdown",
+    "a1_suite_accounting_lockdown",
+    "a1_suite_stock_account_lockdown",
+    "a1_suite_armsoft_trace",
+    "a1_suite_approvals",
+    "a1_suite_documents_sign",
+    "a1_suite_pack_core_operations",
+    "a1_suite_pack_sales_procurement_warehouse",
+    "a1_suite_pack_manufacturing",
+    "a1_suite_pack_project_service"
+  ],
+  "install_phases": [
+    {
+      "id": "external_finance_foundation",
+      "modules": [
+        "a1_l10n_am",
+        "a1_base_branding",
+        "a1_hy_translation_pack",
+        "a1_l10n_am_coa_reference",
+        "a1_armsoft_import",
+        "a1_finance_reporting_readonly",
+        "a1_suite_budgeting",
+        "a1_suite_dynamic_cashflow",
+        "a1_legacy_bridge",
+        "a1_security_lockdown",
+        "a1_suite_accounting_lockdown"
+      ]
+    },
+    {
+      "id": "guarded_operations",
+      "modules": [
+        "a1_suite_stock_account_lockdown",
+        "a1_suite_armsoft_trace",
+        "a1_suite_approvals",
+        "a1_suite_pack_core_operations",
+        "a1_suite_pack_sales_procurement_warehouse"
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "modules": [
+        "a1_suite_pack_manufacturing"
+      ]
+    },
+    {
+      "id": "project_service",
+      "modules": [
+        "a1_suite_pack_project_service"
+      ]
+    },
+    {
+      "id": "documents_sign",
+      "modules": [
+        "a1_suite_documents_sign"
+      ]
+    }
+  ],
+  "optional_install_order": [
+    "a1_suite_copilot",
+    "a1_suite_pack_sales_procurement_warehouse_optional",
+    "a1_suite_pack_manufacturing_quality_optional",
+    "a1_suite_pack_project_service_optional",
+    "a1_suite_pack_barcode_optional"
   ],
   "module_groups": {
     "base_localization": ["a1_base_branding", "a1_l10n_am", "a1_hy_translation_pack"],
-    "finance_import_only": ["a1_l10n_am_coa_reference", "a1_armsoft_import", "a1_finance_reporting_readonly", "a1_security_lockdown"],
+    "finance_import_only": ["a1_l10n_am_coa_reference", "a1_armsoft_import", "a1_finance_reporting_readonly", "a1_suite_budgeting", "a1_suite_dynamic_cashflow", "a1_security_lockdown", "a1_suite_accounting_lockdown", "a1_suite_stock_account_lockdown"],
     "legacy_bridge": ["a1_legacy_bridge"],
+    "armsoft_traceability": ["a1_suite_armsoft_trace"],
+    "community_copilot_optional": ["a1_suite_copilot"],
+    "operational_approvals": ["a1_suite_approvals"],
+    "controlled_documents_sign": ["a1_suite_documents_sign"],
+    "core_operations_oca": ["a1_suite_pack_core_operations"],
+    "sales_procurement_warehouse_oca": ["a1_suite_pack_sales_procurement_warehouse"],
+    "sales_procurement_warehouse_oca_optional": ["a1_suite_pack_sales_procurement_warehouse_optional"],
+    "manufacturing_oca": ["a1_suite_pack_manufacturing"],
+    "manufacturing_quality_oca_optional": ["a1_suite_pack_manufacturing_quality_optional"],
+    "project_service_oca": ["a1_suite_pack_project_service"],
+    "project_service_oca_optional": ["a1_suite_pack_project_service_optional"],
+    "barcode_oca_optional": ["a1_suite_pack_barcode_optional"],
     "full_suite": [
       "a1_base_branding",
       "a1_l10n_am",
@@ -31,8 +107,19 @@
       "a1_l10n_am_coa_reference",
       "a1_armsoft_import",
       "a1_finance_reporting_readonly",
+      "a1_suite_budgeting",
+      "a1_suite_dynamic_cashflow",
       "a1_legacy_bridge",
-      "a1_security_lockdown"
+      "a1_security_lockdown",
+      "a1_suite_accounting_lockdown",
+      "a1_suite_approvals",
+      "a1_suite_documents_sign",
+      "a1_suite_stock_account_lockdown",
+      "a1_suite_armsoft_trace",
+      "a1_suite_pack_core_operations",
+      "a1_suite_pack_sales_procurement_warehouse",
+      "a1_suite_pack_manufacturing",
+      "a1_suite_pack_project_service"
     ]
   },
   "external_dependencies": {
@@ -45,7 +132,16 @@
     "account.move.line",
     "account.account",
     "account.journal",
-    "account.tax"
+    "account.tax",
+    "account.payment",
+    "account.bank.statement",
+    "account.bank.statement.line",
+    "account.full.reconcile",
+    "account.partial.reconcile",
+    "account.reconcile.model",
+    "account.reconcile.model.line",
+    "payment.token",
+    "payment.transaction"
   ],
   "acceptance_criteria": [
     "Every A1 addon manifest parses with ast.literal_eval and declares license, version, depends, data and installable flag.",
@@ -53,6 +149,21 @@
     "A1 addon dependency graph has no cycles and install_order satisfies internal dependencies.",
     "Security CSV files reference models declared in Python _name fields or TransientModel classes.",
     "No legacy staging payload or JSON-2 contract target uses blocked accounting models.",
+    "Accounting menus are inactive and create, write, delete, posting, payment, reconciliation and reversal operations remain blocked even for the superuser.",
+    "Blocked accounting attempts create immutable value-free audit evidence that survives the rejected transaction rollback.",
+    "A clean full-suite install contains zero native accounts, journals, moves, payments and reconciliation records.",
+    "mrp_account remains uninstalled; purchase_stock, sale_stock and stock_account are admitted only through a1_suite_stock_account_lockdown and cannot be re-enabled for auto-install.",
+    "The default Sales/Procurement/Warehouse pack keeps order-to-picking and quantity flows while every native stock valuation, accounting, analytic and cost-revaluation write remains disabled.",
+    "The default approval engine enforces company-scoped RBAC, ordered reviewer snapshots, owner-final decisions, bounded delegation, immutable evidence hashes and zero native accounting writes.",
+    "The default Documents and Sign pack preserves immutable file versions and hash-chained audit evidence, requires owner publication, binds authenticated internal sign-off to one published version, denies signer impersonation and cross-company access, and makes no qualified-signature claim.",
+    "The installer applies the external-finance foundation before the guarded operations phase and leaves zero product.value or valued stock.move rows.",
+    "The explicit optional operations profile contains only individually reviewed prerelease modules and passes with the stock-accounting guard active, zero product.value rows, and all uncertified workflow dependencies held.",
+    "The default Manufacturing pack completes Community manufacturing orders, maintenance and repairs while mrp_account stays uninstalled and native finance, analytic and valuation row counts stay unchanged.",
+    "The optional Quality profile installs only the reviewed Beta quality_control_oca module, keeps auto-install disabled, and completes inspections without native finance or valuation rows.",
+    "The default Project and Service pack completes project, helpdesk and field-service workflows while native finance and valuation row counts stay unchanged.",
+    "The optional Project and Service profile installs only individually reviewed prerelease modules; fieldservice_portal and fieldservice_recurring remain held until their separate privacy and scheduler certifications pass.",
+    "The optional Barcode profile installs only the two reviewed Beta OCA product-barcode modules, generates deterministic EAN-13 values without native finance or valuation writes, and does not claim mobile warehouse-scanner parity.",
+    "The optional Community Copilot profile is model-optional, citation-gated for legal answers, company/user scoped, owner-gated for Armsoft reads and enqueue-only synchronization, and keeps Telegram and WhatsApp disabled until separately certified.",
     "Optional Docker harness can run Odoo 19 Community with PostgreSQL and install the full A1 suite on a disposable test DB."
   ]
 }

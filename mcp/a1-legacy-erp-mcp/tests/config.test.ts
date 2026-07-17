@@ -16,6 +16,11 @@ function cfg(overrides: Partial<LegacyConfig> = {}): LegacyConfig {
     odooStagingEnabled: false,
     bindHost: '127.0.0.1',
     port: 7411,
+    role: 'viewer',
+    transport: 'stdio',
+    networkExposed: false,
+    localStudioMode: true,
+    caller: 'test',
     ...overrides,
   };
 }

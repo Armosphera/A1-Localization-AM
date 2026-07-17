@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="privilege_a1_armsoft_trace" model="res.groups.privilege">
+        <field name="name">Armsoft Source Trace</field>
+        <field name="category_id" ref="a1_security_lockdown.module_category_a1_suite"/>
+        <field name="sequence">45</field>
+    </record>
+
+    <record id="group_a1_armsoft_owner" model="res.groups">
+        <field name="name">Armsoft Trace Owner</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_a1_armsoft_trace"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</odoo>

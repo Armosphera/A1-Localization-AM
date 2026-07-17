@@ -1,7 +1,9 @@
 name: a1-suite-odoo-install-test
 services:
   db:
-    image: postgres:15
+    image: postgres:16.14@sha256:17e67d7b9890c99b055ba1e0d5c5be4ec27c9d3a72bda32db24a5e5d8a85af0c
+    networks:
+      - a1_odoo_install_net
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: odoo
@@ -15,7 +17,7 @@ services:
       - a1_odoo_install_db:/var/lib/postgresql/data
 
   odoo-install:
-    image: odoo:19
+    image: odoo:19@sha256:f54272f31d5f77e4146b887efb3761c98480317daf687e4b4b5e76ed8bcc08c5
     depends_on:
       db:
         condition: service_healthy
@@ -23,22 +25,16 @@ services:
       HOST: db
       USER: odoo
       PASSWORD: odoo
+      PYTHONPATH: /opt/a1/vendor/python/openupgradelib-3.13.5-py2.py3-none-any.whl:/opt/a1/vendor/python/python_barcode-0.16.1-py3-none-any.whl
     command:
-      - odoo
-      - -c
-      - /etc/odoo/odoo.conf
-      - -d
-      - a1_install_test
-      - -i
-      - a1_base_branding,a1_l10n_am,a1_hy_translation_pack,a1_l10n_am_coa_reference,a1_armsoft_import,a1_finance_reporting_readonly,a1_legacy_bridge,a1_security_lockdown
-      - --without-demo=all
-      - --test-enable
-      - --stop-after-init
-      - --log-level=test
+      - sh
+      - /opt/a1/install-full-suite.sh
     volumes:
       - ../../addons_a1:/mnt/extra-addons:ro
       - ../../addons_oca:/mnt/oca-addons:ro
+      - ../../vendor/python:/opt/a1/vendor/python:ro
       - ./odoo-install-test.conf:/etc/odoo/odoo.conf:ro
+      - ./install-full-suite.sh:/opt/a1/install-full-suite.sh:ro
       - a1_odoo_install_filestore:/var/lib/odoo
     networks:
       - a1_odoo_install_net

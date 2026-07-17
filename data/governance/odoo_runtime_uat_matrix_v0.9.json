@@ -21,8 +21,18 @@
     "a1_l10n_am_coa_reference",
     "a1_armsoft_import",
     "a1_finance_reporting_readonly",
+    "a1_suite_budgeting",
+    "a1_suite_dynamic_cashflow",
     "a1_legacy_bridge",
-    "a1_security_lockdown"
+    "a1_security_lockdown",
+    "a1_suite_accounting_lockdown",
+    "a1_suite_stock_account_lockdown",
+    "a1_suite_armsoft_trace",
+    "a1_suite_approvals",
+    "a1_suite_pack_core_operations",
+    "a1_suite_pack_sales_procurement_warehouse",
+    "a1_suite_pack_manufacturing",
+    "a1_suite_pack_project_service"
   ],
   "post_install_test_tags": [
     "post_install",
@@ -44,7 +54,10 @@
     "Odoo registry loads with all A1 modules installed on a disposable database.",
     "Odoo post-install test tags execute without Traceback or ERROR entries.",
     "Finance reporting ledger remains immutable except importer context.",
+    "Governed approval requests preserve immutable content, policy, review and delegation evidence and create no native accounting rows.",
     "Legacy staging blocks accounting target models.",
+    "Manufacturing, maintenance and repair complete operational workflows without installing mrp_account or creating native finance, analytic or valuation rows.",
+    "Project, helpdesk and field-service workflows complete without creating native finance or valuation rows.",
     "Evidence manifest validates and contains no committed secrets."
   ]
 }

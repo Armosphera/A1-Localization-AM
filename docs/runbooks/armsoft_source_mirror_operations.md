@@ -1,0 +1,395 @@
+# Armsoft Source Mirror Operations
+
+This runbook covers the optional post-v1.0.0 mirror. Do not enable it from a v1.0.0
+installation or against a customer source until the separate signed tuple and
+customer activation gates pass.
+
+## 1. Provision identities
+
+Create a dedicated `a1-armsoft` service account. The mirror database, source
+profile, display-label catalog, and ODBC secret must be owned by that account.
+Directories are mode `0700`; JSON and SQLite files are mode `0600`. Add the
+service account and the Odoo process to the dedicated `a1suite` socket group,
+without granting Odoo access to the source secret or mirror file. The socket
+directory is mode `0750` so the Odoo group can traverse it but cannot replace
+the gateway socket; the socket itself is mode `0660`. Record the dedicated
+Odoo service account's numeric UID as `A1_ARMSOFT_ODOO_PEER_UID`. The gateway
+accepts a request only when the kernel-reported Unix peer UID matches it, so a
+different socket-group member cannot impersonate an allowlisted Odoo user ID.
+
+The source profile records only the exact customer/version binding:
+
+```json
+{
+  "profile_id": "customer-exact-profile",
+  "source_company_code": "CUSTOMER-CODE",
+  "source_product": "Armsoft Accountant on-premise",
+  "source_version": "EXACT-VISIBLE-VERSION",
+  "source_database_identity_sha256": "64-lowercase-hex",
+  "source_schema_sha256": "64-lowercase-hex",
+  "allow_privileged_restore_lab": false,
+  "approved_read_only": true,
+  "network_exposed": false
+}
+```
+
+The separate ODBC secret contains the driver, private server, database,
+dedicated username, password, and TLS policy. Use verified TLS in production.
+The principal must have database `VIEW DEFINITION`, explicit object `SELECT`
+on the 17 imported tables only, and no database-wide `SELECT`. It must have no
+row access to any non-imported table and no database or object `INSERT`,
+`UPDATE`, `DELETE`, `ALTER`, `CONTROL`, database-role membership, `db_owner`,
+or `sysadmin`. This includes `db_datareader` and custom roles: use only direct
+grants on the dedicated database user. The worker checks every physical table
+before reading business rows. Non-imported table coverage uses metadata row
+counts; exact `COUNT_BIG` is limited to imported tables.
+
+Create an owner-only working directory, render the deterministic permission
+script, and have the source DBA review and run it while connected to the exact
+approved Armsoft database. The login and database user must already exist; A1
+does not create either and never handles the DBA credential.
+
+```sh
+install -d -m 0700 /var/lib/a1-suite-armsoft/principal-evidence
+PYTHONPATH=connectors/a1_armsoft_mirror \
+  python3 scripts/armsoft_sql_principal.py render \
+  --principal a1_armsoft_reader \
+  --output /var/lib/a1-suite-armsoft/principal-evidence/provision.sql
+```
+
+After the DBA applies the script, connect as the dedicated reader and capture
+the live value-free proof. This command reads the normal mode-0600 source
+profile and ODBC secret, emits no source row or credential, and refuses a
+privileged restore-lab profile.
+
+```sh
+PYTHONPATH=connectors/a1_armsoft_mirror \
+  python3 scripts/armsoft_sql_principal.py certify \
+  --profile /etc/a1-suite/armsoft-profile.json \
+  --secret /etc/a1-suite/armsoft-odbc-secret.json \
+  --output /var/lib/a1-suite-armsoft/principal-evidence/principal-receipt.json
+
+PYTHONPATH=connectors/a1_armsoft_mirror \
+  python3 scripts/armsoft_sql_principal.py validate \
+  --profile /etc/a1-suite/armsoft-profile.json \
+  --receipt /var/lib/a1-suite-armsoft/principal-evidence/principal-receipt.json
+```
+
+The receipt proves this principal/profile/schema/contract binding only. Its
+`production_certified` field remains false until H5, first reconciliation,
+native Linux, H2, and the separately signed connector tuple all pass. Stage
+the receipt SHA-256 as release evidence; never copy the private receipt into
+Git.
+
+## 2. Install and validate
+
+```sh
+python3 -m pip install -r connectors/a1_armsoft_mirror/requirements.txt
+make armsoft-principal-validate
+make armsoft-h2-validate
+make armsoft-mirror-validate
+```
+
+`make armsoft-h2-validate` reproduces the exact 174-decision packet in
+`data/review/armsoft_trace_h2_*`: 87 Armenian and 87 Russian decisions. The
+automated gate proves POT/PO identity, non-empty and non-fuzzy catalogs,
+placeholder/markup integrity, expected scripts, and prohibited-wording absence.
+It deliberately leaves `PENDING_H2/HOLD`. Copy the CSV and signoff template to
+an owner-only review directory, obtain qualified Armenian and Russian review,
+mark every accepted row `Approved`, and validate the completed copies:
+
+```sh
+install -d -m 0700 /etc/a1-suite/private/armsoft/h2-review
+cp data/review/armsoft_trace_h2_review.csv \
+  /etc/a1-suite/private/armsoft/h2-review/reviewed.csv
+cp data/review/armsoft_trace_h2_signoff_template.json \
+  /etc/a1-suite/private/armsoft/h2-review/signoff.json
+# Reviewers complete only the mutable review/status and signoff fields.
+python3 scripts/build_armsoft_trace_h2_packet.py validate-reviewed \
+  --reviewed-csv /etc/a1-suite/private/armsoft/h2-review/reviewed.csv \
+  --signoff /etc/a1-suite/private/armsoft/h2-review/signoff.json \
+  --receipt /etc/a1-suite/private/armsoft/armenian-russian-h2-evidence.json
+```
+
+Corrections are never accepted only in the workbook. Apply them to the PO
+catalog, regenerate the packet, and repeat review so the receipt remains bound
+to exactly what Odoo ships.
+
+Before any customer certification, run the value-free Linux engineering matrix
+from an owner-only temporary directory. The runner constructs a minimal Docker
+context, verifies the pinned official base-image manifests, and executes both
+`linux/amd64` and `linux/arm64` with no network, no source configuration, no
+bind mounts, a read-only root filesystem, and bounded non-root resources.
+
+```sh
+make armsoft-linux-validate
+install -d -m 0700 /tmp/a1-armsoft-linux-evidence
+make armsoft-linux-certify \
+  ARMSOFT_LINUX_EVIDENCE=/tmp/a1-armsoft-linux-evidence/matrix-receipt.json
+```
+
+This canonical mode-0600 receipt is generic engineering evidence only. Its
+customer, source, SQL, Microsoft-driver, private-data, and production flags all
+remain false. Production activation still requires a separate native-Linux
+receipt bound to the exact customer profile, schema, read-only principal,
+chosen ODBC driver and signed connector tuple. Never use the generic receipt to
+claim that Microsoft ODBC Driver 18 or a live customer database was tested.
+
+Set a canonical UTC approval window before issuing any production evidence:
+
+```sh
+A1_ISSUED_AT=REPLACE_WITH_CURRENT_UTC_TIMESTAMP
+A1_EXPIRES_AT=REPLACE_WITH_UTC_EXPIRY_WITHIN_120_DAYS
+```
+
+Generate a separate connector-release Ed25519 key and sign the exact
+customer/profile/distribution tuple. The tuple binds every runtime file, the
+connector and contract hashes, H2 catalog identities, Linux lock, source
+revision, and customer schema. Keep the private key offline.
+
+```sh
+python3 scripts/armsoft_release_tuple.py keygen \
+  --private-key /secure/offline/armsoft-release-private.pem \
+  --public-key /etc/a1-suite/private/armsoft/connector-release-public.pem
+
+python3 scripts/armsoft_release_tuple.py issue \
+  --profile /etc/a1-suite/private/armsoft/source-profile.json \
+  --private-key /secure/offline/armsoft-release-private.pem \
+  --output /etc/a1-suite/private/armsoft/signed-connector-tuple.json \
+  --distribution-root /opt/a1-suite/current \
+  --odbc-driver-name FreeTDS \
+  --odbc-driver-version REPLACE_EXACT \
+  --odbc-driver-package-sha256 REPLACE_EXACT_SHA256 \
+  --odbc-driver-license-evidence /etc/a1-suite/private/armsoft/odbc-driver-license.json \
+  --issued-at "$A1_ISSUED_AT" \
+  --expires-at "$A1_EXPIRES_AT" \
+  --approve-production-release
+```
+
+The source-rights and production-H5 decisions must be wrapped in exact,
+profile-bound semantic receipts. The referenced decision files stay private;
+the wrapper stores only their SHA-256 and the approved/prohibited operation
+sets.
+
+```sh
+python3 scripts/armsoft_gate_evidence.py issue-profile-gate \
+  --gate ARMSOFT_SOURCE_RIGHTS \
+  --profile /etc/a1-suite/private/armsoft/source-profile.json \
+  --decision-evidence /etc/a1-suite/private/armsoft/source-rights-decision.json \
+  --authority-basis "REPLACE_WITH_APPROVED_RIGHTS_BASIS" \
+  --approved-at "$A1_ISSUED_AT" --expires-at "$A1_EXPIRES_AT" \
+  --output /etc/a1-suite/private/armsoft/source-rights-evidence.json \
+  --approve-production-gate
+
+python3 scripts/armsoft_gate_evidence.py issue-profile-gate \
+  --gate H5_PRODUCTION_DATA \
+  --profile /etc/a1-suite/private/armsoft/source-profile.json \
+  --decision-evidence /etc/a1-suite/private/armsoft/production-h5-decision.json \
+  --authority-basis "REPLACE_WITH_APPROVED_H5_AUTHORITY" \
+  --approved-at "$A1_ISSUED_AT" --expires-at "$A1_EXPIRES_AT" \
+  --output /etc/a1-suite/private/armsoft/production-h5-evidence.json \
+  --approve-production-gate
+```
+
+After live principal, full/incremental, retry, restart, recovery, and endurance
+evidence passes on the customer Linux target, issue the customer-specific
+native receipt. Every attestation flag is mandatory. The generic engineering
+matrix is structurally rejected here.
+
+```sh
+python3 scripts/armsoft_gate_evidence.py issue-native-linux \
+  --profile /etc/a1-suite/private/armsoft/source-profile.json \
+  --principal-receipt /etc/a1-suite/private/armsoft/principal-receipt.json \
+  --release-tuple /etc/a1-suite/private/armsoft/signed-connector-tuple.json \
+  --release-public-key /etc/a1-suite/private/armsoft/connector-release-public.pem \
+  --distribution-root /opt/a1-suite/current \
+  --evidence-bundle /etc/a1-suite/private/armsoft/native-linux-live-evidence.json \
+  --platform linux/arm64 \
+  --certified-at "$A1_ISSUED_AT" --expires-at "$A1_EXPIRES_AT" \
+  --output /etc/a1-suite/private/armsoft/native-linux-evidence.json \
+  --attest-source-read-only --attest-full-reconciliation \
+  --attest-incremental-correction --attest-retry --attest-restart \
+  --attest-backup-restore --attest-endurance \
+  --approve-production-customer-certification
+```
+
+Copy the environment template to `/etc/a1-suite/armsoft-mirror.env`, replace
+identities and paths, set `A1_ARMSOFT_ODOO_OWNER_USER_IDS` to only the Odoo
+users holding the isolated Armsoft owner group, set
+`A1_ARMSOFT_ODOO_PEER_UID` to the numeric UID reported by `id -u odoo`, and leave
+`A1_ARMSOFT_SCHEDULED_SYNC_APPROVED=false`. Install the three services and two
+timers from `packaging/systemd/`; do not create the enable marker yet.
+
+## 3. First full synchronization
+
+Create the empty owner-only mirror database through the connector bootstrap or
+a controlled Python provisioning command. Install the seven production evidence
+files from the environment template, keep scheduled synchronization false, set
+`A1_ARMSOFT_INITIAL_RECONCILIATION_APPROVED=true`, enqueue one explicitly
+confirmed request, and run the worker once. The one-time mode is rejected for a
+restore-lab profile and after the first publication. Immediately restore it to
+false. The expected path is:
+
+```text
+queued -> running -> staging -> validating -> reconciling -> published
+```
+
+Do not schedule or connect reports if the state is `failed` or `quarantined`.
+Inspect `unmapped_records` and reconciliation results. A source-table schema
+change, unknown populated table, missing exact link, total mismatch, or partial
+read is a blocker. Correct the source/profile/contract through a new reviewed
+version; never edit raw evidence or current cursors manually.
+
+The first publication must also pass exact received-invoice line controls by
+`fISN` + `fROWNUM`, grouped invoice totals by source document, and grouped
+product totals by source document/item. Matching only global totals is not
+sufficient.
+
+The environment-driven worker has no ungated maintenance mode. Before the
+first publication it requires the one-time approval plus all six evidence
+files and the validated principal receipt. After the first publication it
+requires the signed activation receipt even for an owner-enqueued `sync_now`.
+Direct restore-lab replay uses the separate controlled lab tooling, never the
+production worker service.
+
+`unmapped_records` returns the complete physical table inventory (bounded with
+an explicit total/truncation marker), each disposition and reason, all issue
+counts, and the latest request/run failure code. A backwards source cursor is a
+hard failure, not an invitation to reset A1 state manually.
+
+## 4. Business acceptance
+
+From the owner-only Odoo app, select a supplier payable and verify:
+
+```text
+supplier -> balance dimension -> paired journal -> business document
+         -> received invoice -> item/service line -> unit -> warehouse history
+```
+
+Confirm that the balance trace says it is matched by account, supplier,
+analytics, and currency, and that its journal net reconciles. Do not interpret
+that dimensional history as invoice settlement or open-item allocation unless
+a future source-version contract adds and reconciles an authoritative Armsoft
+allocation table.
+
+Confirm that source names and values are preserved. Optional translated labels
+must be in a mode-0600 JSON catalog, bind the exact profile/entity/content hash,
+and cite an owner approval SHA-256. A changed source entity deliberately drops
+the old label until it is reviewed again.
+
+If a displayed document number exists in more than one disconnected Armsoft
+document graph, search by the exact source `fISN`. A1 deliberately refuses to
+combine records by document number or amount.
+
+## 5. Issue the activation receipt
+
+Generate the activation keypair once in an owner-only directory. Keep the
+private key offline after issuance; the service receives only the public key.
+
+```sh
+PYTHONPATH=connectors/a1_armsoft_mirror \
+  python3 scripts/armsoft_sync_activation.py keygen \
+  --private-key /secure/offline/armsoft-activation-private.pem \
+  --public-key /etc/a1-suite/private/armsoft/activation-public.pem
+```
+
+After every listed production gate is independently signed, issue the receipt
+with the exact evidence files. The command refuses a restore-lab profile, a
+stale or failed latest run, an incomplete full baseline, failed reconciliation,
+duplicate evidence, another source/profile/contract tuple, or a validity window
+longer than 366 days. `--approve-scheduled-sync` is the explicit owner action.
+
+```sh
+A1_ISSUED_AT=REPLACE_WITH_CURRENT_UTC_TIMESTAMP
+A1_EXPIRES_AT=REPLACE_WITH_UTC_EXPIRY_WITHIN_366_DAYS
+PYTHONPATH=connectors/a1_armsoft_mirror \
+  python3 scripts/armsoft_sync_activation.py issue \
+  --profile /etc/a1-suite/private/armsoft/source-profile.json \
+  --mirror /var/lib/a1-suite-armsoft/mirror.sqlite3 \
+  --principal-receipt /etc/a1-suite/private/armsoft/principal-receipt.json \
+  --source-rights /etc/a1-suite/private/armsoft/source-rights-evidence.json \
+  --production-h5 /etc/a1-suite/private/armsoft/production-h5-evidence.json \
+  --native-linux /etc/a1-suite/private/armsoft/native-linux-evidence.json \
+  --signed-tuple /etc/a1-suite/private/armsoft/signed-connector-tuple.json \
+  --release-public-key /etc/a1-suite/private/armsoft/connector-release-public.pem \
+  --h2 /etc/a1-suite/private/armsoft/armenian-russian-h2-evidence.json \
+  --distribution-root /opt/a1-suite/current \
+  --private-key /secure/offline/armsoft-activation-private.pem \
+  --output /etc/a1-suite/private/armsoft/activation-receipt.json \
+  --actor armsoft-owner \
+  --issued-at "$A1_ISSUED_AT" \
+  --expires-at "$A1_EXPIRES_AT" \
+  --approve-scheduled-sync
+```
+
+Validate the installed receipt with the same profile, mirror, public key, and
+seven evidence paths before creating the enable marker. The receipt and every
+evidence file must be a regular, non-symlink, owner-owned mode-0600 file.
+
+```sh
+PYTHONPATH=connectors/a1_armsoft_mirror \
+  python3 scripts/armsoft_sync_activation.py validate \
+  --profile /etc/a1-suite/private/armsoft/source-profile.json \
+  --mirror /var/lib/a1-suite-armsoft/mirror.sqlite3 \
+  --principal-receipt /etc/a1-suite/private/armsoft/principal-receipt.json \
+  --source-rights /etc/a1-suite/private/armsoft/source-rights-evidence.json \
+  --production-h5 /etc/a1-suite/private/armsoft/production-h5-evidence.json \
+  --native-linux /etc/a1-suite/private/armsoft/native-linux-evidence.json \
+  --signed-tuple /etc/a1-suite/private/armsoft/signed-connector-tuple.json \
+  --release-public-key /etc/a1-suite/private/armsoft/connector-release-public.pem \
+  --h2 /etc/a1-suite/private/armsoft/armenian-russian-h2-evidence.json \
+  --distribution-root /opt/a1-suite/current \
+  --receipt /etc/a1-suite/private/armsoft/activation-receipt.json \
+  --public-key /etc/a1-suite/private/armsoft/activation-public.pem
+```
+
+## 6. Enable daily requests
+
+After the signed activation receipt validates, set
+`A1_ARMSOFT_SCHEDULED_SYNC_APPROVED=true`, configure all activation paths from
+the environment template, create
+`/etc/a1-suite/armsoft-mirror.enabled`, and enable:
+
+```sh
+systemctl enable --now a1-suite-armsoft-gateway.service
+systemctl enable --now a1-suite-armsoft-worker.timer
+systemctl enable --now a1-suite-armsoft-daily.timer
+```
+
+The daily timer verifies the signature, exact source/contract/component tuple,
+all evidence hashes, the signed full-reconciliation baseline, and the latest
+published gate set before it enqueues one date-keyed request. The boolean flag
+alone is insufficient. The worker timer drains one request at a time. Manual
+`sync_now` also only enqueues and requires an explicit confirmation plus
+idempotency key.
+
+Only one request can hold an active lease for a profile. The worker renews its
+30-minute lease every five minutes. Publication and request completion are
+bound to the exact attempt inside one transaction, so a lease-expired worker
+cannot publish after a retry has started.
+
+## 7. Monitor and recover
+
+- Alert when the latest request is failed/quarantined, publication freshness
+  exceeds policy, a lease expires or its heartbeat fails, retries are
+  exhausted, any reconciliation gate fails, or the activation receipt is
+  within 30 days of expiry.
+- Back up the mode-0600 mirror and display catalog with the normal encrypted A1
+  backup. The source database remains backed up by the source owner.
+- On transient failure, allow the bounded retry. On schema/source identity
+  drift, disable both timers and certify a new tuple.
+- Never delete or update raw/entity/reconciliation/audit versions. Recovery
+  restores the complete mirror or rebuilds a new mirror from the immutable
+  source under a new profile/run sequence.
+- Rotate ODBC credentials outside Odoo. Restart only the worker after rotation;
+  the Unix gateway never reads the source credential.
+
+## 8. Disable
+
+Stop and disable both timers and the gateway, remove the enable marker, and
+set `A1_ARMSOFT_SCHEDULED_SYNC_APPROVED=false`. To revoke an issued receipt,
+point the corresponding evidence path to a new signed revocation record or
+remove the activation receipt; never overwrite the previously approved
+evidence. The next enqueue fails closed and records a value-safe denial. Leave
+the mirror intact for audit/retention. Disabling synchronization does not
+authorize deletion or rewriting of evidence.

@@ -1,0 +1,94 @@
+# Independently versioned post-v1.0.0 development lock. This file does not
+# rewrite the signed v1.0.0 tag, images, or owner decision.
+schema_version: 1
+recorded: "2026-07-15"
+release_boundary:
+  base_tag: v1.0.0
+  base_graph_changed: false
+  included_in_base_images: false
+  production_approved: false
+  promotion_requires_separate_signed_tuple: true
+
+connector:
+  name: a1_armsoft_mirror
+  version: 0.1.0
+  license: LGPL-3.0-only
+  status: optional_development
+  source_family: armsoft-accountant-onprem-source-mirror
+  contract: connectors/a1_armsoft_mirror/contract_lock.json
+  contract_sha256: 2d46e66021fd52e53b6b0a1d4b0fd0525ca2c1210924944507168fd6f244ef6a
+  imported_tables: 17
+  known_table_dispositions: 84
+  source_access: approved_read_only_only
+  armsoft_writes: false
+  native_odoo_accounting_writes: false
+  nearest_version_fallback: false
+  production_select_scope: imported_tables_only
+  nonimported_inventory: metadata_row_counts_only
+  principal_provisioning: contract_bound_dba_reviewed_no_credentials
+  principal_certification: value_free_live_runtime_probe
+  database_role_memberships_permitted: false
+  customer_principal_proof_present: false
+  sql_runtime:
+    driver_package: pyodbc
+    driver_version: 5.3.0
+    driver_license: MIT
+  activation_runtime:
+    signature_algorithm: Ed25519
+    package: cryptography
+    version: 49.0.0
+    license: Apache-2.0-or-BSD-3-Clause
+  linux_certification:
+    lock: packaging/armsoft_linux_cert/lock.json
+    matrix: [linux/amd64, linux/arm64]
+    driver: FreeTDS
+    status: pinned_value_free_harness
+    source_connection_attempted: false
+    private_data_emitted: false
+    customer_native_linux_evidence_present: false
+    production_customer_certified: false
+    microsoft_odbc_driver_certified: false
+
+service:
+  name: a1_armsoft_mcp
+  version: 0.1.0
+  status: owner_only_local_development
+  transport: stdio
+  odoo_gateway: unix_domain_socket_only
+  network_exposed: false
+  raw_payload_tools: false
+  model_access: false
+  bulk_mcp_sync: false
+
+addon:
+  name: a1_suite_armsoft_trace
+  version: 19.0.0.1.0
+  license: LGPL-3
+  status: optional_development
+  auto_install: false
+  owner_group_explicit: true
+  translation_entries_per_locale: 87
+  translation_review: pending_h2
+  translation_automated_qa: pass_automated_not_human
+  h2_packet: data/review/armsoft_trace_h2_manifest.json
+  h2_packet_sha256: 6be21d10b0d7ac9605ab639c8feb679631bf0dc288fff7949bd35759be094899
+  h2_catalog_set_sha256: 3bd489508f64ba8a7dd540a4bd90df4542c54da4df91b3a50c61d4e4a666e850
+  h2_item_set_sha256: a917b60ba8f4607ccf5fe91dcd63d7613a6dba29199dacdd44d8ed6ad3048ec1
+
+activation_gates:
+  exact_customer_product_version_schema_profile: required
+  approved_source_rights: required
+  production_h5: required
+  read_only_principal_proof: required
+  first_full_reconciliation: required
+  native_linux_runtime: required
+  signed_connector_tuple: required
+  armenian_russian_h2: required
+  scheduler_control: ed25519_profile_evidence_baseline_receipt
+  activation_receipt_schema: 2
+  evidence_validation: semantic_profile_bound_exact_schema
+  connector_tuple_signature: ed25519_trusted_release_key
+  generic_linux_matrix_accepted_for_production: false
+  initial_reconciliation_control: one_time_prepublication_all_evidence_required
+  boolean_only_activation_permitted: false
+  all_currently_satisfied: false

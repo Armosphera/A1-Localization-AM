@@ -1,0 +1,5 @@
+# Exact SQL Server and activation-signature bindings for the Armsoft mirror Python 3.10+ runtime.
+cffi==2.1.0
+cryptography==49.0.0
+pycparser==3.0
+pyodbc==5.3.0

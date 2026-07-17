@@ -1,0 +1,713 @@
+# Translation of A1 Suite, built on Odoo Community 19.
+# This file contains the translation of the following modules:
+# 	* a1_suite_copilot
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: A1 Suite, built on Odoo Community 19\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Armenian\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "A new conversation could not be created."
+msgstr "Չհաջողվեց ստեղծել նոր զրույց։"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "A1"
+msgstr "A1"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+#: model:ir.actions.client,name:a1_suite_copilot.action_a1_copilot
+#: model:ir.ui.menu,name:a1_suite_copilot.menu_a1_copilot
+#: model:res.groups.privilege,name:a1_suite_copilot.privilege_a1_copilot
+msgid "A1 Copilot"
+msgstr "A1 Copilot"
+
+#. module: a1_suite_copilot
+#: model:ir.model,name:a1_suite_copilot.model_a1_copilot_conversation
+msgid "A1 Copilot Conversation"
+msgstr "A1 Copilot-ի զրույց"
+
+#. module: a1_suite_copilot
+#: model:ir.model,name:a1_suite_copilot.model_a1_copilot_task
+msgid "A1 Copilot Governed Task"
+msgstr "A1 Copilot-ի կառավարվող առաջադրանք"
+
+#. module: a1_suite_copilot
+#: model:ir.model,name:a1_suite_copilot.model_a1_copilot_message
+msgid "A1 Copilot Immutable Message"
+msgstr "A1 Copilot-ի անփոփոխելի հաղորդագրություն"
+
+#. module: a1_suite_copilot
+#: model:ir.model,name:a1_suite_copilot.model_a1_copilot_audit_event
+msgid "A1 Copilot Value-Free Audit Event"
+msgstr "A1 Copilot-ի՝ բովանդակային տվյալներ չպարունակող աուդիտի իրադարձություն"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "A1 Copilot access is required."
+msgstr "Պահանջվում է A1 Copilot-ի հասանելիություն։"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "A1 Copilot could not be opened."
+msgstr "Չհաջողվեց բացել A1 Copilot-ը։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "A1 Copilot is unavailable."
+msgstr "A1 Copilot-ը հասանելի չէ։"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__state__active
+msgid "Active"
+msgstr "Ակտիվ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__actor_id
+msgid "Actor"
+msgstr "Դերակատար"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__outcome__allowed
+msgid "Allowed"
+msgstr "Թույլատրված"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__state__archived
+msgid "Archived"
+msgstr "Արխիվացված"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Armenian law and tax"
+msgstr "Հայաստանի օրենսդրություն և հարկեր"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Armsoft synchronization status"
+msgstr "Armsoft-ի համաժամացման կարգավիճակ"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "Ask an Armenian legal or tax question"
+msgstr "Տվեք Հայաստանի իրավական կամ հարկային հարցը"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_message__role__assistant
+msgid "Assistant"
+msgstr "Օգնական"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Bounded session view"
+msgstr "Սահմանափակ նիստի դիտում"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__capability
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__capability
+msgid "Capability"
+msgstr "Հնարավորություն"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__channel
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__channel
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__channel
+msgid "Channel"
+msgstr "Ալիք"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__citations_json
+msgid "Citations Json"
+msgstr "Հղումների JSON"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__company_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__company_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__company_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__company_id
+msgid "Company"
+msgstr "Ընկերություն"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Confirm the read-only Armsoft synchronization task."
+msgstr "Հաստատեք Armsoft-ի՝ միայն ընթերցման համաժամացման առաջադրանքը։"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__content
+msgid "Content"
+msgstr "Բովանդակություն"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__content_hash
+msgid "Content Hash"
+msgstr "Բովանդակության հեշ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__conversation_id
+msgid "Conversation"
+msgstr "Զրույց"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Conversation is empty"
+msgstr "Զրույցը դատարկ է"
+
+#. module: a1_suite_copilot
+#: model:res.groups,name:a1_suite_copilot.group_a1_copilot_owner
+msgid "Copilot Owner"
+msgstr "Copilot-ի սեփականատեր"
+
+#. module: a1_suite_copilot
+#: model:res.groups,name:a1_suite_copilot.group_a1_copilot_user
+msgid "Copilot User"
+msgstr "Copilot-ի օգտվող"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot audit events are created only by the local gateway."
+msgstr "Copilot-ի աուդիտի իրադարձությունները ստեղծվում են միայն տեղական դարպասի միջոցով։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot audit events are immutable."
+msgstr "Copilot-ի աուդիտի իրադարձություններն անփոփոխելի են։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot audit events cannot be deleted."
+msgstr "Copilot-ի աուդիտի իրադարձությունները չեն կարող ջնջվել։"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Copilot conversation"
+msgstr "Copilot-ի զրույց"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot conversation identity is immutable."
+msgstr "Copilot-ի զրույցի նույնական տվյալներն անփոփոխելի են։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot conversations cannot be deleted."
+msgstr "Copilot-ի զրույցները չեն կարող ջնջվել։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot messages are created only by the local gateway."
+msgstr "Copilot-ի հաղորդագրությունները ստեղծվում են միայն տեղական դարպասի միջոցով։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot messages are immutable."
+msgstr "Copilot-ի հաղորդագրություններն անփոփոխելի են։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot messages cannot be deleted."
+msgstr "Copilot-ի հաղորդագրությունները չեն կարող ջնջվել։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot task evidence cannot be deleted."
+msgstr "Copilot-ի առաջադրանքի ապացույցները չեն կարող ջնջվել։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot task evidence is immutable."
+msgstr "Copilot-ի առաջադրանքի ապացույցներն անփոփոխելի են։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot tasks are created only by the local gateway."
+msgstr "Copilot-ի առաջադրանքները ստեղծվում են միայն տեղական դարպասի միջոցով։"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__created_at
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__created_at
+msgid "Created At"
+msgstr "Ստեղծման ամսաթիվ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__create_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__create_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__create_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__create_uid
+msgid "Created by"
+msgstr "Ստեղծող"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__create_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__create_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__create_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__create_date
+msgid "Created on"
+msgstr "Ստեղծման ամսաթիվ"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Current evidence"
+msgstr "Ընթացիկ ապացույցներ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__outcome__denied
+msgid "Denied"
+msgstr "Մերժված"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__display_name
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__display_name
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__display_name
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__display_name
+msgid "Display Name"
+msgstr "Ցուցադրվող անվանում"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Document and item trace"
+msgstr "Փաստաթղթի և ապրանքի հետագծում"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Enter a legal or tax question."
+msgstr "Մուտքագրեք իրավական կամ հարկային հարցը։"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "Enter an Armsoft document number or source identity"
+msgstr "Մուտքագրեք Armsoft-ի փաստաթղթի համարը կամ աղբյուրի նույնացուցիչը"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Enter an Armsoft document number or source identity."
+msgstr "Մուտքագրեք Armsoft-ի փաստաթղթի համարը կամ աղբյուրի նույնացուցիչը։"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__external_request_id
+msgid "External Request"
+msgstr "Արտաքին հարցում"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__external_sender_hash
+msgid "External Sender Hash"
+msgstr "Արտաքին ուղարկողի հեշ"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "External copilot channels require the approved bridge."
+msgstr "Copilot-ի արտաքին ալիքների համար պահանջվում է հաստատված կապակցիչ։"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__id
+msgid "ID"
+msgstr "Նույնացուցիչ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__idempotency_key
+msgid "Idempotency Key"
+msgstr "Իդեմպոտենտության բանալի"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__last_message_at
+msgid "Last Message At"
+msgstr "Վերջին հաղորդագրության ամսաթիվ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__write_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__write_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__write_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__write_uid
+msgid "Last Updated by"
+msgstr "Վերջին թարմացնող"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__write_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__write_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__write_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__write_date
+msgid "Last Updated on"
+msgstr "Վերջին թարմացման ամսաթիվ"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Local services ready"
+msgstr "Տեղական ծառայությունները պատրաստ են"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Local services unavailable"
+msgstr "Տեղական ծառայությունները հասանելի չեն"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__message_ids
+msgid "Message"
+msgstr "Հաղորդագրություն"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__message_count
+msgid "Message Count"
+msgstr "Հաղորդագրությունների քանակ"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Mode"
+msgstr "Ռեժիմ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__model_used
+msgid "Model Used"
+msgstr "Օգտագործված մոդել"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__name
+msgid "Name"
+msgstr "Անվանում"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "New conversation"
+msgstr "Նոր զրույց"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "No input is required for this request"
+msgstr "Այս հարցման համար մուտքային տվյալներ չեն պահանջվում"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__occurred_at
+msgid "Occurred At"
+msgstr "Տեղի ունենալու ամսաթիվ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__channel__odoo
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__channel__odoo
+msgid "Odoo"
+msgstr "Odoo"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "Optional run identity"
+msgstr "Գործարկման կամընտիր նույնացուցիչ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__outcome
+msgid "Outcome"
+msgstr "Արդյունք"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "Queue a read-only Armsoft synchronization now?"
+msgstr "Հերթագրե՞լ Armsoft-ի միայն ընթերցման համաժամացումը հիմա։"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Queue read-only Armsoft synchronization"
+msgstr "Հերթագրել Armsoft-ի՝ միայն ընթերցման համաժամացումը"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_task__state__queued
+msgid "Queued"
+msgstr "Հերթագրված"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_task__task_type__armsoft_sync
+msgid "Read-only Armsoft synchronization"
+msgstr "Armsoft-ի՝ միայն ընթերցման համաժամացում"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__reason_code
+msgid "Reason Code"
+msgstr "Պատճառի կոդ"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Reconciliation gates"
+msgstr "Համադրման ստուգումներ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_task__state__rejected
+msgid "Rejected"
+msgstr "Մերժված"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__request_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__request_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__request_id
+msgid "Request"
+msgstr "Հայտ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__request_hash
+msgid "Request Hash"
+msgstr "Հարցման հեշ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__result_hash
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__result_hash
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__result_hash
+msgid "Result Hash"
+msgstr "Արդյունքի հեշ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__role
+msgid "Role"
+msgstr "Դեր"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Run Armsoft reconciliation checks"
+msgstr "Գործարկել Armsoft-ի համադրման ստուգումները"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Select an answer to inspect its sources and curated data."
+msgstr "Ընտրեք պատասխանը՝ դրա աղբյուրներն ու ընտրված տվյալները դիտելու համար։"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Send"
+msgstr "Ուղարկել"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Show Armsoft synchronization status"
+msgstr "Ցուցադրել Armsoft-ի համաժամացման կարգավիճակը"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Show supplier payable balances"
+msgstr "Ցուցադրել մատակարարներին վճարման ենթակա մնացորդները"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Show unmapped and quarantined records"
+msgstr "Ցուցադրել չհամապատասխանեցված և կարանտինացված գրառումները"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Sources"
+msgstr "Աղբյուրներ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__state
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__state
+msgid "State"
+msgstr "Կարգավիճակ"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Supplier payable balances"
+msgstr "Մատակարարներին վճարման ենթակա մնացորդներ"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "Synchronization could not be queued."
+msgstr "Չհաջողվեց հերթագրել համաժամացումը։"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "Synchronization is already queued"
+msgstr "Համաժամացումն արդեն հերթագրված է"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "Synchronization queued"
+msgstr "Համաժամացումը հերթագրված է"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_message__role__system
+msgid "System"
+msgstr "Համակարգ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__task_type
+msgid "Task Type"
+msgstr "Առաջադրանքի տեսակ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__channel__telegram
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__channel__telegram
+msgid "Telegram"
+msgstr "Telegram"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "The Armsoft run identity is invalid."
+msgstr "Armsoft-ի գործարկման նույնացուցիչն անվավեր է։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "The conversation title is invalid."
+msgstr "Զրույցի վերնագիրն անվավեր է։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "The copilot capability is not allowed."
+msgstr "Copilot-ի այս հնարավորությունը թույլատրված չէ։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "The copilot conversation no longer exists."
+msgstr "Copilot-ի զրույցն այլևս գոյություն չունի։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "The copilot message is invalid."
+msgstr "Copilot-ի հաղորդագրությունն անվավեր է։"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "The copilot request failed."
+msgstr "Copilot-ի հարցումը ձախողվեց։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "The copilot request is too long or invalid."
+msgstr "Copilot-ի հարցումը չափազանց երկար է կամ անվավեր։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "The task idempotency key is invalid."
+msgstr "Առաջադրանքի իդեմպոտենտության բանալին անվավեր է։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "This conversation belongs to another company."
+msgstr "Այս զրույցը պատկանում է այլ ընկերության։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "This conversation belongs to another user."
+msgstr "Այս զրույցը պատկանում է այլ օգտվողի։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "This copilot capability requires owner access."
+msgstr "Copilot-ի այս հնարավորության համար պահանջվում է սեփականատիրոջ հասանելիություն։"
+
+#. module: a1_suite_copilot
+#: model:ir.model.constraint,message:a1_suite_copilot.constraint_a1_copilot_task_task_idempotency_unique
+msgid "This copilot task request already exists."
+msgstr "Copilot-ի այս առաջադրանքի հարցումն արդեն գոյություն ունի։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "This copilot task requires owner access."
+msgstr "Copilot-ի այս առաջադրանքի համար պահանջվում է սեփականատիրոջ հասանելիություն։"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Unmapped records"
+msgstr "Չհամապատասխանեցված գրառումներ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__user_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__user_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__user_id
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_message__role__user
+msgid "User"
+msgstr "Օգտատեր"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__channel__whatsapp
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__channel__whatsapp
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Working"
+msgstr "Մշակում"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Works with language models disabled"
+msgstr "Աշխատում է նաև անջատված լեզվային մոդելներով"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "You"
+msgstr "Դուք"

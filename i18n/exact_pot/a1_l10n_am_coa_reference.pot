@@ -1,0 +1,456 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* a1_l10n_am_coa_reference
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-17 01:37+0000\n"
+"PO-Revision-Date: 2026-07-17 01:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model,name:a1_l10n_am_coa_reference.model_a1_coa_account
+msgid "A1 COA Account Reference"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model_terms:ir.ui.view,arch_db:a1_l10n_am_coa_reference.a1_coa_account_tree
+msgid "A1 COA Accounts"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model,name:a1_l10n_am_coa_reference.model_a1_coa_mapping
+msgid "A1 COA Mapping"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model,name:a1_l10n_am_coa_reference.model_a1_coa_source
+msgid "A1 COA Source"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model,name:a1_l10n_am_coa_reference.model_a1_coa_version
+msgid "A1 COA Version"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.ui.menu,name:a1_l10n_am_coa_reference.a1_finance_menu
+msgid "A1 Finance"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.actions.act_window,name:a1_l10n_am_coa_reference.a1_coa_account_action
+msgid "A1 Official COA Reference"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__a1_reporting_account_code
+msgid "A1 Reporting Account Code"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.ui.menu,name:a1_l10n_am_coa_reference.a1_suite_root_menu
+msgid "A1 Suite"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__account_ids
+msgid "Account"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_code
+msgid "Account Code"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_name_en
+msgid "Account Name En"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_name_hy
+msgid "Account Name Hy"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_name_ru
+msgid "Account Name Ru"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_type
+msgid "Account Type"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.constraint,message:a1_l10n_am_coa_reference.constraint_a1_coa_account_version_account_unique
+msgid "Account code must be unique per COA version."
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_needaction
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__active_from
+msgid "Active From"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__active_to
+msgid "Active To"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__adopted_date
+msgid "Adopted Date"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__applicability
+msgid "Applicability"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__approved_by
+msgid "Approved By"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__arlis_act_number
+msgid "Arlis Act Number"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__source_system__armsoft
+msgid "Armenian Software / Armsoft"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_attachment_count
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_account__normal_balance__both
+msgid "Both"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#. odoo-python
+#: code:addons/a1_l10n_am_coa_reference/models/coa.py:0
+msgid "COA mappings cannot be overwritten without approval context."
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.constraint,message:a1_l10n_am_coa_reference.constraint_a1_coa_version_version_code_unique
+msgid "COA version code must be unique."
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__class_code
+msgid "Class Code"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__create_uid
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__create_uid
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__create_uid
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__create_date
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__create_date
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__create_date
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_account__normal_balance__credit
+msgid "Credit"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_account__normal_balance__debit
+msgid "Debit"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__display_name
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__display_name
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__display_name
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__document_hash
+msgid "Document Hash"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__effective_date
+msgid "Effective Date"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_follower_ids
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_partner_ids
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__has_message
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__mapping_confidence__high
+msgid "High"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__id
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__id
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__id
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__id
+msgid "ID"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_needaction
+#: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_source__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_has_error
+#: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_source__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__is_active
+msgid "Is Active"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_is_follower
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__write_uid
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__write_uid
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__write_uid
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__write_date
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__write_date
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__write_date
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__source_system__legacy_erp
+msgid "Legacy ERP/CRM"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__level
+msgid "Level"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__mapping_confidence__low
+msgid "Low"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__mapping_confidence__manual_approved
+msgid "Manual approved"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__mapping_confidence
+msgid "Mapping Confidence"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.constraint,message:a1_l10n_am_coa_reference.constraint_a1_coa_mapping_mapping_unique
+msgid "Mapping already exists for this system, account and start date."
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__mapping_confidence__medium
+msgid "Medium"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_has_error
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_ids
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__ministry
+msgid "Ministry"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__normal_balance
+msgid "Normal Balance"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__notes
+msgid "Notes"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_needaction_counter
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_has_error_counter
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_needaction_counter
+#: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_source__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_has_error_counter
+#: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_source__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__source_system__odoo_reporting
+msgid "Odoo Reporting Ledger"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_account__normal_balance__off_balance
+msgid "Off-balance"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.ui.menu,name:a1_l10n_am_coa_reference.a1_coa_account_menu
+msgid "Official COA Reference"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__official_coa_account_code
+msgid "Official Coa Account Code"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#. odoo-python
+#: code:addons/a1_l10n_am_coa_reference/models/coa.py:0
+msgid "Only one official COA version may be active at a time."
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__source_system__other
+msgid "Other"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__parent_code
+msgid "Parent Code"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__source_id
+msgid "Source"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__source_account_code
+msgid "Source Account Code"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__source_name
+msgid "Source Name"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__source_system
+msgid "Source System"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__source_url
+msgid "Source Url"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__statement_section
+msgid "Statement Section"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__status
+msgid "Status"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__valid_from
+msgid "Valid From"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__valid_to
+msgid "Valid To"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__version_id
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__version_ids
+msgid "Version"
+msgstr ""
+
+#. module: a1_l10n_am_coa_reference
+#: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__version_code
+msgid "Version Code"
+msgstr ""

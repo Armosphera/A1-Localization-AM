@@ -2,11 +2,11 @@
 
 ## Conclusion
 
-This deliverable moves **A1 Suite by Odoo** from approved concept to implementation-ready specification. It does not connect to the real local ERP/CRM, does not store real credentials, and does not attempt to replace Armenian accounting software. It defines the translation audit, OCA parity gate, ARLIS chart-of-accounts extraction path, local Legacy ERP MCP discovery checklist, and separate Armenian Legal RAG MCP.
+This deliverable moves **A1 Suite, built on Odoo Community 19** from approved concept to implementation-ready specification. It does not connect to the real local ERP/CRM, does not store real credentials, and does not attempt to replace Armenian accounting software. It defines the translation audit, OCA parity gate, ARLIS chart-of-accounts extraction path, local Legacy ERP MCP discovery checklist, and separate Armenian Legal RAG MCP.
 
 ## Approved scope
 
-A1 Suite by Odoo is an on-premise Armenian ERP package based on Odoo 19 Community.
+A1 Suite, built on Odoo Community 19 is an on-premise Armenian ERP package based on Odoo 19 Community.
 
 Mandatory constraints:
 

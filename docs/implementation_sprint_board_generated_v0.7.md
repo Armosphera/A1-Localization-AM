@@ -1,4 +1,4 @@
-# A1 Suite by Odoo — Implementation Sprint Board v0.7
+# A1 Suite, built on Odoo Community 19 - Implementation Sprint Board v0.7
 
 ## Conclusion
 

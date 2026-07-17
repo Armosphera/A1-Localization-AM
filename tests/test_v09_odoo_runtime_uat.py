@@ -15,6 +15,8 @@ def test_runtime_uat_matrix_declares_disposable_odoo19():
     assert matrix["docker_runtime"]["postgres_image"] == "postgres:15"
     assert matrix["docker_runtime"]["database"] == "a1_runtime_uat"
     assert "a1_security_lockdown" in matrix["install_order"]
+    assert "a1_suite_stock_account_lockdown" in matrix["install_order"]
+    assert "a1_suite_pack_project_service" in matrix["install_order"]
     assert "live call to 172.16.10.111" in matrix["blocked_runtime_behaviors"]
 
 
@@ -27,25 +29,56 @@ def test_runtime_compose_is_local_disposable_and_blocks_legacy():
     assert "--test-enable" in compose
     assert "a1_install" in compose
     assert "A1_DISABLE_LEGACY_LIVE_CONNECTORS" in compose
+    assert "a1_suite_pack_core_operations" in compose
+    assert "a1_suite_pack_manufacturing" in compose
+    assert "a1_suite_pack_project_service" in compose
+    assert "../../addons_oca:/mnt/oca-addons:ro" in compose
+    assert "../../vendor/python:/opt/a1/vendor/python:ro" in compose
+    assert "openupgradelib-3.13.5-py2.py3-none-any.whl" in compose
+    assert "python_barcode-0.16.1-py3-none-any.whl" in compose
     assert "172.16.10.111" not in compose
     assert "enterprise" not in compose.lower()
 
     assert compose.count("      - a1_odoo_runtime_uat_net") == 2
     assert "      - --test-tags\n      - a1_install\n" in compose
     assert "post_install,-at_install,a1_install" not in compose
+    runtime_conf = (
+        ROOT / "packaging/odoo_runtime_uat/odoo-runtime-uat.conf"
+    ).read_text(encoding="utf-8")
+    assert "/mnt/oca-addons" in runtime_conf
 
 
-def test_translation_export_uses_disposable_runtime_and_writable_addons_mount():
+def test_translation_export_uses_disposable_runtime_and_default_only_addons_mounts():
     override = (
         ROOT / "packaging/odoo_runtime_uat/docker-compose.translation-export.yml"
     ).read_text(encoding="utf-8")
     script = (ROOT / "scripts/update_translations.sh").read_text(encoding="utf-8")
+    profile_tool = (ROOT / "scripts/exact_translation_graph.py").read_text(
+        encoding="utf-8"
+    )
 
-    assert "../../addons_a1:/mnt/extra-addons:rw" in override
+    assert (
+        "${A1_TRANSLATION_A1_ADDONS:?Set A1_TRANSLATION_A1_ADDONS}"
+        ":/mnt/extra-addons:ro"
+    ) in override
+    assert (
+        "${A1_TRANSLATION_OCA_ADDONS:?Set A1_TRANSLATION_OCA_ADDONS}"
+        ":/mnt/oca-addons:ro"
+    ) in override
+    assert "assemble_default_addons.py" in script
+    assert 'A1_TRANSLATION_A1_ADDONS="${DEFAULT_ADDONS_DIR}/a1"' in script
+    assert 'A1_TRANSLATION_OCA_ADDONS="${DEFAULT_ADDONS_DIR}/oca"' in script
     assert "odoo i18n export" in script
-    assert "odoo_install_matrix_v0.8.json" in script
+    assert "odoo_install_matrix_v0.8.json" in profile_tool
     assert "sync_a1_hy_catalogs.py" in script
     assert "validate_translations.py" in script
+    assert "install-phases" in script
+    assert "validate-profile" in script
+    assert "phase=${phase_ids[${index}]}" in script
+    assert "A1_TRANSLATION_RUNTIME_CERTIFY" in script
+    assert "certify_translation_runtime.sh" in script
+    assert "A1_TRANSLATION_IMPORT_APPROVED" in script
+    assert 'graph_args+=(--reference-root "${ROOT_DIR}")' in script
     assert "down -v --remove-orphans" in script
 
 

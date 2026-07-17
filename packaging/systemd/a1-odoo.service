@@ -1,11 +1,12 @@
 [Unit]
-Description=A1 Suite by Odoo 19 Community
+Description=A1 Suite, built on Odoo Community 19
 After=network.target postgresql.service
 
 [Service]
 Type=simple
 User=odoo
 Group=odoo
+SupplementaryGroups=a1suite
 EnvironmentFile=-/etc/a1-suite/a1-suite.env
 ExecStart=/opt/a1-suite/venv/bin/python /opt/a1-suite/odoo/odoo-bin -c /etc/a1-suite/odoo.conf
 Restart=on-failure

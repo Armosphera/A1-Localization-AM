@@ -1,4 +1,4 @@
-# A1 Suite by Odoo — Operator Quickstart v1.0 RC1
+# A1 Suite, built on Odoo Community 19 — Operator Quickstart v1.0 RC1
 
 ## Conclusion
 

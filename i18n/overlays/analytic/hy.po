@@ -1,0 +1,961 @@
+# Armenian translation overlay for the exact A1 Suite installed graph.
+# Module: analytic
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: hy_AM\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-A1-Module: analytic\n"
+"X-A1-Source-POT-SHA256: 8016c7573812cbe79ca9c80762f4c82c164f8c84527521e5884da6bcb6a4ba7c\n"
+
+#. module: analytic
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/models/analytic_account.py:0
+msgid "%s (copy)"
+msgstr "%s (պատճեն)"
+
+#. module: analytic
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/models/analytic_line.py:0
+msgid "%s analytic lines created"
+msgstr "%s ստեղծված վերլուծական տողեր"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:analytic.account_analytic_plan_form_view
+msgid "<span class=\"o_stat_text\">Analytic Accounts</span>"
+msgstr "<span class=\"o_stat_text\">Վերլուծական հաշիվներ</span>"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_form
+msgid "<span class=\"o_stat_text\">Gross Margin</span>"
+msgstr "<span class=\"o_stat_text\">Զուտ շահութաբերություն</span>"
+
+#. module: analytic
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/models/analytic_plan.py:0
+msgid "A 'Project' plan needs to exist and its id needs to be set as `analytic.project_plan` in the system variables"
+msgstr "Պետք է գոյություն ունենա «Նախագիծ» պլան, և դրա id-ն պետք է սահմանվի որպես… համակարգային փոփոխականներում `analytic.project_plan` համակարգային փոփոխականներում"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.js:0
+msgid "Account field"
+msgstr "Հաշիվ դաշտ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__account_ids
+msgid "Accounts"
+msgstr "Հաշիվներ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__message_needaction
+msgid "Action Needed"
+msgstr "Գործողություն է պահանջվում"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__active
+msgid "Active"
+msgstr "Ակտիվ"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.xml:0
+msgid "Add a Line"
+msgstr "Ավելացնել տող"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.actions.act_window,help:analytic.action_account_analytic_account_form model_terms:ir.actions.act_window,help:analytic.action_analytic_account_form
+msgid "Add a new analytic account"
+msgstr "Ավելացնել նոր վերլուծական հաշիվ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__all_account_count
+msgid "All Analytic Accounts Count"
+msgstr "Բոլոր Վերլուծական Հաշիվների Թիվը"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_line__amount model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_line_form
+msgid "Amount"
+msgstr "Գումար"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.js:0
+msgid "Amount field"
+msgstr "Գումար դաշտ"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.xml:0
+msgid "Analytic"
+msgstr "Անալիտիկ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__name model:ir.model.fields,field_description:analytic.field_account_analytic_line__auto_account_id model:ir.model.fields,field_description:analytic.field_analytic_plan_fields_mixin__auto_account_id model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_form model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_search
+msgid "Analytic Account"
+msgstr "Վերլուծական հաշիվ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_res_config_settings__group_analytic_accounting model:res.groups,name:analytic.group_analytic_accounting
+msgid "Analytic Accounting"
+msgstr "Անալիտիկ Հաշվառում"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.actions.act_window,name:analytic.action_account_analytic_account_form model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_list
+msgid "Analytic Accounts"
+msgstr "Անալիտիկ հաշիվներ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__account_count
+msgid "Analytic Accounts Count"
+msgstr "Վերլուծական Հաշիվների Թիվը"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_distribution_model__analytic_distribution model:ir.model.fields,field_description:analytic.field_account_analytic_line__analytic_distribution model:ir.model.fields,field_description:analytic.field_analytic_mixin__analytic_distribution
+msgid "Analytic Distribution"
+msgstr "Անալիտիկ բաշխում"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.js:0 model:ir.model,name:analytic.model_account_analytic_distribution_model model_terms:ir.ui.view,arch_db:analytic.account_analytic_distribution_model_form_view model_terms:ir.ui.view,arch_db:analytic.account_analytic_distribution_model_tree_view
+msgid "Analytic Distribution Model"
+msgstr "Վերլուծական բաշխման մոդել"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.actions.act_window,name:analytic.action_analytic_distribution_model
+msgid "Analytic Distribution Models"
+msgstr "Անալիտիկ բաշխման մոդելներ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_line_form
+msgid "Analytic Item"
+msgstr "Վերլուծական տարր"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.actions.act_window,name:analytic.account_analytic_line_action_entries model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_line_graph model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_line_pivot model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_line_tree
+msgid "Analytic Items"
+msgstr "Անալիտիկ տարրեր"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__line_ids
+msgid "Analytic Lines"
+msgstr "Անալիտիկ գծեր"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model,name:analytic.model_analytic_mixin
+msgid "Analytic Mixin"
+msgstr "Վերլուծական խառնուրդ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_applicability__analytic_plan_id
+msgid "Analytic Plan"
+msgstr "Վերլուծական պլան"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model,name:analytic.model_analytic_plan_fields_mixin
+msgid "Analytic Plan Fields"
+msgstr "Վերլուծական պլանի դաշտեր"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.actions.act_window,name:analytic.account_analytic_plan_action model_terms:ir.ui.view,arch_db:analytic.account_analytic_plan_form_view model_terms:ir.ui.view,arch_db:analytic.account_analytic_plan_tree_view
+msgid "Analytic Plans"
+msgstr "Անալիտիկ պլաններ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_distribution_model__analytic_precision model:ir.model.fields,field_description:analytic.field_account_analytic_line__analytic_precision model:ir.model.fields,field_description:analytic.field_analytic_mixin__analytic_precision
+msgid "Analytic Precision"
+msgstr "Անալիտիկ ճշգրտություն"
+
+#. module: analytic
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/models/analytic_plan.py:0
+msgid "Analytical Accounts"
+msgstr "Վերլուծական հաշիվներ"
+
+#. module: analytic
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/models/analytic_plan.py:0
+msgid "Analytical Plans"
+msgstr "Վերլուծական պլաններ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_applicability__applicability model:ir.model.fields,field_description:analytic.field_account_analytic_plan__applicability_ids model_terms:ir.ui.view,arch_db:analytic.account_analytic_plan_form_view
+msgid "Applicability"
+msgstr "Կիրառելիություն"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_form model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_search
+msgid "Archived"
+msgstr "Վերացված"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_search
+msgid "Associated Partner"
+msgstr "Կապակցված գործընկեր"
+
+#. module: analytic
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/models/analytic_line.py:0
+msgid "At least one analytic account must be set"
+msgstr "Պետք է սահմանել առնվազն մեկ վերլուծական հաշիվ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__message_attachment_count
+msgid "Attachment Count"
+msgstr "Կցորդների քանակ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__balance model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_list
+msgid "Balance"
+msgstr "Մնացորդ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_kanban
+msgid "Balance:"
+msgstr "Հավասարակշռություն․"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.js:0
+msgid "Business domain"
+msgstr "Բիզնես ոլորտ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_line__category
+msgid "Category"
+msgstr "Կատեգորիա"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.actions.act_window,name:analytic.action_analytic_account_form
+msgid "Chart of Analytic Accounts"
+msgstr "Վերլուծական հաշիվների պատկերացում"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__children_count
+msgid "Children Plans Count"
+msgstr "Երեխա պլանների թիվը"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__children_ids
+msgid "Childrens"
+msgstr "Երեխաներ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_plan_action
+msgid "Click to add a new analytic account plan."
+msgstr "Սեղմեք նոր վերլուծական հաշվի պլան ավելացնելու համար։"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.xml:0
+msgid "Close"
+msgstr "Փակել"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__color
+msgid "Color"
+msgstr "Գույն"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__color
+msgid "Color Index"
+msgstr "Գունային ինդեքս"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__company_id model:ir.model.fields,field_description:analytic.field_account_analytic_applicability__company_id model:ir.model.fields,field_description:analytic.field_account_analytic_distribution_model__company_id model:ir.model.fields,field_description:analytic.field_account_analytic_line__company_id
+msgid "Company"
+msgstr "Ընկերությունը"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__complete_name
+msgid "Complete Name"
+msgstr "Ամբողջական անուն"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:analytic.account_analytic_distribution_model_form_view
+msgid "Conditions to meet"
+msgstr "Կատարելի պայմաններ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action_entries
+msgid "Costs will be created automatically when you register supplier\n                invoices, expenses or timesheets."
+msgstr "Ծախսերը կստեղծվեն ավտոմատ, երբ գրանցում եք մատակարարի… հաշիվ-ապրանքագրերը, ծախսերը կամ աշխատաժամանակի տետրերը։\n                հաշիվ-ապրանքագրերը, ծախսերը կամ աշխատաժամանակի տետրերը։"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__create_uid model:ir.model.fields,field_description:analytic.field_account_analytic_applicability__create_uid model:ir.model.fields,field_description:analytic.field_account_analytic_distribution_model__create_uid model:ir.model.fields,field_description:analytic.field_account_analytic_line__create_uid model:ir.model.fields,field_description:analytic.field_account_analytic_plan__create_uid
+msgid "Created by"
+msgstr "Ստեղծող"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__create_date model:ir.model.fields,field_description:analytic.field_account_analytic_applicability__create_date model:ir.model.fields,field_description:analytic.field_account_analytic_distribution_model__create_date model:ir.model.fields,field_description:analytic.field_account_analytic_line__create_date model:ir.model.fields,field_description:analytic.field_account_analytic_plan__create_date
+msgid "Created on"
+msgstr "Ստեղծման ամսաթիվ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__credit model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_list
+msgid "Credit"
+msgstr "Կրեդիտ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__currency_id model:ir.model.fields,field_description:analytic.field_account_analytic_line__currency_id
+msgid "Currency"
+msgstr "Տարադրամ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__partner_id
+msgid "Customer"
+msgstr "Հաճախորդ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_line__date model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_line_filter
+msgid "Date"
+msgstr "Ամսաթիվ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:analytic.field_account_analytic_account__active
+msgid "Deactivate the account."
+msgstr "Անջատել հաշիվը։"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__debit model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_list
+msgid "Debit"
+msgstr "Դեբետ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__default_applicability
+msgid "Default Applicability"
+msgstr "Ընդհանուր կիրառելիություն"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_line__name model:ir.model.fields,field_description:analytic.field_account_analytic_plan__description
+msgid "Description"
+msgstr "Նկարագիր"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.js:0
+msgid "Disable save"
+msgstr "Անջատել պահպանումը"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_distribution_model__display_name model:ir.model.fields,field_description:analytic.field_analytic_mixin__display_name model:ir.model.fields,field_description:analytic.field_analytic_plan_fields_mixin__display_name
+msgid "Display Name"
+msgstr "Ցուցադրվող անվանում"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_distribution_model__distribution_analytic_account_ids model:ir.model.fields,field_description:analytic.field_analytic_mixin__distribution_analytic_account_ids
+msgid "Distribution Analytic Account"
+msgstr "Բաշխման վերլուծական հաշիվներ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:analytic.account_analytic_distribution_model_form_view
+msgid "Distribution to apply"
+msgstr "Կիրառվող բաշխումը"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.xml:0
+msgid "Don't update"
+msgstr "Չթարմացնել"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.js:0
+msgid "Dynamic Placeholder"
+msgstr "Դինամիկ տեղակալ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__message_follower_ids
+msgid "Followers"
+msgstr "Հետևորդներ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Հետևորդներ (գործընկերներ)"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.js:0
+msgid "Force applicability"
+msgstr "Հարկադրել կիրառելիությունը"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.actions.act_window,name:analytic.account_analytic_line_action
+msgid "Gross Margin"
+msgstr "Զուտ շահութաբերություն"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__has_message
+msgid "Has Message"
+msgstr "Առկա է հաղորդագրություն"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_distribution_model__id model:ir.model.fields,field_description:analytic.field_analytic_mixin__id model:ir.model.fields,field_description:analytic.field_analytic_plan_fields_mixin__id
+msgid "ID"
+msgstr "Նույնացուցիչ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:analytic.field_account_analytic_account__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Նշված լինելու դեպքում նոր հաղորդագրությունները պահանջում են ձեր ուշադրությունը։"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:analytic.field_account_analytic_account__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Նշված լինելու դեպքում որոշ հաղորդագրությունների առաքման ժամանակ սխալ է առաջացել։"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action_entries
+msgid "In Odoo, sales orders and projects are implemented using\n                analytic accounts. You can track costs and revenues to analyse\n                your margins easily."
+msgstr "Odoo-ում վաճառքի պատվերներն ու նախագծերը իրականացվում են … վերլուծական հաշիվների միջոցով։ Կարող եք հետևել ծախսերին և հասույթներին՝ …\n                վերլուծական հաշիվները։ Կարող եք հետևել ծախսերին և հասույթներին՝ վերլուծելու …\n                … ձեր շահութաբերությունը հեշտությամբ։"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__message_is_follower
+msgid "Is Follower"
+msgstr "Հետևորդ է"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__write_uid model:ir.model.fields,field_description:analytic.field_account_analytic_applicability__write_uid model:ir.model.fields,field_description:analytic.field_account_analytic_distribution_model__write_uid model:ir.model.fields,field_description:analytic.field_account_analytic_line__write_uid model:ir.model.fields,field_description:analytic.field_account_analytic_plan__write_uid
+msgid "Last Updated by"
+msgstr "Վերջին թարմացնող"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__write_date model:ir.model.fields,field_description:analytic.field_account_analytic_applicability__write_date model:ir.model.fields,field_description:analytic.field_account_analytic_distribution_model__write_date model:ir.model.fields,field_description:analytic.field_account_analytic_line__write_date model:ir.model.fields,field_description:analytic.field_account_analytic_plan__write_date
+msgid "Last Updated on"
+msgstr "Վերջին թարմացման ամսաթիվ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:analytic.selection__account_analytic_applicability__applicability__mandatory model:ir.model.fields.selection,name:analytic.selection__account_analytic_plan__default_applicability__mandatory
+msgid "Mandatory"
+msgstr "Հարկադիր"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__message_has_error
+msgid "Message Delivery error"
+msgstr "Հաղորդագրության առաքման սխալ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__message_ids
+msgid "Messages"
+msgstr "Հաղորդագրություններ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:analytic.selection__account_analytic_applicability__business_domain__general
+msgid "Miscellaneous"
+msgstr "Այլ"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.js:0
+msgid "Multi edit"
+msgstr "Բազմախմբային խմբագրում"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__name model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_list
+msgid "Name"
+msgstr "Անվանում"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.xml:0
+msgid "New Model"
+msgstr "Նոր մոդել"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action_entries
+msgid "No activity yet"
+msgstr "Գործունեություն դեռ չկա"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action
+msgid "No activity yet on this account"
+msgstr "Այս հաշվի վրա գործունեություն դեռ չկա"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.xml:0
+msgid "No analytic plans found"
+msgstr "Վերլուծական պլաններ չեն գտնվել"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Գործողությունների քանակ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__message_has_error_counter
+msgid "Number of errors"
+msgstr "Սխալների քանակ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:analytic.field_account_analytic_account__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Գործողություն պահանջող հաղորդագրությունների քանակ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:analytic.field_account_analytic_account__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Առաքման սխալով հաղորդագրությունների քանակ"
+
+#. module: analytic
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/models/analytic_mixin.py:0
+msgid "One or more lines require a 100% analytic distribution."
+msgstr "Մեկ կամ մի քանի տողեր պահանջում են 100% վերլուծական բաշխում:"
+
+#. module: analytic
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/models/analytic_mixin.py:0
+msgid "Operation not supported"
+msgstr "Գործառնությունը չի աջակցվում"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:analytic.selection__account_analytic_applicability__applicability__optional model:ir.model.fields.selection,name:analytic.selection__account_analytic_plan__default_applicability__optional
+msgid "Optional"
+msgstr "Ըստ ցանկության"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:analytic.selection__account_analytic_line__category__other
+msgid "Other"
+msgstr "Այլ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__parent_id
+msgid "Parent"
+msgstr "Հորատ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__parent_path
+msgid "Parent Path"
+msgstr "Ծնողական ուղի"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_distribution_model__partner_id
+msgid "Partner"
+msgstr "Գործընկեր"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_distribution_model__partner_category_id
+msgid "Partner Category"
+msgstr "Կատեգորիա"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.js:0 code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.xml:0
+msgid "Percentage"
+msgstr "Տոկոսային"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__plan_id
+msgid "Plan"
+msgstr "Պլան"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.js:0
+msgid "Product field"
+msgstr "Ապրանքային դաշտ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:account.analytic.plan,name:analytic.analytic_plan_projects
+msgid "Project"
+msgstr "Նախագիծ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_line__account_id model:ir.model.fields,field_description:analytic.field_analytic_plan_fields_mixin__account_id
+msgid "Project Account"
+msgstr "Նախագծի հաշիվ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_line__unit_amount model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_line_tree
+msgid "Quantity"
+msgstr "Քանակ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__code
+msgid "Reference"
+msgstr "Տեղեկատու"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action_entries
+msgid "Revenues will be created automatically when you create customer\n                invoices. Customer invoices can be created based on sales orders\n                (fixed price invoices), on timesheets (based on the work done) or\n                on expenses (e.g. reinvoicing of travel costs)."
+msgstr "Հասույթները կստեղծվեն ավտոմատ, երբ ստեղծեք … գնորդի հաշիվ-ապրանքագիր։ Գնորդի հաշիվ-ապրանքագրերը կարող են ստեղծվել վաճառքի պատվերների …\n                հիման վրա (ֆիքսված գնով հաշիվներ), ժամանակացույցների (կատարված աշխատանքի հիման վրա) կամ …\n                (ֆիքսված գնով հաշիվներ), ժամանակացույցների (կատարված աշխատանքի հիման վրա) կամ … ծախսերի (օրինակ՝ ճանապարհային ծախսերի վերագնուման)\n                ծախսերի (օրինակ՝ ճանապարհային ծախսերի վերագնուման) հիման վրա։"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_plan__root_id
+msgid "Root"
+msgstr "Հիմք"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_account__root_plan_id
+msgid "Root Plan"
+msgstr "Գլխավոր պլան"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.xml:0
+msgid "Save as new analytic distribution model"
+msgstr "Պահպանել որպես նոր վերլուծական բաշխման մոդել"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_line_filter
+msgid "Search Analytic Lines"
+msgstr "Փնտրել վերլուծական գծերը"
+
+#. module: analytic
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/models/analytic_account.py:0
+msgid "See them"
+msgstr "Դիտել դրանք"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:analytic.field_account_analytic_distribution_model__company_id
+msgid "Select a company for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if we select this company, it will automatically take this as an analytic account)"
+msgstr "Ընտրեք ընկերություն, որի համար կօգտագործվի վերլուծական բաշխումը (օրինակ՝ ստեղծեք նոր գնորդի հաշիվ-ապրանքագիր կամ Վաճառքի պատվեր, եթե ընտրեք այս ընկերությունը, այն ավտոմատ կօգտագործվի որպես վերլուծական հաշիվ)"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:analytic.field_account_analytic_distribution_model__partner_category_id
+msgid "Select a partner category for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if we select this partner, it will automatically take this as an analytic account)"
+msgstr "Ընտրեք գործընկերի կատեգորիա, որի համար կօգտագործվի վերլուծական բաշխումը (օրինակ՝ եթե ընտրենք այս գործընկերը, նոր Գնորդի հաշիվ-ապրանքագիր կամ Վաճառքի պատվեր ստեղծելիս այն ավտոմատ կերպով կօգտագործվի որպես վերլուծական հաշիվ)"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:analytic.field_account_analytic_distribution_model__partner_id
+msgid "Select a partner for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if we select this partner, it will automatically take this as an analytic account)"
+msgstr "Ընտրեք գործընկեր, որի համար կօգտագործվի վերլուծական բաշխումը (օրինակ՝ եթե ընտրենք այս գործընկերը, նոր Գնորդի հաշիվ-ապրանքագիր կամ Վաճառքի պատվեր ստեղծելիս այն ավտոմատ կերպով կօգտագործվի որպես վերլուծական հաշիվ)"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_distribution_model__sequence model:ir.model.fields,field_description:analytic.field_account_analytic_plan__sequence
+msgid "Sequence"
+msgstr "Հաջորդականություն"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:analytic.account_analytic_plan_form_view
+msgid "Subplans"
+msgstr "Ենթապլաններ"
+
+#. module: analytic
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/models/ir_config_parameter.py:0
+msgid "The value for %s must be the ID to a valid analytic plan that is not a subplan"
+msgstr "Արժեքը %s պետք է լինի վավեր վերլուծական պլանի ID, որը ենթապլան չէ"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_line_tree
+msgid "Total"
+msgstr "Ընդամենը"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:analytic.selection__account_analytic_applicability__applicability__unavailable model:ir.model.fields.selection,name:analytic.selection__account_analytic_plan__default_applicability__unavailable
+msgid "Unavailable"
+msgstr "Անհասանելի"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_line__product_uom_id
+msgid "Unit"
+msgstr "Միավոր"
+
+#. module: analytic
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/static/src/components/analytic_distribution/analytic_distribution.xml:0
+msgid "Update"
+msgstr "Թարմացնել"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:analytic.account_analytic_distribution_model_form_view model_terms:ir.ui.view,arch_db:analytic.account_analytic_distribution_model_tree_view model_terms:ir.ui.view,arch_db:analytic.account_analytic_plan_form_view model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_form
+msgid "Visible to all"
+msgstr "Հասանելի բոլորին"
+
+#. module: analytic
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/models/analytic_account.py:0
+msgid "Whoa there! Making this change would wipe out your current data. Let's avoid that, shall we?"
+msgstr "Կանգ առեք! Այս փոփոխությունը կջնջի ձեր ներկայիս տվյալները։ Եկեք, խուսափենք դրանից։"
+
+#. module: analytic
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/models/analytic_account.py:0
+msgid "You can't change the company of an analytic account that already has analytic items! It's a recipe for an analytical disaster!"
+msgstr "Չեք կարող փոխել վերլուծական հաշվի ընկերությունը, եթե այն արդեն ունի վերլուծական տարրեր! Սա վերլուծական աղետի պատճառ կդառնա։"
+
+#. module: analytic
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/models/analytic_plan.py:0
+msgid "You cannot add a parent to the base plan '%s'"
+msgstr "Դուք չեք կարող հորինել հիմնական պլանին '%s'"
+
+#. module: analytic
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/analytic/models/analytic_distribution_model.py:0
+msgid "You defined a distribution with analytic account(s) belonging to a specific company but a model shared between companies or with a different company"
+msgstr "Դուք սահմանել եք բաշխում վերլուծական հաշիվ(ներ)ով, որոնք պատկանում են կոնկրետ ընկերությանը, բայց մոդելը կիսված է մի քանի ընկերությունների միջև կամ ունի այլ ընկերություն"
+
+#. module: analytic
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:analytic.view_account_analytic_account_form
+msgid "e.g. Project XYZ"
+msgstr "օրինակ՝ XYZ նախագիծ"

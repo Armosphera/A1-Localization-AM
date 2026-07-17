@@ -25,6 +25,7 @@ services:
       HOST: db
       USER: odoo
       PASSWORD: odoo
+      PYTHONPATH: /opt/a1/vendor/python/openupgradelib-3.13.5-py2.py3-none-any.whl:/opt/a1/vendor/python/python_barcode-0.16.1-py3-none-any.whl
       A1_RUNTIME_UAT: "true"
       A1_DISABLE_LEGACY_LIVE_CONNECTORS: "true"
     command:
@@ -34,7 +35,7 @@ services:
       - -d
       - a1_runtime_uat
       - -i
-      - a1_l10n_am,a1_base_branding,a1_hy_translation_pack,a1_l10n_am_coa_reference,a1_armsoft_import,a1_finance_reporting_readonly,a1_legacy_bridge,a1_security_lockdown
+      - a1_l10n_am,a1_base_branding,a1_hy_translation_pack,a1_l10n_am_coa_reference,a1_armsoft_import,a1_finance_reporting_readonly,a1_suite_budgeting,a1_suite_dynamic_cashflow,a1_legacy_bridge,a1_security_lockdown,a1_suite_accounting_lockdown,a1_suite_stock_account_lockdown,a1_suite_armsoft_trace,a1_suite_approvals,a1_suite_pack_core_operations,a1_suite_pack_sales_procurement_warehouse,a1_suite_pack_manufacturing,a1_suite_pack_project_service
       - --without-demo
       - --test-enable
       - --test-tags
@@ -44,6 +45,7 @@ services:
     volumes:
       - ../../addons_a1:/mnt/extra-addons:ro
       - ../../addons_oca:/mnt/oca-addons:ro
+      - ../../vendor/python:/opt/a1/vendor/python:ro
       - ./odoo-runtime-uat.conf:/etc/odoo/odoo.conf:ro
       - ../../data/evidence/runtime:/a1/evidence
       - a1_odoo_runtime_uat_filestore:/var/lib/odoo

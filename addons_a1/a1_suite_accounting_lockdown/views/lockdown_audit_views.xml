@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_a1_lockdown_audit_list" model="ir.ui.view">
+        <field name="name">a1.lockdown.audit.list</field>
+        <field name="model">a1.lockdown.audit</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false" default_order="occurred_at desc">
+                <field name="occurred_at"/>
+                <field name="user_login"/>
+                <field name="company_name" groups="base.group_multi_company"/>
+                <field name="model_name"/>
+                <field name="operation"/>
+                <field name="attempt_size"/>
+                <field name="source"/>
+                <field name="outcome"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_a1_lockdown_audit_form" model="ir.ui.view">
+        <field name="name">a1.lockdown.audit.form</field>
+        <field name="model">a1.lockdown.audit</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="occurred_at"/>
+                            <field name="user_id"/>
+                            <field name="user_ref_id"/>
+                            <field name="user_login"/>
+                            <field name="company_id"/>
+                            <field name="company_ref_id"/>
+                            <field name="company_name"/>
+                        </group>
+                        <group>
+                            <field name="model_name"/>
+                            <field name="operation"/>
+                            <field name="attempt_size"/>
+                            <field name="outcome"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="record_ids"/>
+                        <field name="source"/>
+                        <field name="request_path"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_a1_lockdown_audit_search" model="ir.ui.view">
+        <field name="name">a1.lockdown.audit.search</field>
+        <field name="model">a1.lockdown.audit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/>
+                <field name="user_login"/>
+                <field name="company_id"/>
+                <field name="company_name"/>
+                <field name="model_name"/>
+                <field name="operation"/>
+                <filter name="http" string="HTTP Requests" domain="[('source', '=', 'http')]"/>
+                <group>
+                    <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_user_login" string="User Login" context="{'group_by': 'user_login'}"/>
+                    <filter name="group_model" string="Model" context="{'group_by': 'model_name'}"/>
+                    <filter name="group_operation" string="Operation" context="{'group_by': 'operation'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'occurred_at:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_a1_lockdown_audit" model="ir.actions.act_window">
+        <field name="name">Blocked Accounting Attempts</field>
+        <field name="res_model">a1.lockdown.audit</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_a1_lockdown_audit_search"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+</odoo>

@@ -1,7 +1,7 @@
 # AGENTS.md
 
-A1 Suite by Odoo — Armenian on-premise ERP distribution based on Odoo 19
-Community, OCA-compatible extensions, A1 custom modules, Armenian
+A1 Suite, built on Odoo Community 19 - Armenian on-premise ERP distribution
+with OCA-compatible extensions, A1 custom modules, Armenian
 localization, import-only finance reporting, a local legacy-ERP MCP bridge,
 and a separate Armenian legal RAG MCP. See `README.md` for the full
 non-negotiable constraints (no Odoo Enterprise, finance is import-only, real
@@ -22,7 +22,9 @@ secrets never committed, MCP services stay local, etc.).
 - `addons_a1/`     — A1 custom Odoo 19 modules (l10n_am, finance reporting, legacy bridge, security lockdown, translation pack, Armsoft import, base branding, COA reference).
 - `addons_oca/`    — pinned OCA repositories; do not add unpinned OCA code.
 - `libs/`          — standalone Python libraries (`a1_finance_import`, `a1_legacy_discovery`) consumed by scripts and addons.
+- `connectors/`    — independently versioned source connectors; Armsoft mirror access stays read-only and customer-profile-bound.
 - `mcp/`           — local MCP services: `a1-legacy-erp-mcp`, `a1-legal-rag-mcp` (default transport `stdio`, bind `127.0.0.1`).
+- `services/`      — optional owner-only local service planes, including the Armsoft mirror MCP/Unix gateway.
 - `rag/`           — Armenian legal RAG schemas, ingestion, fixtures, sources.
 - `scripts/`       — build, test, validation, governance, import, SBOM, and E2E helpers (one file per concern).
 - `tests/`         — pytest fixtures and offline acceptance tests.
@@ -66,6 +68,7 @@ secrets never committed, MCP services stay local, etc.).
 - `A1_ROLE=viewer` is the only safe default for MCP. `operator` unlocks staging tools but is still gated by `ODOO_STAGING_ENABLED`, `A1_STAGING_APPLY_APPROVED`, and `A1_FINANCE_IMPORT_APPROVED`.
 - Armenian accounting is **never** mirrored into Odoo accounting models — finance imports are quarantined, not posted. The accounting blocklist lives in `data/governance/accounting_blocklist.json` and is enforced by `scripts/validate_tool_policy.py`.
 - Legacy ERP discovery is read-only by default; `LEGACY_ERP_BROWSER_AUTOMATION_ENABLED=false` and `LEGACY_ERP_WRITE_TOOLS_ENABLED=false` must hold unless an explicit operator approval note exists.
+- Armsoft mirror publication is reconciliation-gated. Never update/delete raw or entity versions, advance a cursor after a failed run, or connect a P&L projection to quarantined data.
 - Public network exposure of any local service is forbidden; production deployment requires TLS, reverse proxy, backups, and the `docs/production_cutover_runbook_v1.0.md` checklist.
 
 ## Layout reminders

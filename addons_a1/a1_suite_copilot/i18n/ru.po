@@ -1,0 +1,911 @@
+# Translation of A1 Suite, built on Odoo Community 19.
+# This file contains the translation of the following modules:
+# 	* a1_suite_copilot
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: A1 Suite, built on Odoo Community 19\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-07-17 00:00+0400\n"
+"Last-Translator: A1 Suite AI draft\n"
+"Language-Team: Russian\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-A1-Module: a1_suite_copilot\n"
+"X-A1-Source-POT-SHA256: a88df8afab29ed38d22a231da26554e45c3bd07a4f78256f64508777f2bf00eb\n"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "A new conversation could not be created."
+msgstr "Не удалось создать новый диалог."
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "A1"
+msgstr "A1"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0 model:ir.actions.client,name:a1_suite_copilot.action_a1_copilot model:ir.ui.menu,name:a1_suite_copilot.menu_a1_copilot model:res.groups.privilege,name:a1_suite_copilot.privilege_a1_copilot
+msgid "A1 Copilot"
+msgstr "A1 Copilot"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model,name:a1_suite_copilot.model_a1_copilot_conversation
+msgid "A1 Copilot Conversation"
+msgstr "Диалог A1 Copilot"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model,name:a1_suite_copilot.model_a1_copilot_task
+msgid "A1 Copilot Governed Task"
+msgstr "Управляемая задача A1 Copilot"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model,name:a1_suite_copilot.model_a1_copilot_message
+msgid "A1 Copilot Immutable Message"
+msgstr "Неизменяемое сообщение A1 Copilot"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model,name:a1_suite_copilot.model_a1_copilot_audit_event
+msgid "A1 Copilot Value-Free Audit Event"
+msgstr "Событие аудита A1 Copilot без содержательных данных"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "A1 Copilot access is required."
+msgstr "Требуется доступ к A1 Copilot."
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "A1 Copilot could not be opened."
+msgstr "Не удалось открыть A1 Copilot."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "A1 Copilot is unavailable."
+msgstr "A1 Copilot недоступен."
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__state__active
+msgid "Active"
+msgstr "Активно"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__actor_id
+msgid "Actor"
+msgstr "Инициатор"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__outcome__allowed
+msgid "Allowed"
+msgstr "Разрешено"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__state__archived
+msgid "Archived"
+msgstr "Архивировано"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Armenian law and tax"
+msgstr "Законодательство и налоги Армении"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Armsoft synchronization status"
+msgstr "Статус синхронизации Armsoft"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "Ask an Armenian legal or tax question"
+msgstr "Задайте вопрос о законодательстве или налогах Армении"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_message__role__assistant
+msgid "Assistant"
+msgstr "Помощник"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Bounded session view"
+msgstr "Ограниченное представление сеанса"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__capability model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__capability
+msgid "Capability"
+msgstr "Возможность"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__channel model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__channel model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__channel
+msgid "Channel"
+msgstr "Канал"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__citations_json
+msgid "Citations Json"
+msgstr "JSON ссылок"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__company_id model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__company_id model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__company_id model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__company_id
+msgid "Company"
+msgstr "Компания"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Confirm the read-only Armsoft synchronization task."
+msgstr "Подтвердите задачу синхронизации Armsoft только для чтения."
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__content
+msgid "Content"
+msgstr "Содержимое"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__content_hash
+msgid "Content Hash"
+msgstr "Хеш содержимого"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__conversation_id
+msgid "Conversation"
+msgstr "Диалог"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Conversation is empty"
+msgstr "Диалог пуст"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:res.groups,name:a1_suite_copilot.group_a1_copilot_owner
+msgid "Copilot Owner"
+msgstr "Владелец Copilot"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:res.groups,name:a1_suite_copilot.group_a1_copilot_user
+msgid "Copilot User"
+msgstr "Пользователь Copilot"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot audit events are created only by the local gateway."
+msgstr "События аудита Copilot создаются только локальным шлюзом."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot audit events are immutable."
+msgstr "События аудита Copilot неизменяемы."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot audit events cannot be deleted."
+msgstr "События аудита Copilot нельзя удалить."
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Copilot conversation"
+msgstr "Диалог Copilot"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot conversation identity is immutable."
+msgstr "Идентификационные данные диалога Copilot неизменяемы."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot conversations cannot be deleted."
+msgstr "Диалоги Copilot нельзя удалить."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot messages are created only by the local gateway."
+msgstr "Сообщения Copilot создаются только локальным шлюзом."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot messages are immutable."
+msgstr "Сообщения Copilot неизменяемы."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot messages cannot be deleted."
+msgstr "Сообщения Copilot нельзя удалить."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot task evidence cannot be deleted."
+msgstr "Свидетельства задачи Copilot нельзя удалить."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot task evidence is immutable."
+msgstr "Свидетельства задачи Copilot неизменяемы."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Copilot tasks are created only by the local gateway."
+msgstr "Задачи Copilot создаются только локальным шлюзом."
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__created_at model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__created_at
+msgid "Created At"
+msgstr "Дата создания"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__create_uid model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__create_uid model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__create_uid model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__create_uid
+msgid "Created by"
+msgstr "Создал"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__create_date model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__create_date model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__create_date model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__create_date
+msgid "Created on"
+msgstr "Создано"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Current evidence"
+msgstr "Текущие свидетельства"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__outcome__denied
+msgid "Denied"
+msgstr "Отказано"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__display_name model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__display_name model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__display_name model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Document and item trace"
+msgstr "Трассировка документа и товара"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Enter a legal or tax question."
+msgstr "Введите вопрос о законодательстве или налогах."
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "Enter an Armsoft document number or source identity"
+msgstr "Введите номер документа Armsoft или идентификатор источника"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Enter an Armsoft document number or source identity."
+msgstr "Введите номер документа Armsoft или идентификатор источника."
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__external_request_id
+msgid "External Request"
+msgstr "Внешний запрос"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__external_sender_hash
+msgid "External Sender Hash"
+msgstr "Хеш внешнего отправителя"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "External copilot channels require the approved bridge."
+msgstr "Для внешних каналов Copilot требуется утвержденный мост."
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__id model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__id model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__id model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__id
+msgid "ID"
+msgstr "Идентификатор"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__idempotency_key
+msgid "Idempotency Key"
+msgstr "Ключ идемпотентности"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__last_message_at
+msgid "Last Message At"
+msgstr "Дата последнего сообщения"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__write_uid model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__write_uid model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__write_uid model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__write_uid
+msgid "Last Updated by"
+msgstr "Последнее изменение внес"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__write_date model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__write_date model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__write_date model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__write_date
+msgid "Last Updated on"
+msgstr "Дата последнего изменения"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Local services ready"
+msgstr "Локальные службы готовы"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Local services unavailable"
+msgstr "Локальные службы недоступны"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__message_ids
+msgid "Message"
+msgstr "Сообщение"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__message_count
+msgid "Message Count"
+msgstr "Количество сообщений"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Mode"
+msgstr "Режим"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__model_used
+msgid "Model Used"
+msgstr "Использованная модель"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__name
+msgid "Name"
+msgstr "Название"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0 code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "New conversation"
+msgstr "Новый диалог"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "No input is required for this request"
+msgstr "Для этого запроса входные данные не требуются"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__occurred_at
+msgid "Occurred At"
+msgstr "Дата события"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__channel__odoo model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__channel__odoo
+msgid "Odoo"
+msgstr "Odoo"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "Optional run identity"
+msgstr "Необязательный идентификатор запуска"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__outcome
+msgid "Outcome"
+msgstr "Результат"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "Queue a read-only Armsoft synchronization now?"
+msgstr "Поставить синхронизацию Armsoft только для чтения в очередь сейчас?"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Queue read-only Armsoft synchronization"
+msgstr "Поставить синхронизацию Armsoft только для чтения в очередь"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_task__state__queued
+msgid "Queued"
+msgstr "Поставлено в очередь"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_task__task_type__armsoft_sync
+msgid "Read-only Armsoft synchronization"
+msgstr "Синхронизация Armsoft только для чтения"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__reason_code
+msgid "Reason Code"
+msgstr "Код причины"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Reconciliation gates"
+msgstr "Контрольные проверки сверки"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_task__state__rejected
+msgid "Rejected"
+msgstr "Отклонено"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__request_id model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__request_id model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__request_id
+msgid "Request"
+msgstr "Запрос"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__request_hash
+msgid "Request Hash"
+msgstr "Хеш запроса"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__result_hash model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__result_hash model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__result_hash
+msgid "Result Hash"
+msgstr "Хеш результата"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__role
+msgid "Role"
+msgstr "Роль"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Run Armsoft reconciliation checks"
+msgstr "Запустить проверки сверки Armsoft"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Select an answer to inspect its sources and curated data."
+msgstr "Выберите ответ, чтобы просмотреть его источники и отобранные данные."
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Send"
+msgstr "Отправить"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Show Armsoft synchronization status"
+msgstr "Показать статус синхронизации Armsoft"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Show supplier payable balances"
+msgstr "Показать задолженность перед поставщиками"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "Show unmapped and quarantined records"
+msgstr "Показать несопоставленные и карантинные записи"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Sources"
+msgstr "Источники"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__state model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__state
+msgid "State"
+msgstr "Состояние"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Supplier payable balances"
+msgstr "Задолженность перед поставщиками"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "Synchronization could not be queued."
+msgstr "Не удалось поставить синхронизацию в очередь."
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "Synchronization is already queued"
+msgstr "Синхронизация уже поставлена в очередь"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "Synchronization queued"
+msgstr "Синхронизация поставлена в очередь"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_message__role__system
+msgid "System"
+msgstr "Система"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__task_type
+msgid "Task Type"
+msgstr "Тип задачи"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__channel__telegram model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__channel__telegram
+msgid "Telegram"
+msgstr "Telegram"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "The Armsoft run identity is invalid."
+msgstr "Идентификатор запуска Armsoft недействителен."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "The conversation title is invalid."
+msgstr "Название диалога недействительно."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "The copilot capability is not allowed."
+msgstr "Эта возможность Copilot не разрешена."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "The copilot conversation no longer exists."
+msgstr "Диалог Copilot больше не существует."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "The copilot message is invalid."
+msgstr "Сообщение Copilot недействительно."
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.js:0
+msgid "The copilot request failed."
+msgstr "Запрос Copilot завершился ошибкой."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "The copilot request is too long or invalid."
+msgstr "Запрос Copilot слишком длинный или недействительный."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "The task idempotency key is invalid."
+msgstr "Ключ идемпотентности задачи недействителен."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "This conversation belongs to another company."
+msgstr "Этот диалог принадлежит другой компании."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "This conversation belongs to another user."
+msgstr "Этот диалог принадлежит другому пользователю."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "This copilot capability requires owner access."
+msgstr "Для этой возможности Copilot требуется доступ владельца."
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.constraint,message:a1_suite_copilot.constraint_a1_copilot_task_task_idempotency_unique
+msgid "This copilot task request already exists."
+msgstr "Такой запрос задачи Copilot уже существует."
+
+#. module: a1_suite_copilot
+#. odoo-python
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/models/copilot.py:0
+msgid "This copilot task requires owner access."
+msgstr "Для этой задачи Copilot требуется доступ владельца."
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Unmapped records"
+msgstr "Несопоставленные записи"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__user_id model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__user_id model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__user_id model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_message__role__user
+msgid "User"
+msgstr "Пользователь"
+
+#. module: a1_suite_copilot
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__channel__whatsapp model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__channel__whatsapp
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Working"
+msgstr "Выполняется"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "Works with language models disabled"
+msgstr "Работает и при отключенных языковых моделях"
+
+#. module: a1_suite_copilot
+#. odoo-javascript
+#. A1 provenance: codex:gpt-5.6-lsol:manual-domain-draft-ru_RU
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
+msgid "You"
+msgstr "Вы"

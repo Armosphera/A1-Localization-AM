@@ -1,0 +1,1723 @@
+# Russian translation catalog for A1 Governed Approvals.
+# Module: a1_suite_approvals
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-A1-Module: a1_suite_approvals\n"
+"X-A1-Source-POT-SHA256: f3ab93283e3124ea0eb2cef5942db995230724b24b7aec03c8b61637bb7b76be\n"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "%(name)s revision %(revision)s"
+msgstr "%(name)s редакция %(revision)s"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "A revision can start only from a completed approval request."
+msgstr "Редакция может быть начата только на основе завершенного запроса согласования."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_acted_for_user_id
+msgid "A1 Acted For User"
+msgstr "Действия от имени пользователя в A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_allow_delegation
+msgid "A1 Allow Delegation"
+msgstr "Разрешить делегирование в A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model,name:a1_suite_approvals.model_a1_approval_answer
+msgid "A1 Approval Answer"
+msgstr "Ответ на согласование в A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model,name:a1_suite_approvals.model_a1_approval_audit_event
+msgid "A1 Approval Audit Event"
+msgstr "Событие аудита согласования в A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model,name:a1_suite_approvals.model_a1_approval_category
+msgid "A1 Approval Category"
+msgstr "Категория согласования в A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model,name:a1_suite_approvals.model_a1_approval_category_field
+msgid "A1 Approval Category Field"
+msgstr "Поле категории согласования в A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model,name:a1_suite_approvals.model_a1_approval_category_step
+msgid "A1 Approval Category Step"
+msgstr "Шаг категории согласования в A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model,name:a1_suite_approvals.model_a1_approval_delegation
+msgid "A1 Approval Delegation"
+msgstr "Делегирование согласования в A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model,name:a1_suite_approvals.model_a1_approval_evidence
+msgid "A1 Approval Evidence"
+msgstr "Подтверждающий материал согласования в A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model,name:a1_suite_approvals.model_a1_approval_request
+msgid "A1 Approval Request"
+msgstr "Запрос на согласование в A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.actions.server,name:a1_suite_approvals.ir_cron_a1_approval_refresh_delegated_access_ir_actions_server
+msgid "A1 Approvals: refresh delegated access"
+msgstr "A1 Approvals: обновить делегированный доступ"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_delegation_id
+msgid "A1 Delegation"
+msgstr "Делегирование в A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_exclusive
+msgid "A1 Exclusive"
+msgstr "Эксклюзивный режим в A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_final_owner
+msgid "A1 Final Owner"
+msgstr "Финальный владелец в A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.module.category,name:a1_suite_approvals.module_category_a1_approvals
+msgid "A1 Operations"
+msgstr "Операции A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_policy_hash
+msgid "A1 Policy Hash"
+msgstr "Хэш политики A1"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_step_name
+msgid "A1 Step Name"
+msgstr "Название этапа A1"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/tier_review.py:0
+msgid "A1 approval review evidence cannot be deleted."
+msgstr "Подтверждающие материалы согласования A1 нельзя удалять."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/tier_review.py:0
+msgid "A1 approval review evidence is immutable outside decision actions."
+msgstr "Подтверждающие материалы согласования A1 неизменяемы вне действий по принятию решения."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/tier_review.py:0
+msgid "A1 approval reviews are created only by the governed workflow."
+msgstr "Проверки согласования A1 создаются только управляемым рабочим процессом."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_needaction
+msgid "Action Needed"
+msgstr "Требуется действие"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__active model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__active model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__active model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__active
+msgid "Active"
+msgstr "Активен"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_ids
+msgid "Activities"
+msgstr "Деятельность"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Декорация исключения активности"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_state
+msgid "Activity State"
+msgstr "Состояние активности"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Значок типа активности"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__actor_id
+msgid "Actor"
+msgstr "Исполнитель"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.actions.act_window,name:a1_suite_approvals.action_a1_approval_all_requests model:ir.ui.menu,name:a1_suite_approvals.menu_a1_approval_all_requests
+msgid "All Requests"
+msgstr "Все запросы"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__allow_delegation
+msgid "Allow Delegation"
+msgstr "Разрешить делегирование"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_visibility_user_ids
+msgid "Allowed viewers"
+msgstr "Допустимые наблюдатели"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__amount model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_list
+msgid "Amount"
+msgstr "Сумма"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "An approval category requires at least one active step."
+msgstr "Категория согласования должна содержать хотя бы один активный этап."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.constraint,message:a1_suite_approvals.constraint_a1_approval_answer_request_field_unique
+msgid "An approval request can contain only one answer for each category field."
+msgstr "Запрос на согласование может содержать только один ответ для каждого поля категории."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "An approver cannot delegate to the same user."
+msgstr "Согласующий не может делегировать полномочия тому же пользователю."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__answer_ids
+msgid "Answer"
+msgstr "Ответ"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Answers can be added only to draft approval requests."
+msgstr "Ответы можно добавлять только к запросам на согласование со статусом черновика."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.actions.act_window,name:a1_suite_approvals.action_a1_approval_categories
+msgid "Approval Categories"
+msgstr "Категории согласования"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_category_form
+msgid "Approval Category"
+msgstr "Категория согласования"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_delegation_form
+msgid "Approval Delegation"
+msgstr "Делегирование согласования"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:res.groups,name:a1_suite_approvals.group_a1_approval_manager
+msgid "Approval Manager"
+msgstr "Менеджер по согласованию"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:res.groups,name:a1_suite_approvals.group_a1_approval_owner
+msgid "Approval Owner"
+msgstr "Владелец запроса на согласование"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:res.groups,name:a1_suite_approvals.group_a1_approval_user
+msgid "Approval Requester"
+msgstr "Инициатор запроса на согласование"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:res.groups,name:a1_suite_approvals.group_a1_approval_reviewer
+msgid "Approval Reviewer"
+msgstr "Согласующий"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Approval answers must belong to the selected category."
+msgstr "Ответы должны относиться к выбранной категории."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Approval audit events are created only by governed actions."
+msgstr "Аудиторские события по согласованиям создаются только в результате контролируемых действий."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Approval audit events are immutable."
+msgstr "Аудиторские события по согласованиям неизменяемы."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Approval audit events cannot be deleted."
+msgstr "События аудита согласования нельзя удалять."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Approval evidence cannot be empty."
+msgstr "Подтверждающий материал согласования не может быть пустым."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Approval evidence exceeds the 10 MiB per-file limit."
+msgstr "Размер подтверждающего материала согласования превышает лимит в 10 МБ на файл."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Approval evidence is not valid base64 data."
+msgstr "Данные подтверждающего материала согласования не являются корректными base64-данными."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.constraint,message:a1_suite_approvals.constraint_a1_approval_category_field_category_field_code_unique
+msgid "Approval field codes must be unique within a category."
+msgstr "Коды полей согласования должны быть уникальными в пределах категории."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Approval request access is required."
+msgstr "Требуется доступ к запросу на согласование."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Approval step %s has no active internal reviewer for this company."
+msgstr "Для шага согласования %s нет активного внутреннего согласующего для данной компании."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.constraint,message:a1_suite_approvals.constraint_a1_approval_category_step_category_sequence_unique
+msgid "Approval step sequences must be unique within a category."
+msgstr "Последовательности шагов согласования должны быть уникальными в пределах категории."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_category_form
+msgid "Approval steps"
+msgstr "Шаги согласования"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
+msgid "Approval trail"
+msgstr "Журнал согласования"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.ui.menu,name:a1_suite_approvals.menu_a1_approvals_root
+msgid "Approvals"
+msgstr "Согласования"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_audit_event__event_type__approved model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__state__approved model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_search
+msgid "Approved"
+msgstr "Утверждено"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__approved_at
+msgid "Approved At"
+msgstr "Дата утверждения"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__approved_by
+msgid "Approved By"
+msgstr "Кто утвердил"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "Количество вложений"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__audit_event_ids
+msgid "Audit Event"
+msgstr "Событие аудита"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:a1.approval.category.field,name:a1_suite_approvals.category_general_field_justification
+msgid "Business justification"
+msgstr "Обоснование бизнеса"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__byte_size
+msgid "Byte Size"
+msgstr "Размер в байтах"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__can_review
+msgid "Can Review"
+msgstr "Может проверять"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
+msgid "Cancel"
+msgstr "Отмена"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_audit_event__event_type__cancelled model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__state__cancelled
+msgid "Cancelled"
+msgstr "Отменено"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.ui.menu,name:a1_suite_approvals.menu_a1_approval_categories
+msgid "Categories"
+msgstr "Категории"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__category_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__category_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__category_id model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_search
+msgid "Category"
+msgstr "Категория"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__code model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__code
+msgid "Code"
+msgstr "Код"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__comment
+msgid "Comment"
+msgstr "Комментарий"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__company_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__company_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__company_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__company_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__company_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__company_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__company_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__company_id model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_search
+msgid "Company"
+msgstr "Компания"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.ui.menu,name:a1_suite_approvals.menu_a1_approval_configuration
+msgid "Configuration"
+msgstr "Конфигурация"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__content_hash model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__content_hash
+msgid "Content Hash"
+msgstr "Хэш содержимого"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
+msgid "Create revision"
+msgstr "Создать редакцию"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__create_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__create_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__create_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__create_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__create_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__create_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__create_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__create_uid
+msgid "Created by"
+msgstr "Создано"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__create_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__create_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__create_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__create_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__create_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__create_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__create_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__currency_id
+msgid "Currency"
+msgstr "Валюта"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__data
+msgid "Data"
+msgstr "Данные"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_category_field__value_type__date
+msgid "Date"
+msgstr "Дата"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
+msgid "Decision requested, business context, constraints, and expected outcome"
+msgstr "Запрашиваемое решение, бизнес-контекст, ограничения и ожидаемый результат"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__default_due_days
+msgid "Default Due Days"
+msgstr "Стандартное количество дней до срока"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.constraint,message:a1_suite_approvals.constraint_a1_approval_category_default_due_days_nonnegative
+msgid "Default due days cannot be negative."
+msgstr "Стандартное количество дней до срока не может быть отрицательным."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__delegate_id
+msgid "Delegate"
+msgstr "Передать полномочия"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__delegate_user_ids
+msgid "Delegate User"
+msgstr "Пользователь для делегирования"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__delegation_id
+msgid "Delegation"
+msgstr "Делегирование"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Delegation end date cannot precede its start date."
+msgstr "Дата окончания делегирования не может предшествовать дате начала."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Delegation users must be internal users of the selected company."
+msgstr "Пользователи, получающие делегированные права, должны быть внутренними пользователями выбранной компании."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.actions.act_window,name:a1_suite_approvals.action_a1_approval_delegations model:ir.ui.menu,name:a1_suite_approvals.menu_a1_approval_delegations
+msgid "Delegations"
+msgstr "Делегирования"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__description
+msgid "Description"
+msgstr "Описание"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__display_name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__display_name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__display_name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__display_name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__display_name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__display_name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__display_name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__display_value
+msgid "Display Value"
+msgstr "Отображаемое значение"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__state__draft
+msgid "Draft"
+msgstr "Черновик"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__due_date
+msgid "Due Date"
+msgstr "Срок выполнения"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__event_at
+msgid "Event At"
+msgstr "Событие в"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__event_type
+msgid "Event Type"
+msgstr "Тип события"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Every member of approval group %(group)s must also hold the %(role)s privilege."
+msgstr "Каждый участник группы согласования %(group)s также должен обладать привилегией %(role)s."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__evidence_ids model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
+msgid "Evidence"
+msgstr "Подтверждающий материал"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Evidence can be added only to draft approval requests."
+msgstr "Подтверждающие материалы можно добавлять только к заявкам на согласование в статусе черновика."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Exactly one final-owner step is required and it must be the last active step."
+msgstr "Требуется ровно один шаг финального владельца, и он должен быть последним активным шагом."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__exclusive
+msgid "Exclusive"
+msgstr "Эксклюзивный"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Exclusive approval steps require a different actor."
+msgstr "Эксклюзивные шаги согласования требуют иного исполнителя."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__field_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__field_ids
+msgid "Field"
+msgstr "Поле"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__final_owner
+msgid "Final Owner"
+msgstr "Финальный владелец"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_follower_ids
+msgid "Followers"
+msgstr "Подписчики"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Подписчики (партнеры)"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Иконка Font Awesome, например fa-tasks"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:a1.approval.category,name:a1_suite_approvals.category_general_request
+msgid "General governed request"
+msgstr "Управляемая заявка"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
+msgid "Governed Approval Request"
+msgstr "Заявка на управляемое согласование"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:res.groups.privilege,name:a1_suite_approvals.privilege_a1_approvals
+msgid "Governed Approvals"
+msgstr "Управляемые согласования"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.module.category,description:a1_suite_approvals.module_category_a1_approvals
+msgid "Governed operational requests and approval evidence."
+msgstr "Управляемые операционные запросы и подтверждающие материалы согласования."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__has_comment
+msgid "Has Comment"
+msgstr "Есть комментарий"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__has_message
+msgid "Has Message"
+msgstr "Есть сообщение"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__hide_reviews
+msgid "Hide Reviews"
+msgstr "Скрыть редакции"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__priority__1
+msgid "High"
+msgstr "Высокий"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__id
+msgid "ID"
+msgstr "ID"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_exception_icon
+msgid "Icon"
+msgstr "Значок"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Значок для обозначения исключительной активности."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Если отмечено, новые сообщения требуют вашего внимания."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__message_has_error model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Если отмечено, некоторые сообщения имеют ошибку доставки."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__has_comment
+msgid "If set, Allow the reviewer to leave a comment on the review."
+msgstr "Если установлено, разрешить согласующему оставить комментарий к редакции."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
+msgid "Immutable audit"
+msgstr "Неизменяемый аудит"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
+msgid "Integrity"
+msgstr "Целостность"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_is_follower
+msgid "Is Follower"
+msgstr "Является подписчиком"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__is_overdue
+msgid "Is Overdue"
+msgstr "Просрочен"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__write_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__write_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__write_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__write_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__write_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__write_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__write_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__write_uid
+msgid "Last Updated by"
+msgstr "Обновлено пользователем"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__write_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__write_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__write_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__write_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__write_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__write_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__write_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__write_date
+msgid "Last Updated on"
+msgstr "Последнее обновление"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_has_error
+msgid "Message Delivery error"
+msgstr "Ошибка доставки сообщения"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_ids
+msgid "Messages"
+msgstr "Сообщения"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__mimetype
+msgid "Mimetype"
+msgstr "Тип MIME"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Срок выполнения моих задач"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.actions.act_window,name:a1_suite_approvals.action_a1_approval_my_reviews model:ir.ui.menu,name:a1_suite_approvals.menu_a1_approval_my_reviews
+msgid "My Approvals"
+msgstr "Мои согласования"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.actions.act_window,name:a1_suite_approvals.action_a1_approval_my_requests model:ir.ui.menu,name:a1_suite_approvals.menu_a1_approval_my_requests
+msgid "My Requests"
+msgstr "Мои запросы"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__name
+msgid "Name"
+msgstr "Название"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__need_validation
+msgid "Need Validation"
+msgstr "Требуется подтверждение"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Срок следующей задачи"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "Краткое описание следующей задачи"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "Тип следующей задачи"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__next_review
+msgid "Next Review"
+msgstr "Следующая проверка"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "No"
+msgstr "Нет"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/tier_review.py:0
+msgid "No active delegation authorizes this approval decision."
+msgstr "Действующее делегирование не позволяет принять решение по согласованию."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "No current approval step is assigned to you."
+msgstr "Вам не назначен текущий этап согласования."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__priority__0
+msgid "Normal"
+msgstr "Обычный"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_category_field__value_type__number
+msgid "Number"
+msgstr "Номер"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Количество действий"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "Количество ошибок"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Количество сообщений, требующих действия"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Количество сообщений с ошибкой доставки"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Only a draft approval request can be submitted."
+msgstr "Можно отправить только черновик запроса на согласование."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Only an approval manager may administer delegations."
+msgstr "Управлять делегированием может только менеджер по согласованиям."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Only draft approval requests can be deleted."
+msgstr "Можно удалить только черновики запросов на согласование."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Only draft or submitted approval requests can be cancelled."
+msgstr "Можно отменить только черновики или отправленные запросы на согласование."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Only the requester or an approval manager may cancel the request."
+msgstr "Отменить запрос могут только инициатор или менеджер по согласованиям."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Only the requester or an approval manager may create a revision."
+msgstr "Создать редакцию могут только инициатор или менеджер по согласованиям."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Only the requester or an approval manager may delete a draft."
+msgstr "Удалить черновик может только инициатор или менеджер по согласованиям."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_search
+msgid "Overdue"
+msgstr "Просрочено"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__owner_group_id
+msgid "Owner Group"
+msgstr "Группа владельцев"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:a1.approval.category.step,name:a1_suite_approvals.category_general_step_owner
+msgid "Owner decision"
+msgstr "Решение владельца"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__parent_request_id
+msgid "Parent Request"
+msgstr "Родительский запрос"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__policy_hash model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__policy_hash
+msgid "Policy Hash"
+msgstr "Хэш политики"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__principal_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__principal_id
+msgid "Principal"
+msgstr "Принципал"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__priority
+msgid "Priority"
+msgstr "Приоритет"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__reason
+msgid "Reason"
+msgstr "Причина"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__reference
+msgid "Reference"
+msgstr "Ссылка"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_audit_event__event_type__rejected model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__state__rejected
+msgid "Rejected"
+msgstr "Отклонено"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__rejected_at
+msgid "Rejected At"
+msgstr "Дата отклонения"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__rejected_by
+msgid "Rejected By"
+msgstr "Кем отклонено"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__rejected_message
+msgid "Rejected Message"
+msgstr "Сообщение об отклонении"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__request_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__request_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__request_id
+msgid "Request"
+msgstr "Запрос"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_category_form model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
+msgid "Request fields"
+msgstr "Поля запроса"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
+msgid "Request title"
+msgstr "Название запроса"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__requester_id model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_search
+msgid "Requester"
+msgstr "Инициатор"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__requester_group_id
+msgid "Requester Group"
+msgstr "Группа инициаторов"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__required
+msgid "Required"
+msgstr "Обязательное"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_user_id
+msgid "Responsible User"
+msgstr "Ответственный пользователь"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__review_id
+msgid "Review"
+msgstr "Согласование"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__reviewer_group_id
+msgid "Reviewer Group"
+msgstr "Группа согласующих"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__reviewer_user_ids
+msgid "Reviewer User"
+msgstr "Пользователь-согласующий"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__reviewer_ids
+msgid "Reviewers"
+msgstr "Согласующие"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__revision_ids
+msgid "Revision"
+msgstr "Редакция"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__revision_no
+msgid "Revision No"
+msgstr "Номер редакции"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_audit_event__event_type__revision_created
+msgid "Revision created"
+msgstr "Версия создана"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Ошибка доставки SMS"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__sequence model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__sequence model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__sequence
+msgid "Sequence"
+msgstr "Последовательность"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__sha256
+msgid "Sha256"
+msgstr "SHA256"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_snapshot_principal_ids
+msgid "Snapshot principals"
+msgstr "Принципалы снимка"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__state model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_search
+msgid "State"
+msgstr "Состояние"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__activity_state
+msgid "Status based on activities\nOverdue: Due date is already passed\nToday: Activity date is today\nPlanned: Future activities."
+msgstr "Статус на основе активностей\nПросрочено: срок действия истек\nСегодня: дата активности сегодня\nЗапланировано: будущие активности."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__step_ids
+msgid "Step"
+msgstr "Шаг"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_audit_event__event_type__step_approved
+msgid "Step approved"
+msgstr "Шаг одобрен"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_audit_event__event_type__step_rejected
+msgid "Step rejected"
+msgstr "Шаг отклонён"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
+msgid "Submit"
+msgstr "Отправить"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_audit_event__event_type__submitted model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__state__submitted
+msgid "Submitted"
+msgstr "Отправлено"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__submitted_at
+msgid "Submitted At"
+msgstr "Дата отправки"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__submitted_by
+msgid "Submitted By"
+msgstr "Кем отправлено"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Submitted approval answers are immutable."
+msgstr "Ответы на запрос согласования после отправки неизменны."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Submitted approval content no longer matches its evidence hash."
+msgstr "Содержимое отправленного запроса согласования больше не соответствует его хэшу подтверждающего материала."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Submitted approval evidence cannot be deleted."
+msgstr "Подтверждающий материал отправленного запроса согласования нельзя удалить."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Submitted approval evidence is immutable."
+msgstr "Подтверждающий материал отправленного запроса согласования неизменен."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Submitted approval requests are immutable."
+msgstr "Запросы на согласование после отправки неизменны."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_category_field__value_type__text
+msgid "Text"
+msgstr "Текст"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_category_step__exclusive
+msgid "The actor cannot decide another exclusive step on the same request."
+msgstr "Участник не может принять решение по другому эксклюзивному шагу в рамках того же запроса."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.constraint,message:a1_suite_approvals.constraint_a1_approval_category_code_company_unique
+msgid "The approval category code must be unique for the company."
+msgstr "Код категории согласования должен быть уникальным для компании."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "The approval category must belong to the request company."
+msgstr "Категория согласования должна принадлежать компании-инициатору запроса."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "The approval field is required: %s"
+msgstr "Поле согласования обязательно: %s"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "The approval policy changed; create and submit a revision."
+msgstr "Политика согласования изменена; создайте и отправьте новую редакцию."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "The approval policy produced no review steps."
+msgstr "Политика согласования не содержит этапов проверки."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "The approval policy step is missing or ambiguous."
+msgstr "Этап политики согласования отсутствует или неоднозначен."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "The approval request is missing field: %s"
+msgstr "В запросе на согласование отсутствует поле: %s"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "The final owner approval is missing."
+msgstr "Отсутствует финальное одобрение владельцем."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "The final-owner step must use the category owner group."
+msgstr "Финальный этап должен использовать группу владельцев категории."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "The requester is not authorized for this approval category."
+msgstr "Инициатор не имеет прав для данной категории согласования."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "The selected approval category is inactive."
+msgstr "Выбранная категория согласования неактивна."
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/tier_review.py:0
+msgid "This reviewer has more than one active delegation for the step; select the principal explicitly."
+msgstr "У данного согласующего есть несколько активных делегирований для этапа; выберите основное явно."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__tier_definition_id
+msgid "Tier Definition"
+msgstr "Определение уровня"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__to_validate_message
+msgid "To Validate Message"
+msgstr "Сообщение о проверке"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Тип исключительной активности в записи."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__priority__2
+msgid "Urgent"
+msgstr "Срочно"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Use the governed approval workflow to change state."
+msgstr "Используйте управляемый рабочий процесс согласования для изменения состояния."
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__valid_from
+msgid "Valid From"
+msgstr "Действительно с"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__valid_until
+msgid "Valid Until"
+msgstr "Действительно до"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__validated_message
+msgid "Validated Message"
+msgstr "Подтвержденное сообщение"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__validation_status
+msgid "Validation Status"
+msgstr "Статус проверки"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__review_ids
+msgid "Validations"
+msgstr "Проверки"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__value_boolean
+msgid "Value Boolean"
+msgstr "Логическое значение"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__value_date
+msgid "Value Date"
+msgstr "Дата"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__value_number
+msgid "Value Number"
+msgstr "Число"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__value_text
+msgid "Value Text"
+msgstr "Текст"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__value_type model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__value_type
+msgid "Value Type"
+msgstr "Тип значения"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_search
+msgid "Waiting for me"
+msgstr "Ожидает моего решения"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__website_message_ids
+msgid "Website Messages"
+msgstr "Сообщения сайта"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__website_message_ids
+msgid "Website communication history"
+msgstr "История коммуникаций на сайте"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/approval.py:0
+msgid "Yes"
+msgstr "Да"
+
+#. module: a1_suite_approvals
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_category_field__value_type__boolean
+msgid "Yes/No"
+msgstr "Да/Нет"
+
+#. module: a1_suite_approvals
+#. odoo-python
+#. A1 provenance: ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft-ru
+#. A1 review-state: machine_draft
+#: code:addons/a1_suite_approvals/models/tier_review.py:0
+msgid "You are not assigned to this approval step."
+msgstr "Вы не назначены на этот этап согласования."

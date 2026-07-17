@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_a1_armsoft_trace" model="ir.actions.client">
+        <field name="name">Armsoft Source Trace</field>
+        <field name="tag">a1_suite_armsoft_trace.Workspace</field>
+    </record>
+
+    <menuitem
+        id="menu_a1_armsoft_trace"
+        name="Armsoft Source Trace"
+        parent="a1_l10n_am_coa_reference.a1_finance_menu"
+        action="action_a1_armsoft_trace"
+        sequence="12"
+        groups="a1_suite_armsoft_trace.group_a1_armsoft_owner"
+    />
+</odoo>

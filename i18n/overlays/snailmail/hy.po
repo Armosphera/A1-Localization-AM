@@ -1,0 +1,720 @@
+# Armenian translation overlay for the exact A1 Suite installed graph.
+# Module: snailmail
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: hy_AM\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-A1-Module: snailmail\n"
+"X-A1-Source-POT-SHA256: a0576a4eed512c9e00479e386247e6ac08620e88aa6712aaf7c9792b31e48f71\n"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__error_code__attachment_error
+msgid "ATTACHMENT_ERROR"
+msgstr "ԿԱՌԵՎՈՐՄԱՆ ՍԽԱԼ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_res_company__snailmail_cover model:ir.model.fields,field_description:snailmail.field_res_config_settings__snailmail_cover
+msgid "Add a Cover Page"
+msgstr "Ավելացնել վերնամասի էջ"
+
+#. module: snailmail
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/static/src/core/failure_model_patch.js:0
+msgid "An error occurred when sending a letter with Snailmail on “%(record_name)s”"
+msgstr "\"%(record_name)s\"-ով նամակ ուղարկման ժամանակ սխալ տեղի ունեցավ Snailmail-ում:"
+
+#. module: snailmail
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/static/src/core/failure_model_patch.js:0
+msgid "An error occurred when sending a letter with Snailmail."
+msgstr "Նամակ ուղարկման ժամանակ սխալ տեղի ունեցավ Snailmail-ում:"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "An error occurred when sending the document by post.<br>Error: %s"
+msgstr "Փաստաթուղթը փոստով ուղարկելիս սխալ տեղի ունեցավ:<br>Սխալ. %s"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "An unknown error happened. Please contact the support."
+msgstr "Անհայտ սխալ է տեղի ունեցել: Խնդրում ենք կապ հաստատել աջակցության ծառայության հետ:"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__attachment_id
+msgid "Attachment"
+msgstr "Կցորդ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__attachment_fname
+msgid "Attachment Filename"
+msgstr "Կցորդի անունը"
+
+#. module: snailmail
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/static/src/core/notification_model_patch.js:0
+msgid "Awaiting Dispatch"
+msgstr "Սպասում է ուղարկման"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__duplex
+msgid "Both side"
+msgstr "Երկու կողմից"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_res_company__snailmail_duplex
+msgid "Both sides"
+msgstr "Երկու կողմերից"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__error_code__credit_error
+msgid "CREDIT_ERROR"
+msgstr "ՎԱՐՔԻ ՍԽԱԼ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:snailmail.snailmail_letter_form
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+#. module: snailmail
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/snailmail/static/src/core/notification_model_patch.js:0 model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__state__canceled
+msgid "Cancelled"
+msgstr "Չեղարկված"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__city
+msgid "City"
+msgstr "Քաղաք"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__color
+msgid "Color"
+msgstr "Գույն"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__company_id
+msgid "Company"
+msgstr "Ընկերություն"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__country_id
+msgid "Country"
+msgstr "Երկիր"
+
+#. module: snailmail
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/static/src/core/notification_model_patch.js:0
+msgid "Country Not Supported"
+msgstr "Երկիրը չի աջակցվում"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__cover
+msgid "Cover Page"
+msgstr "Վերջնամաս"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__create_uid
+msgid "Created by"
+msgstr "Ստեղծող"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__create_date
+msgid "Created on"
+msgstr "Ստեղծման ամսաթիվ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_mail_message__display_name model:ir.model.fields,field_description:snailmail.field_mail_notification__display_name model:ir.model.fields,field_description:snailmail.field_mail_thread__display_name model:ir.model.fields,field_description:snailmail.field_snailmail_letter__display_name
+msgid "Display Name"
+msgstr "Ցուցադրվող անվանում"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__attachment_datas model_terms:ir.ui.view,arch_db:snailmail.snailmail_letter_list
+msgid "Document"
+msgstr "Փաստաթուղթ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__res_id
+msgid "Document ID"
+msgstr "Փաստաթղթի ID"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model,name:snailmail.model_mail_thread
+msgid "Email Thread"
+msgstr "Էլ. նամակների թեմա"
+
+#. module: snailmail
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/snailmail/static/src/core/notification_model_patch.js:0 model:ir.model.fields,field_description:snailmail.field_snailmail_letter__error_code model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__state__error
+msgid "Error"
+msgstr "Սխալ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__error_code__format_error
+msgid "FORMAT_ERROR"
+msgstr "Ֆորմատի սխալ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_mail_notification__failure_type
+msgid "Failure type"
+msgstr "Ձախողման տեսակ"
+
+#. module: snailmail
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/static/src/core/notification_model_patch.js:0
+msgid "Format Error"
+msgstr "Ֆորմատի սխալ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_mail_message__id model:ir.model.fields,field_description:snailmail.field_mail_notification__id model:ir.model.fields,field_description:snailmail.field_mail_thread__id model:ir.model.fields,field_description:snailmail.field_snailmail_letter__id
+msgid "ID"
+msgstr "Նույնացուցիչ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__state__pending
+msgid "In Queue"
+msgstr "Հերթում է"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__info_msg
+msgid "Information"
+msgstr "Տեղեկատվություն"
+
+#. module: snailmail
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/static/src/core/notification_model_patch.js:0
+msgid "Insufficient Credits"
+msgstr "Բավարար բյուջե չկա"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "Invalid recipient name."
+msgstr "Ստացողի անունը վավեր չէ:"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__write_uid
+msgid "Last Updated by"
+msgstr "Վերջին թարմացնող"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__write_date
+msgid "Last Updated on"
+msgstr "Վերջին թարմացման ամսաթիվ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_mail_mail__letter_ids model:ir.model.fields,field_description:snailmail.field_mail_message__letter_ids
+msgid "Letter"
+msgstr "Նամակ"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "Letter sent by post with Snailmail"
+msgstr "Փոստով ուղարկված նամակ Snailmail-ի միջոցով"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model_terms:ir.ui.view,arch_db:snailmail.snailmail_letter_list
+msgid "Letters"
+msgstr "Նամակներ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__error_code__missing_required_fields
+msgid "MISSING_REQUIRED_FIELDS"
+msgstr "Բացառված պարտադիր դաշտեր"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model,name:snailmail.model_mail_message
+msgid "Message"
+msgstr "Հաղորդագրություն"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model,name:snailmail.model_mail_notification
+msgid "Message Notifications"
+msgstr "Հաղորդագրության տեղեկատվություն"
+
+#. module: snailmail
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/static/src/core/notification_model_patch.js:0
+msgid "Missing Required Fields"
+msgstr "Բացառված պարտադիր դաշտեր"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__model
+msgid "Model"
+msgstr "Մոդել"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__error_code__no_price_available
+msgid "NO_PRICE_AVAILABLE"
+msgstr "Գինը հասանելի չէ"
+
+#. module: snailmail
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/static/src/core/notification_model_patch.js:0
+msgid "No IAP Credits"
+msgstr "IAP բյուջե չկա"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "Not enough credits for Snail Mail"
+msgstr "Snail Mail-ի համար բյուջեն բավարար չէ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_mail_notification__notification_type
+msgid "Notification Type"
+msgstr "Ծանուցման տեսակ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__notification_ids
+msgid "Notifications"
+msgstr "Ծանուցումներ"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "One or more required fields are empty."
+msgstr "Պարտադիր դաշտերից մեկը կամ մի քանիսը դատարկ են:"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__report_template
+msgid "Optional report to print and attach"
+msgstr "Ընտրովի զեկույց՝ տպելու և կցելու համար"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "Please use an A4 Paper format."
+msgstr "Խնդրում ենք օգտագործել A4 թղթաչափը:"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_res_config_settings__snailmail_duplex
+msgid "Print Both sides"
+msgstr "Տպել երկու կողմից"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_res_config_settings__snailmail_color
+msgid "Print In Color"
+msgstr "Տպել գունավոր"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__partner_id
+msgid "Recipient"
+msgstr "Ստացող"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__reference
+msgid "Related Record"
+msgstr "Հարաբերակից ձայնագրություն"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:snailmail.snailmail_letter_form
+msgid "Send Now"
+msgstr "Ուղարկել հիմա"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:iap.service,description:snailmail.iap_service_snailmail
+msgid "Send your customer invoices and follow-up reports by post, worldwide."
+msgstr "Ուղարկեք ձեր հաճախորդների հաշիվներն ու հետևողական զեկույծները փոստով՝ աշխարհի ցանկացած կետում:"
+
+#. module: snailmail
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/snailmail/static/src/core/notification_model_patch.js:0 model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__state__sent
+msgid "Sent"
+msgstr "Ուղարկված"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__user_id
+msgid "Sent by"
+msgstr "Ուղարկված է"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "Snail Mails are successfully sent"
+msgstr "Փոստային նամակները հաջողությամբ են ուղարկվել"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:snailmail.selection__mail_message__message_type__snailmail model:ir.model.fields.selection,name:snailmail.selection__mail_notification__notification_type__snail
+msgid "Snailmail"
+msgstr "Թղթային նամակագրություն"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_res_company__snailmail_color
+msgid "Snailmail Color"
+msgstr "Փոստային նամակի գունավոր տարբերակ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_res_config_settings__snailmail_cover_readonly
+msgid "Snailmail Cover Readonly"
+msgstr "Փոստային նամակի ծածկագիր (միայն կարդալու համար)"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:snailmail.selection__mail_notification__failure_type__sn_credit
+msgid "Snailmail Credit Error"
+msgstr "Փոստային նամակի վարկային սխալ"
+
+#. module: snailmail
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/static/src/messaging_menu/messaging_menu_patch.js:0
+msgid "Snailmail Failure: %(modelName)s"
+msgstr "Փոստային նամակի ձախողում. %(modelName)s"
+
+#. module: snailmail
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/static/src/messaging_menu/messaging_menu_patch.js:0
+msgid "Snailmail Failures"
+msgstr "Փոստային նամակների ձախողումներ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:snailmail.selection__mail_notification__failure_type__sn_format
+msgid "Snailmail Format Error"
+msgstr "Փոստային նամակի ձևաչափի սխալ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model,name:snailmail.model_snailmail_letter model:ir.model.fields,field_description:snailmail.field_mail_notification__letter_id
+msgid "Snailmail Letter"
+msgstr "Փոստային նամակ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.actions.act_window,name:snailmail.action_mail_letters model:ir.ui.menu,name:snailmail.menu_snailmail_letters
+msgid "Snailmail Letters"
+msgstr "Փոստային նամակներ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:snailmail.selection__mail_notification__failure_type__sn_fields
+msgid "Snailmail Missing Required Fields"
+msgstr "Փոստային նամակում բացակայում են պարտադիր դաշտերը"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:snailmail.selection__mail_notification__failure_type__sn_price
+msgid "Snailmail No Price Available"
+msgstr "Փոստային նամակի գնի տվյալներ չկան"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__message_id
+msgid "Snailmail Status Message"
+msgstr "Փոստային նամակի կարգավիճակի հաղորդագրություն"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:snailmail.selection__mail_notification__failure_type__sn_trial
+msgid "Snailmail Trial Error"
+msgstr "Փոստային նամակի փորձնական սխալ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:snailmail.selection__mail_notification__failure_type__sn_error
+msgid "Snailmail Unknown Error"
+msgstr "Փոստային նամակի անհայտ սխալ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_mail_mail__snailmail_error model:ir.model.fields,field_description:snailmail.field_mail_message__snailmail_error
+msgid "Snailmail message in error"
+msgstr "Սխալի մեջ գտնվող փոստային նամակ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.actions.server,name:snailmail.snailmail_print_ir_actions_server
+msgid "Snailmail: process letters queue"
+msgstr "Նամակների հերթագրման պրոցեսավորում"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:iap.service,unit_name:snailmail.iap_service_snailmail
+msgid "Stamps"
+msgstr "Խտացույցներ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__state_id
+msgid "State"
+msgstr "Կարգավիճակ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__state
+msgid "Status"
+msgstr "Կարգավիճակ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__street
+msgid "Street"
+msgstr "Փողոց"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__street2
+msgid "Street2"
+msgstr "Street2"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__error_code__trial_error
+msgid "TRIAL_ERROR"
+msgstr "TRIAL_ERROR"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "The address of the recipient is not complete"
+msgstr "Ստացողի հասցեն ամբողջական չէ"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "The attachment of the letter could not be sent. Please check its content and contact the support if the problem persists."
+msgstr "Նամակի կցորդը չհաջողվեց ուղարկել: Խնդրում ենք ստուգել դրա բովանդակությունը և, եթե խնդիրը շարունակվի, կապ հաստատել աջակցության ծառայության հետ:"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "The country of the partner is not covered by Snailmail."
+msgstr "Գործընկերոջ երկիրը չի ընդգրկվում փոստային նամակների ուղարկման սպասարկման մեջ:"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "The document to be sent exceeds the maximum allowed limit of 8 pages."
+msgstr "Ուղարկվող փաստաթուղթը գերազանցում է թույլատրելի առավելագույն սահմանաչափը՝ 8 էջ:"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "The document was correctly sent by post.<br>The tracking id is %s"
+msgstr "Փաստաթուղթը հաջողությամբ ուղարկվեց փոստով:<br>Հետագծման ID-ն է %s"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:snailmail.field_mail_mail__message_type model:ir.model.fields,field_description:snailmail.field_mail_message__message_type
+msgid "Type"
+msgstr "Տեսակ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields.selection,name:snailmail.selection__snailmail_letter__error_code__unknown_error
+msgid "UNKNOWN_ERROR"
+msgstr "UNKNOWN_ERROR"
+
+#. module: snailmail
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/static/src/core/notification_model_patch.js:0
+msgid "Unknown Error"
+msgstr "Անհայտ սխալ"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:snailmail.field_mail_mail__message_type model:ir.model.fields,help:snailmail.field_mail_message__message_type
+msgid "Used to categorize message generator\n'email': generated by an incoming email e.g. mailgateway\n'comment': generated by user input e.g. through discuss or composer\n'email_outgoing': generated by a mailing\n'notification': generated by system e.g. tracking messages\n'auto_comment': generated by automated notification mechanism e.g. acknowledgment\n'user_notification': generated for a specific recipient"
+msgstr "Օգտագործվում է հաղորդագրության ստեղծողին դասակարգելու համար\n'email': ստեղծված է ներգալիք էլ. նամակի կողմից, օր․՝ mailgateway\n'comment': ստեղծված է օգտատիրոջ մուտքագրման կողմից, օր․՝ Discuss-ի կամ կոմպոզիտորի միջոցով\n'email_outgoing': ստեղծված է հաղորդագրությունների ուղարկման կողմից\n'notification': ստեղծված է համակարգի կողմից, օր․՝ հետքերի հաղորդագրություններ\n'auto_comment': ստեղծված է ավտոմատ տեղեկացման մեխանիզմի կողմից, օր․՝ ճանաչում\n'user_notification': ստեղծված է կոնկրետ ընդունողի համար"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,help:snailmail.field_snailmail_letter__state
+msgid "When a letter is created, the status is 'Pending'.\nIf the letter is correctly sent, the status goes in 'Sent',\nIf not, it will got in state 'Error' and the error message will be displayed in the field 'Error Message'."
+msgstr "Երբ ստեղծվում է նամակ, դրա կարգավիճակը «Սպասման մեջ» է:\nԵթե նամակը հաջողությամբ ուղարկվում է, կարգավիճակը դառնում է «Ուղարկված»,\nհակառակ դեպքում այն անցնում է «Սխալ» կարգավիճակին, և սխալի հաղորդագրությունը ցուցադրվում է «Սխալի հաղորդագրություն» դաշտում:"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "You don't have an IAP account registered for this service.<br>Please go to <a href=%s target=\"new\">iap.odoo.com</a> to claim your free credits."
+msgstr "Դուք չեք գրանցել IAP հաշիվ այս ծառայության համար:<br>Ստացեք անվճար կրեդիտներ<a href=%s target=\"new\">iap.odoo.com</a> կայքում:"
+
+#. module: snailmail
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/snailmail/models/snailmail_letter.py:0
+msgid "You don't have enough credits to perform this operation.<br>Please go to your <a href=%s target=\"new\">iap account</a>."
+msgstr "Դուք բավարար կրեդիտ չունեք այս գործողությունը կատարելու համար:<br>Մուտք գործեք ձեր<a href=%s target=\"new\">IAP հաշիվ</a>:"
+
+#. module: snailmail
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: model:ir.model.fields,field_description:snailmail.field_snailmail_letter__zip
+msgid "Zip"
+msgstr "Հետհայց"

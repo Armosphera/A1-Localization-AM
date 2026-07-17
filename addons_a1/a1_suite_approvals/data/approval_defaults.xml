@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_general_request" model="a1.approval.category">
+        <field name="name">General governed request</field>
+        <field name="code">GENERAL</field>
+        <field name="requester_group_id" ref="group_a1_approval_user"/>
+        <field name="owner_group_id" ref="group_a1_approval_owner"/>
+        <field name="default_due_days">7</field>
+    </record>
+    <record id="category_general_field_justification" model="a1.approval.category.field">
+        <field name="category_id" ref="category_general_request"/>
+        <field name="name">Business justification</field>
+        <field name="code">JUSTIFICATION</field>
+        <field name="value_type">text</field>
+        <field name="required" eval="True"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="category_general_step_owner" model="a1.approval.category.step">
+        <field name="category_id" ref="category_general_request"/>
+        <field name="name">Owner decision</field>
+        <field name="sequence">10</field>
+        <field name="reviewer_group_id" ref="group_a1_approval_owner"/>
+        <field name="final_owner" eval="True"/>
+        <field name="exclusive" eval="True"/>
+        <field name="allow_delegation" eval="True"/>
+    </record>
+</odoo>
+

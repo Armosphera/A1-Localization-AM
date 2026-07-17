@@ -1,6 +1,6 @@
 # Odoo JSON-2 Integration Contract
 
-Conclusion: all new external integrations in A1 Suite by Odoo should target Odoo 19 JSON-2. The legacy XML-RPC/JSON-RPC style must not be used for new code unless a temporary fallback is explicitly approved and documented.
+Conclusion: all new external integrations in A1 Suite, built on Odoo Community 19 should target Odoo 19 JSON-2. The legacy XML-RPC/JSON-RPC style must not be used for new code unless a temporary fallback is explicitly approved and documented.
 
 ## Contract source
 

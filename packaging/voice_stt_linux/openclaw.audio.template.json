@@ -1,0 +1,46 @@
+{
+  "tools": {
+    "media": {
+      "concurrency": 1,
+      "audio": {
+        "enabled": false,
+        "maxBytes": 20971520,
+        "maxChars": 100000,
+        "attachments": {
+          "mode": "first",
+          "maxAttachments": 1
+        },
+        "scope": {
+          "default": "deny",
+          "rules": [
+            {
+              "action": "allow",
+              "match": {
+                "chatType": "direct"
+              }
+            }
+          ]
+        },
+        "models": [
+          {
+            "type": "cli",
+            "command": "/opt/a1-suite/voice-stt/bin/a1-voice-transcribe",
+            "args": [
+              "--lock",
+              "/opt/a1-suite/voice-stt/lock.json",
+              "--lock-checksum",
+              "/opt/a1-suite/voice-stt/lock.sha256",
+              "--approval",
+              "/etc/a1-suite/voice-stt-approval.json",
+              "--language-hint",
+              "auto",
+              "{{MediaPath}}"
+            ],
+            "timeoutSeconds": 610,
+            "maxChars": 100000
+          }
+        ]
+      }
+    }
+  }
+}

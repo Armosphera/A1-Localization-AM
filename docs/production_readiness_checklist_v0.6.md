@@ -2,7 +2,7 @@
 
 ## Conclusion
 
-A1 Suite by Odoo can move from prototype to controlled pilot only after every mandatory gate below is evidenced. This checklist is designed for an on-premise deployment where Odoo, PostgreSQL, MCP services, Legal RAG storage, backups, and audit logs are operated inside a private network.
+A1 Suite, built on Odoo Community 19 can move from prototype to controlled pilot only after every mandatory gate below is evidenced. This checklist is designed for an on-premise deployment where Odoo, PostgreSQL, MCP services, Legal RAG storage, backups, and audit logs are operated inside a private network.
 
 ## Infrastructure
 

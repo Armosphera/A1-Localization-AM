@@ -1,0 +1,533 @@
+#!/usr/bin/env python3
+"""Fail-closed static gate for the optional Armsoft source-mirror layer."""
+
+from __future__ import annotations
+
+import ast
+import hashlib
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+CONNECTOR = ROOT / "connectors/a1_armsoft_mirror"
+SERVICE = ROOT / "services/a1_armsoft_mcp"
+ADDON = ROOT / "addons_a1/a1_suite_armsoft_trace"
+sys.path.insert(0, str(CONNECTOR))
+
+from a1_armsoft_mirror import MirrorContract  # noqa: E402
+from a1_armsoft_mirror.linux_certification import load_linux_certification_lock  # noqa: E402
+
+EXPECTED_DISPOSITIONS = {
+    "analytics-only": 22,
+    "excluded": 32,
+    "imported": 17,
+    "rejected": 4,
+    "staged": 9,
+}
+EXPECTED_CATALOG_ENTRIES = 87
+EXPECTED_IDENTITIES = {
+    "DOCUMENTS": ("fISN",),
+    "ENTRIES": ("fBASE", "fTRANS", "fDBCR"),
+    "MATERIALS": ("fMTID",),
+    "MTHI": ("fBASE", "fTRANS", "fROWID", "fDBCR"),
+    "MTINCOMELIST": ("fISN", "fROWID"),
+    "MTMOVELIST": ("fISN", "fROWID"),
+    "PARTIES": ("fPARTYBASE", "fPARTYROW"),
+    "PARTNERS": ("fPARTID",),
+    "QNTUNIT": ("fCODE",),
+    "RECEIVEDSERVICELIST": ("fISN", "fROWNUM"),
+    "RECEIVEDTAXINVOICELIST": ("fISN", "fROWNUM"),
+}
+FULL_SNAPSHOT_CHILDREN = {
+    "ENTRIES",
+    "MTHI",
+    "MTINCOMELIST",
+    "MTMOVELIST",
+    "PARTIES",
+    "RECEIVEDSERVICELIST",
+    "RECEIVEDTAXINVOICELIST",
+}
+MCP_TOOLS = {
+    "a1.armsoft.reconcile",
+    "a1.armsoft.supplier_balances",
+    "a1.armsoft.sync_now",
+    "a1.armsoft.sync_status",
+    "a1.armsoft.trace_document",
+    "a1.armsoft.trace_supplier",
+    "a1.armsoft.unmapped_records",
+}
+FORBIDDEN_MODELS = {
+    "a1.armsoft.import.batch",
+    "a1.armsoft.import.line.raw",
+    "a1.finance.ledger.line",
+    "account.move",
+    "account.payment",
+    "account.bank.statement",
+    "account.asset",
+    "stock.quant",
+    "stock.valuation.layer",
+}
+
+
+def _read(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+def _po_value(block: str, field: str) -> str | None:
+    lines = block.splitlines()
+    for index, line in enumerate(lines):
+        prefix = f"{field} "
+        if not line.startswith(prefix):
+            continue
+        chunks = [line[len(prefix) :]]
+        for continuation in lines[index + 1 :]:
+            if not continuation.startswith('"'):
+                break
+            chunks.append(continuation)
+        try:
+            return "".join(ast.literal_eval(chunk) for chunk in chunks)
+        except (SyntaxError, ValueError):
+            return None
+    return None
+
+
+def _active_catalog_entries(catalog: str) -> dict[str, tuple[str, bool]]:
+    entries: dict[str, tuple[str, bool]] = {}
+    for block in re.split(r"\n\s*\n", catalog):
+        if "msgid " not in block or "#~" in block:
+            continue
+        msgid = _po_value(block, "msgid")
+        if not msgid:
+            continue
+        msgstr = _po_value(block, "msgstr")
+        entries[msgid] = (msgstr or "", "#:" in block)
+    return entries
+
+
+def validate() -> list[str]:
+    problems: list[str] = []
+    try:
+        contract = MirrorContract.load()
+    except Exception as exc:
+        return [f"contract lock is invalid: {exc}"]
+    dispositions = Counter(table.disposition for table in contract.tables.values())
+    if len(contract.tables) != 84 or dict(dispositions) != EXPECTED_DISPOSITIONS:
+        problems.append("source-table inventory disposition counts drifted")
+    for table, identity in EXPECTED_IDENTITIES.items():
+        if contract.table(table).identity != identity:
+            problems.append(f"exact source identity drifted: {table}")
+    for table in FULL_SNAPSHOT_CHILDREN:
+        if contract.table(table).change_strategy != "full-snapshot":
+            problems.append(f"unversioned child table is not correction-safe: {table}")
+    for table in contract.tables.values():
+        if not table.reason.strip():
+            problems.append(f"source-table disposition has no reason: {table.name}")
+        if any(field in {"fSUMM", "fSUMMA", "fTOTALSUM", "fPRICE"} for field in table.identity):
+            problems.append(f"amount-only identity is present: {table.name}")
+
+    try:
+        development_lock = yaml.safe_load(_read(ROOT / "release/armsoft_mirror_development.yml"))
+    except (OSError, yaml.YAMLError) as exc:
+        problems.append(f"development release lock is invalid: {exc}")
+    else:
+        boundary = development_lock.get("release_boundary", {})
+        connector = development_lock.get("connector", {})
+        service = development_lock.get("service", {})
+        addon = development_lock.get("addon", {})
+        activation = development_lock.get("activation_gates", {})
+        if boundary != {
+            "base_tag": "v1.0.0",
+            "base_graph_changed": False,
+            "included_in_base_images": False,
+            "production_approved": False,
+            "promotion_requires_separate_signed_tuple": True,
+        }:
+            problems.append("development lock weakens the signed v1.0.0 boundary")
+        if (
+            connector.get("version") != "0.1.0"
+            or connector.get("contract_sha256") != contract.digest
+            or connector.get("imported_tables") != 17
+            or connector.get("known_table_dispositions") != 84
+            or connector.get("armsoft_writes") is not False
+            or connector.get("native_odoo_accounting_writes") is not False
+            or connector.get("nearest_version_fallback") is not False
+            or connector.get("production_select_scope") != "imported_tables_only"
+            or connector.get("nonimported_inventory") != "metadata_row_counts_only"
+            or connector.get("principal_provisioning") != "contract_bound_dba_reviewed_no_credentials"
+            or connector.get("principal_certification") != "value_free_live_runtime_probe"
+            or connector.get("database_role_memberships_permitted") is not False
+            or connector.get("customer_principal_proof_present") is not False
+            or connector.get("activation_runtime")
+            != {
+                "signature_algorithm": "Ed25519",
+                "package": "cryptography",
+                "version": "49.0.0",
+                "license": "Apache-2.0-or-BSD-3-Clause",
+            }
+            or connector.get("linux_certification")
+            != {
+                "lock": "packaging/armsoft_linux_cert/lock.json",
+                "matrix": ["linux/amd64", "linux/arm64"],
+                "driver": "FreeTDS",
+                "status": "pinned_value_free_harness",
+                "source_connection_attempted": False,
+                "private_data_emitted": False,
+                "customer_native_linux_evidence_present": False,
+                "production_customer_certified": False,
+                "microsoft_odbc_driver_certified": False,
+            }
+        ):
+            problems.append("connector development lock identity is invalid")
+        if (
+            service.get("transport") != "stdio"
+            or service.get("odoo_gateway") != "unix_domain_socket_only"
+            or service.get("network_exposed") is not False
+            or service.get("raw_payload_tools") is not False
+            or service.get("model_access") is not False
+            or service.get("bulk_mcp_sync") is not False
+        ):
+            problems.append("Armsoft MCP development boundary is invalid")
+        if (
+            addon.get("version") != "19.0.0.1.0"
+            or addon.get("auto_install") is not False
+            or addon.get("translation_entries_per_locale") != EXPECTED_CATALOG_ENTRIES
+            or addon.get("translation_review") != "pending_h2"
+            or addon.get("translation_automated_qa") != "pass_automated_not_human"
+            or addon.get("h2_packet") != "data/review/armsoft_trace_h2_manifest.json"
+        ):
+            problems.append("Armsoft trace addon development lock is invalid")
+        h2_path = ROOT / str(addon.get("h2_packet", ""))
+        try:
+            h2_raw = h2_path.read_bytes()
+            h2_manifest = json.loads(h2_raw.decode("utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            problems.append(f"Armsoft trace H2 packet cannot be loaded: {exc}")
+        else:
+            if (
+                addon.get("h2_packet_sha256") != hashlib.sha256(h2_raw).hexdigest()
+                or addon.get("h2_catalog_set_sha256") != h2_manifest.get("catalog_set_sha256")
+                or addon.get("h2_item_set_sha256") != h2_manifest.get("item_set_sha256")
+                or h2_manifest.get("status") != "PENDING_H2"
+                or h2_manifest.get("release_effect") != "HOLD"
+                or h2_manifest.get("item_count") != EXPECTED_CATALOG_ENTRIES * 2
+                or h2_manifest.get("language_counts")
+                != {"hy": EXPECTED_CATALOG_ENTRIES, "ru": EXPECTED_CATALOG_ENTRIES}
+            ):
+                problems.append("Armsoft trace H2 packet identity is invalid")
+        expected_activation = {
+            "exact_customer_product_version_schema_profile": "required",
+            "approved_source_rights": "required",
+            "production_h5": "required",
+            "read_only_principal_proof": "required",
+            "first_full_reconciliation": "required",
+            "native_linux_runtime": "required",
+            "signed_connector_tuple": "required",
+            "armenian_russian_h2": "required",
+            "scheduler_control": "ed25519_profile_evidence_baseline_receipt",
+            "activation_receipt_schema": 2,
+            "evidence_validation": "semantic_profile_bound_exact_schema",
+            "connector_tuple_signature": "ed25519_trusted_release_key",
+            "generic_linux_matrix_accepted_for_production": False,
+            "initial_reconciliation_control": "one_time_prepublication_all_evidence_required",
+            "boolean_only_activation_permitted": False,
+            "all_currently_satisfied": False,
+        }
+        if activation != expected_activation:
+            problems.append("Armsoft activation gate contract is invalid")
+
+    try:
+        manifest = ast.literal_eval(_read(ADDON / "__manifest__.py"))
+    except (OSError, SyntaxError, ValueError) as exc:
+        problems.append(f"Armsoft trace manifest is invalid: {exc}")
+    else:
+        if (
+            manifest.get("version") != "19.0.0.1.0"
+            or manifest.get("license") != "LGPL-3"
+            or manifest.get("installable") is not True
+            or manifest.get("application") is not True
+            or manifest.get("auto_install") is not False
+        ):
+            problems.append("Armsoft trace manifest boundary is invalid")
+
+    server_source = _read(SERVICE / "a1_armsoft_mcp/server.py")
+    observed_tools = set(re.findall(r'@server\.tool\(name="([^"]+)"', server_source))
+    if observed_tools != MCP_TOOLS:
+        problems.append("owner MCP tool allowlist drifted")
+    gateway_source = _read(SERVICE / "a1_armsoft_mcp/gateway.py")
+    if 'if __name__ == "__main__":' not in gateway_source:
+        problems.append("Unix gateway has no executable module guard")
+    for control in ("authorize_odoo_actor", "outcome=\"denied\"", "0o027"):
+        if control not in gateway_source:
+            problems.append(f"Unix gateway owner/audit boundary is missing: {control}")
+    engine_source = _read(CONNECTOR / "a1_armsoft_mirror/engine.py")
+    repository_source_text = _read(CONNECTOR / "a1_armsoft_mirror/repository.py")
+    worker_source = _read(CONNECTOR / "a1_armsoft_mirror/worker.py")
+    reconciliation_source = _read(CONNECTOR / "a1_armsoft_mirror/reconciliation.py")
+    for control in ("SOURCE_CURSOR_REGRESSION", "ROWVERSION_AFTER_CURSOR"):
+        if control not in engine_source:
+            problems.append(f"Armsoft incremental cursor control is missing: {control}")
+    for control in (
+        "normalized_cardinality:",
+        "amount_only_link_usage",
+        "normalized_lineage_completeness",
+        "invoice_line_controls_by_identity",
+        "invoice_totals_by_document",
+        "product_line_totals_by_document_item",
+    ):
+        if control not in reconciliation_source:
+            problems.append(f"Armsoft normalized reconciliation control is missing: {control}")
+    for control in (
+        "renew_sync_request_lease",
+        "request_attempt",
+        "publication lease expired before commit",
+    ):
+        if control not in repository_source_text:
+            problems.append(f"Armsoft worker lease fence is missing: {control}")
+    for control in (
+        "published_source_binding",
+        "cursor_token_sha256",
+        "latest_reconciliation",
+    ):
+        if control not in repository_source_text:
+            problems.append(f"Armsoft source status/binding control is missing: {control}")
+    for control in (
+        "_validate_published_source_binding",
+        "different published source tuple",
+    ):
+        if control not in engine_source:
+            problems.append(f"Armsoft published-source binding fence is missing: {control}")
+    for control in ("_SyncLeaseHeartbeat", "WORKER_HEARTBEAT_SECONDS", "SYNC_LEASE_LOST"):
+        if control not in worker_source:
+            problems.append(f"Armsoft worker heartbeat control is missing: {control}")
+
+    component_text = "\n".join(
+        _read(path)
+        for root in (CONNECTOR, SERVICE, ADDON)
+        for path in sorted(root.rglob("*"))
+        if path.is_file()
+        and "__pycache__" not in path.parts
+        and "tests" not in path.parts
+        and path.suffix not in {".pyc"}
+    ).casefold()
+    for model in FORBIDDEN_MODELS:
+        if model in component_text:
+            problems.append(f"forbidden native Odoo model appears in Armsoft component: {model}")
+    for customer in ("armosphera", "spayka"):
+        if customer in component_text:
+            problems.append(f"customer-specific identity appears in universal component: {customer}")
+    repository_source = _read(CONNECTOR / "a1_armsoft_mirror/repository.py").upper()
+    for statement in (
+        "UPDATE RAW_VERSIONS",
+        "DELETE FROM RAW_VERSIONS",
+        "UPDATE ENTITY_VERSIONS",
+        "DELETE FROM ENTITY_VERSIONS",
+    ):
+        if statement in repository_source:
+            problems.append(f"immutable evidence mutation exists: {statement}")
+    source_boundary = _read(CONNECTOR / "a1_armsoft_mirror/source.py")
+    for control in (
+        "VIEW DEFINITION",
+        "database role membership",
+        "database-wide row access",
+        "non-imported source table",
+        "LEFT JOIN sys.partitions",
+        "exact-imported-metadata-only-nonimported",
+    ):
+        if control not in source_boundary:
+            problems.append(f"Armsoft SQL least-privilege inventory control is missing: {control}")
+    principal_source = _read(CONNECTOR / "a1_armsoft_mirror/principal.py")
+    for control in (
+        "sys.database_role_members",
+        "REVOKE SELECT, INSERT, UPDATE, DELETE, EXECUTE, ALTER, CONTROL, TAKE OWNERSHIP",
+        "GRANT VIEW DEFINITION",
+        "PASS_READ_ONLY_PRINCIPAL",
+        "production_certified",
+        "O_EXCL",
+        "O_NOFOLLOW",
+    ):
+        if control not in principal_source:
+            problems.append(f"Armsoft SQL principal control is missing: {control}")
+    activation_source = _read(CONNECTOR / "a1_armsoft_mirror/activation.py")
+    for control in (
+        "Ed25519PublicKey",
+        "APPROVED_FOR_SCHEDULED_SYNC",
+        "ActivationEvidencePaths",
+        "baseline_reconciliation_sha256",
+        "signed_connector_tuple_sha256",
+        "connector_release_public_key_sha256",
+        "production_h5_sha256",
+        "validate_profile_gate_receipt",
+        "validate_native_linux_receipt",
+        "validate_h2_receipt",
+        "O_NOFOLLOW",
+    ):
+        if control not in activation_source:
+            problems.append(f"Armsoft activation receipt control is missing: {control}")
+    release_tuple_source = _read(CONNECTOR / "a1_armsoft_mirror/release_tuple.py")
+    for control in (
+        "APPROVED_CONNECTOR_RELEASE",
+        "distribution_manifest_sha256",
+        "h2_catalog_set_sha256",
+        "odbc_driver_package_sha256",
+        "odbc_driver_license_evidence_sha256",
+        "Ed25519PublicKey",
+        "production_release_approved",
+    ):
+        if control not in release_tuple_source:
+            problems.append(f"Armsoft signed release-tuple control is missing: {control}")
+    gate_evidence_source = _read(CONNECTOR / "a1_armsoft_mirror/gate_evidence.py")
+    for control in (
+        "APPROVED_READ_ONLY_SQL_EXTRACTION",
+        "APPROVED_PRODUCTION_FINANCE_MIRROR",
+        "PASS_CUSTOMER_NATIVE_LINUX",
+        "PASS_H2_REVIEW",
+        "production_customer_certified",
+    ):
+        if control not in gate_evidence_source:
+            problems.append(f"Armsoft semantic gate-evidence control is missing: {control}")
+    for control in (
+        "load_activation_receipt",
+        "ACTIVATION_RECEIPT_INVALID",
+        "activation_receipt_sha256",
+        "A1_ARMSOFT_INITIAL_RECONCILIATION_APPROVED",
+        "INITIAL_RECONCILIATION_SCOPE_INVALID",
+    ):
+        if control not in worker_source:
+            problems.append(f"Armsoft daily activation enforcement is missing: {control}")
+    connector_requirements = _read(CONNECTOR / "requirements.lock")
+    for dependency in ("cryptography==49.0.0", "pyodbc==5.3.0"):
+        if dependency not in connector_requirements.splitlines():
+            problems.append(f"Armsoft runtime dependency is not exactly pinned: {dependency}")
+    certification_root = ROOT / "packaging/armsoft_linux_cert"
+    try:
+        linux_lock, _linux_lock_sha256 = load_linux_certification_lock(
+            certification_root / "lock.json",
+            certification_root / "lock.sha256",
+        )
+    except Exception as exc:
+        problems.append(f"Armsoft Linux certification lock is invalid: {exc}")
+    else:
+        harness_paths = {
+            "dockerfile_sha256": certification_root / "Dockerfile",
+            "dockerignore_sha256": certification_root / "Dockerfile.dockerignore",
+            "requirements_sha256": certification_root / "requirements.lock",
+            "runner_sha256": ROOT / "scripts/run_armsoft_linux_certification.py",
+        }
+        for field, path in harness_paths.items():
+            try:
+                actual = hashlib.sha256(path.read_bytes()).hexdigest()
+            except OSError as exc:
+                problems.append(f"Armsoft Linux certification harness is missing: {path.name}: {exc}")
+                continue
+            if linux_lock["harness"].get(field) != actual:
+                problems.append(f"Armsoft Linux certification harness hash differs: {path.name}")
+        dockerfile = _read(certification_root / "Dockerfile")
+        for control in (
+            "python:3.12.11-slim-bookworm@sha256:",
+            '"tdsodbc=${TDSODBC_VERSION}"',
+            '"unixodbc=${UNIXODBC_VERSION}"',
+            "USER 10001:10001",
+            "--require-hashes",
+            "CERTIFICATION_LOCK_SHA256",
+            "CONNECTOR_TREE_SHA256",
+        ):
+            if control not in dockerfile:
+                problems.append(f"Armsoft Linux Dockerfile control is missing: {control}")
+        if "microsoft" in dockerfile.casefold():
+            problems.append("Armsoft Linux engineering image unexpectedly includes a Microsoft driver")
+
+    group_source = _read(ADDON / "security/armsoft_trace_groups.xml")
+    if "group_a1_armsoft_owner" not in group_source or "group_a1_suite_admin" in group_source:
+        problems.append("Armsoft owner role is not explicit and isolated")
+    catalog_identities: dict[str, set[str]] = {}
+    scripts = {"hy": re.compile(r"[\u0531-\u0586]"), "ru": re.compile(r"[А-Яа-яЁё]")}
+    for locale in ("hy", "ru"):
+        try:
+            catalog = _read(ADDON / f"i18n/{locale}.po")
+        except (OSError, UnicodeError) as exc:
+            problems.append(f"{locale} catalog cannot be parsed: {exc}")
+            continue
+        entries = _active_catalog_entries(catalog)
+        catalog_identities[locale] = set(entries)
+        if "#, fuzzy" in catalog or len(entries) != EXPECTED_CATALOG_ENTRIES:
+            problems.append(f"{locale} catalog identity count drifted")
+        if any(not translation or not has_occurrence for translation, has_occurrence in entries.values()):
+            problems.append(f"{locale} catalog contains empty or unbound translations")
+        if any(not scripts[locale].search(translation) for translation, _occurrence in entries.values()):
+            problems.append(f"{locale} catalog contains source-identical or wrong-script UI")
+    if catalog_identities.get("hy") != catalog_identities.get("ru"):
+        problems.append("Armenian and Russian catalog identities differ")
+
+    units = {
+        "packaging/systemd/a1-suite-armsoft-worker.service": (
+            "User=a1-armsoft",
+            "IPAddressDeny=any",
+            "NoNewPrivileges=true",
+            "ProtectSystem=strict",
+        ),
+        "packaging/systemd/a1-suite-armsoft-daily.service": (
+            "PrivateNetwork=true",
+            "--enqueue-daily",
+        ),
+        "packaging/systemd/a1-suite-armsoft-gateway.service": (
+            "PrivateNetwork=true",
+            "RestrictAddressFamilies=AF_UNIX",
+            "RuntimeDirectoryMode=0750",
+            "ReadWritePaths=/var/lib/a1-suite-armsoft /run/a1-armsoft",
+            "python3 -m a1_armsoft_mcp.gateway",
+        ),
+    }
+    for relative, controls in units.items():
+        try:
+            source = _read(ROOT / relative)
+        except OSError:
+            problems.append(f"required deployment unit is missing: {relative}")
+            continue
+        for control in controls:
+            if control not in source:
+                problems.append(f"deployment unit lacks {control}: {relative}")
+        if relative.endswith("gateway.service") and "ReadOnlyPaths=/var/lib/a1-suite-armsoft" in source:
+            problems.append("Armsoft gateway cannot audit or enqueue against a read-only mirror")
+    odoo_unit = _read(ROOT / "packaging/systemd/a1-odoo.service")
+    if "SupplementaryGroups=a1suite" not in odoo_unit:
+        problems.append("Odoo service cannot reach the owner-only Armsoft Unix gateway socket")
+    environment_source = _read(ROOT / "packaging/systemd/a1-suite-armsoft-mirror.env.example")
+    if "A1_ARMSOFT_ODOO_OWNER_USER_IDS=" not in environment_source:
+        problems.append("Armsoft gateway has no explicit Odoo owner-user allowlist")
+    if "A1_ARMSOFT_ODOO_PEER_UID=" not in environment_source:
+        problems.append("Armsoft gateway has no kernel peer-UID binding")
+    for variable in (
+        "A1_ARMSOFT_ACTIVATION_RECEIPT=",
+        "A1_ARMSOFT_ACTIVATION_PUBLIC_KEY=",
+        "A1_ARMSOFT_SOURCE_RIGHTS_EVIDENCE=",
+        "A1_ARMSOFT_PRODUCTION_H5_EVIDENCE=",
+        "A1_ARMSOFT_PRINCIPAL_RECEIPT=",
+        "A1_ARMSOFT_NATIVE_LINUX_EVIDENCE=",
+        "A1_ARMSOFT_SIGNED_TUPLE_EVIDENCE=",
+        "A1_ARMSOFT_RELEASE_PUBLIC_KEY=",
+        "A1_ARMSOFT_H2_EVIDENCE=",
+        "A1_ARMSOFT_DISTRIBUTION_ROOT=",
+        "A1_ARMSOFT_INITIAL_RECONCILIATION_APPROVED=",
+    ):
+        if variable not in environment_source:
+            problems.append(f"Armsoft activation environment is missing: {variable}")
+    return problems
+
+
+def main() -> int:
+    problems = validate()
+    if problems:
+        for problem in problems:
+            print(f"FAIL: {problem}")
+        return 1
+    print("PASS: optional Armsoft source mirror contract, security, and release boundary are valid")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

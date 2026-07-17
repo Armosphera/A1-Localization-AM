@@ -1,0 +1,188 @@
+{
+  "architecture_certifications": [],
+  "benchmark_status": {
+    "a1_armenian_business_corpus": "pending",
+    "community_primary_metrics": {
+      "cer_percent": 2.86,
+      "dataset": "Common Voice 20 Armenian held-out test set",
+      "provenance": "self-reported model card",
+      "wer_percent": 15.31
+    },
+    "production_decision": "hold_until_reproduced_on_a1_corpus"
+  },
+  "customer_production_enabled": false,
+  "model_profiles": [
+    {
+      "acceptance": {
+        "maximum_non_armenian_letter_ratio": 0.35,
+        "minimum_armenian_letters": 2,
+        "minimum_mean_token_probability": 0.35
+      },
+      "conversion": {
+        "converter_path": "models/convert-h5-to-ggml.py",
+        "converter_sha256": "9cc282dfcd9a24da03ffa1b4123b5508ee935e19e369c33520b1a73f89440094",
+        "converter_size": 7891,
+        "numpy_version": "1.26.4",
+        "openai_whisper_archive_sha256": "7d02b5dfe1d70d41cef35e6934af14118d6fef44674d01775362902ead7ff966",
+        "openai_whisper_archive_size": 7263025,
+        "openai_whisper_commit": "31243bad24cc746f07d4c8bfdd2d974872cb1803",
+        "openai_whisper_mel_filters_sha256": "7450ae70723a5ef9d341e3cee628c7cb0177f36ce42c44b7ed2bf3325f0f6d4c",
+        "safetensors_version": "0.4.3",
+        "torch_version": "2.3.1",
+        "transformers_version": "4.43.0"
+      },
+      "language": "hy",
+      "license": "Apache-2.0",
+      "profile_id": "armenian-whisper-large-v3-turbo-44df5fa4-f16",
+      "role": "primary",
+      "runtime_sha256": "381e511b099560f3eeb0c988ad4658a7fe0d169fb78421ec381b2043fb01c793",
+      "runtime_size": 1624555275,
+      "source": {
+        "files": [
+          {
+            "path": "added_tokens.json",
+            "sha256": "3c51f66c4c21f9e126970078f11ae77a78c74aee8df606ee9daba86e467108e0",
+            "size": 34648
+          },
+          {
+            "path": "config.json",
+            "sha256": "bdfacb3cb47188d9809bae953cafadcd6e754125bea8d86dcde1f1f93206ad01",
+            "size": 1200
+          },
+          {
+            "path": "generation_config.json",
+            "sha256": "32396b526f2b723b8190a42975336cd628b760478841b03005d6fcdfdee60476",
+            "size": 3720
+          },
+          {
+            "path": "merges.txt",
+            "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6",
+            "size": 493869
+          },
+          {
+            "path": "model.safetensors",
+            "sha256": "cc924661ebdba4872e4de1257fb134635b0df5983228b1711b732bf93695adba",
+            "size": 3235581408
+          },
+          {
+            "path": "normalizer.json",
+            "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd",
+            "size": 52666
+          },
+          {
+            "path": "preprocessor_config.json",
+            "sha256": "654cf18d3e163b948ceaf9766da56ce0b52de265d58673cf61c9376f126bd499",
+            "size": 357
+          },
+          {
+            "path": "special_tokens_map.json",
+            "sha256": "baea4ea09372eb4fca86b4e4346139fd73cb807d5087e9de0948e971739c3e74",
+            "size": 2186
+          },
+          {
+            "path": "tokenizer.json",
+            "sha256": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd",
+            "size": 2710337
+          },
+          {
+            "path": "tokenizer_config.json",
+            "sha256": "3c75940dfce3a294fca7041a5faff011677f1b68fa85e47511bb8cf6dccaded6",
+            "size": 282873
+          },
+          {
+            "path": "vocab.json",
+            "sha256": "e2aa043ef015641d363d8288e7c241c85e36a5c761fb303598e0710233344387",
+            "size": 1036558
+          }
+        ],
+        "repository": "Chillarmo/whisper-large-v3-turbo-armenian",
+        "snapshot_sha": "44df5fa4c1f349ac68505fb17dc1933cfc465180"
+      },
+      "translate": false
+    },
+    {
+      "acceptance": {
+        "maximum_non_armenian_letter_ratio": 1.0,
+        "minimum_armenian_letters": 0,
+        "minimum_mean_token_probability": 0.25
+      },
+      "language": "auto",
+      "license": "MIT",
+      "profile_id": "whisper-large-v3-5359861c-f16",
+      "role": "fallback",
+      "runtime_sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+      "runtime_size": 3095033483,
+      "source": {
+        "file": "ggml-large-v3.bin",
+        "repository": "ggerganov/whisper.cpp",
+        "snapshot_sha": "5359861c739e955e79d9a303bcbc70fb988958b1"
+      },
+      "translate": false
+    }
+  ],
+  "openclaw_contract": {
+    "config_path": "tools.media",
+    "integration": "explicit_cli",
+    "template_sha256": "7a9f5bd384494955aee97b1f1e80ede90e0b485c322510366170f60a13250dfa",
+    "tested_version": "2026.7.1"
+  },
+  "provider_chain": [
+    "armenian-whisper-large-v3-turbo-44df5fa4-f16",
+    "whisper-large-v3-5359861c-f16"
+  ],
+  "release_status": "hold_native_linux_and_a1_armenian_benchmark",
+  "runtime_controls": {
+    "allowed_extensions": [
+      ".flac",
+      ".mp3",
+      ".oga",
+      ".ogg",
+      ".opus",
+      ".wav"
+    ],
+    "allowed_result_languages": [
+      "hy",
+      "ru",
+      "en"
+    ],
+    "extension_aliases": {
+      ".flac": ".flac",
+      ".mp3": ".mp3",
+      ".oga": ".ogg",
+      ".ogg": ".ogg",
+      ".opus": ".ogg",
+      ".wav": ".wav"
+    },
+    "max_audio_bytes": 20971520,
+    "max_output_bytes": 1048576,
+    "max_transcript_chars": 100000,
+    "min_audio_bytes": 1024,
+    "timeout_seconds": 300
+  },
+  "runtime_engine": {
+    "build_contract": {
+      "BUILD_SHARED_LIBS": false,
+      "GGML_BLAS": false,
+      "GGML_CUDA": false,
+      "GGML_METAL": false,
+      "GGML_NATIVE": false,
+      "WHISPER_FFMPEG": false
+    },
+    "license": "MIT",
+    "source": {
+      "archive_sha256": "c8b0de473e9ec47a74bdf6104425c709261beeada8d6d7c1fec7432be701d032",
+      "archive_size": 8846418,
+      "archive_url": "https://github.com/ggml-org/whisper.cpp/archive/23ee03506a91ac3d3f0071b40e66a430eebdfa1d.tar.gz",
+      "commit": "23ee03506a91ac3d3f0071b40e66a430eebdfa1d",
+      "repository": "ggml-org/whisper.cpp",
+      "tag": "v1.8.6"
+    },
+    "version": "1.8.6"
+  },
+  "schema_version": 1,
+  "service": "a1_voice_stt",
+  "supported_platforms": [
+    "linux/amd64",
+    "linux/arm64"
+  ]
+}

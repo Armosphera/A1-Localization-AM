@@ -21,7 +21,8 @@ function safeTool<T extends z.ZodRawShape>(
   schema: T,
   handler: (args: z.infer<z.ZodObject<T>>) => Promise<unknown>,
 ): void {
-  server.tool(name, description, schema, async (args) => {
+  const inputSchema = z.object(schema);
+  server.registerTool(name, { description, inputSchema }, async (args) => {
     assertReadOnlyTool(name);
     assertRoleAllowed(name, config.role);
     const start = Date.now();

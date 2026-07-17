@@ -1,4 +1,4 @@
-# A1 Suite by Odoo — v1.0 RC1 Release Candidate Plan
+# A1 Suite, built on Odoo Community 19 — v1.0 RC1 Release Candidate Plan
 
 ## Conclusion
 
@@ -6,7 +6,7 @@ v1.0 RC1 is the first controlled release-candidate package for developer and UAT
 
 ## RC1 objective
 
-RC1 must prove that A1 Suite by Odoo can be handed to a developer or Codex agent with clear boundaries:
+RC1 must prove that A1 Suite, built on Odoo Community 19 can be handed to a developer or Codex agent with clear boundaries:
 
 - Odoo 19 Community remains the base.
 - Odoo Enterprise source code is not allowed.

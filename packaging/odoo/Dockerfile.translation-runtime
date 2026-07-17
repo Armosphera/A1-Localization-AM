@@ -1,0 +1,29 @@
+ARG ODOO_BASE_IMAGE=odoo:19
+FROM ${ODOO_BASE_IMAGE}
+
+USER root
+
+COPY addons_a1 /opt/a1/addons_a1
+COPY addons_oca /opt/a1/addons_oca
+COPY i18n/overlays /opt/a1/i18n/overlays
+COPY i18n/exact_pot /opt/a1/i18n/exact_pot
+COPY scripts/install_translation_overlays.py /opt/a1/bin/install_translation_overlays.py
+
+ARG A1_TRANSLATION_ALLOW_REVIEW_PENDING=false
+RUN set -eu; \
+    review_arg=""; \
+    if [ "${A1_TRANSLATION_ALLOW_REVIEW_PENDING}" = "true" ]; then \
+        review_arg="--allow-review-pending"; \
+    fi; \
+    python3 /opt/a1/bin/install_translation_overlays.py \
+        --inventory /opt/a1/i18n/overlays/inventory.json \
+        --overlays /opt/a1/i18n/overlays \
+        --exact-pot /opt/a1/i18n/exact_pot \
+        --origin-root odoo=/usr/lib/python3/dist-packages/odoo/addons \
+        --origin-root a1=/opt/a1/addons_a1 \
+        --origin-root oca=/opt/a1/addons_oca \
+        --manifest-out /opt/a1/translation-layer-manifest.json \
+        ${review_arg}; \
+    chown -R odoo:odoo /opt/a1
+
+USER odoo

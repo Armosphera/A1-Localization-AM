@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from scripts.generate_translation_coverage_report import parse_po as parse_coverage
-from scripts.sync_a1_hy_catalogs import synchronize
+from scripts.sync_a1_hy_catalogs import build_catalog, synchronize
 from scripts.validate_translations import parse_po, validate_po
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,7 +48,38 @@ msgstr ""
     assert (stats.strings, stats.translated, stats.empty, stats.fuzzy) == (1, 0, 0, 1)
 
 
+def test_catalog_builder_escapes_multiline_translation(tmp_path):
+    pot_path = tmp_path / "example" / "i18n" / "example.pot"
+    pot_path.parent.mkdir(parents=True)
+    pot_path.write_text(
+        r'''msgid ""
+msgstr ""
+"Language: \n"
+
+msgid ""
+"First line\n"
+"Second line"
+msgstr ""
+''',
+        encoding="utf-8",
+    )
+
+    rendered = build_catalog(
+        pot_path,
+        {"First line\nSecond line": "Առաջին տող\nԵրկրորդ տող"},
+    )
+
+    assert 'msgstr "Առաջին տող\\nԵրկրորդ տող"' in rendered
+    assert 'msgstr "Առաջին տող\nԵրկրորդ տող"' not in rendered
+
+
 def test_a1_armenian_catalogs_match_their_module_templates():
+    templates = [
+        (path, parse_po(path))
+        for path in sorted((ROOT / "addons_a1").glob("*/i18n/*.pot"))
+    ]
+    templates = [(path, entries) for path, entries in templates if entries]
+    expected_terms = {entry.msgid for _path, entries in templates for entry in entries}
     messages = synchronize(
         ROOT / "addons_a1",
         ROOT
@@ -59,5 +90,9 @@ def test_a1_armenian_catalogs_match_their_module_templates():
         write=False,
     )
 
-    assert any("217 unique terms" in message for message in messages)
+    assert any(
+        f"verified {len(templates)} module catalog(s), "
+        f"{len(expected_terms)} unique terms" in message
+        for message in messages
+    )
     assert not list((ROOT / "addons_a1").glob("*/i18n/hy_AM.po"))

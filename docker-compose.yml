@@ -26,9 +26,11 @@ services:
       HOST: db
       USER: ${POSTGRES_USER:-odoo}
       PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+      PYTHONPATH: /opt/a1/vendor/python/openupgradelib-3.13.5-py2.py3-none-any.whl:/opt/a1/vendor/python/python_barcode-0.16.1-py3-none-any.whl
     volumes:
       - ./addons_a1:/mnt/extra-addons/a1:ro
       - ./addons_oca:/mnt/extra-addons/oca:ro
+      - ./vendor/python:/opt/a1/vendor/python:ro
       - ./packaging/odoo/odoo.conf:/etc/odoo/odoo.conf:ro
       - odoo_filestore:/var/lib/odoo
     command: ["odoo", "-c", "/etc/odoo/odoo.conf"]

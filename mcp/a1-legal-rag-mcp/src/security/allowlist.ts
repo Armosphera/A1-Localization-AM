@@ -14,6 +14,8 @@ const LEGAL_ALLOWLIST: Record<string, ToolGate> = {
   'legal.answer': { allow: ['viewer', 'operator', 'admin'] },
   'legal.check_export_requirements': { allow: ['viewer', 'operator', 'admin'] },
   'legal.validate_citations': { allow: ['viewer', 'operator', 'admin'] },
+  'legal.discovery_status': { allow: ['viewer', 'operator', 'admin'] },
+  'legal.config_redacted': { allow: ['viewer', 'operator', 'admin'] },
 };
 
 export function isWriteTool(toolName: string): boolean {

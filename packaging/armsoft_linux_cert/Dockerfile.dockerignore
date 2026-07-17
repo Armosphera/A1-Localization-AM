@@ -1,0 +1,16 @@
+**
+!connectors/
+!connectors/a1_armsoft_mirror/
+!connectors/a1_armsoft_mirror/VERSION
+!connectors/a1_armsoft_mirror/contract_lock.json
+!connectors/a1_armsoft_mirror/contract_lock.sha256
+!connectors/a1_armsoft_mirror/requirements.lock
+!connectors/a1_armsoft_mirror/requirements.txt
+!connectors/a1_armsoft_mirror/a1_armsoft_mirror/
+!connectors/a1_armsoft_mirror/a1_armsoft_mirror/*.py
+!packaging/
+!packaging/armsoft_linux_cert/
+!packaging/armsoft_linux_cert/Dockerfile
+!packaging/armsoft_linux_cert/lock.json
+!packaging/armsoft_linux_cert/lock.sha256
+!packaging/armsoft_linux_cert/requirements.lock

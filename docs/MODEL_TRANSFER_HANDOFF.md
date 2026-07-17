@@ -1,4 +1,4 @@
-# A1 Suite by Odoo — Model Transfer Handoff
+# A1 Suite, built on Odoo Community 19 — Model Transfer Handoff
 
 ## Final v1.0.0 production pilot GO — 2026-07-11 21:50 Asia/Yerevan
 
@@ -198,7 +198,7 @@ any commit.
 
 ## TL;DR
 
-- **Project:** A1 Suite by Odoo — Armenian on-premise ERP distribution on
+- **Project:** A1 Suite, built on Odoo Community 19 — Armenian on-premise ERP distribution on
   Odoo 19 Community + A1 custom modules + OCA + import-only finance +
   local legacy-ERP MCP + Armenian legal RAG MCP. Private sovereign
   product, owned by the user (CFO of a large company; writes lowercase

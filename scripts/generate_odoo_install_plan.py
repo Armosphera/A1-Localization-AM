@@ -13,7 +13,7 @@ def main() -> int:
     args = parser.parse_args()
     matrix = json.loads(Path(args.matrix).read_text(encoding="utf-8"))
     lines = [
-        "# A1 Suite by Odoo v0.8 install plan",
+        "# A1 Suite, built on Odoo Community 19 - v0.8 install plan",
         "",
         "## Install order",
         "",

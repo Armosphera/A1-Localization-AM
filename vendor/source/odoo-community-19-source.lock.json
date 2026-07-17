@@ -1,0 +1,93 @@
+{
+  "binary_package": {
+    "filename": "odoo_19.0.20260630_all.deb",
+    "sha1": "061db8d7bf1a8e42d6a684b1484cb6d6435dcbac",
+    "sha256": "93bf23d32daefc788094705c53a9a26edb94bbf70180c72011c67f0eccc74b15",
+    "size": 228905496,
+    "url": "http://nightly.odoo.com/19.0/nightly/deb/odoo_19.0.20260630_all.deb"
+  },
+  "corresponding_source": {
+    "archive_root": "src/",
+    "changelog_member": "src/debian/changelog",
+    "filename": "odoo_19.0.20260630.tar.xz",
+    "license_member": "src/LICENSE",
+    "license_sha256": "abc09dad5f84a76e1b0279237053cae16c03228ab27d8d467677054c2bd17eeb",
+    "path": "vendor/source/odoo_19.0.20260630.tar.xz",
+    "release_metadata_member": "src/odoo/release.py",
+    "sha1": "5f35355e8b2dc36789a118adff3832a2785e1269",
+    "sha256": "4433b4c804b23d54012d588e1b9298887f358bf728741027c05077a322676a35",
+    "size": 228006012,
+    "url": "https://nightly.odoo.com/19.0/nightly/deb/odoo_19.0.20260630.tar.xz"
+  },
+  "debian_metadata": {
+    "changes": {
+      "path": "vendor/source/odoo_19.0.20260630_amd64.changes",
+      "sha256": "a53869fa11e45a828fd9a56328dfb202fe2f39ec7c7dbfb6f454e5d730ad7b02",
+      "size": 1616,
+      "url": "https://nightly.odoo.com/19.0/nightly/deb/odoo_19.0.20260630_amd64.changes"
+    },
+    "dsc": {
+      "path": "vendor/source/odoo_19.0.20260630.dsc",
+      "sha256": "d5945ca2cf6ad67f642a2c8721e4d6d0e8c9312e0e89bf9b695f6a38eae9871f",
+      "size": 752,
+      "url": "https://nightly.odoo.com/19.0/nightly/deb/odoo_19.0.20260630.dsc"
+    }
+  },
+  "docker_recipe": {
+    "commit": "6f3febcf4fc91b069d707b7b1bf93c77b019d0aa",
+    "evidence_path": "vendor/source/odoo-docker-19.0-6f3febcf4fc91b069d707b7b1bf93c77b019d0aa.Dockerfile",
+    "evidence_sha256": "6d4b165924953b665a6e2004d40c21820861524598eb6309368bd8c962a64dcd",
+    "evidence_size": 3643,
+    "odoo_package_sha1": "061db8d7bf1a8e42d6a684b1484cb6d6435dcbac",
+    "odoo_release": "20260630",
+    "path": "19.0/Dockerfile",
+    "repository": "https://github.com/odoo/docker"
+  },
+  "odoo": {
+    "edition": "Community",
+    "license": "LGPL-3.0-only",
+    "package_version": "19.0.20260630",
+    "series": "19.0",
+    "source_commit": "a893a307689d17f4d0a59d96b566e1dcdf17707f",
+    "source_commit_url": "https://github.com/odoo/odoo/commit/a893a307689d17f4d0a59d96b566e1dcdf17707f",
+    "source_repository": "https://github.com/odoo/odoo"
+  },
+  "product": "A1 Suite, built on Odoo Community 19",
+  "provenance_chain": [
+    "oci_index_digest_to_docker_recipe_revision",
+    "docker_recipe_to_binary_package_sha1",
+    "debian_changes_to_binary_package_sha256",
+    "debian_changes_to_source_archive_sha256",
+    "source_archive_release_metadata_to_odoo_git_commit"
+  ],
+  "runtime_image": {
+    "index_digest": "sha256:f54272f31d5f77e4146b887efb3761c98480317daf687e4b4b5e76ed8bcc08c5",
+    "index_path": "vendor/source/odoo-19.0-20260630-image-index.json",
+    "index_sha256": "f54272f31d5f77e4146b887efb3761c98480317daf687e4b4b5e76ed8bcc08c5",
+    "index_size": 3836,
+    "platforms": [
+      {
+        "architecture": "amd64",
+        "manifest_digest": "sha256:3786e47dfbdb341fc98277dbf3aae5a181adcac287d4450dc42d5bdd2f186e0c",
+        "os": "linux",
+        "variant": ""
+      },
+      {
+        "architecture": "arm64",
+        "manifest_digest": "sha256:ad638d0e6f3186c814e1362bf2d84c13143fe81065294ea0fd78fb8874f9e35b",
+        "os": "linux",
+        "variant": "v8"
+      },
+      {
+        "architecture": "ppc64le",
+        "manifest_digest": "sha256:76639cd518e112c47dc488774fb2f7ef68a15467f4cafb79b7fcd5ad40c3a9e1",
+        "os": "linux",
+        "variant": ""
+      }
+    ],
+    "reference": "odoo:19@sha256:f54272f31d5f77e4146b887efb3761c98480317daf687e4b4b5e76ed8bcc08c5",
+    "tag": "19.0-20260630"
+  },
+  "schema_version": 1,
+  "status": "verified_corresponding_source"
+}

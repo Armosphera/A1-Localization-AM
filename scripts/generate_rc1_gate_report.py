@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
+import sys
 from pathlib import Path
 
 from release_time import release_datetime
@@ -28,6 +30,10 @@ RUNTIME_SAFETY_FLAGS = {
     "accounting_write_enabled",
     "enterprise_code_present",
 }
+SIGNED_DECISION_RE = re.compile(
+    r"(?:Reviewer decision|Decision): `\[[xX]\]|^- \[[xX]\] (?:Project owner|Odoo technical lead|Finance product owner|Security owner|Operations owner|Legal knowledge owner)$",
+    flags=re.MULTILINE,
+)
 
 
 def latest_runtime_evidence(root: Path) -> dict | None:
@@ -59,7 +65,7 @@ def render(matrix_path: Path, blockers_path: Path, root: Path) -> str:
     runtime = latest_runtime_evidence(root)
     now = release_datetime(root).isoformat().replace("+00:00", "Z")
     lines = [
-        "# A1 Suite by Odoo — v1.0 RC1 Release Gate Report",
+        "# A1 Suite, built on Odoo Community 19 - v1.0 RC1 Release Gate Report",
         "",
         f"Generated: {now}",
         f"Release: **{matrix['release']}**",
@@ -147,7 +153,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--matrix", default="data/governance/rc1_release_gate_matrix_v1.0.json")
     parser.add_argument("--blockers", default="data/governance/release_blockers_v1.0.json")
-    parser.add_argument("--output", default="docs/release_gate_report_rc1.md")
+    parser.add_argument("--output", default="docs/release_gate_report_rc1_candidate.md")
     parser.add_argument("--root", default=".")
     args = parser.parse_args()
     root = Path(args.root).resolve()
@@ -161,6 +167,12 @@ def main() -> int:
     output_path = Path(args.output)
     if not output_path.is_absolute():
         output_path = root / output_path
+    if output_path.exists() and SIGNED_DECISION_RE.search(output_path.read_text(encoding="utf-8")):
+        print(
+            f"Refusing to overwrite human release decisions: {output_path}",
+            file=sys.stderr,
+        )
+        return 2
     output_path.write_text(report.rstrip() + "\n", encoding="utf-8")
     print(f"Rendered {output_path}")
     return 0

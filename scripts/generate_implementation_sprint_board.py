@@ -16,7 +16,7 @@ def load_json(path: Path):
 
 def render(epics_payload: dict) -> str:
     lines: list[str] = []
-    lines.append('# A1 Suite by Odoo — Implementation Sprint Board v0.7')
+    lines.append('# A1 Suite, built on Odoo Community 19 - Implementation Sprint Board v0.7')
     lines.append('')
     lines.append('## Conclusion')
     lines.append('')

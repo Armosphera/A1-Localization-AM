@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "packages": {
+    "cryptography==49.0.0": {
+      "license_expression": "Apache-2.0 OR BSD-3-Clause",
+      "source": "https://pypi.org/project/cryptography/49.0.0/"
+    },
+    "openpyxl==3.1.5": {
+      "license_expression": "MIT",
+      "source": "https://pypi.org/project/openpyxl/3.1.5/"
+    },
+    "PyYAML==6.0.3": {
+      "license_expression": "MIT",
+      "source": "https://pypi.org/project/PyYAML/6.0.3/"
+    }
+  }
+}

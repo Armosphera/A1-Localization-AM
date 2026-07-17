@@ -1,0 +1,28 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* a1_suite_pack_barcode_optional
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-17 00:00+0000\n"
+"PO-Revision-Date: 2026-07-17 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: A1 Suite Armenian\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-A1-Module: a1_suite_pack_barcode_optional\n"
+
+#. module: a1_suite_pack_barcode_optional
+#: model:ir.module.module,name:a1_suite_pack_barcode_optional.module_a1_suite_pack_barcode_optional
+msgid "A1 Suite Pack - Optional Barcode Generation"
+msgstr ""
+
+#. module: a1_suite_pack_barcode_optional
+#: model:ir.module.module,summary:a1_suite_pack_barcode_optional.module_a1_suite_pack_barcode_optional
+msgid "Reviewed OCA product barcode generation outside the default profile"
+msgstr ""

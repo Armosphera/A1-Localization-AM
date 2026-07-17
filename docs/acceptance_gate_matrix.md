@@ -1,6 +1,6 @@
 # Acceptance Gate Matrix
 
-Conclusion: A1 Suite by Odoo can move toward pilot only by passing mandatory gates. The canonical gate list is machine-readable in `data/governance/acceptance_gates.json`.
+Conclusion: A1 Suite, built on Odoo Community 19 can move toward pilot only by passing mandatory gates. The canonical gate list is machine-readable in `data/governance/acceptance_gates.json`.
 
 ## Gate summary
 

@@ -2,7 +2,7 @@
 
 ## Conclusion
 
-Backups are not considered valid until a restore rehearsal succeeds on an isolated test environment. A1 Suite by Odoo must back up PostgreSQL, Odoo filestore, configuration snapshots, release manifests, selected Legal RAG indexes, and audit logs.
+Backups are not considered valid until a restore rehearsal succeeds on an isolated test environment. A1 Suite, built on Odoo Community 19 must back up PostgreSQL, Odoo filestore, configuration snapshots, release manifests, selected Legal RAG indexes, and audit logs.
 
 ## Backup components
 

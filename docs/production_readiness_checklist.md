@@ -1,6 +1,6 @@
 # Production Readiness Checklist
 
-Conclusion: production readiness for A1 Suite by Odoo requires more than starting Odoo. The package must prove repeatable deployment, controlled add-on selection, import-only finance behavior, safe MCP configuration, backups, restore drills, Armenian localization review and legal-source citation governance.
+Conclusion: production readiness for A1 Suite, built on Odoo Community 19 requires more than starting Odoo. The package must prove repeatable deployment, controlled add-on selection, import-only finance behavior, safe MCP configuration, backups, restore drills, Armenian localization review and legal-source citation governance.
 
 ## 1. Infrastructure readiness
 
@@ -15,7 +15,7 @@ Conclusion: production readiness for A1 Suite by Odoo requires more than startin
 
 ## 2. Odoo readiness
 
-- [ ] Odoo 19 Community source/build is pinned.
+- [x] Odoo 19 Community source/build is pinned and its exact corresponding source validates offline.
 - [ ] A1 add-on path is pinned.
 - [ ] OCA add-ons are pinned by repository and commit.
 - [ ] Demo data is disabled for production.
@@ -74,6 +74,11 @@ Conclusion: production readiness for A1 Suite by Odoo requires more than startin
 - [ ] `python3 scripts/validate_control_pack.py .` passes.
 - [ ] `python3 scripts/check_no_secrets.py .` passes.
 - [ ] Release manifest is generated.
+- [x] `python3 scripts/validate_source_pins.py --production` passes with exact Python, Node, OCA, image and Odoo source locks.
+- [ ] The deterministic source distribution validates with `--require-production-ready`.
+- [x] Odoo Community 19 corresponding-source lock is present and bound to the exact runtime image.
+- [ ] OCA and vendored dependency source archives, SBOM, license inventory and checksums ship in the same bundle.
+- [ ] The signed release tuple binds the bundle SHA-256 and compatibility tuple.
 - [ ] Backup is created before release.
 - [ ] Restore drill passes before go-live.
 - [ ] Rollback plan is documented.

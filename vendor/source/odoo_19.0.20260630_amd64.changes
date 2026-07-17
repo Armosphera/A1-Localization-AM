@@ -1,0 +1,34 @@
+Format: 1.8
+Date: Tue, 15 Dec 2020 10:28:49 +0100
+Source: odoo
+Binary: odoo
+Built-For-Profiles: noudeb
+Architecture: source all
+Version: 19.0.20260630
+Distribution: stable
+Urgency: low
+Maintainer: Odoo S.A. <info@odoo.com>
+Changed-By: Sebastien Delafond <seb@debian.org>
+Description:
+ odoo       - Open Source Apps To Grow Your Business
+Closes: 973603 973605
+Changes:
+ odoo (19.0.20260630) stable; urgency=low
+ .
+   * Add missing sources, remove sourceless parts, and add lintian
+     overrides where needed (Closes: #973603, #973605)
+Checksums-Sha1:
+ 19a878076b5d5a368dfb3c351913333f2c14458a 752 odoo_19.0.20260630.dsc
+ 5f35355e8b2dc36789a118adff3832a2785e1269 228006012 odoo_19.0.20260630.tar.xz
+ 061db8d7bf1a8e42d6a684b1484cb6d6435dcbac 228905496 odoo_19.0.20260630_all.deb
+ 4a52c46eb0a516667cc3f2ccb3664a1fe11317cb 6819 odoo_19.0.20260630_amd64.buildinfo
+Checksums-Sha256:
+ d5945ca2cf6ad67f642a2c8721e4d6d0e8c9312e0e89bf9b695f6a38eae9871f 752 odoo_19.0.20260630.dsc
+ 4433b4c804b23d54012d588e1b9298887f358bf728741027c05077a322676a35 228006012 odoo_19.0.20260630.tar.xz
+ 93bf23d32daefc788094705c53a9a26edb94bbf70180c72011c67f0eccc74b15 228905496 odoo_19.0.20260630_all.deb
+ 9a1746e3eea1673c350951ed1f001c092ff7cb5040ef4d431f8360c5382c9eb4 6819 odoo_19.0.20260630_amd64.buildinfo
+Files:
+ 7825766d1e0a559587f5ee4f8d3d7429 752 net optional odoo_19.0.20260630.dsc
+ 010afb78b3576a2f724da02ff5021b22 228006012 net optional odoo_19.0.20260630.tar.xz
+ 5f81575aadd7e581cff4b677bbdbab31 228905496 net optional odoo_19.0.20260630_all.deb
+ 31553844c8499fddcda7bf68f69ad583 6819 net optional odoo_19.0.20260630_amd64.buildinfo

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "product_name": "A1 Suite",
+  "public_attribution": "A1 Suite, built on Odoo Community 19",
+  "upstream_product": "Odoo Community 19",
+  "prohibited_public_labels": [
+    "A1 Suite by Odoo",
+    "A1 Sol by Odoo",
+    "A1 Suite on Odoo"
+  ],
+  "required_identity_paths": [
+    "AGENTS.md",
+    "Makefile",
+    "README.md",
+    "data/governance/release_gates.yml",
+    "docs/PRODUCT_IDENTITY.md",
+    "docs/approved_scope.md",
+    "packaging/systemd/a1-odoo.service",
+    "pyproject.toml",
+    "scripts/build_release_manifest.py",
+    "scripts/generate_cyclonedx_sbom.py",
+    "scripts/sync_a1_hy_catalogs.py"
+  ],
+  "literal_definition_paths": [
+    "data/governance/product_identity.json",
+    "scripts/build_armsoft_trace_h2_packet.py"
+  ],
+  "historical_literal_paths": {
+    "RELEASE_MANIFEST.json": {
+      "sha256": "6c0bd9de5763a950aaadaf87ccd17df4980dcdf1a30a24b1a7d1e4033de441d9",
+      "reason": "Immutable pre-clearance release artifact; retained for provenance and forbidden as a current release input."
+    },
+    "data/evidence/runtime/20260710_190852_a1_runtime_uat/runtime_evidence_manifest.json": {
+      "sha256": "68d3f082aef4d79be1b06b1d2d257f92ff194a1ca9dfd4ed2cc35045ae3c3463",
+      "reason": "Immutable pre-clearance runtime evidence; retained byte-for-byte."
+    },
+    "data/evidence/runtime/20260710_a1_armenian_translation_baseline/runtime_evidence_manifest.json": {
+      "sha256": "68d3f082aef4d79be1b06b1d2d257f92ff194a1ca9dfd4ed2cc35045ae3c3463",
+      "reason": "Immutable pre-clearance runtime evidence; retained byte-for-byte."
+    },
+    "data/evidence/runtime/20260710_a1_module_baseline/runtime_evidence_manifest.json": {
+      "sha256": "68d3f082aef4d79be1b06b1d2d257f92ff194a1ca9dfd4ed2cc35045ae3c3463",
+      "reason": "Immutable pre-clearance runtime evidence; retained byte-for-byte."
+    },
+    "data/evidence/sample_v0.9/runtime_evidence_manifest.json": {
+      "sha256": "76f6ac0ad561bd599ad42ff82fe6696b469448a2d3da2539180a5c6a71fe5fce",
+      "reason": "Historical sample evidence; retained to preserve the validated fixture identity."
+    },
+    "docs/a1-suite-by-odoo-plan-20260708.md": {
+      "sha256": "4bf501b683fa68d175e16252c8f8418947b9fdd1c44c515f41571621ec295a0a",
+      "reason": "Superseded owner-decision record retained unchanged for audit history."
+    },
+    "docs/project_goal_prompt_codex_5_6.md": {
+      "sha256": "2a0ecd1b6ef7bc50b19eeca90ec242da7943965cbcc01fbce3c76f05e93980c8",
+      "reason": "Superseded original prompt retained unchanged for audit history."
+    }
+  },
+  "scan_extensions": [
+    ".conf",
+    ".csv",
+    ".html",
+    ".js",
+    ".json",
+    ".md",
+    ".po",
+    ".pot",
+    ".py",
+    ".lock",
+    ".scss",
+    ".service",
+    ".timer",
+    ".toml",
+    ".txt",
+    ".xml",
+    ".yaml",
+    ".yml"
+  ],
+  "scan_extensionless_files": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "Makefile",
+    "README.md"
+  ],
+  "excluded_directories": [
+    ".git",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    "__pycache__",
+    "dist",
+    "node_modules",
+    "private",
+    "secrets"
+  ]
+}

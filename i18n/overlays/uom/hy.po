@@ -1,0 +1,460 @@
+# Armenian translation overlay for the exact A1 Suite installed graph.
+# Module: uom
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: hy_AM\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-A1-Module: uom\n"
+"X-A1-Source-POT-SHA256: 8628826b0e06be04b5237cc97a9889baf7d0acebe42441a51b009ede696b2994\n"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__factor
+msgid "Absolute Quantity"
+msgstr "Բացարձակ Քանակ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__active
+msgid "Active"
+msgstr "Ակտիվ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.actions.act_window,help:uom.product_uom_form_action
+msgid "Add a new unit of measure"
+msgstr "Ավելացնել նոր չափման միավոր"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:uom.uom_uom_view_search
+msgid "Archived"
+msgstr "Վերացված"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__relative_factor
+msgid "Contains"
+msgstr "Պարունակում է"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__create_uid
+msgid "Created by"
+msgstr "Ստեղծող"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__create_date
+msgid "Created on"
+msgstr "Ստեղծման ամսաթիվ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_day
+msgid "Days"
+msgstr "Օրեր"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__display_name
+msgid "Display Name"
+msgstr "Ցուցադրվող անվանում"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_dozen
+msgid "Dozens"
+msgstr "Դյույլներ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_hour
+msgid "Hours"
+msgstr "Ժամեր"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:uom.field_uom_uom__relative_factor
+msgid "How much bigger or smaller this unit is compared to the reference UoM for this unit"
+msgstr "Որքանով է այս միավորը մեծ կամ փոքր հղումային ՉՄ-ի համեմատ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__id
+msgid "ID"
+msgstr "Նույնացուցիչ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_kwh
+msgid "KWH"
+msgstr "KWH"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_litre
+msgid "L"
+msgstr "Լ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__write_uid
+msgid "Last Updated by"
+msgstr "Վերջին թարմացնող"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__write_date
+msgid "Last Updated on"
+msgstr "Վերջին թարմացման ամսաթիվ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:res.groups,name:uom.group_uom
+msgid "Manage Multiple Units of Measure"
+msgstr "Բազմաթիվ չափման միավորների կառավարում"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_minute
+msgid "Minutes"
+msgstr "Րոպեներ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_pack_6
+msgid "Pack of 6"
+msgstr "6-ական փաթեթ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__parent_path
+msgid "Parent Path"
+msgstr "Ծնողական ուղի"
+
+#. module: uom
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/uom/static/src/components/many2one_uom/many2one_uom_field.js:0 code:addons/uom/static/src/components/many2x_uom_tags/many2x_uom_tags.js:0
+msgid "Product Field Name"
+msgstr "Ապրանքի դաշտի անունը"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model,name:uom.model_uom_uom
+msgid "Product Unit of Measure"
+msgstr "Ապրանքի չափման միավոր"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:uom.product_uom_form_view
+msgid "Quantity"
+msgstr "Քանակ"
+
+#. module: uom
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/uom/static/src/components/many2one_uom/many2one_uom_field.js:0 code:addons/uom/static/src/components/many2x_uom_tags/many2x_uom_tags.js:0
+msgid "Quantity Field Name"
+msgstr "Քանակի դաշտի անունը"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__relative_uom_id model_terms:ir.ui.view,arch_db:uom.product_uom_form_view
+msgid "Reference Unit"
+msgstr "Հղումային միավոր"
+
+#. module: uom
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/uom/models/uom_uom.py:0
+msgid "Reference unit of measure is missing."
+msgstr "Բացակայում է հղումային չափման միավորը:"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__related_uom_ids
+msgid "Related UoMs"
+msgstr "Արդյունահանված ՉՄ-ներ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__rounding
+msgid "Rounding Precision"
+msgstr "Կլորացման ճշգրտություն"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:uom.uom_uom_view_search
+msgid "Search UOM"
+msgstr "Փնտրել ՉՄ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__sequence
+msgid "Sequence"
+msgstr "Հաջորդականություն"
+
+#. module: uom
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/uom/models/uom_uom.py:0
+msgid "Some critical fields have been modified on %s.\nNote that existing data WON'T be updated by this change.\n\nAs units of measure impact the whole system, this may cause critical issues.\nTherefore, changing core units of measure in a running database is not recommended."
+msgstr "...: Կրիտիկական դաշտերը փոփոխվել են: %s.\n...: Նշենք, որ գոյություն ունեցող տվյալները չեն թարմացվի այս փոփոխությամբ: ...\n\n...: Քանի որ չափման միավորներն ազդում են ամբողջ համակարգի վրա, սա կարող է կրիտիկական խնդիրների պատճառ դառնալ: ...\n...: Հետևաբար, չի խորհուրդ տրվում փոխել հիմնական չափման միավորները գործող տվյալների բազայում:"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.constraint,message:uom.constraint_uom_uom_factor_gt_zero
+msgid "The conversion ratio for a unit of measure cannot be 0!"
+msgstr "Չափման միավորի փոխակերպման գործակիցը չի կարող լինել 0:"
+
+#. module: uom
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/uom/models/uom_uom.py:0
+msgid "The following units of measure are used by the system and cannot be deleted: %s\nYou can archive them instead."
+msgstr "...: Համակարգն օգտագործում է հետևյալ չափման միավորները, և դրանք չեն կարող ջնջվել: ... %s\n...: Դուք կարող եք դրանք նշել որպես արխիվային:"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_ton
+msgid "Ton"
+msgstr "Տոննա"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,help:uom.field_uom_uom__active
+msgid "Uncheck the active field to disable a unit of measure without deleting it."
+msgstr "Անջատեք «Ակտիվ» դաշտը չափման միավորը ջնջելու համար առանց ջնջելու:"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:uom.field_uom_uom__name
+msgid "Unit Name"
+msgstr "Միավորի անուն"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_unit
+msgid "Units"
+msgstr "Միավորներ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.actions.act_window,name:uom.product_uom_form_action model_terms:ir.ui.view,arch_db:uom.product_uom_tree_view
+msgid "Units & Packagings"
+msgstr "Միավորներ և Փաթեթավորումներ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:uom.product_uom_form_view
+msgid "Units of Measure"
+msgstr "չափման միավորներ"
+
+#. module: uom
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/uom/static/src/components/many2one_uom/many2one_uom_field.js:0
+msgid "Unnamed"
+msgstr "Անվանում չունեցող"
+
+#. module: uom
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/uom/models/uom_uom.py:0
+msgid "Warning for %s"
+msgstr "...: Զգուշացում %s"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_cm
+msgid "cm"
+msgstr "սմ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_floz
+msgid "fl oz (US)"
+msgstr "fl oz (ԱՄՆ)"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_foot
+msgid "ft"
+msgstr "ֆուտ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_square_foot
+msgid "ft²"
+msgstr "քառակուսի ֆուտ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_cubic_foot
+msgid "ft³"
+msgstr "խորանարդ ֆուտ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_gram
+msgid "g"
+msgstr "գ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_gal
+msgid "gal (US)"
+msgstr "gal (ԱՄՆ)"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_inch
+msgid "in"
+msgstr "մեջ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_cubic_inch
+msgid "in³"
+msgstr "խորանարդ դյույմ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_kgm
+msgid "kg"
+msgstr "կգ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_km
+msgid "km"
+msgstr "կմ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_lb
+msgid "lb"
+msgstr "ֆունտ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_meter
+msgid "m"
+msgstr "հազարերորդական"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_mile
+msgid "mi"
+msgstr "մղ"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_milliliter
+msgid "ml"
+msgstr "միլիլիտր"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_millimeter
+msgid "mm"
+msgstr "միլիմետր"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_square_meter
+msgid "m²"
+msgstr "քառակուսի մետր"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_cubic_meter
+msgid "m³"
+msgstr "խորանարդ մետր"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_oz
+msgid "oz"
+msgstr "ոունցիա"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_qt
+msgid "qt (US)"
+msgstr "գալոն (ԱՄՆ)"
+
+#. module: uom
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model:uom.uom,name:uom.product_uom_yard
+msgid "yd"
+msgstr "յարդ"

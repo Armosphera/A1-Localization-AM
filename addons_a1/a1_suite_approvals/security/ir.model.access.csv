@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_a1_approval_category_user,a1.approval.category user,model_a1_approval_category,group_a1_approval_user,1,0,0,0
+access_a1_approval_category_manager,a1.approval.category manager,model_a1_approval_category,group_a1_approval_manager,1,1,1,1
+access_a1_approval_step_user,a1.approval.category.step user,model_a1_approval_category_step,group_a1_approval_user,1,0,0,0
+access_a1_approval_step_manager,a1.approval.category.step manager,model_a1_approval_category_step,group_a1_approval_manager,1,1,1,1
+access_a1_approval_field_user,a1.approval.category.field user,model_a1_approval_category_field,group_a1_approval_user,1,0,0,0
+access_a1_approval_field_manager,a1.approval.category.field manager,model_a1_approval_category_field,group_a1_approval_manager,1,1,1,1
+access_a1_approval_request_user,a1.approval.request user,model_a1_approval_request,group_a1_approval_user,1,1,1,1
+access_a1_approval_answer_user,a1.approval.answer user,model_a1_approval_answer,group_a1_approval_user,1,1,1,1
+access_a1_approval_evidence_user,a1.approval.evidence user,model_a1_approval_evidence,group_a1_approval_user,1,1,1,1
+access_a1_approval_delegation_user,a1.approval.delegation user,model_a1_approval_delegation,group_a1_approval_user,1,0,0,0
+access_a1_approval_delegation_manager,a1.approval.delegation manager,model_a1_approval_delegation,group_a1_approval_manager,1,1,1,1
+access_a1_approval_audit_user,a1.approval.audit.event user,model_a1_approval_audit_event,group_a1_approval_user,1,0,0,0
+

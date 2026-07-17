@@ -1,0 +1,159 @@
+# Armenian translation overlay for the exact A1 Suite installed graph.
+# Module: http_routing
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: hy_AM\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-A1-Module: http_routing\n"
+"X-A1-Source-POT-SHA256: 17ccd11cf5d090ae4781e82da387e109d3cde075f6d3a66fb9c0ecbe3ae7e1d9\n"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.400
+msgid "400: Bad Request"
+msgstr "Սխալ. Չարդյունավետ հարցում (400)"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.403
+msgid "403: Forbidden"
+msgstr "Արգելված է (403)"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.415
+msgid "415: Unsupported Media Type"
+msgstr "Չաջակվող մեդիայի տեսակ (415)"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.404
+msgid "<b>Don't panic.</b> If you think it's our mistake, please send us a message on"
+msgstr "<b>Մի՛ վախեցեք։</b> Եթե կարծում եք, որ սա մեր սխալն է, խնդրում ենք ուղարկել հաղորդագրություն"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.error_message
+msgid "<strong>Error message:</strong>"
+msgstr "<strong>Սխալի հաղորդագրությունը՝</strong>"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.500
+msgid "Back"
+msgstr "Հետ"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.http_error_debug
+msgid "Error"
+msgstr "Սխալ"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.404
+msgid "Error 404"
+msgstr "Սխալ 404"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.404 model_terms:ir.ui.view,arch_db:http_routing.500
+msgid "Home"
+msgstr "Գլխավոր"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.415
+msgid "It looks like the URL you are accessing doesn't support the format of the request. Take a look at the error message below."
+msgstr "Կարծես ձեր կողմից մուտք գործված URL-ն չի աջակում հարցման ձևաչափը։ Ստուգեք ստորև նշված սխալի հաղորդագրությունը։"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.404
+msgid "Maybe you were looking for one of these <b>popular pages?</b>"
+msgstr "Հավանաբար փնտրում էիք այս <b>ժողովրդական էջերից մեկը։</b>"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.422 model_terms:ir.ui.view,arch_db:http_routing.4xx
+msgid "Oops! Something went wrong."
+msgstr "Վատիկ բան տեղի ունեցավ։"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.http_error_debug
+msgid "QWeb"
+msgstr "QWeb"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.422 model_terms:ir.ui.view,arch_db:http_routing.4xx
+msgid "Take a look at the error message below."
+msgstr "Ստուգեք ստորև նշված սխալի հաղորդագրությունը։"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.http_error_debug
+msgid "The error occurred while rendering the template"
+msgstr "Սխալը տեղի է ունեցել շաբլոնի վերամշակման ժամանակ"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.403
+msgid "The page you were looking for could not be authorized."
+msgstr "Էջը, որը փնտրում էիք, չի կարողացվել հաստատել։"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.400
+msgid "The server couldn't understand the request. Take a look at the error message below."
+msgstr "Սերվերը չկարողացավ հասկանալ հարցումը։ Ստուգեք ստորև նշված սխալի հաղորդագրությունը։"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.http_error_debug
+msgid "Traceback"
+msgstr "Բեկորային հետագծում (Traceback)"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.404
+msgid "We couldn't find the page you're looking for!"
+msgstr "Չկարողացանք գտնել փնտրվող էջը։"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.http_error_debug
+msgid "and evaluating the following expression:"
+msgstr "և գնահատելով հետևյալ արտահայտությունը՝"
+
+#. module: http_routing
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 review-state: owner_reviewed_reference
+#: model_terms:ir.ui.view,arch_db:http_routing.404
+msgid "this page"
+msgstr "այս էջը"

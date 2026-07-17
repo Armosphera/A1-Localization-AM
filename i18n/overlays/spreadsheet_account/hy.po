@@ -1,0 +1,388 @@
+# Armenian translation overlay for the exact A1 Suite installed graph.
+# Module: spreadsheet_account
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: hy_AM\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-A1-Module: spreadsheet_account\n"
+"X-A1-Source-POT-SHA256: f8503ff2f05d21fad69c30bb405487b21869b8d08edac9593f90a9ce6068c08c\n"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/plugins/accounting_plugin.js:0
+msgid "%s is not a valid year."
+msgstr "%s-ը վավեր տարեթիվ չէ:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "'%s' is not a valid period. Supported formats are \"21/12/2022\", \"Q1/2022\", \"12/2022\", and \"2022\"."
+msgstr "'%s'-ը վավեր պարբերություն չէ։ Աջակցվող ձևաչափերն են՝ \"21/12/2022\", \"Q1/2022\", \"12/2022\" և \"2022\":"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Bank and Cash"
+msgstr "Բանկային և դրամական միջոցներ"
+
+#. module: spreadsheet_account
+#. odoo-python
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/models/account.py:0
+msgid "Cell Audit"
+msgstr "Բջջի աուդիտ"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Cost of Revenue"
+msgstr "Եկամտի ծախսեր"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Credit Card"
+msgstr "Բանկային քարտ"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Current Assets"
+msgstr "Ընթացիկ ակտիվներ"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Current Liabilities"
+msgstr "Ընթացիկ պարտավորություններ"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Current Year Earnings"
+msgstr "Ամբողջ տարվա շահույթ"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Depreciation"
+msgstr "Ամորտիզացիա"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Equity"
+msgstr "Սեփական կապիտալ"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Expenses"
+msgstr "Ծախսեր"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Fixed Assets"
+msgstr "Մշտական ակտիվներ"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "Get the total balance for the specified account(s) and period."
+msgstr "Ստանալ նշված հաշիվ(ներ)ի և պարբերության ընդհանուր մնացորդը:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "Get the total credit for the specified account(s) and period."
+msgstr "Ստանալ նշված հաշիվ(ներ)ի և պարբերության ընդհանուր դեբետը:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "Get the total debit for the specified account(s) and period."
+msgstr "Ստանալ նշված հաշիվ(ներ)ի և պարբերության ընդհանուր կրեդիտը:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Income"
+msgstr "Եկամուտ"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Non-current Assets"
+msgstr "Երկարաժամկետ ակտիվներ"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Non-current Liabilities"
+msgstr "Երկարաժամկետ պարտավորություններ"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Off-Balance Sheet"
+msgstr "Արտահաշվեկշռային"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "Offset applied to the years."
+msgstr "Կիրառված հատուցումը տարիների համար:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Other Income"
+msgstr "Այլ եկամուտներ"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Payable"
+msgstr "Վճարելի"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Prepayments"
+msgstr "Նախավճարներ"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/account_group_auto_complete.js:0
+msgid "Receivable"
+msgstr "Բերելի"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "Return the balance of accounts for the specified tag(s) and period"
+msgstr "Վերադարձնել հաշիվների մնացորդը նշված պիտակ(ներ)ի և ժամանակահատվածի համար"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "Return the partner balance for the specified account(s) and period"
+msgstr "Վերադարձնել գործընկերոջ մնացորդը նշված հաշիվ(ներ)ի և ժամանակահատվածի համար"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "Return the residual amount for the specified account(s) and period"
+msgstr "Վերադարձնել մնացորդային գումարը նշված հաշիվ(ներ)ի և ժամանակահատվածի համար"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "Returns the account codes of a given group."
+msgstr "Վերադարձնում է տվյալ խմբի հաշիվների կոդերը:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "Returns the ending date of the fiscal year encompassing the provided date."
+msgstr "Վերադարձնում է ֆինանսական տարվա ավարտի ամսաթիվը, որը ներառում է տրված ամսաթիվը:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "Returns the starting date of the fiscal year encompassing the provided date."
+msgstr "Վերադարձնում է ֆինանսական տարվա սկզբի ամսաթիվը, որը ներառում է տրված ամսաթիվը:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 review-state: owner_reviewed_reference
+#: code:addons/spreadsheet_account/static/src/index.js:0
+msgid "See records"
+msgstr "Տես գրառումները"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "Set to TRUE to include unposted entries."
+msgstr "Սահմանել TRUE՝ չհաստատված գրառումները ներառելու համար:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/plugins/accounting_plugin.js:0
+msgid "The balance for given account tag could not be computed."
+msgstr "Հնարավոր չէ հաշվարկել տրված հաշիվների պիտակի մնացորդը:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/plugins/accounting_plugin.js:0
+msgid "The balance for given partners could not be computed."
+msgstr "Հնարավոր չէ հաշվարկել տրված գործընկերների մնացորդը:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/plugins/accounting_plugin.js:0
+msgid "The company fiscal year could not be found."
+msgstr "Ընկերության ֆինանսական տարեն չի գտնվել:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "The company to target (Advanced)."
+msgstr "Նպատակային ընկերությունը (Բարձր մակարդակ):"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "The company."
+msgstr "Ընկերությունը:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "The date range. Supported formats are \"21/12/2022\", \"Q1/2022\", \"12/2022\", and \"2022\"."
+msgstr "Ամսաթվերի միջակայքը: Աջակցվող ֆորմատներն են՝ \"21/12/2022\", \"Q1/2022\", \"12/2022\" և \"2022\":"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "The day from which to extract the fiscal year end."
+msgstr "Ամսաթիվը, որից պետք է դուրս բերել ֆինանսական տարվա ավարտը:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "The day from which to extract the fiscal year start."
+msgstr "Ամսաթիվը, որից պետք է դուրս բերել ֆինանսական տարվա սկիզբը:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "The partner ids (separated by a comma)."
+msgstr "Գործընկերների ID-ները (բաժանված են ստորակետով):"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "The prefix of the accounts."
+msgstr "Հաշիվների նախածանցը:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "The prefix of the accounts. If none provided, all receivable and payable accounts will be used."
+msgstr "Հաշիվների նախածանցը: Եթե չի նշվել, կօգտագործվեն բոլոր պարտքային և պարտավորությունների հաշիվները:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/plugins/accounting_plugin.js:0
+msgid "The residual amount for given accounts could not be computed."
+msgstr "Տրված հաշիվների մնացորդային գումարը չի կարող հաշվարկվել:"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "The tag ids (separated by a comma)."
+msgstr "Կոդերի ID-ները (բաժանված են ստորակետով):"
+
+#. module: spreadsheet_account
+#. odoo-javascript
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: machine_draft
+#: code:addons/spreadsheet_account/static/src/accounting_functions.js:0
+msgid "The technical account type (possible values are: %s)."
+msgstr "Տեխնիկական հաշվի տեսակը (հնարավոր արժեքներն են՝ %s):"

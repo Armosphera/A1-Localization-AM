@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "review_state": "automated_qa_only",
+  "reviewer": {
+    "process": "a1_automated_shared_ui_terminology_qa",
+    "supporting_model": "batiai/qwen3.6-35b:iq4",
+    "supporting_model_digest": "497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa"
+  },
+  "entries": [
+    {
+      "task_id": "07c6175773386c34b5d35aade528e698be27675464897a0fd47c4f7c02bb2365:singular",
+      "source_sha256": "71bf90935fc231d20126e2087eeb583c6aa419fc3dd1b6847bfe376b9200eaa0",
+      "translation": "Հղում",
+      "reason": "Established concise Odoo label."
+    },
+    {
+      "task_id": "0ba403f73897bd1fa178dd8e6f6cda85df5d05fe870e1560908f54b86b4bd039:singular",
+      "source_sha256": "b93c592f1b4058b5386e6fd1f232c15f52df8dae4284b01307e3ab9c1073f1ba",
+      "translation": "Վեբկայքի հաղորդակցության պատմություն",
+      "reason": "Natural Armenian UI help text."
+    },
+    {
+      "task_id": "17f79c450b576af5115219e2eda974cce7bb2194fa6cd5229116be809551f5d4:singular",
+      "source_sha256": "b332c3492d5eb10a118eb6d8b0dcd689bc2477ce2ae16b303753b942b54377bc",
+      "translation": "Կարգավորումներ",
+      "reason": "Established Armenian settings label."
+    },
+    {
+      "task_id": "29ed5ef916f9ba45a0cc4d0a7345a0bb133ceaf2cdbe3983d2b662dc8a49a019:singular",
+      "source_sha256": "b8795bc9a792e4837fe84fa36097ef0352f4ceeec052d2e2145d992ec8e3e7a1",
+      "translation": "SMS-ի առաքման սխալ",
+      "reason": "Preserves the acronym and uses the standard delivery-error label."
+    },
+    {
+      "task_id": "a9bf5254e33c77b68d9290b873521cecdddf4c964358524f84aa0b529b81fb4c:singular",
+      "source_sha256": "3ac1a9ec4fa7a9fa612a30803f3d88fa479a45431f644190ebcc18d3eaafdb3a",
+      "translation": "Արժույթ",
+      "reason": "Standard Armenian financial label."
+    },
+    {
+      "task_id": "abce06f48408a3d97594d8a69ee9811b83c72a750a069f31f0a00b330a7d27fa:singular",
+      "source_sha256": "f42dfcf2a3e668087a5a6e430f827ae403cac9bb879ded099d674011987a809a",
+      "translation": "Գրառման բացառության գործողության տեսակը։",
+      "reason": "Avoids the incorrect audio-recording interpretation."
+    },
+    {
+      "task_id": "c6025d70a19e21f785824b25392eb1c716f1d7ea7dfe2c57f1ec42f31b112f4d:singular",
+      "source_sha256": "5e45229d9235cfd028d60cb839fbe854cf22d6db80d0117da61a6861796b66c9",
+      "translation": "Կայքի հաղորդագրություններ",
+      "reason": "Concise Odoo field label."
+    },
+    {
+      "task_id": "e3d0883b8f70de001dfa06c1169edc9fc7b4c96ab31683f743f3b8e900edb462:singular",
+      "source_sha256": "cb8ef6d78035108f32f9e926932282f768245240c8138e496c9767c27a396997",
+      "translation": "Պատասխանատու օգտատեր",
+      "reason": "Correct Armenian role label."
+    }
+  ]
+}

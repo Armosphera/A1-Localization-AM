@@ -47,6 +47,8 @@ describe('role allowlist', () => {
     expect(() => assertRoleAllowed('legal.search', 'viewer')).not.toThrow();
     expect(() => assertRoleAllowed('legal.answer', 'viewer')).not.toThrow();
     expect(() => assertRoleAllowed('legal.list_sources', 'viewer')).not.toThrow();
+    expect(() => assertRoleAllowed('legal.discovery_status', 'viewer')).not.toThrow();
+    expect(() => assertRoleAllowed('legal.config_redacted', 'viewer')).not.toThrow();
   });
   it('operator can also call read tools', () => {
     expect(() => assertRoleAllowed('legal.search', 'operator')).not.toThrow();
@@ -59,6 +61,8 @@ describe('role allowlist', () => {
     expect(viewer).toContain('legal.search');
     expect(viewer).toContain('legal.answer');
     expect(viewer).toContain('legal.list_sources');
+    expect(viewer).toContain('legal.discovery_status');
+    expect(viewer).toContain('legal.config_redacted');
   });
 });
 

@@ -116,6 +116,73 @@
           "requires_approval_gate": "GATE-SOURCE-REFRESH"
         }
       ]
+    },
+    "a1-copilot-gateway": {
+      "transport_default": "unix_socket",
+      "http_bind_default": null,
+      "network_exposed": false,
+      "model_required": false,
+      "enabled_channels_default": [
+        "odoo"
+      ],
+      "tools": [
+        {
+          "name": "copilot.status",
+          "risk": "low",
+          "write": false
+        },
+        {
+          "name": "legal.answer",
+          "risk": "medium",
+          "write": false,
+          "requires_citations": true
+        },
+        {
+          "name": "armsoft.sync_status",
+          "risk": "low",
+          "write": false,
+          "owner_only": true
+        },
+        {
+          "name": "armsoft.supplier_balances",
+          "risk": "medium",
+          "write": false,
+          "owner_only": true
+        },
+        {
+          "name": "armsoft.trace_supplier",
+          "risk": "medium",
+          "write": false,
+          "owner_only": true
+        },
+        {
+          "name": "armsoft.trace_document",
+          "risk": "medium",
+          "write": false,
+          "owner_only": true
+        },
+        {
+          "name": "armsoft.reconcile",
+          "risk": "medium",
+          "write": false,
+          "owner_only": true
+        },
+        {
+          "name": "armsoft.unmapped_records",
+          "risk": "medium",
+          "write": false,
+          "owner_only": true
+        },
+        {
+          "name": "task.armsoft_sync",
+          "risk": "high",
+          "write": true,
+          "owner_only": true,
+          "explicit_confirmation": true,
+          "enqueue_only": true,
+          "requires_approval_gate": "GATE-ARMSOFT-SYNC-ACTIVATION"
+        }
+      ]
     }
   }
 }

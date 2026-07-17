@@ -1,4 +1,6 @@
 services:
   odoo-runtime-uat:
     volumes:
-      - ../../addons_a1:/mnt/extra-addons:rw
+      - ${A1_TRANSLATION_A1_ADDONS:?Set A1_TRANSLATION_A1_ADDONS}:/mnt/extra-addons:ro
+      - ${A1_TRANSLATION_OCA_ADDONS:?Set A1_TRANSLATION_OCA_ADDONS}:/mnt/oca-addons:ro
+      - ../../i18n:/a1/i18n:rw

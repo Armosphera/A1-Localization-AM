@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_a1_budget_book_list" model="ir.ui.view">
+        <field name="name">a1.budget.book.list</field>
+        <field name="model">a1.budget.book</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'approved'" decoration-muted="state == 'superseded'">
+                <field name="plan_code"/>
+                <field name="name"/>
+                <field name="scenario"/>
+                <field name="version_no"/>
+                <field name="horizon_start"/>
+                <field name="horizon_end"/>
+                <field name="actuals_cutoff"/>
+                <field name="total_budget" sum="Budget"/>
+                <field name="total_actual" sum="Actual"/>
+                <field name="total_variance" sum="Variance"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_a1_budget_book_search" model="ir.ui.view">
+        <field name="name">a1.budget.book.search</field>
+        <field name="model">a1.budget.book</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="plan_code"/>
+                <field name="name"/>
+                <field name="scenario"/>
+                <field name="state"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Needs my review" name="my_review" domain="[('can_review', '=', True)]"/>
+                <filter string="Scenario" name="group_scenario" context="{'group_by': 'scenario'}"/>
+                <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_a1_budget_book_form" model="ir.ui.view">
+        <field name="name">a1.budget.book.form</field>
+        <field name="model">a1.budget.book</field>
+        <field name="arch" type="xml">
+            <form string="Budget and Forecast">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary"
+                            groups="a1_suite_budgeting.group_a1_budget_planner"
+                            invisible="state not in ('draft', 'rejected')"/>
+                    <button name="action_mark_rejected" type="object" string="Return rejected"
+                            groups="a1_suite_budgeting.group_a1_budget_reviewer"
+                            invisible="state != 'submitted' or validation_status != 'rejected'"/>
+                    <button name="action_reopen" type="object" string="Reopen"
+                            groups="a1_suite_budgeting.group_a1_budget_planner"
+                            invisible="state != 'rejected'"/>
+                    <button name="action_approve" type="object" string="Owner approve" class="btn-primary"
+                            groups="a1_suite_budgeting.group_a1_budget_owner"
+                            invisible="state != 'submitted' or validation_status != 'validated'"/>
+                    <button name="action_create_revision" type="object" string="Create revision"
+                            groups="a1_suite_budgeting.group_a1_budget_owner"
+                            invisible="state != 'approved'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,rejected,approved,superseded"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Operating budget"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="plan_code"/>
+                            <field name="scenario"/>
+                            <field name="version_no"/>
+                            <field name="parent_version_id" readonly="1"/>
+                            <field name="planner_id"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id"/>
+                            <field name="horizon_start"/>
+                            <field name="horizon_end"/>
+                            <field name="actuals_cutoff"/>
+                            <field name="granularity"/>
+                            <field name="rolling_window"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="total_budget" readonly="1"/>
+                        <field name="total_actual" readonly="1"/>
+                        <field name="total_variance" readonly="1"/>
+                        <field name="immutable_hash" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Budget lines">
+                            <field name="line_ids" readonly="state not in ('draft', 'rejected')">
+                                <list editable="bottom" decoration-success="variance_direction == 'favorable'"
+                                      decoration-danger="variance_direction == 'unfavorable'">
+                                    <field name="period_start"/>
+                                    <field name="period_end"/>
+                                    <field name="reporting_account_code"/>
+                                    <field name="flow_type"/>
+                                    <field name="actual_sign" optional="hide"/>
+                                    <field name="department" optional="show"/>
+                                    <field name="project" optional="show"/>
+                                    <field name="partner_code" optional="hide"/>
+                                    <field name="product_code" optional="hide"/>
+                                    <field name="location_code" optional="hide"/>
+                                    <field name="budget_amount" sum="Budget"/>
+                                    <field name="actual_amount" sum="Actual" readonly="1"/>
+                                    <field name="variance_amount" sum="Variance" readonly="1"/>
+                                    <field name="variance_percent" widget="percentage" readonly="1"/>
+                                    <field name="variance_direction" widget="badge" readonly="1"/>
+                                    <field name="actual_source_batch_count" readonly="1" optional="show"/>
+                                    <field name="driver" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Approval">
+                            <group>
+                                <field name="validation_status" readonly="1"/>
+                                <field name="submitted_by" readonly="1"/>
+                                <field name="submitted_at" readonly="1"/>
+                                <field name="approved_by" readonly="1"/>
+                                <field name="approved_at" readonly="1"/>
+                            </group>
+                            <field name="audit_event_ids" readonly="1">
+                                <list create="0" delete="0" edit="0">
+                                    <field name="event_at"/>
+                                    <field name="event_type"/>
+                                    <field name="actor_id"/>
+                                    <field name="content_hash"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes" placeholder="Planning assumptions and reviewer context"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_a1_budget_book" model="ir.actions.act_window">
+        <field name="name">Budgets and Forecasts</field>
+        <field name="res_model">a1.budget.book</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_a1_budget_book_search"/>
+    </record>
+
+    <menuitem id="menu_a1_planning_root" name="A1 Planning" sequence="44"
+              groups="a1_suite_budgeting.group_a1_budget_viewer"/>
+    <menuitem id="menu_a1_budget" name="Budgeting" parent="menu_a1_planning_root"
+              action="action_a1_budget_book" sequence="10"
+              groups="a1_suite_budgeting.group_a1_budget_viewer"/>
+</odoo>

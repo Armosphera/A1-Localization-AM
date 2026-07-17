@@ -1,0 +1,26 @@
+# Translation of A1 Suite, built on Odoo Community 19.
+# This file contains the translation of the following modules:
+# 	* a1_suite_pack_sales_procurement_warehouse
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: A1 Suite, built on Odoo Community 19\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Armenian\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: a1_suite_pack_sales_procurement_warehouse
+#: model:ir.module.module,name:a1_suite_pack_sales_procurement_warehouse.module_a1_suite_pack_sales_procurement_warehouse
+msgid "A1 Suite Pack - Sales, Procurement, and Warehouse"
+msgstr "A1 Suite փաթեթ - Վաճառք, գնումներ և պահեստ"
+
+#. module: a1_suite_pack_sales_procurement_warehouse
+#: model:ir.module.module,summary:a1_suite_pack_sales_procurement_warehouse.module_a1_suite_pack_sales_procurement_warehouse
+msgid "Stable OCA controls for commercial and warehouse operations"
+msgstr "OCA-ի կայուն վերահսկիչ գործիքներ առևտրային և պահեստային գործառնությունների համար"

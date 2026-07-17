@@ -15,8 +15,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install validation dependencies
+        run: python3 -m pip install --requirement requirements.txt
+      - name: Materialize and verify exact OCA sources
+        run: |
+          make oca-fetch
+          make oca-check
+      - name: Restore exact Odoo corresponding-source cache
+        uses: actions/cache@v4
+        with:
+          path: vendor/source/odoo_19.0.20260630.tar.xz
+          key: odoo-community-19.0.20260630-source-4433b4c804b23d54012d588e1b9298887f358bf728741027c05077a322676a35
+      - name: Fetch and verify exact Odoo corresponding source
+        run: |
+          make odoo-source-fetch
+          make odoo-source-validate
       - name: Offline validation suite
         run: bash scripts/test.sh
+      - name: Locked MCP tests and builds
+        run: |
+          for service in mcp/a1-legal-rag-mcp mcp/a1-legacy-erp-mcp; do
+            npm --prefix "$service" ci --ignore-scripts --no-audit --no-fund
+            npm --prefix "$service" test
+            npm --prefix "$service" run build
+          done
+      - name: Deterministic source distribution candidate
+        run: |
+          python3 scripts/build_distribution_bundle.py --root . --output /tmp/a1-suite-source-candidate.zip --candidate
+          python3 scripts/validate_distribution_bundle.py /tmp/a1-suite-source-candidate.zip
       - name: Workbench validation
         run: python3 scripts/validate_v07_workbench.py .
       - name: Odoo JSON-2 contract tests

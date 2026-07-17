@@ -1,4 +1,4 @@
-# A1 Suite by Odoo — Release Gate Report Template
+# A1 Suite, built on Odoo Community 19 — Release Gate Report Template
 
 Version: 0.6
 

@@ -1,0 +1,174 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* a1_finance_reporting_readonly
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260630\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-17 01:37+0000\n"
+"PO-Revision-Date: 2026-07-17 01:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model,name:a1_finance_reporting_readonly.model_a1_finance_ledger_line
+msgid "A1 Read-Only Reporting Ledger Line"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__accounting_date
+msgid "Accounting Date"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__amount_credit
+msgid "Amount Credit"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__amount_debit
+msgid "Amount Debit"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields.selection,name:a1_finance_reporting_readonly.selection__a1_finance_ledger_line__entry_side__credit
+msgid "Credit"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__company_currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields.selection,name:a1_finance_reporting_readonly.selection__a1_finance_ledger_line__entry_side__debit
+msgid "Debit"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__department
+msgid "Department"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__entry_side
+msgid "Entry Side"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__id
+msgid "ID"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__immutable_hash
+msgid "Immutable Hash"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__memo
+msgid "Memo"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__official_coa_account_id
+msgid "Official Coa Account"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__partner_code
+msgid "Partner Code"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__project
+msgid "Project"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.actions.act_window,name:a1_finance_reporting_readonly.a1_finance_ledger_action
+#: model_terms:ir.ui.view,arch_db:a1_finance_reporting_readonly.a1_finance_ledger_tree
+msgid "Read-Only Reporting Ledger"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__reporting_account_code
+msgid "Reporting Account Code"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.ui.menu,name:a1_finance_reporting_readonly.a1_finance_ledger_menu
+msgid "Reporting Ledger"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "Reporting ledger is read-only. Use approved import pipeline."
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid ""
+"Reporting ledger lines are immutable. Use reversal/reimport workflow, not "
+"deletion."
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid ""
+"Reporting ledger lines are immutable. Use reversal/reimport workflow, not "
+"edits."
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__source_batch_id
+msgid "Source Batch"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__source_line_id
+msgid "Source Line"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.constraint,message:a1_finance_reporting_readonly.constraint_a1_finance_ledger_line_immutable_hash_unique
+msgid "This immutable ledger side has already been imported."
+msgstr ""
