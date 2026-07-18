@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import copy
 import datetime as dt
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -120,6 +121,22 @@ def test_source_manifest_excludes_private_tuple_and_generated_status_surfaces():
     assert "private" not in {Path(path).parts[0] for path in paths}
     assert release_tuple.TUPLE_PATH.as_posix() not in paths
     assert {item.as_posix() for item in release_tuple.SOURCE_EXCLUSIONS}.isdisjoint(paths)
+
+
+def test_source_status_preserves_leading_porcelain_column_and_excludes_generated_surfaces(tmp_path: Path):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.email", "a1@example.invalid"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.name", "A1 Test"], check=True)
+    (tmp_path / "GATES.md").write_text("before\n", encoding="utf-8")
+    (tmp_path / "source.txt").write_text("before\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "GATES.md", "source.txt"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-qm", "fixture"], check=True)
+
+    (tmp_path / "GATES.md").write_text("after\n", encoding="utf-8")
+    assert release_tuple.source_status_lines(tmp_path) == []
+
+    (tmp_path / "source.txt").write_text("after\n", encoding="utf-8")
+    assert release_tuple.source_status_lines(tmp_path) == [" M source.txt"]
 
 
 @pytest.mark.skipif(not (ROOT / release_tuple.TUPLE_PATH).is_file(), reason="successor tuple is issued after preflight")

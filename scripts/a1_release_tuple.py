@@ -193,8 +193,19 @@ def _git(root: Path, *arguments: str) -> str:
 def source_status_lines(root: Path) -> list[str]:
     """Return sorted Git status lines that affect the signed source identity."""
     excluded = {item.as_posix() for item in SOURCE_EXCLUSIONS}
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "status", "--porcelain=v1", "--untracked-files=all"],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LC_ALL": "C"},
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise A1ReleaseTupleError("Git source status cannot be resolved") from exc
     lines = []
-    for line in _git(root, "status", "--porcelain=v1", "--untracked-files=all").splitlines():
+    for line in result.stdout.splitlines():
         path = line[3:].split(" -> ")[-1]
         if path not in excluded:
             lines.append(line)
