@@ -291,6 +291,7 @@ def load_state(root: Path) -> dict[str, Any]:
         and linux_certification.get("status") == "implemented_fail_closed_native_linux_site_gate"
         and linux_certification.get("platforms") == ["linux/amd64", "linux/arm64"]
         and linux_certification.get("actual_backup_required") is True
+        and linux_certification.get("containerized_runner_permitted") is False
         and linux_certification.get("validation_volumes_destroyed_required") is True
         and linux_certification.get("synthetic_candidate_dr_satisfies_site_gate") is False
         and linux_certification.get("production_site_evidence_present") is False

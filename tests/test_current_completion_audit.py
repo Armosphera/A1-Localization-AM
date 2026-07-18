@@ -38,6 +38,7 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["copilot"]["linux_certification"]["status"] == "pass_model_off_native_linux_matrix"
     assert state["copilot"]["linux_certification"]["production_enabled"] is False
     assert state["linux_release"]["certification"]["actual_backup_required"] is True
+    assert state["linux_release"]["certification"]["containerized_runner_permitted"] is False
     assert state["linux_release"]["certification"]["validation_volumes_destroyed_required"] is True
     assert state["linux_release"]["certification"]["synthetic_candidate_dr_satisfies_site_gate"] is False
     assert state["current_status"] == ("READY FOR PROMOTION REVIEW" if tuple_exists else "HOLD")

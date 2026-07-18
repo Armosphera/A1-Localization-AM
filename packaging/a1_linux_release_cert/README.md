@@ -8,6 +8,8 @@ as production-site evidence.
 The certifier:
 
 - runs only when both the host and Docker server are Linux;
+- rejects Docker/Podman/Kubernetes/LXC runner containers and WSL while
+  permitting ordinary Linux virtual machines and physical hosts;
 - supports exact `linux/amd64` and `linux/arm64` platform identities;
 - requires the backup's embedded signed release artifact to match the current
   extracted source and pinned Odoo/PostgreSQL images;

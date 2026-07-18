@@ -12,7 +12,9 @@ from scripts.backup_restore import canonical_json
 from scripts.run_a1_linux_release_certification import (
     REMAINING_HOLDS,
     LinuxReleaseCertificationError,
+    _assert_native_execution_context,
     build_receipt,
+    container_execution_evidence,
     inspect_native_linux_host,
     load_lock,
     validate_compose,
@@ -30,6 +32,7 @@ def _host() -> dict[str, object]:
         "docker_compose_version": "2.39.1",
         "docker_rootless": False,
         "docker_server_version": "28.3.2",
+        "execution_environment": "native_linux_host",
         "kernel_release": "6.8.0-63-generic",
         "os_id": "ubuntu",
         "os_version_id": "24.04",
@@ -102,6 +105,7 @@ def test_linux_release_lock_binds_images_support_files_and_no_public_ports() -> 
     assert lock_sha256 == (ROOT / "packaging/a1_linux_release_cert/lock.sha256").read_text().split()[0]
     assert lock["supported_platforms"] == ["linux/amd64", "linux/arm64"]
     assert lock["receipt_policy"]["actual_backup_required"] is True
+    assert lock["receipt_policy"]["containerized_runner_permitted"] is False
     assert lock["receipt_policy"]["synthetic_dr_satisfies_production_site_gate"] is False
     validate_compose(ROOT / "packaging/odoo_install_test/docker-compose.install-test.yml", images=lock["images"])
 
@@ -121,6 +125,7 @@ def test_native_linux_probe_rejects_docker_architecture_mismatch(monkeypatch) ->
     monkeypatch.setattr("scripts.run_a1_linux_release_certification.platform.system", lambda: "Linux")
     monkeypatch.setattr("scripts.run_a1_linux_release_certification.platform.machine", lambda: "x86_64")
     monkeypatch.setattr("scripts.run_a1_linux_release_certification._os_release", lambda: ("ubuntu", "24.04"))
+    monkeypatch.setattr("scripts.run_a1_linux_release_certification._assert_native_execution_context", lambda **_kw: None)
 
     def fake_run(command, **_kwargs):
         assert command[:2] == ["docker", "version"]
@@ -129,6 +134,75 @@ def test_native_linux_probe_rejects_docker_architecture_mismatch(monkeypatch) ->
     monkeypatch.setattr("scripts.run_a1_linux_release_certification._run", fake_run)
     with pytest.raises(LinuxReleaseCertificationError, match="architectures differ"):
         inspect_native_linux_host(docker="docker")
+
+
+def test_native_linux_probe_rejects_container_marker_before_proc_reads(tmp_path) -> None:
+    marker = tmp_path / ".dockerenv"
+    marker.write_text("container\n", encoding="utf-8")
+
+    assert "container marker" in container_execution_evidence(
+        marker_paths=(marker,),
+        cgroup_path=tmp_path / "missing-cgroup",
+        mountinfo_path=tmp_path / "missing-mountinfo",
+    )
+
+
+@pytest.mark.parametrize("cgroup", ["0::/docker/abc\n", "0::/system.slice/docker-abc.scope\n", "0::/kubepods.slice/pod\n"])
+def test_native_linux_probe_rejects_container_cgroup(tmp_path, cgroup) -> None:
+    cgroup_path = tmp_path / "cgroup"
+    cgroup_path.write_text(cgroup, encoding="utf-8")
+    mountinfo = tmp_path / "mountinfo"
+    mountinfo.write_text("24 1 8:1 / / rw,relatime - ext4 /dev/vda1 rw\n", encoding="utf-8")
+
+    assert "container cgroup" in container_execution_evidence(
+        marker_paths=(),
+        cgroup_path=cgroup_path,
+        mountinfo_path=mountinfo,
+    )
+
+
+def test_native_linux_probe_accepts_virtual_machine_style_host_proc(tmp_path) -> None:
+    cgroup = tmp_path / "cgroup"
+    cgroup.write_text("0::/init.scope\n", encoding="utf-8")
+    mountinfo = tmp_path / "mountinfo"
+    mountinfo.write_text("24 1 8:1 / / rw,relatime - ext4 /dev/vda1 rw\n", encoding="utf-8")
+
+    assert container_execution_evidence(marker_paths=(), cgroup_path=cgroup, mountinfo_path=mountinfo) is None
+
+
+def test_native_linux_probe_rejects_container_root_filesystem(tmp_path) -> None:
+    cgroup = tmp_path / "cgroup"
+    cgroup.write_text("0::/\n", encoding="utf-8")
+    mountinfo = tmp_path / "mountinfo"
+    mountinfo.write_text("24 1 0:42 / / rw,relatime - overlay overlay rw\n", encoding="utf-8")
+
+    assert "container-style root filesystem" in container_execution_evidence(
+        marker_paths=(),
+        cgroup_path=cgroup,
+        mountinfo_path=mountinfo,
+    )
+
+
+def test_native_linux_probe_rejects_wsl_before_container_probe(monkeypatch) -> None:
+    monkeypatch.setattr(
+        "scripts.run_a1_linux_release_certification.container_execution_evidence",
+        lambda: pytest.fail("container probe must not run for WSL"),
+    )
+
+    with pytest.raises(LinuxReleaseCertificationError, match="WSL"):
+        _assert_native_execution_context(kernel_release="6.6.87.2-microsoft-standard-WSL2")
+
+
+def test_native_linux_probe_rejects_systemd_reported_container(monkeypatch) -> None:
+    monkeypatch.setattr("scripts.run_a1_linux_release_certification.container_execution_evidence", lambda: None)
+    monkeypatch.setattr("scripts.run_a1_linux_release_certification.shutil.which", lambda _name: "/usr/bin/probe")
+    monkeypatch.setattr(
+        "scripts.run_a1_linux_release_certification.subprocess.run",
+        lambda *_args, **_kwargs: subprocess.CompletedProcess(["probe"], 0, "", ""),
+    )
+
+    with pytest.raises(LinuxReleaseCertificationError, match="systemd reports"):
+        _assert_native_execution_context(kernel_release="6.8.0-63-generic")
 
 
 def test_site_receipt_is_private_minimized_and_keeps_non_site_holds() -> None:
@@ -169,6 +243,7 @@ def test_site_receipt_is_private_minimized_and_keeps_non_site_holds() -> None:
     ("path", "value"),
     [
         (("host", "platform"), "linux/s390x"),
+        (("host", "execution_environment"), "container"),
         (("host", "kernel_release"), "invalid version with spaces"),
         (("artifact", "source_revision"), "not-a-git-object"),
         (("restore", "evidence_sha256"), "not-a-sha256"),
@@ -227,6 +302,7 @@ def test_linux_certification_operator_surface_is_fail_closed() -> None:
     assert "--acknowledge-isolated-target" in runner
     assert "--acknowledge-integrations-disabled" in runner
     assert "actual quiesced site backup" in runbook.lower()
+    assert "containerized_runner_permitted: false" in status
     assert "synthetic_candidate_dr_satisfies_site_gate: false" in status
     assert "validation_volumes_destroyed_required: true" in status
     assert stat.S_IMODE((ROOT / "scripts/run_a1_linux_release_certification.py").stat().st_mode) & 0o111

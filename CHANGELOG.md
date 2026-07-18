@@ -7,8 +7,9 @@
   pinned Odoo/PostgreSQL images, matching host/Docker architecture, fresh
   disposable volumes, restored filestore recount, the full base-graph Odoo
   invariant suite, and mode-0600 minimized evidence. Synthetic candidate
-  recovery cannot satisfy the site gate, no public ports or external
-  integrations are present, and the receipt does not grant production GO.
+  recovery cannot satisfy the site gate, containerized runners and WSL are
+  rejected, no public ports or external integrations are present, and the
+  receipt does not grant production GO.
 - Added `a1_suite_configuration`, a governed Community-native configuration
   baseline. Hash-bound owner-approved revisions create only multilingual,
   company-dependent scalar fields on ten exact operational models and a fixed

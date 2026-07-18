@@ -63,8 +63,9 @@ The provided `docker-compose.yml` is a starter template. Before production, pin 
 
 The signed distribution includes a separate native-Linux production-site DR
 gate. `make a1-linux-site-certify` restores an actual quiesced backup into
-fresh isolated volumes and emits owner-only evidence; the synthetic release
-engineering drill cannot replace this site check. See
+fresh isolated volumes and emits owner-only evidence. The certifier must run
+directly on a Linux VM or physical host, never inside a container or WSL; the
+synthetic release engineering drill cannot replace this site check. See
 `docs/backup_restore_dr_runbook.md`.
 
 ## Optional Armsoft source mirror

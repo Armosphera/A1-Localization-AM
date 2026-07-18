@@ -79,7 +79,9 @@ make a1-linux-site-certify
 ```
 
 The certifier fails off native Linux, requires the Docker architecture to match
-the host, validates the exact signed release embedded in the backup, restores
+the host, rejects WSL and a runner launched inside Docker, Podman, Kubernetes,
+or LXC even when that runner can reach the host Docker socket, validates the
+exact signed release embedded in the backup, restores
 the actual database and filestore into fresh disposable volumes, keeps all
 external integrations absent, and runs the base graph's post-restore tests.
 The validation network is internal-only and publishes no host ports. A PASS is

@@ -40,8 +40,19 @@ from scripts.validate_distribution_bundle import validate as validate_distributi
 
 MAX_JSON_BYTES = 2 * 1024 * 1024
 MAX_COMMAND_OUTPUT = 2 * 1024 * 1024
+MAX_PROC_BYTES = 512 * 1024
 SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
 SAFE_VERSION_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+~-]{0,127}\Z")
+CONTAINER_MARKERS = (Path("/.dockerenv"), Path("/run/.containerenv"))
+CONTAINER_CGROUP_TOKENS = (
+    "/docker/",
+    "/kubepods",
+    "/lxc/",
+    "/lxc.payload.",
+    "cri-containerd-",
+    "docker-",
+    "libpod-",
+)
 ARCHITECTURES = {
     "aarch64": "linux/arm64",
     "amd64": "linux/amd64",
@@ -74,6 +85,7 @@ HOST_KEYS = {
     "docker_compose_version",
     "docker_rootless",
     "docker_server_version",
+    "execution_environment",
     "kernel_release",
     "os_id",
     "os_version_id",
@@ -295,6 +307,7 @@ def load_lock(root: Path = ROOT) -> tuple[dict[str, Any], str]:
         policy
         == {
             "actual_backup_required": True,
+            "containerized_runner_permitted": False,
             "customer_values_in_public_evidence": False,
             "native_linux_required": True,
             "production_go_live_approved": False,
@@ -374,8 +387,79 @@ def _os_release(path: Path = Path("/etc/os-release")) -> tuple[str, str]:
     return values["ID"], values["VERSION_ID"]
 
 
+def _bounded_proc_text(path: Path, *, label: str) -> str:
+    try:
+        with path.open("rb") as stream:
+            payload = stream.read(MAX_PROC_BYTES + 1)
+    except OSError as exc:
+        raise LinuxReleaseCertificationError(f"{label} cannot be read") from exc
+    _require(0 < len(payload) <= MAX_PROC_BYTES, f"{label} size is invalid")
+    try:
+        return payload.decode("utf-8")
+    except UnicodeError as exc:
+        raise LinuxReleaseCertificationError(f"{label} is not UTF-8") from exc
+
+
+def container_execution_evidence(
+    *,
+    marker_paths: Sequence[Path] = CONTAINER_MARKERS,
+    cgroup_path: Path = Path("/proc/1/cgroup"),
+    mountinfo_path: Path = Path("/proc/self/mountinfo"),
+) -> str | None:
+    for marker in marker_paths:
+        if marker.exists() or marker.is_symlink():
+            return f"container marker exists: {marker}"
+    cgroup = _bounded_proc_text(cgroup_path, label="native Linux PID 1 cgroup").lower()
+    for token in CONTAINER_CGROUP_TOKENS:
+        if token in cgroup:
+            return f"container cgroup token detected: {token}"
+    mountinfo = _bounded_proc_text(mountinfo_path, label="native Linux mount inventory")
+    for line in mountinfo.splitlines():
+        fields = line.split()
+        if len(fields) < 10 or fields[4] != "/" or "-" not in fields:
+            continue
+        separator = fields.index("-")
+        if separator + 2 >= len(fields):
+            raise LinuxReleaseCertificationError("native Linux root mount identity is malformed")
+        filesystem = fields[separator + 1].lower()
+        if filesystem in {"aufs", "overlay"}:
+            return f"container-style root filesystem detected: {filesystem}"
+        return None
+    raise LinuxReleaseCertificationError("native Linux root mount identity is missing")
+
+
+def _assert_native_execution_context(*, kernel_release: str) -> None:
+    lowered_kernel = kernel_release.lower()
+    _require("microsoft" not in lowered_kernel and "wsl" not in lowered_kernel, "WSL is not a native Linux target")
+    evidence = container_execution_evidence()
+    _require(evidence is None, f"containerized certification runner is forbidden ({evidence})")
+    detector = shutil.which("systemd-detect-virt")
+    if detector is None:
+        return
+    try:
+        result = subprocess.run(
+            [detector, "--container", "--quiet"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+            env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LC_ALL": "C"},
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise LinuxReleaseCertificationError("systemd container probe failed to run") from exc
+    _require(
+        len(result.stdout.encode()) <= 4096 and len(result.stderr.encode()) <= 4096,
+        "systemd container probe output exceeded its bound",
+    )
+    _require(result.returncode in {0, 1}, "systemd container probe returned an invalid result")
+    _require(result.returncode == 1, "systemd reports a containerized certification runner")
+
+
 def inspect_native_linux_host(*, docker: str | None = None) -> dict[str, Any]:
     _require(platform.system() == "Linux", "production-site certification requires a native Linux host")
+    kernel = platform.release()
+    _assert_native_execution_context(kernel_release=kernel)
     platform_name = _normalize_architecture(platform.machine())
     os_id, os_version = _os_release()
     docker_binary = docker or shutil.which("docker")
@@ -388,7 +472,6 @@ def inspect_native_linux_host(*, docker: str | None = None) -> dict[str, Any]:
     _require(_normalize_architecture(str(server.get("Arch", ""))) == platform_name, "Docker and host architectures differ")
     version = str(server.get("Version", ""))
     api_version = str(server.get("ApiVersion", ""))
-    kernel = platform.release()
     _require(
         SAFE_VERSION_RE.fullmatch(version) is not None
         and SAFE_VERSION_RE.fullmatch(api_version) is not None
@@ -418,6 +501,7 @@ def inspect_native_linux_host(*, docker: str | None = None) -> dict[str, Any]:
         "docker_compose_version": compose_version,
         "docker_rootless": any("rootless" in item.lower() for item in security_options),
         "docker_server_version": version,
+        "execution_environment": "native_linux_host",
         "kernel_release": kernel,
         "os_id": os_id,
         "os_version_id": os_version,
@@ -605,6 +689,7 @@ def validate_receipt_payload(
         and isinstance(host, dict)
         and set(host) == HOST_KEYS
         and host.get("platform") in {"linux/amd64", "linux/arm64"}
+        and host.get("execution_environment") == "native_linux_host"
         and host.get("cgroup_version") in {"1", "2"}
         and type(host.get("docker_rootless")) is bool
         and all(
