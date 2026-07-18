@@ -11,7 +11,7 @@
 | Current signed release tuple | **PRESENT, VALIDATE** | `release/a1-suite-release-tuple.json` must pass release validation. |
 | Current clean install and clone-upgrade | **PROMOTION GATE** | Run against the exact candidate tuple after the worktree is clean. |
 | Accounting and valuation lockdown | **REQUIRED INVARIANT** | Zero unauthorized native accounting, payment, reconciliation, analytic, and valuation writes. |
-| ARLIS COA review | **H3 HOLD / EXTRACTION COMPLETE** | 961 official rows, 959 unique codes, and 11 deterministic source-review items are hash-bound; keep the nine-class seed until clean finance review and signed promotion. |
+| ARLIS COA review | **H3 HOLD / PRE-REVIEW READY** | 961 proposed rows / 961 unique codes / 19 source-corroborated changes are hash-bound; all 961 H3 decisions remain pending and the nine-class seed stays installed. |
 | Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |
 | Armsoft online API / hybrid | **ACTIVATION HOLD** | Signed raw reconstruction and fail-closed staging exist; certify exact journal/line linkage, customer entitlement, mirror reconciliation, scheduler/runtime, H5/rights, and signed activation. No silent fallback. |
 | Ameriabank live feed | **ONBOARDING HOLD** | Bank agreement, exact API/sandbox, IP allowlist, tie-out, and secret store. |

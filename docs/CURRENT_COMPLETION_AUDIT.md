@@ -30,6 +30,7 @@
 | Armenian H2 repeated decisions saved | 2,532 |
 | Current signed release tuple | present, validation still required |
 | Full ARLIS COA candidate / unique codes / review items | 961 / 959 / 11 |
+| ARLIS H3 pre-review unique codes / pending decisions | 961 / 961 |
 | Exact translation graph SHA-256 | `5dc45614d2260333a2ccc538de92b502576a082a4aba28711c5a876bf5e6c548` |
 
 ## Requirement status
@@ -40,7 +41,7 @@ Delivery state describes code and locked inputs. The production gate is independ
 |---|---|---|---|
 | Odoo Community 19 platform and default A1/OCA graph | **IMPLEMENTED** | The signed successor candidate and exact-candidate install, clone-upgrade, and restore engineering gates pass; an actual-backup restore receipt from the deployed native Linux site remains required. | `data/governance/odoo_install_matrix_v0.8.json`, `addons_oca/pins.yml`, `release/a1_suite_linux_development.yml`, `packaging/a1_linux_release_cert/lock.json` |
 | Armenian UI and PDF localization | **PASS** | Exact owner-authorized H2 is complete: 9,504 decisions / 12,036 occurrences are applied; review pending is zero. | `i18n/coverage.json`, `data/review/translation_h2_completion.json`, `data/review/translation_h2_carryforward_manifest.json`, `scripts/apply_translation_h2_receipt.py` |
-| Armenian statutory COA reference and source mapping | **FULL EXTRACTION / H3 HOLD** | The exact official candidate preserves 961 rows / 959 unique codes and 11 deterministic source-review items. The installed seed remains the nine reviewed classes until finance review and hash-bound promotion; this layer never becomes native Odoo accounting. | `data/processed/arlis_39n_coa_candidate_manifest.json`, `scripts/promote_arlis_coa.py`, `addons_a1/a1_l10n_am_coa_reference` |
+| Armenian statutory COA reference and source mapping | **PRE-REVIEW READY / H3 HOLD** | The exact 961-row pre-review proposal produces 961 unique codes, binds 19 source-corroborated structural changes, and deliberately fails promotion on 961 pending H3 decisions. The installed seed remains the nine reviewed classes until accountable finance review and schema-v2 signoff; this layer never becomes native Odoo accounting. | `data/review/arlis_39n_coa_h3_pre_review_status.json`, `scripts/build_arlis_coa_h3_packet.py`, `scripts/promote_arlis_coa.py`, `addons_a1/a1_l10n_am_coa_reference` |
 | External-finance import, immutable reporting ledger, and accounting lockdown | **IMPLEMENTED** | Customer-source reconciliation and approval remain mandatory; native accounting and valuation writes stay blocked. | `addons_a1/a1_armsoft_import`, `addons_a1/a1_finance_reporting_readonly`, `addons_a1/a1_suite_accounting_lockdown` |
 | Budgeting, rolling forecast, variance analysis, RBAC, and owner approval | **IMPLEMENTED** | Customer policy, dimensions, and activation UAT are deployment gates. | `addons_a1/a1_suite_budgeting`, `docs/budgeting_cashflow_benchmark_and_contract.md` |
 | Dynamic cash flow and familiar workbook intake | **IMPLEMENTED FOR FILE INTAKE** | Live Ameriabank read-only API is HOLD for bank agreement, exact API contract, sandbox tie-out, IP allowlist, and secret-store evidence. | `addons_a1/a1_suite_dynamic_cashflow`, `docs/runbooks/ameriabank_readonly_onboarding.md` |
@@ -59,7 +60,7 @@ Delivery state describes code and locked inputs. The production gate is independ
 ## Exact current blockers
 
 1. Run `make a1-linux-site-certify` with an actual quiesced backup on the deployed native Linux target and bind the owner-only receipt hash into H4.
-2. Review all 961 ARLIS COA rows, disposition the 11 source anomalies, and use the hash-bound promotion tool; do not turn the reference/mapping layer into native accounting.
+2. Review and decide all 961 rows in the exact H3 pre-review packet, confirm its 19 proposed structural changes and 11 source anomalies, then use the schema-v2 hash-bound promotion tool; do not turn the reference/mapping layer into native accounting.
 3. Certify optional Armsoft, banking, channel, copilot, and voice profiles separately per customer before activation.
 
 ## Evidence boundary
