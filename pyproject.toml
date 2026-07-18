@@ -6,7 +6,7 @@ requires-python = ">=3.10"
 readme = "README.md"
 
 [tool.pytest.ini_options]
-pythonpath = [".", "libs/a1_finance_import", "libs/a1_legacy_discovery", "connectors/a1_bank_readonly", "services/a1_voice_stt", "services/a1_voice_tts", "services/a1_copilot_gateway"]
+pythonpath = [".", "libs/a1_finance_import", "libs/a1_legacy_discovery", "connectors/a1_bank_readonly", "services/a1_voice_stt", "services/a1_voice_tts", "services/a1_voice_receptionist", "services/a1_copilot_gateway"]
 testpaths = ["tests"]
 addopts = "-q"
 

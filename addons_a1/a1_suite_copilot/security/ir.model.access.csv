@@ -3,3 +3,11 @@ access_a1_copilot_conversation_user,a1.copilot.conversation user,model_a1_copilo
 access_a1_copilot_message_user,a1.copilot.message user,model_a1_copilot_message,group_a1_copilot_user,1,0,0,0
 access_a1_copilot_task_owner,a1.copilot.task owner,model_a1_copilot_task,group_a1_copilot_owner,1,0,0,0
 access_a1_copilot_audit_owner,a1.copilot.audit owner,model_a1_copilot_audit_event,group_a1_copilot_owner,1,0,0,0
+access_a1_voice_profile_owner,a1.voice.receptionist.profile owner,model_a1_voice_receptionist_profile,group_a1_copilot_owner,1,1,1,0
+access_a1_voice_session_owner,a1.voice.receptionist.session owner,model_a1_voice_receptionist_session,group_a1_copilot_owner,1,0,0,0
+access_a1_voice_action_owner,a1.voice.receptionist.action owner,model_a1_voice_receptionist_action,group_a1_copilot_owner,1,0,0,0
+access_a1_voice_handoff_owner,a1.voice.receptionist.handoff owner,model_a1_voice_receptionist_handoff,group_a1_copilot_owner,1,0,0,0
+access_a1_voice_profile_gateway,a1.voice.receptionist.profile gateway,model_a1_voice_receptionist_profile,group_a1_voice_gateway,1,0,0,0
+access_a1_voice_session_gateway,a1.voice.receptionist.session gateway,model_a1_voice_receptionist_session,group_a1_voice_gateway,1,1,1,0
+access_a1_voice_action_gateway,a1.voice.receptionist.action gateway,model_a1_voice_receptionist_action,group_a1_voice_gateway,1,1,1,0
+access_a1_voice_handoff_gateway,a1.voice.receptionist.handoff gateway,model_a1_voice_receptionist_handoff,group_a1_voice_gateway,1,1,1,0

@@ -15,12 +15,28 @@ HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 LANGUAGES = ["hy", "ru", "ar", "en"]
 
 EXPECTED_CANDIDATES = {
+    "avoice-armenian-evaluation": {
+        "dataset_license": "not_documented_in_model_card",
+        "languages": ["hy"],
+        "license": "GPL-2.0",
+        "repository": "Hak5/AVoice-TTS",
+        "snapshot_sha": "57334fb2f041baad1a865c5ff441fc15508c94f3",
+        "status": "development_evaluation_only",
+    },
     "edmon-speecht5-hy-evaluation": {
         "dataset_license": "CC-BY-4.0",
         "languages": ["hy"],
         "license": "MIT",
         "repository": "Edmon02/speecht5_finetuned_voxpopuli_hy",
         "snapshot_sha": "a514db818fb546cfb4aecc3e4b603b796506c7a2",
+        "status": "development_evaluation_only",
+    },
+    "edmon-tts-nb2-evaluation": {
+        "dataset_license": "model_card_mixed_public_datasets",
+        "languages": ["hy"],
+        "license": "MIT",
+        "repository": "Edmon02/TTS_NB_2",
+        "snapshot_sha": "40dc4af445333d03c3654637c98e855a1f34dd4b",
         "status": "development_evaluation_only",
     },
     "chatterbox-v3-multilingual-evaluation": {

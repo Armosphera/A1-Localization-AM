@@ -15,8 +15,9 @@ The exact graph contains 129 modules: 20 A1, 14 default OCA, and 95 Odoo Communi
 | Budgeting and cash flow | A1 default modules over the reconciled external-finance ledger. |
 | Documents and sign-off | Controlled documents and authenticated internal acknowledgement, not qualified e-signature parity. |
 | AI copilot and legal RAG | Optional Community-native implementation; no Enterprise source or imitation code. |
+| Voice assistant and receptionist | Optional Armenian-first four-language control plane; all media and model providers remain certification-gated. |
 | Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |
 | Marketplace apps | No popularity-based auto-admission; each module must pass the normal certification gate. |
 | Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has verified source-neutral staging but remains pending exact journal/line linkage, mirror reconciliation, scheduling, and per-customer certification. |
 
-The current expanded profile is **READY FOR PROMOTION REVIEW** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.
+The current expanded profile is **HOLD** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.

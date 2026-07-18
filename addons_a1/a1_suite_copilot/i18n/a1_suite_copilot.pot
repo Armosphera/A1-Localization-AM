@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-17 03:42+0000\n"
-"PO-Revision-Date: 2026-07-17 03:42+0000\n"
+"POT-Creation-Date: 2026-07-18 21:02+0000\n"
+"PO-Revision-Date: 2026-07-18 21:02+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -75,6 +75,51 @@ msgid "A1 Copilot is unavailable."
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.ui.menu,name:a1_suite_copilot.menu_a1_voice_root
+msgid "A1 Voice Assistant"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model,name:a1_suite_copilot.model_a1_voice_receptionist_profile
+msgid "A1 Voice Assistant Profile"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model,name:a1_suite_copilot.model_a1_voice_receptionist_session
+msgid "A1 Voice Assistant Session"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model,name:a1_suite_copilot.model_a1_voice_receptionist_action
+msgid "A1 Voice Governed Action"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model,name:a1_suite_copilot.model_a1_voice_receptionist_handoff
+msgid "A1 Voice Human Handoff"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__provider_route__a1_sovereign
+msgid "A1 sovereign cascade"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__action_ids
+msgid "Action"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__action_key
+msgid "Action Key"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_action__state__failed
+msgid "Action failed"
+msgstr ""
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__state__active
 msgid "Active"
 msgstr ""
@@ -90,8 +135,20 @@ msgid "Allowed"
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__preferred_language__ar
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__language__ar
+msgid "Arabic"
+msgstr ""
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__state__archived
 msgid "Archived"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__preferred_language__hy
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__language__hy
+msgid "Armenian"
 msgstr ""
 
 #. module: a1_suite_copilot
@@ -118,14 +175,31 @@ msgid "Assistant"
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__audience
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__audience
+msgid "Audience"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__provider_route__azure_speech
+msgid "Azure Speech evaluation"
+msgstr ""
+
+#. module: a1_suite_copilot
 #. odoo-javascript
 #: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
 msgid "Bounded session view"
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__caller_hash
+msgid "Caller Hash"
+msgstr ""
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__capability
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__capability
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__capability
 msgid "Capability"
 msgstr ""
 
@@ -133,7 +207,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__channel
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__channel
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__channel
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__channel
 msgid "Channel"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_profile_form
+msgid "Channels"
 msgstr ""
 
 #. module: a1_suite_copilot
@@ -142,17 +222,43 @@ msgid "Citations Json"
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__cloud_processing_allowed
+msgid "Cloud Processing Allowed"
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Cloud voice evaluation requires explicit tenant opt-in."
+msgstr ""
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__company_id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__company_id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__company_id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__company_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__company_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__company_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__company_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__company_id
 msgid "Company"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_action__state__completed
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__state__completed
+msgid "Completed"
 msgstr ""
 
 #. module: a1_suite_copilot
 #. odoo-python
 #: code:addons/a1_suite_copilot/models/copilot.py:0
 msgid "Confirm the read-only Armsoft synchronization task."
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_handoff__state__connected
+msgid "Connected"
 msgstr ""
 
 #. module: a1_suite_copilot
@@ -163,6 +269,11 @@ msgstr ""
 #. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__content_hash
 msgid "Content Hash"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__context_digest
+msgid "Context Digest"
 msgstr ""
 
 #. module: a1_suite_copilot
@@ -269,6 +380,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__create_uid
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__create_uid
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__create_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__create_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__create_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__create_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__create_uid
 msgid "Created by"
 msgstr ""
 
@@ -277,6 +392,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__create_date
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__create_date
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__create_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__create_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__create_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__create_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__create_date
 msgid "Created on"
 msgstr ""
 
@@ -287,8 +406,24 @@ msgid "Current evidence"
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__denial_code
+msgid "Denial Code"
+msgstr ""
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__outcome__denied
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_action__state__denied
 msgid "Denied"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_session_form
+msgid "Digest-only Evidence"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__state__disabled
+msgid "Disabled"
 msgstr ""
 
 #. module: a1_suite_copilot
@@ -296,6 +431,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__display_name
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__display_name
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__display_name
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__display_name
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__display_name
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__display_name
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -303,6 +442,27 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
 msgid "Document and item trace"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__provider_route__elevenlabs
+msgid "ElevenLabs managed evaluation"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__ended_at
+msgid "Ended At"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__preferred_language__en
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__language__en
+msgid "English"
 msgstr ""
 
 #. module: a1_suite_copilot
@@ -324,6 +484,23 @@ msgid "Enter an Armsoft document number or source identity."
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__state__evaluation
+msgid "Evaluation only"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__event_count
+msgid "Event Count"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,help:a1_suite_copilot.field_a1_voice_receptionist_profile__cloud_processing_allowed
+msgid ""
+"Explicit tenant opt-in for an evaluation route. It does not certify or "
+"activate that provider."
+msgstr ""
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__external_request_id
 msgid "External Request"
 msgstr ""
@@ -340,16 +517,69 @@ msgid "External copilot channels require the approved bridge."
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__audience__external_receptionist
+msgid "External receptionist"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__provider_route__gemini_live
+msgid "Gemini Live native audio evaluation"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.ui.menu,name:a1_suite_copilot.menu_a1_voice_actions
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_session_form
+msgid "Governed Actions"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__handoff_ids
+msgid "Handoff"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_handoff__state__failed
+msgid "Handoff failed"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.actions.act_window,name:a1_suite_copilot.action_a1_voice_handoffs
+#: model:ir.ui.menu,name:a1_suite_copilot.menu_a1_voice_handoffs
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_session_form
+msgid "Human Handoffs"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__state__handoff
+msgid "Human handoff"
+msgstr ""
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__id
 msgid "ID"
 msgstr ""
 
 #. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__idempotency_key
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__idempotency_key
 msgid "Idempotency Key"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__audience__internal_assistant
+msgid "Internal assistant"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__language
+msgid "Language"
 msgstr ""
 
 #. module: a1_suite_copilot
@@ -362,6 +592,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__write_uid
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__write_uid
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__write_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__write_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__write_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__write_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__write_uid
 msgid "Last Updated by"
 msgstr ""
 
@@ -370,7 +604,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__write_date
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__write_date
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__write_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__write_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__write_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__write_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__state__listening
+msgid "Listening"
 msgstr ""
 
 #. module: a1_suite_copilot
@@ -408,6 +651,7 @@ msgstr ""
 
 #. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__name
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__name
 msgid "Name"
 msgstr ""
 
@@ -433,7 +677,14 @@ msgstr ""
 #. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__channel__odoo
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__channel__odoo
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__channel__odoo
 msgid "Odoo"
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Only a Copilot Owner can configure voice profiles."
 msgstr ""
 
 #. module: a1_suite_copilot
@@ -445,6 +696,31 @@ msgstr ""
 #. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__outcome
 msgid "Outcome"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__payload_digest
+msgid "Payload Digest"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__preferred_language
+msgid "Preferred Language"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__profile_id
+msgid "Profile"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.ui.menu,name:a1_suite_copilot.menu_a1_voice_profiles
+msgid "Profiles"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__provider_route
+msgid "Provider Route"
 msgstr ""
 
 #. module: a1_suite_copilot
@@ -461,7 +737,19 @@ msgstr ""
 
 #. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_task__state__queued
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_action__state__queued
 msgid "Queued"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__raw_audio_retention
+msgid "Raw Audio Retention"
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Raw voice audio retention is disabled."
 msgstr ""
 
 #. module: a1_suite_copilot
@@ -470,7 +758,13 @@ msgid "Read-only Armsoft synchronization"
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_action__state__ready_to_enqueue
+msgid "Ready to enqueue"
+msgstr ""
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__reason_code
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__reason_code
 msgid "Reason Code"
 msgstr ""
 
@@ -486,6 +780,11 @@ msgid "Rejected"
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_profile_form
+msgid "Release Evidence"
+msgstr ""
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__request_id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__request_id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__request_id
@@ -495,6 +794,22 @@ msgstr ""
 #. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__request_hash
 msgid "Request Hash"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_handoff__state__requested
+msgid "Requested"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__requested_at
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__requested_at
+msgid "Requested At"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__result_digest
+msgid "Result Digest"
 msgstr ""
 
 #. module: a1_suite_copilot
@@ -516,15 +831,58 @@ msgid "Run Armsoft reconciliation checks"
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__preferred_language__ru
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__language__ru
+msgid "Russian"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__sip_enabled
+msgid "SIP Channel Requested"
+msgstr ""
+
+#. module: a1_suite_copilot
 #. odoo-javascript
 #: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
 msgid "Select an answer to inspect its sources and curated data."
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__selection_sha256
+msgid "Selection Sha256"
+msgstr ""
+
+#. module: a1_suite_copilot
 #. odoo-javascript
 #: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
 msgid "Send"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__session_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__session_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__session_ids
+msgid "Session"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__session_count
+msgid "Session Count"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__session_key
+msgid "Session Key"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__state__failed
+msgid "Session failed"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.ui.menu,name:a1_suite_copilot.menu_a1_voice_sessions
+msgid "Sessions"
 msgstr ""
 
 #. module: a1_suite_copilot
@@ -552,8 +910,22 @@ msgid "Sources"
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__state__speaking
+msgid "Speaking"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__started_at
+msgid "Started At"
+msgstr ""
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__state
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__state
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__state
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__state
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__state
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__state
 msgid "State"
 msgstr ""
 
@@ -587,6 +959,11 @@ msgid "System"
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__target
+msgid "Target"
+msgstr ""
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__task_type
 msgid "Task Type"
 msgstr ""
@@ -594,7 +971,18 @@ msgstr ""
 #. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__channel__telegram
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__channel__telegram
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__channel__telegram
 msgid "Telegram"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__telegram_enabled
+msgid "Telegram Channel Requested"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__channel__sip
+msgid "Telephone / SIP"
 msgstr ""
 
 #. module: a1_suite_copilot
@@ -647,6 +1035,29 @@ msgstr ""
 
 #. module: a1_suite_copilot
 #. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "The voice profile does not belong to the active company."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "The voice provider selection digest is invalid."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "The voice session identity is invalid."
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__state__thinking
+msgid "Thinking"
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
 #: code:addons/a1_suite_copilot/models/copilot.py:0
 msgid "This conversation belongs to another company."
 msgstr ""
@@ -675,6 +1086,32 @@ msgid "This copilot task requires owner access."
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.model.constraint,message:a1_suite_copilot.constraint_a1_voice_receptionist_action_action_key_unique
+msgid "This voice action identity already exists."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "This voice action is outside the approved capability boundary."
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.constraint,message:a1_suite_copilot.constraint_a1_voice_receptionist_action_action_idempotency_unique
+msgid "This voice action request already exists."
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.constraint,message:a1_suite_copilot.constraint_a1_voice_receptionist_session_session_key_unique
+msgid "This voice session identity already exists."
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__transcript_digest
+msgid "Transcript Digest"
+msgstr ""
+
+#. module: a1_suite_copilot
 #. odoo-javascript
 #: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
 msgid "Unmapped records"
@@ -689,9 +1126,158 @@ msgid "User"
 msgstr ""
 
 #. module: a1_suite_copilot
+#: model:ir.actions.act_window,name:a1_suite_copilot.action_a1_voice_actions
+msgid "Voice Actions"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_profile_form
+msgid "Voice Assistant Profile"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_session_form
+msgid "Voice Assistant Session"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:res.groups,name:a1_suite_copilot.group_a1_voice_gateway
+msgid "Voice Gateway Service"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.actions.act_window,name:a1_suite_copilot.action_a1_voice_profiles
+msgid "Voice Profiles"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.actions.act_window,name:a1_suite_copilot.action_a1_voice_sessions
+msgid "Voice Sessions"
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice action evidence contains an invalid digest."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice action identity is immutable."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice action results are updated only by an approved executor."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice actions are created only by the local receptionist gateway."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice actions cannot be deleted."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice handoff evidence cannot be deleted."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice handoff evidence contains an invalid digest."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice handoffs are created only by the local receptionist gateway."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice handoffs are updated only by the local receptionist gateway."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice profile ownership and raw-audio policy are immutable."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice profiles cannot be deleted."
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_profile_form
+msgid ""
+"Voice routes are evaluation-only until the exact Armenian quality, privacy, "
+"and Linux release gates pass."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice session evidence contains an invalid digest."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice session identity is immutable."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice sessions are created only by the local receptionist gateway."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice sessions are updated only by the local receptionist gateway."
+msgstr ""
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice sessions cannot be deleted."
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__channel__web
+msgid "Web"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__web_enabled
+msgid "Web Channel Requested"
+msgstr ""
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__channel__whatsapp
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__channel__whatsapp
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__channel__whatsapp
 msgid "WhatsApp"
+msgstr ""
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__whatsapp_enabled
+msgid "WhatsApp Channel Requested"
 msgstr ""
 
 #. module: a1_suite_copilot

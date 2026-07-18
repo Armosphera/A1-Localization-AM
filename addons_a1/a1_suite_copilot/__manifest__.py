@@ -2,7 +2,7 @@
 {
     "name": "A1 Suite Community Copilot",
     "summary": "Local citation-first copilot with governed Armsoft tasks and channel boundaries.",
-    "version": "19.0.0.1.0",
+    "version": "19.0.0.2.0",
     "category": "A1 Suite/Productivity",
     "author": "A1 Suite",
     "website": "https://example.local/a1-suite",
@@ -16,6 +16,7 @@
         "security/copilot_security.xml",
         "security/ir.model.access.csv",
         "views/copilot_views.xml",
+        "views/voice_receptionist_views.xml",
     ],
     "assets": {
         "web.assets_backend": [

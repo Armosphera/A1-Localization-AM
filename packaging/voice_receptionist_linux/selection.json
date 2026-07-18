@@ -1,0 +1,227 @@
+{
+  "customer_production_enabled": false,
+  "local_armenian_tts_candidates": [
+    {
+      "candidate_id": "avoice-armenian-evaluation",
+      "language": "hy",
+      "license": "GPL-2.0",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "training_data_rights_evidence_missing",
+        "native_eastern_armenian_blind_listening_test_missing",
+        "finance_number_and_name_pronunciation_evidence_missing",
+        "streaming_first_audio_and_linux_matrix_evidence_missing",
+        "gpl_corresponding_source_and_dependency_review_missing"
+      ],
+      "repository": "Hak5/AVoice-TTS",
+      "runtime_commit": "3a66985f6d1fce958612535de6e24872f818eae6",
+      "snapshot_sha": "57334fb2f041baad1a865c5ff441fc15508c94f3",
+      "status": "development_evaluation_only"
+    },
+    {
+      "candidate_id": "edmon-tts-nb2-evaluation",
+      "language": "hy",
+      "license": "MIT",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "native_eastern_armenian_blind_listening_test_missing",
+        "finance_number_and_name_pronunciation_evidence_missing",
+        "speaker_embedding_and_runtime_lock_missing",
+        "streaming_first_audio_and_linux_matrix_evidence_missing"
+      ],
+      "repository": "Edmon02/TTS_NB_2",
+      "snapshot_sha": "40dc4af445333d03c3654637c98e855a1f34dd4b",
+      "status": "development_evaluation_only"
+    }
+  ],
+  "model_off_full_pipeline_required": true,
+  "production_default": null,
+  "production_promotion_requires": [
+    "exact_transport_provider_model_and_container_locks",
+    "commercial_rights_and_data_processing_terms",
+    "native_eastern_armenian_blind_listening_and_business_corpus",
+    "four_language_stt_tts_turn_and_tool_benchmarks",
+    "privacy_retention_disclosure_and_human_transfer_approval",
+    "linux_amd64_and_arm64_runtime_certification",
+    "signed_successor_release_tuple"
+  ],
+  "providers": [
+    {
+      "languages": [
+        "hy",
+        "ru",
+        "en",
+        "ar"
+      ],
+      "mode": "cascaded",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "armenian_tts_production_provider_not_certified",
+        "four_language_end_to_end_latency_evidence_missing",
+        "linux_media_runtime_not_certified"
+      ],
+      "provider_id": "a1-sovereign-cascade",
+      "status": "development_hold"
+    },
+    {
+      "languages": [
+        "hy",
+        "ru",
+        "en",
+        "ar"
+      ],
+      "mode": "native_audio_to_audio",
+      "model_id": "gemini-3.1-flash-live-preview",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "preview_model_not_release_stable",
+        "native_eastern_armenian_business_corpus_benchmark_missing",
+        "data_processing_retention_and_region_approval_missing",
+        "transcript_side_channel_and_deterministic_tool_audit_certification_missing"
+      ],
+      "provider_id": "gemini-live-native-audio",
+      "status": "evaluation_only"
+    },
+    {
+      "languages": [
+        "hy",
+        "ru",
+        "en",
+        "ar"
+      ],
+      "mode": "managed_cascade",
+      "models": [
+        "scribe_v2_realtime",
+        "eleven_v3_conversational"
+      ],
+      "production_eligible": false,
+      "promotion_blockers": [
+        "native_eastern_armenian_business_corpus_benchmark_missing",
+        "enterprise_zero_retention_or_approved_retention_terms_missing",
+        "regional_processing_and_ai_disclosure_approval_missing",
+        "exact_provider_release_lock_missing"
+      ],
+      "provider_id": "elevenlabs-managed-cascade",
+      "status": "evaluation_only"
+    },
+    {
+      "languages": [
+        "hy",
+        "ru",
+        "en",
+        "ar"
+      ],
+      "mode": "managed_cascade",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "native_eastern_armenian_business_corpus_benchmark_missing",
+        "first_audio_latency_and_barge_in_evidence_missing",
+        "regional_processing_and_contract_approval_missing"
+      ],
+      "provider_id": "azure-speech-cascade",
+      "status": "evaluation_only",
+      "voices": [
+        "hy-AM-AnahitNeural",
+        "hy-AM-HaykNeural"
+      ]
+    },
+    {
+      "languages": [
+        "ru",
+        "en",
+        "ar"
+      ],
+      "mode": "vendor_managed",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "official_language_configuration_does_not_list_armenian",
+        "backend_provider_and_release_lock_not_publicly_verifiable",
+        "a1_deterministic_tool_and_audit_contract_not_certified"
+      ],
+      "provider_id": "newo-managed",
+      "status": "not_eligible"
+    },
+    {
+      "languages": [
+        "ru",
+        "en",
+        "ar"
+      ],
+      "mode": "managed_cascade_component",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "speech_recognition_does_not_list_armenian",
+        "text_to_speech_does_not_cover_the_required_four_languages",
+        "cannot_be_a_single_a1_four_language_primary"
+      ],
+      "provider_id": "deepgram-managed",
+      "status": "not_eligible"
+    }
+  ],
+  "quality_policy": {
+    "armenian_locale": "hy-AM-eastern",
+    "armenian_release_blocking": true,
+    "maximum_critical_number_errors": 0,
+    "maximum_p95_barge_in_cancel_ms": 250,
+    "maximum_p95_first_audio_ms": 1500,
+    "minimum_finance_pronunciation_accuracy": 0.98,
+    "minimum_native_listener_mean_score": 4.25,
+    "native_listening_required": true,
+    "weekly_watch_may_activate": false
+  },
+  "raw_audio_retained_by_default": false,
+  "schema_version": 1,
+  "security_policy": {
+    "cloud_route_requires_tenant_opt_in": true,
+    "direct_model_tool_execution": false,
+    "digest_only_audit_default": true,
+    "native_odoo_accounting_writes": false,
+    "public_service_bind_allowed": false,
+    "secrets_in_configuration_records": false,
+    "unrestricted_raw_or_private_data_access": false
+  },
+  "service": "a1_voice_receptionist",
+  "supported_languages": [
+    "hy",
+    "ru",
+    "en",
+    "ar"
+  ],
+  "transports": [
+    {
+      "license": "Apache-2.0",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "exact_container_digest_and_configuration_lock_missing",
+        "linux_amd64_and_arm64_media_certification_missing",
+        "turn_and_network_failure_benchmarks_missing"
+      ],
+      "status": "release_candidate",
+      "transport_id": "livekit-self-hosted",
+      "version": "1.13.1"
+    },
+    {
+      "license": "Apache-2.0",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "exact_python_wheel_and_dependency_lock_missing",
+        "a1_deterministic_orchestrator_adapter_certification_missing"
+      ],
+      "status": "release_candidate",
+      "transport_id": "livekit-agents",
+      "version": "1.5.12"
+    },
+    {
+      "license": "BSD-2-Clause",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "exact_python_wheel_and_dependency_lock_missing",
+        "small_webrtc_and_livekit_adapter_certification_missing",
+        "a1_action_supervisor_integration_test_missing"
+      ],
+      "status": "integration_candidate",
+      "transport_id": "pipecat",
+      "version": "1.0.0"
+    }
+  ]
+}

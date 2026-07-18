@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Added an optional Armenian-first voice assistant and receptionist control
+  plane for Armenian, Russian, English, and Arabic. It provides sticky language
+  switching, exact-playback interruption, confirmed and idempotent allowlisted
+  actions, human handoff, digest-only audit, explicit OS-UID/company/role
+  isolation, and a dedicated non-human Odoo gateway principal. A checksum-bound
+  candidate matrix records LiveKit/Pipecat, sovereign, Gemini Live,
+  ElevenLabs, Azure, Newo, Deepgram, and local Armenian TTS findings without
+  activating any provider. Armenian quality, privacy, exact runtime locks,
+  four-language latency, native Linux, and a new signed successor tuple remain
+  mandatory production holds.
 - Added a production-oriented, digest-pinned on-premise Compose profile for
   Odoo Community 19 and PostgreSQL 16.14. It uses owner-supplied Docker secret
   files, a mode-0600 tmpfs Odoo configuration, read-only container roots,

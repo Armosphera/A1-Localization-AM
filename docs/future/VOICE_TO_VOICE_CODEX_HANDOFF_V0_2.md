@@ -1,5 +1,12 @@
 # Voice-to-Voice Integration — Codex Handoff v0.2
 
+> Superseded for receptionist/media architecture by
+> `VOICE_RECEPTIONIST_ARCHITECTURE_V0_3.md`. Retained as historical design
+> input; its web-only and hosted-provider exclusions no longer define scope.
+> Vendor/backend, funding, latency, and benchmark statements below came from
+> an external handoff and are not current A1 evidence. The cited 2026-07-18
+> research report and machine release selection are authoritative.
+
 **Status:** owner-commissioned implementation handoff, corrected 2026-07-18.
 Supersedes
 the design in `VOICE_CONVERSATION_MODE_V0_1.md` where they differ. Target:

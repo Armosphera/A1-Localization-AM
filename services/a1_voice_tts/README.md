@@ -6,6 +6,8 @@ fallback, or weekly discovery result from becoming A1's production Armenian
 voice without exact rights, artifact, listening, pronunciation, latency, and
 Linux certification evidence.
 
-The production provider map is deliberately empty. The current open Armenian
-SpeechT5 model remains a local evaluation candidate; it is not represented as
-production-quality. Run `make voice-tts-validate` after any selection change.
+The production provider map is deliberately empty. AVoice, the newer Armenian
+SpeechT5 `TTS_NB_2`, the earlier SpeechT5 checkpoint, and Chatterbox are local
+evaluation candidates only. AVoice also remains blocked on documented training
+data rights and GPL distribution review. None is represented as production
+quality. Run `make voice-tts-validate` after any selection change.

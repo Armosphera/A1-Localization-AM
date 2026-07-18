@@ -87,6 +87,16 @@ def load_state(root: Path) -> dict[str, Any]:
     voice = _read_json(root, "packaging/voice_stt_linux/lock.json")
     voice_benchmark = _read_json(root, "data/governance/armenian_voice_stt_benchmark_v1.json")
     voice_tts = _read_json(root, "packaging/voice_tts_linux/selection.json")
+    voice_receptionist = _read_json(root, "packaging/voice_receptionist_linux/selection.json")
+    voice_receptionist_sha = _sha256_file(root, "packaging/voice_receptionist_linux/selection.json")
+    voice_receptionist_checksum_path = root / "packaging/voice_receptionist_linux/selection.sha256"
+    _require(
+        voice_receptionist_checksum_path.is_file()
+        and not voice_receptionist_checksum_path.is_symlink()
+        and voice_receptionist_checksum_path.read_text(encoding="ascii")
+        == f"{voice_receptionist_sha}  selection.json\n",
+        "multilingual voice receptionist selection checksum drifted",
+    )
     pins = _read_yaml(root, "addons_oca/pins.yml")
     armsoft = _read_yaml(root, "release/armsoft_mirror_development.yml")
     copilot = _read_yaml(root, "release/copilot_gateway_development.yml")
@@ -408,6 +418,23 @@ def load_state(root: Path) -> dict[str, Any]:
         and voice_tts.get("quality_policy", {}).get("robotic_fallback_allowed") is False,
         "Armenian voice TTS selection is incomplete or over-claimed",
     )
+    _require(
+        voice_receptionist.get("service") == "a1_voice_receptionist"
+        and voice_receptionist.get("supported_languages") == ["hy", "ru", "en", "ar"]
+        and voice_receptionist.get("customer_production_enabled") is False
+        and voice_receptionist.get("production_default") is None
+        and voice_receptionist.get("model_off_full_pipeline_required") is True
+        and voice_receptionist.get("raw_audio_retained_by_default") is False
+        and voice_receptionist.get("quality_policy", {}).get("armenian_release_blocking") is True
+        and len(voice_receptionist.get("providers", [])) == 6
+        and len(voice_receptionist.get("transports", [])) == 3
+        and len(voice_receptionist.get("local_armenian_tts_candidates", [])) == 2
+        and all(
+            provider.get("production_eligible") is False
+            for provider in voice_receptionist.get("providers", [])
+        ),
+        "multilingual voice receptionist selection is incomplete or over-claimed",
+    )
     voice_release_boundary = voice_development.get("release_boundary", {})
     voice_development_status = voice_development.get("voice_stt", {})
     voice_matrix = voice_development.get("architecture_matrix", {})
@@ -501,6 +528,8 @@ def load_state(root: Path) -> dict[str, Any]:
     _require(isinstance(tuple_relative, str) and tuple_relative, "signed release tuple path is missing")
     tuple_path = root / tuple_relative
     tuple_present = tuple_path.is_file() and not tuple_path.is_symlink()
+    tuple_valid = False
+    tuple_error = None
     tuple_status = None
     tuple_required_holds: list[str] = []
     if tuple_present:
@@ -511,9 +540,14 @@ def load_state(root: Path) -> dict[str, Any]:
                 raise
             import a1_release_tuple
 
-        signed_tuple = a1_release_tuple.validate_tuple(root=root, tuple_path=tuple_path)
-        tuple_status = signed_tuple["body"]["status"]
-        tuple_required_holds = signed_tuple["body"]["required_holds"]
+        try:
+            signed_tuple = a1_release_tuple.validate_tuple(root=root, tuple_path=tuple_path)
+        except a1_release_tuple.A1ReleaseTupleError as exc:
+            tuple_error = str(exc)
+        else:
+            tuple_valid = True
+            tuple_status = signed_tuple["body"]["status"]
+            tuple_required_holds = signed_tuple["body"]["required_holds"]
 
     current_holds: list[str] = []
     if translation_h2.get("occurrence_count"):
@@ -523,6 +557,8 @@ def load_state(root: Path) -> dict[str, Any]:
         )
     if not tuple_present:
         current_holds.append("the current signed release tuple is absent")
+    elif not tuple_valid:
+        current_holds.append("the existing signed release tuple is stale for the current exact source graph")
     current_status = "HOLD" if current_holds else "READY FOR PROMOTION REVIEW"
 
     addon_manifests = sorted((root / "addons_a1").glob("*/__manifest__.py"))
@@ -555,6 +591,8 @@ def load_state(root: Path) -> dict[str, Any]:
         "runtime": runtime,
         "signed_tuple_path": tuple_relative,
         "signed_tuple_present": tuple_present,
+        "signed_tuple_valid": tuple_valid,
+        "signed_tuple_error": tuple_error,
         "signed_tuple_status": tuple_status,
         "signed_tuple_required_holds": tuple_required_holds,
         "source_modes": source_modes,
@@ -565,12 +603,13 @@ def load_state(root: Path) -> dict[str, Any]:
         "voice_benchmark": voice_benchmark,
         "voice_development": voice_development,
         "voice_tts": voice_tts,
+        "voice_receptionist": voice_receptionist,
     }
 
 
 def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
     modes = state["source_modes"]["modes"]
-    if state["signed_tuple_present"]:
+    if state["signed_tuple_valid"]:
         if "native_linux_production_site_backup_restore_certification" in state["signed_tuple_required_holds"]:
             platform_gate = (
                 "The signed successor candidate and exact-candidate install, clone-upgrade, and restore engineering "
@@ -711,6 +750,12 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
             "`packaging/voice_tts_linux/selection.json`, `services/a1_voice_tts/README.md`",
         ),
         (
+            "Armenian-first voice assistant and receptionist",
+            "OPTIONAL CONTROL PLANE / PROVIDERS DISABLED",
+            "The four-language model-off control plane, sticky language routing, interruption, idempotent governed actions, digest-only audit, and human handoff are implemented. LiveKit/Pipecat and all local or cloud voice routes remain disabled until exact locks, privacy terms, native Eastern Armenian quality, latency, Linux, and signed successor gates pass.",
+            "`services/a1_voice_receptionist`, `addons_a1/a1_suite_copilot`, `packaging/voice_receptionist_linux/selection.json`, `docs/future/VOICE_RECEPTIONIST_ARCHITECTURE_V0_3.md`",
+        ),
+        (
             "Studio and general low-code tooling",
             "IMPLEMENTED GOVERNED BASELINE",
             "Owner-approved, hash-bound revisions create only multilingual scalar company-dependent fields on ten exact operational models. User code/XML, arbitrary automation, finance/identity models, type mutation, and context-forged activation fail closed; a generic builder remains deferred.",
@@ -759,9 +804,10 @@ def render_completion_audit(state: dict[str, Any]) -> str:
             f"{h2['occurrence_count']:,} uncovered installed-graph occurrences; preserve the exact "
             f"{h2['carryforward_covered_decisions']:,}-decision signed carry-forward binding."
         )
-    if not state["signed_tuple_present"]:
+    if not state["signed_tuple_valid"]:
+        tuple_action = "Replace the stale tuple and validate" if state["signed_tuple_present"] else "Produce and validate"
         blockers.append(
-            f"Produce and validate `{state['signed_tuple_path']}` against the exact successor source manifest and runtime tuple."
+            f"{tuple_action} `{state['signed_tuple_path']}` against the exact successor source manifest and runtime tuple."
         )
     if "native_linux_production_site_backup_restore_certification" in state["signed_tuple_required_holds"]:
         release_blocker = (
@@ -812,7 +858,8 @@ def render_completion_audit(state: dict[str, Any]) -> str:
         f"| Armenian structural candidates | {totals['translated']:,} / {totals['terms']:,} ({totals['coverage_percent']:.1f}%) |",
         f"| Armenian missing candidates | {totals['missing']:,} |",
         *h2_rows,
-        f"| Current signed release tuple | {'present, validation still required' if state['signed_tuple_present'] else 'ABSENT'} |",
+        f"| Current signed release tuple | "
+        f"{'VALID' if state['signed_tuple_valid'] else 'STALE' if state['signed_tuple_present'] else 'ABSENT'} |",
         f"| Full ARLIS COA candidate / unique codes / review items | {state['coa_candidate']['candidate_row_count']:,} / {state['coa_candidate']['unique_account_code_count']:,} / {state['coa_candidate']['review_item_count']:,} |",
         f"| ARLIS H3 pre-review unique codes / pending decisions | {state['coa_h3_pre_review']['unique_account_code_count']:,} / {state['coa_h3_pre_review']['pending_h3_decision_count']:,} |",
         f"| ARLIS H3 workbook P0 / P1 / P2 / P3 | {state['coa_h3_pre_review']['review_tier_counts']['P0']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P1']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P2']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P3']:,} |",
@@ -865,6 +912,7 @@ def render_parity(state: dict[str, Any]) -> str:
             "| Budgeting and cash flow | A1 default modules over the reconciled external-finance ledger. |",
             "| Documents and sign-off | Controlled documents and authenticated internal acknowledgement, not qualified e-signature parity. |",
             "| AI copilot and legal RAG | Optional Community-native implementation; no Enterprise source or imitation code. |",
+            "| Voice assistant and receptionist | Optional Armenian-first four-language control plane; all media and model providers remain certification-gated. |",
             "| Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |",
             "| Marketplace apps | No popularity-based auto-admission; each module must pass the normal certification gate. |",
             "| Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has verified source-neutral staging but remains pending exact journal/line linkage, mirror reconciliation, scheduling, and per-customer certification. |",
@@ -895,7 +943,9 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Current product identity | **CONTROLLED** | Run `python3 scripts/validate_product_identity.py --root .` on every promotion candidate. |",
             f"| Exact Armenian structural graph | **PASS** | {state['coverage']['totals']['translated']:,}/{state['coverage']['totals']['terms']:,}; graph `{state['coverage']['graph_sha256']}`. |",
             h2_gate,
-            f"| Current signed release tuple | **{'PRESENT, VALIDATE' if state['signed_tuple_present'] else 'HOLD'}** | `{state['signed_tuple_path']}` {'must pass release validation' if state['signed_tuple_present'] else 'is absent'}. |",
+            f"| Current signed release tuple | **{'VALID' if state['signed_tuple_valid'] else 'HOLD / STALE' if state['signed_tuple_present'] else 'HOLD / ABSENT'}** | "
+            f"`{state['signed_tuple_path']}` "
+            f"{'passes exact-source validation' if state['signed_tuple_valid'] else 'exists but does not match the current exact source graph' if state['signed_tuple_present'] else 'is absent'}. |",
             "| Current clean install and clone-upgrade | **PROMOTION GATE** | Run against the exact candidate tuple after the worktree is clean. |",
             "| Accounting and valuation lockdown | **REQUIRED INVARIANT** | Zero unauthorized native accounting, payment, reconciliation, analytic, and valuation writes. |",
             f"| ARLIS COA review | **H3 HOLD / PRE-REVIEW READY** | {state['coa_h3_pre_review']['row_count']:,} proposed rows / "
@@ -909,6 +959,7 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Community Copilot / legal RAG | **OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix passes; production corpus, evaluations, H2, customer policy, and signed provider tuple remain required. |",
             f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",
             "| Armenian voice TTS | **HOLD / NO DEFAULT** | Natural Eastern Armenian commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 certification remain required. |",
+            "| Voice assistant / receptionist | **OPTIONAL HOLD** | Model-off orchestration and Odoo owner controls pass; certify LiveKit/Pipecat, one Armenian-quality route, privacy/disclosure, telephony, four-language latency, and a signed successor tuple before activation. |",
             f"| Expanded successor release | **{state['current_status']}** | A new owner promotion decision may occur only after every applicable gate passes. |",
         ]
     ) + "\n"
@@ -941,7 +992,8 @@ def render_handoff(state: dict[str, Any]) -> str:
         )
     owner_holds.extend(
         [
-            f"- Current signed release tuple: {'present and subject to the fail-closed tuple validator' if state['signed_tuple_present'] else 'absent'}.",
+            f"- Current signed release tuple: "
+            f"{'valid for the exact graph' if state['signed_tuple_valid'] else 'present but stale' if state['signed_tuple_present'] else 'absent'}.",
             f"- Full {state['coa_h3_pre_review']['pending_h3_decision_count']:,}-row ARLIS COA finance review over the ready packet, including "
             f"confirmation of {state['coa_h3_pre_review']['source_correction_count']} source-corroborated changes, "
             f"{state['coa_candidate']['review_item_count']} exact source-anomaly dispositions, and schema-v2 signed seed promotion.",

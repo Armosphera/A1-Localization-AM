@@ -35,6 +35,7 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["oca_tiers"] == {"default": 14, "held": 10, "optional": 21}
     tuple_exists = (ROOT / state["signed_tuple_path"]).is_file()
     assert state["signed_tuple_present"] is tuple_exists
+    assert state["signed_tuple_valid"] is (tuple_exists and state["signed_tuple_error"] is None)
     assert state["copilot"]["linux_certification"]["status"] == "pass_model_off_native_linux_matrix"
     assert state["copilot"]["linux_certification"]["production_enabled"] is False
     assert state["voice_development"]["voice_stt"]["status"] == "pass_dual_arch_native_linux_runtime_candidates"
@@ -64,7 +65,7 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["coa_h3_pre_review"]["accountant_workbook_ready"] is True
     assert state["coa_h3_pre_review"]["promotion_authorized"] is False
     assert state["coa_h3_pre_review"]["unsigned_workbook_is_h3_approval"] is False
-    assert state["current_status"] == ("READY FOR PROMOTION REVIEW" if tuple_exists else "HOLD")
+    assert state["current_status"] == ("READY FOR PROMOTION REVIEW" if state["signed_tuple_valid"] else "HOLD")
 
 
 def test_generated_completion_surfaces_are_in_sync():
@@ -102,9 +103,11 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "`linux/amd64` remains pending" not in joined
     assert "production lock still has zero promoted architecture certifications" in joined
     assert "hardened digest-pinned on-prem profile" in joined
-    if (ROOT / state["signed_tuple_path"]).is_file():
+    if state["signed_tuple_valid"]:
         assert "signed successor candidate" in joined
         assert "needs its own clean promotion run and signed tuple" not in joined
+    elif state["signed_tuple_present"]:
+        assert "HOLD / STALE" in joined
 
 
 def test_generated_surfaces_do_not_embed_customer_specific_pilot_details():

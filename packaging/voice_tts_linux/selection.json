@@ -1,6 +1,26 @@
 {
   "candidates": [
     {
+      "candidate_id": "avoice-armenian-evaluation",
+      "dataset_license": "not_documented_in_model_card",
+      "languages": [
+        "hy"
+      ],
+      "license": "GPL-2.0",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "training_data_rights_evidence_missing",
+        "native_eastern_armenian_blind_listening_test_missing",
+        "finance_number_and_name_pronunciation_evidence_missing",
+        "streaming_first_audio_and_linux_matrix_evidence_missing",
+        "gpl_corresponding_source_and_dependency_review_missing"
+      ],
+      "repository": "Hak5/AVoice-TTS",
+      "runtime_commit": "3a66985f6d1fce958612535de6e24872f818eae6",
+      "snapshot_sha": "57334fb2f041baad1a865c5ff441fc15508c94f3",
+      "status": "development_evaluation_only"
+    },
+    {
       "candidate_id": "edmon-speecht5-hy-evaluation",
       "dataset_license": "CC-BY-4.0",
       "languages": [
@@ -16,6 +36,24 @@
       ],
       "repository": "Edmon02/speecht5_finetuned_voxpopuli_hy",
       "snapshot_sha": "a514db818fb546cfb4aecc3e4b603b796506c7a2",
+      "status": "development_evaluation_only"
+    },
+    {
+      "candidate_id": "edmon-tts-nb2-evaluation",
+      "dataset_license": "model_card_mixed_public_datasets",
+      "languages": [
+        "hy"
+      ],
+      "license": "MIT",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "native_eastern_armenian_blind_listening_test_missing",
+        "finance_number_and_name_pronunciation_evidence_missing",
+        "speaker_embedding_and_runtime_lock_missing",
+        "streaming_first_audio_and_linux_matrix_evidence_missing"
+      ],
+      "repository": "Edmon02/TTS_NB_2",
+      "snapshot_sha": "40dc4af445333d03c3654637c98e855a1f34dd4b",
       "status": "development_evaluation_only"
     },
     {
