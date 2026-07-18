@@ -12,6 +12,7 @@
     "credential_config_tmpfs_mode": "0600",
     "database_host_port_published": false,
     "docker_secret_files_required": true,
+    "docker_secret_reader_group_required": true,
     "external_integrations_enabled": false,
     "host_tls_proxy_required": true,
     "odoo_bind_default": "127.0.0.1:8069",
@@ -19,15 +20,15 @@
     "private_backend_network": true
   },
   "support_files": {
-    "compose_sha256": "6e57deb84bcbe2b79f1bbd42eb009c7527660285853ef75e589dc8c65fb7bd4a",
+    "compose_sha256": "328c94a46c7580cacedf0e1d58e42deeb4ac1716e1aaa7dcda621fd20b56894a",
     "config_renderer_sha256": "9e656d5293cf604c66ab0d96ef75f82527dc43a4315081c6f78ba0a99c5f26ce",
     "egress_firewall_sha256": "6f3b6e6da6639a597c3c0ce746984d7ba3182feaa14b23a495443c953126106f",
-    "environment_example_sha256": "7fb21fe5b16ae3edd47e9064bd3fa36649c5bb19251db36c43b8b2752ad8f7c6",
+    "environment_example_sha256": "f26ff9efad5d1dcefa3b569d38a8359104e2358df0aad9f760b635feefa646a9",
     "install_script_sha256": "9006a9511e8cda2a4a100066b02f8a6634a30b3b6a08d3e7f73272430cf35613",
     "nginx_site_sha256": "080f42cf2493db20795480ea6edcf1daf1664e984d0314cf24b937bee8a7d9d5",
-    "readme_sha256": "0e3c7cdcaa493c334a1c150dd9605451c874f74dcee87e154738f65f3d6b3b77",
+    "readme_sha256": "cb684150c3b683bbc800b1004161cf9ab1fd112b7a4122be4c0c314a62618e92",
     "startup_sha256": "6c21f39c294f335814b58e0f2e4a86184e6660cfb596a9fb3b07814ff00f9e20",
-    "validator_sha256": "976b1b8b0a9caa428974841f9471c8ed3b270d019acd3298cf94d9c4b81e2862"
+    "validator_sha256": "aa2d58ed769a72e0b1e562f64fde622e3001d52b83b9cefbc43343092bf61e8f"
   },
   "supported_platforms": [
     "linux/amd64",

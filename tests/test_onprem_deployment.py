@@ -55,6 +55,9 @@ def test_compose_is_digest_pinned_private_and_secret_file_only() -> None:
     ]
     assert all("@sha256:" in document["services"][name]["image"] for name in ("db", "odoo", "odoo-init"))
     assert "POSTGRES_PASSWORD" not in document["services"]["db"]["environment"]
+    assert document["services"]["odoo"]["group_add"] == ["${A1_SECRET_GID:?Set A1_SECRET_GID}"]
+    assert document["services"]["odoo-init"]["group_add"] == ["${A1_SECRET_GID:?Set A1_SECRET_GID}"]
+    assert build_lock(ROOT)["security_boundary"]["docker_secret_reader_group_required"] is True
     assert build_lock(ROOT)["security_boundary"]["odoo_outbound_egress_firewall_required"] is True
 
 
@@ -75,6 +78,16 @@ def test_compose_validator_rejects_mutable_odoo_image(tmp_path) -> None:
     path.write_text(yaml.safe_dump(document, sort_keys=False), encoding="utf-8")
 
     with pytest.raises(OnPremValidationError, match="Odoo image differs"):
+        validate_compose(path, images=_images(ROOT))
+
+
+def test_compose_validator_rejects_missing_secret_reader_group(tmp_path) -> None:
+    path = _compose_copy(tmp_path)
+    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    document["services"]["odoo"].pop("group_add")
+    path.write_text(yaml.safe_dump(document, sort_keys=False), encoding="utf-8")
+
+    with pytest.raises(OnPremValidationError, match="secret-reader group"):
         validate_compose(path, images=_images(ROOT))
 
 

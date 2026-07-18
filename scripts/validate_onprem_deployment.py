@@ -122,6 +122,7 @@ def build_lock(root: Path = ROOT) -> dict[str, Any]:
             "container_roots_read_only": True,
             "credential_config_tmpfs_mode": "0600",
             "database_host_port_published": False,
+            "docker_secret_reader_group_required": True,
             "docker_secret_files_required": True,
             "external_integrations_enabled": False,
             "host_tls_proxy_required": True,
@@ -188,6 +189,10 @@ def validate_compose(path: Path, *, images: dict[str, str]) -> None:
     for name in ("odoo", "odoo-init"):
         service = _service(document, name)
         _require(service.get("cap_drop") == ["ALL"], f"{name} must drop all Linux capabilities")
+        _require(
+            service.get("group_add") == ["${A1_SECRET_GID:?Set A1_SECRET_GID}"],
+            f"{name} must use the dedicated secret-reader group",
+        )
         _require(service.get("secrets") == ["postgres_password", "odoo_admin_password"], f"{name} secret set is invalid")
         volumes = service.get("volumes")
         _require(isinstance(volumes, list), f"{name} volume contract is missing")

@@ -23,6 +23,8 @@ x-odoo-environment: &a1-odoo-environment
 
 x-odoo-service: &a1-odoo-service
   image: odoo:19@sha256:f54272f31d5f77e4146b887efb3761c98480317daf687e4b4b5e76ed8bcc08c5
+  group_add:
+    - ${A1_SECRET_GID:?Set A1_SECRET_GID}
   depends_on:
     db:
       condition: service_healthy
