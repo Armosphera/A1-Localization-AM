@@ -24,6 +24,10 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+# openpyxl emits different XML for the optional lxml backend. Pin its pure-Python
+# writer so one reviewed packet has the same bytes on every certified runtime.
+os.environ["OPENPYXL_LXML"] = "False"
+
 if __package__:
     from .build_arlis_coa_h3_packet import EXTRA_FIELDNAMES, PENDING_STATUS
     from .extract_arlis_coa import ACCOUNT_FIELDNAMES
@@ -228,12 +232,13 @@ def _write_new(path: Path, payload: bytes, *, mode: int = 0o600) -> Path:
 
 def _xlsx_imports() -> dict[str, Any]:
     try:
-        from openpyxl import Workbook, load_workbook
+        from openpyxl import LXML, Workbook, load_workbook
         from openpyxl.formatting.rule import FormulaRule
         from openpyxl.styles import Alignment, Font, PatternFill, Protection
         from openpyxl.worksheet.datavalidation import DataValidation
     except ImportError as exc:
         raise H3WorkbookError("openpyxl 3.1.5 is required; install requirements.txt") from exc
+    _require(LXML is False, "openpyxl was imported before the deterministic XLSX backend was pinned")
     return {
         "Workbook": Workbook,
         "load_workbook": load_workbook,

@@ -63,6 +63,21 @@ python3 scripts/arlis_coa_h3_review_workbook.py export \
 
 Export means ready for accountable signature, not promoted. The reviewer must complete the generated signoff JSON; the unsigned workbook, AI suggestions, and tool-generated files never satisfy H3.
 
+## Low-click local reviewer
+
+The owner-local review assistant presents the same exact packet in Armenian and writes an append-only SQLite decision log. It reduces the current 961-row packet to at most 92 explicit actions: 21 P0/source-risk rows remain individual, while 940 lower-risk rows are shown in 71 groups whose tier, class, suggestion basis, account kind, balance, and statement section are identical. Every group action still creates a bound row-level decision for each visible member.
+
+Validate and open it with:
+
+```bash
+make coa-h3-review-check
+make coa-h3-review
+```
+
+The service binds only to `127.0.0.1`, uses a same-site owner session and CSRF token, limits request and response sizes, and stores state under the ignored owner-only `private/release_evidence/` tree with directory mode `0700` and database mode `0600`. Its audit events and row decisions are append-only, revisioned, packet-bound, and hash-chained. A changed packet, changed batch contract, unexpected database object, stale browser revision, unsafe batch member, or altered event fails closed.
+
+The assistant never automatically approves a row. P0, source-correction, and anomaly rows cannot be group-approved. Export remains blocked until all 961 rows have explicit decisions and no rejection remains. The resulting workbook, reviewed CSV, validator receipt, and blank schema-v2 signoff are still only a package for accountable H3 signature; the assistant cannot sign or promote the COA.
+
 ## Review command
 
 ```bash

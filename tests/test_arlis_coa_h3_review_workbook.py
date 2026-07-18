@@ -104,6 +104,7 @@ def test_workbook_is_deterministic_and_risk_tiered(current_packet: dict):
     rebuilt = workbook.build_workbook(current_packet)
 
     assert rebuilt == current_packet["workbook_bytes"]
+    assert openpyxl.LXML is False
     assert current_packet["manifest"]["row_count"] == 961
     assert sum(current_packet["manifest"]["review_tier_counts"].values()) == 961
     assert current_packet["manifest"]["review_workbook_tool_sha256"] == workbook.sha256_bytes(

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="a1-csrf" content="__A1_CSRF_TOKEN__">
+  <title>A1 Suite | Հաշվային պլանի H3 ստուգում</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="identity">
+      <span class="mark" aria-hidden="true">A1</span>
+      <div>
+        <h1>Հաշվային պլանի H3 ստուգում</h1>
+        <p id="packet-label">ARLIS N 39-Ն</p>
+      </div>
+    </div>
+    <div class="progress-block" aria-live="polite">
+      <strong id="progress-text">0 / 961</strong>
+      <span id="action-count">92 գործողություն</span>
+      <progress id="progress-bar" max="961" value="0"></progress>
+    </div>
+  </header>
+
+  <div class="gate-strip">
+    <strong>H3 HOLD</strong>
+    <span>Պատասխանատու ստորագրությունը պարտադիր է</span>
+  </div>
+
+  <nav class="review-tabs" aria-label="Վերանայման վիճակ">
+    <button type="button" class="tab active" data-status="pending">Չվերանայված</button>
+    <button type="button" class="tab" data-status="reviewed">Վերանայված</button>
+    <button type="button" class="tab" data-status="all">Բոլորը</button>
+  </nav>
+
+  <section class="filter-bar" aria-label="Զտիչներ">
+    <label class="search-field">
+      <span>Որոնում</span>
+      <input id="search" type="search" maxlength="200" autocomplete="off" placeholder="Կոդ, անվանում կամ աղբյուր">
+    </label>
+    <label>
+      <span>Առաջնահերթություն</span>
+      <select id="tier">
+        <option value="">Բոլորը</option>
+        <option value="P0">P0</option>
+        <option value="P1">P1</option>
+        <option value="P2">P2</option>
+        <option value="P3">P3</option>
+      </select>
+    </label>
+    <button id="reset-filters" type="button" class="secondary">Մաքրել</button>
+  </section>
+
+  <main>
+    <section class="record-toolbar" aria-label="Գրառման տեղաշարժ">
+      <div class="record-position">
+        <span id="tier-badge" class="tier p0">P0</span>
+        <span id="unit-kind">Առանձին հաշիվ</span>
+        <span id="record-position">0 / 0</span>
+        <span id="saved-state" class="saved-state">Չվերանայված</span>
+      </div>
+      <div class="navigation-buttons">
+        <button id="previous" type="button" class="icon-button" title="Նախորդ" aria-label="Նախորդ">←</button>
+        <button id="next" type="button" class="icon-button" title="Հաջորդ" aria-label="Հաջորդ">→</button>
+      </div>
+    </section>
+
+    <section id="empty-state" class="empty-state" hidden>
+      <h2>Այս զտիչով գրառում չկա</h2>
+    </section>
+
+    <section id="group-surface" class="review-surface" hidden>
+      <div class="section-heading">
+        <div>
+          <h2>Նույնական առաջարկների խումբ</h2>
+          <p id="group-summary"></p>
+        </div>
+        <span id="group-hash" class="hash"></span>
+      </div>
+      <section class="metadata-band group-metadata">
+        <div><span>Հիմք</span><strong id="group-basis"></strong></div>
+        <div><span>Դաս</span><strong id="group-class"></strong></div>
+        <div><span>Մնացորդ</span><strong id="group-balance"></strong></div>
+        <div><span>Հաշվետվություն</span><strong id="group-section"></strong></div>
+      </section>
+      <div class="table-scroll group-table-scroll">
+        <table>
+          <thead>
+            <tr><th>Կոդ</th><th>Անվանում</th><th>Ծնող</th><th>Աղբյուր</th><th>Հղում</th></tr>
+          </thead>
+          <tbody id="group-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="row-surface" class="review-surface" hidden>
+      <div class="account-heading">
+        <div>
+          <span id="account-code" class="account-code"></span>
+          <h2 id="account-name"></h2>
+        </div>
+        <span id="row-id" class="hash"></span>
+      </div>
+
+      <section class="metadata-band">
+        <div><span>Ծնող</span><strong id="parent-code"></strong></div>
+        <div><span>Տեսակ</span><strong id="account-kind"></strong></div>
+        <div><span>Մնացորդ</span><strong id="normal-balance"></strong></div>
+        <div><span>Հաշվետվություն</span><strong id="statement-section"></strong></div>
+      </section>
+
+      <div class="evidence-grid">
+        <section class="evidence-pane">
+          <header><h3>Պաշտոնական առաջարկ</h3></header>
+          <dl>
+            <div><dt>Հիմք</dt><dd id="suggestion-basis"></dd></div>
+            <div><dt>Հրահանգ</dt><dd id="instruction-ref"></dd></div>
+            <div><dt>Աղբյուրի տեղ</dt><dd id="source-locator"></dd></div>
+          </dl>
+        </section>
+        <section class="evidence-pane source-pane">
+          <header><h3>Աղբյուրի տող</h3></header>
+          <dl>
+            <div><dt>Կոդ</dt><dd id="source-code"></dd></div>
+            <div><dt>Անվանում</dt><dd id="source-name"></dd></div>
+            <div><dt>Անոմալիա</dt><dd id="extraction-issues"></dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <section id="correction-panel" class="correction-panel" hidden>
+        <div class="correction-grid">
+          <label><span>Վերջնական կոդ</span><input id="final-account-code" maxlength="32"></label>
+          <label><span>Վերջնական ծնող</span><input id="final-parent-code" maxlength="32"></label>
+          <label class="wide"><span>Վերջնական անվանում</span><textarea id="final-name-hy" maxlength="32767" rows="3"></textarea></label>
+          <label><span>Վերջնական մնացորդ</span>
+            <select id="final-normal-balance">
+              <option value="debit">debit</option><option value="credit">credit</option>
+              <option value="both">both</option><option value="off_balance">off_balance</option>
+            </select>
+          </label>
+          <label><span>Վերջնական բաժին</span>
+            <select id="final-statement-section">
+              <option value="balance_sheet_asset">balance_sheet_asset</option>
+              <option value="balance_sheet_equity">balance_sheet_equity</option>
+              <option value="balance_sheet_liability">balance_sheet_liability</option>
+              <option value="management_accounting">management_accounting</option>
+              <option value="off_balance_sheet">off_balance_sheet</option>
+              <option value="profit_or_loss_expense">profit_or_loss_expense</option>
+              <option value="profit_or_loss_income">profit_or_loss_income</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="note-band">
+        <label>
+          <span>Վերանայողի նշում</span>
+          <textarea id="reviewer-note" maxlength="5000" rows="3"></textarea>
+        </label>
+      </section>
+    </section>
+  </main>
+
+  <footer class="action-bar">
+    <button id="clear-decision" type="button" class="secondary">Մաքրել որոշումը</button>
+    <div id="row-actions" class="primary-actions">
+      <button id="reject" type="button" class="reject">Մերժել</button>
+      <button id="correct" type="button" class="correct">Ուղղել</button>
+      <button id="approve" type="button" class="approve">Հաստատել և հաջորդը</button>
+    </div>
+    <button id="approve-group" type="button" class="approve" hidden>Հաստատել խումբը և հաջորդը</button>
+    <button id="export" type="button" class="secondary">Արտահանել ստորագրման փաթեթը</button>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
