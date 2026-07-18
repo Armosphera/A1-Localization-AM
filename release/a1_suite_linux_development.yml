@@ -27,7 +27,7 @@ deployment_profile:
   status: pass_digest_pinned_hardened_onprem_profile
   compose: packaging/onprem/docker-compose.onprem.yml
   lock: packaging/onprem/lock.json
-  lock_sha256: 3748d509b1dfd6166ed071c0aaee14a8935387427a0b5dc939c342023392e809
+  lock_sha256: 23303e26f17f4407bd3ec5034773a5bedcad96364f7b74165de79b53a974dd45
   database_host_port_published: false
   odoo_loopback_only: true
   host_tls_proxy_required: true

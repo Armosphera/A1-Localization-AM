@@ -145,3 +145,11 @@ def test_installer_supports_explicit_config_and_database_without_literal_secret(
     assert '${A1_DATABASE:-a1_install_test}' in installer
     assert "change_me" not in installer
     assert "admin_passwd" not in installer
+
+
+def test_runbook_creates_bridge_and_firewall_before_starting_odoo() -> None:
+    readme = (ROOT / "packaging/onprem/README.md").read_text(encoding="utf-8")
+
+    assert readme.index("  create odoo") < readme.index("sudo packaging/onprem/apply-egress-firewall.sh")
+    assert readme.index("sudo packaging/onprem/apply-egress-firewall.sh") < readme.index("  start odoo")
+    assert "  up -d odoo" not in readme

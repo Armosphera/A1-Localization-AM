@@ -26,9 +26,9 @@
     "environment_example_sha256": "f26ff9efad5d1dcefa3b569d38a8359104e2358df0aad9f760b635feefa646a9",
     "install_script_sha256": "9006a9511e8cda2a4a100066b02f8a6634a30b3b6a08d3e7f73272430cf35613",
     "nginx_site_sha256": "080f42cf2493db20795480ea6edcf1daf1664e984d0314cf24b937bee8a7d9d5",
-    "readme_sha256": "cb684150c3b683bbc800b1004161cf9ab1fd112b7a4122be4c0c314a62618e92",
+    "readme_sha256": "fe2f7e9005d1b5cc92f43d7588dbb97b09214b3922d01c41e49e8b988983f072",
     "startup_sha256": "6c21f39c294f335814b58e0f2e4a86184e6660cfb596a9fb3b07814ff00f9e20",
-    "validator_sha256": "aa2d58ed769a72e0b1e562f64fde622e3001d52b83b9cefbc43343092bf61e8f"
+    "validator_sha256": "e47fc5742cce514b4e82a4deacc843c0e79a9b38ed1be713077097a9e3e92140"
   },
   "supported_platforms": [
     "linux/amd64",

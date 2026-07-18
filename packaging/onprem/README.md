@@ -46,15 +46,20 @@ docker compose \
   -f packaging/onprem/docker-compose.onprem.yml \
   up -d db
 
+docker compose \
+  --env-file /etc/a1-suite/onprem.env \
+  -f packaging/onprem/docker-compose.onprem.yml \
+  create odoo
+
 sudo packaging/onprem/apply-egress-firewall.sh
 
 docker compose \
   --env-file /etc/a1-suite/onprem.env \
   -f packaging/onprem/docker-compose.onprem.yml \
-  up -d odoo
+  start odoo
 ```
 
-The initializer installs the exact versioned graph and runs the A1 installation invariants before the long-running service starts. It is idempotent for the same locked graph; upgrades still require the normal clone-upgrade, backup, and rollback gates.
+The initializer installs the exact versioned graph and runs the A1 installation invariants before the long-running service starts. `create odoo` creates the fixed frontend bridge without starting Odoo, allowing the host firewall to fail closed before `start odoo`. It is idempotent for the same locked graph; upgrades still require the normal clone-upgrade, backup, and rollback gates.
 
 Reapply the firewall command after host or Docker restart before starting Odoo. Production startup is a HOLD if the two `DOCKER-USER` rules do not validate. Docker Desktop can exercise the container profile locally, but its hidden Linux VM does not satisfy this native-host firewall or release-certification gate.
 

@@ -236,6 +236,14 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
         and '-i "$bridge" -j REJECT' in firewall,
         "host egress firewall contract is incomplete",
     )
+    readme = _stable_regular_bytes(root / "packaging/onprem/README.md").decode("utf-8")
+    create_position = readme.find("  create odoo")
+    firewall_position = readme.find("sudo packaging/onprem/apply-egress-firewall.sh")
+    start_position = readme.find("  start odoo")
+    _require(
+        -1 < create_position < firewall_position < start_position and "  up -d odoo" not in readme,
+        "on-premise startup must create the frontend bridge, install the firewall, and only then start Odoo",
+    )
     return {
         "lock_sha256": hashlib.sha256(payload).hexdigest(),
         "profile": lock["deployment_profile_version"],
