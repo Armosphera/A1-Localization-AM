@@ -38,7 +38,7 @@ Delivery state describes code and locked inputs. The production gate is independ
 
 | Requirement | Delivery state | Production gate | Evidence |
 |---|---|---|---|
-| Odoo Community 19 platform and default A1/OCA graph | **IMPLEMENTED** | The signed successor candidate is present and valid; clean-bundle install and clone-upgrade remain promotion-time gates. | `data/governance/odoo_install_matrix_v0.8.json`, `addons_oca/pins.yml` |
+| Odoo Community 19 platform and default A1/OCA graph | **IMPLEMENTED** | The signed successor candidate and exact-candidate install, clone-upgrade, and restore engineering gates pass; an actual-backup restore receipt from the deployed native Linux site remains required. | `data/governance/odoo_install_matrix_v0.8.json`, `addons_oca/pins.yml`, `release/a1_suite_linux_development.yml`, `packaging/a1_linux_release_cert/lock.json` |
 | Armenian UI and PDF localization | **PASS** | Exact owner-authorized H2 is complete: 9,504 decisions / 12,036 occurrences are applied; review pending is zero. | `i18n/coverage.json`, `data/review/translation_h2_completion.json`, `data/review/translation_h2_carryforward_manifest.json`, `scripts/apply_translation_h2_receipt.py` |
 | Armenian statutory COA reference and source mapping | **FULL EXTRACTION / H3 HOLD** | The exact official candidate preserves 961 rows / 959 unique codes and 11 deterministic source-review items. The installed seed remains the nine reviewed classes until finance review and hash-bound promotion; this layer never becomes native Odoo accounting. | `data/processed/arlis_39n_coa_candidate_manifest.json`, `scripts/promote_arlis_coa.py`, `addons_a1/a1_l10n_am_coa_reference` |
 | External-finance import, immutable reporting ledger, and accounting lockdown | **IMPLEMENTED** | Customer-source reconciliation and approval remain mandatory; native accounting and valuation writes stay blocked. | `addons_a1/a1_armsoft_import`, `addons_a1/a1_finance_reporting_readonly`, `addons_a1/a1_suite_accounting_lockdown` |
@@ -54,11 +54,11 @@ Delivery state describes code and locked inputs. The production gate is independ
 | Armenian voice STT | **IMPLEMENTED RELEASE LOCK** | Primary/fallback are pinned; production status is `hold_native_linux_and_a1_armenian_benchmark`. | `packaging/voice_stt_linux/lock.json`, `docs/armenian_voice_stt_selection.md` |
 | Studio and general low-code tooling | **IMPLEMENTED GOVERNED BASELINE** | Owner-approved, hash-bound revisions create only multilingual scalar company-dependent fields on ten exact operational models. User code/XML, arbitrary automation, finance/identity models, type mutation, and context-forged activation fail closed; a generic builder remains deferred. | `addons_a1/a1_suite_configuration`, `docs/a1_governed_configuration.md` |
 | Free Odoo Apps marketplace additions | **DEFERRED TO MODULE CERTIFICATION** | Popularity is discovery input, not admission evidence. Every module needs source, license, Odoo 19 compatibility, security, upgrade, translation, and rollback certification. | `docs/oca_parity_matrix.md`, `addons_oca/pins.yml` |
-| Signed on-premise distribution and update channel | **READY FOR PROMOTION REVIEW** | The v1.0.0 pilot artifact is immutable; the expanded current graph has a valid signed successor candidate, while a clean promotion run and exact-bundle runtime gates remain required. | `data/governance/distribution_bundle_policy.json`, `docs/production_cutover_runbook_v1.0.md` |
+| Signed on-premise distribution and update channel | **READY FOR PROMOTION REVIEW** | The v1.0.0 pilot artifact is immutable and the expanded graph has a valid restore-tested successor candidate; production still requires the native-Linux site receipt and the other signed holds. | `data/governance/distribution_bundle_policy.json`, `docs/production_cutover_runbook_v1.0.md` |
 
 ## Exact current blockers
 
-1. Build a clean successor source bundle and re-run the clean Odoo install, clone-upgrade, accounting/valuation invariants, security, secrets, and restore/rollback gates for that exact bundle.
+1. Run `make a1-linux-site-certify` with an actual quiesced backup on the deployed native Linux target and bind the owner-only receipt hash into H4.
 2. Review all 961 ARLIS COA rows, disposition the 11 source anomalies, and use the hash-bound promotion tool; do not turn the reference/mapping layer into native accounting.
 3. Certify optional Armsoft, banking, channel, copilot, and voice profiles separately per customer before activation.
 
