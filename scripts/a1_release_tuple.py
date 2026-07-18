@@ -218,6 +218,14 @@ def _git_state(root: Path) -> tuple[str, bool]:
     return hashlib.sha256(("\n".join(lines) + ("\n" if lines else "")).encode()).hexdigest(), not lines
 
 
+def source_revision(root: Path) -> str:
+    """Return the newest commit that changes the signed source identity."""
+    exclusions = [f":(exclude){path.as_posix()}" for path in sorted(SOURCE_EXCLUSIONS, key=str)]
+    revision = _git(root, "rev-list", "-1", "HEAD", "--", ".", *exclusions)
+    _require(REVISION_RE.fullmatch(revision) is not None, "Git signed-source revision is invalid")
+    return revision
+
+
 def _owner_file(path: Path, *, label: str, maximum: int = 1024 * 1024) -> bytes:
     candidate = path.expanduser().absolute()
     flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
@@ -359,8 +367,7 @@ def build_body(
     )
     records = source_manifest(root)
     git_status_sha256, clean = _git_state(root)
-    revision = _git(root, "rev-parse", "HEAD")
-    _require(REVISION_RE.fullmatch(revision) is not None, "Git source revision is invalid")
+    revision = source_revision(root)
     version = (root / "VERSION").read_text(encoding="utf-8").strip()
     _require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?", version) is not None, "VERSION is invalid")
     return {
@@ -514,7 +521,7 @@ def validate_tuple(
         and body["source_file_count"] == len(records)
         and body["git_status_sha256"] == git_status_sha256
         and body["git_worktree_clean"] is clean
-        and body["source_revision"] == _git(root, "rev-parse", "HEAD")
+        and body["source_revision"] == source_revision(root)
         and body["h2_completion_sha256"] == sha256_file(root / "data/review/translation_h2_completion.json")
         and body["h2_graph_sha256"] == completion.get("graph_sha256")
         and body["install_matrix_sha256"] == sha256_file(root / "data/governance/odoo_install_matrix_v0.8.json")

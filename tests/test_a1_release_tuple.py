@@ -139,6 +139,37 @@ def test_source_status_preserves_leading_porcelain_column_and_excludes_generated
     assert release_tuple.source_status_lines(tmp_path) == [" M source.txt"]
 
 
+def test_source_revision_ignores_evidence_only_commits(tmp_path: Path):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.email", "a1@example.invalid"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.name", "A1 Test"], check=True)
+    (tmp_path / "GATES.md").write_text("before\n", encoding="utf-8")
+    (tmp_path / "source.txt").write_text("before\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "GATES.md", "source.txt"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-qm", "source fixture"], check=True)
+    source_commit = subprocess.run(
+        ["git", "-C", str(tmp_path), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+    (tmp_path / "GATES.md").write_text("evidence only\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "GATES.md"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-qm", "evidence fixture"], check=True)
+    assert release_tuple.source_revision(tmp_path) == source_commit
+
+    (tmp_path / "source.txt").write_text("after\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "source.txt"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-qm", "source update"], check=True)
+    assert release_tuple.source_revision(tmp_path) == subprocess.run(
+        ["git", "-C", str(tmp_path), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+
 @pytest.mark.skipif(not (ROOT / release_tuple.TUPLE_PATH).is_file(), reason="successor tuple is issued after preflight")
 def test_current_successor_tuple_validates_against_the_exact_source():
     value = release_tuple.validate_tuple(root=ROOT)
