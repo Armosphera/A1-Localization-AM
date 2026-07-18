@@ -180,6 +180,52 @@ def stop_disposable_database(docker: str, compose_file: Path, root: Path) -> Non
     )
 
 
+def run_compose_install(
+    docker: str,
+    compose_file: Path,
+    root: Path,
+    *,
+    keep_docker_volumes: bool,
+) -> int:
+    reset = run(
+        compose_command(
+            docker,
+            compose_file,
+            "down",
+            "-v",
+            "--remove-orphans",
+        ),
+        root,
+    )
+    if reset:
+        return reset
+    code = run(
+        compose_command(
+            docker,
+            compose_file,
+            "up",
+            "--abort-on-container-exit",
+            "--exit-code-from",
+            "odoo-install",
+            "odoo-install",
+        ),
+        root,
+    )
+    if keep_docker_volumes:
+        return code
+    cleanup = run(
+        compose_command(
+            docker,
+            compose_file,
+            "down",
+            "-v",
+            "--remove-orphans",
+        ),
+        root,
+    )
+    return code or cleanup
+
+
 def run_isolated_oca_tests(
     docker: str,
     compose_file: Path,
@@ -450,10 +496,12 @@ def main() -> int:
             root,
             include_optional=True,
         )
-    code = run([docker, "compose", "-f", str(compose_file), "up", "--abort-on-container-exit", "--exit-code-from", "odoo-install", "odoo-install"], root)
-    if not args.keep_docker_volumes:
-        run([docker, "compose", "-f", str(compose_file), "down", "-v"], root)
-    return code
+    return run_compose_install(
+        docker,
+        compose_file,
+        root,
+        keep_docker_volumes=args.keep_docker_volumes,
+    )
 
 
 if __name__ == "__main__":

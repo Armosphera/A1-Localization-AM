@@ -2,7 +2,7 @@ from pathlib import Path
 
 from scripts.generate_translation_coverage_report import parse_po as parse_coverage
 from scripts.sync_a1_hy_catalogs import build_catalog, synchronize
-from scripts.validate_translations import parse_po, validate_po
+from scripts.validate_translations import placeholders, parse_po, validate_po
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,6 +17,13 @@ def test_invalid_po_detects_placeholder_and_tag_mismatch():
     codes = {issue.code for issue in issues}
     assert "printf_placeholder_mismatch" in codes
     assert "html_tag_mismatch" in codes
+
+
+def test_printf_parser_ignores_natural_percent_phrases_but_preserves_escaped_percent():
+    assert placeholders("Displayed as % of total")[0] == []
+    assert placeholders("100% free")[0] == []
+    assert placeholders("Field '%%(field)s' has value %(value)s")[0] == ["%%", "%(value)s"]
+    assert placeholders("Field '%(field)s' has value %(value)s")[0] == ["%(field)s", "%(value)s"]
 
 
 def test_po_parser_preserves_armenian_multiline_utf8_and_fuzzy_state(tmp_path):

@@ -14,7 +14,6 @@ from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_ROOT = ROOT / "connectors" / "a1_armsoft_mirror"
 sys.path.insert(0, str(PACKAGE_ROOT))
@@ -27,20 +26,19 @@ from a1_armsoft_mirror import (  # noqa: E402
     Issue,
     MirrorContract,
     MirrorRepository,
-    SqlSourceProfile,
     SourceControls,
+    SqlSourceProfile,
     SyncEngine,
     SyncWorker,
     TableExtract,
 )
+from a1_armsoft_mirror.canonical import sha256_text  # noqa: E402
 from a1_armsoft_mirror.errors import (  # noqa: E402
     AmbiguousSourceIdentityError,
     ContractError,
     SourceError,
 )
-from a1_armsoft_mirror.canonical import sha256_text  # noqa: E402
 from a1_armsoft_mirror.normalization import TraceNormalizer  # noqa: E402
-
 
 PURCHASE_ISN = "00000000-0000-4000-8000-000000000501"
 INVOICE_ISN = "00000000-0000-4000-8000-000000000502"
@@ -402,8 +400,22 @@ def make_bundle(
     counts = {name: len(source_rows[name]) if table.imports_rows else 0 for name, table in contract.tables.items()}
     counts.update(extra_inventory or {})
     controls = {
-        "journal_debit_total": Decimal(source_rows["ENTRIES"][0]["fSUMM"]),
-        "journal_credit_total": Decimal(source_rows["ENTRIES"][0]["fSUMM"]),
+        "journal_debit_total": sum(
+            (
+                Decimal(row["fSUMM"])
+                for row in source_rows["ENTRIES"]
+                if not bool(row["fDBCR"])
+            ),
+            Decimal("0"),
+        ),
+        "journal_credit_total": sum(
+            (
+                Decimal(row["fSUMM"])
+                for row in source_rows["ENTRIES"]
+                if bool(row["fDBCR"])
+            ),
+            Decimal("0"),
+        ),
         "supplier_balance_total": sum(
             (Decimal(row["fREM"]) for row in source_rows["ACCREST"] if int(row["fPARTID"]) >= 0),
             Decimal("0"),
@@ -549,6 +561,106 @@ class TestArmsoftMirror(unittest.TestCase):
             [payables[0]["entity_key"]],
         )
         self.assertTrue({"journal", "document", "invoice_line", "material", "unit", "warehouse"} <= supplier_types)
+
+    def test_multicurrency_journal_reconciles_side_specific_currency_amounts(self):
+        rows = synthetic_rows("39120.0000")
+        rows["CURR"].append(
+            {
+                "fCUR": "USD",
+                "fCAPTION": "US dollar",
+                "fUNITNAME": "dollar",
+                "fCENTNAME": "cent",
+                "fTS": _ts(12),
+            }
+        )
+        rows["DOCUMENTS"][0]["fCUR"] = "USD"
+        rows["ENTRIES"][0].update(
+            {"fCUR": "USD", "fCURCOR": "AMD", "fCURSUMM": "100.0000"}
+        )
+        rows["ENTRIES"][1].update(
+            {"fCUR": "AMD", "fCURCOR": "USD", "fCURSUMM": "39120.0000"}
+        )
+        rows["ACCREST"][1].update(
+            {"fCUR": "USD", "fREM": "-39120.0000", "fCURREM": "-100.0000"}
+        )
+
+        result = self.engine.sync(
+            make_bundle(
+                self.contract,
+                extraction_id="synthetic-multicurrency-journal",
+                rows=rows,
+            )
+        )
+
+        self.assertTrue(result.published)
+        trace = self.repository.trace_supplier(
+            "synthetic-profile",
+            "partner:200",
+            balance_key="balance:5211:200:-:-:USD",
+        )
+        journal = next(
+            record for record in trace["records"] if record["entity_type"] == "journal"
+        )
+        self.assertEqual(journal["payload"]["debit_currency"], "AMD")
+        self.assertEqual(journal["payload"]["debit_currency_amount"], "39120.0000")
+        self.assertEqual(journal["payload"]["credit_currency"], "USD")
+        self.assertEqual(journal["payload"]["credit_currency_amount"], "100.0000")
+        self.assertTrue(trace["dimension_reconciled"])
+        self.assertTrue(
+            next(
+                gate
+                for gate in self.repository.reconciliations(result.run_id)
+                if gate["gate"] == "supplier_balance_dimensions"
+            )["passed"]
+        )
+
+    def test_same_currency_journal_amount_mismatch_remains_blocking(self):
+        rows = synthetic_rows()
+        rows["ENTRIES"][1]["fCURSUMM"] = "119.9900"
+
+        result = self.engine.sync(
+            make_bundle(
+                self.contract,
+                extraction_id="synthetic-same-currency-amount-mismatch",
+                rows=rows,
+            )
+        )
+        rules = {
+            item["rule_code"]
+            for item in self.repository.unmapped_records("synthetic-profile")["issues"]
+        }
+
+        self.assertEqual(result.state, "quarantined")
+        self.assertIn("JOURNAL_SAME_CURRENCY_AMOUNT_MISMATCH", rules)
+
+    def test_invoice_line_allows_half_amd_rounding_but_rejects_more(self):
+        rounded_rows = synthetic_rows()
+        rounded_rows["RECEIVEDTAXINVOICELIST"][0]["fSUMMAVAT"] = "0.5000"
+        rounded = self.engine.sync(
+            make_bundle(
+                self.contract,
+                extraction_id="synthetic-invoice-half-amd-rounding",
+                rows=rounded_rows,
+            )
+        )
+
+        excessive_rows = synthetic_rows()
+        excessive_rows["RECEIVEDTAXINVOICELIST"][0]["fSUMMAVAT"] = "0.5100"
+        excessive = self.engine.sync(
+            make_bundle(
+                self.contract,
+                extraction_id="synthetic-invoice-rounding-exceeded",
+                rows=excessive_rows,
+            )
+        )
+        rules = {
+            item["rule_code"]
+            for item in self.repository.unmapped_records("synthetic-profile")["issues"]
+        }
+
+        self.assertTrue(rounded.published)
+        self.assertEqual(excessive.state, "quarantined")
+        self.assertIn("INVOICE_LINE_TOTAL_MISMATCH", rules)
 
     def test_runtime_contract_rejects_exact_identity_and_linkage_drift(self):
         source = PACKAGE_ROOT / "contract_lock.json"
@@ -1137,6 +1249,74 @@ class TestArmsoftMirror(unittest.TestCase):
         self.assertIn("DOCUMENT_PARTNER_MISSING", rules)
         self.assertIn("JOURNAL_PARTNER_MISSING", rules)
         self.assertIn("BALANCE_PARTNER_MISSING", rules)
+
+    def test_deleted_document_missing_master_is_historical_and_not_financial(self):
+        rows = synthetic_rows()
+        rows["DOCUMENTS"][0]["fDOCSTATE"] = 99
+        rows["DOCUMENTS"][0]["fPARTID"] = 999
+        rows["ENTRIES"] = []
+        rows["ACCREST"] = []
+
+        result = self.engine.sync(
+            make_bundle(
+                self.contract,
+                extraction_id="synthetic-deleted-document-missing-master",
+                rows=rows,
+            )
+        )
+        unmapped = self.repository.unmapped_records("synthetic-profile")
+        rules = {item["rule_code"] for item in unmapped["issues"]}
+        trace = self.repository.trace_document(
+            "synthetic-profile",
+            source_isn=PURCHASE_ISN,
+        )
+        document = next(
+            item for item in trace["records"] if item["entity_type"] == "document"
+            and item["payload"]["source_isn"] == PURCHASE_ISN
+        )
+        linked = [
+            item
+            for item in trace["records"]
+            if item["payload"].get("document_key") == document["entity_key"]
+        ]
+        gates = {
+            item["gate"]: item
+            for item in self.repository.reconciliations(result.run_id)
+        }
+
+        self.assertTrue(result.published)
+        self.assertIn("DELETED_DOCUMENT_PARTNER_MASTER_MISSING", rules)
+        self.assertNotIn("DOCUMENT_PARTNER_MISSING", rules)
+        self.assertTrue(document["payload"]["is_deleted"])
+        self.assertFalse(document["payload"]["financial_reporting_eligible"])
+        self.assertIsNone(document["payload"]["partner_key"])
+        self.assertEqual(document["payload"]["source_partner_id"], 999)
+        self.assertEqual(document["payload"]["partner_resolution"], "deleted_master_missing")
+        self.assertTrue(linked)
+        self.assertTrue(
+            all(item["payload"]["financial_reporting_eligible"] is False for item in linked)
+        )
+        self.assertTrue(gates["financial_reporting_eligibility"]["passed"])
+
+    def test_non_registered_document_with_journal_remains_blocking(self):
+        rows = synthetic_rows()
+        rows["DOCUMENTS"][0]["fDOCSTATE"] = 99
+
+        result = self.engine.sync(
+            make_bundle(
+                self.contract,
+                extraction_id="synthetic-deleted-document-with-journal",
+                rows=rows,
+            )
+        )
+        rules = {
+            item["rule_code"]
+            for item in self.repository.unmapped_records("synthetic-profile")["issues"]
+        }
+
+        self.assertEqual(result.state, "quarantined")
+        self.assertIn("JOURNAL_DOCUMENT_NOT_REGISTERED", rules)
+        self.assertEqual(self.repository.status("synthetic-profile")["cursor_count"], 0)
 
     def test_repository_rejects_non_private_paths(self):
         root = Path(self.temp.name) / "open"

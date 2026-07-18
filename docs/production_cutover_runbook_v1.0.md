@@ -1,4 +1,4 @@
-# A1 Suite, built on Odoo Community 19 — Production Cutover Runbook v1.0 RC1
+# A1 Suite, built on Odoo Community 19 — Production Cutover Runbook v1.0.0
 
 ## Conclusion
 

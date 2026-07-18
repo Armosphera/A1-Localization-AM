@@ -3,14 +3,22 @@
 from __future__ import annotations
 
 import re
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from a1_armsoft_mirror import MirrorRepository
 from a1_armsoft_mirror.canonical import digest
+from a1_armsoft_mirror.source_modes import (
+    CAPABILITY_BY_MODE,
+    DATABASE_MIRROR,
+)
+from a1_armsoft_mirror.source_modes import (
+    source_mode_status as source_mode_capability_status,
+)
+
 from .errors import RequestDenied
 from .labels import DisplayLabelCatalog
 from .policy import RuntimePolicy
-
 
 SAFE_REQUEST = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:@/-]{1,127}\Z")
 
@@ -60,6 +68,125 @@ class ArmsoftMirrorService:
     def sync_status(self) -> dict[str, Any]:
         tool = "a1.armsoft.sync_status"
         return self._call(tool, {}, lambda: self.repository.status(self.policy.profile_id))
+
+    def source_mode_status(self) -> dict[str, Any]:
+        tool = "a1.armsoft.source_mode_status"
+
+        def execute() -> dict[str, Any]:
+            mirror_status = self.repository.status(self.policy.profile_id)
+            status = source_mode_capability_status()
+            modes = []
+            for item in status["modes"]:
+                mode = str(item["mode"])
+                modes.append(
+                    {
+                        **item,
+                        "configured": mode == DATABASE_MIRROR,
+                        "requestable": mode != DATABASE_MIRROR,
+                    }
+                )
+            return {
+                **status,
+                "available": True,
+                "modes": modes,
+                "configured_mode": DATABASE_MIRROR,
+                "configured_mode_evidence": "local_mirror_gateway",
+                "configured_mode_has_publication": mirror_status["latest_publication"] is not None,
+                "latest_request": self.repository.source_mode_request(self.policy.profile_id),
+                "request_available": True,
+                "request_changes_configuration": False,
+                "request_stores_credentials": False,
+                "request_activates_connector": False,
+            }
+
+        return self._call(tool, {}, execute)
+
+    def request_source_mode(
+        self,
+        *,
+        confirm: bool,
+        mode: str,
+        idempotency_key: str,
+    ) -> dict[str, Any]:
+        tool = "a1.armsoft.request_source_mode"
+        request = {
+            "confirm": confirm,
+            "mode": mode,
+            "idempotency_key": idempotency_key,
+        }
+        request_hash = digest(request)
+        try:
+            self.policy.authorize(tool)
+            if confirm is not True:
+                raise RequestDenied("Armsoft source-mode request requires explicit confirmation")
+            if mode not in CAPABILITY_BY_MODE:
+                raise RequestDenied("Armsoft source mode is outside the product allowlist")
+            if mode == DATABASE_MIRROR:
+                raise RequestDenied("Armsoft source mode is already configured for this gateway")
+            if not isinstance(idempotency_key, str) or not SAFE_REQUEST.fullmatch(idempotency_key):
+                raise RequestDenied("Armsoft source-mode idempotency key is invalid")
+            request_id = f"mode-request-{digest({'profile_id': self.policy.profile_id, 'idempotency_key': idempotency_key})[:48]}"
+            existing = self.repository.source_mode_request(
+                self.policy.profile_id,
+                request_id=request_id,
+            )
+            if existing is not None:
+                if existing["requested_mode"] != mode:
+                    raise RequestDenied("Armsoft source-mode idempotency key was reused for another mode")
+                self.repository.audit(
+                    profile_id=self.policy.profile_id,
+                    actor=self.policy.actor,
+                    action="a1.armsoft.request_source_mode.replay",
+                    outcome="allowed",
+                    request_sha256=request_hash,
+                    result_ids=(request_id,),
+                )
+                return {
+                    "schema_version": 1,
+                    "tool": tool,
+                    "profile_id": self.policy.profile_id,
+                    **existing,
+                    "created": False,
+                    "configuration_changed": False,
+                    "credential_stored": False,
+                    "automatic_switch": False,
+                    "next_gate": "OWNER_OPERATOR_PROFILE_AND_CERTIFICATION",
+                }
+            self.repository.audit(
+                profile_id=self.policy.profile_id,
+                actor=self.policy.actor,
+                action=tool,
+                outcome="allowed",
+                request_sha256=request_hash,
+                result_ids=(request_id, f"mode:{mode}"),
+            )
+            stored = self.repository.source_mode_request(
+                self.policy.profile_id,
+                request_id=request_id,
+            )
+            if stored is None:
+                raise RequestDenied("Armsoft source-mode request was not persisted")
+            return {
+                "schema_version": 1,
+                "tool": tool,
+                "profile_id": self.policy.profile_id,
+                **stored,
+                "created": True,
+                "configuration_changed": False,
+                "credential_stored": False,
+                "automatic_switch": False,
+                "next_gate": "OWNER_OPERATOR_PROFILE_AND_CERTIFICATION",
+            }
+        except Exception as exc:
+            self.repository.audit(
+                profile_id=self.policy.profile_id,
+                actor=self.policy.actor,
+                action=tool,
+                outcome="denied",
+                request_sha256=request_hash,
+                reason_code=type(exc).__name__,
+            )
+            raise
 
     def sync_now(self, *, confirm: bool, idempotency_key: str) -> dict[str, Any]:
         tool = "a1.armsoft.sync_now"

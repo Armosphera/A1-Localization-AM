@@ -231,8 +231,8 @@ def validate_h2_receipt(
         or receipt["module_version"] != "19.0.0.1.0"
         or receipt["catalog_set_sha256"] != release_body.get("h2_catalog_set_sha256")
         or receipt["item_set_sha256"] != release_body.get("h2_item_set_sha256")
-        or receipt["approved_items"] != 174
-        or receipt["language_counts"] != {"hy": 87, "ru": 87}
+        or receipt["approved_items"] != 252
+        or receipt["language_counts"] != {"hy": 126, "ru": 126}
         or receipt["automated_qa_status"] != "PASS_AUTOMATED_NOT_HUMAN"
         or receipt["production_translation_approved"] is not True
         or not isinstance(receipt["reviewed_csv_sha256"], str)

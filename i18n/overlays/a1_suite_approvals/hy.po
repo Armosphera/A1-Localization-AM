@@ -9,12 +9,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: a1_suite_approvals\n"
-"X-A1-Source-POT-SHA256: 8474d6f8c2140fd88d7bfdebf4bead9b4ec09b55baa8839983d1adbc62fe25ff\n"
+"X-A1-Source-POT-SHA256: b42fe84c07a916849ca5bcf346fefdc236429bd6693202fea14d965214324d3d\n"
 
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "%(name)s revision %(revision)s"
 msgstr "%(name)s վերանայում %(revision)s"
@@ -22,126 +22,126 @@ msgstr "%(name)s վերանայում %(revision)s"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "A revision can start only from a completed approval request."
 msgstr "Վերանայումը կարող է սկսվել միայն ավարտված հաստատման դիմումից:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_acted_for_user_id
 msgid "A1 Acted For User"
 msgstr "A1-ը գործելով որպես օգտատեր"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_allow_delegation
 msgid "A1 Allow Delegation"
 msgstr "A1․ թույլատրել լիազորումը"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_suite_approvals.model_a1_approval_answer
 msgid "A1 Approval Answer"
 msgstr "A1 հաստատման պատասխան"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_suite_approvals.model_a1_approval_audit_event
 msgid "A1 Approval Audit Event"
 msgstr "A1 հաստատման աուդիտի իրադարձություն"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_suite_approvals.model_a1_approval_category
 msgid "A1 Approval Category"
 msgstr "A1 Հաստատման կատեգորիա"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_suite_approvals.model_a1_approval_category_field
 msgid "A1 Approval Category Field"
 msgstr "A1 հաստատման կատեգորիայի դաշտ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_suite_approvals.model_a1_approval_category_step
 msgid "A1 Approval Category Step"
 msgstr "A1 հաստատման կատեգորիայի քայլ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_suite_approvals.model_a1_approval_delegation
 msgid "A1 Approval Delegation"
 msgstr "A1 հաստատման լիազորում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_suite_approvals.model_a1_approval_evidence
 msgid "A1 Approval Evidence"
 msgstr "A1 Հաստատման ապացույց"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_suite_approvals.model_a1_approval_request
 msgid "A1 Approval Request"
 msgstr "A1 հաստատման հայտ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.server,name:a1_suite_approvals.ir_cron_a1_approval_refresh_delegated_access_ir_actions_server
 msgid "A1 Approvals: refresh delegated access"
 msgstr "A1 Հաստատումներ․ թարմացնել լիազորված մուտքը"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_delegation_id
 msgid "A1 Delegation"
 msgstr "A1 լիազորում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_exclusive
 msgid "A1 Exclusive"
 msgstr "A1 Բացառիկ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_final_owner
 msgid "A1 Final Owner"
 msgstr "A1 Վերջնական սեփականատեր"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.module.category,name:a1_suite_approvals.module_category_a1_approvals
 msgid "A1 Operations"
 msgstr "A1 գործառույթներ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_policy_hash
 msgid "A1 Policy Hash"
 msgstr "A1 քաղաքականության հեշ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_step_name
 msgid "A1 Step Name"
 msgstr "A1 փուլի անունը"
@@ -149,7 +149,7 @@ msgstr "A1 փուլի անունը"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/tier_review.py:0
 msgid "A1 approval review evidence cannot be deleted."
 msgstr "A1 հավանության վերանայման ապացույցը չի կարելի ջնջել:"
@@ -157,7 +157,7 @@ msgstr "A1 հավանության վերանայման ապացույցը չի �
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/tier_review.py:0
 msgid "A1 approval review evidence is immutable outside decision actions."
 msgstr "A1 հավանության վերանայման ապացույցը անփոփոխ է որոշումների գործողություններից դուրս:"
@@ -165,84 +165,84 @@ msgstr "A1 հավանության վերանայման ապացույցը անփ
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/tier_review.py:0
 msgid "A1 approval reviews are created only by the governed workflow."
 msgstr "A1 հավանության վերանայումները ստեղծվում են միայն կառավարվող աշխատանքային հոսքի կողմից:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_needaction
 msgid "Action Needed"
 msgstr "Գործողություն է պահանջվում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__active model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__active model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__active model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__active
 msgid "Active"
 msgstr "Ակտիվ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_ids
 msgid "Activities"
 msgstr "Գործունեություն"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "Գործունեության բացառության ձևավորում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_state
 msgid "Activity State"
 msgstr "Գործունեության վիճակը"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "Գործունեության տեսակի պատկերանշան"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__actor_id
 msgid "Actor"
 msgstr "Դերակատար"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:a1_suite_approvals.action_a1_approval_all_requests model:ir.ui.menu,name:a1_suite_approvals.menu_a1_approval_all_requests
 msgid "All Requests"
 msgstr "Բոլոր հայտերը"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__allow_delegation
 msgid "Allow Delegation"
 msgstr "Թույլատրել փոխանցումը"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_visibility_user_ids
 msgid "Allowed viewers"
 msgstr "Թույլատրված դիտորդներ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__amount model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_list
 msgid "Amount"
 msgstr "Գումար"
@@ -250,14 +250,14 @@ msgstr "Գումար"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "An approval category requires at least one active step."
 msgstr "Հավանության կատեգորիան պահանջում է առնվազն մեկ ակտիվ փուլ:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.constraint,message:a1_suite_approvals.constraint_a1_approval_answer_request_field_unique
 msgid "An approval request can contain only one answer for each category field."
 msgstr "Հավանության հայտը կարող է պարունակել յուրաքանչյուր դաշտի համար միայն մեկ պատասխան:"
@@ -265,14 +265,14 @@ msgstr "Հավանության հայտը կարող է պարունակել յ�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "An approver cannot delegate to the same user."
 msgstr "Հավանություն տվողը չի կարող փոխանցել նույն օգտատիրողին:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__answer_ids
 msgid "Answer"
 msgstr "Պատասխան"
@@ -280,56 +280,56 @@ msgstr "Պատասխան"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Answers can be added only to draft approval requests."
 msgstr "Պատասխանները կարելի է ավելացնել միայն հաստատման հայտի սևագրին։"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:a1_suite_approvals.action_a1_approval_categories
 msgid "Approval Categories"
 msgstr "Համաձայնեցման կատեգորիաներ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_category_form
 msgid "Approval Category"
 msgstr "Համաձայնեցման կատեգորիա"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_delegation_form
 msgid "Approval Delegation"
 msgstr "Հաստատման լիազորում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:res.groups,name:a1_suite_approvals.group_a1_approval_manager
 msgid "Approval Manager"
 msgstr "Համաձայնեցման ղեկավար"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:res.groups,name:a1_suite_approvals.group_a1_approval_owner
 msgid "Approval Owner"
 msgstr "Հաստատման սեփականատեր"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:res.groups,name:a1_suite_approvals.group_a1_approval_user
 msgid "Approval Requester"
 msgstr "Հաստատման հայտատու"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:res.groups,name:a1_suite_approvals.group_a1_approval_reviewer
 msgid "Approval Reviewer"
 msgstr "Հաստատման վերանայող"
@@ -337,7 +337,7 @@ msgstr "Հաստատման վերանայող"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Approval answers must belong to the selected category."
 msgstr "Համաձայնեցման պատասխանները պետք է վերաբերեն ընտրված կատեգորիային:"
@@ -345,7 +345,7 @@ msgstr "Համաձայնեցման պատասխանները պետք է վերա
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Approval audit events are created only by governed actions."
 msgstr "Համաձայնեցման աուդիտի գործողությունները ստեղծվում են միայն կարգավորվող քայլերի ժամանակ:"
@@ -353,7 +353,7 @@ msgstr "Համաձայնեցման աուդիտի գործողություննե
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Approval audit events are immutable."
 msgstr "Համաձայնեցման աուդիտի գործողությունները անփոփոխ են:"
@@ -361,7 +361,7 @@ msgstr "Համաձայնեցման աուդիտի գործողություննե
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Approval audit events cannot be deleted."
 msgstr "Համաձայնեցման աուդիտի գործողությունները չեն կարող ջնջվել:"
@@ -369,7 +369,7 @@ msgstr "Համաձայնեցման աուդիտի գործողություննե
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Approval evidence cannot be empty."
 msgstr "Համաձայնեցման հաստատումը չպետք է դատարկ լինի:"
@@ -377,7 +377,7 @@ msgstr "Համաձայնեցման հաստատումը չպետք է դատար
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Approval evidence exceeds the 10 MiB per-file limit."
 msgstr "Հաստատման ապացույցը գերազանցում է յուրաքանչյուր ֆայլի համար սահմանված 10 ՄիԲ սահմանաչափը։"
@@ -385,14 +385,14 @@ msgstr "Հաստատման ապացույցը գերազանցում է յուր
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Approval evidence is not valid base64 data."
 msgstr "Հաստատման ապացույցը վավեր base64 տվյալ չէ։"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.constraint,message:a1_suite_approvals.constraint_a1_approval_category_field_category_field_code_unique
 msgid "Approval field codes must be unique within a category."
 msgstr "Հաստատման դաշտի կոդերը պետք է լինեն եզակի՝ մեկ կատեգորիայի շրջանակներում:"
@@ -400,7 +400,7 @@ msgstr "Հաստատման դաշտի կոդերը պետք է լինեն եզա
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Approval request access is required."
 msgstr "Անհրաժեշտ է հաստատման հարցման մուտքի իրավունք:"
@@ -408,238 +408,238 @@ msgstr "Անհրաժեշտ է հաստատման հարցման մուտքի ի�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Approval step %s has no active internal reviewer for this company."
 msgstr "Հաստատման փուլը %s չունի այս ընկերության համար ակտիվ ներքին վերանայող:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.constraint,message:a1_suite_approvals.constraint_a1_approval_category_step_category_sequence_unique
 msgid "Approval step sequences must be unique within a category."
 msgstr "Հաստատման փուլերի հաջորդականությունները պետք է լինեն եզակի՝ մեկ կատեգորիայի շրջանակներում:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_category_form
 msgid "Approval steps"
 msgstr "Հաստատման փուլեր"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
 msgid "Approval trail"
 msgstr "Հաստատման հետագիծ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:a1_suite_approvals.menu_a1_approvals_root
 msgid "Approvals"
 msgstr "Հաստատումներ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_audit_event__event_type__approved model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__state__approved model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_search
 msgid "Approved"
 msgstr "Հաստատված"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__approved_at
 msgid "Approved At"
 msgstr "Հաստատման ամսաթիվ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__approved_by
 msgid "Approved By"
 msgstr "Հաստատող"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_attachment_count
 msgid "Attachment Count"
 msgstr "Կցորդների քանակ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__audit_event_ids
 msgid "Audit Event"
 msgstr "Աուդիտային իրադարձություն"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:a1.approval.category.field,name:a1_suite_approvals.category_general_field_justification
 msgid "Business justification"
 msgstr "Բիզնես հիմնավորում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__byte_size
 msgid "Byte Size"
 msgstr "Օգտագործված ծավալ (բայթ)"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__can_review
 msgid "Can Review"
 msgstr "Կարող է վերանայել"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
 msgid "Cancel"
 msgstr "Չեղարկել"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_audit_event__event_type__cancelled model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__state__cancelled
 msgid "Cancelled"
 msgstr "Չեղարկված"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:a1_suite_approvals.menu_a1_approval_categories
 msgid "Categories"
 msgstr "Կատեգորիաներ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__category_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__category_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__category_id model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_search
 msgid "Category"
 msgstr "Կատեգորիա"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__code model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__code
 msgid "Code"
 msgstr "Կոդ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__comment
 msgid "Comment"
 msgstr "Մեկնաբանություն"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__company_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__company_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__company_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__company_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__company_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__company_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__company_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__company_id model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_search
 msgid "Company"
 msgstr "Ընկերություն"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:a1_suite_approvals.menu_a1_approval_configuration
 msgid "Configuration"
 msgstr "Կարգավորումներ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__content_hash model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__content_hash
 msgid "Content Hash"
 msgstr "Բովանդակության հեշ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
 msgid "Create revision"
 msgstr "Ստեղծել վերանայում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__create_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__create_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__create_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__create_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__create_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__create_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__create_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__create_uid
 msgid "Created by"
 msgstr "Ստեղծող"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__create_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__create_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__create_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__create_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__create_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__create_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__create_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__create_date
 msgid "Created on"
 msgstr "Ստեղծման ամսաթիվ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__currency_id
 msgid "Currency"
 msgstr "Արժույթ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__data
 msgid "Data"
 msgstr "Տվյալներ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_category_field__value_type__date
 msgid "Date"
 msgstr "Ամսաթիվ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
 msgid "Decision requested, business context, constraints, and expected outcome"
 msgstr "Հաստատման խնդիր, բիզնես համատեքստ, սահմանափակումներ և սպասվող արդյունք"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__default_due_days
 msgid "Default Due Days"
 msgstr "Լռելյայն վերջնաժամկետ (օր)"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.constraint,message:a1_suite_approvals.constraint_a1_approval_category_default_due_days_nonnegative
 msgid "Default due days cannot be negative."
 msgstr "Լռելյայն վերջնաժամկետի օրերի քանակը չի կարող բացասական լինել։"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__delegate_id
 msgid "Delegate"
 msgstr "Դելեգատ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__delegate_user_ids
 msgid "Delegate User"
 msgstr "Դելեգատ օգտատեր"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__delegation_id
 msgid "Delegation"
 msgstr "Դելեգացում"
@@ -647,7 +647,7 @@ msgstr "Դելեգացում"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Delegation end date cannot precede its start date."
 msgstr "Դելեգացման ավարտի ամսաթիվը չպետք է նախորդի սկզբնական ամսաթվին:"
@@ -655,63 +655,63 @@ msgstr "Դելեգացման ավարտի ամսաթիվը չպետք է նախ�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Delegation users must be internal users of the selected company."
 msgstr "Դելեգացման օգտատերները պետք է լինեն ընտրված ձեռնարկության ներքին օգտատերեր:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:a1_suite_approvals.action_a1_approval_delegations model:ir.ui.menu,name:a1_suite_approvals.menu_a1_approval_delegations
 msgid "Delegations"
 msgstr "Լիազորումներ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__description
 msgid "Description"
 msgstr "Նկարագրություն"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__display_name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__display_name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__display_name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__display_name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__display_name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__display_name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__display_name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__display_value
 msgid "Display Value"
 msgstr "Ցուցադրվող արժեք"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__state__draft
 msgid "Draft"
 msgstr "Սևագիր"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__due_date
 msgid "Due Date"
 msgstr "Վճարման վերջնաժամկետ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__event_at
 msgid "Event At"
 msgstr "Իրադարձության ժամանակ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__event_type
 msgid "Event Type"
 msgstr "Իրադարձության տեսակ"
@@ -719,14 +719,14 @@ msgstr "Իրադարձության տեսակ"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Every member of approval group %(group)s must also hold the %(role)s privilege."
 msgstr "Հավանության խմբի %(group)s յուրաքանչյուր անդամ նաև պետք է ունենա %(role)s իրավունք:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__evidence_ids model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
 msgid "Evidence"
 msgstr "Ապացույց"
@@ -734,7 +734,7 @@ msgstr "Ապացույց"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Evidence can be added only to draft approval requests."
 msgstr "Ապացույց կարելի է ավելացնել միայն նախագծային հավանության հայտերին:"
@@ -742,14 +742,14 @@ msgstr "Ապացույց կարելի է ավելացնել միայն նախա�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Exactly one final-owner step is required and it must be the last active step."
 msgstr "Պահանջվում է ճիշտ մեկ վերջնական սեփականատիրոջ քայլ, որը պետք է լինի վերջին ակտիվ քայլը:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__exclusive
 msgid "Exclusive"
 msgstr "Բացառական"
@@ -757,266 +757,266 @@ msgstr "Բացառական"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Exclusive approval steps require a different actor."
 msgstr "Բացառիկ հավանության քայլերը պահանջում են տարբեր դերակատար:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__field_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__field_ids
 msgid "Field"
 msgstr "Դաշտ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__final_owner
 msgid "Final Owner"
 msgstr "Վերջնական սեփականատեր"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_follower_ids
 msgid "Followers"
 msgstr "Հետևորդներ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Հետևորդներ (գործընկերներ)"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Font Awesome նշան, օրինակ՝ fa-tasks"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:a1.approval.category,name:a1_suite_approvals.category_general_request
 msgid "General governed request"
 msgstr "Ընդհանուր կառավարվող հայտ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
 msgid "Governed Approval Request"
 msgstr "Կառավարվող հաստատման հայտ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:res.groups.privilege,name:a1_suite_approvals.privilege_a1_approvals
 msgid "Governed Approvals"
 msgstr "Կառավարվող հաստատումներ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.module.category,description:a1_suite_approvals.module_category_a1_approvals
 msgid "Governed operational requests and approval evidence."
 msgstr "Կառավարվող օպերացիոն հայտեր և հաստատման ապացույցներ:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__has_comment
 msgid "Has Comment"
 msgstr "Ունի մեկնաբանություն"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__has_message
 msgid "Has Message"
 msgstr "Առկա է հաղորդագրություն"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__hide_reviews
 msgid "Hide Reviews"
 msgstr "Թաքցնել վերանայումները"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__priority__1
 msgid "High"
 msgstr "Բարձր"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_exception_icon
 msgid "Icon"
 msgstr "Իլյուստրացիա"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "Իլյուստրացիա, որը ցույց է տալիս բացառության գործողություն:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "Նշված լինելու դեպքում նոր հաղորդագրությունները պահանջում են ձեր ուշադրությունը։"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__message_has_error model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Նշված լինելու դեպքում որոշ հաղորդագրությունների առաքման ժամանակ սխալ է առաջացել։"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__has_comment
 msgid "If set, Allow the reviewer to leave a comment on the review."
 msgstr "Եթե նշված է, թույլատրում է վերանայողին մեկնաբանություն թողնել վերանայման ընթացքում:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
 msgid "Immutable audit"
 msgstr "Անփոփոխ աուդիտ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
 msgid "Integrity"
 msgstr "Ամբողջականություն"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_is_follower
 msgid "Is Follower"
 msgstr "Հետևորդ է"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__is_overdue
 msgid "Is Overdue"
 msgstr "Գերազանցում է ժամկետը"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__write_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__write_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__write_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__write_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__write_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__write_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__write_uid model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__write_uid
 msgid "Last Updated by"
 msgstr "Վերջին թարմացնող"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__write_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__write_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__write_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__write_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__write_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__write_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__write_date model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__write_date
 msgid "Last Updated on"
 msgstr "Վերջին թարմացման ամսաթիվ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_has_error
 msgid "Message Delivery error"
 msgstr "Հաղորդագրության առաքման սխալ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_ids
 msgid "Messages"
 msgstr "Հաղորդագրություններ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__mimetype
 msgid "Mimetype"
 msgstr "MIME տեսակ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "Իմ գործունեության ժամկետը"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:a1_suite_approvals.action_a1_approval_my_reviews model:ir.ui.menu,name:a1_suite_approvals.menu_a1_approval_my_reviews
 msgid "My Approvals"
 msgstr "Իմ հաստատումները"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:a1_suite_approvals.action_a1_approval_my_requests model:ir.ui.menu,name:a1_suite_approvals.menu_a1_approval_my_requests
 msgid "My Requests"
 msgstr "Իմ հայտերը"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__name model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__name
 msgid "Name"
 msgstr "Անվանում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__need_validation
 msgid "Need Validation"
 msgstr "Պահանջում է վավերացում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "Հաջորդ գործունեության վերջնաժամկետ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_summary
 msgid "Next Activity Summary"
 msgstr "Հաջորդ գործունեության ամփոփում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_type_id
 msgid "Next Activity Type"
 msgstr "Հաջորդ գործունեության տեսակ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__next_review
 msgid "Next Review"
 msgstr "Հաջորդ վերանայում"
@@ -1024,7 +1024,7 @@ msgstr "Հաջորդ վերանայում"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "No"
 msgstr "Ոչ"
@@ -1032,7 +1032,7 @@ msgstr "Ոչ"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/tier_review.py:0
 msgid "No active delegation authorizes this approval decision."
 msgstr "Ակտիվ ներկայացուցչությունը չի թույլատրում այս հաստատման որոշումը։"
@@ -1040,49 +1040,49 @@ msgstr "Ակտիվ ներկայացուցչությունը չի թույլատ�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "No current approval step is assigned to you."
 msgstr "Ձեզ համար ներկայումս հաստատման քայլ չի վերագրված։"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__priority__0
 msgid "Normal"
 msgstr "Սովորական"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_category_field__value_type__number
 msgid "Number"
 msgstr "Համար"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Գործողությունների քանակ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_has_error_counter
 msgid "Number of errors"
 msgstr "Սխալների քանակ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "Գործողություն պահանջող հաղորդագրությունների քանակ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "Առաքման սխալով հաղորդագրությունների քանակ"
@@ -1090,7 +1090,7 @@ msgstr "Առաքման սխալով հաղորդագրությունների ք�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Only a draft approval request can be submitted."
 msgstr "Ներկայացնել կարելի է միայն հաստատման հայտի սևագիրը։"
@@ -1098,7 +1098,7 @@ msgstr "Ներկայացնել կարելի է միայն հաստատման հ�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Only an approval manager may administer delegations."
 msgstr "Ներկայացուցչությունները կարող են կառավարել միայն հաստատման ղեկավարը։"
@@ -1106,7 +1106,7 @@ msgstr "Ներկայացուցչությունները կարող են կառա�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Only draft approval requests can be deleted."
 msgstr "Կարելի է ջնջել միայն նախագծային հաստատման դիմումները։"
@@ -1114,7 +1114,7 @@ msgstr "Կարելի է ջնջել միայն նախագծային հաստատ�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Only draft or submitted approval requests can be cancelled."
 msgstr "Կարելի է չեղյալ համարել միայն նախագծային կամ ներկայացված հաստատման դիմումները։"
@@ -1122,7 +1122,7 @@ msgstr "Կարելի է չեղյալ համարել միայն նախագծայ�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Only the requester or an approval manager may cancel the request."
 msgstr "Դիմումը կարող են չեղյալ համարել միայն դիմորդը կամ հաստատման ղեկավարը։"
@@ -1130,7 +1130,7 @@ msgstr "Դիմումը կարող են չեղյալ համարել միայն դ
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Only the requester or an approval manager may create a revision."
 msgstr "Վերանայում կարող է ստեղծել միայն դիմորդը կամ հաստատման ղեկավարը։"
@@ -1138,287 +1138,287 @@ msgstr "Վերանայում կարող է ստեղծել միայն դիմոր�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Only the requester or an approval manager may delete a draft."
 msgstr "Կարելի է ջնջել միայն նախագծային տարբերակը՝ դիմորդի կամ հաստատման ղեկավարի կողմից։"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_search
 msgid "Overdue"
 msgstr "Ժամկետանց"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__owner_group_id
 msgid "Owner Group"
 msgstr "Սեփականատիրոջ խումբ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:a1.approval.category.step,name:a1_suite_approvals.category_general_step_owner
 msgid "Owner decision"
 msgstr "Սեփականատիրոջ որոշում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__parent_request_id
 msgid "Parent Request"
 msgstr "Գլխավոր հայտ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__policy_hash model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__policy_hash
 msgid "Policy Hash"
 msgstr "Քաղաքականության հեշ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__principal_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__principal_id
 msgid "Principal"
 msgstr "Հիմնական անձ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__priority
 msgid "Priority"
 msgstr "Առաջնահերթություն"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__reason
 msgid "Reason"
 msgstr "Պատճառ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__reference
 msgid "Reference"
 msgstr "Հղում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_audit_event__event_type__rejected model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__state__rejected
 msgid "Rejected"
 msgstr "Մերժված"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__rejected_at
 msgid "Rejected At"
 msgstr "Մերժման ամսաթիվը"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__rejected_by
 msgid "Rejected By"
 msgstr "Մերժողը"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__rejected_message
 msgid "Rejected Message"
 msgstr "Մերժման հաղորդագրություն"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__request_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__request_id model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__request_id
 msgid "Request"
 msgstr "Հայտ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_category_form model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
 msgid "Request fields"
 msgstr "Հայտի դաշտեր"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
 msgid "Request title"
 msgstr "Հայտի վերնագիր"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__requester_id model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_search
 msgid "Requester"
 msgstr "Հայտ ներկայացրած անձ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__requester_group_id
 msgid "Requester Group"
 msgstr "Հայտ ներկայացրածների խումբ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__required
 msgid "Required"
 msgstr "Անհրաժեշտ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__activity_user_id
 msgid "Responsible User"
 msgstr "Պատասխանատու օգտատեր"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_audit_event__review_id
 msgid "Review"
 msgstr "Գնահատում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__reviewer_group_id
 msgid "Reviewer Group"
 msgstr "Գնահատողների խումբ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__reviewer_user_ids
 msgid "Reviewer User"
 msgstr "Գնահատող օգտատեր"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__reviewer_ids
 msgid "Reviewers"
 msgstr "Վերանայողներ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__revision_ids
 msgid "Revision"
 msgstr "Վերանայում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__revision_no
 msgid "Revision No"
 msgstr "Վերանայման համարը"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_audit_event__event_type__revision_created
 msgid "Revision created"
 msgstr "Վերանայումը ստեղծված է"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "SMS-ի առաքման սխալ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__sequence model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__sequence model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__sequence
 msgid "Sequence"
 msgstr "Հաջորդականություն"
 
 #. module: a1_suite_approvals
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__sha256
 msgid "Sha256"
 msgstr "Sha256"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_tier_review__a1_snapshot_principal_ids
 msgid "Snapshot principals"
 msgstr "Գրանցված հիմնական պատասխանատուներ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__state model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_search
 msgid "State"
 msgstr "Կարգավիճակ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__activity_state
 msgid "Status based on activities\nOverdue: Due date is already passed\nToday: Activity date is today\nPlanned: Future activities."
 msgstr "Կարգավիճակը՝ ըստ գործունեության\nԲաց է. վերջնաժամկետն անցած է\nԱյսօր. գործունեության ամսաթիվը այսօր է\nՆախատեսված. ապագա գործունեություն:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category__step_ids
 msgid "Step"
 msgstr "Քայլ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_audit_event__event_type__step_approved
 msgid "Step approved"
 msgstr "Քայլը հաստատվել է"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_audit_event__event_type__step_rejected
 msgid "Step rejected"
 msgstr "Քայլը մերժվել է"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_form
 msgid "Submit"
 msgstr "Ներկայացնել"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_audit_event__event_type__submitted model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__state__submitted
 msgid "Submitted"
 msgstr "Ներկայացված"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__submitted_at
 msgid "Submitted At"
 msgstr "Ներկայացման ամսաթիվը"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__submitted_by
 msgid "Submitted By"
 msgstr "Ներկայացրել է"
@@ -1426,7 +1426,7 @@ msgstr "Ներկայացրել է"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Submitted approval answers are immutable."
 msgstr "Հաստատման ներկայացված պատասխանները փոփոխության չեն ենթարկվում:"
@@ -1434,7 +1434,7 @@ msgstr "Հաստատման ներկայացված պատասխանները փո�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Submitted approval content no longer matches its evidence hash."
 msgstr "Ներկայացված հաստատման բովանդակությունն այլևս չի համապատասխանում ապացույցի հեշին։"
@@ -1442,7 +1442,7 @@ msgstr "Ներկայացված հաստատման բովանդակություն
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Submitted approval evidence cannot be deleted."
 msgstr "Հաստատման ներկայացված ապացույցը չի կարող ջնջվել:"
@@ -1450,7 +1450,7 @@ msgstr "Հաստատման ներկայացված ապացույցը չի կար
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Submitted approval evidence is immutable."
 msgstr "Հաստատման ներկայացված ապացույցները փոփոխության չեն ենթարկվում:"
@@ -1458,28 +1458,28 @@ msgstr "Հաստատման ներկայացված ապացույցները փո�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Submitted approval requests are immutable."
 msgstr "Հաստատման ներկայացված հայտերը փոփոխության չեն ենթարկվում:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_category_field__value_type__text
 msgid "Text"
 msgstr "Տեքստ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_category_step__exclusive
 msgid "The actor cannot decide another exclusive step on the same request."
 msgstr "Գործող անձը չի կարող որոշում կայացնել նույն հայտի այլ բացառական քայլի վերաբերյալ:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.constraint,message:a1_suite_approvals.constraint_a1_approval_category_code_company_unique
 msgid "The approval category code must be unique for the company."
 msgstr "Հաստատման կատեգորիայի կոդը պետք է եզակի լինի ընկերության համար։"
@@ -1487,7 +1487,7 @@ msgstr "Հաստատման կատեգորիայի կոդը պետք է եզակ�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "The approval category must belong to the request company."
 msgstr "Ընդունման կատեգորիան պետք է պատկանի դիմում կատրող ընկերությանը:"
@@ -1495,7 +1495,7 @@ msgstr "Ընդունման կատեգորիան պետք է պատկանի դի�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "The approval field is required: %s"
 msgstr "Պարտադիր է նշել ընդունման դաշտը: %s"
@@ -1503,7 +1503,7 @@ msgstr "Պարտադիր է նշել ընդունման դաշտը: %s"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "The approval policy changed; create and submit a revision."
 msgstr "Հաստատման քաղաքականությունը փոխվել է․ ստեղծեք և ներկայացրեք նոր վերանայում։"
@@ -1511,7 +1511,7 @@ msgstr "Հաստատման քաղաքականությունը փոխվել է․
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "The approval policy produced no review steps."
 msgstr "Հաստատման քաղաքականությունը վերանայման որևէ քայլ չի ստեղծել։"
@@ -1519,7 +1519,7 @@ msgstr "Հաստատման քաղաքականությունը վերանայմա
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "The approval policy step is missing or ambiguous."
 msgstr "Հաստատման քաղաքականության քայլը բացակայում է կամ միանշանակ չէ։"
@@ -1527,7 +1527,7 @@ msgstr "Հաստատման քաղաքականության քայլը բացակ�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "The approval request is missing field: %s"
 msgstr "Հաստատման հայտում բացակայում է դաշտը՝ %s"
@@ -1535,7 +1535,7 @@ msgstr "Հաստատման հայտում բացակայում է դաշտը՝ %
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "The final owner approval is missing."
 msgstr "Վերջնական սեփականատիրոջ հաստատումը բացակայում է:"
@@ -1543,7 +1543,7 @@ msgstr "Վերջնական սեփականատիրոջ հաստատումը բա�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "The final-owner step must use the category owner group."
 msgstr "Վերջնական սեփականատիրոջ փուլը պետք է օգտագործի կատեգորիայի սեփականատերերի խումբը:"
@@ -1551,7 +1551,7 @@ msgstr "Վերջնական սեփականատիրոջ փուլը պետք է օ�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "The requester is not authorized for this approval category."
 msgstr "Դիմողը լիազորված չէ այս ընդունման կատեգորիայի համար:"
@@ -1559,7 +1559,7 @@ msgstr "Դիմողը լիազորված չէ այս ընդունման կատե�
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "The selected approval category is inactive."
 msgstr "Ընտրված հաստատման կատեգորիան ակտիվ չէ։"
@@ -1567,35 +1567,35 @@ msgstr "Ընտրված հաստատման կատեգորիան ակտիվ չէ։
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/tier_review.py:0
 msgid "This reviewer has more than one active delegation for the step; select the principal explicitly."
 msgstr "Այս վերանայողն ունի մեկից ավելի ակտիվ դելեգացում փուլի համար; հստակեցրեք գլխավորին:"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_step__tier_definition_id
 msgid "Tier Definition"
 msgstr "Քայլի սահմանում"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__to_validate_message
 msgid "To Validate Message"
 msgstr "Վավերացման հաղորդագրություն"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "Գրառման բացառության գործողության տեսակը։"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_request__priority__2
 msgid "Urgent"
 msgstr "Հրատապ"
@@ -1603,98 +1603,98 @@ msgstr "Հրատապ"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Use the governed approval workflow to change state."
 msgstr "Կարգավիճակը փոխելու համար օգտագործեք հաստատման կառավարվող գործընթացը։"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__valid_from
 msgid "Valid From"
 msgstr "Վավեր է սկսած"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_delegation__valid_until
 msgid "Valid Until"
 msgstr "Գործողության ժամկետը մինչև"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__validated_message
 msgid "Validated Message"
 msgstr "Հաստատված հաղորդագրություն"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__validation_status
 msgid "Validation Status"
 msgstr "Վավերացման կարգավիճակ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__review_ids
 msgid "Validations"
 msgstr "Վավերացումներ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__value_boolean
 msgid "Value Boolean"
 msgstr "Տրամաբանական արժեք"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__value_date
 msgid "Value Date"
 msgstr "Արժեքավորման ամսաթիվ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__value_number
 msgid "Value Number"
 msgstr "Արժեքի թիվ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__value_text
 msgid "Value Text"
 msgstr "Արժեքի տեքստ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_answer__value_type model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_category_field__value_type
 msgid "Value Type"
 msgstr "Արժեքի տեսակ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_approvals.view_a1_approval_request_search
 msgid "Waiting for me"
 msgstr "Սպասում է իմ որոշմանը"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_request__website_message_ids
 msgid "Website Messages"
 msgstr "Կայքի հաղորդագրություններ"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_approvals.field_a1_approval_request__website_message_ids
 msgid "Website communication history"
 msgstr "Կայքի հաղորդակցության պատմություն"
@@ -1702,14 +1702,14 @@ msgstr "Կայքի հաղորդակցության պատմություն"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/approval.py:0
 msgid "Yes"
 msgstr "Այո"
 
 #. module: a1_suite_approvals
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_approvals.selection__a1_approval_category_field__value_type__boolean
 msgid "Yes/No"
 msgstr "Այո/Ոչ"
@@ -1717,7 +1717,7 @@ msgstr "Այո/Ոչ"
 #. module: a1_suite_approvals
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_approvals/models/tier_review.py:0
 msgid "You are not assigned to this approval step."
 msgstr "Դուք նշանակված չեք այս հաստատման փուլին:"

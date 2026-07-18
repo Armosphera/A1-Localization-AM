@@ -9,74 +9,74 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: a1_armsoft_import\n"
-"X-A1-Source-POT-SHA256: abff595446de128f3409159b50097ea38c681aa6f485d5b3cb128fb18b43cff1\n"
+"X-A1-Source-POT-SHA256: 79c566488b8965a6c4b3b75bdd20d6ccbc3e354a3d165237b863de06cc0d78e8\n"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_batch
 msgid "A1 Armsoft Daily Journal Import Batch"
 msgstr "A1 Armsoft օրական մատյանի ներմուծման փաթեթ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_error
 msgid "A1 Armsoft Import Error"
 msgstr "A1 Armsoft ներմուծման սխալ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_mapping
 msgid "A1 Armsoft Import Mapping"
 msgstr "A1 Armsoft ներմուծման համապատասխանեցում"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_line_raw
 msgid "A1 Armsoft Raw Import Line"
 msgstr "A1 Armsoft ներմուծման չմշակված տող"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_wizard
 msgid "A1 Daily Journal File Import Wizard"
 msgstr "A1 օրական մատյանի ֆայլի ներմուծման օգնական"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__account_credit
 msgid "Account Credit"
 msgstr "Կրեդիտային հաշիվ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__account_debit
 msgid "Account Debit"
 msgstr "Դեբետային հաշիվ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__accounting_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__accounting_date
 msgid "Accounting Date"
 msgstr "Հաշվապահական ամսաթիվ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_needaction
 msgid "Action Needed"
 msgstr "Գործողություն է պահանջվում"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__active
 msgid "Active"
 msgstr "Ակտիվ"
@@ -84,35 +84,35 @@ msgstr "Ակտիվ"
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "All lines must have debit and credit account codes before validation."
 msgstr "Վավերացումից առաջ բոլոր տողերում պետք է նշված լինեն դեբետային և կրեդիտային հաշիվների կոդերը։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__source_system__armsoft model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__source_system__armsoft
 msgid "Armenian Software / Armsoft"
 msgstr "Հայկական ծրագրեր / Armsoft"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_attachment_count
 msgid "Attachment Count"
 msgstr "Կցորդների քանակ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__auto
 msgid "Auto-detect"
 msgstr "Ինքնաշխատ հայտնաբերում"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__batch_id model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__batch_id
 msgid "Batch"
 msgstr "Փաթեթ"
@@ -120,7 +120,7 @@ msgstr "Փաթեթ"
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "Batch quarantined"
 msgstr "Փաթեթը մեկուսացվեց"
@@ -128,20 +128,20 @@ msgstr "Փաթեթը մեկուսացվեց"
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "Batch validated"
 msgstr "Փաթեթը վավերացվեց"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_error__severity__blocking
 msgid "Blocking"
 msgstr "Արգելափակող"
 
 #. module: a1_armsoft_import
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__csv
 msgid "CSV"
@@ -149,7 +149,7 @@ msgstr "CSV"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_import_wizard_form
 msgid "Cancel"
 msgstr "Չեղարկել"
@@ -157,91 +157,91 @@ msgstr "Չեղարկել"
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "Cannot validate an empty import batch."
 msgstr "Դատարկ ներմուծման փաթեթը հնարավոր չէ վավերացնել։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__company_id model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__company_id
 msgid "Company"
 msgstr "Ընկերություն"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__cost_center
 msgid "Cost Center"
 msgstr "Ծախսերի կենտրոն"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__create_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__create_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__create_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__create_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__create_uid
 msgid "Created by"
 msgstr "Ստեղծող"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__create_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__create_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__create_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__create_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__create_date
 msgid "Created on"
 msgstr "Ստեղծման ամսաթիվ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__credit_amount
 msgid "Credit Amount"
 msgstr "Կրեդիտային գումար"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__credit_total
 msgid "Credit Total"
 msgstr "Կրեդիտի հանրագումար"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__company_currency_id model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__currency_id
 msgid "Currency"
 msgstr "Արժույթ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
 msgid "Daily Journal Import Batch"
 msgstr "Օրական մատյանի ներմուծման փաթեթ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_tree
 msgid "Daily Journal Import Batches"
 msgstr "Օրական մատյանի ներմուծման փաթեթներ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:a1_armsoft_import.a1_armsoft_batch_action model:ir.ui.menu,name:a1_armsoft_import.a1_armsoft_import_menu
 msgid "Daily Journal Imports"
 msgstr "Օրական մատյանի ներմուծումներ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__debit_amount
 msgid "Debit Amount"
 msgstr "Դեբետային գումար"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__debit_total
 msgid "Debit Total"
 msgstr "Դեբետի հանրագումար"
@@ -249,168 +249,168 @@ msgstr "Դեբետի հանրագումար"
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "Debit total does not equal credit total."
 msgstr "Դեբետի հանրագումարը չի հավասարվում կրեդիտի հանրագումարին։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__department
 msgid "Department"
 msgstr "Բաժին"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__display_name model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__display_name model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__display_name model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__display_name model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__document_date
 msgid "Document Date"
 msgstr "Փաստաթղթի ամսաթիվ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__document_no
 msgid "Document No"
 msgstr "Փաստաթղթի համար"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__draft
 msgid "Draft"
 msgstr "Սևագիր"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__error_ids
 msgid "Error"
 msgstr "Սխալ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
 msgid "Errors"
 msgstr "Սխալներ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__file_data
 msgid "File Data"
 msgstr "Ֆայլի տվյալներ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__file_hash
 msgid "File Hash"
 msgstr "Ֆայլի հեշ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__file_name model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__file_name
 msgid "File Name"
 msgstr "Ֆայլի անվանում"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_follower_ids
 msgid "Followers"
 msgstr "Հետևորդներ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Հետևորդներ (գործընկերներ)"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__fx_rate
 msgid "Fx Rate"
 msgstr "Փոխարժեք"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__has_message
 msgid "Has Message"
 msgstr "Առկա է հաղորդագրություն"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__id model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__id model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__id model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__id model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "Նշված լինելու դեպքում նոր հաղորդագրությունները պահանջում են ձեր ուշադրությունը։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Նշված լինելու դեպքում որոշ հաղորդագրությունների առաքման ժամանակ սխալ է առաջացել։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__import_date
 msgid "Import Date"
 msgstr "Ներմուծման ամսաթիվ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
 msgid "Import to Reporting Ledger"
 msgstr "Ներմուծել հաշվետվական մատյան"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__imported
 msgid "Imported"
 msgstr "Ներմուծված"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__imported_by
 msgid "Imported By"
 msgstr "Ներմուծող"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_error__severity__info
 msgid "Info"
 msgstr "Տեղեկություն"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__input_format
 msgid "Input Format"
 msgstr "Մուտքային ձևաչափ"
@@ -418,133 +418,133 @@ msgstr "Մուտքային ձևաչափ"
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
 msgid "Invalid document date: %(date)s"
 msgstr "Փաստաթղթի ամսաթիվն անվավեր է՝ %(date)s"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_is_follower
 msgid "Is Follower"
 msgstr "Հետևորդ է"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__journal_code
 msgid "Journal Code"
 msgstr "Մատյանի կոդ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__write_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__write_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__write_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__write_uid model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__write_uid
 msgid "Last Updated by"
 msgstr "Վերջին թարմացնող"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__write_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__write_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__write_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__write_date model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__write_date
 msgid "Last Updated on"
 msgstr "Վերջին թարմացման ամսաթիվ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__source_system__legacy_erp model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__source_system__legacy_erp
 msgid "Legacy ERP/CRM"
 msgstr "Ժառանգական ERP/CRM"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__line_ids model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__line_id
 msgid "Line"
 msgstr "Տող"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__line_count
 msgid "Line Count"
 msgstr "Տողերի քանակ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
 msgid "Lines"
 msgstr "Տողեր"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__source_system__manual_fixture model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__source_system__manual_fixture
 msgid "Manual test fixture"
 msgstr "Ձեռքով փորձարկման նմուշ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__memo
 msgid "Memo"
 msgstr "Նկարագրություն"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__message
 msgid "Message"
 msgstr "Հաղորդագրություն"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_has_error
 msgid "Message Delivery error"
 msgstr "Հաղորդագրության առաքման սխալ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_ids
 msgid "Messages"
 msgstr "Հաղորդագրություններ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__notes
 msgid "Notes"
 msgstr "Նշումներ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Գործողությունների քանակ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__message_has_error_counter
 msgid "Number of errors"
 msgstr "Սխալների քանակ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "Գործողություն պահանջող հաղորդագրությունների քանակ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "Առաքման սխալով հաղորդագրությունների քանակ"
@@ -552,49 +552,49 @@ msgstr "Առաքման սխալով հաղորդագրությունների ք�
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "Only validated batches can be imported into reporting ledger."
 msgstr "Հաշվետվական մատյան կարելի է ներմուծել միայն վավերացված փաթեթներից։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__partner_code
 msgid "Partner Code"
 msgstr "Գործընկերոջ կոդ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__period model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__period
 msgid "Period"
 msgstr "Ժամանակաշրջան"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__project
 msgid "Project"
 msgstr "Նախագիծ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__quarantined
 msgid "Quarantined"
 msgstr "Մեկուսացված"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__raw_payload
 msgid "Raw Payload"
 msgstr "Չմշակված տվյալների փաթեթ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__reversed
 msgid "Reversed"
 msgstr "Հակադարձված"
@@ -602,77 +602,77 @@ msgstr "Հակադարձված"
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
 msgid "Row %(row)s missing required fields: %(fields)s"
 msgstr "%(row)s տողում բացակայում են պարտադիր դաշտերը՝ %(fields)s"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__severity
 msgid "Severity"
 msgstr "Լրջության աստիճան"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__source_field
 msgid "Source Field"
 msgstr "Աղբյուր դաշտ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__source_row_no
 msgid "Source Row No"
 msgstr "Աղբյուր տողի համար"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__source_system model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__source_system
 msgid "Source System"
 msgstr "Աղբյուր համակարգ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__file_data
 msgid "Source file"
 msgstr "Աղբյուր ֆայլ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:a1_armsoft_import.a1_armsoft_import_wizard_action model:ir.ui.menu,name:a1_armsoft_import.a1_armsoft_import_wizard_menu model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_import_wizard_form
 msgid "Stage Daily Journal File"
 msgstr "Նախապատրաստել օրական մատյանի ֆայլը"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_import_wizard_form
 msgid "Stage File"
 msgstr "Նախապատրաստել ֆայլը"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__status
 msgid "Status"
 msgstr "Կարգավիճակ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__strict_accounts
 msgid "Strict Accounts"
 msgstr "Հաշիվների խիստ ստուգում"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__target_field
 msgid "Target Field"
 msgstr "Նպատակային դաշտ"
@@ -680,7 +680,7 @@ msgstr "Նպատակային դաշտ"
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "The daily journal batch is ready for reporting-ledger import."
 msgstr "Օրական մատյանի փաթեթը պատրաստ է հաշվետվական մատյան ներմուծելու համար։"
@@ -688,14 +688,14 @@ msgstr "Օրական մատյանի փաթեթը պատրաստ է հաշվետ�
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
 msgid "The file contains no journal lines."
 msgstr "Ֆայլում մատյանի տողեր չկան։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.constraint,message:a1_armsoft_import.constraint_a1_armsoft_import_batch_file_hash_unique
 msgid "This file has already been imported or staged."
 msgstr "Այս ֆայլն արդեն ներմուծվել կամ նախապատրաստվել է։"
@@ -703,7 +703,7 @@ msgstr "Այս ֆայլն արդեն ներմուծվել կամ նախապատ�
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
 msgid "This file hash has already been staged/imported."
 msgstr "Այս հեշով ֆայլն արդեն նախապատրաստվել կամ ներմուծվել է։"
@@ -711,34 +711,34 @@ msgstr "Այս հեշով ֆայլն արդեն նախապատրաստվել կ�
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
 msgid "Unsupported import format: %(format)s"
 msgstr "Ներմուծման չաջակցվող ձևաչափ՝ %(format)s"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_batch_form
 msgid "Validate"
 msgstr "Վավերացնել"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__validated
 msgid "Validated"
 msgstr "Վավերացված"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_error__severity__warning
 msgid "Warning"
 msgstr "Նախազգուշացում"
 
 #. module: a1_armsoft_import
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__xlsx
 msgid "XLSX"
@@ -747,13 +747,13 @@ msgstr "XLSX"
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
 msgid "XLSX import requires the optional Python dependency openpyxl on the Odoo server."
 msgstr "XLSX ներմուծման համար Odoo սերվերում անհրաժեշտ է Python-ի կամընտիր openpyxl կախվածությունը։"
 
 #. module: a1_armsoft_import
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__xml
 msgid "XML"

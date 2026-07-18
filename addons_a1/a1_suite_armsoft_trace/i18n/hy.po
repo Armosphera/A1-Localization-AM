@@ -18,6 +18,14 @@ msgstr ""
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid ""
+"A request never stores credentials, changes the active profile, or activates"
+" synchronization."
+msgstr "Հարցումը երբեք չի պահպանում նույնականացման գաղտնի տվյալներ, չի փոխում գործող պրոֆիլը և չի ակտիվացնում համաժամացումը։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Account"
 msgstr "Հաշիվ"
 
@@ -55,6 +63,12 @@ msgstr "Armsoft հետագծման սեփականատեր"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Armsoft connection"
+msgstr "Armsoft-ի միացում"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
 #. odoo-python
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
@@ -76,8 +90,32 @@ msgstr "Armsoft հետագծման դիտումներ"
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Choose how A1 receives Armsoft data"
+msgstr "Ընտրեք, թե A1-ը ինչպես է ստանում Armsoft-ի տվյալները"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Code"
 msgstr "Կոդ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Configured"
+msgstr "Կարգավորված է"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Configured:"
+msgstr "Կարգավորված՝"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "Confirm the Armsoft connection-mode request."
+msgstr "Հաստատեք Armsoft-ի միացման ռեժիմի հարցումը։"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-python
@@ -88,8 +126,62 @@ msgstr "Հաստատեք Armsoft համաժամացման հարցումը։"
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Connection"
+msgstr "Միացում"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Connection-mode request already recorded"
+msgstr "Միացման ռեժիմի հարցումն արդեն գրանցված է"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Connection-mode request could not be recorded."
+msgstr "Չհաջողվեց գրանցել միացման ռեժիմի հարցումը։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Connection-mode request recorded"
+msgstr "Միացման ռեժիմի հարցումը գրանցված է"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Connection-mode requests require the owner-only local gateway."
+msgstr "Միացման ռեժիմի հարցումների համար պահանջվում է միայն սեփականատիրոջը հասանելի տեղային դարպասը։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Contract candidate"
+msgstr "Պայմանագրային թեկնածու"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Control candidate"
+msgstr "Վերահսկման թեկնածու"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Credit"
 msgstr "Կրեդիտ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Customer API certification and mirror reconciliation are required."
+msgstr "Պահանջվում են հաճախորդի API-ի հավաստագրում և հայելային շտեմարանի հաշտեցում։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Customer certification required"
+msgstr "Պահանջվում է հաճախորդի հավաստագրում"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
@@ -104,9 +196,27 @@ msgid "Debit"
 msgstr "Դեբետ"
 
 #. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Deleted"
+msgstr "Հեռացված"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Development candidate"
+msgstr "Մշակման թեկնածու"
+
+#. module: a1_suite_armsoft_trace
 #: model:ir.model.fields,field_description:a1_suite_armsoft_trace.field_res_users__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Disposition"
+msgstr "Դասակարգում"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
@@ -134,6 +244,12 @@ msgstr "Փաստաթղթեր և հաշիվներ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Dual-source certification and a reconciled projection are required."
+msgstr "Պահանջվում են երկաղբյուր հավաստագրում և հաշտեցված պրոյեկցիա։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Enter document number or source identity"
 msgstr "Մուտքագրեք փաստաթղթի համարը կամ աղբյուրի նույնականացուցիչը"
@@ -147,8 +263,20 @@ msgstr "Սկզբնաղբյուրի ճշգրիտ շղթա"
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Excluded from financial reporting"
+msgstr "Չի ներառվում ֆինանսական հաշվետվություններում"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Failed"
 msgstr "Չանցած"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "File import"
+msgstr "Ֆայլի ներմուծում"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
@@ -169,9 +297,21 @@ msgid "Gate"
 msgstr "Ստուգում"
 
 #. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Hybrid control"
+msgstr "Հիբրիդային վերահսկում"
+
+#. module: a1_suite_armsoft_trace
 #: model:ir.model.fields,field_description:a1_suite_armsoft_trace.field_res_users__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Implemented"
+msgstr "Իրականացված է"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
@@ -188,19 +328,15 @@ msgstr "Հաշվապահական մատյան"
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
-msgid "Payable balance reconciled"
-msgstr "Վճարման ենթակա մնացորդը համադրված է"
-
-#. module: a1_suite_armsoft_trace
-#. odoo-javascript
-#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Loading"
 msgstr "Բեռնվում է"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
-msgid "Matched by account, supplier, analytics and currency. No open-item allocation is inferred."
+msgid ""
+"Matched by account, supplier, analytics and currency. No open-item "
+"allocation is inferred."
 msgstr "Համադրումը կատարվել է ըստ հաշվի, մատակարարի, վերլուծականների և արժույթի։ Բաց դիրքերի բաշխում չի ենթադրվել։"
 
 #. module: a1_suite_armsoft_trace
@@ -212,8 +348,16 @@ msgstr "Հայելային պատճեն"
 #. module: a1_suite_armsoft_trace
 #. odoo-python
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
-msgid "More than one Armsoft document uses this number. Search by the exact source identity (fISN)."
+msgid ""
+"More than one Armsoft document uses this number. Search by the exact source "
+"identity (fISN)."
 msgstr "Այս համարը օգտագործվում է Armsoft-ի մեկից ավելի փաստաթղթերում։ Որոնեք աղբյուրի ճշգրիտ նույնականացուցիչով (fISN)։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "No configured mode detected"
+msgstr "Կարգավորված ռեժիմ չի հայտնաբերվել"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
@@ -230,8 +374,20 @@ msgstr "Մատակարարների կրեդիտորական մնացորդներ
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Not registered"
+msgstr "Չգրանցված"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Number"
 msgstr "Համար"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Online API"
+msgstr "Առցանց API"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
@@ -254,6 +410,24 @@ msgstr "Անցած"
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Payable balance reconciled"
+msgstr "Վճարման ենթակա մնացորդը համադրված է"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Pending owner-operator setup"
+msgstr "Սպասում է սեփականատեր-օպերատորի կարգավորմանը"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Private database mirror"
+msgstr "Տվյալների բազայի մասնավոր հայելային պատճեն"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Product or service"
 msgstr "Ապրանք կամ ծառայություն"
 
@@ -262,6 +436,12 @@ msgstr "Ապրանք կամ ծառայություն"
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Published"
 msgstr "Հրապարակված"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Pull approved datasets through the supported Armsoft API."
+msgstr "Ստանալ հաստատված տվյալների հավաքածուները Armsoft-ի աջակցվող API-ի միջոցով։"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
@@ -280,6 +460,12 @@ msgstr "Քանակ"
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Queue a read-only Armsoft synchronization now?"
 msgstr "Հերթագրե՞լ Armsoft-ի միայն ընթերցման համաժամացումը հիմա։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Read a private Armsoft database with a dedicated read-only principal."
+msgstr "Կարդալ Armsoft-ի մասնավոր տվյալների բազան՝ հատուկ միայն ընթերցման իրավասությամբ հաշվի միջոցով։"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
@@ -310,6 +496,30 @@ msgstr "Համադրման ստուգումներ"
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Refresh"
 msgstr "Թարմացնել"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Registered"
+msgstr "Գրանցված"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Request this Armsoft connection mode?"
+msgstr "Հարցո՞ւմ ուղարկել Armsoft-ի այս միացման ռեժիմի համար։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Request this mode"
+msgstr "Հարցում ուղարկել այս ռեժիմի համար"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Requested"
+msgstr "Հարցումն ուղարկված է"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
@@ -356,6 +566,12 @@ msgstr "Սկզբնաղբյուրի նույնականացուցիչ"
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
+msgid "Source status"
+msgstr "Աղբյուրի կարգավիճակ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Source table inventory"
 msgstr "Աղբյուրի աղյուսակների գույքագրում"
 
@@ -364,6 +580,12 @@ msgstr "Աղբյուրի աղյուսակների գույքագրում"
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Status"
 msgstr "Կարգավիճակ"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Status unavailable"
+msgstr "Վիճակը հասանելի չէ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
@@ -420,16 +642,16 @@ msgid "Table"
 msgstr "Աղյուսակ"
 
 #. module: a1_suite_armsoft_trace
-#. odoo-javascript
-#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
-msgid "Disposition"
-msgstr "Դասակարգում"
-
-#. module: a1_suite_armsoft_trace
 #. odoo-python
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
 msgid "The %(label)s is invalid."
 msgstr "%(label)s դաշտը անվավեր է։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-python
+#: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
+msgid "The requested Armsoft connection mode is invalid."
+msgstr "Armsoft-ի պահանջված միացման ռեժիմն անվավեր է։"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-python
@@ -492,9 +714,28 @@ msgid "Unmapped and quarantined records"
 msgstr "Չհամապատասխանեցված և կարանտինացված գրառումներ"
 
 #. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Upload or watch a certified Armsoft export."
+msgstr "Վերբեռնել կամ վերահսկել Armsoft-ի հավաստագրված արտահանումը։"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid ""
+"Use the online API with an independent database or export control snapshot."
+msgstr "Օգտագործել առցանց API-ն՝ տվյալների բազայի կամ արտահանման անկախ վերահսկիչ պատճենի հետ։"
+
+#. module: a1_suite_armsoft_trace
 #: model:ir.model,name:a1_suite_armsoft_trace.model_res_users
 msgid "User"
 msgstr "Օգտատեր"
+
+#. module: a1_suite_armsoft_trace
+#. odoo-javascript
+#: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
+msgid "Uses the separate certified file-import workflow."
+msgstr "Օգտագործում է հավաստագրված ֆայլերի ներմուծման առանձին աշխատանքային հոսքը։"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript

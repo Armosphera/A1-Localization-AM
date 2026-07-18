@@ -1,0 +1,479 @@
+#!/usr/bin/env python3
+"""Apply an exact, correction-free H2 receipt to Armenian overlay metadata."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts import build_translation_h2_packet as packet_builder
+from scripts import translation_h2_carryforward
+from scripts.exact_translation_graph import (
+    APPROVED_REVIEW_STATES,
+    PROVENANCE_PREFIX,
+    REVIEW_STATE_PREFIX,
+    load_unique_entries,
+    refresh_overlay_inventory,
+    sha256_file,
+    validate,
+    validate_translation,
+    write_overlay,
+)
+
+COMPLETION_PATH = Path("data/review/translation_h2_completion.json")
+OWNER_REVIEW_STATE = "owner_reviewed_reference"
+SHA256_RE = re.compile(r"[0-9a-f]{64}")
+
+
+class TranslationH2ApplicationError(ValueError):
+    """Raised when H2 approval cannot be applied without ambiguity."""
+
+
+def _require(condition: bool, message: str) -> None:
+    if not condition:
+        raise TranslationH2ApplicationError(message)
+
+
+def _strict_json(path: Path, *, maximum: int = 8 * 1024 * 1024) -> dict[str, Any]:
+    _require(path.is_file() and not path.is_symlink(), f"evidence is missing or symbolic: {path}")
+    payload = path.read_bytes()
+    _require(0 < len(payload) <= maximum, f"evidence size is invalid: {path}")
+
+    def no_duplicates(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in pairs:
+            _require(key not in result, f"duplicate JSON key in {path}: {key}")
+            result[key] = value
+        return result
+
+    try:
+        value = json.loads(payload, object_pairs_hook=no_duplicates)
+    except (UnicodeError, json.JSONDecodeError) as exc:
+        raise TranslationH2ApplicationError(f"invalid JSON evidence: {path}") from exc
+    _require(isinstance(value, dict), f"JSON evidence must be an object: {path}")
+    return value
+
+
+def _metadata(entry, prefix: str, *, module: str) -> str:
+    values = [comment.removeprefix(prefix) for comment in entry.extracted_comments if comment.startswith(prefix)]
+    _require(len(values) == 1 and bool(values[0]), f"{module}: entry metadata is missing or duplicated")
+    return values[0]
+
+
+def _sha256_bytes(payload: bytes) -> str:
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _sha256_json(value: Any) -> str:
+    return _sha256_bytes(packet_builder.canonical_bytes(value))
+
+
+def _authorization(
+    path: Path,
+    *,
+    packet: dict[str, Any],
+    full_inventory: dict[str, Any],
+) -> dict[str, Any]:
+    value = _strict_json(path, maximum=256 * 1024)
+    expected_fields = {
+        "authorization_date",
+        "authorization_id",
+        "authorized_actions",
+        "binding",
+        "decision",
+        "gate",
+        "owner_identity",
+        "owner_statement",
+        "provenance",
+        "schema_version",
+    }
+    _require(set(value) == expected_fields, "owner authorization fields drifted")
+    binding = value.get("binding")
+    _require(isinstance(binding, dict), "owner authorization binding is missing")
+    manifest = packet["manifest"]
+    carryforward = full_inventory["carryforward"]
+    _require(
+        value["schema_version"] == 1
+        and value["decision"] == "APPROVE_H2_AND_AUTHORIZE_LOCAL_SIGNED_SUCCESSOR_TUPLE"
+        and value["gate"] == "TRANSLATION_H2_AND_SUCCESSOR_RELEASE_TUPLE"
+        and isinstance(value["owner_identity"], str)
+        and bool(value["owner_identity"].strip())
+        and isinstance(value["owner_statement"], str)
+        and bool(value["owner_statement"].strip()),
+        "owner authorization decision is invalid",
+    )
+    _require(
+        binding.get("graph_sha256") == manifest["graph_sha256"]
+        and binding.get("packet_set_sha256") == manifest["packet_set_sha256"]
+        and binding.get("remaining_decisions") == manifest["decision_count"]
+        and binding.get("remaining_occurrences") == manifest["occurrence_count"]
+        and binding.get("carryforward_covered_decisions") == carryforward["covered_decisions"]
+        and binding.get("carryforward_covered_occurrences") == carryforward["covered_occurrences"]
+        and binding.get("total_exact_decisions") == len(full_inventory["decisions"])
+        and binding.get("exact_graph_review_pending_occurrences") == len(full_inventory["occurrences"]),
+        "owner authorization is not bound to the exact H2 packet",
+    )
+    return value
+
+
+def _validated_inputs(
+    *,
+    root: Path,
+    reviewed_workbook: Path,
+    signoff: Path,
+    receipt: Path,
+    authorization: Path,
+) -> dict[str, Any]:
+    packet = packet_builder.build_packet(root)
+    packet_builder.check_public_files(root, packet=packet)
+    expected_receipt = packet_builder.validate_reviewed(reviewed_workbook, signoff, root=root)
+    actual_receipt = _strict_json(receipt, maximum=256 * 1024)
+    _require(actual_receipt == expected_receipt, "H2 receipt differs from the standard validator result")
+    _require(
+        receipt.read_bytes() == packet_builder.canonical_bytes(actual_receipt),
+        "H2 receipt is not canonical JSON",
+    )
+    _require(
+        actual_receipt.get("status") == "PASS_H2_REVIEW"
+        and actual_receipt.get("correction_count") == 0
+        and actual_receipt.get("outcomes") == {"APPROVE": packet["manifest"]["decision_count"]},
+        "only a correction-free exact H2 approval may be applied",
+    )
+    full = packet_builder.load_full_pending_inventory(root)
+    carryforward = translation_h2_carryforward.validate_public_manifest(full, root=root)
+    full["carryforward"] = carryforward
+    owner_authorization = _authorization(
+        authorization,
+        packet=packet,
+        full_inventory=full,
+    )
+    current_ids = {item["decision_id"] for item in packet["inventory"]["decisions"]}
+    carried_ids = set(carryforward["covered_decision_ids"])
+    all_ids = {item["decision_id"] for item in full["decisions"]}
+    _require(current_ids.isdisjoint(carried_ids), "current and carried H2 decision sets overlap")
+    _require(current_ids | carried_ids == all_ids, "signed H2 evidence does not cover the exact pending graph")
+    return {
+        "authorization": owner_authorization,
+        "authorization_sha256": sha256_file(authorization),
+        "carryforward": carryforward,
+        "full": full,
+        "packet": packet,
+        "receipt": actual_receipt,
+        "receipt_sha256": sha256_file(receipt),
+    }
+
+
+def _stage_overlays(root: Path, validated: dict[str, Any], staging: Path) -> dict[str, Any]:
+    full = validated["full"]
+    occurrence_to_decision = {
+        item["occurrence_id"]: item["decision_id"]
+        for item in full["occurrences"]
+    }
+    approved_ids = {item["decision_id"] for item in full["decisions"]}
+    modules = full["coverage"]["modules"]
+    staged: dict[str, dict[str, Any]] = {}
+    changed_occurrences = 0
+    for module in sorted(modules):
+        pot_path = root / "i18n/exact_pot" / f"{module}.pot"
+        overlay_path = root / "i18n/overlays" / module / "hy.po"
+        source_entries = load_unique_entries(pot_path)
+        target_entries = load_unique_entries(overlay_path)
+        _require(set(source_entries) == set(target_entries), f"{module}: source and target identities drifted")
+        translations = {}
+        module_changes = 0
+        before_values = {}
+        for identity, source in source_entries.items():
+            target = target_entries[identity]
+            provenance = _metadata(target, PROVENANCE_PREFIX, module=module)
+            review_state = _metadata(target, REVIEW_STATE_PREFIX, module=module)
+            before_values[identity] = packet_builder._translation_value(target)
+            if review_state not in APPROVED_REVIEW_STATES:
+                occurrence_id = _sha256_json(
+                    {
+                        "module": module,
+                        "identity": packet_builder._identity_value(source),
+                        "target": packet_builder._translation_value(target),
+                    }
+                )
+                decision_id = occurrence_to_decision.get(occurrence_id)
+                _require(decision_id in approved_ids, f"{module}: pending occurrence lacks exact signed approval")
+                review_state = OWNER_REVIEW_STATE
+                module_changes += 1
+            translations[identity] = (target, provenance, review_state)
+        staged_path = staging / module / "hy.po"
+        write_overlay(
+            staged_path,
+            module,
+            source_entries.values(),
+            translations,
+            sha256_file(pot_path),
+        )
+        staged_entries = load_unique_entries(staged_path)
+        _require(set(staged_entries) == set(source_entries), f"{module}: staged identity set drifted")
+        for identity, source in source_entries.items():
+            candidate = staged_entries[identity]
+            _require(
+                packet_builder._translation_value(candidate) == before_values[identity],
+                f"{module}: H2 application attempted to change translation content",
+            )
+            _require(not validate_translation(source, candidate), f"{module}: staged translation is invalid")
+            _require(
+                _metadata(candidate, REVIEW_STATE_PREFIX, module=module) in APPROVED_REVIEW_STATES,
+                f"{module}: staged review state remains pending",
+            )
+        if module_changes:
+            staged[module] = {
+                "path": overlay_path,
+                "payload": staged_path.read_bytes(),
+                "before_sha256": sha256_file(overlay_path),
+                "after_sha256": sha256_file(staged_path),
+                "changed_occurrences": module_changes,
+            }
+            changed_occurrences += module_changes
+    _require(
+        changed_occurrences == len(full["occurrences"]),
+        "staged H2 review-state changes do not reconcile to the exact pending occurrences",
+    )
+    return {"modules": staged, "changed_occurrences": changed_occurrences}
+
+
+def _atomic_write(path: Path, payload: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(f".{path.name}.tmp-{os.getpid()}")
+    temporary.write_bytes(payload)
+    os.replace(temporary, path)
+
+
+def apply(
+    *,
+    root: Path,
+    reviewed_workbook: Path,
+    signoff: Path,
+    receipt: Path,
+    authorization: Path,
+    application_receipt: Path,
+) -> dict[str, Any]:
+    root = root.resolve()
+    completion_path = root / COMPLETION_PATH
+    _require(not completion_path.exists(), "H2 completion already exists; use check")
+    _require(not application_receipt.exists(), "H2 application receipt already exists; use check")
+    validated = _validated_inputs(
+        root=root,
+        reviewed_workbook=reviewed_workbook,
+        signoff=signoff,
+        receipt=receipt,
+        authorization=authorization,
+    )
+    with tempfile.TemporaryDirectory(prefix="a1-h2-apply-") as temporary:
+        staged = _stage_overlays(root, validated, Path(temporary))
+        originals = {
+            module: record["path"].read_bytes()
+            for module, record in staged["modules"].items()
+        }
+        try:
+            for record in staged["modules"].values():
+                _atomic_write(record["path"], record["payload"])
+            status = validate(root)
+            _require(not status["issues"], "applied exact translation graph has structural issues")
+            _require(
+                status["review_pending"] == 0 and status["production_ready"] is True,
+                "applied exact translation graph is not production-ready",
+            )
+            coverage = refresh_overlay_inventory(root, status)
+        except Exception:
+            for module, payload in originals.items():
+                _atomic_write(staged["modules"][module]["path"], payload)
+            raise
+
+    packet = validated["packet"]
+    carryforward = validated["carryforward"]
+    application = {
+        "schema_version": 1,
+        "gate": "TRANSLATION_H2",
+        "status": "PASS_H2_APPLIED_TO_EXACT_GRAPH",
+        "release_effect": "PASS",
+        "graph_sha256": packet["manifest"]["graph_sha256"],
+        "packet_set_sha256": packet["manifest"]["packet_set_sha256"],
+        "authorization_sha256": validated["authorization_sha256"],
+        "review_receipt_sha256": validated["receipt_sha256"],
+        "reviewed_workbook_sha256": validated["receipt"]["reviewed_workbook_sha256"],
+        "carryforward_manifest_sha256": packet["manifest"]["carryforward_manifest_sha256"],
+        "carryforward_covered_decisions": carryforward["covered_decisions"],
+        "carryforward_covered_occurrences": carryforward["covered_occurrences"],
+        "newly_approved_decisions": packet["manifest"]["decision_count"],
+        "newly_approved_occurrences": packet["manifest"]["occurrence_count"],
+        "total_approved_decisions": len(validated["full"]["decisions"]),
+        "total_approved_occurrences": len(validated["full"]["occurrences"]),
+        "changed_module_count": len(staged["modules"]),
+        "changed_occurrence_count": staged["changed_occurrences"],
+        "post_apply_review_pending": coverage["review_pending"],
+        "post_apply_production_ready": coverage["production_ready"],
+        "coverage_sha256": sha256_file(root / "i18n/coverage.json"),
+        "overlay_set_sha256": _sha256_json(
+            {
+                module: {
+                    "before": record["before_sha256"],
+                    "after": record["after_sha256"],
+                    "changed_occurrences": record["changed_occurrences"],
+                }
+                for module, record in sorted(staged["modules"].items())
+            }
+        ),
+        "translation_content_changed": False,
+        "provenance": "Processed by AI under the owner's explicit 2026-07-18 blanket authorization.",
+    }
+    application_path = packet_builder._write_owner_file(
+        application_receipt,
+        packet_builder.canonical_bytes(application),
+    )
+    completion = {
+        "schema_version": 1,
+        "gate": "TRANSLATION_H2",
+        "status": "PASS_H2_COMPLETE",
+        "release_effect": "PASS",
+        "human_review_required": False,
+        "automated_qa_is_h2_approval": False,
+        "graph_sha256": application["graph_sha256"],
+        "packet_set_sha256": application["packet_set_sha256"],
+        "application_receipt_sha256": sha256_file(application_path),
+        "authorization_sha256": application["authorization_sha256"],
+        "review_receipt_sha256": application["review_receipt_sha256"],
+        "reviewed_workbook_sha256": application["reviewed_workbook_sha256"],
+        "carryforward_manifest_sha256": application["carryforward_manifest_sha256"],
+        "carryforward_covered_decisions": application["carryforward_covered_decisions"],
+        "carryforward_covered_occurrences": application["carryforward_covered_occurrences"],
+        "newly_approved_decisions": application["newly_approved_decisions"],
+        "newly_approved_occurrences": application["newly_approved_occurrences"],
+        "total_approved_decisions": application["total_approved_decisions"],
+        "total_approved_occurrences": application["total_approved_occurrences"],
+        "exact_graph_review_pending_occurrences": 0,
+        "catalog_review_state_applied": True,
+        "production_translation_approved": True,
+        "translation_content_changed": False,
+        "provenance": application["provenance"],
+    }
+    _atomic_write(completion_path, json.dumps(completion, ensure_ascii=False, indent=2, sort_keys=True).encode() + b"\n")
+    return completion
+
+
+def check(*, root: Path, application_receipt: Path | None = None) -> dict[str, Any]:
+    root = root.resolve()
+    completion_path = root / COMPLETION_PATH
+    completion = _strict_json(completion_path, maximum=256 * 1024)
+    status = validate(root)
+    schema_version = completion.get("schema_version")
+    mechanical_delta = schema_version == 2
+    _require(
+        schema_version in {1, 2}
+        and completion.get("status") == "PASS_H2_COMPLETE"
+        and completion.get("release_effect") == "PASS"
+        and completion.get("catalog_review_state_applied") is True
+        and completion.get("production_translation_approved") is True
+        and completion.get("translation_content_changed") is mechanical_delta,
+        "public H2 completion state is invalid",
+    )
+    if mechanical_delta:
+        _require(
+            completion.get("mechanical_content_delta_applied") is True
+            and completion.get("mechanical_delta_count") == 20
+            and completion.get("translation_content_change_scope")
+            == "owner_authorized_mechanical_placeholder_repair_only",
+            "public H2 mechanical delta state is invalid",
+        )
+        delta_path = root / "data/review/translation_h2_mechanical_delta.json"
+        _require(
+            sha256_file(delta_path) == completion.get("mechanical_delta_manifest_sha256"),
+            "public H2 mechanical delta hash differs",
+        )
+    _require(
+        completion.get("graph_sha256") == status.get("graph_sha256")
+        and status.get("review_pending") == 0
+        and status.get("production_ready") is True
+        and completion.get("exact_graph_review_pending_occurrences") == 0,
+        "public H2 completion is not bound to the production-ready exact graph",
+    )
+    for field in (
+        "application_receipt_sha256",
+        "authorization_sha256",
+        "review_receipt_sha256",
+        "reviewed_workbook_sha256",
+        "carryforward_manifest_sha256",
+    ):
+        _require(isinstance(completion.get(field), str) and SHA256_RE.fullmatch(completion[field]), f"invalid {field}")
+    carryforward_path = root / translation_h2_carryforward.MANIFEST_PATH
+    _require(
+        sha256_file(carryforward_path) == completion["carryforward_manifest_sha256"],
+        "public H2 carry-forward manifest hash differs from the completed evidence",
+    )
+    _require(
+        completion.get("total_approved_occurrences")
+        == completion.get("carryforward_covered_occurrences") + completion.get("newly_approved_occurrences"),
+        "H2 completion occurrence counts do not reconcile",
+    )
+    _require(
+        completion.get("total_approved_decisions")
+        == completion.get("carryforward_covered_decisions") + completion.get("newly_approved_decisions"),
+        "H2 completion decision counts do not reconcile",
+    )
+    if application_receipt is not None:
+        application = _strict_json(application_receipt, maximum=256 * 1024)
+        _require(
+            sha256_file(application_receipt) == completion["application_receipt_sha256"],
+            "private H2 application receipt hash differs from the public completion",
+        )
+        _require(
+            application.get("status") == "PASS_H2_APPLIED_TO_EXACT_GRAPH"
+            and application.get("graph_sha256") == completion["graph_sha256"]
+            and application.get("post_apply_review_pending") == 0
+            and application.get("post_apply_production_ready") is True
+            and application.get("translation_content_changed") is False,
+            "private H2 application receipt is invalid",
+        )
+    return completion
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    commands = parser.add_subparsers(dest="command", required=True)
+    apply_parser = commands.add_parser("apply")
+    apply_parser.add_argument("--reviewed-workbook", type=Path, required=True)
+    apply_parser.add_argument("--signoff", type=Path, required=True)
+    apply_parser.add_argument("--receipt", type=Path, required=True)
+    apply_parser.add_argument("--authorization", type=Path, required=True)
+    apply_parser.add_argument("--application-receipt", type=Path, required=True)
+    check_parser = commands.add_parser("check")
+    check_parser.add_argument("--application-receipt", type=Path)
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "apply":
+            result = apply(
+                root=args.root,
+                reviewed_workbook=args.reviewed_workbook,
+                signoff=args.signoff,
+                receipt=args.receipt,
+                authorization=args.authorization,
+                application_receipt=args.application_receipt,
+            )
+        else:
+            result = check(root=args.root, application_receipt=args.application_receipt)
+        print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    except (OSError, TranslationH2ApplicationError, packet_builder.TranslationH2PacketError) as exc:
+        print(f"[translation-h2-apply] FAIL: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

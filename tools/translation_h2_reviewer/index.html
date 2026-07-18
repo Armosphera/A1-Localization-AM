@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="a1-csrf" content="__A1_CSRF_TOKEN__">
+  <title>A1 Suite | Հայերեն H2 ստուգում</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="identity">
+      <span class="mark" aria-hidden="true">A1</span>
+      <div>
+        <h1>Հայերեն H2 ստուգում</h1>
+        <p id="graph-label">Ճշգրիտ տեղադրված գրաֆ</p>
+      </div>
+    </div>
+    <div class="progress-block" aria-live="polite">
+      <strong id="progress-text">0 / 0</strong>
+      <progress id="progress-bar" max="1" value="0"></progress>
+    </div>
+  </header>
+
+  <nav class="review-tabs" aria-label="Վերանայման վիճակ">
+    <button type="button" class="tab active" data-status="pending">Չվերանայված</button>
+    <button type="button" class="tab" data-status="reviewed">Վերանայված</button>
+    <button type="button" class="tab" data-status="all">Բոլորը</button>
+  </nav>
+
+  <section class="filter-bar" aria-label="Զտիչներ">
+    <label>
+      <span>Որոնում</span>
+      <input id="search" type="search" maxlength="200" autocomplete="off" placeholder="Աղբյուր, թարգմանություն կամ մոդուլ">
+    </label>
+    <label>
+      <span>Առաջնահերթություն</span>
+      <select id="priority">
+        <option value="">Բոլորը</option>
+        <option value="P0">P0</option>
+        <option value="P1">P1</option>
+        <option value="P2">P2</option>
+        <option value="P3">P3</option>
+      </select>
+    </label>
+    <label>
+      <span>Ռիսկ</span>
+      <select id="risk"><option value="">Բոլորը</option></select>
+    </label>
+    <label>
+      <span>Մոդուլ</span>
+      <select id="module"><option value="">Բոլորը</option></select>
+    </label>
+    <button id="reset-filters" type="button" class="secondary">Մաքրել զտիչները</button>
+  </section>
+
+  <main>
+    <section class="record-toolbar" aria-label="Գրառման տեղաշարժ">
+      <div class="record-position">
+        <span id="priority-badge" class="priority">P0</span>
+        <span id="record-position">0 / 0</span>
+        <span id="saved-state" class="saved-state">Չվերանայված</span>
+      </div>
+      <div class="navigation-buttons">
+        <button id="previous" type="button" class="icon-button" title="Նախորդ" aria-label="Նախորդ">←</button>
+        <button id="next" type="button" class="icon-button" title="Հաջորդ" aria-label="Հաջորդ">→</button>
+      </div>
+    </section>
+
+    <section id="empty-state" class="empty-state" hidden>
+      <h2>Այս զտիչով գրառում չկա</h2>
+    </section>
+
+    <section id="review-surface" class="review-surface">
+      <div class="translation-grid">
+        <section class="text-pane source-pane">
+          <header>
+            <h2>Անգլերեն աղբյուր</h2>
+            <span id="source-hash"></span>
+          </header>
+          <pre id="source-text"></pre>
+          <div id="source-plural-wrap" hidden>
+            <h3>Հոգնակի ձեւ</h3>
+            <pre id="source-plural"></pre>
+          </div>
+        </section>
+        <section class="text-pane target-pane">
+          <header>
+            <h2>Հայերեն թեկնածու</h2>
+            <span id="candidate-hash"></span>
+          </header>
+          <pre id="candidate-text"></pre>
+          <div id="candidate-plural-wrap" hidden>
+            <h3>Հոգնակի ձեւեր</h3>
+            <pre id="candidate-plural"></pre>
+          </div>
+        </section>
+      </div>
+
+      <section class="metadata-band">
+        <div><span>Համատեքստ</span><strong id="context"></strong></div>
+        <div><span>Մոդուլներ</span><strong id="modules"></strong></div>
+        <div><span>Կիրառումներ</span><strong id="occurrence-count"></strong></div>
+        <div><span>Նախորդ վիճակ</span><strong id="review-states"></strong></div>
+      </section>
+
+      <section class="risk-band">
+        <h2>Ստուգման նշումներ</h2>
+        <div id="risk-flags" class="risk-flags"></div>
+      </section>
+
+      <section id="correction-panel" class="correction-panel" hidden>
+        <label id="singular-correction-wrap">
+          <span>Ճշտված հայերեն</span>
+          <textarea id="corrected-armenian" maxlength="32767" rows="5"></textarea>
+        </label>
+        <div id="plural-correction-wrap" class="plural-corrections" hidden>
+          <label><span>Ճշտված հոգնակի 0</span><textarea id="corrected-plural-0" maxlength="32767" rows="4"></textarea></label>
+          <label><span>Ճշտված հոգնակի 1</span><textarea id="corrected-plural-1" maxlength="32767" rows="4"></textarea></label>
+        </div>
+      </section>
+
+      <section class="note-band">
+        <label>
+          <span>Վերանայողի նշում</span>
+          <textarea id="reviewer-note" maxlength="5000" rows="3"></textarea>
+        </label>
+      </section>
+
+      <section class="occurrence-band">
+        <header>
+          <h2>Կիրառման վայրեր</h2>
+          <span id="occurrence-summary"></span>
+        </header>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Մոդուլ</th><th>Աղբյուրի հղումներ</th><th>Ծագում</th></tr></thead>
+            <tbody id="occurrence-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="action-bar">
+    <button id="clear-decision" type="button" class="secondary">Մաքրել որոշումը</button>
+    <div class="primary-actions">
+      <button id="reject" type="button" class="reject">Մերժել</button>
+      <button id="correct" type="button" class="correct">Ուղղել</button>
+      <button id="approve" type="button" class="approve">Հաստատել եւ հաջորդը</button>
+    </div>
+    <button id="export" type="button" class="secondary">Արտահանել ավարտված փաթեթը</button>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

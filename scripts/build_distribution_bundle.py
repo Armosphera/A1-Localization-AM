@@ -18,12 +18,13 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from a1_release_tuple import A1ReleaseTupleError, source_status_lines, validate_tuple
 from release_files import UnsafeReleasePath, iter_release_files, sha256_bytes, should_exclude
 from release_time import release_datetime, release_epoch
 
 PRODUCT = "A1 Suite, built on Odoo Community 19"
 POLICY_PATH = Path("data/governance/distribution_bundle_policy.json")
-H2_PENDING_PATTERN = re.compile(r"Production readiness is \*\*HOLD\*\*: ([0-9]+) candidate")
+H2_STATE_PATTERN = re.compile(r"Production readiness is \*\*(PASS|HOLD)\*\*: ([0-9]+) candidate")
 ALREADY_COMPRESSED_SUFFIXES = {
     ".7z",
     ".gz",
@@ -75,19 +76,6 @@ def _git_value(root: Path, *arguments: str) -> str:
     return output.strip() if ok else "UNKNOWN"
 
 
-def _git_status_count(root: Path) -> int | None:
-    result = subprocess.run(
-        ["git", "status", "--porcelain=v1"],
-        cwd=root,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if result.returncode != 0:
-        return None
-    return len([line for line in result.stdout.splitlines() if line.strip()])
-
-
 def _policy(root: Path) -> dict[str, Any]:
     try:
         policy = json.loads((root / POLICY_PATH).read_text(encoding="utf-8"))
@@ -119,9 +107,24 @@ def _required_sources(root: Path, policy: dict[str, Any]) -> list[dict[str, str]
     return holds
 
 
+def _h2_pending(path: Path) -> int:
+    match = H2_STATE_PATTERN.search(path.read_text(encoding="utf-8"))
+    if not match:
+        raise DistributionBuildError("Armenian H2 evidence has no canonical readiness state")
+    state, raw_count = match.groups()
+    count = int(raw_count)
+    if (state == "PASS") is not (count == 0):
+        raise DistributionBuildError("Armenian H2 readiness state and pending count disagree")
+    return count
+
+
 def _production_holds(root: Path, policy: dict[str, Any]) -> tuple[list[dict[str, str]], dict[str, Any]]:
     holds = _required_sources(root, policy)
-    dirty_count = _git_status_count(root)
+    try:
+        dirty_lines = source_status_lines(root)
+    except A1ReleaseTupleError:
+        dirty_lines = None
+    dirty_count = len(dirty_lines) if dirty_lines is not None else None
     if dirty_count is None or dirty_count:
         holds.append(
             {
@@ -146,26 +149,65 @@ def _production_holds(root: Path, policy: dict[str, Any]) -> tuple[list[dict[str
         holds.append({"code": "armenian_h2_evidence_missing", "detail": evidence["armenian_h2_report"]})
         h2_pending: int | None = None
     else:
-        match = H2_PENDING_PATTERN.search(h2_path.read_text(encoding="utf-8"))
-        h2_pending = int(match.group(1)) if match else None
-        if h2_pending is None:
+        try:
+            h2_pending = _h2_pending(h2_path)
+        except (DistributionBuildError, OSError, UnicodeError) as exc:
+            h2_pending = None
             holds.append({"code": "armenian_h2_evidence_unreadable", "detail": evidence["armenian_h2_report"]})
-        elif h2_pending:
+            h2_error = str(exc)
+        else:
+            h2_error = None
+        if h2_pending:
             holds.append({"code": "armenian_h2_pending", "detail": f"pending_decisions={h2_pending}"})
 
-    for code, key in (
-        ("signed_release_tuple_missing", "signed_release_tuple"),
-        ("odoo_corresponding_source_lock_missing", "odoo_source_lock"),
-    ):
-        relative = evidence[key]
-        path = root / relative
-        if not path.is_file() or path.is_symlink():
-            holds.append({"code": code, "detail": relative})
+    tuple_relative = evidence["signed_release_tuple"]
+    tuple_path = root / tuple_relative
+    tuple_context: dict[str, Any] = {"path": tuple_relative, "valid": False}
+    if not tuple_path.is_file() or tuple_path.is_symlink():
+        holds.append({"code": "signed_release_tuple_missing", "detail": tuple_relative})
+    else:
+        try:
+            signed_tuple = validate_tuple(root=root, tuple_path=tuple_path)
+        except (A1ReleaseTupleError, OSError) as exc:
+            holds.append({"code": "signed_release_tuple_invalid", "detail": str(exc)})
+            tuple_context["error"] = str(exc)
+        else:
+            body = signed_tuple["body"]
+            tuple_context.update(
+                {
+                    "git_worktree_clean": body["git_worktree_clean"],
+                    "production_release_approved": body["production_release_approved"],
+                    "promotion_ready": body["promotion_ready"],
+                    "required_holds": body["required_holds"],
+                    "source_manifest_sha256": body["source_manifest_sha256"],
+                    "status": body["status"],
+                    "valid": True,
+                }
+            )
+            if not body["production_release_approved"] or not body["promotion_ready"]:
+                holds.append(
+                    {
+                        "code": "signed_release_tuple_candidate_only",
+                        "detail": f"status={body['status']}",
+                    }
+                )
+            holds.extend(
+                {"code": "signed_release_tuple_required_hold", "detail": item}
+                for item in body["required_holds"]
+            )
+
+    source_lock_relative = evidence["odoo_source_lock"]
+    source_lock_path = root / source_lock_relative
+    if not source_lock_path.is_file() or source_lock_path.is_symlink():
+        holds.append({"code": "odoo_corresponding_source_lock_missing", "detail": source_lock_relative})
 
     context = {
         "armenian_h2_pending": h2_pending,
+        "armenian_h2_error": h2_error if h2_path.is_file() else None,
         "checks": checks,
         "dirty_path_count": dirty_count,
+        "source_status_scope": "signed_source_identity",
+        "signed_release_tuple": tuple_context,
     }
     return sorted(holds, key=lambda item: (item["code"], item["detail"])), context
 

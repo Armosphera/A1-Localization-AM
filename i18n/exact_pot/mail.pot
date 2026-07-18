@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-17 01:37+0000\n"
-"PO-Revision-Date: 2026-07-17 01:37+0000\n"
+"POT-Creation-Date: 2026-07-18 02:59+0000\n"
+"PO-Revision-Date: 2026-07-18 02:59+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1219,6 +1219,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:mail.selection__a1_approval_request__activity_exception_decoration__warning
 #: model:ir.model.fields.selection,name:mail.selection__a1_budget_book__activity_exception_decoration__warning
 #: model:ir.model.fields.selection,name:mail.selection__a1_cashflow_plan__activity_exception_decoration__warning
+#: model:ir.model.fields.selection,name:mail.selection__a1_document__activity_exception_decoration__warning
 #: model:ir.model.fields.selection,name:mail.selection__account_account__activity_exception_decoration__warning
 #: model:ir.model.fields.selection,name:mail.selection__account_journal__activity_exception_decoration__warning
 #: model:ir.model.fields.selection,name:mail.selection__account_move__activity_exception_decoration__warning
@@ -4118,6 +4119,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:mail.selection__a1_approval_request__activity_exception_decoration__danger
 #: model:ir.model.fields.selection,name:mail.selection__a1_budget_book__activity_exception_decoration__danger
 #: model:ir.model.fields.selection,name:mail.selection__a1_cashflow_plan__activity_exception_decoration__danger
+#: model:ir.model.fields.selection,name:mail.selection__a1_document__activity_exception_decoration__danger
 #: model:ir.model.fields.selection,name:mail.selection__account_account__activity_exception_decoration__danger
 #: model:ir.model.fields.selection,name:mail.selection__account_journal__activity_exception_decoration__danger
 #: model:ir.model.fields.selection,name:mail.selection__account_move__activity_exception_decoration__danger
@@ -8093,6 +8095,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:mail.selection__a1_approval_request__activity_state__overdue
 #: model:ir.model.fields.selection,name:mail.selection__a1_budget_book__activity_state__overdue
 #: model:ir.model.fields.selection,name:mail.selection__a1_cashflow_plan__activity_state__overdue
+#: model:ir.model.fields.selection,name:mail.selection__a1_document__activity_state__overdue
 #: model:ir.model.fields.selection,name:mail.selection__account_account__activity_state__overdue
 #: model:ir.model.fields.selection,name:mail.selection__account_journal__activity_state__overdue
 #: model:ir.model.fields.selection,name:mail.selection__account_move__activity_state__overdue
@@ -8394,6 +8397,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:mail.selection__a1_approval_request__activity_state__planned
 #: model:ir.model.fields.selection,name:mail.selection__a1_budget_book__activity_state__planned
 #: model:ir.model.fields.selection,name:mail.selection__a1_cashflow_plan__activity_state__planned
+#: model:ir.model.fields.selection,name:mail.selection__a1_document__activity_state__planned
 #: model:ir.model.fields.selection,name:mail.selection__account_account__activity_state__planned
 #: model:ir.model.fields.selection,name:mail.selection__account_journal__activity_state__planned
 #: model:ir.model.fields.selection,name:mail.selection__account_move__activity_state__planned
@@ -11199,6 +11203,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:mail.selection__a1_approval_request__activity_state__today
 #: model:ir.model.fields.selection,name:mail.selection__a1_budget_book__activity_state__today
 #: model:ir.model.fields.selection,name:mail.selection__a1_cashflow_plan__activity_state__today
+#: model:ir.model.fields.selection,name:mail.selection__a1_document__activity_state__today
 #: model:ir.model.fields.selection,name:mail.selection__account_account__activity_state__today
 #: model:ir.model.fields.selection,name:mail.selection__account_journal__activity_state__today
 #: model:ir.model.fields.selection,name:mail.selection__account_move__activity_state__today

@@ -321,4 +321,3 @@
     <menuitem id="menu_a1_approval_delegations" name="Delegations"
               parent="menu_a1_approval_configuration" action="action_a1_approval_delegations" sequence="20"/>
 </odoo>
-

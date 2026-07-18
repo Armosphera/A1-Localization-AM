@@ -9,116 +9,116 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: hr_maintenance\n"
-"X-A1-Source-POT-SHA256: a1f27211d82edd6b3089bed4374bdf6d41557a5d50bb49c7bac496104f886825\n"
+"X-A1-Source-POT-SHA256: b2395c9ff8df79295f94ac8b11eac993ecf6e33e31d7614a469eebb618fd1c57\n"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_maintenance.field_maintenance_equipment__department_id
 msgid "Assigned Department"
 msgstr "Նշանակված բաժին"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_maintenance.field_maintenance_equipment__employee_id
 msgid "Assigned Employee"
 msgstr "Նշանակված աշխատակից"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:hr_maintenance.maintenance_request_view_form_inherit_hr model_terms:ir.ui.view,arch_db:hr_maintenance.maintenance_request_view_search_inherit_hr
 msgid "Created By"
 msgstr "Ստեղծող"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:hr_maintenance.selection__maintenance_equipment__equipment_assign_to__department model_terms:ir.ui.view,arch_db:hr_maintenance.maintenance_equipment_view_form_inherit_hr model_terms:ir.ui.view,arch_db:hr_maintenance.maintenance_equipment_view_search_inherit_hr model_terms:ir.ui.view,arch_db:hr_maintenance.maintenance_equipment_view_tree_inherit_hr
 msgid "Department"
 msgstr "Բաժին"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:hr_maintenance.model_hr_departure_wizard
 msgid "Departure Wizard"
 msgstr "Հեռացման վարպետը"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_maintenance.field_hr_departure_wizard__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-global-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-global-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_maintenance.field_maintenance_request__employee_id model:ir.model.fields.selection,name:hr_maintenance.selection__maintenance_equipment__equipment_assign_to__employee model_terms:ir.ui.view,arch_db:hr_maintenance.maintenance_equipment_view_form_inherit_hr model_terms:ir.ui.view,arch_db:hr_maintenance.maintenance_equipment_view_search_inherit_hr model_terms:ir.ui.view,arch_db:hr_maintenance.maintenance_equipment_view_tree_inherit_hr
 msgid "Employee"
 msgstr "Աշխատակից"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_maintenance.field_hr_employee__equipment_ids model_terms:ir.ui.view,arch_db:hr_maintenance.hr_departure_wizard_view_form model_terms:ir.ui.view,arch_db:hr_maintenance.hr_employee_public_view_form model_terms:ir.ui.view,arch_db:hr_maintenance.hr_employee_view_form
 msgid "Equipment"
 msgstr "Սարքավորում"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-global-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-global-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_maintenance.field_hr_employee__equipment_count model:ir.model.fields,field_description:hr_maintenance.field_hr_employee_public__equipment_count
 msgid "Equipment Count"
 msgstr "Սարքավորումների հաշվառում"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_maintenance.field_hr_departure_wizard__unassign_equipment
 msgid "Free Equiments"
 msgstr "Ազատ սարքավորումներ"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_maintenance.field_hr_departure_wizard__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:hr_maintenance.maintenance_request_view_search_inherit_hr
 msgid "My Maintenances"
 msgstr "Իմ պահպանումները"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:hr_maintenance.selection__maintenance_equipment__equipment_assign_to__other
 msgid "Other"
 msgstr "Այլ"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:hr_maintenance.field_hr_departure_wizard__unassign_equipment
 msgid "Unassign Employee from Equipments"
 msgstr "Աշխատակցի հեռացում սարքավորումներից"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:hr_maintenance.maintenance_equipment_view_kanban_inherit_hr
 msgid "Unassigned"
 msgstr "Չվերագրված"
 
 #. module: hr_maintenance
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_maintenance.field_maintenance_equipment__equipment_assign_to
 msgid "Used By"
 msgstr "Օգտագործող"

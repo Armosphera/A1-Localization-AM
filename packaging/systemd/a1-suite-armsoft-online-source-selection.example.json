@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "selection_id": "replace-with-unique-selection-id",
+  "profile_id": "replace-with-exact-profile-id",
+  "profile_generation": 1,
+  "mode": "online_api",
+  "adapter_id": "armsoft_accountant9_rest_v1",
+  "source_profile_sha256": "replace-with-sha256-of-online-profile-file",
+  "selected_at": "replace-with-canonical-UTC-timestamp",
+  "selected_by": "customer_owner",
+  "credential_reference": "A1_ARMSOFT_API_KEY_SECRET",
+  "approved_read_only": true,
+  "network_exposed": false,
+  "automatic_failover": false,
+  "source_writes": false,
+  "native_odoo_accounting_writes": false
+}

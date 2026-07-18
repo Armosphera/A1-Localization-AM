@@ -9,52 +9,52 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: google_gmail\n"
-"X-A1-Source-POT-SHA256: 483cb73a083ce3d62e1e32f8265ef3709ee4abee7b5b8f8cb5e6f61f8eba477a\n"
+"X-A1-Source-POT-SHA256: 8afc73f0bc7748fabc9b2de28616fd8909fd8024df77dfe0c429b949e92cb164\n"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:google_gmail.fetchmail_server_view_form model_terms:ir.ui.view,arch_db:google_gmail.ir_mail_server_view_form
 msgid "<i class=\"fa fa-cog\" title=\"Edit Settings\"/>"
 msgstr "<i class=\"fa fa-cog\" title=\"Կարգավորումները խմբագրել\"/>"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:google_gmail.fetchmail_server_view_form model_terms:ir.ui.view,arch_db:google_gmail.ir_mail_server_view_form
 msgid "<i class=\"oi oi-arrow-right\"/>\n                        Connect your Gmail account"
 msgstr "<i class=\"oi oi-arrow-right\"/>\n                        Միացրեք ձեր Gmail հաշիվը"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:google_gmail.fetchmail_server_view_form
 msgid "<span invisible=\"server_type != 'gmail' or not google_gmail_refresh_token\" class=\"badge text-bg-success\">\n                        Gmail Token Valid\n                    </span>"
 msgstr "<span invisible=\"server_type != 'gmail' or not google_gmail_refresh_token\" class=\"badge text-bg-success\">\n                        Gmail Վավերացման բանալին վավեր է\n                    </span>"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:google_gmail.ir_mail_server_view_form
 msgid "<span invisible=\"smtp_authentication != 'gmail' or not google_gmail_refresh_token\" class=\"badge text-bg-success\">\n                        Gmail Token Valid\n                    </span>"
 msgstr "<span invisible=\"smtp_authentication != 'gmail' or not google_gmail_refresh_token\" class=\"badge text-bg-success\">\n                        Gmail Վավերացման բանալին վավեր է\n                    </span>"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:google_gmail.field_fetchmail_server__google_gmail_access_token model:ir.model.fields,field_description:google_gmail.field_google_gmail_mixin__google_gmail_access_token model:ir.model.fields,field_description:google_gmail.field_ir_mail_server__google_gmail_access_token
 msgid "Access Token"
 msgstr "Մուտքի Տոկեն"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:google_gmail.field_fetchmail_server__google_gmail_access_token_expiration model:ir.model.fields,field_description:google_gmail.field_google_gmail_mixin__google_gmail_access_token_expiration model:ir.model.fields,field_description:google_gmail.field_ir_mail_server__google_gmail_access_token_expiration
 msgid "Access Token Expiration Timestamp"
 msgstr "Access Token-ի ժամկետը լրանալու պահը"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:google_gmail.field_google_gmail_mixin__active
 msgid "Active"
@@ -62,216 +62,216 @@ msgstr "Ակտիվ"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/controllers/main.py:0
 msgid "An error occurred during the authentication process."
 msgstr "Վավերացման գործընթացի ընթացքում սխալ է տեղի ունեցել:"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/models/google_gmail_mixin.py:0
 msgid "An error occurred when fetching the access token."
 msgstr "Access Token-ը ստանալիս սխալ է տեղի ունեցել:"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/models/fetchmail_server.py:0
 msgid "Connect your Gmail account with the OAuth Authentication process. \nYou will be redirected to the Gmail login page where you will need to accept the permission."
 msgstr "Միացրեք Ձեր Gmail հաշիվը OAuth վավերացման գործընթացով։\nԴուք կհայտնվեք Gmail մուտքի էջում, որտեղ պետք է հաստատեք թույլտվությունները:"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/models/ir_mail_server.py:0
 msgid "Connect your Gmail account with the OAuth Authentication process.  \nBy default, only a user with a matching email address will be able to use this server. To extend its use, you should set a \"mail.default.from\" system parameter."
 msgstr "Միացրեք Ձեր Gmail հաշիվը OAuth վավերացման գործընթացով։\nԸստ սահմանման, միայն համապատասխան էլ. փոստի հասցե ունեցող օգտատերը կկարողանա օգտագործել այդ սերվերը։ Օգտագործումը ընդլայնելու համար պետք է սահմանել \"mail.default.from\" համակարգային պարամետրը:"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:google_gmail.field_google_gmail_mixin__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:google_gmail.selection__res_users__outgoing_mail_server_type__gmail
 msgid "Gmail"
 msgstr "Gmail"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:google_gmail.field_res_config_settings__google_gmail_client_identifier
 msgid "Gmail Client Id"
 msgstr "Gmail հավելվածի ID"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:google_gmail.field_res_config_settings__google_gmail_client_secret
 msgid "Gmail Client Secret"
 msgstr "Gmail գաղտնի բանալի"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:google_gmail.selection__fetchmail_server__server_type__gmail model:ir.model.fields.selection,name:google_gmail.selection__ir_mail_server__smtp_authentication__gmail
 msgid "Gmail OAuth Authentication"
 msgstr "Gmail OAuth վավերացում"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:google_gmail.google_gmail_oauth_error
 msgid "Go back"
 msgstr "Վերադառնալ"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:google_gmail.model_google_gmail_mixin
 msgid "Google Gmail Mixin"
 msgstr "Google Gmail խառնուրդ"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:google_gmail.field_google_gmail_mixin__id model_terms:ir.ui.view,arch_db:google_gmail.res_config_settings_view_form
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:google_gmail.res_config_settings_view_form
 msgid "ID of your Google app"
 msgstr "Ձեր Google հավելվածի ID-ն"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/models/ir_mail_server.py:0
 msgid "Incorrect Connection Security for Gmail mail server “%s”. Please set it to \"TLS (STARTTLS)\"."
 msgstr "Gmail փոստային սերվերի «%s» կապի անվտանգությունը սխալ է: Խնդրում ենք այն դարձնել «TLS (STARTTLS)»:"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/models/google_gmail_mixin.py:0
 msgid "Only the administrator can link a Gmail mail server."
 msgstr "Gmail փոստային սերվերը կարող է կապել միայն վարչակազմի ադմինիստրատորը:"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/models/google_gmail_mixin.py:0
 msgid "Oops, we could not authenticate you. Please try again later."
 msgstr "Վատ, չհաջողվեց ձեզ վավերացնել: Խնդրում ենք փորձել հետագայում:"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/controllers/main.py:0
 msgid "Oops, you're creating an authorization to send from %(email_login)s but your address is %(email_server)s. Make sure your addresses match!"
 msgstr "Վատ, դուք ստեղծում եք %(email_login)s-ից ուղարկման թույլտվություն, բայց ձեր հասցեն %(email_server)s է: Համոզվեք, որ հասցեները համապատասխանում են:"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/models/google_gmail_mixin.py:0
 msgid "Please configure your Gmail credentials."
 msgstr "Խնդրում ենք կարգավորել Ձեր Gmail մուտքի տվյալները:"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/models/google_gmail_mixin.py:0
 msgid "Please enter a valid email address."
 msgstr "Խնդրում ենք նշել վավեր էլ. փոստի հասցեն:"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/models/ir_mail_server.py:0
 msgid "Please fill the \"Username\" field with your Gmail username (your email address). This should be the same account as the one used for the Gmail OAuthentication Token."
 msgstr "Խնդրում ենք «Օգտանուն» դաշտում նշել Ձեր Gmail օգտատիրողի անունը (էլ. փոստի հասցեն): Այն պետք է համընկնի OAuth հավաստագրման բանալին օգտագործող հաշվի հետ:"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/models/ir_mail_server.py:0
 msgid "Please leave the password field empty for Gmail mail server “%s”. The OAuth process does not require it"
 msgstr "Խնդրում ենք դատարկ թողնել գաղտնաբառի դաշտը %s Gmail փոստային սերվերի համար: OAuth գործընթացը պահանջում է միայն վավերացում:"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:google_gmail.ir_mail_server_view_form
 msgid "Read More"
 msgstr "Ցույց տալ ավելին"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:google_gmail.field_fetchmail_server__google_gmail_refresh_token model:ir.model.fields,field_description:google_gmail.field_google_gmail_mixin__google_gmail_refresh_token model:ir.model.fields,field_description:google_gmail.field_ir_mail_server__google_gmail_refresh_token
 msgid "Refresh Token"
 msgstr "Թարմացման բանալի"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/models/fetchmail_server.py:0
 msgid "SSL is required for server “%s”."
 msgstr "Սերվերի համար \"%s\" SSL-ը պարտադիր է:"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:google_gmail.res_config_settings_view_form
 msgid "Secret"
 msgstr "Գաղտնի բանալի"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:google_gmail.res_config_settings_view_form
 msgid "Secret of your Google app"
 msgstr "Ձեր Google կիրառական ծրագրի գաղտնի բառը"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/tools.py:0
 msgid "Something went wrong. Try again later"
 msgstr "Ինչ-որ բան սխալվեց: Կրկին փորձեք հետո:"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:google_gmail.field_fetchmail_server__google_gmail_uri model:ir.model.fields,help:google_gmail.field_google_gmail_mixin__google_gmail_uri model:ir.model.fields,help:google_gmail.field_ir_mail_server__google_gmail_uri
 msgid "The URL to generate the authorization code from Google"
 msgstr "URL-ը Google-ից լիազորման կոդ ստանալու համար"
 
 #. module: google_gmail
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:google_gmail.field_fetchmail_server__google_gmail_uri model:ir.model.fields,field_description:google_gmail.field_google_gmail_mixin__google_gmail_uri model:ir.model.fields,field_description:google_gmail.field_ir_mail_server__google_gmail_uri
 msgid "URI"
@@ -279,8 +279,8 @@ msgstr "URI"
 
 #. module: google_gmail
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/google_gmail/tools.py:0
 msgid "You don't have an active subscription"
 msgstr "Դուք չունեք ակտիվ բաժանորդագրություն"

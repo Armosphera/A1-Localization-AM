@@ -1,0 +1,13 @@
+[Unit]
+Description=Drain one queued A1 Armsoft online acquisition request
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+AccuracySec=5s
+RandomizedDelaySec=10s
+Persistent=true
+Unit=a1-suite-armsoft-online-worker.service
+
+[Install]
+WantedBy=timers.target

@@ -2,6 +2,79 @@
 
 ## Unreleased
 
+- Added `a1_suite_configuration`, a governed Community-native configuration
+  baseline. Hash-bound owner-approved revisions create only multilingual,
+  company-dependent scalar fields on ten exact operational models and a fixed
+  inherited form section. Technical identities persist across revisions;
+  retirement preserves columns and values; context spoofing, field-type changes,
+  approved-choice removal, user code/XML, arbitrary automation, and finance or
+  identity targets fail closed. Exact Armenian and Russian catalogs, clean
+  install tests, and clone-upgrade coverage are included. This is not a generic
+  Odoo Studio parity claim and contains no Enterprise source.
+- Activated Armenian, English, and Russian as the versioned three-language
+  product baseline on clean install and existing-install migration, preserving
+  Armenian-first display order and normal Odoo language switching.
+- Replaced the ARLIS N 39-Ն excerpt-only extraction path with a complete,
+  immutable-source-bound 961-row candidate covering all nine classes and 959
+  unique codes. Eleven official-source anomalies are retained with stable
+  fingerprints and explicit H3 dispositions instead of inferred corrections.
+  Added a full hierarchy/provenance validator, exact-signature promotion tool,
+  and a versioned `a1_l10n_am_coa_reference` migration that upgrades only the
+  known legacy source hash and refuses unknown evidence. The installed seed
+  remains the nine reviewed classes until clean finance review; native Odoo
+  accounting remains unauthorized.
+- Added a checksummed, non-publishing Armsoft Accountant 9 REST candidate with
+  13 exact read datasets, unauthenticated exact-version probing, API-key
+  redaction, bounded pagination/rate/retry controls, immutable raw-page hashes,
+  privacy-minimized projections, additive-field isolation, strict master and
+  document identities, overlap-window planning, and fail-closed schema/partial
+  request handling. Added an owner-only atomic online inbox with deterministic
+  gzip pages, canonical manifests, sorted SHA-256 checksums, Ed25519 signatures,
+  idempotent exact replay, visible crash remnants, and fail-closed corruption,
+  path, permission, symlink, and decompression checks. Added an exact hybrid
+  control comparator with no row coalescing or automatic fallback. The inbox
+  now has a separate owner-local request/lease/retry runner whose acquisition
+  cursor advances only after a signed receipt, with overlap replay and periodic
+  or explicit full refreshes. Added independent signed-page reconstruction and
+  a checksummed 13-dataset/17-table mapping inventory: five exact-identity
+  datasets produce source-neutral candidates, four summaries remain
+  analytics-only controls, and four journal/line datasets are deterministically
+  quarantined for missing exact linkage keys. Added a disabled-by-default,
+  owner-bound systemd acquisition scheduler with a network-isolated secret-free
+  enqueuer and a short-lived outbound worker. It does not advance a production
+  cursor or create a SQL/Odoo mirror projection. The
+  existing SQL publication worker remains the only mirror-worker mode; exact
+  journal/line coverage, customer entitlement, full reconciliation, native
+  runtime, H5/rights, and signed activation are still required.
+
+- Hardened the Armsoft mirror for historical deleted documents. Official
+  source state `99` is retained as deleted evidence, missing historical partner
+  masters remain exact unresolved IDs rather than inferred links, every
+  document-linked entity carries an enforced financial-reporting eligibility
+  flag, and any journal attached to a non-registered document remains blocking.
+  Added bilingual UI status, a dedicated reconciliation gate, and live Organic
+  baseline/incremental proof without changing the universal release lock.
+- Accepted and machine-locked customer-selectable Armsoft source modes:
+  certified file intake, the existing private read-only SQL mirror, future
+  Accountant 9 online REST, and future explicit hybrid control mode. Mode
+  switching now requires a new profile and full reconciliation baseline;
+  administrator-created API credentials must bind to a dedicated
+  least-privilege user, and Accountant 7 SOAP remains blocked for new
+  production activation after its vendor deprecation.
+- Added the first implementation layer for those choices: a source-neutral
+  worker extractor seam, owner-only secret-free selection profiles bound to the
+  exact adapter-profile SHA-256, legacy SQL compatibility, deterministic
+  availability reporting, and fail-closed denial of API/hybrid execution until
+  their adapters are certified.
+- Added `a1_suite_documents_sign` to the default Community graph as the safe
+  Documents/Sign baseline: controlled folders/categories, immutable file
+  versions, owner-only publication, exact-version authenticated internal
+  sign-off, expiry/supersession, nullable unique pending identities, and
+  hash-chained audit evidence. Client context cannot forge internal workflow
+  transitions, cross-company and signer-impersonation checks fail closed, and
+  Armenian/Russian catalogs cover the exact module export. This is not a
+  qualified electronic signature; external/portal signing and the security-
+  held OCA `sign_oca` module remain outside every product graph.
 - Added a deterministic, independently validated source-distribution boundary
   with strict private/cache exclusion, payload manifest, checksums, CycloneDX
   SBOM, license inventory, candidate/production state, and fail-closed release

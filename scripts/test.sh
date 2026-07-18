@@ -17,6 +17,12 @@ python3 -m py_compile \
   scripts/project_journal_file_to_ledger.py \
   scripts/validate_translations.py \
   scripts/exact_translation_graph.py \
+  scripts/translation_h2_carryforward.py \
+  scripts/build_translation_h2_packet.py \
+  scripts/translation_h2_review_assistant.py \
+  scripts/apply_translation_h2_receipt.py \
+  scripts/apply_translation_placeholder_repairs.py \
+  scripts/a1_release_tuple.py \
   scripts/translate_graph_ollama.py \
   scripts/mirror_translation_overlays.py \
   scripts/install_translation_overlays.py \
@@ -51,6 +57,7 @@ python3 -m py_compile \
   scripts/validate_license_policy.py \
   scripts/validate_release_evidence.py \
   scripts/validate_product_identity.py \
+  scripts/generate_current_completion_audit.py \
   scripts/generate_cyclonedx_sbom.py \
   scripts/generate_release_evidence.py \
   scripts/static_odoo_addon_lint.py \
@@ -63,12 +70,15 @@ python3 -m py_compile \
   scripts/generate_rc1_gate_report.py \
   scripts/validate_rc1_release_package.py \
   scripts/build_rc1_checksum_manifest.py \
+  scripts/validate_armsoft_source_modes.py \
   scripts/validate_armsoft_mirror.py \
   scripts/build_armsoft_trace_h2_packet.py \
   scripts/armsoft_gate_evidence.py \
   scripts/armsoft_release_tuple.py \
   scripts/armsoft_sql_principal.py \
   scripts/run_armsoft_linux_certification.py \
+  scripts/run_copilot_linux_certification.py \
+  scripts/validate_copilot_linux.py \
   scripts/voice_stt_linux.py \
   scripts/release_time.py \
   scripts/operator/capture_backup_drill.py \
@@ -89,8 +99,14 @@ echo "[A1] Python syntax OK"
 python3 scripts/validate_product_identity.py --root . >/tmp/a1_product_identity.log
 echo "[A1] Approved product identity and historical exceptions OK"
 
+python3 scripts/generate_current_completion_audit.py --check >/tmp/a1_current_completion_audit.log
+echo "[A1] Current completion, parity, gate, and handoff surfaces are synchronized"
+
 python3 scripts/voice_stt_linux.py validate >/tmp/a1_voice_stt_validate.log
 echo "[A1] Exact Armenian-primary and Whisper large-v3 fallback lock OK"
+
+python3 scripts/validate_copilot_linux.py >/tmp/a1_copilot_linux_validate.log
+echo "[A1] Copilot model-off native-Linux launcher and matrix lock OK"
 
 python3 -m a1_finance_import.cli \
   --input tests/fixtures/armsoft_balanced_journal.csv \
@@ -176,7 +192,10 @@ echo "[A1] v0.7 developer workbench validator OK"
 
 python3 scripts/sync_a1_hy_catalogs.py >/tmp/a1_hy_catalog_sync.log 2>&1 || { echo "A1 Armenian catalog sync failed" >&2; tail -40 /tmp/a1_hy_catalog_sync.log >&2; exit 1; }
 python3 scripts/validate_translations.py addons_a1 --strict-empty >/tmp/a1_hy_translation_qa.log 2>&1 || { echo "A1 Armenian translation QA failed" >&2; tail -40 /tmp/a1_hy_translation_qa.log >&2; exit 1; }
-echo "[A1] Armenian module catalogs synchronized and placeholder-safe"
+python3 scripts/translation_h2_carryforward.py check >/tmp/a1_translation_h2_carryforward.log 2>&1 || { echo "Armenian translation H2 carry-forward drifted" >&2; tail -40 /tmp/a1_translation_h2_carryforward.log >&2; exit 1; }
+python3 scripts/build_translation_h2_packet.py check >/tmp/a1_translation_h2_packet.log 2>&1 || { echo "Armenian translation H2 packet drifted" >&2; tail -40 /tmp/a1_translation_h2_packet.log >&2; exit 1; }
+python3 scripts/translation_h2_review_assistant.py check >/tmp/a1_translation_h2_reviewer.log 2>&1 || { echo "Armenian translation H2 reviewer contract failed" >&2; tail -40 /tmp/a1_translation_h2_reviewer.log >&2; exit 1; }
+echo "[A1] Armenian module catalogs synchronized, placeholder-safe, and exact H2 evidence validated"
 
 python3 scripts/validate_control_pack.py . >/tmp/a1_control_pack.log 2>&1 || { echo "control pack validator failed" >&2; tail -40 /tmp/a1_control_pack.log >&2; exit 1; }
 echo "[A1] v0.6 control pack validator OK"
@@ -207,10 +226,12 @@ echo "[A1] Environment profile validator OK"
 python3 scripts/static_odoo_addon_lint.py --root . >/tmp/a1_v08_lint.log 2>&1 || { echo "v0.8 static addon lint failed" >&2; tail -40 /tmp/a1_v08_lint.log >&2; exit 1; }
 echo "[A1] v0.8 Odoo static addon lint OK"
 
+python3 scripts/validate_armsoft_source_modes.py >/tmp/a1_armsoft_source_modes_validate.log 2>&1 || { echo "Armsoft source-mode policy validation failed" >&2; tail -40 /tmp/a1_armsoft_source_modes_validate.log >&2; exit 1; }
+python3 scripts/validate_armsoft_online_api.py >/tmp/a1_armsoft_online_api_validate.log 2>&1 || { echo "Armsoft online API contract validation failed" >&2; tail -40 /tmp/a1_armsoft_online_api_validate.log >&2; exit 1; }
 python3 scripts/validate_armsoft_mirror.py >/tmp/a1_armsoft_mirror_validate.log 2>&1 || { echo "Armsoft mirror contract validation failed" >&2; tail -40 /tmp/a1_armsoft_mirror_validate.log >&2; exit 1; }
 python3 scripts/build_armsoft_trace_h2_packet.py check >/tmp/a1_armsoft_h2_validate.log 2>&1 || { echo "Armsoft trace H2 packet validation failed" >&2; tail -40 /tmp/a1_armsoft_h2_validate.log >&2; exit 1; }
 python3 scripts/armsoft_sql_principal.py check >/tmp/a1_armsoft_principal_validate.log 2>&1 || { echo "Armsoft least-privilege principal validation failed" >&2; tail -40 /tmp/a1_armsoft_principal_validate.log >&2; exit 1; }
-echo "[A1] Armsoft immutable mirror, bilingual H2 packet, and least-privilege SQL boundary OK"
+echo "[A1] Armsoft selectable source modes, immutable mirror, bilingual H2 packet, and least-privilege SQL boundary OK"
 
 python3 scripts/generate_odoo_install_plan.py --output /tmp/a1_v08_install_plan.md >/tmp/a1_v08_install_plan.log 2>&1
 echo "[A1] v0.8 Odoo install plan generator OK"
@@ -232,6 +253,9 @@ if command -v pytest >/dev/null 2>&1; then
   pytest -q \
     tests/test_extract_arlis_coa.py \
     tests/test_coa_review.py \
+    tests/test_promote_arlis_coa.py \
+    tests/test_arlis_coa_full_candidate.py \
+    tests/test_coa_upgrade_migration.py \
     tests/test_finance_import_validator.py \
     tests/test_finance_import_multiformat.py \
     tests/test_legal_rag_engine.py \
@@ -245,6 +269,8 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_translation_roundtrip.py \
     tests/test_verify_odoo_code_translations.py \
     tests/test_product_identity.py \
+    tests/test_product_languages.py \
+    tests/test_current_completion_audit.py \
     tests/test_password_policy_supply_chain.py \
     tests/test_check_no_secrets.py \
     tests/test_legacy_discovery_probe.py \
@@ -258,17 +284,25 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_fetch_oca.py \
     tests/test_oca_module_policy.py \
     tests/test_oca_sign_candidate_audit.py \
+    tests/test_governed_configuration.py \
     tests/test_v08_odoo_install_harness.py \
     tests/test_v09_odoo_runtime_uat.py \
     tests/test_v10_release_candidate_pack.py \
     tests/test_release_package_reproducibility.py \
     tests/test_distribution_bundle.py \
     tests/test_rc1_operator_helpers.py \
+    tests/test_armsoft_source_modes.py \
+    tests/test_armsoft_online_api.py \
+    tests/test_armsoft_online_inbox.py \
+    tests/test_armsoft_online_staging.py \
+    tests/test_armsoft_online_sync.py \
+    tests/test_armsoft_online_scheduler.py \
     tests/test_armsoft_mirror.py \
     tests/test_armsoft_activation.py \
     tests/test_armsoft_source.py \
     tests/test_armsoft_mcp.py \
     tests/test_copilot_gateway.py \
+    tests/test_copilot_linux_certification.py \
     tests/test_armsoft_sql_principal.py \
     tests/test_armsoft_mirror_validator.py \
     tests/test_armsoft_trace_h2_packet.py \
@@ -282,6 +316,9 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
   python3 -m pytest -q \
     tests/test_extract_arlis_coa.py \
     tests/test_coa_review.py \
+    tests/test_promote_arlis_coa.py \
+    tests/test_arlis_coa_full_candidate.py \
+    tests/test_coa_upgrade_migration.py \
     tests/test_finance_import_validator.py \
     tests/test_finance_import_multiformat.py \
     tests/test_legal_rag_engine.py \
@@ -295,6 +332,8 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_translation_roundtrip.py \
     tests/test_verify_odoo_code_translations.py \
     tests/test_product_identity.py \
+    tests/test_product_languages.py \
+    tests/test_current_completion_audit.py \
     tests/test_password_policy_supply_chain.py \
     tests/test_check_no_secrets.py \
     tests/test_legacy_discovery_probe.py \
@@ -308,17 +347,25 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_fetch_oca.py \
     tests/test_oca_module_policy.py \
     tests/test_oca_sign_candidate_audit.py \
+    tests/test_governed_configuration.py \
     tests/test_v08_odoo_install_harness.py \
     tests/test_v09_odoo_runtime_uat.py \
     tests/test_v10_release_candidate_pack.py \
     tests/test_release_package_reproducibility.py \
     tests/test_distribution_bundle.py \
     tests/test_rc1_operator_helpers.py \
+    tests/test_armsoft_source_modes.py \
+    tests/test_armsoft_online_api.py \
+    tests/test_armsoft_online_inbox.py \
+    tests/test_armsoft_online_staging.py \
+    tests/test_armsoft_online_sync.py \
+    tests/test_armsoft_online_scheduler.py \
     tests/test_armsoft_mirror.py \
     tests/test_armsoft_activation.py \
     tests/test_armsoft_source.py \
     tests/test_armsoft_mcp.py \
     tests/test_copilot_gateway.py \
+    tests/test_copilot_linux_certification.py \
     tests/test_armsoft_sql_principal.py \
     tests/test_armsoft_mirror_validator.py \
     tests/test_armsoft_trace_h2_packet.py \

@@ -42,6 +42,23 @@ def test_current_product_identity_contract_passes():
     assert result["historical_artifacts"] == 7
 
 
+def test_active_release_guidance_separates_historical_v1_from_current_development():
+    policy = _policy()
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    quickstart = (ROOT / "docs/operator_quickstart_v1.0.md").read_text(encoding="utf-8")
+    cutover = (ROOT / "docs/production_cutover_runbook_v1.0.md").read_text(encoding="utf-8")
+
+    assert "v1.0.0 production-pilot baseline; post-v1.0 development is unpromoted" in readme
+    assert "This is not a finished ERP product" not in readme
+    assert policy["public_attribution"] in quickstart
+    assert policy["public_attribution"] in cutover
+    assert "Do not rebuild, rename internally, retag, or republish `v1.0.0`" in quickstart
+    assert "2146fde8c1738eb62e2c45532e2585200f921c5cd41533c3a991449388590795" in quickstart
+    assert policy["historical_literal_paths"]["RELEASE_MANIFEST.json"]["sha256"] == hashlib.sha256(
+        (ROOT / "RELEASE_MANIFEST.json").read_bytes()
+    ).hexdigest()
+
+
 def test_new_prohibited_label_fails_closed(tmp_path: Path):
     policy = _minimal_policy()
     _write_policy(tmp_path, policy)

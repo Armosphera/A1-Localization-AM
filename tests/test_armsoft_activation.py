@@ -152,8 +152,8 @@ def _activation_fixture(*, issued_at: dt.datetime | None = None, expires_at: dt.
         "catalog_set_sha256": h2_manifest["catalog_set_sha256"],
         "item_set_sha256": h2_manifest["item_set_sha256"],
         "reviewed_csv_sha256": "3" * 64,
-        "approved_items": 174,
-        "language_counts": {"hy": 87, "ru": 87},
+        "approved_items": h2_manifest["item_count"],
+        "language_counts": h2_manifest["language_counts"],
         "automated_qa_status": "PASS_AUTOMATED_NOT_HUMAN",
         "human_reviewers": {
             "armenian": {

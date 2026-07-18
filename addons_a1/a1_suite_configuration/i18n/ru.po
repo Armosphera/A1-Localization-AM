@@ -1,0 +1,899 @@
+# Russian translation catalog for A1 Governed Configuration.
+# Module: a1_suite_configuration
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0
+"
+"Language: ru_RU
+"
+"MIME-Version: 1.0
+"
+"Content-Type: text/plain; charset=UTF-8
+"
+"Content-Transfer-Encoding: 8bit
+"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);
+"
+"X-A1-Module: a1_suite_configuration
+"
+"X-A1-Review-State: machine_draft
+"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "A configuration revision requires at least one active field."
+msgstr "Для редакции конфигурации требуется хотя бы одно активное поле."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "A managed field cannot move to another target model."
+msgstr "Управляемое поле нельзя перенести в другую целевую модель."
+
+#. module: a1_suite_configuration
+#: model:ir.module.category,name:a1_suite_configuration.module_category_a1_configuration
+#: model:ir.ui.menu,name:a1_suite_configuration.menu_a1_configuration_root
+msgid "A1 Configuration"
+msgstr "Конфигурация A1"
+
+#. module: a1_suite_configuration
+#: model:ir.model,name:a1_suite_configuration.model_a1_configuration_audit_event
+msgid "A1 Governed Configuration Audit Event"
+msgstr "Событие аудита управляемой конфигурации A1"
+
+#. module: a1_suite_configuration
+#: model:ir.model,name:a1_suite_configuration.model_a1_configuration_option
+msgid "A1 Governed Configuration Choice"
+msgstr "Вариант управляемой конфигурации A1"
+
+#. module: a1_suite_configuration
+#: model:ir.model,name:a1_suite_configuration.model_a1_configuration_field
+msgid "A1 Governed Configuration Field"
+msgstr "Поле управляемой конфигурации A1"
+
+#. module: a1_suite_configuration
+#: model:ir.model,name:a1_suite_configuration.model_a1_configuration_profile
+msgid "A1 Governed Configuration Profile"
+msgstr "Профиль управляемой конфигурации A1"
+
+#. module: a1_suite_configuration
+#: model:ir.model,name:a1_suite_configuration.model_a1_configuration_revision
+msgid "A1 Governed Configuration Revision"
+msgstr "Редакция управляемой конфигурации A1"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "A1 governed custom fields must remain company-dependent."
+msgstr "Управляемые настраиваемые поля A1 должны оставаться зависимыми от компании."
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__active
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_profile__active
+msgid "Active"
+msgstr "Активно"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_profile__active_revision_id
+msgid "Active Revision"
+msgstr "Активная редакция"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_audit_event__actor_id
+msgid "Actor"
+msgstr "Исполнитель"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_audit_event__after_hash
+msgid "After Hash"
+msgstr "Хеш после изменения"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "An approved revision is required before reactivation."
+msgstr "Перед повторной активацией требуется утвержденная редакция."
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_revision__state__approved
+msgid "Approved"
+msgstr "Утверждено"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__approved_at
+msgid "Approved At"
+msgstr "Дата утверждения"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__approved_by
+msgid "Approved By"
+msgstr "Кто утвердил"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid ""
+"Approved choice codes cannot be removed; retire the field from the generated"
+" view instead."
+msgstr "Коды утвержденных вариантов нельзя удалять; вместо этого выведите поле из сформированного представления."
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__help_hy
+msgid "Armenian help"
+msgstr "Справка на армянском"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__label_hy
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_option__label_hy
+msgid "Armenian label"
+msgstr "Метка на армянском"
+
+#. module: a1_suite_configuration
+#: model:ir.ui.menu,name:a1_suite_configuration.menu_a1_configuration_audit
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_profile_form
+msgid "Audit"
+msgstr "Аудит"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_profile__audit_event_ids
+msgid "Audit Event"
+msgstr "Событие аудита"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_audit_event__before_hash
+msgid "Before Hash"
+msgstr "Хеш до изменения"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Changing an applied custom field type is forbidden."
+msgstr "Изменять тип примененного настраиваемого поля запрещено."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Changing or taking over an existing custom field is forbidden."
+msgstr "Изменять или присваивать существующее настраиваемое поле запрещено."
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_field__field_type__selection
+msgid "Choice"
+msgstr "Выбор"
+
+#. module: a1_suite_configuration
+#: model:ir.model.constraint,message:a1_suite_configuration.constraint_a1_configuration_option_field_code_unique
+msgid "Choice codes must be unique within a custom field."
+msgstr "Коды вариантов должны быть уникальными в пределах настраиваемого поля."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid ""
+"Choice codes must start with a lowercase letter and contain at most 24 "
+"lowercase letters, digits, or underscores."
+msgstr "Коды вариантов должны начинаться со строчной буквы и содержать не более 24 строчных букв, цифр или знаков подчеркивания."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Choice fields require at least one option."
+msgstr "Для поля выбора требуется хотя бы один вариант."
+
+#. module: a1_suite_configuration
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_revision_form
+msgid "Choices"
+msgstr "Варианты"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__code
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_option__code
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_profile__code
+msgid "Code"
+msgstr "Код"
+
+#. module: a1_suite_configuration
+#: model:ir.actions.act_window,name:a1_suite_configuration.action_a1_configuration_audit
+msgid "Configuration Audit"
+msgstr "Аудит конфигурации"
+
+#. module: a1_suite_configuration
+#: model:res.groups,name:a1_suite_configuration.group_a1_configuration_manager
+msgid "Configuration Manager"
+msgstr "Менеджер конфигурации"
+
+#. module: a1_suite_configuration
+#: model:res.groups,name:a1_suite_configuration.group_a1_configuration_owner
+msgid "Configuration Owner Approver"
+msgstr "Утверждающий владелец конфигурации"
+
+#. module: a1_suite_configuration
+#: model:ir.actions.act_window,name:a1_suite_configuration.action_a1_configuration_profiles
+msgid "Configuration Profiles"
+msgstr "Профили конфигурации"
+
+#. module: a1_suite_configuration
+#: model:ir.actions.act_window,name:a1_suite_configuration.action_a1_configuration_revisions
+msgid "Configuration Revisions"
+msgstr "Редакции конфигурации"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Configuration audit events are immutable."
+msgstr "События аудита конфигурации неизменяемы."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Configuration audit events are system-generated."
+msgstr "События аудита конфигурации создаются системой."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Contacts"
+msgstr "Контакты"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__content_hash
+msgid "Content Hash"
+msgstr "Хеш содержимого"
+
+#. module: a1_suite_configuration
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_profile_form
+msgid "Create Revision"
+msgstr "Создать редакцию"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Create revisions from the governed profile action."
+msgstr "Создавайте редакции с помощью действия управляемого профиля."
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_audit_event__create_uid
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__create_uid
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_option__create_uid
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_profile__create_uid
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__create_uid
+msgid "Created by"
+msgstr "Создал"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_audit_event__create_date
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__create_date
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_option__create_date
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_profile__create_date
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: a1_suite_configuration
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_revision_form
+msgid "Custom Field"
+msgstr "Настраиваемое поле"
+
+#. module: a1_suite_configuration
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_revision_form
+msgid "Custom Fields"
+msgstr "Настраиваемые поля"
+
+#. module: a1_suite_configuration
+#: model:ir.model.constraint,message:a1_suite_configuration.constraint_a1_configuration_field_revision_code_unique
+msgid "Custom field codes must be unique within a revision."
+msgstr "Коды настраиваемых полей должны быть уникальными в пределах редакции."
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_field__field_type__date
+msgid "Date"
+msgstr "Дата"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_field__field_type__datetime
+msgid "Date and Time"
+msgstr "Дата и время"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_field__field_type__float
+msgid "Decimal Number"
+msgstr "Десятичное число"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_audit_event__display_name
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__display_name
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_option__display_name
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_profile__display_name
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_revision__state__draft
+msgid "Draft"
+msgstr "Черновик"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__help_en
+msgid "English help"
+msgstr "Справка на английском"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__label_en
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_option__label_en
+msgid "English label"
+msgstr "Метка на английском"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_audit_event__event_at
+msgid "Event At"
+msgstr "Событие в"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_audit_event__event_hash
+msgid "Event Hash"
+msgstr "Хеш события"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_audit_event__event_type
+msgid "Event Type"
+msgstr "Тип события"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_option__field_id
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__field_ids
+msgid "Field"
+msgstr "Поле"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Field Service Orders"
+msgstr "Заказы выездного обслуживания"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__field_type
+msgid "Field Type"
+msgstr "Тип поля"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid ""
+"Field codes must start with a lowercase letter and contain at most 24 "
+"lowercase letters, digits, or underscores."
+msgstr "Коды полей должны начинаться со строчной буквы и содержать не более 24 строчных букв, цифр или знаков подчеркивания."
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_profile__generated_view_id
+msgid "Generated View"
+msgstr "Сформированное представление"
+
+#. module: a1_suite_configuration
+#: model:res.groups.privilege,name:a1_suite_configuration.privilege_a1_configuration
+msgid "Governed Configuration"
+msgstr "Управляемая конфигурация"
+
+#. module: a1_suite_configuration
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_profile_form
+msgid "Governed Configuration Profile"
+msgstr "Профиль управляемой конфигурации"
+
+#. module: a1_suite_configuration
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_revision_form
+msgid "Governed Configuration Revision"
+msgstr "Редакция управляемой конфигурации"
+
+#. module: a1_suite_configuration
+#: model:ir.module.category,description:a1_suite_configuration.module_category_a1_configuration
+msgid "Governed operational custom fields with owner-controlled activation."
+msgstr "Управляемые операционные настраиваемые поля с активацией под контролем владельца."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Governed profile state cannot be supplied during creation."
+msgstr "При создании нельзя задавать состояние управляемого профиля."
+
+#. module: a1_suite_configuration
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_revision_form
+msgid "Help Text"
+msgstr "Текст справки"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Helpdesk Tickets"
+msgstr "Обращения в службу поддержки"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_audit_event__id
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__id
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_option__id
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_profile__id
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__id
+msgid "ID"
+msgstr "ID"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_field__field_type__integer
+msgid "Integer"
+msgstr "Целое число"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_audit_event__write_uid
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__write_uid
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_option__write_uid
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_profile__write_uid
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__write_uid
+msgid "Last Updated by"
+msgstr "Последнее изменение внес"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_audit_event__write_date
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__write_date
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_option__write_date
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_profile__write_date
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__write_date
+msgid "Last Updated on"
+msgstr "Дата последнего изменения"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_field__field_type__text
+msgid "Long Text"
+msgstr "Длинный текст"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Maintenance Requests"
+msgstr "Заявки на техническое обслуживание"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Managed field identity is assigned only by governed activation."
+msgstr "Технический идентификатор управляемого поля назначается только при управляемой активации."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid ""
+"Managed field identity may change only during owner-approved activation."
+msgstr "Технический идентификатор управляемого поля может изменяться только при активации, утвержденной владельцем."
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__manual_field_id
+msgid "Manual Field"
+msgstr "Поле, созданное вручную"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Manufacturing Orders"
+msgstr "Производственные заказы"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_profile__name
+msgid "Name"
+msgstr "Название"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__notes
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_revision_form
+msgid "Notes"
+msgstr "Примечания"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Only choice fields may define options."
+msgstr "Только поля выбора могут содержать варианты."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Only draft configuration choices may be changed."
+msgstr "Изменять можно только варианты из черновика конфигурации."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Only draft configuration fields may be changed."
+msgstr "Изменять можно только поля из черновика конфигурации."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Only draft configuration revisions may be edited."
+msgstr "Редактировать можно только черновики редакций конфигурации."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Only draft configuration revisions may be submitted."
+msgstr "Отправлять можно только черновики редакций конфигурации."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Only governed configuration actions may change activation state."
+msgstr "Состояние активации можно изменять только управляемыми действиями конфигурации."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Only rejected configuration revisions may be reopened."
+msgstr "Повторно открыть можно только отклоненные редакции конфигурации."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Only submitted configuration revisions may be approved."
+msgstr "Утверждать можно только отправленные редакции конфигурации."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Only submitted configuration revisions may be rejected."
+msgstr "Отклонять можно только отправленные редакции конфигурации."
+
+#. module: a1_suite_configuration
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_profile_form
+msgid "Operational metadata"
+msgstr "Операционные метаданные"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__option_ids
+msgid "Option"
+msgstr "Вариант"
+
+#. module: a1_suite_configuration
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_revision_form
+msgid "Owner Approve"
+msgstr "Утвердить владельцем"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Products"
+msgstr "Товары"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_audit_event__profile_id
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__profile_id
+msgid "Profile"
+msgstr "Профиль"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_audit_event__event_type__profile_created
+msgid "Profile Created"
+msgstr "Профиль создан"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_audit_event__event_type__profile_reactivated
+msgid "Profile Reactivated"
+msgstr "Профиль повторно активирован"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_audit_event__event_type__profile_retired
+msgid "Profile Retired"
+msgstr "Профиль выведен из эксплуатации"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid ""
+"Profile codes must start with a lowercase letter and contain at most 24 "
+"lowercase letters, digits, or underscores."
+msgstr "Коды профилей должны начинаться со строчной буквы и содержать не более 24 строчных букв, цифр или знаков подчеркивания."
+
+#. module: a1_suite_configuration
+#: model:ir.ui.menu,name:a1_suite_configuration.menu_a1_configuration_profiles
+msgid "Profiles"
+msgstr "Профили"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Profiles with revision or generated-view evidence cannot be deleted."
+msgstr "Профили с редакциями или свидетельствами сформированного представления нельзя удалять."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Project Tasks"
+msgstr "Задачи проекта"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Purchase Orders"
+msgstr "Заказы на закупку"
+
+#. module: a1_suite_configuration
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_profile_form
+msgid "Reactivate"
+msgstr "Повторно активировать"
+
+#. module: a1_suite_configuration
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_revision_form
+msgid "Reject"
+msgstr "Отклонить"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_revision__state__rejected
+msgid "Rejected"
+msgstr "Отклонено"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__rejected_at
+msgid "Rejected At"
+msgstr "Дата отклонения"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__rejected_by
+msgid "Rejected By"
+msgstr "Кем отклонено"
+
+#. module: a1_suite_configuration
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_revision_form
+msgid "Reopen"
+msgstr "Открыть повторно"
+
+#. module: a1_suite_configuration
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_profile_form
+msgid "Retire"
+msgstr "Вывести из эксплуатации"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_audit_event__revision_id
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__revision_id
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_profile__revision_ids
+msgid "Revision"
+msgstr "Редакция"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_audit_event__event_type__revision_approved
+msgid "Revision Approved"
+msgstr "Редакция утверждена"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_audit_event__event_type__revision_created
+msgid "Revision Created"
+msgstr "Редакция создана"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__revision_no
+msgid "Revision No"
+msgstr "Номер редакции"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_audit_event__event_type__revision_rejected
+msgid "Revision Rejected"
+msgstr "Редакция отклонена"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_audit_event__event_type__revision_reopened
+msgid "Revision Reopened"
+msgstr "Редакция открыта повторно"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_audit_event__event_type__revision_submitted
+msgid "Revision Submitted"
+msgstr "Редакция отправлена"
+
+#. module: a1_suite_configuration
+#: model:ir.model.constraint,message:a1_suite_configuration.constraint_a1_configuration_revision_revision_positive
+msgid "Revision numbers must be positive."
+msgstr "Номера редакций должны быть положительными."
+
+#. module: a1_suite_configuration
+#: model:ir.model.constraint,message:a1_suite_configuration.constraint_a1_configuration_revision_profile_revision_unique
+msgid "Revision numbers must be unique within a configuration profile."
+msgstr "Номера редакций должны быть уникальными в пределах профиля конфигурации."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Revision state and evidence may change only through governed actions."
+msgstr "Состояние и свидетельства редакции могут изменяться только управляемыми действиями."
+
+#. module: a1_suite_configuration
+#: model:ir.ui.menu,name:a1_suite_configuration.menu_a1_configuration_revisions
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_profile_form
+msgid "Revisions"
+msgstr "Редакции"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__help_ru
+msgid "Russian help"
+msgstr "Справка на русском"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__label_ru
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_option__label_ru
+msgid "Russian label"
+msgstr "Метка на русском"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Sales Orders"
+msgstr "Заказы на продажу"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__sequence
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_option__sequence
+msgid "Sequence"
+msgstr "Последовательность"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_field__field_type__char
+msgid "Short Text"
+msgstr "Короткий текст"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__state
+msgid "State"
+msgstr "Состояние"
+
+#. module: a1_suite_configuration
+#: model_terms:ir.ui.view,arch_db:a1_suite_configuration.view_a1_configuration_revision_form
+msgid "Submit"
+msgstr "Отправить"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_revision__state__submitted
+msgid "Submitted"
+msgstr "Отправлено"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__submitted_at
+msgid "Submitted At"
+msgstr "Дата отправки"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__submitted_by
+msgid "Submitted By"
+msgstr "Кем отправлено"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Submitted configuration revisions cannot be deleted."
+msgstr "Отправленные редакции конфигурации нельзя удалять."
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_revision__state__superseded
+msgid "Superseded"
+msgstr "Заменено"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_revision__supersedes_id
+msgid "Supersedes"
+msgstr "Заменяет"
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_profile__target_model
+msgid "Target Model"
+msgstr "Целевая модель"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid ""
+"The approved target form view is missing or does not match the selected "
+"model."
+msgstr "Утвержденное целевое представление формы отсутствует или не соответствует выбранной модели."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "The approved target model is not installed."
+msgstr "Утвержденная целевая модель не установлена."
+
+#. module: a1_suite_configuration
+#: model:ir.model.constraint,message:a1_suite_configuration.constraint_a1_configuration_profile_code_unique
+msgid "The configuration profile code must be unique."
+msgstr "Код профиля конфигурации должен быть уникальным."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "The generated configuration view identity has drifted."
+msgstr "Идентификатор сформированного представления конфигурации изменился."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "The generated custom field name exceeds the database limit."
+msgstr "Имя сформированного настраиваемого поля превышает ограничение базы данных."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "The generated custom field name is already owned elsewhere."
+msgstr "Имя сформированного настраиваемого поля уже принадлежит другому объекту."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "The managed field identity no longer matches its profile."
+msgstr "Технический идентификатор управляемого поля больше не соответствует его профилю."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "The profile identity is immutable after the first revision."
+msgstr "Идентификационные данные профиля неизменяемы после первой редакции."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "The selected target model is not installed in this A1 Suite profile."
+msgstr "Выбранная целевая модель не установлена в этом профиле A1 Suite."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "The submitted configuration content hash no longer matches."
+msgstr "Хеш содержимого отправленной конфигурации больше не совпадает."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "This custom field type is not allowed."
+msgstr "Этот тип настраиваемого поля не разрешен."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "This target model is not approved for governed configuration."
+msgstr "Эта целевая модель не утверждена для управляемой конфигурации."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "Warehouse Transfers"
+msgstr "Складские перемещения"
+
+#. module: a1_suite_configuration
+#: model:ir.module.module,shortdesc:base.module_a1_suite_configuration
+msgid "A1 Governed Configuration"
+msgstr "Управляемая конфигурация A1"
+
+#. module: a1_suite_configuration
+#: model:ir.module.module,summary:base.module_a1_suite_configuration
+msgid "Owner-approved operational custom fields without arbitrary code or accounting access."
+msgstr "Операционные настраиваемые поля с утверждением владельцем, без произвольного кода и доступа к бухгалтерским функциям."
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields,field_description:a1_suite_configuration.field_a1_configuration_field__applied_field_name
+msgid "Applied Field Name"
+msgstr "Имя примененного поля"
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "The applied custom field metadata is missing."
+msgstr "Метаданные примененного настраиваемого поля отсутствуют."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "The applied field identity no longer matches its definition."
+msgstr "Технический идентификатор примененного поля больше не соответствует его определению."
+
+#. module: a1_suite_configuration
+#. odoo-python
+#: code:addons/a1_suite_configuration/models/configuration.py:0
+msgid "The revision predecessor is no longer active; create a new revision from the current profile."
+msgstr "Предыдущая редакция больше не активна; создайте новую редакцию из текущего профиля."
+
+#. module: a1_suite_configuration
+#: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_field__field_type__boolean
+msgid "Yes/No"
+msgstr "Да/Нет"
+

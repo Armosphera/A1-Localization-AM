@@ -10,10 +10,11 @@ import sqlite3
 import stat
 import threading
 import uuid
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any
 
 from .canonical import canonical_json, sha256_text
 from .errors import AmbiguousSourceIdentityError, ContractError, SourceError
@@ -26,7 +27,6 @@ from .models import (
     SyncResult,
     utc_now,
 )
-
 
 SCHEMA_VERSION = 1
 SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:@/-]{1,127}\Z")
@@ -1048,14 +1048,14 @@ class MirrorRepository:
                 int(payload["debit_partner_id"]),
                 str(payload["debit_analytic1"]),
                 str(payload["debit_analytic2"]),
-                str(payload["currency"]),
+                str(payload.get("debit_currency", payload["currency"])),
             ),
             (
                 str(payload["credit_account"]),
                 int(payload["credit_partner_id"]),
                 str(payload["credit_analytic1"]),
                 str(payload["credit_analytic2"]),
-                str(payload["currency"]),
+                str(payload.get("credit_currency", payload["currency"])),
             ),
         )
 
@@ -1774,6 +1774,62 @@ class MirrorRepository:
                 result_ids=result_ids,
                 reason_code=reason_code,
             )
+
+    def source_mode_request(
+        self,
+        profile_id: str,
+        *,
+        request_id: str | None = None,
+    ) -> dict[str, Any] | None:
+        """Return one immutable mode-selection request from the value-safe audit ledger."""
+
+        if not isinstance(profile_id, str) or not SAFE_ID.fullmatch(profile_id):
+            raise ContractError("Armsoft source-mode profile identity is invalid")
+        if request_id is not None and (
+            not isinstance(request_id, str) or not SAFE_ID.fullmatch(request_id)
+        ):
+            raise ContractError("Armsoft source-mode request identity is invalid")
+        with self._lock, self._connect() as connection:
+            rows = connection.execute(
+                """
+                SELECT occurred_at, request_sha256, result_ids_json
+                FROM audit_events
+                WHERE profile_id=?
+                  AND action='a1.armsoft.request_source_mode'
+                  AND outcome='allowed'
+                ORDER BY occurred_at DESC, rowid DESC
+                LIMIT 1000
+                """,
+                (profile_id,),
+            ).fetchall()
+        for row in rows:
+            try:
+                result_ids = json.loads(str(row["result_ids_json"]))
+            except (TypeError, json.JSONDecodeError):
+                continue
+            if (
+                not isinstance(result_ids, list)
+                or len(result_ids) != 2
+                or not all(isinstance(value, str) for value in result_ids)
+                or not result_ids[1].startswith("mode:")
+            ):
+                continue
+            observed_request_id = result_ids[0]
+            requested_mode = result_ids[1][len("mode:") :]
+            if (
+                not SAFE_ID.fullmatch(observed_request_id)
+                or not SAFE_ID.fullmatch(requested_mode)
+                or (request_id is not None and observed_request_id != request_id)
+            ):
+                continue
+            return {
+                "request_id": observed_request_id,
+                "requested_mode": requested_mode,
+                "requested_at": str(row["occurred_at"]),
+                "request_sha256": str(row["request_sha256"]),
+                "activation_performed": False,
+            }
+        return None
 
     def result_for_run(self, run_id: str, *, idempotent: bool = False) -> SyncResult:
         with self._lock, self._connect() as connection:

@@ -1,0 +1,12 @@
+[Unit]
+Description=Daily A1 Armsoft online acquisition request schedule
+
+[Timer]
+OnCalendar=*-*-* 02:15:00 Asia/Yerevan
+AccuracySec=1min
+RandomizedDelaySec=10min
+Persistent=true
+Unit=a1-suite-armsoft-online-enqueue.service
+
+[Install]
+WantedBy=timers.target

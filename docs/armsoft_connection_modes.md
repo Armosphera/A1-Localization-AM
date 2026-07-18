@@ -1,0 +1,321 @@
+# Armsoft Connection Modes
+
+**Decision:** accepted product requirement, 17 July 2026
+
+**Status:** file intake and private SQL mirror are implemented. The online API
+client, disabled-by-default acquisition scheduler, and hybrid control comparator
+are implemented as non-publishing candidates and are not production-enabled.
+
+## Product Decision
+
+Each customer chooses how A1 receives Armsoft data during onboarding. A1 first
+probes the exact Armsoft product, edition, version/build, deployment, licensed
+interfaces, and read permissions. The UI then shows only certified choices and
+shows an exact reason beside every unavailable choice.
+
+An Armsoft administrator may create the integration credential, but the
+connector must run as a dedicated least-privilege user with read-only access.
+A normal administrator credential is not an acceptable runtime credential. If
+the installed Armsoft product cannot prove a read-only user boundary, online
+mode remains unavailable for that customer.
+
+Armsoft remains authoritative in every mode. No mode may write Armsoft or
+create native Odoo accounting, payment, bank, asset, stock valuation, or stock
+quantity evidence from imported history.
+
+## Current Configuration
+
+Today A1 has two independent source paths:
+
+| Current path | Implementation | Behavior | Limitation |
+|---|---|---|---|
+| Certified file intake | `a1_armsoft_import` | An owner uploads or drops a certified export. A1 hashes, validates, quarantines, approves, and projects it into the external reporting ledger. | Freshness depends on the export/drop schedule. |
+| Private database mirror | `a1_armsoft_mirror.ReadOnlySqlExtractor` | The worker connects to a private SQL Server source over ODBC with `ApplicationIntent=ReadOnly`, proves a dedicated object-scoped principal, performs incremental and correction-safe reads, and publishes only after full reconciliation. | The production worker is SQL-specific; the Odoo selector records a request but does not provision or activate a profile. |
+| Supported online API acquisition | `a1_armsoft_mirror.OnlineSyncRunner` | A network-isolated timer queues idempotent daily requests; a short-lived outbound worker fetches exact allowlisted datasets into the signed immutable inbox. | Acquisition only. Production projection, reconciliation publication, and reporting cursor are absent. |
+
+The current SQL worker is configured through owner-only files referenced by:
+
+```text
+A1_ARMSOFT_SOURCE_SELECTION_FILE (optional for legacy SQL; required for new profiles)
+A1_ARMSOFT_PROFILE_FILE
+A1_ARMSOFT_ODBC_SECRET
+A1_ARMSOFT_MIRROR_DB
+A1_ARMSOFT_WORKER_ACTOR
+```
+
+No credential is stored in Odoo or Git. The existing MCP and Odoo trace cockpit
+query only the reconciled local mirror and do not connect to Armsoft directly.
+
+The owner-facing Armsoft trace action now includes a **Connection** tab with
+all four governed modes. It reads capability status through the owner-only Unix
+gateway and may record one explicit, idempotent, immutable mode request. That
+request never stores a credential, changes the active source profile, advances
+a cursor, starts synchronization, or performs an automatic cutover. When the
+gateway is unavailable, all request buttons remain disabled. An operator must
+still create a new customer profile, bind its exact version/build and adapter
+hashes, prove the read-only boundary, complete a full baseline reconciliation,
+and sign activation evidence before a schedule can run.
+
+The implementation now includes a secret-free source-selection contract. It
+binds `mode`, `adapter_id`, and `profile_generation` to the SHA-256 of the exact
+adapter profile. Existing deployments that omit the selection file resolve to
+`database_mirror` for compatibility. New deployments copy
+`packaging/systemd/a1-suite-armsoft-source-selection.example.json` into the
+owner-only configuration store, set mode `0600`, replace the profile identity
+and digest, and reference it from the environment. The selection file contains
+no password or API key.
+
+Operators can inspect implementation availability without loading a profile or
+credential:
+
+```sh
+PYTHONPATH=connectors/a1_armsoft_mirror \
+  python3 -m a1_armsoft_mirror --source-mode-status
+```
+
+The status command currently reports only `database_mirror` as supported by
+the mirror publication worker. File import uses its existing separate intake
+runtime. Online API has a tested acquisition scheduler and hybrid has a tested
+control comparator, but both return stable unavailable reasons until customer
+certification and a reconciled application projection exist.
+
+## Static Backup Pilot Qualification
+
+An owner-approved `.asb` or SQL backup is handled in a customer-isolated
+private namespace with its own hashes, restore volume, source profile, source
+selection, mirror database, and gate evidence. It can qualify secure file
+intake and a read-only restored `database_mirror` route. It cannot prove an
+`online_api` entitlement, endpoint contract, credential scope, or network
+boundary; those require a separately approved live capability probe.
+
+The first restored sync must inventory every physical source table. Any
+populated table absent from the certified contract is reported as
+`requires-review`, quarantines the run, and leaves publications and cursors
+unchanged. Customer-specific profiles and evidence remain outside Git, and no
+schema or disposition learned from one customer is silently applied to
+another.
+
+## Target Selectable Modes
+
+The machine-readable contract is
+`data/governance/armsoft_source_modes_v1.json`.
+
+| Mode | Customer experience | Best fit | Current status |
+|---|---|---|---|
+| `file_import` | Import an approved Armsoft XLSX/XML/other certified export manually or through a watched private inbox. | Any version with a certified export contract; disconnected sites. | Implemented. |
+| `database_mirror` | A1 regularly reads the customer-private Armsoft database with a dedicated read-only SQL principal. | Accountant 7/on-premise and exact certified schemas. | Implemented development candidate; customer certification required. |
+| `online_api` | A1 regularly pulls approved reports/directories through a vendor-supported API using a dedicated Armsoft user/key. | Accountant 9 cloud REST and future certified APIs. | Non-publishing synthetic-contract candidate; customer entitlement, mapping, reconciliation, and activation pending. |
+| `hybrid` | Frequent online API pulls are checked against a separately certified database or export control snapshot. | Customers needing low latency plus a stronger periodic tie-out. | Exact control-gate candidate; customer dual-source certification and projection pending. |
+
+Accountant 9 officially documents a REST API key created by an administrator
+and bound to a selected Armsoft user. Some read/report calls use `POST`, so A1
+will enforce an exact method-and-path allowlist rather than a simplistic
+GET-only rule. The key lives only in the connector sidecar secret store.
+
+Accountant 7's SOAP service authenticates with an Armsoft username/password,
+but Armsoft states that support and maintenance ended on 1 January 2026. It is
+therefore blocked for new A1 production activations. An existing Accountant
+7.3.33 customer uses certified SQL/file mode unless Armsoft supplies a current
+supported interface and written entitlement.
+
+Official references:
+
+- [Accountant 9 REST general information](https://online.armsoft.am/acc7/rest_api_general_info.htm)
+- [Accountant 9 API-key setup](https://online.armsoft.am/acc7/rest_api_getting_key.htm)
+- [Accountant 7 SOAP service and deprecation](https://online.armsoft.am/acc7/web-service.htm)
+
+## Target Architecture
+
+```text
+Customer-selected certified source adapter
+  |-- file_import: approved export or private inbox
+  |-- database_mirror: private read-only ODBC
+  |-- online_api: outbound HTTPS to exact API allowlist
+  `-- hybrid: online API plus independent control snapshot
+                         |
+                         v
+              Immutable extraction bundle
+                         |
+                         v
+       validation -> quarantine -> reconciliation
+                         |
+                    pass only
+                         v
+        normalized mirror and reporting projections
+                         |
+              Odoo trace UI / reports / MCP
+```
+
+All adapters must produce the same source-neutral extraction envelope: exact
+profile and contract identities, immutable original pages/rows, source keys,
+content hashes, cursors, inventory, row counts, financial totals, retry
+lineage, and reconciliation evidence. An adapter may not bypass quarantine or
+publish directly to reports.
+
+## Online Candidate Checkpoint
+
+`a1_armsoft_mirror.AccountantApiClient` is bound to
+`connectors/a1_armsoft_mirror/online_contract_lock.json` and the exact public
+OpenAPI SHA-256 recorded there. It exposes only 13 read datasets and cannot
+express directory/document create, update, or delete calls. The client:
+
+- probes `/api/Version` without a credential and requires an exact profile match;
+- sends `apiKey` only to the locked authenticated read paths;
+- requests at most 1,000 rows while accepting no more than 5,000 response rows
+  to cover the vendor's conflicting general-limit and pagination guidance;
+  responses, pages, total rows, timeouts, retry counts, and sequential rate
+  limiting remain bounded;
+- preserves original response bytes and hashes while projecting only approved
+  fields; partner contact, identity-document, employee, user, and address data
+  are omitted from the application projection;
+- tolerates additive vendor fields only in raw evidence, while missing required
+  fields, duplicate master/document identities, changed pagination IDs,
+  malformed JSON, and partial pagination fail closed;
+- explicitly closes pagination sessions, including after a mid-stream error;
+- plans overlap-window incremental reads and requires periodic full controls
+  for changes older than that overlap.
+
+Every returned `ApiDatasetBundle` is stamped `publication_eligible=false`.
+`a1_armsoft_mirror.ImmutableApiInbox` now persists a complete bundle as:
+
+```text
+<bundle-id>/
+  manifest.json
+  pages/000001.json.gz
+  ...
+  checksums.sha256
+  manifest.ed25519
+```
+
+Pages use deterministic gzip. The canonical manifest binds the exact customer
+profile, company code, product/edition/version/build, dataset, endpoint/window,
+contract and OpenAPI hashes, page/row counts, raw-page identities, minimized
+projection digest, proposed cursor, and safety controls. Files are owner-only;
+the complete temporary bundle is checksum- and Ed25519-verified before one
+atomic rename. Duplicate publication of the same content is idempotent, while
+identity reuse, partials, unsafe modes, symlinks, extra files, signature drift,
+and decompression bounds fail closed. Crash remnants remain visible for
+forensic disposition.
+
+The inbox is still an evidence boundary, not a publication mechanism. It does
+not create the PostgreSQL/Odoo staging projection, call MCP, run a language
+model, or publish reporting and P&L data.
+
+The independent `VerifiedApiInboxStager` is the next fail-closed boundary. It
+requires the verified raw pages and exact customer profile, then recomputes the
+page/session sequence, request hashes, minimized rows, business identities,
+cursor, projection digest, and complete signed API-bundle digest. Its behavior
+is locked by `connectors/a1_armsoft_mirror/online_mapping_lock.json`:
+
+| Disposition | REST datasets | Current use |
+|---|---|---|
+| `staged` | `documents`, `materials`, `partners`, `services`, `storages` | Exact-identity, source-neutral candidates only; no SQL/Odoo projection. |
+| `analytics-only` | account balances/turnover, material balances, partner balances | Reconciliation controls; never source transactions. |
+| `requires-review` | transactions, partner transactions, material operations, received items/services | Every row is quarantined with stable issues for missing exact journal or line keys. |
+
+The same mapping lock inventories all 17 SQL trace tables. In particular, the
+REST transaction reports do not expose the certified SQL identity
+`(fBASE, fTRANS, fDBCR)`, and received item/service reports do not expose an
+exact `fROWNUM` plus typed material/service identity. Dates, document numbers,
+amounts, and captions are never used as substitutes. This is why verified
+staging can be present while mirror projection and reporting remain disabled.
+An assessment over a set of staged bundles also checks exact partner, material,
+service, and storage references and reports missing enabled datasets. It never
+coerces identifiers, and its pass flag covers reference completeness only;
+financial reconciliation and publication eligibility remain hard-coded false.
+
+`a1_armsoft_mirror.OnlineSyncRunner` now supplies the next receipt-only layer.
+Its owner-local mode-`0600` SQLite ledger persists idempotent dataset requests,
+bounded attempts/backoff, active leases and heartbeats, immutable audit events,
+planned parameter hashes, signed-inbox identities, and one acquisition cursor
+per exact profile/dataset. The cursor moves only in the same state transaction
+that records an already signed inbox receipt. Date-range reads replay the
+configured overlap, modified-since directories periodically run a full refresh,
+and an explicit full request can restart from an approved initial date. Expired
+attempts are fenced; partial fetches, schema drift, out-of-window rows, inbox
+failure, and lost leases leave the cursor unchanged.
+
+That acquisition cursor proves durable source receipt only. The candidate has
+verified in-memory source-neutral staging, a request-only Odoo onboarding
+surface, and a two-process systemd scheduler. The daily enqueuer has no network
+and never reads the API secret. The short-lived worker reads the secret only
+after claiming a queued request and writes a signed inbox bundle. Both require
+`/etc/a1-suite/armsoft-online.enabled`, an exact owner-bound profile, source
+selection, schedule, and mode-`0600` files. Installation does not create the
+marker or enable either timer.
+
+The candidate still has no production/reporting cursor, REST-to-mirror
+projection, source-to-A1 reconciliation publication, or profile activation UI.
+The schedule cannot set `publication_enabled=true`; those controls are required
+before online mode can be shown as production-available to a customer.
+
+`a1_armsoft_mirror.compare_hybrid_controls` compares exact control-name sets
+and explicit numeric tolerances. It does not coalesce rows, infer identities,
+or turn a failed comparison into source fallback. Any missing or mismatched
+control leaves publication blocked.
+
+## Selection and Switching
+
+1. A capability probe records the exact product/build and licensed interfaces.
+2. A1 presents the certified modes and their freshness/security tradeoffs.
+3. The customer owner selects one mode and approves its source-rights/H5 scope.
+4. A1 creates a new immutable source profile and credential reference.
+5. A full baseline import and reconciliation must pass before publication.
+6. Schedules remain disabled until the profile-specific activation receipt is signed.
+
+Changing mode never mutates the old profile or silently continues its cursor.
+It creates a new profile, runs a new full baseline, and records an explicit
+cutover. Automatic failover is forbidden. The hybrid mode is an explicit
+configuration, not an error fallback.
+
+## Hybrid Authority Rules
+
+Hybrid mode must define a dataset authority matrix. It cannot merge similar
+rows from API and SQL/export sources by amount, date, caption, or nearest match.
+For each dataset, one adapter creates the candidate bundle and the other is an
+independent control source. Publication requires exact identity/cardinality and
+financial reconciliation. A control mismatch quarantines the candidate and
+keeps the prior publication current.
+
+## Security Contract
+
+- The connector is outbound-only and exposes no public listener.
+- Secrets use Docker/systemd credentials or an OS secret store, never Odoo fields.
+- The API base URL, OpenAPI/WSDL/schema, product build, and allowed operations are hash-locked.
+- The local policy denies every non-allowlisted API method/path, including write endpoints.
+- Response size, page count, retry count, timeout, and date windows are bounded.
+- API keys are revocable and rotated; logs store only credential identity hashes.
+- SQL remains private-network-only with verified TLS and object-scoped `SELECT`.
+- Every mode retains immutable raw evidence and stable issue fingerprints.
+- MCP remains a status/query/enqueue control plane, never the bulk data plane.
+
+## Implementation Sequence
+
+1. Refactor the worker behind a source-adapter protocol while retaining the current SQL extractor unchanged.
+2. Add a secret-free profile selector and request-only Odoo onboarding view backed by the governance registry. **Implemented; provisioning and activation remain operator-gated.**
+3. Build an Accountant 9 REST client from an exact live contract lock, with a simulator and no write methods. **Implemented as a non-publishing candidate.**
+4. Persist complete REST pages through the signed atomic inbox. **Implemented as a non-publishing evidence boundary.**
+5. Persist idempotent requests, retries, leases, overlap/full-refresh plans, and receipt-only acquisition cursors. **Implemented without a production cursor.**
+6. Package an owner-bound daily acquisition scheduler with secret-free enqueue and a short-lived outbound worker. **Implemented disabled by default; it cannot publish.**
+7. Reconstruct verified inbox pages and classify all datasets. **Implemented as source-neutral, non-publishing staging; exact journal/line mirror mapping remains blocked on missing source keys.**
+8. Prove finance, supplier, document, item, quantity, unit, price, and warehouse coverage; unsupported domains remain unavailable.
+9. Implement hybrid control snapshots and cross-source reconciliation without row coalescing.
+10. Certify each customer/product/version/mode tuple on native Linux and sign its activation receipt.
+
+No online or hybrid option is shown as available until its exact adapter,
+contract, security tests, reconciliation fixtures, H2 text, and customer gates
+pass. This prevents a design choice from being mistaken for a production claim.
+
+Implementation checkpoint: the worker accepts an injected source adapter, the
+secret-free selector and availability command are implemented, legacy SQL
+profiles remain compatible, and the Accountant 9 REST plus hybrid control
+candidates pass offline contract/security tests. The Odoo Connection tab now
+shows all governed choices and records only immutable, idempotent owner
+requests through the local gateway. The signed immutable inbox is implemented
+together with local request/lease/retry orchestration, a receipt-only
+acquisition cursor, and disabled-by-default systemd acquisition timers. Verified raw reconstruction and the complete
+13-dataset/17-table mapping inventory are also implemented. The next steps are
+vendor/customer proof for exact journal and line keys (or an approved SQL
+control route), complete REST-to-mirror reconciliation, customer-specific
+online entitlement and scheduler certification, a separate production cursor,
+and a separately signed activation tuple.

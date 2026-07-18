@@ -1,0 +1,76 @@
+{
+  "delegation": {
+    "file": "owner_delegation.json",
+    "sha256": "9f288eb56c5fdf858cf0261f90186d7c9bcf0329ab409436291293d598ba4218"
+  },
+  "gate": "TRANSLATION_H2_CONTENT_CARRYFORWARD",
+  "matching_rule": "exact_context_source_plural_and_armenian_candidate",
+  "provenance_rule": "AI_PROCESSED_UNDER_OWNER_DELEGATION decisions retain their original processor provenance; no human reviewer identity is synthesized.",
+  "schema_version": 1,
+  "sources": [
+    {
+      "approved_armenian_rows": 12158,
+      "approved_content_set_sha256": "787aa2c24efbd4642359688d8af1f346766122e8c21825a63597fff51f7e5902",
+      "approved_rows": 12158,
+      "approved_unique_content": 12158,
+      "delegated": false,
+      "id": "rc2_native_armenian",
+      "kind": "rc2",
+      "receipt_file": "rc2_receipt.json",
+      "receipt_sha256": "c067aec485214dcb3dce621e80a6cac2ce4e68be27ee460a383caed994dc2a9f",
+      "scope": "v1.0.0-rc2 native Armenian review",
+      "signature_file": "rc2_signature.json",
+      "signature_sha256": "bb752f4b86fae2ca3d4d55f268805f5301296c6b17b12c4e6560cc15401b6179",
+      "workbook_file": "rc2_reviewed.xlsx",
+      "workbook_sha256": "875855303e75cdede3664bad3a7bd81f0e1277cf4f929f60949d3b99c0fe7cbe"
+    },
+    {
+      "approved_armenian_rows": 596,
+      "approved_content_set_sha256": "3741736bb2ca075d060a0973688e4209367bc59b4fc73cb69debc9146b5fb396",
+      "approved_rows": 596,
+      "approved_unique_content": 572,
+      "delegated": true,
+      "id": "development_pending_delta",
+      "kind": "delta",
+      "receipt_file": "pending_delta_receipt.json",
+      "receipt_sha256": "8e84379ceedb313384ea3e68f4d3fc8e693209e144626175ae8aedd25fe1471d",
+      "scope": "development-graph pending delta",
+      "signature_file": "pending_delta_signature.json",
+      "signature_sha256": "d8ff72979a891dad130ecc4382fa7f7647e04d4dceff5a8f477f8d084be8291e",
+      "workbook_file": "pending_delta_reviewed.xlsx",
+      "workbook_sha256": "f2ce8ed691770741bb4359d8dc815ab5f5f1ce605d479ac8dae3527ee6b695d0"
+    },
+    {
+      "approved_armenian_rows": 12,
+      "approved_content_set_sha256": "528848a98f144c238eaa14676188341ffe899dd9fbb54cc26836fa99d4676e6f",
+      "approved_rows": 12,
+      "approved_unique_content": 12,
+      "delegated": true,
+      "id": "odoo19_source_candidate",
+      "kind": "delta",
+      "receipt_file": "source_candidate_receipt.json",
+      "receipt_sha256": "c9d3b06d8e7144d73358916e0b940d24b26234c503d6c31cbb083b1298e1340f",
+      "scope": "Odoo 19 source candidate delta",
+      "signature_file": "source_candidate_signature.json",
+      "signature_sha256": "39fc1eacff69cef6d7c0c2ea63e87e485c42449514d1200107f0dd854ce81bf3",
+      "workbook_file": "source_candidate_reviewed.xlsx",
+      "workbook_sha256": "1af2520fa5a0e4fcc33e9a637719c5dcd213aa44cf42ec4a2c2b38d45b036737"
+    },
+    {
+      "approved_armenian_rows": 925,
+      "approved_content_set_sha256": "2e225428735a30564ed7ab94ca913a9ab912a1a87c1fc9f1b26a86b27c1beced",
+      "approved_rows": 1850,
+      "approved_unique_content": 861,
+      "delegated": true,
+      "id": "post_rc3_optional_bilingual",
+      "kind": "optional",
+      "receipt_file": "optional_receipt.json",
+      "receipt_sha256": "dde47cea79d10033406ab7302af04ed4c0bd126cd8ef309704fc7f26f6dcfb28",
+      "scope": "post-RC3 optional addon bilingual catalogs",
+      "signature_file": "optional_signature.json",
+      "signature_sha256": "da337b0c45c5432f1f41f9bcb2eb5a9592c426541a667a99d11d08bba3147fcb",
+      "workbook_file": "optional_reviewed.xlsx",
+      "workbook_sha256": "360b90fa96099c837cbed02f558277ac37de01f76f3e38e159b7b2e1aebfd3ba"
+    }
+  ]
+}

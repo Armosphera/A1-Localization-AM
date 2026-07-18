@@ -12,8 +12,8 @@ from ..services.gateway_client import (
     GatewayUnavailable,
 )
 
-
 SAFE_KEY = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:@/-]{1,127}\Z")
+SOURCE_MODES = frozenset({"file_import", "database_mirror", "online_api", "hybrid"})
 SOURCE_ISN_RE = re.compile(
     r"[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\Z"
 )
@@ -83,6 +83,51 @@ class ResUsers(models.Model):
                 "latest_issue_count": 0,
                 "sync_request_counts": {},
             }
+
+    @api.model
+    def a1_armsoft_source_mode_status(self):
+        self._a1_armsoft_check_owner()
+        try:
+            return self._a1_armsoft_client().call(
+                "source_mode_status",
+                {},
+                company_id=self.env.company.id,
+                actor_id=self.env.uid,
+            )
+        except (GatewayProtocolError, GatewayUnavailable):
+            return {
+                "schema_version": 1,
+                "tool": "a1.armsoft.source_mode_status",
+                "available": False,
+                "configured_mode": None,
+                "configured_mode_has_publication": False,
+                "latest_request": None,
+                "request_available": False,
+                "request_changes_configuration": False,
+                "request_stores_credentials": False,
+                "request_activates_connector": False,
+                "modes": [
+                    {
+                        "mode": mode,
+                        "configured": False,
+                        "requestable": False,
+                        "customer_certification_required": True,
+                    }
+                    for mode in ("file_import", "database_mirror", "online_api", "hybrid")
+                ],
+            }
+
+    @api.model
+    def a1_armsoft_request_source_mode(self, mode, confirm, idempotency_key):
+        if confirm is not True:
+            raise UserError(self.env._("Confirm the Armsoft connection-mode request."))
+        if not isinstance(mode, str) or mode not in SOURCE_MODES:
+            raise UserError(self.env._("The requested Armsoft connection mode is invalid."))
+        key = self._a1_armsoft_key(idempotency_key, self.env._("idempotency key"))
+        return self._a1_armsoft_call(
+            "request_source_mode",
+            {"confirm": True, "mode": mode, "idempotency_key": key},
+        )
 
     @api.model
     def a1_armsoft_sync_now(self, confirm, idempotency_key):

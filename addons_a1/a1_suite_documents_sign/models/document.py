@@ -24,15 +24,22 @@ MAIL_WRITE_FIELDS = {
     "message_ids",
     "message_main_attachment_id",
 }
-ALLOWED_MIMETYPES = {
-    "application/pdf",
-    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "image/jpeg",
-    "image/png",
-    "text/csv",
-    "text/plain",
-}
+ALLOWED_MIMETYPE_SELECTION = (
+    ("application/pdf", "PDF document"),
+    (
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "Excel spreadsheet (XLSX)",
+    ),
+    (
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "Word document (DOCX)",
+    ),
+    ("image/jpeg", "JPEG image"),
+    ("image/png", "PNG image"),
+    ("text/csv", "CSV text file"),
+    ("text/plain", "Plain text file"),
+)
+ALLOWED_MIMETYPES = frozenset(value for value, _label in ALLOWED_MIMETYPE_SELECTION)
 CONSENT_POLICY = "a1-internal-document-signoff-v1"
 _AUDIT_CREATE_SENTINEL = object()
 _DOCUMENT_TRANSITION_SENTINEL = object()
@@ -49,50 +56,65 @@ def _json_hash(payload):
     return hashlib.sha256(encoded).hexdigest()
 
 
-def _clean_text(value, *, field_name, maximum):
+def _clean_text(value, *, env, field_name, maximum):
     cleaned = " ".join((value or "").split())
     if not cleaned:
-        raise ValidationError(f"{field_name} is required.")
+        raise ValidationError(env._("%(field)s is required.", field=field_name))
     if len(cleaned) > maximum:
-        raise ValidationError(f"{field_name} exceeds the maximum length of {maximum} characters.")
+        raise ValidationError(
+            env._(
+                "%(field)s exceeds the maximum length of %(maximum)s characters.",
+                field=field_name,
+                maximum=maximum,
+            )
+        )
     if CONTROL_CHARACTER_RE.search(cleaned):
-        raise ValidationError(f"{field_name} contains a control character.")
+        raise ValidationError(env._("%(field)s contains a control character.", field=field_name))
     return cleaned
 
 
-def _validate_file_name(value):
-    cleaned = _clean_text(value, field_name="File name", maximum=MAX_FILE_NAME_LENGTH)
+def _validate_file_name(value, env):
+    cleaned = _clean_text(
+        value,
+        env=env,
+        field_name=env._("File name"),
+        maximum=MAX_FILE_NAME_LENGTH,
+    )
     if cleaned in {".", ".."} or "/" in cleaned or "\\" in cleaned:
-        raise ValidationError("The file name must not contain a path.")
+        raise ValidationError(env._("The file name must not contain a path."))
     return cleaned
 
 
-def _decode_file(value):
+def _decode_file(value, env):
     try:
         content = base64.b64decode(value or b"", validate=True)
     except (binascii.Error, TypeError, ValueError) as exc:
-        raise ValidationError("The document content is not valid base64 data.") from exc
+        raise ValidationError(env._("The document content is not valid base64 data.")) from exc
     if not content:
-        raise ValidationError("Document content is required.")
+        raise ValidationError(env._("Document content is required."))
     if len(content) > MAX_DOCUMENT_BYTES:
-        raise ValidationError("Document content exceeds the 16 MiB controlled-document limit.")
+        raise ValidationError(
+            env._("Document content exceeds the 16 MiB controlled-document limit.")
+        )
     return content
 
 
-def _validate_content_signature(content, mimetype):
+def _validate_content_signature(content, mimetype, env):
     if mimetype == "application/pdf" and not content.startswith(b"%PDF-"):
-        raise ValidationError("The PDF content signature is invalid.")
+        raise ValidationError(env._("The PDF content signature is invalid."))
     if mimetype == "image/png" and not content.startswith(b"\x89PNG\r\n\x1a\n"):
-        raise ValidationError("The PNG content signature is invalid.")
+        raise ValidationError(env._("The PNG content signature is invalid."))
     if mimetype == "image/jpeg" and not content.startswith(b"\xff\xd8\xff"):
-        raise ValidationError("The JPEG content signature is invalid.")
+        raise ValidationError(env._("The JPEG content signature is invalid."))
     if mimetype.startswith("application/vnd.openxmlformats") and not content.startswith(b"PK"):
-        raise ValidationError("The OpenXML content signature is invalid.")
+        raise ValidationError(env._("The OpenXML content signature is invalid."))
     if mimetype in {"text/plain", "text/csv"}:
         try:
             content.decode("utf-8")
         except UnicodeDecodeError as exc:
-            raise ValidationError("Controlled text documents must use UTF-8 encoding.") from exc
+            raise ValidationError(
+                env._("Controlled text documents must use UTF-8 encoding.")
+            ) from exc
 
 
 class A1DocumentFolder(models.Model):
@@ -371,7 +393,7 @@ class A1DocumentVersion(models.Model):
     version_no = fields.Integer(required=True, readonly=True, copy=False)
     file_name = fields.Char(required=True, readonly=True)
     mimetype = fields.Selection(
-        [(value, value) for value in sorted(ALLOWED_MIMETYPES)],
+        ALLOWED_MIMETYPE_SELECTION,
         required=True,
         readonly=True,
     )
@@ -415,12 +437,12 @@ class A1DocumentVersion(models.Model):
                 raise AccessError(self.env._("Archived documents cannot receive new versions."))
             if not document._is_manager() and document.owner_id != self.env.user:
                 raise AccessError(self.env._("Only the document owner or a document manager may add a version."))
-            content = _decode_file(vals.get("file_data"))
+            content = _decode_file(vals.get("file_data"), self.env)
             mimetype = vals.get("mimetype") or ""
             if mimetype not in ALLOWED_MIMETYPES:
                 raise ValidationError(self.env._("The document MIME type is not approved."))
-            _validate_content_signature(content, mimetype)
-            file_name = _validate_file_name(vals.get("file_name"))
+            _validate_content_signature(content, mimetype, self.env)
+            file_name = _validate_file_name(vals.get("file_name"), self.env)
             created_at = fields.Datetime.now()
             version_no = max(document.version_ids.mapped("version_no"), default=0) + 1
             evidence_uuid = str(uuid.uuid4())
@@ -615,7 +637,8 @@ class A1DocumentSignatureRequest(models.Model):
             raise ValidationError(self.env._("Explicit acknowledgement consent is required."))
         cleaned_name = _clean_text(
             typed_name,
-            field_name="Typed name",
+            env=self.env,
+            field_name=self.env._("Typed name"),
             maximum=MAX_TYPED_NAME_LENGTH,
         )
         signed_at = fields.Datetime.now()
@@ -655,7 +678,8 @@ class A1DocumentSignatureRequest(models.Model):
         self._validate_pending()
         cleaned_reason = _clean_text(
             reason,
-            field_name="Decline reason",
+            env=self.env,
+            field_name=self.env._("Decline reason"),
             maximum=MAX_DECLINE_REASON_LENGTH,
         )
         occurred_at = fields.Datetime.now()

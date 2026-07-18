@@ -9,52 +9,52 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: report_xlsx\n"
-"X-A1-Source-POT-SHA256: 5c873ac54b198a7c29759f184c20613aeb6e121579dfb1d0f702249d9b7e3e08\n"
+"X-A1-Source-POT-SHA256: e6919b938a9a4040546595102e7b40fad7e6e6c5a7bf56102767b5fce5be50ce\n"
 
 #. module: report_xlsx
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:report_xlsx.model_report_report_xlsx_abstract
 msgid "Abstract XLSX Report"
 msgstr "Բացատրություն XLSX հաշվետվություն"
 
 #. module: report_xlsx
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:report_xlsx.field_report_report_xlsx_abstract__display_name model:ir.model.fields,field_description:report_xlsx.field_report_report_xlsx_partner_xlsx__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: report_xlsx
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:report_xlsx.field_report_report_xlsx_abstract__id model:ir.model.fields,field_description:report_xlsx.field_report_report_xlsx_partner_xlsx__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: report_xlsx
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:report_xlsx.model_report_report_xlsx_partner_xlsx
 msgid "Partner XLSX Report"
 msgstr "Գործընկեր XLSX հաշվետվություն"
 
 #. module: report_xlsx
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:report_xlsx.field_ir_actions_report__report_type
 msgid "Report Type"
 msgstr "Հաշվետվության տեսակ"
 
 #. module: report_xlsx
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:report_xlsx.field_ir_actions_report__report_type
 msgid "The type of the report that will be rendered, each one having its own rendering method. HTML means the report will be opened directly in your browser PDF means the report will be rendered using Wkhtmltopdf and downloaded by the user."
 msgstr "Հաշվետվության տեսակ, որը կօգտագործվի մատուցման ժամանակ, և յուրաքանչյուրն ունի իր սեփական մատուցման եղանակը։ HTML նշանակում է, որ հաշվետվությունը կբացվի ուղղակիորեն ձեր դիտարկչում, PDF նշանակում է, որ հաշվետվությունը կմատուցվի Wkhtmltopdf-ի միջոցով և կներբեռնվի օգտատիրոսի կողմից։"
 
 #. module: report_xlsx
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:report_xlsx.selection__ir_actions_report__report_type__xlsx
 msgid "XLSX"

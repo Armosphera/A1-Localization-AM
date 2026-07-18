@@ -18,6 +18,7 @@ export class A1ArmsoftTraceWorkspace extends Component {
             balances: [],
             busy: false,
             documentNumber: "",
+            modeStatus: null,
             reconcile: null,
             selectedBalanceKey: null,
             selectedPartnerKey: null,
@@ -40,6 +41,10 @@ export class A1ArmsoftTraceWorkspace extends Component {
 
     get latestPublication() {
         return this.state.status?.latest_publication || null;
+    }
+
+    get connectionModes() {
+        return this.state.modeStatus?.modes || [];
     }
 
     records(entityType) {
@@ -66,14 +71,66 @@ export class A1ArmsoftTraceWorkspace extends Component {
         }
     }
 
+    modeLabel(mode) {
+        return {
+            file_import: _t("File import"),
+            database_mirror: _t("Private database mirror"),
+            online_api: _t("Online API"),
+            hybrid: _t("Hybrid control"),
+        }[mode] || mode;
+    }
+
+    modeDescription(mode) {
+        return {
+            file_import: _t("Upload or watch a certified Armsoft export."),
+            database_mirror: _t("Read a private Armsoft database with a dedicated read-only principal."),
+            online_api: _t("Pull approved datasets through the supported Armsoft API."),
+            hybrid: _t("Use the online API with an independent database or export control snapshot."),
+        }[mode] || "";
+    }
+
+    modeAvailability(mode) {
+        return {
+            implemented: _t("Implemented"),
+            implemented_development_candidate: _t("Development candidate"),
+            implemented_synthetic_contract_candidate: _t("Contract candidate"),
+            implemented_control_gate_candidate: _t("Control candidate"),
+        }[mode.implementation_status] || _t("Status unavailable");
+    }
+
+    modeReason(mode) {
+        return {
+            SEPARATE_FILE_INTAKE_RUNTIME: _t("Uses the separate certified file-import workflow."),
+            CUSTOMER_API_CERTIFICATION_AND_MIRROR_PROJECTION_REQUIRED: _t("Customer API certification and mirror reconciliation are required."),
+            CUSTOMER_DUAL_SOURCE_CERTIFICATION_AND_PROJECTION_REQUIRED: _t("Dual-source certification and a reconciled projection are required."),
+        }[mode.unavailable_reason] || "";
+    }
+
+    isModeRequested(mode) {
+        return this.state.modeStatus?.latest_request?.requested_mode === mode;
+    }
+
+    canRequestMode(mode) {
+        return Boolean(
+            this.state.modeStatus?.request_available
+            && mode.requestable
+            && !mode.configured
+            && !this.isModeRequested(mode.mode)
+        );
+    }
+
     async refresh() {
         if (this.state.busy) {
             return;
         }
         this.state.busy = true;
         try {
-            const status = await this.orm.call("res.users", "a1_armsoft_sync_status", []);
+            const [status, modeStatus] = await Promise.all([
+                this.orm.call("res.users", "a1_armsoft_sync_status", []),
+                this.orm.call("res.users", "a1_armsoft_source_mode_status", []),
+            ]);
             this.state.status = status;
+            this.state.modeStatus = modeStatus;
             if (status.available === false) {
                 this.state.balances = [];
                 this.state.reconcile = null;
@@ -117,6 +174,41 @@ export class A1ArmsoftTraceWorkspace extends Component {
             await this.refreshAfterBusy();
         } catch (error) {
             this.notification.add(error.data?.message || _t("Synchronization could not be queued."), {
+                type: "danger",
+            });
+        } finally {
+            this.state.busy = false;
+        }
+    }
+
+    async requestMode(mode) {
+        if (
+            this.state.busy
+            || !this.canRequestMode(mode)
+            || !window.confirm(`${_t("Request this Armsoft connection mode?")}\n${this.modeLabel(mode.mode)}`)
+        ) {
+            return;
+        }
+        this.state.busy = true;
+        try {
+            const result = await this.orm.call("res.users", "a1_armsoft_request_source_mode", [
+                mode.mode,
+                true,
+                `mode-${mode.mode}-${Date.now()}`,
+            ]);
+            this.notification.add(
+                result.created
+                    ? _t("Connection-mode request recorded")
+                    : _t("Connection-mode request already recorded"),
+                { type: "success" }
+            );
+            this.state.modeStatus = await this.orm.call(
+                "res.users",
+                "a1_armsoft_source_mode_status",
+                []
+            );
+        } catch (error) {
+            this.notification.add(error.data?.message || _t("Connection-mode request could not be recorded."), {
                 type: "danger",
             });
         } finally {

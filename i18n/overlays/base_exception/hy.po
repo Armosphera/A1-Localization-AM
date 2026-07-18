@@ -9,115 +9,115 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: base_exception\n"
-"X-A1-Source-POT-SHA256: c06dd83943dca39914e74ebf9ae6ddca5f7417c95d1922bfb3250316b3e940d1\n"
+"X-A1-Source-POT-SHA256: b3c1a90ced35764fb55d49b5a4aa6deeabb3cb48bc6ed8358e99dd376ce1d3a8\n"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
 msgid "<code>self</code>: Record on which the rule is evaluated."
 msgstr "<code>self</code>Գրառում, որի վրա կատարվում է կանոնի գնահատումը:"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__active
 msgid "Active"
 msgstr "Ակտիվ"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__model
 msgid "Apply on"
 msgstr "Կիրառել"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
 msgid "Archived"
 msgstr "Վերացված"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
 msgid "As well as all the libraries provided in safe_eval."
 msgstr "Ինչպես նաև բոլոր գրադարանները, որոնք տրամադրված են safe_eval-ում:"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:base_exception.selection__exception_rule__exception_type__by_domain
 msgid "By domain"
 msgstr "Դոմենով"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:base_exception.selection__exception_rule__exception_type__by_method
 msgid "By method"
 msgstr "Մեթոդով"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:base_exception.selection__exception_rule__exception_type__by_py_code
 msgid "By python code"
 msgstr "Python կոդով"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:base_exception.field_exception_rule__exception_type
 msgid "By python code: allow to define any arbitrary check\nBy domain: limited to a selection by an odoo domain:\n           performance can be better when exceptions           are evaluated with several records\nBy method: allow to select an existing check method"
 msgstr "Python կոդով. թույլ է տալիս սահմանել ցանկացած ստուգում:\nԴոմենով. սահմանափակվում է Odoo դոմենով ընտրությամբ:\n           Արդյունավետությունը կարող է ավելի բարձր լինել, երբ բացառությունները գնահատվում են մի քանի ձայնագրությունների հետ\nՄեթոդով. թույլ է տալիս ընտրել գոյություն ունեցող ստուգման մեթոդը:"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_confirm
 msgid "Close"
 msgstr "Փակել"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__create_uid
 msgid "Created by"
 msgstr "Ստեղծող"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__create_date
 msgid "Created on"
 msgstr "Ստեղծման ամսաթիվ"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__description
 msgid "Description"
 msgstr "Նկարագրություն"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_base_exception__display_name model:ir.model.fields,field_description:base_exception.field_base_exception_method__display_name model:ir.model.fields,field_description:base_exception.field_exception_rule__display_name model:ir.model.fields,field_description:base_exception.field_exception_rule_confirm__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__domain
 msgid "Domain"
 msgstr "Դոմեն"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
 msgid "Enter Python code here. Help about Python expression is available in the help tab of this document."
@@ -125,161 +125,161 @@ msgstr "Մուտքագրեք Python կոդը այստեղ։ Python արտահա�
 
 #. module: base_exception
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/base_exception/models/base_exception_method.py:0
 msgid "Error when evaluating the exception.rule rule:\n %(rule_name)s \n(%(error)s)"
 msgstr "Սխալ՝ … exception.rule կանոնի գնահատման ժամանակ:\n %(rule_name)s \n(%(error)s)"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:base_exception.model_base_exception
 msgid "Exception"
 msgstr "Բացառություն"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__name
 msgid "Exception Name"
 msgstr "Բացառության անունը"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:base_exception.model_exception_rule
 msgid "Exception Rule"
 msgstr "Բացառության կանոն"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:base_exception.model_exception_rule_confirm
 msgid "Exception Rule Confirm Wizard"
 msgstr "Բացառության կանոնի հաստատման օգնական"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:base_exception.model_base_exception_method
 msgid "Exception Rule Methods"
 msgstr "Բացառության կանոնների մեթոդներ"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
 msgid "Exception Rule Setup"
 msgstr "Բացառության կանոնների կարգավորում"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base_exception.action_exception_rule_list model:ir.ui.menu,name:base_exception.menu_action_exception
 msgid "Exception Rules"
 msgstr "Բացառության կանոններ"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__exception_type
 msgid "Exception Type"
 msgstr "Բացառության տեսակը"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:res.groups,name:base_exception.group_exception_rule_manager
 msgid "Exception manager"
 msgstr "Բացառությունների մենեջեր"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_base_exception__exception_ids
 msgid "Exceptions"
 msgstr "Բացառություններ"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_base_exception__exceptions_summary
 msgid "Exceptions Summary"
 msgstr "Բացառությունների ամփոփում"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule_confirm__exception_ids
 msgid "Exceptions to resolve"
 msgstr "Լուծման ենթարկվելիք բացառություններ"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:base_exception.field_exception_rule__sequence
 msgid "Gives the sequence order when applying the test"
 msgstr "Տալիս է հերթականության կարգը թեստը կիրառելիս:"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
 msgid "Help"
 msgstr "Օգնություն"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
 msgid "Help with Python expressions"
 msgstr "Օգնություն Python արտահայտությունների համար"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_base_exception__id model:ir.model.fields,field_description:base_exception.field_base_exception_method__id model:ir.model.fields,field_description:base_exception.field_exception_rule__id model:ir.model.fields,field_description:base_exception.field_exception_rule_confirm__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_base_exception__ignore_exception model:ir.model.fields,field_description:base_exception.field_exception_rule_confirm__ignore
 msgid "Ignore Exceptions"
 msgstr "Անտեսել բացառությունները"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__is_blocking
 msgid "Is Blocking"
 msgstr "Բլոկավորող է"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__write_uid
 msgid "Last Updated by"
 msgstr "Վերջին թարմացնող"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__write_date
 msgid "Last Updated on"
 msgstr "Վերջին թարմացման ամսաթիվ"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_base_exception__main_exception_id
 msgid "Main Exception"
 msgstr "Հիմնական բացառություն"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__method
 msgid "Method"
@@ -287,49 +287,49 @@ msgstr "Մեթոդ"
 
 #. module: base_exception
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/base_exception/wizard/base_exception_confirm.py:0
 msgid "Only 1 ID accepted, got %r."
 msgstr "Ընդունվում է միայն 1 ID, ստացվեց %r."
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base_exception.action_exception_rule_confirm
 msgid "Outstanding exceptions to manage"
 msgstr "Կառավարման ենթարկվելիք չլուծված բացառությունները"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_confirm
 msgid "Outstanding exceptions to manager"
 msgstr "Կառավարման ենթարկվելիք չլուծված բացառությունները"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__code model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
 msgid "Python Code"
 msgstr "Python կոդ"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:base_exception.field_exception_rule__code
 msgid "Python code executed to check if the exception apply or not. Use failed = True to block the exception"
 msgstr "Python կոդ, որը կատարվում է ստուգելու համար, թե արդյոք բացառությունը վերաբերում է, թե ոչ: Օգտագործեք failed = True՝ բացառությունը կանխելու համար:"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule_confirm__related_model_id
 msgid "Related Model"
 msgstr "Կապված մոդել"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_exception.field_exception_rule__sequence
 msgid "Sequence"
@@ -337,7 +337,7 @@ msgstr "Հաջորդականություն"
 
 #. module: base_exception
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/base_exception/models/base_exception.py:0
 msgid "The exceptions can not be ignored, because some of them are blocking."
@@ -345,28 +345,28 @@ msgstr "Բացառությունները չի կարելի անտեսել, քա�
 
 #. module: base_exception
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/base_exception/models/exception_rule.py:0
 msgid "There is a problem of configuration, python code, domain or method is missing to match the exception type."
 msgstr "Կազմաձևավորման, Python կոդի, տիրույթի կամ մեթոդի խնդիր է առկա, որը բացակայում է՝ համապատասխանելու բացառության տեսակին:"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
 msgid "To block the exception use: <code>failed = True</code>"
 msgstr "Բացառությունը արգելափակելու համար կիրառեք՝ <code>failed = True</code>"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:base_exception.view_exception_rule_form
 msgid "Various fields may use Python code or Python expressions. The following variables can be used:"
 msgstr "Տարբեր դաշտեր կարող են օգտագործել Python կոդ կամ Python արտահայտություններ: Հետևյալ փոփոխականները կարող են օգտագործվել՝"
 
 #. module: base_exception
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:base_exception.field_exception_rule__is_blocking
 msgid "When checked the exception can not be ignored"

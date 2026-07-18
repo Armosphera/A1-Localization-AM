@@ -30,6 +30,13 @@ allowlisted Odoo user ID. The gateway limits request/response sizes and records
 value-safe append-only audit events for allowed and denied requests. It is not
 an IP service.
 
+The Unix gateway also serves two Odoo-only onboarding actions:
+`source_mode_status` and `request_source_mode`. They are deliberately not MCP
+tools. The request action is explicit, idempotent, and append-only; it cannot
+store credentials, rewrite a profile, activate a connector, or switch source
+modes. Customer profile provisioning and activation remain separate operator
+workflows with their own certification evidence.
+
 A document number that belongs to more than one exact source document is
 rejected as ambiguous, including when those documents are linked. The owner can
 retry with the exact Armsoft `fISN`; a human-readable number is never treated as

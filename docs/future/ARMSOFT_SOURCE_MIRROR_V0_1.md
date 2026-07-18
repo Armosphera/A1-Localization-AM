@@ -26,6 +26,52 @@ The mirror is independently versioned and is absent from the signed v1.0.0 graph
 It never writes Armsoft and never creates native Odoo accounting, payment,
 bank, asset, valuation, stock quant, or stock-move records.
 
+## Selectable source modes
+
+The owner accepted customer-selectable Armsoft intake on 17 July 2026. The
+current implementation is the private read-only SQL `database_mirror`; the
+existing certified export path remains `file_import`. `online_api` for
+Accountant 9 REST and an explicit `hybrid` API-plus-control-snapshot mode are
+approved implementation work, not production claims. Every adapter must feed
+this same immutable mirror/reconciliation contract, and switching mode requires
+a new profile and full baseline. Accountant 7 SOAP is blocked for new
+production activation because its vendor support ended on 1 January 2026. See
+[`armsoft_connection_modes.md`](../armsoft_connection_modes.md).
+
+The Accountant 9 candidate now includes a model-independent application-plane
+inbox. It writes original API pages as deterministic gzip, binds them and the
+minimized projection digest to a canonical manifest and sorted checksums, signs
+the bundle with Ed25519, verifies the temporary tree, and exposes it only by an
+atomic rename. This closes durable source receipt, not synchronization: the
+inbox cannot advance a production cursor, create a mirror projection, enqueue
+work, or publish reports. Those steps remain blocked on exact customer mapping
+and source-to-A1 reconciliation.
+
+A checksummed `online_mapping_lock.json` and `VerifiedApiInboxStager` now close
+the next verification step without weakening that boundary. The stager reparses
+the signed original pages and independently recomputes request hashes,
+pagination, minimized rows, exact identities, cursors, projection digest, and
+the complete API bundle digest. It inventories all 13 REST datasets and all 17
+SQL trace tables: five exact-identity directories/documents are source-neutral
+staging candidates, four summaries are analytics-only controls, and four
+journal/line reports are quarantined because they omit exact
+`fBASE`/`fTRANS`/`fDBCR` or line-number identities. No candidate is a mirror or
+Odoo projection, and amount/date/document-number inference remains forbidden.
+
+The local online runner now has a separate receipt-only acquisition state. It
+persists idempotent requests, bounded retries/backoff, one fenced lease per
+profile/dataset, exact parameter and bundle hashes, overlap-window planning,
+periodic/explicit full refreshes, and immutable audit events. Only a fully
+signed inbox bundle can advance this acquisition cursor. It never indicates
+that normalized data reconciled or became reportable; the production cursor
+and all projections remain absent.
+
+The runner is packaged as a disabled-by-default two-process systemd runtime.
+The daily enqueuer is network-isolated and does not read the API secret; the
+short-lived outbound worker reads the owner-only key only after a queued claim.
+Both require an explicit customer activation marker. This closes deterministic
+acquisition scheduling, not publication or production synchronization.
+
 ## Imported source surface
 
 The checksummed contract imports 17 minimized tables:
@@ -72,6 +118,26 @@ never replaced by translated labels. Optional English, Armenian, and Russian
 display labels live in a separate owner-only catalog and apply only while the
 normalized entity content hash is unchanged.
 
+### Historical deleted documents
+
+Armsoft's official Accountant API defines document state `2` as registered and
+state `99` as deleted. Its product documentation also states that deleted and
+draft documents do not participate in accounting. A1 therefore preserves
+deleted documents and their exact child rows for audit/trace use while marking
+them `financial_reporting_eligible=false`.
+
+If a state-`99` document references a partner master that is no longer present,
+A1 retains the exact `source_partner_id`, sets `partner_key=null`, records
+`partner_resolution=deleted_master_missing`, and emits a warning. It does not
+copy the inline name into the partner directory or borrow a partner from a
+parent document. Missing masters on non-deleted documents remain blocking, as
+does any journal whose exact source document is not in registered state `2`.
+The `financial_reporting_eligibility` reconciliation gate verifies the status
+on every document-linked entity before publication.
+
+Sources: [Armsoft Accountant REST document states](https://online.armsoft.am/acc7/rest_api_retailsale.htm)
+and [Armsoft treatment of draft/deleted documents](https://online.armsoft.am/acc7/shortlifeitems_journals_documents.htm).
+
 ## Incremental algorithm
 
 1. Claim one durable request under an atomic lease.
@@ -111,15 +177,22 @@ A publication requires exact equality for:
   counts (the latter classify coverage and are not financial controls);
 - journal debit and credit totals;
 - two-sided journal cardinality;
+- side-specific debit/credit currency identities and currency amounts, with an
+  exact equality requirement when both sides use the same currency;
 - supplier/account/currency balance totals;
 - every opening balance plus journal delta to current balance dimension;
 - received-invoice totals;
 - product/service line totals;
-- document linkage cardinality.
+- document linkage cardinality;
+- exact financial-reporting eligibility for each document and linked child,
+  where only registered source state `2` is eligible.
 
-Tolerance is zero for these source-mirror controls. A failed gate quarantines
-the new run and leaves the prior publication current. No new P&L or other
-report projection may use a quarantined snapshot.
+Tolerance is zero for these source-mirror controls. Separately, the received-
+tax-invoice normalizer permits at most `0.50` AMD between line-component
+arithmetic and the authoritative whole-AMD `fTOTALSUM`; it retains that source
+total unchanged, and the exact publication gates reconcile against it. A
+failed gate quarantines the new run and leaves the prior publication current.
+No new P&L or other report projection may use a quarantined snapshot.
 
 ## Owner control and UI
 

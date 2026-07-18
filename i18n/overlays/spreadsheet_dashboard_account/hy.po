@@ -9,35 +9,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: spreadsheet_dashboard_account\n"
-"X-A1-Source-POT-SHA256: 0f09110915b29b8267fde62e4dc7f71134a6f85091ac7bd1079c37fa8dead7a9\n"
+"X-A1-Source-POT-SHA256: a2441358460f5a51f403d32769187e6aaf8aae11f7cf76bd5df2652243797fb9\n"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0
 msgid " days"
 msgstr " օրեր"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "# days"
 msgstr "# օր"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "380 days"
 msgstr "380 օր"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Amount"
@@ -45,23 +45,23 @@ msgstr "Գումար"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Average Invoice"
 msgstr "Միջին հաշիվ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "COGS"
 msgstr "Ապրանքների վաճառքի ինքնարժեք (COGS)"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Country"
@@ -69,15 +69,15 @@ msgstr "Երկիր"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Current year"
 msgstr "Ընթացիկ տարի"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Customer"
@@ -85,15 +85,15 @@ msgstr "Հաճախորդ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "DSO"
 msgstr "DSO"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Date"
@@ -101,7 +101,7 @@ msgstr "Ամսաթիվ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Income"
@@ -109,7 +109,7 @@ msgstr "Եկամուտ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Invoiced"
@@ -117,22 +117,22 @@ msgstr "Հաշվարկված"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Invoiced by Month"
 msgstr "Հաշիվները ըստ ամսվա"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Invoices"
 msgstr "Հաշիվ-ապրանքագրեր"
 
 #. module: spreadsheet_dashboard_account
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:spreadsheet.dashboard,name:spreadsheet_dashboard_account.dashboard_invoicing
 msgid "Invoicing"
@@ -140,47 +140,47 @@ msgstr "Հաշիվ-ապրանքագրում"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "KPI - Average Invoice"
 msgstr "KPI - Միջին հաշիվ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "KPI - DSO"
 msgstr "KPI - DSO"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "KPI - Income"
 msgstr "Հիմնական գործակալների ցուցանիշ - Պայքար"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "KPI - Invoice Count"
 msgstr "Հիմնական գործակալների ցուցանիշ - Հաշվեկշռի հաշվարկ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "KPI - Unpaid Invoices"
 msgstr "Հիմնական գործակալների ցուցանիշ - Չվճարված հաշիվներ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0
 msgid "Period"
@@ -188,7 +188,7 @@ msgstr "Ժամանակաշրջան"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Product"
@@ -196,7 +196,7 @@ msgstr "Ապրանք"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0
 msgid "Product Category"
@@ -204,7 +204,7 @@ msgstr "Ապրանքային խումբ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Ratio"
@@ -212,7 +212,7 @@ msgstr "Հարաբերակցություն"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Receivable"
@@ -220,15 +220,15 @@ msgstr "Բերելի"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Reference"
 msgstr "Հղում"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Revenue"
@@ -236,7 +236,7 @@ msgstr "Հասույթ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Salesperson"
@@ -244,7 +244,7 @@ msgstr "Վաճառող"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Status"
@@ -252,56 +252,56 @@ msgstr "Կարգավիճակ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Top Categories"
 msgstr "Գերակայող կատեգորիաներ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Top Countries"
 msgstr "Գերակայող երկրներ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Top Invoices"
 msgstr "Գերակայող հաշիվներ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Top Products"
 msgstr "Գերակայող ապրանքներ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "Top Salespeople"
 msgstr "Գերակայող վաճառողներ"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "in current year"
 msgstr "ընթացիկ տարում"
 
 #. module: spreadsheet_dashboard_account
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/spreadsheet_dashboard_account/data/files/invoicing_dashboard.json:0 code:addons/spreadsheet_dashboard_account/data/files/invoicing_sample_dashboard.json:0
 msgid "unpaid"
 msgstr "չվճարված"

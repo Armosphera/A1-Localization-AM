@@ -1,0 +1,112 @@
+"""Fail-closed A1 Suite successor tuple tests."""
+
+from __future__ import annotations
+
+import base64
+import copy
+import datetime as dt
+from pathlib import Path
+
+import pytest
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+from scripts import a1_release_tuple as release_tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _keys() -> tuple[bytes, bytes]:
+    key = Ed25519PrivateKey.generate()
+    return (
+        key.private_bytes(
+            serialization.Encoding.PEM,
+            serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption(),
+        ),
+        key.public_key().public_bytes(
+            serialization.Encoding.PEM,
+            serialization.PublicFormat.SubjectPublicKeyInfo,
+        ),
+    )
+
+
+def _body() -> dict:
+    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    body = {field: "" for field in release_tuple.BODY_KEYS}
+    body.update(
+        {
+            "schema_version": 1,
+            "status": "SIGNED_SUCCESSOR_CANDIDATE",
+            "release_effect": "CLOSES_MISSING_SIGNED_SUCCESSOR_TUPLE",
+            "approval_scope": "owner_authorized_local_successor_candidate",
+            "production_release_approved": False,
+            "promotion_ready": False,
+            "product": release_tuple.PRODUCT,
+            "version": "1.0.0",
+            "base_release": "v1.0.0",
+            "issued_at": now.isoformat().replace("+00:00", "Z"),
+            "expires_at": (now + dt.timedelta(days=30)).isoformat().replace("+00:00", "Z"),
+            "source_revision": "a" * 40,
+            "source_state_kind": "exact_content_manifest_over_current_worktree",
+            "git_worktree_clean": False,
+            "source_file_count": 1,
+            "h2_total_approved_decisions": 9_504,
+            "h2_total_approved_occurrences": 12_036,
+            "odoo_image_digest": "odoo:19@sha256:" + "b" * 64,
+            "postgres_image_digest": "postgres:16@sha256:" + "c" * 64,
+            "owner_approval_provenance": "synthetic",
+            "required_holds": list(release_tuple.REQUIRED_HOLDS),
+        }
+    )
+    for field in (
+        "engineering_evidence_sha256",
+        "git_status_sha256",
+        "h2_completion_sha256",
+        "h2_graph_sha256",
+        "install_matrix_sha256",
+        "module_policy_sha256",
+        "oca_pins_sha256",
+        "odoo_source_lock_sha256",
+        "owner_authorization_sha256",
+        "source_manifest_sha256",
+    ):
+        body[field] = "d" * 64
+    return body
+
+
+def test_signature_is_ed25519_and_tamper_denying():
+    private, public = _keys()
+    value = release_tuple.issue(_body(), private_key_payload=private, public_key_payload=public)
+    signature = base64.b64decode(value["signature_base64"], validate=True)
+    release_tuple._public_key(public).verify(signature, release_tuple.canonical_json(value["body"]))
+
+    tampered = copy.deepcopy(value)
+    tampered["body"]["version"] = "1.0.1"
+    with pytest.raises(Exception):
+        release_tuple._public_key(public).verify(
+            base64.b64decode(tampered["signature_base64"], validate=True),
+            release_tuple.canonical_json(tampered["body"]),
+        )
+
+
+def test_wrong_public_key_is_rejected_at_issue():
+    private, _public = _keys()
+    _other_private, other_public = _keys()
+    with pytest.raises(release_tuple.A1ReleaseTupleError, match="do not match"):
+        release_tuple.issue(_body(), private_key_payload=private, public_key_payload=other_public)
+
+
+def test_source_manifest_excludes_private_tuple_and_generated_status_surfaces():
+    paths = {item["path"] for item in release_tuple.source_manifest(ROOT)}
+    assert "private" not in {Path(path).parts[0] for path in paths}
+    assert release_tuple.TUPLE_PATH.as_posix() not in paths
+    assert {item.as_posix() for item in release_tuple.SOURCE_EXCLUSIONS}.isdisjoint(paths)
+
+
+@pytest.mark.skipif(not (ROOT / release_tuple.TUPLE_PATH).is_file(), reason="successor tuple is issued after preflight")
+def test_current_successor_tuple_validates_against_the_exact_source():
+    value = release_tuple.validate_tuple(root=ROOT)
+    assert value["body"]["status"] == "SIGNED_SUCCESSOR_CANDIDATE"
+    assert value["body"]["release_effect"] == "CLOSES_MISSING_SIGNED_SUCCESSOR_TUPLE"
+    assert value["body"]["production_release_approved"] is False

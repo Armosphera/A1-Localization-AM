@@ -17,7 +17,7 @@ Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
-- 
+-
 
 ## RC1-GATE-002 — No committed secrets
 
@@ -30,7 +30,7 @@ Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
-- 
+-
 
 ## RC1-GATE-003 — Odoo static addon install readiness
 
@@ -43,7 +43,7 @@ Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
-- 
+-
 
 ## RC1-GATE-004 — Odoo runtime UAT evidence
 
@@ -56,7 +56,7 @@ Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
-- 
+-
 
 ## RC1-GATE-005 — Import-only finance controls
 
@@ -69,7 +69,7 @@ Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
-- 
+-
 
 ## RC1-GATE-006 — Legacy ERP MCP safety
 
@@ -82,7 +82,7 @@ Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
-- 
+-
 
 ## RC1-GATE-007 — Odoo JSON-2 integration contract
 
@@ -95,7 +95,7 @@ Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
-- 
+-
 
 ## RC1-GATE-008 — Legal RAG citation governance
 
@@ -108,7 +108,7 @@ Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
-- 
+-
 
 ## RC1-GATE-009 — Armenian localization governance
 
@@ -121,7 +121,7 @@ Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
-- 
+-
 
 ## RC1-GATE-010 — ARLIS COA governance
 
@@ -134,7 +134,7 @@ Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
-- 
+-
 
 ## RC1-GATE-011 — Deployment, backup, rollback readiness
 
@@ -147,5 +147,4 @@ Reviewer decision: `[ ] pass  [ ] conditional  [ ] fail`
 
 Notes:
 
-- 
-
+-

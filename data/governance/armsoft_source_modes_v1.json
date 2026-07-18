@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "decision_id": "ARMSOFT-SOURCE-MODES-2026-07-17",
+  "decision_status": "owner_accepted_product_requirement",
+  "selection_policy": {
+    "selected_by": "customer_owner",
+    "selected_at": "onboarding_or_explicit_reconfiguration",
+    "automatic_mode_switch": false,
+    "change_requires_new_profile": true,
+    "change_requires_full_reconciliation": true,
+    "unsupported_modes_are_visible_with_reason": true
+  },
+  "global_invariants": {
+    "armsoft_writes": false,
+    "native_odoo_accounting_writes": false,
+    "native_odoo_valuation_writes": false,
+    "credentials_in_git": false,
+    "credentials_in_odoo": false,
+    "credentials_in_logs": false,
+    "immutable_raw_evidence": true,
+    "quarantine_and_reconciliation_required": true,
+    "exact_product_version_contract_required": true,
+    "silent_failover": false
+  },
+  "modes": {
+    "file_import": {
+      "label": "Certified export or file-drop import",
+      "adapter_id": "a1_armsoft_file_intake_v1",
+      "availability": "implemented",
+      "runtime": "a1_armsoft_import",
+      "source_access": "owner_supplied_certified_export",
+      "credential_model": "none",
+      "freshness": "manual_or_scheduled_file_drop",
+      "publication_contract": "immutable_intake_validation_quarantine_reconciliation",
+      "armsoft_writes": false,
+      "native_odoo_accounting_writes": false,
+      "automatic_failover": false
+    },
+    "database_mirror": {
+      "label": "Private read-only database mirror",
+      "adapter_id": "armsoft_sql_odbc_v1",
+      "availability": "implemented_development_candidate",
+      "runtime": "a1_armsoft_mirror.ReadOnlySqlExtractor",
+      "source_access": "private_network_odbc_application_intent_read_only",
+      "credential_model": "dedicated_object_scoped_sql_principal_in_owner_only_secret_store",
+      "freshness": "manual_or_scheduled_incremental_sync_with_full_snapshot_controls",
+      "publication_contract": "immutable_raw_mirror_exact_key_normalization_full_reconciliation",
+      "armsoft_writes": false,
+      "native_odoo_accounting_writes": false,
+      "automatic_failover": false
+    },
+    "online_api": {
+      "label": "Armsoft online read-only API pull",
+      "adapter_id": "armsoft_accountant9_rest_v1",
+      "availability": "implemented_synthetic_contract_candidate",
+      "runtime": "a1_armsoft_mirror.AccountantApiClient",
+      "source_access": "outbound_https_exact_method_path_allowlist",
+      "credential_model": "dedicated_armsoft_user_credential_or_api_key_in_os_secret_store",
+      "freshness": "manual_or_scheduled_bounded_api_pull",
+      "publication_contract": "same_immutable_bundle_validation_quarantine_and_reconciliation_as_other_modes",
+      "armsoft_writes": false,
+      "native_odoo_accounting_writes": false,
+      "automatic_failover": false,
+      "adapters": {
+        "accountant9_rest_v1": {
+          "status": "synthetic_contract_candidate_requires_customer_entitlement_read_scope_mapping_and_reconciliation",
+          "authentication": "api_key_created_by_admin_and_bound_to_dedicated_user",
+          "read_policy": "exact_method_and_path_allowlist_including_read_only_post_reports",
+          "base_url": "https://api.armsoft.am/accountant",
+          "documentation": "https://online.armsoft.am/acc7/rest_api_general_info.htm"
+        },
+        "accountant7_soap": {
+          "status": "blocked_for_new_production_activation",
+          "authentication": "armsoft_username_password_session",
+          "deprecated_since": "2026-01-01",
+          "documentation": "https://online.armsoft.am/acc7/web-service.htm"
+        }
+      }
+    },
+    "hybrid": {
+      "label": "Online API plus database or export control snapshot",
+      "adapter_id": "armsoft_hybrid_control_v1",
+      "availability": "implemented_control_gate_candidate",
+      "runtime": "a1_armsoft_mirror.compare_hybrid_controls",
+      "source_access": "online_api_primary_with_separately_certified_control_source",
+      "credential_model": "separate_least_privilege_secret_per_adapter",
+      "freshness": "frequent_api_pull_plus_scheduled_control_snapshot",
+      "publication_contract": "dataset_authority_matrix_no_cross_source_row_coalescing_publish_only_after_control_reconciliation",
+      "armsoft_writes": false,
+      "native_odoo_accounting_writes": false,
+      "automatic_failover": false
+    }
+  },
+  "required_capability_probe": [
+    "exact_product_edition_version_build",
+    "cloud_or_on_premise_deployment",
+    "licensed_interfaces_and_entitlement",
+    "available_read_only_user_permissions",
+    "required_data_domains_and_exact_source_identities",
+    "api_or_schema_contract_hash",
+    "network_and_tls_boundary",
+    "customer_h5_and_source_rights",
+    "full_reconciliation_baseline"
+  ]
+}

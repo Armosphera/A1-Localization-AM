@@ -4,20 +4,21 @@ from __future__ import annotations
 
 import os
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Mapping
 
 from a1_armsoft_mirror.errors import AuthorizationError, ContractError
-
 
 SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:@/-]{1,127}\Z")
 TOOLS = frozenset(
     {
         "a1.armsoft.reconcile",
+        "a1.armsoft.request_source_mode",
         "a1.armsoft.supplier_balances",
         "a1.armsoft.sync_now",
         "a1.armsoft.sync_status",
+        "a1.armsoft.source_mode_status",
         "a1.armsoft.trace_document",
         "a1.armsoft.trace_supplier",
         "a1.armsoft.unmapped_records",
@@ -42,7 +43,7 @@ class RuntimePolicy:
     display_labels_file: Path | None = None
 
     @classmethod
-    def from_env(cls, environment: Mapping[str, str] | None = None) -> "RuntimePolicy":
+    def from_env(cls, environment: Mapping[str, str] | None = None) -> RuntimePolicy:
         values = os.environ if environment is None else environment
         actor = values.get("A1_MCP_ACTOR", "").strip()
         role = values.get("A1_MCP_ROLE", "").strip()

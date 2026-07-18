@@ -74,6 +74,7 @@ RUNTIME_FILES = (
     "packaging/systemd/a1-suite-armsoft-daily.timer",
     "packaging/systemd/a1-suite-armsoft-gateway.service",
     "packaging/systemd/a1-suite-armsoft-mirror.env.example",
+    "packaging/systemd/a1-suite-armsoft-source-selection.example.json",
     "packaging/systemd/a1-suite-armsoft-worker.service",
     "packaging/systemd/a1-suite-armsoft-worker.timer",
     "release/armsoft_mirror_development.yml",
@@ -226,8 +227,8 @@ def _h2_identity(root: Path) -> tuple[str, str]:
         or manifest.get("release_effect") != "HOLD"
         or manifest.get("module") != "a1_suite_armsoft_trace"
         or manifest.get("module_version") != "19.0.0.1.0"
-        or manifest.get("item_count") != 174
-        or manifest.get("language_counts") != {"hy": 87, "ru": 87}
+        or manifest.get("item_count") != 252
+        or manifest.get("language_counts") != {"hy": 126, "ru": 126}
     ):
         raise ContractError("Armsoft H2 release manifest identity is invalid")
     catalog_sha256 = manifest.get("catalog_set_sha256")

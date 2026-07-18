@@ -25,4 +25,3 @@ msgstr "Пакет A1 Suite - Продажи, закупки и склад"
 #: model:ir.module.module,summary:a1_suite_pack_sales_procurement_warehouse.module_a1_suite_pack_sales_procurement_warehouse
 msgid "Stable OCA controls for commercial and warehouse operations"
 msgstr "Стабильные инструменты OCA для коммерческих и складских операций"
-

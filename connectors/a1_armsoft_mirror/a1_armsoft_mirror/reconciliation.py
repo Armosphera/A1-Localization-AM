@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import hashlib
 from collections import defaultdict
+from collections.abc import Mapping, Sequence
 from decimal import Decimal
-from typing import Mapping, Sequence
 
 from .canonical import canonical_json, decimal, integer, sha256_text, text, uuid_text
 from .contract import MirrorContract
@@ -13,7 +13,7 @@ from .errors import ArmsoftMirrorError
 from .models import Entity, ExtractionBundle, ReconciliationResult
 from .repository import RawVersion
 
-
+REGISTERED_DOCUMENT_STATE = 2
 NORMALIZED_CARDINALITY = {
     "ACCREST": "supplier_balance",
     "CHARTOFACC": "source_account",
@@ -101,25 +101,26 @@ class Reconciler:
         for journal in journals:
             payload = journal.payload
             amount = Decimal(str(payload["amount"]))
-            currency_amount = Decimal(str(payload["currency_amount"]))
+            debit_currency_amount = Decimal(str(payload["debit_currency_amount"]))
+            credit_currency_amount = Decimal(str(payload["credit_currency_amount"]))
             debit_key = (
                 str(payload["debit_account"]),
                 int(payload["debit_partner_id"]),
                 str(payload["debit_analytic1"]),
                 str(payload["debit_analytic2"]),
-                str(payload["currency"]),
+                str(payload["debit_currency"]),
             )
             credit_key = (
                 str(payload["credit_account"]),
                 int(payload["credit_partner_id"]),
                 str(payload["credit_analytic1"]),
                 str(payload["credit_analytic2"]),
-                str(payload["currency"]),
+                str(payload["credit_currency"]),
             )
             dimension_delta[debit_key] += amount
             dimension_delta[credit_key] -= amount
-            currency_delta[debit_key] += currency_amount
-            currency_delta[credit_key] -= currency_amount
+            currency_delta[debit_key] += debit_currency_amount
+            currency_delta[credit_key] -= credit_currency_amount
         source_dimensions: set[tuple[str, int, str, str, str]] = set()
         dimension_mismatches: list[str] = []
         for balance in balances:
@@ -407,6 +408,49 @@ class Reconciler:
                 mirror_value=str(len(dangling)),
                 passed=not dangling,
                 detail={"dangling_entity_keys": dangling[:20], "truncated": len(dangling) > 20},
+            )
+        )
+        documents_by_key = {
+            entity.entity_key: entity
+            for entity in entities
+            if entity.entity_type == "document"
+        }
+        linked_entity_types = {
+            "invoice_line",
+            "journal",
+            "material_history",
+            "material_movement",
+            "material_receipt",
+            "party",
+            "received_service_line",
+        }
+        reporting_eligibility_errors: list[str] = []
+        for entity in entities:
+            if entity.entity_type == "document":
+                document = entity
+            elif entity.entity_type in linked_entity_types:
+                document = documents_by_key.get(str(entity.payload.get("document_key")))
+                if document is None:
+                    continue
+            else:
+                continue
+            expected = document.payload.get("document_state") == REGISTERED_DOCUMENT_STATE
+            if entity.payload.get("financial_reporting_eligible") is not expected:
+                reporting_eligibility_errors.append(f"{entity.entity_type}:{entity.entity_key}")
+        results.append(
+            ReconciliationResult(
+                gate="financial_reporting_eligibility",
+                source_value="0",
+                mirror_value=str(len(reporting_eligibility_errors)),
+                passed=not reporting_eligibility_errors,
+                detail={
+                    "mismatch_entity_hashes": [
+                        hashlib.sha256(value.encode("utf-8")).hexdigest()
+                        for value in reporting_eligibility_errors[:20]
+                    ],
+                    "truncated": len(reporting_eligibility_errors) > 20,
+                    "registered_source_state": REGISTERED_DOCUMENT_STATE,
+                },
             )
         )
         entity_counts: defaultdict[str, int] = defaultdict(int)

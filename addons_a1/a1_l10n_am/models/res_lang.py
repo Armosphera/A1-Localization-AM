@@ -24,4 +24,13 @@ class ResLang(models.Model):
             language.write(values)
         else:
             language = self.create({"code": "hy_AM", **values})
+        for code in ("en_US", "ru_RU"):
+            product_language = self.with_context(active_test=False).search(
+                [("code", "=", code)],
+                limit=1,
+            )
+            if not product_language:
+                raise RuntimeError(f"Required A1 Suite language is unavailable: {code}")
+            if not product_language.active:
+                product_language.write({"active": True})
         return language.id

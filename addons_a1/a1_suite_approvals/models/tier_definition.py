@@ -6,4 +6,3 @@ class TierDefinition(models.Model):
 
     def _get_tier_validation_model_names(self):
         return super()._get_tier_validation_model_names() + ["a1.approval.request"]
-

@@ -6,14 +6,42 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-17 14:43+0000\n"
-"PO-Revision-Date: 2026-07-17 14:43+0000\n"
+"POT-Creation-Date: 2026-07-17 15:01+0000\n"
+"PO-Revision-Date: 2026-07-17 15:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: a1_suite_documents_sign
+#: model:ir.module.module,shortdesc:base.module_a1_suite_documents_sign
+msgid "A1 Controlled Documents and Sign-Off"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#: model:ir.module.module,summary:base.module_a1_suite_documents_sign
+msgid "Immutable document versions and authenticated internal sign-off evidence."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "%(field)s contains a control character."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "%(field)s exceeds the maximum length of %(maximum)s characters."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "%(field)s is required."
+msgstr ""
 
 #. module: a1_suite_documents_sign
 #. odoo-python
@@ -301,6 +329,12 @@ msgid "Controlled documents are retained and cannot be deleted."
 msgstr ""
 
 #. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Controlled text documents must use UTF-8 encoding."
+msgstr ""
+
+#. module: a1_suite_documents_sign
 #: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__created
 msgid "Created"
 msgstr ""
@@ -359,6 +393,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__decline_reason
 #: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__decline_reason
 msgid "Decline Reason"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Decline reason"
 msgstr ""
 
 #. module: a1_suite_documents_sign
@@ -472,6 +512,18 @@ msgstr ""
 #. module: a1_suite_documents_sign
 #. odoo-python
 #: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document content exceeds the 16 MiB controlled-document limit."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document content is required."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
 msgid "Document manager access is required to request sign-off."
 msgstr ""
 
@@ -558,6 +610,12 @@ msgstr ""
 #. module: a1_suite_documents_sign
 #: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__file_name
 msgid "File Name"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "File name"
 msgstr ""
 
 #. module: a1_suite_documents_sign
@@ -1007,6 +1065,30 @@ msgstr ""
 #. module: a1_suite_documents_sign
 #. odoo-python
 #: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The JPEG content signature is invalid."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The OpenXML content signature is invalid."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The PDF content signature is invalid."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The PNG content signature is invalid."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
 msgid "The bound document evidence no longer matches the request."
 msgstr ""
 
@@ -1056,12 +1138,24 @@ msgstr ""
 #. module: a1_suite_documents_sign
 #. odoo-python
 #: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The document content is not valid base64 data."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
 msgid "The document owner must have access to the document company."
 msgstr ""
 
 #. module: a1_suite_documents_sign
 #: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_signature_request_request_uuid_unique
 msgid "The document sign-off request identity must be unique."
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The file name must not contain a path."
 msgstr ""
 
 #. module: a1_suite_documents_sign
@@ -1128,6 +1222,12 @@ msgstr ""
 #. module: a1_suite_documents_sign
 #. odoo-python
 #: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Typed name"
+msgstr ""
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
 msgid "Use the controlled document workflow for protected fields."
 msgstr ""
 
@@ -1176,36 +1276,35 @@ msgstr ""
 
 #. module: a1_suite_documents_sign
 #: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/pdf
-msgid "application/pdf"
+msgid "PDF document"
 msgstr ""
 
 #. module: a1_suite_documents_sign
 #: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/vnd_openxmlformats-officedocument_spreadsheetml_sheet
-msgid "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+msgid "Excel spreadsheet (XLSX)"
 msgstr ""
 
 #. module: a1_suite_documents_sign
 #: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/vnd_openxmlformats-officedocument_wordprocessingml_document
-msgid ""
-"application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+msgid "Word document (DOCX)"
 msgstr ""
 
 #. module: a1_suite_documents_sign
 #: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__image/jpeg
-msgid "image/jpeg"
+msgid "JPEG image"
 msgstr ""
 
 #. module: a1_suite_documents_sign
 #: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__image/png
-msgid "image/png"
+msgid "PNG image"
 msgstr ""
 
 #. module: a1_suite_documents_sign
 #: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__text/csv
-msgid "text/csv"
+msgid "CSV text file"
 msgstr ""
 
 #. module: a1_suite_documents_sign
 #: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__text/plain
-msgid "text/plain"
+msgid "Plain text file"
 msgstr ""

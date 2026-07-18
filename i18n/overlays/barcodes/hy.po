@@ -9,396 +9,396 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: barcodes\n"
-"X-A1-Source-POT-SHA256: f7e91041f62a8d3504867ca3d1c86d6d192519f30ad0dc1981578eec50a5cb32\n"
+"X-A1-Source-POT-SHA256: f82461a1b0e233d3a4a9e852b30661864d2354259c96bc44ba392a32bc7efac2\n"
 
 #. module: barcodes
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/barcodes/models/barcode_rule.py:0
 msgid " '*' is not a valid Regex Barcode Pattern. Did you mean '.*'?"
 msgstr " '*' սիմվոլը վավեր կանոնավոր արտահայտություն (Regex) շղթայական գծագրի նախշ չէ։ Հնարավոր է՝ նկատի ունեիք '.*'-ը:"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:barcodes.view_barcode_nomenclature_form
 msgid "<i>Barcodes Nomenclatures</i> define how barcodes are recognized and categorized.\n                                When a barcode is scanned it is associated to the <i>first</i> rule with a matching\n                                pattern. The pattern syntax is that of regular expression, and a barcode is matched\n                                if the regular expression matches a prefix of the barcode."
 msgstr "<i>Գծագրանիշերի անվանակարգեր</i> որոշում են, թե ինչպես են ճանաչվում և դասակարգվում գծագրանիշերը:\n                                Երբ գծագրանիշ է սկանավորվում, այն կապվում է <i>առաջին</i> կանոնի հետ, որն ունի համընկնող\n                                նախշ։ Նախշի սինտակսը կանոնավոր արտահայտությունների սինտակսն է, և գծագրանիշը համընկնում է\n                                եթե կանոնավոր արտահայտությունը համընկնում է գծագրանիշի նախածանցին:"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.actions.act_window,help:barcodes.action_barcode_nomenclature_form
 msgid "A barcode nomenclature defines how the point of sale identify and interprets barcodes"
 msgstr "Գծագրանիշերի անվանակարգը սահմանում է, թե ինչպես են վճարային կետերը (POS) ճանաչում և մեկնաբանում գծագրանիշերը"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.actions.act_window,help:barcodes.action_barcode_nomenclature_form
 msgid "Add a new barcode nomenclature"
 msgstr "Ավելացնել նոր գծագրանիշերի անվանակարգ"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_barcode_rule__alias model:ir.model.fields.selection,name:barcodes.selection__barcode_rule__type__alias
 msgid "Alias"
 msgstr "Կեղծանուն"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:barcodes.selection__barcode_nomenclature__upc_ean_conv__always
 msgid "Always"
 msgstr "Միշտ"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:barcodes.field_barcode_rule__name
 msgid "An internal identification for this barcode nomenclature rule"
 msgstr "Այս գծագրանիշերի անվանակարգի կանոնի ներքին նույնականացումը"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:barcodes.field_barcode_nomenclature__name
 msgid "An internal identification of the barcode nomenclature"
 msgstr "Գծագրանիշերի անվանակարգի ներքին նույնականացումը"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:barcodes.selection__barcode_rule__encoding__any
 msgid "Any"
 msgstr "Ցանկացած"
 
 #. module: barcodes
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/barcodes/static/src/components/manual_barcode.xml:0
 msgid "Apply"
 msgstr "Կիրառել"
 
 #. module: barcodes
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:a1-research-finance-glossary
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:a1-research-finance-glossary
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/barcodes/static/src/components/barcode_scanner.xml:0
 msgid "Barcode"
 msgstr "Շտրիխկոդ"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:barcodes.model_barcodes_barcode_events_mixin
 msgid "Barcode Event Mixin"
 msgstr "Գծագրանիշային իրադարձությունների միքսին (Barcode Event Mixin)"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_barcode_nomenclature__name model:ir.model.fields,field_description:barcodes.field_barcode_rule__barcode_nomenclature_id model_terms:ir.ui.view,arch_db:barcodes.view_barcode_nomenclature_form
 msgid "Barcode Nomenclature"
 msgstr "Գծագրանիշերի անվանակարգ"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:barcodes.action_barcode_nomenclature_form model_terms:ir.ui.view,arch_db:barcodes.view_barcode_nomenclature_tree
 msgid "Barcode Nomenclatures"
 msgstr "Գծագրանիշերի անվանակարգեր"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_barcode_rule__pattern
 msgid "Barcode Pattern"
 msgstr "Գծագրանիշային նախշ"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:barcodes.view_barcode_rule_form
 msgid "Barcode Rule"
 msgstr "Գծագրանիշային կանոն"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_barcodes_barcode_events_mixin___barcode_scanned
 msgid "Barcode Scanned"
 msgstr "Սկանավորված գծագրանիշ"
 
 #. module: barcodes
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/barcodes/static/src/barcode_handlers.js:0
 msgid "Barcode: %(barcode)s"
 msgstr "Գծագրանիշ: %(barcode)s"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
-#. A1 review-state: existing_unreviewed
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_barcode_nomenclature__create_uid model:ir.model.fields,field_description:barcodes.field_barcode_rule__create_uid
 msgid "Created by"
 msgstr "Ստեղծող"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
-#. A1 review-state: existing_unreviewed
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_barcode_nomenclature__create_date model:ir.model.fields,field_description:barcodes.field_barcode_rule__create_date
 msgid "Created on"
 msgstr "Ստեղծման ամսաթիվ"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
-#. A1 review-state: existing_unreviewed
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_barcodes_barcode_events_mixin__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:barcodes.selection__barcode_rule__encoding__ean13
 msgid "EAN-13"
 msgstr "EAN-13"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:barcodes.selection__barcode_nomenclature__upc_ean_conv__ean2upc
 msgid "EAN-13 to UPC-A"
 msgstr "EAN-13-ը վերածել UPC-A-ի"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:barcodes.selection__barcode_rule__encoding__ean8
 msgid "EAN-8"
 msgstr "EAN-8"
 
 #. module: barcodes
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/barcodes/static/src/components/manual_barcode.js:0
 msgid "Enter a barcode..."
 msgstr "Մուտքագրեք գծագրանիշ..."
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
-#. A1 review-state: existing_unreviewed
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_barcodes_barcode_events_mixin__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: barcodes
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/barcodes/models/barcode_events_mixin.py:0
 msgid "In order to use barcodes.barcode_events_mixin, method on_barcode_scanned must be implemented"
 msgstr "Օգտագործելու համար barcodes.barcode_events_mixin-ը, on_barcode_scanned մեթոդը պետք է իրականացված լինի"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
-#. A1 review-state: existing_unreviewed
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_barcode_nomenclature__write_uid model:ir.model.fields,field_description:barcodes.field_barcode_rule__write_uid
 msgid "Last Updated by"
 msgstr "Վերջին թարմացնող"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
-#. A1 review-state: existing_unreviewed
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_barcode_nomenclature__write_date model:ir.model.fields,field_description:barcodes.field_barcode_rule__write_date
 msgid "Last Updated on"
 msgstr "Վերջին թարմացման ամսաթիվ"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:barcodes.selection__barcode_nomenclature__upc_ean_conv__none
 msgid "Never"
 msgstr "Երբեք"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_res_company__nomenclature_id
 msgid "Nomenclature"
 msgstr "Անվանակարգ"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:barcodes.view_barcode_nomenclature_form
 msgid "Patterns can also define how numerical values, such as weight or price, can be\n                                encoded into the barcode. They are indicated by <code>{NNN}</code> where the N's\n                                define where the number's digits are encoded. Floats are also supported with the\n                                decimals indicated with D's, such as <code>{NNNDD}</code>. In these cases,\n                                the barcode field on the associated records <i>must</i> show these digits as\n                                zeroes."
 msgstr "Նախշերը նաև կարող են սահմանել, թե ինչպես կարող են թվային արժեքները, օրինակ՝ քաշը կամ գինը,\n                                կոդավորվել գծագրանիշում։ Դրանք նշված են <code>{NNN}</code> որտեղ N-երը\n                                որոշում են, թե թվի թվանշանները որտեղ են կոդավորված։ Շարքային թվերն աջակցվում են նաև D-երով ցույց տրված\n                                աստիճաններով, օրինակ <code>{NNNDD}</code>։ Այս դեպքերում,\n                                կապակցվագրառումների բարկոդ դաշտը <i>պետք է</i> ցույց տա այս թվանշանները որպես\n                                zeroes."
 
 #. module: barcodes
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/barcodes/static/src/components/barcode_scanner.js:0
 msgid "Please, Scan again!"
 msgstr "Խնդրում ենք, կրկին սկանավորեք։"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_barcode_rule__name
 msgid "Rule Name"
 msgstr "Վերլուծության անունը"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_barcode_nomenclature__rule_ids
 msgid "Rules"
 msgstr "Վերլուծություններ"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_barcode_rule__sequence
 msgid "Sequence"
 msgstr "Հաջորդականություն"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:barcodes.view_barcode_nomenclature_form
 msgid "Tables"
 msgstr "Աղյուսակներ"
 
 #. module: barcodes
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/barcodes/static/src/components/barcode_scanner.xml:0
 msgid "Tap to scan"
 msgstr "Սեղմեք սկանավորելու համար"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:barcodes.field_barcode_rule__pattern
 msgid "The barcode matching pattern"
 msgstr "Բարկոդի համընկնման նախշը"
 
 #. module: barcodes
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/barcodes/models/barcode_rule.py:0
 msgid "The barcode pattern %(pattern)s does not lead to a valid regular expression."
 msgstr "Բարկոդի նախշը %(pattern)s չի հանգեցնում վավեր կանոնային արտահայտության։"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:barcodes.field_barcode_nomenclature__rule_ids
 msgid "The list of barcode rules"
 msgstr "Բարկոդների վերլուծությունների ցանկը"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:barcodes.field_barcode_rule__alias
 msgid "The matched pattern will alias to this barcode"
 msgstr "Համընկած նախշը կհղվի այս բարկոդին"
 
 #. module: barcodes
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/barcodes/models/barcode_rule.py:0
 msgid "There is a syntax error in the barcode pattern %(pattern)s: a rule can only contain one pair of braces."
 msgstr "Բարկոդի նախշում սինտակսիսական սխալ կա %(pattern)s։ վերլուծությունը կարող է պարունակել մեկ փակագծերի զույգ միայն։"
 
 #. module: barcodes
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/barcodes/models/barcode_rule.py:0
 msgid "There is a syntax error in the barcode pattern %(pattern)s: braces can only contain N's followed by D's."
 msgstr "Բարկոդի նախշում սինտակսիսական սխալ կա %(pattern)s։ փակագծերը կարող են պարունակել միայն N-եր, որոնց հետևում են D-ներ։"
 
 #. module: barcodes
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/barcodes/models/barcode_rule.py:0
 msgid "There is a syntax error in the barcode pattern %(pattern)s: empty braces."
 msgstr "Բարկոդի նախշում սինտակսիսական սխալ կա %(pattern)s։ դատարկ փակագծեր։"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:barcodes.field_barcode_nomenclature__upc_ean_conv
 msgid "UPC Codes can be converted to EAN by prefixing them with a zero. This setting determines if a UPC/EAN barcode should be automatically converted in one way or another when trying to match a rule with the other encoding."
 msgstr "UPC կոդերը կարելի է վերածել EAN-ի՝ դրանց առջևից զրո ավելացնելով։ Այս կարգավորումը որոշում է, թե UPC/EAN բարկոդը պետք է ավտոմատ վերածվի մեկ եղանակով, թե մյուսով՝ փորձելով համապատասխանեցնել կանոնին այլ կոդավորմամբ։"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:barcodes.selection__barcode_rule__encoding__upca
 msgid "UPC-A"
 msgstr "UPC-A"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:barcodes.selection__barcode_nomenclature__upc_ean_conv__upc2ean
 msgid "UPC-A to EAN-13"
 msgstr "UPC-A-ից EAN-13"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:barcodes.field_barcode_nomenclature__upc_ean_conv
 msgid "UPC/EAN Conversion"
 msgstr "UPC/EAN վերածում"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:barcodes.selection__barcode_rule__type__product
 msgid "Unit Product"
 msgstr "Արտադրանք"
 
 #. module: barcodes
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/barcodes/static/src/barcode_handlers.js:0
 msgid "Unknown barcode command"
 msgstr "Հայտնի չէ բարկոդային հրահանգը"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:barcodes.field_barcode_rule__sequence
 msgid "Used to order rules such that rules with a smaller sequence match first"
 msgstr "Օգտագործվում է վերլուծությունները դասավորելու համար այնպես, որ փոքր հաջորդականությամբ վերլուծությունները առաջինը համապատասխանեն"
 
 #. module: barcodes
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:barcodes.field_barcodes_barcode_events_mixin___barcode_scanned
 msgid "Value of the last barcode scanned."
 msgstr "Վերջին սկանավորված բարկոդի արժեքը։"
 
 #. module: barcodes
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/barcodes/models/barcode_nomenclature.py:0
 msgid "You cannot delete '%(name)s' because it's the default barcode nomenclature."
 msgstr "Չի կարելի ջնջել «%(name)s»-ը, քանի որ այն նշված է որպես ստանդարտ բարկոդների նոմենկլատուրա:"

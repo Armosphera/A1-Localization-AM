@@ -7,9 +7,9 @@ import os
 import socket
 import stat
 import uuid
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
-
+from typing import Any
 
 PROTOCOL_VERSION = 1
 MAX_REQUEST_BYTES = 64 * 1024
@@ -17,6 +17,8 @@ MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 ACTIONS = frozenset(
     {
         "reconcile",
+        "request_source_mode",
+        "source_mode_status",
         "supplier_balances",
         "sync_now",
         "sync_status",

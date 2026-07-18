@@ -1,0 +1,364 @@
+{
+  "controls": {
+    "amount_only_links_permitted": false,
+    "native_odoo_accounting_writes": false,
+    "production_publication_permitted": false,
+    "signed_inbox_required": true,
+    "unsupported_rows_quarantined": true
+  },
+  "datasets": {
+    "accounts_balances": {
+      "candidate_field_map": {},
+      "candidate_tables": [
+        "ACCREST",
+        "CHARTOFACC"
+      ],
+      "disposition": "analytics-only",
+      "identity_fields": [],
+      "missing_exact_linkage_keys": [],
+      "reason": "The API exposes an as-of balance multiset suitable for controls, not immutable source rows or a chart-of-accounts directory.",
+      "staged_entity_type": null
+    },
+    "accounts_turnover": {
+      "candidate_field_map": {},
+      "candidate_tables": [
+        "ACCREST",
+        "CHARTOFACC"
+      ],
+      "disposition": "analytics-only",
+      "identity_fields": [],
+      "missing_exact_linkage_keys": [],
+      "reason": "The API exposes a period turnover multiset suitable for reconciliation controls only.",
+      "staged_entity_type": null
+    },
+    "documents": {
+      "candidate_field_map": {
+        "amount": "fSUMM",
+        "currency": "fCUR",
+        "date": "fDATE",
+        "documentNumber": "fDOCNUM",
+        "isn": "fISN",
+        "lastChange": "fCHANGEDATE",
+        "partnerId": "fPARTID",
+        "state": "fDOCSTATE",
+        "type": "fDOCTYPE"
+      },
+      "candidate_tables": [
+        "DOCUMENTS"
+      ],
+      "disposition": "staged",
+      "identity_fields": [
+        "isn"
+      ],
+      "missing_exact_linkage_keys": [],
+      "reason": "The REST document ISN is exact. The mapped fields form a source-neutral candidate only; missing SQL-only fields keep mirror publication disabled.",
+      "staged_entity_type": "document"
+    },
+    "material_balances": {
+      "candidate_field_map": {},
+      "candidate_tables": [
+        "MATERIALS",
+        "PARTIES",
+        "STORAGE"
+      ],
+      "disposition": "analytics-only",
+      "identity_fields": [],
+      "missing_exact_linkage_keys": [],
+      "reason": "The API exposes a dated inventory-balance multiset suitable for quantity and value controls, not versioned material-party rows.",
+      "staged_entity_type": null
+    },
+    "material_operations": {
+      "candidate_field_map": {},
+      "candidate_tables": [
+        "MTHI",
+        "MTMOVELIST"
+      ],
+      "disposition": "requires-review",
+      "identity_fields": [],
+      "missing_exact_linkage_keys": [
+        "fBASE",
+        "fTRANS",
+        "fDBCR",
+        "fROWID"
+      ],
+      "reason": "The report omits the exact journal transaction, debit-credit, and source line identities required to distinguish material movements.",
+      "staged_entity_type": null
+    },
+    "materials": {
+      "candidate_field_map": {
+        "account": "fACC",
+        "barcode": "fBARCODE",
+        "code": "fMTCODE",
+        "cpaClassifier": "fCPACODE",
+        "expenseAccount": "fEXPENSEACC",
+        "externalCode": "fEXTERNALCODE",
+        "fullName": "fFULLCAPTION",
+        "group": "fGROUP",
+        "id": "fMTID",
+        "name": "fCAPTION",
+        "retailRevenueAccount": "fRETAILINCOMEACC",
+        "revenueAccount": "fINCOMEACC",
+        "revenueAdjustmentAccount": "fRETURNINCOMEACC",
+        "unitMeasure": "fUNIT"
+      },
+      "candidate_tables": [
+        "MATERIALS"
+      ],
+      "disposition": "staged",
+      "identity_fields": [
+        "id"
+      ],
+      "missing_exact_linkage_keys": [],
+      "reason": "The REST material ID is exact and supports a source-neutral master-data candidate; SQL rowversion semantics remain route-specific.",
+      "staged_entity_type": "material"
+    },
+    "partner_balances": {
+      "candidate_field_map": {},
+      "candidate_tables": [
+        "ACCREST",
+        "PARTNERS"
+      ],
+      "disposition": "analytics-only",
+      "identity_fields": [],
+      "missing_exact_linkage_keys": [],
+      "reason": "The as-of partner balance is retained as a reconciliation control and never treated as a source transaction.",
+      "staged_entity_type": null
+    },
+    "partner_transactions": {
+      "candidate_field_map": {},
+      "candidate_tables": [
+        "ENTRIES"
+      ],
+      "disposition": "requires-review",
+      "identity_fields": [],
+      "missing_exact_linkage_keys": [
+        "fBASE",
+        "fTRANS",
+        "fDBCR"
+      ],
+      "reason": "The report has document ISN and amounts but not the exact Armsoft journal row identity required by ENTRIES.",
+      "staged_entity_type": null
+    },
+    "partners": {
+      "candidate_field_map": {
+        "code": "fPARTCODE",
+        "fullName": "fFULLCAPTION",
+        "id": "fPARTID",
+        "name": "fCAPTION",
+        "taxCode": "fTAXCODE",
+        "vatPayer": "fVATPAYER"
+      },
+      "candidate_tables": [
+        "PARTNERS"
+      ],
+      "disposition": "staged",
+      "identity_fields": [
+        "id"
+      ],
+      "missing_exact_linkage_keys": [],
+      "reason": "The REST partner ID is exact and supports a minimized source-neutral partner candidate without contact or personal fields.",
+      "staged_entity_type": "partner"
+    },
+    "received_items_services": {
+      "candidate_field_map": {},
+      "candidate_tables": [
+        "MTINCOMELIST",
+        "RECEIVEDSERVICELIST",
+        "RECEIVEDTAXINVOICELIST"
+      ],
+      "disposition": "requires-review",
+      "identity_fields": [],
+      "missing_exact_linkage_keys": [
+        "fROWNUM",
+        "fITEMID",
+        "fSERVID"
+      ],
+      "reason": "The report omits exact source line numbers and typed material/service IDs, so repeated item lines cannot be linked unambiguously.",
+      "staged_entity_type": null
+    },
+    "services": {
+      "candidate_field_map": {
+        "account": "fACC",
+        "barcode": "fBARCODE",
+        "code": "fSERVCODE",
+        "cpaClassifier": "fCPACODE",
+        "fullName": "fFULLCAPTION",
+        "id": "fSERVID",
+        "name": "fCAPTION",
+        "retailRevenueAccount": "fRETAILINCOMEACC",
+        "revenueAccount": "fINCOMEACC",
+        "revenueAdjustmentAccount": "fRETURNINCOMEACC",
+        "unitMeasure": "fUNIT"
+      },
+      "candidate_tables": [
+        "SERVICES"
+      ],
+      "disposition": "staged",
+      "identity_fields": [
+        "id"
+      ],
+      "missing_exact_linkage_keys": [],
+      "reason": "The REST service ID is exact and supports a source-neutral master-data candidate; SQL rowversion semantics remain route-specific.",
+      "staged_entity_type": "service"
+    },
+    "storages": {
+      "candidate_field_map": {
+        "code": "fCODE",
+        "name": "fCAPTION"
+      },
+      "candidate_tables": [
+        "STORAGE"
+      ],
+      "disposition": "staged",
+      "identity_fields": [
+        "code"
+      ],
+      "missing_exact_linkage_keys": [],
+      "reason": "The REST storage code is exact and supports a source-neutral storage candidate.",
+      "staged_entity_type": "storage"
+    },
+    "transactions": {
+      "candidate_field_map": {},
+      "candidate_tables": [
+        "ENTRIES"
+      ],
+      "disposition": "requires-review",
+      "identity_fields": [],
+      "missing_exact_linkage_keys": [
+        "fBASE",
+        "fTRANS",
+        "fDBCR"
+      ],
+      "reason": "The transaction report omits the exact (fBASE, fTRANS, fDBCR) journal identity; document number, date, and amount are not substitutes.",
+      "staged_entity_type": null
+    }
+  },
+  "mapping_version": "0.1.0",
+  "online_contract_sha256": "5dd3fe14fe5e2e106c575127adfff8d6eb96e079ba1ed7f338f69fa4d7e6ff6d",
+  "schema_version": 1,
+  "source_family": "armsoft-accountant9-public-rest",
+  "sql_mirror_contract_sha256": "2d46e66021fd52e53b6b0a1d4b0fd0525ca2c1210924944507168fd6f244ef6a",
+  "target_family": "a1-armsoft-source-neutral-online-staging",
+  "target_tables": {
+    "ACCREST": {
+      "datasets": [
+        "accounts_balances",
+        "accounts_turnover",
+        "partner_balances"
+      ],
+      "disposition": "analytics-only",
+      "reason": "REST balances and turnover provide controls but not immutable ACCREST source rows."
+    },
+    "CHARTOFACC": {
+      "datasets": [
+        "accounts_balances",
+        "accounts_turnover"
+      ],
+      "disposition": "analytics-only",
+      "reason": "Report captions and paths are control evidence, not a certified chart-of-accounts directory."
+    },
+    "CURR": {
+      "datasets": [],
+      "disposition": "excluded",
+      "reason": "The locked Accountant 9 REST surface has no currency directory endpoint."
+    },
+    "DOCUMENTS": {
+      "datasets": [
+        "documents"
+      ],
+      "disposition": "staged",
+      "reason": "Exact document ISNs permit source-neutral candidate staging; full SQL mirror projection remains uncertified."
+    },
+    "ENTRIES": {
+      "datasets": [
+        "partner_transactions",
+        "transactions"
+      ],
+      "disposition": "requires-review",
+      "reason": "No REST dataset exposes exact fBASE, fTRANS, and fDBCR journal row identities."
+    },
+    "LOCATIONS": {
+      "datasets": [],
+      "disposition": "excluded",
+      "reason": "The locked Accountant 9 REST surface has no locations directory endpoint."
+    },
+    "MATERIALS": {
+      "datasets": [
+        "material_balances",
+        "materials"
+      ],
+      "disposition": "staged",
+      "reason": "The materials directory has exact IDs; material balances remain analytics-only controls."
+    },
+    "MTHI": {
+      "datasets": [
+        "material_operations"
+      ],
+      "disposition": "requires-review",
+      "reason": "REST material operations lack exact journal and source row identities."
+    },
+    "MTINCOMELIST": {
+      "datasets": [
+        "received_items_services"
+      ],
+      "disposition": "requires-review",
+      "reason": "REST received-item rows lack exact source row and typed item identities."
+    },
+    "MTMOVELIST": {
+      "datasets": [
+        "material_operations"
+      ],
+      "disposition": "requires-review",
+      "reason": "REST material operations lack exact movement line identities."
+    },
+    "PARTIES": {
+      "datasets": [
+        "material_balances"
+      ],
+      "disposition": "analytics-only",
+      "reason": "Material balances expose party references only as a report multiset, not immutable party rows."
+    },
+    "PARTNERS": {
+      "datasets": [
+        "partner_balances",
+        "partners"
+      ],
+      "disposition": "staged",
+      "reason": "The partners directory has exact IDs and a minimized non-contact projection."
+    },
+    "QNTUNIT": {
+      "datasets": [],
+      "disposition": "excluded",
+      "reason": "The locked Accountant 9 REST surface has no quantity-unit directory endpoint."
+    },
+    "RECEIVEDSERVICELIST": {
+      "datasets": [
+        "received_items_services"
+      ],
+      "disposition": "requires-review",
+      "reason": "REST rows do not expose exact service IDs and source line numbers."
+    },
+    "RECEIVEDTAXINVOICELIST": {
+      "datasets": [
+        "received_items_services"
+      ],
+      "disposition": "requires-review",
+      "reason": "REST rows do not expose exact typed item IDs and source line numbers."
+    },
+    "SERVICES": {
+      "datasets": [
+        "services"
+      ],
+      "disposition": "staged",
+      "reason": "The services directory has exact IDs and a minimized projection."
+    },
+    "STORAGE": {
+      "datasets": [
+        "material_balances",
+        "storages"
+      ],
+      "disposition": "staged",
+      "reason": "The storage directory has exact codes and a minimized projection."
+    }
+  }
+}

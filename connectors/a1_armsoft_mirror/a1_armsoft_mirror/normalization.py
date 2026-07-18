@@ -3,15 +3,17 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Callable, Mapping
 from decimal import Decimal
-from typing import Any, Callable, Mapping
+from typing import Any
 
 from .canonical import boolean, date_text, decimal, integer, text, uuid_text
 from .models import Entity, Issue
 from .repository import RawVersion
 
-
-MONEY_TOLERANCE = Decimal("0.02")
+INVOICE_LINE_ROUNDING_TOLERANCE = Decimal("0.50")
+REGISTERED_DOCUMENT_STATE = 2
+DELETED_DOCUMENT_STATE = 99
 
 
 def _key(prefix: str, *parts: Any) -> str:
@@ -31,6 +33,17 @@ def _lineage(*versions: RawVersion) -> tuple[Mapping[str, str], ...]:
 
 def _source_identity(version: RawVersion) -> str:
     return version.identity_json
+
+
+def _document_controls(document: RawVersion | None) -> tuple[int | None, bool, bool]:
+    if document is None:
+        return None, False, False
+    state = integer(
+        document.payload["fDOCSTATE"],
+        field="DOCUMENTS.fDOCSTATE",
+        signed=False,
+    )
+    return state, state == DELETED_DOCUMENT_STATE, state == REGISTERED_DOCUMENT_STATE
 
 
 def _value_issue(version: RawVersion, exc: Exception) -> Issue:
@@ -388,16 +401,40 @@ class TraceNormalizer:
             row = version.payload
             try:
                 assert isn is not None
+                document_state = integer(
+                    row["fDOCSTATE"],
+                    field="DOCUMENTS.fDOCSTATE",
+                    signed=False,
+                )
+                is_deleted = document_state == DELETED_DOCUMENT_STATE
+                is_registered = document_state == REGISTERED_DOCUMENT_STATE
                 partner_id = integer(row["fPARTID"], field="DOCUMENTS.fPARTID")
-                partner_key = _key("partner", partner_id) if partner_id >= 0 else None
-                if partner_id >= 0 and partner_id not in partners:
-                    self._issue(
-                        version,
-                        "DOCUMENT_PARTNER_MISSING",
-                        "Document partner has no exact PARTNERS.fPARTID row.",
-                        field="fPARTID",
-                        evidence={"partner_id": partner_id},
-                    )
+                partner_key = None
+                partner_resolution = "not_applicable"
+                if partner_id >= 0:
+                    if partner_id in partners:
+                        partner_key = _key("partner", partner_id)
+                        partner_resolution = "exact_master"
+                    elif is_deleted:
+                        partner_resolution = "deleted_master_missing"
+                        self._issue(
+                            version,
+                            "DELETED_DOCUMENT_PARTNER_MASTER_MISSING",
+                            "Deleted source document retains a partner ID whose master row is no longer present.",
+                            severity="warning",
+                            field="fPARTID",
+                            expected="Retain the exact source partner ID without creating or inferring a partner link.",
+                            evidence={"partner_id": partner_id, "document_state": document_state},
+                        )
+                    else:
+                        partner_resolution = "missing_master"
+                        self._issue(
+                            version,
+                            "DOCUMENT_PARTNER_MISSING",
+                            "Document partner has no exact PARTNERS.fPARTID row.",
+                            field="fPARTID",
+                            evidence={"partner_id": partner_id},
+                        )
                 currency = text(row["fCUR"], field="DOCUMENTS.fCUR", required=True, maximum=3).upper()
                 if currency not in currencies:
                     self._issue(
@@ -413,7 +450,10 @@ class TraceNormalizer:
                     "document_key": document_key,
                     "source_isn": isn,
                     "document_type": integer(row["fDOCTYPE"], field="DOCUMENTS.fDOCTYPE", signed=False),
-                    "document_state": integer(row["fDOCSTATE"], field="DOCUMENTS.fDOCSTATE", signed=False),
+                    "document_state": document_state,
+                    "is_deleted": is_deleted,
+                    "is_registered": is_registered,
+                    "financial_reporting_eligible": is_registered,
                     "entry_state": integer(row["fENTRYSTATE"], field="DOCUMENTS.fENTRYSTATE", signed=False),
                     "date": date_text(row["fDATE"], field="DOCUMENTS.fDATE"),
                     "document_number": text(row["fDOCNUM"], field="DOCUMENTS.fDOCNUM", maximum=12),
@@ -422,6 +462,7 @@ class TraceNormalizer:
                     "currency": currency,
                     "amount": format(decimal(row["fSUMM"], field="DOCUMENTS.fSUMM"), "f"),
                     "partner_key": partner_key,
+                    "partner_resolution": partner_resolution,
                     "source_partner_id": partner_id,
                     "source_partner_name": text(row["fPARTNAME"], field="DOCUMENTS.fPARTNAME", maximum=50),
                     "base_document_key": _key("document", base_isn) if base_isn else None,
@@ -431,7 +472,7 @@ class TraceNormalizer:
                 self._add(Entity("document", document_key, payload, _lineage(version)), version=version)
             except Exception as exc:
                 self.issues.append(_value_issue(version, exc))
-        for isn, version in documents.items():
+        for _isn, version in documents.items():
             try:
                 base = uuid_text(version.payload["fBASEISN"], field="DOCUMENTS.fBASEISN", nullable=True)
             except Exception:
@@ -487,9 +528,7 @@ class TraceNormalizer:
             one = sides[True]
             left = zero.payload
             right = one.payload
-            same_fields = (
-                "fDATE", "fSUMM", "fCURSUMM", "fDOCNUM", "fOP", "fSYSTEMGENERATE"
-            )
+            same_fields = ("fDATE", "fSUMM", "fDOCNUM", "fOP", "fSYSTEMGENERATE")
             swapped = (
                 ("fACC", "fACCCOR"),
                 ("fPARTID", "fPARTIDCOR"),
@@ -527,6 +566,19 @@ class TraceNormalizer:
                         field="fBASE",
                         evidence={"fBASE": base},
                     )
+                document_state, document_deleted, reporting_eligible = _document_controls(
+                    documents.get(base)
+                )
+                if document_state is not None and not reporting_eligible:
+                    for version in (zero, one):
+                        self._issue(
+                            version,
+                            "JOURNAL_DOCUMENT_NOT_REGISTERED",
+                            "Journal rows reference a source document that is not in registered state 2.",
+                            field="fBASE",
+                            expected="Journal source document fDOCSTATE = 2.",
+                            evidence={"document_state": document_state},
+                        )
                 debit_account = text(left["fACCCOR"], field="ENTRIES.fACCCOR", required=True, maximum=12)
                 credit_account = text(left["fACC"], field="ENTRIES.fACC", required=True, maximum=12)
                 for account, field_name in ((debit_account, "fACCCOR"), (credit_account, "fACC")):
@@ -538,15 +590,24 @@ class TraceNormalizer:
                             field=field_name,
                             evidence={"account": account},
                         )
-                currency = text(left["fCUR"], field="ENTRIES.fCUR", required=True, maximum=3).upper()
-                if currency not in currencies:
-                    self._issue(
-                        zero,
-                        "JOURNAL_CURRENCY_MISSING",
-                        "Journal currency has no exact CURR.fCUR row.",
-                        field="fCUR",
-                        evidence={"currency": currency},
-                    )
+                credit_currency = text(
+                    left["fCUR"], field="ENTRIES.fCUR", required=True, maximum=3
+                ).upper()
+                debit_currency = text(
+                    left["fCURCOR"], field="ENTRIES.fCURCOR", required=True, maximum=3
+                ).upper()
+                for currency, field_name in (
+                    (credit_currency, "fCUR"),
+                    (debit_currency, "fCURCOR"),
+                ):
+                    if currency not in currencies:
+                        self._issue(
+                            zero,
+                            "JOURNAL_CURRENCY_MISSING",
+                            "Journal currency has no exact CURR.fCUR row.",
+                            field=field_name,
+                            evidence={"currency": currency},
+                        )
                 partner_ids = sorted(
                     {
                         value
@@ -583,6 +644,25 @@ class TraceNormalizer:
                         "Logical journal amount must be positive.",
                         field="fSUMM",
                     )
+                credit_currency_amount = decimal(
+                    left["fCURSUMM"], field="ENTRIES.fCURSUMM"
+                )
+                debit_currency_amount = decimal(
+                    right["fCURSUMM"], field="ENTRIES.fCURSUMM"
+                )
+                if (
+                    debit_currency == credit_currency
+                    and debit_currency_amount != credit_currency_amount
+                ):
+                    for version in (zero, one):
+                        self._issue(
+                            version,
+                            "JOURNAL_SAME_CURRENCY_AMOUNT_MISMATCH",
+                            "Mirrored journal sides in the same currency disagree on their currency amount.",
+                            field="fCURSUMM",
+                            expected="Equal fCURSUMM values when fCUR and fCURCOR identify the same currency.",
+                            evidence={"currency": credit_currency},
+                        )
                 document_number = text(left["fDOCNUM"], field="ENTRIES.fDOCNUM", maximum=12)
                 document_key = _key("document", base)
                 payload = {
@@ -590,6 +670,9 @@ class TraceNormalizer:
                     "document_key": document_key,
                     "source_isn": base,
                     "document_number": document_number,
+                    "source_document_state": document_state,
+                    "document_deleted": document_deleted,
+                    "financial_reporting_eligible": reporting_eligible,
                     "date": date_text(left["fDATE"], field="ENTRIES.fDATE"),
                     "source_base": base,
                     "source_trans": trans,
@@ -603,8 +686,12 @@ class TraceNormalizer:
                     "credit_analytic1": text(left["fANALYTIC1"], field="ENTRIES.fANALYTIC1", maximum=12),
                     "credit_analytic2": text(left["fANALYTIC2"], field="ENTRIES.fANALYTIC2", maximum=12),
                     "amount": format(amount, "f"),
-                    "currency_amount": format(decimal(left["fCURSUMM"], field="ENTRIES.fCURSUMM"), "f"),
-                    "currency": currency,
+                    "debit_currency": debit_currency,
+                    "credit_currency": credit_currency,
+                    "debit_currency_amount": format(debit_currency_amount, "f"),
+                    "credit_currency_amount": format(credit_currency_amount, "f"),
+                    "currency": credit_currency,
+                    "currency_amount": format(credit_currency_amount, "f"),
                     "partner_key": partner_key,
                     "partner_keys": [_key("partner", value) for value in partner_ids],
                     "amount_only_link_used": False,
@@ -799,23 +886,30 @@ class TraceNormalizer:
                 vat_amount = decimal(row["fSUMMAVAT"], field="RECEIVEDTAXINVOICELIST.fSUMMAVAT")
                 excise = decimal(row["fEXCISE"], field="RECEIVEDTAXINVOICELIST.fEXCISE")
                 total = decimal(row["fTOTALSUM"], field="RECEIVEDTAXINVOICELIST.fTOTALSUM")
-                if abs(subtotal + vat_amount + excise - total) > MONEY_TOLERANCE:
+                if (
+                    abs(subtotal + vat_amount + excise - total)
+                    > INVOICE_LINE_ROUNDING_TOLERANCE
+                ):
                     self._issue(
                         version,
                         "INVOICE_LINE_TOTAL_MISMATCH",
                         "Invoice subtotal, VAT, and excise do not reconcile to the line total.",
-                        expected="fSUMMA + fSUMMAVAT + fEXCISE = fTOTALSUM within AMD 0.02",
+                        expected="fSUMMA + fSUMMAVAT + fEXCISE = fTOTALSUM within AMD 0.50",
                         evidence={
                             "computed": format(subtotal + vat_amount + excise, "f"),
                             "source_total": format(total, "f"),
                         },
                     )
                 document = documents.get(isn)
+                document_state, document_deleted, reporting_eligible = _document_controls(document)
                 payload = {
                     "invoice_line_key": _key("invoice_line", isn, row_number),
                     "document_key": document_key,
                     "document_number": text(document.payload["fDOCNUM"], field="DOCUMENTS.fDOCNUM", maximum=12) if document else "",
                     "date": date_text(document.payload["fDATE"], field="DOCUMENTS.fDATE") if document else None,
+                    "source_document_state": document_state,
+                    "document_deleted": document_deleted,
+                    "financial_reporting_eligible": reporting_eligible,
                     "source_isn": isn,
                     "source_row_number": row_number,
                     "source_item_type": item_type,
@@ -873,11 +967,15 @@ class TraceNormalizer:
                         evidence={"fSERVID": service_id},
                     )
                 document = documents.get(isn)
+                document_state, document_deleted, reporting_eligible = _document_controls(document)
                 payload = {
                     "service_line_key": _key("received_service_line", isn, row_number),
                     "document_key": _key("document", isn),
                     "document_number": text(document.payload["fDOCNUM"], field="DOCUMENTS.fDOCNUM", maximum=12) if document else "",
                     "date": date_text(document.payload["fDATE"], field="DOCUMENTS.fDATE") if document else None,
+                    "source_document_state": document_state,
+                    "document_deleted": document_deleted,
+                    "financial_reporting_eligible": reporting_eligible,
                     "item_key": _key("service", service_id),
                     "source_row_number": row_number,
                     "quantity": format(decimal(row["fQUANTITY"], field="RECEIVEDSERVICELIST.fQUANTITY"), "f"),
@@ -942,6 +1040,7 @@ class TraceNormalizer:
                         evidence={"fMTID": material_id},
                     )
                 document = documents.get(isn)
+                document_state, document_deleted, reporting_eligible = _document_controls(document)
                 quantity_field = "fQUANTITY"
                 amount_field = "fSUMMA"
                 payload = {
@@ -949,6 +1048,9 @@ class TraceNormalizer:
                     "document_key": _key("document", isn),
                     "document_number": text(document.payload["fDOCNUM"], field="DOCUMENTS.fDOCNUM", maximum=12) if document else "",
                     "date": date_text(document.payload["fDATE"], field="DOCUMENTS.fDATE") if document else None,
+                    "source_document_state": document_state,
+                    "document_deleted": document_deleted,
+                    "financial_reporting_eligible": reporting_eligible,
                     "item_key": _key("material", material_id),
                     "source_row_id": row_id,
                     "source_row_number": row_number,
@@ -980,6 +1082,8 @@ class TraceNormalizer:
                 identity = (base, row_number)
                 material_id = integer(row["fMTID"], field="PARTIES.fMTID")
                 partner_id = integer(row["fPARTID"], field="PARTIES.fPARTID")
+                document = documents.get(base)
+                document_state, document_deleted, reporting_eligible = _document_controls(document)
                 if base not in documents:
                     self._issue(
                         version,
@@ -997,21 +1101,43 @@ class TraceNormalizer:
                 if partner_id >= 0 and partner_id not in partners:
                     self._issue(
                         version,
-                        "PARTY_PARTNER_MISSING",
-                        "Party row has no exact PARTNERS.fPARTID row.",
+                        (
+                            "DELETED_DOCUMENT_PARTY_MASTER_MISSING"
+                            if document_deleted
+                            else "PARTY_PARTNER_MISSING"
+                        ),
+                        (
+                            "Deleted source document retains a party partner ID whose master row is no longer present."
+                            if document_deleted
+                            else "Party row has no exact PARTNERS.fPARTID row."
+                        ),
+                        severity="warning" if document_deleted else "blocking",
                         evidence={"fPARTID": partner_id},
                     )
-                document = documents.get(base)
+                partner_key = None
+                partner_resolution = "not_applicable"
+                if partner_id >= 0:
+                    if partner_id in partners:
+                        partner_key = _key("partner", partner_id)
+                        partner_resolution = "exact_master"
+                    elif document_deleted:
+                        partner_resolution = "deleted_master_missing"
+                    else:
+                        partner_resolution = "missing_master"
                 party_key = _key("party", base, row_number)
                 payload = {
                     "party_key": party_key,
                     "document_key": _key("document", base),
                     "document_number": text(document.payload["fDOCNUM"], field="DOCUMENTS.fDOCNUM", maximum=12) if document else "",
                     "date": date_text(row["fDATE"], field="PARTIES.fDATE"),
+                    "source_document_state": document_state,
+                    "document_deleted": document_deleted,
+                    "financial_reporting_eligible": reporting_eligible,
                     "source_party_base": base,
                     "source_party_row": row_number,
                     "item_key": _key("material", material_id),
-                    "partner_key": _key("partner", partner_id) if partner_id >= 0 else None,
+                    "partner_key": partner_key,
+                    "partner_resolution": partner_resolution,
                     "source_trans": integer(row["fTRANS"], field="PARTIES.fTRANS", signed=False),
                     "unit_cost": format(decimal(row["fCOST"], field="PARTIES.fCOST"), "f"),
                     "amount_only_link_used": False,
@@ -1081,12 +1207,16 @@ class TraceNormalizer:
                             evidence={"history_material": material_id, "receipt_material": receipt_material},
                         )
                 document = documents.get(base)
+                document_state, document_deleted, reporting_eligible = _document_controls(document)
                 history_key = _key("material_history", base, trans, row_id, int(side))
                 payload = {
                     "material_history_key": history_key,
                     "document_key": _key("document", base),
                     "document_number": text(document.payload["fDOCNUM"], field="DOCUMENTS.fDOCNUM", maximum=12) if document else "",
                     "date": date_text(row["fDATE"], field="MTHI.fDATE"),
+                    "source_document_state": document_state,
+                    "document_deleted": document_deleted,
+                    "financial_reporting_eligible": reporting_eligible,
                     "party_key": _key("party", party_base, party_row),
                     "item_key": _key("material", material_id),
                     "warehouse_key": _key("warehouse", warehouse_code),

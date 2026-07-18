@@ -11,4 +11,3 @@ access_a1_approval_evidence_user,a1.approval.evidence user,model_a1_approval_evi
 access_a1_approval_delegation_user,a1.approval.delegation user,model_a1_approval_delegation,group_a1_approval_user,1,0,0,0
 access_a1_approval_delegation_manager,a1.approval.delegation manager,model_a1_approval_delegation,group_a1_approval_manager,1,1,1,1
 access_a1_approval_audit_user,a1.approval.audit.event user,model_a1_approval_audit_event,group_a1_approval_user,1,0,0,0
-

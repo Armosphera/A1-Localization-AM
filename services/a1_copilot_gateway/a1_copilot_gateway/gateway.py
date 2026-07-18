@@ -8,6 +8,7 @@ import socket
 import socketserver
 import stat
 import struct
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -76,6 +77,10 @@ class GatewayDispatcher:
 
 
 class _Handler(socketserver.StreamRequestHandler):
+    def setup(self) -> None:
+        super().setup()
+        self.request.settimeout(10.0)
+
     def handle(self) -> None:
         raw = self.rfile.readline(MAX_REQUEST_BYTES + 1)
         request_id = "invalid"
@@ -95,7 +100,7 @@ class _Handler(socketserver.StreamRequestHandler):
                 "ok": True,
                 "result": result,
             }
-        except (CopilotError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
+        except (CopilotError, OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
             response = {
                 "protocol_version": 1,
                 "request_id": request_id,
@@ -112,12 +117,17 @@ class _Handler(socketserver.StreamRequestHandler):
                     "error": {"code": "ResponseTooLarge", "message": "Copilot request denied."},
                 }
             )
-        self.wfile.write(encoded)
+        try:
+            self.wfile.write(encoded)
+        except OSError:
+            return
 
 
 class UnixServer(socketserver.ThreadingUnixStreamServer):
     allow_reuse_address = False
     daemon_threads = True
+    request_queue_size = 16
+    max_concurrent_requests = 8
 
     def __init__(self, socket_path: Path, dispatcher: GatewayDispatcher) -> None:
         self.socket_path = socket_path.expanduser()
@@ -136,8 +146,25 @@ class UnixServer(socketserver.ThreadingUnixStreamServer):
                 raise ContractError("copilot gateway socket path already exists unsafely")
             self.socket_path.unlink()
         self.dispatcher = dispatcher
+        self._request_slots = threading.BoundedSemaphore(self.max_concurrent_requests)
         super().__init__(str(self.socket_path), _Handler)
         os.chmod(self.socket_path, 0o660)
+
+    def process_request(self, request: socket.socket, client_address: object) -> None:
+        if not self._request_slots.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except Exception:
+            self._request_slots.release()
+            raise
+
+    def process_request_thread(self, request: socket.socket, client_address: object) -> None:
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._request_slots.release()
 
     def server_close(self) -> None:
         super().server_close()

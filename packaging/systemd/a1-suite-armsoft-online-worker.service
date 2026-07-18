@@ -1,0 +1,42 @@
+[Unit]
+Description=A1 Suite read-only Armsoft online acquisition worker
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/a1-suite/armsoft-online.enabled
+
+[Service]
+Type=oneshot
+User=a1-armsoft
+Group=a1suite
+UMask=0077
+WorkingDirectory=/opt/a1-suite/current
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONPATH=/opt/a1-suite/current/connectors/a1_armsoft_mirror
+EnvironmentFile=/etc/a1-suite/armsoft-online.env
+ExecStart=/usr/bin/python3 -m a1_armsoft_mirror --online-worker-once
+StateDirectory=a1-suite-armsoft-online
+StateDirectoryMode=0700
+NoNewPrivileges=true
+CapabilityBoundingSet=
+LockPersonality=true
+MemoryDenyWriteExecute=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectProc=invisible
+ProtectSystem=strict
+ReadOnlyPaths=/etc/a1-suite/private/armsoft-online
+ReadWritePaths=/var/lib/a1-suite-armsoft-online
+RemoveIPC=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+TimeoutStartSec=30min

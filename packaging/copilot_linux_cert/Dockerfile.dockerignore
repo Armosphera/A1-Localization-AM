@@ -1,0 +1,14 @@
+**
+!services/
+!services/a1_copilot_gateway/
+!services/a1_copilot_gateway/VERSION
+!services/a1_copilot_gateway/requirements.txt
+!services/a1_copilot_gateway/bin/
+!services/a1_copilot_gateway/bin/a1-copilot-gateway
+!services/a1_copilot_gateway/a1_copilot_gateway/
+!services/a1_copilot_gateway/a1_copilot_gateway/*.py
+!packaging/
+!packaging/copilot_linux_cert/
+!packaging/copilot_linux_cert/Dockerfile
+!packaging/copilot_linux_cert/lock.json
+!packaging/copilot_linux_cert/lock.sha256

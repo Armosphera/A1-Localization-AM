@@ -1,0 +1,63 @@
+{
+  "automated_qa_is_h2_approval": false,
+  "base_workbook_sha256": "abbd27ce398d568d7287e068b1ff95ec8e3710d962f1ac0725da059d6765c6a0",
+  "carryforward_covered_decisions": 4544,
+  "carryforward_covered_occurrences": 6662,
+  "carryforward_manifest": "data/review/translation_h2_carryforward_manifest.json",
+  "carryforward_manifest_sha256": "adc319b1a60a83df83535e5f8f98fce4f20dfa42cfdf00a1cc77afde79bfd909",
+  "coverage_sha256": "3e23ae906fbecf4019ff707f0984a36532a02991ec6b6b092d690bc82c724876",
+  "decision_count": 4960,
+  "deduplication_savings": 414,
+  "exact_graph_review_pending_occurrences": 12036,
+  "graph_sha256": "5dc45614d2260333a2ccc538de92b502576a082a4aba28711c5a876bf5e6c548",
+  "human_review_required": true,
+  "install_matrix_sha256": "122aa2eee52b87aeda7a276a34f8d6e2b845c67121f7ca0b1d057b0e4684a48d",
+  "installed_modules": 129,
+  "installed_modules_sha256": "8e8f89c3191f26edfe8f5822ed2818114e5f2eed885fcb63f91388e5cf9d80a3",
+  "occurrence_count": 5374,
+  "packet_set_sha256": "63cc4883a93aec4d3e9dfb1b376b03131aca1b496d49ae1edebc07571384e51d",
+  "priority_counts": {
+    "P0": 73,
+    "P1": 3431,
+    "P2": 1453,
+    "P3": 3
+  },
+  "private_output_hint": "private/review/translation_h2/5dc45614d226/a1_suite_translation_h2_review.xlsx",
+  "release_effect": "HOLD",
+  "review_state_counts": {
+    "automated_qa_only": 1099,
+    "existing_unreviewed": 1,
+    "machine_draft": 4270,
+    "upstream_unreviewed": 4
+  },
+  "risk_counts": {
+    "automated_qa_only": 958,
+    "critical_domain": 1811,
+    "inconsistent_target_for_identity": 172,
+    "latin_heavy_target": 254,
+    "long_content": 28,
+    "machine_draft": 4005,
+    "markup_or_code": 592,
+    "no_armenian_script": 73,
+    "shared_decision": 254,
+    "source_equals_target": 72,
+    "ui_expansion": 118,
+    "visible_ui": 2463
+  },
+  "schema_version": 1,
+  "scope": "Exact installed A1 Suite Armenian graph decisions not covered by signed exact-content H2 evidence",
+  "signoff_template": "data/review/translation_h2_signoff_template.json",
+  "signoff_template_sha256": "555ad879dec6015ef5b029260c5cd78f67d87ef22e6a683184703915c1eb34cd",
+  "source_inventory_sha256": "0642fd894deb61ceaa4f60634a73d805938946c941b09ec128fa01f13c1b66e3",
+  "status": "PENDING_HUMAN_H2",
+  "validation_contract": {
+    "all_occurrences_traceable": true,
+    "corrections_require_catalog_update_and_re_review": true,
+    "formula_and_external_link_rejection": true,
+    "immutable_source_cells": true,
+    "separate_workbook_bound_signoff": true,
+    "signed_content_carryforward_exact_match_only": true,
+    "structural_validation_for_corrections": true
+  },
+  "workbook_name": "a1_suite_translation_h2_review.xlsx"
+}

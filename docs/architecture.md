@@ -29,8 +29,16 @@ A1 Suite, built on Odoo Community 19
 
 ```text
 Armenian Software / Armsoft / approved source
-  -> daily journal export
+  -> customer-selected certified adapter
+     (file import | private SQL mirror | online API | explicit hybrid)
+  -> immutable source receipt
+     (online: atomic signed page inbox; SQL/file: immutable raw versions)
+  -> receipt-only acquisition state
+     (online requests/retries/leases; never a reporting cursor)
+  -> verified source-neutral classification
+     (signed-page reconstruction; exact candidates, controls, or quarantine)
   -> A1 import validation
+  -> quarantine and reconciliation
   -> immutable reporting ledger
   -> finance reports and dashboards
 
@@ -50,3 +58,8 @@ ARLIS/SRC/export authorities
   -> vector/full-text indexes
   -> cited answers/checklists
 ```
+
+The Armsoft mode is selected during onboarding after an exact
+product/version/entitlement probe. Switching modes creates a new profile and a
+new full reconciliation baseline; A1 never silently fails over or merges rows
+from different source adapters. See `armsoft_connection_modes.md`.

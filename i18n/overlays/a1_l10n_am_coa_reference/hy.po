@@ -9,66 +9,66 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: a1_l10n_am_coa_reference\n"
-"X-A1-Source-POT-SHA256: 11f4d722e79ec3e70ca2c953f52a2b2cd0ac9dfc6ed2dd46324f4e156ef9bfec\n"
+"X-A1-Source-POT-SHA256: d42f34e9c44510e1655328d9eef2fc2b32cdccbf2c609fa7cc8c448338cd19ea\n"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_l10n_am_coa_reference.model_a1_coa_account
 msgid "A1 COA Account Reference"
 msgstr "A1 հաշվային պլանի հաշվի տեղեկատու"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_l10n_am_coa_reference.a1_coa_account_tree
 msgid "A1 COA Accounts"
 msgstr "A1 հաշվային պլանի հաշիվներ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_l10n_am_coa_reference.model_a1_coa_mapping
 msgid "A1 COA Mapping"
 msgstr "A1 հաշվային պլանի համապատասխանեցում"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_l10n_am_coa_reference.model_a1_coa_source
 msgid "A1 COA Source"
 msgstr "A1 հաշվային պլանի աղբյուր"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_l10n_am_coa_reference.model_a1_coa_version
 msgid "A1 COA Version"
 msgstr "A1 հաշվային պլանի տարբերակ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:a1_l10n_am_coa_reference.a1_finance_menu
 msgid "A1 Finance"
 msgstr "A1 Ֆինանսներ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:a1_l10n_am_coa_reference.a1_coa_account_action
 msgid "A1 Official COA Reference"
 msgstr "A1 պաշտոնական հաշվային պլանի տեղեկատու"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__a1_reporting_account_code
 msgid "A1 Reporting Account Code"
 msgstr "A1 հաշվետվական հաշվի կոդ"
 
 #. module: a1_l10n_am_coa_reference
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:a1_l10n_am_coa_reference.a1_suite_root_menu
 msgid "A1 Suite"
@@ -76,119 +76,119 @@ msgstr "A1 Suite"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__account_ids
 msgid "Account"
 msgstr "Հաշիվ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_code
 msgid "Account Code"
 msgstr "Հաշվի կոդ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_name_en
 msgid "Account Name En"
 msgstr "Հաշվի անվանումը (անգլերեն)"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_name_hy
 msgid "Account Name Hy"
 msgstr "Հաշվի անվանումը (հայերեն)"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_name_ru
 msgid "Account Name Ru"
 msgstr "Հաշվի անվանումը (ռուսերեն)"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__account_type
 msgid "Account Type"
 msgstr "Հաշվի տեսակ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.constraint,message:a1_l10n_am_coa_reference.constraint_a1_coa_account_version_account_unique
 msgid "Account code must be unique per COA version."
 msgstr "Հաշվի կոդը պետք է եզակի լինի հաշվային պլանի յուրաքանչյուր տարբերակում։"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_needaction model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_needaction
 msgid "Action Needed"
 msgstr "Գործողություն է պահանջվում"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__active_from
 msgid "Active From"
 msgstr "Ակտիվ է սկսած"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__active_to
 msgid "Active To"
 msgstr "Ակտիվ է մինչև"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__adopted_date
 msgid "Adopted Date"
 msgstr "Ընդունման ամսաթիվ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__applicability
 msgid "Applicability"
 msgstr "Կիրառելիություն"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__approved_by
 msgid "Approved By"
 msgstr "Հաստատող"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__arlis_act_number
 msgid "Arlis Act Number"
 msgstr "ARLIS ակտի համար"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__source_system__armsoft
 msgid "Armenian Software / Armsoft"
 msgstr "Հայկական ծրագրեր / Armsoft"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_attachment_count model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_attachment_count
 msgid "Attachment Count"
 msgstr "Կցորդների քանակ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_account__normal_balance__both
 msgid "Both"
 msgstr "Երկուսն էլ"
@@ -196,287 +196,287 @@ msgstr "Երկուսն էլ"
 #. module: a1_l10n_am_coa_reference
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_l10n_am_coa_reference/models/coa.py:0
 msgid "COA mappings cannot be overwritten without approval context."
 msgstr "Հաշվային պլանի համապատասխանեցումները չեն կարող վերագրվել առանց հաստատման տվյալների։"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.constraint,message:a1_l10n_am_coa_reference.constraint_a1_coa_version_version_code_unique
 msgid "COA version code must be unique."
 msgstr "Հաշվային պլանի տարբերակի կոդը պետք է եզակի լինի։"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__class_code
 msgid "Class Code"
 msgstr "Դասի կոդ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__create_uid model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__create_uid model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__create_uid model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__create_uid
 msgid "Created by"
 msgstr "Ստեղծող"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__create_date model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__create_date model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__create_date model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__create_date
 msgid "Created on"
 msgstr "Ստեղծման ամսաթիվ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_account__normal_balance__credit
 msgid "Credit"
 msgstr "Կրեդիտ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_account__normal_balance__debit
 msgid "Debit"
 msgstr "Դեբետ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__display_name model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__display_name model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__display_name model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__document_hash
 msgid "Document Hash"
 msgstr "Փաստաթղթի հեշ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__effective_date
 msgid "Effective Date"
 msgstr "Ուժի մեջ մտնելու ամսաթիվ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_follower_ids model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_follower_ids
 msgid "Followers"
 msgstr "Հետևորդներ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_partner_ids model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Հետևորդներ (գործընկերներ)"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__has_message model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__has_message
 msgid "Has Message"
 msgstr "Առկա է հաղորդագրություն"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__mapping_confidence__high
 msgid "High"
 msgstr "Բարձր"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__id model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__id model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__id model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_needaction model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_source__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "Նշված լինելու դեպքում նոր հաղորդագրությունները պահանջում են ձեր ուշադրությունը։"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_has_error model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_source__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Նշված լինելու դեպքում որոշ հաղորդագրությունների առաքման ժամանակ սխալ է առաջացել։"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__is_active
 msgid "Is Active"
 msgstr "Ակտիվ է"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_is_follower model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_is_follower
 msgid "Is Follower"
 msgstr "Հետևորդ է"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__write_uid model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__write_uid model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__write_uid model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__write_uid
 msgid "Last Updated by"
 msgstr "Վերջին թարմացնող"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__write_date model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__write_date model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__write_date model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__write_date
 msgid "Last Updated on"
 msgstr "Վերջին թարմացման ամսաթիվ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__source_system__legacy_erp
 msgid "Legacy ERP/CRM"
 msgstr "Ժառանգական ERP/CRM"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__level
 msgid "Level"
 msgstr "Մակարդակ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__mapping_confidence__low
 msgid "Low"
 msgstr "Ցածր"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__mapping_confidence__manual_approved
 msgid "Manual approved"
 msgstr "Ձեռքով հաստատված"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__mapping_confidence
 msgid "Mapping Confidence"
 msgstr "Համապատասխանեցման վստահելիություն"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.constraint,message:a1_l10n_am_coa_reference.constraint_a1_coa_mapping_mapping_unique
 msgid "Mapping already exists for this system, account and start date."
 msgstr "Այս համակարգի, հաշվի և մեկնարկի ամսաթվի համար համապատասխանեցումն արդեն գոյություն ունի։"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__mapping_confidence__medium
 msgid "Medium"
 msgstr "Միջին"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_has_error model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_has_error
 msgid "Message Delivery error"
 msgstr "Հաղորդագրության առաքման սխալ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_ids model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_ids
 msgid "Messages"
 msgstr "Հաղորդագրություններ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__ministry
 msgid "Ministry"
 msgstr "Նախարարություն"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__normal_balance
 msgid "Normal Balance"
 msgstr "Նորմալ մնացորդ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__notes
 msgid "Notes"
 msgstr "Նշումներ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_needaction_counter model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Գործողությունների քանակ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_has_error_counter model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__message_has_error_counter
 msgid "Number of errors"
 msgstr "Սխալների քանակ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_needaction_counter model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_source__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "Գործողություն պահանջող հաղորդագրությունների քանակ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_mapping__message_has_error_counter model:ir.model.fields,help:a1_l10n_am_coa_reference.field_a1_coa_source__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "Առաքման սխալով հաղորդագրությունների քանակ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__source_system__odoo_reporting
 msgid "Odoo Reporting Ledger"
 msgstr "Odoo հաշվետվական մատյան"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_account__normal_balance__off_balance
 msgid "Off-balance"
 msgstr "Արտահաշվեկշռային"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:a1_l10n_am_coa_reference.a1_coa_account_menu
 msgid "Official COA Reference"
 msgstr "Պաշտոնական հաշվային պլանի տեղեկատու"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__official_coa_account_code
 msgid "Official Coa Account Code"
 msgstr "Պաշտոնական հաշվային պլանի հաշվի կոդ"
@@ -484,98 +484,98 @@ msgstr "Պաշտոնական հաշվային պլանի հաշվի կոդ"
 #. module: a1_l10n_am_coa_reference
 #. odoo-python
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_l10n_am_coa_reference/models/coa.py:0
 msgid "Only one official COA version may be active at a time."
 msgstr "Միաժամանակ կարող է ակտիվ լինել պաշտոնական հաշվային պլանի միայն մեկ տարբերակ։"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_l10n_am_coa_reference.selection__a1_coa_mapping__source_system__other
 msgid "Other"
 msgstr "Այլ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__parent_code
 msgid "Parent Code"
 msgstr "Վերադասի կոդ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__source_id
 msgid "Source"
 msgstr "Աղբյուր"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__source_account_code
 msgid "Source Account Code"
 msgstr "Աղբյուր հաշվի կոդ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__source_name
 msgid "Source Name"
 msgstr "Աղբյուրի անվանում"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_mapping__source_system
 msgid "Source System"
 msgstr "Աղբյուր համակարգ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__source_url
 msgid "Source Url"
 msgstr "Աղբյուրի հղում"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__statement_section
 msgid "Statement Section"
 msgstr "Հաշվետվության բաժին"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__status
 msgid "Status"
 msgstr "Կարգավիճակ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__valid_from
 msgid "Valid From"
 msgstr "Վավեր է սկսած"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__valid_to
 msgid "Valid To"
 msgstr "Վավեր է մինչև"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_account__version_id model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_source__version_ids
 msgid "Version"
 msgstr "Տարբերակ"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
-#. A1 review-state: automated_qa_only
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_l10n_am_coa_reference.field_a1_coa_version__version_code
 msgid "Version Code"
 msgstr "Տարբերակի կոդ"

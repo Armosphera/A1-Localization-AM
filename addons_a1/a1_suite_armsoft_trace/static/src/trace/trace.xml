@@ -25,6 +25,9 @@
             </header>
 
             <nav class="o_a1_armsoft_tabs" aria-label="Armsoft trace views">
+                <button type="button" t-att-class="state.activeView === 'connection' ? 'is-active' : ''" t-on-click="() => this.setView('connection')">
+                    Connection
+                </button>
                 <button type="button" t-att-class="state.activeView === 'suppliers' ? 'is-active' : ''" t-on-click="() => this.setView('suppliers')">
                     Suppliers
                 </button>
@@ -37,7 +40,64 @@
                 </button>
             </nav>
 
-            <main t-if="state.activeView === 'suppliers'" class="o_a1_armsoft_body">
+            <main t-if="state.activeView === 'connection'" class="o_a1_armsoft_single_view">
+                <div class="o_a1_armsoft_section_header">
+                    <h2>Armsoft connection</h2>
+                    <span t-if="state.modeStatus?.configured_mode">
+                        Configured: <t t-esc="modeLabel(state.modeStatus.configured_mode)"/>
+                    </span>
+                    <span t-else="">No configured mode detected</span>
+                </div>
+                <div class="o_a1_armsoft_mode_intro">
+                    <strong>Choose how A1 receives Armsoft data</strong>
+                    <span>A request never stores credentials, changes the active profile, or activates synchronization.</span>
+                </div>
+                <div t-if="state.modeStatus?.available === false" class="alert alert-warning mx-3" role="status">
+                    Connection-mode requests require the owner-only local gateway.
+                </div>
+                <section class="o_a1_armsoft_mode_grid">
+                    <article t-foreach="connectionModes" t-as="mode" t-key="mode.mode" t-attf-class="o_a1_armsoft_mode_card #{mode.configured ? 'is-configured' : ''}">
+                        <header>
+                            <div>
+                                <h3 t-esc="modeLabel(mode.mode)"/>
+                                <span t-esc="modeAvailability(mode)"/>
+                            </div>
+                            <span t-if="mode.configured" class="badge text-bg-success">Configured</span>
+                            <span t-elif="isModeRequested(mode.mode)" class="badge text-bg-info">Requested</span>
+                        </header>
+                        <p t-esc="modeDescription(mode.mode)"/>
+                        <p t-if="modeReason(mode)" class="o_a1_armsoft_mode_reason" t-esc="modeReason(mode)"/>
+                        <footer>
+                            <span t-if="mode.customer_certification_required">
+                                <i class="fa fa-lock" aria-hidden="true"/>
+                                Customer certification required
+                            </span>
+                            <button
+                                type="button"
+                                class="btn btn-secondary"
+                                t-on-click="() => this.requestMode(mode)"
+                                t-att-disabled="state.busy or !canRequestMode(mode)"
+                            >
+                                <i class="fa fa-arrow-right" aria-hidden="true"/>
+                                <span t-if="isModeRequested(mode.mode)">Requested</span>
+                                <span t-else="">Request this mode</span>
+                            </button>
+                        </footer>
+                    </article>
+                </section>
+                <div t-if="state.modeStatus?.latest_request" class="o_a1_armsoft_mode_request" role="status">
+                    <i class="fa fa-clock-o" aria-hidden="true"/>
+                    <div>
+                        <strong>Pending owner-operator setup</strong>
+                        <span>
+                            <t t-esc="modeLabel(state.modeStatus.latest_request.requested_mode)"/>
+                            · <t t-esc="state.modeStatus.latest_request.requested_at"/>
+                        </span>
+                    </div>
+                </div>
+            </main>
+
+            <main t-elif="state.activeView === 'suppliers'" class="o_a1_armsoft_body">
                 <section class="o_a1_armsoft_supplier_panel">
                     <div class="o_a1_armsoft_section_header">
                         <h2>Supplier payables</h2>
@@ -138,12 +198,20 @@
                             <h3>Documents and invoices</h3>
                             <div class="o_a1_armsoft_table_wrap">
                                 <table class="table">
-                                    <thead><tr><th>Date</th><th>Number</th><th>Type</th><th>Source identity</th><th class="text-end">Amount</th></tr></thead>
+                                    <thead><tr><th>Date</th><th>Number</th><th>Type</th><th>Source status</th><th>Source identity</th><th class="text-end">Amount</th></tr></thead>
                                     <tbody>
                                         <tr t-foreach="records('document')" t-as="record" t-key="record.entity_key">
                                             <td t-esc="record.payload.date"/>
                                             <td t-esc="record.payload.document_number"/>
                                             <td t-esc="record.payload.document_type"/>
+                                            <td>
+                                                <div class="d-flex flex-column gap-1 align-items-start">
+                                                    <span t-if="record.payload.is_deleted" class="badge text-bg-secondary">Deleted</span>
+                                                    <span t-elif="record.payload.is_registered" class="badge text-bg-success">Registered</span>
+                                                    <span t-else="" class="badge text-bg-warning">Not registered</span>
+                                                    <small t-if="!record.payload.financial_reporting_eligible" class="text-muted">Excluded from financial reporting</small>
+                                                </div>
+                                            </td>
                                             <td><code t-esc="record.payload.source_isn"/></td>
                                             <td class="text-end" t-esc="formatMoney(record.payload.amount, record.payload.currency)"/>
                                         </tr>

@@ -25,11 +25,12 @@
     "a1_suite_stock_account_lockdown",
     "a1_suite_armsoft_trace",
     "a1_suite_approvals",
-    "a1_suite_documents_sign",
     "a1_suite_pack_core_operations",
     "a1_suite_pack_sales_procurement_warehouse",
     "a1_suite_pack_manufacturing",
-    "a1_suite_pack_project_service"
+    "a1_suite_pack_project_service",
+    "a1_suite_documents_sign",
+    "a1_suite_configuration"
   ],
   "install_phases": [
     {
@@ -71,9 +72,10 @@
       ]
     },
     {
-      "id": "documents_sign",
+      "id": "documents_sign_and_configuration",
       "modules": [
-        "a1_suite_documents_sign"
+        "a1_suite_documents_sign",
+        "a1_suite_configuration"
       ]
     }
   ],
@@ -91,6 +93,7 @@
     "armsoft_traceability": ["a1_suite_armsoft_trace"],
     "community_copilot_optional": ["a1_suite_copilot"],
     "operational_approvals": ["a1_suite_approvals"],
+    "governed_configuration": ["a1_suite_configuration"],
     "controlled_documents_sign": ["a1_suite_documents_sign"],
     "core_operations_oca": ["a1_suite_pack_core_operations"],
     "sales_procurement_warehouse_oca": ["a1_suite_pack_sales_procurement_warehouse"],
@@ -113,6 +116,7 @@
       "a1_security_lockdown",
       "a1_suite_accounting_lockdown",
       "a1_suite_approvals",
+      "a1_suite_configuration",
       "a1_suite_documents_sign",
       "a1_suite_stock_account_lockdown",
       "a1_suite_armsoft_trace",
@@ -155,6 +159,7 @@
     "mrp_account remains uninstalled; purchase_stock, sale_stock and stock_account are admitted only through a1_suite_stock_account_lockdown and cannot be re-enabled for auto-install.",
     "The default Sales/Procurement/Warehouse pack keeps order-to-picking and quantity flows while every native stock valuation, accounting, analytic and cost-revaluation write remains disabled.",
     "The default approval engine enforces company-scoped RBAC, ordered reviewer snapshots, owner-final decisions, bounded delegation, immutable evidence hashes and zero native accounting writes.",
+    "The default governed-configuration module creates only owner-approved scalar company-dependent fields on an exact operational-model allowlist, generates no user-authored code or XML, refuses accounting and identity models, preserves retired columns, and keeps immutable configuration audit hashes.",
     "The default Documents and Sign pack preserves immutable file versions and hash-chained audit evidence, requires owner publication, binds authenticated internal sign-off to one published version, denies signer impersonation and cross-company access, and makes no qualified-signature claim.",
     "The installer applies the external-finance foundation before the guarded operations phase and leaves zero product.value or valued stock.move rows.",
     "The explicit optional operations profile contains only individually reviewed prerelease modules and passes with the stock-accounting guard active, zero product.value rows, and all uncertified workflow dependencies held.",

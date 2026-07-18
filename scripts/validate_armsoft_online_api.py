@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""Validate the non-publishing Accountant 9 REST and hybrid-control candidate."""
+
+from __future__ import annotations
+
+import ast
+import json
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+CONNECTOR = ROOT / "connectors/a1_armsoft_mirror"
+PROFILE_EXAMPLE = ROOT / "packaging/systemd/a1-suite-armsoft-online-profile.example.json"
+SCHEDULE_EXAMPLE = ROOT / "packaging/systemd/a1-suite-armsoft-online-schedule.example.json"
+SELECTION_EXAMPLE = ROOT / "packaging/systemd/a1-suite-armsoft-online-source-selection.example.json"
+ENQUEUE_SERVICE = ROOT / "packaging/systemd/a1-suite-armsoft-online-enqueue.service"
+ENQUEUE_TIMER = ROOT / "packaging/systemd/a1-suite-armsoft-online-enqueue.timer"
+WORKER_SERVICE = ROOT / "packaging/systemd/a1-suite-armsoft-online-worker.service"
+WORKER_TIMER = ROOT / "packaging/systemd/a1-suite-armsoft-online-worker.timer"
+RELEASE_LOCK = ROOT / "release/armsoft_mirror_development.yml"
+INBOX_MODULE = CONNECTOR / "a1_armsoft_mirror/online_inbox.py"
+SYNC_MODULE = CONNECTOR / "a1_armsoft_mirror/online_sync.py"
+STAGING_MODULE = CONNECTOR / "a1_armsoft_mirror/online_staging.py"
+WORKER_MODULE = CONNECTOR / "a1_armsoft_mirror/online_worker.py"
+sys.path.insert(0, str(CONNECTOR))
+
+from a1_armsoft_mirror import (  # noqa: E402
+    AccountantApiContract,
+    ImmutableApiInbox,
+    MirrorContract,
+    OnlineAcquisitionSchedule,
+    OnlineMirrorMappingContract,
+    OnlineSyncRunner,
+    OnlineSyncStateRepository,
+    VerifiedApiInboxStager,
+    enqueue_daily_online_from_env,
+)
+from a1_armsoft_mirror.errors import ContractError  # noqa: E402
+from a1_armsoft_mirror.online_inbox import CONTROL_VALUES, INBOX_SCHEMA_VERSION  # noqa: E402
+from a1_armsoft_mirror.source_modes import HYBRID, ONLINE_API, source_mode_status  # noqa: E402
+
+
+def validate() -> list[str]:
+    problems: list[str] = []
+    try:
+        contract = AccountantApiContract.load()
+    except ContractError as exc:
+        return [str(exc)]
+    if len(contract.operations) != 13:
+        problems.append("Armsoft API contract must expose the exact 13 certified read datasets")
+    for dataset, operation in contract.operations.items():
+        if operation.method not in {"GET", "POST"}:
+            problems.append(f"Armsoft API operation is not read-allowlisted: {dataset}")
+        if any(fragment in operation.path.lower() for fragment in ("delete", "update", "create")):
+            problems.append(f"Armsoft API operation path looks mutable: {dataset}")
+        if set(operation.projection_fields) & contract.forbidden_projection_fields:
+            problems.append(f"Armsoft API minimized projection includes denied personal fields: {dataset}")
+    try:
+        mirror_contract = MirrorContract.load()
+        mapping = OnlineMirrorMappingContract.load(
+            online_contract=contract,
+            mirror_contract=mirror_contract,
+        )
+    except ContractError as exc:
+        problems.append(str(exc))
+        mapping = None
+    if mapping is not None:
+        dispositions = [item.disposition for item in mapping.datasets.values()]
+        if (
+            len(mapping.datasets) != 13
+            or len(mapping.target_tables) != 17
+            or dispositions.count("staged") != 5
+            or dispositions.count("analytics-only") != 4
+            or dispositions.count("requires-review") != 4
+            or mapping.target_tables["ENTRIES"].disposition != "requires-review"
+            or mapping.target_tables["QNTUNIT"].disposition != "excluded"
+        ):
+            problems.append("Armsoft online mapping coverage or fail-closed dispositions drifted")
+    try:
+        example = json.loads(PROFILE_EXAMPLE.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        problems.append(f"Armsoft API example profile cannot be loaded: {exc}")
+        example = {}
+    if (
+        example.get("api_base_url") != contract.base_url
+        or example.get("openapi_sha256") != contract.openapi_sha256
+        or example.get("online_contract_sha256") != contract.digest
+        or set(example.get("enabled_datasets", [])) != set(contract.operations)
+        or example.get("approved_read_only") is not True
+        or example.get("automatic_failover") is not False
+        or example.get("source_writes") is not False
+        or example.get("native_odoo_accounting_writes") is not False
+        or example.get("network_exposed") is not False
+    ):
+        problems.append("Armsoft API example profile drifted from the contract or safety boundary")
+    try:
+        schedule_example = json.loads(SCHEDULE_EXAMPLE.read_text(encoding="utf-8"))
+        selection_example = json.loads(SELECTION_EXAMPLE.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        problems.append(f"Armsoft online scheduler example cannot be loaded: {exc}")
+        schedule_example = {}
+        selection_example = {}
+    if (
+        set(schedule_example.get("datasets", [])) != set(contract.operations)
+        or schedule_example.get("timezone") != "Asia/Yerevan"
+        or schedule_example.get("customer_online_acquisition_approved") is not True
+        or schedule_example.get("enabled") is not True
+        or schedule_example.get("publication_enabled") is not False
+        or selection_example.get("mode") != "online_api"
+        or selection_example.get("adapter_id") != "armsoft_accountant9_rest_v1"
+        or selection_example.get("credential_reference") != "A1_ARMSOFT_API_KEY_SECRET"
+        or selection_example.get("automatic_failover") is not False
+        or selection_example.get("source_writes") is not False
+        or selection_example.get("native_odoo_accounting_writes") is not False
+    ):
+        problems.append("Armsoft online scheduler or selection example drifted")
+    try:
+        development_lock = yaml.safe_load(RELEASE_LOCK.read_text(encoding="utf-8"))
+        inbox = development_lock["connector"]["online_api_candidate"]
+    except (OSError, UnicodeError, yaml.YAMLError, KeyError, TypeError) as exc:
+        problems.append(f"Armsoft online inbox release lock cannot be loaded: {exc}")
+        inbox = {}
+    if (
+        inbox.get("atomic_signed_inbox_present") is not True
+        or inbox.get("inbox_schema_version") != INBOX_SCHEMA_VERSION
+        or inbox.get("inbox_signature_algorithm") != "Ed25519"
+        or inbox.get("inbox_publication_atomic") is not True
+        or inbox.get("inbox_model_independent") is not True
+        or inbox.get("inbox_projection_created") is not False
+        or inbox.get("online_mapping_contract")
+        != "connectors/a1_armsoft_mirror/online_mapping_lock.json"
+        or mapping is None
+        or inbox.get("online_mapping_contract_sha256") != mapping.digest
+        or inbox.get("verified_staging_runtime")
+        != "a1_armsoft_mirror.VerifiedApiInboxStager"
+        or inbox.get("verified_raw_reconstruction") is not True
+        or inbox.get("source_neutral_staging_present") is not True
+        or inbox.get("staged_dataset_count") != 5
+        or inbox.get("analytics_only_dataset_count") != 4
+        or inbox.get("quarantined_dataset_count") != 4
+        or inbox.get("online_target_table_inventory_count") != 17
+        or inbox.get("cross_dataset_reference_controls") is not True
+        or inbox.get("financial_reconciliation_present") is not False
+        or inbox.get("orchestration_runtime") != "a1_armsoft_mirror.OnlineSyncRunner"
+        or inbox.get("acquisition_state_repository_present") is not True
+        or inbox.get("acquisition_cursor_advances_after_signed_inbox_only") is not True
+        or inbox.get("acquisition_overlap_and_periodic_full_refresh") is not True
+        or inbox.get("bounded_retry_and_lease_fencing") is not True
+        or inbox.get("scheduler_present") is not True
+        or inbox.get("scheduler_runtime") != "a1_armsoft_mirror.enqueue_daily_online_from_env"
+        or inbox.get("scheduler_enabled_by_default") is not False
+        or inbox.get("scheduler_activation_marker_required") is not True
+        or inbox.get("scheduler_acquisition_only") is not True
+        or inbox.get("scheduler_secret_free_enqueue") is not True
+        or inbox.get("scheduler_worker_secret_isolated") is not True
+        or inbox.get("production_cursor_repository_present") is not False
+        or inbox.get("cursor_repository_present") is not False
+        or inbox.get("mirror_projection_present") is not False
+        or inbox.get("publication_eligible") is not False
+    ):
+        problems.append("Armsoft online inbox release boundary drifted")
+    if CONTROL_VALUES.get("publication_eligible") is not False or CONTROL_VALUES.get(
+        "production_cursor_advanced"
+    ) is not False:
+        problems.append("Armsoft online inbox can advance a production state")
+    if ImmutableApiInbox.__module__ != "a1_armsoft_mirror.online_inbox":
+        problems.append("Armsoft online inbox public runtime export drifted")
+    if (
+        OnlineSyncRunner.__module__ != "a1_armsoft_mirror.online_sync"
+        or OnlineSyncStateRepository.__module__ != "a1_armsoft_mirror.online_sync"
+    ):
+        problems.append("Armsoft online sync public runtime export drifted")
+    if VerifiedApiInboxStager.__module__ != "a1_armsoft_mirror.online_staging":
+        problems.append("Armsoft online verified staging public runtime export drifted")
+    if (
+        OnlineAcquisitionSchedule.__module__ != "a1_armsoft_mirror.online_worker"
+        or enqueue_daily_online_from_env.__module__ != "a1_armsoft_mirror.online_worker"
+    ):
+        problems.append("Armsoft online scheduler public runtime export drifted")
+    for module_path in (INBOX_MODULE, STAGING_MODULE, SYNC_MODULE, WORKER_MODULE):
+        try:
+            syntax = ast.parse(module_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, SyntaxError) as exc:
+            problems.append(f"Armsoft online source module cannot be inspected: {exc}")
+            continue
+        forbidden_imports = {"mcp", "odoo", "psycopg", "psycopg2", "pyodbc", "sqlalchemy", "torch", "transformers"}
+        imported_roots: set[str] = set()
+        for node in ast.walk(syntax):
+            if isinstance(node, ast.Import):
+                imported_roots.update(alias.name.split(".", 1)[0] for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                imported_roots.add(node.module.split(".", 1)[0])
+        if imported_roots & forbidden_imports:
+            problems.append("Armsoft online source path improperly depends on Odoo, source SQL, MCP, or a model runtime")
+    try:
+        enqueue_service = ENQUEUE_SERVICE.read_text(encoding="utf-8")
+        enqueue_timer = ENQUEUE_TIMER.read_text(encoding="utf-8")
+        worker_service = WORKER_SERVICE.read_text(encoding="utf-8")
+        worker_timer = WORKER_TIMER.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        problems.append(f"Armsoft online systemd runtime cannot be loaded: {exc}")
+    else:
+        marker = "ConditionPathExists=/etc/a1-suite/armsoft-online.enabled"
+        if (
+            marker not in enqueue_service
+            or "--online-enqueue-daily" not in enqueue_service
+            or "PrivateNetwork=true" not in enqueue_service
+            or "RestrictAddressFamilies=AF_UNIX" not in enqueue_service
+            or "--online-worker-once" in enqueue_service
+        ):
+            problems.append("Armsoft online enqueue service is not secret-free and network-isolated")
+        if (
+            marker not in worker_service
+            or "--online-worker-once" not in worker_service
+            or "PrivateNetwork=true" in worker_service
+            or "RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX" not in worker_service
+            or "ReadOnlyPaths=/etc/a1-suite/private/armsoft-online" not in worker_service
+        ):
+            problems.append("Armsoft online worker service boundary drifted")
+        if (
+            "Asia/Yerevan" not in enqueue_timer
+            or "Unit=a1-suite-armsoft-online-enqueue.service" not in enqueue_timer
+            or "Unit=a1-suite-armsoft-online-worker.service" not in worker_timer
+        ):
+            problems.append("Armsoft online timer boundary drifted")
+    status = {item["mode"]: item for item in source_mode_status()["modes"]}
+    online = status.get(ONLINE_API, {})
+    hybrid = status.get(HYBRID, {})
+    if (
+        online.get("runtime") != "a1_armsoft_mirror.AccountantApiClient"
+        or online.get("implementation_status") != "implemented_synthetic_contract_candidate"
+        or online.get("mirror_worker_supported") is not False
+        or online.get("production_enabled_by_default") is not False
+        or online.get("unavailable_reason") != "CUSTOMER_API_CERTIFICATION_AND_MIRROR_PROJECTION_REQUIRED"
+    ):
+        problems.append("Armsoft online API source-mode boundary drifted")
+    if (
+        hybrid.get("runtime") != "a1_armsoft_mirror.compare_hybrid_controls"
+        or hybrid.get("implementation_status") != "implemented_control_gate_candidate"
+        or hybrid.get("mirror_worker_supported") is not False
+        or hybrid.get("production_enabled_by_default") is not False
+        or hybrid.get("unavailable_reason")
+        != "CUSTOMER_DUAL_SOURCE_CERTIFICATION_AND_PROJECTION_REQUIRED"
+    ):
+        problems.append("Armsoft hybrid source-mode boundary drifted")
+    return problems
+
+
+def main() -> int:
+    problems = validate()
+    if problems:
+        for problem in problems:
+            print(f"ERROR: {problem}", file=sys.stderr)
+        return 1
+    contract = AccountantApiContract.load()
+    print(
+        "Armsoft Accountant 9 API candidate OK: "
+        f"{len(contract.operations)} exact read datasets; OpenAPI {contract.openapi_sha256}; "
+        "signed evidence reconstruction and fail-closed staging present; online publication remains disabled"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

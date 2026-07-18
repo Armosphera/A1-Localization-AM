@@ -4,11 +4,98 @@
 
 **License:** LGPL-3.0-only
 
-This package reads one exact, owner-approved Armsoft Accountant SQL profile and
-builds an immutable raw mirror plus a normalized trace graph. Armsoft remains
+This package currently reads one exact, owner-approved Armsoft Accountant SQL
+profile and builds an immutable raw mirror plus a normalized trace graph.
+Armsoft remains
 the source of truth. The package has no Armsoft write path and never creates or
 updates native Odoo accounting, payment, bank, asset, valuation, or stock
 records.
+
+The owner has accepted a broader customer-selectable source design: certified
+file import, this private SQL mirror, an Accountant 9 online REST candidate, or
+an explicit hybrid control profile. The checksummed REST client now produces
+immutable raw-page evidence and a privacy-minimized read bundle, while the
+hybrid comparator requires exact named controls and rejects missing or
+out-of-tolerance values. Complete online bundles can now be written to an
+owner-only atomic inbox as deterministic gzip pages, a canonical manifest,
+sorted SHA-256 checksums, and an Ed25519 signature. The inbox records but never
+advances the proposed cursor and has no Odoo, source-SQL, mirror-projection,
+MCP, or model execution path. A separate owner-local orchestration database may
+advance only an acquisition cursor after that signed receipt exists. Both
+candidates remain non-publishing. A checksummed mapping lock and independent
+`VerifiedApiInboxStager` now reparse the signed original pages, recompute every
+request, row, cursor, projection, and bundle digest, and classify all 13 REST
+datasets. Five exact-identity datasets enter source-neutral candidate staging,
+four summary datasets remain analytics-only controls, and four journal/line
+datasets are quarantined because the API omits exact linkage keys. The current
+publication worker remains SQL-only until those journal/line gaps, full source
+reconciliation, runtime proof, and separate activation are certified. See
+`docs/armsoft_connection_modes.md` and
+`data/governance/armsoft_source_modes_v1.json`.
+
+The REST lock covers 13 vendor-documented read datasets: materials, services,
+partners, storages, documents, transactions, account balances/turnover,
+partner balances/transactions, material balances/operations, and received
+items/services. It binds the official OpenAPI digest, exact method/path
+allowlist, bounded pagination/retry limits, minimized fields, and strict master
+and document identities. The API key is omitted from the version probe,
+redacted from object representations and failures, and added only to an
+allowlisted authenticated read request. New vendor response fields remain in
+raw evidence but do not silently enter the application projection.
+
+`ImmutableApiInbox` accepts only closed, non-publishing API bundles whose raw
+page and normalized-row hashes still match. It writes under a mode `0700`
+owner-only root, creates all files as mode `0600`, verifies the complete bundle
+against the signing key in a temporary directory, and only then exposes it with
+an atomic rename. An existing identical bundle is idempotent; a reused identity
+with different evidence, an unsafe mode or symlink, an extra file, a checksum
+or signature mismatch, non-deterministic gzip, or an interrupted lock/partial
+bundle fails closed. Crash artifacts are reported and never silently removed.
+
+`OnlineSyncStateRepository` and `OnlineSyncRunner` add a durable request ledger,
+idempotency keys, one active lease per profile/dataset, heartbeat fencing,
+bounded retry backoff, immutable value-free audit events, overlap-window
+planning, and periodic/explicit full refreshes. They advance only a named
+`online_acquisition_cursor` after `ImmutableApiInbox.publish()` has completed
+and the exact request/plan/profile hashes still match. A fetch, inbox,
+validation, lease, or profile failure leaves that cursor unchanged. This cursor
+tracks source receipt coverage; it is not a reporting/publication cursor.
+
+`enqueue_daily_online_from_env` and the packaged systemd units provide a
+disabled-by-default acquisition scheduler. Its daily enqueuer is network-
+isolated and does not load the API key. A separate short-lived outbound worker
+claims one durable request, then reads the key and signing key from owner-only
+files. Both require an explicit activation marker and exact profile, selection,
+and schedule bindings. The scheduler cannot create a projection, advance a
+production cursor, or mark data publication-eligible.
+
+`VerifiedApiInboxStager` accepts only a signature-verified bundle with all raw
+pages present and an exact customer profile binding. It independently verifies
+pagination completion, request hashes, strict JSON, row schemas, source
+identities, minimized content hashes, proposed cursors, and the complete API
+bundle digest. `online_mapping_lock.json` inventories every REST dataset and
+all 17 SQL trace tables. `documents`, `materials`, `partners`, `services`, and
+`storages` produce source-neutral candidate fields; they do not create SQL
+mirror or Odoo rows. Balance/turnover reports are controls only. Transactions,
+partner transactions, material operations, and received item/service rows are
+quarantined with stable issues until exact `fBASE`/`fTRANS`/`fDBCR` or source
+line identities are available. The stager is deterministic and has no
+persistence, publication, source-write, Odoo, MCP, or model path; scheduling is
+confined to the separate acquisition-only runner.
+`assess_dataset_set()` additionally checks exact partner, material, service,
+and storage references across supplied dataset bundles, reports missing or
+ambiguous directory rows with stable fingerprints, and records incomplete
+enabled-dataset coverage. It is explicitly not a financial reconciliation gate
+and can never mark a bundle publication-eligible.
+
+The worker has a source-neutral extractor seam and an owner-only, secret-free
+selection profile. New configurations bind the selected mode and adapter to the
+SHA-256 of the exact adapter profile through
+`A1_ARMSOFT_SOURCE_SELECTION_FILE`; legacy configurations without that variable
+remain explicitly inferred as `database_mirror`. Run
+`python3 -m a1_armsoft_mirror --source-mode-status` to obtain deterministic
+availability and denial reasons without loading credentials. Only the SQL
+database-mirror adapter is accepted by this worker today.
 
 The checksummed contract imports the minimum fields from 17 tables and records
 a disposition and reason for every other known populated table. Unknown
@@ -36,6 +123,14 @@ mutable.
   exact invoice lines by `fISN` + `fROWNUM`, per-document invoice totals,
   per-document/item product totals, journal pairs, and document links all
   reconcile.
+- Paired journals preserve debit and credit currency identities and currency
+  amounts separately. `fCURSUMM` is a side amount, not a shared journal-pair
+  control; when both sides identify the same currency, unequal side amounts
+  remain blocking.
+- `RECEIVEDTAXINVOICELIST` line arithmetic permits at most `0.50` AMD between
+  component arithmetic and the authoritative whole-AMD `fTOTALSUM`. The source
+  total is never rewritten, and all publication-level source-to-mirror totals
+  still require exact equality.
 - Failed and quarantined runs never advance a current pointer or cursor.
 - Retries retain immutable forensic evidence and bind the replacement run to
   the failed run through `retry_of`.
@@ -47,6 +142,13 @@ mutable.
   the caller must select an exact `fISN`, even when those documents are linked.
 - A selected payable dimension reconciles as `credit - debit - opening
   balance = amount owed`; the opening balance is never silently discarded.
+- Armsoft's official document contract defines state `2` as registered and
+  state `99` as deleted. Deleted rows and their children remain exact historical
+  evidence but carry `financial_reporting_eligible=false`. A missing partner
+  master on a deleted document is retained as an unresolved source ID with no
+  fabricated `partner_key`; the same condition on an active document still
+  blocks. Any journal attached to a state other than `2` blocks publication.
+  See the official [Accountant document-state contract](https://online.armsoft.am/acc7/rest_api_retailsale.htm).
 
 ## Runtime
 

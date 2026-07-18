@@ -2,13 +2,13 @@
 
 ## Release conclusion
 
-The locked installed graph contains 127 modules and 31489 exact source identities. All 31489 have structurally valid Armenian candidates (100.0%).
+The locked installed graph contains 129 modules and 31907 exact source identities. All 31907 have structurally valid Armenian candidates (100.0%).
 
-Production readiness is **HOLD**: 11619 candidate(s) still require the configured human review decision. Structural coverage is not linguistic approval.
+Production readiness is **PASS**: 0 candidate(s) still require the configured human review decision. Structural coverage is not linguistic approval.
 
 | Origin | Modules |
 |---|---:|
-| A1 | 18 |
+| A1 | 20 |
 | OCA | 14 |
 | Odoo Community | 95 |
 
@@ -16,21 +16,13 @@ Production readiness is **HOLD**: 11619 candidate(s) still require the configure
 
 | Review state | Entries | Production-approved |
 |---|---:|---|
-| automated_qa_only | 1442 | no |
-| existing_unreviewed | 290 | no |
-| machine_draft | 9884 | no |
-| owner_reviewed_reference | 19870 | yes |
-| upstream_unreviewed | 3 | no |
+| owner_reviewed_reference | 31907 | yes |
 
 ## Disposable runtime evidence
 
 | Check | Result |
-|---|---:|
-| Python code translations | 3435 exact lookups |
-| JavaScript translations | 8824 exact lookups |
-| Post-import round-trip identities | 31489 |
-| Odoo source-equal normalizations | 1286 |
-| Runtime result | PASS |
+|---|---|
+| Runtime certification | PENDING - no complete evidence is bound to graph `5dc45614d2260333a2ccc538de92b502576a082a4aba28711c5a876bf5e6c548` |
 
 ## Module coverage
 
@@ -46,8 +38,10 @@ Production readiness is **HOLD**: 11619 candidate(s) still require the configure
 | a1_security_lockdown | a1 | 12 | 12 | 100.0% |
 | a1_suite_accounting_lockdown | a1 | 28 | 28 | 100.0% |
 | a1_suite_approvals | a1 | 237 | 237 | 100.0% |
-| a1_suite_armsoft_trace | a1 | 84 | 84 | 100.0% |
+| a1_suite_armsoft_trace | a1 | 123 | 123 | 100.0% |
 | a1_suite_budgeting | a1 | 184 | 184 | 100.0% |
+| a1_suite_configuration | a1 | 153 | 153 | 100.0% |
+| a1_suite_documents_sign | a1 | 221 | 221 | 100.0% |
 | a1_suite_dynamic_cashflow | a1 | 366 | 366 | 100.0% |
 | a1_suite_pack_core_operations | a1 | 0 | 0 | 100.0% |
 | a1_suite_pack_manufacturing | a1 | 0 | 0 | 100.0% |
@@ -69,7 +63,7 @@ Production readiness is **HOLD**: 11619 candidate(s) still require the configure
 | auth_totp_portal | odoo | 13 | 13 | 100.0% |
 | barcodes | odoo | 54 | 54 | 100.0% |
 | barcodes_gs1_nomenclature | odoo | 34 | 34 | 100.0% |
-| base | odoo | 4775 | 4775 | 100.0% |
+| base | odoo | 4780 | 4780 | 100.0% |
 | base_address_extended | odoo | 25 | 25 | 100.0% |
 | base_exception | oca | 51 | 51 | 100.0% |
 | base_geolocalize | odoo | 34 | 34 | 100.0% |

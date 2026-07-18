@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import stat
@@ -12,6 +13,7 @@ import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+import a1_release_tuple
 from release_files import (
     UnsafeReleasePath,
     normalized_relative_path,
@@ -32,6 +34,8 @@ PRODUCT = "A1 Suite, built on Odoo Community 19"
 TOP_PATTERN = re.compile(r"a1-suite-[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?-source")
 MANIFEST = PurePosixPath("distribution/DISTRIBUTION_MANIFEST.json")
 CHECKSUMS = PurePosixPath("distribution/CHECKSUMS.sha256")
+SIGNED_TUPLE = PurePosixPath("source/release/a1-suite-release-tuple.json")
+SIGNED_TUPLE_PUBLIC_KEY = PurePosixPath("source/release/a1-suite-successor-ed25519-public.pem")
 REQUIRED_METADATA = {
     PurePosixPath("distribution/CORRESPONDING_SOURCE_NOTICE.md"),
     MANIFEST,
@@ -66,6 +70,93 @@ MAXIMUM_UNCOMPRESSED_BYTES = 4294967296
 
 class DistributionValidationError(ValueError):
     """Raised for any malformed, unsafe, or inconsistent bundle."""
+
+
+def _validate_embedded_successor_tuple(
+    files: dict[PurePosixPath, bytes],
+    payloads: dict[PurePosixPath, dict[str, Any]],
+    *,
+    production_ready: bool,
+) -> dict[str, Any] | None:
+    tuple_present = SIGNED_TUPLE in files
+    key_present = SIGNED_TUPLE_PUBLIC_KEY in files
+    if not tuple_present and not key_present:
+        if production_ready:
+            raise DistributionValidationError("production bundle has no signed successor tuple")
+        return None
+    if not tuple_present or not key_present:
+        raise DistributionValidationError("signed successor tuple or public key is incomplete")
+    try:
+        value = a1_release_tuple.verify_signed_payload(files[SIGNED_TUPLE], files[SIGNED_TUPLE_PUBLIC_KEY])
+    except a1_release_tuple.A1ReleaseTupleError as exc:
+        raise DistributionValidationError(f"embedded signed successor tuple is invalid: {exc}") from exc
+
+    records: list[dict[str, Any]] = []
+    for archive_path, record in sorted(payloads.items(), key=lambda item: item[0].as_posix()):
+        if not archive_path.parts or archive_path.parts[0] != "source" or len(archive_path.parts) < 2:
+            continue
+        source_path = PurePosixPath(*archive_path.parts[1:])
+        if source_path in a1_release_tuple.SOURCE_EXCLUSIONS:
+            continue
+        records.append(
+            {
+                "mode": record["mode"],
+                "path": source_path.as_posix(),
+                "sha256": record["sha256"],
+                "size": record["size"],
+            }
+        )
+
+    body = value["body"]
+    if (
+        body["source_file_count"] != len(records)
+        or body["source_manifest_sha256"] != a1_release_tuple.manifest_sha256(records)
+    ):
+        raise DistributionValidationError("embedded signed successor tuple does not match bundled source payloads")
+
+    evidence_paths = {
+        "h2_completion_sha256": PurePosixPath("source/data/review/translation_h2_completion.json"),
+        "install_matrix_sha256": PurePosixPath("source/data/governance/odoo_install_matrix_v0.8.json"),
+        "oca_pins_sha256": PurePosixPath("source/addons_oca/pins.yml"),
+        "module_policy_sha256": PurePosixPath("source/release/module_policy.yml"),
+        "odoo_source_lock_sha256": PurePosixPath("source/vendor/source/odoo-community-19-source.lock.json"),
+    }
+    for field, path in evidence_paths.items():
+        if path not in files or hashlib.sha256(files[path]).hexdigest() != body[field]:
+            raise DistributionValidationError(f"embedded signed successor tuple evidence differs: {path}")
+
+    try:
+        completion = json.loads(files[evidence_paths["h2_completion_sha256"]])
+        matrix = json.loads(files[evidence_paths["install_matrix_sha256"]])
+    except (KeyError, UnicodeError, json.JSONDecodeError) as exc:
+        raise DistributionValidationError("signed successor public evidence is invalid JSON") from exc
+    runtime = matrix.get("optional_docker_runtime", {})
+    if (
+        completion.get("graph_sha256") != body["h2_graph_sha256"]
+        or completion.get("total_approved_decisions") != body["h2_total_approved_decisions"]
+        or completion.get("total_approved_occurrences") != body["h2_total_approved_occurrences"]
+        or runtime.get("odoo_image") != body["odoo_image_digest"]
+        or runtime.get("postgres_image") != body["postgres_image_digest"]
+    ):
+        raise DistributionValidationError("embedded signed successor tuple semantic evidence differs")
+
+    if production_ready and (
+        body["git_worktree_clean"] is not True
+        or body["production_release_approved"] is not True
+        or body["promotion_ready"] is not True
+        or body["required_holds"]
+    ):
+        raise DistributionValidationError("production bundle uses a candidate-only successor tuple")
+    return {
+        "git_worktree_clean": body["git_worktree_clean"],
+        "production_release_approved": body["production_release_approved"],
+        "promotion_ready": body["promotion_ready"],
+        "required_holds": body["required_holds"],
+        "source_file_count": body["source_file_count"],
+        "source_manifest_sha256": body["source_manifest_sha256"],
+        "status": body["status"],
+        "tuple_sha256": hashlib.sha256(files[SIGNED_TUPLE]).hexdigest(),
+    }
 
 
 def _strict_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -195,6 +286,12 @@ def validate(path: Path, *, require_production_ready: bool = False) -> dict[str,
             if len(payload) != record["size"] or sha256_bytes(payload) != record["sha256"]:
                 raise DistributionValidationError(f"payload hash or size mismatch: {relative}")
 
+        signed_tuple = _validate_embedded_successor_tuple(
+            files,
+            payloads,
+            production_ready=production_ready,
+        )
+
         checksum_records: dict[PurePosixPath, str] = {}
         try:
             checksum_lines = files[CHECKSUMS].decode("utf-8").splitlines()
@@ -250,6 +347,7 @@ def validate(path: Path, *, require_production_ready: bool = False) -> dict[str,
             "holds": holds,
             "odoo_corresponding_source": odoo_source,
             "production_release_ready": production_ready,
+            "signed_successor_tuple": signed_tuple,
             "status": "PASS_DISTRIBUTION_BUNDLE",
             "uncompressed_bytes": total_bytes,
             "version": manifest.get("version"),

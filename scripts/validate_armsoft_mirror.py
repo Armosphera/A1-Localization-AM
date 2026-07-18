@@ -10,6 +10,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -19,8 +20,15 @@ SERVICE = ROOT / "services/a1_armsoft_mcp"
 ADDON = ROOT / "addons_a1/a1_suite_armsoft_trace"
 sys.path.insert(0, str(CONNECTOR))
 
-from a1_armsoft_mirror import MirrorContract  # noqa: E402
-from a1_armsoft_mirror.linux_certification import load_linux_certification_lock  # noqa: E402
+from a1_armsoft_mirror import (  # noqa: E402
+    AccountantApiContract,
+    MirrorContract,
+    OnlineMirrorMappingContract,
+)
+from a1_armsoft_mirror.linux_certification import (  # noqa: E402
+    connector_tree_sha256,
+    load_linux_certification_lock,
+)
 
 EXPECTED_DISPOSITIONS = {
     "analytics-only": 22,
@@ -29,7 +37,7 @@ EXPECTED_DISPOSITIONS = {
     "rejected": 4,
     "staged": 9,
 }
-EXPECTED_CATALOG_ENTRIES = 87
+EXPECTED_CATALOG_ENTRIES = 126
 EXPECTED_IDENTITIES = {
     "DOCUMENTS": ("fISN",),
     "ENTRIES": ("fBASE", "fTRANS", "fDBCR"),
@@ -72,6 +80,7 @@ FORBIDDEN_MODELS = {
     "stock.quant",
     "stock.valuation.layer",
 }
+EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "ac492c8193bd2cf59be09888f1c5a5ee64581feae3286f6e2458358f63c8d3e0"
 
 
 def _read(path: Path) -> str:
@@ -109,8 +118,57 @@ def _active_catalog_entries(catalog: str) -> dict[str, tuple[str, bool]]:
     return entries
 
 
+def _validate_linux_development_status(
+    value: Any,
+    *,
+    lock_sha256: str,
+    connector_root: Path = CONNECTOR,
+) -> list[str]:
+    if not isinstance(value, dict):
+        return ["Armsoft Linux development evidence is not an object"]
+    expected_keys = {
+        "connector_tree_sha256",
+        "customer_native_linux_evidence_present",
+        "driver",
+        "generic_value_free_matrix_evidence_present",
+        "lock",
+        "lock_sha256",
+        "matrix",
+        "matrix_receipt_sha256",
+        "microsoft_odbc_driver_certified",
+        "private_data_emitted",
+        "production_customer_certified",
+        "source_connection_attempted",
+        "status",
+    }
+    if set(value) != expected_keys:
+        return ["Armsoft Linux development evidence fields are invalid"]
+    try:
+        current_tree_sha256 = connector_tree_sha256(connector_root)
+    except Exception as exc:
+        return [f"Armsoft Linux connector tree cannot be bound: {exc}"]
+    if value != {
+        "lock": "packaging/armsoft_linux_cert/lock.json",
+        "matrix": ["linux/amd64", "linux/arm64"],
+        "driver": "FreeTDS",
+        "status": "pass_value_free_native_linux_matrix",
+        "lock_sha256": lock_sha256,
+        "connector_tree_sha256": current_tree_sha256,
+        "matrix_receipt_sha256": EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256,
+        "generic_value_free_matrix_evidence_present": True,
+        "source_connection_attempted": False,
+        "private_data_emitted": False,
+        "customer_native_linux_evidence_present": False,
+        "production_customer_certified": False,
+        "microsoft_odbc_driver_certified": False,
+    }:
+        return ["Armsoft Linux development evidence is stale or overclaims certification"]
+    return []
+
+
 def validate() -> list[str]:
     problems: list[str] = []
+    linux_development_status: Any = None
     try:
         contract = MirrorContract.load()
     except Exception as exc:
@@ -137,6 +195,7 @@ def validate() -> list[str]:
     else:
         boundary = development_lock.get("release_boundary", {})
         connector = development_lock.get("connector", {})
+        linux_development_status = connector.get("linux_certification")
         service = development_lock.get("service", {})
         addon = development_lock.get("addon", {})
         activation = development_lock.get("activation_gates", {})
@@ -162,6 +221,18 @@ def validate() -> list[str]:
             or connector.get("principal_certification") != "value_free_live_runtime_probe"
             or connector.get("database_role_memberships_permitted") is not False
             or connector.get("customer_principal_proof_present") is not False
+            or connector.get("source_mode_selection")
+            != {
+                "schema_version": 1,
+                "registry": "data/governance/armsoft_source_modes_v1.json",
+                "secret_free_profile_binding": "sha256",
+                "legacy_sql_compatibility": True,
+                "mirror_worker_supported_modes": ["database_mirror"],
+                "unsupported_modes_visible_with_reason": True,
+                "automatic_mode_switch": False,
+                "mode_change_requires_new_profile": True,
+                "mode_change_requires_full_reconciliation": True,
+            }
             or connector.get("activation_runtime")
             != {
                 "signature_algorithm": "Ed25519",
@@ -169,20 +240,75 @@ def validate() -> list[str]:
                 "version": "49.0.0",
                 "license": "Apache-2.0-or-BSD-3-Clause",
             }
-            or connector.get("linux_certification")
-            != {
-                "lock": "packaging/armsoft_linux_cert/lock.json",
-                "matrix": ["linux/amd64", "linux/arm64"],
-                "driver": "FreeTDS",
-                "status": "pinned_value_free_harness",
-                "source_connection_attempted": False,
-                "private_data_emitted": False,
-                "customer_native_linux_evidence_present": False,
-                "production_customer_certified": False,
-                "microsoft_odbc_driver_certified": False,
-            }
         ):
             problems.append("connector development lock identity is invalid")
+        try:
+            online_contract = AccountantApiContract.load()
+        except Exception as exc:
+            problems.append(f"online API contract lock is invalid: {exc}")
+        else:
+            try:
+                online_mapping = OnlineMirrorMappingContract.load(
+                    online_contract=online_contract,
+                    mirror_contract=contract,
+                )
+            except Exception as exc:
+                problems.append(f"online mapping contract lock is invalid: {exc}")
+                online_mapping = None
+            if connector.get("online_api_candidate") != {
+                "contract": "connectors/a1_armsoft_mirror/online_contract_lock.json",
+                "contract_sha256": online_contract.digest,
+                "official_openapi_sha256": online_contract.openapi_sha256,
+                "read_dataset_count": 13,
+                "runtime": "a1_armsoft_mirror.AccountantApiClient",
+                "immutable_raw_pages": True,
+                "minimized_application_rows": True,
+                "atomic_signed_inbox_present": True,
+                "inbox_schema_version": "1.0",
+                "inbox_signature_algorithm": "Ed25519",
+                "inbox_publication_atomic": True,
+                "inbox_model_independent": True,
+                "inbox_projection_created": False,
+                "online_mapping_contract": "connectors/a1_armsoft_mirror/online_mapping_lock.json",
+                "online_mapping_contract_sha256": (
+                    online_mapping.digest if online_mapping is not None else None
+                ),
+                "verified_staging_runtime": "a1_armsoft_mirror.VerifiedApiInboxStager",
+                "verified_raw_reconstruction": True,
+                "source_neutral_staging_present": True,
+                "staged_dataset_count": 5,
+                "analytics_only_dataset_count": 4,
+                "quarantined_dataset_count": 4,
+                "online_target_table_inventory_count": 17,
+                "cross_dataset_reference_controls": True,
+                "financial_reconciliation_present": False,
+                "orchestration_runtime": "a1_armsoft_mirror.OnlineSyncRunner",
+                "acquisition_state_repository_present": True,
+                "acquisition_cursor_advances_after_signed_inbox_only": True,
+                "acquisition_overlap_and_periodic_full_refresh": True,
+                "bounded_retry_and_lease_fencing": True,
+                "scheduler_present": True,
+                "scheduler_runtime": "a1_armsoft_mirror.enqueue_daily_online_from_env",
+                "scheduler_enabled_by_default": False,
+                "scheduler_activation_marker_required": True,
+                "scheduler_acquisition_only": True,
+                "scheduler_secret_free_enqueue": True,
+                "scheduler_worker_secret_isolated": True,
+                "production_cursor_repository_present": False,
+                "publication_eligible": False,
+                "live_customer_tested": False,
+                "cursor_repository_present": False,
+                "mirror_projection_present": False,
+            }:
+                problems.append("Armsoft online API development lock identity is invalid")
+        if connector.get("hybrid_candidate") != {
+            "runtime": "a1_armsoft_mirror.compare_hybrid_controls",
+            "exact_control_keys": True,
+            "row_coalescing": False,
+            "automatic_failover": False,
+            "publication_eligible": False,
+        }:
+            problems.append("Armsoft hybrid development lock identity is invalid")
         if (
             service.get("transport") != "stdio"
             or service.get("odoo_gateway") != "unix_domain_socket_only"
@@ -412,6 +538,12 @@ def validate() -> list[str]:
     except Exception as exc:
         problems.append(f"Armsoft Linux certification lock is invalid: {exc}")
     else:
+        problems.extend(
+            _validate_linux_development_status(
+                linux_development_status,
+                lock_sha256=_linux_lock_sha256,
+            )
+        )
         harness_paths = {
             "dockerfile_sha256": certification_root / "Dockerfile",
             "dockerignore_sha256": certification_root / "Dockerfile.dockerignore",

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_a1_configuration_profile_list" model="ir.ui.view">
+        <field name="name">a1.configuration.profile.list</field>
+        <field name="model">a1.configuration.profile</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not active">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="target_model"/>
+                <field name="active_revision_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_a1_configuration_profile_form" model="ir.ui.view">
+        <field name="name">a1.configuration.profile.form</field>
+        <field name="model">a1.configuration.profile</field>
+        <field name="arch" type="xml">
+            <form string="Governed Configuration Profile">
+                <header>
+                    <button name="action_create_revision" type="object" string="Create Revision" class="btn-primary"
+                            groups="a1_suite_configuration.group_a1_configuration_manager"/>
+                    <button name="action_retire" type="object" string="Retire"
+                            groups="a1_suite_configuration.group_a1_configuration_owner"
+                            invisible="not active"/>
+                    <button name="action_reactivate" type="object" string="Reactivate"
+                            groups="a1_suite_configuration.group_a1_configuration_owner"
+                            invisible="active"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Operational metadata" readonly="revision_ids"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code" readonly="revision_ids"/>
+                            <field name="target_model" readonly="revision_ids"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="active_revision_id"/>
+                            <field name="generated_view_id" groups="base.group_no_one"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Revisions">
+                            <field name="revision_ids" readonly="1">
+                                <list create="0" delete="0" edit="0" decoration-success="state == 'approved'" decoration-muted="state == 'superseded'">
+                                    <field name="revision_no"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="content_hash"/>
+                                    <field name="submitted_by"/>
+                                    <field name="approved_by"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Audit">
+                            <field name="audit_event_ids" readonly="1">
+                                <list create="0" delete="0" edit="0">
+                                    <field name="event_at"/>
+                                    <field name="event_type"/>
+                                    <field name="actor_id"/>
+                                    <field name="before_hash" optional="hide"/>
+                                    <field name="after_hash" optional="show"/>
+                                    <field name="event_hash" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_a1_configuration_revision_list" model="ir.ui.view">
+        <field name="name">a1.configuration.revision.list</field>
+        <field name="model">a1.configuration.revision</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-success="state == 'approved'" decoration-muted="state == 'superseded'">
+                <field name="profile_id"/>
+                <field name="revision_no"/>
+                <field name="state" widget="badge"/>
+                <field name="content_hash"/>
+                <field name="submitted_by"/>
+                <field name="approved_by"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_a1_configuration_revision_form" model="ir.ui.view">
+        <field name="name">a1.configuration.revision.form</field>
+        <field name="model">a1.configuration.revision</field>
+        <field name="arch" type="xml">
+            <form string="Governed Configuration Revision" create="0" delete="0">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary"
+                            groups="a1_suite_configuration.group_a1_configuration_manager"
+                            invisible="state != 'draft'"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            groups="a1_suite_configuration.group_a1_configuration_owner"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_approve" type="object" string="Owner Approve" class="btn-primary"
+                            groups="a1_suite_configuration.group_a1_configuration_owner"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_reopen" type="object" string="Reopen"
+                            groups="a1_suite_configuration.group_a1_configuration_manager"
+                            invisible="state != 'rejected'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,rejected,approved,superseded"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="profile_id" readonly="1"/>
+                            <field name="revision_no"/>
+                            <field name="supersedes_id"/>
+                        </group>
+                        <group>
+                            <field name="content_hash"/>
+                            <field name="submitted_by"/>
+                            <field name="submitted_at"/>
+                            <field name="approved_by"/>
+                            <field name="approved_at"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Custom Fields">
+                            <field name="field_ids" readonly="state != 'draft'" mode="list,form">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="code"/>
+                                    <field name="label_en"/>
+                                    <field name="label_hy"/>
+                                    <field name="label_ru"/>
+                                    <field name="field_type"/>
+                                    <field name="active"/>
+                                    <field name="manual_field_id" optional="hide"/>
+                                    <field name="applied_field_name" optional="hide"/>
+                                </list>
+                                <form string="Custom Field">
+                                    <group>
+                                        <group>
+                                            <field name="sequence"/>
+                                            <field name="code"/>
+                                            <field name="field_type"/>
+                                            <field name="active"/>
+                                            <field name="manual_field_id" readonly="1"/>
+                                            <field name="applied_field_name" readonly="1"/>
+                                        </group>
+                                        <group>
+                                            <field name="label_en"/>
+                                            <field name="label_hy"/>
+                                            <field name="label_ru"/>
+                                        </group>
+                                    </group>
+                                    <group string="Help Text">
+                                        <field name="help_en"/>
+                                        <field name="help_hy"/>
+                                        <field name="help_ru"/>
+                                    </group>
+                                    <group string="Choices" invisible="field_type != 'selection'">
+                                        <field name="option_ids">
+                                            <list editable="bottom">
+                                                <field name="sequence" widget="handle"/>
+                                                <field name="code"/>
+                                                <field name="label_en"/>
+                                                <field name="label_hy"/>
+                                                <field name="label_ru"/>
+                                            </list>
+                                        </field>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes" readonly="state != 'draft'"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_a1_configuration_audit_list" model="ir.ui.view">
+        <field name="name">a1.configuration.audit.event.list</field>
+        <field name="model">a1.configuration.audit.event</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0">
+                <field name="event_at"/>
+                <field name="profile_id"/>
+                <field name="revision_id"/>
+                <field name="event_type"/>
+                <field name="actor_id"/>
+                <field name="before_hash" optional="hide"/>
+                <field name="after_hash" optional="show"/>
+                <field name="event_hash" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_a1_configuration_profiles" model="ir.actions.act_window">
+        <field name="name">Configuration Profiles</field>
+        <field name="res_model">a1.configuration.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_a1_configuration_revisions" model="ir.actions.act_window">
+        <field name="name">Configuration Revisions</field>
+        <field name="res_model">a1.configuration.revision</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_a1_configuration_audit" model="ir.actions.act_window">
+        <field name="name">Configuration Audit</field>
+        <field name="res_model">a1.configuration.audit.event</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_a1_configuration_root" name="A1 Configuration" sequence="46"
+              groups="a1_suite_configuration.group_a1_configuration_manager"/>
+    <menuitem id="menu_a1_configuration_profiles" name="Profiles" parent="menu_a1_configuration_root"
+              action="action_a1_configuration_profiles" sequence="10"/>
+    <menuitem id="menu_a1_configuration_revisions" name="Revisions" parent="menu_a1_configuration_root"
+              action="action_a1_configuration_revisions" sequence="20"/>
+    <menuitem id="menu_a1_configuration_audit" name="Audit" parent="menu_a1_configuration_root"
+              action="action_a1_configuration_audit" sequence="30"/>
+</odoo>

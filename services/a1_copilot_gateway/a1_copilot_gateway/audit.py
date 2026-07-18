@@ -60,13 +60,22 @@ class JsonlAuditSink:
         ):
             raise ContractError("copilot audit directory permissions are unsafe")
         encoded = (json.dumps(event.materialize(), sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
-        flags = os.O_APPEND | os.O_CREAT | os.O_WRONLY
-        descriptor = os.open(self.path, flags, 0o600)
+        flags = os.O_APPEND | os.O_CREAT | os.O_WRONLY | getattr(os, "O_CLOEXEC", 0)
+        flags |= getattr(os, "O_NOFOLLOW", 0)
         try:
+            descriptor = os.open(self.path, flags, 0o600)
             info = os.fstat(descriptor)
-            if not stat.S_ISREG(info.st_mode) or stat.S_IMODE(info.st_mode) & 0o077:
+            if not stat.S_ISREG(info.st_mode) or stat.S_IMODE(info.st_mode) & 0o077 or info.st_nlink != 1:
                 raise ContractError("copilot audit file permissions are unsafe")
-            os.write(descriptor, encoded)
+            remaining = memoryview(encoded)
+            while remaining:
+                written = os.write(descriptor, remaining)
+                if written <= 0:
+                    raise OSError("copilot audit write made no progress")
+                remaining = remaining[written:]
             os.fsync(descriptor)
+        except OSError as exc:
+            raise ContractError("copilot audit event cannot be appended") from exc
         finally:
-            os.close(descriptor)
+            if "descriptor" in locals():
+                os.close(descriptor)

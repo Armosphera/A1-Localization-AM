@@ -39,6 +39,16 @@ interfere with official accounting periods
 5. Codex-ready implementation prompt.
 6. Guarded Community/OCA sales, procurement, and warehouse operations with
    native stock valuation disabled and external finance remaining authoritative.
+7. Customer-selectable Armsoft intake: certified file import, private read-only
+   database mirror, supported online API, or an explicit hybrid control mode.
+   Selection is profile-bound; online credentials belong to a dedicated
+   least-privilege Armsoft user, and every mode uses the same immutable intake,
+   quarantine, reconciliation, and no-native-accounting boundary. See
+   `armsoft_connection_modes.md`.
+8. Disabled-by-default online acquisition scheduling with a network-isolated,
+   secret-free enqueuer and a separate short-lived outbound worker. Scheduling
+   can advance only signed source-receipt state; customer-specific publication,
+   reporting cursors, and automatic mode fallback remain prohibited.
 ```
 
 ## Secrets policy

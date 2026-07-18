@@ -61,3 +61,13 @@ following:
 Until then, A1 can exchange ordinary attachments and separately recorded owner
 approvals, but it must not represent those workflows as qualified or legally
 valid electronic signatures.
+
+## A1 Community Alternative
+
+The held OCA source remains unchanged and outside every install graph. A1 Suite
+now ships the separately implemented `a1_suite_documents_sign` baseline for
+company-scoped controlled documents and authenticated internal acknowledgement.
+It has no public signing route, bearer token, external signer, OTP, certificate,
+or trust-service surface, and it must not be marketed as a qualified electronic
+signature or full collaborative DMS. See
+[`a1_controlled_documents_sign.md`](a1_controlled_documents_sign.md).

@@ -3,9 +3,9 @@ repos:
     rev: v4.6.0
     hooks:
       - id: trailing-whitespace
-        exclude: ^data/evidence/runtime/
+        exclude: ^(data/evidence/|vendor/source/)
       - id: end-of-file-fixer
-        exclude: ^data/evidence/runtime/
+        exclude: ^(data/evidence/|vendor/source/)
       - id: check-json
       - id: check-yaml
       - id: check-added-large-files

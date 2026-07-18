@@ -7,8 +7,8 @@
         <field name="adopted_date">2026-03-19</field>
         <field name="effective_date">2026-03-25</field>
         <field name="status">Գործում է</field>
-        <field name="document_hash">pending_full_extraction_hash</field>
-        <field name="notes">Seed contains class-level structure only. Full account extraction must be generated from ARLIS source and reviewed.</field>
+        <field name="document_hash">6cb38cdcf79b9f5f4a439ee2c1c41366e0e562148ba4f4e671768f67ea0ef2c3</field>
+        <field name="notes">The installed seed remains class-level only. The complete 961-row hash-bound candidate and 11 deterministic source-review items are retained under data/processed; promotion requires a clean finance review and exact H3 signature.</field>
     </record>
     <record id="a1_coa_version_arlis_39n_2026" model="a1.coa.version">
         <field name="source_id" ref="a1_coa_source_arlis_39n_2026"/>

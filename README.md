@@ -1,6 +1,6 @@
 # A1 Suite, built on Odoo Community 19
 
-Current package: **v1.0 RC1 — Release Candidate Control Pack**
+Current package: **v1.0.0 production-pilot baseline; post-v1.0 development is unpromoted**
 
 **Conclusion:** **A1 Suite, built on Odoo Community 19**, is an Armenian
 on-premise ERP distribution with OCA-compatible extensions, A1 custom modules,
@@ -8,6 +8,10 @@ Armenian localization, import-only finance reporting, a local legacy ERP MCP
 bridge, and a separate Armenian legal RAG MCP.
 
 The package is designed so that official accounting remains in Armenian Software/Armsoft or the client’s current accounting package. Odoo is used for ERP operations, imports, reporting, dashboards, financial analysis, and management views only.
+
+Armenian, English, and Russian are activated as the three default product
+languages, in that display order. Module-owned and exact-graph catalogs remain
+separately versioned and review-gated.
 
 The install graph may carry Odoo's `account` models as dependencies, but
 `a1_suite_accounting_lockdown` hides their menus, strips mutation ACLs, blocks
@@ -66,12 +70,25 @@ by Armsoft identities, and publishes a normalized read graph only after row,
 journal, supplier-balance, invoice, product-line, and document-link controls
 reconcile.
 
+Armsoft intake is now a customer-selectable product design. Certified file
+import and the private read-only SQL mirror are implemented. Accountant 9
+online REST now has a checksummed, secret-safe, read-only, non-publishing
+candidate with a disabled-by-default acquisition scheduler, and hybrid mode has
+an exact control comparator. Both remain
+unavailable for production until the exact customer entitlement, product/build,
+mapping, full reconciliation, runtime, H5/rights, and signed activation gates
+pass. An Armsoft administrator may create the key, but A1 runs with a dedicated
+least-privilege user and an exact read method/path allowlist. A mode change
+creates a new profile and full reconciliation baseline; there is no silent
+failover. See `docs/armsoft_connection_modes.md`.
+
 The owner-only `services/a1_armsoft_mcp` control plane and
 `a1_suite_armsoft_trace` Odoo app expose status, explicit enqueue-only sync,
 reconciliation, unmapped records, and supplier-to-item drill-down over local
 stdio/Unix-socket boundaries. They do not modify the existing daily-journal
 imports or create native Odoo accounting or valuation records. See
-`SOURCE_SPEC.md` and `docs/runbooks/armsoft_source_mirror_operations.md`.
+`SOURCE_SPEC.md`, `docs/armsoft_connection_modes.md`, and
+`docs/runbooks/armsoft_source_mirror_operations.md`.
 
 ## Budgeting and dynamic cash flow
 
@@ -107,6 +124,37 @@ content and policy evidence. It uses the exact-pinned OCA
 `base_tier_validation` foundation and contains no Enterprise source, arbitrary
 server actions, or native accounting writes. See
 `docs/a1_governed_approvals.md`.
+
+## Governed configuration
+
+`a1_suite_configuration` provides the safe Community-native alternative for
+adding operational metadata. Configuration managers draft multilingual scalar
+fields on an exact model allowlist; a separate configuration owner must approve
+the SHA-256-bound revision before namespaced, company-dependent Odoo fields and
+a fixed inherited form section are activated. Later revisions preserve field
+identity and data, while retirement hides the view without deleting columns.
+
+This is deliberately narrower than a generic low-code builder. It cannot create
+models, relations, server actions, Python expressions, arbitrary XML, menus,
+ACLs, or fields on accounting, payment, identity, or framework models. Armenian
+and Russian catalogs cover the exact Odoo exporter identities. See
+`docs/a1_governed_configuration.md`.
+
+## Controlled documents and sign-off
+
+`a1_suite_documents_sign` provides the default Community document-control
+baseline: company-scoped folders and categories, immutable hash-bound file
+versions, owner-only publication, exact-version internal sign-off, expiry and
+supersession handling, and append-only hash-chained audit evidence. Armenian
+and Russian catalogs cover the exact module export. It creates no native Odoo
+accounting or valuation records.
+
+The sign-off is an authenticated internal acknowledgement, not a qualified
+electronic signature. No public token, external signer, portal route, OTP, or
+certificate surface is enabled. The security-reviewed OCA `sign_oca` source
+remains held outside every install graph; external or qualified signing needs a
+separately certified trust-provider integration. See
+`docs/a1_controlled_documents_sign.md`.
 
 ## Optional Armenian voice transcription
 
@@ -145,16 +193,20 @@ Git, fixtures, or audit logs.
 
 ## Current deliverable status
 
-This is not a finished ERP product. It is the approved project foundation plus the v0.5 supervised discovery and safe-staging scaffold containing:
+The immutable `v1.0.0` tag is the approved production-pilot baseline under the
+published known limits; it is not an unrestricted production release. The
+current worktree also contains separately governed post-v1.0 development
+candidates that are absent from that tag and must not be packaged or presented
+as `v1.0.0`. The baseline and current development graph contain:
 
 - architecture documents;
 - Odoo A1 module skeletons;
 - import-only finance model skeleton;
-- Armenian COA reference model and seed classes;
+- Armenian COA reference model, reviewed seed classes, and a hash-bound 961-row full candidate;
 - Odoo/OCA Armenian translation audit and fallback plan;
 - OCA Enterprise-parity candidate matrix;
 - ARLIS N 39-Ն COA extraction specification;
-- offline-first ARLIS parser skeleton and tests;
+- offline-first ARLIS parser, deterministic source-anomaly review packet, signed promotion gate, and tests;
 - legacy ERP MCP discovery checklist;
 - legal RAG MCP skeleton and answer contract;
 - Codex-ready implementation prompt.
@@ -166,6 +218,8 @@ This is not a finished ERP product. It is the approved project foundation plus t
   read-only bank evidence, with live Ameriabank API activation held closed;
 - reusable governed approvals with ordered review, bounded delegation,
   final-owner control, immutable evidence, and company-scoped RBAC;
+- controlled document folders, immutable file versions, owner publication,
+  authenticated internal sign-off, and hash-chained audit evidence;
 - optional local Armenian-first voice transcription with a deterministic
   Whisper large-v3 fallback and fail-closed OpenClaw profile;
 - optional Community-native A1 Copilot with citation-first legal RAG, curated

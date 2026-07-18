@@ -42,3 +42,22 @@ A1_LEGAL_RAG_DB=/var/lib/a1-suite/legal/legal.sqlite3
 `A1_COPILOT_ENABLED_CHANNELS` must remain `odoo` until the Telegram or
 WhatsApp registration, sender allowlist, bridge peer UID, retention policy,
 and owner activation evidence are complete.
+
+## Linux deployment
+
+Install the complete service tree at `/opt/a1-suite/copilot`, owned by root and
+not group- or world-writable. The packaged launcher resolves its sibling Python
+package without `PYTHONPATH`. Use
+`packaging/systemd/a1-suite-copilot-gateway.service` with a mode-0600 copy of
+the environment example at `/etc/a1-suite/copilot-gateway.env`; empty identity
+sets deliberately prevent startup.
+
+The systemd profile runs as `a1-copilot:a1-suite`, exposes only a mode-0660 Unix
+socket, denies IP networking, grants no capabilities, and limits writable paths
+to its systemd-managed runtime and state directories. Legal RAG and Armsoft
+remain optional local read-only providers. Telegram and WhatsApp stay disabled
+until their independent customer gates pass.
+
+The generic native-Linux matrix is value-free and model-off. Passing it proves
+launcher compatibility on both supported architectures, not corpus quality,
+provider approval, H2 completion, or production authorization.

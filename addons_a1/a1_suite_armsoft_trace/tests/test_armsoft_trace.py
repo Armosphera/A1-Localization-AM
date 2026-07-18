@@ -29,6 +29,38 @@ class FakeGatewayClient:
                 "latest_issue_count": 0,
                 "sync_request_counts": {},
             }
+        if action == "source_mode_status":
+            return {
+                "schema_version": 1,
+                "tool": "a1.armsoft.source_mode_status",
+                "profile_id": "synthetic-profile",
+                "configured_mode": "database_mirror",
+                "configured_mode_has_publication": True,
+                "latest_request": None,
+                "request_available": True,
+                "request_changes_configuration": False,
+                "request_stores_credentials": False,
+                "request_activates_connector": False,
+                "modes": [
+                    {
+                        "mode": mode,
+                        "configured": mode == "database_mirror",
+                        "requestable": mode != "database_mirror",
+                        "customer_certification_required": True,
+                    }
+                    for mode in ("file_import", "database_mirror", "online_api", "hybrid")
+                ],
+            }
+        if action == "request_source_mode":
+            return {
+                "request_id": "mode-request-synthetic",
+                "requested_mode": payload["mode"],
+                "created": True,
+                "activation_performed": False,
+                "configuration_changed": False,
+                "credential_stored": False,
+                "automatic_switch": False,
+            }
         if action == "supplier_balances":
             return {"records": []}
         if action == "sync_now":
@@ -80,6 +112,7 @@ class TestA1SuiteArmsoftTrace(TransactionCase):
             return_value=client,
         ):
             status = self.owner_model().a1_armsoft_sync_status()
+            mode_status = self.owner_model().a1_armsoft_source_mode_status()
             self.owner_model().a1_armsoft_supplier_balances(100)
             self.owner_model().a1_armsoft_trace_supplier(
                 "partner:200", 100, "balance:5211:200:-:-:AMD"
@@ -90,6 +123,7 @@ class TestA1SuiteArmsoftTrace(TransactionCase):
             )
 
         self.assertEqual(status["latest_publication"]["run_id"], "sync-synthetic")
+        self.assertEqual(mode_status["configured_mode"], "database_mirror")
         self.assertTrue(client.calls)
         supplier_call = next(call for call in client.calls if call[0] == "trace_supplier")
         self.assertEqual(
@@ -120,6 +154,39 @@ class TestA1SuiteArmsoftTrace(TransactionCase):
         self.assertEqual(client.calls[0][0], "sync_now")
         self.assertEqual(client.calls[0][1], {"confirm": True, "idempotency_key": "manual-1"})
 
+    def test_source_mode_request_requires_owner_confirmation_and_never_activates(self):
+        client = FakeGatewayClient()
+        with patch(
+            "odoo.addons.a1_suite_armsoft_trace.models.res_users.GatewayClient",
+            return_value=client,
+        ):
+            with self.assertRaises(UserError):
+                self.owner_model().a1_armsoft_request_source_mode(
+                    "online_api", False, "mode-online-1"
+                )
+            with self.assertRaises(UserError):
+                self.owner_model().a1_armsoft_request_source_mode(
+                    "unsupported", True, "mode-unsupported-1"
+                )
+            result = self.owner_model().a1_armsoft_request_source_mode(
+                "online_api", True, "mode-online-1"
+            )
+            with self.assertRaises(AccessError):
+                self.env["res.users"].with_user(self.regular).a1_armsoft_source_mode_status()
+
+        self.assertEqual(result["requested_mode"], "online_api")
+        self.assertFalse(result["activation_performed"])
+        self.assertFalse(result["configuration_changed"])
+        self.assertEqual(client.calls[-1][0], "request_source_mode")
+        self.assertEqual(
+            client.calls[-1][1],
+            {
+                "confirm": True,
+                "mode": "online_api",
+                "idempotency_key": "mode-online-1",
+            },
+        )
+
     def test_gateway_failure_is_value_safe_and_status_remains_readable(self):
         client = FakeGatewayClient(unavailable=True)
         with patch(
@@ -127,9 +194,13 @@ class TestA1SuiteArmsoftTrace(TransactionCase):
             return_value=client,
         ):
             status = self.owner_model().a1_armsoft_sync_status()
+            mode_status = self.owner_model().a1_armsoft_source_mode_status()
             with self.assertRaisesRegex(UserError, "Armsoft source trace is unavailable") as raised:
                 self.owner_model().a1_armsoft_trace_supplier("partner:200", 100)
         self.assertFalse(status["available"])
+        self.assertFalse(mode_status["available"])
+        self.assertFalse(mode_status["request_available"])
+        self.assertEqual(len(mode_status["modes"]), 4)
         self.assertNotIn("socket", str(raised.exception).lower())
 
     def test_ambiguous_document_number_requires_exact_source_identity(self):
@@ -137,9 +208,8 @@ class TestA1SuiteArmsoftTrace(TransactionCase):
         with patch(
             "odoo.addons.a1_suite_armsoft_trace.models.res_users.GatewayClient",
             return_value=client,
-        ):
-            with self.assertRaisesRegex(UserError, "fISN"):
-                self.owner_model().a1_armsoft_trace_document("SYN-001", 100)
+        ), self.assertRaisesRegex(UserError, "fISN"):
+            self.owner_model().a1_armsoft_trace_document("SYN-001", 100)
 
     def test_inputs_are_bounded_before_gateway_and_no_native_finance_row_is_created(self):
         client = FakeGatewayClient()

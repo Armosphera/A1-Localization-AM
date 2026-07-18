@@ -7,7 +7,25 @@ import re
 import sys
 from pathlib import Path
 
-DEFAULT_EXCLUDES = {'.git', 'node_modules', 'dist', '__pycache__', '.pytest_cache', '.mavis', '.gstack', '.remember', '.runtime-addons', 'private', 'secrets', 'data/discovery/local', 'data/staging/local', 'addons_oca'}
+DEFAULT_EXCLUDES = {
+    '.git',
+    'node_modules',
+    'dist',
+    '__pycache__',
+    '.pytest_cache',
+    '.mavis',
+    '.gstack',
+    '.remember',
+    '.runtime-addons',
+    '.venv',
+    'venv',
+    'site-packages',
+    'private',
+    'secrets',
+    'data/discovery/local',
+    'data/staging/local',
+    'addons_oca',
+}
 EXCLUDED_PATH_PREFIXES = (
     'docs/v0.6/',
     'i18n/.export/',

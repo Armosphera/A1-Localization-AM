@@ -18,13 +18,14 @@ from a1_armsoft_mirror.errors import ArmsoftMirrorError, ContractError
 from .policy import RuntimePolicy
 from .service import ArmsoftMirrorService
 
-
 MAX_REQUEST_BYTES = 64 * 1024
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 SAFE_REQUEST = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:@/-]{1,127}\Z")
 ACTIONS = frozenset(
     {
         "reconcile",
+        "request_source_mode",
+        "source_mode_status",
         "supplier_balances",
         "sync_now",
         "sync_status",
@@ -122,6 +123,14 @@ class GatewayDispatcher:
             self.service.policy.authorize_odoo_actor(actor_id)
             if action == "sync_status" and not payload:
                 result = self.service.sync_status()
+            elif action == "source_mode_status" and not payload:
+                result = self.service.source_mode_status()
+            elif action == "request_source_mode" and set(payload) == {
+                "confirm",
+                "idempotency_key",
+                "mode",
+            }:
+                result = self.service.request_source_mode(**payload)
             elif action == "sync_now" and set(payload) == {"confirm", "idempotency_key"}:
                 result = self.service.sync_now(**payload)
             elif (

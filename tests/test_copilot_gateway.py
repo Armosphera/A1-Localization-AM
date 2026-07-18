@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+import stat
+import subprocess
 import sys
 from pathlib import Path
 
@@ -20,7 +22,7 @@ from a1_copilot_gateway import (  # noqa: E402
     GatewayDispatcher,
     RuntimePolicy,
 )
-from a1_copilot_gateway.audit import AuditEvent  # noqa: E402
+from a1_copilot_gateway.audit import AuditEvent, JsonlAuditSink  # noqa: E402
 
 from scripts.validate_translations import parse_po  # noqa: E402
 
@@ -306,3 +308,65 @@ def test_copilot_catalogs_cover_the_exact_source_graph_without_drafts():
         assert {entry.msgid for entry in entries} == source_msgids
         assert all(entry.msgstr.strip() for entry in entries)
         assert not any(entry.fuzzy for entry in entries)
+
+
+def test_packaged_launcher_runs_model_off_preflight_from_an_unrelated_directory():
+    launcher = SERVICE_ROOT / "bin/a1-copilot-gateway"
+    completed = subprocess.run(
+        [str(launcher), "--preflight"],
+        cwd="/",
+        env={
+            "A1_COPILOT_ALLOWED_COMPANY_IDS": "7",
+            "A1_COPILOT_ALLOWED_USER_IDS": "23",
+            "A1_COPILOT_OWNER_USER_IDS": "23",
+            "A1_COPILOT_PEER_UIDS": str(os.getuid()),
+            "A1_COPILOT_ENABLED_CHANNELS": "odoo",
+            "LANG": "C.UTF-8",
+            "LC_ALL": "C.UTF-8",
+            "PATH": "/usr/bin:/bin",
+        },
+        capture_output=True,
+        check=False,
+        timeout=10,
+    )
+
+    assert completed.returncode == 0
+    assert json.loads(completed.stdout) == {
+        "armsoft_available": False,
+        "external_channels_enabled": False,
+        "legal_available": False,
+        "model_required": False,
+        "model_used": False,
+        "schema_version": 1,
+        "status": "PASS_MODEL_OFF_PREFLIGHT",
+    }
+    assert completed.stderr == b""
+
+
+def test_audit_sink_rejects_symlinks_and_writes_owner_only(tmp_path):
+    directory = tmp_path / "audit"
+    directory.mkdir(mode=0o700)
+    target = directory / "target.jsonl"
+    target.write_text("protected\n", encoding="utf-8")
+    target.chmod(0o600)
+    link = directory / "audit.jsonl"
+    sink = JsonlAuditSink(link)
+    event = AuditEvent(
+        request_id="audit-001",
+        actor_id=23,
+        company_id=7,
+        channel="odoo",
+        capability="copilot.status",
+        outcome="allowed",
+        request_sha256="0" * 64,
+    )
+
+    link.symlink_to(target)
+    with pytest.raises(ContractError, match="cannot be appended"):
+        sink.append(event)
+    assert target.read_text(encoding="utf-8") == "protected\n"
+
+    output = directory / "events.jsonl"
+    JsonlAuditSink(output).append(event)
+    assert stat.S_IMODE(output.stat().st_mode) == 0o600
+    assert json.loads(output.read_text(encoding="utf-8"))["request_id"] == "audit-001"

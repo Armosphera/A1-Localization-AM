@@ -4,6 +4,88 @@ This runbook covers the optional post-v1.0.0 mirror. Do not enable it from a v1.
 installation or against a customer source until the separate signed tuple and
 customer activation gates pass.
 
+## 0. Select the certified source mode
+
+Complete the capability probe in `docs/armsoft_connection_modes.md` before
+provisioning. The customer owner selects one available profile mode. This
+runbook currently provisions only `database_mirror`; `file_import` uses the
+external-finance intake runbook, while `online_api` and `hybrid` remain disabled
+until their adapters and customer tuples are certified.
+
+The online candidate has a developer-tested `ImmutableApiInbox` evidence
+boundary. Its root must be an existing owner-only mode `0700` directory and its
+Ed25519 private/public key files must be owner-only mode `0600`. A successfully
+verified bundle is atomic and immutable; `.lock` and `.partial-*` entries mean
+an interrupted attempt and require operator investigation. Do not delete,
+retry, or stage those remnants automatically.
+
+`VerifiedApiInboxStager` may inspect only a completed signature-verified bundle
+with all raw pages and the exact bound customer profile. It produces an
+in-memory, source-neutral classification under the checksummed
+`online_mapping_lock.json`: five strict-identity datasets are candidates, four
+summary datasets are controls, and four journal/line datasets are quarantined.
+This is validation evidence, not authorization to create SQL mirror rows,
+advance report freshness, or expose online mode in Odoo.
+
+The developer candidate also has `OnlineSyncStateRepository`,
+`OnlineSyncRunner`, and disabled-by-default systemd acquisition timers. The
+owner-only mode-`0600` state database may advance only
+the acquisition cursor after a signed bundle exists; failure before or after
+the API fetch leaves it unchanged. Do not interpret this as reconciliation or
+report freshness. Online mode is still not production-operational: no customer-
+certified schedule, production cursor, REST-to-mirror projection, customer
+reconciliation, or activation exists yet.
+
+### Online acquisition runtime
+
+The online runtime uses two services so the scheduler never needs the API key:
+
+1. `a1-suite-armsoft-online-enqueue.service` runs with `PrivateNetwork=true`,
+   reads the exact profile/selection/schedule, and idempotently queues daily
+   dataset requests.
+2. `a1-suite-armsoft-online-worker.service` is a short-lived outbound process.
+   It claims one request, then reads the owner-only API key and Ed25519 signing
+   key, fetches allowlisted pages, and atomically publishes a signed inbox
+   bundle.
+
+Install the `.service`, `.timer`, and `.env.example` files from
+`packaging/systemd/`. Render the online profile, source selection, and schedule
+templates into `/etc/a1-suite/private/armsoft-online/`, owned by `a1-armsoft`
+with mode `0600`. State and inbox data live under
+`/var/lib/a1-suite-armsoft-online/`. Never put a key value in the environment
+file. Do not create `/etc/a1-suite/armsoft-online.enabled` or enable the timers
+until the customer-specific entitlement, exact product/build/API contract,
+least-privilege user, H5/rights, native Linux, and activation review pass.
+
+The schedule must list exactly the profile datasets, use `Asia/Yerevan`, bind
+the profile and source-selection hashes, and keep
+`publication_enabled=false`. A `hybrid` selection may run this acquisition
+plane, but remains blocked until its independent SQL/export control snapshot
+also reconciles. No automatic fallback or row coalescing is permitted.
+
+Before provisioning, inspect the shipped capability state without loading any
+customer profile or secret:
+
+```sh
+PYTHONPATH=connectors/a1_armsoft_mirror \
+  python3 -m a1_armsoft_mirror --source-mode-status
+```
+
+For every new profile, copy
+`packaging/systemd/a1-suite-armsoft-source-selection.example.json` to the
+owner-only configuration directory, set mode `0600`, assign a unique selection
+and profile identity, and bind `source_profile_sha256` to the exact adapter
+profile. Set `A1_ARMSOFT_SOURCE_SELECTION_FILE` to that path. Never put a
+password or API key in the selection file. Existing SQL installations without
+this variable continue in explicit legacy-compatible `database_mirror` mode;
+that compatibility path must not be used for a mode change.
+
+Do not use a normal Armsoft administrator account as a runtime identity. For
+Accountant 9, an administrator creates the API key and binds it to a dedicated
+least-privilege user. For SQL mode, a DBA provisions the dedicated object-scoped
+reader described below. A mode change requires a new profile, full baseline,
+and signed cutover; never reuse the old cursor or fail over silently.
+
 ## 1. Provision identities
 
 Create a dedicated `a1-armsoft` service account. The mirror database, source
@@ -90,8 +172,8 @@ make armsoft-h2-validate
 make armsoft-mirror-validate
 ```
 
-`make armsoft-h2-validate` reproduces the exact 174-decision packet in
-`data/review/armsoft_trace_h2_*`: 87 Armenian and 87 Russian decisions. The
+`make armsoft-h2-validate` reproduces the exact 184-decision packet in
+`data/review/armsoft_trace_h2_*`: 92 Armenian and 92 Russian decisions. The
 automated gate proves POT/PO identity, non-empty and non-fuzzy catalogs,
 placeholder/markup integrity, expected scripts, and prohibited-wording absence.
 It deliberately leaves `PENDING_H2/HOLD`. Copy the CSV and signoff template to
@@ -134,6 +216,12 @@ remain false. Production activation still requires a separate native-Linux
 receipt bound to the exact customer profile, schema, read-only principal,
 chosen ODBC driver and signed connector tuple. Never use the generic receipt to
 claim that Microsoft ODBC Driver 18 or a live customer database was tested.
+
+The current development lock binds the successful value-free matrix by its
+receipt SHA-256, Linux lock SHA-256, and exact connector-tree SHA-256. The
+receipt remains in the ignored owner-only evidence store. Any connector-tree
+change makes the public development status stale until the full matrix is run
+again; the static validator fails closed instead of carrying the result forward.
 
 Set a canonical UTC approval window before issuing any production evidence:
 
@@ -271,6 +359,14 @@ analytics, and currency, and that its journal net reconciles. Do not interpret
 that dimensional history as invoice settlement or open-item allocation unless
 a future source-version contract adds and reconciles an authoritative Armsoft
 allocation table.
+
+Deleted source documents remain visible historical evidence. In an exact
+document trace, verify `document_state=99`, `is_deleted=true`, and
+`financial_reporting_eligible=false`; every linked invoice, service, material,
+party, and warehouse-history entity must also be finance-ineligible. A missing
+historical partner master must have `partner_key=null` and retain only its exact
+`source_partner_id`. Never create a partner from the inline document name. A
+non-registered document with journal rows is a blocking source inconsistency.
 
 Confirm that source names and values are preserved. Optional translated labels
 must be in a mode-0600 JSON catalog, bind the exact profile/entity/content hash,

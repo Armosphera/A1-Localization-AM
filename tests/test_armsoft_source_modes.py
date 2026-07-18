@@ -1,0 +1,257 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "connectors/a1_armsoft_mirror"))
+
+from a1_armsoft_mirror import MirrorRepository, SqlSourceProfile, SyncWorker  # noqa: E402
+from a1_armsoft_mirror.errors import ContractError  # noqa: E402
+from a1_armsoft_mirror.source_modes import (  # noqa: E402
+    DATABASE_MIRROR,
+    ONLINE_API,
+    SOURCE_SELECTION_ENV,
+    require_mirror_worker_selection,
+    resolve_source_selection,
+    source_mode_status,
+)
+
+from scripts.validate_armsoft_source_modes import REGISTRY, validate  # noqa: E402
+
+
+def _write_owner_file(path: Path, payload: bytes) -> Path:
+    path.write_bytes(payload)
+    path.chmod(0o600)
+    return path
+
+
+def _selection_payload(profile_path: Path, *, mode: str = DATABASE_MIRROR) -> dict:
+    adapters = {
+        "database_mirror": ("armsoft_sql_odbc_v1", "A1_ARMSOFT_ODBC_SECRET"),
+        "file_import": ("a1_armsoft_file_intake_v1", "none"),
+        "online_api": ("armsoft_accountant9_rest_v1", "A1_ARMSOFT_API_KEY_SECRET"),
+        "hybrid": ("armsoft_hybrid_control_v1", "A1_ARMSOFT_HYBRID_SECRET_SET"),
+    }
+    adapter_id, credential_reference = adapters[mode]
+    return {
+        "schema_version": 1,
+        "selection_id": "synthetic-selection-v1",
+        "profile_id": "synthetic-profile",
+        "profile_generation": 1,
+        "mode": mode,
+        "adapter_id": adapter_id,
+        "source_profile_sha256": hashlib.sha256(profile_path.read_bytes()).hexdigest(),
+        "selected_at": "2026-07-17T00:00:00Z",
+        "selected_by": "customer_owner",
+        "credential_reference": credential_reference,
+        "approved_read_only": True,
+        "network_exposed": False,
+        "automatic_failover": False,
+        "source_writes": False,
+        "native_odoo_accounting_writes": False,
+    }
+
+
+def _write_selection(path: Path, payload: dict) -> Path:
+    return _write_owner_file(
+        path,
+        (json.dumps(payload, ensure_ascii=False, sort_keys=True) + "\n").encode(),
+    )
+
+
+def test_owner_accepted_armsoft_source_modes_are_valid():
+    assert validate() == []
+
+
+def test_armsoft_source_mode_gate_rejects_write_or_silent_failover(tmp_path):
+    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    registry["modes"]["online_api"]["armsoft_writes"] = True
+    registry["selection_policy"]["automatic_mode_switch"] = True
+    candidate = tmp_path / "source-modes.json"
+    candidate.write_text(json.dumps(registry), encoding="utf-8")
+
+    problems = validate(candidate)
+
+    assert "Armsoft writes are enabled for source mode: online_api" in problems
+    assert "Armsoft source-mode selection control drifted: automatic_mode_switch" in problems
+
+
+def test_accountant7_deprecation_and_accountant9_user_binding_are_explicit():
+    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    adapters = registry["modes"]["online_api"]["adapters"]
+
+    assert adapters["accountant7_soap"]["deprecated_since"] == "2026-01-01"
+    assert adapters["accountant7_soap"]["status"] == "blocked_for_new_production_activation"
+    assert adapters["accountant9_rest_v1"]["authentication"] == (
+        "api_key_created_by_admin_and_bound_to_dedicated_user"
+    )
+
+
+def test_legacy_worker_configuration_resolves_to_database_mirror(tmp_path):
+    profile_path = _write_owner_file(tmp_path / "profile.json", b'{"synthetic":true}\n')
+
+    selection = resolve_source_selection(
+        {},
+        profile_id="synthetic-profile",
+        adapter_profile_path=profile_path,
+    )
+
+    assert selection.mode == DATABASE_MIRROR
+    assert selection.adapter_id == "armsoft_sql_odbc_v1"
+    assert selection.configuration_origin == "legacy_inferred_database_mirror"
+    require_mirror_worker_selection(selection)
+
+
+def test_explicit_database_selection_is_hash_bound_and_secret_free(tmp_path):
+    profile_path = _write_owner_file(tmp_path / "profile.json", b'{"synthetic":true}\n')
+    selection_path = _write_selection(
+        tmp_path / "selection.json",
+        _selection_payload(profile_path),
+    )
+
+    selection = resolve_source_selection(
+        {SOURCE_SELECTION_ENV: str(selection_path)},
+        profile_id="synthetic-profile",
+        adapter_profile_path=profile_path,
+    )
+
+    assert selection.mode == DATABASE_MIRROR
+    assert selection.profile_generation == 1
+    assert selection.selected_by == "customer_owner"
+    assert selection.credential_reference == "A1_ARMSOFT_ODBC_SECRET"
+    assert "password" not in selection.__dict__
+    assert "api_key" not in selection.__dict__
+
+
+@pytest.mark.parametrize(
+    ("field", "unsafe_value"),
+    [
+        ("approved_read_only", False),
+        ("automatic_failover", True),
+        ("native_odoo_accounting_writes", True),
+        ("network_exposed", True),
+        ("source_writes", True),
+    ],
+)
+def test_explicit_selection_rejects_unsafe_controls(tmp_path, field, unsafe_value):
+    profile_path = _write_owner_file(tmp_path / "profile.json", b'{"synthetic":true}\n')
+    payload = _selection_payload(profile_path)
+    payload[field] = unsafe_value
+    selection_path = _write_selection(tmp_path / "selection.json", payload)
+
+    with pytest.raises(ContractError, match="safety control drifted"):
+        resolve_source_selection(
+            {SOURCE_SELECTION_ENV: str(selection_path)},
+            profile_id="synthetic-profile",
+            adapter_profile_path=profile_path,
+        )
+
+
+def test_explicit_selection_rejects_profile_change_after_owner_choice(tmp_path):
+    profile_path = _write_owner_file(tmp_path / "profile.json", b'{"generation":1}\n')
+    selection_path = _write_selection(
+        tmp_path / "selection.json",
+        _selection_payload(profile_path),
+    )
+    profile_path.write_bytes(b'{"generation":2}\n')
+
+    with pytest.raises(ContractError, match="not bound to the exact adapter profile"):
+        resolve_source_selection(
+            {SOURCE_SELECTION_ENV: str(selection_path)},
+            profile_id="synthetic-profile",
+            adapter_profile_path=profile_path,
+        )
+
+
+def test_online_selection_is_explicit_but_cannot_run_in_sql_worker(tmp_path):
+    profile_path = _write_owner_file(tmp_path / "profile.json", b'{"synthetic":true}\n')
+    selection_path = _write_selection(
+        tmp_path / "selection.json",
+        _selection_payload(profile_path, mode=ONLINE_API),
+    )
+    selection = resolve_source_selection(
+        {SOURCE_SELECTION_ENV: str(selection_path)},
+        profile_id="synthetic-profile",
+        adapter_profile_path=profile_path,
+    )
+
+    with pytest.raises(ContractError, match="CUSTOMER_API_CERTIFICATION_AND_MIRROR_PROJECTION_REQUIRED"):
+        require_mirror_worker_selection(selection)
+
+    profile = SqlSourceProfile(
+        profile_id="synthetic-profile",
+        source_company_code="SYNTHETIC-COMPANY",
+        source_product="Armsoft synthetic source",
+        source_version="SYNTHETIC-7.3.33",
+        source_database_identity_sha256="a" * 64,
+        source_schema_sha256="b" * 64,
+    )
+    repository = MirrorRepository(tmp_path / "mirror.sqlite3")
+
+    class NeverCalledExtractor:
+        def extract(self, **_kwargs):
+            raise AssertionError("unsupported mode must be rejected before extraction")
+
+    with pytest.raises(ContractError, match="CUSTOMER_API_CERTIFICATION_AND_MIRROR_PROJECTION_REQUIRED"):
+        SyncWorker(
+            repository=repository,
+            profile=profile,
+            extractor=NeverCalledExtractor(),
+            source_selection=selection,
+            actor="synthetic-owner",
+        )
+
+
+def test_source_mode_status_exposes_reasons_without_claiming_production_readiness():
+    status = source_mode_status()
+    modes = {item["mode"]: item for item in status["modes"]}
+
+    assert status["automatic_mode_switch"] is False
+    assert status["mode_change_requires_new_profile"] is True
+    assert status["mode_change_requires_full_reconciliation"] is True
+    assert {mode for mode, item in modes.items() if item["mirror_worker_supported"]} == {
+        DATABASE_MIRROR
+    }
+    assert modes[ONLINE_API]["implementation_status"] == "implemented_synthetic_contract_candidate"
+    assert modes[ONLINE_API]["unavailable_reason"] == (
+        "CUSTOMER_API_CERTIFICATION_AND_MIRROR_PROJECTION_REQUIRED"
+    )
+    assert all(item["production_enabled_by_default"] is False for item in modes.values())
+
+
+def test_sync_worker_accepts_an_injected_source_adapter_without_an_odbc_factory(tmp_path):
+    profile = SqlSourceProfile(
+        profile_id="synthetic-profile",
+        source_company_code="SYNTHETIC-COMPANY",
+        source_product="Armsoft synthetic source",
+        source_version="SYNTHETIC-7.3.33",
+        source_database_identity_sha256="a" * 64,
+        source_schema_sha256="b" * 64,
+    )
+    repository = MirrorRepository(tmp_path / "mirror.sqlite3")
+
+    class NeverCalledExtractor:
+        def extract(self, **_kwargs):
+            raise AssertionError("idle worker must not call its source adapter")
+
+    worker = SyncWorker(
+        repository=repository,
+        profile=profile,
+        extractor=NeverCalledExtractor(),
+        actor="synthetic-owner",
+    )
+
+    assert worker.run_once() == {"state": "idle", "profile_id": "synthetic-profile"}
+    with pytest.raises(ContractError, match="exactly one source extractor"):
+        SyncWorker(
+            repository=repository,
+            profile=profile,
+            extractor=NeverCalledExtractor(),
+            connection_factory=lambda: None,
+            actor="synthetic-owner",
+        )

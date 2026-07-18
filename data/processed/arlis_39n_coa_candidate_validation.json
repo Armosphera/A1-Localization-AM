@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "status": "needs_fix",
+  "row_count": 961,
+  "unique_account_code_count": 959,
+  "class_coverage": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "source_document_sha256": "6cb38cdcf79b9f5f4a439ee2c1c41366e0e562148ba4f4e671768f67ea0ef2c3",
+  "review_status_counts": {
+    "auto_extracted": 941,
+    "class_seed": 9,
+    "needs_review": 11
+  },
+  "error_counts": {
+    "duplicate_account_code": 4,
+    "first_order_parent_mismatch": 3,
+    "group_parent_mismatch": 4,
+    "invalid_second_order_code_shape": 1,
+    "self_parent": 1
+  },
+  "errors": [
+    {
+      "row": "100",
+      "code": "first_order_parent_mismatch",
+      "message": "parent 137 does not cover account 1361"
+    },
+    {
+      "row": "101",
+      "code": "first_order_parent_mismatch",
+      "message": "parent 137 does not cover account 1362"
+    },
+    {
+      "row": "103",
+      "code": "first_order_parent_mismatch",
+      "message": "parent 137 does not cover account 1364"
+    },
+    {
+      "row": "609",
+      "code": "duplicate_account_code",
+      "message": "duplicate account_code 6222"
+    },
+    {
+      "row": "610",
+      "code": "duplicate_account_code",
+      "message": "duplicate account_code 6222"
+    },
+    {
+      "row": "738",
+      "code": "duplicate_account_code",
+      "message": "duplicate account_code 719"
+    },
+    {
+      "row": "742",
+      "code": "duplicate_account_code",
+      "message": "duplicate account_code 719"
+    },
+    {
+      "row": "742",
+      "code": "invalid_second_order_code_shape",
+      "message": "second-order code '719' is invalid"
+    },
+    {
+      "row": "742",
+      "code": "self_parent",
+      "message": "account 719 cannot be its own parent"
+    },
+    {
+      "row": "959",
+      "code": "group_parent_mismatch",
+      "message": "group parent 94 does not cover account 951"
+    },
+    {
+      "row": "960",
+      "code": "group_parent_mismatch",
+      "message": "group parent 94 does not cover account 952"
+    },
+    {
+      "row": "961",
+      "code": "group_parent_mismatch",
+      "message": "group parent 94 does not cover account 953"
+    },
+    {
+      "row": "962",
+      "code": "group_parent_mismatch",
+      "message": "group parent 94 does not cover account 959"
+    }
+  ],
+  "warnings": [],
+  "input_file": "arlis_39n_coa_candidate.csv",
+  "input_sha256": "aa6ec2ce69c0b35fc145de5b1a1468fb989e6b5c468f453167582de12ed4ed86"
+}

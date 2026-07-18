@@ -1,0 +1,1310 @@
+# Translation of A1 Suite, built on Odoo Community 19.
+# This file contains the translation of the following modules:
+# 	* a1_suite_documents_sign
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: A1 Suite, built on Odoo Community 19\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-07-17 00:00+0400\n"
+"Last-Translator: A1 Suite\n"
+"Language-Team: Russian\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. module: a1_suite_documents_sign
+#: model:ir.module.module,shortdesc:base.module_a1_suite_documents_sign
+msgid "A1 Controlled Documents and Sign-Off"
+msgstr "A1 Контролируемые документы и внутреннее подтверждение"
+
+#. module: a1_suite_documents_sign
+#: model:ir.module.module,summary:base.module_a1_suite_documents_sign
+msgid "Immutable document versions and authenticated internal sign-off evidence."
+msgstr "Неизменяемые версии документов и свидетельства аутентифицированного внутреннего подтверждения."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "%(field)s contains a control character."
+msgstr "Поле %(field)s содержит управляющий символ."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "%(field)s exceeds the maximum length of %(maximum)s characters."
+msgstr "Поле %(field)s превышает максимальную длину %(maximum)s символов."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "%(field)s is required."
+msgstr "Поле %(field)s обязательно."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "A controlled document is required."
+msgstr "Требуется контролируемый документ."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_audit_event_chain_link_unique
+msgid "A controlled-document audit chain cannot branch."
+msgstr "Цепочка аудита контролируемого документа не может ветвиться."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "A document folder and its parent must use the same company."
+msgstr "Папка документов и её родительская папка должны относиться к одной компании."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "A document folder cannot contain itself."
+msgstr "Папка документов не может содержать саму себя."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/wizards/signature_decision.py:0
+msgid "A valid sign-off decision is required."
+msgstr "Требуется допустимое решение о подтверждении ознакомления."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_signature_request
+msgid "A1 Authenticated Internal Document Sign-Off"
+msgstr "A1 Аутентифицированное внутреннее подтверждение документа"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document
+msgid "A1 Controlled Document"
+msgstr "A1 Контролируемый документ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_category
+msgid "A1 Controlled Document Category"
+msgstr "A1 Категория контролируемого документа"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_folder
+msgid "A1 Controlled Document Folder"
+msgstr "A1 Папка контролируемых документов"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_signature_decision_wizard
+msgid "A1 Document Sign-Off Decision"
+msgstr "A1 Решение о подтверждении документа"
+
+#. module: a1_suite_documents_sign
+#: model:ir.module.category,name:a1_suite_documents_sign.module_category_a1_documents
+msgid "A1 Documents"
+msgstr "A1 Документы"
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.server,name:a1_suite_documents_sign.ir_cron_a1_document_expire_signoffs_ir_actions_server
+msgid "A1 Documents: expire sign-off requests"
+msgstr "A1 Документы: завершить просроченные запросы подтверждения"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_audit_event
+msgid "A1 Immutable Controlled Document Audit Event"
+msgstr "A1 Неизменяемое событие аудита контролируемого документа"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model,name:a1_suite_documents_sign.model_a1_document_version
+msgid "A1 Immutable Controlled Document Version"
+msgstr "A1 Неизменяемая версия контролируемого документа"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid ""
+"A1 sign-off is an authenticated internal acknowledgement bound to an "
+"immutable document version. It is not a qualified electronic signature."
+msgstr "Подтверждение A1 является аутентифицированным внутренним подтверждением ознакомления, привязанным к неизменяемой версии документа. Оно не является квалифицированной электронной подписью."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_needaction
+msgid "Action Needed"
+msgstr "Требуются действия"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__active
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__active
+msgid "Active"
+msgstr "Активный"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_ids
+msgid "Activities"
+msgstr "Задачи"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Оформление задачи-исключения"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_state
+msgid "Activity State"
+msgstr "Состояние активности"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Иконка типа активности"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__actor_user_id
+msgid "Actor User"
+msgstr "Действующий пользователь"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Add a controlled document version before publication."
+msgstr "Перед публикацией добавьте версию контролируемого документа."
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Archive"
+msgstr "Архив"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document__state__archived
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__archived
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Archived"
+msgstr "Архивировано"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Archived documents cannot receive new versions."
+msgstr "К архивным документам нельзя добавлять новые версии."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__assurance_level
+msgid "Assurance Level"
+msgstr "Уровень доверия"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_attachment_count
+msgid "Attachment Count"
+msgstr "Количество вложений"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Audit"
+msgstr "Аудит"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__audit_event_ids
+msgid "Audit Event"
+msgstr "Событие аудита"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__assurance_level__internal_authenticated
+msgid "Authenticated internal acknowledgement"
+msgstr "Аутентифицированное внутреннее подтверждение"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Bound Evidence"
+msgstr "Связанное свидетельство"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_decision_wizard_form
+msgid "Cancel"
+msgstr "Отменить"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__cancellation_reason
+msgid "Cancellation Reason"
+msgstr "Причина отмены"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__cancelled
+msgid "Cancelled"
+msgstr "Отменено"
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_categories
+msgid "Categories"
+msgstr "Категории"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__category_id
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Category"
+msgstr "Категория"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__child_ids
+msgid "Child"
+msgstr "Дочерняя папка"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__code
+msgid "Code"
+msgstr "Код"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__company_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__company_id
+msgid "Company"
+msgstr "Компания"
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_configuration
+msgid "Configuration"
+msgstr "Конфигурация"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_decision_wizard_form
+msgid "Confirm"
+msgstr "Подтвердить"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__consent
+msgid "Consent"
+msgstr "Согласие"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__consent_policy
+msgid "Consent Policy"
+msgstr "Политика согласия"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__published_content_sha256
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__content_sha256
+msgid "Content Sha256"
+msgstr "SHA-256 содержимого"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Controlled Document"
+msgstr "Контролируемый документ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_documents
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_documents
+#: model:res.groups.privilege,name:a1_suite_documents_sign.privilege_a1_documents
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Controlled Documents"
+msgstr "Контролируемые документы"
+
+#. module: a1_suite_documents_sign
+#: model:ir.module.category,description:a1_suite_documents_sign.module_category_a1_documents
+msgid "Controlled company documents and authenticated internal sign-off."
+msgstr "Контролируемые документы компании и аутентифицированное внутреннее подтверждение."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Controlled document access is required."
+msgstr "Требуется доступ к контролируемым документам."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Controlled document versions are immutable."
+msgstr "Версии контролируемых документов неизменяемы."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Controlled document versions are retained and cannot be deleted."
+msgstr "Версии контролируемых документов сохраняются и не могут быть удалены."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Controlled documents are retained and cannot be deleted."
+msgstr "Контролируемые документы сохраняются и не могут быть удалены."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Controlled text documents must use UTF-8 encoding."
+msgstr "Контролируемые текстовые документы должны использовать кодировку UTF-8."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__created
+msgid "Created"
+msgstr "Создан"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__created_at
+msgid "Created At"
+msgstr "Дата создания"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__created_by
+msgid "Created By"
+msgstr "Создано:"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__create_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__create_uid
+msgid "Created by"
+msgstr "Создано:"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__create_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__create_date
+msgid "Created on"
+msgstr "Дата создания:"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__decision
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Decision"
+msgstr "Решение"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__decision_hash
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__decision_hash
+msgid "Decision Hash"
+msgstr "Хеш решения"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_decision_wizard__decision__decline
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Decline"
+msgstr "Отклонить"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__decline_reason
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__decline_reason
+msgid "Decline Reason"
+msgstr "Причина отклонения"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Decline reason"
+msgstr "Причина отклонения"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Decline sign-off"
+msgstr "Отклонить подтверждение"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__declined
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__declined
+msgid "Declined"
+msgstr "Отклонено"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__default_validity_days
+msgid "Default Validity Days"
+msgstr "Срок действия по умолчанию, дней"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__description
+msgid "Description"
+msgstr "Описание"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__display_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__document_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__document_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__document_id
+msgid "Document"
+msgstr "Документ"
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_document_categories
+msgid "Document Categories"
+msgstr "Категории документов"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_category_form
+msgid "Document Category"
+msgstr "Категория документа"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_folder_form
+msgid "Document Folder"
+msgstr "Папка документов"
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_document_folders
+msgid "Document Folders"
+msgstr "Папки документов"
+
+#. module: a1_suite_documents_sign
+#: model:res.groups,name:a1_suite_documents_sign.group_a1_document_manager
+msgid "Document Manager"
+msgstr "Менеджер документов"
+
+#. module: a1_suite_documents_sign
+#: model:res.groups,name:a1_suite_documents_sign.group_a1_document_owner
+msgid "Document Owner Approver"
+msgstr "Окончательно утверждающий документы"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Document Sign-Off"
+msgstr "Подтверждение документа"
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_document_signoffs
+msgid "Document Sign-Offs"
+msgstr "Подтверждения документов"
+
+#. module: a1_suite_documents_sign
+#: model:res.groups,name:a1_suite_documents_sign.group_a1_document_user
+msgid "Document User"
+msgstr "Пользователь документов"
+
+#. module: a1_suite_documents_sign
+#: model:ir.actions.act_window,name:a1_suite_documents_sign.action_a1_document_versions
+msgid "Document Versions"
+msgstr "Версии документов"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document audit events are created only by the controlled workflow."
+msgstr "События аудита документов создаются только контролируемым процессом."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document audit events are immutable."
+msgstr "События аудита документов неизменяемы."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document audit events are retained and cannot be deleted."
+msgstr "События аудита документов сохраняются и не могут быть удалены."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document content exceeds the 16 MiB controlled-document limit."
+msgstr "Содержимое документа превышает ограничение 16 МиБ для контролируемого документа."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document content is required."
+msgstr "Содержимое документа обязательно."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document manager access is required to request sign-off."
+msgstr "Для запроса подтверждения требуется доступ менеджера документов."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document owner approval access is required."
+msgstr "Требуется доступ окончательно утверждающего документы."
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_decision_wizard_form
+msgid "Document sign-off"
+msgstr "Подтверждение документа"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document sign-off requests are controlled and immutable."
+msgstr "Запросы подтверждения документов контролируются и неизменяемы."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Document sign-off requests are retained and cannot be deleted."
+msgstr "Запросы подтверждения документов сохраняются и не могут быть удалены."
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Document title"
+msgstr "Название документа"
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_documents_root
+msgid "Documents"
+msgstr "Документы"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document__state__draft
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Draft"
+msgstr "Черновик"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__event_hash
+msgid "Event Hash"
+msgstr "Хеш события"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__event_type
+msgid "Event Type"
+msgstr "Тип события"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__evidence_hash
+msgid "Evidence Hash"
+msgstr "Хеш свидетельства"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__evidence_uuid
+msgid "Evidence Uuid"
+msgstr "UUID свидетельства"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__expired
+msgid "Expired"
+msgstr "Истёк"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__expires_at
+msgid "Expires At"
+msgstr "Действует до"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Explicit acknowledgement consent is required."
+msgstr "Требуется явное согласие на подтверждение ознакомления."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__file_data
+msgid "File Data"
+msgstr "Содержимое файла"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__file_name
+msgid "File Name"
+msgstr "Имя файла"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "File name"
+msgstr "Имя файла"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__folder_id
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Folder"
+msgstr "Папка"
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_folders
+msgid "Folders"
+msgstr "Папки"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_follower_ids
+msgid "Followers"
+msgstr "Подписчики"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Подписчики"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Иконка Font Awesome, например, fa-tasks"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__has_message
+msgid "Has Message"
+msgstr "Есть сообщение"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__consent
+msgid ""
+"I acknowledge that I reviewed the exact document version shown in this "
+"request."
+msgstr "Я подтверждаю, что ознакомился с точной версией документа, указанной в этом запросе."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__id
+msgid "ID"
+msgstr "ID"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_exception_icon
+msgid "Icon"
+msgstr "Иконка"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Иконка, указывающая на задачу-исключение."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Если флажок установлен, значит, новые сообщения требуют вашего внимания."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_has_error
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Если отмечено, некоторые сообщения имеют ошибку доставки."
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_version_form
+msgid "Immutable Document Version"
+msgstr "Неизменяемая версия документа"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_is_follower
+msgid "Is Follower"
+msgstr "Является подписчиком"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__write_uid
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__write_uid
+msgid "Last Updated by"
+msgstr "Последнее обновление:"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__write_date
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__write_date
+msgid "Last Updated on"
+msgstr "Дата последнего обновления:"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__latest_version_id
+msgid "Latest Version"
+msgstr "Последняя версия"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_has_error
+msgid "Message Delivery error"
+msgstr "Ошибка доставки сообщения"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_ids
+msgid "Messages"
+msgstr "Сообщения"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__mimetype
+msgid "Mimetype"
+msgstr "Тип MIME"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Срок моей активности"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "My Documents"
+msgstr "Мои документы"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__name
+msgid "Name"
+msgstr "Имя"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Срок следующей активности"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_summary
+msgid "Next Activity Summary"
+msgstr "Сводка следующей активности"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_type_id
+msgid "Next Activity Type"
+msgstr "Тип следующей активности"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Число действий"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_has_error_counter
+msgid "Number of errors"
+msgstr "Число ошибок"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Количество сообщений, требующих принятия мер"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Количество недоставленных сообщений"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__occurred_at
+msgid "Occurred At"
+msgstr "Дата события"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a document manager may assign another document owner."
+msgstr "Только менеджер документов может назначить другого владельца документа."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a document manager may reassign a document owner."
+msgstr "Только менеджер документов может сменить владельца документа."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a draft or published document may be published."
+msgstr "Можно публиковать только черновик или ранее опубликованный документ."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a pending sign-off request may be decided."
+msgstr "Решение можно принять только по ожидающему запросу подтверждения."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only a published document may be archived."
+msgstr "Архивировать можно только опубликованный документ."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only an archived document may return to draft."
+msgstr "В черновик можно вернуть только архивный документ."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the assigned signer may complete this sign-off."
+msgstr "Завершить это подтверждение может только назначенный пользователь."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the assigned signer may decline this sign-off."
+msgstr "Отклонить это подтверждение может только назначенный пользователь."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the current published document version may be signed."
+msgstr "Подтвердить можно только текущую опубликованную версию документа."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the document owner or a document manager may add a version."
+msgstr "Добавить версию может только владелец документа или менеджер документов."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Only the document owner or a document manager may edit this draft."
+msgstr "Редактировать этот черновик может только владелец документа или менеджер документов."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__owner_id
+msgid "Owner"
+msgstr "Владелец"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_folder__parent_id
+msgid "Parent"
+msgstr "Родитель"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__pending
+msgid "Pending"
+msgstr "В ожидании"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__pending_key
+msgid "Pending Key"
+msgstr "Ключ ожидающего запроса"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__previous_event_hash
+msgid "Previous Event Hash"
+msgstr "Хеш предыдущего события"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Publish"
+msgstr "Опубликовать"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document__state__published
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__published
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Published"
+msgstr "Опубликовано"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__published_version_id
+msgid "Published Version"
+msgstr "Опубликованная версия"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Published and archived document metadata is immutable."
+msgstr "Метаданные опубликованных и архивных документов неизменяемы."
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Purpose, scope, and controlled-use notes"
+msgstr "Назначение, область применения и примечания по контролируемому использованию"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__rating_ids
+msgid "Ratings"
+msgstr "Рейтинги"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__reference
+msgid "Reference"
+msgstr "Ссылка"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__request_id
+msgid "Request"
+msgstr "Запрос"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__request_uuid
+msgid "Request Uuid"
+msgstr "UUID запроса"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__requested_at
+msgid "Requested At"
+msgstr "Дата запроса"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__requested_by
+msgid "Requested By"
+msgstr "Кем запрошено"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__requires_signoff
+msgid "Requires Signoff"
+msgstr "Требует подтверждения"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__activity_user_id
+msgid "Responsible User"
+msgstr "Ответственный пользователь"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Restore to Draft"
+msgstr "Вернуть в черновик"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__restored_to_draft
+msgid "Restored to draft"
+msgstr "Возвращено в черновик"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Ошибка доставки SMS"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_category__sequence
+msgid "Sequence"
+msgstr "Последовательность"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_decision_wizard__decision__sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_request_form
+msgid "Sign"
+msgstr "Подпись"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Sign document"
+msgstr "Подтвердить ознакомление с документом"
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_signoffs
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Sign-Offs"
+msgstr "Подтверждения"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__signoff_cancelled
+msgid "Sign-off cancelled"
+msgstr "Подтверждение отменено"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__signoff_expired
+msgid "Sign-off expired"
+msgstr "Срок подтверждения истёк"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__signoff_requested
+msgid "Sign-off requested"
+msgstr "Подтверждение запрошено"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__signature_request_ids
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__signature_request_id
+msgid "Signature Request"
+msgstr "Запрос подтверждения"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__signed
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_signature_request__state__signed
+msgid "Signed"
+msgstr "Подтверждено"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__signed_at
+msgid "Signed At"
+msgstr "Дата подтверждения"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__signed_by_user_id
+msgid "Signed By User"
+msgstr "Подтвердивший пользователь"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__signer_user_id
+msgid "Signer User"
+msgstr "Подтверждающий пользователь"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__size_bytes
+msgid "Size Bytes"
+msgstr "Размер, байт"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__state
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__state
+msgid "State"
+msgstr "Состояние"
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_search
+msgid "Status"
+msgstr "Статус"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Статус на основе задач\nПросрочено: Срок уже прошел\nСегодня: Дата задачи — сегодня\nЗапланировано: Будущие задачи."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The JPEG content signature is invalid."
+msgstr "Сигнатура содержимого JPEG недействительна."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The OpenXML content signature is invalid."
+msgstr "Сигнатура содержимого OpenXML недействительна."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The PDF content signature is invalid."
+msgstr "Сигнатура содержимого PDF недействительна."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The PNG content signature is invalid."
+msgstr "Сигнатура содержимого PNG недействительна."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The bound document evidence no longer matches the request."
+msgstr "Связанное свидетельство документа больше не соответствует запросу."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_audit_event_event_hash_unique
+msgid "The controlled-document audit event hash must be unique."
+msgstr "Хеш события аудита контролируемого документа должен быть уникальным."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_category_code_company_unique
+msgid "The controlled-document category code must be unique for the company."
+msgstr "Код категории контролируемого документа должен быть уникальным для компании."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_version_evidence_uuid_unique
+msgid "The controlled-document evidence identity must be unique."
+msgstr "Идентификатор свидетельства контролируемого документа должен быть уникальным."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_reference_company_unique
+msgid "The controlled-document reference must be unique for the company."
+msgstr "Ссылка контролируемого документа должна быть уникальной для компании."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_version_version_unique
+msgid "The controlled-document version number must be unique."
+msgstr "Номер версии контролируемого документа должен быть уникальным."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The document MIME type is not approved."
+msgstr "MIME-тип документа не разрешён."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The document and category must use the same company."
+msgstr "Документ и категория должны относиться к одной компании."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The document and folder must use the same company."
+msgstr "Документ и папка должны относиться к одной компании."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The document content is not valid base64 data."
+msgstr "Содержимое документа не является допустимыми данными base64."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The document owner must have access to the document company."
+msgstr "Владелец документа должен иметь доступ к компании документа."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_signature_request_request_uuid_unique
+msgid "The document sign-off request identity must be unique."
+msgstr "Идентификатор запроса подтверждения документа должен быть уникальным."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The file name must not contain a path."
+msgstr "Имя файла не должно содержать путь."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The sign-off expiry must be within the next 365 days."
+msgstr "Срок подтверждения должен истекать в течение следующих 365 дней."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The sign-off must bind an exact version of the document."
+msgstr "Подтверждение должно быть привязано к точной версии документа."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_category_validity_nonnegative
+msgid "The sign-off validity must be between 0 and 365 days."
+msgstr "Срок действия подтверждения должен составлять от 0 до 365 дней."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "The signer must be an active user of the document company."
+msgstr "Подтверждающий должен быть активным пользователем компании документа."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "This document sign-off request has expired."
+msgstr "Срок этого запроса подтверждения документа истёк."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_version_content_unique
+msgid "This exact document content is already registered for the document."
+msgstr "Это точное содержимое уже зарегистрировано для документа."
+
+#. module: a1_suite_documents_sign
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_signature_decision_wizard_form
+msgid ""
+"This records an authenticated internal acknowledgement of the exact "
+"published version. It is not a qualified electronic signature."
+msgstr "Это действие регистрирует аутентифицированное внутреннее подтверждение точной опубликованной версии. Оно не является квалифицированной электронной подписью."
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+#: model:ir.model.constraint,message:a1_suite_documents_sign.constraint_a1_document_signature_request_pending_key_unique
+msgid "This user already has a pending sign-off for the version."
+msgstr "У этого пользователя уже есть ожидающий запрос подтверждения данной версии."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Тип задачи-исключения в записи."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_decision_wizard__typed_name
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__typed_name
+msgid "Typed Name"
+msgstr "Введённое имя"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Typed name"
+msgstr "Введённое имя"
+
+#. module: a1_suite_documents_sign
+#. odoo-python
+#: code:addons/a1_suite_documents_sign/models/document.py:0
+msgid "Use the controlled document workflow for protected fields."
+msgstr "Для защищённых полей используйте процесс контролируемого документа."
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__version_ids
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_audit_event__version_id
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__version_id
+msgid "Version"
+msgstr "Версия"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__version_content_sha256
+msgid "Version Content Sha256"
+msgstr "SHA-256 содержимого версии"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_signature_request__version_evidence_hash
+msgid "Version Evidence Hash"
+msgstr "Хеш свидетельства версии"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document_version__version_no
+msgid "Version No"
+msgstr "Номер версии"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_audit_event__event_type__version_added
+msgid "Version added"
+msgstr "Версия добавлена"
+
+#. module: a1_suite_documents_sign
+#: model:ir.ui.menu,name:a1_suite_documents_sign.menu_a1_document_versions
+#: model_terms:ir.ui.view,arch_db:a1_suite_documents_sign.view_a1_document_form
+msgid "Versions"
+msgstr "Версии"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,field_description:a1_suite_documents_sign.field_a1_document__website_message_ids
+msgid "Website Messages"
+msgstr "Сообщения на веб-сайте"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields,help:a1_suite_documents_sign.field_a1_document__website_message_ids
+msgid "Website communication history"
+msgstr "История общения на веб-сайте"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/pdf
+msgid "PDF document"
+msgstr "Документ PDF"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/vnd_openxmlformats-officedocument_spreadsheetml_sheet
+msgid "Excel spreadsheet (XLSX)"
+msgstr "Таблица Excel (XLSX)"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__application/vnd_openxmlformats-officedocument_wordprocessingml_document
+msgid "Word document (DOCX)"
+msgstr "Документ Word (DOCX)"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__image/jpeg
+msgid "JPEG image"
+msgstr "Изображение JPEG"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__image/png
+msgid "PNG image"
+msgstr "Изображение PNG"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__text/csv
+msgid "CSV text file"
+msgstr "Текстовый файл CSV"
+
+#. module: a1_suite_documents_sign
+#: model:ir.model.fields.selection,name:a1_suite_documents_sign.selection__a1_document_version__mimetype__text/plain
+msgid "Plain text file"
+msgstr "Текстовый файл"

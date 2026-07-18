@@ -2,7 +2,7 @@ SHELL := /usr/bin/env bash
 PYTHON ?= python3
 ROOT := $(CURDIR)
 
-.PHONY: help test smoke pytest secrets product-identity control e2e policy release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean translation-graph translation-graph-status translation-model-verify translation-runtime-certify translation-report-exact oca-fetch oca-check oca-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test voice-stt-validate voice-stt-test copilot-test
+.PHONY: help test smoke pytest secrets product-identity control e2e policy completion-audit completion-audit-check successor-tuple-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean translation-graph translation-graph-status translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-report-exact oca-fetch oca-check oca-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test voice-stt-validate voice-stt-test copilot-test
 
 help:
 	@echo "A1 Suite, built on Odoo Community 19 developer commands"
@@ -13,6 +13,9 @@ help:
 	@echo "  make product-identity Validate approved public attribution and historical exceptions"
 	@echo "  make control       Validate governance/control pack"
 	@echo "  make policy        Validate MCP/Odoo tool policy"
+	@echo "  make completion-audit Regenerate current completion, parity, gate, and handoff surfaces"
+	@echo "  make completion-audit-check Verify generated completion surfaces are current"
+	@echo "  make successor-tuple-validate Verify the local signed successor-candidate tuple"
 	@echo "  make codex-plan    Generate Codex task plan"
 	@echo "  make release-report Generate release gate report"
 	@echo "  make package       Build the legacy developer ZIP (not a production release)"
@@ -24,6 +27,10 @@ help:
 	@echo "  make odoo-source-validate Validate the complete image-to-source provenance chain"
 	@echo "  make translation-graph Export and strictly validate the exact installed Armenian graph"
 	@echo "  make translation-graph-status Validate existing exact-graph artifacts without Docker"
+	@echo "  make translation-h2-check Reproduce the exact human-review packet metadata"
+	@echo "  make translation-h2-build Write the owner-local Armenian H2 review workbook"
+	@echo "  make translation-h2-review-check Validate the loopback-only reviewer contract"
+	@echo "  make translation-h2-review Start the resumable local Armenian H2 reviewer"
 	@echo "  make translation-model-verify Verify the pinned local Armenian draft model digest"
 	@echo "  make translation-runtime-certify Import and round-trip the graph (set A1_TRANSLATION_DATABASE)"
 	@echo "  make translation-report-exact Render exact installed-graph Armenian QA evidence"
@@ -47,6 +54,8 @@ help:
 	@echo "  make rc1-checksums Build v1.0 RC1 checksum manifest"
 	@echo "  make armsoft-mirror-test Run focused immutable-mirror/MCP regression tests"
 	@echo "  make armsoft-mirror-validate Validate the Armsoft mirror contract and deployment boundary"
+	@echo "  make armsoft-source-modes-validate Validate selectable Armsoft source-mode policy"
+	@echo "  make armsoft-online-api-validate Validate non-publishing Accountant 9 API candidate"
 	@echo "  make armsoft-principal-validate Validate deterministic least-privilege SQL grants"
 	@echo "  make armsoft-h2-validate Validate the exact bilingual Armsoft trace review packet"
 	@echo "  make armsoft-linux-validate Validate the pinned value-free Linux certification harness"
@@ -85,6 +94,15 @@ codex-plan:
 
 release-report:
 	$(PYTHON) scripts/render_release_gate_report.py --output docs/release_gate_report_generated.md
+
+completion-audit:
+	$(PYTHON) scripts/generate_current_completion_audit.py
+
+completion-audit-check:
+	$(PYTHON) scripts/generate_current_completion_audit.py --check
+
+successor-tuple-validate:
+	$(PYTHON) scripts/a1_release_tuple.py validate
 
 package:
 	$(PYTHON) scripts/build_release_manifest.py --root . --output RELEASE_MANIFEST.json
@@ -135,6 +153,23 @@ translation-graph:
 
 translation-graph-status:
 	$(PYTHON) scripts/exact_translation_graph.py validate --root .
+
+translation-h2-check:
+	$(PYTHON) scripts/translation_h2_carryforward.py check
+	$(PYTHON) scripts/build_translation_h2_packet.py check
+
+translation-h2-carryforward-evidence:
+	@test -n "$(A1_H2_CARRYFORWARD_EVIDENCE)" || { echo "Set A1_H2_CARRYFORWARD_EVIDENCE to the owner-only evidence directory" >&2; exit 2; }
+	$(PYTHON) scripts/translation_h2_carryforward.py check --evidence-root "$(A1_H2_CARRYFORWARD_EVIDENCE)"
+
+translation-h2-build: translation-h2-check
+	$(PYTHON) scripts/build_translation_h2_packet.py build
+
+translation-h2-review-check:
+	$(PYTHON) scripts/translation_h2_review_assistant.py check
+
+translation-h2-review: translation-h2-review-check
+	$(PYTHON) scripts/translation_h2_review_assistant.py serve
 
 translation-model-verify:
 	$(PYTHON) scripts/translate_graph_ollama.py verify-model
@@ -207,6 +242,12 @@ rc1-checksums:
 
 armsoft-mirror-test:
 	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest -q \
+		tests/test_armsoft_source_modes.py \
+		tests/test_armsoft_online_api.py \
+		tests/test_armsoft_online_inbox.py \
+		tests/test_armsoft_online_staging.py \
+		tests/test_armsoft_online_sync.py \
+		tests/test_armsoft_online_scheduler.py \
 		tests/test_armsoft_mirror.py \
 		tests/test_armsoft_activation.py \
 		tests/test_armsoft_source.py \
@@ -217,8 +258,14 @@ armsoft-mirror-test:
 		tests/test_armsoft_release_evidence.py \
 		tests/test_armsoft_linux_certification.py
 
-armsoft-mirror-validate:
+armsoft-mirror-validate: armsoft-source-modes-validate armsoft-online-api-validate
 	$(PYTHON) scripts/validate_armsoft_mirror.py
+
+armsoft-source-modes-validate:
+	$(PYTHON) scripts/validate_armsoft_source_modes.py
+
+armsoft-online-api-validate:
+	$(PYTHON) scripts/validate_armsoft_online_api.py
 
 armsoft-principal-validate:
 	$(PYTHON) scripts/armsoft_sql_principal.py check
@@ -249,3 +296,13 @@ voice-stt-test:
 copilot-test:
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_copilot_gateway \
 		$(PYTHON) -m pytest -q tests/test_copilot_gateway.py
+
+copilot-linux-validate:
+	PYTHONPATH=.:services/a1_copilot_gateway $(PYTHON) scripts/validate_copilot_linux.py
+	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_copilot_gateway \
+		$(PYTHON) -m pytest -q tests/test_copilot_gateway.py tests/test_copilot_linux_certification.py
+
+copilot-linux-certify:
+	@test -n "$(COPILOT_LINUX_EVIDENCE)" || { echo "Set COPILOT_LINUX_EVIDENCE to a new file in an owner-only directory" >&2; exit 2; }
+	PYTHONPATH=services/a1_copilot_gateway $(PYTHON) scripts/run_copilot_linux_certification.py \
+		--output "$(COPILOT_LINUX_EVIDENCE)"

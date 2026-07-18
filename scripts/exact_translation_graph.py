@@ -27,7 +27,8 @@ import yaml
 
 SCHEMA_VERSION = 1
 PRINTF_RE = re.compile(
-    r"%\([^)]+\)[#0 +\-]?(?:\d+|\*)?(?:\.\d+)?[hlL]?[diouxXeEfFgGcrsa]"
+    r"%%"
+    r"|%\([^)]+\)[#0 +\-]?(?:\d+|\*)?(?:\.\d+)?[hlL]?[diouxXeEfFgGcrsa]"
     r"|%[#0 +\-]?(?:\d+|\*)?(?:\.\d+)?[hlL]?[diouxXeEfFgGcrsa](?![A-Za-z])"
 )
 BRACE_RE = re.compile(r"\{[A-Za-z_][A-Za-z0-9_]*(?:![rsa])?(?::[^{}]+)?\}")

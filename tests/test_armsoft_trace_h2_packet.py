@@ -19,8 +19,8 @@ def test_committed_h2_packet_is_exact_and_held_for_human_review():
     assert manifest["status"] == "PENDING_H2"
     assert manifest["release_effect"] == "HOLD"
     assert manifest["human_review_required"] is True
-    assert manifest["item_count"] == 174
-    assert manifest["language_counts"] == {"hy": 87, "ru": 87}
+    assert manifest["item_count"] == 252
+    assert manifest["language_counts"] == {"hy": 126, "ru": 126}
     assert manifest["automated_qa"] == {
         "status": "PASS_AUTOMATED_NOT_HUMAN",
         "pot_po_identity": True,
@@ -80,7 +80,7 @@ def test_completed_review_produces_current_h2_receipt(tmp_path: Path):
     receipt = packet.validate_reviewed(reviewed, signoff)
 
     assert receipt["status"] == "PASS_H2_REVIEW"
-    assert receipt["approved_items"] == 174
+    assert receipt["approved_items"] == 252
     assert receipt["production_translation_approved"] is True
     private = tmp_path / "private"
     private.mkdir(mode=0o700)
@@ -124,4 +124,3 @@ def test_owner_receipt_rejects_group_readable_parent(tmp_path: Path):
 
     with pytest.raises(packet.H2PacketError, match="owner-only directory"):
         packet._write_owner_receipt(tmp_path / "h2.json", receipt)
-

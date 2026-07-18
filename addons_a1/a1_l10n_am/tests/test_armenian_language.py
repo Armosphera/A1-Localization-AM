@@ -3,6 +3,16 @@ from odoo.tests.common import TransactionCase, tagged
 
 @tagged("post_install", "-at_install", "a1_install")
 class TestA1ArmenianLanguage(TransactionCase):
+    def test_armenian_english_and_russian_are_the_default_active_languages(self):
+        languages = self.env["res.lang"].with_context(active_test=False).search(
+            [("code", "in", ["hy_AM", "en_US", "ru_RU"])]
+        )
+
+        self.assertEqual(set(languages.mapped("code")), {"hy_AM", "en_US", "ru_RU"})
+        self.assertTrue(all(languages.mapped("active")))
+        active_codes = self.env["res.lang"].search([], order="name").mapped("code")
+        self.assertEqual(active_codes[:3], ["hy_AM", "en_US", "ru_RU"])
+
     def test_armenian_locale_is_active_and_release_controlled(self):
         language = self.env["res.lang"].with_context(active_test=False).search([("code", "=", "hy_AM")])
 

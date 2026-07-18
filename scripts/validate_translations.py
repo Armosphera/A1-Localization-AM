@@ -16,7 +16,11 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Iterable
 
-PRINTF_RE = re.compile(r"%(?:\([^)]+\))?[#0 +\-]?(?:\d+|\*)?(?:\.\d+)?[hlL]?[diouxXeEfFgGcrs%]")
+PRINTF_RE = re.compile(
+    r"%%"
+    r"|%\([^)]+\)[#0 +\-]?(?:\d+|\*)?(?:\.\d+)?[hlL]?[diouxXeEfFgGcrsa]"
+    r"|%[#0 +\-]?(?:\d+|\*)?(?:\.\d+)?[hlL]?[diouxXeEfFgGcrsa](?![A-Za-z])"
+)
 BRACE_RE = re.compile(r"\{[A-Za-z_][A-Za-z0-9_]*(?:![rsa])?(?::[^{}]+)?\}")
 TAG_RE = re.compile(r"</?([A-Za-z][A-Za-z0-9:_-]*)(?:\s[^>]*)?>")
 CRITICAL_RE = re.compile(r"\b(menu|action|account|journal|tax|ledger|import|export|partner|sale|purchase|stock)\b", re.I)
@@ -101,7 +105,7 @@ def parse_po(path: Path) -> list[PoEntry]:
 
 
 def placeholders(text: str) -> tuple[list[str], list[str], list[str]]:
-    printf = [p for p in PRINTF_RE.findall(text) if p != "%%"]
+    printf = PRINTF_RE.findall(text)
     brace = BRACE_RE.findall(text)
     tags = TAG_RE.findall(text)
     return sorted(printf), sorted(brace), sorted(tags)

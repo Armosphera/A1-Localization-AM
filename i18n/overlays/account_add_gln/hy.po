@@ -9,18 +9,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: account_add_gln\n"
-"X-A1-Source-POT-SHA256: b6c673a31dd51d149e28a0e5b089c88fab96144873fa6b32fa409fcfe40560a7\n"
+"X-A1-Source-POT-SHA256: be2224fe9c4b6d1a8fcbadffa41a93221b0f3fd8792a66ddc392b36fc273268a\n"
 
 #. module: account_add_gln
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:account_add_gln.field_res_partner__global_location_number model:ir.model.fields,field_description:account_add_gln.field_res_users__global_location_number
 msgid "GLN"
 msgstr "GLN"
 
 #. module: account_add_gln
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: machine_draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:account_add_gln.field_res_partner__global_location_number model:ir.model.fields,help:account_add_gln.field_res_users__global_location_number
 msgid "Global Location Number"
 msgstr "Գլոբալ տեղակայման համար"

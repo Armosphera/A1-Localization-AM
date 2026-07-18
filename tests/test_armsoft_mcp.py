@@ -6,12 +6,12 @@ import json
 import os
 import re
 import socket
+import sqlite3
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
-
 
 ROOT = Path(__file__).resolve().parents[1]
 MIRROR_ROOT = ROOT / "connectors" / "a1_armsoft_mirror"
@@ -109,6 +109,72 @@ class TestArmsoftMcp(unittest.TestCase):
         self.assertEqual(first["request_id"], replay["request_id"])
         self.assertFalse(replay["created"])
 
+    def test_source_mode_request_is_immutable_idempotent_and_never_activates(self):
+        status = self.service.source_mode_status()
+
+        self.assertEqual(status["configured_mode"], "database_mirror")
+        self.assertTrue(status["configured_mode_has_publication"])
+        self.assertIsNone(status["latest_request"])
+        self.assertTrue(status["request_available"])
+        self.assertFalse(status["request_changes_configuration"])
+        self.assertFalse(status["request_stores_credentials"])
+        self.assertFalse(status["request_activates_connector"])
+        self.assertEqual(
+            {item["mode"] for item in status["modes"]},
+            {"file_import", "database_mirror", "online_api", "hybrid"},
+        )
+
+        first = self.service.request_source_mode(
+            confirm=True,
+            mode="online_api",
+            idempotency_key="mode-online-2026-07-18",
+        )
+        replay = self.service.request_source_mode(
+            confirm=True,
+            mode="online_api",
+            idempotency_key="mode-online-2026-07-18",
+        )
+
+        self.assertTrue(first["created"])
+        self.assertFalse(replay["created"])
+        self.assertEqual(first["request_id"], replay["request_id"])
+        self.assertEqual(first["requested_mode"], "online_api")
+        self.assertFalse(first["activation_performed"])
+        self.assertFalse(first["configuration_changed"])
+        self.assertFalse(first["credential_stored"])
+        self.assertFalse(first["automatic_switch"])
+        self.assertEqual(
+            self.service.source_mode_status()["latest_request"]["request_id"],
+            first["request_id"],
+        )
+        with self.assertRaises(RequestDenied):
+            self.service.request_source_mode(
+                confirm=True,
+                mode="hybrid",
+                idempotency_key="mode-online-2026-07-18",
+            )
+        with self.assertRaises(RequestDenied):
+            self.service.request_source_mode(
+                confirm=True,
+                mode="database_mirror",
+                idempotency_key="already-configured",
+            )
+        with self.assertRaises(RequestDenied):
+            self.service.request_source_mode(
+                confirm=False,
+                mode="file_import",
+                idempotency_key="not-confirmed",
+            )
+
+        with self.repository._connect() as connection:
+            requests = connection.execute(
+                "SELECT * FROM audit_events WHERE action='a1.armsoft.request_source_mode' "
+                "AND outcome='allowed'"
+            ).fetchall()
+        self.assertEqual(len(requests), 1)
+        self.assertNotIn("mode-online-2026-07-18", str(dict(requests[0])))
+        self.assertNotIn("credential", str(dict(requests[0])).casefold())
+
     def test_runtime_policy_denies_non_owner_network_and_cross_profile(self):
         base = {
             "A1_MCP_ACTOR": "owner-001",
@@ -169,10 +235,35 @@ class TestArmsoftMcp(unittest.TestCase):
             },
             peer_uid=501,
         )
+        mode_status = dispatcher.dispatch(
+            {
+                **request,
+                "request_id": "gateway-mode-status-001",
+                "action": "source_mode_status",
+                "payload": {},
+            },
+            peer_uid=501,
+        )
+        mode_request = dispatcher.dispatch(
+            {
+                **request,
+                "request_id": "gateway-mode-request-001",
+                "action": "request_source_mode",
+                "payload": {
+                    "confirm": True,
+                    "mode": "file_import",
+                    "idempotency_key": "gateway-mode-file-001",
+                },
+            },
+            peer_uid=501,
+        )
 
         self.assertTrue(result["ok"])
         self.assertFalse(result["result"]["amount_only_link_used"])
         self.assertEqual(supplier_result["result"]["balance_key"], payable["entity_key"])
+        self.assertEqual(mode_status["result"]["configured_mode"], "database_mirror")
+        self.assertEqual(mode_request["result"]["requested_mode"], "file_import")
+        self.assertFalse(mode_request["result"]["activation_performed"])
         with self.assertRaises(AuthorizationError):
             dispatcher.dispatch(
                 {**request, "request_id": "gateway-request-002", "company_id": 8},
@@ -210,18 +301,16 @@ class TestArmsoftMcp(unittest.TestCase):
         self.assertEqual(audit[0]["action"], "a1.armsoft.trace_document")
         self.assertNotIn("Synthetic supplier", str(dict(audit[0])))
         self.assertNotIn("SYN-001", str(dict(audit[0])))
-        with self.assertRaises(Exception):
-            with self.repository._connect() as connection:
-                connection.execute("UPDATE audit_events SET outcome='changed'")
+        with self.assertRaises(sqlite3.IntegrityError), self.repository._connect() as connection:
+            connection.execute("UPDATE audit_events SET outcome='changed'")
 
     def test_unexpected_service_failure_is_denied_and_audited_without_values(self):
         with mock.patch.object(
             self.repository,
             "trace_document",
             side_effect=RuntimeError("sensitive source value"),
-        ):
-            with self.assertRaises(RuntimeError):
-                self.service.trace_document(document_number="SYN-001", limit=20)
+        ), self.assertRaises(RuntimeError):
+            self.service.trace_document(document_number="SYN-001", limit=20)
         with self.repository._connect() as connection:
             audit = connection.execute(
                 "SELECT * FROM audit_events WHERE action='a1.armsoft.trace_document'"

@@ -46,11 +46,11 @@ odoo \
     --no-http \
     --log-level=test
 
-echo "[a1-install] phase=documents_sign"
+echo "[a1-install] phase=documents_sign_and_configuration"
 exec odoo \
     -c "$ODOO_CONFIG" \
     -d "$DATABASE" \
-    -i a1_suite_documents_sign \
+    -i a1_suite_documents_sign,a1_suite_configuration \
     --without-demo=true \
     --test-enable \
     --test-tags=a1_install \

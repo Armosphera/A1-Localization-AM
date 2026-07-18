@@ -1,0 +1,49 @@
+schema_version: 1
+
+release_boundary:
+  base_tag: v1.0.0
+  included_in_base_images: false
+  production_approved: false
+  promotion_requires_separate_signed_tuple: true
+
+gateway:
+  name: a1_copilot_gateway
+  version: 0.1.0
+  transport: unix_domain_socket_only
+  network_listener_present: false
+  model_required: false
+  external_channels_enabled: false
+
+linux_certification:
+  status: pass_model_off_native_linux_matrix
+  lock: packaging/copilot_linux_cert/lock.json
+  lock_sha256: 24483315e737ad3f1fcca2b9ff593fefb1cf88d5feffed3fb6741689b8104e1b
+  service_tree_sha256: 9af9ba6a87d0577a7cd432fa955ae6661804b8e6a5421a929b3b9d07c39ed8bc
+  matrix_receipt_sha256: e909e932702fa4f5abfb2815529d0634631a63a04d0ec50bcbbbb4e72c050c88
+  platforms: [linux/amd64, linux/arm64]
+  generic_value_free_evidence_present: true
+  network_operation_attempted: false
+  model_operation_attempted: false
+  provider_operation_attempted: false
+  private_data_emitted: false
+  provider_tuple_signed: false
+  production_enabled: false
+
+deployment:
+  launcher: /opt/a1-suite/copilot/bin/a1-copilot-gateway
+  service: packaging/systemd/a1-suite-copilot-gateway.service
+  environment_contract: packaging/systemd/a1-suite-copilot-gateway.env.example
+  service_user: a1-copilot
+  service_group: a1-suite
+  ip_networking: denied
+  unix_socket_only: true
+
+activation_gates:
+  armenian_h2: required
+  production_corpus_review: required
+  legal_answer_evaluation: required
+  provider_tuple_signature: required
+  customer_identity_and_retention_policy: required
+  telegram_registration: optional_separate_gate
+  whatsapp_registration: optional_separate_gate
+  all_currently_satisfied: false

@@ -123,6 +123,7 @@ def test_install_matrix_covers_all_a1_addons():
         "guarded_operations",
         "manufacturing",
         "project_service",
+        "documents_sign_and_configuration",
     ]
     assert matrix["optional_docker_runtime"]["odoo_image"] == (
         "odoo:19@sha256:f54272f31d5f77e4146b887efb3761c98480317daf687e4b4b5e76ed8bcc08c5"
@@ -163,8 +164,17 @@ def test_harness_exposes_isolated_oca_and_clone_upgrade_modes():
     assert "a1_suite_pack_sales_procurement_warehouse" in install_modules(ROOT)
     assert "a1_suite_pack_manufacturing" in install_modules(ROOT)
     assert "a1_suite_pack_project_service" in install_modules(ROOT)
+    assert "a1_suite_documents_sign" in install_modules(ROOT)
+    assert "a1_suite_configuration" in install_modules(ROOT)
     assert install_phases(ROOT)[0][0] == "external_finance_foundation"
     assert install_phases(ROOT)[1][1][0] == "a1_suite_stock_account_lockdown"
+    assert [phase_id for phase_id, _modules in install_phases(ROOT)] == [
+        "external_finance_foundation",
+        "guarded_operations",
+        "manufacturing",
+        "project_service",
+        "documents_sign_and_configuration",
+    ]
     assert optional_install_modules(ROOT) == [
         "a1_suite_copilot",
         "a1_suite_pack_sales_procurement_warehouse_optional",
@@ -218,6 +228,46 @@ def test_harness_exposes_isolated_oca_and_clone_upgrade_modes():
     assert "shutil.copytree" in source
 
 
+def test_compose_install_always_starts_from_an_empty_database(monkeypatch, tmp_path):
+    from scripts import run_odoo_install_harness as harness
+
+    calls = []
+
+    def record(command, cwd):
+        calls.append((command, cwd))
+        return 0
+
+    monkeypatch.setattr(harness, "run", record)
+    compose_file = tmp_path / "compose.yml"
+
+    assert harness.run_compose_install(
+        "docker",
+        compose_file,
+        tmp_path,
+        keep_docker_volumes=False,
+    ) == 0
+    assert calls[0][0][-3:] == ["down", "-v", "--remove-orphans"]
+    assert calls[1][0][-5:] == [
+        "up",
+        "--abort-on-container-exit",
+        "--exit-code-from",
+        "odoo-install",
+        "odoo-install",
+    ]
+    assert calls[2][0][-3:] == ["down", "-v", "--remove-orphans"]
+
+    calls.clear()
+    assert harness.run_compose_install(
+        "docker",
+        compose_file,
+        tmp_path,
+        keep_docker_volumes=True,
+    ) == 0
+    assert calls[0][0][-3:] == ["down", "-v", "--remove-orphans"]
+    assert calls[1][0][-1] == "odoo-install"
+    assert len(calls) == 2
+
+
 def test_docker_compose_install_harness_is_community_and_disposable():
     compose = (ROOT / "packaging/odoo_install_test/docker-compose.install-test.yml").read_text(encoding="utf-8")
     phased_installer = (
@@ -235,9 +285,11 @@ def test_docker_compose_install_harness_is_community_and_disposable():
     assert "a1_suite_pack_sales_procurement_warehouse" in phased_installer
     assert "a1_suite_pack_manufacturing" in phased_installer
     assert "a1_suite_pack_project_service" in phased_installer
-    assert phased_installer.count("--stop-after-init") == 4
+    assert "a1_suite_documents_sign" in phased_installer
+    assert "a1_suite_configuration" in phased_installer
+    assert phased_installer.count("--stop-after-init") == 5
     assert "--test-tags=a1_install" in phased_installer
-    assert phased_installer.count("--without-demo=true") == 4
+    assert phased_installer.count("--without-demo=true") == 5
     assert parsed["services"]["odoo-install"]["command"] == [
         "sh",
         "/opt/a1/install-full-suite.sh",

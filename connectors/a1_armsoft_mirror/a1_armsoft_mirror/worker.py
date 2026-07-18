@@ -11,9 +11,10 @@ import re
 import socket
 import stat
 import threading
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Mapping
+from typing import Any, Protocol
 
 from .activation import (
     ActivationEvidencePaths,
@@ -25,9 +26,14 @@ from .canonical import digest
 from .contract import MirrorContract
 from .engine import SyncEngine
 from .errors import ContractError, SourceError
+from .models import ExtractionBundle
 from .repository import MirrorRepository
 from .source import ConnectionProtocol, ReadOnlySqlExtractor, SqlSourceProfile
-
+from .source_modes import (
+    ResolvedSourceSelection,
+    require_mirror_worker_selection,
+    resolve_source_selection,
+)
 
 SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:@/-]{1,127}\Z")
 SAFE_DRIVER = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._()+/-]{1,127}\Z")
@@ -50,6 +56,21 @@ SOURCE_FAILURE_CODES = (
     ("connection failed", "SOURCE_CONNECTION_FAILED"),
     ("interruption", "SOURCE_EXTRACTION_INTERRUPTED"),
 )
+
+
+class RuntimeSourceProfile(Protocol):
+    profile_id: str
+
+
+class SourceExtractor(Protocol):
+    def extract(
+        self,
+        *,
+        repository: MirrorRepository,
+        profile: RuntimeSourceProfile,
+        extraction_id: str,
+        retry_of: str | None,
+    ) -> ExtractionBundle: ...
 
 
 class _SyncLeaseHeartbeat:
@@ -79,7 +100,7 @@ class _SyncLeaseHeartbeat:
             daemon=True,
         )
 
-    def __enter__(self) -> "_SyncLeaseHeartbeat":
+    def __enter__(self) -> _SyncLeaseHeartbeat:
         self._thread.start()
         return self
 
@@ -182,7 +203,7 @@ class OdbcSecret:
     trust_server_certificate: bool
 
     @classmethod
-    def load(cls, path: Path, *, restore_lab: bool) -> "OdbcSecret":
+    def load(cls, path: Path, *, restore_lab: bool) -> OdbcSecret:
         candidate = _private_file(path, label="Armsoft ODBC secret")
         try:
             payload = json.loads(
@@ -277,9 +298,11 @@ class SyncWorker:
         self,
         *,
         repository: MirrorRepository,
-        profile: SqlSourceProfile,
-        connection_factory: Callable[[], ConnectionProtocol],
+        profile: RuntimeSourceProfile,
         actor: str,
+        connection_factory: Callable[[], ConnectionProtocol] | None = None,
+        extractor: SourceExtractor | None = None,
+        source_selection: ResolvedSourceSelection | None = None,
         contract: MirrorContract | None = None,
         lease_seconds: int = WORKER_LEASE_SECONDS,
         heartbeat_seconds: float = WORKER_HEARTBEAT_SECONDS,
@@ -295,13 +318,25 @@ class SyncWorker:
             or not 0 < heartbeat_seconds <= lease_seconds / 3
         ):
             raise ContractError("Armsoft worker lease heartbeat interval is invalid")
+        if (connection_factory is None) == (extractor is None):
+            raise ContractError("Armsoft worker requires exactly one source extractor configuration")
+        if source_selection is not None:
+            if source_selection.profile_id != profile.profile_id:
+                raise ContractError("Armsoft worker source selection does not match its runtime profile")
+            require_mirror_worker_selection(source_selection)
         self.repository = repository
         self.profile = profile
+        self.source_selection = source_selection
         self.actor = actor
         self.contract = contract or MirrorContract.load()
         self.lease_seconds = lease_seconds
         self.heartbeat_seconds = float(heartbeat_seconds)
-        self.extractor = ReadOnlySqlExtractor(connection_factory, contract=self.contract)
+        if extractor is not None:
+            self.extractor = extractor
+        else:
+            if not isinstance(profile, SqlSourceProfile) or connection_factory is None:
+                raise ContractError("Armsoft SQL connection requires an exact SQL source profile")
+            self.extractor = ReadOnlySqlExtractor(connection_factory, contract=self.contract)
         self.engine = SyncEngine(repository, self.contract)
 
     def run_once(self) -> dict[str, Any]:
@@ -608,12 +643,21 @@ def _authorize_initial_reconciliation(
 def worker_from_env(environment: Mapping[str, str] | None = None) -> SyncWorker:
     values = os.environ if environment is None else environment
     profile_value = values.get("A1_ARMSOFT_PROFILE_FILE", "").strip()
-    secret_value = values.get("A1_ARMSOFT_ODBC_SECRET", "").strip()
     mirror_value = values.get("A1_ARMSOFT_MIRROR_DB", "").strip()
     actor = values.get("A1_ARMSOFT_WORKER_ACTOR", "").strip()
-    if not all((profile_value, secret_value, mirror_value, actor)):
+    if not all((profile_value, mirror_value, actor)) or not SAFE_ID.fullmatch(actor):
         raise ContractError("Armsoft worker environment is incomplete")
-    profile = SqlSourceProfile.load(Path(profile_value))
+    profile_path = Path(profile_value)
+    profile = SqlSourceProfile.load(profile_path)
+    source_selection = resolve_source_selection(
+        values,
+        profile_id=profile.profile_id,
+        adapter_profile_path=profile_path,
+    )
+    require_mirror_worker_selection(source_selection)
+    secret_value = values.get("A1_ARMSOFT_ODBC_SECRET", "").strip()
+    if not secret_value:
+        raise ContractError("Armsoft database-mirror worker requires its ODBC secret reference")
     repository = MirrorRepository(Path(mirror_value), create=False)
     if values.get("A1_ARMSOFT_SCHEDULED_SYNC_APPROVED", "").strip().casefold() == "true":
         _require_signed_activation(
@@ -636,6 +680,7 @@ def worker_from_env(environment: Mapping[str, str] | None = None) -> SyncWorker:
         profile=profile,
         connection_factory=secret.connection_factory(),
         actor=actor,
+        source_selection=source_selection,
     )
 
 
@@ -648,7 +693,14 @@ def enqueue_daily_from_env(environment: Mapping[str, str] | None = None) -> dict
     actor = values.get("A1_ARMSOFT_WORKER_ACTOR", "").strip()
     if not all((profile_value, mirror_value, actor)) or not SAFE_ID.fullmatch(actor):
         raise ContractError("Armsoft scheduled synchronization environment is incomplete")
-    profile = SqlSourceProfile.load(Path(profile_value))
+    profile_path = Path(profile_value)
+    profile = SqlSourceProfile.load(profile_path)
+    source_selection = resolve_source_selection(
+        values,
+        profile_id=profile.profile_id,
+        adapter_profile_path=profile_path,
+    )
+    require_mirror_worker_selection(source_selection)
     repository = MirrorRepository(Path(mirror_value), create=False)
     receipt_sha256 = _require_signed_activation(
         values,
