@@ -9,7 +9,7 @@ certification:
   status: implemented_fail_closed_native_linux_site_gate
   runner: scripts/run_a1_linux_release_certification.py
   lock: packaging/a1_linux_release_cert/lock.json
-  lock_sha256: bf2bbabf0e5d22b3e31ca0050e85b53df0a76aeba2d21a1974cd619725954b33
+  lock_sha256: 3f2b660d30403d9dbe56eda43559668c6ed90cd8ba78ce73fd0b1cd888b6b90c
   platforms: [linux/amd64, linux/arm64]
   actual_backup_required: true
   containerized_runner_permitted: false
@@ -22,6 +22,19 @@ certification:
   private_receipt_mode: "0600"
   customer_values_in_public_evidence: false
   production_site_evidence_present: false
+
+deployment_profile:
+  status: pass_digest_pinned_hardened_onprem_profile
+  compose: packaging/onprem/docker-compose.onprem.yml
+  lock: packaging/onprem/lock.json
+  lock_sha256: 372bbaed9403a4ba8142fe2fb472c9663d526a0cb5d55c3d1744e057e1ee9e40
+  database_host_port_published: false
+  odoo_loopback_only: true
+  host_tls_proxy_required: true
+  host_egress_firewall_required: true
+  docker_secret_files_required: true
+  container_roots_read_only: true
+  external_integrations_enabled: false
 
 activation_gates:
   native_linux_production_site_backup_restore: required

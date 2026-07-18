@@ -53,12 +53,17 @@ REQUIRED_SOURCE_FILES = {
     PurePosixPath("source/data/governance/python_dependency_license_lock.json"),
     PurePosixPath("source/mcp/a1-legacy-erp-mcp/package-lock.json"),
     PurePosixPath("source/mcp/a1-legal-rag-mcp/package-lock.json"),
+    PurePosixPath("source/packaging/onprem/lock.json"),
+    PurePosixPath("source/packaging/onprem/apply-egress-firewall.sh"),
+    PurePosixPath("source/packaging/onprem/docker-compose.onprem.yml"),
     PurePosixPath("source/pyproject.toml"),
     PurePosixPath("source/requirements.txt"),
+    PurePosixPath("source/scripts/validate_onprem_deployment.py"),
 }
 REQUIRED_SOURCE_PREFIXES = (
     PurePosixPath("source/addons_a1"),
     PurePosixPath("source/addons_oca"),
+    PurePosixPath("source/packaging/onprem"),
     PurePosixPath("source/scripts"),
     PurePosixPath("source/tests"),
     PurePosixPath("source/vendor/python"),

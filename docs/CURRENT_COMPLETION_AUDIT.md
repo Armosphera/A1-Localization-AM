@@ -5,7 +5,7 @@
 ## Executive conclusion
 
 - **Immutable v1.0.0 pilot baseline:** GO, with runtime intake PASS and archive SHA-256 `2146fde8c1738eb62e2c45532e2585200f921c5cd41533c3a991449388590795`.
-- **Current expanded development graph:** **READY FOR PROMOTION REVIEW** because owner promotion review remains required.
+- **Current expanded development graph:** **HOLD** because the current signed release tuple is absent.
 - The historical pilot GO does not approve later modules, translations, connectors, providers, or customer profiles.
 - Customer pilot evidence remains outside Git and is not transferable as another customer's certification.
 
@@ -28,7 +28,7 @@
 | Armenian H2 signed carry-forward decisions / occurrences | 4,544 / 6,662 |
 | Armenian H2 remaining reviewer decisions / occurrences | 0 / 0 |
 | Armenian H2 repeated decisions saved | 2,532 |
-| Current signed release tuple | present, validation still required |
+| Current signed release tuple | ABSENT |
 | Full ARLIS COA candidate / unique codes / review items | 961 / 959 / 11 |
 | ARLIS H3 pre-review unique codes / pending decisions | 961 / 961 |
 | ARLIS H3 workbook P0 / P1 / P2 / P3 | 21 / 76 / 661 / 203 |
@@ -40,7 +40,7 @@ Delivery state describes code and locked inputs. The production gate is independ
 
 | Requirement | Delivery state | Production gate | Evidence |
 |---|---|---|---|
-| Odoo Community 19 platform and default A1/OCA graph | **IMPLEMENTED** | The signed successor candidate and exact-candidate install, clone-upgrade, and restore engineering gates pass; an actual-backup restore receipt from the deployed native Linux site remains required. | `data/governance/odoo_install_matrix_v0.8.json`, `addons_oca/pins.yml`, `release/a1_suite_linux_development.yml`, `packaging/a1_linux_release_cert/lock.json` |
+| Odoo Community 19 platform and default A1/OCA graph | **IMPLEMENTED** | The hardened digest-pinned on-prem profile passes its fail-closed lock. A clean install, clone-upgrade, and signed successor tuple are promotion-time gates. | `data/governance/odoo_install_matrix_v0.8.json`, `addons_oca/pins.yml`, `release/a1_suite_linux_development.yml`, `packaging/onprem/lock.json`, `packaging/a1_linux_release_cert/lock.json` |
 | Armenian UI and PDF localization | **PASS** | Exact owner-authorized H2 is complete: 9,504 decisions / 12,036 occurrences are applied; review pending is zero. | `i18n/coverage.json`, `data/review/translation_h2_completion.json`, `data/review/translation_h2_carryforward_manifest.json`, `scripts/apply_translation_h2_receipt.py` |
 | Armenian statutory COA reference and source mapping | **PRE-REVIEW READY / H3 HOLD** | The exact 961-row pre-review proposal produces 961 unique codes, binds 19 source-corroborated structural changes, and deliberately fails promotion on 961 pending H3 decisions. A hash-bound Armenian accountant workbook is ready with P0/P1/P2/P3 tiers of 21/76/661/203; its unsigned state is not approval. The installed seed remains the nine reviewed classes until accountable finance review and schema-v2 signoff; this layer never becomes native Odoo accounting. | `data/review/arlis_39n_coa_h3_pre_review_status.json`, `scripts/build_arlis_coa_h3_packet.py`, `scripts/arlis_coa_h3_review_workbook.py`, `scripts/promote_arlis_coa.py`, `addons_a1/a1_l10n_am_coa_reference` |
 | External-finance import, immutable reporting ledger, and accounting lockdown | **IMPLEMENTED** | Customer-source reconciliation and approval remain mandatory; native accounting and valuation writes stay blocked. | `addons_a1/a1_armsoft_import`, `addons_a1/a1_finance_reporting_readonly`, `addons_a1/a1_suite_accounting_lockdown` |
@@ -56,13 +56,14 @@ Delivery state describes code and locked inputs. The production gate is independ
 | Armenian voice STT | **IMPLEMENTED RELEASE LOCK** | Primary/fallback are pinned; production status is `hold_native_linux_and_a1_armenian_benchmark`. | `packaging/voice_stt_linux/lock.json`, `docs/armenian_voice_stt_selection.md` |
 | Studio and general low-code tooling | **IMPLEMENTED GOVERNED BASELINE** | Owner-approved, hash-bound revisions create only multilingual scalar company-dependent fields on ten exact operational models. User code/XML, arbitrary automation, finance/identity models, type mutation, and context-forged activation fail closed; a generic builder remains deferred. | `addons_a1/a1_suite_configuration`, `docs/a1_governed_configuration.md` |
 | Free Odoo Apps marketplace additions | **DEFERRED TO MODULE CERTIFICATION** | Popularity is discovery input, not admission evidence. Every module needs source, license, Odoo 19 compatibility, security, upgrade, translation, and rollback certification. | `docs/oca_parity_matrix.md`, `addons_oca/pins.yml` |
-| Signed on-premise distribution and update channel | **READY FOR PROMOTION REVIEW** | The v1.0.0 pilot artifact is immutable and the expanded graph has a valid restore-tested successor candidate; production still requires the native-Linux site receipt and the other signed holds. | `data/governance/distribution_bundle_policy.json`, `docs/production_cutover_runbook_v1.0.md` |
+| Signed on-premise distribution and update channel | **HOLD** | The v1.0.0 pilot artifact is immutable; the expanded current graph needs its own clean promotion run and signed tuple. | `data/governance/distribution_bundle_policy.json`, `docs/production_cutover_runbook_v1.0.md` |
 
 ## Exact current blockers
 
-1. Run `make a1-linux-site-certify` with an actual quiesced backup on the deployed native Linux target and bind the owner-only receipt hash into H4.
-2. Review and decide all 961 rows in the exact H3 pre-review packet, confirm its 19 proposed structural changes and 11 source anomalies in the hash-bound accountant workbook, then export and sign the schema-v2 evidence before using the promotion tool; do not turn the reference/mapping layer into native accounting.
-3. Certify optional Armsoft, banking, channel, copilot, and voice profiles separately per customer before activation.
+1. Produce and validate `release/a1-suite-release-tuple.json` against the exact successor source manifest and runtime tuple.
+2. Build a clean successor source bundle and re-run the clean Odoo install, clone-upgrade, accounting/valuation invariants, security, secrets, and restore/rollback gates for that exact bundle.
+3. Review and decide all 961 rows in the exact H3 pre-review packet, confirm its 19 proposed structural changes and 11 source anomalies in the hash-bound accountant workbook, then export and sign the schema-v2 evidence before using the promotion tool; do not turn the reference/mapping layer into native accounting.
+4. Certify optional Armsoft, banking, channel, copilot, and voice profiles separately per customer before activation.
 
 ## Evidence boundary
 

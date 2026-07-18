@@ -2,7 +2,7 @@ SHELL := /usr/bin/env bash
 PYTHON ?= python3
 ROOT := $(CURDIR)
 
-.PHONY: help test smoke pytest secrets product-identity control e2e policy completion-audit completion-audit-check successor-tuple-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean translation-graph translation-graph-status translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-report-exact oca-fetch oca-check oca-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-restore-rollback-docker a1-linux-release-validate a1-linux-site-certify a1-linux-site-receipt-validate odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test voice-stt-validate voice-stt-test copilot-test
+.PHONY: help test smoke pytest secrets product-identity control e2e policy completion-audit completion-audit-check successor-tuple-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean translation-graph translation-graph-status translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-report-exact oca-fetch oca-check oca-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-restore-rollback-docker a1-linux-release-lock a1-linux-release-validate a1-linux-site-certify a1-linux-site-receipt-validate odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test voice-stt-validate voice-stt-test copilot-test
 
 help:
 	@echo "A1 Suite, built on Odoo Community 19 developer commands"
@@ -122,6 +122,7 @@ distribution-validate:
 
 distribution-preflight:
 	$(PYTHON) scripts/validate_product_identity.py --root .
+	$(PYTHON) scripts/validate_onprem_deployment.py validate
 	$(PYTHON) scripts/validate_odoo_source_lock.py --root .
 	$(PYTHON) scripts/validate_source_pins.py --root . --production
 
@@ -231,6 +232,9 @@ odoo-restore-rollback-docker:
 		--release-artifact "$(A1_RESTORE_RELEASE_ARTIFACT)" \
 		--backup-output "$(A1_RESTORE_BACKUP_OUTPUT)" \
 		--evidence-output "$(A1_RESTORE_EVIDENCE_OUTPUT)"
+
+a1-linux-release-lock:
+	$(PYTHON) scripts/run_a1_linux_release_certification.py build-lock
 
 a1-linux-release-validate:
 	$(PYTHON) scripts/run_a1_linux_release_certification.py validate-lock

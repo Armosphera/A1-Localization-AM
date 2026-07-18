@@ -47,3 +47,11 @@ The command is destructive only to the dedicated disposable Compose volumes.
 It refuses to restore over the source database. Preserve the backup manifest,
 restore evidence, receipt, and their SHA-256 identities in the private H4
 packet. No raw customer value enters Git.
+
+After an intentional change to a hash-bound support file, regenerate and then
+validate the lock; never edit either lock file by hand:
+
+```bash
+python3 scripts/run_a1_linux_release_certification.py build-lock
+python3 scripts/run_a1_linux_release_certification.py validate-lock
+```

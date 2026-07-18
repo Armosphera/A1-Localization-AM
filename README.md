@@ -59,7 +59,14 @@ bash scripts/test.sh
 docker compose up -d
 ```
 
-The provided `docker-compose.yml` is a starter template. Before production, pin exact image digests, configure TLS/reverse proxy, backups, restore tests, and local network allowlists.
+The root `docker-compose.yml` remains a developer starter. The supported
+deployment baseline is `packaging/onprem/docker-compose.onprem.yml`: exact Odoo
+19 and PostgreSQL 16.14 digests, Docker secret files, read-only container roots,
+an internal database network, a loopback-only Odoo frontend, host egress
+firewall enforcement, and the locked Nginx/TLS site. Validate it with
+`python3 scripts/validate_onprem_deployment.py validate`; follow
+`packaging/onprem/README.md` for initialization and startup. Customer production
+still requires the site-specific backup/restore certificate and remaining gates.
 
 The signed distribution includes a separate native-Linux production-site DR
 gate. `make a1-linux-site-certify` restores an actual quiesced backup into

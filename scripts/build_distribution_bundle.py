@@ -136,6 +136,7 @@ def _production_holds(root: Path, policy: dict[str, Any]) -> tuple[list[dict[str
     checks: dict[str, dict[str, Any]] = {}
     for name, command in (
         ("product_identity", [sys.executable, "scripts/validate_product_identity.py", "--root", "."]),
+        ("onprem_deployment", [sys.executable, "scripts/validate_onprem_deployment.py", "validate"]),
         ("production_source_pins", [sys.executable, "scripts/validate_source_pins.py", "--root", ".", "--production"]),
     ):
         passed, output = _command(root, command)

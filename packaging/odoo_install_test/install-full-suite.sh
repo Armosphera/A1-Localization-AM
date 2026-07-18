@@ -1,8 +1,20 @@
 #!/bin/sh
 set -eu
 
-ODOO_CONFIG=/etc/odoo/odoo.conf
-DATABASE=a1_install_test
+ODOO_CONFIG="${A1_ODOO_CONFIG:-/etc/odoo/odoo.conf}"
+DATABASE="${A1_DATABASE:-a1_install_test}"
+
+case "$DATABASE" in
+    [a-z][a-z0-9_]*) ;;
+    *)
+        echo "[a1-install] invalid database name" >&2
+        exit 2
+        ;;
+esac
+if [ "${#DATABASE}" -gt 63 ]; then
+    echo "[a1-install] database name is too long" >&2
+    exit 2
+fi
 
 echo "[a1-install] phase=external_finance_foundation"
 odoo \

@@ -65,6 +65,7 @@ python3 -m py_compile \
   scripts/generate_odoo_install_plan.py \
   scripts/run_odoo_install_harness.py \
   scripts/run_a1_linux_release_certification.py \
+  scripts/validate_onprem_deployment.py \
   scripts/run_odoo_runtime_uat.py \
   scripts/parse_odoo_runtime_logs.py \
   scripts/write_runtime_evidence_manifest.py \
@@ -101,6 +102,9 @@ echo "[A1] Python syntax OK"
 
 python3 scripts/validate_product_identity.py --root . >/tmp/a1_product_identity.log
 echo "[A1] Approved product identity and historical exceptions OK"
+
+python3 scripts/validate_onprem_deployment.py validate >/tmp/a1_onprem_deployment.log
+echo "[A1] Hardened digest-pinned on-premise deployment profile OK"
 
 python3 scripts/generate_current_completion_audit.py --check >/tmp/a1_current_completion_audit.log
 echo "[A1] Current completion, parity, gate, and handoff surfaces are synchronized"

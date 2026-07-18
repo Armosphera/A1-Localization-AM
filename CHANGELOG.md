@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Added a production-oriented, digest-pinned on-premise Compose profile for
+  Odoo Community 19 and PostgreSQL 16.14. It uses owner-supplied Docker secret
+  files, a mode-0600 tmpfs Odoo configuration, read-only container roots,
+  bounded resources, an internal database network, a loopback-only frontend,
+  fail-closed host egress rules, and a locked Nginx/TLS site. A canonical
+  support-file lock, adversarial validator, clean 129-module initialization,
+  and zero-row native accounting/valuation checks prevent the developer
+  starter Compose file from being mistaken for a production profile.
 - Added a deterministic Armenian accountant workbook for the full 961-row
   ARLIS H3 packet. It presents P0-P3 risk tiers, locks source and proposal
   identity, and permits only explicit approve, correct, or reject decisions.

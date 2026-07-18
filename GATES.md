@@ -8,7 +8,7 @@
 | Current product identity | **CONTROLLED** | Run `python3 scripts/validate_product_identity.py --root .` on every promotion candidate. |
 | Exact Armenian structural graph | **PASS** | 31,907/31,907; graph `5dc45614d2260333a2ccc538de92b502576a082a4aba28711c5a876bf5e6c548`. |
 | Armenian linguistic H2 | **PASS** | Exact owner-authorized review is applied: 9,504 decisions cover 12,036 occurrences; pending is zero. |
-| Current signed release tuple | **PRESENT, VALIDATE** | `release/a1-suite-release-tuple.json` must pass release validation. |
+| Current signed release tuple | **HOLD** | `release/a1-suite-release-tuple.json` is absent. |
 | Current clean install and clone-upgrade | **PROMOTION GATE** | Run against the exact candidate tuple after the worktree is clean. |
 | Accounting and valuation lockdown | **REQUIRED INVARIANT** | Zero unauthorized native accounting, payment, reconciliation, analytic, and valuation writes. |
 | ARLIS COA review | **H3 HOLD / PRE-REVIEW READY** | 961 proposed rows / 961 unique codes / 19 source-corroborated changes are hash-bound; the Armenian accountant workbook is ready in 4 risk tiers, but all 961 H3 decisions remain pending and the nine-class seed stays installed. |
@@ -18,4 +18,4 @@
 | Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |
 | Community Copilot / legal RAG | **OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix passes; production corpus, evaluations, H2, customer policy, and signed provider tuple remain required. |
 | Armenian voice STT | **HOLD** | `hold_native_linux_and_a1_armenian_benchmark`. |
-| Expanded successor release | **READY FOR PROMOTION REVIEW** | A new owner promotion decision may occur only after every applicable gate passes. |
+| Expanded successor release | **HOLD** | A new owner promotion decision may occur only after every applicable gate passes. |

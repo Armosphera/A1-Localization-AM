@@ -353,6 +353,32 @@ def load_state(root: Path) -> dict[str, Any]:
         linux_certification.get("lock_sha256") == linux_lock_sha256,
         "native Linux release status is not bound to the exact certification lock",
     )
+    try:
+        from scripts.validate_onprem_deployment import validate as validate_onprem_deployment
+    except ModuleNotFoundError as exc:
+        if exc.name != "scripts":
+            raise
+        from validate_onprem_deployment import validate as validate_onprem_deployment
+
+    onprem_result = validate_onprem_deployment(root)
+    onprem_profile = linux_release.get("deployment_profile", {})
+    _require(
+        onprem_profile
+        == {
+            "status": "pass_digest_pinned_hardened_onprem_profile",
+            "compose": "packaging/onprem/docker-compose.onprem.yml",
+            "lock": "packaging/onprem/lock.json",
+            "lock_sha256": onprem_result["lock_sha256"],
+            "database_host_port_published": False,
+            "odoo_loopback_only": True,
+            "host_tls_proxy_required": True,
+            "host_egress_firewall_required": True,
+            "docker_secret_files_required": True,
+            "container_roots_read_only": True,
+            "external_integrations_enabled": False,
+        },
+        "hardened on-premise deployment profile is incomplete, stale, or over-claimed",
+    )
 
     provider_chain = voice.get("provider_chain")
     profiles = voice.get("model_profiles")
@@ -413,6 +439,7 @@ def load_state(root: Path) -> dict[str, Any]:
         "oca_packs": dict(sorted(packs.items())),
         "oca_tiers": dict(sorted(tiers.items())),
         "optional_install_order": optional_install_order,
+        "onprem_profile": onprem_profile,
         "pins": pins,
         "product": product,
         "runtime": runtime,
@@ -455,6 +482,7 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
             "The v1.0.0 pilot artifact is immutable; the expanded current graph needs its own clean promotion run "
             "and signed tuple."
         )
+    platform_gate = "The hardened digest-pinned on-prem profile passes its fail-closed lock. " + platform_gate
     if state["translation_h2_complete"]:
         h2_delivery = "PASS"
         h2_gate = (
@@ -474,7 +502,8 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
             "IMPLEMENTED",
             platform_gate,
             "`data/governance/odoo_install_matrix_v0.8.json`, `addons_oca/pins.yml`, "
-            "`release/a1_suite_linux_development.yml`, `packaging/a1_linux_release_cert/lock.json`",
+            "`release/a1_suite_linux_development.yml`, `packaging/onprem/lock.json`, "
+            "`packaging/a1_linux_release_cert/lock.json`",
         ),
         (
             "Armenian UI and PDF localization",

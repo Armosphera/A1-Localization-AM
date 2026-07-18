@@ -276,6 +276,71 @@ def validate_compose(path: Path, *, images: Mapping[str, str]) -> None:
         )
 
 
+def build_lock(root: Path = ROOT) -> dict[str, Any]:
+    matrix = _load_public_json(root / "data/governance/odoo_install_matrix_v0.8.json", label="Odoo install matrix")
+    runtime = matrix.get("optional_docker_runtime", {})
+    images = {"odoo": runtime.get("odoo_image"), "postgres": runtime.get("postgres_image")}
+    _require(
+        all(isinstance(value, str) and re.fullmatch(r"[^@\s]+@sha256:[0-9a-f]{64}", value) for value in images.values()),
+        "Odoo install matrix images are not digest-pinned",
+    )
+    return {
+        "certification_version": "0.1.0",
+        "expected_host_os": "linux",
+        "images": images,
+        "product": PRODUCT,
+        "receipt_policy": {
+            "actual_backup_required": True,
+            "containerized_runner_permitted": False,
+            "customer_values_in_public_evidence": False,
+            "native_linux_required": True,
+            "production_go_live_approved": False,
+            "public_ports_permitted": False,
+            "receipt_mode": "0600",
+            "synthetic_dr_satisfies_production_site_gate": False,
+        },
+        "schema_version": 1,
+        "support_files": {
+            field: hashlib.sha256(_regular_bytes(root / relative, label=f"Linux support file {relative.name}")).hexdigest()
+            for field, relative in sorted(SUPPORT_PATHS.items())
+        },
+        "supported_platforms": ["linux/amd64", "linux/arm64"],
+    }
+
+
+def write_lock(root: Path = ROOT) -> str:
+    cert_root = root / "packaging/a1_linux_release_cert"
+    lock_path = cert_root / "lock.json"
+    digest_path = cert_root / "lock.sha256"
+    _require(cert_root.is_dir() and not cert_root.is_symlink(), "Linux certification directory is unsafe")
+    _require(not lock_path.is_symlink() and not digest_path.is_symlink(), "Linux certification output is unsafe")
+    payload = canonical_json(build_lock(root))
+    digest = hashlib.sha256(payload).hexdigest()
+    outputs = ((lock_path, payload), (digest_path, f"{digest}  lock.json\n".encode("ascii")))
+    staged: list[tuple[Path, Path]] = []
+    try:
+        for destination, content in outputs:
+            temporary = destination.with_name(f".{destination.name}.tmp-{os.getpid()}")
+            descriptor = os.open(
+                temporary,
+                os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_CLOEXEC", 0),
+                0o644,
+            )
+            with os.fdopen(descriptor, "wb") as stream:
+                stream.write(content)
+                stream.flush()
+                os.fsync(stream.fileno())
+            staged.append((temporary, destination))
+        for temporary, destination in staged:
+            os.replace(temporary, destination)
+            os.chmod(destination, 0o644)
+    except OSError as exc:
+        for temporary, _destination in staged:
+            temporary.unlink(missing_ok=True)
+        raise LinuxReleaseCertificationError("Linux certification lock cannot be written") from exc
+    return digest
+
+
 def load_lock(root: Path = ROOT) -> tuple[dict[str, Any], str]:
     cert_root = root / "packaging/a1_linux_release_cert"
     lock_path = cert_root / "lock.json"
@@ -792,6 +857,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", type=Path, default=ROOT)
     subparsers = parser.add_subparsers(dest="command", required=True)
 
+    subparsers.add_parser("build-lock")
     subparsers.add_parser("validate-lock")
 
     certify_parser = subparsers.add_parser("certify")
@@ -814,6 +880,10 @@ def main(argv: list[str] | None = None) -> int:
     arguments = parser.parse_args(argv)
     arguments.root = arguments.root.resolve()
     try:
+        if arguments.command == "build-lock":
+            digest = write_lock(arguments.root)
+            print(f"[a1-linux-release] PASS wrote lock_sha256={digest}")
+            return 0
         if arguments.command == "validate-lock":
             _lock, digest = load_lock(arguments.root)
             print(f"[a1-linux-release] PASS lock_sha256={digest}")
