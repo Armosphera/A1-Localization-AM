@@ -581,7 +581,7 @@ def release_identity(root: Path, backup_dir: Path, *, lock: Mapping[str, Any]) -
         distribution = validate_distribution_bundle(release_artifact)
     except DistributionValidationError as exc:
         raise LinuxReleaseCertificationError(f"backup release artifact is invalid: {exc}") from exc
-    signed = validate_tuple(root=root)["body"]
+    signed = validate_tuple(root=root, extracted_source=True)["body"]
     embedded = distribution.get("signed_successor_tuple")
     coverage = _load_public_json(root / "i18n/coverage.json", label="exact translation graph")
     installed_module_count = coverage.get("totals", {}).get("modules")

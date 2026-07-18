@@ -496,6 +496,7 @@ def validate_tuple(
     public_key_path: Path | None = None,
     authorization_path: Path | None = None,
     engineering_evidence_path: Path | None = None,
+    extracted_source: bool = False,
     now: dt.datetime | None = None,
 ) -> dict[str, Any]:
     root = root.resolve()
@@ -514,14 +515,10 @@ def validate_tuple(
     body = value["body"]
 
     records = source_manifest(root)
-    git_status_sha256, clean = _git_state(root)
     completion = _public_json(root, "data/review/translation_h2_completion.json")
     _require(
         body["source_manifest_sha256"] == _sha256_json(records)
         and body["source_file_count"] == len(records)
-        and body["git_status_sha256"] == git_status_sha256
-        and body["git_worktree_clean"] is clean
-        and body["source_revision"] == source_revision(root)
         and body["h2_completion_sha256"] == sha256_file(root / "data/review/translation_h2_completion.json")
         and body["h2_graph_sha256"] == completion.get("graph_sha256")
         and body["install_matrix_sha256"] == sha256_file(root / "data/governance/odoo_install_matrix_v0.8.json")
@@ -530,6 +527,23 @@ def validate_tuple(
         and body["odoo_source_lock_sha256"] == sha256_file(root / "vendor/source/odoo-community-19-source.lock.json"),
         "successor tuple no longer matches the exact source or public evidence",
     )
+    if extracted_source:
+        git_metadata = root / ".git"
+        _require(
+            not git_metadata.exists()
+            and not git_metadata.is_symlink()
+            and body["git_worktree_clean"] is True
+            and body["git_status_sha256"] == hashlib.sha256(b"").hexdigest(),
+            "extracted source requires absent Git metadata and a signed clean-worktree state",
+        )
+    else:
+        git_status_sha256, clean = _git_state(root)
+        _require(
+            body["git_status_sha256"] == git_status_sha256
+            and body["git_worktree_clean"] is clean
+            and body["source_revision"] == source_revision(root),
+            "successor tuple no longer matches the exact Git source state",
+        )
     if authorization_path is not None:
         _require(
             hashlib.sha256(_owner_file(authorization_path, label="owner authorization")).hexdigest()
@@ -582,6 +596,7 @@ def main(argv: list[str] | None = None) -> int:
     validate_parser.add_argument("--public-key", type=Path, default=ROOT / PUBLIC_KEY_PATH)
     validate_parser.add_argument("--authorization", type=Path)
     validate_parser.add_argument("--engineering-evidence", type=Path)
+    validate_parser.add_argument("--extracted-source", action="store_true")
     args = parser.parse_args(argv)
     try:
         root = args.root.resolve()
@@ -596,6 +611,7 @@ def main(argv: list[str] | None = None) -> int:
                 public_key_path=args.public_key,
                 authorization_path=args.authorization,
                 engineering_evidence_path=args.engineering_evidence,
+                extracted_source=args.extracted_source,
             )
             print(f"[a1-release-tuple] PASS tuple_sha256={_sha256_json(value)} status={value['body']['status']}")
             return 0

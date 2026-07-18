@@ -5,6 +5,8 @@ from __future__ import annotations
 import base64
 import copy
 import datetime as dt
+import hashlib
+import json
 import subprocess
 from pathlib import Path
 
@@ -176,3 +178,95 @@ def test_current_successor_tuple_validates_against_the_exact_source():
     assert value["body"]["status"] == "SIGNED_SUCCESSOR_CANDIDATE"
     assert value["body"]["release_effect"] == "CLOSES_MISSING_SIGNED_SUCCESSOR_TUPLE"
     assert value["body"]["production_release_approved"] is False
+
+
+def _extracted_tuple_root(tmp_path: Path, *, clean: bool = True) -> tuple[Path, list[dict], Path, Path]:
+    extracted = tmp_path / "source"
+    required = (
+        "data/review/translation_h2_completion.json",
+        "data/governance/odoo_install_matrix_v0.8.json",
+        "addons_oca/pins.yml",
+        "release/module_policy.yml",
+        "vendor/source/odoo-community-19-source.lock.json",
+    )
+    for relative in required:
+        source = ROOT / relative
+        target = extracted / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(source.read_bytes())
+    records = release_tuple.source_manifest(ROOT)
+    completion = json.loads((extracted / required[0]).read_text(encoding="utf-8"))
+    body = _body()
+    body.update(
+        {
+            "git_status_sha256": hashlib.sha256(b"" if clean else b" M source.txt\n").hexdigest(),
+            "git_worktree_clean": clean,
+            "h2_completion_sha256": release_tuple.sha256_file(extracted / required[0]),
+            "h2_graph_sha256": completion["graph_sha256"],
+            "install_matrix_sha256": release_tuple.sha256_file(extracted / required[1]),
+            "oca_pins_sha256": release_tuple.sha256_file(extracted / required[2]),
+            "module_policy_sha256": release_tuple.sha256_file(extracted / required[3]),
+            "odoo_source_lock_sha256": release_tuple.sha256_file(extracted / required[4]),
+            "source_file_count": len(records),
+            "source_manifest_sha256": release_tuple.manifest_sha256(records),
+        }
+    )
+    private, public = _keys()
+    tuple_path = tmp_path / "tuple.json"
+    public_key_path = tmp_path / "public.pem"
+    tuple_path.write_bytes(
+        release_tuple.canonical_json(release_tuple.issue(body, private_key_payload=private, public_key_payload=public))
+    )
+    public_key_path.write_bytes(public)
+    return extracted, records, tuple_path, public_key_path
+
+
+def test_extracted_successor_source_validates_without_git_metadata(tmp_path, monkeypatch) -> None:
+    extracted, records, tuple_path, public_key_path = _extracted_tuple_root(tmp_path)
+    monkeypatch.setattr(release_tuple, "source_manifest", lambda _root: records)
+    monkeypatch.setattr(
+        release_tuple,
+        "_git_state",
+        lambda _root: (_ for _ in ()).throw(AssertionError("Git status must not be read for extracted source")),
+    )
+    monkeypatch.setattr(
+        release_tuple,
+        "source_revision",
+        lambda _root: (_ for _ in ()).throw(AssertionError("Git revision must not be read for extracted source")),
+    )
+
+    value = release_tuple.validate_tuple(
+        root=extracted,
+        tuple_path=tuple_path,
+        public_key_path=public_key_path,
+        extracted_source=True,
+    )
+
+    assert value["body"]["git_worktree_clean"] is True
+
+
+def test_extracted_successor_source_rejects_git_metadata(tmp_path, monkeypatch) -> None:
+    extracted, records, tuple_path, public_key_path = _extracted_tuple_root(tmp_path)
+    monkeypatch.setattr(release_tuple, "source_manifest", lambda _root: records)
+    (extracted / ".git").mkdir()
+
+    with pytest.raises(release_tuple.A1ReleaseTupleError, match="absent Git metadata"):
+        release_tuple.validate_tuple(
+            root=extracted,
+            tuple_path=tuple_path,
+            public_key_path=public_key_path,
+            extracted_source=True,
+        )
+
+
+def test_extracted_successor_source_rejects_tuple_signed_from_dirty_worktree(tmp_path, monkeypatch) -> None:
+    extracted, records, tuple_path, public_key_path = _extracted_tuple_root(tmp_path, clean=False)
+    monkeypatch.setattr(release_tuple, "source_manifest", lambda _root: records)
+
+    with pytest.raises(release_tuple.A1ReleaseTupleError, match="signed clean-worktree state"):
+        release_tuple.validate_tuple(
+            root=extracted,
+            tuple_path=tuple_path,
+            public_key_path=public_key_path,
+            extracted_source=True,
+        )
