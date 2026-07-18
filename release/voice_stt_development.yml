@@ -12,24 +12,34 @@ release_boundary:
 voice_stt:
   name: a1_voice_stt
   version: 0.2.0
-  status: partial_native_linux_runtime_candidate
+  status: pass_dual_arch_native_linux_runtime_candidates
   lock: packaging/voice_stt_linux/lock.json
-  lock_sha256: 55b40f362b42708b1f543a86ee5babf1289536b59465300511700cc75b738393
+  lock_sha256: 7f3d8ceee2b738924859d74c8a85b0f695ef540f0ce3758cffc3fd8097e052c4
   certifier: scripts/voice_stt_linux.py
-  certifier_sha256: 3928467050044fa19b1b70d76c79853866e2d10a9ab08a0aa2d07c276dda2680
+  certifier_sha256: 8925525e096a57da7e3a9ac3510f8caacf45aa7512883fe6773c1827042f11ff
 
 architecture_matrix:
   supported_platforms: [linux/amd64, linux/arm64]
-  runtime_candidate_platforms: [linux/arm64]
-  pending_platforms: [linux/amd64]
-  matrix_complete: false
+  runtime_candidate_platforms: [linux/amd64, linux/arm64]
+  pending_platforms: []
+  matrix_complete: true
   production_certified: false
   quality_certified: false
   value_free_private_evidence_present: true
   receipts:
+    linux/amd64:
+      status: PASS_NATIVE_LINUX_RUNTIME_CANDIDATE
+      receipt_sha256: be26b6b85fc456bc1f7490de3d3252c96c7fa2bceb669c29c2dd96a51a9bcb91
+      binary_sha256: ef496351c934b2183c6baa4e9f19160b6deb088dc234a7500e3ce2a199d39959
+      binary_size: 2925904
+      model_load_smokes: 2
+      value_free: true
+      private_receipt_committed: false
+      production_gate_satisfied: false
+      quality_gate_satisfied: false
     linux/arm64:
       status: PASS_NATIVE_LINUX_RUNTIME_CANDIDATE
-      receipt_sha256: 7d46d4130da7d63acc46b537b1745a55ce4db3f7928af4a6aa289f6a824f85a3
+      receipt_sha256: baf0ec9e52160fa56f6aa2810f5db167cdf434495cefbe2c8fee961a97441c90
       binary_sha256: 732391df8751d232deb3d96c6e059d335b7de1b48ff0f55d983328e6b30c4422
       binary_size: 2664696
       model_load_smokes: 2
@@ -45,7 +55,7 @@ quality_boundary:
   automatic_promotion_allowed: false
 
 activation_gates:
-  native_linux_amd64_runtime: required
+  native_linux_amd64_runtime: development_candidate_pass
   native_linux_arm64_runtime: development_candidate_pass
   armenian_business_corpus_quality: required
   owner_deployment_approval: required

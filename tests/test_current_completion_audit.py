@@ -37,9 +37,13 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["signed_tuple_present"] is tuple_exists
     assert state["copilot"]["linux_certification"]["status"] == "pass_model_off_native_linux_matrix"
     assert state["copilot"]["linux_certification"]["production_enabled"] is False
-    assert state["voice_development"]["voice_stt"]["status"] == "partial_native_linux_runtime_candidate"
-    assert state["voice_development"]["architecture_matrix"]["runtime_candidate_platforms"] == ["linux/arm64"]
-    assert state["voice_development"]["architecture_matrix"]["pending_platforms"] == ["linux/amd64"]
+    assert state["voice_development"]["voice_stt"]["status"] == "pass_dual_arch_native_linux_runtime_candidates"
+    assert state["voice_development"]["architecture_matrix"]["runtime_candidate_platforms"] == [
+        "linux/amd64",
+        "linux/arm64",
+    ]
+    assert state["voice_development"]["architecture_matrix"]["pending_platforms"] == []
+    assert state["voice_development"]["architecture_matrix"]["matrix_complete"] is True
     assert state["voice_development"]["architecture_matrix"]["production_certified"] is False
     assert state["voice_development"]["architecture_matrix"]["quality_certified"] is False
     assert state["linux_release"]["certification"]["actual_backup_required"] is True
@@ -94,8 +98,8 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "qualified electronic signature" in joined
     assert "no Enterprise source or imitation code" in joined
     assert "value-free model-off native `linux/amd64` and `linux/arm64` matrix pass" in joined
-    assert "`linux/arm64` passed exact model-load candidate certification" in joined
-    assert "`linux/amd64` remains pending" in joined
+    assert "both `linux/amd64` and `linux/arm64` passed exact model-load candidate certification" in joined
+    assert "`linux/amd64` remains pending" not in joined
     assert "production lock still has zero promoted architecture certifications" in joined
     assert "hardened digest-pinned on-prem profile" in joined
     if (ROOT / state["signed_tuple_path"]).is_file():

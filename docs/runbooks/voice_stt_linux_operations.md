@@ -103,14 +103,22 @@ the executable, models, and audio around execution, and stores only minimized
 identities and model-load outcomes. Revalidate a copied receipt before using
 its hash in a development descriptor:
 
+The default per-model timeout is 300 seconds. A release engineer may raise it
+to at most 3,600 seconds only for cross-architecture QEMU compatibility proof;
+the receipt records the exact value. Emulated elapsed time is never production
+latency evidence and cannot satisfy the Armenian business-quality gate. Set
+`VOICE_STT_CERT_THREADS` and `VOICE_STT_CERT_TIMEOUT_SECONDS` on the `make`
+invocation; do not edit the lock or certifier at the target site.
+
 ```bash
 make voice-stt-runtime-receipt-validate \
   VOICE_STT_RUNTIME_RECEIPT=/var/lib/a1-suite/voice-stt/evidence/runtime-receipt.json
 ```
 
-As of 2026-07-18, `linux/arm64` has a value-free candidate receipt and
-`linux/amd64` remains pending. Neither architecture is promoted in the release
-lock, and the quality gate remains HOLD.
+As of 2026-07-18, both `linux/amd64` and `linux/arm64` have value-free candidate
+receipts. The amd64 receipt was produced under QEMU and proves compatibility,
+not production latency. Neither architecture is promoted in the release lock,
+and the Armenian quality gate remains HOLD.
 
 ## Evaluation Approval
 

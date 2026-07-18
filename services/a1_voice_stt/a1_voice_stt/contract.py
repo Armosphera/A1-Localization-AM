@@ -19,6 +19,7 @@ from .errors import VoiceSTTError
 
 SCHEMA_VERSION = 1
 MAX_JSON_BYTES = 1024 * 1024
+MAX_RUNTIME_CERTIFICATION_TIMEOUT_SECONDS = 3600
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 HEX40 = re.compile(r"[0-9a-f]{40}\Z")
 EXPECTED_RUNTIME_SOURCE = {
@@ -698,7 +699,7 @@ def validate_runtime_certification_receipt(
     require_exact_keys(runtime, ("threads", "timeout_seconds"), code="runtime_certification_runtime_invalid")
     threads = _positive_int(runtime.get("threads"), code="runtime_certification_runtime_invalid")
     timeout_seconds = _positive_int(runtime.get("timeout_seconds"), code="runtime_certification_runtime_invalid")
-    if threads > 64 or not 30 <= timeout_seconds <= 900:
+    if threads > 64 or not 30 <= timeout_seconds <= MAX_RUNTIME_CERTIFICATION_TIMEOUT_SECONDS:
         raise VoiceSTTError("runtime_certification_runtime_invalid")
 
     models = receipt.get("models")

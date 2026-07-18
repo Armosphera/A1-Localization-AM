@@ -132,7 +132,7 @@
   ],
   "release_status": "hold_native_linux_and_a1_armenian_benchmark",
   "runtime_certification": {
-    "certifier_sha256": "3928467050044fa19b1b70d76c79853866e2d10a9ab08a0aa2d07c276dda2680",
+    "certifier_sha256": "8925525e096a57da7e3a9ac3510f8caacf45aa7512883fe6773c1827042f11ff",
     "receipt_schema_version": 1,
     "smoke_audio": {
       "corpus_id": "google-fleurs-hy-am-dev-70bb2e84",

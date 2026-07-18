@@ -21,6 +21,7 @@ SERVICE_ROOT = ROOT / "services/a1_voice_stt"
 sys.path.insert(0, str(SERVICE_ROOT))
 
 from a1_voice_stt.contract import (  # noqa: E402
+    MAX_RUNTIME_CERTIFICATION_TIMEOUT_SECONDS,
     canonical_json,
     identity_payload,
     load_approval,
@@ -467,7 +468,10 @@ def command_verify_runtime(args: argparse.Namespace) -> int:
 def command_certify_runtime(args: argparse.Namespace) -> int:
     if not args.output.is_absolute() or args.output.exists() or args.output.is_symlink():
         raise VoiceSTTError("runtime_certification_output_invalid")
-    if not 1 <= args.threads <= 64 or not 30 <= args.timeout_seconds <= 900:
+    if (
+        not 1 <= args.threads <= 64
+        or not 30 <= args.timeout_seconds <= MAX_RUNTIME_CERTIFICATION_TIMEOUT_SECONDS
+    ):
         raise VoiceSTTError("runtime_certification_runtime_invalid")
     lock, lock_sha256 = load_lock(args.lock, args.lock_checksum)
     certifier_sha256 = _validate_certifier_identity(lock)

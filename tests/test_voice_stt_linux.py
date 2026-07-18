@@ -47,7 +47,7 @@ def locked() -> tuple[dict, str]:
 
 def test_exact_primary_and_fallback_source_identities_are_locked():
     lock, lock_sha256 = locked()
-    assert lock_sha256 == "55b40f362b42708b1f543a86ee5babf1289536b59465300511700cc75b738393"
+    assert lock_sha256 == "7f3d8ceee2b738924859d74c8a85b0f695ef540f0ce3758cffc3fd8097e052c4"
     assert lock["provider_chain"] == [PRIMARY, FALLBACK]
     primary, fallback = lock["model_profiles"]
     assert primary["role"] == "primary"
@@ -230,6 +230,28 @@ def test_native_linux_certification_rejects_container_marker(monkeypatch):
         voice_admin._native_linux_host_identity()
 
 
+def test_runtime_certification_rejects_timeout_above_bounded_compatibility_window(tmp_path, capsys):
+    result = voice_admin_main(
+        [
+            "certify-runtime",
+            "--binary",
+            str(tmp_path / "whisper-cli"),
+            "--primary-model",
+            str(tmp_path / "primary.bin"),
+            "--fallback-model",
+            str(tmp_path / "fallback.bin"),
+            "--smoke-audio",
+            str(tmp_path / "sample.wav"),
+            "--timeout-seconds",
+            "3601",
+            "--output",
+            str(tmp_path / "runtime.json"),
+        ]
+    )
+    assert result == 2
+    assert capsys.readouterr().err.strip() == "a1_voice_stt:runtime_certification_runtime_invalid"
+
+
 def test_runtime_certification_command_writes_only_minimized_evidence(tmp_path, monkeypatch, capsys):
     lock, _lock_sha256 = locked()
     binary = tmp_path / "whisper-cli"
@@ -311,6 +333,10 @@ def test_runtime_certification_command_writes_only_minimized_evidence(tmp_path, 
             str(fallback),
             "--smoke-audio",
             str(audio),
+            "--threads",
+            "8",
+            "--timeout-seconds",
+            "3600",
             "--output",
             str(output),
         ]
@@ -319,6 +345,7 @@ def test_runtime_certification_command_writes_only_minimized_evidence(tmp_path, 
     receipt = json.loads(output.read_text(encoding="utf-8"))
     assert receipt["production_gate_satisfied"] is False
     assert receipt["quality_gate_satisfied"] is False
+    assert receipt["runtime"] == {"threads": 8, "timeout_seconds": 3600}
     assert '"path"' not in output.read_text(encoding="utf-8")
     assert "sample transcript" not in capsys.readouterr().out
 
