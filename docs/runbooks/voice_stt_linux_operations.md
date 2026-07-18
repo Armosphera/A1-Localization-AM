@@ -135,10 +135,30 @@ The current template is schema-validated against OpenClaw 2026.7.1 and its
 SHA-256 is bound into the voice lock. Certify and lock each supported OpenClaw
 version independently; do not assume an older or newer version is compatible.
 
-The static OpenClaw profile uses `--language-hint auto`. A future channel or
-user-locale integration may pass `hy`, `ru`, or `en`: known Russian and English
-audio goes directly to the multilingual fallback, while Armenian and automatic
-routing remain Armenian-primary first.
+The static OpenClaw profile uses `--language-hint auto`, which routes directly
+to the multilingual fallback for language detection. A future channel or
+user-locale integration may pass `hy`, `ru`, `ar`, or `en`; only explicit
+`hy` invokes the Armenian fine-tune. The Armenian-only checkpoint must never
+receive automatic or known non-Armenian traffic because it can force
+Armenian-looking output.
+
+## Reproducible Quality Benchmark
+
+Validate the source-controlled quality contract before using any private
+runtime evidence:
+
+```bash
+make voice-stt-benchmark-validate
+make voice-stt-benchmark-test
+```
+
+`scripts/voice_stt_benchmark.py run` verifies the exact release lock, engine,
+model, FLEURS snapshot, TSV, audio archive, and extracted file set. It selects
+samples deterministically, writes mode-0600 hash-minimized details and an
+aggregate WER/CER/critical-number receipt, and never places audio or transcript
+text in Git. Compare exact primary and fallback receipts with its `compare`
+command. Public read speech is comparison evidence only; it cannot satisfy the
+consented business/ERP corpus, native Linux, or owner gates.
 
 ## Runtime Safety
 

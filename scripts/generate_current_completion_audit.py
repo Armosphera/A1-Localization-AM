@@ -81,6 +81,8 @@ def load_state(root: Path) -> dict[str, Any]:
     coa_validation = _read_json(root, "data/processed/arlis_39n_coa_candidate_validation.json")
     coa_h3_pre_review = _read_json(root, "data/review/arlis_39n_coa_h3_pre_review_status.json")
     voice = _read_json(root, "packaging/voice_stt_linux/lock.json")
+    voice_benchmark = _read_json(root, "data/governance/armenian_voice_stt_benchmark_v1.json")
+    voice_tts = _read_json(root, "packaging/voice_tts_linux/selection.json")
     pins = _read_yaml(root, "addons_oca/pins.yml")
     armsoft = _read_yaml(root, "release/armsoft_mirror_development.yml")
     copilot = _read_yaml(root, "release/copilot_gateway_development.yml")
@@ -385,6 +387,22 @@ def load_state(root: Path) -> dict[str, Any]:
     profiles = voice.get("model_profiles")
     _require(isinstance(provider_chain, list) and len(provider_chain) == 2, "voice provider chain must contain primary and fallback")
     _require(isinstance(profiles, list) and {item.get("role") for item in profiles} == {"primary", "fallback"}, "voice roles are incomplete")
+    _require(
+        voice_benchmark.get("service") == "a1_voice_stt_benchmark"
+        and voice_benchmark.get("armenian_locale") == "hy-AM-eastern"
+        and voice_benchmark.get("business_corpus_gate", {}).get("status") == "required_not_versioned"
+        and voice_benchmark.get("production_policy", {}).get("automatic_promotion_allowed") is False
+        and voice_benchmark.get("production_policy", {}).get("public_read_speech_can_satisfy_business_gate") is False,
+        "Armenian voice benchmark contract is incomplete or over-claimed",
+    )
+    _require(
+        voice_tts.get("service") == "a1_voice_tts"
+        and voice_tts.get("customer_production_enabled") is False
+        and voice_tts.get("production_defaults") == {"ar": None, "en": None, "hy": None, "ru": None}
+        and voice_tts.get("quality_policy", {}).get("armenian_release_blocking") is True
+        and voice_tts.get("quality_policy", {}).get("robotic_fallback_allowed") is False,
+        "Armenian voice TTS selection is incomplete or over-claimed",
+    )
 
     production_evidence = distribution.get("production_evidence")
     _require(isinstance(production_evidence, dict), "distribution production evidence policy is missing")
@@ -453,6 +471,8 @@ def load_state(root: Path) -> dict[str, Any]:
         "translation_h2_complete": translation_h2_complete,
         "version": version,
         "voice": voice,
+        "voice_benchmark": voice_benchmark,
+        "voice_tts": voice_tts,
     }
 
 
@@ -588,9 +608,15 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         ),
         (
             "Armenian voice STT",
-            "IMPLEMENTED RELEASE LOCK",
-            f"Primary/fallback are pinned; production status is `{state['voice']['release_status']}`.",
-            "`packaging/voice_stt_linux/lock.json`, `docs/armenian_voice_stt_selection.md`",
+            "IMPLEMENTED RELEASE LOCK AND PUBLIC BENCHMARK HARNESS",
+            f"Primary/fallback are pinned; production status is `{state['voice']['release_status']}`. The exact FLEURS Armenian read-speech contract is reproducible comparison evidence only; the consented A1 business corpus is `{state['voice_benchmark']['business_corpus_gate']['status']}` and cannot be replaced by public speech.",
+            "`packaging/voice_stt_linux/lock.json`, `data/governance/armenian_voice_stt_benchmark_v1.json`, `docs/armenian_voice_stt_selection.md`",
+        ),
+        (
+            "Armenian voice TTS",
+            "FAIL-CLOSED SELECTION CONTRACT / NO PRODUCTION DEFAULT",
+            "Natural Eastern Armenian is release-blocking. Every production language slot remains empty until commercial rights, exact artifact/runtime locks, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 evidence pass; noncommercial and robotic fallbacks are forbidden.",
+            "`packaging/voice_tts_linux/selection.json`, `services/a1_voice_tts/README.md`",
         ),
         (
             "Studio and general low-code tooling",
@@ -788,7 +814,8 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Ameriabank live feed | **ONBOARDING HOLD** | Bank agreement, exact API/sandbox, IP allowlist, tie-out, and secret store. |",
             "| Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |",
             "| Community Copilot / legal RAG | **OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix passes; production corpus, evaluations, H2, customer policy, and signed provider tuple remain required. |",
-            f"| Armenian voice STT | **HOLD** | `{state['voice']['release_status']}`. |",
+            f"| Armenian voice STT | **HOLD** | `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or native Linux matrix. |",
+            "| Armenian voice TTS | **HOLD / NO DEFAULT** | Natural Eastern Armenian commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 certification remain required. |",
             f"| Expanded successor release | **{state['current_status']}** | A new owner promotion decision may occur only after every applicable gate passes. |",
         ]
     ) + "\n"
@@ -826,6 +853,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             f"confirmation of {state['coa_h3_pre_review']['source_correction_count']} source-corroborated changes, "
             f"{state['coa_candidate']['review_item_count']} exact source-anomaly dispositions, and schema-v2 signed seed promotion.",
             "- Customer-bound native Linux/ODBC evidence and signed tuples for Armsoft mirror and voice STT; the generic value-free Armsoft matrix already passes both supported architectures.",
+            "- Natural Eastern Armenian TTS has no production default; commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and dual-architecture Linux evidence remain mandatory.",
             "- Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.",
             "- Ameriabank agreement/sandbox controls and Telegram/WhatsApp registration/activation evidence.",
             "- Community copilot production corpus, legal-answer evaluation, customer policy, and signed provider tuple; the generic model-off Linux matrix already passes both architectures.",

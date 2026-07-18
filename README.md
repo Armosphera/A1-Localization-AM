@@ -11,7 +11,10 @@ The package is designed so that official accounting remains in Armenian Software
 
 Armenian, English, and Russian are activated as the three default product
 languages, in that display order. Module-owned and exact-graph catalogs remain
-separately versioned and review-gated.
+separately versioned and review-gated. High-quality natural Eastern Armenian is
+a release requirement across UI text, PDFs, voice, copilot answers, and
+customer-facing output; catalog coverage or machine translation alone is not a
+quality certification.
 
 The install graph may carry Odoo's `account` models as dependencies, but
 `a1_suite_accounting_lockdown` hides their menus, strips mutation ACLs, blocks
@@ -33,6 +36,10 @@ cost-revaluation, analytic, and accounting write. `mrp_account` remains absent.
 7. Local services must not be exposed directly to the public internet.
 8. Voice transcription is local, listener-free, release-pinned, and must pass
    without a cloud speech provider or language model.
+9. Natural Eastern Armenian quality is release-blocking. No Armenian-facing
+   language tool is promoted from availability or self-reported metrics alone;
+   it needs exact licensing, reproducible A1 evaluation, and the applicable
+   native-review gate.
 
 ## Repository layout
 
@@ -173,11 +180,14 @@ separately certified trust-provider integration. See
 ## Optional Armenian voice transcription
 
 `services/a1_voice_stt` provides one Linux-only CLI for Telegram and WhatsApp
-voice notes delivered through OpenClaw. It runs the exact Apache-2.0 Armenian
-fine-tune `Chillarmo/whisper-large-v3-turbo-armenian` first and uses full
-multilingual Whisper large-v3 only when the primary process or its Armenian
-language, script, and confidence gates fail. No listener, cloud STT endpoint,
-desktop companion, transcript store, or model download exists in the runtime.
+voice notes delivered through OpenClaw. An explicit Armenian locale routes to
+the exact Apache-2.0 Armenian fine-tune
+`Chillarmo/whisper-large-v3-turbo-armenian`, with full multilingual Whisper
+large-v3 as the bounded fallback. Automatic, Russian, Arabic, and English
+routing goes directly to the multilingual model so an Armenian-only checkpoint
+cannot force Armenian-looking output for another language. No listener, cloud
+STT endpoint, desktop companion, transcript store, or model download exists in
+the runtime.
 
 The compatibility tuple in `packaging/voice_stt_linux/lock.json` binds both
 model artifacts to `whisper.cpp` 1.8.6 and a checksummed offline conversion

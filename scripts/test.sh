@@ -84,6 +84,7 @@ python3 -m py_compile \
   scripts/run_copilot_linux_certification.py \
   scripts/validate_copilot_linux.py \
   scripts/voice_stt_linux.py \
+  scripts/voice_stt_benchmark.py \
   scripts/validate_voice_tts_selection.py \
   scripts/release_time.py \
   scripts/operator/capture_backup_drill.py \
@@ -113,6 +114,9 @@ echo "[A1] Current completion, parity, gate, and handoff surfaces are synchroniz
 
 python3 scripts/voice_stt_linux.py validate >/tmp/a1_voice_stt_validate.log
 echo "[A1] Exact Armenian-primary and Whisper large-v3 fallback lock OK"
+
+python3 scripts/voice_stt_benchmark.py validate >/tmp/a1_voice_stt_benchmark_validate.log
+echo "[A1] Fail-closed Armenian voice benchmark contract OK"
 
 python3 scripts/validate_voice_tts_selection.py >/tmp/a1_voice_tts_validate.log
 echo "[A1] Armenian-release-blocking TTS quality and commercial-rights selection OK"
@@ -327,6 +331,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_cashflow_bank_xml.py \
     tests/test_cashflow_template_parser.py \
     tests/test_voice_stt_linux.py \
+    tests/test_voice_stt_benchmark.py \
     tests/test_voice_tts_selection.py
 elif python3 -m pytest --version >/dev/null 2>&1; then
   python3 -m pytest -q \
@@ -394,6 +399,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_cashflow_bank_xml.py \
     tests/test_cashflow_template_parser.py \
     tests/test_voice_stt_linux.py \
+    tests/test_voice_stt_benchmark.py \
     tests/test_voice_tts_selection.py
 else
   echo "pytest not available; CLI smoke tests passed"

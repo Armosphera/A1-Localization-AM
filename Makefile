@@ -2,7 +2,7 @@ SHELL := /usr/bin/env bash
 PYTHON ?= python3
 ROOT := $(CURDIR)
 
-.PHONY: help test smoke pytest secrets product-identity control e2e policy completion-audit completion-audit-check successor-tuple-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean translation-graph translation-graph-status translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-report-exact oca-fetch oca-check oca-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-restore-rollback-docker a1-linux-release-lock a1-linux-release-validate a1-linux-site-certify a1-linux-site-receipt-validate odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test voice-stt-validate voice-stt-test copilot-test
+.PHONY: help test smoke pytest secrets product-identity control e2e policy completion-audit completion-audit-check successor-tuple-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean translation-graph translation-graph-status translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-report-exact oca-fetch oca-check oca-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-restore-rollback-docker a1-linux-release-lock a1-linux-release-validate a1-linux-site-certify a1-linux-site-receipt-validate odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test voice-stt-validate voice-stt-test voice-stt-benchmark-validate voice-stt-benchmark-test voice-tts-validate voice-tts-test copilot-test
 
 help:
 	@echo "A1 Suite, built on Odoo Community 19 developer commands"
@@ -67,6 +67,10 @@ help:
 	@echo "  make bank-api-onboarding-test Validate the credential-free bank API onboarding boundary"
 	@echo "  make voice-stt-validate Validate the Armenian-primary/fallback release lock"
 	@echo "  make voice-stt-test Run the focused local voice routing and security tests"
+	@echo "  make voice-stt-benchmark-validate Validate the fail-closed Armenian benchmark contract"
+	@echo "  make voice-stt-benchmark-test Run deterministic Armenian scoring and provenance tests"
+	@echo "  make voice-tts-validate Validate the Armenian TTS quality and rights gate"
+	@echo "  make voice-tts-test Run the focused Armenian TTS selection tests"
 	@echo "  make copilot-test  Run the model-off copilot routing and security tests"
 
 smoke:
@@ -338,6 +342,13 @@ voice-stt-validate:
 voice-stt-test:
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_voice_stt \
 		$(PYTHON) -m pytest -q tests/test_voice_stt_linux.py
+
+voice-stt-benchmark-validate:
+	PYTHONPATH=services/a1_voice_stt $(PYTHON) scripts/voice_stt_benchmark.py validate
+
+voice-stt-benchmark-test:
+	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_voice_stt \
+		$(PYTHON) -m pytest -q tests/test_voice_stt_benchmark.py
 
 voice-tts-validate:
 	PYTHONPATH=services/a1_voice_tts $(PYTHON) scripts/validate_voice_tts_selection.py
