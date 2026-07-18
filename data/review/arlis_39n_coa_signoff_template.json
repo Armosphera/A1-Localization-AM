@@ -1,13 +1,19 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "gate": "ARLIS_39N_COA_H3",
   "decision": "",
   "reviewed_workbook_sha256": "",
   "validator_receipt_sha256": "",
   "candidate_manifest_sha256": "",
+  "candidate_csv_sha256": "",
   "source_document_sha256": "",
   "reviewed_row_count": 0,
   "review_date": "",
   "approval_authority": "",
+  "reviewer_identity": "",
+  "reviewer_qualification": "",
+  "review_scope": "all_arlis_39n_rows_source_anomalies_balances_sections_and_hierarchy",
+  "provenance": "",
+  "ai_generated_accounting_approval": false,
   "declaration": "I approve the exact reviewed ARLIS N 39-Ն chart-of-accounts workbook as the A1 Suite reference and mapping seed. I reviewed every source anomaly and understand that this does not authorize native Odoo accounting."
 }

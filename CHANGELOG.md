@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Added a source-corroborated, non-approving H3 pre-review packet for the full
+  ARLIS N 39-Ն chart of accounts. It binds five exact official instruction
+  paragraphs, proposes 19 deterministic structural corrections, resolves the
+  candidate to 961 unique codes, and supplies explicit normal-balance review
+  suggestions while leaving all 961 decisions pending. Promotion now requires
+  exact candidate identity and order, immutable source fields, a schema-v2
+  mode-0600 signature with accountable reviewer scope and provenance, and an
+  atomically written private receipt. The nine-class installed seed and the
+  prohibition on native Odoo accounting remain unchanged until H3 approval.
 - Added a fail-closed native-Linux production-site recovery certification.
   It requires an actual quiesced A1 backup, exact embedded signed artifact,
   pinned Odoo/PostgreSQL images, matching host/Docker architecture, fresh

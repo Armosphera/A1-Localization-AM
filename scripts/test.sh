@@ -257,6 +257,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_coa_review.py \
     tests/test_promote_arlis_coa.py \
     tests/test_arlis_coa_full_candidate.py \
+    tests/test_arlis_coa_h3_packet.py \
     tests/test_coa_upgrade_migration.py \
     tests/test_finance_import_validator.py \
     tests/test_finance_import_multiformat.py \
@@ -321,6 +322,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_coa_review.py \
     tests/test_promote_arlis_coa.py \
     tests/test_arlis_coa_full_candidate.py \
+    tests/test_arlis_coa_h3_packet.py \
     tests/test_coa_upgrade_migration.py \
     tests/test_finance_import_validator.py \
     tests/test_finance_import_multiformat.py \

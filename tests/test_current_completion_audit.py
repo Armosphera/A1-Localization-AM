@@ -41,6 +41,12 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["linux_release"]["certification"]["containerized_runner_permitted"] is False
     assert state["linux_release"]["certification"]["validation_volumes_destroyed_required"] is True
     assert state["linux_release"]["certification"]["synthetic_candidate_dr_satisfies_site_gate"] is False
+    assert state["coa_h3_pre_review"]["status"] == "PRE_REVIEW_READY_H3_HOLD"
+    assert state["coa_h3_pre_review"]["row_count"] == 961
+    assert state["coa_h3_pre_review"]["unique_account_code_count"] == 961
+    assert state["coa_h3_pre_review"]["source_correction_count"] == 19
+    assert state["coa_h3_pre_review"]["pending_h3_decision_count"] == 961
+    assert state["coa_h3_pre_review"]["promotion_authorized"] is False
     assert state["current_status"] == ("READY FOR PROMOTION REVIEW" if tuple_exists else "HOLD")
 
 
@@ -62,6 +68,8 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "4,544" in joined
     assert "6,662" in joined
     assert "pending is zero" in joined
+    assert "PRE-REVIEW READY / H3 HOLD" in joined
+    assert "961 pending H3 decisions" in joined
     assert "127 modules" not in joined
     assert "31,489" not in joined
     assert "11,619" not in joined
