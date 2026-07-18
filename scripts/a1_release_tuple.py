@@ -40,7 +40,7 @@ SOURCE_EXCLUSIONS = {
     PurePosixPath("PARITY.md"),
 }
 REQUIRED_HOLDS = (
-    "clean_successor_source_bundle_and_exact_bundle_runtime_gates",
+    "native_linux_production_site_backup_restore_certification",
     "full_arlis_coa_h3_review_and_hash_bound_promotion",
     "optional_customer_connector_provider_and_channel_certifications",
 )

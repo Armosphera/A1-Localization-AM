@@ -165,6 +165,24 @@ def test_restore_refuses_the_source_database_before_external_commands(tmp_path: 
     assert not receipt.exists()
 
 
+def test_deployed_site_docker_restore_refuses_source_database_before_docker(tmp_path: Path, capsys) -> None:
+    from scripts.run_odoo_install_harness import run_site_restore
+
+    output, _source = _backup_fixture(tmp_path)
+    assert (
+        run_site_restore(
+            "docker-must-not-run",
+            tmp_path / "compose.yml",
+            ROOT,
+            backup_dir=output,
+            evidence_output=tmp_path / "site-evidence.json",
+            target_database="a1_source",
+        )
+        == 1
+    )
+    assert "target must differ" in capsys.readouterr().err
+
+
 def test_backup_manifest_hash_binds_the_exact_component_inventory(tmp_path: Path) -> None:
     output, _source = _backup_fixture(tmp_path)
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))

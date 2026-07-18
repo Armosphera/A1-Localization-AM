@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -73,6 +74,7 @@ OCA_OPTIONAL_SAFE_MODULES = (
 )
 
 OCA_HELD_SECURITY_REVIEW_MODULES = ("sign_oca",)
+DATABASE_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,62}\Z")
 
 
 def run(cmd: list[str], cwd: Path) -> int:
@@ -216,12 +218,14 @@ def disposable_odoo_command(
 
 
 def start_disposable_database(docker: str, compose_file: Path, root: Path) -> int:
-    run(
+    reset = run(
         compose_command(
             docker, compose_file, "down", "-v", "--remove-orphans"
         ),
         root,
     )
+    if reset:
+        return reset
     return run(
         compose_command(docker, compose_file, "up", "-d", "--wait", "db"),
         root,
@@ -934,6 +938,202 @@ print(sha256(path.read_bytes()).hexdigest())
             stop_disposable_database(docker, compose_file, root)
 
 
+def run_site_restore(
+    docker: str,
+    compose_file: Path,
+    root: Path,
+    *,
+    backup_dir: Path,
+    evidence_output: Path,
+    target_database: str,
+) -> int:
+    """Restore a deployed-site backup into fresh isolated Docker volumes."""
+    backup_dir = backup_dir.expanduser().absolute()
+    evidence_output = evidence_output.expanduser().absolute()
+    if not DATABASE_RE.fullmatch(target_database):
+        print("Target database identifier is invalid", file=sys.stderr)
+        return 2
+    if evidence_output.exists() or evidence_output.is_symlink():
+        print(f"Restore evidence already exists: {evidence_output}", file=sys.stderr)
+        return 2
+    active = False
+    try:
+        verified = verify_backup(backup_dir)
+        manifest = verified["manifest"]
+        if target_database == manifest["source_database"]:
+            raise ValueError("deployed-site restore target must differ from the source database")
+        release_artifact = component_path(backup_dir, manifest, "release_artifact")
+        release_identity = _validate_exact_release_artifact(root, release_artifact)
+        if start_disposable_database(docker, compose_file, root):
+            return 1
+        active = True
+        code = run(
+            compose_command(
+                docker,
+                compose_file,
+                "exec",
+                "-T",
+                "db",
+                "createdb",
+                "-U",
+                "odoo",
+                "-T",
+                "template0",
+                "-E",
+                "UTF8",
+                target_database,
+            ),
+            root,
+        )
+        if code:
+            return code
+        code = run_with_input(
+            compose_command(
+                docker,
+                compose_file,
+                "exec",
+                "-T",
+                "db",
+                "pg_restore",
+                "-U",
+                "odoo",
+                "-d",
+                target_database,
+                "--exit-on-error",
+                "--no-owner",
+                "--no-privileges",
+            ),
+            root,
+            component_path(backup_dir, manifest, "postgresql_dump"),
+        )
+        if code:
+            return code
+        restore_filestore_script = (
+            "set -eu; umask 077; "
+            f"target=/var/lib/odoo/filestore/{target_database}; "
+            "test ! -e \"$target\"; mkdir -p \"$target\"; tar -C \"$target\" -xf -"
+        )
+        code = run_with_input(
+            compose_command(
+                docker,
+                compose_file,
+                "run",
+                "-T",
+                "--rm",
+                "--no-deps",
+                "--entrypoint",
+                "sh",
+                "odoo-install",
+                "-c",
+                restore_filestore_script,
+            ),
+            root,
+            component_path(backup_dir, manifest, "odoo_filestore"),
+        )
+        if code:
+            return code
+        count_filestore_script = f"""
+from pathlib import Path
+
+root = Path('/var/lib/odoo/filestore') / {target_database!r}
+items = list(root.rglob('*'))
+if any(item.is_symlink() for item in items):
+    raise SystemExit('restored filestore contains a symbolic link')
+print(sum(1 for item in items if item.is_file()))
+"""
+        filestore_count_code, raw_filestore_count = run_capture(
+            compose_command(
+                docker,
+                compose_file,
+                "run",
+                "--rm",
+                "--no-deps",
+                "--entrypoint",
+                "python3",
+                "odoo-install",
+                "-c",
+                count_filestore_script,
+            ),
+            root,
+        )
+        if filestore_count_code or int(raw_filestore_count.strip()) != verified["filestore_file_count"]:
+            raise ValueError("deployed-site filestore inventory differs from the backup manifest")
+        expected_module_count = json.loads((root / "i18n/coverage.json").read_text(encoding="utf-8"))["totals"][
+            "modules"
+        ]
+        module_count_code, raw_module_count = run_capture(
+            compose_command(
+                docker,
+                compose_file,
+                "exec",
+                "-T",
+                "db",
+                "psql",
+                "-A",
+                "-t",
+                "-U",
+                "odoo",
+                "-d",
+                target_database,
+                "-c",
+                "SELECT count(*) FROM ir_module_module WHERE state = 'installed';",
+            ),
+            root,
+        )
+        if module_count_code or int(raw_module_count.strip()) != expected_module_count:
+            raise ValueError("deployed-site installed-module count differs from the exact base graph")
+        code = run(
+            disposable_odoo_command(
+                docker,
+                compose_file,
+                database=target_database,
+                operation="-u",
+                modules=install_modules(root),
+                test_tags="a1_install",
+            ),
+            root,
+        )
+        if code:
+            return code
+        if stop_disposable_database(docker, compose_file, root):
+            raise ValueError("deployed-site validation volumes could not be destroyed")
+        active = False
+        evidence = {
+            "backup": {
+                "filestore_file_count": verified["filestore_file_count"],
+                "manifest_sha256": verified["manifest_sha256"],
+            },
+            "checks": {
+                "accounting_and_valuation_invariants": "PASS",
+                "exact_installed_module_count": expected_module_count,
+                "external_integrations_enabled": False,
+                "filestore_inventory_restored": "PASS",
+                "fresh_target_volumes": True,
+                "post_restore_upgrade": "PASS",
+                "restored_filestore_file_count": verified["filestore_file_count"],
+                "validation_volumes_destroyed": True,
+            },
+            "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+            "product": PRODUCT,
+            "release_artifact_sha256": sha256_file(release_artifact),
+            "release_identity": release_identity,
+            "schema_version": 1,
+            "source_database": manifest["source_database"],
+            "status": "PASS_DEPLOYED_SITE_BACKUP_RESTORE",
+            "target_database": target_database,
+            "tuple_sha256": release_identity["tuple_sha256"],
+        }
+        _write_private_evidence(evidence_output, evidence)
+        print(f"[a1-site-restore] PASS evidence={evidence_output}")
+        return 0
+    except (OSError, ValueError) as exc:
+        print(f"[a1-site-restore] FAIL {exc}", file=sys.stderr)
+        return 1
+    finally:
+        if active:
+            stop_disposable_database(docker, compose_file, root)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="A1 Suite, built on Odoo Community 19 - v0.8 module install harness"
@@ -950,6 +1150,7 @@ def main() -> int:
             "docker-optional",
             "docker-optional-upgrade",
             "docker-restore-rollback",
+            "docker-site-restore",
             "docker-upgrade",
         ],
         default="static",
@@ -957,7 +1158,9 @@ def main() -> int:
     parser.add_argument("--keep-docker-volumes", action="store_true")
     parser.add_argument("--release-artifact", type=Path)
     parser.add_argument("--backup-output", type=Path)
+    parser.add_argument("--backup-dir", type=Path)
     parser.add_argument("--evidence-output", type=Path)
+    parser.add_argument("--target-database")
     args = parser.parse_args()
     root = Path(args.root).resolve()
 
@@ -1022,6 +1225,21 @@ def main() -> int:
             release_artifact=args.release_artifact,
             backup_output=args.backup_output,
             evidence_output=args.evidence_output,
+        )
+    if args.mode == "docker-site-restore":
+        if args.backup_dir is None or args.evidence_output is None or args.target_database is None:
+            print(
+                "--backup-dir, --evidence-output, and --target-database are required for site restore",
+                file=sys.stderr,
+            )
+            return 2
+        return run_site_restore(
+            docker,
+            compose_file,
+            root,
+            backup_dir=args.backup_dir,
+            evidence_output=args.evidence_output,
+            target_database=args.target_database,
         )
     return run_compose_install(
         docker,

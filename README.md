@@ -61,6 +61,12 @@ docker compose up -d
 
 The provided `docker-compose.yml` is a starter template. Before production, pin exact image digests, configure TLS/reverse proxy, backups, restore tests, and local network allowlists.
 
+The signed distribution includes a separate native-Linux production-site DR
+gate. `make a1-linux-site-certify` restores an actual quiesced backup into
+fresh isolated volumes and emits owner-only evidence; the synthetic release
+engineering drill cannot replace this site check. See
+`docs/backup_restore_dr_runbook.md`.
+
 ## Optional Armsoft source mirror
 
 `connectors/a1_armsoft_mirror` is an independently versioned, read-only

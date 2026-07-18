@@ -76,6 +76,7 @@ def load_state(root: Path) -> dict[str, Any]:
     pins = _read_yaml(root, "addons_oca/pins.yml")
     armsoft = _read_yaml(root, "release/armsoft_mirror_development.yml")
     copilot = _read_yaml(root, "release/copilot_gateway_development.yml")
+    linux_release = _read_yaml(root, "release/a1_suite_linux_development.yml")
 
     version_path = root / "VERSION"
     _require(version_path.is_file(), "VERSION is missing")
@@ -283,6 +284,31 @@ def load_state(root: Path) -> dict[str, Any]:
         and copilot.get("activation_gates", {}).get("all_currently_satisfied") is False,
         "Copilot Linux development evidence is incomplete or over-claimed",
     )
+    linux_certification = linux_release.get("certification", {})
+    _require(
+        linux_release.get("release_boundary", {}).get("production_approved") is False
+        and linux_release.get("release_boundary", {}).get("production_site_receipt_committed") is False
+        and linux_certification.get("status") == "implemented_fail_closed_native_linux_site_gate"
+        and linux_certification.get("platforms") == ["linux/amd64", "linux/arm64"]
+        and linux_certification.get("actual_backup_required") is True
+        and linux_certification.get("validation_volumes_destroyed_required") is True
+        and linux_certification.get("synthetic_candidate_dr_satisfies_site_gate") is False
+        and linux_certification.get("production_site_evidence_present") is False
+        and linux_release.get("activation_gates", {}).get("all_currently_satisfied") is False,
+        "native Linux release certification evidence is incomplete or over-claimed",
+    )
+    try:
+        from scripts.run_a1_linux_release_certification import load_lock as load_linux_release_lock
+    except ModuleNotFoundError as exc:
+        if exc.name != "scripts":
+            raise
+        from run_a1_linux_release_certification import load_lock as load_linux_release_lock
+
+    _linux_lock, linux_lock_sha256 = load_linux_release_lock(root)
+    _require(
+        linux_certification.get("lock_sha256") == linux_lock_sha256,
+        "native Linux release status is not bound to the exact certification lock",
+    )
 
     provider_chain = voice.get("provider_chain")
     profiles = voice.get("model_profiles")
@@ -296,6 +322,7 @@ def load_state(root: Path) -> dict[str, Any]:
     tuple_path = root / tuple_relative
     tuple_present = tuple_path.is_file() and not tuple_path.is_symlink()
     tuple_status = None
+    tuple_required_holds: list[str] = []
     if tuple_present:
         try:
             from scripts import a1_release_tuple
@@ -306,6 +333,7 @@ def load_state(root: Path) -> dict[str, Any]:
 
         signed_tuple = a1_release_tuple.validate_tuple(root=root, tuple_path=tuple_path)
         tuple_status = signed_tuple["body"]["status"]
+        tuple_required_holds = signed_tuple["body"]["required_holds"]
 
     current_holds: list[str] = []
     if translation_h2.get("occurrence_count"):
@@ -334,6 +362,7 @@ def load_state(root: Path) -> dict[str, Any]:
         "distribution": distribution,
         "identity": identity,
         "install_order": install_order,
+        "linux_release": linux_release,
         "matrix": matrix,
         "oca_maturities": dict(sorted(maturities.items())),
         "oca_packs": dict(sorted(packs.items())),
@@ -345,6 +374,7 @@ def load_state(root: Path) -> dict[str, Any]:
         "signed_tuple_path": tuple_relative,
         "signed_tuple_present": tuple_present,
         "signed_tuple_status": tuple_status,
+        "signed_tuple_required_holds": tuple_required_holds,
         "source_modes": source_modes,
         "translation_h2": translation_h2,
         "translation_h2_complete": translation_h2_complete,
@@ -356,14 +386,24 @@ def load_state(root: Path) -> dict[str, Any]:
 def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
     modes = state["source_modes"]["modes"]
     if state["signed_tuple_present"]:
-        platform_gate = (
-            "The signed successor candidate is present and valid; clean-bundle install and clone-upgrade remain "
-            "promotion-time gates."
-        )
-        distribution_gate = (
-            "The v1.0.0 pilot artifact is immutable; the expanded current graph has a valid signed successor "
-            "candidate, while a clean promotion run and exact-bundle runtime gates remain required."
-        )
+        if "native_linux_production_site_backup_restore_certification" in state["signed_tuple_required_holds"]:
+            platform_gate = (
+                "The signed successor candidate and exact-candidate install, clone-upgrade, and restore engineering "
+                "gates pass; an actual-backup restore receipt from the deployed native Linux site remains required."
+            )
+            distribution_gate = (
+                "The v1.0.0 pilot artifact is immutable and the expanded graph has a valid restore-tested successor "
+                "candidate; production still requires the native-Linux site receipt and the other signed holds."
+            )
+        else:
+            platform_gate = (
+                "The signed successor candidate is present and valid; clean-bundle install and clone-upgrade remain "
+                "promotion-time gates."
+            )
+            distribution_gate = (
+                "The v1.0.0 pilot artifact is immutable; the expanded current graph has a valid signed successor "
+                "candidate, while a clean promotion run and exact-bundle runtime gates remain required."
+            )
     else:
         platform_gate = "A clean install, clone-upgrade, and signed successor tuple are promotion-time gates."
         distribution_gate = (
@@ -388,7 +428,8 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
             "Odoo Community 19 platform and default A1/OCA graph",
             "IMPLEMENTED",
             platform_gate,
-            "`data/governance/odoo_install_matrix_v0.8.json`, `addons_oca/pins.yml`",
+            "`data/governance/odoo_install_matrix_v0.8.json`, `addons_oca/pins.yml`, "
+            "`release/a1_suite_linux_development.yml`, `packaging/a1_linux_release_cert/lock.json`",
         ),
         (
             "Armenian UI and PDF localization",
@@ -524,9 +565,19 @@ def render_completion_audit(state: dict[str, Any]) -> str:
         blockers.append(
             f"Produce and validate `{state['signed_tuple_path']}` against the exact successor source manifest and runtime tuple."
         )
+    if "native_linux_production_site_backup_restore_certification" in state["signed_tuple_required_holds"]:
+        release_blocker = (
+            "Run `make a1-linux-site-certify` with an actual quiesced backup on the deployed native Linux target "
+            "and bind the owner-only receipt hash into H4."
+        )
+    else:
+        release_blocker = (
+            "Build a clean successor source bundle and re-run the clean Odoo install, clone-upgrade, "
+            "accounting/valuation invariants, security, secrets, and restore/rollback gates for that exact bundle."
+        )
     blockers.extend(
         [
-            "Build a clean successor source bundle and re-run the clean Odoo install, clone-upgrade, accounting/valuation invariants, security, secrets, and restore/rollback gates for that exact bundle.",
+            release_blocker,
             f"Review all {state['coa_candidate']['candidate_row_count']:,} ARLIS COA rows, disposition the "
             f"{state['coa_candidate']['review_item_count']} source anomalies, and use the hash-bound promotion tool; do not turn the reference/mapping layer into native accounting.",
             "Certify optional Armsoft, banking, channel, copilot, and voice profiles separately per customer before activation.",

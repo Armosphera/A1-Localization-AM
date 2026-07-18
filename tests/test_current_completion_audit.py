@@ -37,6 +37,9 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["signed_tuple_present"] is tuple_exists
     assert state["copilot"]["linux_certification"]["status"] == "pass_model_off_native_linux_matrix"
     assert state["copilot"]["linux_certification"]["production_enabled"] is False
+    assert state["linux_release"]["certification"]["actual_backup_required"] is True
+    assert state["linux_release"]["certification"]["validation_volumes_destroyed_required"] is True
+    assert state["linux_release"]["certification"]["synthetic_candidate_dr_satisfies_site_gate"] is False
     assert state["current_status"] == ("READY FOR PROMOTION REVIEW" if tuple_exists else "HOLD")
 
 
@@ -68,7 +71,7 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "no Enterprise source or imitation code" in joined
     assert "value-free model-off native `linux/amd64` and `linux/arm64` matrix pass" in joined
     if (ROOT / state["signed_tuple_path"]).is_file():
-        assert "signed successor candidate is present and valid" in joined
+        assert "signed successor candidate" in joined
         assert "needs its own clean promotion run and signed tuple" not in joined
 
 

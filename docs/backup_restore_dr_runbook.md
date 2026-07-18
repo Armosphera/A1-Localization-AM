@@ -62,6 +62,32 @@ make odoo-restore-rollback-docker
 
 The harness validates the archive's embedded Ed25519 tuple, proves the extracted source manifest matches it, installs the graph, backs up DB and filestore, simulates a failed upgrade, destroys both Docker volumes, restores to a new database, and reruns the post-restore Odoo invariants. A current-checkout run against a different archive fails before Docker starts.
 
+## Native Linux production-site certification
+
+The synthetic exact-candidate drill above is necessary but does not satisfy the
+production-site gate. Before go-live, create an actual quiesced site backup and
+run the native-Linux certifier from the extracted directory of the same signed
+artifact:
+
+```bash
+A1_LINUX_BACKUP_DIR=/secure/a1-backups/site-backup \
+A1_LINUX_RESTORE_EVIDENCE=/secure/a1-evidence/site-restore.json \
+A1_LINUX_SITE_RECEIPT=/secure/a1-evidence/linux-site-receipt.json \
+A1_LINUX_TARGET_DATABASE=a1_restore_validation \
+A1_LINUX_SITE_CLASS=production \
+make a1-linux-site-certify
+```
+
+The certifier fails off native Linux, requires the Docker architecture to match
+the host, validates the exact signed release embedded in the backup, restores
+the actual database and filestore into fresh disposable volumes, keeps all
+external integrations absent, and runs the base graph's post-restore tests.
+The validation network is internal-only and publishes no host ports. A PASS is
+written only after the temporary database and filestore volumes have been
+destroyed. The final mode-0600 receipt contains only runtime identities and
+SHA-256 site and operator bindings. Its hash enters the private H4 packet; it
+never enters Git and does not itself approve production GO.
+
 ## Disaster recovery decision points
 
 - If the database is lost but filestore is intact, restore latest database backup and verify attachment references.

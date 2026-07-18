@@ -63,6 +63,7 @@ python3 -m py_compile \
   scripts/static_odoo_addon_lint.py \
   scripts/generate_odoo_install_plan.py \
   scripts/run_odoo_install_harness.py \
+  scripts/run_a1_linux_release_certification.py \
   scripts/run_odoo_runtime_uat.py \
   scripts/parse_odoo_runtime_logs.py \
   scripts/write_runtime_evidence_manifest.py \
@@ -290,6 +291,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_v09_odoo_runtime_uat.py \
     tests/test_v10_release_candidate_pack.py \
     tests/test_release_package_reproducibility.py \
+    tests/test_a1_linux_release_certification.py \
     tests/test_distribution_bundle.py \
     tests/test_rc1_operator_helpers.py \
     tests/test_armsoft_source_modes.py \
@@ -353,6 +355,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_v09_odoo_runtime_uat.py \
     tests/test_v10_release_candidate_pack.py \
     tests/test_release_package_reproducibility.py \
+    tests/test_a1_linux_release_certification.py \
     tests/test_distribution_bundle.py \
     tests/test_rc1_operator_helpers.py \
     tests/test_armsoft_source_modes.py \
