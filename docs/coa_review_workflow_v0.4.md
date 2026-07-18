@@ -30,6 +30,39 @@ python3 scripts/build_arlis_coa_h3_packet.py \
 
 The packet retains every immutable source field and candidate ID. It currently proposes 19 source-corroborated structural changes, produces 961 unique codes, and deliberately leaves all 961 rows in `pending_h3_review`. Balance values are review suggestions, not accounting approval.
 
+## Accountant workbook
+
+Build the protected Armenian reviewer surface from the exact private packet:
+
+```bash
+python3 scripts/arlis_coa_h3_review_workbook.py build \
+  --pre-review-csv private/release_evidence/arlis_39n_coa_h3_pre_review_v2_2026-07-18.csv \
+  --pre-review-receipt private/release_evidence/arlis_39n_coa_h3_pre_review_receipt_v2_2026-07-18.json \
+  --workbook private/release_evidence/arlis_39n_coa_h3_accountant_review.xlsx \
+  --manifest private/release_evidence/arlis_39n_coa_h3_accountant_review_manifest.json
+```
+
+Only the purple columns on the `Վերանայում` sheet are editable. Final values are prefilled from the source-corroborated proposal. The reviewer filters by `review_tier`: P0 contains source anomalies or structural corrections, P1 contains policy/classification judgments, P2 contains inherited balance suggestions, and P3 contains direct official-instruction evidence. Every row still needs `APPROVE`, `CORRECT`, or `REJECT`; grouped fill-down is an Excel convenience, not automatic approval.
+
+The workbook password only prevents accidental edits. The exporter is the security boundary: it rejects formulas, active/external content, changed static cells, missing decisions, unexplained corrections, rejected rows, invalid hierarchy, and any mismatch with the exact CSV, receipt, or workbook manifest.
+
+Keep the completed workbook in the owner-only review directory with mode `0600`. If the spreadsheet application broadens its file mode while saving, restore it with `chmod 600 <workbook>` before inspection or export; the exporter fails closed on broader permissions.
+
+After the accountant finishes, export the reviewed CSV, validator receipt, and bound schema-v2 signoff template:
+
+```bash
+python3 scripts/arlis_coa_h3_review_workbook.py export \
+  --pre-review-csv private/release_evidence/arlis_39n_coa_h3_pre_review_v2_2026-07-18.csv \
+  --pre-review-receipt private/release_evidence/arlis_39n_coa_h3_pre_review_receipt_v2_2026-07-18.json \
+  --manifest private/release_evidence/arlis_39n_coa_h3_accountant_review_manifest.json \
+  --reviewed-workbook private/release_evidence/arlis_39n_coa_h3_accountant_review.xlsx \
+  --reviewed-csv private/release_evidence/arlis_39n_coa_h3_reviewed.csv \
+  --validator-receipt private/release_evidence/arlis_39n_coa_h3_validator_receipt.json \
+  --signoff-template private/release_evidence/arlis_39n_coa_h3_signature.json
+```
+
+Export means ready for accountable signature, not promoted. The reviewer must complete the generated signoff JSON; the unsigned workbook, AI suggestions, and tool-generated files never satisfy H3.
+
 ## Review command
 
 ```bash

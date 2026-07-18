@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Added a deterministic Armenian accountant workbook for the full 961-row
+  ARLIS H3 packet. It presents P0-P3 risk tiers, locks source and proposal
+  identity, and permits only explicit approve, correct, or reject decisions.
+  The owner-only exporter rejects formulas, active or external workbook
+  content, static-cell drift, incomplete or unexplained decisions, invalid
+  hierarchy, rejected rows, and packet/hash mismatch before producing a
+  reviewed CSV, validator receipt, and unsigned schema-v2 signoff template.
+  The workbook itself is never H3 approval, and the nine-class seed remains
+  installed until separate accountable signature and promotion validation.
 - Added a source-corroborated, non-approving H3 pre-review packet for the full
   ARLIS N 39-Ն chart of accounts. It binds five exact official instruction
   paragraphs, proposes 19 deterministic structural corrections, resolves the

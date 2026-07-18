@@ -11,6 +11,7 @@ echo "[A1] Running v1.0 RC1 release-candidate, v0.9 runtime/UAT, v0.8 install-ha
 python3 -m py_compile \
   scripts/extract_arlis_coa.py \
   scripts/review_arlis_coa.py \
+  scripts/arlis_coa_h3_review_workbook.py \
   scripts/validate_armsoft_journal.py \
   scripts/validate_armsoft_file.py \
   scripts/project_journal_to_ledger.py \
@@ -258,6 +259,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_promote_arlis_coa.py \
     tests/test_arlis_coa_full_candidate.py \
     tests/test_arlis_coa_h3_packet.py \
+    tests/test_arlis_coa_h3_review_workbook.py \
     tests/test_coa_upgrade_migration.py \
     tests/test_finance_import_validator.py \
     tests/test_finance_import_multiformat.py \
@@ -323,6 +325,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_promote_arlis_coa.py \
     tests/test_arlis_coa_full_candidate.py \
     tests/test_arlis_coa_h3_packet.py \
+    tests/test_arlis_coa_h3_review_workbook.py \
     tests/test_coa_upgrade_migration.py \
     tests/test_finance_import_validator.py \
     tests/test_finance_import_multiformat.py \
