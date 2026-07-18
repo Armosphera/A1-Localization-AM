@@ -4,7 +4,7 @@
 
 - Canonical product identity: **A1 Suite, built on Odoo Community 19**.
 - Immutable v1.0.0 pilot baseline: GO and unchanged.
-- Expanded development graph: **HOLD**; it is not covered by the historical GO.
+- Expanded development graph: **READY FOR PROMOTION REVIEW**; it is not covered by the historical GO.
 - Exact translation graph: 31,907/31,907, H2 complete; 9,504 decisions cover 12,036 occurrences and pending is zero.
 - Default profile: 20 A1 modules and 14 OCA modules; optional and held items remain explicit.
 - Official ARLIS COA: 961 source rows; the non-approving H3 packet now has 961 unique proposed codes, 19 source-corroborated changes, and 961 pending decisions. The exact Armenian accountant workbook is ready; H3 promotion remains blocked until its export and accountable signature pass.
@@ -36,7 +36,7 @@ Run disposable Odoo clean-install and clone-upgrade gates only when preparing an
 
 ## Remaining owner-visible holds
 
-- Current signed release tuple: absent.
+- Current signed release tuple: present and subject to the fail-closed tuple validator.
 - Full 961-row ARLIS COA finance review over the ready packet, including confirmation of 19 source-corroborated changes, 11 exact source-anomaly dispositions, and schema-v2 signed seed promotion.
 - Customer-bound native Linux/ODBC evidence and signed tuples for Armsoft mirror and voice STT; the generic value-free Armsoft matrix already passes both supported architectures.
 - Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.
