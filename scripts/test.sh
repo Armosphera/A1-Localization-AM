@@ -70,6 +70,7 @@ python3 -m py_compile \
   scripts/generate_rc1_gate_report.py \
   scripts/validate_rc1_release_package.py \
   scripts/build_rc1_checksum_manifest.py \
+  scripts/backup_restore.py \
   scripts/validate_armsoft_source_modes.py \
   scripts/validate_armsoft_mirror.py \
   scripts/build_armsoft_trace_h2_packet.py \

@@ -222,10 +222,16 @@ def test_harness_exposes_isolated_oca_and_clone_upgrade_modes():
     assert "docker-optional" in source
     assert "docker-optional-upgrade" in source
     assert "docker-upgrade" in source
+    assert "docker-restore-rollback" in source
     assert "include_optional=True" in source
     assert "CREATE DATABASE" in source
     assert "WITH TEMPLATE" in source
     assert "shutil.copytree" in source
+    assert "PASS_EXACT_BUNDLE_RESTORE_ROLLBACK" in source
+    assert "source_volumes_destroyed_before_restore" in source
+    assert "failed_upgrade_mutation" in source
+    assert "_validate_exact_release_artifact" in source
+    assert "release artifact does not match the exact source root" in source
 
 
 def test_compose_install_always_starts_from_an_empty_database(monkeypatch, tmp_path):
