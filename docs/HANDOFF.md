@@ -39,6 +39,7 @@ Run disposable Odoo clean-install and clone-upgrade gates only when preparing an
 - Current signed release tuple: present and subject to the fail-closed tuple validator.
 - Full 961-row ARLIS COA finance review over the ready packet, including confirmation of 19 source-corroborated changes, 11 exact source-anomaly dispositions, and schema-v2 signed seed promotion.
 - Customer-bound native Linux/ODBC evidence and signed tuples for Armsoft mirror and voice STT; the generic value-free Armsoft matrix already passes both supported architectures.
+- Natural Eastern Armenian TTS has no production default; commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and dual-architecture Linux evidence remain mandatory.
 - Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.
 - Ameriabank agreement/sandbox controls and Telegram/WhatsApp registration/activation evidence.
 - Community copilot production corpus, legal-answer evaluation, customer policy, and signed provider tuple; the generic model-off Linux matrix already passes both architectures.
