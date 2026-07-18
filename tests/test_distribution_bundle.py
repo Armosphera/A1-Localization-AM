@@ -173,6 +173,70 @@ def test_production_build_refuses_open_holds(tmp_path: Path, monkeypatch: pytest
         builder.build_bundle(root, tmp_path / "production.zip", epoch=1700000000)
 
 
+@pytest.mark.parametrize(
+    ("line", "expected"),
+    [
+        ("Production readiness is **PASS**: 0 candidate(s) remain.\n", 0),
+        ("Production readiness is **HOLD**: 12 candidate(s) remain.\n", 12),
+    ],
+)
+def test_h2_readiness_parser_accepts_consistent_pass_and_hold(tmp_path: Path, line: str, expected: int) -> None:
+    evidence = tmp_path / "h2.md"
+    evidence.write_text(line, encoding="utf-8")
+    assert builder._h2_pending(evidence) == expected
+
+
+def test_h2_readiness_parser_rejects_state_count_disagreement(tmp_path: Path) -> None:
+    evidence = tmp_path / "h2.md"
+    evidence.write_text("Production readiness is **PASS**: 3 candidate(s) remain.\n", encoding="utf-8")
+    with pytest.raises(builder.DistributionBuildError, match="disagree"):
+        builder._h2_pending(evidence)
+
+
+def test_production_holds_verify_tuple_and_preserve_candidate_boundary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _fixture_root(tmp_path)
+    (root / "h2.md").write_text(
+        "Production readiness is **PASS**: 0 candidate(s) remain.\n",
+        encoding="utf-8",
+    )
+    (root / "tuple.json").write_text("{}\n", encoding="utf-8")
+    (root / "odoo.lock.json").write_text("{}\n", encoding="utf-8")
+    monkeypatch.setattr(builder, "source_status_lines", lambda _root: [])
+    monkeypatch.setattr(builder, "_command", lambda _root, _command: (True, "PASS"))
+    monkeypatch.setattr(
+        builder,
+        "validate_tuple",
+        lambda **_kwargs: {
+            "body": {
+                "git_worktree_clean": True,
+                "production_release_approved": False,
+                "promotion_ready": False,
+                "required_holds": ["full_arlis_coa_h3_review_and_hash_bound_promotion"],
+                "source_manifest_sha256": "a" * 64,
+                "status": "SIGNED_SUCCESSOR_CANDIDATE",
+            }
+        },
+    )
+
+    holds, context = builder._production_holds(root, _policy())
+
+    assert context["armenian_h2_pending"] == 0
+    assert context["dirty_path_count"] == 0
+    assert context["signed_release_tuple"]["valid"] is True
+    assert {item["code"] for item in holds} == {
+        "signed_release_tuple_candidate_only",
+        "signed_release_tuple_required_hold",
+    }
+
+
+def test_embedded_tuple_boundary_rejects_partial_presence() -> None:
+    files = {validator.SIGNED_TUPLE: b"{}\n"}
+    with pytest.raises(validator.DistributionValidationError, match="incomplete"):
+        validator._validate_embedded_successor_tuple(files, {}, production_ready=False)
+
+
 def test_bundle_output_cannot_be_an_included_source_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     root = _fixture_root(tmp_path)
     monkeypatch.setenv("SOURCE_DATE_EPOCH", "1700000000")

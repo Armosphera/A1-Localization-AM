@@ -896,4 +896,3 @@ msgstr "Предыдущая редакция больше не активна; 
 #: model:ir.model.fields.selection,name:a1_suite_configuration.selection__a1_configuration_field__field_type__boolean
 msgid "Yes/No"
 msgstr "Да/Нет"
-

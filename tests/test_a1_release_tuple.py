@@ -8,6 +8,7 @@ import datetime as dt
 from pathlib import Path
 
 import pytest
+from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -83,11 +84,28 @@ def test_signature_is_ed25519_and_tamper_denying():
 
     tampered = copy.deepcopy(value)
     tampered["body"]["version"] = "1.0.1"
-    with pytest.raises(Exception):
+    with pytest.raises(InvalidSignature):
         release_tuple._public_key(public).verify(
             base64.b64decode(tampered["signature_base64"], validate=True),
             release_tuple.canonical_json(tampered["body"]),
         )
+
+
+def test_signed_payload_verifier_rejects_tampering_and_wrong_key():
+    private, public = _keys()
+    value = release_tuple.issue(_body(), private_key_payload=private, public_key_payload=public)
+    payload = release_tuple.canonical_json(value)
+
+    assert release_tuple.verify_signed_payload(payload, public)["body"]["status"] == "SIGNED_SUCCESSOR_CANDIDATE"
+
+    tampered = copy.deepcopy(value)
+    tampered["body"]["version"] = "1.0.1"
+    with pytest.raises(release_tuple.A1ReleaseTupleError, match="signature is invalid"):
+        release_tuple.verify_signed_payload(release_tuple.canonical_json(tampered), public)
+
+    _other_private, other_public = _keys()
+    with pytest.raises(release_tuple.A1ReleaseTupleError, match="public key identity differs"):
+        release_tuple.verify_signed_payload(payload, other_public)
 
 
 def test_wrong_public_key_is_rejected_at_issue():
