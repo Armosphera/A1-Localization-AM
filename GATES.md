@@ -17,6 +17,6 @@
 | Ameriabank live feed | **ONBOARDING HOLD** | Bank agreement, exact API/sandbox, IP allowlist, tie-out, and secret store. |
 | Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |
 | Community Copilot / legal RAG | **OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix passes; production corpus, evaluations, H2, customer policy, and signed provider tuple remain required. |
-| Armenian voice STT | **HOLD** | `linux/arm64` exact model-load candidate PASS; `linux/amd64` pending. The production lock still promotes zero architectures. `hold_native_linux_and_a1_armenian_benchmark`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |
+| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `hold_native_linux_and_a1_armenian_benchmark`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |
 | Armenian voice TTS | **HOLD / NO DEFAULT** | Natural Eastern Armenian commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 certification remain required. |
 | Expanded successor release | **READY FOR PROMOTION REVIEW** | A new owner promotion decision may occur only after every applicable gate passes. |
