@@ -17,6 +17,8 @@ from a1_voice_stt.contract import (
     identity_payload,
     load_approval,
     load_lock,
+    load_runtime_certification_receipt,
+    validate_runtime_certification_receipt,
     write_private_json,
 )
 from a1_voice_stt.errors import VoiceSTTError
@@ -45,7 +47,7 @@ def locked() -> tuple[dict, str]:
 
 def test_exact_primary_and_fallback_source_identities_are_locked():
     lock, lock_sha256 = locked()
-    assert lock_sha256 == "2d6b1da32d14bab5d4e6814635738b98d2dacff7235bc965c34779300e9659a1"
+    assert lock_sha256 == "55b40f362b42708b1f543a86ee5babf1289536b59465300511700cc75b738393"
     assert lock["provider_chain"] == [PRIMARY, FALLBACK]
     primary, fallback = lock["model_profiles"]
     assert primary["role"] == "primary"
@@ -120,6 +122,205 @@ def test_semantic_lock_rejects_source_or_runtime_drift_even_with_matching_checks
     checksum.write_text(f"{hashlib.sha256(raw).hexdigest()}  {candidate.name}\n", encoding="ascii")
     with pytest.raises(VoiceSTTError, match=code):
         load_lock(candidate, checksum)
+
+
+def _runtime_certification_receipt(lock: dict, lock_sha256: str) -> dict:
+    models = {}
+    for index, profile_id in enumerate(lock["provider_chain"]):
+        profile = next(item for item in lock["model_profiles"] if item["profile_id"] == profile_id)
+        models[profile_id] = {
+            "sha256": profile["runtime_sha256"],
+            "size": profile["runtime_size"],
+            "smoke": {
+                "detected_language": "hy",
+                "elapsed_seconds": float(index + 1),
+                "output_sha256": f"{index + 3:064x}",
+                "output_size": 512 + index,
+                "status": "PASS_MODEL_LOAD",
+            },
+        }
+    return {
+        "audio_or_transcript_emitted": False,
+        "binary": {"sha256": "1" * 64, "size": 1024},
+        "certifier_sha256": lock["runtime_certification"]["certifier_sha256"],
+        "created_at": "2026-07-18T12:00:00Z",
+        "customer_production_certified": False,
+        "host": {
+            "execution_environment": "native_linux_host",
+            "kernel_release": "6.8.0-test",
+            "os_id": "ubuntu",
+            "os_version_id": "24.04",
+            "platform": "linux/arm64",
+            "virtualization": "apple",
+        },
+        "lock_sha256": lock_sha256,
+        "models": models,
+        "production_gate_satisfied": False,
+        "quality_gate_satisfied": False,
+        "release_effect": "none",
+        "runtime": {"threads": 4, "timeout_seconds": 300},
+        "schema_version": 1,
+        "smoke_audio": {
+            "sha256": lock["runtime_certification"]["smoke_audio"]["sha256"],
+            "size": lock["runtime_certification"]["smoke_audio"]["size"],
+        },
+        "source_network_used": False,
+        "status": "PASS_NATIVE_LINUX_RUNTIME_CANDIDATE",
+    }
+
+
+def test_runtime_certification_receipt_is_exact_value_free_and_nonpromoting(tmp_path):
+    lock, lock_sha256 = locked()
+    payload = _runtime_certification_receipt(lock, lock_sha256)
+    validate_runtime_certification_receipt(payload, lock=lock, lock_sha256=lock_sha256)
+    private = tmp_path / "private"
+    private.mkdir(mode=0o700)
+    private.chmod(0o700)
+    receipt = private / "runtime.json"
+    write_private_json(receipt, payload)
+    loaded = load_runtime_certification_receipt(receipt, lock=lock, lock_sha256=lock_sha256)
+    assert loaded == payload
+    serialized = receipt.read_text(encoding="utf-8")
+    assert '"path"' not in serialized
+    assert "sample transcript" not in serialized
+    assert stat.S_IMODE(receipt.stat().st_mode) == 0o600
+
+
+@pytest.mark.parametrize(
+    ("mutate", "code"),
+    [
+        (lambda value: value.update(production_gate_satisfied=True), "runtime_certification_boundary_invalid"),
+        (lambda value: value.update(audio_or_transcript_emitted=True), "runtime_certification_boundary_invalid"),
+        (
+            lambda value: value["models"][PRIMARY].update(sha256="0" * 64),
+            "runtime_certification_model_mismatch",
+        ),
+        (
+            lambda value: value["models"][PRIMARY]["smoke"].update(output_size=2 * 1024 * 1024),
+            "runtime_certification_smoke_invalid",
+        ),
+        (
+            lambda value: value["host"].update(execution_environment="container"),
+            "runtime_certification_host_invalid",
+        ),
+    ],
+)
+def test_runtime_certification_rejects_overclaim_drift_or_unsafe_host(mutate, code):
+    lock, lock_sha256 = locked()
+    payload = _runtime_certification_receipt(lock, lock_sha256)
+    mutate(payload)
+    with pytest.raises(VoiceSTTError, match=code):
+        validate_runtime_certification_receipt(payload, lock=lock, lock_sha256=lock_sha256)
+
+
+def test_runtime_certification_receipt_rejects_world_readable_file(tmp_path):
+    lock, lock_sha256 = locked()
+    receipt = tmp_path / "runtime.json"
+    receipt.write_text(json.dumps(_runtime_certification_receipt(lock, lock_sha256)) + "\n", encoding="utf-8")
+    receipt.chmod(0o644)
+    with pytest.raises(VoiceSTTError, match="runtime_certification_receipt_permissions_invalid"):
+        load_runtime_certification_receipt(receipt, lock=lock, lock_sha256=lock_sha256)
+
+
+def test_native_linux_certification_rejects_container_marker(monkeypatch):
+    monkeypatch.setattr(voice_admin, "platform_name", lambda: "linux/arm64")
+    original_exists = Path.exists
+    monkeypatch.setattr(Path, "exists", lambda self: str(self) == "/.dockerenv" or original_exists(self))
+    with pytest.raises(VoiceSTTError, match="native_linux_host_required"):
+        voice_admin._native_linux_host_identity()
+
+
+def test_runtime_certification_command_writes_only_minimized_evidence(tmp_path, monkeypatch, capsys):
+    lock, _lock_sha256 = locked()
+    binary = tmp_path / "whisper-cli"
+    binary.write_text(
+        "#!/bin/sh\nprintf '%s\\n' 'supported audio formats: flac, mp3, ogg, wav --output-json-full --language --no-fallback --suppress-nst'\n",
+        encoding="utf-8",
+    )
+    binary.chmod(0o700)
+    primary = tmp_path / "primary.bin"
+    fallback = tmp_path / "fallback.bin"
+    primary.write_bytes(b"primary")
+    fallback.write_bytes(b"fallback")
+    primary.chmod(0o600)
+    fallback.chmod(0o600)
+    audio = tmp_path / "sample.wav"
+    audio.write_bytes(b"RIFF" + b"\x00" * 4 + b"WAVE" + b"\x00" * 2036)
+    audio.chmod(0o600)
+    output_dir = tmp_path / "evidence"
+    output_dir.mkdir(mode=0o700)
+    output_dir.chmod(0o700)
+    output = output_dir / "runtime.json"
+
+    monkeypatch.setattr(
+        voice_admin,
+        "_native_linux_host_identity",
+        lambda: {
+            "execution_environment": "native_linux_host",
+            "kernel_release": "6.8.0-test",
+            "os_id": "ubuntu",
+            "os_version_id": "24.04",
+            "platform": "linux/arm64",
+            "virtualization": "apple",
+        },
+    )
+    monkeypatch.setattr(
+        voice_admin,
+        "_model_identities",
+        lambda _lock, _primary, _fallback: {
+            profile["profile_id"]: {"sha256": profile["runtime_sha256"], "size": profile["runtime_size"]}
+            for profile in lock["model_profiles"]
+        },
+    )
+    monkeypatch.setattr(
+        voice_admin,
+        "_run_model_smoke",
+        lambda **_kwargs: {
+            "detected_language": "hy",
+            "elapsed_seconds": 1.0,
+            "output_sha256": "4" * 64,
+            "output_size": 512,
+            "status": "PASS_MODEL_LOAD",
+        },
+    )
+    original_identity = voice_admin.identity_payload
+    expected_audio = lock["runtime_certification"]["smoke_audio"]
+
+    def certification_identity(path):
+        if Path(path) == audio:
+            return {
+                "ctime_ns": 1,
+                "device": 1,
+                "inode": 1,
+                "mtime_ns": 1,
+                "path": str(audio),
+                "sha256": expected_audio["sha256"],
+                "size": expected_audio["size"],
+            }
+        return original_identity(path)
+
+    monkeypatch.setattr(voice_admin, "identity_payload", certification_identity)
+    result = voice_admin_main(
+        [
+            "certify-runtime",
+            "--binary",
+            str(binary),
+            "--primary-model",
+            str(primary),
+            "--fallback-model",
+            str(fallback),
+            "--smoke-audio",
+            str(audio),
+            "--output",
+            str(output),
+        ]
+    )
+    assert result == 0
+    receipt = json.loads(output.read_text(encoding="utf-8"))
+    assert receipt["production_gate_satisfied"] is False
+    assert receipt["quality_gate_satisfied"] is False
+    assert '"path"' not in output.read_text(encoding="utf-8")
+    assert "sample transcript" not in capsys.readouterr().out
 
 
 def _local_approval_files(tmp_path, *, platform: str = "linux/amd64", expires_days: int = 1, extra=None):

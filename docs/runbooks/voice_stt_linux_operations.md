@@ -85,6 +85,33 @@ does not certify speech quality and does not change the lock. Architecture
 evidence and A1 benchmark evidence must be reviewed and promoted through a new
 release lock before production can be enabled.
 
+Run the stronger model-load certification with the exact FLEURS WAV bound in
+the lock. The output parent must already be an owner-only mode-0700 directory,
+and the output file must not exist:
+
+```bash
+make voice-stt-runtime-certify \
+  VOICE_STT_BINARY=/opt/a1-suite/voice-stt/bin/whisper-cli \
+  VOICE_STT_PRIMARY_MODEL=/opt/a1-suite/voice-stt/models/armenian-primary-f16.bin \
+  VOICE_STT_FALLBACK_MODEL=/opt/a1-suite/voice-stt/models/ggml-large-v3.bin \
+  VOICE_STT_SMOKE_AUDIO=/var/lib/a1-suite/voice-stt/evidence/fleurs-hy-am.wav \
+  VOICE_STT_RUNTIME_RECEIPT=/var/lib/a1-suite/voice-stt/evidence/runtime-receipt.json
+```
+
+The certifier rejects containers and WSL, binds its own source hash, re-hashes
+the executable, models, and audio around execution, and stores only minimized
+identities and model-load outcomes. Revalidate a copied receipt before using
+its hash in a development descriptor:
+
+```bash
+make voice-stt-runtime-receipt-validate \
+  VOICE_STT_RUNTIME_RECEIPT=/var/lib/a1-suite/voice-stt/evidence/runtime-receipt.json
+```
+
+As of 2026-07-18, `linux/arm64` has a value-free candidate receipt and
+`linux/amd64` remains pending. Neither architecture is promoted in the release
+lock, and the quality gate remains HOLD.
+
 ## Evaluation Approval
 
 For a local, non-production evaluation on a native Linux host, create a private

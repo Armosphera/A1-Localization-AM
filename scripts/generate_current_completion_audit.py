@@ -57,6 +57,10 @@ def _sha256_file(root: Path, relative: str) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _is_sha256(value: Any) -> bool:
+    return isinstance(value, str) and len(value) == 64 and set(value) <= set("0123456789abcdef")
+
+
 def _csv(values: list[str]) -> str:
     return ", ".join(f"`{value}`" for value in values)
 
@@ -87,6 +91,7 @@ def load_state(root: Path) -> dict[str, Any]:
     armsoft = _read_yaml(root, "release/armsoft_mirror_development.yml")
     copilot = _read_yaml(root, "release/copilot_gateway_development.yml")
     linux_release = _read_yaml(root, "release/a1_suite_linux_development.yml")
+    voice_development = _read_yaml(root, "release/voice_stt_development.yml")
 
     version_path = root / "VERSION"
     _require(version_path.is_file(), "VERSION is missing")
@@ -403,6 +408,87 @@ def load_state(root: Path) -> dict[str, Any]:
         and voice_tts.get("quality_policy", {}).get("robotic_fallback_allowed") is False,
         "Armenian voice TTS selection is incomplete or over-claimed",
     )
+    voice_release_boundary = voice_development.get("release_boundary", {})
+    voice_development_status = voice_development.get("voice_stt", {})
+    voice_matrix = voice_development.get("architecture_matrix", {})
+    voice_receipts = voice_matrix.get("receipts", {})
+    arm64_receipt = voice_receipts.get("linux/arm64", {}) if isinstance(voice_receipts, dict) else {}
+    voice_quality = voice_development.get("quality_boundary", {})
+    voice_activation = voice_development.get("activation_gates", {})
+    _require(
+        voice_development.get("schema_version") == 1
+        and voice_release_boundary
+        == {
+            "base_tag": "v1.0.0",
+            "included_in_base_images": False,
+            "production_approved": False,
+            "promotion_requires_separate_signed_tuple": True,
+        }
+        and voice_development_status.get("name") == "a1_voice_stt"
+        and voice_development_status.get("status") == "partial_native_linux_runtime_candidate"
+        and voice_development_status.get("lock") == "packaging/voice_stt_linux/lock.json"
+        and voice_development_status.get("lock_sha256")
+        == _sha256_file(root, "packaging/voice_stt_linux/lock.json")
+        and voice_development_status.get("certifier") == "scripts/voice_stt_linux.py"
+        and voice_development_status.get("certifier_sha256") == _sha256_file(root, "scripts/voice_stt_linux.py")
+        and voice_development_status.get("certifier_sha256") == voice["runtime_certification"]["certifier_sha256"],
+        "Armenian voice development status is not bound to the exact lock and certifier",
+    )
+    _require(
+        voice_matrix.get("supported_platforms") == voice.get("supported_platforms") == ["linux/amd64", "linux/arm64"]
+        and voice_matrix.get("runtime_candidate_platforms") == ["linux/arm64"]
+        and voice_matrix.get("pending_platforms") == ["linux/amd64"]
+        and voice_matrix.get("matrix_complete") is False
+        and voice_matrix.get("production_certified") is False
+        and voice_matrix.get("quality_certified") is False
+        and voice_matrix.get("value_free_private_evidence_present") is True
+        and set(voice_receipts) == {"linux/arm64"}
+        and set(arm64_receipt)
+        == {
+            "binary_sha256",
+            "binary_size",
+            "model_load_smokes",
+            "private_receipt_committed",
+            "production_gate_satisfied",
+            "quality_gate_satisfied",
+            "receipt_sha256",
+            "status",
+            "value_free",
+        }
+        and arm64_receipt.get("status") == "PASS_NATIVE_LINUX_RUNTIME_CANDIDATE"
+        and _is_sha256(arm64_receipt.get("receipt_sha256"))
+        and _is_sha256(arm64_receipt.get("binary_sha256"))
+        and isinstance(arm64_receipt.get("binary_size"), int)
+        and not isinstance(arm64_receipt.get("binary_size"), bool)
+        and arm64_receipt.get("binary_size", 0) > 0
+        and arm64_receipt.get("model_load_smokes") == len(voice.get("provider_chain", []))
+        and arm64_receipt.get("value_free") is True
+        and arm64_receipt.get("private_receipt_committed") is False
+        and arm64_receipt.get("production_gate_satisfied") is False
+        and arm64_receipt.get("quality_gate_satisfied") is False
+        and voice.get("architecture_certifications") == []
+        and voice.get("customer_production_enabled") is False,
+        "Armenian voice native-Linux candidate matrix is incomplete or over-claimed",
+    )
+    _require(
+        voice_quality
+        == {
+            "armenian_release_blocking": True,
+            "public_read_speech_gate_satisfied": False,
+            "consented_business_corpus_status": "required_not_versioned",
+            "automatic_promotion_allowed": False,
+        }
+        and voice_activation
+        == {
+            "native_linux_amd64_runtime": "required",
+            "native_linux_arm64_runtime": "development_candidate_pass",
+            "armenian_business_corpus_quality": "required",
+            "owner_deployment_approval": "required",
+            "customer_production_enabled": False,
+            "all_currently_satisfied": False,
+        },
+        "Armenian voice quality or activation boundary is incomplete or over-claimed",
+    )
 
     production_evidence = distribution.get("production_evidence")
     _require(isinstance(production_evidence, dict), "distribution production evidence policy is missing")
@@ -472,6 +558,7 @@ def load_state(root: Path) -> dict[str, Any]:
         "version": version,
         "voice": voice,
         "voice_benchmark": voice_benchmark,
+        "voice_development": voice_development,
         "voice_tts": voice_tts,
     }
 
@@ -608,9 +695,9 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         ),
         (
             "Armenian voice STT",
-            "IMPLEMENTED RELEASE LOCK AND PUBLIC BENCHMARK HARNESS",
-            f"Primary/fallback are pinned; production status is `{state['voice']['release_status']}`. The exact FLEURS Armenian read-speech contract is reproducible comparison evidence only; the consented A1 business corpus is `{state['voice_benchmark']['business_corpus_gate']['status']}` and cannot be replaced by public speech.",
-            "`packaging/voice_stt_linux/lock.json`, `data/governance/armenian_voice_stt_benchmark_v1.json`, `docs/armenian_voice_stt_selection.md`",
+            "PARTIAL NATIVE-LINUX RUNTIME CANDIDATE / QUALITY HOLD",
+            f"Primary/fallback are pinned; `linux/arm64` passed exact model-load candidate certification and `linux/amd64` remains pending. The production lock still has zero promoted architecture certifications and status `{state['voice']['release_status']}`. The exact FLEURS Armenian read-speech contract is comparison evidence only; the consented A1 business corpus is `{state['voice_benchmark']['business_corpus_gate']['status']}` and cannot be replaced by public speech.",
+            "`release/voice_stt_development.yml`, `packaging/voice_stt_linux/lock.json`, `data/governance/armenian_voice_stt_benchmark_v1.json`, `docs/armenian_voice_stt_selection.md`",
         ),
         (
             "Armenian voice TTS",
@@ -725,6 +812,7 @@ def render_completion_audit(state: dict[str, Any]) -> str:
         f"| ARLIS H3 pre-review unique codes / pending decisions | {state['coa_h3_pre_review']['unique_account_code_count']:,} / {state['coa_h3_pre_review']['pending_h3_decision_count']:,} |",
         f"| ARLIS H3 workbook P0 / P1 / P2 / P3 | {state['coa_h3_pre_review']['review_tier_counts']['P0']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P1']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P2']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P3']:,} |",
         f"| Exact translation graph SHA-256 | `{state['coverage']['graph_sha256']}` |",
+        f"| Armenian voice native-Linux runtime candidates | {len(state['voice_development']['architecture_matrix']['runtime_candidate_platforms'])} / {len(state['voice_development']['architecture_matrix']['supported_platforms'])} |",
         "",
         "## Requirement status",
         "",
@@ -814,7 +902,7 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Ameriabank live feed | **ONBOARDING HOLD** | Bank agreement, exact API/sandbox, IP allowlist, tie-out, and secret store. |",
             "| Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |",
             "| Community Copilot / legal RAG | **OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix passes; production corpus, evaluations, H2, customer policy, and signed provider tuple remain required. |",
-            f"| Armenian voice STT | **HOLD** | `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or native Linux matrix. |",
+            f"| Armenian voice STT | **HOLD** | `linux/arm64` exact model-load candidate PASS; `linux/amd64` pending. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",
             "| Armenian voice TTS | **HOLD / NO DEFAULT** | Natural Eastern Armenian commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 certification remain required. |",
             f"| Expanded successor release | **{state['current_status']}** | A new owner promotion decision may occur only after every applicable gate passes. |",
         ]
@@ -852,7 +940,8 @@ def render_handoff(state: dict[str, Any]) -> str:
             f"- Full {state['coa_h3_pre_review']['pending_h3_decision_count']:,}-row ARLIS COA finance review over the ready packet, including "
             f"confirmation of {state['coa_h3_pre_review']['source_correction_count']} source-corroborated changes, "
             f"{state['coa_candidate']['review_item_count']} exact source-anomaly dispositions, and schema-v2 signed seed promotion.",
-            "- Customer-bound native Linux/ODBC evidence and signed tuples for Armsoft mirror and voice STT; the generic value-free Armsoft matrix already passes both supported architectures.",
+            "- Customer-bound native Linux/ODBC evidence and a signed tuple for the Armsoft mirror; the generic value-free Armsoft matrix already passes both supported architectures.",
+            "- Voice STT `linux/amd64` runtime certification, consented Armenian business-language quality certification, and a signed deployment tuple; `linux/arm64` currently passes only the non-promoting model-load candidate gate.",
             "- Natural Eastern Armenian TTS has no production default; commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and dual-architecture Linux evidence remain mandatory.",
             "- Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.",
             "- Ameriabank agreement/sandbox controls and Telegram/WhatsApp registration/activation evidence.",

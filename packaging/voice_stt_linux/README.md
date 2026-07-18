@@ -41,3 +41,17 @@ storage, runs without a shell or network service, captures bounded engine
 output, deletes all temporary audio/output, and prints transcript text only.
 Value-free audit events contain provider ID, success/failure, and fallback use,
 never audio, transcript, file path, or command content.
+
+## Current certification state
+
+The exact `linux/arm64` tuple has passed the native model-load candidate gate:
+both pinned models loaded and transcribed the exact hash-bound Armenian FLEURS
+smoke sample. The minimized private receipt is bound by SHA-256 in
+`release/voice_stt_development.yml`; no audio, transcript, path, or customer
+value is committed.
+
+This is deliberately not a production or quality certification. The
+`linux/amd64` candidate, consented Armenian business/ERP corpus, acceptance
+thresholds, and owner deployment approval remain mandatory. The lock therefore
+keeps `architecture_certifications` empty and
+`customer_production_enabled: false`.

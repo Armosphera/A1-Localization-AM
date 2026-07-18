@@ -199,6 +199,25 @@ def validate_lock(lock: dict[str, Any]) -> None:
         "WHISPER_FFMPEG": False,
     }:
         raise VoiceSTTError("runtime_build_contract_invalid")
+    runtime_certification = lock.get("runtime_certification")
+    if not isinstance(runtime_certification, dict):
+        raise VoiceSTTError("runtime_certification_contract_invalid")
+    require_exact_keys(
+        runtime_certification,
+        ("certifier_sha256", "receipt_schema_version", "smoke_audio"),
+        code="runtime_certification_contract_invalid",
+    )
+    _sha(runtime_certification.get("certifier_sha256"), code="runtime_certification_contract_invalid")
+    if runtime_certification.get("receipt_schema_version") != 1:
+        raise VoiceSTTError("runtime_certification_contract_invalid")
+    smoke_audio = runtime_certification.get("smoke_audio")
+    if smoke_audio != {
+        "corpus_id": "google-fleurs-hy-am-dev-70bb2e84",
+        "license": "CC-BY-4.0",
+        "sha256": "80fc7d9d1b4888e892c895c759ca3c1e741bf5a4fe174a03df67789dc1b0387b",
+        "size": 376378,
+    }:
+        raise VoiceSTTError("runtime_certification_contract_invalid")
 
     profiles = lock.get("model_profiles")
     chain = lock.get("provider_chain")
@@ -576,3 +595,155 @@ def write_private_json(path: Path, payload: dict[str, Any]) -> None:
 def require_exact_keys(value: dict[str, Any], keys: Iterable[str], *, code: str) -> None:
     if set(value) != set(keys):
         raise VoiceSTTError(code)
+
+
+def _bounded_text(value: Any, *, code: str, maximum: int = 256) -> str:
+    if not isinstance(value, str) or not value or len(value) > maximum or any(character in value for character in "\r\n\x00"):
+        raise VoiceSTTError(code)
+    return value
+
+
+def _positive_number(value: Any, *, code: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or float(value) <= 0:
+        raise VoiceSTTError(code)
+    return float(value)
+
+
+def validate_runtime_certification_receipt(
+    receipt: dict[str, Any],
+    *,
+    lock: dict[str, Any],
+    lock_sha256: str,
+) -> None:
+    """Validate value-free native-Linux model-load evidence without promoting it."""
+
+    require_exact_keys(
+        receipt,
+        (
+            "audio_or_transcript_emitted",
+            "binary",
+            "certifier_sha256",
+            "created_at",
+            "customer_production_certified",
+            "host",
+            "lock_sha256",
+            "models",
+            "production_gate_satisfied",
+            "quality_gate_satisfied",
+            "release_effect",
+            "runtime",
+            "schema_version",
+            "smoke_audio",
+            "source_network_used",
+            "status",
+        ),
+        code="runtime_certification_fields_invalid",
+    )
+    if (
+        receipt.get("schema_version") != SCHEMA_VERSION
+        or receipt.get("lock_sha256") != lock_sha256
+        or receipt.get("certifier_sha256") != lock["runtime_certification"]["certifier_sha256"]
+        or receipt.get("status") != "PASS_NATIVE_LINUX_RUNTIME_CANDIDATE"
+        or receipt.get("release_effect") != "none"
+        or receipt.get("audio_or_transcript_emitted") is not False
+        or receipt.get("customer_production_certified") is not False
+        or receipt.get("production_gate_satisfied") is not False
+        or receipt.get("quality_gate_satisfied") is not False
+        or receipt.get("source_network_used") is not False
+    ):
+        raise VoiceSTTError("runtime_certification_boundary_invalid")
+
+    created = parse_utc(receipt.get("created_at"), code="runtime_certification_timestamp_invalid")
+    canonical_created = created.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    if receipt.get("created_at") != canonical_created:
+        raise VoiceSTTError("runtime_certification_timestamp_invalid")
+
+    host = receipt.get("host")
+    if not isinstance(host, dict):
+        raise VoiceSTTError("runtime_certification_host_invalid")
+    require_exact_keys(
+        host,
+        ("execution_environment", "kernel_release", "os_id", "os_version_id", "platform", "virtualization"),
+        code="runtime_certification_host_invalid",
+    )
+    if host.get("execution_environment") != "native_linux_host" or host.get("platform") not in lock["supported_platforms"]:
+        raise VoiceSTTError("runtime_certification_host_invalid")
+    for field in ("kernel_release", "os_id", "os_version_id", "platform", "virtualization"):
+        _bounded_text(host.get(field), code="runtime_certification_host_invalid")
+
+    binary = receipt.get("binary")
+    if not isinstance(binary, dict):
+        raise VoiceSTTError("runtime_certification_binary_invalid")
+    require_exact_keys(binary, ("sha256", "size"), code="runtime_certification_binary_invalid")
+    _sha(binary.get("sha256"), code="runtime_certification_binary_invalid")
+    _positive_int(binary.get("size"), code="runtime_certification_binary_invalid")
+
+    smoke_audio = receipt.get("smoke_audio")
+    if not isinstance(smoke_audio, dict):
+        raise VoiceSTTError("runtime_certification_audio_invalid")
+    require_exact_keys(smoke_audio, ("sha256", "size"), code="runtime_certification_audio_invalid")
+    _sha(smoke_audio.get("sha256"), code="runtime_certification_audio_invalid")
+    audio_size = _positive_int(smoke_audio.get("size"), code="runtime_certification_audio_invalid")
+    controls = lock["runtime_controls"]
+    expected_audio = lock["runtime_certification"]["smoke_audio"]
+    if (
+        (smoke_audio.get("sha256"), audio_size) != (expected_audio["sha256"], expected_audio["size"])
+        or not controls["min_audio_bytes"] <= audio_size <= controls["max_audio_bytes"]
+    ):
+        raise VoiceSTTError("runtime_certification_audio_invalid")
+
+    runtime = receipt.get("runtime")
+    if not isinstance(runtime, dict):
+        raise VoiceSTTError("runtime_certification_runtime_invalid")
+    require_exact_keys(runtime, ("threads", "timeout_seconds"), code="runtime_certification_runtime_invalid")
+    threads = _positive_int(runtime.get("threads"), code="runtime_certification_runtime_invalid")
+    timeout_seconds = _positive_int(runtime.get("timeout_seconds"), code="runtime_certification_runtime_invalid")
+    if threads > 64 or not 30 <= timeout_seconds <= 900:
+        raise VoiceSTTError("runtime_certification_runtime_invalid")
+
+    models = receipt.get("models")
+    if not isinstance(models, dict) or list(models) != lock["provider_chain"]:
+        raise VoiceSTTError("runtime_certification_models_invalid")
+    profiles = profile_map(lock)
+    for profile_id in lock["provider_chain"]:
+        model = models.get(profile_id)
+        if not isinstance(model, dict):
+            raise VoiceSTTError("runtime_certification_model_invalid")
+        require_exact_keys(model, ("sha256", "size", "smoke"), code="runtime_certification_model_invalid")
+        profile = profiles[profile_id]
+        if (model.get("sha256"), model.get("size")) != (profile["runtime_sha256"], profile["runtime_size"]):
+            raise VoiceSTTError("runtime_certification_model_mismatch")
+        smoke = model.get("smoke")
+        if not isinstance(smoke, dict):
+            raise VoiceSTTError("runtime_certification_smoke_invalid")
+        require_exact_keys(
+            smoke,
+            ("detected_language", "elapsed_seconds", "output_sha256", "output_size", "status"),
+            code="runtime_certification_smoke_invalid",
+        )
+        if smoke.get("status") != "PASS_MODEL_LOAD" or smoke.get("detected_language") not in controls[
+            "allowed_result_languages"
+        ]:
+            raise VoiceSTTError("runtime_certification_smoke_invalid")
+        elapsed = _positive_number(smoke.get("elapsed_seconds"), code="runtime_certification_smoke_invalid")
+        output_size = _positive_int(smoke.get("output_size"), code="runtime_certification_smoke_invalid")
+        _sha(smoke.get("output_sha256"), code="runtime_certification_smoke_invalid")
+        if elapsed > timeout_seconds or output_size > controls["max_output_bytes"]:
+            raise VoiceSTTError("runtime_certification_smoke_invalid")
+
+
+def load_runtime_certification_receipt(
+    receipt_path: Path,
+    *,
+    lock: dict[str, Any],
+    lock_sha256: str,
+) -> dict[str, Any]:
+    metadata = _regular_file(receipt_path, code="runtime_certification_receipt_unreadable")
+    if metadata.st_uid not in {0, os.geteuid()} or stat.S_IMODE(metadata.st_mode) & 0o077:
+        raise VoiceSTTError("runtime_certification_receipt_permissions_invalid")
+    receipt = parse_json_object(
+        _read_bounded(receipt_path, code="runtime_certification_receipt_unreadable"),
+        code="runtime_certification_receipt_invalid",
+    )
+    validate_runtime_certification_receipt(receipt, lock=lock, lock_sha256=lock_sha256)
+    return receipt

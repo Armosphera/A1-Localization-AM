@@ -58,8 +58,10 @@ because its version is newer.
 
 Production remains fail-closed until all of these exist:
 
-1. Native `linux/amd64` binary and model-tuple evidence.
-2. Native `linux/arm64` binary and model-tuple evidence.
+1. Native `linux/amd64` binary and model-tuple evidence. This remains pending.
+2. Native `linux/arm64` binary and model-tuple evidence. The exact tuple passed
+   the non-promoting model-load candidate gate on 2026-07-18; its value-free
+   receipt hash is bound in `release/voice_stt_development.yml`.
 3. A versioned A1 Armenian business-audio corpus with consent and retention
    rules, including domain terms, names, dates, quantities, money, and mixed
    Armenian/Russian/English samples.
@@ -73,6 +75,10 @@ The checksummed public benchmark contract is
 CC-BY-4.0 FLEURS `hy_am` development split for reproducible cross-domain
 read-speech comparison. Passing it cannot replace the consented A1 business
 corpus, native Linux matrix, or owner approval.
+
+The arm64 result proves runtime compatibility only. It does not override the
+current public benchmark HOLD, satisfy Armenian business-language quality, or
+authorize a customer deployment.
 
 ## Continuous Tool Review
 
