@@ -45,7 +45,7 @@ def locked() -> tuple[dict, str]:
 
 def test_exact_primary_and_fallback_source_identities_are_locked():
     lock, lock_sha256 = locked()
-    assert lock_sha256 == "dd097e0b0967aaecd5e2028c8bd92443277b58f96fe8fd5703c6f23209845630"
+    assert lock_sha256 == "2d6b1da32d14bab5d4e6814635738b98d2dacff7235bc965c34779300e9659a1"
     assert lock["provider_chain"] == [PRIMARY, FALLBACK]
     primary, fallback = lock["model_profiles"]
     assert primary["role"] == "primary"
@@ -388,26 +388,26 @@ def _runner_for_chain(tmp_path: Path, outcomes: dict[str, TranscriptionResult | 
     return runner, calls
 
 
-def test_runner_uses_fallback_only_after_primary_failure(tmp_path):
+def test_explicit_armenian_uses_fallback_only_after_primary_failure(tmp_path):
     media = tmp_path / "voice.ogg"
     media.write_bytes(_ogg_bytes())
     fallback = TranscriptionResult("Оплатить счет", FALLBACK, "ru", 0.8)
     runner, calls = _runner_for_chain(tmp_path, {PRIMARY: "transcript_confidence_low", FALLBACK: fallback})
-    assert runner.transcribe(media) == fallback
+    assert runner.transcribe(media, language_hint="hy") == fallback
     assert calls == [PRIMARY, FALLBACK]
 
 
-def test_runner_does_not_duplicate_successful_primary_inference(tmp_path):
+def test_explicit_armenian_does_not_duplicate_successful_primary_inference(tmp_path):
     media = tmp_path / "voice.ogg"
     media.write_bytes(_ogg_bytes())
     primary = TranscriptionResult("Վճարել հաշիվը", PRIMARY, "hy", 0.8)
     runner, calls = _runner_for_chain(tmp_path, {PRIMARY: primary, FALLBACK: "must_not_run"})
-    assert runner.transcribe(media) == primary
+    assert runner.transcribe(media, language_hint="hy") == primary
     assert calls == [PRIMARY]
 
 
-@pytest.mark.parametrize("language_hint", ["ru", "en"])
-def test_known_non_armenian_language_routes_directly_to_multilingual_fallback(tmp_path, language_hint):
+@pytest.mark.parametrize("language_hint", ["auto", "ru", "ar", "en"])
+def test_auto_or_known_non_armenian_language_routes_directly_to_multilingual_fallback(tmp_path, language_hint):
     media = tmp_path / "voice.ogg"
     media.write_bytes(_ogg_bytes())
     fallback = TranscriptionResult("Fallback transcript", FALLBACK, language_hint, 0.8)
@@ -416,7 +416,7 @@ def test_known_non_armenian_language_routes_directly_to_multilingual_fallback(tm
     assert calls == [FALLBACK]
 
 
-@pytest.mark.parametrize("language_hint", ["ru", "en"])
+@pytest.mark.parametrize("language_hint", ["ru", "ar", "en"])
 def test_known_non_armenian_language_constrains_fallback_decoder(tmp_path, language_hint):
     media = tmp_path / "voice.ogg"
     media.write_bytes(_ogg_bytes())

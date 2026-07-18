@@ -303,7 +303,7 @@ def validate_lock(lock: dict[str, Any]) -> None:
         ".wav": ".wav",
     }:
         raise VoiceSTTError("audio_extension_aliases_invalid")
-    if controls.get("allowed_result_languages") != ["hy", "ru", "en"]:
+    if controls.get("allowed_result_languages") != ["hy", "ru", "ar", "en"]:
         raise VoiceSTTError("result_languages_invalid")
 
     platforms = lock.get("supported_platforms")

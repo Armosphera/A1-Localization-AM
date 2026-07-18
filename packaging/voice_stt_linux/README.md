@@ -10,8 +10,12 @@ The ordered model chain is:
    `Chillarmo/whisper-large-v3-turbo-armenian` at snapshot
    `44df5fa4c1f349ac68505fb17dc1933cfc465180`, converted to GGML with the
    exact upstream converter; then
-2. the exact MIT multilingual `ggml-large-v3.bin` fallback for low-confidence,
+2. the exact MIT multilingual `ggml-large-v3.bin` fallback for auto-detected,
    non-Armenian, mixed-language, or failed primary output.
+
+The Armenian fine-tune is invoked only for an explicit `hy` request because it
+can Armenianize speech in other languages. `auto`, `ru`, `ar`, and `en` route
+directly to the multilingual model.
 
 Both models run through statically built `whisper.cpp` 1.8.6. Runtime drift is
 not allowed: a newer host `whisper-cli` is not a substitute. The primary GGML

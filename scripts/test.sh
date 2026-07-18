@@ -4,7 +4,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "${ROOT_DIR}"
 
-export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${ROOT_DIR}/connectors/a1_bank_readonly:${ROOT_DIR}/services/a1_voice_stt:${ROOT_DIR}/services/a1_copilot_gateway:${PYTHONPATH:-}"
+export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${ROOT_DIR}/connectors/a1_bank_readonly:${ROOT_DIR}/services/a1_voice_stt:${ROOT_DIR}/services/a1_voice_tts:${ROOT_DIR}/services/a1_copilot_gateway:${PYTHONPATH:-}"
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 
 echo "[A1] Running v1.0 RC1 release-candidate, v0.9 runtime/UAT, v0.8 install-harness, v0.7 workbench, v0.6 governance/MCP-security, v0.5 staging validation tests"
@@ -84,6 +84,7 @@ python3 -m py_compile \
   scripts/run_copilot_linux_certification.py \
   scripts/validate_copilot_linux.py \
   scripts/voice_stt_linux.py \
+  scripts/validate_voice_tts_selection.py \
   scripts/release_time.py \
   scripts/operator/capture_backup_drill.py \
   scripts/operator/capture_restore_drill.py \
@@ -97,6 +98,7 @@ python3 -m py_compile \
   libs/a1_legacy_discovery/a1_legacy_discovery/*.py \
   connectors/a1_bank_readonly/a1_bank_readonly/*.py \
   services/a1_voice_stt/a1_voice_stt/*.py \
+  services/a1_voice_tts/a1_voice_tts/*.py \
   services/a1_copilot_gateway/a1_copilot_gateway/*.py >/dev/null
 echo "[A1] Python syntax OK"
 
@@ -111,6 +113,9 @@ echo "[A1] Current completion, parity, gate, and handoff surfaces are synchroniz
 
 python3 scripts/voice_stt_linux.py validate >/tmp/a1_voice_stt_validate.log
 echo "[A1] Exact Armenian-primary and Whisper large-v3 fallback lock OK"
+
+python3 scripts/validate_voice_tts_selection.py >/tmp/a1_voice_tts_validate.log
+echo "[A1] Armenian-release-blocking TTS quality and commercial-rights selection OK"
 
 python3 scripts/validate_copilot_linux.py >/tmp/a1_copilot_linux_validate.log
 echo "[A1] Copilot model-off native-Linux launcher and matrix lock OK"
@@ -321,7 +326,8 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_bank_api_onboarding.py \
     tests/test_cashflow_bank_xml.py \
     tests/test_cashflow_template_parser.py \
-    tests/test_voice_stt_linux.py
+    tests/test_voice_stt_linux.py \
+    tests/test_voice_tts_selection.py
 elif python3 -m pytest --version >/dev/null 2>&1; then
   python3 -m pytest -q \
     tests/test_extract_arlis_coa.py \
@@ -387,7 +393,8 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_bank_api_onboarding.py \
     tests/test_cashflow_bank_xml.py \
     tests/test_cashflow_template_parser.py \
-    tests/test_voice_stt_linux.py
+    tests/test_voice_stt_linux.py \
+    tests/test_voice_tts_selection.py
 else
   echo "pytest not available; CLI smoke tests passed"
 fi

@@ -1,11 +1,13 @@
 # Voice-to-Voice Integration — Codex Handoff v0.2
 
-**Status:** owner-commissioned implementation handoff, 2026-07-18. Supersedes
+**Status:** owner-commissioned implementation handoff, corrected 2026-07-18.
+Supersedes
 the design in `VOICE_CONVERSATION_MODE_V0_1.md` where they differ. Target:
 **minimum-latency spoken conversation with A1** in **Armenian, Russian,
 Arabic, and English**, fully local by default. Owner GO already given for
 this workstream; new UI strings fall under the 2026-07-18 blanket review
-approval.
+approval. This document is a build plan, not evidence that a voice engine is
+production-certified.
 
 ## 1. Research: how newo.ai does it (and what transfers)
 
@@ -44,7 +46,7 @@ engines are explicitly a non-default, owner-opt-in mode only.
 | Stage | hy | ru | ar | en | Engine decision |
 |---|---|---|---|---|---|
 | STT | **Chillarmo turbo (CT2, shipped)** | large-v3 | large-v3 | large-v3 | Both models live in the existing `stt` container; **router required** — the Armenian fine-tune force-outputs Armenian, so it must serve ONLY `hy` (verified in session: it Armenianizes English audio). `lang=hy` → turbo; anything else/auto → base large-v3 (already local, strong ru/ar/en). RAM ≈ 0.8 GB + 1.6 GB int8. |
-| TTS | **MMS-TTS `hye`** | MMS `rus` | MMS `ara` | MMS `eng` | Meta MMS per-language models: small (~100–200 MB each), CPU-real-time, permissive license, consistent family across all four. **XTTS-v2** optional later for branded/cloned voice on ru/ar/en (no hy) — not v1. |
+| TTS | **Licensed high-quality Armenian neural provider**; Edmon SpeechT5 is a local evaluation candidate | Chatterbox Multilingual V3 candidate | Chatterbox Multilingual V3 candidate | Chatterbox Multilingual V3 candidate | A single commercial default is intentionally not selected yet. Armenian naturalness is a release gate. Meta MMS is forbidden for the sellable distribution because its weights are CC-BY-NC-4.0. Edmon's MIT Armenian SpeechT5 checkpoint is useful for local evaluation but its own card excludes a production SLA without quality and latency benchmarking. Chatterbox is MIT and covers ru/ar/en, not Armenian. A licensed on-prem engine may replace these candidates only through the exact lock, rights, and listening-test gates. |
 | LLM | armenian-cfo / qwen via local Ollama (exists) | same | same (verify ar quality; fallback qwen) | same | Streamed tokens; system prompt = channel policy v1.2.1. |
 | Language pick | STT autodetect per utterance + sticky per session; user override in UI. TTS voice follows the ANSWER language. |
 
@@ -58,7 +60,7 @@ Browser/Telegram mic ──WebSocket duplex──> a1_voice_gateway (new service
      │                                        │ final text → agent turn (policy v1.2.1,
  audio chunks (sentence-sized) <──────────────┤   FX/report/grounding routes unchanged)
                                               │ LLM stream → sentence splitter
-                                              └─> tts container (per-lang MMS) → chunks
+                                              └─> tts provider (quality/rights locked) → chunks
 ```
 
 - **`a1_voice_gateway`** (new, `services/a1_voice_gateway/`): stdlib-first
@@ -67,9 +69,11 @@ Browser/Telegram mic ──WebSocket duplex──> a1_voice_gateway (new service
 - **`stt` container** (exists): add the dual-model router + a
   `/transcribe_stream` chunked mode (rolling 1–2 s windows, emit partials,
   finalize on endpoint). Keep the plain `/transcribe` for dictation.
-- **`tts` container** (new, mirror of stt): `/speak?lang=hy` → wav/opus
-  chunks, sentence-in/audio-out streaming; models in a `tts-models` volume
-  seeded like STT (`seed_model.sh` pattern).
+- **`tts` provider** (new, mirror of stt): `/speak?lang=hy` → wav/opus
+  chunks, sentence-in/audio-out streaming. The provider is disabled until its
+  exact artifacts, dependencies, commercial rights, Eastern Armenian listening
+  score, finance-term pronunciation, and latency are approved. The open Edmon
+  checkpoint is an evaluation candidate, not a production default.
 - **Client** (`a1_suite_voice` addon): push-to-talk v1 (hold shortcut/mic),
   Web Audio playback with cancel-on-speech, listening/speaking indicator
   (never a hidden hot mic), per-user enable toggle.
@@ -94,10 +98,14 @@ turn will exceed ~1.5 s, and never for governed numbers.
 
 ## 4. Build gates for codex (G1–G7, each fail-closed)
 
-- **G1 — TTS sidecar**: `services/a1_tts` container (digest-pinned, unprivileged,
-  in-memory, loopback/compose-net only) serving MMS hye/rus/ara/eng.
-  *Gate:* `/speak` returns intelligible wav in all four; FAKE-mode host tests;
-  image+volume pattern identical to stt.
+- **G1 — TTS provider contract**: `services/a1_voice_tts` (digest-pinned,
+  unprivileged, in-memory, loopback/compose-net only). It may route different
+  exact providers by language, but Armenian must use the highest-scoring
+  commercially usable Eastern Armenian engine. *Gate:* `/speak` returns natural
+  speech in all four languages; Armenian passes owner/native listening and
+  finance-term pronunciation tests; rights and hashes are bound; FAKE-mode host
+  tests never satisfy the quality gate. CC-BY-NC and research-only weights are
+  mechanically ineligible for commercial or default status.
 - **G2 — STT router + streaming**: dual-model routing (hy→turbo, else large-v3),
   `/transcribe_stream` partials. *Gate:* hy AND ar/ru/en clips route correctly
   (the session-verified Armenianization bug cannot recur); partial-then-final
@@ -111,8 +119,10 @@ turn will exceed ~1.5 s, and never for governed numbers.
 - **G5 — Latency certification**: automated harness measures the budget table
   on the dev host. *Gate:* ≤2.0 s p50 / ≤3.0 s p95 first-audio across 20 mixed-
   language turns; numbers recorded as evidence, not claimed.
-- **G6 — Telegram voice replies** via the launcher. *Gate:* voice note in →
-  voice note out, all four languages, policy provenance retained.
+- **G6 — Telegram voice replies** via a separately certified channel launcher.
+  The current branch does not contain that provider runtime. *Gate:* voice note
+  in → voice note out, all four languages, policy provenance retained; this gate
+  remains blocked until the launcher dependency is integrated and certified.
 - **G7 — Packaging**: tts service + volumes in compose and release media;
   fresh-host bring-up with no manual model step; H2 strings via blanket
   approval; runbook.
@@ -122,13 +132,28 @@ STT container, channel policy/prompt, launcher outbox, seed_model pattern.
 
 ## 5. Owner inputs still open
 
-1. **GO to download TTS weights**: 4 × MMS models (~0.5–0.8 GB total) from
-   Hugging Face (facebook/mms-tts-hye, -rus, -ara, -eng).
+1. **Armenian TTS production choice:** benchmark the exact Edmon SpeechT5
+   candidate locally and request commercial/on-prem terms for stronger Armenian
+   providers. No model becomes the default until rights and naturalness pass.
 2. Arabic answer-quality check on the local LLM (if weak, answers in ar may
    route to qwen model — codex to benchmark, owner to accept voice).
-3. Later, optional: branded voice via XTTS (ru/ar/en only) — separate GO.
+3. Later, optional branded voice is a separate rights, consent, privacy, and
+   quality decision.
 
-## 6. Explicitly out of scope for v1
+## 6. Commercial and quality correction
+
+The original handoff incorrectly described Meta MMS-TTS as permissively
+licensed. Its published model card is CC-BY-NC-4.0, so A1 must not ship it in a
+commercial product. It is recorded as rejected, not as a fallback. Boson Higgs
+TTS 3 reports broad Armenian support but its public weights are also
+research/noncommercial; it may be evaluated only after a separate commercial
+license. Robotic synthesis is not an acceptable Armenian product fallback.
+
+The machine-readable candidate and rejection policy lives in
+`packaging/voice_tts_linux/selection.json`. Weekly discovery may propose a new
+candidate but cannot download, activate, or replace a lock automatically.
+
+## 7. Explicitly out of scope for v1
 
 Telephony/SIP (newo's core channel) — A1 v1 is web + Telegram; hosted voice
 APIs (Deepgram/ElevenLabs/Cartesia/Gemini Live) — benchmark references only,

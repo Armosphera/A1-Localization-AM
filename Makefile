@@ -339,6 +339,13 @@ voice-stt-test:
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_voice_stt \
 		$(PYTHON) -m pytest -q tests/test_voice_stt_linux.py
 
+voice-tts-validate:
+	PYTHONPATH=services/a1_voice_tts $(PYTHON) scripts/validate_voice_tts_selection.py
+
+voice-tts-test:
+	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_voice_tts \
+		$(PYTHON) -m pytest -q tests/test_voice_tts_selection.py
+
 copilot-test:
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_copilot_gateway \
 		$(PYTHON) -m pytest -q tests/test_copilot_gateway.py

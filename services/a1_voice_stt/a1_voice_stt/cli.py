@@ -20,7 +20,7 @@ def parser() -> argparse.ArgumentParser:
         choices=("customer-production", "local-evaluation"),
         default="customer-production",
     )
-    value.add_argument("--language-hint", choices=("auto", "hy", "ru", "en"), default="auto")
+    value.add_argument("--language-hint", choices=("auto", "hy", "ru", "ar", "en"), default="auto")
     value.add_argument("media", type=Path)
     return value
 

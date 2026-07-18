@@ -298,10 +298,10 @@ class VoiceRunner:
         return _parse_result(output_json, profile=profile, controls=controls)
 
     def transcribe(self, media_path: Path, *, language_hint: str = "auto") -> TranscriptionResult:
-        if language_hint not in {"auto", "hy", "ru", "en"}:
+        if language_hint not in {"auto", "hy", "ru", "ar", "en"}:
             raise VoiceSTTError("language_hint_invalid")
         profiles = profile_map(self.lock)
-        provider_chain = self.lock["provider_chain"] if language_hint in {"auto", "hy"} else self.lock["provider_chain"][1:]
+        provider_chain = self.lock["provider_chain"] if language_hint == "hy" else self.lock["provider_chain"][1:]
         failures: list[str] = []
         try:
             with tempfile.TemporaryDirectory(prefix="a1-voice-stt-") as temporary:
@@ -320,7 +320,7 @@ class VoiceRunner:
                     profile = profiles[profile_id]
                     decode_language = (
                         language_hint
-                        if profile["role"] == "fallback" and language_hint in {"ru", "en"}
+                        if profile["role"] == "fallback" and language_hint in {"ru", "ar", "en"}
                         else profile["language"]
                     )
                     profile_dir = workdir / f"provider-{index}"

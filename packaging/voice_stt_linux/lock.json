@@ -143,6 +143,7 @@
     "allowed_result_languages": [
       "hy",
       "ru",
+      "ar",
       "en"
     ],
     "extension_aliases": {
