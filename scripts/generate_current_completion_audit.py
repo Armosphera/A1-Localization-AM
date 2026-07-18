@@ -374,6 +374,7 @@ def load_state(root: Path) -> dict[str, Any]:
             "host_tls_proxy_required": True,
             "host_egress_firewall_required": True,
             "docker_secret_files_required": True,
+            "docker_secret_reader_group_required": True,
             "container_roots_read_only": True,
             "external_integrations_enabled": False,
         },
