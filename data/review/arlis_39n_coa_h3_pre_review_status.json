@@ -9,7 +9,7 @@
   "candidate_csv_sha256": "aa6ec2ce69c0b35fc145de5b1a1468fb989e6b5c468f453167582de12ed4ed86",
   "packet_builder_sha256": "35756a4debe937cc0abafdf075cd1480caba84111eb5fb3a981dc6b95d5710cc",
   "review_workbook_tool_sha256": "d936a2793ae6b599bdd466c96962a266b281611791e98a75cd493b46a45681d8",
-  "promotion_validator_sha256": "4cf332f081b33e82c2ccbc40ed26e8d5e0b95ec8a8305daa17b8905a77043995",
+  "promotion_validator_sha256": "b8bcd576f21e1be2b1989c2811b2b60e017b72743f3d7cdca473f9820fad92c9",
   "signoff_template_sha256": "d86835703f3d21bfea50403943c692b277a536aa68cd923180198621d108f694",
   "private_pre_review_csv_sha256": "21a1b912ad1bbfdac42fee15cbb3a896a37a927be526d837a662d1fd6ad317c9",
   "private_pre_review_receipt_sha256": "731a89c7c3b7b6cfda8b039dbf998f9fa36ae1a8a96b4bfbfb714f249600be3e",
