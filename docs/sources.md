@@ -48,7 +48,7 @@
 
 ```yaml
 - name: ARLIS N 39-Ն chart of accounts
-  url: https://old.arlis.am/DocumentView.aspx?docid=222875
+  url: https://www.arlis.am/hy/acts/222875
   use: official Armenian COA reference source
 
 - name: ARLIS official legal acts system
@@ -56,8 +56,16 @@
   use: legislation source family for Legal RAG
 
 - name: State Revenue Committee of Armenia
-  url: https://www.src.am/en
+  url: https://www.src.am/am
   use: tax and customs legislation corpus
+
+- name: DataLex
+  url: https://datalex.am/
+  use: case-specific Armenian judicial evidence; not legislation
+
+- name: Accountant.am
+  url: https://www.accountant.am/
+  use: secondary discovery and commentary only; never sole high-impact support
 
 - name: Food Safety Inspection Body export requirements
   url: https://snund.am/en/page/evrvopakan-mivouthyvoun/246
@@ -74,4 +82,9 @@
 
 ## Handling policy
 
-All external source snapshots used for production import must be archived under `data/raw/` with a retrieval timestamp and hash. Parsed outputs must keep the source URL and source hash.
+All external source snapshots used for production RAG must be archived in the
+access-controlled corpus store with a retrieval timestamp and hash. Public
+release bundles may contain them only after source-specific redistribution
+clearance. Parsed outputs must keep the source URL, status/effective dates,
+citation anchor, content hash and exact corpus hash. The enforceable registry
+is `data/governance/legal_rag_source_policy_v1.json`.

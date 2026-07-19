@@ -428,12 +428,12 @@ voice-receptionist-linux-certify:
 
 copilot-test:
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_copilot_gateway \
-		$(PYTHON) -m pytest -q tests/test_copilot_gateway.py
+		$(PYTHON) -m pytest -q tests/test_legal_rag_engine.py tests/test_copilot_gateway.py
 
 copilot-linux-validate:
 	PYTHONPATH=.:services/a1_copilot_gateway $(PYTHON) scripts/validate_copilot_linux.py
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_copilot_gateway \
-		$(PYTHON) -m pytest -q tests/test_copilot_gateway.py tests/test_copilot_linux_certification.py
+		$(PYTHON) -m pytest -q tests/test_legal_rag_engine.py tests/test_copilot_gateway.py tests/test_copilot_linux_certification.py
 
 copilot-linux-certify:
 	@test -n "$(COPILOT_LINUX_EVIDENCE)" || { echo "Set COPILOT_LINUX_EVIDENCE to a new file in an owner-only directory" >&2; exit 2; }

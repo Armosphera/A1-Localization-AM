@@ -1,5 +1,5 @@
 {
-  "version": "0.6",
+  "version": "1.0",
   "sources": [
     {
       "id": "SRC-ARLIS",
@@ -55,6 +55,22 @@
       "usage": "OCA modules and translations",
       "freshness_days": 30,
       "requires_status_check": false,
+      "requires_citation": true
+    },
+    {
+      "id": "SRC-DATALEX",
+      "name": "DataLex Armenian judicial information system",
+      "usage": "case-specific judicial decisions; never treated as legislation",
+      "freshness_days": 14,
+      "requires_status_check": true,
+      "requires_citation": true
+    },
+    {
+      "id": "SRC-ACCOUNTANT-AM",
+      "name": "Accountant.am professional commentary",
+      "usage": "secondary discovery and commentary only; never sole support for high-impact answers",
+      "freshness_days": 14,
+      "requires_status_check": true,
       "requires_citation": true
     }
   ]

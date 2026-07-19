@@ -70,7 +70,7 @@ describe('config load (Legal RAG)', () => {
   const originalEnv = { ...process.env };
   beforeEach(() => {
     // Clear only the keys we test.
-    for (const k of ['A1_ROLE', 'MCP_TRANSPORT', 'A1_MCP_NETWORK_EXPOSED', 'A1_MCP_BIND_HOST']) {
+    for (const k of ['A1_ROLE', 'MCP_TRANSPORT', 'A1_MCP_NETWORK_EXPOSED', 'A1_MCP_BIND_HOST', 'A1_LEGAL_RAG_CORPUS_MODE', 'A1_LEGAL_RAG_SYNTHETIC_FIXTURE_APPROVED']) {
       delete process.env[k];
     }
   });
@@ -84,6 +84,8 @@ describe('config load (Legal RAG)', () => {
     expect(c.transport).toBe('stdio');
     expect(c.bindHost).toBe('127.0.0.1');
     expect(c.localStudioMode).toBe(true);
+    expect(c.corpusMode).toBe('disabled');
+    expect(c.syntheticFixtureApproved).toBe(false);
   });
 
   it('rejects invalid role', () => {
@@ -113,5 +115,12 @@ describe('config load (Legal RAG)', () => {
     const c = loadConfig();
     const redacted = redactConfig(c);
     expect(redacted).toEqual(c);
+  });
+
+  it('requires explicit approval before loading synthetic fixtures', () => {
+    process.env.A1_LEGAL_RAG_CORPUS_MODE = 'synthetic_fixture';
+    expect(() => loadConfig()).toThrow(/explicit approval/);
+    process.env.A1_LEGAL_RAG_SYNTHETIC_FIXTURE_APPROVED = 'true';
+    expect(loadConfig().corpusMode).toBe('synthetic_fixture');
   });
 });

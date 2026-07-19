@@ -3,10 +3,12 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import stat
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -16,16 +18,18 @@ ROOT = Path(__file__).resolve().parents[1]
 SERVICE_ROOT = ROOT / "services/a1_copilot_gateway"
 CERT_ROOT = ROOT / "packaging/copilot_linux_cert"
 sys.path.insert(0, str(SERVICE_ROOT))
+sys.path.insert(0, str(ROOT))
 
 from a1_copilot_gateway.linux_certification import (  # noqa: E402
     load_linux_certification_lock,
     service_tree_sha256,
 )
 
+from rag.engine.legal_rag_engine import create_index, evaluate, load_corpus  # noqa: E402
 from scripts.run_copilot_linux_certification import validate_support_files  # noqa: E402
 
 HEX64_RE = re.compile(r"[0-9a-f]{64}\Z")
-EXPECTED_MATRIX_RECEIPT_SHA256 = "e909e932702fa4f5abfb2815529d0634631a63a04d0ec50bcbbbb4e72c050c88"
+EXPECTED_MATRIX_RECEIPT_SHA256 = "186179540d37d291559c4c579c0b20498f5f79900ab8670b12dd21a9ea664502"
 
 
 def _read_yaml(path: Path) -> dict[str, Any]:
@@ -57,6 +61,17 @@ def validate(root: Path = ROOT) -> list[str]:
         development = _read_yaml(root / "release/copilot_gateway_development.yml")
     except ValueError as exc:
         return [str(exc)]
+    policy_path = root / "data/governance/legal_rag_source_policy_v1.json"
+    manifest_path = root / "rag/fixtures/legal_corpus_v1/manifest.json"
+    evaluation_path = root / "rag/evaluations/legal_retrieval_contract_v1.json"
+    try:
+        snapshot = load_corpus(manifest_path, policy_path)
+        with tempfile.TemporaryDirectory(prefix="a1-copilot-contract-") as temporary:
+            database = Path(temporary) / "legal.sqlite3"
+            create_index(database, snapshot.documents, snapshot.metadata)
+            evaluation = evaluate(database, evaluation_path)
+    except Exception as exc:
+        return [f"Copilot legal corpus contract is invalid: {exc}"]
     expected = {
         "schema_version": 1,
         "release_boundary": {
@@ -67,11 +82,28 @@ def validate(root: Path = ROOT) -> list[str]:
         },
         "gateway": {
             "name": "a1_copilot_gateway",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "transport": "unix_domain_socket_only",
             "network_listener_present": False,
             "model_required": False,
             "external_channels_enabled": False,
+        },
+        "corpus_contract": {
+            "schema_version": 1,
+            "status": "pass_synthetic_contract_only",
+            "source_policy": "data/governance/legal_rag_source_policy_v1.json",
+            "source_policy_file_sha256": hashlib.sha256(policy_path.read_bytes()).hexdigest(),
+            "source_policy_content_sha256": snapshot.metadata["source_policy_sha256"],
+            "fixture_manifest": "rag/fixtures/legal_corpus_v1/manifest.json",
+            "fixture_manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+            "fixture_corpus_sha256": snapshot.metadata["corpus_sha256"],
+            "fixture_document_count": snapshot.metadata["document_count"],
+            "evaluation": "rag/evaluations/legal_retrieval_contract_v1.json",
+            "evaluation_sha256": hashlib.sha256(evaluation_path.read_bytes()).hexdigest(),
+            "evaluation_case_count": evaluation["case_count"],
+            "evaluation_status": "pass_synthetic_contract_evaluation",
+            "production_approval_effect": "none",
+            "production_corpus_present": False,
         },
         "linux_certification": {
             "status": "pass_model_off_native_linux_matrix",

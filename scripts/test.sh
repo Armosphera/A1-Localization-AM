@@ -197,14 +197,31 @@ python3 scripts/build_odoo_staging_payload.py \
 python3 scripts/validate_odoo_staging_payload.py /tmp/a1_partner_staging_payload.json --entity partner >/tmp/a1_staging_payload_validate.log
 echo "[A1] Legacy discovery and non-accounting staging payload checks OK"
 
-python3 rag/engine/legal_rag_engine.py index --fixture rag/fixtures/initial_legal_fixture.json --db /tmp/a1_legal.sqlite >/tmp/a1_legal_index.log
-python3 rag/engine/legal_rag_engine.py answer --db /tmp/a1_legal.sqlite --question "export customs certificate" >/tmp/a1_legal_answer.json
+python3 rag/engine/legal_rag_engine.py validate-corpus \
+  --manifest rag/fixtures/legal_corpus_v1/manifest.json \
+  --policy data/governance/legal_rag_source_policy_v1.json >/tmp/a1_legal_corpus_validate.log
+python3 rag/engine/legal_rag_engine.py index \
+  --manifest rag/fixtures/legal_corpus_v1/manifest.json \
+  --policy data/governance/legal_rag_source_policy_v1.json \
+  --db /tmp/a1_legal.sqlite >/tmp/a1_legal_index.log
+python3 rag/engine/legal_rag_engine.py answer \
+  --db /tmp/a1_legal.sqlite \
+  --question "օրինակելի հաշվային պլան" \
+  --risk-level high >/tmp/a1_legal_answer.json
+python3 rag/engine/legal_rag_engine.py evaluate \
+  --db /tmp/a1_legal.sqlite \
+  --cases rag/evaluations/legal_retrieval_contract_v1.json \
+  --output /tmp/a1_legal_evaluation.json >/tmp/a1_legal_evaluation.log
 python3 - <<'PYCODE'
 import json
 from pathlib import Path
 payload = json.loads(Path('/tmp/a1_legal_answer.json').read_text(encoding='utf-8'))
 assert payload['citations'], 'legal answer must include citations'
-print('[A1] Legal RAG fixture engine OK')
+assert payload['corpus_sha256'] == '45796a81ddc86f53e80734e7f5b043c99c136dfbc4d6060e78d9677e3ed231ab'
+evaluation = json.loads(Path('/tmp/a1_legal_evaluation.json').read_text(encoding='utf-8'))
+assert evaluation['status'] == 'PASS_SYNTHETIC_CONTRACT_EVALUATION'
+assert evaluation['production_approval_effect'] == 'none'
+print('[A1] Legal RAG immutable corpus, citation, authority and refusal contract OK')
 PYCODE
 
 # v0.7 developer workbench offline

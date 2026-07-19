@@ -1,62 +1,129 @@
-# Legal RAG Governance
+# Legal RAG governance
 
-Conclusion: Legal RAG is a separate MCP service and must behave as a cited research assistant, not as an uncited legal oracle. Every answer must carry source citations, source status and freshness awareness.
+## Decision
 
-## Source registry
+The A1 legal/accounting RAG is a separate, citation-first research service. It
+must never act as an uncited legal oracle. The deterministic corpus, temporal,
+authority, conflict, and refusal controls run without a language model and
+cannot be bypassed by one.
 
-The machine-readable source registry is:
+The current checked-in corpus is a **synthetic contract fixture**, not a
+production Armenian legal corpus. It proves the ingestion, hashing, retrieval,
+authority, citation, and refusal machinery only. Its manifest explicitly has
+`production_approved: false`.
+
+## Source precedence
+
+The machine-readable policy is
+`data/governance/legal_rag_source_policy_v1.json`.
+
+| Precedence | Source | Permitted role |
+|---:|---|---|
+| 10 | [ARLIS](https://www.arlis.am/) | Official legislation and effective-status source. |
+| 20 | [ՀՀ ՊԵԿ / SRC](https://www.src.am/am) (`src.am`, legacy `petekamutner.am`) | Official tax/customs guidance and administrative material. It cannot override legislation. |
+| 30 | [DataLex](https://datalex.am/) | Case-specific judicial evidence. It is not silently generalized into legislation. |
+| 40 | [Accountant.am](https://www.accountant.am/) | Secondary discovery and professional commentary only. It can never be the sole support for a high-impact answer. |
+
+Accountant.am itself describes participant content as informational and warns
+that it does not guarantee accuracy. That confirms the secondary-source
+classification. Source precedence is applied before text-search rank.
+
+## Immutable bundle
+
+A corpus snapshot consists of:
+
+- one exact source-policy SHA-256;
+- one manifest with corpus identity, kind, date, document count and approval;
+- one JSON file per immutable document version;
+- exact file byte counts and SHA-256 values;
+- a content SHA-256 over each normalized source text;
+- source URL, authority, act number, effective dates, status-check date,
+  citation anchor and conflict identity.
+
+The validator rejects duplicate JSON keys, symlinks, path traversal, unlisted
+files, unregistered domains, non-HTTPS sources, changed bytes, changed content,
+future-dated retrieval metadata and incomplete conflict identities. A changed
+source is a new document version and a new corpus; accepted evidence is never
+updated in place.
+
+The SQLite index is an atomic, mode-0600, rebuildable read model. It embeds the
+exact corpus hash, normalized-document hash, search-index hash, and approval
+state. Runtime activation additionally binds the SHA-256 of the deployed SQLite
+artifact. The PostgreSQL projection in
+`rag/schemas/legal_rag_postgres.sql` has append-only corpus/document/chunk and
+value-free answer-audit tables.
+
+## Answer gate
+
+Every answer is evaluated at an explicit corpus date and must expose:
+
+1. refusal status and stable reason code;
+2. corpus SHA-256 and risk level;
+3. exact document, source, act/version, status check and effective dates;
+4. citation anchor and content SHA-256;
+5. source-backed snippets;
+6. an Armenian non-legal-advice warning.
+
+The engine refuses when there is no meaningful match, a source is inactive,
+not yet effective, no longer effective, stale, only an index page, too weak for
+the risk level, or part of an unresolved conflicting position. Search ignores
+Armenian and English stop words and requires multiple meaningful terms for a
+multi-term question.
+
+## Runtime activation
+
+The local copilot gateway is fail-closed. Configuring a database path alone is
+not enough:
 
 ```text
-data/governance/source_governance_registry.json
+A1_LEGAL_RAG_DB=/var/lib/a1-suite/legal/legal.sqlite3
+A1_LEGAL_RAG_MODE=evaluation|production
+A1_LEGAL_RAG_EXPECTED_CORPUS_SHA256=<exact corpus SHA-256>
+A1_LEGAL_RAG_EXPECTED_INDEX_SHA256=<exact deployed SQLite SHA-256>
+A1_LEGAL_RAG_PRODUCTION_APPROVED=false|true
 ```
 
-Initial governed sources include ARLIS, State Revenue Committee tax/customs resources, export documentation sources, Odoo official documentation, MCP official specification and OCA documentation.
+Evaluation mode requires both exact hashes and is blocked on Telegram/WhatsApp.
+Production mode additionally requires a production-kind, internally approved
+index and explicit release activation. A copied synthetic or drifted database
+is unavailable. The older TypeScript MCP fixtures are disabled unless both
+synthetic-fixture evaluation flags are explicitly set.
 
-## Ingestion requirements
+## Reproducible checks
 
-Every ingested document must store:
+```bash
+python3 rag/engine/legal_rag_engine.py validate-corpus \
+  --manifest rag/fixtures/legal_corpus_v1/manifest.json \
+  --policy data/governance/legal_rag_source_policy_v1.json
 
-- source name;
-- source URL;
-- authority;
-- act number where applicable;
-- language;
-- status;
-- effective date where available;
-- retrieval timestamp;
-- version hash;
-- topic tags;
-- export tags if relevant.
+python3 rag/engine/legal_rag_engine.py index \
+  --manifest rag/fixtures/legal_corpus_v1/manifest.json \
+  --policy data/governance/legal_rag_source_policy_v1.json \
+  --db /tmp/a1-legal.sqlite3
 
-## Answer requirements
+python3 rag/engine/legal_rag_engine.py evaluate \
+  --db /tmp/a1-legal.sqlite3 \
+  --cases rag/evaluations/legal_retrieval_contract_v1.json
+```
 
-Every legal answer must include:
+The `index` command emits the exact `index_sha256` required by
+`A1_LEGAL_RAG_EXPECTED_INDEX_SHA256`; do not derive it from an earlier build.
 
-1. concise conclusion;
-2. cited source basis;
-3. practical checklist where appropriate;
-4. warning for stale, repealed or uncertain source status;
-5. disclaimer that the answer is not legal advice.
+The five-case synthetic contract evaluation must pass 100%. It verifies two
+authoritative Armenian retrievals plus secondary-source, source-index and
+unknown-topic refusals. It has `production_approval_effect: none` and is not a
+substitute for a full production corpus or semantic legal-answer evaluation.
 
-## Refusal behavior
+## Production gate
 
-The service must refuse or mark the answer insufficient when:
+Owner-side review decisions may be processed under the 2026-07-19 blanket
+authorization recorded in ignored private release evidence. Production remains
+HOLD until all of the following exist for the exact corpus and release tuple:
 
-- no citation is available;
-- the source status cannot be determined for a high-impact legal question;
-- retrieved sources conflict and no reviewer has resolved the conflict;
-- the question asks for a definitive legal action without enough source basis.
-
-## Export documentation taxonomy
-
-Export-oriented corpus tags should include:
-
-- certificate of origin;
-- invoice;
-- customs declaration;
-- health certificate;
-- phytosanitary certificate;
-- food safety export documents;
-- EAEU customs rules;
-- destination-country requirements;
-- sanctions/restrictions review where applicable.
+- source-specific acquisition/redistribution terms snapshots;
+- a reproducible full Armenian accounting/tax corpus with update receipts;
+- status/effective-date coverage and unresolved-conflict count of zero;
+- a versioned Armenian legal/accounting evaluation set and passing thresholds;
+- exact H2 review of user-facing outputs;
+- customer identity, privacy, retention and channel policy;
+- native-Linux provider certification and a separately signed provider tuple.

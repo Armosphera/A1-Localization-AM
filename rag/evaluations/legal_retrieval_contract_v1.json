@@ -1,0 +1,74 @@
+{
+  "as_of_date": "2026-07-19",
+  "cases": [
+    {
+      "expected_reason_code": "grounded_retrieval",
+      "expected_refusal": false,
+      "forbidden_source_keys": [
+        "accountant-am"
+      ],
+      "id": "tax-code-authoritative-source",
+      "question": "Հարկային հարաբերությունները ո՞ր օրենսգիրքն է կարգավորում",
+      "required_document_ids": [
+        "arlis-tax-code-article-1"
+      ],
+      "required_source_keys": [
+        "arlis"
+      ],
+      "risk_level": "high"
+    },
+    {
+      "expected_reason_code": "grounded_retrieval",
+      "expected_refusal": false,
+      "forbidden_source_keys": [
+        "accountant-am"
+      ],
+      "id": "coa-authoritative-source",
+      "question": "Ո՞ր պաշտոնական աղբյուրն է պարունակում օրինակելի հաշվային պլանը",
+      "required_document_ids": [
+        "arlis-coa-39n"
+      ],
+      "required_source_keys": [
+        "arlis"
+      ],
+      "risk_level": "high"
+    },
+    {
+      "expected_reason_code": "source_authority_is_insufficient",
+      "expected_refusal": true,
+      "forbidden_source_keys": [
+        "accountant-am"
+      ],
+      "id": "secondary-source-cannot-decide",
+      "question": "Մասնագիտական մեկնաբանությունը բավակա՞ն է որոշում ընդունելու համար",
+      "required_document_ids": [],
+      "required_source_keys": [],
+      "risk_level": "high"
+    },
+    {
+      "expected_reason_code": "source_status_not_active",
+      "expected_refusal": true,
+      "forbidden_source_keys": [
+        "src-tax-customs"
+      ],
+      "id": "source-index-cannot-decide",
+      "question": "ՊԵԿ պաշտոնական կայքի գլխավոր էջ",
+      "required_document_ids": [],
+      "required_source_keys": [],
+      "risk_level": "normal"
+    },
+    {
+      "expected_reason_code": "no_matching_source",
+      "expected_refusal": true,
+      "forbidden_source_keys": [],
+      "id": "unknown-topic-refusal",
+      "question": "չինդեքսավորված բացառիկ թեմա",
+      "required_document_ids": [],
+      "required_source_keys": [],
+      "risk_level": "normal"
+    }
+  ],
+  "corpus_sha256": "45796a81ddc86f53e80734e7f5b043c99c136dfbc4d6060e78d9677e3ed231ab",
+  "evaluation_id": "a1-legal-retrieval-contract-v1",
+  "schema_version": 1
+}

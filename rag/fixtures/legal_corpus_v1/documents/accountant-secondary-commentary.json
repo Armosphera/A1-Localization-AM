@@ -1,0 +1,26 @@
+{
+  "act_number": "",
+  "citation_anchor": "Փորձնական երկրորդային մեկնաբանության գրառում",
+  "conflict_group": "",
+  "conflict_resolved": false,
+  "content_sha256": "a2f6938061137ef0196a768e5012a54b6253e51bb3dbad642cfb59d1cfb12659",
+  "effective_from": "",
+  "effective_to": "",
+  "id": "accountant-secondary-commentary",
+  "language": "hy",
+  "position_key": "",
+  "retrieved_at": "2026-07-19",
+  "schema_version": 1,
+  "source_key": "accountant-am",
+  "source_url": "https://www.accountant.am/",
+  "status": "active",
+  "status_checked_at": "2026-07-19",
+  "tags": [
+    "մասնագիտական մեկնաբանություն",
+    "հաշվապահական քննարկում",
+    "secondary source"
+  ],
+  "text": "Մասնագիտական մեկնաբանությունը կարող է օգնել գտնել քննարկվող թեման, բայց չի կարող միայնակ հիմնավորել բարձր ազդեցության հարկային կամ հաշվապահական պատասխան։",
+  "title": "Accountant.am երկրորդային մասնագիտական աղբյուր",
+  "version_label": "Synthetic policy fixture 2026-07-19"
+}

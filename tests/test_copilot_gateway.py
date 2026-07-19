@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import sqlite3
 import stat
 import subprocess
 import sys
@@ -23,7 +25,9 @@ from a1_copilot_gateway import (  # noqa: E402
     RuntimePolicy,
 )
 from a1_copilot_gateway.audit import AuditEvent, JsonlAuditSink  # noqa: E402
+from a1_copilot_gateway.providers import SQLiteLegalProvider  # noqa: E402
 
+from rag.engine.legal_rag_engine import create_index, inspect_index, load_corpus  # noqa: E402
 from scripts.validate_translations import parse_po  # noqa: E402
 
 
@@ -295,6 +299,90 @@ def test_runtime_policy_requires_explicit_identity_sets_and_defaults_to_odoo_onl
         RuntimePolicy.from_env({**env, "A1_COPILOT_OWNER_USER_IDS": ""})
     with pytest.raises(ContractError, match="unsupported"):
         RuntimePolicy.from_env({**env, "A1_COPILOT_ENABLED_CHANNELS": "odoo,email"})
+
+
+def test_runtime_policy_requires_hash_bound_legal_activation():
+    env = {
+        "A1_COPILOT_ALLOWED_COMPANY_IDS": "7",
+        "A1_COPILOT_ALLOWED_USER_IDS": "23",
+        "A1_COPILOT_OWNER_USER_IDS": "23",
+        "A1_COPILOT_PEER_UIDS": str(os.getuid()),
+        "A1_LEGAL_RAG_DB": "/var/lib/a1-suite/legal.sqlite3",
+    }
+    with pytest.raises(ContractError, match="must be explicit"):
+        RuntimePolicy.from_env(env)
+    with pytest.raises(ContractError, match="SHA256"):
+        RuntimePolicy.from_env({**env, "A1_LEGAL_RAG_MODE": "evaluation"})
+    with pytest.raises(ContractError, match="EXPECTED_INDEX_SHA256"):
+        RuntimePolicy.from_env(
+            {
+                **env,
+                "A1_LEGAL_RAG_MODE": "evaluation",
+                "A1_LEGAL_RAG_EXPECTED_CORPUS_SHA256": "a" * 64,
+            }
+        )
+    with pytest.raises(ContractError, match="release approval"):
+        RuntimePolicy.from_env(
+            {
+                **env,
+                "A1_LEGAL_RAG_MODE": "production",
+                "A1_LEGAL_RAG_EXPECTED_CORPUS_SHA256": "a" * 64,
+                "A1_LEGAL_RAG_EXPECTED_INDEX_SHA256": "b" * 64,
+            }
+        )
+    policy = RuntimePolicy.from_env(
+        {
+            **env,
+            "A1_LEGAL_RAG_MODE": "evaluation",
+            "A1_LEGAL_RAG_EXPECTED_CORPUS_SHA256": "a" * 64,
+            "A1_LEGAL_RAG_EXPECTED_INDEX_SHA256": "b" * 64,
+        }
+    )
+    assert policy.legal_rag_mode == "evaluation"
+    assert policy.legal_rag_production_approved is False
+
+
+def test_sqlite_legal_provider_rejects_hash_drift_and_synthetic_production(tmp_path):
+    snapshot = load_corpus(
+        ROOT / "rag/fixtures/legal_corpus_v1/manifest.json",
+        ROOT / "data/governance/legal_rag_source_policy_v1.json",
+    )
+    database = tmp_path / "legal.sqlite3"
+    create_index(database, snapshot.documents, snapshot.metadata)
+    corpus_hash = inspect_index(database)["corpus_sha256"]
+    index_hash = hashlib.sha256(database.read_bytes()).hexdigest()
+
+    evaluation = SQLiteLegalProvider(
+        database,
+        expected_corpus_sha256=corpus_hash,
+        expected_index_sha256=index_hash,
+        mode="evaluation",
+    )
+    drifted = SQLiteLegalProvider(
+        database,
+        expected_corpus_sha256="0" * 64,
+        expected_index_sha256=index_hash,
+        mode="evaluation",
+    )
+    production = SQLiteLegalProvider(
+        database,
+        expected_corpus_sha256=corpus_hash,
+        expected_index_sha256=index_hash,
+        mode="production",
+    )
+
+    assert evaluation.available
+    assert evaluation.answer("օրինակելի հաշվային պլան")["corpus_mode"] == "evaluation"
+    assert not drifted.available
+    assert not production.available
+
+    database.chmod(0o640)
+    assert not evaluation.available
+    database.chmod(0o600)
+    with sqlite3.connect(database) as connection:
+        connection.execute("UPDATE legal_documents SET title = title || ' changed' WHERE id = ?", ("arlis-coa-39n",))
+        connection.commit()
+    assert not evaluation.available
 
 
 def test_copilot_catalogs_cover_the_exact_source_graph_without_drafts():

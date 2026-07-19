@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import socket
@@ -72,8 +73,45 @@ class UnavailableArmsoftProvider:
 
 
 class SQLiteLegalProvider:
-    def __init__(self, database: Path) -> None:
+    def __init__(
+        self,
+        database: Path,
+        *,
+        expected_corpus_sha256: str,
+        expected_index_sha256: str,
+        mode: str,
+    ) -> None:
         self.database = database.expanduser()
+        self.expected_corpus_sha256 = expected_corpus_sha256
+        self.expected_index_sha256 = expected_index_sha256
+        self.mode = mode
+
+    def _index_sha256(self) -> str:
+        digest = hashlib.sha256()
+        try:
+            with self.database.open("rb") as handle:
+                for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                    digest.update(chunk)
+        except OSError as exc:
+            raise ProviderUnavailable("legal RAG provider is unavailable") from exc
+        return digest.hexdigest()
+
+    def _metadata(self) -> dict[str, Any]:
+        from rag.engine.legal_rag_engine import CorpusContractError, inspect_index
+
+        try:
+            metadata = inspect_index(self.database)
+        except CorpusContractError as exc:
+            raise ProviderUnavailable("legal RAG provider is unavailable") from exc
+        if metadata["corpus_sha256"] != self.expected_corpus_sha256:
+            raise ProviderUnavailable("legal RAG provider is unavailable")
+        if self.mode == "production" and (
+            metadata["corpus_kind"] != "production" or metadata["production_approved"] is not True
+        ):
+            raise ProviderUnavailable("legal RAG provider is unavailable")
+        if self.mode not in {"evaluation", "production"}:
+            raise ProviderUnavailable("legal RAG provider is unavailable")
+        return metadata
 
     @property
     def available(self) -> bool:
@@ -81,7 +119,21 @@ class SQLiteLegalProvider:
             info = os.lstat(self.database)
         except OSError:
             return False
-        return self.database.is_absolute() and stat.S_ISREG(info.st_mode) and not stat.S_ISLNK(info.st_mode)
+        if not (
+            self.database.is_absolute()
+            and stat.S_ISREG(info.st_mode)
+            and not stat.S_ISLNK(info.st_mode)
+            and stat.S_IMODE(info.st_mode) == 0o600
+            and info.st_uid == os.geteuid()
+        ):
+            return False
+        try:
+            if self._index_sha256() != self.expected_index_sha256:
+                return False
+            self._metadata()
+        except ProviderUnavailable:
+            return False
+        return True
 
     def answer(self, question: str) -> dict[str, Any]:
         if not self.available:
@@ -91,6 +143,7 @@ class SQLiteLegalProvider:
         result = answer(self.database, question)
         if not isinstance(result, dict):
             raise ContractError("legal RAG provider returned an invalid result")
+        result["corpus_mode"] = self.mode
         return result
 
 

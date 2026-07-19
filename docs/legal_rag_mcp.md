@@ -12,8 +12,8 @@ a1-legal-rag-mcp
 ├── ingestion runs
 ├── document normalizer
 ├── chunker
-├── PostgreSQL + pgvector production store
-├── SQLite/FTS fallback for local development
+├── append-only PostgreSQL projection contract
+├── hash-bound SQLite/FTS read model for controlled development
 ├── citation validator
 ├── legal answer engine
 └── MCP tools
@@ -29,6 +29,8 @@ Ministry of Economy export/business materials
 Food Safety Inspection Body export requirements
 National Single Window permission documents
 Trade.gov.am service catalog
+DataLex case-specific judicial evidence
+Accountant.am secondary discovery/commentary
 ```
 
 ## MCP tools
@@ -37,12 +39,15 @@ Trade.gov.am service catalog
 legal.list_sources
 legal.search
 legal.answer
-legal.get_act
-legal.compare_versions
 legal.check_export_requirements
-legal.refresh_source
 legal.validate_citations
+legal.discovery_status
+legal.config_redacted
 ```
+
+The current TypeScript MCP tools are fixture-only and disabled by default.
+Production acquisition, version comparison, and refresh are not MCP write
+tools; deterministic ingestion jobs publish a new immutable corpus first.
 
 ## Answer contract
 
@@ -61,8 +66,8 @@ Every `legal.answer` response must contain:
 
 ```text
 No citation found -> refuse to answer and suggest source ingestion.
-Source is repealed or outdated -> answer only with warning.
-Conflicting sources -> present conflict and ask for legal review.
+Source is repealed, future, expired, or stale -> refuse.
+Conflicting unresolved sources -> refuse and require disposition.
 Export country unknown -> provide general Armenian side checklist and ask for destination country.
 High-risk legal/tax decision -> cite sources and flag human legal/accounting review.
 ```
@@ -77,4 +82,7 @@ Export sources: track product/category/country and form/checklist date.
 
 ## Storage
 
-See `rag/schemas/legal_rag_postgres.sql` for the production schema skeleton and `rag/sources/initial_legal_sources.yaml` for the first source registry.
+See `rag/schemas/legal_rag_postgres.sql` for the normalized append-only read
+model, `data/governance/legal_rag_source_policy_v1.json` for the enforceable
+source policy, and `docs/legal_rag_governance.md` for activation and release
+gates.

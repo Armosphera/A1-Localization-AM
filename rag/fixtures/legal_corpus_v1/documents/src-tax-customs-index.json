@@ -1,0 +1,27 @@
+{
+  "act_number": "",
+  "citation_anchor": "Պաշտոնական հարկային և մաքսային տեղեկատվության գլխավոր էջ",
+  "conflict_group": "",
+  "conflict_resolved": false,
+  "content_sha256": "e631c3669b11529a452b764e09586efdc028415e513bced3c4110128e691ffb2",
+  "effective_from": "",
+  "effective_to": "",
+  "id": "src-tax-customs-index",
+  "language": "hy",
+  "position_key": "",
+  "retrieved_at": "2026-07-19",
+  "schema_version": 1,
+  "source_key": "src-tax-customs",
+  "source_url": "https://www.src.am/am",
+  "status": "source_index",
+  "status_checked_at": "2026-07-19",
+  "tags": [
+    "ՊԵԿ",
+    "հարկային պարզաբանում",
+    "մաքսային պարզաբանում",
+    "SRC"
+  ],
+  "text": "ՀՀ պետական եկամուտների կոմիտեի պաշտոնական կայքը հրապարակում է հարկային և մաքսային տեղեկատվություն ու պարզաբանումներ։ Այս ինդեքսային գրառումը ինքնուրույն իրավական պատասխանի աղբյուր չէ։",
+  "title": "ՀՀ պետական եկամուտների կոմիտե",
+  "version_label": "SRC source index checked 2026-07-19"
+}

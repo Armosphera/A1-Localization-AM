@@ -8,18 +8,35 @@ release_boundary:
 
 gateway:
   name: a1_copilot_gateway
-  version: 0.1.0
+  version: 0.2.0
   transport: unix_domain_socket_only
   network_listener_present: false
   model_required: false
   external_channels_enabled: false
 
+corpus_contract:
+  schema_version: 1
+  status: pass_synthetic_contract_only
+  source_policy: data/governance/legal_rag_source_policy_v1.json
+  source_policy_file_sha256: e2a65d04c0bcee38b085c6d524706f804623c04b75ef7f151c3323b7902b418f
+  source_policy_content_sha256: e7c8ba6d13d796a474d00dedd9bc6b2f5fc13d450ef4fb4f4c9d124b7cde944a
+  fixture_manifest: rag/fixtures/legal_corpus_v1/manifest.json
+  fixture_manifest_sha256: fbd29b8b834ee3d7bc01625fcbf7bbcbf16801e0d3576b555dbe8f3df34490dd
+  fixture_corpus_sha256: 45796a81ddc86f53e80734e7f5b043c99c136dfbc4d6060e78d9677e3ed231ab
+  fixture_document_count: 4
+  evaluation: rag/evaluations/legal_retrieval_contract_v1.json
+  evaluation_sha256: 9a02db60ee66cb53408376c57e802139be25acca6826b341f4dfd72e3c1521a3
+  evaluation_case_count: 5
+  evaluation_status: pass_synthetic_contract_evaluation
+  production_approval_effect: none
+  production_corpus_present: false
+
 linux_certification:
   status: pass_model_off_native_linux_matrix
   lock: packaging/copilot_linux_cert/lock.json
-  lock_sha256: 24483315e737ad3f1fcca2b9ff593fefb1cf88d5feffed3fb6741689b8104e1b
-  service_tree_sha256: 9af9ba6a87d0577a7cd432fa955ae6661804b8e6a5421a929b3b9d07c39ed8bc
-  matrix_receipt_sha256: e909e932702fa4f5abfb2815529d0634631a63a04d0ec50bcbbbb4e72c050c88
+  lock_sha256: 9d1fb50ff9477c644c8c3d8b670be11c67136d815ccc32aa3157b5ae74f33b56
+  service_tree_sha256: b6c24d43931c77a8e7936f767a8adc325a41b2db6499888fd1b77b4ac949643b
+  matrix_receipt_sha256: 186179540d37d291559c4c579c0b20498f5f79900ab8670b12dd21a9ea664502
   platforms: [linux/amd64, linux/arm64]
   generic_value_free_evidence_present: true
   network_operation_attempted: false

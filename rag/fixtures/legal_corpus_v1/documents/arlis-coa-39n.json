@@ -1,0 +1,27 @@
+{
+  "act_number": "N 39-Ն",
+  "citation_anchor": "Հավելված 1, օրինակելի հաշվային պլան",
+  "conflict_group": "",
+  "conflict_resolved": false,
+  "content_sha256": "4f977fac2ea58186b7ebb1d3c14e4c15f8d81a276e2ccc6c62a2db5c3780c036",
+  "effective_from": "2026-03-25",
+  "effective_to": "",
+  "id": "arlis-coa-39n",
+  "language": "hy",
+  "position_key": "",
+  "retrieved_at": "2026-07-19",
+  "schema_version": 1,
+  "source_key": "arlis",
+  "source_url": "https://www.arlis.am/hy/acts/222875",
+  "status": "active",
+  "status_checked_at": "2026-07-19",
+  "tags": [
+    "հաշվային պլան",
+    "հաշվապահական հաշվառում",
+    "chart of accounts",
+    "finance"
+  ],
+  "text": "ՀՀ ֆինանսների նախարարի N 39-Ն հրամանի հավելվածը պարունակում է կազմակերպությունների ֆինանսատնտեսական գործունեության հաշվապահական հաշվառման օրինակելի հաշվային պլանը և դրա կիրառման հրահանգը։ A1 Suite-ն այն օգտագործում է միայն արտաքին տվյալների քարտեզագրման և հաշվետվությունների դասակարգման համար։",
+  "title": "ՀՀ ֆինանսների նախարարի N 39-Ն հրաման",
+  "version_label": "ARLIS act 222875 checked 2026-07-19"
+}

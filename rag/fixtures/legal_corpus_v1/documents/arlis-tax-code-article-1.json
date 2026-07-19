@@ -1,0 +1,27 @@
+{
+  "act_number": "ՀՕ-165-Ն",
+  "citation_anchor": "Հոդված 1",
+  "conflict_group": "",
+  "conflict_resolved": false,
+  "content_sha256": "14b916460837b61b8b8ab4433376d2080ea966fc23ac21e128c13572118a45e5",
+  "effective_from": "2018-01-01",
+  "effective_to": "",
+  "id": "arlis-tax-code-article-1",
+  "language": "hy",
+  "position_key": "",
+  "retrieved_at": "2026-07-19",
+  "schema_version": 1,
+  "source_key": "arlis",
+  "source_url": "https://www.arlis.am/hy/acts/169107/latest",
+  "status": "active",
+  "status_checked_at": "2026-07-19",
+  "tags": [
+    "Հարկային օրենսգիրք",
+    "հարկային հարաբերություններ",
+    "հարկային պարտավորություն",
+    "tax code"
+  ],
+  "text": "ՀՀ հարկային օրենսգրքի 1-ին հոդվածը սահմանում է, որ օրենսգիրքը կարգավորում է Հայաստանի Հանրապետությունում հարկերի և օրենսգրքով նախատեսված վճարների հետ կապված հարաբերությունները։",
+  "title": "ՀՀ հարկային օրենսգիրք",
+  "version_label": "ARLIS latest incorporation checked 2026-07-19"
+}

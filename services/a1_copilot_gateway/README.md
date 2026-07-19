@@ -37,7 +37,17 @@ A1_COPILOT_ENABLED_CHANNELS=odoo
 A1_COPILOT_AUDIT_LOG=/var/lib/a1-suite/copilot/audit.jsonl
 A1_ARMSOFT_GATEWAY_SOCKET=/run/a1-suite/armsoft.sock
 A1_LEGAL_RAG_DB=/var/lib/a1-suite/legal/legal.sqlite3
+A1_LEGAL_RAG_MODE=production
+A1_LEGAL_RAG_EXPECTED_CORPUS_SHA256=<exact signed corpus SHA-256>
+A1_LEGAL_RAG_EXPECTED_INDEX_SHA256=<exact deployed SQLite SHA-256>
+A1_LEGAL_RAG_PRODUCTION_APPROVED=true
 ```
+
+Setting only `A1_LEGAL_RAG_DB` is deliberately insufficient. Evaluation mode
+requires exact corpus and deployed-index hashes and remains Odoo-local. Production mode also
+requires an index whose embedded manifest is `production_approved`, plus the
+explicit release activation flag. A copied, stale, synthetic, or hash-drifted
+SQLite file is reported unavailable and cannot answer.
 
 `A1_COPILOT_ENABLED_CHANNELS` must remain `odoo` until the Telegram or
 WhatsApp registration, sender allowlist, bridge peer UID, retention policy,
