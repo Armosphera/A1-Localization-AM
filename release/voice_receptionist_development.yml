@@ -1,0 +1,65 @@
+# Independently versioned post-v1.0.0 development status. The owner-only
+# runtime receipt remains outside Git; this file binds only value-free hashes.
+schema_version: 1
+recorded: "2026-07-19"
+
+release_boundary:
+  base_tag: v1.0.0
+  included_in_base_images: false
+  production_approved: false
+  promotion_requires_separate_signed_tuple: true
+
+media_plane:
+  name: a1_voice_receptionist
+  version: 0.2.0
+  status: pass_model_off_voice_media_native_linux_matrix
+  authoritative_control_plane: a1_deterministic_receptionist
+  selected_framework: pipecat
+  selected_framework_version: 1.5.0
+  selected_transport: livekit_self_hosted
+  selected_transport_version: 1.13.1
+  evaluation_alternative: livekit_agents_1.6.6
+  selection: packaging/voice_receptionist_linux/selection.json
+  selection_sha256: 6d4b4689deb74192d699eeb1e3ecc6ef3f88a2c370836e3f514651e9f6364782
+  requirements: packaging/voice_receptionist_linux/requirements.lock
+  requirements_sha256: c8a57278d2ac7c855c25bfaebc0703265cd83e13c3b7feca75f4b88734f01073
+
+linux_certification:
+  status: pass_model_off_voice_media_native_linux_matrix
+  lock: packaging/voice_receptionist_linux/lock.json
+  lock_sha256: 2c02070827a93cd42718b7458b43ff351d0aa4b1ec7e500e5fa63178d423c5da
+  service_tree_sha256: a42042b08cee0e98ce7032419346076c6ee8ff6a3e47c815b487876fe9cf79d2
+  matrix_receipt_sha256: 408e897de90faccb68c8c6479767ffbd55ff348741ad7e64a5d23bfcc6a0adda
+  platforms: [linux/amd64, linux/arm64]
+  distinct_platform_images: true
+  generic_value_free_evidence_present: true
+  livekit_server_registry_metadata_verified: true
+  build_registry_accessed: true
+  runtime_network_operation_attempted: false
+  model_operation_attempted: false
+  provider_operation_attempted: false
+  private_data_emitted: false
+  provider_tuple_signed: false
+  production_enabled: false
+
+security_boundary:
+  runtime_network: none
+  nonroot_user: "10001:10001"
+  read_only_rootfs: true
+  capabilities: none
+  ports: none
+  mounts: none
+  provider_credentials_present: false
+  native_odoo_accounting_actions_blocked: true
+  media_layer_has_direct_tool_authority: false
+
+activation_gates:
+  armenian_business_corpus_quality: required
+  certified_natural_armenian_tts: required
+  live_four_language_stt_tts_turn_and_tool_benchmark: required
+  customer_site_tls_turn_and_telephony: required
+  privacy_retention_and_ai_disclosure: required
+  provider_tuple_signature: required
+  signed_successor_release_tuple: required
+  customer_production_enabled: false
+  all_currently_satisfied: false

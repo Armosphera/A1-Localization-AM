@@ -52,6 +52,15 @@ def test_selection_is_checksum_bound_and_fail_closed() -> None:
     assert selection.payload["model_off_full_pipeline_required"] is True
     assert selection.payload["supported_languages"] == ["hy", "ru", "en", "ar"]
     assert all(provider["production_eligible"] is False for provider in selection.payload["providers"])
+    transports = {item["transport_id"]: item for item in selection.payload["transports"]}
+    assert transports["pipecat"]["version"] == "1.5.0"
+    assert transports["pipecat"]["requirements_lock_sha256"] == (
+        "c8a57278d2ac7c855c25bfaebc0703265cd83e13c3b7feca75f4b88734f01073"
+    )
+    assert transports["livekit-agents"]["version"] == "1.6.6"
+    assert transports["livekit-self-hosted"]["image"].endswith(
+        "@sha256:2c6869d2d5ff6c9c0166f47be1c92dad6928bfecfa5e4060a6ece48db8accfa3"
+    )
     with pytest.raises(ContractError, match="provider_not_certified"):
         selection.assert_activatable("gemini-live-native-audio", "hy")
 

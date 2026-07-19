@@ -189,39 +189,57 @@
   ],
   "transports": [
     {
+      "image": "livekit/livekit-server:v1.13.1@sha256:2c6869d2d5ff6c9c0166f47be1c92dad6928bfecfa5e4060a6ece48db8accfa3",
+      "image_index_sha256": "2c6869d2d5ff6c9c0166f47be1c92dad6928bfecfa5e4060a6ece48db8accfa3",
       "license": "Apache-2.0",
+      "platform_manifests": {
+        "linux/amd64": "4d1cc81b039b236b2b2580714cb5d89321a7313e604274f7131cf76f7a43ef80",
+        "linux/arm64": "e1ba221e78aa2af97c6be6b78184b2943d21c8976f6348bea660a4c8f0278c98"
+      },
       "production_eligible": false,
       "promotion_blockers": [
-        "exact_container_digest_and_configuration_lock_missing",
-        "linux_amd64_and_arm64_media_certification_missing",
-        "turn_and_network_failure_benchmarks_missing"
+        "customer_site_tls_turn_and_telephony_certification_missing",
+        "turn_and_network_failure_benchmarks_missing",
+        "four_language_live_media_quality_benchmark_missing"
       ],
+      "source_commit": "46c4309554d37d23ee8da88a8a7e02a68fba09c1",
+      "source_repository": "livekit/livekit",
       "status": "release_candidate",
       "transport_id": "livekit-self-hosted",
       "version": "1.13.1"
     },
     {
       "license": "Apache-2.0",
+      "package_name": "livekit-agents",
       "production_eligible": false,
       "promotion_blockers": [
-        "exact_python_wheel_and_dependency_lock_missing",
-        "a1_deterministic_orchestrator_adapter_certification_missing"
+        "independent_dependency_and_container_lock_missing",
+        "a1_deterministic_orchestrator_parity_certification_missing",
+        "not_selected_as_the_a1_authoritative_media_runtime"
       ],
-      "status": "release_candidate",
+      "source_commit": "e731eac7c2f2e6d94c5d473bfd66637881027647",
+      "source_repository": "livekit/agents",
+      "status": "evaluation_alternative",
       "transport_id": "livekit-agents",
-      "version": "1.5.12"
+      "version": "1.6.6",
+      "wheel_sha256": "c511553f6d4dd0e97c6b0953bdcc2471155ca0a72080d58518beabbbec1c5099"
     },
     {
       "license": "BSD-2-Clause",
+      "package_name": "pipecat-ai",
       "production_eligible": false,
       "promotion_blockers": [
-        "exact_python_wheel_and_dependency_lock_missing",
-        "small_webrtc_and_livekit_adapter_certification_missing",
-        "a1_action_supervisor_integration_test_missing"
+        "customer_site_tls_turn_and_telephony_certification_missing",
+        "four_language_live_stt_tts_turn_and_tool_benchmark_missing",
+        "production_provider_tuple_not_signed"
       ],
-      "status": "integration_candidate",
+      "requirements_lock_sha256": "c8a57278d2ac7c855c25bfaebc0703265cd83e13c3b7feca75f4b88734f01073",
+      "source_commit": "f97595f9ccdec52ece7561ecf642c0eec63fdefe",
+      "source_repository": "pipecat-ai/pipecat",
+      "status": "model_off_certification_candidate",
       "transport_id": "pipecat",
-      "version": "1.0.0"
+      "version": "1.5.0",
+      "wheel_sha256": "6089ac7ec418b310975c9c16dd472c16f99838810aae707d669b4f6f5981cf8a"
     }
   ]
 }

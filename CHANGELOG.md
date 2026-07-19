@@ -3,6 +3,15 @@
 ## Unreleased
 
 - Promoted the complete 961-row ARLIS N 39-Ն chart into the immutable A1 reference seed through owner-authorized, row-level H3 decisions, schema-v2 signoff, fail-closed upgrade migration, and hash-only public completion evidence; native Odoo accounting remains disabled.
+- Pinned Pipecat 1.5.0, self-hosted LiveKit Server 1.13.1, and the LiveKit
+  Agents 1.6.6 evaluation alternative for the optional four-language voice
+  receptionist. Added a universal hash-locked dependency graph, deterministic
+  media adapter, hardened model-off container, and owner-only Linux amd64/arm64
+  matrix receipt. Both architectures pass four-language frame, interruption,
+  and accounting-block controls without models, providers, credentials,
+  runtime network, ports, mounts, capabilities, or private data. Live Armenian
+  quality, natural TTS, customer telephony/TLS/TURN, privacy, provider, and
+  successor-release gates remain closed.
 - Added an optional Armenian-first voice assistant and receptionist control
   plane for Armenian, Russian, English, and Arabic. It provides sticky language
   switching, exact-playback interruption, confirmed and idempotent allowlisted

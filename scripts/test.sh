@@ -4,6 +4,16 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "${ROOT_DIR}"
 
+PYTHON_BIN="${PYTHON:-python3}"
+PYTHON_EXECUTABLE="$(command "${PYTHON_BIN}" -c 'import sys; print(sys.executable)' 2>/dev/null || true)"
+if [[ -z "${PYTHON_EXECUTABLE}" ]]; then
+  echo "Configured Python interpreter did not execute: ${PYTHON_BIN}" >&2
+  exit 1
+fi
+python3() {
+  command "${PYTHON_BIN}" "$@"
+}
+
 export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${ROOT_DIR}/connectors/a1_bank_readonly:${ROOT_DIR}/services/a1_voice_stt:${ROOT_DIR}/services/a1_voice_tts:${ROOT_DIR}/services/a1_voice_receptionist:${ROOT_DIR}/services/a1_copilot_gateway:${PYTHONPATH:-}"
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 
@@ -83,6 +93,8 @@ python3 -m py_compile \
   scripts/armsoft_sql_principal.py \
   scripts/run_armsoft_linux_certification.py \
   scripts/run_copilot_linux_certification.py \
+  scripts/run_voice_receptionist_linux_certification.py \
+  scripts/lock_voice_receptionist_dependencies.py \
   scripts/validate_copilot_linux.py \
   scripts/voice_stt_linux.py \
   scripts/voice_stt_benchmark.py \
@@ -340,7 +352,8 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_voice_stt_linux.py \
     tests/test_voice_stt_benchmark.py \
     tests/test_voice_tts_selection.py \
-    tests/test_voice_receptionist.py
+    tests/test_voice_receptionist.py \
+    tests/test_voice_receptionist_linux.py
 elif python3 -m pytest --version >/dev/null 2>&1; then
   python3 -m pytest -q \
     tests/test_extract_arlis_coa.py \
@@ -410,7 +423,8 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_voice_stt_linux.py \
     tests/test_voice_stt_benchmark.py \
     tests/test_voice_tts_selection.py \
-    tests/test_voice_receptionist.py
+    tests/test_voice_receptionist.py \
+    tests/test_voice_receptionist_linux.py
 else
   echo "pytest not available; CLI smoke tests passed"
 fi

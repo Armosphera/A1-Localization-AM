@@ -89,6 +89,7 @@ def load_state(root: Path) -> dict[str, Any]:
     voice_benchmark = _read_json(root, "data/governance/armenian_voice_stt_benchmark_v1.json")
     voice_tts = _read_json(root, "packaging/voice_tts_linux/selection.json")
     voice_receptionist = _read_json(root, "packaging/voice_receptionist_linux/selection.json")
+    voice_receptionist_lock = _read_json(root, "packaging/voice_receptionist_linux/lock.json")
     voice_receptionist_sha = _sha256_file(root, "packaging/voice_receptionist_linux/selection.json")
     voice_receptionist_checksum_path = root / "packaging/voice_receptionist_linux/selection.sha256"
     _require(
@@ -103,6 +104,7 @@ def load_state(root: Path) -> dict[str, Any]:
     copilot = _read_yaml(root, "release/copilot_gateway_development.yml")
     linux_release = _read_yaml(root, "release/a1_suite_linux_development.yml")
     voice_development = _read_yaml(root, "release/voice_stt_development.yml")
+    voice_receptionist_development = _read_yaml(root, "release/voice_receptionist_development.yml")
 
     version_path = root / "VERSION"
     _require(version_path.is_file(), "VERSION is missing")
@@ -473,6 +475,88 @@ def load_state(root: Path) -> dict[str, Any]:
         ),
         "multilingual voice receptionist selection is incomplete or over-claimed",
     )
+    voice_media_boundary = voice_receptionist_development.get("release_boundary", {})
+    voice_media = voice_receptionist_development.get("media_plane", {})
+    voice_media_linux = voice_receptionist_development.get("linux_certification", {})
+    voice_media_security = voice_receptionist_development.get("security_boundary", {})
+    voice_media_activation = voice_receptionist_development.get("activation_gates", {})
+    _require(
+        voice_receptionist_development.get("schema_version") == 1
+        and voice_media_boundary
+        == {
+            "base_tag": "v1.0.0",
+            "included_in_base_images": False,
+            "production_approved": False,
+            "promotion_requires_separate_signed_tuple": True,
+        }
+        and voice_media.get("name") == "a1_voice_receptionist"
+        and voice_media.get("version") == voice_receptionist_lock.get("service_version") == "0.2.0"
+        and voice_media.get("status") == "pass_model_off_voice_media_native_linux_matrix"
+        and voice_media.get("authoritative_control_plane") == "a1_deterministic_receptionist"
+        and voice_media.get("selected_framework") == "pipecat"
+        and voice_media.get("selected_framework_version") == "1.5.0"
+        and voice_media.get("selected_transport") == "livekit_self_hosted"
+        and voice_media.get("selected_transport_version") == "1.13.1"
+        and voice_media.get("evaluation_alternative") == "livekit_agents_1.6.6"
+        and voice_media.get("selection") == "packaging/voice_receptionist_linux/selection.json"
+        and voice_media.get("selection_sha256") == voice_receptionist_sha == voice_receptionist_lock.get("selection_sha256")
+        and voice_media.get("requirements") == "packaging/voice_receptionist_linux/requirements.lock"
+        and voice_media.get("requirements_sha256")
+        == voice_receptionist_lock.get("requirements_sha256")
+        == _sha256_file(root, "packaging/voice_receptionist_linux/requirements.lock"),
+        "voice media development status is not bound to the exact selection and dependencies",
+    )
+    _require(
+        voice_media_linux.get("status") == "pass_model_off_voice_media_native_linux_matrix"
+        and voice_media_linux.get("lock") == "packaging/voice_receptionist_linux/lock.json"
+        and voice_media_linux.get("lock_sha256") == _sha256_file(root, "packaging/voice_receptionist_linux/lock.json")
+        and voice_media_linux.get("service_tree_sha256") == voice_receptionist_lock.get("service_tree_sha256")
+        and _is_sha256(voice_media_linux.get("matrix_receipt_sha256"))
+        and voice_media_linux.get("platforms") == voice_receptionist_lock.get("expected_platforms")
+        and voice_media_linux.get("distinct_platform_images") is True
+        and voice_media_linux.get("generic_value_free_evidence_present") is True
+        and voice_media_linux.get("livekit_server_registry_metadata_verified") is True
+        and voice_media_linux.get("build_registry_accessed") is True
+        and all(
+            voice_media_linux.get(field) is False
+            for field in (
+                "runtime_network_operation_attempted",
+                "model_operation_attempted",
+                "provider_operation_attempted",
+                "private_data_emitted",
+                "provider_tuple_signed",
+                "production_enabled",
+            )
+        ),
+        "voice media native-Linux matrix is incomplete or over-claimed",
+    )
+    _require(
+        voice_media_security
+        == {
+            "runtime_network": "none",
+            "nonroot_user": "10001:10001",
+            "read_only_rootfs": True,
+            "capabilities": "none",
+            "ports": "none",
+            "mounts": "none",
+            "provider_credentials_present": False,
+            "native_odoo_accounting_actions_blocked": True,
+            "media_layer_has_direct_tool_authority": False,
+        }
+        and voice_media_activation
+        == {
+            "armenian_business_corpus_quality": "required",
+            "certified_natural_armenian_tts": "required",
+            "live_four_language_stt_tts_turn_and_tool_benchmark": "required",
+            "customer_site_tls_turn_and_telephony": "required",
+            "privacy_retention_and_ai_disclosure": "required",
+            "provider_tuple_signature": "required",
+            "signed_successor_release_tuple": "required",
+            "customer_production_enabled": False,
+            "all_currently_satisfied": False,
+        },
+        "voice media security or activation boundary is incomplete or over-claimed",
+    )
     voice_release_boundary = voice_development.get("release_boundary", {})
     voice_development_status = voice_development.get("voice_stt", {})
     voice_matrix = voice_development.get("architecture_matrix", {})
@@ -643,6 +727,8 @@ def load_state(root: Path) -> dict[str, Any]:
         "voice_development": voice_development,
         "voice_tts": voice_tts,
         "voice_receptionist": voice_receptionist,
+        "voice_receptionist_development": voice_receptionist_development,
+        "voice_receptionist_lock": voice_receptionist_lock,
     }
 
 
@@ -790,9 +876,9 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         ),
         (
             "Armenian-first voice assistant and receptionist",
-            "OPTIONAL CONTROL PLANE / PROVIDERS DISABLED",
-            "The four-language model-off control plane, sticky language routing, interruption, idempotent governed actions, digest-only audit, and human handoff are implemented. LiveKit/Pipecat and all local or cloud voice routes remain disabled until exact locks, privacy terms, native Eastern Armenian quality, latency, Linux, and signed successor gates pass.",
-            "`services/a1_voice_receptionist`, `addons_a1/a1_suite_copilot`, `packaging/voice_receptionist_linux/selection.json`, `docs/future/VOICE_RECEPTIONIST_ARCHITECTURE_V0_3.md`",
+            "MODEL-OFF MEDIA MATRIX PASS / PROVIDERS DISABLED",
+            "The four-language deterministic control plane and exact Pipecat 1.5.0 plus self-hosted LiveKit 1.13.1 media candidate pass hardened model-off `linux/amd64` and `linux/arm64` certification. No model, provider, credentials, runtime network, mounts, ports, or direct tool authority were present. Natural Eastern Armenian TTS and business quality, live four-language latency and interruption, customer TLS/TURN/telephony, privacy terms, provider signature, and a fresh successor tuple remain required.",
+            "`services/a1_voice_receptionist`, `release/voice_receptionist_development.yml`, `packaging/voice_receptionist_linux/lock.json`, `docs/future/VOICE_RECEPTIONIST_ARCHITECTURE_V0_3.md`",
         ),
         (
             "Studio and general low-code tooling",

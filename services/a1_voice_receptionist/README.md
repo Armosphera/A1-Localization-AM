@@ -14,8 +14,10 @@ only and cannot satisfy a production or quality gate.
 
 Target media architecture:
 
-- Pipecat for provider-neutral streaming orchestration.
-- self-hosted LiveKit for production WebRTC and optional SIP transport.
+- Pipecat `1.5.0` for the exact provider-neutral media adapter.
+- self-hosted LiveKit Server `1.13.1` for the WebRTC and optional SIP transport
+  candidate; LiveKit Agents `1.6.6` remains a separately pinned evaluation
+  alternative.
 - the existing A1 Armenian STT primary plus multilingual Whisper fallback for
   the sovereign cascade.
 - an independently certified Armenian TTS route; no robotic or noncommercial
@@ -27,6 +29,15 @@ No model may call Odoo tools directly. The control plane emits an allowlisted,
 confirmed, idempotent action request for an authenticated executor. Native
 Odoo accounting writes, Armsoft writes, unrestricted raw access, and payment
 actions are mechanically denied.
+
+The value-free media container is certified on Linux amd64 and arm64 with all
+models and providers disabled. It proves exact dependency imports, Armenian,
+Russian, English, and Arabic frame mappings, interruption, and the A1 action
+blocklist under a non-root, offline, read-only runtime. It does not activate a
+live WebRTC room, SIP, STT, TTS, LLM, cloud provider, or customer data route.
+The hash-only development binding is
+`release/voice_receptionist_development.yml`; the owner-only receipt remains
+outside Git.
 
 The Unix gateway fails closed until the operator explicitly binds allowed A1
 company IDs and each enabled role to an operating-system UID:

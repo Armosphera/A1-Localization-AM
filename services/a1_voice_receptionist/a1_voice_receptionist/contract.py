@@ -18,9 +18,62 @@ HEX40 = re.compile(r"[0-9a-f]{40}\Z")
 SUPPORTED_LANGUAGES = ["hy", "ru", "en", "ar"]
 
 EXPECTED_TRANSPORTS = {
-    "livekit-self-hosted": ("1.13.1", "Apache-2.0", "release_candidate"),
-    "livekit-agents": ("1.5.12", "Apache-2.0", "release_candidate"),
-    "pipecat": ("1.0.0", "BSD-2-Clause", "integration_candidate"),
+    "livekit-self-hosted": {
+        "image": (
+            "livekit/livekit-server:v1.13.1@sha256:"
+            "2c6869d2d5ff6c9c0166f47be1c92dad6928bfecfa5e4060a6ece48db8accfa3"
+        ),
+        "image_index_sha256": "2c6869d2d5ff6c9c0166f47be1c92dad6928bfecfa5e4060a6ece48db8accfa3",
+        "license": "Apache-2.0",
+        "platform_manifests": {
+            "linux/amd64": "4d1cc81b039b236b2b2580714cb5d89321a7313e604274f7131cf76f7a43ef80",
+            "linux/arm64": "e1ba221e78aa2af97c6be6b78184b2943d21c8976f6348bea660a4c8f0278c98",
+        },
+        "production_eligible": False,
+        "promotion_blockers": [
+            "customer_site_tls_turn_and_telephony_certification_missing",
+            "turn_and_network_failure_benchmarks_missing",
+            "four_language_live_media_quality_benchmark_missing",
+        ],
+        "source_commit": "46c4309554d37d23ee8da88a8a7e02a68fba09c1",
+        "source_repository": "livekit/livekit",
+        "status": "release_candidate",
+        "transport_id": "livekit-self-hosted",
+        "version": "1.13.1",
+    },
+    "livekit-agents": {
+        "license": "Apache-2.0",
+        "package_name": "livekit-agents",
+        "production_eligible": False,
+        "promotion_blockers": [
+            "independent_dependency_and_container_lock_missing",
+            "a1_deterministic_orchestrator_parity_certification_missing",
+            "not_selected_as_the_a1_authoritative_media_runtime",
+        ],
+        "source_commit": "e731eac7c2f2e6d94c5d473bfd66637881027647",
+        "source_repository": "livekit/agents",
+        "status": "evaluation_alternative",
+        "transport_id": "livekit-agents",
+        "version": "1.6.6",
+        "wheel_sha256": "c511553f6d4dd0e97c6b0953bdcc2471155ca0a72080d58518beabbbec1c5099",
+    },
+    "pipecat": {
+        "license": "BSD-2-Clause",
+        "package_name": "pipecat-ai",
+        "production_eligible": False,
+        "promotion_blockers": [
+            "customer_site_tls_turn_and_telephony_certification_missing",
+            "four_language_live_stt_tts_turn_and_tool_benchmark_missing",
+            "production_provider_tuple_not_signed",
+        ],
+        "requirements_lock_sha256": "c8a57278d2ac7c855c25bfaebc0703265cd83e13c3b7feca75f4b88734f01073",
+        "source_commit": "f97595f9ccdec52ece7561ecf642c0eec63fdefe",
+        "source_repository": "pipecat-ai/pipecat",
+        "status": "model_off_certification_candidate",
+        "transport_id": "pipecat",
+        "version": "1.5.0",
+        "wheel_sha256": "6089ac7ec418b310975c9c16dd472c16f99838810aae707d669b4f6f5981cf8a",
+    },
 }
 
 EXPECTED_PROVIDERS = {
@@ -111,13 +164,15 @@ def _validate_checksum(path: Path, checksum_path: Path, raw: bytes) -> str:
 def _validate_transports(value: Any) -> None:
     if not isinstance(value, list) or len(value) != len(EXPECTED_TRANSPORTS):
         raise ContractError("transport_set_invalid")
-    observed: dict[str, tuple[Any, Any, Any]] = {}
+    observed: dict[str, dict[str, Any]] = {}
     for item in value:
         if not isinstance(item, dict) or not isinstance(item.get("transport_id"), str):
             raise ContractError("transport_invalid")
         if item.get("production_eligible") is not False or not item.get("promotion_blockers"):
             raise ContractError("transport_uncertified")
-        observed[item["transport_id"]] = (item.get("version"), item.get("license"), item.get("status"))
+        if item["transport_id"] in observed:
+            raise ContractError("transport_set_invalid")
+        observed[item["transport_id"]] = item
     if observed != EXPECTED_TRANSPORTS:
         raise ContractError("transport_identity_invalid")
 

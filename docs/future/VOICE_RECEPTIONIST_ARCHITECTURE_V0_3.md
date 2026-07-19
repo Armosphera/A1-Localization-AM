@@ -1,7 +1,8 @@
 # A1 Voice Assistant and Receptionist Architecture v0.3
 
-**Status:** owner-commissioned optional workstream; control plane implemented,
-media/provider activation held. This document supersedes
+**Status:** owner-commissioned optional workstream; control plane and exact
+model-off dual-Linux media candidate implemented, live provider activation
+held. This document supersedes
 `VOICE_TO_VOICE_CODEX_HANDOFF_V0_2.md` where they differ.
 
 ## Product contract
@@ -105,15 +106,23 @@ Implemented now:
 - four-language session policy plus complete Armenian and Russian Odoo admin
   catalogs over the English source UI;
 - offline regression tests and validation targets.
+- exact Pipecat `1.5.0` wheel and universal dependency hash lock;
+- exact self-hosted LiveKit Server `1.13.1` image index and amd64/arm64
+  manifests, with LiveKit Agents `1.6.6` retained as an evaluation alternative;
+- a small media adapter that emits four-language transcription, interruption,
+  and terminal frames without granting tool authority;
+- hardened model-off Linux amd64/arm64 certification with no provider, model,
+  runtime network, credentials, ports, mounts, capabilities, or private data;
+- a hash-only public development binding to the owner-only matrix receipt.
 
 Still blocked before a live call:
 
-- exact Pipecat, LiveKit server/agents, and container dependency locks;
 - WebRTC/SIP adapter and client push-to-talk UI;
 - one certified Armenian TTS route;
 - managed-provider tenant/privacy agreements and credentials;
 - A1 four-language quality, latency, noise, interruption, and handoff evidence;
-- native Linux amd64/arm64 certification and signed successor tuple.
+- customer-site TLS, TURN, telephony, and failure certification;
+- a fresh signed successor tuple containing the exact media checkpoint.
 
 The complete model-off control path must continue to pass when MCP, every LLM,
 and every cloud provider are disabled.
