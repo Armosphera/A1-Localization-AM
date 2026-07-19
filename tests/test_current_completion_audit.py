@@ -58,6 +58,10 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["signed_tuple_valid"] is (tuple_exists and state["signed_tuple_error"] is None)
     assert state["copilot"]["linux_certification"]["status"] == "pass_model_off_native_linux_matrix"
     assert state["copilot"]["linux_certification"]["production_enabled"] is False
+    assert state["a1_agent_version"] == "0.1.1"
+    assert state["wav_adapter_version"] == "0.1.1"
+    assert state["wav_evaluation"]["customer_audio_mechanically_blocked"] is True
+    assert state["wav_evaluation"]["customer_production_enabled"] is False
     assert state["bank"]["connector"]["status"] == "sandbox_data_plane_signed_projection_implemented"
     assert state["bank"]["connector"]["request_method_allowlist"] == ["GET"]
     assert state["bank"]["connector"]["payment_or_write_operations_present"] is False
@@ -144,6 +148,10 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "qualified electronic signature" in joined
     assert "no Enterprise source or imitation code" in joined
     assert "value-free model-off native `linux/amd64` and `linux/arm64` matrix pass" in joined
+    assert "Local multilingual A1 operational agent" in joined
+    assert "rejects amount-only or ambiguous document identities" in joined
+    assert "WAV.am Armenian speech provider candidate" in joined
+    assert "Customer audio is mechanically blocked" in joined
     assert "both `linux/amd64` and `linux/arm64` passed exact model-load candidate certification" in joined
     assert "`linux/amd64` remains pending" not in joined
     assert "production lock still has zero promoted architecture certifications" in joined

@@ -14,7 +14,7 @@ python3() {
   command "${PYTHON_BIN}" "$@"
 }
 
-export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${ROOT_DIR}/connectors/a1_bank_readonly:${ROOT_DIR}/services/a1_voice_stt:${ROOT_DIR}/services/a1_voice_tts:${ROOT_DIR}/services/a1_voice_receptionist:${ROOT_DIR}/services/a1_copilot_gateway:${PYTHONPATH:-}"
+export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${ROOT_DIR}/connectors/a1_bank_readonly:${ROOT_DIR}/services/a1_voice_stt:${ROOT_DIR}/services/a1_voice_tts:${ROOT_DIR}/services/a1_voice_receptionist:${ROOT_DIR}/services/a1_copilot_gateway:${ROOT_DIR}/services/a1_agent:${ROOT_DIR}/services/a1_voice_wav_am:${PYTHONPATH:-}"
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 
 echo "[A1] Running v1.0 RC1 release-candidate, v0.9 runtime/UAT, v0.8 install-harness, v0.7 workbench, v0.6 governance/MCP-security, v0.5 staging validation tests"
@@ -116,7 +116,9 @@ python3 -m py_compile \
   services/a1_voice_stt/a1_voice_stt/*.py \
   services/a1_voice_tts/a1_voice_tts/*.py \
   services/a1_voice_receptionist/a1_voice_receptionist/*.py \
-  services/a1_copilot_gateway/a1_copilot_gateway/*.py >/dev/null
+  services/a1_copilot_gateway/a1_copilot_gateway/*.py \
+  services/a1_agent/a1_agent/*.py \
+  services/a1_voice_wav_am/a1_voice_wav_am/*.py >/dev/null
 echo "[A1] Python syntax OK"
 
 python3 scripts/validate_product_identity.py --root . >/tmp/a1_product_identity.log
@@ -360,6 +362,8 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_armsoft_source.py \
     tests/test_armsoft_mcp.py \
     tests/test_copilot_gateway.py \
+    tests/test_a1_agent.py \
+    tests/test_wav_am_adapter.py \
     tests/test_copilot_linux_certification.py \
     tests/test_armsoft_sql_principal.py \
     tests/test_armsoft_mirror_validator.py \
@@ -432,6 +436,8 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_armsoft_source.py \
     tests/test_armsoft_mcp.py \
     tests/test_copilot_gateway.py \
+    tests/test_a1_agent.py \
+    tests/test_wav_am_adapter.py \
     tests/test_copilot_linux_certification.py \
     tests/test_armsoft_sql_principal.py \
     tests/test_armsoft_mirror_validator.py \

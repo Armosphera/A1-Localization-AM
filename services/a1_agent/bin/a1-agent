@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Launch A1 Agent from its packaged service tree."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+SERVICE_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SERVICE_ROOT))
+
+from a1_agent.__main__ import main  # noqa: E402
+
+raise SystemExit(main())

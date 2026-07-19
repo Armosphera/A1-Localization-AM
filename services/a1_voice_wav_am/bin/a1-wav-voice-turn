@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+SERVICE_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+REPO_DIR=$(CDPATH= cd -- "$SERVICE_DIR/../.." && pwd)
+AGENT_DIR="$REPO_DIR/services/a1_agent"
+PYTHONPATH="$SERVICE_DIR:$AGENT_DIR${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m a1_voice_wav_am.voice_turn "$@"

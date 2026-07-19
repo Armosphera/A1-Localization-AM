@@ -117,6 +117,32 @@ def load_state(root: Path) -> dict[str, Any]:
     voice_tts = _read_json(root, "packaging/voice_tts_linux/selection.json")
     voice_receptionist = _read_json(root, "packaging/voice_receptionist_linux/selection.json")
     voice_receptionist_lock = _read_json(root, "packaging/voice_receptionist_linux/lock.json")
+    wav_evaluation = _read_json(root, "data/governance/wav_am_evaluation_v1.json")
+    a1_agent_version = (root / "services/a1_agent/VERSION").read_text(encoding="ascii").strip()
+    wav_adapter_version = (root / "services/a1_voice_wav_am/VERSION").read_text(encoding="ascii").strip()
+    _require(
+        a1_agent_version == "0.1.1",
+        "A1 operational-agent version is not the reviewed release candidate",
+    )
+    _require(
+        wav_adapter_version == "0.1.1"
+        and wav_evaluation.get("adapter_version") == wav_adapter_version
+        and wav_evaluation.get("status") == "synthetic_evaluation_hold"
+        and wav_evaluation.get("languages") == ["hy"]
+        and wav_evaluation.get("customer_audio_mechanically_blocked") is True
+        and wav_evaluation.get("customer_production_enabled") is False
+        and wav_evaluation.get("production_eligible") is False
+        and {
+            "authenticated_official_api_schema_not_pinned",
+            "commercial_output_rights_not_approved_for_a1_distribution",
+            "customer_data_processing_and_retention_terms_not_approved",
+            "native_eastern_armenian_business_corpus_benchmark_missing",
+            "linux_latency_availability_and_failure_certification_missing",
+            "signed_provider_customer_release_tuple_missing",
+        }
+        <= set(wav_evaluation.get("promotion_blockers", [])),
+        "WAV.am evaluation boundary is incomplete or over-claimed",
+    )
     voice_receptionist_sha = _sha256_file(root, "packaging/voice_receptionist_linux/selection.json")
     voice_receptionist_checksum_path = root / "packaging/voice_receptionist_linux/selection.sha256"
     _require(
@@ -874,6 +900,7 @@ def load_state(root: Path) -> dict[str, Any]:
     return {
         "addon_manifest_count": len(addon_manifests),
         "armsoft": armsoft,
+        "a1_agent_version": a1_agent_version,
         "bank": bank,
         "baseline_version": baseline_version,
         "coverage": coverage,
@@ -917,6 +944,8 @@ def load_state(root: Path) -> dict[str, Any]:
         "voice_receptionist": voice_receptionist,
         "voice_receptionist_development": voice_receptionist_development,
         "voice_receptionist_lock": voice_receptionist_lock,
+        "wav_adapter_version": wav_adapter_version,
+        "wav_evaluation": wav_evaluation,
     }
 
 
@@ -1050,6 +1079,12 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
             "`addons_a1/a1_suite_copilot`, `services/a1_copilot_gateway`, `release/copilot_gateway_development.yml`, `docs/legal_rag_governance.md`",
         ),
         (
+            "Local multilingual A1 operational agent",
+            "MODEL-OFF OPTIONAL IMPLEMENTATION",
+            f"Version `{state['a1_agent_version']}` maps Armenian, English, Russian, and Arabic requests to exactly one typed Copilot capability. It rejects amount-only or ambiguous document identities, keeps Armsoft synchronization behind a separate owner-confirmed idempotent command, opens no listener, and inherits the Unix peer, company, user, role, and channel gates of the Copilot gateway.",
+            "`services/a1_agent`, `docs/agents/A1_AGENT_POLICY.md`",
+        ),
+        (
             "Telegram and WhatsApp copilot channels",
             "PREPARED, DISABLED",
             "Per-customer registration, sender allowlists, privacy/retention approval, bridge peer identity, and owner activation are required.",
@@ -1066,6 +1101,12 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
             "FAIL-CLOSED SELECTION CONTRACT / NO PRODUCTION DEFAULT",
             "Natural Eastern Armenian is release-blocking. Every production language slot remains empty until commercial rights, exact artifact/runtime locks, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 evidence pass; noncommercial and robotic fallbacks are forbidden.",
             "`packaging/voice_tts_linux/selection.json`, `services/a1_voice_tts/README.md`",
+        ),
+        (
+            "WAV.am Armenian speech provider candidate",
+            "SYNTHETIC EVALUATION HOLD",
+            f"Adapter version `{state['wav_adapter_version']}` uses an owner-only no-follow token and a hash-pinned contract transcribed from authenticated official documentation. Customer audio is mechanically blocked even if environment approval flags are asserted. Exact API/service identity, commercial and data-processing rights, native Eastern Armenian business quality, live Linux latency/failure evidence, and a signed provider/customer tuple remain required.",
+            "`services/a1_voice_wav_am`, `data/governance/wav_am_evaluation_v1.json`, `docs/research/WAV_AM_A1_EVALUATION_20260719.md`",
         ),
         (
             "Armenian-first voice assistant and receptionist",

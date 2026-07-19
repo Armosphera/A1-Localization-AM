@@ -197,6 +197,14 @@ business-audio benchmark, and an owner-controlled deployment approval are all
 bound into the release lock. See
 `docs/runbooks/voice_stt_linux_operations.md`.
 
+`services/a1_voice_wav_am` adds a separate, disabled-by-default WAV.am cloud or
+on-prem evaluation adapter for Armenian STT and TTS. It requires WAV's
+authenticated official API schema, an exact contract hash, an owner-only token file, and explicit data
+classification approvals; it does not guess private web endpoints. The free
+cloud credit is synthetic-test-only until commercial rights, customer data
+processing, Eastern Armenian quality, and the exact provider tuple are signed.
+See `docs/research/WAV_AM_A1_EVALUATION_20260719.md`.
+
 ## Optional Community copilot
 
 `a1_suite_copilot` and `services/a1_copilot_gateway` provide a Community-native
@@ -214,6 +222,21 @@ remain disabled until each customer completes provider registration, sender
 mapping, retention/privacy review, local bridge peer authorization, and owner
 activation. Provider and bank credentials never belong in Odoo fields, chat,
 Git, fixtures, or audit logs.
+
+## Local A1 operational agent
+
+`services/a1_agent` adds a model-off, Armenian-first agent over the existing
+Copilot Unix gateway. It converts plain Armenian, English, Russian, or Arabic requests
+into one allowlisted typed capability and returns a stable response containing
+`status`, `summary`, `next_actions`, and `artifacts`. It can be used
+interactively in a terminal or through `--json` by an approved local bridge.
+
+The agent is read-only by default. Natural language cannot start an Armsoft
+synchronization; a Copilot Owner must use a separate confirmed idempotent
+command, which only queues the existing read-only job. The agent adds no public
+listener, no unrestricted ORM/shell/SQL tool, and no native Odoo accounting
+write path. See `services/a1_agent/README.md` and
+`docs/agents/A1_AGENT_POLICY.md`.
 
 ## Current deliverable status
 

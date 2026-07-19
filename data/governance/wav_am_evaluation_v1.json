@@ -1,0 +1,43 @@
+{
+  "candidate_id": "wav-am-armenian-cascade",
+  "adapter_version": "0.1.1",
+  "customer_audio_mechanically_blocked": true,
+  "customer_production_enabled": false,
+  "deployment_preference": "on_prem",
+  "exact_production_model_disclosed": false,
+  "free_plan": {
+    "approximate_stt_hours": 3,
+    "approximate_tts_hours": 1.5,
+    "units": 150000
+  },
+  "integration_mode": "managed_armenian_stt_and_tts_component",
+  "languages": [
+    "hy"
+  ],
+  "observed_on": "2026-07-19",
+  "production_eligible": false,
+  "promotion_blockers": [
+    "authenticated_official_api_schema_not_pinned",
+    "exact_production_model_and_release_identity_not_disclosed",
+    "commercial_output_rights_not_approved_for_a1_distribution",
+    "customer_data_processing_and_retention_terms_not_approved",
+    "native_eastern_armenian_business_corpus_benchmark_missing",
+    "linux_latency_availability_and_failure_certification_missing",
+    "on_prem_contract_and_runtime_tuple_not_signed",
+    "signed_provider_customer_release_tuple_missing"
+  ],
+  "public_capabilities": {
+    "api_available": true,
+    "asr_batch": true,
+    "asr_realtime": true,
+    "cpu_and_gpu": true,
+    "multiple_eastern_armenian_tts_voices": true,
+    "on_prem_available": true
+  },
+  "public_claims_not_a1_certification": {
+    "common_voice_wer_percent": 5.8,
+    "realtime_latency_seconds_up_to": 0.5
+  },
+  "schema_version": 1,
+  "status": "synthetic_evaluation_hold"
+}
