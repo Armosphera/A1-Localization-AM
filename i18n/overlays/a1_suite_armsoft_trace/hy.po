@@ -13,7 +13,7 @@ msgstr ""
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "A request never stores credentials, changes the active profile, or activates synchronization."
@@ -21,7 +21,7 @@ msgstr "Հարցումը երբեք չի պահպանում նույնականա
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Account"
@@ -29,7 +29,7 @@ msgstr "Հաշիվ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Account-balance trace"
@@ -37,7 +37,7 @@ msgstr "Հաշվի մնացորդի հետագծում"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Amount"
@@ -45,7 +45,7 @@ msgstr "Գումար"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Amount owed"
@@ -53,14 +53,14 @@ msgstr "Պարտքի գումար"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0 model:ir.actions.client,name:a1_suite_armsoft_trace.action_a1_armsoft_trace model:ir.ui.menu,name:a1_suite_armsoft_trace.menu_a1_armsoft_trace model:res.groups.privilege,name:a1_suite_armsoft_trace.privilege_a1_armsoft_trace
 msgid "Armsoft Source Trace"
 msgstr "Armsoft աղբյուրի հետագծում"
 
 #. module: a1_suite_armsoft_trace
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:res.groups,name:a1_suite_armsoft_trace.group_a1_armsoft_owner
 msgid "Armsoft Trace Owner"
@@ -68,7 +68,7 @@ msgstr "Armsoft հետագծման սեփականատեր"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Armsoft connection"
@@ -77,7 +77,7 @@ msgstr "Armsoft-ի միացում"
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0 code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Armsoft source trace is unavailable."
@@ -85,7 +85,7 @@ msgstr "Armsoft աղբյուրի հետագծումը հասանելի չէ։"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
 msgid "Armsoft trace owner access is required."
@@ -93,7 +93,7 @@ msgstr "Պահանջվում է Armsoft հետագծման սեփականատի�
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Armsoft trace views"
@@ -101,7 +101,7 @@ msgstr "Armsoft հետագծման դիտումներ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Choose how A1 receives Armsoft data"
@@ -109,7 +109,7 @@ msgstr "Ընտրեք, թե A1-ը ինչպես է ստանում Armsoft-ի տվ�
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Code"
@@ -117,7 +117,7 @@ msgstr "Կոդ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Configured"
@@ -125,7 +125,7 @@ msgstr "Կարգավորված է"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Configured:"
@@ -133,7 +133,7 @@ msgstr "Կարգավորված՝"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
 msgid "Confirm the Armsoft connection-mode request."
@@ -141,7 +141,7 @@ msgstr "Հաստատեք Armsoft-ի միացման ռեժիմի հարցումը
 
 #. module: a1_suite_armsoft_trace
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
 msgid "Confirm the Armsoft synchronization request."
@@ -149,7 +149,7 @@ msgstr "Հաստատեք Armsoft համաժամացման հարցումը։"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Connection"
@@ -157,7 +157,7 @@ msgstr "Միացում"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Connection-mode request already recorded"
@@ -165,7 +165,7 @@ msgstr "Միացման ռեժիմի հարցումն արդեն գրանցված
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Connection-mode request could not be recorded."
@@ -173,7 +173,7 @@ msgstr "Չհաջողվեց գրանցել միացման ռեժիմի հարցո
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Connection-mode request recorded"
@@ -181,7 +181,7 @@ msgstr "Միացման ռեժիմի հարցումը գրանցված է"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Connection-mode requests require the owner-only local gateway."
@@ -189,7 +189,7 @@ msgstr "Միացման ռեժիմի հարցումների համար պահան
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Contract candidate"
@@ -197,7 +197,7 @@ msgstr "Պայմանագրային թեկնածու"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Control candidate"
@@ -205,7 +205,7 @@ msgstr "Վերահսկման թեկնածու"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Credit"
@@ -213,7 +213,7 @@ msgstr "Կրեդիտ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Customer API certification and mirror reconciliation are required."
@@ -221,7 +221,7 @@ msgstr "Պահանջվում են հաճախորդի API-ի հավաստագրո
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Customer certification required"
@@ -229,7 +229,7 @@ msgstr "Պահանջվում է հաճախորդի հավաստագրում"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Date"
@@ -237,7 +237,7 @@ msgstr "Ամսաթիվ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Debit"
@@ -245,7 +245,7 @@ msgstr "Դեբետ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Deleted"
@@ -253,7 +253,7 @@ msgstr "Հեռացված"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Development candidate"
@@ -261,7 +261,7 @@ msgstr "Մշակման թեկնածու"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Disposition"
@@ -269,7 +269,7 @@ msgstr "Դասակարգում"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Document"
@@ -277,7 +277,7 @@ msgstr "Փաստաթուղթ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Document number or source identity"
@@ -285,7 +285,7 @@ msgstr "Փաստաթղթի համար կամ աղբյուրի նույնական
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Document trace could not be loaded."
@@ -293,7 +293,7 @@ msgstr "Չհաջողվեց բեռնել փաստաթղթի հետագծումը�
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Documents and invoices"
@@ -301,7 +301,7 @@ msgstr "Փաստաթղթեր և հաշիվներ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Dual-source certification and a reconciled projection are required."
@@ -309,7 +309,7 @@ msgstr "Պահանջվում են երկաղբյուր հավաստագրում 
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Enter document number or source identity"
@@ -317,7 +317,7 @@ msgstr "Մուտքագրեք փաստաթղթի համարը կամ աղբյու
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Exact source chain"
@@ -325,7 +325,7 @@ msgstr "Սկզբնաղբյուրի ճշգրիտ շղթա"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Excluded from financial reporting"
@@ -333,7 +333,7 @@ msgstr "Չի ներառվում ֆինանսական հաշվետվությու�
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Failed"
@@ -341,7 +341,7 @@ msgstr "Չանցած"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "File import"
@@ -349,7 +349,7 @@ msgstr "Ֆայլի ներմուծում"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Finding"
@@ -357,7 +357,7 @@ msgstr "Հայտնաբերված խնդիր"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Fingerprint"
@@ -365,7 +365,7 @@ msgstr "Թվային մատնահետք"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Gate"
@@ -373,7 +373,7 @@ msgstr "Ստուգում"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Hybrid control"
@@ -381,7 +381,7 @@ msgstr "Հիբրիդային վերահսկում"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Implemented"
@@ -389,7 +389,7 @@ msgstr "Իրականացված է"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Item identity"
@@ -397,7 +397,7 @@ msgstr "Ապրանքի նույնականացուցիչ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Journal"
@@ -405,7 +405,7 @@ msgstr "Հաշվապահական մատյան"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Loading"
@@ -413,7 +413,7 @@ msgstr "Բեռնվում է"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Matched by account, supplier, analytics and currency. No open-item allocation is inferred."
@@ -421,7 +421,7 @@ msgstr "Համադրումը կատարվել է ըստ հաշվի, մատակա
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Mirror"
@@ -429,7 +429,7 @@ msgstr "Հայելային պատճեն"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
 msgid "More than one Armsoft document uses this number. Search by the exact source identity (fISN)."
@@ -437,7 +437,7 @@ msgstr "Այս համարը օգտագործվում է Armsoft-ի մեկից ա
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "No configured mode detected"
@@ -445,7 +445,7 @@ msgstr "Կարգավորված ռեժիմ չի հայտնաբերվել"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "No reconciled publication"
@@ -453,7 +453,7 @@ msgstr "Համադրված հրապարակում չկա"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "No supplier payable balances"
@@ -461,7 +461,7 @@ msgstr "Մատակարարների կրեդիտորական մնացորդներ
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Not registered"
@@ -469,7 +469,7 @@ msgstr "Չգրանցված"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Number"
@@ -477,7 +477,7 @@ msgstr "Համար"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Online API"
@@ -485,7 +485,7 @@ msgstr "Առցանց API"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Open"
@@ -493,7 +493,7 @@ msgstr "Բացել"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Open supplier trace"
@@ -501,7 +501,7 @@ msgstr "Բացել մատակարարի հետագծումը"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Passed"
@@ -509,7 +509,7 @@ msgstr "Անցած"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Payable balance reconciled"
@@ -517,7 +517,7 @@ msgstr "Վճարման ենթակա մնացորդը համադրված է"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Pending owner-operator setup"
@@ -525,7 +525,7 @@ msgstr "Սպասում է սեփականատեր-օպերատորի կարգավ
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Private database mirror"
@@ -533,7 +533,7 @@ msgstr "Տվյալների բազայի մասնավոր հայելային պա
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Product or service"
@@ -541,7 +541,7 @@ msgstr "Ապրանք կամ ծառայություն"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Published"
@@ -549,7 +549,7 @@ msgstr "Հրապարակված"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Pull approved datasets through the supported Armsoft API."
@@ -557,7 +557,7 @@ msgstr "Ստանալ հաստատված տվյալների հավաքածուն�
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Purchased items"
@@ -565,7 +565,7 @@ msgstr "Գնված ապրանքներ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Quantity"
@@ -573,7 +573,7 @@ msgstr "Քանակ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Queue a read-only Armsoft synchronization now?"
@@ -581,7 +581,7 @@ msgstr "Հերթագրե՞լ Armsoft-ի միայն ընթերցման համաժ
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Read a private Armsoft database with a dedicated read-only principal."
@@ -589,7 +589,7 @@ msgstr "Կարդալ Armsoft-ի մասնավոր տվյալների բազան՝
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Ready"
@@ -597,7 +597,7 @@ msgstr "Պատրաստ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Reason"
@@ -605,7 +605,7 @@ msgstr "Պատճառ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Reconciliation"
@@ -613,7 +613,7 @@ msgstr "Համադրում"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Reconciliation gates"
@@ -621,7 +621,7 @@ msgstr "Համադրման ստուգումներ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Refresh"
@@ -629,7 +629,7 @@ msgstr "Թարմացնել"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Registered"
@@ -637,7 +637,7 @@ msgstr "Գրանցված"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Request this Armsoft connection mode?"
@@ -645,7 +645,7 @@ msgstr "Հարցո՞ւմ ուղարկել Armsoft-ի այս միացման ռե�
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Request this mode"
@@ -653,7 +653,7 @@ msgstr "Հարցում ուղարկել այս ռեժիմի համար"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Requested"
@@ -661,7 +661,7 @@ msgstr "Հարցումն ուղարկված է"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Row"
@@ -669,7 +669,7 @@ msgstr "Տող"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Rows"
@@ -677,7 +677,7 @@ msgstr "Տողեր"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Rule"
@@ -685,7 +685,7 @@ msgstr "Կանոն"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Select a supplier or enter a document number or source identity"
@@ -693,7 +693,7 @@ msgstr "Ընտրեք մատակարարին կամ մուտքագրեք փաստ
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Severity"
@@ -701,7 +701,7 @@ msgstr "Լրջության աստիճան"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Source"
@@ -709,7 +709,7 @@ msgstr "Աղբյուր"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Source identity"
@@ -717,7 +717,7 @@ msgstr "Սկզբնաղբյուրի նույնականացուցիչ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Source status"
@@ -725,7 +725,7 @@ msgstr "Աղբյուրի կարգավիճակ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Source table inventory"
@@ -733,7 +733,7 @@ msgstr "Աղբյուրի աղյուսակների գույքագրում"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Status"
@@ -741,7 +741,7 @@ msgstr "Կարգավիճակ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Status unavailable"
@@ -749,7 +749,7 @@ msgstr "Վիճակը հասանելի չէ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Supplier"
@@ -757,7 +757,7 @@ msgstr "Մատակարար"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Supplier payables"
@@ -765,7 +765,7 @@ msgstr "Մատակարարների կրեդիտորական պարտքեր"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Supplier trace could not be loaded."
@@ -773,7 +773,7 @@ msgstr "Չհաջողվեց բեռնել մատակարարի հետագծում�
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Suppliers"
@@ -781,7 +781,7 @@ msgstr "Մատակարարներ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Synchronization could not be queued."
@@ -789,7 +789,7 @@ msgstr "Չհաջողվեց հերթագրել համաժամացումը։"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Synchronization is already queued"
@@ -797,7 +797,7 @@ msgstr "Համաժամացումն արդեն հերթագրված է"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Synchronization queued"
@@ -805,7 +805,7 @@ msgstr "Համաժամացումը հերթագրված է"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Synchronize"
@@ -813,7 +813,7 @@ msgstr "Համաժամացնել"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Table"
@@ -821,7 +821,7 @@ msgstr "Աղյուսակ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
 msgid "The %(label)s is invalid."
@@ -829,7 +829,7 @@ msgstr "%(label)s դաշտը անվավեր է։"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
 msgid "The requested Armsoft connection mode is invalid."
@@ -837,7 +837,7 @@ msgstr "Armsoft-ի պահանջված միացման ռեժիմն անվավեր
 
 #. module: a1_suite_armsoft_trace
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
 msgid "The requested result limit is invalid."
@@ -845,7 +845,7 @@ msgstr "Արդյունքների պահանջված սահմանաչափը ան�
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Total"
@@ -853,7 +853,7 @@ msgstr "Ընդամենը"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Trace"
@@ -861,7 +861,7 @@ msgstr "Հետագծել"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Type"
@@ -869,7 +869,7 @@ msgstr "Տեսակ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Unavailable"
@@ -877,7 +877,7 @@ msgstr "Անհասանելի"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Unit"
@@ -885,7 +885,7 @@ msgstr "Չափման միավոր"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Unit price"
@@ -893,7 +893,7 @@ msgstr "Միավորի գին"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Unknown supplier"
@@ -901,7 +901,7 @@ msgstr "Անհայտ մատակարար"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Unmapped"
@@ -909,7 +909,7 @@ msgstr "Չհամապատասխանեցված"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Unmapped and quarantined records"
@@ -917,7 +917,7 @@ msgstr "Չհամապատասխանեցված և կարանտինացված գր�
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Upload or watch a certified Armsoft export."
@@ -925,7 +925,7 @@ msgstr "Վերբեռնել կամ վերահսկել Armsoft-ի հավաստագ
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Use the online API with an independent database or export control snapshot."
@@ -933,7 +933,7 @@ msgstr "Օգտագործել առցանց API-ն՝ տվյալների բազայ
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.js:0
 msgid "Uses the separate certified file-import workflow."
@@ -941,7 +941,7 @@ msgstr "Օգտագործում է հավաստագրված ֆայլերի ներ
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Warehouse"
@@ -949,7 +949,7 @@ msgstr "Պահեստ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "Warehouse movement"
@@ -957,7 +957,7 @@ msgstr "Պահեստային շարժ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
 msgid "document number or source identity"
@@ -965,7 +965,7 @@ msgstr "փաստաթղթի համար կամ աղբյուրի նույնական
 
 #. module: a1_suite_armsoft_trace
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
 msgid "idempotency key"
@@ -973,7 +973,7 @@ msgstr "իդեմպոտենտության բանալի"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/static/src/trace/trace.xml:0
 msgid "records"
@@ -981,7 +981,7 @@ msgstr "գրառում"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
 msgid "run identity"
@@ -989,7 +989,7 @@ msgstr "գործարկման նույնականացուցիչ"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_armsoft_trace/models/res_users.py:0
 msgid "supplier identity"

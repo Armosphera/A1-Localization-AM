@@ -11,6 +11,15 @@ DATABASE="a1_translation_export"
 WORK_DIR="${ROOT_DIR}/i18n/.export"
 REFERENCE_ROOT="${A1_TRANSLATION_REFERENCE_ROOT:-}"
 DEFAULT_ADDONS_DIR="${WORK_DIR}/default-addons"
+ODOO_IMAGE="${A1_TRANSLATION_ODOO_IMAGE:-odoo:19@sha256:f54272f31d5f77e4146b887efb3761c98480317daf687e4b4b5e76ed8bcc08c5}"
+POSTGRES_IMAGE="${A1_TRANSLATION_POSTGRES_IMAGE:-postgres:16.14@sha256:17e67d7b9890c99b055ba1e0d5c5be4ec27c9d3a72bda32db24a5e5d8a85af0c}"
+
+python3 "${ROOT_DIR}/scripts/translation_runtime_evidence.py" check-images \
+  --root "${ROOT_DIR}" \
+  --odoo-image "${ODOO_IMAGE}" \
+  --postgres-image "${POSTGRES_IMAGE}"
+export A1_TRANSLATION_ODOO_IMAGE="${ODOO_IMAGE}"
+export A1_TRANSLATION_POSTGRES_IMAGE="${POSTGRES_IMAGE}"
 
 export A1_TRANSLATION_A1_ADDONS="${DEFAULT_ADDONS_DIR}/a1"
 export A1_TRANSLATION_OCA_ADDONS="${DEFAULT_ADDONS_DIR}/oca"
@@ -91,7 +100,7 @@ echo "[A1] Exporting exact source and native-Armenian archives"
   -o /a1/i18n/.export/native-hy.tgz \
   -c /etc/odoo/odoo.conf -d "${DATABASE}"
 
-image_id="$(docker image inspect odoo:19 --format '{{.Id}}')"
+image_id="$(docker image inspect "${ODOO_IMAGE}" --format '{{.Id}}')"
 graph_args=(
   build
   --root "${ROOT_DIR}"
@@ -126,6 +135,8 @@ if [[ "${A1_TRANSLATION_RUNTIME_CERTIFY:-false}" == "true" ]]; then
   A1_TRANSLATION_COMPOSE_PROJECT="${PROJECT_NAME}" \
   A1_TRANSLATION_COMPOSE_FILE="${BASE_COMPOSE}" \
   A1_TRANSLATION_RUNTIME_COMPOSE_FILE="${RUNTIME_COMPOSE}" \
+  A1_TRANSLATION_ODOO_IMAGE="${ODOO_IMAGE}" \
+  A1_TRANSLATION_POSTGRES_IMAGE="${POSTGRES_IMAGE}" \
     bash "${ROOT_DIR}/scripts/certify_translation_runtime.sh" "${DATABASE}"
 fi
 

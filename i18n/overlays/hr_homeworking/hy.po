@@ -13,7 +13,7 @@ msgstr ""
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0 model:ir.model.fields.selection,name:hr_homeworking.selection__hr_employee__hr_icon_display__presence_home
 msgid "At Home"
@@ -21,7 +21,7 @@ msgstr "Տանը - Անգործ"
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0
 msgid "At Home - Idle"
@@ -29,7 +29,7 @@ msgstr "Տանը - Օֆլայն"
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0
 msgid "At Home - Offline"
@@ -37,7 +37,7 @@ msgstr "Տանը - Օնլայն"
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0
 msgid "At Home - Online"
@@ -45,7 +45,7 @@ msgstr "Տանը - Մոտակայքում"
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0
 msgid "At Home - Present"
@@ -53,7 +53,7 @@ msgstr "Գրասենյակում"
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0 model:ir.model.fields.selection,name:hr_homeworking.selection__hr_employee__hr_icon_display__presence_office
 msgid "At Office"
@@ -61,7 +61,7 @@ msgstr "Գրասենյակում - Անգործ"
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0
 msgid "At Office - Idle"
@@ -69,7 +69,7 @@ msgstr "Գրասենյակում - Օֆլայն"
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0
 msgid "At Office - Offline"
@@ -77,7 +77,7 @@ msgstr "Գրասենյակում - Մոտակայքում"
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0
 msgid "At Office - Online"
@@ -85,7 +85,7 @@ msgstr "Գրասենյակում - Օնլայն"
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0
 msgid "At Office - Present"
@@ -93,7 +93,7 @@ msgstr "Գրասենյակում - Ակտիվ"
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0 model:ir.model.fields.selection,name:hr_homeworking.selection__hr_employee__hr_icon_display__presence_other
 msgid "At Other"
@@ -101,7 +101,7 @@ msgstr "Այլ վայրում"
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0
 msgid "At Other - Idle"
@@ -109,7 +109,7 @@ msgstr "Այլ վայրում - Անգործ"
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0
 msgid "At Other - Offline"
@@ -117,154 +117,154 @@ msgstr "Այլ վայրում - Օֆլայն"
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0
 msgid "At Other - Online"
 msgstr "Այլ վայրում - Օնլայն"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_location__work_location_type
 msgid "Cover Image"
 msgstr "Ներածային նկար"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_location__create_uid
 msgid "Created by"
 msgstr "Ստեղծող"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_location__create_date
 msgid "Created on"
 msgstr "Ստեղծման ամսաթիվ"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-global-exact:a1-research-finance-glossary
+#. A1 provenance: reference-module-exact:a1-research-finance-glossary
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee__exceptional_location_id
 msgid "Current"
 msgstr "Ընթացիկ"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_location__date
 msgid "Date"
 msgstr "Ամսաթիվ"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_location__day_week_string
 msgid "Day Week String"
 msgstr "Օրվա/Շաբաթվա տող"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_location__display_name model:ir.model.fields,field_description:hr_homeworking.field_hr_work_location__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-global-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_location__employee_id
 msgid "Employee"
 msgstr "Աշխատակից"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:hr_homeworking.model_hr_employee_location
 msgid "Employee Location"
 msgstr "Աշխատակցի գտնվելու վայրը"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_location__employee_name
 msgid "Employee Name"
 msgstr "Աշխատակցի անունը"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee__friday_location_id model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_public__friday_location_id
 msgid "Friday"
 msgstr "Այստեղ կարող եք կառավարել ձեզ և ձեր կոնտակտներին կցված բոլոր բանկային հաշիվները:"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_res_users__friday_location_id
 msgid "Fridays"
 msgstr "Կիրակի օրերին"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee__hr_icon_display
 msgid "Hr Icon Display"
 msgstr "HR պատկերակի ցուցադրում"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_location__id model:ir.model.fields,field_description:hr_homeworking.field_hr_work_location__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_location__write_uid
 msgid "Last Updated by"
 msgstr "Վերջին թարմացնող"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_location__write_date
 msgid "Last Updated on"
 msgstr "Վերջին թարմացման ամսաթիվ"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-global-exact:a1-research-finance-glossary
+#. A1 provenance: reference-module-exact:a1-research-finance-glossary
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_location__work_location_id
 msgid "Location"
 msgstr "Տեղադիրք"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_location__work_location_name
 msgid "Location name"
 msgstr "Վայրի անունը"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee__monday_location_id model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_public__monday_location_id
 msgid "Monday"
 msgstr "Երկուշաբթի"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_res_users__monday_location_id
 msgid "Mondays"
 msgstr "Երկուշաբթի օրերին"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.constraint,message:hr_homeworking.constraint_hr_employee_location_uniq_exceptional_per_day
 msgid "Only one default work location and one exceptional work location per day per employee."
@@ -272,77 +272,77 @@ msgstr "Ամեն աշխատակցի համար մեկ նախնական և մեկ
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/avatar_card_resource/avatar_card_resource_popover.xml:0
 msgid "Present"
 msgstr "[[A10002]] Ներկա"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee__saturday_location_id model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_public__saturday_location_id
 msgid "Saturday"
 msgstr "Կիրակի"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_res_users__saturday_location_id
 msgid "Saturdays"
 msgstr "Շաբաթ օրերին"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee__sunday_location_id model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_public__sunday_location_id
 msgid "Sunday"
 msgstr "Կիրակի"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_res_users__sunday_location_id
 msgid "Sundays"
 msgstr "Կիրակի օրերին"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:hr_homeworking.field_hr_employee__exceptional_location_id
 msgid "This is the exceptional, non-weekly, location set for today."
 msgstr "Սա այսօրվա համար սահմանված բացառիկ, ոչ շաբաթական աշխատավայրն է:"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee__thursday_location_id model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_public__thursday_location_id
 msgid "Thursday"
 msgstr "Հինգշաբթի"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_res_users__thursday_location_id
 msgid "Thursdays"
 msgstr "Շաբաթական"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee__today_location_name model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_public__today_location_name
 msgid "Today Location Name"
 msgstr "Այսօրվա գտնվելու վայրի անունը"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee__tuesday_location_id model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_public__tuesday_location_id
 msgid "Tuesday"
 msgstr "Երկուշաբթի"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_res_users__tuesday_location_id
 msgid "Tuesdays"
@@ -350,42 +350,42 @@ msgstr "Երկշաբթի"
 
 #. module: hr_homeworking
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/static/src/components/hr_presence_status/hr_presence_status.js:0 model_terms:ir.ui.view,arch_db:hr_homeworking.res_users_view_form model_terms:ir.ui.view,arch_db:hr_homeworking.res_useurs_view_form_profile model_terms:ir.ui.view,arch_db:hr_homeworking.view_employee_form
 msgid "Unspecified"
 msgstr "Ոչ նշված"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:hr_homeworking.view_employee_form
 msgid "Usual Work Location"
 msgstr "Սովորական աշխատավայր"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee__wednesday_location_id model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_public__wednesday_location_id
 msgid "Wednesday"
 msgstr "Չորեքշաբթի"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:hr_homeworking.field_res_users__wednesday_location_id
 msgid "Wednesdays"
 msgstr "Չորեքշաբթի"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:hr_homeworking.model_hr_work_location model_terms:ir.ui.view,arch_db:hr_homeworking.view_employee_tree
 msgid "Work Location"
 msgstr "Աշխատանքային վայր"
 
 #. module: hr_homeworking
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:hr_homeworking.view_employee_filter
 msgid "Work location"
@@ -393,7 +393,7 @@ msgstr "Աշխատավայր"
 
 #. module: hr_homeworking
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/hr_homeworking/models/hr_work_location.py:0
 msgid "You cannot delete locations that are being used by your employees"

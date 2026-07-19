@@ -2,7 +2,7 @@
 
 ## Release conclusion
 
-The locked installed graph contains 129 modules and 31907 exact source identities. All 31907 have structurally valid Armenian candidates (100.0%).
+The locked installed graph contains 129 modules and 32025 exact source identities. All 32025 have structurally valid Armenian candidates (100.0%).
 
 Production readiness is **PASS**: 0 candidate(s) still require the configured human review decision. Structural coverage is not linguistic approval.
 
@@ -16,13 +16,17 @@ Production readiness is **PASS**: 0 candidate(s) still require the configured hu
 
 | Review state | Entries | Production-approved |
 |---|---:|---|
-| owner_reviewed_reference | 31907 | yes |
+| owner_reviewed_reference | 32025 | yes |
 
-## Disposable runtime evidence
+## Tracked runtime evidence
 
 | Check | Result |
-|---|---|
-| Runtime certification | PENDING - no complete evidence is bound to graph `5dc45614d2260333a2ccc538de92b502576a082a4aba28711c5a876bf5e6c548` |
+|---|---:|
+| Python code translations | 3585 exact lookups |
+| JavaScript translations | 8861 exact lookups |
+| Post-import round-trip identities | 32025 |
+| Odoo source-equal normalizations | 1286 |
+| Runtime result | PASS_EXACT_GRAPH_RUNTIME |
 
 ## Module coverage
 
@@ -42,7 +46,7 @@ Production readiness is **PASS**: 0 candidate(s) still require the configured hu
 | a1_suite_budgeting | a1 | 184 | 184 | 100.0% |
 | a1_suite_configuration | a1 | 153 | 153 | 100.0% |
 | a1_suite_documents_sign | a1 | 221 | 221 | 100.0% |
-| a1_suite_dynamic_cashflow | a1 | 366 | 366 | 100.0% |
+| a1_suite_dynamic_cashflow | a1 | 484 | 484 | 100.0% |
 | a1_suite_pack_core_operations | a1 | 0 | 0 | 100.0% |
 | a1_suite_pack_manufacturing | a1 | 0 | 0 | 100.0% |
 | a1_suite_pack_project_service | a1 | 0 | 0 | 100.0% |

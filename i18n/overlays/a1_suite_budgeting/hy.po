@@ -13,49 +13,49 @@ msgstr ""
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "%(name)s revision %(version)s"
 msgstr "%(name)s վերանայված տարբերակ %(version)s"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__rolling_window__12m
 msgid "12 months"
 msgstr "12 ամիս"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__rolling_window__13w
 msgid "13 weeks"
 msgstr "13 շաբաթ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__rolling_window__18m
 msgid "18 months"
 msgstr "18 ամիս"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__rolling_window__24m
 msgid "24 months"
 msgstr "24 ամիս"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__rolling_window__26w
 msgid "26 weeks"
 msgstr "26 շաբաթ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__rolling_window__52w
 msgid "52 weeks"
@@ -63,147 +63,147 @@ msgstr "52 շաբաթ"
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "A revision must start from an approved budget."
 msgstr "Վերանայումը պետք է սկսվի հաստատված բյուջեից։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_suite_budgeting.model_a1_budget_line
 msgid "A1 Budget Line"
 msgstr "A1 բյուջետային տող"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_suite_budgeting.model_a1_budget_audit_event
 msgid "A1 Budget Workflow Audit Event"
 msgstr "A1 բյուջեի աշխատանքային հոսքի աուդիտի իրադարձություն"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_suite_budgeting.model_a1_budget_book
 msgid "A1 Budget and Forecast Version"
 msgstr "A1 բյուջեի և կանխատեսման տարբերակ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.module.category,name:a1_suite_budgeting.module_category_a1_planning model:ir.ui.menu,name:a1_suite_budgeting.menu_a1_planning_root
 msgid "A1 Planning"
 msgstr "A1 պլանավորում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:tier.definition,name:a1_suite_budgeting.tier_definition_a1_budget_owner
 msgid "A1 budget owner approval"
 msgstr "A1 բյուջեի սեփականատիրոջ հաստատում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_needaction
 msgid "Action Needed"
 msgstr "Գործողություն է պահանջվում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_ids
 msgid "Activities"
 msgstr "Գործունեություն"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "Գործունեության բացառության ձևավորում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_state
 msgid "Activity State"
 msgstr "Գործունեության վիճակը"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "Գործունեության տեսակի պատկերանշան"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__actor_id
 msgid "Actor"
 msgstr "Դերակատար"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_list
 msgid "Actual"
 msgstr "Փաստացի"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__actual_amount
 msgid "Actual Amount"
 msgstr "Փաստացի գումար"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__actual_sign
 msgid "Actual Sign"
 msgstr "Փաստացի գումարի նշան"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__actual_source_batch_count
 msgid "Actual Source Batch Count"
 msgstr "Փաստացի աղբյուրային փաթեթների քանակ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__actuals_cutoff
 msgid "Actuals Cutoff"
 msgstr "Փաստացի տվյալների վերջնաժամկետ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
 msgid "Approval"
 msgstr "Հաստատում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_audit_event__event_type__approved model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__state__approved model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_search
 msgid "Approved"
 msgstr "Հաստատված"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__approved_at
 msgid "Approved At"
 msgstr "Հաստատման ամսաթիվ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__approved_by
 msgid "Approved By"
@@ -211,7 +211,7 @@ msgstr "Հաստատող"
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Approved and superseded budget versions are immutable."
@@ -219,84 +219,84 @@ msgstr "Հաստատված և փոխարինված բյուջեի տարբերա
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "At least one budget line is required."
 msgstr "Պահանջվում է առնվազն մեկ բյուջետային տող։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_attachment_count
 msgid "Attachment Count"
 msgstr "Կցորդների քանակ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__audit_event_ids
 msgid "Audit Event"
 msgstr "Աուդիտային իրադարձություն"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__flow_type__balance
 msgid "Balance target"
 msgstr "Մնացորդի նպատակային արժեք"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__book_id model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__book_id
 msgid "Book"
 msgstr "Բյուջետային տարբերակ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__scenario__budget model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_list
 msgid "Budget"
 msgstr "Բյուջե"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__budget_amount
 msgid "Budget Amount"
 msgstr "Բյուջետային գումար"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:res.groups,name:a1_suite_budgeting.group_a1_budget_owner
 msgid "Budget Owner Approver"
 msgstr "Բյուջեի սեփականատեր-հաստատող"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:res.groups,name:a1_suite_budgeting.group_a1_budget_planner
 msgid "Budget Planner"
 msgstr "Բյուջեի պլանավորող"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:res.groups,name:a1_suite_budgeting.group_a1_budget_reviewer
 msgid "Budget Reviewer"
 msgstr "Բյուջեի ստուգող"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:res.groups,name:a1_suite_budgeting.group_a1_budget_viewer
 msgid "Budget Viewer"
 msgstr "Բյուջեի դիտորդ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
 msgid "Budget and Forecast"
@@ -304,7 +304,7 @@ msgstr "Բյուջե և կանխատեսում"
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Budget audit events are created only by the governed workflow."
@@ -312,7 +312,7 @@ msgstr "Բյուջեի աուդիտի իրադարձությունները ստ�
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Budget audit events are immutable."
@@ -320,14 +320,14 @@ msgstr "Բյուջետային աուդիտի իրադարձություններ
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Budget line amounts use positive flow values."
 msgstr "Բյուջետային տողերի գումարները օգտագործում են դրական հոսքի արժեքներ։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
 msgid "Budget lines"
@@ -335,7 +335,7 @@ msgstr "Բյուջեի տողեր"
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Budget lines may be added only to a draft or rejected version."
@@ -343,7 +343,7 @@ msgstr "Բյուջետային տողերը կարելի է ավելացնել �
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Budget planner access is required."
@@ -351,168 +351,168 @@ msgstr "Պահանջվում է բյուջեի պլանավորողի իրավա
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Budget reviewer access is required."
 msgstr "Անհրաժեշտ է բյուջեի ստուգողի հասանելիություն:"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:a1_suite_budgeting.menu_a1_budget
 msgid "Budgeting"
 msgstr "Բյուջետավորում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:res.groups.privilege,name:a1_suite_budgeting.privilege_a1_budgeting
 msgid "Budgeting and Forecasting"
 msgstr "Բյուջետավորում և կանխատեսում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.module.category,description:a1_suite_budgeting.module_category_a1_planning
 msgid "Budgeting, cash-flow planning, and controlled financial analysis."
 msgstr "Բյուջետավորում, դրամական հոսքի պլանավորում և վերահսկվող ֆինանսական վերլուծություն։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:a1_suite_budgeting.action_a1_budget_book
 msgid "Budgets and Forecasts"
 msgstr "Բյուջեներ և կանխատեսումներ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__can_review
 msgid "Can Review"
 msgstr "Կարող է վերանայել"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__flow_type__cash_in
 msgid "Cash inflow"
 msgstr "Դրամական մուտք"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__flow_type__cash_out
 msgid "Cash outflow"
 msgstr "Դրամական ելք"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__company_id model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__company_id model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__company_id model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_search
 msgid "Company"
 msgstr "Ընկերություն"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__content_hash
 msgid "Content Hash"
 msgstr "Բովանդակության հեշ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
 msgid "Create revision"
 msgstr "Ստեղծել վերանայում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__create_uid model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__create_uid model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__create_uid
 msgid "Created by"
 msgstr "Ստեղծող"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__create_date model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__create_date model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__create_date
 msgid "Created on"
 msgstr "Ստեղծման ամսաթիվ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__actual_sign__credit_minus_debit
 msgid "Credit minus debit"
 msgstr "Կրեդիտ հանած դեբետ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__currency_id model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__currency_id
 msgid "Currency"
 msgstr "Արժույթ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__rolling_window__custom
 msgid "Custom"
 msgstr "Հատուկ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__actual_sign__debit_minus_credit
 msgid "Debit minus credit"
 msgstr "Դեբետ հանած կրեդիտ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__department
 msgid "Department"
 msgstr "Բաժին"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__dimension_key
 msgid "Dimension Key"
 msgstr "Չափումների բանալի"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__display_name model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__display_name model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__state__draft
 msgid "Draft"
 msgstr "Սևագիր"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__driver
 msgid "Driver"
 msgstr "Առաջացնող գործոն"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__event_at
 msgid "Event At"
 msgstr "Իրադարձության ժամանակ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__event_type
 msgid "Event Type"
@@ -520,308 +520,308 @@ msgstr "Իրադարձության տեսակ"
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Every budget line must remain inside the plan horizon."
 msgstr "Յուրաքանչյուր բյուջետային տող պետք է մնա պլանավորման հորիզոնի սահմաններում։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__flow_type__expense
 msgid "Expense"
 msgstr "Ծախս"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__variance_direction__favorable
 msgid "Favorable"
 msgstr "Բարենպաստ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__flow_type
 msgid "Flow Type"
 msgstr "Հոսքի տեսակ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_follower_ids
 msgid "Followers"
 msgstr "Հետևորդներ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Հետևորդներ (գործընկերներ)"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Font Awesome նշան, օրինակ՝ fa-tasks"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__scenario__forecast
 msgid "Forecast"
 msgstr "Կանխատեսում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__granularity
 msgid "Granularity"
 msgstr "Մանրացման մակարդակ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__has_comment
 msgid "Has Comment"
 msgstr "Ունի մեկնաբանություն"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__has_message
 msgid "Has Message"
 msgstr "Առկա է հաղորդագրություն"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__hide_reviews
 msgid "Hide Reviews"
 msgstr "Թաքցնել վերանայումները"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__horizon_end
 msgid "Horizon End"
 msgstr "Հորիզոնի ավարտ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__horizon_start
 msgid "Horizon Start"
 msgstr "Ժամանակահորիզոնի սկիզբ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__id model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__id model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_exception_icon
 msgid "Icon"
 msgstr "Իլյուստրացիա"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "Իլյուստրացիա, որը ցույց է տալիս բացառության գործողություն:"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "Նշված լինելու դեպքում նոր հաղորդագրությունները պահանջում են ձեր ուշադրությունը։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__message_has_error model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Նշված լինելու դեպքում որոշ հաղորդագրությունների առաքման ժամանակ սխալ է առաջացել։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__has_comment
 msgid "If set, Allow the reviewer to leave a comment on the review."
 msgstr "Եթե նշված է, թույլատրում է վերանայողին մեկնաբանություն թողնել վերանայման ընթացքում:"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__immutable_hash
 msgid "Immutable Hash"
 msgstr "Անփոփոխելի հեշ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__flow_type__income
 msgid "Income"
 msgstr "Եկամուտ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_is_follower
 msgid "Is Follower"
 msgstr "Հետևորդ է"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__write_uid model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__write_uid model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__write_uid
 msgid "Last Updated by"
 msgstr "Վերջին թարմացնող"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_audit_event__write_date model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__write_date model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__write_date
 msgid "Last Updated on"
 msgstr "Վերջին թարմացման ամսաթիվ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__line_ids
 msgid "Line"
 msgstr "Տող"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__location_code
 msgid "Location Code"
 msgstr "Տեղամասի կոդ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_has_error
 msgid "Message Delivery error"
 msgstr "Հաղորդագրության առաքման սխալ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_ids
 msgid "Messages"
 msgstr "Հաղորդագրություններ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__granularity__month
 msgid "Month"
 msgstr "Ամիս"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "Իմ գործունեության ժամկետը"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__name
 msgid "Name"
 msgstr "Անվանում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__need_validation
 msgid "Need Validation"
 msgstr "Պահանջում է վավերացում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_search
 msgid "Needs my review"
 msgstr "Պահանջում է իմ վերանայումը"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__variance_direction__neutral
 msgid "Neutral"
 msgstr "Չեզոք"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "Հաջորդ գործունեության վերջնաժամկետ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_summary
 msgid "Next Activity Summary"
 msgstr "Հաջորդ գործունեության ամփոփում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_type_id
 msgid "Next Activity Type"
 msgstr "Հաջորդ գործունեության տեսակ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__next_review
 msgid "Next Review"
 msgstr "Հաջորդ վերանայում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__notes model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
 msgid "Notes"
 msgstr "Նշումներ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Գործողությունների քանակ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_has_error_counter
 msgid "Number of errors"
 msgstr "Սխալների քանակ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "Գործողություն պահանջող հաղորդագրությունների քանակ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__message_has_error_counter
 msgid "Number of messages with delivery error"
@@ -829,7 +829,7 @@ msgstr "Առաքման սխալով հաղորդագրությունների ք�
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Only a budget owner may create a revision."
@@ -837,7 +837,7 @@ msgstr "Վերանայված տարբերակ կարող է ստեղծել մի�
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Only a budget owner may delete a draft."
@@ -845,7 +845,7 @@ msgstr "Սևագրությունը կարող է ջնջել միայն բյու�
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Only a budget owner may grant final approval."
@@ -853,7 +853,7 @@ msgstr "Վերջնական հաստատումը կարող է տալ միայն 
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Only a draft or rejected budget may be submitted."
@@ -861,91 +861,91 @@ msgstr "Ներկայացման ենթակա է միայն սևագրության
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Only a rejected budget may be reopened."
 msgstr "Վերաբացել հնարավոր է միայն մերժված բյուջեն։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__actuals_cutoff
 msgid "Only accepted external-finance actuals on or before this date enter variance analysis."
 msgstr "Շեղումների վերլուծության մեջ ներառվում են միայն այս ամսաթվին կամ դրանից առաջ ընդունված արտաքին ֆինանսավորման փաստացի տվյալները։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
 msgid "Operating budget"
 msgstr "Օպերացիոն բյուջե"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
 msgid "Owner approve"
 msgstr "Սեփականատիրոջ հաստատում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__parent_version_id
 msgid "Parent Version"
 msgstr "Նախորդ տարբերակ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__partner_code
 msgid "Partner Code"
 msgstr "Գործընկերոջ կոդ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__period_end
 msgid "Period End"
 msgstr "Ժամանակահատվածի ավարտ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__period_start
 msgid "Period Start"
 msgstr "Ժամանակահատվածի սկիզբ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__plan_code
 msgid "Plan Code"
 msgstr "Պլանի կոդ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__planner_id
 msgid "Planner"
 msgstr "Պլանավորող"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
 msgid "Planning assumptions and reviewer context"
 msgstr "Պլանավորման ենթադրություններ և վերանայողի համատեքստ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__product_code
 msgid "Product Code"
 msgstr "Ապրանքի կոդ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__project
 msgid "Project"
@@ -953,147 +953,147 @@ msgstr "Նախագիծ"
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Reject the pending tier review before returning this budget."
 msgstr "Մերժեք սպասող մակարդակի վերանայումը, այնուհետև վերադարձրեք այս բյուջեն։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_audit_event__event_type__rejected model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__state__rejected
 msgid "Rejected"
 msgstr "Մերժված"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__rejected_message
 msgid "Rejected Message"
 msgstr "Մերժման հաղորդագրություն"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
 msgid "Reopen"
 msgstr "Վերաբացել"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_audit_event__event_type__reopened
 msgid "Reopened"
 msgstr "Կրկին բացված"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__reporting_account_code
 msgid "Reporting Account Code"
 msgstr "Հաշվետվական հաշվի կոդ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__activity_user_id
 msgid "Responsible User"
 msgstr "Պատասխանատու օգտատեր"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
 msgid "Return rejected"
 msgstr "Վերադարձնել մերժված վիճակով"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__reviewer_ids
 msgid "Reviewers"
 msgstr "Վերանայողներ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__revision_ids
 msgid "Revision"
 msgstr "Վերանայում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_audit_event__event_type__revision_created
 msgid "Revision created"
 msgstr "Վերանայումը ստեղծված է"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__rolling_window
 msgid "Rolling Window"
 msgstr "Շարժական պատուհան"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "SMS-ի առաքման սխալ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__scenario model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_search
 msgid "Scenario"
 msgstr "Սցենար"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__state model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_search
 msgid "State"
 msgstr "Կարգավիճակ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__activity_state
 msgid "Status based on activities\nOverdue: Due date is already passed\nToday: Activity date is today\nPlanned: Future activities."
 msgstr "Կարգավիճակը՝ ըստ գործունեության\nԲաց է. վերջնաժամկետն անցած է\nԱյսօր. գործունեության ամսաթիվը այսօր է\nՆախատեսված. ապագա գործունեություն:"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__scenario__stress
 msgid "Stress"
 msgstr "Սթրեսային սցենար"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form
 msgid "Submit"
 msgstr "Ներկայացնել"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_audit_event__event_type__submitted model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__state__submitted
 msgid "Submitted"
 msgstr "Ներկայացված"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__submitted_at
 msgid "Submitted At"
 msgstr "Ներկայացման ամսաթիվը"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__submitted_by
 msgid "Submitted By"
@@ -1101,7 +1101,7 @@ msgstr "Ներկայացրել է"
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Submitted and approved budget lines are immutable."
@@ -1109,7 +1109,7 @@ msgstr "Ներկայացված և հաստատված բյուջետային տո
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Submitted and approved budget lines cannot be deleted."
@@ -1117,14 +1117,14 @@ msgstr "Ներկայացված և հաստատված բյուջետային տո
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Submitted, approved, and superseded budgets cannot be deleted."
 msgstr "Ներկայացված, հաստատված և փոխարինված բյուջեները չեն կարող ջնջվել։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_audit_event__event_type__superseded model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__state__superseded
 msgid "Superseded"
@@ -1132,7 +1132,7 @@ msgstr "Փոխարինված"
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "The actuals cutoff must not follow the budget horizon."
@@ -1140,7 +1140,7 @@ msgstr "Փաստացի տվյալների սահմանափակումը չպետ�
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "The budget horizon start must not follow its end."
@@ -1148,7 +1148,7 @@ msgstr "Բյուջեի հորիզոնի սկիզբը չպետք է հաջորդ�
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "The budget line must remain inside the plan horizon."
@@ -1156,7 +1156,7 @@ msgstr "Բյուջեի տողը պետք է մնա պլանավորման հոր
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "The budget line period start must not follow its end."
@@ -1164,14 +1164,14 @@ msgstr "Բյուջետային տողի ժամանակահատվածի սկիզ�
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "The budget must complete tier validation before owner approval."
 msgstr "Բյուջեն պետք է ավարտի մակարդակային վավերացումը՝ նախքան սեփականատիրոջ հաստատումը։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.constraint,message:a1_suite_budgeting.constraint_a1_budget_book_version_unique
 msgid "The plan code, scenario, and version must be unique for this company."
@@ -1179,56 +1179,56 @@ msgstr "Պլանի կոդը, սցենարը և տարբերակը պետք է ե
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "The submitted budget content changed; submit it again."
 msgstr "Հաստատված բյուջեի բովանդակությունը փոխվել է. կրկին ներկայացրեք այն։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.constraint,message:a1_suite_budgeting.constraint_a1_budget_line_line_unique
 msgid "This budget grain already exists in the version."
 msgstr "Այս բյուջեի մասնատումը արդեն գոյություն ունի տվյալ տարբերակում։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__to_validate_message
 msgid "To Validate Message"
 msgstr "Վավերացման հաղորդագրություն"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__total_actual
 msgid "Total Actual"
 msgstr "Ընդհանուր փաստացի"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__total_budget
 msgid "Total Budget"
 msgstr "Ընդհանուր բյուջե"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__total_variance
 msgid "Total Variance"
 msgstr "Ընդհանուր շեղում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "Գրառման բացառության գործողության տեսակը։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_line__variance_direction__unfavorable
 msgid "Unfavorable"
@@ -1236,91 +1236,91 @@ msgstr "Անբարենպաստ"
 
 #. module: a1_suite_budgeting
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_budgeting/models/budget.py:0
 msgid "Use the governed budget workflow to change state."
 msgstr "Օգտագործեք կարգավորվող բյուջետային աշխատանքային հոսքը վիճակը փոխելու համար։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__validated_message
 msgid "Validated Message"
 msgstr "Հաստատված հաղորդագրություն"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__validation_status
 msgid "Validation Status"
 msgstr "Վավերացման կարգավիճակ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__review_ids
 msgid "Validations"
 msgstr "Վավերացումներ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_line__driver
 msgid "Value driver or assumption reference; do not store source credentials or raw evidence here."
 msgstr "Արժեքի գործոն կամ ենթադրության հղում․ այստեղ մի պահեք աղբյուրի հավատարմագրեր կամ չմշակված ապացույցներ։"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_form model_terms:ir.ui.view,arch_db:a1_suite_budgeting.view_a1_budget_book_list
 msgid "Variance"
 msgstr "Շեղում"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__variance_amount
 msgid "Variance Amount"
 msgstr "Շեղման գումար"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__variance_direction
 msgid "Variance Direction"
 msgstr "Շեղման ուղղություն"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_line__variance_percent
 msgid "Variance Percent"
 msgstr "Շեղման տոկոս"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__version_no
 msgid "Version No"
 msgstr "Տարբերակի համարը"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:armenian-cfo:latest@7bb87a2d24eb47b2e3e139fb1bf02f8c8d8a810d2a7add5e50ace70b0d1fafce
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:armenian-cfo:latest@7bb87a2d24eb47b2e3e139fb1bf02f8c8d8a810d2a7add5e50ace70b0d1fafce
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__website_message_ids
 msgid "Website Messages"
 msgstr "Կայքի հաղորդագրություններ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:armenian-cfo:latest@7bb87a2d24eb47b2e3e139fb1bf02f8c8d8a810d2a7add5e50ace70b0d1fafce
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:armenian-cfo:latest@7bb87a2d24eb47b2e3e139fb1bf02f8c8d8a810d2a7add5e50ace70b0d1fafce
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__website_message_ids
 msgid "Website communication history"
 msgstr "Վեբկայքի հաղորդակցության պատմություն"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_suite_budgeting.selection__a1_budget_book__granularity__week
 msgid "Week"

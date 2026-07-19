@@ -12,84 +12,84 @@ msgstr ""
 "X-A1-Source-POT-SHA256: 3c45003ff9763758d2d4fcff3e996081d5e8a941e7cc3f9f1284307feff0c01d\n"
 
 #. module: contacts
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:contacts.menu_action_res_partner_bank_form model:ir.ui.menu,name:contacts.menu_config_bank_accounts
 msgid "Bank Accounts"
 msgstr "Բանկային հաշիվներ"
 
 #. module: contacts
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:contacts.menu_action_res_bank_form
 msgid "Banks"
 msgstr "Բանկեր"
 
 #. module: contacts
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:contacts.res_partner_menu_config
 msgid "Configuration"
 msgstr "Կարգավորումներ"
 
 #. module: contacts
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:contacts.menu_partner_category_form
 msgid "Contact Tags"
 msgstr "Կոնտակտի պիտակներ"
 
 #. module: contacts
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:contacts.action_contacts model:ir.ui.menu,name:contacts.menu_contacts model:ir.ui.menu,name:contacts.res_partner_menu_contacts
 msgid "Contacts"
 msgstr "Կոնտակտներ"
 
 #. module: contacts
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:contacts.menu_country_partner
 msgid "Countries"
 msgstr "Երկրներ"
 
 #. module: contacts
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:contacts.menu_country_group
 msgid "Country Group"
 msgstr "Երկրների խումբ"
 
 #. module: contacts
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.actions.act_window,help:contacts.action_contacts
 msgid "Create a Contact in your address book"
 msgstr "Ստեղծել կոնտակտ ձեր հասցեատետրում"
 
 #. module: contacts
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:contacts.menu_country_state_partner
 msgid "Fed. States"
 msgstr "Դաշնային սուբյեկտներ"
 
 #. module: contacts
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:contacts.res_partner_industry_menu
 msgid "Industries"
 msgstr "Արդյունաբերություններ"
 
 #. module: contacts
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:contacts.menu_localisation
 msgid "Localization"
 msgstr "Տեղայնացում"
 
 #. module: contacts
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.actions.act_window,help:contacts.action_contacts
 msgid "Odoo helps you track all activities related to your contacts."

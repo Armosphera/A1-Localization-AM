@@ -14,16 +14,15 @@ import collections
 import hashlib
 import json
 import re
-import shutil
 import sys
 import tarfile
+from collections.abc import Iterable
 from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
-from typing import Any, Iterable
+from typing import Any
 
 import yaml
-
 
 SCHEMA_VERSION = 1
 PRINTF_RE = re.compile(
@@ -47,6 +46,14 @@ PROVENANCE_PREFIX = "A1 provenance: "
 REVIEW_STATE_PREFIX = "A1 review-state: "
 APPROVED_REVIEW_STATES = {"human_reviewed", "owner_reviewed_reference"}
 MODULE_NAME_RE = re.compile(r"[a-z0-9_]+")
+# Preserve the first H2-complete 129-module graph identity while removing the
+# export clock from future builds. The value has no translation semantics.
+CANONICAL_PO_TIMESTAMP = "2026-07-19 11:28+0000"
+VOLATILE_PO_HEADERS = ("POT-Creation-Date", "PO-Revision-Date")
+REFERENCE_PROVENANCE_WRAPPERS = (
+    "reference-module-exact:",
+    "reference-global-exact:",
+)
 
 
 class TranslationGraphError(RuntimeError):
@@ -78,9 +85,7 @@ class PoEntry:
         if "fuzzy" in self.flags:
             return False
         if self.msgid_plural:
-            return set(self.msgstr_plural) == {0, 1} and all(
-                value.strip() for value in self.msgstr_plural.values()
-            )
+            return set(self.msgstr_plural) == {0, 1} and all(value.strip() for value in self.msgstr_plural.values())
         return bool(self.msgstr.strip())
 
     @property
@@ -96,10 +101,7 @@ class ReferenceCandidate:
 
 
 def canonical_json(value: Any) -> bytes:
-    return (
-        json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-        + "\n"
-    ).encode("utf-8")
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
 
 
 def sha256_bytes(value: bytes) -> str:
@@ -150,9 +152,7 @@ def parse_po(path: Path) -> list[PoEntry]:
         active_field = None
         pending_legacy_metadata = ""
 
-    for line_number, raw_line in enumerate(
-        path.read_text(encoding="utf-8").splitlines(), start=1
-    ):
+    for line_number, raw_line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         line = raw_line.strip()
         if not line:
             flush()
@@ -181,9 +181,7 @@ def parse_po(path: Path) -> list[PoEntry]:
                 pending_legacy_metadata = REVIEW_STATE_PREFIX
             continue
         if pending_legacy_metadata and line.startswith("# "):
-            current.extracted_comments.append(
-                pending_legacy_metadata + line.removeprefix("# ").strip()
-            )
+            current.extracted_comments.append(pending_legacy_metadata + line.removeprefix("# ").strip())
             pending_legacy_metadata = ""
             continue
         if line.startswith("#"):
@@ -224,9 +222,7 @@ def parse_po(path: Path) -> list[PoEntry]:
             field_name, plural_index = active_field
             if field_name == "msgstr_plural":
                 assert plural_index is not None
-                current.msgstr_plural[plural_index] = (
-                    current.msgstr_plural.get(plural_index, "") + value
-                )
+                current.msgstr_plural[plural_index] = current.msgstr_plural.get(plural_index, "") + value
             else:
                 setattr(current, field_name, getattr(current, field_name) + value)
             continue
@@ -239,9 +235,7 @@ def load_unique_entries(path: Path) -> dict[tuple[str, str, str], PoEntry]:
     result: dict[tuple[str, str, str], PoEntry] = {}
     for entry in parse_po(path):
         if entry.identity in result:
-            raise TranslationGraphError(
-                f"{path}: duplicate source identity {entry.identity!r}"
-            )
+            raise TranslationGraphError(f"{path}: duplicate source identity {entry.identity!r}")
         result[entry.identity] = entry
     return result
 
@@ -265,9 +259,7 @@ def validate_text(source: str, target: str) -> list[str]:
         if source_tokens[label] != target_tokens[label]:
             issues.append(f"{label} mismatch")
     if RST_TOKEN_RE.search(source):
-        if collections.Counter(RST_TOKEN_RE.findall(source)) != collections.Counter(
-            RST_TOKEN_RE.findall(target)
-        ):
+        if collections.Counter(RST_TOKEN_RE.findall(source)) != collections.Counter(RST_TOKEN_RE.findall(target)):
             issues.append("rst-token mismatch")
         if collections.Counter(RST_DELIMITER_RE.findall(source)) != collections.Counter(
             RST_DELIMITER_RE.findall(target)
@@ -296,10 +288,7 @@ def validate_translation(source: PoEntry, candidate: PoEntry) -> list[str]:
             return ["Armenian plural translation must contain forms 0 and 1"]
         return [
             *(f"plural[0] {item}" for item in validate_text(source.msgid, candidate.msgstr_plural[0])),
-            *(
-                f"plural[1] {item}"
-                for item in validate_text(source.msgid_plural, candidate.msgstr_plural[1])
-            ),
+            *(f"plural[1] {item}" for item in validate_text(source.msgid_plural, candidate.msgstr_plural[1])),
         ]
     return validate_text(source.msgid, candidate.msgstr)
 
@@ -354,12 +343,8 @@ def write_overlay(
         lines.append(f"msgid {_po_quote(source.msgid)}")
         if source.msgid_plural:
             lines.append(f"msgid_plural {_po_quote(source.msgid_plural)}")
-            lines.append(
-                f"msgstr[0] {_po_quote(candidate.msgstr_plural.get(0, ''))}"
-            )
-            lines.append(
-                f"msgstr[1] {_po_quote(candidate.msgstr_plural.get(1, ''))}"
-            )
+            lines.append(f"msgstr[0] {_po_quote(candidate.msgstr_plural.get(0, ''))}")
+            lines.append(f"msgstr[1] {_po_quote(candidate.msgstr_plural.get(1, ''))}")
         else:
             lines.append(f"msgstr {_po_quote(candidate.msgstr)}")
         lines.append("")
@@ -381,33 +366,39 @@ def write_empty_pot(path: Path, module: str) -> None:
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def write_canonical_source_pot(source: Path, destination: Path) -> None:
+    """Persist an Odoo POT without export-time-only header drift."""
+    text = source.read_text(encoding="utf-8")
+    for header in VOLATILE_PO_HEADERS:
+        text = re.sub(
+            rf'^"{re.escape(header)}: .*\\n"$',
+            lambda _match, header=header: (f'"{header}: {CANONICAL_PO_TIMESTAMP}\\n"'),
+            text,
+            flags=re.MULTILINE,
+        )
+    destination.write_text(text, encoding="utf-8")
+
+
 def archive_files(path: Path) -> dict[str, bytes]:
     result: dict[str, bytes] = {}
     try:
-        archive = tarfile.open(path, "r:gz")
+        with tarfile.open(path, "r:gz") as archive:
+            for member in archive.getmembers():
+                if not member.isfile():
+                    continue
+                member_path = PurePosixPath(member.name)
+                if member_path.is_absolute() or ".." in member_path.parts:
+                    raise TranslationGraphError(f"{path}: unsafe archive member {member.name!r}")
+                stream = archive.extractfile(member)
+                if stream is None:
+                    raise TranslationGraphError(f"{path}: cannot read archive member {member.name!r}")
+                result[str(member_path)] = stream.read()
     except (OSError, tarfile.TarError) as exc:
         raise TranslationGraphError(f"cannot read archive {path}: {exc}") from exc
-    with archive:
-        for member in archive.getmembers():
-            if not member.isfile():
-                continue
-            member_path = PurePosixPath(member.name)
-            if member_path.is_absolute() or ".." in member_path.parts:
-                raise TranslationGraphError(
-                    f"{path}: unsafe archive member {member.name!r}"
-                )
-            stream = archive.extractfile(member)
-            if stream is None:
-                raise TranslationGraphError(
-                    f"{path}: cannot read archive member {member.name!r}"
-                )
-            result[str(member_path)] = stream.read()
     return result
 
 
-def catalog_from_archive(
-    files: dict[str, bytes], module: str, names: Iterable[str], work_dir: Path
-) -> Path | None:
+def catalog_from_archive(files: dict[str, bytes], module: str, names: Iterable[str], work_dir: Path) -> Path | None:
     for name in names:
         key = f"{module}/i18n/{name}"
         payload = files.get(key)
@@ -434,10 +425,7 @@ def _module_sequence(value: Any, label: str) -> list[str]:
     if (
         not isinstance(value, list)
         or not value
-        or any(
-            not isinstance(module, str) or not MODULE_NAME_RE.fullmatch(module)
-            for module in value
-        )
+        or any(not isinstance(module, str) or not MODULE_NAME_RE.fullmatch(module) for module in value)
     ):
         raise TranslationGraphError(f"{label} must be a non-empty module list")
     if len(value) != len(set(value)):
@@ -464,15 +452,9 @@ def install_phases(root: Path) -> list[tuple[str, list[str]]]:
         if not isinstance(phase, dict):
             raise TranslationGraphError(f"install_phases[{index}] must be a mapping")
         phase_id = phase.get("id")
-        if (
-            not isinstance(phase_id, str)
-            or not MODULE_NAME_RE.fullmatch(phase_id)
-            or phase_id in seen_ids
-        ):
+        if not isinstance(phase_id, str) or not MODULE_NAME_RE.fullmatch(phase_id) or phase_id in seen_ids:
             raise TranslationGraphError(f"install_phases[{index}] has an invalid or duplicate id")
-        modules = _module_sequence(
-            phase.get("modules"), f"install_phases[{index}].modules"
-        )
+        modules = _module_sequence(phase.get("modules"), f"install_phases[{index}].modules")
         phases.append((phase_id, modules))
         seen_ids.add(phase_id)
 
@@ -527,9 +509,7 @@ def validate_installed_profile(root: Path, modules_path: Path) -> dict[str, Any]
             or tier not in {"default", "optional", "held"}
             or module in tiers
         ):
-            raise TranslationGraphError(
-                f"certified_modules[{index}] has an invalid module or distribution tier"
-            )
+            raise TranslationGraphError(f"certified_modules[{index}] has an invalid module or distribution tier")
         tiers[module] = tier
 
     a1_available = _addon_modules(root / "addons_a1")
@@ -584,19 +564,13 @@ def validate_installed_profile(root: Path, modules_path: Path) -> dict[str, Any]
 
 
 def module_origins(root: Path, modules: list[str]) -> dict[str, str]:
-    a1 = {
-        manifest.parent.name
-        for manifest in (root / "addons_a1").glob("*/__manifest__.py")
-    }
+    a1 = {manifest.parent.name for manifest in (root / "addons_a1").glob("*/__manifest__.py")}
     oca: set[str] = set()
     oca_root = root / "addons_oca"
     if oca_root.is_dir():
         for manifest in oca_root.rglob("__manifest__.py"):
             oca.add(manifest.parent.name)
-    return {
-        module: "a1" if module in a1 else "oca" if module in oca else "odoo"
-        for module in modules
-    }
+    return {module: "a1" if module in a1 else "oca" if module in oca else "odoo" for module in modules}
 
 
 def _reference_catalogs(
@@ -608,13 +582,7 @@ def _reference_catalogs(
     catalogs: list[tuple[str, Path]] = []
     for root in roots:
         overlay_root = root / "i18n" / "overlays"
-        catalogs.extend(
-            sorted(
-                (path.parent.name, path)
-                for path in overlay_root.glob("*/hy.po")
-                if path.is_file()
-            )
-        )
+        catalogs.extend(sorted((path.parent.name, path) for path in overlay_root.glob("*/hy.po") if path.is_file()))
     return catalogs
 
 
@@ -637,19 +605,13 @@ def reference_memory(
         entries = load_unique_entries(path)
         module_candidates: dict[tuple[str, str, str], ReferenceCandidate] = {}
         for identity, entry in entries.items():
-            provenance = _entry_metadata(
-                entry, PROVENANCE_PREFIX, f"reference-module:{module}"
-            )
-            review_state = _entry_metadata(
-                entry, REVIEW_STATE_PREFIX, "existing_unreviewed"
-            )
+            provenance = _entry_metadata(entry, PROVENANCE_PREFIX, f"reference-module:{module}")
+            review_state = _entry_metadata(entry, REVIEW_STATE_PREFIX, "existing_unreviewed")
             candidate = ReferenceCandidate(entry, provenance, review_state)
             module_candidates[identity] = candidate
             if not entry.translated:
                 continue
-            candidates.setdefault(identity, {}).setdefault(entry.translation, []).append(
-                candidate
-            )
+            candidates.setdefault(identity, {}).setdefault(entry.translation, []).append(candidate)
         by_module[module] = module_candidates
     unambiguous: dict[tuple[str, str, str], ReferenceCandidate] = {}
     conflicts: set[tuple[str, str, str]] = set()
@@ -671,9 +633,7 @@ def reference_memory(
 
 def _entry_metadata(entry: PoEntry, prefix: str, fallback: str) -> str:
     values = [
-        comment.removeprefix(prefix).strip()
-        for comment in entry.extracted_comments
-        if comment.startswith(prefix)
+        comment.removeprefix(prefix).strip() for comment in entry.extracted_comments if comment.startswith(prefix)
     ]
     return values[0] if len(values) == 1 and values[0] else fallback
 
@@ -683,11 +643,48 @@ def _reference_option(
 ) -> tuple[PoEntry | None, str, str]:
     if candidate is None:
         return None, fallback_provenance, "existing_unreviewed"
+    provenance = candidate.provenance
+    while True:
+        for wrapper in REFERENCE_PROVENANCE_WRAPPERS:
+            if provenance.startswith(wrapper):
+                provenance = provenance.removeprefix(wrapper)
+                break
+        else:
+            break
+    provenance = provenance or "unknown-reference"
     return (
         candidate.entry,
-        f"{fallback_provenance}:{candidate.provenance}",
+        f"{fallback_provenance}:{provenance}",
         candidate.review_state,
     )
+
+
+def _a1_candidate_order(
+    native: PoEntry | None,
+    module_reference: tuple[PoEntry | None, str, str],
+    global_reference: tuple[PoEntry | None, str, str],
+) -> list[tuple[PoEntry | None, str, str]]:
+    """Preserve review only when the current A1 translation is unchanged."""
+    references = [module_reference, global_reference]
+    matching: list[tuple[PoEntry | None, str, str]] = []
+    remaining: list[tuple[PoEntry | None, str, str]] = []
+    for option in references:
+        entry = option[0]
+        if (
+            native is not None
+            and native.translated
+            and entry is not None
+            and entry.translated
+            and entry.translation == native.translation
+        ):
+            matching.append(option)
+        else:
+            remaining.append(option)
+    return [
+        *matching,
+        (native, "current-a1-module-catalog", "automated_qa_only"),
+        *remaining,
+    ]
 
 
 def _candidate(
@@ -734,9 +731,7 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
     pot_files = archive_files(args.pot_archive)
     native_files = archive_files(args.native_archive)
     origins = module_origins(root, modules)
-    reference_by_module, reference_global, reference_conflicts = reference_memory(
-        args.reference_root
-    )
+    reference_by_module, reference_global, reference_conflicts = reference_memory(args.reference_root)
     exact_pot = root / "i18n" / "exact_pot"
     overlays = root / "i18n" / "overlays"
     work = root / "i18n" / ".work"
@@ -750,9 +745,7 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
     provenance_totals: collections.Counter[str] = collections.Counter()
 
     for module in modules:
-        source_temp = catalog_from_archive(
-            pot_files, module, [f"{module}.pot"], work / "pot"
-        )
+        source_temp = catalog_from_archive(pot_files, module, [f"{module}.pot"], work / "pot")
         source_path = exact_pot / f"{module}.pot"
         source_path.parent.mkdir(parents=True, exist_ok=True)
         if source_temp is None:
@@ -760,23 +753,17 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
             write_empty_pot(source_path, module)
         else:
             source_export_state = "exported"
-            shutil.copyfile(source_temp, source_path)
+            write_canonical_source_pot(source_temp, source_path)
         source_entries = list(load_unique_entries(source_path).values())
-        native_temp = catalog_from_archive(
-            native_files, module, ["hy_AM.po", "hy.po"], work / "native"
-        )
+        native_temp = catalog_from_archive(native_files, module, ["hy_AM.po", "hy.po"], work / "native")
         native = load_unique_entries(native_temp) if native_temp else {}
         exact_reference = reference_by_module.get(module, {})
         selected: dict[tuple[str, str, str], tuple[PoEntry, str, str]] = {}
 
         for source in source_entries:
             if origins[module] == "a1":
-                order = [
-                    (
-                        native.get(source.identity),
-                        "current-a1-module-catalog",
-                        "automated_qa_only",
-                    ),
+                order = _a1_candidate_order(
+                    native.get(source.identity),
                     _reference_option(
                         exact_reference.get(source.identity),
                         "reference-module-exact",
@@ -785,7 +772,7 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
                         reference_global.get(source.identity),
                         "reference-global-exact",
                     ),
-                ]
+                )
             else:
                 order = [
                     _reference_option(
@@ -832,9 +819,7 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
             "source_export_state": source_export_state,
             "terms": terms,
             "translated": translated,
-            "coverage_percent": round(100.0 * translated / terms, 4)
-            if terms
-            else 100.0,
+            "coverage_percent": round(100.0 * translated / terms, 4) if terms else 100.0,
             "pot_sha256": source_hash,
         }
 
@@ -851,6 +836,11 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
     inventory = {
         "schema_version": SCHEMA_VERSION,
         "odoo_image_id": args.odoo_image_id,
+        "catalog_normalization": {
+            "schema_version": 1,
+            "canonical_timestamp": CANONICAL_PO_TIMESTAMP,
+            "volatile_headers": list(VOLATILE_PO_HEADERS),
+        },
         "install_matrix_sha256": sha256_file(matrix_path),
         "installed_modules_sha256": sha256_file(args.modules),
         "graph_sha256": sha256_json(graph_material),
@@ -863,9 +853,7 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
             "terms": total_terms,
             "translated": translated_terms,
             "missing": total_terms - translated_terms,
-            "coverage_percent": round(100.0 * translated_terms / total_terms, 4)
-            if total_terms
-            else 100.0,
+            "coverage_percent": round(100.0 * translated_terms / total_terms, 4) if total_terms else 100.0,
         },
         "provenance": dict(sorted(provenance_totals.items())),
         "reference_conflicting_identities": len(reference_conflicts),
@@ -892,9 +880,7 @@ def refresh_overlay_inventory(root: Path, status: dict[str, Any]) -> dict[str, A
             {
                 "translated": module_status["translated"],
                 "coverage_percent": module_status["coverage_percent"],
-                "overlay_sha256": sha256_file(
-                    root / "i18n" / "overlays" / module / "hy.po"
-                ),
+                "overlay_sha256": sha256_file(root / "i18n" / "overlays" / module / "hy.po"),
             }
         )
     payload["totals"].update(status["totals"])
@@ -949,10 +935,7 @@ def validate(root: Path, modules_path: Path | None = None) -> dict[str, Any]:
                 continue
             entry_issues = validate_translation(source_entry, target_entry)
             if entry_issues:
-                issues.append(
-                    f"{module}: invalid translation {source_entry.msgid!r}: "
-                    + ", ".join(entry_issues)
-                )
+                issues.append(f"{module}: invalid translation {source_entry.msgid!r}: " + ", ".join(entry_issues))
             else:
                 translated_here += 1
                 review_values = [
@@ -966,15 +949,11 @@ def validate(root: Path, modules_path: Path | None = None) -> dict[str, Any]:
                     if comment.startswith(PROVENANCE_PREFIX)
                 ]
                 if len(review_values) != 1:
-                    issues.append(
-                        f"{module}: translation {source_entry.msgid!r} must have one review state"
-                    )
+                    issues.append(f"{module}: translation {source_entry.msgid!r} must have one review state")
                 else:
                     review_states[review_values[0]] += 1
                 if len(provenance_values) != 1:
-                    issues.append(
-                        f"{module}: translation {source_entry.msgid!r} must have one provenance"
-                    )
+                    issues.append(f"{module}: translation {source_entry.msgid!r} must have one provenance")
         terms = len(source)
         total += terms
         translated += translated_here
@@ -983,16 +962,10 @@ def validate(root: Path, modules_path: Path | None = None) -> dict[str, Any]:
             "terms": terms,
             "translated": translated_here,
             "missing": terms - translated_here,
-            "coverage_percent": round(100.0 * translated_here / terms, 4)
-            if terms
-            else 100.0,
+            "coverage_percent": round(100.0 * translated_here / terms, 4) if terms else 100.0,
         }
     structurally_complete = not issues and translated == total
-    review_pending = sum(
-        count
-        for state, count in review_states.items()
-        if state not in APPROVED_REVIEW_STATES
-    )
+    review_pending = sum(count for state, count in review_states.items() if state not in APPROVED_REVIEW_STATES)
     production_ready = structurally_complete and review_pending == 0
     status = {
         "schema_version": SCHEMA_VERSION,
@@ -1003,9 +976,7 @@ def validate(root: Path, modules_path: Path | None = None) -> dict[str, Any]:
             "terms": total,
             "translated": translated,
             "missing": total - translated,
-            "coverage_percent": round(100.0 * translated / total, 4)
-            if total
-            else 100.0,
+            "coverage_percent": round(100.0 * translated / total, 4) if total else 100.0,
         },
         "issues": issues,
         "review_states": dict(sorted(review_states.items())),
@@ -1030,9 +1001,7 @@ def _print_status(status: dict[str, Any]) -> None:
 
 
 def make_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        description="Build and validate exact installed-graph Armenian catalogs."
-    )
+    parser = argparse.ArgumentParser(description="Build and validate exact installed-graph Armenian catalogs.")
     subparsers = parser.add_subparsers(dest="command", required=True)
     build_parser = subparsers.add_parser("build")
     build_parser.add_argument("--root", type=Path, default=Path.cwd())

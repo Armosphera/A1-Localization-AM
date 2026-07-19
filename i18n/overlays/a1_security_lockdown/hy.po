@@ -12,35 +12,35 @@ msgstr ""
 "X-A1-Source-POT-SHA256: 3c685c48c575e6e8561588cdfb6d97f9def5ba3ed999f8431de4091d7bab7fb0\n"
 
 #. module: a1_security_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:res.groups,name:a1_security_lockdown.group_a1_finance_admin
 msgid "A1 Finance Admin"
 msgstr "A1 ֆինանսների կառավարիչ"
 
 #. module: a1_security_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:res.groups,name:a1_security_lockdown.group_a1_finance_analyst
 msgid "A1 Finance Analyst Read-Only"
 msgstr "A1 ֆինանսական վերլուծաբան (միայն ընթերցման)"
 
 #. module: a1_security_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:res.groups,name:a1_security_lockdown.group_a1_import_operator
 msgid "A1 Import Operator"
 msgstr "A1 ներմուծման օպերատոր"
 
 #. module: a1_security_lockdown
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.module.category,name:a1_security_lockdown.module_category_a1_suite model:res.groups.privilege,name:a1_security_lockdown.res_groups_privilege_a1_suite
 msgid "A1 Suite"
 msgstr "A1 Suite"
 
 #. module: a1_security_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.module.category,description:a1_security_lockdown.module_category_a1_suite
 msgid "A1 Suite security roles and operational controls."
@@ -48,7 +48,7 @@ msgstr "A1 Suite-ի անվտանգության դերեր և գործառնակ�
 
 #. module: a1_security_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_security_lockdown/models/res_users.py:0
 msgid "The local password blocklist failed its integrity check. Password changes are blocked."
@@ -56,7 +56,7 @@ msgstr "Տեղական արգելված գաղտնաբառերի ցանկը չի
 
 #. module: a1_security_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_security_lockdown/models/res_users.py:0
 msgid "The local password blocklist has an invalid encoding. Password changes are blocked."
@@ -64,7 +64,7 @@ msgstr "Տեղական արգելված գաղտնաբառերի ցանկի կո
 
 #. module: a1_security_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_security_lockdown/models/res_users.py:0
 msgid "The local password blocklist has an invalid row count. Password changes are blocked."
@@ -72,7 +72,7 @@ msgstr "Տեղական արգելված գաղտնաբառերի ցանկի տո
 
 #. module: a1_security_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_security_lockdown/models/res_users.py:0
 msgid "The local password blocklist is unavailable. Password changes are blocked."
@@ -80,7 +80,7 @@ msgstr "Տեղական արգելված գաղտնաբառերի ցանկը հա
 
 #. module: a1_security_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_security_lockdown/models/res_users.py:0
 msgid "The password cannot contain more than %(maximum)s characters."
@@ -88,7 +88,7 @@ msgstr "Գաղտնաբառը չի կարող պարունակել %(maximum)s-ի
 
 #. module: a1_security_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_security_lockdown/models/res_users.py:0
 msgid "This password is commonly used or based on account information. Choose a longer, unrelated passphrase."
@@ -96,7 +96,7 @@ msgstr "Այս գաղտնաբառը լայնորեն օգտագործվում է
 
 #. module: a1_security_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_security_lockdown/models/res_users.py:0
 msgid "Use a password or passphrase containing at least %(minimum)s characters."

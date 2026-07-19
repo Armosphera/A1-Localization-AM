@@ -12,28 +12,28 @@ msgstr ""
 "X-A1-Source-POT-SHA256: a599a1935e488ff54e3c2a867b453b2f4556318690fdffb011917da09d93f0b3\n"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_legacy_bridge.model_a1_legacy_staging_batch
 msgid "A1 Legacy ERP Staging Batch"
 msgstr "A1 Legacy ERP նախապատրաստման փաթեթ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_legacy_bridge.model_a1_legacy_staging_record
 msgid "A1 Legacy ERP Staging Record"
 msgstr "A1 Legacy ERP նախապատրաստման գրառում"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_needaction
 msgid "Action Needed"
 msgstr "Գործողություն է պահանջվում"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__applied model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_record__status__applied
 msgid "Applied"
@@ -41,35 +41,35 @@ msgstr "Կիրառված"
 
 #. module: a1_legacy_bridge
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_legacy_bridge/models/staging_record.py:0
 msgid "Applied staging records are immutable except controlled status and notes changes."
 msgstr "Կիրառված նախապատրաստման գրառումներն անփոփոխելի են՝ բացառությամբ կարգավիճակի և նշումների վերահսկվող փոփոխությունների։"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_attachment_count
 msgid "Attachment Count"
 msgstr "Կցորդների քանակ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__batch_id
 msgid "Batch"
 msgstr "Փաթեթ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__create_uid model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__create_uid
 msgid "Created by"
 msgstr "Ստեղծող"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__create_date model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__create_date
 msgid "Created on"
@@ -77,21 +77,21 @@ msgstr "Ստեղծման ամսաթիվ"
 
 #. module: a1_legacy_bridge
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_legacy_bridge/models/staging_record.py:0
 msgid "Created through the A1 Legacy ERP MCP JSON-2 staging method."
 msgstr "Ստեղծվել է A1 Legacy ERP MCP JSON-2 նախապատրաստման մեթոդով։"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__display_name model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__draft
 msgid "Draft"
@@ -99,98 +99,98 @@ msgstr "Սևագիր"
 
 #. module: a1_legacy_bridge
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_legacy_bridge/models/staging_record.py:0
 msgid "Each staged record must be a JSON object."
 msgstr "Յուրաքանչյուր նախապատրաստման գրառում պետք է լինի JSON օբյեկտ։"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_follower_ids
 msgid "Followers"
 msgstr "Հետևորդներ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Հետևորդներ (գործընկերներ)"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__has_message
 msgid "Has Message"
 msgstr "Առկա է հաղորդագրություն"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__id model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_legacy_bridge.field_a1_legacy_staging_batch__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "Նշված լինելու դեպքում նոր հաղորդագրությունները պահանջում են ձեր ուշադրությունը։"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_legacy_bridge.field_a1_legacy_staging_batch__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Նշված լինելու դեպքում որոշ հաղորդագրությունների առաքման ժամանակ սխալ է առաջացել։"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_is_follower
 msgid "Is Follower"
 msgstr "Հետևորդ է"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__write_uid model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__write_uid
 msgid "Last Updated by"
 msgstr "Վերջին թարմացնող"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__write_date model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__write_date
 msgid "Last Updated on"
 msgstr "Վերջին թարմացման ամսաթիվ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:a1_legacy_bridge.a1_legacy_bridge_root_menu
 msgid "Legacy ERP Bridge"
 msgstr "Legacy ERP կապուղի"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_form
 msgid "Legacy ERP Staging Batch"
 msgstr "Legacy ERP նախապատրաստման փաթեթ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:a1_legacy_bridge.a1_legacy_staging_batch_action model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_tree
 msgid "Legacy ERP Staging Batches"
 msgstr "Legacy ERP նախապատրաստման փաթեթներ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:a1_legacy_bridge.a1_legacy_staging_record_action model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_record_tree
 msgid "Legacy ERP Staging Records"
@@ -198,7 +198,7 @@ msgstr "Legacy ERP նախապատրաստման գրառումներ"
 
 #. module: a1_legacy_bridge
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_legacy_bridge/models/staging_record.py:0
 msgid "Legacy ERP staging batch"
@@ -206,63 +206,63 @@ msgstr "Legacy ERP նախապատրաստման փաթեթ"
 
 #. module: a1_legacy_bridge
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_legacy_bridge/models/staging_record.py:0
 msgid "Legacy ERP staging: %(entity)s"
 msgstr "Legacy ERP նախապատրաստում՝ %(entity)s"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_has_error
 msgid "Message Delivery error"
 msgstr "Հաղորդագրության առաքման սխալ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_ids
 msgid "Messages"
 msgstr "Հաղորդագրություններ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__name
 msgid "Name"
 msgstr "Անվանում"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__notes model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__notes
 msgid "Notes"
 msgstr "Նշումներ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Գործողությունների քանակ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__message_has_error_counter
 msgid "Number of errors"
 msgstr "Սխալների քանակ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_legacy_bridge.field_a1_legacy_staging_batch__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "Գործողություն պահանջող հաղորդագրությունների քանակ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_legacy_bridge.field_a1_legacy_staging_batch__message_has_error_counter
 msgid "Number of messages with delivery error"
@@ -270,56 +270,56 @@ msgstr "Առաքման սխալով հաղորդագրությունների ք�
 
 #. module: a1_legacy_bridge
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_legacy_bridge/models/staging_record.py:0
 msgid "Pass approved=true after local operator approval. No business records were changed."
 msgstr "Տեղային օպերատորի հաստատումից հետո փոխանցեք approved=true։ Գործարար գրառումներ չեն փոփոխվել։"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__payload_hash
 msgid "Payload Hash"
 msgstr "Տվյալների փաթեթի հեշ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__payload_json
 msgid "Payload Json"
 msgstr "JSON տվյալների փաթեթ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_form
 msgid "Preview"
 msgstr "Նախադիտում"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__previewed model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_record__status__previewed
 msgid "Previewed"
 msgstr "Նախադիտված"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__record_ids
 msgid "Record"
 msgstr "Գրառում"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__record_count
 msgid "Record Count"
 msgstr "Գրառումների քանակ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_form
 msgid "Records"
@@ -327,7 +327,7 @@ msgstr "Գրառումներ"
 
 #. module: a1_legacy_bridge
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_legacy_bridge/models/staging_record.py:0
 msgid "Records must be a list."
@@ -335,21 +335,21 @@ msgstr "Գրառումները պետք է ներկայացվեն ցուցակո
 
 #. module: a1_legacy_bridge
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_legacy_bridge/models/staging_record.py:0
 msgid "Refusing to stage more than 1,000 records in one batch."
 msgstr "Մեկ փաթեթում 1 000-ից ավելի գրառումների նախապատրաստումը մերժվում է։"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_legacy_bridge.a1_legacy_staging_batch_form
 msgid "Reject"
 msgstr "Մերժել"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__rejected model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_record__status__rejected
 msgid "Rejected"
@@ -357,56 +357,56 @@ msgstr "Մերժված"
 
 #. module: a1_legacy_bridge
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_legacy_bridge/models/staging_record.py:0
 msgid "Rejected through JSON-2. %(reason)s"
 msgstr "Մերժվել է JSON-2-ի միջոցով։ %(reason)s"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__source_fragment
 msgid "Source Fragment"
 msgstr "Աղբյուր հատված"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__source_model
 msgid "Source Model"
 msgstr "Աղբյուր մոդել"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__source_record_key
 msgid "Source Record Key"
 msgstr "Աղբյուր գրառման բանալի"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__source_system model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__source_system
 msgid "Source System"
 msgstr "Աղբյուր համակարգ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_batch__status__staged model:ir.model.fields.selection,name:a1_legacy_bridge.selection__a1_legacy_staging_record__status__staged
 msgid "Staged"
 msgstr "Նախապատրաստված"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:a1_legacy_bridge.a1_legacy_staging_batch_menu
 msgid "Staging Batches"
 msgstr "Նախապատրաստման փաթեթներ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:a1_legacy_bridge.a1_legacy_staging_record_menu
 msgid "Staging Records"
@@ -414,35 +414,35 @@ msgstr "Նախապատրաստման գրառումներ"
 
 #. module: a1_legacy_bridge
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_legacy_bridge/models/staging_record.py:0
 msgid "Staging batch not found."
 msgstr "Նախապատրաստման փաթեթը չի գտնվել։"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_batch__status model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__status
 msgid "Status"
 msgstr "Կարգավիճակ"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__target_key
 msgid "Target Key"
 msgstr "Նպատակային բանալի"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_legacy_bridge.field_a1_legacy_staging_record__target_model
 msgid "Target Model"
 msgstr "Նպատակային մոդել"
 
 #. module: a1_legacy_bridge
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.constraint,message:a1_legacy_bridge.constraint_a1_legacy_staging_record_source_key_model_unique
 msgid "This exact legacy payload is already staged."

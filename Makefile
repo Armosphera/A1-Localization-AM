@@ -4,7 +4,7 @@ ROOT := $(CURDIR)
 VOICE_STT_CERT_THREADS ?= 4
 VOICE_STT_CERT_TIMEOUT_SECONDS ?= 300
 
-.PHONY: help test smoke pytest secrets product-identity control e2e policy completion-audit completion-audit-check successor-tuple-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean coa-h3-review-check coa-h3-review translation-graph translation-graph-status translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-report-exact oca-fetch oca-check oca-validate marketplace-admission-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-restore-rollback-docker a1-linux-release-lock a1-linux-release-validate a1-linux-site-certify a1-linux-site-receipt-validate odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test bank-linux-validate bank-linux-certify voice-stt-validate voice-stt-test voice-stt-runtime-certify voice-stt-runtime-receipt-validate voice-stt-benchmark-validate voice-stt-benchmark-test voice-tts-validate voice-tts-test voice-receptionist-validate voice-receptionist-test voice-receptionist-linux-validate voice-receptionist-linux-certify copilot-source-validate copilot-test
+.PHONY: help test smoke pytest secrets product-identity control e2e policy completion-audit completion-audit-check successor-tuple-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean coa-h3-review-check coa-h3-review translation-graph translation-graph-status translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-runtime-evidence-validate translation-report-exact oca-fetch oca-check oca-validate marketplace-admission-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-restore-rollback-docker a1-linux-release-lock a1-linux-release-validate a1-linux-site-certify a1-linux-site-receipt-validate odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test bank-linux-validate bank-linux-certify voice-stt-validate voice-stt-test voice-stt-runtime-certify voice-stt-runtime-receipt-validate voice-stt-benchmark-validate voice-stt-benchmark-test voice-tts-validate voice-tts-test voice-receptionist-validate voice-receptionist-test voice-receptionist-linux-validate voice-receptionist-linux-certify copilot-source-validate copilot-test
 
 help:
 	@echo "A1 Suite, built on Odoo Community 19 developer commands"
@@ -37,6 +37,7 @@ help:
 	@echo "  make translation-h2-review Start the resumable local Armenian H2 reviewer"
 	@echo "  make translation-model-verify Verify the pinned local Armenian draft model digest"
 	@echo "  make translation-runtime-certify Import and round-trip the graph (set A1_TRANSLATION_DATABASE)"
+	@echo "  make translation-runtime-evidence-validate Validate tracked exact-graph runtime evidence"
 	@echo "  make translation-report-exact Render exact installed-graph Armenian QA evidence"
 	@echo "  make oca-fetch     Materialize exact pinned OCA sources"
 	@echo "  make oca-check     Verify materialized OCA source hashes"
@@ -200,6 +201,9 @@ translation-model-verify:
 translation-runtime-certify:
 	@test -n "$(A1_TRANSLATION_DATABASE)" || { echo "Set A1_TRANSLATION_DATABASE to the disposable target database" >&2; exit 2; }
 	bash scripts/certify_translation_runtime.sh "$(A1_TRANSLATION_DATABASE)"
+
+translation-runtime-evidence-validate:
+	$(PYTHON) scripts/translation_runtime_evidence.py validate --root .
 
 translation-report-exact:
 	$(PYTHON) scripts/generate_translation_coverage_report.py --exact-graph --root . --output docs/translation_coverage_exact_graph_generated.md
