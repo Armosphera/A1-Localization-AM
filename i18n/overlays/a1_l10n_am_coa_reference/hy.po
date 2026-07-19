@@ -9,7 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: a1_l10n_am_coa_reference\n"
-"X-A1-Source-POT-SHA256: d42f34e9c44510e1655328d9eef2fc2b32cdccbf2c609fa7cc8c448338cd19ea\n"
+"X-A1-Source-POT-SHA256: 2f0143c1d6e96982ef4a95c8e946b176d2751b890a45b27b8d6f03022c3e2eec\n"
 
 #. module: a1_l10n_am_coa_reference
 #. A1 provenance: current-a1-module-catalog
@@ -68,7 +68,7 @@ msgid "A1 Reporting Account Code"
 msgstr "A1 հաշվետվական հաշվի կոդ"
 
 #. module: a1_l10n_am_coa_reference
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:a1_l10n_am_coa_reference.a1_suite_root_menu
 msgid "A1 Suite"

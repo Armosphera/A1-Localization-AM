@@ -9,7 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: a1_suite_approvals\n"
-"X-A1-Source-POT-SHA256: b42fe84c07a916849ca5bcf346fefdc236429bd6693202fea14d965214324d3d\n"
+"X-A1-Source-POT-SHA256: d152f6eadfbc8d7929b564378c2afcd6e0a7df99186a0f9dcf94c71e7abbf935\n"
 
 #. module: a1_suite_approvals
 #. odoo-python
@@ -1347,7 +1347,7 @@ msgid "Sequence"
 msgstr "Հաջորդականություն"
 
 #. module: a1_suite_approvals
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_approvals.field_a1_approval_evidence__sha256
 msgid "Sha256"

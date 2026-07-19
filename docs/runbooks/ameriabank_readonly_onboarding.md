@@ -7,9 +7,10 @@ corporate tariff identifies a business Internet Banking API. The public
 materials do not provide the account-data endpoint, OpenAPI/schema,
 authentication contract, sandbox, or redistribution terms. A1 therefore
 supports certified file intake now. A complete contract-driven sandbox data
-plane is implemented in `connectors/a1_bank_readonly`, while the live launcher
-and customer production activation remain disabled until the bank supplies the
-private contract and sandbox evidence.
+plane and a signed normalized Odoo projection intake are implemented in
+`connectors/a1_bank_readonly` and `a1_suite_dynamic_cashflow`. The live
+launcher, scheduler, and customer production activation remain disabled until
+the bank supplies the private contract and sandbox evidence.
 
 Official public references:
 
@@ -44,7 +45,7 @@ exact bank-supplied sandbox adapter and its evidence are internally bound and
 ready for release review. Customer production requires a separate signed
 production receipt and reconciliation gate.
 
-Connector 0.2.0 also provides:
+Connector 0.3.0 also provides:
 
 - an exact private JSON response-mapping contract bound to the onboarding
   profile and API schema hashes;
@@ -61,11 +62,21 @@ Connector 0.2.0 also provides:
 - a mandatory publication gate for account inventory, transaction identity,
   row count, debit/credit totals, currency, opening/closing balances, and the
   balance equation;
-- value-free `validate-contract` and `sync-status` commands.
+- a deterministic `export-projection` command that packages every normalized
+  version linked to one completed run as a canonical Ed25519-signed ZIP;
+- an owner-only Odoo intake that verifies the exact key, profile, contract,
+  file inventory, hashes, signature, row counts, currencies, and totals before
+  appending immutable account/transaction versions and derived cash-flow
+  actuals;
+- deterministic quarantine with stable issue fingerprints for invalid bundles,
+  stale or ambiguous corrections, unsupported currencies, and locked plans;
+- value-free `validate-contract`, `sync-status`, and `export-projection`
+  command output.
 
 The full pipeline runs without MCP or any language model. No listener is
 opened, no payment operation exists, and no native Odoo accounting record is
-created.
+created. Signed projection transport can be exercised offline while live bank
+access remains disabled.
 
 ## Evidence Needed From Ameriabank
 
@@ -129,9 +140,11 @@ It intentionally omits the private contract values.
 4. Reconcile source account counts, opening/closing balances, transaction
    counts, currencies, debit/credit totals, corrections, and cursor overlap.
 5. Prove partial failure and retry do not advance the cursor or publish rows.
-6. Build and sign native Linux `amd64` and `arm64` launcher tuples.
-7. Perform H5/privacy review and owner approval for the customer profile.
-8. Issue a separate production receipt. Only that receipt may permit the local
+6. Export a signed normalized projection and reconcile its Odoo account,
+   transaction, correction, quarantine, and cash-flow totals to the sandbox.
+7. Build and sign native Linux `amd64` and `arm64` launcher tuples.
+8. Perform H5/privacy review and owner approval for the customer profile.
+9. Issue a separate production receipt. Only that receipt may permit the local
    scheduler to load the secret reference and run the GET-only connector.
 
 ## Current Credential Decision

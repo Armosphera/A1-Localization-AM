@@ -20,16 +20,18 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
         "modules": 129,
         "oca_modules": 14,
         "odoo_modules": 95,
-        "terms": 31907,
-        "translated": 31907,
+        "terms": 32025,
+        "translated": 32025,
     }
     assert state["coverage"]["review_pending"] == 0
     assert state["coverage"]["production_ready"] is True
     assert state["translation_h2_complete"] is True
-    assert state["translation_h2"]["carryforward_covered_decisions"] == 4544
-    assert state["translation_h2"]["carryforward_covered_occurrences"] == 6662
-    assert state["translation_h2"]["total_approved_decisions"] == 9504
-    assert state["translation_h2"]["total_approved_occurrences"] == 12036
+    assert state["translation_h2"]["carryforward_covered_decisions"] == 230
+    assert state["translation_h2"]["carryforward_covered_occurrences"] == 523
+    assert state["translation_h2"]["cycle_total_approved_decisions"] == 1281
+    assert state["translation_h2"]["cycle_total_approved_occurrences"] == 1700
+    assert state["translation_h2"]["total_approved_decisions"] == 11606
+    assert state["translation_h2"]["total_approved_occurrences"] == 15436
     assert state["translation_h2"]["decision_count"] == 0
     assert state["translation_h2"]["occurrence_count"] == 0
     assert state["oca_tiers"] == {"default": 14, "held": 10, "optional": 21}
@@ -56,10 +58,13 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["signed_tuple_valid"] is (tuple_exists and state["signed_tuple_error"] is None)
     assert state["copilot"]["linux_certification"]["status"] == "pass_model_off_native_linux_matrix"
     assert state["copilot"]["linux_certification"]["production_enabled"] is False
-    assert state["bank"]["connector"]["status"] == "sandbox_data_plane_implemented"
+    assert state["bank"]["connector"]["status"] == "sandbox_data_plane_signed_projection_implemented"
     assert state["bank"]["connector"]["request_method_allowlist"] == ["GET"]
     assert state["bank"]["connector"]["payment_or_write_operations_present"] is False
-    assert state["bank"]["application_plane"]["odoo_online_projection_present"] is False
+    assert state["bank"]["connector"]["normalized_projection_odoo_append_only"] is True
+    assert state["bank"]["connector"]["normalized_projection_customer_enabled"] is False
+    assert state["bank"]["application_plane"]["odoo_online_projection_present"] is True
+    assert state["bank"]["application_plane"]["odoo_online_projection_enabled"] is False
     assert state["bank"]["activation_gates"]["all_currently_satisfied"] is False
     assert state["voice_development"]["voice_stt"]["status"] == "pass_dual_arch_native_linux_runtime_candidates"
     assert state["voice_development"]["architecture_matrix"]["runtime_candidate_platforms"] == [
@@ -107,11 +112,13 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert set(outputs) == set(OUTPUT_PATHS)
     assert "Immutable v1.0.0 pilot baseline" in joined
     assert "expanded development graph" in joined.lower()
-    assert "31,907/31,907" in joined
-    assert "12,036" in joined
-    assert "9,504" in joined
-    assert "4,544" in joined
-    assert "6,662" in joined
+    assert "32,025/32,025" in joined
+    assert "15,436" in joined
+    assert "11,606" in joined
+    assert "1,281" in joined
+    assert "1,700" in joined
+    assert "230" in joined
+    assert "523" in joined
     assert "pending is zero" in joined
     assert "PASS / H3 COMPLETE" in joined
     assert "961 reviewed rows" in joined
@@ -127,7 +134,7 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "4 popular free OCA modules" in joined
     assert "21 high-visibility candidates" in joined
     assert "Odoo Apps marketplace admission | **PASS**" in joined
-    assert "SANDBOX DATA PLANE PASS / ACTIVATION HOLD" in joined
+    assert "SIGNED PROJECTION PASS / ACTIVATION HOLD" in joined
     assert "reconciliation before cursor advance" in joined
     assert "No broad administrator account, silent fallback, or guessed nearest version" in joined
     assert "qualified electronic signature" in joined

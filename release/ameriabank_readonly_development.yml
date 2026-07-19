@@ -11,11 +11,11 @@ release_boundary:
 
 connector:
   name: a1_bank_readonly
-  version: 0.2.0
+  version: 0.3.0
   license: LGPL-3.0-only
-  status: sandbox_data_plane_implemented
+  status: sandbox_data_plane_signed_projection_implemented
   provider_family: ameria_business_api_bank_supplied_contract
-  connector_tree_sha256: 9dc849fb818a2c3470a5df38f3a7284a75becd3e6c853081aa6cb633f8faa99d
+  connector_tree_sha256: 6604eb2825f5d6c09070449cab94817f464d3158d5585d1d5f746aee95cc18ea
   request_method_allowlist: [GET]
   inherited_proxy_disabled: true
   redirects_disabled: true
@@ -34,6 +34,10 @@ connector:
   raw_bundle_signature: Ed25519
   normalized_read_model: owner_only_sqlite
   normalized_versions_immutable: true
+  normalized_projection_bundle: canonical_signed_zip
+  normalized_projection_signature: Ed25519
+  normalized_projection_odoo_append_only: true
+  normalized_projection_customer_enabled: false
   reconciliation_before_cursor_advance: true
   cursor_advance_atomic_with_publication: true
   credential_values_persisted: false
@@ -44,9 +48,9 @@ connector:
 
 application_plane:
   odoo_file_intake_present: true
-  odoo_online_projection_present: false
+  odoo_online_projection_present: true
   odoo_online_projection_enabled: false
-  reason: exact_bank_contract_and_append_only_odoo_projection_not_yet_certified
+  reason: signed_append_only_projection_certified_offline_live_provider_activation_blocked
 
 activation_gates:
   exact_bank_product_and_entitlement: required

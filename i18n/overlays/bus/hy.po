@@ -9,38 +9,38 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: bus\n"
-"X-A1-Source-POT-SHA256: 32b068efa16d9ac78fafefab0532010c4b4659d0735af7a4aa954685d2cc4431\n"
+"X-A1-Source-POT-SHA256: 9c54a0d69913b0e50c394f75f803d6f98a1f1a0758b9031ce14246b303d9b2d2\n"
 
 #. module: bus
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:bus.field_bus_bus__channel
 msgid "Channel"
 msgstr "Ալիք"
 
 #. module: bus
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:bus.model_bus_bus
 msgid "Communication Bus"
 msgstr "Կապի մատուցում"
 
 #. module: bus
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:bus.field_bus_bus__create_uid
 msgid "Created by"
 msgstr "Ստեղծող"
 
 #. module: bus
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:bus.field_bus_bus__create_date
 msgid "Created on"
 msgstr "Ստեղծման ամսաթիվ"
 
 #. module: bus
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:bus.field_bus_bus__display_name
 msgid "Display Name"
@@ -48,7 +48,7 @@ msgstr "Ցուցադրվող անվանում"
 
 #. module: bus
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/bus/static/src/debug/bus_logs_menu_item.xml:0
 msgid "Download logs"
@@ -56,35 +56,35 @@ msgstr "Ներբեռնել գրառումները"
 
 #. module: bus
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/bus/static/src/debug/bus_logs_menu_item.xml:0
 msgid "Enable Bus Logging"
 msgstr "Միացնել կապի գրառումները"
 
 #. module: bus
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:bus.field_bus_bus__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: bus
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:bus.field_bus_bus__write_uid
 msgid "Last Updated by"
 msgstr "Վերջին թարմացնող"
 
 #. module: bus
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:bus.field_bus_bus__write_date
 msgid "Last Updated on"
 msgstr "Վերջին թարմացման ամսաթիվ"
 
 #. module: bus
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:bus.field_bus_bus__message
 msgid "Message"
@@ -92,7 +92,7 @@ msgstr "Հաղորդագրություն"
 
 #. module: bus
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/bus/static/src/outdated_page_watcher_service.js:0 code:addons/bus/static/src/services/assets_watchdog_service.js:0 code:addons/bus/static/src/services/bus_service.js:0
 msgid "Refresh"
@@ -100,7 +100,7 @@ msgstr "Թարմացնել"
 
 #. module: bus
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/bus/static/src/outdated_page_watcher_service.js:0 code:addons/bus/static/src/services/bus_service.js:0
 msgid "Save your work and refresh to get the latest updates and avoid potential issues."
@@ -108,7 +108,7 @@ msgstr "Պահպանեք ձեր աշխատանքը և թարմացրեք՝ վե�
 
 #. module: bus
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/bus/static/src/services/assets_watchdog_service.js:0
 msgid "The page appears to be out of date."
@@ -116,7 +116,7 @@ msgstr "Էջը, ըստ երևույթի, հին է:"
 
 #. module: bus
 #. odoo-javascript
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/bus/static/src/outdated_page_watcher_service.js:0 code:addons/bus/static/src/services/bus_service.js:0
 msgid "The page is out of date"
@@ -124,7 +124,7 @@ msgstr "Էջը հին է"
 
 #. module: bus
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/bus/controllers/home.py:0
 msgid "Your password is the default (admin)! If this system is exposed to untrusted users it is important to change it immediately for security reasons. I will keep nagging you about it!"

@@ -9,6 +9,7 @@ from pathlib import Path
 from .contract import BankApiContract
 from .errors import BankContractError, BankOnboardingError, BankSyncError
 from .onboarding import load_onboarding_receipt, load_runtime_profile
+from .projection import export_projection
 from .repository import BankSyncRepository
 
 
@@ -23,6 +24,11 @@ def main(argv: list[str] | None = None) -> int:
     status = subparsers.add_parser("sync-status")
     status.add_argument("--state", type=Path, required=True)
     status.add_argument("--profile-binding-sha256", required=True)
+    projection = subparsers.add_parser("export-projection")
+    projection.add_argument("--state", type=Path, required=True)
+    projection.add_argument("--run-id", required=True)
+    projection.add_argument("--signing-key", type=Path, required=True)
+    projection.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "validate-onboarding":
@@ -40,10 +46,29 @@ def main(argv: list[str] | None = None) -> int:
                 "provider": value.provider,
                 "status": "PASS_BANK_API_CONTRACT",
             }
-        else:
+        elif args.command == "sync-status":
             result = BankSyncRepository(args.state, create=False).summary(
                 profile_binding_sha256=args.profile_binding_sha256
             )
+        else:
+            receipt = export_projection(
+                repository=BankSyncRepository(args.state, create=False),
+                run_id=args.run_id,
+                signing_key_path=args.signing_key,
+                output_path=args.output,
+            )
+            result = {
+                "account_count": receipt.account_count,
+                "credential_values_loaded": False,
+                "output": str(receipt.path),
+                "production_enabled": False,
+                "projection_sha256": receipt.projection_sha256,
+                "public_key_sha256": receipt.public_key_sha256,
+                "run_id": receipt.run_id,
+                "source_write_capability": False,
+                "status": "PASS_BANK_PROJECTION_EXPORT",
+                "transaction_count": receipt.transaction_count,
+            }
     except (BankContractError, BankOnboardingError, BankSyncError) as exc:
         print(json.dumps({"status": "FAIL_CLOSED", "reason": str(exc)}, sort_keys=True))
         return 1

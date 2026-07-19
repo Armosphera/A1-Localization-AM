@@ -3,10 +3,15 @@
 from __future__ import annotations
 
 import datetime as dt
+import gzip
+import hashlib
+import io
 import json
 import os
 import sqlite3
+import stat
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -26,8 +31,11 @@ from a1_bank_readonly import (  # noqa: E402
     BankSyncRepository,
     BankTransportError,
     ImmutableBankInbox,
+    ProjectionContractError,
     canonical_json,
+    export_projection,
     load_runtime_profile,
+    verify_projection_bundle,
 )
 
 NOW = dt.datetime(2026, 7, 19, 5, 0, tzinfo=dt.timezone.utc)
@@ -244,6 +252,44 @@ def _owner_json(path: Path, payload: dict) -> Path:
     path.write_text(canonical_json(payload) + "\n", encoding="utf-8")
     path.chmod(0o600)
     return path
+
+
+def _projection_key(path: Path) -> tuple[Path, bytes]:
+    key = Ed25519PrivateKey.generate()
+    key_path = path / "projection-key.pem"
+    key_path.write_bytes(
+        key.private_bytes(
+            encoding=serialization.Encoding.PEM,
+            format=serialization.PrivateFormat.PKCS8,
+            encryption_algorithm=serialization.NoEncryption(),
+        )
+    )
+    key_path.chmod(0o600)
+    public_key = key.public_key().public_bytes(
+        encoding=serialization.Encoding.PEM,
+        format=serialization.PublicFormat.SubjectPublicKeyInfo,
+    )
+    return key_path, public_key
+
+
+def _rewrite_projection_bundle(payload: bytes, replacements: dict[str, bytes]) -> bytes:
+    with zipfile.ZipFile(io.BytesIO(payload)) as source:
+        members = {name: source.read(name) for name in source.namelist()}
+    members.update(replacements)
+    if "signature.ed25519" in replacements:
+        checksummed = sorted(set(members) - {"checksums.sha256"})
+        members["checksums.sha256"] = "".join(
+            f"{hashlib.sha256(members[name]).hexdigest()}  {name}\n" for name in checksummed
+        ).encode("ascii")
+    output = io.BytesIO()
+    with zipfile.ZipFile(output, "w", allowZip64=False) as archive:
+        for name, member in sorted(members.items()):
+            info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = (stat.S_IFREG | 0o600) << 16
+            info.compress_type = zipfile.ZIP_STORED if name.endswith(".gz") else zipfile.ZIP_DEFLATED
+            archive.writestr(info, member, compresslevel=9)
+    return output.getvalue()
 
 
 def _stack(
@@ -601,3 +647,213 @@ def test_expired_run_lease_is_recovered_and_stale_attempt_is_fenced(tmp_path):
             (first.run_id,),
         ).fetchone()
     assert issue == ("sync_lease_expired",)
+
+
+def test_completed_run_exports_one_deterministic_signed_projection(tmp_path):
+    engine, _transport, repository, _inbox, profile, contract = _stack(tmp_path)
+    result = engine.run(through_date=THROUGH, initial_start_date="2026-07-01", now=NOW)
+    key_path, public_key = _projection_key(tmp_path)
+
+    first = export_projection(
+        repository=repository,
+        run_id=result.run_id,
+        signing_key_path=key_path,
+        output_path=tmp_path / "projection" / "first.zip",
+    )
+    second = export_projection(
+        repository=repository,
+        run_id=result.run_id,
+        signing_key_path=key_path,
+        output_path=tmp_path / "projection" / "second.zip",
+    )
+    verified = verify_projection_bundle(
+        first.path.read_bytes(),
+        expected_public_key_pem=public_key,
+        expected_profile_binding_sha256=profile.profile_binding_sha256,
+        expected_contract_sha256=contract.digest,
+    )
+
+    assert first.path.read_bytes() == second.path.read_bytes()
+    assert first.projection_sha256 == second.projection_sha256 == verified.bundle_sha256
+    assert first.account_count == 1
+    assert first.transaction_count == 2
+    assert verified.manifest["raw_bundle_id"] == result.bundle_id
+    assert verified.manifest["reconciliation_sha256"] == result.reconciliation_sha256
+    assert verified.manifest["source_write_capability"] is False
+    assert verified.manifest["native_odoo_accounting_target"] is False
+    assert verified.manifest["production_enabled"] is False
+    assert b"synthetic-test-value" not in first.path.read_bytes()
+    summary = repository.summary(profile_binding_sha256=profile.profile_binding_sha256)
+    assert summary["last_run"]["projection_sha256"] == first.projection_sha256
+    with sqlite3.connect(repository.path) as connection, pytest.raises(
+        sqlite3.IntegrityError, match="immutable"
+    ):
+        connection.execute("UPDATE projection_exports SET projection_sha256=?", ("0" * 64,))
+
+
+def test_overlap_projection_contains_reused_and_corrected_current_rows(tmp_path):
+    scenario = _scenario()
+    engine, _transport, repository, _inbox, profile, contract = _stack(tmp_path, scenario)
+    engine.run(through_date=THROUGH, initial_start_date="2026-07-01", now=NOW)
+    scenario["account"] = scenario["account"] | {"asOf": "2026-07-19"}
+    scenario["controls"] = scenario["controls"] | {
+        "credit": "320.00",
+        "debit": "120.00",
+        "rowCount": 3,
+    }
+    scenario["transactions"][1] = scenario["transactions"][1] | {
+        "debit": "120.00",
+        "updatedAt": "2026-07-19T04:00:00Z",
+    }
+    scenario["transactions"].append(
+        {
+            "accountId": "account-001",
+            "bookingDate": "2026-07-14",
+            "counterparty": "Synthetic correction",
+            "credit": "20.00",
+            "currency": "AMD",
+            "debit": "0",
+            "documentReference": "DOC-003",
+            "id": "transaction-003",
+            "purpose": "Backdated synthetic correction",
+            "updatedAt": "2026-07-19T04:05:00Z",
+            "valueDate": "2026-07-14",
+        }
+    )
+    result = engine.run(
+        through_date="2026-07-19",
+        initial_start_date="2026-07-01",
+        now=NOW + dt.timedelta(days=1),
+    )
+    key_path, public_key = _projection_key(tmp_path)
+    receipt = export_projection(
+        repository=repository,
+        run_id=result.run_id,
+        signing_key_path=key_path,
+        output_path=tmp_path / "projection" / "overlap.zip",
+    )
+    verified = verify_projection_bundle(
+        receipt.path.read_bytes(),
+        expected_public_key_pem=public_key,
+        expected_profile_binding_sha256=profile.profile_binding_sha256,
+        expected_contract_sha256=contract.digest,
+    )
+
+    transactions = {item["payload"]["source_transaction_id"]: item for item in verified.transactions}
+    assert set(transactions) == {"transaction-001", "transaction-002", "transaction-003"}
+    assert transactions["transaction-001"]["payload"]["credit"] == "300.00"
+    assert transactions["transaction-002"]["payload"]["debit"] == "120.00"
+    assert len(verified.accounts) == 1
+    assert verified.accounts[0]["payload"]["as_of"] == "2026-07-19"
+
+
+def test_projection_rejects_trailing_bytes_and_wrong_approved_key(tmp_path):
+    engine, _transport, repository, _inbox, profile, contract = _stack(tmp_path)
+    result = engine.run(through_date=THROUGH, initial_start_date="2026-07-01", now=NOW)
+    key_path, public_key = _projection_key(tmp_path)
+    receipt = export_projection(
+        repository=repository,
+        run_id=result.run_id,
+        signing_key_path=key_path,
+        output_path=tmp_path / "projection" / "signed.zip",
+    )
+
+    with pytest.raises(ProjectionContractError) as trailing:
+        verify_projection_bundle(
+            receipt.path.read_bytes() + b"unlisted trailing content",
+            expected_public_key_pem=public_key,
+            expected_profile_binding_sha256=profile.profile_binding_sha256,
+            expected_contract_sha256=contract.digest,
+        )
+    assert trailing.value.code == "projection_archive_noncanonical"
+
+    other_key = Ed25519PrivateKey.generate().public_key().public_bytes(
+        encoding=serialization.Encoding.PEM,
+        format=serialization.PublicFormat.SubjectPublicKeyInfo,
+    )
+    with pytest.raises(ProjectionContractError) as wrong_key:
+        verify_projection_bundle(receipt.path.read_bytes(), expected_public_key_pem=other_key)
+    assert wrong_key.value.code == "projection_key_mismatch"
+
+
+def test_projection_rejects_noncanonical_gzip_checksum_and_signature_framing(tmp_path):
+    engine, _transport, repository, _inbox, _profile, _contract = _stack(tmp_path)
+    result = engine.run(through_date=THROUGH, initial_start_date="2026-07-01", now=NOW)
+    key_path, public_key = _projection_key(tmp_path)
+    receipt = export_projection(
+        repository=repository,
+        run_id=result.run_id,
+        signing_key_path=key_path,
+        output_path=tmp_path / "projection" / "signed.zip",
+    )
+    payload = receipt.path.read_bytes()
+
+    raw = b'{"canonical":true}\n'
+    noncanonical_gzip = gzip.compress(raw, compresslevel=1, mtime=0)
+    from a1_bank_readonly.projection_contract import _bounded_gunzip  # noqa: PLC0415
+
+    with pytest.raises(ProjectionContractError) as gzip_error:
+        _bounded_gunzip(
+            noncanonical_gzip,
+            expected={"raw_bytes": len(raw), "raw_sha256": hashlib.sha256(raw).hexdigest()},
+        )
+    assert gzip_error.value.code == "projection_data_noncanonical"
+
+    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+        checksum_lines = archive.read("checksums.sha256").splitlines(keepends=True)
+        signature = archive.read("signature.ed25519")
+    noncanonical_checksums = _rewrite_projection_bundle(
+        payload,
+        {"checksums.sha256": b"".join(reversed(checksum_lines))},
+    )
+    with pytest.raises(ProjectionContractError) as checksum_error:
+        verify_projection_bundle(noncanonical_checksums, expected_public_key_pem=public_key)
+    assert checksum_error.value.code == "projection_checksums_noncanonical"
+
+    noncanonical_signature = _rewrite_projection_bundle(
+        payload,
+        {"signature.ed25519": signature[:-1] + b"A"},
+    )
+    with pytest.raises(ProjectionContractError) as signature_error:
+        verify_projection_bundle(noncanonical_signature, expected_public_key_pem=public_key)
+    assert signature_error.value.code == "projection_key_mismatch"
+
+
+def test_v1_state_migrates_additively_but_old_runs_remain_unprojectable(tmp_path):
+    engine, _transport, repository, _inbox, _profile, _contract = _stack(tmp_path)
+    result = engine.run(through_date=THROUGH, initial_start_date="2026-07-01", now=NOW)
+    with sqlite3.connect(repository.path) as connection:
+        connection.execute("DROP TABLE projection_exports")
+        connection.execute("DROP TABLE run_transaction_versions")
+        connection.execute("DROP TABLE run_account_versions")
+        connection.execute("UPDATE schema_metadata SET schema_version=1")
+
+    migrated = BankSyncRepository(repository.path)
+    with sqlite3.connect(migrated.path) as connection:
+        assert connection.execute("SELECT schema_version FROM schema_metadata").fetchone() == (2,)
+    with pytest.raises(BankSyncError) as unavailable:
+        migrated.projection_snapshot(run_id=result.run_id)
+    assert unavailable.value.code == "projection_history_unavailable"
+
+
+def test_account_corrections_require_a_strictly_newer_as_of_date(tmp_path):
+    scenario = _scenario()
+    engine, _transport, repository, _inbox, profile, _contract = _stack(tmp_path, scenario)
+    engine.run(through_date=THROUGH, initial_start_date="2026-07-01", now=NOW)
+    scenario["account"] = scenario["account"] | {"available": "1149.00"}
+
+    with pytest.raises(BankSyncError) as ambiguous:
+        engine.run(
+            through_date=THROUGH,
+            initial_start_date="2026-07-01",
+            idempotency_key="manual:account-same-date-correction",
+            now=NOW + dt.timedelta(days=1),
+        )
+    assert ambiguous.value.code == "account_version_ambiguous"
+    assert repository.cursor(profile_binding_sha256=profile.profile_binding_sha256) == THROUGH
+
+
+def test_connector_and_odoo_addon_share_the_exact_projection_protocol():
+    connector = ROOT / "connectors" / "a1_bank_readonly" / "a1_bank_readonly" / "projection_contract.py"
+    addon = ROOT / "addons_a1" / "a1_suite_dynamic_cashflow" / "lib" / "projection_contract.py"
+    assert connector.read_bytes() == addon.read_bytes()

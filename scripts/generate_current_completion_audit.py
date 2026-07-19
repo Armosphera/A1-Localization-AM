@@ -152,8 +152,10 @@ def load_state(root: Path) -> dict[str, Any]:
     )
     _require(
         bank_connector.get("name") == "a1_bank_readonly"
-        and bank_connector.get("version") == "0.2.0"
-        and bank_connector.get("status") == "sandbox_data_plane_implemented"
+        and bank_connector.get("version") == "0.3.0"
+        and bank_connector.get("status") == "sandbox_data_plane_signed_projection_implemented"
+        and bank_connector.get("normalized_projection_bundle") == "canonical_signed_zip"
+        and bank_connector.get("normalized_projection_signature") == "Ed25519"
         and bank_connector.get("request_method_allowlist") == ["GET"]
         and all(
             bank_connector.get(field) is True
@@ -173,6 +175,7 @@ def load_state(root: Path) -> dict[str, Any]:
                 "raw_evidence_immutable",
                 "raw_bundle_atomic",
                 "normalized_versions_immutable",
+                "normalized_projection_odoo_append_only",
                 "reconciliation_before_cursor_advance",
                 "cursor_advance_atomic_with_publication",
             )
@@ -185,6 +188,7 @@ def load_state(root: Path) -> dict[str, Any]:
                 "payment_or_write_operations_present",
                 "native_odoo_accounting_writes",
                 "mcp_or_model_required",
+                "normalized_projection_customer_enabled",
             )
         ),
         "Ameriabank sandbox connector claims are incomplete or unsafe",
@@ -198,9 +202,9 @@ def load_state(root: Path) -> dict[str, Any]:
         bank_application
         == {
             "odoo_file_intake_present": True,
-            "odoo_online_projection_present": False,
+            "odoo_online_projection_present": True,
             "odoo_online_projection_enabled": False,
-            "reason": "exact_bank_contract_and_append_only_odoo_projection_not_yet_certified",
+            "reason": "signed_append_only_projection_certified_offline_live_provider_activation_blocked",
         }
         and bank_activation.get("production_scheduler") == "disabled"
         and bank_activation.get("all_currently_satisfied") is False,
@@ -250,11 +254,16 @@ def load_state(root: Path) -> dict[str, Any]:
             and translation_h2.get("automated_qa_is_h2_approval") is False
             and translation_h2.get("catalog_review_state_applied") is True
             and translation_h2.get("production_translation_approved") is True
-            and translation_h2.get("translation_content_changed")
-            is (translation_h2.get("schema_version") == 2),
+            and translation_h2.get("schema_version") in {1, 2, 3}
+            and type(translation_h2.get("translation_content_changed")) is bool
+            and (
+                translation_h2.get("schema_version") == 3
+                or translation_h2.get("translation_content_changed")
+                is (translation_h2.get("schema_version") == 2)
+            ),
             "translation H2 completion evidence is invalid",
         )
-        if translation_h2.get("schema_version") == 2:
+        if translation_h2.get("translation_content_changed"):
             _require(
                 translation_h2.get("mechanical_content_delta_applied") is True
                 and translation_h2.get("mechanical_delta_count") == 20,
@@ -267,15 +276,28 @@ def load_state(root: Path) -> dict[str, Any]:
             and coverage.get("production_ready") is True,
             "translation H2 completion is not bound to the production-ready graph",
         )
-        _require(
-            translation_h2.get("total_approved_decisions")
-            == translation_h2.get("carryforward_covered_decisions")
-            + translation_h2.get("newly_approved_decisions")
-            and translation_h2.get("total_approved_occurrences")
-            == translation_h2.get("carryforward_covered_occurrences")
-            + translation_h2.get("newly_approved_occurrences"),
-            "translation H2 completion counts do not reconcile",
+        cycle_decisions = (
+            translation_h2.get("carryforward_covered_decisions", 0)
+            + translation_h2.get("newly_approved_decisions", 0)
         )
+        cycle_occurrences = (
+            translation_h2.get("carryforward_covered_occurrences", 0)
+            + translation_h2.get("newly_approved_occurrences", 0)
+        )
+        if translation_h2.get("schema_version") == 3:
+            _require(
+                translation_h2.get("cycle_total_approved_decisions") == cycle_decisions
+                and translation_h2.get("cycle_total_approved_occurrences") == cycle_occurrences
+                and translation_h2.get("total_approved_decisions", 0) >= cycle_decisions
+                and translation_h2.get("total_approved_occurrences", 0) >= cycle_occurrences,
+                "translation H2 successor counts do not reconcile",
+            )
+        else:
+            _require(
+                translation_h2.get("total_approved_decisions") == cycle_decisions
+                and translation_h2.get("total_approved_occurrences") == cycle_occurrences,
+                "translation H2 completion counts do not reconcile",
+            )
         translation_h2 = {
             **translation_h2,
             "decision_count": 0,
@@ -925,8 +947,8 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         ),
         (
             "Dynamic cash flow and familiar workbook intake",
-            "FILE INTAKE IMPLEMENTED / SANDBOX API DATA PLANE IMPLEMENTED",
-            "The contract-locked GET-only connector now preserves signed raw pages, immutable normalized versions, an overlap cursor, idempotency, retries, and reconciliation before cursor advance. Odoo online projection and production activation remain HOLD for the exact bank contract, sandbox tie-out, append-only projection certification, Linux launchers, IP allowlist, and secret-store evidence.",
+            "FILE AND SIGNED PROJECTION INTAKE IMPLEMENTED / LIVE API HOLD",
+            "The contract-locked GET-only connector preserves signed raw pages, immutable normalized versions, an overlap cursor, idempotency, retries, and reconciliation before cursor advance. Its canonical signed normalized bundle now enters an append-only Odoo cash-flow projection with deterministic quarantine and no native accounting writes. Live production activation remains HOLD for the exact bank contract, sandbox source-to-A1 tie-out, Linux launchers, IP allowlist, secret-store evidence, and customer reconciliation.",
             "`addons_a1/a1_suite_dynamic_cashflow`, `connectors/a1_bank_readonly`, `release/ameriabank_readonly_development.yml`, `docs/runbooks/ameriabank_readonly_onboarding.md`",
         ),
         (
@@ -1025,6 +1047,13 @@ def render_completion_audit(state: dict[str, Any]) -> str:
     h2_rows = (
         [
             f"| Armenian H2 approved decisions / occurrences | {h2['total_approved_decisions']:,} / {h2['total_approved_occurrences']:,} |",
+            *(
+                [
+                    f"| Armenian H2 current successor cycle decisions / occurrences | {h2['cycle_total_approved_decisions']:,} / {h2['cycle_total_approved_occurrences']:,} |"
+                ]
+                if h2.get("schema_version") == 3
+                else []
+            ),
             f"| Armenian H2 signed carry-forward decisions / occurrences | {h2['carryforward_covered_decisions']:,} / {h2['carryforward_covered_occurrences']:,} |",
             "| Armenian H2 remaining reviewer decisions / occurrences | 0 / 0 |",
             f"| Armenian H2 repeated decisions saved | {h2['deduplication_savings']:,} |",
@@ -1202,7 +1231,7 @@ def render_gates(state: dict[str, Any]) -> str:
             f"{state['coa_h3_completion']['source_anomaly_count']} anomaly dispositions are hash-bound and promoted; native Odoo accounting remains unauthorized. |",
             "| Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |",
             "| Armsoft online API / hybrid | **ACTIVATION HOLD** | Signed raw reconstruction and fail-closed staging exist; certify exact journal/line linkage, customer entitlement, mirror reconciliation, scheduler/runtime, H5/rights, and signed activation. No silent fallback. |",
-            "| Ameriabank live feed | **SANDBOX DATA PLANE PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, and reconciliation are implemented. Exact bank agreement/API/sandbox, Odoo projection, Linux launchers, IP allowlist, customer tie-out, and secret store remain required. |",
+            "| Ameriabank live feed | **SIGNED PROJECTION PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, and append-only Odoo cash-flow projection are implemented. Exact bank agreement/API/sandbox tie-out, Linux launchers, IP allowlist, customer tie-out, and secret store remain required. |",
             "| Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |",
             "| Community Copilot / legal RAG | **OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix passes; production corpus, evaluations, H2, customer policy, and signed provider tuple remain required. |",
             f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",

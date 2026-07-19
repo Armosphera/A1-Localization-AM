@@ -175,6 +175,16 @@
   validator with exact schema/launcher hashes, GET-only data-path allowlists,
   bounded cursor/network controls, and secret-store references without loading
   credential values or enabling production synchronization.
+- Added the independently versioned `a1_bank_readonly` 0.3.0 signed projection
+  boundary. Every eligible completed incremental run can produce one canonical
+  Ed25519-signed bundle of its immutable normalized account and transaction
+  versions. The dynamic cash-flow module verifies the exact key, profile,
+  contract, hashes, row counts, totals, and currencies before appending
+  company-isolated evidence and derived bank actuals. Replays are idempotent;
+  newer corrections append linked versions and retire only prior derived lines;
+  ambiguous chronology and all validation failures quarantine without partial
+  projection. Live bank access, credentials, scheduling, payments, and native
+  Odoo accounting remain disabled.
 - Hardened exact-graph Armenian QA for generated OCA module descriptions:
   RST directives, roles, substitutions, hashes, delimiters, links, and line
   structure are now protected and validated. Added resumable segmented

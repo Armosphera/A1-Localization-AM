@@ -9,7 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: a1_legacy_bridge\n"
-"X-A1-Source-POT-SHA256: 623fdf67db4ce0f220170b3adb3cbb3d759ee74d864cd25840ea7728e34f6145\n"
+"X-A1-Source-POT-SHA256: a599a1935e488ff54e3c2a867b453b2f4556318690fdffb011917da09d93f0b3\n"
 
 #. module: a1_legacy_bridge
 #. A1 provenance: current-a1-module-catalog

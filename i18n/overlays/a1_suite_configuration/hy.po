@@ -9,7 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: a1_suite_configuration\n"
-"X-A1-Source-POT-SHA256: 07b1b1f3a28cf3c7bbae106618ef6c4c14680a17bb2055a3ef1a2da3c41a43c7\n"
+"X-A1-Source-POT-SHA256: ffc529f84c8878fcdd3b6706bab9ee363f11e87cb85fd80af8a5bde0dc93afb5\n"
 
 #. module: a1_suite_configuration
 #. odoo-python

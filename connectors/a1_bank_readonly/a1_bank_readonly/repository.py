@@ -6,6 +6,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import sqlite3
 import stat
 import threading
@@ -20,7 +21,7 @@ from .inbox import BankInboxReceipt
 from .onboarding import canonical_json
 from .reconciliation import BankReconciliation
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 MINIMUM_LEASE_SECONDS = 60
 MAXIMUM_LEASE_SECONDS = 4 * 60 * 60
 
@@ -98,7 +99,7 @@ class BankSyncRepository:
     def _connect_readonly(self) -> sqlite3.Connection:
         encoded = urllib.parse.quote(str(self.path), safe="/")
         connection = sqlite3.connect(
-            f"file:{encoded}?mode=ro&immutable=1",
+            f"file:{encoded}?mode=ro",
             uri=True,
             timeout=10.0,
         )
@@ -111,6 +112,23 @@ class BankSyncRepository:
 
     def _initialize(self) -> None:
         with self._lock, self._connect() as connection:
+            metadata_exists = connection.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='schema_metadata'"
+            ).fetchone()
+            existing_versions = (
+                [
+                    int(row["schema_version"])
+                    for row in connection.execute(
+                        "SELECT schema_version FROM schema_metadata ORDER BY schema_version"
+                    ).fetchall()
+                ]
+                if metadata_exists
+                else []
+            )
+            if existing_versions not in ([], [1], [SCHEMA_VERSION]):
+                raise BankSyncError("state_schema_version", "bank sync state schema version differs")
+            if existing_versions == [1]:
+                self._verify_v1_schema(connection)
             connection.executescript(
                 """
                 PRAGMA journal_mode=DELETE;
@@ -172,6 +190,22 @@ class BankSyncRepository:
                 );
                 CREATE INDEX IF NOT EXISTS transaction_versions_account
                     ON transaction_versions(profile_binding_sha256, source_account_id, version_id);
+                CREATE TABLE IF NOT EXISTS run_account_versions (
+                    run_id TEXT NOT NULL REFERENCES sync_runs(run_id),
+                    version_id INTEGER NOT NULL REFERENCES account_versions(version_id),
+                    PRIMARY KEY(run_id, version_id)
+                );
+                CREATE TABLE IF NOT EXISTS run_transaction_versions (
+                    run_id TEXT NOT NULL REFERENCES sync_runs(run_id),
+                    version_id INTEGER NOT NULL REFERENCES transaction_versions(version_id),
+                    PRIMARY KEY(run_id, version_id)
+                );
+                CREATE TABLE IF NOT EXISTS projection_exports (
+                    run_id TEXT PRIMARY KEY REFERENCES sync_runs(run_id),
+                    projection_sha256 TEXT NOT NULL UNIQUE,
+                    public_key_sha256 TEXT NOT NULL,
+                    exported_at TEXT NOT NULL
+                );
                 CREATE TABLE IF NOT EXISTS sync_issues (
                     issue_id INTEGER PRIMARY KEY AUTOINCREMENT,
                     run_id TEXT NOT NULL REFERENCES sync_runs(run_id),
@@ -195,6 +229,18 @@ class BankSyncRepository:
                     BEFORE UPDATE ON transaction_versions BEGIN SELECT RAISE(ABORT, 'transaction_versions immutable'); END;
                 CREATE TRIGGER IF NOT EXISTS transaction_versions_no_delete
                     BEFORE DELETE ON transaction_versions BEGIN SELECT RAISE(ABORT, 'transaction_versions immutable'); END;
+                CREATE TRIGGER IF NOT EXISTS run_account_versions_no_update
+                    BEFORE UPDATE ON run_account_versions BEGIN SELECT RAISE(ABORT, 'run_account_versions immutable'); END;
+                CREATE TRIGGER IF NOT EXISTS run_account_versions_no_delete
+                    BEFORE DELETE ON run_account_versions BEGIN SELECT RAISE(ABORT, 'run_account_versions immutable'); END;
+                CREATE TRIGGER IF NOT EXISTS run_transaction_versions_no_update
+                    BEFORE UPDATE ON run_transaction_versions BEGIN SELECT RAISE(ABORT, 'run_transaction_versions immutable'); END;
+                CREATE TRIGGER IF NOT EXISTS run_transaction_versions_no_delete
+                    BEFORE DELETE ON run_transaction_versions BEGIN SELECT RAISE(ABORT, 'run_transaction_versions immutable'); END;
+                CREATE TRIGGER IF NOT EXISTS projection_exports_no_update
+                    BEFORE UPDATE ON projection_exports BEGIN SELECT RAISE(ABORT, 'projection_exports immutable'); END;
+                CREATE TRIGGER IF NOT EXISTS projection_exports_no_delete
+                    BEFORE DELETE ON projection_exports BEGIN SELECT RAISE(ABORT, 'projection_exports immutable'); END;
                 CREATE TRIGGER IF NOT EXISTS sync_issues_no_update
                     BEFORE UPDATE ON sync_issues BEGIN SELECT RAISE(ABORT, 'sync_issues immutable'); END;
                 CREATE TRIGGER IF NOT EXISTS sync_issues_no_delete
@@ -205,12 +251,19 @@ class BankSyncRepository:
                     BEFORE DELETE ON audit_events BEGIN SELECT RAISE(ABORT, 'audit_events immutable'); END;
                 """
             )
-            connection.execute(
-                "INSERT OR IGNORE INTO schema_metadata(schema_version) VALUES (?)", (SCHEMA_VERSION,)
-            )
+            if not existing_versions:
+                connection.execute(
+                    "INSERT INTO schema_metadata(schema_version) VALUES (?)", (SCHEMA_VERSION,)
+                )
+            elif existing_versions == [1]:
+                connection.execute(
+                    "UPDATE schema_metadata SET schema_version=? WHERE schema_version=1",
+                    (SCHEMA_VERSION,),
+                )
         os.chmod(self.path, 0o600)
 
-    def _verify_schema(self) -> None:
+    @staticmethod
+    def _verify_v1_schema(connection: sqlite3.Connection) -> None:
         expected_tables = {
             "account_versions",
             "acquisition_cursors",
@@ -226,6 +279,54 @@ class BankSyncRepository:
             "account_versions_no_update",
             "audit_events_no_delete",
             "audit_events_no_update",
+            "sync_issues_no_delete",
+            "sync_issues_no_update",
+            "transaction_versions_no_delete",
+            "transaction_versions_no_update",
+        }
+        tables = {
+            str(row["name"])
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            ).fetchall()
+        }
+        triggers = {
+            str(row["name"])
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type='trigger'"
+            ).fetchall()
+        }
+        integrity = connection.execute("PRAGMA integrity_check(1)").fetchone()
+        if tables != expected_tables or triggers != expected_triggers:
+            raise BankSyncError("state_schema_drift", "legacy bank sync state schema inventory differs")
+        if integrity is None or integrity[0] != "ok":
+            raise BankSyncError("state_integrity_failed", "legacy bank sync state integrity check failed")
+
+    def _verify_schema(self) -> None:
+        expected_tables = {
+            "account_versions",
+            "acquisition_cursors",
+            "audit_events",
+            "projection_exports",
+            "run_account_versions",
+            "run_transaction_versions",
+            "schema_metadata",
+            "sqlite_sequence",
+            "sync_issues",
+            "sync_runs",
+            "transaction_versions",
+        }
+        expected_triggers = {
+            "account_versions_no_delete",
+            "account_versions_no_update",
+            "audit_events_no_delete",
+            "audit_events_no_update",
+            "projection_exports_no_delete",
+            "projection_exports_no_update",
+            "run_account_versions_no_delete",
+            "run_account_versions_no_update",
+            "run_transaction_versions_no_delete",
+            "run_transaction_versions_no_update",
             "sync_issues_no_delete",
             "sync_issues_no_update",
             "transaction_versions_no_delete",
@@ -529,6 +630,35 @@ class BankSyncRepository:
             current_cursor = self._cursor_in_connection(connection, profile_binding_sha256)
             if current_cursor != run["cursor_before"]:
                 raise BankSyncError("cursor_concurrency_conflict", "bank cursor changed during synchronization")
+            for account in result.accounts:
+                previous = connection.execute(
+                    """
+                    SELECT content_hash, payload_json
+                    FROM account_versions
+                    WHERE profile_binding_sha256=? AND source_account_id=?
+                    ORDER BY version_id DESC LIMIT 1
+                    """,
+                    (profile_binding_sha256, account.source_account_id),
+                ).fetchone()
+                if previous is None or previous["content_hash"] == account.content_hash:
+                    continue
+                try:
+                    previous_as_of = json.loads(previous["payload_json"])["as_of"]
+                except (KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+                    raise BankSyncError(
+                        "account_version_state_invalid",
+                        "previous bank account version state is invalid",
+                    ) from exc
+                if account.as_of < previous_as_of:
+                    raise BankSyncError(
+                        "account_version_regression",
+                        "bank account source as-of date regressed",
+                    )
+                if account.as_of == previous_as_of:
+                    raise BankSyncError(
+                        "account_version_ambiguous",
+                        "bank account content differs at the same source as-of date",
+                    )
             for transaction in result.transactions:
                 previous = connection.execute(
                     """
@@ -571,6 +701,23 @@ class BankSyncRepository:
                     ),
                 )
                 account_versions += cursor.rowcount
+                version = connection.execute(
+                    """
+                    SELECT version_id FROM account_versions
+                    WHERE profile_binding_sha256=? AND source_account_id=? AND content_hash=?
+                    """,
+                    (
+                        profile_binding_sha256,
+                        account.source_account_id,
+                        account.content_hash,
+                    ),
+                ).fetchone()
+                if version is None:
+                    raise BankSyncError("projection_link_missing", "bank account version cannot be linked")
+                connection.execute(
+                    "INSERT INTO run_account_versions(run_id, version_id) VALUES (?, ?)",
+                    (run_id, version["version_id"]),
+                )
             for transaction in result.transactions:
                 cursor = connection.execute(
                     """
@@ -591,6 +738,23 @@ class BankSyncRepository:
                     ),
                 )
                 transaction_versions += cursor.rowcount
+                version = connection.execute(
+                    """
+                    SELECT version_id FROM transaction_versions
+                    WHERE profile_binding_sha256=? AND source_transaction_id=? AND content_hash=?
+                    """,
+                    (
+                        profile_binding_sha256,
+                        transaction.source_transaction_id,
+                        transaction.content_hash,
+                    ),
+                ).fetchone()
+                if version is None:
+                    raise BankSyncError("projection_link_missing", "bank transaction version cannot be linked")
+                connection.execute(
+                    "INSERT INTO run_transaction_versions(run_id, version_id) VALUES (?, ?)",
+                    (run_id, version["version_id"]),
+                )
             generation_row = connection.execute(
                 "SELECT generation FROM acquisition_cursors WHERE profile_binding_sha256=?",
                 (profile_binding_sha256,),
@@ -654,17 +818,171 @@ class BankSyncRepository:
             ).fetchone()
         return dict(row) if row is not None else None
 
+    def projection_snapshot(self, *, run_id: str) -> dict[str, Any]:
+        """Return the exact normalized rows observed by one completed run."""
+
+        with self._lock, self._connect_readonly() as connection:
+            run = connection.execute(
+                """
+                SELECT run_id, profile_binding_sha256, contract_sha256, from_date, to_date,
+                       cursor_before, cursor_after, status, attempt_count, finished_at,
+                       bundle_id, manifest_sha256, content_sha256, reconciliation_sha256
+                FROM sync_runs WHERE run_id=?
+                """,
+                (run_id,),
+            ).fetchone()
+            if (
+                run is None
+                or run["status"] != "complete"
+                or not run["cursor_after"]
+                or not run["finished_at"]
+                or not run["bundle_id"]
+                or not run["manifest_sha256"]
+                or not run["content_sha256"]
+                or not run["reconciliation_sha256"]
+            ):
+                raise BankSyncError(
+                    "projection_run_ineligible",
+                    "only a complete and reconciled bank run may be projected",
+                )
+            account_rows = connection.execute(
+                """
+                SELECT value.content_hash, value.observed_at, value.payload_json
+                FROM run_account_versions AS link
+                JOIN account_versions AS value ON value.version_id=link.version_id
+                WHERE link.run_id=? ORDER BY value.version_id
+                """,
+                (run_id,),
+            ).fetchall()
+            transaction_rows = connection.execute(
+                """
+                SELECT value.content_hash, value.observed_at, value.updated_at, value.payload_json
+                FROM run_transaction_versions AS link
+                JOIN transaction_versions AS value ON value.version_id=link.version_id
+                WHERE link.run_id=? ORDER BY value.version_id
+                """,
+                (run_id,),
+            ).fetchall()
+        if not account_rows:
+            raise BankSyncError(
+                "projection_history_unavailable",
+                "completed bank run predates normalized projection linkage",
+            )
+        try:
+            accounts = [
+                {
+                    "content_hash": str(row["content_hash"]),
+                    "observed_at": str(row["observed_at"]),
+                    "payload": json.loads(row["payload_json"]),
+                }
+                for row in account_rows
+            ]
+            transactions = [
+                {
+                    "content_hash": str(row["content_hash"]),
+                    "observed_at": str(row["observed_at"]),
+                    "updated_at": str(row["updated_at"]),
+                    "payload": json.loads(row["payload_json"]),
+                }
+                for row in transaction_rows
+            ]
+        except (TypeError, ValueError, json.JSONDecodeError) as exc:
+            raise BankSyncError(
+                "projection_state_invalid",
+                "normalized bank projection state is invalid",
+            ) from exc
+        return {
+            "accounts": accounts,
+            "run": {
+                "attempt_count": int(run["attempt_count"]),
+                "completed_at": str(run["finished_at"]),
+                "contract_sha256": str(run["contract_sha256"]),
+                "cursor_after": str(run["cursor_after"]),
+                "cursor_before": str(run["cursor_before"]) if run["cursor_before"] else None,
+                "from_date": str(run["from_date"]),
+                "profile_binding_sha256": str(run["profile_binding_sha256"]),
+                "raw_bundle_id": str(run["bundle_id"]),
+                "raw_content_sha256": str(run["content_sha256"]),
+                "raw_manifest_sha256": str(run["manifest_sha256"]),
+                "reconciliation_sha256": str(run["reconciliation_sha256"]),
+                "run_id": str(run["run_id"]),
+                "run_status": "complete",
+                "to_date": str(run["to_date"]),
+            },
+            "transactions": transactions,
+        }
+
+    def record_projection_export(
+        self,
+        *,
+        run_id: str,
+        projection_sha256: str,
+        public_key_sha256: str,
+        exported_at: str,
+    ) -> None:
+        """Bind one completed run to one immutable canonical projection artifact."""
+
+        for field, value in (
+            ("projection_sha256", projection_sha256),
+            ("public_key_sha256", public_key_sha256),
+        ):
+            if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value):
+                raise BankSyncError("projection_hash_invalid", f"{field} is invalid")
+        with self._lock, self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            run = connection.execute(
+                "SELECT status FROM sync_runs WHERE run_id=?", (run_id,)
+            ).fetchone()
+            if run is None or run["status"] != "complete":
+                raise BankSyncError(
+                    "projection_run_ineligible",
+                    "only a completed bank run may record a projection export",
+                )
+            existing = connection.execute(
+                "SELECT * FROM projection_exports WHERE run_id=?", (run_id,)
+            ).fetchone()
+            if existing is not None:
+                if (
+                    existing["projection_sha256"] != projection_sha256
+                    or existing["public_key_sha256"] != public_key_sha256
+                    or existing["exported_at"] != exported_at
+                ):
+                    raise BankSyncError(
+                        "projection_export_conflict",
+                        "completed bank run is already bound to a different projection export",
+                    )
+                connection.commit()
+                return
+            connection.execute(
+                """
+                INSERT INTO projection_exports(
+                    run_id, projection_sha256, public_key_sha256, exported_at
+                ) VALUES (?, ?, ?, ?)
+                """,
+                (run_id, projection_sha256, public_key_sha256, exported_at),
+            )
+            self._audit(
+                connection,
+                run_id=run_id,
+                occurred_at=exported_at,
+                action="export_normalized_projection",
+                outcome=f"complete:{projection_sha256}",
+            )
+            connection.commit()
+
     def summary(self, *, profile_binding_sha256: str) -> dict[str, Any]:
         with self._lock, self._connect() as connection:
             cursor = self._cursor_in_connection(connection, profile_binding_sha256)
             last = connection.execute(
                 """
-                SELECT run_id, status, from_date, to_date, cursor_after, attempt_count,
-                       lease_expires_at, bundle_id, manifest_sha256, reconciliation_sha256, error_code,
-                       error_fingerprint
-                FROM sync_runs
-                WHERE profile_binding_sha256=?
-                ORDER BY rowid DESC LIMIT 1
+                SELECT run.run_id, run.status, run.from_date, run.to_date, run.cursor_after,
+                       run.attempt_count, run.lease_expires_at, run.bundle_id,
+                       run.manifest_sha256, run.reconciliation_sha256, run.error_code,
+                       run.error_fingerprint, export.projection_sha256
+                FROM sync_runs AS run
+                LEFT JOIN projection_exports AS export ON export.run_id=run.run_id
+                WHERE run.profile_binding_sha256=?
+                ORDER BY run.rowid DESC LIMIT 1
                 """,
                 (profile_binding_sha256,),
             ).fetchone()

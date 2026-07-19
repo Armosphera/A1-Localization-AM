@@ -1,9 +1,10 @@
 # A1 Read-Only Bank Connector
 
 This independently versioned connector provides the deterministic data plane
-for an exact bank-supplied sandbox contract. Version 0.2.0 adds a GET-only
-client, bounded retry/rate controls, overlap-window incremental synchronization,
-an owner-only SQLite cursor/read model, expiring run leases with attempt fencing,
+for an exact bank-supplied sandbox contract. Version 0.3.0 adds a canonical,
+Ed25519-signed normalized projection bundle to the existing GET-only client,
+bounded retry/rate controls, overlap-window incremental synchronization,
+owner-only SQLite cursor/read model, expiring run leases with attempt fencing,
 atomic signed raw-page bundles, immutable account and transaction versions, and
 source-control reconciliation.
 
@@ -26,6 +27,10 @@ The complete path is:
    closing balances, currencies, and the balance equation.
 6. Append immutable normalized versions and advance the persisted cursor only
    in the same successful SQLite transaction.
+7. Export one deterministic signed normalized bundle from an eligible completed
+   run without modifying the source mirror or exposing credentials.
+8. Stage and verify that bundle in Odoo against the exact public key, profile,
+   and contract hashes before appending cash-flow evidence and derived actuals.
 
 Failures, schema drift, duplicate identities, partial pagination, and failed
 reconciliation retain evidence but never advance the cursor or publish the
@@ -61,6 +66,26 @@ PYTHONPATH=connectors/a1_bank_readonly \
   --state /absolute/private/path/bank-sync.sqlite3 \
   --profile-binding-sha256 <validated-profile-sha256>
 ```
+
+Export one completed run for governed Odoo intake. Both paths must be absolute;
+the private Ed25519 key must be an owner-only mode-0600 regular file, and the
+output directory must be owner-only mode 0700:
+
+```bash
+PYTHONPATH=connectors/a1_bank_readonly \
+  python3 -m a1_bank_readonly export-projection \
+  --state /absolute/private/path/bank-sync.sqlite3 \
+  --run-id <completed-run-id> \
+  --signing-key /absolute/private/path/projection-signing-key.pem \
+  --output /absolute/private/path/inbox/<completed-run-id>.zip
+```
+
+The command emits only the projection SHA-256, approved public-key SHA-256, and
+row counts. The canonical ZIP contains deterministic gzipped account and
+transaction rows, a manifest, checksums, public key, and signature. Odoo keeps
+the bundle and normalized versions immutable, quarantines any contract,
+currency, chronology, or reconciliation failure, and never creates native
+accounting, payment, or bank-statement rows.
 
 There is intentionally no generic live-sync CLI that accepts a token on the
 command line. The separately signed launcher must inject authentication headers

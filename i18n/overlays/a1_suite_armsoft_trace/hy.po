@@ -9,7 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: a1_suite_armsoft_trace\n"
-"X-A1-Source-POT-SHA256: 0620313c0579f48fff61ee574cac377c71c0967421d1a9ebdf28d106eb9f37d2\n"
+"X-A1-Source-POT-SHA256: ee7f51d7988073b986c170c54a3fc8a6b363d682258fdcf681226486fd589f2a\n"
 
 #. module: a1_suite_armsoft_trace
 #. odoo-javascript

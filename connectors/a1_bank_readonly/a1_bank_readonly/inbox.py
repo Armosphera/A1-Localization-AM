@@ -25,7 +25,7 @@ from .client import BankFetchResult
 from .errors import BankSyncError
 from .onboarding import RuntimeOnboardingProfile, canonical_json
 
-CONNECTOR_VERSION = "0.2.0"
+CONNECTOR_VERSION = "0.3.0"
 SIGNATURE_DOMAIN = b"A1-BANK-READONLY-INBOX-V1\x00"
 SAFE_BUNDLE_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{1,127}\Z")
 SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")

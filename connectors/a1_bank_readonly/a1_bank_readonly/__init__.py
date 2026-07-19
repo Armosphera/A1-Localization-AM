@@ -12,6 +12,13 @@ from .onboarding import (
     load_runtime_profile,
     validate_onboarding_payload,
 )
+from .projection import BankProjectionReceipt, export_projection
+from .projection_contract import (
+    ProjectionContractError,
+    VerifiedProjectionBundle,
+    build_projection_bundle,
+    verify_projection_bundle,
+)
 from .reconciliation import BankReconciliation, reconcile
 from .repository import BankSyncRepository, RunLease
 from .sync import BankSyncEngine, BankSyncResult
@@ -24,6 +31,7 @@ __all__ = [
     "BankFetchResult",
     "BankInboxReceipt",
     "BankOnboardingError",
+    "BankProjectionReceipt",
     "BankReconciliation",
     "BankSyncError",
     "BankSyncEngine",
@@ -32,13 +40,18 @@ __all__ = [
     "BankTransportError",
     "ImmutableBankInbox",
     "OnboardingReceipt",
+    "ProjectionContractError",
     "RawApiPage",
     "RunLease",
     "RuntimeOnboardingProfile",
     "UrllibGetTransport",
+    "VerifiedProjectionBundle",
+    "build_projection_bundle",
     "canonical_json",
     "load_onboarding_receipt",
     "load_runtime_profile",
     "reconcile",
+    "export_projection",
     "validate_onboarding_payload",
+    "verify_projection_bundle",
 ]

@@ -9,7 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: a1_armsoft_import\n"
-"X-A1-Source-POT-SHA256: 79c566488b8965a6c4b3b75bdd20d6ccbc3e354a3d165237b863de06cc0d78e8\n"
+"X-A1-Source-POT-SHA256: 09cb3113e2a1f6642e589ef67ac59c453d2db2d63793b6ac8db9b89643a55a29\n"
 
 #. module: a1_armsoft_import
 #. A1 provenance: current-a1-module-catalog
@@ -141,7 +141,7 @@ msgid "Blocking"
 msgstr "Արգելափակող"
 
 #. module: a1_armsoft_import
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__csv
 msgid "CSV"
@@ -738,7 +738,7 @@ msgid "Warning"
 msgstr "Նախազգուշացում"
 
 #. module: a1_armsoft_import
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__xlsx
 msgid "XLSX"
@@ -753,7 +753,7 @@ msgid "XLSX import requires the optional Python dependency openpyxl on the Odoo 
 msgstr "XLSX ներմուծման համար Odoo սերվերում անհրաժեշտ է Python-ի կամընտիր openpyxl կախվածությունը։"
 
 #. module: a1_armsoft_import
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__xml
 msgid "XML"

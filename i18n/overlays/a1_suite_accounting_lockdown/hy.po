@@ -9,7 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: a1_suite_accounting_lockdown\n"
-"X-A1-Source-POT-SHA256: 3141ec75f2efa2155f194f3b70071c50980eccc85e22d7c04042d31b6eef8185\n"
+"X-A1-Source-POT-SHA256: ff693ba2b0140a9f264dc53ffb84937979bb2a7c5ab410a71c4c4f82fd1c28d9\n"
 
 #. module: a1_suite_accounting_lockdown
 #. A1 provenance: current-a1-module-catalog

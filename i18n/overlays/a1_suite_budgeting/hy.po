@@ -9,7 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: a1_suite_budgeting\n"
-"X-A1-Source-POT-SHA256: 762a04a835102531c5271b968f9c68ac3fad91038a066e2ea48dd579ca67d819\n"
+"X-A1-Source-POT-SHA256: 2d6ed3640919a52b7234e941426bd02e2a8fa131e2fa53c7847f8ce1fb2494bb\n"
 
 #. module: a1_suite_budgeting
 #. odoo-python
@@ -1306,14 +1306,14 @@ msgid "Version No"
 msgstr "Տարբերակի համարը"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:armenian-cfo:latest@7bb87a2d24eb47b2e3e139fb1bf02f8c8d8a810d2a7add5e50ace70b0d1fafce
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:armenian-cfo:latest@7bb87a2d24eb47b2e3e139fb1bf02f8c8d8a810d2a7add5e50ace70b0d1fafce
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_budgeting.field_a1_budget_book__website_message_ids
 msgid "Website Messages"
 msgstr "Կայքի հաղորդագրություններ"
 
 #. module: a1_suite_budgeting
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:armenian-cfo:latest@7bb87a2d24eb47b2e3e139fb1bf02f8c8d8a810d2a7add5e50ace70b0d1fafce
+#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft;a1-automated-qa:armenian-cfo:latest@7bb87a2d24eb47b2e3e139fb1bf02f8c8d8a810d2a7add5e50ace70b0d1fafce
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_suite_budgeting.field_a1_budget_book__website_message_ids
 msgid "Website communication history"

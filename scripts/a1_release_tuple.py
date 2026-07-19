@@ -495,8 +495,10 @@ def _validate_body(body: Any, *, now: dt.datetime | None) -> None:
     _require(
         isinstance(body["source_file_count"], int)
         and body["source_file_count"] > 0
-        and body["h2_total_approved_decisions"] == 9_504
-        and body["h2_total_approved_occurrences"] == 12_036
+        and isinstance(body["h2_total_approved_decisions"], int)
+        and body["h2_total_approved_decisions"] > 0
+        and isinstance(body["h2_total_approved_occurrences"], int)
+        and body["h2_total_approved_occurrences"] >= body["h2_total_approved_decisions"]
         and REVISION_RE.fullmatch(body["source_revision"]),
         "successor tuple counts or source revision are invalid",
     )
