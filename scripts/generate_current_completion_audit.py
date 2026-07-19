@@ -526,6 +526,7 @@ def load_state(root: Path) -> dict[str, Any]:
     )
     copilot_linux = copilot.get("linux_certification", {})
     copilot_corpus = copilot.get("corpus_contract", {})
+    copilot_acquisition = copilot.get("acquisition_contract", {})
     _require(
         copilot.get("release_boundary", {}).get("production_approved") is False
         and copilot_linux.get("status") == "pass_model_off_native_linux_matrix"
@@ -539,6 +540,22 @@ def load_state(root: Path) -> dict[str, Any]:
         and copilot_corpus.get("evaluation_status") == "pass_synthetic_contract_evaluation"
         and copilot_corpus.get("production_approval_effect") == "none"
         and copilot_corpus.get("production_corpus_present") is False
+        and copilot_acquisition.get("status") == "pass_protected_foundation_only"
+        and copilot_acquisition.get("protected_content_sources") == ["arlis", "src-tax-customs"]
+        and copilot_acquisition.get("metadata_only_sources") == ["datalex", "accountant-am"]
+        and copilot_acquisition.get("transient_retry_attempts") == 3
+        and copilot_acquisition.get("atomic_owner_only_storage") is True
+        and copilot_acquisition.get("source_body_may_enter_git") is False
+        and copilot_acquisition.get("metadata_only_body_persisted") is False
+        and copilot_acquisition.get("source_specific_terms_complete") is False
+        and copilot_acquisition.get("production_corpus_present") is False
+        and copilot_acquisition.get("production_enabled") is False
+        and copilot_acquisition.get("authorization_sha256")
+        == _sha256_file(root, copilot_acquisition.get("authorization", ""))
+        and copilot_acquisition.get("policy_sha256")
+        == _sha256_file(root, copilot_acquisition.get("policy", ""))
+        and copilot_acquisition.get("terms_registry_sha256")
+        == _sha256_file(root, copilot_acquisition.get("terms_registry", ""))
         and copilot.get("activation_gates", {}).get("all_currently_satisfied") is False,
         "Copilot Linux development evidence is incomplete or over-claimed",
     )
@@ -1022,7 +1039,7 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         (
             "Community AI copilot and Armenian accounting/tax legal RAG",
             "OPTIONAL IMPLEMENTATION",
-            "The hardened local launcher and value-free model-off native `linux/amd64` and `linux/arm64` matrix pass. The immutable source-policy/corpus contract and five-case synthetic authority/refusal evaluation pass with no production effect. A reproducible production corpus, full Armenian legal-answer evaluation, exact corpus review, customer policy, native provider certification, and signed provider tuple remain HOLD.",
+            "The hardened local launcher and value-free model-off native `linux/amd64` and `linux/arm64` matrix pass. The immutable source-policy/corpus contract, protected ARLIS/SRC raw acquisition, DataLex/Accountant.am metadata-only acquisition, and five-case synthetic authority/refusal evaluation pass with no production effect. Source-specific terms evidence, a reproducible production corpus, full Armenian legal-answer evaluation, exact corpus review, customer policy, native provider certification, and signed provider tuple remain HOLD.",
             "`addons_a1/a1_suite_copilot`, `services/a1_copilot_gateway`, `release/copilot_gateway_development.yml`, `docs/legal_rag_governance.md`",
         ),
         (
@@ -1272,7 +1289,7 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Armsoft online API / hybrid | **ACTIVATION HOLD** | Signed raw reconstruction and fail-closed staging exist; certify exact journal/line linkage, customer entitlement, mirror reconciliation, scheduler/runtime, H5/rights, and signed activation. No silent fallback. |",
             "| Ameriabank live feed | **SIGNED PROJECTION + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, append-only Odoo cash-flow projection, and provider-off Linux amd64/arm64 packaging pass. Exact bank agreement/API/sandbox tie-out, network-enabled signed launchers, IP allowlist, customer tie-out, secret store, and provider tuple remain required. |",
             "| Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |",
-            "| Community Copilot / legal RAG | **CONTRACT + SYNTHETIC EVALUATION PASS / OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix, immutable corpus/source policy, exact hash activation, and five-case authority/refusal evaluation pass. Production corpus, full Armenian semantic evaluation, exact corpus review, customer policy, native provider certification, and signed provider tuple remain required. |",
+            "| Community Copilot / legal RAG | **ACQUISITION CONTRACT + SYNTHETIC EVALUATION PASS / OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix, immutable corpus/source policy, protected official-source acquisition, metadata-only secondary-source acquisition, exact hash activation, and five-case authority/refusal evaluation pass. Source-specific terms evidence, production corpus, full Armenian semantic evaluation, exact corpus review, customer policy, native provider certification, and signed provider tuple remain required. |",
             f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",
             "| Armenian voice TTS | **HOLD / NO DEFAULT** | Natural Eastern Armenian commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 certification remain required. |",
             f"| Voice assistant / receptionist | **OPTIONAL HOLD** | {voice_gate} |",
@@ -1317,7 +1334,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             "- Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.",
             "- Ameriabank agreement/sandbox, network-enabled launcher, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix already passes both architectures.",
             "- Telegram/WhatsApp registration and per-customer activation evidence.",
-            "- Community copilot production corpus, full Armenian legal-answer evaluation, exact corpus review, customer policy, native provider certification, and signed provider tuple; the immutable contract, synthetic evaluation, and generic model-off Linux matrix already pass.",
+            "- Community copilot source-specific terms evidence, production corpus, full Armenian legal-answer evaluation, exact corpus review, customer policy, native provider certification, and signed provider tuple; the protected acquisition contract, immutable corpus contract, synthetic evaluation, and generic model-off Linux matrix already pass.",
         ]
     )
     return "\n".join(

@@ -62,6 +62,9 @@ def validate(root: Path = ROOT) -> list[str]:
     except ValueError as exc:
         return [str(exc)]
     policy_path = root / "data/governance/legal_rag_source_policy_v1.json"
+    acquisition_authorization_path = root / "data/governance/legal_source_development_authorization.json"
+    acquisition_policy_path = root / "data/governance/legal_source_development_policy.json"
+    terms_registry_path = root / "data/governance/legal_source_terms_registry_v1.json"
     manifest_path = root / "rag/fixtures/legal_corpus_v1/manifest.json"
     evaluation_path = root / "rag/evaluations/legal_retrieval_contract_v1.json"
     try:
@@ -104,6 +107,25 @@ def validate(root: Path = ROOT) -> list[str]:
             "evaluation_status": "pass_synthetic_contract_evaluation",
             "production_approval_effect": "none",
             "production_corpus_present": False,
+        },
+        "acquisition_contract": {
+            "schema_version": 1,
+            "status": "pass_protected_foundation_only",
+            "authorization": "data/governance/legal_source_development_authorization.json",
+            "authorization_sha256": hashlib.sha256(acquisition_authorization_path.read_bytes()).hexdigest(),
+            "policy": "data/governance/legal_source_development_policy.json",
+            "policy_sha256": hashlib.sha256(acquisition_policy_path.read_bytes()).hexdigest(),
+            "terms_registry": "data/governance/legal_source_terms_registry_v1.json",
+            "terms_registry_sha256": hashlib.sha256(terms_registry_path.read_bytes()).hexdigest(),
+            "protected_content_sources": ["arlis", "src-tax-customs"],
+            "metadata_only_sources": ["datalex", "accountant-am"],
+            "transient_retry_attempts": 3,
+            "atomic_owner_only_storage": True,
+            "source_body_may_enter_git": False,
+            "metadata_only_body_persisted": False,
+            "source_specific_terms_complete": False,
+            "production_corpus_present": False,
+            "production_enabled": False,
         },
         "linux_certification": {
             "status": "pass_model_off_native_linux_matrix",

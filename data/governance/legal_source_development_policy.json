@@ -1,0 +1,211 @@
+{
+  "schema_version": 2,
+  "policy_version": "1.0.0-dev",
+  "status": "owner_authorized_controlled_development",
+  "authorization_path": "data/governance/legal_source_development_authorization.json",
+  "retrieval_policy_path": "data/governance/legal_rag_source_policy_v1.json",
+  "retrieval_policy_sha256": "e2a65d04c0bcee38b085c6d524706f804623c04b75ef7f151c3323b7902b418f",
+  "runtime_integration_enabled": false,
+  "production_release_enabled": false,
+  "global_policy": {
+    "allowed_acquisition_modes": [
+      "manual_file",
+      "single_document_https",
+      "single_document_metadata_https"
+    ],
+    "prohibited_uses": [
+      "model_training",
+      "fine_tuning",
+      "public_corpus_redistribution",
+      "native_odoo_accounting_write",
+      "private_finance_ingestion"
+    ],
+    "bulk_crawl_permitted": false,
+    "permission_email_response_required_before_development": false,
+    "source_body_may_enter_git": false,
+    "additional_sources_require_explicit_registry_entry": true
+  },
+  "sources": [
+    {
+      "source_id": "accountant_am",
+      "runtime_source_key": "accountant-am",
+      "authority_class": "professional_commentary",
+      "allowed_hosts": [
+        "accountant.am",
+        "www.accountant.am"
+      ],
+      "allowed_acquisition_modes": [
+        "single_document_metadata_https"
+      ],
+      "development_sourcing_enabled": true,
+      "url_path_policy": "any_public_path",
+      "allowed_path_prefixes": [
+        "/"
+      ],
+      "allow_query_parameters": true,
+      "content_rules": [
+        {
+          "content_class": "source_metadata",
+          "allowed_uses": [
+            "citation_metadata",
+            "official_source_cross_check",
+            "topic_discovery"
+          ],
+          "verbatim_source_text_permitted": false,
+          "content_scope_review_required": false,
+          "privacy_review_required": false,
+          "precedential_status_review_required": false
+        }
+      ]
+    },
+    {
+      "source_id": "arlis_am",
+      "runtime_source_key": "arlis",
+      "authority_class": "official_legislation",
+      "allowed_hosts": [
+        "arlis.am",
+        "www.arlis.am"
+      ],
+      "allowed_acquisition_modes": [
+        "manual_file",
+        "single_document_https"
+      ],
+      "development_sourcing_enabled": true,
+      "url_path_policy": "arlis_official_act",
+      "allowed_path_prefixes": [
+        "/en/acts/",
+        "/hy/acts/"
+      ],
+      "allow_query_parameters": false,
+      "content_rules": [
+        {
+          "content_class": "official_legal_act_text",
+          "allowed_uses": [
+            "chunking",
+            "citation_bound_generation_context",
+            "embedding",
+            "evaluation",
+            "local_immutable_storage",
+            "retrieval"
+          ],
+          "verbatim_source_text_permitted": true,
+          "content_scope_review_required": false,
+          "privacy_review_required": false,
+          "precedential_status_review_required": false
+        },
+        {
+          "content_class": "official_translation",
+          "allowed_uses": [
+            "chunking",
+            "citation_bound_generation_context",
+            "embedding",
+            "evaluation",
+            "local_immutable_storage",
+            "retrieval"
+          ],
+          "verbatim_source_text_permitted": true,
+          "content_scope_review_required": false,
+          "privacy_review_required": false,
+          "precedential_status_review_required": false
+        }
+      ]
+    },
+    {
+      "source_id": "datalex_am",
+      "runtime_source_key": "datalex",
+      "authority_class": "official_case_law",
+      "allowed_hosts": [
+        "datalex.am",
+        "www.datalex.am"
+      ],
+      "allowed_acquisition_modes": [
+        "single_document_metadata_https"
+      ],
+      "development_sourcing_enabled": true,
+      "url_path_policy": "any_public_path",
+      "allowed_path_prefixes": [
+        "/"
+      ],
+      "allow_query_parameters": true,
+      "content_rules": [
+        {
+          "content_class": "source_metadata",
+          "allowed_uses": [
+            "citation_metadata",
+            "topic_discovery"
+          ],
+          "verbatim_source_text_permitted": false,
+          "content_scope_review_required": true,
+          "privacy_review_required": true,
+          "precedential_status_review_required": true
+        }
+      ]
+    },
+    {
+      "source_id": "petekamutner_am",
+      "runtime_source_key": "src-tax-customs",
+      "authority_class": "official_administrative_guidance",
+      "allowed_hosts": [
+        "petekamutner.am",
+        "src.am",
+        "www.petekamutner.am",
+        "www.src.am"
+      ],
+      "allowed_acquisition_modes": [
+        "manual_file",
+        "single_document_https"
+      ],
+      "development_sourcing_enabled": true,
+      "url_path_policy": "any_public_path",
+      "allowed_path_prefixes": [
+        "/"
+      ],
+      "allow_query_parameters": true,
+      "content_rules": [
+        {
+          "content_class": "official_tax_guidance",
+          "allowed_uses": [
+            "chunking",
+            "citation_bound_generation_context",
+            "embedding",
+            "evaluation",
+            "local_immutable_storage",
+            "retrieval"
+          ],
+          "verbatim_source_text_permitted": true,
+          "content_scope_review_required": true,
+          "privacy_review_required": false,
+          "precedential_status_review_required": false
+        },
+        {
+          "content_class": "official_blank_form",
+          "allowed_uses": [
+            "citation_bound_generation_context",
+            "evaluation",
+            "local_immutable_storage",
+            "retrieval"
+          ],
+          "verbatim_source_text_permitted": true,
+          "content_scope_review_required": true,
+          "privacy_review_required": false,
+          "precedential_status_review_required": false
+        },
+        {
+          "content_class": "official_legal_act_text",
+          "allowed_uses": [
+            "chunking",
+            "citation_bound_generation_context",
+            "embedding",
+            "evaluation",
+            "local_immutable_storage",
+            "retrieval"
+          ],
+          "verbatim_source_text_permitted": true,
+          "content_scope_review_required": true,
+          "privacy_review_required": false,
+          "precedential_status_review_required": false
+        }
+      ]
+    }
+  ]
+}

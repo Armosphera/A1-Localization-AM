@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Recovered and hardened the Community Copilot legal-source acquisition path.
+  ARLIS and SRC now use bounded one-document HTTPS capture with public-IP
+  pinning, redirect revalidation, transient retry, immutable checksums, atomic
+  owner-only storage, and deterministic extraction/snapshot verification.
+  DataLex and Accountant.am use a separate metadata-only adapter that stores
+  title, description, canonical link, response identity, and receipt while
+  discarding the fetched body. All four profiles remain development-only;
+  source-specific terms evidence, a reviewed production corpus, Armenian
+  evaluation, native-Linux provider evidence, and a signed tuple remain HOLD.
 - Added a pinned provider-off native-Linux certification matrix for the
   read-only bank connector on `linux/amd64` and `linux/arm64`. The minimal
   containers run non-root with no network, credentials, provider operation,

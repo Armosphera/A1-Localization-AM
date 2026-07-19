@@ -17,6 +17,12 @@ authority, citation, and refusal machinery only. Its manifest explicitly has
 The machine-readable policy is
 `data/governance/legal_rag_source_policy_v1.json`.
 
+Acquisition is a separate fail-closed layer. ARLIS and SRC permit protected,
+one-document-at-a-time raw capture for controlled development. DataLex and
+Accountant.am are metadata/link discovery only; their fetched page bodies are
+discarded and cannot supply answer text. See
+`docs/runbooks/legal_source_acquisition.md`.
+
 | Precedence | Source | Permitted role |
 |---:|---|---|
 | 10 | [ARLIS](https://www.arlis.am/) | Official legislation and effective-status source. |

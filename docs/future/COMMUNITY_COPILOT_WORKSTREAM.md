@@ -25,7 +25,7 @@ no imitation of Enterprise source, no native Odoo accounting postings.
 | C1 | Immutable corpus/source policy contract | Implemented with a synthetic four-document fixture; production content HOLD. |
 | C2 | Deterministic authority, temporal, conflict and refusal engine | Implemented and regression-tested. |
 | C3 | Armenian legal/accounting retrieval evaluation harness | Five-case synthetic contract evaluation passes; full semantic evaluation HOLD. |
-| C4 | Reproducible ARLIS/SRC/DataLex/accountant.am acquisition | Pending source-specific terms snapshots, capture adapters and full corpus. |
+| C4 | Reproducible ARLIS/SRC/DataLex/accountant.am acquisition | Protected acquisition foundation implemented; full production corpus and source-specific rights evidence remain HOLD. |
 | C5 | Local Armenian model/embedding evaluation | Pending exact model, corpus, quality and license evidence. Retrieval remains model-independent. |
 | C6 | Customer policy and external channels | Pending per-customer Telegram/WhatsApp/voice registrations and privacy controls. |
 | C7 | Native-Linux provider release | Pending exact production corpus, provider matrix and separately signed tuple. |
@@ -42,3 +42,17 @@ no imitation of Enterprise source, no native Odoo accounting postings.
 - No prompt or answer values enter the gateway audit log.
 - Production promotion requires its own signed provider tuple; owner approval
   cannot replace missing engineering evidence.
+
+## C4 acquisition boundary
+
+Official ARLIS and SRC items use a bounded, one-document-at-a-time HTTPS
+adapter with immutable raw evidence and deterministic extraction. DataLex and
+Accountant.am use a separate metadata-only adapter that discards the fetched
+body and cannot supply answer text. Both paths are network-free in tests,
+retry transient failures within a fixed bound, reject unsafe redirects and
+destinations, and publish atomically into ignored owner-only storage.
+
+The acquisition code is production-shaped, but it is not production-cleared.
+The exact four-source terms/robots evidence, full Armenian corpus, content and
+legal review, evaluation thresholds, native-Linux provider evidence, and
+signed provider tuple remain required.

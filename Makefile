@@ -4,7 +4,7 @@ ROOT := $(CURDIR)
 VOICE_STT_CERT_THREADS ?= 4
 VOICE_STT_CERT_TIMEOUT_SECONDS ?= 300
 
-.PHONY: help test smoke pytest secrets product-identity control e2e policy completion-audit completion-audit-check successor-tuple-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean coa-h3-review-check coa-h3-review translation-graph translation-graph-status translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-report-exact oca-fetch oca-check oca-validate marketplace-admission-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-restore-rollback-docker a1-linux-release-lock a1-linux-release-validate a1-linux-site-certify a1-linux-site-receipt-validate odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test bank-linux-validate bank-linux-certify voice-stt-validate voice-stt-test voice-stt-runtime-certify voice-stt-runtime-receipt-validate voice-stt-benchmark-validate voice-stt-benchmark-test voice-tts-validate voice-tts-test voice-receptionist-validate voice-receptionist-test voice-receptionist-linux-validate voice-receptionist-linux-certify copilot-test
+.PHONY: help test smoke pytest secrets product-identity control e2e policy completion-audit completion-audit-check successor-tuple-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean coa-h3-review-check coa-h3-review translation-graph translation-graph-status translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-report-exact oca-fetch oca-check oca-validate marketplace-admission-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-restore-rollback-docker a1-linux-release-lock a1-linux-release-validate a1-linux-site-certify a1-linux-site-receipt-validate odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test bank-linux-validate bank-linux-certify voice-stt-validate voice-stt-test voice-stt-runtime-certify voice-stt-runtime-receipt-validate voice-stt-benchmark-validate voice-stt-benchmark-test voice-tts-validate voice-tts-test voice-receptionist-validate voice-receptionist-test voice-receptionist-linux-validate voice-receptionist-linux-certify copilot-source-validate copilot-test
 
 help:
 	@echo "A1 Suite, built on Odoo Community 19 developer commands"
@@ -84,6 +84,7 @@ help:
 	@echo "  make voice-receptionist-test Run model-off session, action, handoff, and security tests"
 	@echo "  make voice-receptionist-linux-validate Validate the exact model-off media launcher and locks"
 	@echo "  make voice-receptionist-linux-certify Build amd64/arm64 media evidence (set VOICE_RECEPTIONIST_LINUX_EVIDENCE)"
+	@echo "  make copilot-source-validate Validate protected legal-source acquisition and corpus snapshots"
 	@echo "  make copilot-test  Run the model-off copilot routing and security tests"
 
 smoke:
@@ -426,7 +427,16 @@ voice-receptionist-linux-certify:
 	PYTHONPATH=services/a1_voice_receptionist $(PYTHON) scripts/run_voice_receptionist_linux_certification.py \
 		--output "$(VOICE_RECEPTIONIST_LINUX_EVIDENCE)"
 
-copilot-test:
+copilot-source-validate:
+	$(PYTHON) scripts/legal_source_intake_policy.py --self-check
+	$(PYTHON) scripts/validate_legal_source_acquisition.py
+	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. \
+		$(PYTHON) -m pytest -q tests/test_legal_source_intake_policy.py \
+		tests/test_acquire_legal_source.py tests/test_acquire_legal_source_metadata.py \
+		tests/test_extract_arlis_act.py tests/test_legal_corpus_snapshot.py \
+		tests/test_validate_legal_source_acquisition.py
+
+copilot-test: copilot-source-validate
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_copilot_gateway \
 		$(PYTHON) -m pytest -q tests/test_legal_rag_engine.py tests/test_copilot_gateway.py
 

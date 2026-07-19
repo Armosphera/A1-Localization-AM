@@ -31,6 +31,25 @@ corpus_contract:
   production_approval_effect: none
   production_corpus_present: false
 
+acquisition_contract:
+  schema_version: 1
+  status: pass_protected_foundation_only
+  authorization: data/governance/legal_source_development_authorization.json
+  authorization_sha256: 9a2461c10681917b1ad821e740e4518b1c5e6de3a835b05d60945d8d513f48c7
+  policy: data/governance/legal_source_development_policy.json
+  policy_sha256: 529f0aa4d4d80ab70f3fad5d7fad8460d9874ce4d2e545ee1c9a6383a1e049d8
+  terms_registry: data/governance/legal_source_terms_registry_v1.json
+  terms_registry_sha256: 848e07e06e895cb9a17fc7ecf40b098a026c26a4fbe9bbc3c1b91c7504fa6f79
+  protected_content_sources: [arlis, src-tax-customs]
+  metadata_only_sources: [datalex, accountant-am]
+  transient_retry_attempts: 3
+  atomic_owner_only_storage: true
+  source_body_may_enter_git: false
+  metadata_only_body_persisted: false
+  source_specific_terms_complete: false
+  production_corpus_present: false
+  production_enabled: false
+
 linux_certification:
   status: pass_model_off_native_linux_matrix
   lock: packaging/copilot_linux_cert/lock.json

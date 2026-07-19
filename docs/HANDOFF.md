@@ -46,4 +46,4 @@ Run disposable Odoo clean-install and clone-upgrade gates only when preparing an
 - Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.
 - Ameriabank agreement/sandbox, network-enabled launcher, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix already passes both architectures.
 - Telegram/WhatsApp registration and per-customer activation evidence.
-- Community copilot production corpus, full Armenian legal-answer evaluation, exact corpus review, customer policy, native provider certification, and signed provider tuple; the immutable contract, synthetic evaluation, and generic model-off Linux matrix already pass.
+- Community copilot source-specific terms evidence, production corpus, full Armenian legal-answer evaluation, exact corpus review, customer policy, native provider certification, and signed provider tuple; the protected acquisition contract, immutable corpus contract, synthetic evaluation, and generic model-off Linux matrix already pass.

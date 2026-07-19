@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "registry_id": "a1-legal-source-terms-registry-v1",
+  "as_of_date": "2026-07-19",
+  "owner_authorization_sha256": "5e837274e3e89793e7a2aa91b7bb456db9066481c8c218936eb17acb99807745",
+  "development_policy_path": "data/governance/legal_source_development_policy.json",
+  "retrieval_policy_path": "data/governance/legal_rag_source_policy_v1.json",
+  "production_release_enabled": false,
+  "public_corpus_redistribution_enabled": false,
+  "sources": [
+    {
+      "source_id": "arlis_am",
+      "runtime_source_key": "arlis",
+      "capture_profile": "protected_official_content",
+      "terms_snapshot_status": "PENDING_SOURCE_SPECIFIC_TERMS_SNAPSHOT",
+      "robots_snapshot_status": "PENDING_SOURCE_SPECIFIC_ROBOTS_SNAPSHOT",
+      "production_rights_status": "HOLD_NOT_CLEARED_FOR_SOLD_CORPUS",
+      "body_promotion_permitted": false,
+      "metadata_discovery_permitted": true
+    },
+    {
+      "source_id": "petekamutner_am",
+      "runtime_source_key": "src-tax-customs",
+      "capture_profile": "protected_official_content",
+      "terms_snapshot_status": "PENDING_SOURCE_SPECIFIC_TERMS_SNAPSHOT",
+      "robots_snapshot_status": "PENDING_SOURCE_SPECIFIC_ROBOTS_SNAPSHOT",
+      "production_rights_status": "HOLD_NOT_CLEARED_FOR_SOLD_CORPUS",
+      "body_promotion_permitted": false,
+      "metadata_discovery_permitted": true
+    },
+    {
+      "source_id": "datalex_am",
+      "runtime_source_key": "datalex",
+      "capture_profile": "metadata_only",
+      "terms_snapshot_status": "PENDING_SOURCE_SPECIFIC_TERMS_SNAPSHOT",
+      "robots_snapshot_status": "PENDING_SOURCE_SPECIFIC_ROBOTS_SNAPSHOT",
+      "production_rights_status": "HOLD_METADATA_ONLY_AND_NOT_CLEARED",
+      "body_promotion_permitted": false,
+      "metadata_discovery_permitted": true
+    },
+    {
+      "source_id": "accountant_am",
+      "runtime_source_key": "accountant-am",
+      "capture_profile": "metadata_only",
+      "terms_snapshot_status": "PENDING_SOURCE_SPECIFIC_TERMS_SNAPSHOT",
+      "robots_snapshot_status": "PENDING_SOURCE_SPECIFIC_ROBOTS_SNAPSHOT",
+      "production_rights_status": "HOLD_METADATA_ONLY_AND_NOT_CLEARED",
+      "body_promotion_permitted": false,
+      "metadata_discovery_permitted": true
+    }
+  ]
+}

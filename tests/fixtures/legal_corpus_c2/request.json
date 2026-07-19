@@ -1,0 +1,20 @@
+{
+  "acquisition_mode": "manual_file",
+  "bulk_crawl": false,
+  "contains_personal_data": false,
+  "contains_verbatim_source_text": true,
+  "content_class": "official_legal_act_text",
+  "content_scope_review_passed": false,
+  "intended_uses": [
+    "embedding",
+    "local_immutable_storage",
+    "retrieval"
+  ],
+  "model_training": false,
+  "precedential_status_review_passed": false,
+  "privacy_review_passed": false,
+  "redistribution": false,
+  "schema_version": 1,
+  "source_id": "arlis_am",
+  "source_url": "https://www.arlis.am/hy/acts/82753"
+}
