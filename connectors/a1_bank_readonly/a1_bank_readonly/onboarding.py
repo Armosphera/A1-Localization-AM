@@ -134,12 +134,10 @@ def _endpoint_origin(value: Any) -> str:
         or parsed.password is not None
         or parsed.query
         or parsed.fragment
+        or parsed.path not in {"", "/"}
         or port not in (None, 443)
     ):
         raise BankOnboardingError("endpoint_origin must be a credential-free HTTPS origin on port 443")
-    decoded_path = unquote(parsed.path or "/")
-    if ".." in decoded_path.split("/") or "\\" in decoded_path or "//" in decoded_path:
-        raise BankOnboardingError("endpoint_origin contains an unsafe path")
     return value.rstrip("/")
 
 
@@ -473,11 +471,44 @@ class OnboardingReceipt:
         }
 
 
-def load_onboarding_receipt(
+@dataclass(frozen=True)
+class RuntimeOnboardingProfile:
+    """Validated non-secret controls consumed by the sandbox data plane."""
+
+    receipt_sha256: str
+    profile_binding_sha256: str
+    provider: str
+    environment: str
+    endpoint_origin: str
+    exact_api_version: str
+    api_schema_sha256: str
+    authentication_method: str
+    allowed_requests: tuple[dict[str, Any], ...]
+    cursor_field: str
+    overlap_days: int
+    page_size: int
+    max_response_bytes: int
+    requests_per_minute: int
+    timeout_seconds: int
+    secret_backend: str
+    secret_reference: str
+    tls_minimum: str
+    production_enabled: bool = False
+
+    def permits(self, *, path: str, query_keys: set[str]) -> bool:
+        return any(
+            item["method"] == "GET"
+            and item["path"] == path
+            and query_keys <= set(item["query_keys"])
+            for item in self.allowed_requests
+        )
+
+
+def _load_onboarding_payload(
     path: Path,
     *,
-    now: dt.datetime | None = None,
-) -> OnboardingReceipt:
+    now: dt.datetime | None,
+) -> tuple[bytes, dict[str, Any], dict[str, Any]]:
     raw = _read_owner_file(path)
     try:
         payload = json.loads(raw, object_pairs_hook=_strict_object)
@@ -487,6 +518,15 @@ def load_onboarding_receipt(
     if raw != expected:
         raise BankOnboardingError("bank onboarding receipt is not canonical JSON")
     validated = validate_onboarding_payload(payload, now=now)
+    return raw, payload, validated
+
+
+def load_onboarding_receipt(
+    path: Path,
+    *,
+    now: dt.datetime | None = None,
+) -> OnboardingReceipt:
+    raw, _payload, validated = _load_onboarding_payload(path, now=now)
     return OnboardingReceipt(
         receipt_sha256=hashlib.sha256(raw).hexdigest(),
         status=validated["status"],
@@ -494,4 +534,38 @@ def load_onboarding_receipt(
         profile_binding_sha256=validated["profile_binding_sha256"],
         issued_at=validated["issued_at"],
         expires_at=validated["expires_at"],
+    )
+
+
+def load_runtime_profile(
+    path: Path,
+    *,
+    now: dt.datetime | None = None,
+) -> RuntimeOnboardingProfile:
+    """Load the validated non-secret controls needed by a sandbox worker."""
+
+    raw, payload, validated = _load_onboarding_payload(path, now=now)
+    allowed_requests = _allowed_requests(payload["allowed_requests"])
+    cursor = payload["cursor"]
+    limits = payload["limits"]
+    secret_store = payload["secret_store"]
+    return RuntimeOnboardingProfile(
+        receipt_sha256=hashlib.sha256(raw).hexdigest(),
+        profile_binding_sha256=validated["profile_binding_sha256"],
+        provider=validated["provider"],
+        environment=validated["environment"],
+        endpoint_origin=_endpoint_origin(payload["endpoint_origin"]),
+        exact_api_version=_reference(payload["exact_api_version"], field="exact_api_version"),
+        api_schema_sha256=_sha256(payload["api_schema_sha256"], field="api_schema_sha256"),
+        authentication_method=payload["authentication_method"],
+        allowed_requests=allowed_requests,
+        cursor_field=cursor["field"],
+        overlap_days=cursor["overlap_days"],
+        page_size=cursor["page_size"],
+        max_response_bytes=limits["max_response_bytes"],
+        requests_per_minute=limits["requests_per_minute"],
+        timeout_seconds=limits["timeout_seconds"],
+        secret_backend=secret_store["backend"],
+        secret_reference=_reference(secret_store["reference"], field="secret_store.reference"),
+        tls_minimum=payload["network"]["tls_minimum"],
     )

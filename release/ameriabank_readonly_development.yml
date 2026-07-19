@@ -1,0 +1,65 @@
+# Independently versioned post-v1.0.0 development lock. This file records the
+# generic sandbox data plane only; it does not activate a bank or customer.
+schema_version: 1
+recorded: "2026-07-19"
+
+release_boundary:
+  base_tag: v1.0.0
+  included_in_base_images: false
+  production_approved: false
+  promotion_requires_separate_signed_tuple: true
+
+connector:
+  name: a1_bank_readonly
+  version: 0.2.0
+  license: LGPL-3.0-only
+  status: sandbox_data_plane_implemented
+  provider_family: ameria_business_api_bank_supplied_contract
+  connector_tree_sha256: 9dc849fb818a2c3470a5df38f3a7284a75becd3e6c853081aa6cb633f8faa99d
+  request_method_allowlist: [GET]
+  inherited_proxy_disabled: true
+  redirects_disabled: true
+  bounded_payloads: true
+  bounded_pagination: true
+  bounded_retries: true
+  expired_lease_recovery: true
+  stale_attempt_fencing: true
+  bounded_rate: true
+  persisted_cursor: true
+  overlap_window: true
+  idempotency: true
+  corrected_content_appended: true
+  raw_evidence_immutable: true
+  raw_bundle_atomic: true
+  raw_bundle_signature: Ed25519
+  normalized_read_model: owner_only_sqlite
+  normalized_versions_immutable: true
+  reconciliation_before_cursor_advance: true
+  cursor_advance_atomic_with_publication: true
+  credential_values_persisted: false
+  credential_values_logged: false
+  payment_or_write_operations_present: false
+  native_odoo_accounting_writes: false
+  mcp_or_model_required: false
+
+application_plane:
+  odoo_file_intake_present: true
+  odoo_online_projection_present: false
+  odoo_online_projection_enabled: false
+  reason: exact_bank_contract_and_append_only_odoo_projection_not_yet_certified
+
+activation_gates:
+  exact_bank_product_and_entitlement: required
+  exact_api_version_and_schema: required
+  exact_get_path_allowlist: required
+  bank_sandbox_tie_out: required
+  written_read_only_confirmation: required
+  approved_egress_ip_allowlist: required
+  secret_store_receipt: required
+  signed_linux_amd64_launcher: required
+  signed_linux_arm64_launcher: required
+  customer_h5_and_retention_policy: required
+  customer_reconciliation: required
+  signed_provider_tuple: required
+  production_scheduler: disabled
+  all_currently_satisfied: false

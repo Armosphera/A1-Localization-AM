@@ -56,6 +56,11 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["signed_tuple_valid"] is (tuple_exists and state["signed_tuple_error"] is None)
     assert state["copilot"]["linux_certification"]["status"] == "pass_model_off_native_linux_matrix"
     assert state["copilot"]["linux_certification"]["production_enabled"] is False
+    assert state["bank"]["connector"]["status"] == "sandbox_data_plane_implemented"
+    assert state["bank"]["connector"]["request_method_allowlist"] == ["GET"]
+    assert state["bank"]["connector"]["payment_or_write_operations_present"] is False
+    assert state["bank"]["application_plane"]["odoo_online_projection_present"] is False
+    assert state["bank"]["activation_gates"]["all_currently_satisfied"] is False
     assert state["voice_development"]["voice_stt"]["status"] == "pass_dual_arch_native_linux_runtime_candidates"
     assert state["voice_development"]["architecture_matrix"]["runtime_candidate_platforms"] == [
         "linux/amd64",
@@ -122,6 +127,8 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "4 popular free OCA modules" in joined
     assert "21 high-visibility candidates" in joined
     assert "Odoo Apps marketplace admission | **PASS**" in joined
+    assert "SANDBOX DATA PLANE PASS / ACTIVATION HOLD" in joined
+    assert "reconciliation before cursor advance" in joined
     assert "No broad administrator account, silent fallback, or guessed nearest version" in joined
     assert "qualified electronic signature" in joined
     assert "no Enterprise source or imitation code" in joined

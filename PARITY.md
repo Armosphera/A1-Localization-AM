@@ -20,4 +20,4 @@ The exact graph contains 129 modules: 20 A1, 14 default OCA, and 95 Odoo Communi
 | Marketplace apps | Certified discovery baseline: 4 popular free OCA modules are exact-pin-bound (2 default, 2 optional); 21 reviewed candidates are explicitly rejected. Popularity never auto-admits code. |
 | Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has verified source-neutral staging but remains pending exact journal/line linkage, mirror reconciliation, scheduling, and per-customer certification. |
 
-The current expanded profile is **READY FOR PROMOTION REVIEW** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.
+The current expanded profile is **HOLD** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.

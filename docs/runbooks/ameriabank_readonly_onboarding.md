@@ -6,12 +6,15 @@ Ameriabank publicly documents Internet Bank transaction XML export and its
 corporate tariff identifies a business Internet Banking API. The public
 materials do not provide the account-data endpoint, OpenAPI/schema,
 authentication contract, sandbox, or redistribution terms. A1 therefore
-supports certified file intake now and keeps the live API data client disabled.
+supports certified file intake now. A complete contract-driven sandbox data
+plane is implemented in `connectors/a1_bank_readonly`, while the live launcher
+and customer production activation remain disabled until the bank supplies the
+private contract and sandbox evidence.
 
 Official public references:
 
 - https://online.ameriabank.am/InternetBank/Resources/Files/Help/hy-AM/AccountsList.htm
-- https://ameriabank.am/Portals/0/files/Business/Corporate_tariffs_eng.pdf
+- https://ameriabank.am/Portals/0/files/Business/green/Corporate_tariffs_02.06.2025_eng.pdf
 
 Never infer an endpoint from VPOS, card-acquiring, browser traffic, or a nearby
 API version. Payment/acquiring APIs are a different product and are outside the
@@ -40,6 +43,29 @@ A passing onboarding receipt is not an API activation. It proves that the
 exact bank-supplied sandbox adapter and its evidence are internally bound and
 ready for release review. Customer production requires a separate signed
 production receipt and reconciliation gate.
+
+Connector 0.2.0 also provides:
+
+- an exact private JSON response-mapping contract bound to the onboarding
+  profile and API schema hashes;
+- GET-only transport with no inherited proxy, no redirects, bounded TLS,
+  response, retry, rate, page, row, and cumulative-byte controls;
+- persisted owner-only SQLite run state, idempotency keys, retry attempts,
+  expiring crash-recovery leases, stale-attempt fencing, overlap-window
+  acquisition cursor, immutable audit events, and deterministic issue
+  fingerprints;
+- atomic raw evidence bundles containing deterministic gzipped API pages,
+  canonical manifest, checksums, pinned Ed25519 signature, and no credential;
+- immutable normalized account and transaction versions, including corrected
+  content under the same exact source identity without rewriting history;
+- a mandatory publication gate for account inventory, transaction identity,
+  row count, debit/credit totals, currency, opening/closing balances, and the
+  balance equation;
+- value-free `validate-contract` and `sync-status` commands.
+
+The full pipeline runs without MCP or any language model. No listener is
+opened, no payment operation exists, and no native Odoo accounting record is
+created.
 
 ## Evidence Needed From Ameriabank
 
@@ -98,7 +124,8 @@ It intentionally omits the private contract values.
 
 1. Validate the private onboarding receipt.
 2. Implement the exact bank-supplied schema adapter without generic fallbacks.
-3. Run the adapter against the sandbox with every write method absent.
+3. Build the exact mode-0600 mapping contract and run the adapter against the
+   sandbox with every write method absent.
 4. Reconcile source account counts, opening/closing balances, transaction
    counts, currencies, debit/credit totals, corrections, and cursor overlap.
 5. Prove partial failure and retry do not advance the cursor or publish rows.
@@ -106,6 +133,16 @@ It intentionally omits the private contract values.
 7. Perform H5/privacy review and owner approval for the customer profile.
 8. Issue a separate production receipt. Only that receipt may permit the local
    scheduler to load the secret reference and run the GET-only connector.
+
+## Current Credential Decision
+
+Do not provide credentials yet. The next required input is the bank-issued
+Business API entitlement packet: exact product/version, OpenAPI or equivalent
+schema, sandbox origin, authentication/mTLS specification, GET-only account and
+statement paths, pagination/correction semantics, rate limits, and written
+read-only confirmation. After those materials pass contract review, the owner
+places the credential directly in the approved local secret store. It is never
+pasted into chat or entered into Odoo.
 
 Payments, transfers, beneficiaries, refunds, approvals, and all other bank
 writes remain excluded from A1 Suite.

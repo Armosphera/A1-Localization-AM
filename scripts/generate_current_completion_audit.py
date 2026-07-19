@@ -62,6 +62,27 @@ def _sha256_file(root: Path, relative: str) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _tree_sha256(root: Path, relative: str) -> str:
+    tree = root / relative
+    _require(tree.is_dir() and not tree.is_symlink(), f"required source tree is missing: {relative}")
+    entries: list[dict[str, Any]] = []
+    for path in sorted(tree.rglob("*")):
+        if "__pycache__" in path.parts or path.suffix in {".pyc", ".pyo"}:
+            continue
+        _require(not path.is_symlink(), f"source tree contains a symlink: {path.relative_to(root)}")
+        if path.is_file():
+            entries.append(
+                {
+                    "path": path.relative_to(tree).as_posix(),
+                    "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                    "size": path.stat().st_size,
+                }
+            )
+    _require(entries, f"required source tree is empty: {relative}")
+    payload = json.dumps(entries, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("ascii")).hexdigest()
+
+
 def _is_sha256(value: Any) -> bool:
     return isinstance(value, str) and len(value) == 64 and set(value) <= set("0123456789abcdef")
 
@@ -108,11 +129,83 @@ def load_state(root: Path) -> dict[str, Any]:
     pins = _read_yaml(root, "addons_oca/pins.yml")
     armsoft = _read_yaml(root, "release/armsoft_mirror_development.yml")
     copilot = _read_yaml(root, "release/copilot_gateway_development.yml")
+    bank = _read_yaml(root, "release/ameriabank_readonly_development.yml")
     linux_release = _read_yaml(root, "release/a1_suite_linux_development.yml")
     voice_development = _read_yaml(root, "release/voice_stt_development.yml")
     voice_receptionist_development = _read_yaml(root, "release/voice_receptionist_development.yml")
     marketplace_validation = validate_marketplace_admission(root)
     _require(len(marketplace_validation) == 2, "marketplace admission validation did not complete")
+
+    bank_connector = bank.get("connector", {})
+    bank_application = bank.get("application_plane", {})
+    bank_activation = bank.get("activation_gates", {})
+    _require(
+        bank.get("schema_version") == 1
+        and bank.get("release_boundary")
+        == {
+            "base_tag": "v1.0.0",
+            "included_in_base_images": False,
+            "production_approved": False,
+            "promotion_requires_separate_signed_tuple": True,
+        },
+        "Ameriabank development release boundary is invalid",
+    )
+    _require(
+        bank_connector.get("name") == "a1_bank_readonly"
+        and bank_connector.get("version") == "0.2.0"
+        and bank_connector.get("status") == "sandbox_data_plane_implemented"
+        and bank_connector.get("request_method_allowlist") == ["GET"]
+        and all(
+            bank_connector.get(field) is True
+            for field in (
+                "inherited_proxy_disabled",
+                "redirects_disabled",
+                "bounded_payloads",
+                "bounded_pagination",
+                "bounded_retries",
+                "expired_lease_recovery",
+                "stale_attempt_fencing",
+                "bounded_rate",
+                "persisted_cursor",
+                "overlap_window",
+                "idempotency",
+                "corrected_content_appended",
+                "raw_evidence_immutable",
+                "raw_bundle_atomic",
+                "normalized_versions_immutable",
+                "reconciliation_before_cursor_advance",
+                "cursor_advance_atomic_with_publication",
+            )
+        )
+        and all(
+            bank_connector.get(field) is False
+            for field in (
+                "credential_values_persisted",
+                "credential_values_logged",
+                "payment_or_write_operations_present",
+                "native_odoo_accounting_writes",
+                "mcp_or_model_required",
+            )
+        ),
+        "Ameriabank sandbox connector claims are incomplete or unsafe",
+    )
+    _require(
+        bank_connector.get("connector_tree_sha256")
+        == _tree_sha256(root, "connectors/a1_bank_readonly"),
+        "Ameriabank connector tree hash drifted",
+    )
+    _require(
+        bank_application
+        == {
+            "odoo_file_intake_present": True,
+            "odoo_online_projection_present": False,
+            "odoo_online_projection_enabled": False,
+            "reason": "exact_bank_contract_and_append_only_odoo_projection_not_yet_certified",
+        }
+        and bank_activation.get("production_scheduler") == "disabled"
+        and bank_activation.get("all_currently_satisfied") is False,
+        "Ameriabank application or activation boundary is over-claimed",
+    )
 
     version_path = root / "VERSION"
     _require(version_path.is_file(), "VERSION is missing")
@@ -697,6 +790,7 @@ def load_state(root: Path) -> dict[str, Any]:
     return {
         "addon_manifest_count": len(addon_manifests),
         "armsoft": armsoft,
+        "bank": bank,
         "baseline_version": baseline_version,
         "coverage": coverage,
         "copilot": copilot,
@@ -831,9 +925,9 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         ),
         (
             "Dynamic cash flow and familiar workbook intake",
-            "IMPLEMENTED FOR FILE INTAKE",
-            "Live Ameriabank read-only API is HOLD for bank agreement, exact API contract, sandbox tie-out, IP allowlist, and secret-store evidence.",
-            "`addons_a1/a1_suite_dynamic_cashflow`, `docs/runbooks/ameriabank_readonly_onboarding.md`",
+            "FILE INTAKE IMPLEMENTED / SANDBOX API DATA PLANE IMPLEMENTED",
+            "The contract-locked GET-only connector now preserves signed raw pages, immutable normalized versions, an overlap cursor, idempotency, retries, and reconciliation before cursor advance. Odoo online projection and production activation remain HOLD for the exact bank contract, sandbox tie-out, append-only projection certification, Linux launchers, IP allowlist, and secret-store evidence.",
+            "`addons_a1/a1_suite_dynamic_cashflow`, `connectors/a1_bank_readonly`, `release/ameriabank_readonly_development.yml`, `docs/runbooks/ameriabank_readonly_onboarding.md`",
         ),
         (
             "Armsoft certified file import",
@@ -1108,7 +1202,7 @@ def render_gates(state: dict[str, Any]) -> str:
             f"{state['coa_h3_completion']['source_anomaly_count']} anomaly dispositions are hash-bound and promoted; native Odoo accounting remains unauthorized. |",
             "| Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |",
             "| Armsoft online API / hybrid | **ACTIVATION HOLD** | Signed raw reconstruction and fail-closed staging exist; certify exact journal/line linkage, customer entitlement, mirror reconciliation, scheduler/runtime, H5/rights, and signed activation. No silent fallback. |",
-            "| Ameriabank live feed | **ONBOARDING HOLD** | Bank agreement, exact API/sandbox, IP allowlist, tie-out, and secret store. |",
+            "| Ameriabank live feed | **SANDBOX DATA PLANE PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, and reconciliation are implemented. Exact bank agreement/API/sandbox, Odoo projection, Linux launchers, IP allowlist, customer tie-out, and secret store remain required. |",
             "| Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |",
             "| Community Copilot / legal RAG | **OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix passes; production corpus, evaluations, H2, customer policy, and signed provider tuple remain required. |",
             f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",
