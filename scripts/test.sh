@@ -58,6 +58,7 @@ python3 -m py_compile \
   scripts/fetch_oca.py \
   scripts/audit_oca_sign_candidate.py \
   scripts/validate_oca_module_policy.py \
+  scripts/validate_marketplace_admission.py \
   scripts/validate_source_pins.py \
   scripts/validate_odoo_source_lock.py \
   scripts/fetch_odoo_source.py \
@@ -247,8 +248,9 @@ python3 scripts/validate_source_pins.py --production >/tmp/a1_source_pins.log 2>
 python3 scripts/validate_odoo_source_lock.py --root . >/tmp/a1_odoo_source_lock.log 2>&1 || { echo "Odoo corresponding-source lock failed" >&2; tail -40 /tmp/a1_odoo_source_lock.log >&2; exit 1; }
 python3 scripts/fetch_oca.py --validate-only >/tmp/a1_oca_lock.log 2>&1 || { echo "OCA exact source lock failed" >&2; tail -40 /tmp/a1_oca_lock.log >&2; exit 1; }
 python3 scripts/validate_oca_module_policy.py >/tmp/a1_oca_module_policy.log 2>&1 || { echo "OCA module policy failed" >&2; tail -40 /tmp/a1_oca_module_policy.log >&2; exit 1; }
+python3 scripts/validate_marketplace_admission.py >/tmp/a1_marketplace_admission.log 2>&1 || { echo "Odoo Apps marketplace admission validation failed" >&2; tail -40 /tmp/a1_marketplace_admission.log >&2; exit 1; }
 python3 scripts/audit_oca_sign_candidate.py >/tmp/a1_oca_sign_audit.log 2>&1 || { echo "OCA Sign candidate audit failed" >&2; tail -40 /tmp/a1_oca_sign_audit.log >&2; exit 1; }
-echo "[A1] Source pins validator OK"
+echo "[A1] Source pins and marketplace admission validators OK"
 
 python3 scripts/validate_license_policy.py >/tmp/a1_license.log 2>&1 || { echo "license policy validator failed" >&2; tail -40 /tmp/a1_license.log >&2; exit 1; }
 echo "[A1] License policy validator OK"
@@ -320,6 +322,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_v07_supply_chain.py \
     tests/test_fetch_oca.py \
     tests/test_oca_module_policy.py \
+    tests/test_marketplace_admission.py \
     tests/test_oca_sign_candidate_audit.py \
     tests/test_governed_configuration.py \
     tests/test_v08_odoo_install_harness.py \
@@ -391,6 +394,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_v07_supply_chain.py \
     tests/test_fetch_oca.py \
     tests/test_oca_module_policy.py \
+    tests/test_marketplace_admission.py \
     tests/test_oca_sign_candidate_audit.py \
     tests/test_governed_configuration.py \
     tests/test_v08_odoo_install_harness.py \

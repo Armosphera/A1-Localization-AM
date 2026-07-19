@@ -33,6 +33,24 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["translation_h2"]["decision_count"] == 0
     assert state["translation_h2"]["occurrence_count"] == 0
     assert state["oca_tiers"] == {"default": 14, "held": 10, "optional": 21}
+    assert state["marketplace"]["summary"] == {
+        "admitted": 4,
+        "admitted_default": 2,
+        "admitted_optional": 2,
+        "rejected": 21,
+        "rejected_by_reason": {
+            "arbitrary_database_query": 1,
+            "broad_crud_and_model_exposure": 1,
+            "destructive_admin_surface": 1,
+            "duplicate_privileged_backup_surface": 1,
+            "enterprise_dependency": 6,
+            "native_accounting": 5,
+            "native_accounting_and_payroll": 2,
+            "redistribution_prohibited": 1,
+            "redundant_branding_control": 2,
+            "redundant_security_control": 1,
+        },
+    }
     tuple_exists = (ROOT / state["signed_tuple_path"]).is_file()
     assert state["signed_tuple_present"] is tuple_exists
     assert state["signed_tuple_valid"] is (tuple_exists and state["signed_tuple_error"] is None)
@@ -100,6 +118,10 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "11,619" not in joined
     assert "generic builder deferred" in joined.lower()
     assert "Popularity is discovery input, not admission evidence" in joined
+    assert "CERTIFIED DISCOVERY BASELINE" in joined
+    assert "4 popular free OCA modules" in joined
+    assert "21 high-visibility candidates" in joined
+    assert "Odoo Apps marketplace admission | **PASS**" in joined
     assert "No broad administrator account, silent fallback, or guessed nearest version" in joined
     assert "qualified electronic signature" in joined
     assert "no Enterprise source or imitation code" in joined

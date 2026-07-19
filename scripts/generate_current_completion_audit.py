@@ -11,6 +11,11 @@ from typing import Any
 
 import yaml
 
+try:
+    from scripts.validate_marketplace_admission import validate as validate_marketplace_admission
+except ModuleNotFoundError:  # Direct python scripts/... execution.
+    from validate_marketplace_admission import validate as validate_marketplace_admission
+
 
 class CompletionAuditError(ValueError):
     """Raised when repository evidence is missing or internally inconsistent."""
@@ -81,6 +86,7 @@ def load_state(root: Path) -> dict[str, Any]:
     runtime = _read_json(root, "data/release/rc1_runtime_evidence_intake_20260710_190852_a1_runtime_uat.json")
     distribution = _read_json(root, "data/governance/distribution_bundle_policy.json")
     source_modes = _read_json(root, "data/governance/armsoft_source_modes_v1.json")
+    marketplace = _read_json(root, "data/governance/odoo_apps_marketplace_admission_v1.json")
     coa_candidate = _read_json(root, "data/processed/arlis_39n_coa_candidate_manifest.json")
     coa_validation = _read_json(root, "data/processed/arlis_39n_coa_candidate_validation.json")
     coa_h3_pre_review = _read_json(root, "data/review/arlis_39n_coa_h3_pre_review_status.json")
@@ -105,6 +111,8 @@ def load_state(root: Path) -> dict[str, Any]:
     linux_release = _read_yaml(root, "release/a1_suite_linux_development.yml")
     voice_development = _read_yaml(root, "release/voice_stt_development.yml")
     voice_receptionist_development = _read_yaml(root, "release/voice_receptionist_development.yml")
+    marketplace_validation = validate_marketplace_admission(root)
+    _require(len(marketplace_validation) == 2, "marketplace admission validation did not complete")
 
     version_path = root / "VERSION"
     _require(version_path.is_file(), "VERSION is missing")
@@ -704,6 +712,8 @@ def load_state(root: Path) -> dict[str, Any]:
         "install_order": install_order,
         "linux_release": linux_release,
         "matrix": matrix,
+        "marketplace": marketplace,
+        "marketplace_validation": marketplace_validation,
         "oca_maturities": dict(sorted(maturities.items())),
         "oca_packs": dict(sorted(packs.items())),
         "oca_tiers": dict(sorted(tiers.items())),
@@ -897,9 +907,11 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         ),
         (
             "Free Odoo Apps marketplace additions",
-            "DEFERRED TO MODULE CERTIFICATION",
-            "Popularity is discovery input, not admission evidence. Every module needs source, license, Odoo 19 compatibility, security, upgrade, translation, and rollback certification.",
-            "`docs/oca_parity_matrix.md`, `addons_oca/pins.yml`",
+            "CERTIFIED DISCOVERY BASELINE",
+            f"Popularity is discovery input, not admission evidence. {state['marketplace']['summary']['admitted']} popular free OCA modules are exact-pin-bound: "
+            f"{state['marketplace']['summary']['admitted_default']} default and {state['marketplace']['summary']['admitted_optional']} optional. "
+            f"{state['marketplace']['summary']['rejected']} high-visibility candidates have explicit rejection evidence; every refresh must pass the same source, license, install, upgrade, translation, security, rollback, and finance-lockdown gates.",
+            "`data/governance/odoo_apps_marketplace_admission_v1.json`, `docs/odoo_apps_marketplace_admission.md`, `addons_oca/pins.yml`",
         ),
         (
             "Signed on-premise distribution and update channel",
@@ -985,6 +997,8 @@ def render_completion_audit(state: dict[str, Any]) -> str:
         f"| A1 addon manifests in repository | {state['addon_manifest_count']:,} |",
         f"| Exact-pinned OCA modules, all tiers | {sum(tiers.values()):,} |",
         f"| OCA default / optional / held | {tiers.get('default', 0):,} / {tiers.get('optional', 0):,} / {tiers.get('held', 0):,} |",
+        f"| Marketplace-admitted free apps, default / optional | {state['marketplace']['summary']['admitted']:,}, {state['marketplace']['summary']['admitted_default']:,} / {state['marketplace']['summary']['admitted_optional']:,} |",
+        f"| Marketplace candidates explicitly rejected | {state['marketplace']['summary']['rejected']:,} |",
         f"| Armenian structural candidates | {totals['translated']:,} / {totals['terms']:,} ({totals['coverage_percent']:.1f}%) |",
         f"| Armenian missing candidates | {totals['missing']:,} |",
         *h2_rows,
@@ -1044,7 +1058,7 @@ def render_parity(state: dict[str, Any]) -> str:
             "| AI copilot and legal RAG | Optional Community-native implementation; no Enterprise source or imitation code. |",
             "| Voice assistant and receptionist | Optional Armenian-first four-language control plane; all media and model providers remain certification-gated. |",
             "| Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |",
-            "| Marketplace apps | No popularity-based auto-admission; each module must pass the normal certification gate. |",
+            f"| Marketplace apps | Certified discovery baseline: {state['marketplace']['summary']['admitted']} popular free OCA modules are exact-pin-bound ({state['marketplace']['summary']['admitted_default']} default, {state['marketplace']['summary']['admitted_optional']} optional); {state['marketplace']['summary']['rejected']} reviewed candidates are explicitly rejected. Popularity never auto-admits code. |",
             "| Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has verified source-neutral staging but remains pending exact journal/line linkage, mirror reconciliation, scheduling, and per-customer certification. |",
             "",
             f"The current expanded profile is **{state['current_status']}** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.",
@@ -1100,6 +1114,7 @@ def render_gates(state: dict[str, Any]) -> str:
             f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",
             "| Armenian voice TTS | **HOLD / NO DEFAULT** | Natural Eastern Armenian commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 certification remain required. |",
             f"| Voice assistant / receptionist | **OPTIONAL HOLD** | {voice_gate} |",
+            f"| Odoo Apps marketplace admission | **PASS** | Offline registry binds {state['marketplace']['summary']['admitted']} admitted free apps to exact OCA pins and records {state['marketplace']['summary']['rejected']} explicit rejections; no popularity-based auto-admission. |",
             f"| Expanded successor release | **{state['current_status']}** | A new owner promotion decision may occur only after every applicable gate passes. |",
         ]
     ) + "\n"
@@ -1152,7 +1167,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             f"- Immutable v{state['baseline_version']} pilot baseline: GO and unchanged.",
             f"- Expanded development graph: **{state['current_status']}**; it is not covered by the historical GO.",
             h2_status,
-            f"- Default profile: {len(state['install_order'])} A1 modules and {state['oca_tiers'].get('default', 0)} OCA modules; optional and held items remain explicit.",
+            f"- Default profile: {len(state['install_order'])} A1 modules and {state['oca_tiers'].get('default', 0)} OCA modules; the marketplace registry binds {state['marketplace']['summary']['admitted']} popular free apps to existing exact pins and records {state['marketplace']['summary']['rejected']} explicit rejections.",
             f"- Official ARLIS COA: H3 complete; {state['coa_h3_completion']['approved_row_count']:,} exact rows, "
             f"{state['coa_h3_completion']['source_correction_count']} source-corroborated changes, and "
             f"{state['coa_h3_completion']['source_anomaly_count']} anomaly dispositions are hash-bound in the promoted reference seed; native Odoo accounting remains unauthorized.",
@@ -1164,6 +1179,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             "- `PARITY.md`: concise product parity decisions.",
             "- `GATES.md`: fail-closed promotion gates.",
             "- `docs/oca_parity_matrix.md`: detailed OCA and custom-module decisions.",
+            "- `docs/odoo_apps_marketplace_admission.md`: popular free-app discovery and fail-closed admission decisions.",
             "- `i18n/coverage.json`: exact installed-graph translation evidence.",
             "",
             "## Verification order",
@@ -1171,6 +1187,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             "```bash",
             "python3 scripts/generate_current_completion_audit.py --check",
             "python3 scripts/validate_product_identity.py --root .",
+            "python3 scripts/validate_marketplace_admission.py",
             "python3 scripts/exact_translation_graph.py validate --root . --allow-incomplete",
             h2_verification,
             "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_arlis_coa_full_candidate.py tests/test_arlis_coa_h3_packet.py tests/test_arlis_coa_h3_review_workbook.py tests/test_coa_upgrade_migration.py tests/test_promote_arlis_coa.py",

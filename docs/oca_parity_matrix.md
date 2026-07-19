@@ -4,6 +4,14 @@
 
 A1 Suite must not blindly install all OCA repositories. The correct strategy is **module-by-module parity**, where each OCA candidate is pinned, tested on Odoo 19 Community, reviewed for license compatibility, translated, and accepted only after a smoke test. Odoo Enterprise code is never used.
 
+The separate [Odoo Apps marketplace admission registry](odoo_apps_marketplace_admission.md)
+now binds four popular free OCA apps to their existing exact pins: default
+`web_responsive` and `report_xlsx`, plus optional `auditlog` and
+`stock_no_negative`. It also records explicit rejections for 21 high-visibility
+free Odoo 19 candidates. Popularity remains discovery evidence and never
+overrides licensing, security, Armenian translation, upgrade, rollback, or
+import-only finance controls.
+
 ## Status vocabulary
 
 ```text
@@ -109,6 +117,7 @@ Enterprise accounting replacements
 Enterprise Studio replacement as a generic no-code builder
 unverified OCA accounting modules
 unmaintained Odoo Apps marketplace modules
+marketplace modules without an explicit offline admission decision
 modules without clean Odoo 19 path
 modules whose license conflicts with packaging/distribution policy
 ```
