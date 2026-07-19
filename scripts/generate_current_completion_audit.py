@@ -28,6 +28,15 @@ OUTPUT_PATHS = (
     "docs/HANDOFF.md",
 )
 
+SIGNED_HOLD_DESCRIPTIONS = {
+    "native_linux_production_site_backup_restore_certification": (
+        "native Linux production-site backup/restore certification remains required"
+    ),
+    "optional_customer_connector_provider_and_channel_certifications": (
+        "customer-bound optional connector, provider, and channel certifications remain required"
+    ),
+}
+
 
 def _require(condition: bool, message: str) -> None:
     if not condition:
@@ -865,6 +874,7 @@ def load_state(root: Path) -> dict[str, Any]:
     tuple_error = None
     tuple_status = None
     tuple_required_holds: list[str] = []
+    tuple_owner_review_complete = False
     if tuple_present:
         try:
             from scripts import a1_release_tuple
@@ -881,6 +891,10 @@ def load_state(root: Path) -> dict[str, Any]:
             tuple_valid = True
             tuple_status = signed_tuple["body"]["status"]
             tuple_required_holds = signed_tuple["body"]["required_holds"]
+            tuple_owner_review_complete = (
+                signed_tuple["body"]["approval_scope"] == "owner_authorized_local_successor_candidate"
+                and _is_sha256(signed_tuple["body"]["owner_authorization_sha256"])
+            )
 
     current_holds: list[str] = []
     if translation_h2.get("occurrence_count"):
@@ -892,7 +906,17 @@ def load_state(root: Path) -> dict[str, Any]:
         current_holds.append("the current signed release tuple is absent")
     elif not tuple_valid:
         current_holds.append("the existing signed release tuple is stale for the current exact source graph")
-    current_status = "HOLD" if current_holds else "READY FOR PROMOTION REVIEW"
+    else:
+        current_holds.extend(
+            SIGNED_HOLD_DESCRIPTIONS.get(code, f"signed release hold `{code}` remains required")
+            for code in tuple_required_holds
+        )
+    if not tuple_valid or not translation_h2_complete:
+        current_status = "HOLD"
+    elif tuple_required_holds:
+        current_status = "SIGNED CANDIDATE / PRODUCTION HOLD"
+    else:
+        current_status = "READY FOR FINAL PROMOTION"
 
     addon_manifests = sorted((root / "addons_a1").glob("*/__manifest__.py"))
     _require(addon_manifests, "no A1 addon manifests found")
@@ -931,6 +955,7 @@ def load_state(root: Path) -> dict[str, Any]:
         "signed_tuple_present": tuple_present,
         "signed_tuple_valid": tuple_valid,
         "signed_tuple_error": tuple_error,
+        "signed_tuple_owner_review_complete": tuple_owner_review_complete,
         "signed_tuple_status": tuple_status,
         "signed_tuple_required_holds": tuple_required_holds,
         "source_modes": source_modes,
@@ -1145,7 +1170,7 @@ def render_completion_audit(state: dict[str, Any]) -> str:
     totals = state["coverage"]["totals"]
     tiers = state["oca_tiers"]
     archive_sha = state["runtime"]["inputs"]["zip_sha256"]
-    hold_text = "; ".join(state["current_holds"]) or "owner promotion review remains required"
+    hold_text = "; ".join(state["current_holds"]) or "no measured release hold remains"
     h2 = state["translation_h2"]
     h2_rows = (
         [
@@ -1207,6 +1232,12 @@ def render_completion_audit(state: dict[str, Any]) -> str:
         "",
         f"- **Immutable v{state['baseline_version']} pilot baseline:** GO, with runtime intake PASS and archive SHA-256 `{archive_sha}`.",
         f"- **Current expanded development graph:** **{state['current_status']}** because {hold_text}.",
+        (
+            "- **Owner promotion review:** COMPLETE under the exact signed owner-authorized successor tuple; "
+            "owner approval does not waive engineering, security, privacy, licensing, provider, customer, or site evidence."
+            if state["signed_tuple_owner_review_complete"]
+            else "- **Owner promotion review:** not proven by the current exact signed tuple."
+        ),
         "- The historical pilot GO does not approve later modules, translations, connectors, providers, or customer profiles.",
         "- Customer pilot evidence remains outside Git and is not transferable as another customer's certification.",
         "",
@@ -1342,7 +1373,9 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Armenian voice TTS | **HOLD / NO DEFAULT** | Natural Eastern Armenian commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 certification remain required. |",
             f"| Voice assistant / receptionist | **OPTIONAL HOLD** | {voice_gate} |",
             f"| Odoo Apps marketplace admission | **PASS** | Offline registry binds {state['marketplace']['summary']['admitted']} admitted free apps to exact OCA pins and records {state['marketplace']['summary']['rejected']} explicit rejections; no popularity-based auto-admission. |",
-            f"| Expanded successor release | **{state['current_status']}** | A new owner promotion decision may occur only after every applicable gate passes. |",
+            f"| Expanded successor release | **{state['current_status']}** | "
+            f"{'Owner review is complete under the exact signed tuple; ' if state['signed_tuple_owner_review_complete'] else 'Owner review is not yet proven; '}"
+            "production activation remains fail-closed until every signed non-owner hold passes. |",
         ]
     ) + "\n"
 
@@ -1366,13 +1399,13 @@ def render_handoff(state: dict[str, Any]) -> str:
         "python3 scripts/build_translation_h2_packet.py check\n"
         "python3 scripts/translation_h2_review_assistant.py check"
     )
-    owner_holds = []
+    release_holds = []
     if not state["translation_h2_complete"]:
-        owner_holds.append(
+        release_holds.append(
             f"- H2 linguistic packet: {h2['decision_count']:,} human decisions covering "
             f"{h2['occurrence_count']:,} uncovered occurrences after exact signed carry-forward."
         )
-    owner_holds.extend(
+    release_holds.extend(
         [
             f"- Current signed release tuple: "
             f"{'valid for the exact graph' if state['signed_tuple_valid'] else 'present but stale' if state['signed_tuple_present'] else 'absent'}.",
@@ -1394,6 +1427,12 @@ def render_handoff(state: dict[str, Any]) -> str:
             f"- Canonical product identity: **{state['product']}**.",
             f"- Immutable v{state['baseline_version']} pilot baseline: GO and unchanged.",
             f"- Expanded development graph: **{state['current_status']}**; it is not covered by the historical GO.",
+            (
+                "- Owner promotion review: COMPLETE under the exact signed owner-authorized successor tuple; "
+                "all non-owner production gates remain independent."
+                if state["signed_tuple_owner_review_complete"]
+                else "- Owner promotion review: not proven by the current exact signed tuple."
+            ),
             h2_status,
             f"- Default profile: {len(state['install_order'])} A1 modules and {state['oca_tiers'].get('default', 0)} OCA modules; the marketplace registry binds {state['marketplace']['summary']['admitted']} popular free apps to existing exact pins and records {state['marketplace']['summary']['rejected']} explicit rejections.",
             f"- Official ARLIS COA: H3 complete; {state['coa_h3_completion']['approved_row_count']:,} exact rows, "
@@ -1428,9 +1467,9 @@ def render_handoff(state: dict[str, Any]) -> str:
             "",
             "Run disposable Odoo clean-install and clone-upgrade gates only when preparing an exact clean promotion candidate. Optional customer connectors and providers require their own signed activation evidence.",
             "",
-            "## Remaining owner-visible holds",
+            "## Remaining release holds",
             "",
-            *owner_holds,
+            *release_holds,
         ]
     ) + "\n"
 

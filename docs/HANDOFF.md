@@ -4,7 +4,8 @@
 
 - Canonical product identity: **A1 Suite, built on Odoo Community 19**.
 - Immutable v1.0.0 pilot baseline: GO and unchanged.
-- Expanded development graph: **READY FOR PROMOTION REVIEW**; it is not covered by the historical GO.
+- Expanded development graph: **HOLD**; it is not covered by the historical GO.
+- Owner promotion review: not proven by the current exact signed tuple.
 - Exact translation graph: 32,025/32,025, H2 complete; 11,606 decisions cover 15,436 occurrences and pending is zero.
 - Default profile: 20 A1 modules and 14 OCA modules; the marketplace registry binds 4 popular free apps to existing exact pins and records 21 explicit rejections.
 - Official ARLIS COA: H3 complete; 961 exact rows, 19 source-corroborated changes, and 11 anomaly dispositions are hash-bound in the promoted reference seed; native Odoo accounting remains unauthorized.
@@ -37,9 +38,9 @@ make test
 
 Run disposable Odoo clean-install and clone-upgrade gates only when preparing an exact clean promotion candidate. Optional customer connectors and providers require their own signed activation evidence.
 
-## Remaining owner-visible holds
+## Remaining release holds
 
-- Current signed release tuple: valid for the exact graph.
+- Current signed release tuple: present but stale.
 - Customer-bound native Linux/ODBC evidence and a signed tuple for the Armsoft mirror; the generic value-free Armsoft matrix already passes both supported architectures.
 - Voice STT consented Armenian business-language quality certification and a signed deployment tuple; both supported Linux architectures currently pass only the non-promoting model-load candidate gate.
 - Natural Eastern Armenian TTS has no production default; commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and dual-architecture Linux evidence remain mandatory.

@@ -56,6 +56,7 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     tuple_exists = (ROOT / state["signed_tuple_path"]).is_file()
     assert state["signed_tuple_present"] is tuple_exists
     assert state["signed_tuple_valid"] is (tuple_exists and state["signed_tuple_error"] is None)
+    assert state["signed_tuple_owner_review_complete"] is state["signed_tuple_valid"]
     assert state["copilot"]["linux_certification"]["status"] == "pass_model_off_native_linux_matrix"
     assert state["copilot"]["linux_certification"]["production_enabled"] is False
     assert state["a1_agent_version"] == "0.1.1"
@@ -105,7 +106,14 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["coa_h3_completion"]["approved_row_count"] == 961
     assert state["coa_h3_completion"]["pending_row_count"] == 0
     assert state["coa_h3_completion"]["native_odoo_accounting_authorized"] is False
-    assert state["current_status"] == ("READY FOR PROMOTION REVIEW" if state["signed_tuple_valid"] else "HOLD")
+    assert state["current_status"] == (
+        "SIGNED CANDIDATE / PRODUCTION HOLD" if state["signed_tuple_valid"] else "HOLD"
+    )
+    if state["signed_tuple_valid"]:
+        assert state["current_holds"] == [
+            "native Linux production-site backup/restore certification remains required",
+            "customer-bound optional connector, provider, and channel certifications remain required",
+        ]
 
 
 def test_generated_completion_surfaces_are_in_sync():
@@ -120,6 +128,13 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert set(outputs) == set(OUTPUT_PATHS)
     assert "Immutable v1.0.0 pilot baseline" in joined
     assert "expanded development graph" in joined.lower()
+    if state["signed_tuple_valid"]:
+        assert "**Owner promotion review:** COMPLETE" in joined
+        assert "owner approval does not waive engineering" in joined
+        assert "production activation remains fail-closed until every signed non-owner hold passes" in joined
+    else:
+        assert "**Owner promotion review:** not proven by the current exact signed tuple" in joined
+    assert "owner promotion review remains required" not in joined
     assert "32,025/32,025" in joined
     assert "15,436" in joined
     assert "11,606" in joined
