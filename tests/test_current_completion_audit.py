@@ -88,6 +88,9 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["linux_release"]["certification"]["containerized_runner_permitted"] is False
     assert state["linux_release"]["certification"]["validation_volumes_destroyed_required"] is True
     assert state["linux_release"]["certification"]["synthetic_candidate_dr_satisfies_site_gate"] is False
+    assert state["linux_release"]["certification"]["minimal_input_production_workflow"] is True
+    assert state["linux_release"]["certification"]["production_operator_required_inputs"] == ["backup_dir"]
+    assert state["linux_release"]["certification"]["value_free_paths_derived_from_manifest_hash"] is True
     assert state["onprem_profile"]["status"] == "pass_digest_pinned_hardened_onprem_profile"
     assert state["onprem_profile"]["database_host_port_published"] is False
     assert state["onprem_profile"]["odoo_loopback_only"] is True
@@ -128,6 +131,8 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert set(outputs) == set(OUTPUT_PATHS)
     assert "Immutable v1.0.0 pilot baseline" in joined
     assert "expanded development graph" in joined.lower()
+    assert "one-input fail-closed certifier is ready" in joined
+    assert "make a1-linux-production-certify A1_LINUX_BACKUP_DIR=" in joined
     if state["signed_tuple_valid"]:
         assert "**Owner promotion review:** COMPLETE" in joined
         assert "owner approval does not waive engineering" in joined

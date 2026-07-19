@@ -17,6 +17,8 @@ from scripts.run_a1_linux_release_certification import (
     container_execution_evidence,
     inspect_native_linux_host,
     load_lock,
+    preflight_certification_outputs,
+    production_certification_defaults,
     validate_compose,
     validate_receipt_payload,
     validate_restore_evidence,
@@ -298,6 +300,9 @@ def test_linux_certification_operator_surface_is_fail_closed() -> None:
     status = (ROOT / "release/a1_suite_linux_development.yml").read_text(encoding="utf-8")
 
     assert "a1-linux-site-certify" in makefile
+    assert "a1-linux-production-certify" in makefile
+    assert "certify-production" in runner
+    assert "validate-production-receipt" in runner
     assert "--acknowledge-native-linux" in runner
     assert "--acknowledge-isolated-target" in runner
     assert "--acknowledge-integrations-disabled" in runner
@@ -306,6 +311,123 @@ def test_linux_certification_operator_surface_is_fail_closed() -> None:
     assert "synthetic_candidate_dr_satisfies_site_gate: false" in status
     assert "validation_volumes_destroyed_required: true" in status
     assert stat.S_IMODE((ROOT / "scripts/run_a1_linux_release_certification.py").stat().st_mode) & 0o111
+
+
+def test_production_defaults_need_only_backup_and_do_not_reuse_customer_values(tmp_path, monkeypatch) -> None:
+    backup = tmp_path / "actual-backup"
+    backup.mkdir()
+    monkeypatch.setattr(
+        "scripts.run_a1_linux_release_certification.verify_backup",
+        lambda _path: {
+            "manifest": {
+                "operator": "Named Operator",
+                "site": "Named Customer",
+                "source_database": "customer_live_database",
+            },
+            "manifest_sha256": "a" * 64,
+        },
+    )
+
+    defaults = production_certification_defaults(backup)
+
+    assert defaults == {
+        "backup_dir": backup.absolute(),
+        "evidence_dir": tmp_path / "a1-production-site-cert-aaaaaaaaaaaa",
+        "receipt": tmp_path / "a1-production-site-cert-aaaaaaaaaaaa/native-linux-site-receipt.json",
+        "restore_evidence": tmp_path / "a1-production-site-cert-aaaaaaaaaaaa/deployed-site-restore.json",
+        "site_class": "production",
+        "target_database": "a1_cert_aaaaaaaaaaaaaaaa",
+    }
+    serialized = repr(defaults)
+    assert "Named Customer" not in serialized
+    assert "Named Operator" not in serialized
+    assert "customer_live_database" not in serialized
+
+
+def test_production_output_preflight_is_owner_only_and_outside_backup(tmp_path) -> None:
+    backup = tmp_path / "actual-backup"
+    backup.mkdir()
+    evidence = tmp_path / "private-evidence"
+    restore = evidence / "restore.json"
+    receipt = evidence / "receipt.json"
+
+    preflight_certification_outputs(backup_dir=backup, restore_evidence=restore, receipt=receipt)
+
+    assert stat.S_IMODE(evidence.stat().st_mode) == 0o700
+    with pytest.raises(LinuxReleaseCertificationError, match="inside the immutable backup"):
+        preflight_certification_outputs(
+            backup_dir=backup,
+            restore_evidence=backup / "restore.json",
+            receipt=receipt,
+        )
+
+
+def test_production_output_preflight_rejects_insecure_or_existing_outputs(tmp_path) -> None:
+    backup = tmp_path / "actual-backup"
+    backup.mkdir()
+    insecure = tmp_path / "insecure"
+    insecure.mkdir(mode=0o755)
+    restore = insecure / "restore.json"
+    receipt = insecure / "receipt.json"
+
+    with pytest.raises(LinuxReleaseCertificationError, match="owner-only"):
+        preflight_certification_outputs(backup_dir=backup, restore_evidence=restore, receipt=receipt)
+
+    secure = tmp_path / "secure"
+    secure.mkdir(mode=0o700)
+    existing = secure / "restore.json"
+    existing.write_text("existing\n", encoding="utf-8")
+    with pytest.raises(LinuxReleaseCertificationError, match="already exists"):
+        preflight_certification_outputs(
+            backup_dir=backup,
+            restore_evidence=existing,
+            receipt=secure / "receipt.json",
+        )
+
+
+def test_production_defaults_and_outputs_canonicalize_symlinked_ancestors(tmp_path, monkeypatch) -> None:
+    backup = tmp_path / "actual-backup"
+    backup.mkdir()
+    backup_alias = tmp_path / "backup-alias"
+    backup_alias.symlink_to(backup, target_is_directory=True)
+    monkeypatch.setattr(
+        "scripts.run_a1_linux_release_certification.verify_backup",
+        lambda _path: {
+            "manifest": {"source_database": "a1_live"},
+            "manifest_sha256": "b" * 64,
+        },
+    )
+
+    defaults = production_certification_defaults(backup_alias)
+
+    assert defaults["backup_dir"] == backup.resolve()
+    assert defaults["evidence_dir"] == tmp_path / "a1-production-site-cert-bbbbbbbbbbbb"
+
+    evidence = tmp_path / "private-evidence"
+    evidence.mkdir(mode=0o700)
+    evidence_alias = tmp_path / "evidence-alias"
+    evidence_alias.symlink_to(evidence, target_is_directory=True)
+    restore, receipt = preflight_certification_outputs(
+        backup_dir=backup_alias,
+        restore_evidence=evidence_alias / "restore.json",
+        receipt=evidence_alias / "receipt.json",
+    )
+    assert restore == evidence / "restore.json"
+    assert receipt == evidence / "receipt.json"
+
+
+def test_production_output_preflight_rejects_alias_into_backup(tmp_path) -> None:
+    backup = tmp_path / "actual-backup"
+    backup.mkdir()
+    alias = tmp_path / "backup-alias"
+    alias.symlink_to(backup, target_is_directory=True)
+
+    with pytest.raises(LinuxReleaseCertificationError, match="inside the immutable backup"):
+        preflight_certification_outputs(
+            backup_dir=backup,
+            restore_evidence=alias / "restore.json",
+            receipt=tmp_path / "receipt.json",
+        )
 
 
 def test_lock_digest_is_canonical() -> None:

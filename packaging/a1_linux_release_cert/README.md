@@ -23,7 +23,26 @@ The certifier:
   final receipt;
 - leaves H3, optional-profile certification, and owner H4 GO approval open.
 
-Run from the extracted directory of the exact signed source artifact:
+The production workflow has one required operator input. Run it from the
+extracted directory of the exact signed source artifact:
+
+```bash
+make a1-linux-production-certify \
+  A1_LINUX_BACKUP_DIR=/secure/a1-backups/site-backup
+```
+
+The command derives a value-free target database and a sibling owner-only
+evidence directory from the backup manifest hash. It never derives names from
+the customer, site, operator, or source database. Revalidate the same receipt
+with the same single input:
+
+```bash
+make a1-linux-production-receipt-validate \
+  A1_LINUX_BACKUP_DIR=/secure/a1-backups/site-backup
+```
+
+The lower-level interface remains available when an operator needs explicit
+output paths or is certifying UAT:
 
 ```bash
 A1_LINUX_BACKUP_DIR=/secure/a1-backups/site-backup \
@@ -34,7 +53,7 @@ A1_LINUX_SITE_CLASS=production \
 make a1-linux-site-certify
 ```
 
-Revalidate the three private artifacts before attaching their hashes to H4:
+Revalidate explicit private artifact paths before attaching their hashes to H4:
 
 ```bash
 make a1-linux-site-receipt-validate \

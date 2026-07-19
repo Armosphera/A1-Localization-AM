@@ -611,6 +611,9 @@ def load_state(root: Path) -> dict[str, Any]:
         and linux_certification.get("containerized_runner_permitted") is False
         and linux_certification.get("validation_volumes_destroyed_required") is True
         and linux_certification.get("synthetic_candidate_dr_satisfies_site_gate") is False
+        and linux_certification.get("minimal_input_production_workflow") is True
+        and linux_certification.get("production_operator_required_inputs") == ["backup_dir"]
+        and linux_certification.get("value_free_paths_derived_from_manifest_hash") is True
         and linux_certification.get("production_site_evidence_present") is False
         and linux_release.get("activation_gates", {}).get("full_arlis_coa_h3") == "complete"
         and linux_release.get("activation_gates", {}).get("full_arlis_coa_h3_completion_sha256")
@@ -985,7 +988,8 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         if "native_linux_production_site_backup_restore_certification" in state["signed_tuple_required_holds"]:
             platform_gate = (
                 "The signed successor candidate and exact-candidate install, clone-upgrade, and restore engineering "
-                "gates pass; an actual-backup restore receipt from the deployed native Linux site remains required."
+                "gates pass. A one-input fail-closed certifier is ready; an actual-backup restore receipt from the "
+                "deployed native Linux site remains required."
             )
             distribution_gate = (
                 "The v1.0.0 pilot artifact is immutable and the expanded graph has a valid restore-tested successor "
@@ -1208,8 +1212,9 @@ def render_completion_audit(state: dict[str, Any]) -> str:
         )
     if "native_linux_production_site_backup_restore_certification" in state["signed_tuple_required_holds"]:
         release_blocker = (
-            "Run `make a1-linux-site-certify` with an actual quiesced backup on the deployed native Linux target "
-            "and bind the owner-only receipt hash into H4."
+            "The one-input fail-closed certifier is ready. Run "
+            "`make a1-linux-production-certify A1_LINUX_BACKUP_DIR=/secure/path/to/actual-backup` on the deployed "
+            "native Linux target and bind the owner-only receipt hash into H4."
         )
     else:
         release_blocker = (
@@ -1433,6 +1438,9 @@ def render_handoff(state: dict[str, Any]) -> str:
                 if state["signed_tuple_owner_review_complete"]
                 else "- Owner promotion review: not proven by the current exact signed tuple."
             ),
+            "- Native Linux production-site certification: the one-input fail-closed certifier is ready; run "
+            "`make a1-linux-production-certify A1_LINUX_BACKUP_DIR=/secure/path/to/actual-backup` on the deployed "
+            "native Linux target. The actual-site receipt remains mandatory.",
             h2_status,
             f"- Default profile: {len(state['install_order'])} A1 modules and {state['oca_tiers'].get('default', 0)} OCA modules; the marketplace registry binds {state['marketplace']['summary']['admitted']} popular free apps to existing exact pins and records {state['marketplace']['summary']['rejected']} explicit rejections.",
             f"- Official ARLIS COA: H3 complete; {state['coa_h3_completion']['approved_row_count']:,} exact rows, "
@@ -1460,6 +1468,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_arlis_coa_full_candidate.py tests/test_arlis_coa_h3_packet.py tests/test_arlis_coa_h3_review_workbook.py tests/test_coa_upgrade_migration.py tests/test_promote_arlis_coa.py",
             "python3 scripts/validate_copilot_linux.py",
             "python3 scripts/validate_bank_linux.py",
+            "make a1-linux-release-validate",
             "python3 scripts/sync_a1_hy_catalogs.py",
             "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_current_completion_audit.py tests/test_product_identity.py tests/test_validate_translations.py",
             "make test",

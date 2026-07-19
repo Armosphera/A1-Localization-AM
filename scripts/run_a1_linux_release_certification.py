@@ -29,6 +29,7 @@ from scripts.backup_restore import (  # noqa: E402
     PRODUCT,
     canonical_json,
     component_path,
+    safe_database_name,
     sha256_file,
     verify_backup,
 )
@@ -243,6 +244,83 @@ def _write_private(path: Path, payload: bytes, *, label: str) -> Path:
     return candidate
 
 
+def production_certification_defaults(
+    backup_dir: Path,
+    *,
+    evidence_dir: Path | None = None,
+    target_database: str | None = None,
+) -> dict[str, Any]:
+    """Derive value-free production certification inputs from an actual backup."""
+    backup_candidate = backup_dir.expanduser().absolute()
+    verified = verify_backup(backup_candidate)
+    backup = backup_candidate.resolve(strict=True)
+    manifest_sha256 = verified.get("manifest_sha256")
+    manifest = verified.get("manifest")
+    _require(
+        isinstance(manifest_sha256, str)
+        and SHA256_RE.fullmatch(manifest_sha256) is not None
+        and isinstance(manifest, dict),
+        "production certification backup identity is invalid",
+    )
+    source_database = safe_database_name(str(manifest.get("source_database", "")), field="source database")
+    token = manifest_sha256[:16]
+    evidence_root = (
+        evidence_dir.expanduser().absolute().resolve(strict=False)
+        if evidence_dir is not None
+        else backup.parent / f"a1-production-site-cert-{token[:12]}"
+    )
+    target = safe_database_name(target_database or f"a1_cert_{token}", field="target database")
+    _require(target != source_database, "production certification target must differ from the source database")
+    return {
+        "backup_dir": backup,
+        "evidence_dir": evidence_root,
+        "receipt": evidence_root / "native-linux-site-receipt.json",
+        "restore_evidence": evidence_root / "deployed-site-restore.json",
+        "site_class": "production",
+        "target_database": target,
+    }
+
+
+def preflight_certification_outputs(
+    *, backup_dir: Path, restore_evidence: Path, receipt: Path
+) -> tuple[Path, Path]:
+    """Create and validate private output directories before an expensive restore."""
+    backup_candidate = backup_dir.expanduser().absolute()
+    backup = backup_candidate.resolve(strict=True)
+    raw_outputs = tuple(path.expanduser().absolute() for path in (restore_evidence, receipt))
+    outputs = tuple(path.resolve(strict=False) for path in raw_outputs)
+    _require(
+        raw_outputs[0] != raw_outputs[1] and outputs[0] != outputs[1],
+        "restore evidence and site receipt paths must differ",
+    )
+    for raw_output, output in zip(raw_outputs, outputs, strict=True):
+        _require(
+            raw_output != backup_candidate
+            and backup_candidate not in raw_output.parents
+            and output != backup
+            and backup not in output.parents,
+            "certification evidence cannot be written inside the immutable backup directory",
+        )
+        _require(
+            not raw_output.exists()
+            and not raw_output.is_symlink()
+            and not output.exists()
+            and not output.is_symlink(),
+            "certification output path already exists",
+        )
+    for parent in {output.parent for output in outputs}:
+        parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        info = parent.lstat()
+        _require(
+            stat.S_ISDIR(info.st_mode)
+            and not stat.S_ISLNK(info.st_mode)
+            and info.st_uid == os.getuid()
+            and not stat.S_IMODE(info.st_mode) & 0o077,
+            "certification output directory must be owner-only",
+        )
+    return outputs
+
+
 def _load_public_json(path: Path, *, label: str) -> dict[str, Any]:
     return _strict_json_bytes(_regular_bytes(path, label=label), label=label, require_canonical=False)
 
@@ -284,7 +362,7 @@ def build_lock(root: Path = ROOT) -> dict[str, Any]:
         "Odoo install matrix images are not digest-pinned",
     )
     return {
-        "certification_version": "0.1.0",
+        "certification_version": "0.2.0",
         "expected_host_os": "linux",
         "images": images,
         "product": PRODUCT,
@@ -352,7 +430,7 @@ def load_lock(root: Path = ROOT) -> tuple[dict[str, Any], str]:
     _require(
         set(lock) == LOCK_KEYS
         and lock.get("schema_version") == 1
-        and lock.get("certification_version") == "0.1.0"
+        and lock.get("certification_version") == "0.2.0"
         and lock.get("product") == PRODUCT
         and lock.get("expected_host_os") == "linux"
         and lock.get("supported_platforms") == ["linux/amd64", "linux/arm64"],
@@ -806,6 +884,11 @@ def certify(arguments: argparse.Namespace) -> dict[str, Any]:
     host = inspect_native_linux_host(docker=arguments.docker)
     _require(host["platform"] in lock["supported_platforms"], "native Linux host platform is not in the release lock")
     identity, verified = release_identity(arguments.root, arguments.backup_dir, lock=lock)
+    arguments.restore_evidence, arguments.receipt = preflight_certification_outputs(
+        backup_dir=arguments.backup_dir,
+        restore_evidence=arguments.restore_evidence,
+        receipt=arguments.receipt,
+    )
     docker = arguments.docker or shutil.which("docker")
     _require(isinstance(docker, str) and docker, "Docker is unavailable")
     code = run_site_restore(
@@ -870,11 +953,30 @@ def main(argv: list[str] | None = None) -> int:
     certify_parser.add_argument("--acknowledge-isolated-target", action="store_true")
     certify_parser.add_argument("--acknowledge-integrations-disabled", action="store_true")
 
+    production_parser = subparsers.add_parser(
+        "certify-production",
+        help="Certify an actual production backup with one required operator input",
+    )
+    production_parser.add_argument("--backup-dir", type=Path, required=True)
+    production_parser.add_argument("--evidence-dir", type=Path)
+    production_parser.add_argument("--target-database")
+    production_parser.add_argument("--docker")
+    production_parser.add_argument("--acknowledge-native-linux", action="store_true")
+    production_parser.add_argument("--acknowledge-isolated-target", action="store_true")
+    production_parser.add_argument("--acknowledge-integrations-disabled", action="store_true")
+
     validate_parser = subparsers.add_parser("validate-receipt")
     validate_parser.add_argument("--backup-dir", type=Path, required=True)
     validate_parser.add_argument("--restore-evidence", type=Path, required=True)
     validate_parser.add_argument("--receipt", type=Path, required=True)
     validate_parser.add_argument("--require-production", action="store_true")
+
+    production_validate_parser = subparsers.add_parser(
+        "validate-production-receipt",
+        help="Revalidate the deterministic receipt paths for an actual production backup",
+    )
+    production_validate_parser.add_argument("--backup-dir", type=Path, required=True)
+    production_validate_parser.add_argument("--evidence-dir", type=Path)
 
     arguments = parser.parse_args(argv)
     arguments.root = arguments.root.resolve()
@@ -887,7 +989,25 @@ def main(argv: list[str] | None = None) -> int:
             _lock, digest = load_lock(arguments.root)
             print(f"[a1-linux-release] PASS lock_sha256={digest}")
             return 0
-        receipt = certify(arguments) if arguments.command == "certify" else validate_receipt(arguments)
+        if arguments.command in {"certify-production", "validate-production-receipt"}:
+            defaults = production_certification_defaults(
+                arguments.backup_dir,
+                evidence_dir=arguments.evidence_dir,
+                target_database=getattr(arguments, "target_database", None),
+            )
+            arguments.backup_dir = defaults["backup_dir"]
+            arguments.restore_evidence = defaults["restore_evidence"]
+            arguments.receipt = defaults["receipt"]
+            if arguments.command == "certify-production":
+                arguments.site_class = defaults["site_class"]
+                arguments.target_database = defaults["target_database"]
+            else:
+                arguments.require_production = True
+        receipt = (
+            certify(arguments)
+            if arguments.command in {"certify", "certify-production"}
+            else validate_receipt(arguments)
+        )
         print(
             f"[a1-linux-release] PASS status={receipt['status']} "
             f"platform={receipt['host']['platform']} receipt_sha256={sha256_file(arguments.receipt)}"

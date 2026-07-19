@@ -70,6 +70,25 @@ run the native-Linux certifier from the extracted directory of the same signed
 artifact:
 
 ```bash
+make a1-linux-production-certify \
+  A1_LINUX_BACKUP_DIR=/secure/a1-backups/site-backup
+```
+
+This is the preferred production command. The actual backup directory is its
+only required input. The certifier derives a value-free target database and a
+mode-0700 sibling evidence directory from the backup manifest hash, then emits
+mode-0600 restore evidence and receipt files. It never uses a customer, site,
+operator, or source-database name in those derived identifiers. Revalidation
+uses the same single input:
+
+```bash
+make a1-linux-production-receipt-validate \
+  A1_LINUX_BACKUP_DIR=/secure/a1-backups/site-backup
+```
+
+Use the lower-level form only for explicit output locations or UAT:
+
+```bash
 A1_LINUX_BACKUP_DIR=/secure/a1-backups/site-backup \
 A1_LINUX_RESTORE_EVIDENCE=/secure/a1-evidence/site-restore.json \
 A1_LINUX_SITE_RECEIPT=/secure/a1-evidence/linux-site-receipt.json \
