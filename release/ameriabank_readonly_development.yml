@@ -11,11 +11,11 @@ release_boundary:
 
 connector:
   name: a1_bank_readonly
-  version: 0.3.0
+  version: 0.4.0
   license: LGPL-3.0-only
-  status: sandbox_data_plane_signed_projection_implemented
+  status: sandbox_data_plane_signed_projection_and_activation_contract_implemented
   provider_family: ameria_business_api_bank_supplied_contract
-  connector_tree_sha256: e3828f11200b665bb918646710c617693651b2bb80302904b807dee728597827
+  connector_tree_sha256: 2d3343f28963b8961c5643da4c48aaaedfead05d2caceb994cf172be8338f0b1
   request_method_allowlist: [GET]
   inherited_proxy_disabled: true
   redirects_disabled: true
@@ -49,9 +49,9 @@ connector:
 linux_certification:
   status: pass_provider_off_native_linux_matrix
   lock: packaging/bank_linux_cert/lock.json
-  lock_sha256: 78c5218985bcf13f0bc367a873eeda15d45c291dabc45fafec2ae03c7567d8a8
-  connector_tree_sha256: 7598f3f02c2cd15d9525fbd494f49ca26e240e2ea6abc3489c3b78afcc75a8f4
-  matrix_receipt_sha256: efcdd0d2c567a37aca4fdef1c7537fb68234630c27a1abe65975bf7d21d8449d
+  lock_sha256: e4a1dc064b3af57bc2ebb7d1a11489a389af601880fdb7894b08ca8f182d2913
+  connector_tree_sha256: 1d0198b434daf591dbdfc77c3db4cd33a32a570beaa5121ab96199396051fe81
+  matrix_receipt_sha256: 3c9b247fbc4596837cebb1fabd2b99882e735a304580e0bf43fe8a1eb5ef325c
   platforms: [linux/amd64, linux/arm64]
   generic_provider_off_evidence_present: true
   credential_material_loaded: false
@@ -67,6 +67,17 @@ application_plane:
   odoo_online_projection_present: true
   odoo_online_projection_enabled: false
   reason: signed_append_only_projection_certified_offline_live_provider_activation_blocked
+
+provider_activation:
+  signed_customer_tuple_tooling: implemented
+  exact_release_binding: required
+  exact_connector_and_linux_lock_binding: required
+  latest_reconciled_projection_binding: required
+  external_gate_receipts_required: 10
+  provider_off_receipts_accepted_for_live_launcher: false
+  credential_values_embedded: false
+  production_receipt_present: false
+  production_enabled: false
 
 activation_gates:
   exact_bank_product_and_entitlement: required

@@ -175,6 +175,7 @@ def load_state(root: Path) -> dict[str, Any]:
     bank_connector = bank.get("connector", {})
     bank_linux = bank.get("linux_certification", {})
     bank_application = bank.get("application_plane", {})
+    bank_provider_activation = bank.get("provider_activation", {})
     bank_activation = bank.get("activation_gates", {})
     _require(
         bank.get("schema_version") == 1
@@ -189,8 +190,9 @@ def load_state(root: Path) -> dict[str, Any]:
     )
     _require(
         bank_connector.get("name") == "a1_bank_readonly"
-        and bank_connector.get("version") == "0.3.0"
-        and bank_connector.get("status") == "sandbox_data_plane_signed_projection_implemented"
+        and bank_connector.get("version") == "0.4.0"
+        and bank_connector.get("status")
+        == "sandbox_data_plane_signed_projection_and_activation_contract_implemented"
         and bank_connector.get("normalized_projection_bundle") == "canonical_signed_zip"
         and bank_connector.get("normalized_projection_signature") == "Ed25519"
         and bank_connector.get("request_method_allowlist") == ["GET"]
@@ -268,6 +270,18 @@ def load_state(root: Path) -> dict[str, Any]:
             "odoo_online_projection_present": True,
             "odoo_online_projection_enabled": False,
             "reason": "signed_append_only_projection_certified_offline_live_provider_activation_blocked",
+        }
+        and bank_provider_activation
+        == {
+            "signed_customer_tuple_tooling": "implemented",
+            "exact_release_binding": "required",
+            "exact_connector_and_linux_lock_binding": "required",
+            "latest_reconciled_projection_binding": "required",
+            "external_gate_receipts_required": 10,
+            "provider_off_receipts_accepted_for_live_launcher": False,
+            "credential_values_embedded": False,
+            "production_receipt_present": False,
+            "production_enabled": False,
         }
         and bank_activation.get("production_scheduler") == "disabled"
         and bank_activation.get("generic_provider_off_linux_matrix") == "satisfied"
@@ -1068,7 +1082,7 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         (
             "Dynamic cash flow and familiar workbook intake",
             "FILE AND SIGNED PROJECTION INTAKE IMPLEMENTED / LIVE API HOLD",
-            "The contract-locked GET-only connector preserves signed raw pages, immutable normalized versions, an overlap cursor, idempotency, retries, and reconciliation before cursor advance. Its canonical signed normalized bundle enters an append-only Odoo cash-flow projection with deterministic quarantine and no native accounting writes. A provider-off native Linux amd64/arm64 matrix passes for the exact runtime tree. Live activation remains HOLD for the exact bank contract, sandbox source-to-A1 tie-out, network-enabled signed launchers, IP allowlist, secret-store evidence, customer reconciliation, and provider tuple.",
+            "The contract-locked GET-only connector preserves signed raw pages, immutable normalized versions, an overlap cursor, idempotency, retries, and reconciliation before cursor advance. Its canonical signed normalized bundle enters an append-only Odoo cash-flow projection with deterministic quarantine and no native accounting writes. A provider-off native Linux amd64/arm64 matrix passes for the exact runtime tree. The signed customer/provider activation certifier now binds the exact release, connector, ten external gates, and latest reconciled projection, but no production receipt exists. Live activation remains HOLD for the exact bank contract, sandbox source-to-A1 tie-out, network-enabled signed launchers, IP allowlist, secret-store evidence, customer reconciliation, and signed provider tuple.",
             "`addons_a1/a1_suite_dynamic_cashflow`, `connectors/a1_bank_readonly`, `release/ameriabank_readonly_development.yml`, `docs/runbooks/ameriabank_readonly_onboarding.md`",
         ),
         (
@@ -1322,7 +1336,7 @@ def render_parity(state: dict[str, Any]) -> str:
             "| Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |",
             f"| Marketplace apps | Certified discovery baseline: {state['marketplace']['summary']['admitted']} popular free OCA modules are exact-pin-bound ({state['marketplace']['summary']['admitted_default']} default, {state['marketplace']['summary']['admitted_optional']} optional); {state['marketplace']['summary']['rejected']} reviewed candidates are explicitly rejected. Popularity never auto-admits code. |",
             "| Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has verified source-neutral staging but remains pending exact journal/line linkage, mirror reconciliation, scheduling, and per-customer certification. |",
-            "| Bank cash-flow connectivity | Signed append-only projection and provider-off Linux amd64/arm64 packaging pass; every live bank/customer tuple remains contract, sandbox, secret-store, reconciliation, and activation gated. |",
+            "| Bank cash-flow connectivity | Signed append-only projection, fail-closed customer/provider activation certifier, and provider-off Linux amd64/arm64 packaging pass; no production receipt exists and every live bank/customer tuple remains contract, sandbox, launcher, secret-store, reconciliation, and activation gated. |",
             "",
             f"The current expanded profile is **{state['current_status']}** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.",
         ]
@@ -1371,7 +1385,7 @@ def render_gates(state: dict[str, Any]) -> str:
             f"{state['coa_h3_completion']['source_anomaly_count']} anomaly dispositions are hash-bound and promoted; native Odoo accounting remains unauthorized. |",
             "| Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |",
             "| Armsoft online API / hybrid | **ACTIVATION HOLD** | Signed raw reconstruction and fail-closed staging exist; certify exact journal/line linkage, customer entitlement, mirror reconciliation, scheduler/runtime, H5/rights, and signed activation. No silent fallback. |",
-            "| Ameriabank live feed | **SIGNED PROJECTION + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, append-only Odoo cash-flow projection, and provider-off Linux amd64/arm64 packaging pass. Exact bank agreement/API/sandbox tie-out, network-enabled signed launchers, IP allowlist, customer tie-out, secret store, and provider tuple remain required. |",
+            "| Ameriabank live feed | **SIGNED PROJECTION + ACTIVATION CERTIFIER + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, append-only Odoo cash-flow projection, a fail-closed signed customer/provider certifier, and provider-off Linux amd64/arm64 packaging pass. No production receipt exists; exact bank agreement/API/sandbox tie-out, network-enabled signed launchers, IP allowlist, customer tie-out, secret store, and provider tuple remain required. |",
             "| Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |",
             "| Community Copilot / legal RAG | **ACQUISITION CONTRACT + RIGHTS EVIDENCE + SYNTHETIC EVALUATION PASS / OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix, immutable corpus/source policy, protected official-source acquisition, metadata-only secondary-source acquisition, dated value-free terms/robots evidence, exact hash activation, and five-case authority/refusal evaluation pass. Commercial corpus rights, production corpus, full Armenian semantic evaluation, exact corpus review, customer policy, native provider certification, and signed provider tuple remain required. |",
             f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",

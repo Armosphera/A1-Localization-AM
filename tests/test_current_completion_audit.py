@@ -63,7 +63,10 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["wav_adapter_version"] == "0.1.1"
     assert state["wav_evaluation"]["customer_audio_mechanically_blocked"] is True
     assert state["wav_evaluation"]["customer_production_enabled"] is False
-    assert state["bank"]["connector"]["status"] == "sandbox_data_plane_signed_projection_implemented"
+    assert (
+        state["bank"]["connector"]["status"]
+        == "sandbox_data_plane_signed_projection_and_activation_contract_implemented"
+    )
     assert state["bank"]["connector"]["request_method_allowlist"] == ["GET"]
     assert state["bank"]["connector"]["payment_or_write_operations_present"] is False
     assert state["bank"]["connector"]["normalized_projection_odoo_append_only"] is True
@@ -74,6 +77,10 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["bank"]["linux_certification"]["platforms"] == ["linux/amd64", "linux/arm64"]
     assert state["bank"]["linux_certification"]["credential_material_loaded"] is False
     assert state["bank"]["linux_certification"]["production_enabled"] is False
+    assert state["bank"]["provider_activation"]["signed_customer_tuple_tooling"] == "implemented"
+    assert state["bank"]["provider_activation"]["external_gate_receipts_required"] == 10
+    assert state["bank"]["provider_activation"]["production_receipt_present"] is False
+    assert state["bank"]["provider_activation"]["production_enabled"] is False
     assert state["bank"]["activation_gates"]["all_currently_satisfied"] is False
     assert state["voice_development"]["voice_stt"]["status"] == "pass_dual_arch_native_linux_runtime_candidates"
     assert state["voice_development"]["architecture_matrix"]["runtime_candidate_platforms"] == [
@@ -162,7 +169,8 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "4 popular free OCA modules" in joined
     assert "21 high-visibility candidates" in joined
     assert "Odoo Apps marketplace admission | **PASS**" in joined
-    assert "SIGNED PROJECTION + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD" in joined
+    assert "SIGNED PROJECTION + ACTIVATION CERTIFIER + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD" in joined
+    assert "no production receipt exists" in joined.lower()
     assert "reconciliation before cursor advance" in joined
     assert "No broad administrator account, silent fallback, or guessed nearest version" in joined
     assert "qualified electronic signature" in joined

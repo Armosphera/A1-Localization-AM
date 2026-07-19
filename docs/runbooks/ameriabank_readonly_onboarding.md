@@ -8,9 +8,11 @@ materials do not provide the account-data endpoint, OpenAPI/schema,
 authentication contract, sandbox, or redistribution terms. A1 therefore
 supports certified file intake now. A complete contract-driven sandbox data
 plane and a signed normalized Odoo projection intake are implemented in
-`connectors/a1_bank_readonly` and `a1_suite_dynamic_cashflow`. The live
-launcher, scheduler, and customer production activation remain disabled until
-the bank supplies the private contract and sandbox evidence.
+`connectors/a1_bank_readonly` and `a1_suite_dynamic_cashflow`. The live launcher
+and scheduler remain disabled until the bank supplies the private contract and
+sandbox evidence. Connector 0.4.0 now implements the separate signed
+customer/provider activation receipt that must bind those materials before
+either can start.
 
 The generic provider-off bank connector now passes a pinned native-Linux
 `amd64`/`arm64` matrix. That matrix runs without network, credentials, provider
@@ -22,7 +24,12 @@ real customer.
 Official public references:
 
 - https://online.ameriabank.am/InternetBank/Resources/Files/Help/hy-AM/AccountsList.htm
-- https://ameriabank.am/Portals/0/files/Business/green/Corporate_tariffs_02.06.2025_eng.pdf
+- https://ameriabank.am/Portals/0/files/Business/green/Corporate_tariffs_30.04.2025_eng.pdf
+
+The dated tariff identifies the business Internet Banking API as a contracted
+feature and says requests use the customer's own IP through a private link. It
+does not disclose the API schema, so it is discovery evidence only and cannot
+substitute for the customer-specific bank packet.
 
 Never infer an endpoint from VPOS, card-acquiring, browser traffic, or a nearby
 API version. Payment/acquiring APIs are a different product and are outside the
@@ -52,7 +59,7 @@ exact bank-supplied sandbox adapter and its evidence are internally bound and
 ready for release review. Customer production requires a separate signed
 production receipt and reconciliation gate.
 
-Connector 0.3.0 also provides:
+Connector 0.4.0 also provides:
 
 - an exact private JSON response-mapping contract bound to the onboarding
   profile and API schema hashes;
@@ -82,6 +89,10 @@ Connector 0.3.0 also provides:
 - a hash-locked provider-off Linux certification harness for `linux/amd64` and
   `linux/arm64`, with canonical owner-only evidence and explicit false claims
   for credentials, network/provider use, source writes, and production.
+- an Ed25519-signed, short-lived production activation receipt bound to the
+  exact A1 successor tuple, connector tree, Linux lock, customer profile,
+  bank contract, ten distinct external gate receipts, latest reconciled run,
+  and exported normalized projection.
 
 The full pipeline runs without MCP or any language model. No listener is
 opened, no payment operation exists, and no native Odoo accounting record is
@@ -156,8 +167,48 @@ It intentionally omits the private contract values.
    exact network-enabled `amd64` and `arm64` launcher tuples bound to the bank
    contract, GET allowlist, egress policy, and secret-store receipt.
 8. Perform H5/privacy review and owner approval for the customer profile.
-9. Issue a separate production receipt. Only that receipt may permit the local
-   scheduler to load the secret reference and run the GET-only connector.
+9. Place the ten exact gate receipts in one owner-only mode-0700 certification
+   directory. Provider-off Linux receipts are rejected by the live launcher
+   gates.
+10. Issue and revalidate the short-lived signed provider receipt with
+    `scripts/bank_provider_activation.py`. Only that receipt may authorize a
+    separately certified launcher and scheduler to load the secret reference.
+
+## Production Activation Commands
+
+Create the customer-specific signing key only after the evidence directory is
+mode `0700`:
+
+```bash
+PYTHONPATH=.:connectors/a1_bank_readonly \
+  python3 scripts/bank_provider_activation.py keygen \
+  --cert-dir /absolute/private/customer/bank-cert
+```
+
+Issue only after every external gate and the latest reconciliation pass:
+
+```bash
+PYTHONPATH=.:connectors/a1_bank_readonly \
+  python3 scripts/bank_provider_activation.py issue \
+  --cert-dir /absolute/private/customer/bank-cert \
+  --state /absolute/private/customer/bank-sync.sqlite3 \
+  --issued-at 2026-07-20T04:00:00Z \
+  --expires-at 2026-08-10T04:00:00Z \
+  --approve-production-activation
+```
+
+Continuous validation uses:
+
+```bash
+make bank-provider-activation-validate \
+  BANK_ACTIVATION_DIR=/absolute/private/customer/bank-cert \
+  BANK_STATE=/absolute/private/customer/bank-sync.sqlite3
+```
+
+The value-free output contains only hashes, state, and expiry. It does not
+print the endpoint, customer profile ID, secret-store reference, IP, account,
+transaction, or credential. A later failed sync, changed baseline, expired
+gate, release/connector drift, or altered evidence revokes the receipt.
 
 ## Current Credential Decision
 

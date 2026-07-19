@@ -1,8 +1,9 @@
 # A1 Read-Only Bank Connector
 
 This independently versioned connector provides the deterministic data plane
-for an exact bank-supplied sandbox contract. Version 0.3.0 adds a canonical,
-Ed25519-signed normalized projection bundle to the existing GET-only client,
+for an exact bank-supplied contract. Version 0.4.0 adds a separate signed,
+customer/profile/release-bound production activation receipt to the existing
+GET-only sandbox client, canonical Ed25519-signed normalized projection,
 bounded retry/rate controls, overlap-window incremental synchronization,
 owner-only SQLite cursor/read model, expiring run leases with attempt fencing,
 atomic signed raw-page bundles, immutable account and transaction versions, and
@@ -98,6 +99,58 @@ There is intentionally no generic live-sync CLI that accepts a token on the
 command line. The separately signed launcher must inject authentication headers
 from Docker secrets or systemd credentials after the real bank sandbox contract
 is certified. Production stays disabled until that evidence exists.
+
+## Signed customer/provider activation
+
+The activation certifier consumes one owner-only mode-0700 directory. It
+requires `sandbox-onboarding.json`, `sandbox-contract.json`, and ten distinct
+canonical mode-0600 gate receipts:
+
+- `bank-contract-entitlement.json`;
+- `read-only-confirmation.json`;
+- `production-h5.json`;
+- `secret-store.json`;
+- `network-allowlist.json`;
+- `sandbox-tie-out.json`;
+- `customer-reconciliation.json`;
+- `linux-amd64.json`;
+- `linux-arm64.json`;
+- `owner-activation.json`.
+
+Every gate is bound to the exact customer profile and sandbox contract. The
+Linux gates must explicitly prove a native, network-enabled, exact launcher
+that made only approved reads, emitted no secrets, exposed no write method, and
+cleaned up. Provider-off receipts cannot satisfy them. The final signed body
+also binds the current A1 release tuple, connector tree, Linux lock, latest
+completed reconciliation, and exported projection. A failed or later run,
+changed projection, changed evidence, stale receipt, wrong public key, or
+connector/release drift invalidates activation.
+
+Create customer-specific activation keys only inside that private directory:
+
+```bash
+PYTHONPATH=.:connectors/a1_bank_readonly \
+  python3 scripts/bank_provider_activation.py keygen \
+  --cert-dir /absolute/private/customer/bank-cert
+```
+
+After all external evidence exists and the latest sandbox/customer run is
+reconciled and projected, issue the short-lived receipt with an explicit
+approval flag:
+
+```bash
+PYTHONPATH=.:connectors/a1_bank_readonly \
+  python3 scripts/bank_provider_activation.py issue \
+  --cert-dir /absolute/private/customer/bank-cert \
+  --state /absolute/private/customer/bank-sync.sqlite3 \
+  --issued-at 2026-07-20T04:00:00Z \
+  --expires-at 2026-08-10T04:00:00Z \
+  --approve-production-activation
+```
+
+The command is deliberately unusable with the current provider-off evidence.
+No production receipt is stored in this repository, and version 0.4.0 still
+opens no live network path by itself.
 
 Validate the provider-off Linux lock and its adversarial tests with:
 

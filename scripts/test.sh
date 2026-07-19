@@ -371,6 +371,8 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_armsoft_release_evidence.py \
     tests/test_armsoft_linux_certification.py \
     tests/test_bank_api_onboarding.py \
+    tests/test_bank_api_sync.py \
+    tests/test_bank_provider_activation.py \
     tests/test_cashflow_bank_xml.py \
     tests/test_cashflow_template_parser.py \
     tests/test_voice_stt_linux.py \
@@ -445,6 +447,8 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_armsoft_release_evidence.py \
     tests/test_armsoft_linux_certification.py \
     tests/test_bank_api_onboarding.py \
+    tests/test_bank_api_sync.py \
+    tests/test_bank_provider_activation.py \
     tests/test_cashflow_bank_xml.py \
     tests/test_cashflow_template_parser.py \
     tests/test_voice_stt_linux.py \

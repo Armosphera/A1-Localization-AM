@@ -23,9 +23,7 @@ SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
 SAFE_REFERENCE_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:/@-]{0,127}\Z")
 SAFE_NAME_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]{0,63}\Z")
 SAFE_PATH_RE = re.compile(r"/[A-Za-z0-9._~!$&'()+,;=:@/-]{0,511}\Z")
-AUTHENTICATION_METHODS = frozenset(
-    {"mtls", "oauth2_client_credentials", "mtls_oauth2_client_credentials"}
-)
+AUTHENTICATION_METHODS = frozenset({"mtls", "oauth2_client_credentials", "mtls_oauth2_client_credentials"})
 SECRET_BACKENDS = frozenset({"docker_secret", "systemd_credential", "macos_keychain"})
 TOP_LEVEL_KEYS = frozenset(
     {
@@ -223,9 +221,7 @@ def validate_onboarding_payload(
     if secret_store["backend"] not in SECRET_BACKENDS:
         raise BankOnboardingError("secret_store backend is unsupported")
     secret_reference = _reference(secret_store["reference"], field="secret_store.reference")
-    secret_receipt_sha256 = _sha256(
-        secret_store["receipt_sha256"], field="secret_store.receipt_sha256"
-    )
+    secret_receipt_sha256 = _sha256(secret_store["receipt_sha256"], field="secret_store.receipt_sha256")
 
     network = _exact_keys(
         body["network"],
@@ -269,9 +265,7 @@ def validate_onboarding_payload(
             field="network.mtls_client_certificate_sha256",
         )
     elif certificate_sha256 is not None:
-        raise BankOnboardingError(
-            "network.mtls_client_certificate_sha256 must be null when mTLS is not configured"
-        )
+        raise BankOnboardingError("network.mtls_client_certificate_sha256 must be null when mTLS is not configured")
 
     sandbox = _exact_keys(
         body["sandbox"],
@@ -292,12 +286,8 @@ def validate_onboarding_payload(
     sandbox_tested_at = _timestamp(sandbox["tested_at"], field="sandbox.tested_at")
     sandbox_values = {
         "evidence_sha256": _sha256(sandbox["evidence_sha256"], field="sandbox.evidence_sha256"),
-        "reconciliation_sha256": _sha256(
-            sandbox["reconciliation_sha256"], field="sandbox.reconciliation_sha256"
-        ),
-        "tenant_reference": _reference(
-            sandbox["tenant_reference"], field="sandbox.tenant_reference"
-        ),
+        "reconciliation_sha256": _sha256(sandbox["reconciliation_sha256"], field="sandbox.reconciliation_sha256"),
+        "tenant_reference": _reference(sandbox["tenant_reference"], field="sandbox.tenant_reference"),
     }
 
     limits = _exact_keys(
@@ -335,12 +325,8 @@ def validate_onboarding_payload(
         raise BankOnboardingError("cursor.field is invalid")
     normalized_cursor = {
         "field": cursor["field"],
-        "overlap_days": _integer(
-            cursor["overlap_days"], field="cursor.overlap_days", minimum=1, maximum=31
-        ),
-        "page_size": _integer(
-            cursor["page_size"], field="cursor.page_size", minimum=1, maximum=1000
-        ),
+        "overlap_days": _integer(cursor["overlap_days"], field="cursor.overlap_days", minimum=1, maximum=31),
+        "page_size": _integer(cursor["page_size"], field="cursor.page_size", minimum=1, maximum=1000),
     }
 
     issued_at = _timestamp(body["issued_at"], field="issued_at")
@@ -417,9 +403,7 @@ def _read_owner_file(path: Path) -> bytes:
             or stat.S_IMODE(before.st_mode) != 0o600
             or not 0 < before.st_size <= MAX_RECEIPT_BYTES
         ):
-            raise BankOnboardingError(
-                "bank onboarding receipt must be an owner-only mode 0600 regular file"
-            )
+            raise BankOnboardingError("bank onboarding receipt must be an owner-only mode 0600 regular file")
         chunks: list[bytes] = []
         remaining = MAX_RECEIPT_BYTES + 1
         while remaining:
@@ -477,6 +461,7 @@ class RuntimeOnboardingProfile:
 
     receipt_sha256: str
     profile_binding_sha256: str
+    customer_profile_id: str
     provider: str
     environment: str
     endpoint_origin: str
@@ -497,9 +482,7 @@ class RuntimeOnboardingProfile:
 
     def permits(self, *, path: str, query_keys: set[str]) -> bool:
         return any(
-            item["method"] == "GET"
-            and item["path"] == path
-            and query_keys <= set(item["query_keys"])
+            item["method"] == "GET" and item["path"] == path and query_keys <= set(item["query_keys"])
             for item in self.allowed_requests
         )
 
@@ -552,6 +535,7 @@ def load_runtime_profile(
     return RuntimeOnboardingProfile(
         receipt_sha256=hashlib.sha256(raw).hexdigest(),
         profile_binding_sha256=validated["profile_binding_sha256"],
+        customer_profile_id=_reference(payload["customer_profile_id"], field="customer_profile_id"),
         provider=validated["provider"],
         environment=validated["environment"],
         endpoint_origin=_endpoint_origin(payload["endpoint_origin"]),

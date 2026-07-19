@@ -1,8 +1,21 @@
 """Fail-closed contracts for read-only bank connector onboarding."""
 
+from .activation import (
+    ActivationEvidencePaths,
+    BankActivationReceipt,
+    ConnectorBinding,
+    ReleaseBinding,
+    generate_activation_keypair,
+    issue_activation_receipt,
+    load_activation_receipt,
+    prepare_activation_body,
+    validate_activation_body,
+    validate_activation_evidence,
+    write_activation_receipt,
+)
 from .client import BankApiClient, BankFetchResult, RawApiPage, UrllibGetTransport
 from .contract import BankApiContract, BankApiOperation
-from .errors import BankContractError, BankOnboardingError, BankSyncError, BankTransportError
+from .errors import BankActivationError, BankContractError, BankOnboardingError, BankSyncError, BankTransportError
 from .inbox import BankInboxReceipt, ImmutableBankInbox
 from .onboarding import (
     OnboardingReceipt,
@@ -24,6 +37,9 @@ from .repository import BankSyncRepository, RunLease
 from .sync import BankSyncEngine, BankSyncResult
 
 __all__ = [
+    "ActivationEvidencePaths",
+    "BankActivationError",
+    "BankActivationReceipt",
     "BankApiClient",
     "BankApiContract",
     "BankApiOperation",
@@ -38,10 +54,12 @@ __all__ = [
     "BankSyncRepository",
     "BankSyncResult",
     "BankTransportError",
+    "ConnectorBinding",
     "ImmutableBankInbox",
     "OnboardingReceipt",
     "ProjectionContractError",
     "RawApiPage",
+    "ReleaseBinding",
     "RunLease",
     "RuntimeOnboardingProfile",
     "UrllibGetTransport",
@@ -52,6 +70,13 @@ __all__ = [
     "load_runtime_profile",
     "reconcile",
     "export_projection",
+    "generate_activation_keypair",
+    "issue_activation_receipt",
+    "load_activation_receipt",
+    "prepare_activation_body",
     "validate_onboarding_payload",
+    "validate_activation_body",
+    "validate_activation_evidence",
     "verify_projection_bundle",
+    "write_activation_receipt",
 ]

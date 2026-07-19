@@ -9,6 +9,10 @@ class BankContractError(ValueError):
     """The exact bank API mapping contract is unsafe or inconsistent."""
 
 
+class BankActivationError(ValueError):
+    """The signed customer/provider activation evidence is incomplete or inconsistent."""
+
+
 class BankTransportError(RuntimeError):
     """A bounded read-only bank request failed."""
 

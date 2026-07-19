@@ -19,6 +19,13 @@
   Ameriabank: exact agreement/API/schema, sandbox tie-out, egress allowlist,
   secret store, customer reconciliation, network-enabled launchers, and a
   signed provider tuple remain mandatory.
+- Added the bank connector 0.4.0 signed customer/provider activation contract.
+  It binds the exact A1 successor tuple, connector and Linux locks, sandbox API
+  contract, ten distinct customer gate receipts, latest completed
+  reconciliation, and exported projection in a short-lived Ed25519 receipt.
+  Provider-off launch evidence, stale or failed runs, changed evidence,
+  release drift, key substitution, and credential-bearing output fail closed;
+  no production receipt or live bank launcher is included.
 - Promoted the complete 961-row ARLIS N 39-Ն chart into the immutable A1 reference seed through owner-authorized, row-level H3 decisions, schema-v2 signoff, fail-closed upgrade migration, and hash-only public completion evidence; native Odoo accounting remains disabled.
 - Pinned Pipecat 1.5.0, self-hosted LiveKit Server 1.13.1, and the LiveKit
   Agents 1.6.6 evaluation alternative for the optional four-language voice
