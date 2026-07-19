@@ -8,7 +8,7 @@
 | Current product identity | **CONTROLLED** | Run `python3 scripts/validate_product_identity.py --root .` on every promotion candidate. |
 | Exact Armenian structural graph | **PASS** | 32,025/32,025; graph `7684b85f35e44d9c3bad2d015e66cb5cddb8f73263b20da008572500a869fd36`. |
 | Armenian linguistic H2 | **PASS** | Exact owner-authorized review is applied: 11,606 decisions cover 15,436 occurrences; pending is zero. |
-| Current signed release tuple | **HOLD / STALE** | `release/a1-suite-release-tuple.json` exists but does not match the current exact source graph. |
+| Current signed release tuple | **VALID** | `release/a1-suite-release-tuple.json` passes exact-source validation. |
 | Current clean install and clone-upgrade | **PROMOTION GATE** | Run against the exact candidate tuple after the worktree is clean. |
 | Accounting and valuation lockdown | **REQUIRED INVARIANT** | Zero unauthorized native accounting, payment, reconciliation, analytic, and valuation writes. |
 | ARLIS COA review | **PASS / H3 COMPLETE** | 961 reviewed rows / 19 source-corroborated changes / 11 anomaly dispositions are hash-bound and promoted; native Odoo accounting remains unauthorized. |
@@ -19,6 +19,6 @@
 | Community Copilot / legal RAG | **ACQUISITION CONTRACT + SYNTHETIC EVALUATION PASS / OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix, immutable corpus/source policy, protected official-source acquisition, metadata-only secondary-source acquisition, exact hash activation, and five-case authority/refusal evaluation pass. Source-specific terms evidence, production corpus, full Armenian semantic evaluation, exact corpus review, customer policy, native provider certification, and signed provider tuple remain required. |
 | Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `hold_native_linux_and_a1_armenian_benchmark`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |
 | Armenian voice TTS | **HOLD / NO DEFAULT** | Natural Eastern Armenian commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 certification remain required. |
-| Voice assistant / receptionist | **OPTIONAL HOLD** | Exact Pipecat 1.5.0 plus self-hosted LiveKit 1.13.1 model-off `linux/amd64` and `linux/arm64` certification passes. A fresh exact-graph signed successor tuple remains required. One Armenian-quality route, privacy/disclosure, telephony, four-language latency, and provider certification remain required before activation. |
+| Voice assistant / receptionist | **OPTIONAL HOLD** | Exact Pipecat 1.5.0 plus self-hosted LiveKit 1.13.1 model-off `linux/amd64` and `linux/arm64` certification passes. The exact signed successor tuple is valid. One Armenian-quality route, privacy/disclosure, telephony, four-language latency, and provider certification remain required before activation. |
 | Odoo Apps marketplace admission | **PASS** | Offline registry binds 4 admitted free apps to exact OCA pins and records 21 explicit rejections; no popularity-based auto-admission. |
-| Expanded successor release | **HOLD** | A new owner promotion decision may occur only after every applicable gate passes. |
+| Expanded successor release | **READY FOR PROMOTION REVIEW** | A new owner promotion decision may occur only after every applicable gate passes. |
