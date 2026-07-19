@@ -164,6 +164,70 @@ def test_candidate_bundle_is_reproducible_and_records_holds(tmp_path: Path, monk
         validator.validate(first, require_production_ready=True)
 
 
+def test_bundle_normalizes_source_modes_for_unprivileged_linux_runtime(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _fixture_root(tmp_path)
+    (root / "README.md").chmod(0o600)
+    executable = root / "packaging/onprem/apply-egress-firewall.sh"
+    executable.chmod(0o700)
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1700000000")
+    monkeypatch.setattr(
+        builder,
+        "_production_holds",
+        lambda _root, _policy: ([{"code": "open_gate", "detail": "candidate"}], {}),
+    )
+    monkeypatch.setattr(builder, "_generate_sbom", lambda _root, _version, _temp: _sbom())
+    output = tmp_path / "portable.zip"
+
+    builder.build_bundle(root, output, candidate=True, epoch=1700000000)
+    validator.validate(output)
+
+    with zipfile.ZipFile(output) as archive:
+        top = "a1-suite-1.0.0-source/"
+        manifest = json.loads(archive.read(f"{top}distribution/DISTRIBUTION_MANIFEST.json"))
+        records = {record["path"]: record for record in manifest["payloads"]}
+        assert records["source/README.md"]["mode"] == "0644"
+        assert records["source/packaging/onprem/apply-egress-firewall.sh"]["mode"] == "0755"
+        assert stat.S_IMODE(archive.getinfo(f"{top}source/README.md").external_attr >> 16) == 0o644
+        assert (
+            stat.S_IMODE(
+                archive.getinfo(f"{top}source/packaging/onprem/apply-egress-firewall.sh").external_attr >> 16
+            )
+            == 0o755
+        )
+
+
+def test_validator_rejects_nonportable_source_mode(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    source = _candidate_bundle(tmp_path, monkeypatch)
+    tampered = tmp_path / "nonportable-mode.zip"
+    with zipfile.ZipFile(source) as original, zipfile.ZipFile(tampered, "w") as rewritten:
+        for info in original.infolist():
+            payload = original.read(info)
+            if info.filename.endswith("/source/README.md"):
+                info.external_attr = (stat.S_IFREG | 0o600) << 16
+            rewritten.writestr(info, payload)
+
+    with pytest.raises(validator.DistributionValidationError, match="member mode is not portable"):
+        validator.validate(tampered)
+
+
+def test_validator_rejects_manifest_archive_mode_disagreement(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = _candidate_bundle(tmp_path, monkeypatch)
+    tampered = tmp_path / "mode-disagreement.zip"
+    with zipfile.ZipFile(source) as original, zipfile.ZipFile(tampered, "w") as rewritten:
+        for info in original.infolist():
+            payload = original.read(info)
+            if info.filename.endswith("/source/README.md"):
+                info.external_attr = (stat.S_IFREG | 0o755) << 16
+            rewritten.writestr(info, payload)
+
+    with pytest.raises(validator.DistributionValidationError, match="payload mode mismatch"):
+        validator.validate(tampered)
+
+
 def test_production_build_refuses_open_holds(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     root = _fixture_root(tmp_path)
     monkeypatch.setenv("SOURCE_DATE_EPOCH", "1700000000")

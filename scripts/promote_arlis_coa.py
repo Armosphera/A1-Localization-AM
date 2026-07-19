@@ -171,6 +171,7 @@ def _write_seed(payload: bytes, output: Path) -> None:
         with os.fdopen(descriptor, "wb") as handle:
             handle.write(payload)
             handle.flush()
+            os.fchmod(handle.fileno(), 0o644)
             os.fsync(handle.fileno())
         os.replace(temp_name, output)
     except Exception:

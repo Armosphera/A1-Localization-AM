@@ -71,6 +71,7 @@ REQUIRED_SOURCE_PREFIXES = (
 )
 MAXIMUM_ARCHIVE_ENTRIES = 100000
 MAXIMUM_UNCOMPRESSED_BYTES = 4294967296
+PORTABLE_FILE_MODES = {"0644", "0755"}
 
 
 class DistributionValidationError(ValueError):
@@ -198,6 +199,7 @@ def _payload_map(manifest: dict[str, Any]) -> dict[PurePosixPath, dict[str, Any]
             or not isinstance(record["size"], int)
             or record["size"] < 0
             or not re.fullmatch(r"[0-7]{4}", record["mode"])
+            or record["mode"] not in PORTABLE_FILE_MODES
         ):
             raise DistributionValidationError(f"invalid manifest payload metadata: {path}")
         result[path] = record
@@ -221,6 +223,7 @@ def validate(path: Path, *, require_production_ready: bool = False) -> dict[str,
             raise DistributionValidationError("archive contains duplicate member names")
         tops: set[str] = set()
         files: dict[PurePosixPath, bytes] = {}
+        file_modes: dict[PurePosixPath, str] = {}
         total_bytes = 0
         for info in infos:
             member = _member_path(info.filename)
@@ -230,8 +233,11 @@ def validate(path: Path, *, require_production_ready: bool = False) -> dict[str,
                 raise DistributionValidationError(f"archive symlink is forbidden: {member}")
             if info.is_dir():
                 continue
-            if mode and not stat.S_ISREG(mode):
+            if not stat.S_ISREG(mode):
                 raise DistributionValidationError(f"archive non-regular member is forbidden: {member}")
+            permissions = stat.S_IMODE(mode)
+            if f"{permissions:04o}" not in PORTABLE_FILE_MODES:
+                raise DistributionValidationError(f"archive member mode is not portable: {member}")
             if len(member.parts) < 2:
                 raise DistributionValidationError(f"member is outside the archive root: {member}")
             relative = PurePosixPath(*member.parts[1:])
@@ -239,6 +245,7 @@ def validate(path: Path, *, require_production_ready: bool = False) -> dict[str,
                 raise DistributionValidationError(f"excluded source path is present: {relative}")
             payload = archive.read(info)
             files[relative] = payload
+            file_modes[relative] = f"{permissions:04o}"
             total_bytes += len(payload)
         if len(tops) != 1:
             raise DistributionValidationError("archive must have exactly one top-level directory")
@@ -290,6 +297,8 @@ def validate(path: Path, *, require_production_ready: bool = False) -> dict[str,
             payload = files[relative]
             if len(payload) != record["size"] or sha256_bytes(payload) != record["sha256"]:
                 raise DistributionValidationError(f"payload hash or size mismatch: {relative}")
+            if file_modes[relative] != record["mode"]:
+                raise DistributionValidationError(f"payload mode mismatch: {relative}")
 
         signed_tuple = _validate_embedded_successor_tuple(
             files,

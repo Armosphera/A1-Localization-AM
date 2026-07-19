@@ -1,6 +1,7 @@
 import csv
 import hashlib
 import json
+import stat
 
 import pytest
 
@@ -125,6 +126,7 @@ def test_promote_generates_hash_bound_odoo_seed(tmp_path):
     assert result["row_count"] == 9
     assert result["native_odoo_accounting_authorized"] is False
     assert output.exists()
+    assert stat.S_IMODE(output.stat().st_mode) == 0o644
     assert receipt.exists()
     with output.open(encoding="utf-8", newline="") as handle:
         output_rows = list(csv.DictReader(handle))
