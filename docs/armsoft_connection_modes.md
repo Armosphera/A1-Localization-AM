@@ -3,8 +3,9 @@
 **Decision:** accepted product requirement, 17 July 2026
 
 **Status:** file intake and private SQL mirror are implemented. The online API
-client, disabled-by-default acquisition scheduler, and hybrid control comparator
-are implemented as non-publishing candidates and are not production-enabled.
+client, disabled-by-default signed acquisition scheduler, and hybrid control
+comparator are implemented as non-publishing candidates and are not
+production-enabled.
 
 ## Product Decision
 
@@ -31,7 +32,7 @@ Today A1 has two independent source paths:
 |---|---|---|---|
 | Certified file intake | `a1_armsoft_import` | An owner uploads or drops a certified export. A1 hashes, validates, quarantines, approves, and projects it into the external reporting ledger. | Freshness depends on the export/drop schedule. |
 | Private database mirror | `a1_armsoft_mirror.ReadOnlySqlExtractor` | The worker connects to a private SQL Server source over ODBC with `ApplicationIntent=ReadOnly`, proves a dedicated object-scoped principal, performs incremental and correction-safe reads, and publishes only after full reconciliation. | The production worker is SQL-specific; the Odoo selector records a request but does not provision or activate a profile. |
-| Supported online API acquisition | `a1_armsoft_mirror.OnlineSyncRunner` | A network-isolated timer queues idempotent daily requests; a short-lived outbound worker fetches exact allowlisted datasets into the signed immutable inbox. | Acquisition only. Production projection, reconciliation publication, and reporting cursor are absent. |
+| Supported online API acquisition | `a1_armsoft_mirror.OnlineSyncRunner` | A network-isolated timer queues idempotent daily requests; a short-lived outbound worker fetches exact allowlisted datasets into the signed immutable inbox. Both packaged services require a current signed acquisition receipt. | Acquisition only. Production projection, reconciliation publication, and reporting cursor are absent. |
 
 The current SQL worker is configured through owner-only files referenced by:
 
@@ -104,8 +105,8 @@ The machine-readable contract is
 |---|---|---|---|
 | `file_import` | Import an approved Armsoft XLSX/XML/other certified export manually or through a watched private inbox. | Any version with a certified export contract; disconnected sites. | Implemented. |
 | `database_mirror` | A1 regularly reads the customer-private Armsoft database with a dedicated read-only SQL principal. | Accountant 7/on-premise and exact certified schemas. | Implemented development candidate; customer certification required. |
-| `online_api` | A1 regularly pulls approved reports/directories through a vendor-supported API using a dedicated Armsoft user/key. | Accountant 9 cloud REST and future certified APIs. | Non-publishing synthetic-contract candidate; customer entitlement, mapping, reconciliation, and activation pending. |
-| `hybrid` | Frequent online API pulls are checked against a separately certified database or export control snapshot. | Customers needing low latency plus a stronger periodic tie-out. | Exact control-gate candidate; customer dual-source certification and projection pending. |
+| `online_api` | A1 regularly pulls approved reports/directories through a vendor-supported API using a dedicated Armsoft user/key. | Accountant 9 cloud REST and future certified APIs. | Signed non-publishing acquisition candidate; customer entitlement and runtime evidence are required, while production mapping and reconciliation remain blocked. |
+| `hybrid` | Frequent online API pulls are checked against a separately certified database or export control snapshot. | Customers needing low latency plus a stronger periodic tie-out. | Signed acquisition/control candidate; customer dual-source certification and production projection remain blocked. |
 
 Accountant 9 officially documents a REST API key created by an administrator
 and bound to a selected Armsoft user. Some read/report calls use `POST`, so A1
@@ -241,13 +242,23 @@ surface, and a two-process systemd scheduler. The daily enqueuer has no network
 and never reads the API secret. The short-lived worker reads the secret only
 after claiming a queued request and writes a signed inbox bundle. Both require
 `/etc/a1-suite/armsoft-online.enabled`, an exact owner-bound profile, source
-selection, schedule, and mode-`0600` files. Installation does not create the
-marker or enable either timer.
+selection, schedule, and mode-`0600` files. Each packaged service also runs
+`scripts/armsoft_online_activation.py validate` as `ExecStartPre`; a marker
+without a current signed receipt cannot start acquisition. The receipt permits
+only signed-inbox acquisition and explicitly records
+`production_enabled=false`, `publication_eligible=false`, and no production
+cursor or mirror projection. It re-opens the immutable inbox and binds the
+Ed25519 public key, manifest, checksums, signature, page and row counts, cursor,
+and receive-audit fingerprint for every enabled dataset. Installation does not
+create the marker, receipt, or enable either timer.
 
 The candidate still has no production/reporting cursor, REST-to-mirror
 projection, source-to-A1 reconciliation publication, or profile activation UI.
 The schedule cannot set `publication_enabled=true`; those controls are required
-before online mode can be shown as production-available to a customer.
+before online mode can be shown as production-available to a customer. The
+readiness command lists these blockers deterministically and refuses a
+production-scope signature; owner approval cannot replace missing source keys
+or reconciliation evidence.
 
 `a1_armsoft_mirror.compare_hybrid_controls` compares exact control-name sets
 and explicit numeric tolerances. It does not coalesce rows, infer identities,
@@ -296,7 +307,7 @@ keeps the prior publication current.
 3. Build an Accountant 9 REST client from an exact live contract lock, with a simulator and no write methods. **Implemented as a non-publishing candidate.**
 4. Persist complete REST pages through the signed atomic inbox. **Implemented as a non-publishing evidence boundary.**
 5. Persist idempotent requests, retries, leases, overlap/full-refresh plans, and receipt-only acquisition cursors. **Implemented without a production cursor.**
-6. Package an owner-bound daily acquisition scheduler with secret-free enqueue and a short-lived outbound worker. **Implemented disabled by default; it cannot publish.**
+6. Package an owner-bound daily acquisition scheduler with secret-free enqueue, a short-lived outbound worker, and signed exact-state preflight. **Implemented disabled by default; it cannot publish.**
 7. Reconstruct verified inbox pages and classify all datasets. **Implemented as source-neutral, non-publishing staging; exact journal/line mirror mapping remains blocked on missing source keys.**
 8. Prove finance, supplier, document, item, quantity, unit, price, and warehouse coverage; unsupported domains remain unavailable.
 9. Implement hybrid control snapshots and cross-source reconciliation without row coalescing.
@@ -313,7 +324,8 @@ candidates pass offline contract/security tests. The Odoo Connection tab now
 shows all governed choices and records only immutable, idempotent owner
 requests through the local gateway. The signed immutable inbox is implemented
 together with local request/lease/retry orchestration, a receipt-only
-acquisition cursor, and disabled-by-default systemd acquisition timers. Verified raw reconstruction and the complete
+acquisition cursor, signed non-publishing acquisition activation, and
+disabled-by-default systemd acquisition timers. Verified raw reconstruction and the complete
 13-dataset/17-table mapping inventory are also implemented. The next steps are
 vendor/customer proof for exact journal and line keys (or an approved SQL
 control route), complete REST-to-mirror reconciliation, customer-specific

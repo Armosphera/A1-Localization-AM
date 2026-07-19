@@ -1,4 +1,4 @@
-# A1 Armsoft Source Mirror 0.1.0
+# A1 Armsoft Source Mirror 0.2.0
 
 **Status:** optional post-v1.0.0 development candidate; not production approved
 
@@ -65,9 +65,19 @@ tracks source receipt coverage; it is not a reporting/publication cursor.
 disabled-by-default acquisition scheduler. Its daily enqueuer is network-
 isolated and does not load the API key. A separate short-lived outbound worker
 claims one durable request, then reads the key and signing key from owner-only
-files. Both require an explicit activation marker and exact profile, selection,
-and schedule bindings. The scheduler cannot create a projection, advance a
-production cursor, or mark data publication-eligible.
+files. The packaged services require both an explicit activation marker and a
+current Ed25519-signed, exact-profile acquisition receipt before either process
+starts. That receipt binds the product/edition/version/build, profile,
+selection, schedule, full signed-inbox baseline, current A1 successor tuple,
+connector tree, Linux lock, entitlement, read-only principal, H5, secret store,
+native Linux, and owner activation evidence. Every preflight re-opens the
+immutable bundle and verifies its bound public key, manifest, checksums,
+signature, page/row counts, cursor, and receive-audit fingerprint. The
+scheduler still cannot create
+a projection, advance a production cursor, or mark data publication-eligible.
+`scripts/armsoft_online_activation.py readiness` reports stable production
+blockers; the current public REST mapping remains blocked on exact journal and
+line identities and source-to-A1 reconciliation.
 
 `VerifiedApiInboxStager` accepts only a signature-verified bundle with all raw
 pages present and an exact customer profile binding. It independently verifies

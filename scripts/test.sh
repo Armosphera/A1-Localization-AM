@@ -357,6 +357,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_armsoft_online_staging.py \
     tests/test_armsoft_online_sync.py \
     tests/test_armsoft_online_scheduler.py \
+    tests/test_armsoft_online_activation.py \
     tests/test_armsoft_mirror.py \
     tests/test_armsoft_activation.py \
     tests/test_armsoft_source.py \
@@ -433,6 +434,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_armsoft_online_staging.py \
     tests/test_armsoft_online_sync.py \
     tests/test_armsoft_online_scheduler.py \
+    tests/test_armsoft_online_activation.py \
     tests/test_armsoft_mirror.py \
     tests/test_armsoft_activation.py \
     tests/test_armsoft_source.py \

@@ -24,7 +24,7 @@ from typing import Any
 from .canonical import canonical_json, date_text, digest, timestamp_text
 from .errors import AuthorizationError, ContractError, SourceError
 from .online_api import AccountantApiClient, AccountantApiContract, AccountantApiProfile, ApiDatasetBundle
-from .online_inbox import ImmutableApiInbox, InboxBundleReceipt
+from .online_inbox import CONNECTOR_VERSION, ImmutableApiInbox, InboxBundleReceipt
 
 ONLINE_SYNC_SCHEMA_VERSION = 1
 SAFE_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:@/-]{1,127}\Z")
@@ -938,6 +938,300 @@ class OnlineSyncStateRepository:
                 (profile_id,),
             ).fetchall()
         return tuple(dict(row) for row in rows)
+
+    def acquisition_activation_baseline(
+        self,
+        *,
+        profile: AccountantApiProfile,
+        datasets: Sequence[str],
+        inbox: ImmutableApiInbox,
+        inbox_public_key_path: Path,
+    ) -> Mapping[str, Any]:
+        """Return a value-free, full-baseline receipt for acquisition activation.
+
+        A production/reporting cursor is intentionally not created here.  The
+        signed activation layer uses these immutable request identities only to
+        prove that every enabled dataset has completed at least one full signed
+        inbox acquisition under the exact profile.
+        """
+
+        contract = AccountantApiContract.load()
+        profile.validate(contract)
+        ordered = tuple(sorted(datasets))
+        if (
+            not ordered
+            or len(set(ordered)) != len(ordered)
+            or set(ordered) != set(profile.enabled_datasets)
+        ):
+            raise ContractError("Armsoft online activation dataset set differs from the exact profile")
+        records: list[dict[str, Any]] = []
+        with self._lock, self._connect() as connection:
+            connection.execute("BEGIN")
+            for dataset in ordered:
+                _safe_code(dataset.upper(), field="activation dataset")
+                cursor = connection.execute(
+                    """
+                    SELECT * FROM online_acquisition_cursors
+                    WHERE profile_id=? AND dataset=?
+                    """,
+                    (profile.profile_id, dataset),
+                ).fetchone()
+                if (
+                    cursor is None
+                    or cursor["profile_sha256"] != profile.digest
+                    or cursor["last_full_at"] is None
+                    or not isinstance(cursor["generation"], int)
+                    or int(cursor["generation"]) <= 0
+                ):
+                    raise ContractError(
+                        f"Armsoft online activation requires a full signed baseline for {dataset}"
+                    )
+                request = connection.execute(
+                    """
+                    SELECT request_id, profile_sha256, dataset, state,
+                           inbox_bundle_id, api_bundle_content_sha256,
+                           manifest_sha256, proposed_cursor,
+                           acquisition_cursor_after, finished_at
+                    FROM online_sync_requests
+                    WHERE request_id=? AND profile_id=?
+                    """,
+                    (cursor["request_id"], profile.profile_id),
+                ).fetchone()
+                if (
+                    request is None
+                    or request["profile_sha256"] != profile.digest
+                    or request["dataset"] != dataset
+                    or request["state"] != "received"
+                    or request["inbox_bundle_id"] != cursor["inbox_bundle_id"]
+                    or request["api_bundle_content_sha256"]
+                    != cursor["api_bundle_content_sha256"]
+                    or request["acquisition_cursor_after"] != cursor["cursor_value"]
+                    or request["finished_at"] != cursor["last_full_at"]
+                    or cursor["cursor_kind"] != _cursor_kind(contract, dataset)
+                    or not isinstance(request["manifest_sha256"], str)
+                    or not SHA256_RE.fullmatch(request["manifest_sha256"])
+                ):
+                    raise ContractError(
+                        f"Armsoft online activation baseline evidence is inconsistent for {dataset}"
+                    )
+                verified = inbox.verify(
+                    str(cursor["inbox_bundle_id"]),
+                    public_key_path=inbox_public_key_path,
+                )
+                source = verified.manifest["source"]
+                contract_binding = verified.manifest["contract"]
+                extraction = verified.manifest["extraction"]
+                receive_result_sha256 = digest(
+                    {
+                        "api_bundle_content_sha256": verified.receipt.api_bundle_content_sha256,
+                        "cursor_after": cursor["cursor_value"],
+                        "manifest_sha256": verified.receipt.manifest_sha256,
+                    }
+                )
+                audits = connection.execute(
+                    """
+                    SELECT result_sha256 FROM online_sync_audit_events
+                    WHERE profile_id=? AND dataset=? AND request_id=?
+                      AND action='receive' AND outcome='signed_inbox_stored'
+                    """,
+                    (profile.profile_id, dataset, cursor["request_id"]),
+                ).fetchall()
+                if (
+                    verified.receipt.bundle_id != cursor["inbox_bundle_id"]
+                    or verified.receipt.api_bundle_content_sha256
+                    != cursor["api_bundle_content_sha256"]
+                    or verified.receipt.manifest_sha256 != request["manifest_sha256"]
+                    or verified.manifest["dataset"] != dataset
+                    or verified.manifest["connector"]["version"] != CONNECTOR_VERSION
+                    or source["profile_id"] != profile.profile_id
+                    or source["profile_sha256"] != profile.digest
+                    or source["company_code"] != profile.source_company_code
+                    or source["product"] != profile.source_product
+                    or source["edition"] != profile.source_edition
+                    or source["source_version"] != profile.source_version
+                    or source["source_build"] != profile.source_build
+                    or contract_binding["online_contract_sha256"] != profile.online_contract_sha256
+                    or contract_binding["openapi_sha256"] != profile.openapi_sha256
+                    or extraction["proposed_cursor"] != request["proposed_cursor"]
+                    or len(audits) != 1
+                    or audits[0]["result_sha256"] != receive_result_sha256
+                ):
+                    raise ContractError(
+                        f"Armsoft online activation baseline evidence is inconsistent for {dataset}"
+                    )
+                records.append(
+                    {
+                        "api_bundle_content_sha256": cursor["api_bundle_content_sha256"],
+                        "checksums_sha256": verified.receipt.checksums_sha256,
+                        "connector_version": CONNECTOR_VERSION,
+                        "cursor_kind": cursor["cursor_kind"],
+                        "cursor_sha256": digest({"cursor": cursor["cursor_value"]}),
+                        "dataset": dataset,
+                        "generation": int(cursor["generation"]),
+                        "inbox_bundle_id": cursor["inbox_bundle_id"],
+                        "last_full_at": cursor["last_full_at"],
+                        "manifest_sha256": request["manifest_sha256"],
+                        "page_count": verified.receipt.page_count,
+                        "request_id": request["request_id"],
+                        "row_count": verified.receipt.row_count,
+                        "signature_sha256": verified.receipt.signature_sha256,
+                    }
+                )
+        return MappingProxyType(
+            {
+                "dataset_count": len(records),
+                "dataset_set_sha256": digest(ordered),
+                "records": records,
+                "records_sha256": digest(records),
+            }
+        )
+
+    def validate_acquisition_activation_baseline(
+        self,
+        *,
+        profile: AccountantApiProfile,
+        baseline: Mapping[str, Any],
+        inbox: ImmutableApiInbox,
+        inbox_public_key_path: Path,
+    ) -> None:
+        """Revalidate a signed baseline while allowing later successful cursors."""
+
+        contract = AccountantApiContract.load()
+        profile.validate(contract)
+        expected_keys = {"dataset_count", "dataset_set_sha256", "records", "records_sha256"}
+        if not isinstance(baseline, Mapping) or set(baseline) != expected_keys:
+            raise ContractError("Armsoft online activation baseline shape is invalid")
+        records = baseline.get("records")
+        if (
+            not isinstance(records, list)
+            or baseline.get("dataset_count") != len(records)
+            or baseline.get("dataset_set_sha256") != digest(tuple(sorted(profile.enabled_datasets)))
+            or baseline.get("records_sha256") != digest(records)
+        ):
+            raise ContractError("Armsoft online activation baseline identity is invalid")
+        by_dataset = {
+            record.get("dataset"): record
+            for record in records
+            if isinstance(record, Mapping) and isinstance(record.get("dataset"), str)
+        }
+        if set(by_dataset) != set(profile.enabled_datasets) or len(by_dataset) != len(records):
+            raise ContractError("Armsoft online activation baseline dataset coverage is invalid")
+        with self._lock, self._connect() as connection:
+            connection.execute("BEGIN")
+            for dataset in sorted(profile.enabled_datasets):
+                signed = by_dataset[dataset]
+                required = {
+                    "api_bundle_content_sha256",
+                    "checksums_sha256",
+                    "connector_version",
+                    "cursor_kind",
+                    "cursor_sha256",
+                    "dataset",
+                    "generation",
+                    "inbox_bundle_id",
+                    "last_full_at",
+                    "manifest_sha256",
+                    "page_count",
+                    "request_id",
+                    "row_count",
+                    "signature_sha256",
+                }
+                if set(signed) != required:
+                    raise ContractError("Armsoft online activation baseline record shape is invalid")
+                request = connection.execute(
+                    """
+                    SELECT profile_sha256, dataset, state, inbox_bundle_id,
+                           api_bundle_content_sha256, manifest_sha256,
+                           proposed_cursor, acquisition_cursor_after, finished_at
+                    FROM online_sync_requests
+                    WHERE request_id=? AND profile_id=?
+                    """,
+                    (signed["request_id"], profile.profile_id),
+                ).fetchone()
+                cursor = connection.execute(
+                    """
+                    SELECT * FROM online_acquisition_cursors
+                    WHERE profile_id=? AND dataset=?
+                    """,
+                    (profile.profile_id, dataset),
+                ).fetchone()
+                verified = inbox.verify(
+                    str(signed["inbox_bundle_id"]),
+                    public_key_path=inbox_public_key_path,
+                )
+                source = verified.manifest["source"]
+                contract_binding = verified.manifest["contract"]
+                extraction = verified.manifest["extraction"]
+                audits = connection.execute(
+                    """
+                    SELECT result_sha256 FROM online_sync_audit_events
+                    WHERE profile_id=? AND dataset=? AND request_id=?
+                      AND action='receive' AND outcome='signed_inbox_stored'
+                    """,
+                    (profile.profile_id, dataset, signed["request_id"]),
+                ).fetchall()
+                receive_result_sha256 = digest(
+                    {
+                        "api_bundle_content_sha256": signed["api_bundle_content_sha256"],
+                        "cursor_after": request["acquisition_cursor_after"] if request else None,
+                        "manifest_sha256": signed["manifest_sha256"],
+                    }
+                )
+                if (
+                    request is None
+                    or request["profile_sha256"] != profile.digest
+                    or request["dataset"] != dataset
+                    or request["state"] != "received"
+                    or request["inbox_bundle_id"] != signed["inbox_bundle_id"]
+                    or request["api_bundle_content_sha256"]
+                    != signed["api_bundle_content_sha256"]
+                    or request["manifest_sha256"] != signed["manifest_sha256"]
+                    or digest({"cursor": request["acquisition_cursor_after"]})
+                    != signed["cursor_sha256"]
+                    or request["finished_at"] != signed["last_full_at"]
+                    or cursor is None
+                    or cursor["profile_sha256"] != profile.digest
+                    or cursor["last_full_at"] is None
+                    or int(cursor["generation"]) < signed["generation"]
+                    or signed["cursor_kind"] != _cursor_kind(contract, dataset)
+                    or signed["connector_version"] != CONNECTOR_VERSION
+                    or verified.receipt.bundle_id != signed["inbox_bundle_id"]
+                    or verified.receipt.api_bundle_content_sha256
+                    != signed["api_bundle_content_sha256"]
+                    or verified.receipt.manifest_sha256 != signed["manifest_sha256"]
+                    or verified.receipt.checksums_sha256 != signed["checksums_sha256"]
+                    or verified.receipt.signature_sha256 != signed["signature_sha256"]
+                    or verified.receipt.page_count != signed["page_count"]
+                    or verified.receipt.row_count != signed["row_count"]
+                    or verified.manifest["dataset"] != dataset
+                    or verified.manifest["connector"]["version"] != signed["connector_version"]
+                    or source["profile_id"] != profile.profile_id
+                    or source["profile_sha256"] != profile.digest
+                    or source["company_code"] != profile.source_company_code
+                    or source["product"] != profile.source_product
+                    or source["edition"] != profile.source_edition
+                    or source["source_version"] != profile.source_version
+                    or source["source_build"] != profile.source_build
+                    or contract_binding["online_contract_sha256"] != profile.online_contract_sha256
+                    or contract_binding["openapi_sha256"] != profile.openapi_sha256
+                    or extraction["proposed_cursor"] != request["proposed_cursor"]
+                    or len(audits) != 1
+                    or audits[0]["result_sha256"] != receive_result_sha256
+                ):
+                    raise ContractError(
+                        f"Armsoft online activation baseline is missing or changed for {dataset}"
+                    )
+                if int(cursor["generation"]) == signed["generation"] and (
+                    cursor["inbox_bundle_id"] != signed["inbox_bundle_id"]
+                    or cursor["api_bundle_content_sha256"]
+                    != signed["api_bundle_content_sha256"]
+                    or cursor["cursor_kind"] != signed["cursor_kind"]
+                    or digest({"cursor": cursor["cursor_value"]}) != signed["cursor_sha256"]
+                    or cursor["last_full_at"] != signed["last_full_at"]
+                ):
+                    raise ContractError(
+                        f"Armsoft online activation current cursor was rebound for {dataset}"
+                    )
 
     def status(self, *, profile_id: str) -> Mapping[str, Any]:
         with self._lock, self._connect() as connection:

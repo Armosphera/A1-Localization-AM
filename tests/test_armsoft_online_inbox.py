@@ -153,6 +153,20 @@ def test_atomic_signed_bundle_round_trip_has_exact_structure_and_controls(tmp_pa
     assert inbox.incomplete_entries() == ()
 
 
+def test_previous_connector_evidence_remains_verifiable_after_upgrade(tmp_path, monkeypatch):
+    inbox, private_key, public_key = _setup(tmp_path)
+    monkeypatch.setattr(online_inbox_module, "CONNECTOR_VERSION", "0.1.0")
+    receipt = inbox.publish(_bundle(extraction_id="historical-connector-evidence"), private_key_path=private_key)
+
+    monkeypatch.setattr(online_inbox_module, "CONNECTOR_VERSION", "0.2.0")
+    verified = inbox.verify(receipt.bundle_id, public_key_path=public_key)
+
+    assert verified.manifest["connector"] == {
+        "name": "a1_armsoft_mirror",
+        "version": "0.1.0",
+    }
+
+
 def test_bundle_metadata_never_persists_api_key_and_needs_no_model_or_mcp(tmp_path, monkeypatch):
     inbox, private_key, public_key = _setup(tmp_path)
     monkeypatch.delenv("A1_MCP_ENABLED", raising=False)

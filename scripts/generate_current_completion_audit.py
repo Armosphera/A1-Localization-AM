@@ -565,11 +565,21 @@ def load_state(root: Path) -> dict[str, Any]:
         and online_candidate.get("scheduler_runtime") == "a1_armsoft_mirror.enqueue_daily_online_from_env"
         and online_candidate.get("scheduler_enabled_by_default") is False
         and online_candidate.get("scheduler_activation_marker_required") is True
+        and online_candidate.get("scheduler_signed_activation_required") is True
+        and online_candidate.get("scheduler_activation_runtime")
+        == "a1_armsoft_mirror.online_activation"
+        and online_candidate.get("scheduler_activation_receipt_scope")
+        == "signed_inbox_acquisition_only"
+        and online_candidate.get("scheduler_activation_binds_inbox_public_key") is True
+        and online_candidate.get("scheduler_activation_verifies_immutable_inbox") is True
+        and online_candidate.get("packaged_execstartpre_validation") is True
         and online_candidate.get("scheduler_acquisition_only") is True
         and online_candidate.get("scheduler_secret_free_enqueue") is True
         and online_candidate.get("scheduler_worker_secret_isolated") is True
         and online_candidate.get("production_cursor_repository_present") is False
         and online_candidate.get("cursor_repository_present") is False
+        and online_candidate.get("production_readiness_report_present") is True
+        and online_candidate.get("production_activation_supported") is False
         and online_candidate.get("publication_eligible") is False,
         "Armsoft online inbox boundary is incomplete or over-claimed",
     )
@@ -1100,7 +1110,7 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         (
             "Armsoft online API and explicit hybrid control mode",
             "NON-PUBLISHING DEVELOPMENT CANDIDATES",
-            f"API: `{modes['online_api']['availability']}` with an atomic signed raw-page inbox, receipt-only acquisition cursor, independent raw reconstruction, fail-closed source-neutral staging, and an owner-bound acquisition scheduler that is disabled until its activation marker is installed; hybrid: `{modes['hybrid']['availability']}`. Five datasets stage exact-identity candidates, four remain analytics-only, and four are quarantined for missing linkage keys. The enqueue service is network-isolated and secret-free; its worker is outbound-only and short-lived. Production cursor, mirror projection, reconciliation publication, and reporting activation remain disabled. No broad administrator account, silent fallback, or guessed nearest version is allowed.",
+            f"API: `{modes['online_api']['availability']}` with an atomic signed raw-page inbox, receipt-only acquisition cursor, independent raw reconstruction, fail-closed source-neutral staging, and an owner-bound scheduler whose packaged services require both the activation marker and a current signed non-publishing acquisition receipt; hybrid: `{modes['hybrid']['availability']}`. Five datasets stage exact-identity candidates, four remain analytics-only, and four are quarantined for missing linkage keys. The enqueue service is network-isolated and secret-free; its worker is outbound-only and short-lived. The deterministic readiness report still blocks production cursor, mirror projection, reconciliation publication, and reporting activation. No broad administrator account, silent fallback, or guessed nearest version is allowed; owner review cannot waive engineering evidence.",
             "`docs/armsoft_connection_modes.md`, `data/governance/armsoft_source_modes_v1.json`",
         ),
         (
@@ -1335,7 +1345,7 @@ def render_parity(state: dict[str, Any]) -> str:
             "| Voice assistant and receptionist | Optional Armenian-first four-language control plane; all media and model providers remain certification-gated. |",
             "| Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |",
             f"| Marketplace apps | Certified discovery baseline: {state['marketplace']['summary']['admitted']} popular free OCA modules are exact-pin-bound ({state['marketplace']['summary']['admitted_default']} default, {state['marketplace']['summary']['admitted_optional']} optional); {state['marketplace']['summary']['rejected']} reviewed candidates are explicitly rejected. Popularity never auto-admits code. |",
-            "| Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has verified source-neutral staging but remains pending exact journal/line linkage, mirror reconciliation, scheduling, and per-customer certification. |",
+            "| Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has signed non-publishing acquisition scheduling and verified source-neutral staging, while exact journal/line linkage, production projection and reconciliation, and per-customer activation/certification remain pending. |",
             "| Bank cash-flow connectivity | Signed append-only projection, fail-closed customer/provider activation certifier, and provider-off Linux amd64/arm64 packaging pass; no production receipt exists and every live bank/customer tuple remains contract, sandbox, launcher, secret-store, reconciliation, and activation gated. |",
             "",
             f"The current expanded profile is **{state['current_status']}** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.",
@@ -1384,7 +1394,7 @@ def render_gates(state: dict[str, Any]) -> str:
             f"{state['coa_h3_completion']['source_correction_count']} source-corroborated changes / "
             f"{state['coa_h3_completion']['source_anomaly_count']} anomaly dispositions are hash-bound and promoted; native Odoo accounting remains unauthorized. |",
             "| Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |",
-            "| Armsoft online API / hybrid | **ACTIVATION HOLD** | Signed raw reconstruction and fail-closed staging exist; certify exact journal/line linkage, customer entitlement, mirror reconciliation, scheduler/runtime, H5/rights, and signed activation. No silent fallback. |",
+            "| Armsoft online API / hybrid | **SIGNED ACQUISITION CERTIFIER / PRODUCTION ACTIVATION HOLD** | Packaged acquisition requires a profile-bound Ed25519 receipt and full signed-inbox baseline. Production remains blocked until exact journal/line linkage, projection, customer reconciliation, entitlement, native Linux, H5/rights, and hybrid controls pass. No silent fallback. |",
             "| Ameriabank live feed | **SIGNED PROJECTION + ACTIVATION CERTIFIER + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, append-only Odoo cash-flow projection, a fail-closed signed customer/provider certifier, and provider-off Linux amd64/arm64 packaging pass. No production receipt exists; exact bank agreement/API/sandbox tie-out, network-enabled signed launchers, IP allowlist, customer tie-out, secret store, and provider tuple remain required. |",
             "| Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |",
             "| Community Copilot / legal RAG | **ACQUISITION CONTRACT + RIGHTS EVIDENCE + SYNTHETIC EVALUATION PASS / OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix, immutable corpus/source policy, protected official-source acquisition, metadata-only secondary-source acquisition, dated value-free terms/robots evidence, exact hash activation, and five-case authority/refusal evaluation pass. Commercial corpus rights, production corpus, full Armenian semantic evaluation, exact corpus review, customer policy, native provider certification, and signed provider tuple remain required. |",

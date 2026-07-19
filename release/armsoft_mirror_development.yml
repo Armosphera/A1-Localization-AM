@@ -11,7 +11,7 @@ release_boundary:
 
 connector:
   name: a1_armsoft_mirror
-  version: 0.1.0
+  version: 0.2.0
   license: LGPL-3.0-only
   status: optional_development
   source_family: armsoft-accountant-onprem-source-mirror
@@ -73,6 +73,13 @@ connector:
     scheduler_runtime: a1_armsoft_mirror.enqueue_daily_online_from_env
     scheduler_enabled_by_default: false
     scheduler_activation_marker_required: true
+    scheduler_signed_activation_required: true
+    scheduler_activation_runtime: a1_armsoft_mirror.online_activation
+    scheduler_activation_receipt_scope: signed_inbox_acquisition_only
+    scheduler_activation_cli: scripts/armsoft_online_activation.py
+    scheduler_activation_binds_inbox_public_key: true
+    scheduler_activation_verifies_immutable_inbox: true
+    packaged_execstartpre_validation: true
     scheduler_acquisition_only: true
     scheduler_secret_free_enqueue: true
     scheduler_worker_secret_isolated: true
@@ -81,6 +88,8 @@ connector:
     live_customer_tested: false
     cursor_repository_present: false
     mirror_projection_present: false
+    production_readiness_report_present: true
+    production_activation_supported: false
   hybrid_candidate:
     runtime: a1_armsoft_mirror.compare_hybrid_controls
     exact_control_keys: true
@@ -101,9 +110,9 @@ connector:
     matrix: [linux/amd64, linux/arm64]
     driver: FreeTDS
     status: pass_value_free_native_linux_matrix
-    lock_sha256: 775eb1429edf80f6990879f3caf8c226b0b36ba7fa3b3ea1702a7b06c2413dd5
-    connector_tree_sha256: 0c23e5fc6474070fb29455e547e6b135963aef7b0157d214090a262d699caefb
-    matrix_receipt_sha256: ac492c8193bd2cf59be09888f1c5a5ee64581feae3286f6e2458358f63c8d3e0
+    lock_sha256: 99b18d069c404116151c46db3bcf960013f4b05747af3af21cb8bd71af583f12
+    connector_tree_sha256: f112f4d17e6c7df2a83e3b010de2b4df9177cfbbb54d97f1970ef9cdc09c4c81
+    matrix_receipt_sha256: 08dc4804cdefce6cf350664bca0dad9c92ee3f90fb32440f975308416431351d
     generic_value_free_matrix_evidence_present: true
     source_connection_attempted: false
     private_data_emitted: false
@@ -154,3 +163,22 @@ activation_gates:
   initial_reconciliation_control: one_time_prepublication_all_evidence_required
   boolean_only_activation_permitted: false
   all_currently_satisfied: false
+
+online_activation_gates:
+  receipt_scope: signed_inbox_acquisition_only
+  signature_algorithm: Ed25519
+  exact_customer_product_edition_version_build: required
+  licensed_online_interface: required
+  read_only_principal: required
+  production_h5: required
+  owner_only_secret_store: required
+  full_signed_inbox_baseline: required
+  native_linux_runtime: required
+  owner_activation: required
+  hybrid_independent_control: required_for_hybrid
+  exact_mapping_for_production: unresolved
+  source_to_a1_reconciliation_for_production: unresolved
+  production_cursor: absent
+  normalized_mirror_projection: absent
+  native_odoo_accounting_writes: false
+  production_publication_enabled: false

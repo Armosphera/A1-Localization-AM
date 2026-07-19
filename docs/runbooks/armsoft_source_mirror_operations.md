@@ -32,9 +32,10 @@ The developer candidate also has `OnlineSyncStateRepository`,
 owner-only mode-`0600` state database may advance only
 the acquisition cursor after a signed bundle exists; failure before or after
 the API fetch leaves it unchanged. Do not interpret this as reconciliation or
-report freshness. Online mode is still not production-operational: no customer-
-certified schedule, production cursor, REST-to-mirror projection, customer
-reconciliation, or activation exists yet.
+report freshness. Online mode is still not production-reporting operational: a
+signed non-publishing acquisition receipt can authorize customer-specific
+source receipt, but no production cursor, REST-to-mirror projection, or
+customer reconciliation publication exists yet.
 
 ### Online acquisition runtime
 
@@ -55,7 +56,74 @@ with mode `0600`. State and inbox data live under
 `/var/lib/a1-suite-armsoft-online/`. Never put a key value in the environment
 file. Do not create `/etc/a1-suite/armsoft-online.enabled` or enable the timers
 until the customer-specific entitlement, exact product/build/API contract,
-least-privilege user, H5/rights, native Linux, and activation review pass.
+least-privilege user, H5/rights, native Linux, and signed acquisition activation
+pass.
+
+After the first complete signed-inbox baseline, generate exact-profile evidence
+templates. They are mode `0600`, remain `PENDING`, and contain only false
+attestations until an operator verifies the underlying evidence:
+
+```sh
+A1_ISSUED_AT=REPLACE_WITH_CURRENT_UTC_TIMESTAMP
+A1_EXPIRES_AT=REPLACE_WITH_UTC_EXPIRY_WITHIN_31_DAYS
+
+python3 scripts/armsoft_online_activation.py init-evidence \
+  --profile /etc/a1-suite/private/armsoft-online/profile.json \
+  --selection /etc/a1-suite/private/armsoft-online/source-selection.json \
+  --schedule /etc/a1-suite/private/armsoft-online/schedule.json \
+  --state /var/lib/a1-suite-armsoft-online/online-state.sqlite3 \
+  --inbox /var/lib/a1-suite-armsoft-online/inbox \
+  --inbox-public-key /etc/a1-suite/private/armsoft-online/inbox-signing-public.pem \
+  --output-dir /etc/a1-suite/private/armsoft-online/activation-evidence \
+  --issued-at "$A1_ISSUED_AT" --expires-at "$A1_EXPIRES_AT"
+```
+
+Replace every distinct source-evidence digest, verify each attestation, and set
+a gate to `APPROVED` only when its exact contract is satisfied. Online mode
+requires contract/entitlement, read-only principal, production H5, secret
+store, native Linux, and owner-activation files. Hybrid mode also requires the
+independent-control file.
+
+Inspect acquisition and production readiness without loading the API key:
+
+```sh
+python3 scripts/armsoft_online_activation.py readiness \
+  --profile /etc/a1-suite/private/armsoft-online/profile.json \
+  --selection /etc/a1-suite/private/armsoft-online/source-selection.json \
+  --schedule /etc/a1-suite/private/armsoft-online/schedule.json \
+  --state /var/lib/a1-suite-armsoft-online/online-state.sqlite3 \
+  --inbox /var/lib/a1-suite-armsoft-online/inbox \
+  --inbox-public-key /etc/a1-suite/private/armsoft-online/inbox-signing-public.pem
+```
+
+Generate a dedicated keypair and issue only the non-publishing acquisition
+scope. Issuance validates the exact signed A1 successor tuple, connector tree,
+Linux lock, evidence set, and full signed baseline:
+
+```sh
+python3 scripts/armsoft_online_activation.py keygen \
+  --private-key /secure/offline/armsoft-online-activation-private.pem \
+  --public-key /etc/a1-suite/private/armsoft-online/activation-public.pem
+
+python3 scripts/armsoft_online_activation.py issue \
+  --profile /etc/a1-suite/private/armsoft-online/profile.json \
+  --selection /etc/a1-suite/private/armsoft-online/source-selection.json \
+  --schedule /etc/a1-suite/private/armsoft-online/schedule.json \
+  --state /var/lib/a1-suite-armsoft-online/online-state.sqlite3 \
+  --inbox /var/lib/a1-suite-armsoft-online/inbox \
+  --inbox-public-key /etc/a1-suite/private/armsoft-online/inbox-signing-public.pem \
+  --evidence-dir /etc/a1-suite/private/armsoft-online/activation-evidence \
+  --private-key /secure/offline/armsoft-online-activation-private.pem \
+  --output /etc/a1-suite/private/armsoft-online/activation-receipt.json \
+  --actor customer-owner --issued-at "$A1_ISSUED_AT" \
+  --expires-at "$A1_EXPIRES_AT" --approve-online-acquisition
+```
+
+The packaged services revalidate this receipt and every bound inbox signature,
+manifest, checksum, and page hash with `ExecStartPre` before every enqueue and
+worker run. Do not bypass it. Production finance publication stays
+blocked until the readiness report has no exact-mapping, projection, cursor, or
+source-to-A1 reconciliation blocker.
 
 The schedule must list exactly the profile datasets, use `Asia/Yerevan`, bind
 the profile and source-selection hashes, and keep

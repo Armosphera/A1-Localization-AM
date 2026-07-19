@@ -14,8 +14,9 @@ import re
 import stat
 import struct
 import subprocess
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -23,7 +24,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from .canonical import canonical_json, digest
 from .contract import MirrorContract
 from .errors import ContractError
-
+from .version import LINUX_CERTIFICATION_VERSION, __version__
 
 SHA256_RE = re.compile(r"(?:sha256:)?[0-9a-f]{64}\Z")
 MAX_JSON_BYTES = 128 * 1024
@@ -202,8 +203,8 @@ def load_linux_certification_lock(lock_path: Path, digest_path: Path) -> tuple[d
     if (
         type(payload["schema_version"]) is not int
         or payload["schema_version"] != 1
-        or payload["certification_version"] != "0.1.0"
-        or payload["connector_version"] != "0.1.0"
+        or payload["certification_version"] != LINUX_CERTIFICATION_VERSION
+        or payload["connector_version"] != __version__
         or payload["contract_sha256"] != MirrorContract.load().digest
         or payload["python_version"] != "3.12.11"
         or payload["python_packages"]

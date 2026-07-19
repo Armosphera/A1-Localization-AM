@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Added Armsoft mirror connector 0.2.0 signed online and hybrid acquisition
+  activation. Short-lived Ed25519 receipts now bind the exact customer source
+  profile, selection, schedule, immutable full-dataset inbox baseline, inbox
+  signing key, evidence set, connector/Linux locks, and A1 successor tuple.
+  Packaged schedulers fail closed in `ExecStartPre`; changed evidence, raw
+  pages, cursors, contracts, keys, or release identity invalidate activation.
+  This enables acquisition only: normalized finance publication, production
+  cursors, source-to-A1 reconciliation, source writes, and native Odoo
+  accounting remain disabled.
 - Recovered and hardened the Community Copilot legal-source acquisition path.
   ARLIS and SRC now use bounded one-document HTTPS capture with public-IP
   pinning, redirect revalidation, transient retry, immutable checksums, atomic

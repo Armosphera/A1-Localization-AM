@@ -52,7 +52,7 @@
     "online_api": {
       "label": "Armsoft online read-only API pull",
       "adapter_id": "armsoft_accountant9_rest_v1",
-      "availability": "implemented_synthetic_contract_candidate",
+      "availability": "implemented_signed_acquisition_candidate",
       "runtime": "a1_armsoft_mirror.AccountantApiClient",
       "source_access": "outbound_https_exact_method_path_allowlist",
       "credential_model": "dedicated_armsoft_user_credential_or_api_key_in_os_secret_store",
@@ -63,7 +63,7 @@
       "automatic_failover": false,
       "adapters": {
         "accountant9_rest_v1": {
-          "status": "synthetic_contract_candidate_requires_customer_entitlement_read_scope_mapping_and_reconciliation",
+          "status": "signed_acquisition_candidate_requires_customer_entitlement_read_scope_and_production_mapping_reconciliation",
           "authentication": "api_key_created_by_admin_and_bound_to_dedicated_user",
           "read_policy": "exact_method_and_path_allowlist_including_read_only_post_reports",
           "base_url": "https://api.armsoft.am/accountant",
@@ -80,7 +80,7 @@
     "hybrid": {
       "label": "Online API plus database or export control snapshot",
       "adapter_id": "armsoft_hybrid_control_v1",
-      "availability": "implemented_control_gate_candidate",
+      "availability": "implemented_signed_acquisition_control_candidate",
       "runtime": "a1_armsoft_mirror.compare_hybrid_controls",
       "source_access": "online_api_primary_with_separately_certified_control_source",
       "credential_model": "separate_least_privilege_secret_per_adapter",

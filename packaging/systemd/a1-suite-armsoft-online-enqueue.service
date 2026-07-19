@@ -11,6 +11,7 @@ WorkingDirectory=/opt/a1-suite/current
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=PYTHONPATH=/opt/a1-suite/current/connectors/a1_armsoft_mirror
 EnvironmentFile=/etc/a1-suite/armsoft-online.env
+ExecStartPre=/usr/bin/python3 scripts/armsoft_online_activation.py validate --profile ${A1_ARMSOFT_ONLINE_PROFILE} --selection ${A1_ARMSOFT_SOURCE_SELECTION_FILE} --schedule ${A1_ARMSOFT_ONLINE_SCHEDULE} --state ${A1_ARMSOFT_ONLINE_STATE_DB} --inbox ${A1_ARMSOFT_ONLINE_INBOX} --inbox-public-key ${A1_ARMSOFT_ONLINE_SIGNING_PUBLIC_KEY} --evidence-dir ${A1_ARMSOFT_ONLINE_ACTIVATION_EVIDENCE_DIR} --receipt ${A1_ARMSOFT_ONLINE_ACTIVATION_RECEIPT} --public-key ${A1_ARMSOFT_ONLINE_ACTIVATION_PUBLIC_KEY} --extracted-source
 ExecStart=/usr/bin/python3 -m a1_armsoft_mirror --online-enqueue-daily
 StateDirectory=a1-suite-armsoft-online
 StateDirectoryMode=0700

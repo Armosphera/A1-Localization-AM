@@ -80,7 +80,7 @@ FORBIDDEN_MODELS = {
     "stock.quant",
     "stock.valuation.layer",
 }
-EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "ac492c8193bd2cf59be09888f1c5a5ee64581feae3286f6e2458358f63c8d3e0"
+EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "08dc4804cdefce6cf350664bca0dad9c92ee3f90fb32440f975308416431351d"
 
 
 def _read(path: Path) -> str:
@@ -199,6 +199,7 @@ def validate() -> list[str]:
         service = development_lock.get("service", {})
         addon = development_lock.get("addon", {})
         activation = development_lock.get("activation_gates", {})
+        online_activation = development_lock.get("online_activation_gates", {})
         if boundary != {
             "base_tag": "v1.0.0",
             "base_graph_changed": False,
@@ -208,7 +209,7 @@ def validate() -> list[str]:
         }:
             problems.append("development lock weakens the signed v1.0.0 boundary")
         if (
-            connector.get("version") != "0.1.0"
+            connector.get("version") != "0.2.0"
             or connector.get("contract_sha256") != contract.digest
             or connector.get("imported_tables") != 17
             or connector.get("known_table_dispositions") != 84
@@ -291,6 +292,13 @@ def validate() -> list[str]:
                 "scheduler_runtime": "a1_armsoft_mirror.enqueue_daily_online_from_env",
                 "scheduler_enabled_by_default": False,
                 "scheduler_activation_marker_required": True,
+                "scheduler_signed_activation_required": True,
+                "scheduler_activation_runtime": "a1_armsoft_mirror.online_activation",
+                "scheduler_activation_receipt_scope": "signed_inbox_acquisition_only",
+                "scheduler_activation_cli": "scripts/armsoft_online_activation.py",
+                "scheduler_activation_binds_inbox_public_key": True,
+                "scheduler_activation_verifies_immutable_inbox": True,
+                "packaged_execstartpre_validation": True,
                 "scheduler_acquisition_only": True,
                 "scheduler_secret_free_enqueue": True,
                 "scheduler_worker_secret_isolated": True,
@@ -299,6 +307,8 @@ def validate() -> list[str]:
                 "live_customer_tested": False,
                 "cursor_repository_present": False,
                 "mirror_projection_present": False,
+                "production_readiness_report_present": True,
+                "production_activation_supported": False,
             }:
                 problems.append("Armsoft online API development lock identity is invalid")
         if connector.get("hybrid_candidate") != {
@@ -365,6 +375,27 @@ def validate() -> list[str]:
         }
         if activation != expected_activation:
             problems.append("Armsoft activation gate contract is invalid")
+        expected_online_activation = {
+            "receipt_scope": "signed_inbox_acquisition_only",
+            "signature_algorithm": "Ed25519",
+            "exact_customer_product_edition_version_build": "required",
+            "licensed_online_interface": "required",
+            "read_only_principal": "required",
+            "production_h5": "required",
+            "owner_only_secret_store": "required",
+            "full_signed_inbox_baseline": "required",
+            "native_linux_runtime": "required",
+            "owner_activation": "required",
+            "hybrid_independent_control": "required_for_hybrid",
+            "exact_mapping_for_production": "unresolved",
+            "source_to_a1_reconciliation_for_production": "unresolved",
+            "production_cursor": "absent",
+            "normalized_mirror_projection": "absent",
+            "native_odoo_accounting_writes": False,
+            "production_publication_enabled": False,
+        }
+        if online_activation != expected_online_activation:
+            problems.append("Armsoft online activation gate contract is invalid")
 
     try:
         manifest = ast.literal_eval(_read(ADDON / "__manifest__.py"))
