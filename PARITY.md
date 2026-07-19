@@ -19,6 +19,6 @@ The exact graph contains 129 modules: 20 A1, 14 default OCA, and 95 Odoo Communi
 | Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |
 | Marketplace apps | Certified discovery baseline: 4 popular free OCA modules are exact-pin-bound (2 default, 2 optional); 21 reviewed candidates are explicitly rejected. Popularity never auto-admits code. |
 | Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has verified source-neutral staging but remains pending exact journal/line linkage, mirror reconciliation, scheduling, and per-customer certification. |
-| Bank cash-flow connectivity | Signed append-only projection and provider-off Linux amd64/arm64 packaging pass; every live bank/customer tuple remains contract, sandbox, secret-store, reconciliation, and activation gated. |
+| Bank cash-flow connectivity | Signed append-only projection, fail-closed customer/provider activation certifier, and provider-off Linux amd64/arm64 packaging pass; no production receipt exists and every live bank/customer tuple remains contract, sandbox, launcher, secret-store, reconciliation, and activation gated. |
 
 The current expanded profile is **SIGNED CANDIDATE / PRODUCTION HOLD** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.
