@@ -65,6 +65,10 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["coa_h3_pre_review"]["accountant_workbook_ready"] is True
     assert state["coa_h3_pre_review"]["promotion_authorized"] is False
     assert state["coa_h3_pre_review"]["unsigned_workbook_is_h3_approval"] is False
+    assert state["coa_h3_completion"]["status"] == "PASS_H3_COMPLETE"
+    assert state["coa_h3_completion"]["approved_row_count"] == 961
+    assert state["coa_h3_completion"]["pending_row_count"] == 0
+    assert state["coa_h3_completion"]["native_odoo_accounting_authorized"] is False
     assert state["current_status"] == ("READY FOR PROMOTION REVIEW" if state["signed_tuple_valid"] else "HOLD")
 
 
@@ -86,10 +90,11 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "4,544" in joined
     assert "6,662" in joined
     assert "pending is zero" in joined
-    assert "PRE-REVIEW READY / H3 HOLD" in joined
-    assert "961 pending H3 decisions" in joined
+    assert "PASS / H3 COMPLETE" in joined
+    assert "961 reviewed rows" in joined
+    assert "961 pending H3 decisions" not in joined
     assert "P0/P1/P2/P3 tiers of 21/76/661/203" in joined
-    assert "accountant workbook is ready" in joined.lower()
+    assert "review coverage retained" in joined.lower()
     assert "127 modules" not in joined
     assert "31,489" not in joined
     assert "11,619" not in joined

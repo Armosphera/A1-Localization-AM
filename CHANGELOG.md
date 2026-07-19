@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Promoted the complete 961-row ARLIS N 39-Ն chart into the immutable A1 reference seed through owner-authorized, row-level H3 decisions, schema-v2 signoff, fail-closed upgrade migration, and hash-only public completion evidence; native Odoo accounting remains disabled.
 - Added an optional Armenian-first voice assistant and receptionist control
   plane for Armenian, Russian, English, and Arabic. It provides sticky language
   switching, exact-playback interruption, confirmed and idempotent allowlisted

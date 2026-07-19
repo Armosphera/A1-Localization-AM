@@ -1,7 +1,7 @@
 {
     'name': 'A1 Armenia Official COA Reference',
     'summary': 'Reference Armenian chart of accounts and source-system mappings.',
-    'version': '19.0.1.3.0',
+    'version': '19.0.1.4.0',
     'category': 'A1 Suite',
     'author': 'A1 Suite',
     'website': 'https://example.local/a1-suite',

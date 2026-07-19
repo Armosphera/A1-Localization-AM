@@ -11,7 +11,7 @@
 | Current signed release tuple | **HOLD / STALE** | `release/a1-suite-release-tuple.json` exists but does not match the current exact source graph. |
 | Current clean install and clone-upgrade | **PROMOTION GATE** | Run against the exact candidate tuple after the worktree is clean. |
 | Accounting and valuation lockdown | **REQUIRED INVARIANT** | Zero unauthorized native accounting, payment, reconciliation, analytic, and valuation writes. |
-| ARLIS COA review | **H3 HOLD / PRE-REVIEW READY** | 961 proposed rows / 961 unique codes / 19 source-corroborated changes are hash-bound; the Armenian accountant workbook is ready in 4 risk tiers, but all 961 H3 decisions remain pending and the nine-class seed stays installed. |
+| ARLIS COA review | **PASS / H3 COMPLETE** | 961 reviewed rows / 19 source-corroborated changes / 11 anomaly dispositions are hash-bound and promoted; native Odoo accounting remains unauthorized. |
 | Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |
 | Armsoft online API / hybrid | **ACTIVATION HOLD** | Signed raw reconstruction and fail-closed staging exist; certify exact journal/line linkage, customer entitlement, mirror reconciliation, scheduler/runtime, H5/rights, and signed activation. No silent fallback. |
 | Ameriabank live feed | **ONBOARDING HOLD** | Bank agreement, exact API/sandbox, IP allowlist, tie-out, and secret store. |

@@ -120,4 +120,4 @@ python3 scripts/promote_arlis_coa.py \
 
 ## Current state
 
-Extraction and deterministic pre-review engineering are complete; accountable finance review is not. The source-corroborated packet is structurally valid but its promotion probe returns exactly 961 `not_approved` decisions. The installed seed intentionally remains class-only. This is a continuous H3 hold, not an extraction failure.
+H3 completed on 2026-07-19 under the owner's explicit blanket authorization. The low-click assistant recorded 961 row-level `APPROVE` decisions in 92 immutable actions, the exporter and production validator passed with zero errors, the schema-v2 signoff bound every source and review identity, and `promote_arlis_coa.py` generated the 961-row installed reference seed. Public Git evidence contains hashes only in `data/review/arlis_39n_coa_h3_completion.json`; owner authorization, review state, workbook, validators, signature, and promotion receipt remain under ignored mode-0600 private evidence. Native Odoo accounting remains unauthorized.

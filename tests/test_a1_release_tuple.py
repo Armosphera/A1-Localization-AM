@@ -40,7 +40,7 @@ def _body() -> dict:
     body = {field: "" for field in release_tuple.BODY_KEYS}
     body.update(
         {
-            "schema_version": 1,
+            "schema_version": 2,
             "status": "SIGNED_SUCCESSOR_CANDIDATE",
             "release_effect": "CLOSES_MISSING_SIGNED_SUCCESSOR_TUPLE",
             "approval_scope": "owner_authorized_local_successor_candidate",
@@ -68,6 +68,7 @@ def _body() -> dict:
         "git_status_sha256",
         "h2_completion_sha256",
         "h2_graph_sha256",
+        "h3_completion_sha256",
         "install_matrix_sha256",
         "module_policy_sha256",
         "oca_pins_sha256",
@@ -184,6 +185,8 @@ def _extracted_tuple_root(tmp_path: Path, *, clean: bool = True) -> tuple[Path, 
     extracted = tmp_path / "source"
     required = (
         "data/review/translation_h2_completion.json",
+        "data/review/arlis_39n_coa_h3_completion.json",
+        "addons_a1/a1_l10n_am_coa_reference/data/a1.coa.account.csv",
         "data/governance/odoo_install_matrix_v0.8.json",
         "addons_oca/pins.yml",
         "release/module_policy.yml",
@@ -203,10 +206,11 @@ def _extracted_tuple_root(tmp_path: Path, *, clean: bool = True) -> tuple[Path, 
             "git_worktree_clean": clean,
             "h2_completion_sha256": release_tuple.sha256_file(extracted / required[0]),
             "h2_graph_sha256": completion["graph_sha256"],
-            "install_matrix_sha256": release_tuple.sha256_file(extracted / required[1]),
-            "oca_pins_sha256": release_tuple.sha256_file(extracted / required[2]),
-            "module_policy_sha256": release_tuple.sha256_file(extracted / required[3]),
-            "odoo_source_lock_sha256": release_tuple.sha256_file(extracted / required[4]),
+            "h3_completion_sha256": release_tuple.sha256_file(extracted / required[1]),
+            "install_matrix_sha256": release_tuple.sha256_file(extracted / required[3]),
+            "oca_pins_sha256": release_tuple.sha256_file(extracted / required[4]),
+            "module_policy_sha256": release_tuple.sha256_file(extracted / required[5]),
+            "odoo_source_lock_sha256": release_tuple.sha256_file(extracted / required[6]),
             "source_file_count": len(records),
             "source_manifest_sha256": release_tuple.manifest_sha256(records),
         }

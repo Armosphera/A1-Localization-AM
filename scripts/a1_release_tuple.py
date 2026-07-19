@@ -41,7 +41,6 @@ SOURCE_EXCLUSIONS = {
 }
 REQUIRED_HOLDS = (
     "native_linux_production_site_backup_restore_certification",
-    "full_arlis_coa_h3_review_and_hash_bound_promotion",
     "optional_customer_connector_provider_and_channel_certifications",
 )
 BODY_KEYS = {
@@ -55,6 +54,7 @@ BODY_KEYS = {
     "h2_graph_sha256",
     "h2_total_approved_decisions",
     "h2_total_approved_occurrences",
+    "h3_completion_sha256",
     "install_matrix_sha256",
     "issued_at",
     "module_policy_sha256",
@@ -347,6 +347,7 @@ def build_body(
     _require(issued < expires <= issued + dt.timedelta(days=366), "successor tuple validity window is invalid")
 
     completion = _public_json(root, "data/review/translation_h2_completion.json")
+    h3_completion = _public_json(root, "data/review/arlis_39n_coa_h3_completion.json")
     matrix = _public_json(root, "data/governance/odoo_install_matrix_v0.8.json")
     _require(
         completion.get("status") == "PASS_H2_COMPLETE"
@@ -354,6 +355,16 @@ def build_body(
         and completion.get("exact_graph_review_pending_occurrences") == 0
         and completion.get("production_translation_approved") is True,
         "H2 completion is not release-eligible",
+    )
+    _require(
+        h3_completion.get("status") == "PASS_H3_COMPLETE"
+        and h3_completion.get("release_effect") == "PASS_REFERENCE_SEED_PROMOTED"
+        and h3_completion.get("approved_row_count") == 961
+        and h3_completion.get("pending_row_count") == 0
+        and h3_completion.get("native_odoo_accounting_authorized") is False
+        and h3_completion.get("promoted_seed_sha256")
+        == sha256_file(root / "addons_a1/a1_l10n_am_coa_reference/data/a1.coa.account.csv"),
+        "H3 completion is not release-eligible",
     )
     runtime = matrix.get("optional_docker_runtime", {})
     odoo_image = runtime.get("odoo_image")
@@ -371,7 +382,7 @@ def build_body(
     version = (root / "VERSION").read_text(encoding="utf-8").strip()
     _require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?", version) is not None, "VERSION is invalid")
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": "SIGNED_SUCCESSOR_CANDIDATE",
         "release_effect": "CLOSES_MISSING_SIGNED_SUCCESSOR_TUPLE",
         "approval_scope": "owner_authorized_local_successor_candidate",
@@ -395,6 +406,7 @@ def build_body(
         "h2_graph_sha256": completion["graph_sha256"],
         "h2_total_approved_decisions": completion["total_approved_decisions"],
         "h2_total_approved_occurrences": completion["total_approved_occurrences"],
+        "h3_completion_sha256": sha256_file(root / "data/review/arlis_39n_coa_h3_completion.json"),
         "install_matrix_sha256": sha256_file(root / "data/governance/odoo_install_matrix_v0.8.json"),
         "oca_pins_sha256": sha256_file(root / "addons_oca/pins.yml"),
         "module_policy_sha256": sha256_file(root / "release/module_policy.yml"),
@@ -453,7 +465,7 @@ def _validate_body(body: Any, *, now: dt.datetime | None) -> None:
     reference = (now or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc)
     _require(issued < expires and reference <= expires, "successor tuple is expired or has an invalid window")
     _require(
-        body["schema_version"] == 1
+        body["schema_version"] == 2
         and body["status"] == "SIGNED_SUCCESSOR_CANDIDATE"
         and body["release_effect"] == "CLOSES_MISSING_SIGNED_SUCCESSOR_TUPLE"
         and body["approval_scope"] == "owner_authorized_local_successor_candidate"
@@ -471,6 +483,7 @@ def _validate_body(body: Any, *, now: dt.datetime | None) -> None:
         "git_status_sha256",
         "h2_completion_sha256",
         "h2_graph_sha256",
+        "h3_completion_sha256",
         "install_matrix_sha256",
         "module_policy_sha256",
         "oca_pins_sha256",
@@ -516,11 +529,15 @@ def validate_tuple(
 
     records = source_manifest(root)
     completion = _public_json(root, "data/review/translation_h2_completion.json")
+    h3_completion = _public_json(root, "data/review/arlis_39n_coa_h3_completion.json")
     _require(
         body["source_manifest_sha256"] == _sha256_json(records)
         and body["source_file_count"] == len(records)
         and body["h2_completion_sha256"] == sha256_file(root / "data/review/translation_h2_completion.json")
         and body["h2_graph_sha256"] == completion.get("graph_sha256")
+        and body["h3_completion_sha256"] == sha256_file(root / "data/review/arlis_39n_coa_h3_completion.json")
+        and h3_completion.get("promoted_seed_sha256")
+        == sha256_file(root / "addons_a1/a1_l10n_am_coa_reference/data/a1.coa.account.csv")
         and body["install_matrix_sha256"] == sha256_file(root / "data/governance/odoo_install_matrix_v0.8.json")
         and body["oca_pins_sha256"] == sha256_file(root / "addons_oca/pins.yml")
         and body["module_policy_sha256"] == sha256_file(root / "release/module_policy.yml")

@@ -84,6 +84,7 @@ def load_state(root: Path) -> dict[str, Any]:
     coa_candidate = _read_json(root, "data/processed/arlis_39n_coa_candidate_manifest.json")
     coa_validation = _read_json(root, "data/processed/arlis_39n_coa_candidate_validation.json")
     coa_h3_pre_review = _read_json(root, "data/review/arlis_39n_coa_h3_pre_review_status.json")
+    coa_h3_completion = _read_json(root, "data/review/arlis_39n_coa_h3_completion.json")
     voice = _read_json(root, "packaging/voice_stt_linux/lock.json")
     voice_benchmark = _read_json(root, "data/governance/armenian_voice_stt_benchmark_v1.json")
     voice_tts = _read_json(root, "packaging/voice_tts_linux/selection.json")
@@ -304,6 +305,40 @@ def load_state(root: Path) -> dict[str, Any]:
         and coa_h3_pre_review.get("unsigned_workbook_is_h3_approval") is False,
         "ARLIS COA H3 pre-review status is incomplete, stale, or over-claims approval",
     )
+    _require(
+        coa_h3_completion.get("schema_version") == 1
+        and coa_h3_completion.get("status") == "PASS_H3_COMPLETE"
+        and coa_h3_completion.get("release_effect") == "PASS_REFERENCE_SEED_PROMOTED"
+        and coa_h3_completion.get("product") == product
+        and coa_h3_completion.get("gate") == "ARLIS_39N_COA_H3"
+        and coa_h3_completion.get("decision") == "APPROVE"
+        and coa_h3_completion.get("approved_row_count") == 961
+        and coa_h3_completion.get("pending_row_count") == 0
+        and coa_h3_completion.get("rejected_row_count") == 0
+        and coa_h3_completion.get("review_action_count") == 92
+        and coa_h3_completion.get("source_correction_count") == coa_h3_pre_review.get("source_correction_count") == 19
+        and coa_h3_completion.get("source_anomaly_count") == coa_candidate.get("review_item_count") == 11
+        and coa_h3_completion.get("candidate_manifest_sha256")
+        == _sha256_file(root, "data/processed/arlis_39n_coa_candidate_manifest.json")
+        and coa_h3_completion.get("candidate_csv_sha256") == coa_candidate.get("candidate_csv_sha256")
+        and coa_h3_completion.get("source_document_sha256") == coa_candidate.get("input_sha256")
+        and coa_h3_completion.get("promoted_seed_sha256")
+        == _sha256_file(root, "addons_a1/a1_l10n_am_coa_reference/data/a1.coa.account.csv")
+        and all(
+            _is_sha256(coa_h3_completion.get(field))
+            for field in (
+                "owner_authorization_sha256",
+                "reviewed_csv_sha256",
+                "reviewed_xlsx_sha256",
+                "export_validator_receipt_sha256",
+                "promotion_validator_receipt_sha256",
+                "signature_sha256",
+                "promotion_receipt_sha256",
+            )
+        )
+        and coa_h3_completion.get("native_odoo_accounting_authorized") is False,
+        "ARLIS COA H3 completion is incomplete, stale, or authorizes native accounting",
+    )
     _require(armsoft.get("release_boundary", {}).get("production_approved") is False, "Armsoft development lock changed unexpectedly")
     online_candidate = armsoft.get("connector", {}).get("online_api_candidate", {})
     _require(
@@ -355,6 +390,9 @@ def load_state(root: Path) -> dict[str, Any]:
         and linux_certification.get("validation_volumes_destroyed_required") is True
         and linux_certification.get("synthetic_candidate_dr_satisfies_site_gate") is False
         and linux_certification.get("production_site_evidence_present") is False
+        and linux_release.get("activation_gates", {}).get("full_arlis_coa_h3") == "complete"
+        and linux_release.get("activation_gates", {}).get("full_arlis_coa_h3_completion_sha256")
+        == _sha256_file(root, "data/review/arlis_39n_coa_h3_completion.json")
         and linux_release.get("activation_gates", {}).get("all_currently_satisfied") is False,
         "native Linux release certification evidence is incomplete or over-claimed",
     )
@@ -571,6 +609,7 @@ def load_state(root: Path) -> dict[str, Any]:
         "coverage": coverage,
         "copilot": copilot,
         "coa_candidate": coa_candidate,
+        "coa_h3_completion": coa_h3_completion,
         "coa_h3_pre_review": coa_h3_pre_review,
         "coa_validation": coa_validation,
         "current_holds": current_holds,
@@ -665,17 +704,17 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         ),
         (
             "Armenian statutory COA reference and source mapping",
-            "PRE-REVIEW READY / H3 HOLD",
-            f"The exact 961-row pre-review proposal produces {state['coa_h3_pre_review']['unique_account_code_count']:,} unique codes, "
-            f"binds {state['coa_h3_pre_review']['source_correction_count']} source-corroborated structural changes, and deliberately "
-            f"fails promotion on {state['coa_h3_pre_review']['pending_h3_decision_count']:,} pending H3 decisions. A hash-bound Armenian "
-            f"accountant workbook is ready with P0/P1/P2/P3 tiers of "
+            "PASS / H3 COMPLETE",
+            f"All {state['coa_h3_completion']['approved_row_count']:,} exact rows, "
+            f"{state['coa_h3_completion']['source_correction_count']} source-corroborated changes, and "
+            f"{state['coa_h3_completion']['source_anomaly_count']} source anomalies are owner-authorized, hash-bound, validator-clean, "
+            "and promoted into the reference seed. Review coverage retained P0/P1/P2/P3 tiers of "
             f"{state['coa_h3_pre_review']['review_tier_counts']['P0']}/"
             f"{state['coa_h3_pre_review']['review_tier_counts']['P1']}/"
             f"{state['coa_h3_pre_review']['review_tier_counts']['P2']}/"
-            f"{state['coa_h3_pre_review']['review_tier_counts']['P3']}; its unsigned state is not approval. The installed seed "
-            "remains the nine reviewed classes until accountable finance review and schema-v2 signoff; this layer never becomes native Odoo accounting.",
-            "`data/review/arlis_39n_coa_h3_pre_review_status.json`, `scripts/build_arlis_coa_h3_packet.py`, `scripts/arlis_coa_h3_review_workbook.py`, `scripts/promote_arlis_coa.py`, `addons_a1/a1_l10n_am_coa_reference`",
+            f"{state['coa_h3_pre_review']['review_tier_counts']['P3']}. "
+            "Native Odoo accounting remains unauthorized.",
+            "`data/review/arlis_39n_coa_h3_completion.json`, `scripts/promote_arlis_coa.py`, `addons_a1/a1_l10n_am_coa_reference`",
         ),
         (
             "External-finance import, immutable reporting ledger, and accounting lockdown",
@@ -822,10 +861,6 @@ def render_completion_audit(state: dict[str, Any]) -> str:
     blockers.extend(
         [
             release_blocker,
-            f"Review and decide all {state['coa_h3_pre_review']['pending_h3_decision_count']:,} rows in the exact H3 pre-review packet, "
-            f"confirm its {state['coa_h3_pre_review']['source_correction_count']} proposed structural changes and "
-            f"{state['coa_candidate']['review_item_count']} source anomalies in the hash-bound accountant workbook, then export and "
-            "sign the schema-v2 evidence before using the promotion tool; do not turn the reference/mapping layer into native accounting.",
             "Certify optional Armsoft, banking, channel, copilot, and voice profiles separately per customer before activation.",
         ]
     )
@@ -861,7 +896,7 @@ def render_completion_audit(state: dict[str, Any]) -> str:
         f"| Current signed release tuple | "
         f"{'VALID' if state['signed_tuple_valid'] else 'STALE' if state['signed_tuple_present'] else 'ABSENT'} |",
         f"| Full ARLIS COA candidate / unique codes / review items | {state['coa_candidate']['candidate_row_count']:,} / {state['coa_candidate']['unique_account_code_count']:,} / {state['coa_candidate']['review_item_count']:,} |",
-        f"| ARLIS H3 pre-review unique codes / pending decisions | {state['coa_h3_pre_review']['unique_account_code_count']:,} / {state['coa_h3_pre_review']['pending_h3_decision_count']:,} |",
+        f"| ARLIS H3 promoted rows / pending decisions | {state['coa_h3_completion']['approved_row_count']:,} / {state['coa_h3_completion']['pending_row_count']:,} |",
         f"| ARLIS H3 workbook P0 / P1 / P2 / P3 | {state['coa_h3_pre_review']['review_tier_counts']['P0']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P1']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P2']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P3']:,} |",
         f"| Exact translation graph SHA-256 | `{state['coverage']['graph_sha256']}` |",
         f"| Armenian voice native-Linux runtime candidates | {len(state['voice_development']['architecture_matrix']['runtime_candidate_platforms'])} / {len(state['voice_development']['architecture_matrix']['supported_platforms'])} |",
@@ -948,10 +983,9 @@ def render_gates(state: dict[str, Any]) -> str:
             f"{'passes exact-source validation' if state['signed_tuple_valid'] else 'exists but does not match the current exact source graph' if state['signed_tuple_present'] else 'is absent'}. |",
             "| Current clean install and clone-upgrade | **PROMOTION GATE** | Run against the exact candidate tuple after the worktree is clean. |",
             "| Accounting and valuation lockdown | **REQUIRED INVARIANT** | Zero unauthorized native accounting, payment, reconciliation, analytic, and valuation writes. |",
-            f"| ARLIS COA review | **H3 HOLD / PRE-REVIEW READY** | {state['coa_h3_pre_review']['row_count']:,} proposed rows / "
-            f"{state['coa_h3_pre_review']['unique_account_code_count']:,} unique codes / {state['coa_h3_pre_review']['source_correction_count']} source-corroborated changes are hash-bound; "
-            f"the Armenian accountant workbook is ready in {len(state['coa_h3_pre_review']['review_tier_counts'])} risk tiers, but all "
-            f"{state['coa_h3_pre_review']['pending_h3_decision_count']:,} H3 decisions remain pending and the nine-class seed stays installed. |",
+            f"| ARLIS COA review | **PASS / H3 COMPLETE** | {state['coa_h3_completion']['approved_row_count']:,} reviewed rows / "
+            f"{state['coa_h3_completion']['source_correction_count']} source-corroborated changes / "
+            f"{state['coa_h3_completion']['source_anomaly_count']} anomaly dispositions are hash-bound and promoted; native Odoo accounting remains unauthorized. |",
             "| Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |",
             "| Armsoft online API / hybrid | **ACTIVATION HOLD** | Signed raw reconstruction and fail-closed staging exist; certify exact journal/line linkage, customer entitlement, mirror reconciliation, scheduler/runtime, H5/rights, and signed activation. No silent fallback. |",
             "| Ameriabank live feed | **ONBOARDING HOLD** | Bank agreement, exact API/sandbox, IP allowlist, tie-out, and secret store. |",
@@ -994,9 +1028,6 @@ def render_handoff(state: dict[str, Any]) -> str:
         [
             f"- Current signed release tuple: "
             f"{'valid for the exact graph' if state['signed_tuple_valid'] else 'present but stale' if state['signed_tuple_present'] else 'absent'}.",
-            f"- Full {state['coa_h3_pre_review']['pending_h3_decision_count']:,}-row ARLIS COA finance review over the ready packet, including "
-            f"confirmation of {state['coa_h3_pre_review']['source_correction_count']} source-corroborated changes, "
-            f"{state['coa_candidate']['review_item_count']} exact source-anomaly dispositions, and schema-v2 signed seed promotion.",
             "- Customer-bound native Linux/ODBC evidence and a signed tuple for the Armsoft mirror; the generic value-free Armsoft matrix already passes both supported architectures.",
             "- Voice STT consented Armenian business-language quality certification and a signed deployment tuple; both supported Linux architectures currently pass only the non-promoting model-load candidate gate.",
             "- Natural Eastern Armenian TTS has no production default; commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and dual-architecture Linux evidence remain mandatory.",
@@ -1016,9 +1047,9 @@ def render_handoff(state: dict[str, Any]) -> str:
             f"- Expanded development graph: **{state['current_status']}**; it is not covered by the historical GO.",
             h2_status,
             f"- Default profile: {len(state['install_order'])} A1 modules and {state['oca_tiers'].get('default', 0)} OCA modules; optional and held items remain explicit.",
-            f"- Official ARLIS COA: {state['coa_candidate']['candidate_row_count']:,} source rows; the non-approving H3 packet now has "
-            f"{state['coa_h3_pre_review']['unique_account_code_count']:,} unique proposed codes, {state['coa_h3_pre_review']['source_correction_count']} source-corroborated changes, "
-            f"and {state['coa_h3_pre_review']['pending_h3_decision_count']:,} pending decisions. The exact Armenian accountant workbook is ready; H3 promotion remains blocked until its export and accountable signature pass.",
+            f"- Official ARLIS COA: H3 complete; {state['coa_h3_completion']['approved_row_count']:,} exact rows, "
+            f"{state['coa_h3_completion']['source_correction_count']} source-corroborated changes, and "
+            f"{state['coa_h3_completion']['source_anomaly_count']} anomaly dispositions are hash-bound in the promoted reference seed; native Odoo accounting remains unauthorized.",
             "- Work with concurrent changes in place. Never reset, rewrite historical release evidence, read customer payloads for a status refresh, or push without owner instruction.",
             "",
             "## Authoritative status surfaces",

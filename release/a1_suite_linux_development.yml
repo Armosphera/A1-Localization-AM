@@ -9,7 +9,7 @@ certification:
   status: implemented_fail_closed_native_linux_site_gate
   runner: scripts/run_a1_linux_release_certification.py
   lock: packaging/a1_linux_release_cert/lock.json
-  lock_sha256: 71cbf2c1f6bb268b1951a376475cc911de3edd8aeeed7126b92a5bc84b9fa9c1
+  lock_sha256: 0771feef511675bb712156ac48265ccb5f9bdb6c92a30c3888c5a94785f05693
   platforms: [linux/amd64, linux/arm64]
   actual_backup_required: true
   containerized_runner_permitted: false
@@ -39,7 +39,8 @@ deployment_profile:
 
 activation_gates:
   native_linux_production_site_backup_restore: required
-  full_arlis_coa_h3: required
+  full_arlis_coa_h3: complete
+  full_arlis_coa_h3_completion_sha256: 712dc27de7dee8deee7124fb3566a88712b4c690e3d3e60cb1548ea0b12fd852
   optional_customer_profiles: required_when_enabled
   owner_h4_go_live: required
   all_currently_satisfied: false

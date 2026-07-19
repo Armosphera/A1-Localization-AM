@@ -30,7 +30,7 @@
 | Armenian H2 repeated decisions saved | 2,532 |
 | Current signed release tuple | STALE |
 | Full ARLIS COA candidate / unique codes / review items | 961 / 959 / 11 |
-| ARLIS H3 pre-review unique codes / pending decisions | 961 / 961 |
+| ARLIS H3 promoted rows / pending decisions | 961 / 0 |
 | ARLIS H3 workbook P0 / P1 / P2 / P3 | 21 / 76 / 661 / 203 |
 | Exact translation graph SHA-256 | `5dc45614d2260333a2ccc538de92b502576a082a4aba28711c5a876bf5e6c548` |
 | Armenian voice native-Linux runtime candidates | 2 / 2 |
@@ -43,7 +43,7 @@ Delivery state describes code and locked inputs. The production gate is independ
 |---|---|---|---|
 | Odoo Community 19 platform and default A1/OCA graph | **IMPLEMENTED** | The hardened digest-pinned on-prem profile passes its fail-closed lock. A clean install, clone-upgrade, and signed successor tuple are promotion-time gates. | `data/governance/odoo_install_matrix_v0.8.json`, `addons_oca/pins.yml`, `release/a1_suite_linux_development.yml`, `packaging/onprem/lock.json`, `packaging/a1_linux_release_cert/lock.json` |
 | Armenian UI and PDF localization | **PASS** | Exact owner-authorized H2 is complete: 9,504 decisions / 12,036 occurrences are applied; review pending is zero. | `i18n/coverage.json`, `data/review/translation_h2_completion.json`, `data/review/translation_h2_carryforward_manifest.json`, `scripts/apply_translation_h2_receipt.py` |
-| Armenian statutory COA reference and source mapping | **PRE-REVIEW READY / H3 HOLD** | The exact 961-row pre-review proposal produces 961 unique codes, binds 19 source-corroborated structural changes, and deliberately fails promotion on 961 pending H3 decisions. A hash-bound Armenian accountant workbook is ready with P0/P1/P2/P3 tiers of 21/76/661/203; its unsigned state is not approval. The installed seed remains the nine reviewed classes until accountable finance review and schema-v2 signoff; this layer never becomes native Odoo accounting. | `data/review/arlis_39n_coa_h3_pre_review_status.json`, `scripts/build_arlis_coa_h3_packet.py`, `scripts/arlis_coa_h3_review_workbook.py`, `scripts/promote_arlis_coa.py`, `addons_a1/a1_l10n_am_coa_reference` |
+| Armenian statutory COA reference and source mapping | **PASS / H3 COMPLETE** | All 961 exact rows, 19 source-corroborated changes, and 11 source anomalies are owner-authorized, hash-bound, validator-clean, and promoted into the reference seed. Review coverage retained P0/P1/P2/P3 tiers of 21/76/661/203. Native Odoo accounting remains unauthorized. | `data/review/arlis_39n_coa_h3_completion.json`, `scripts/promote_arlis_coa.py`, `addons_a1/a1_l10n_am_coa_reference` |
 | External-finance import, immutable reporting ledger, and accounting lockdown | **IMPLEMENTED** | Customer-source reconciliation and approval remain mandatory; native accounting and valuation writes stay blocked. | `addons_a1/a1_armsoft_import`, `addons_a1/a1_finance_reporting_readonly`, `addons_a1/a1_suite_accounting_lockdown` |
 | Budgeting, rolling forecast, variance analysis, RBAC, and owner approval | **IMPLEMENTED** | Customer policy, dimensions, and activation UAT are deployment gates. | `addons_a1/a1_suite_budgeting`, `docs/budgeting_cashflow_benchmark_and_contract.md` |
 | Dynamic cash flow and familiar workbook intake | **IMPLEMENTED FOR FILE INTAKE** | Live Ameriabank read-only API is HOLD for bank agreement, exact API contract, sandbox tie-out, IP allowlist, and secret-store evidence. | `addons_a1/a1_suite_dynamic_cashflow`, `docs/runbooks/ameriabank_readonly_onboarding.md` |
@@ -65,8 +65,7 @@ Delivery state describes code and locked inputs. The production gate is independ
 
 1. Replace the stale tuple and validate `release/a1-suite-release-tuple.json` against the exact successor source manifest and runtime tuple.
 2. Build a clean successor source bundle and re-run the clean Odoo install, clone-upgrade, accounting/valuation invariants, security, secrets, and restore/rollback gates for that exact bundle.
-3. Review and decide all 961 rows in the exact H3 pre-review packet, confirm its 19 proposed structural changes and 11 source anomalies in the hash-bound accountant workbook, then export and sign the schema-v2 evidence before using the promotion tool; do not turn the reference/mapping layer into native accounting.
-4. Certify optional Armsoft, banking, channel, copilot, and voice profiles separately per customer before activation.
+3. Certify optional Armsoft, banking, channel, copilot, and voice profiles separately per customer before activation.
 
 ## Evidence boundary
 
