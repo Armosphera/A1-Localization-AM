@@ -65,6 +65,10 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["bank"]["connector"]["normalized_projection_customer_enabled"] is False
     assert state["bank"]["application_plane"]["odoo_online_projection_present"] is True
     assert state["bank"]["application_plane"]["odoo_online_projection_enabled"] is False
+    assert state["bank"]["linux_certification"]["status"] == "pass_provider_off_native_linux_matrix"
+    assert state["bank"]["linux_certification"]["platforms"] == ["linux/amd64", "linux/arm64"]
+    assert state["bank"]["linux_certification"]["credential_material_loaded"] is False
+    assert state["bank"]["linux_certification"]["production_enabled"] is False
     assert state["bank"]["activation_gates"]["all_currently_satisfied"] is False
     assert state["voice_development"]["voice_stt"]["status"] == "pass_dual_arch_native_linux_runtime_candidates"
     assert state["voice_development"]["architecture_matrix"]["runtime_candidate_platforms"] == [
@@ -134,7 +138,7 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "4 popular free OCA modules" in joined
     assert "21 high-visibility candidates" in joined
     assert "Odoo Apps marketplace admission | **PASS**" in joined
-    assert "SIGNED PROJECTION PASS / ACTIVATION HOLD" in joined
+    assert "SIGNED PROJECTION + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD" in joined
     assert "reconciliation before cursor advance" in joined
     assert "No broad administrator account, silent fallback, or guessed nearest version" in joined
     assert "qualified electronic signature" in joined

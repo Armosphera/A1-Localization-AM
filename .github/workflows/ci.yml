@@ -35,6 +35,8 @@ jobs:
           make odoo-source-validate
       - name: Offline validation suite
         run: bash scripts/test.sh
+      - name: Provider-off bank Linux harness
+        run: make bank-linux-validate
       - name: Locked MCP tests and builds
         run: |
           for service in mcp/a1-legal-rag-mcp mcp/a1-legacy-erp-mcp; do

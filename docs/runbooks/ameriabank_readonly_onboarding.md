@@ -12,6 +12,13 @@ plane and a signed normalized Odoo projection intake are implemented in
 launcher, scheduler, and customer production activation remain disabled until
 the bank supplies the private contract and sandbox evidence.
 
+The generic provider-off bank connector now passes a pinned native-Linux
+`amd64`/`arm64` matrix. That matrix runs without network, credentials, provider
+configuration, mounts, ports, write capability, or customer data. It proves the
+portable connector package and hardened container controls, but it cannot
+replace the exact network-enabled launcher and provider tuple required for a
+real customer.
+
 Official public references:
 
 - https://online.ameriabank.am/InternetBank/Resources/Files/Help/hy-AM/AccountsList.htm
@@ -72,6 +79,9 @@ Connector 0.3.0 also provides:
   stale or ambiguous corrections, unsupported currencies, and locked plans;
 - value-free `validate-contract`, `sync-status`, and `export-projection`
   command output.
+- a hash-locked provider-off Linux certification harness for `linux/amd64` and
+  `linux/arm64`, with canonical owner-only evidence and explicit false claims
+  for credentials, network/provider use, source writes, and production.
 
 The full pipeline runs without MCP or any language model. No listener is
 opened, no payment operation exists, and no native Odoo accounting record is
@@ -142,7 +152,9 @@ It intentionally omits the private contract values.
 5. Prove partial failure and retry do not advance the cursor or publish rows.
 6. Export a signed normalized projection and reconcile its Odoo account,
    transaction, correction, quarantine, and cash-flow totals to the sandbox.
-7. Build and sign native Linux `amd64` and `arm64` launcher tuples.
+7. Starting from the passing provider-off Linux matrix, build and sign the
+   exact network-enabled `amd64` and `arm64` launcher tuples bound to the bank
+   contract, GET allowlist, egress policy, and secret-store receipt.
 8. Perform H5/privacy review and owner approval for the customer profile.
 9. Issue a separate production receipt. Only that receipt may permit the local
    scheduler to load the secret reference and run the GET-only connector.
@@ -159,3 +171,18 @@ pasted into chat or entered into Odoo.
 
 Payments, transfers, beneficiaries, refunds, approvals, and all other bank
 writes remain excluded from A1 Suite.
+
+## Provider-Off Linux Verification
+
+```bash
+make bank-linux-validate
+install -d -m 0700 /tmp/a1-bank-linux-evidence
+make bank-linux-certify \
+  BANK_LINUX_EVIDENCE=/tmp/a1-bank-linux-evidence/matrix-receipt.json
+```
+
+The certification command must receive a new path in an owner-only directory.
+It builds and runs both locked architectures with `--network none`, a read-only
+root, UID/GID 10001, dropped capabilities, no mounts, no ports, and bounded
+resources. Never pass a credential, provider profile, endpoint, account file,
+or customer payload to this harness.

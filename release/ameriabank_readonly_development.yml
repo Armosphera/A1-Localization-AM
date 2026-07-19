@@ -15,7 +15,7 @@ connector:
   license: LGPL-3.0-only
   status: sandbox_data_plane_signed_projection_implemented
   provider_family: ameria_business_api_bank_supplied_contract
-  connector_tree_sha256: 6604eb2825f5d6c09070449cab94817f464d3158d5585d1d5f746aee95cc18ea
+  connector_tree_sha256: e3828f11200b665bb918646710c617693651b2bb80302904b807dee728597827
   request_method_allowlist: [GET]
   inherited_proxy_disabled: true
   redirects_disabled: true
@@ -46,6 +46,22 @@ connector:
   native_odoo_accounting_writes: false
   mcp_or_model_required: false
 
+linux_certification:
+  status: pass_provider_off_native_linux_matrix
+  lock: packaging/bank_linux_cert/lock.json
+  lock_sha256: 78c5218985bcf13f0bc367a873eeda15d45c291dabc45fafec2ae03c7567d8a8
+  connector_tree_sha256: 7598f3f02c2cd15d9525fbd494f49ca26e240e2ea6abc3489c3b78afcc75a8f4
+  matrix_receipt_sha256: efcdd0d2c567a37aca4fdef1c7537fb68234630c27a1abe65975bf7d21d8449d
+  platforms: [linux/amd64, linux/arm64]
+  generic_provider_off_evidence_present: true
+  credential_material_loaded: false
+  network_operation_attempted: false
+  provider_operation_attempted: false
+  source_write_capability_present: false
+  private_data_emitted: false
+  provider_tuple_signed: false
+  production_enabled: false
+
 application_plane:
   odoo_file_intake_present: true
   odoo_online_projection_present: true
@@ -60,8 +76,9 @@ activation_gates:
   written_read_only_confirmation: required
   approved_egress_ip_allowlist: required
   secret_store_receipt: required
-  signed_linux_amd64_launcher: required
-  signed_linux_arm64_launcher: required
+  generic_provider_off_linux_matrix: satisfied
+  network_enabled_provider_launcher_linux_amd64: required
+  network_enabled_provider_launcher_linux_arm64: required
   customer_h5_and_retention_policy: required
   customer_reconciliation: required
   signed_provider_tuple: required

@@ -130,6 +130,7 @@ def load_state(root: Path) -> dict[str, Any]:
     armsoft = _read_yaml(root, "release/armsoft_mirror_development.yml")
     copilot = _read_yaml(root, "release/copilot_gateway_development.yml")
     bank = _read_yaml(root, "release/ameriabank_readonly_development.yml")
+    bank_linux_lock = _read_json(root, "packaging/bank_linux_cert/lock.json")
     linux_release = _read_yaml(root, "release/a1_suite_linux_development.yml")
     voice_development = _read_yaml(root, "release/voice_stt_development.yml")
     voice_receptionist_development = _read_yaml(root, "release/voice_receptionist_development.yml")
@@ -137,6 +138,7 @@ def load_state(root: Path) -> dict[str, Any]:
     _require(len(marketplace_validation) == 2, "marketplace admission validation did not complete")
 
     bank_connector = bank.get("connector", {})
+    bank_linux = bank.get("linux_certification", {})
     bank_application = bank.get("application_plane", {})
     bank_activation = bank.get("activation_gates", {})
     _require(
@@ -199,6 +201,32 @@ def load_state(root: Path) -> dict[str, Any]:
         "Ameriabank connector tree hash drifted",
     )
     _require(
+        bank_linux
+        == {
+            "status": "pass_provider_off_native_linux_matrix",
+            "lock": "packaging/bank_linux_cert/lock.json",
+            "lock_sha256": _sha256_file(root, "packaging/bank_linux_cert/lock.json"),
+            "connector_tree_sha256": bank_linux_lock.get("connector_tree_sha256"),
+            "matrix_receipt_sha256": bank_linux.get("matrix_receipt_sha256"),
+            "platforms": ["linux/amd64", "linux/arm64"],
+            "generic_provider_off_evidence_present": True,
+            "credential_material_loaded": False,
+            "network_operation_attempted": False,
+            "provider_operation_attempted": False,
+            "source_write_capability_present": False,
+            "private_data_emitted": False,
+            "provider_tuple_signed": False,
+            "production_enabled": False,
+        }
+        and isinstance(bank_linux.get("matrix_receipt_sha256"), str)
+        and len(bank_linux["matrix_receipt_sha256"]) == 64
+        and all(character in "0123456789abcdef" for character in bank_linux["matrix_receipt_sha256"])
+        and bank_linux_lock.get("expected_platforms") == ["linux/amd64", "linux/arm64"]
+        and bank_linux_lock.get("production_enabled") is False
+        and bank_linux_lock.get("provider_tuple_signed") is False,
+        "Ameriabank provider-off Linux matrix is stale or over-claimed",
+    )
+    _require(
         bank_application
         == {
             "odoo_file_intake_present": True,
@@ -207,6 +235,9 @@ def load_state(root: Path) -> dict[str, Any]:
             "reason": "signed_append_only_projection_certified_offline_live_provider_activation_blocked",
         }
         and bank_activation.get("production_scheduler") == "disabled"
+        and bank_activation.get("generic_provider_off_linux_matrix") == "satisfied"
+        and bank_activation.get("network_enabled_provider_launcher_linux_amd64") == "required"
+        and bank_activation.get("network_enabled_provider_launcher_linux_arm64") == "required"
         and bank_activation.get("all_currently_satisfied") is False,
         "Ameriabank application or activation boundary is over-claimed",
     )
@@ -948,7 +979,7 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         (
             "Dynamic cash flow and familiar workbook intake",
             "FILE AND SIGNED PROJECTION INTAKE IMPLEMENTED / LIVE API HOLD",
-            "The contract-locked GET-only connector preserves signed raw pages, immutable normalized versions, an overlap cursor, idempotency, retries, and reconciliation before cursor advance. Its canonical signed normalized bundle now enters an append-only Odoo cash-flow projection with deterministic quarantine and no native accounting writes. Live production activation remains HOLD for the exact bank contract, sandbox source-to-A1 tie-out, Linux launchers, IP allowlist, secret-store evidence, and customer reconciliation.",
+            "The contract-locked GET-only connector preserves signed raw pages, immutable normalized versions, an overlap cursor, idempotency, retries, and reconciliation before cursor advance. Its canonical signed normalized bundle enters an append-only Odoo cash-flow projection with deterministic quarantine and no native accounting writes. A provider-off native Linux amd64/arm64 matrix passes for the exact runtime tree. Live activation remains HOLD for the exact bank contract, sandbox source-to-A1 tie-out, network-enabled signed launchers, IP allowlist, secret-store evidence, customer reconciliation, and provider tuple.",
             "`addons_a1/a1_suite_dynamic_cashflow`, `connectors/a1_bank_readonly`, `release/ameriabank_readonly_development.yml`, `docs/runbooks/ameriabank_readonly_onboarding.md`",
         ),
         (
@@ -1183,6 +1214,7 @@ def render_parity(state: dict[str, Any]) -> str:
             "| Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |",
             f"| Marketplace apps | Certified discovery baseline: {state['marketplace']['summary']['admitted']} popular free OCA modules are exact-pin-bound ({state['marketplace']['summary']['admitted_default']} default, {state['marketplace']['summary']['admitted_optional']} optional); {state['marketplace']['summary']['rejected']} reviewed candidates are explicitly rejected. Popularity never auto-admits code. |",
             "| Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has verified source-neutral staging but remains pending exact journal/line linkage, mirror reconciliation, scheduling, and per-customer certification. |",
+            "| Bank cash-flow connectivity | Signed append-only projection and provider-off Linux amd64/arm64 packaging pass; every live bank/customer tuple remains contract, sandbox, secret-store, reconciliation, and activation gated. |",
             "",
             f"The current expanded profile is **{state['current_status']}** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.",
         ]
@@ -1231,7 +1263,7 @@ def render_gates(state: dict[str, Any]) -> str:
             f"{state['coa_h3_completion']['source_anomaly_count']} anomaly dispositions are hash-bound and promoted; native Odoo accounting remains unauthorized. |",
             "| Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |",
             "| Armsoft online API / hybrid | **ACTIVATION HOLD** | Signed raw reconstruction and fail-closed staging exist; certify exact journal/line linkage, customer entitlement, mirror reconciliation, scheduler/runtime, H5/rights, and signed activation. No silent fallback. |",
-            "| Ameriabank live feed | **SIGNED PROJECTION PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, and append-only Odoo cash-flow projection are implemented. Exact bank agreement/API/sandbox tie-out, Linux launchers, IP allowlist, customer tie-out, and secret store remain required. |",
+            "| Ameriabank live feed | **SIGNED PROJECTION + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, append-only Odoo cash-flow projection, and provider-off Linux amd64/arm64 packaging pass. Exact bank agreement/API/sandbox tie-out, network-enabled signed launchers, IP allowlist, customer tie-out, secret store, and provider tuple remain required. |",
             "| Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |",
             "| Community Copilot / legal RAG | **OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix passes; production corpus, evaluations, H2, customer policy, and signed provider tuple remain required. |",
             f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",
@@ -1276,7 +1308,8 @@ def render_handoff(state: dict[str, Any]) -> str:
             "- Voice STT consented Armenian business-language quality certification and a signed deployment tuple; both supported Linux architectures currently pass only the non-promoting model-load candidate gate.",
             "- Natural Eastern Armenian TTS has no production default; commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and dual-architecture Linux evidence remain mandatory.",
             "- Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.",
-            "- Ameriabank agreement/sandbox controls and Telegram/WhatsApp registration/activation evidence.",
+            "- Ameriabank agreement/sandbox, network-enabled launcher, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix already passes both architectures.",
+            "- Telegram/WhatsApp registration and per-customer activation evidence.",
             "- Community copilot production corpus, legal-answer evaluation, customer policy, and signed provider tuple; the generic model-off Linux matrix already passes both architectures.",
         ]
     )
@@ -1315,6 +1348,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             h2_verification,
             "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_arlis_coa_full_candidate.py tests/test_arlis_coa_h3_packet.py tests/test_arlis_coa_h3_review_workbook.py tests/test_coa_upgrade_migration.py tests/test_promote_arlis_coa.py",
             "python3 scripts/validate_copilot_linux.py",
+            "python3 scripts/validate_bank_linux.py",
             "python3 scripts/sync_a1_hy_catalogs.py",
             "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_current_completion_audit.py tests/test_product_identity.py tests/test_validate_translations.py",
             "make test",

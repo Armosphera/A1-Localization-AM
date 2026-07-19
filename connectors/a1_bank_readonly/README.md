@@ -8,6 +8,13 @@ owner-only SQLite cursor/read model, expiring run leases with attempt fencing,
 atomic signed raw-page bundles, immutable account and transaction versions, and
 source-control reconciliation.
 
+The exact connector runtime also passes a provider-off native-Linux matrix on
+`linux/amd64` and `linux/arm64`. The locked containers run non-root with a
+read-only root filesystem, no network, no ports or mounts, dropped
+capabilities, bounded memory/CPU/PIDs, no bank or credential environment, and
+an Ed25519 runtime self-test. This proves portable packaging only; it is not a
+live Ameriabank certification.
+
 The current Ameriabank Business API remains activation-blocked because its
 account-data endpoint, schema, authentication contract, and sandbox are
 bank-supplied rather than public. A1 never guesses those values and never uses
@@ -91,3 +98,15 @@ There is intentionally no generic live-sync CLI that accepts a token on the
 command line. The separately signed launcher must inject authentication headers
 from Docker secrets or systemd credentials after the real bank sandbox contract
 is certified. Production stays disabled until that evidence exists.
+
+Validate the provider-off Linux lock and its adversarial tests with:
+
+```bash
+make bank-linux-validate
+```
+
+An authorized release engineer can rebuild the dual-architecture evidence into
+a new owner-only path with `make bank-linux-certify BANK_LINUX_EVIDENCE=...`.
+The resulting receipt explicitly records that no credential was loaded, no
+network/provider operation was attempted, no write capability was present, and
+production/provider activation remained false.

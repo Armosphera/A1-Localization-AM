@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Added a pinned provider-off native-Linux certification matrix for the
+  read-only bank connector on `linux/amd64` and `linux/arm64`. The minimal
+  containers run non-root with no network, credentials, provider operation,
+  mounts, ports, source-write capability, or customer data, and produce a
+  canonical owner-only receipt. The generic matrix does not activate
+  Ameriabank: exact agreement/API/schema, sandbox tie-out, egress allowlist,
+  secret store, customer reconciliation, network-enabled launchers, and a
+  signed provider tuple remain mandatory.
 - Promoted the complete 961-row ARLIS N 39-Ն chart into the immutable A1 reference seed through owner-authorized, row-level H3 decisions, schema-v2 signoff, fail-closed upgrade migration, and hash-only public completion evidence; native Odoo accounting remains disabled.
 - Pinned Pipecat 1.5.0, self-hosted LiveKit Server 1.13.1, and the LiveKit
   Agents 1.6.6 evaluation alternative for the optional four-language voice
