@@ -734,6 +734,11 @@ def load_state(root: Path) -> dict[str, Any]:
 
 def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
     modes = state["source_modes"]["modes"]
+    voice_successor_gate = (
+        "The exact graph has a valid signed successor candidate."
+        if state["signed_tuple_valid"]
+        else "A fresh exact-graph signed successor tuple also remains required."
+    )
     if state["signed_tuple_valid"]:
         if "native_linux_production_site_backup_restore_certification" in state["signed_tuple_required_holds"]:
             platform_gate = (
@@ -877,7 +882,11 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         (
             "Armenian-first voice assistant and receptionist",
             "MODEL-OFF MEDIA MATRIX PASS / PROVIDERS DISABLED",
-            "The four-language deterministic control plane and exact Pipecat 1.5.0 plus self-hosted LiveKit 1.13.1 media candidate pass hardened model-off `linux/amd64` and `linux/arm64` certification. No model, provider, credentials, runtime network, mounts, ports, or direct tool authority were present. Natural Eastern Armenian TTS and business quality, live four-language latency and interruption, customer TLS/TURN/telephony, privacy terms, provider signature, and a fresh successor tuple remain required.",
+            "The four-language deterministic control plane and exact Pipecat 1.5.0 plus self-hosted LiveKit 1.13.1 "
+            "media candidate pass hardened model-off `linux/amd64` and `linux/arm64` certification. No model, "
+            "provider, credentials, runtime network, mounts, ports, or direct tool authority were present. "
+            f"{voice_successor_gate} Natural Eastern Armenian TTS and business quality, live four-language latency "
+            "and interruption, customer TLS/TURN/telephony, privacy terms, and provider signature remain required.",
             "`services/a1_voice_receptionist`, `release/voice_receptionist_development.yml`, `packaging/voice_receptionist_linux/lock.json`, `docs/future/VOICE_RECEPTIONIST_ARCHITECTURE_V0_3.md`",
         ),
         (
@@ -1052,6 +1061,17 @@ def render_gates(state: dict[str, Any]) -> str:
         else f"| Armenian linguistic H2 | **HOLD** | Exact packet generated: {h2['decision_count']:,} human decisions "
         f"cover {h2['occurrence_count']:,} uncovered occurrences after {h2['carryforward_covered_decisions']:,} exact signed decisions were carried forward; the owner-local resumable reviewer is ready, but unsigned automated QA is not approval. |"
     )
+    voice_gate = (
+        "Exact Pipecat 1.5.0 plus self-hosted LiveKit 1.13.1 model-off `linux/amd64` and `linux/arm64` "
+        "certification passes. "
+        + (
+            "The exact signed successor tuple is valid. "
+            if state["signed_tuple_valid"]
+            else "A fresh exact-graph signed successor tuple remains required. "
+        )
+        + "One Armenian-quality route, privacy/disclosure, telephony, four-language latency, and provider "
+        "certification remain required before activation."
+    )
     return "\n".join(
         [
             "# A1 Suite Gates",
@@ -1079,7 +1099,7 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Community Copilot / legal RAG | **OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix passes; production corpus, evaluations, H2, customer policy, and signed provider tuple remain required. |",
             f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",
             "| Armenian voice TTS | **HOLD / NO DEFAULT** | Natural Eastern Armenian commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 certification remain required. |",
-            "| Voice assistant / receptionist | **OPTIONAL HOLD** | Model-off orchestration and Odoo owner controls pass; certify LiveKit/Pipecat, one Armenian-quality route, privacy/disclosure, telephony, four-language latency, and a signed successor tuple before activation. |",
+            f"| Voice assistant / receptionist | **OPTIONAL HOLD** | {voice_gate} |",
             f"| Expanded successor release | **{state['current_status']}** | A new owner promotion decision may occur only after every applicable gate passes. |",
         ]
     ) + "\n"
