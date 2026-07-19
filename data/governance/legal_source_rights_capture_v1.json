@@ -1,0 +1,156 @@
+{
+  "as_of_date": "2026-07-19",
+  "evidence_id": "a1-legal-source-rights-evidence-v1",
+  "owner_authorization_sha256": "eaaa9257b9694e204a5cb7a6f4d455366418bbe4abc3f57622f45668f76cd46e",
+  "production_release_enabled": false,
+  "public_corpus_redistribution_enabled": false,
+  "schema_version": 1,
+  "sources": [
+    {
+      "allowed_hosts": [
+        "accountant.am",
+        "www.accountant.am"
+      ],
+      "body_promotion_permitted": false,
+      "capture_profile": "metadata_only",
+      "production_rights_status": "HOLD_NO_REUSE_LICENSE_FOUND_METADATA_ONLY",
+      "rights_basis_code": "NO_EXPLICIT_SOLD_CORPUS_REUSE_LICENSE_LOCATED",
+      "robots": {
+        "accepted_statuses": [
+          200,
+          404
+        ],
+        "allowed_content_types": [
+          "text/html",
+          "text/plain"
+        ],
+        "max_bytes": 65536,
+        "url": "https://www.accountant.am/robots.txt"
+      },
+      "runtime_source_key": "accountant-am",
+      "source_id": "accountant_am",
+      "terms": {
+        "accepted_statuses": [
+          200
+        ],
+        "allowed_content_types": [
+          "text/html",
+          "text/plain"
+        ],
+        "max_bytes": 1048576,
+        "url": "https://www.accountant.am/privacy-policy/"
+      },
+      "terms_snapshot_status": "CAPTURED_PRIVATE_HASH_BOUND_NO_REUSE_GRANT"
+    },
+    {
+      "allowed_hosts": [
+        "arlis.am",
+        "www.arlis.am"
+      ],
+      "body_promotion_permitted": false,
+      "capture_profile": "protected_official_content",
+      "production_rights_status": "HOLD_ALL_RIGHTS_RESERVED_NO_COMMERCIAL_REUSE_LICENSE",
+      "rights_basis_code": "PUBLIC_COPYRIGHT_NOTICE_NO_SOLD_CORPUS_LICENSE",
+      "robots": {
+        "accepted_statuses": [
+          200,
+          404
+        ],
+        "allowed_content_types": [
+          "text/html",
+          "text/plain"
+        ],
+        "max_bytes": 65536,
+        "url": "https://www.arlis.am/robots.txt"
+      },
+      "runtime_source_key": "arlis",
+      "source_id": "arlis_am",
+      "terms": {
+        "accepted_statuses": [
+          200
+        ],
+        "allowed_content_types": [
+          "text/html",
+          "text/plain"
+        ],
+        "max_bytes": 2097152,
+        "url": "https://www.arlis.am/"
+      },
+      "terms_snapshot_status": "CAPTURED_PRIVATE_HASH_BOUND_NO_REUSE_GRANT"
+    },
+    {
+      "allowed_hosts": [
+        "datalex.am",
+        "www.datalex.am"
+      ],
+      "body_promotion_permitted": false,
+      "capture_profile": "metadata_only",
+      "production_rights_status": "HOLD_NO_REUSE_LICENSE_FOUND_METADATA_ONLY",
+      "rights_basis_code": "NO_EXPLICIT_SOLD_CORPUS_REUSE_LICENSE_LOCATED",
+      "robots": {
+        "accepted_statuses": [
+          200,
+          404
+        ],
+        "allowed_content_types": [
+          "text/html",
+          "text/plain"
+        ],
+        "max_bytes": 65536,
+        "url": "https://datalex.am/robots.txt"
+      },
+      "runtime_source_key": "datalex",
+      "source_id": "datalex_am",
+      "terms": {
+        "accepted_statuses": [
+          200
+        ],
+        "allowed_content_types": [
+          "text/html",
+          "text/plain"
+        ],
+        "max_bytes": 1048576,
+        "url": "https://datalex.am/"
+      },
+      "terms_snapshot_status": "CAPTURED_PRIVATE_HASH_BOUND_NO_REUSE_GRANT"
+    },
+    {
+      "allowed_hosts": [
+        "petekamutner.am",
+        "src.am",
+        "www.petekamutner.am",
+        "www.src.am"
+      ],
+      "body_promotion_permitted": false,
+      "capture_profile": "protected_official_content",
+      "production_rights_status": "HOLD_ALL_RIGHTS_RESERVED_NO_COMMERCIAL_REUSE_LICENSE",
+      "rights_basis_code": "PUBLIC_COPYRIGHT_NOTICE_NO_SOLD_CORPUS_LICENSE",
+      "robots": {
+        "accepted_statuses": [
+          200,
+          404
+        ],
+        "allowed_content_types": [
+          "text/html",
+          "text/plain"
+        ],
+        "max_bytes": 65536,
+        "url": "https://www.src.am/robots.txt"
+      },
+      "runtime_source_key": "src-tax-customs",
+      "source_id": "petekamutner_am",
+      "terms": {
+        "accepted_statuses": [
+          200
+        ],
+        "allowed_content_types": [
+          "text/html",
+          "text/plain"
+        ],
+        "max_bytes": 2097152,
+        "url": "https://www.src.am/en/legal"
+      },
+      "terms_snapshot_status": "CAPTURED_PRIVATE_HASH_BOUND_NO_REUSE_GRANT"
+    }
+  ]
+}

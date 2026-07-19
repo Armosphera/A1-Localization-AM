@@ -65,6 +65,8 @@ def validate(root: Path = ROOT) -> list[str]:
     acquisition_authorization_path = root / "data/governance/legal_source_development_authorization.json"
     acquisition_policy_path = root / "data/governance/legal_source_development_policy.json"
     terms_registry_path = root / "data/governance/legal_source_terms_registry_v1.json"
+    rights_capture_spec_path = root / "data/governance/legal_source_rights_capture_v1.json"
+    rights_evidence_path = root / "data/governance/legal_source_rights_evidence_v1.json"
     manifest_path = root / "rag/fixtures/legal_corpus_v1/manifest.json"
     evaluation_path = root / "rag/evaluations/legal_retrieval_contract_v1.json"
     try:
@@ -110,20 +112,26 @@ def validate(root: Path = ROOT) -> list[str]:
         },
         "acquisition_contract": {
             "schema_version": 1,
-            "status": "pass_protected_foundation_only",
+            "status": "pass_protected_foundation_with_rights_evidence_hold",
             "authorization": "data/governance/legal_source_development_authorization.json",
             "authorization_sha256": hashlib.sha256(acquisition_authorization_path.read_bytes()).hexdigest(),
             "policy": "data/governance/legal_source_development_policy.json",
             "policy_sha256": hashlib.sha256(acquisition_policy_path.read_bytes()).hexdigest(),
             "terms_registry": "data/governance/legal_source_terms_registry_v1.json",
             "terms_registry_sha256": hashlib.sha256(terms_registry_path.read_bytes()).hexdigest(),
+            "rights_capture_spec": "data/governance/legal_source_rights_capture_v1.json",
+            "rights_capture_spec_sha256": hashlib.sha256(rights_capture_spec_path.read_bytes()).hexdigest(),
+            "rights_evidence": "data/governance/legal_source_rights_evidence_v1.json",
+            "rights_evidence_sha256": hashlib.sha256(rights_evidence_path.read_bytes()).hexdigest(),
             "protected_content_sources": ["arlis", "src-tax-customs"],
             "metadata_only_sources": ["datalex", "accountant-am"],
             "transient_retry_attempts": 3,
             "atomic_owner_only_storage": True,
             "source_body_may_enter_git": False,
             "metadata_only_body_persisted": False,
-            "source_specific_terms_complete": False,
+            "source_specific_terms_complete": True,
+            "commercial_corpus_rights_cleared": False,
+            "robots_grant_reuse_rights": False,
             "production_corpus_present": False,
             "production_enabled": False,
         },

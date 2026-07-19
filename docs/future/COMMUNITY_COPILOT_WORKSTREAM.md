@@ -25,7 +25,7 @@ no imitation of Enterprise source, no native Odoo accounting postings.
 | C1 | Immutable corpus/source policy contract | Implemented with a synthetic four-document fixture; production content HOLD. |
 | C2 | Deterministic authority, temporal, conflict and refusal engine | Implemented and regression-tested. |
 | C3 | Armenian legal/accounting retrieval evaluation harness | Five-case synthetic contract evaluation passes; full semantic evaluation HOLD. |
-| C4 | Reproducible ARLIS/SRC/DataLex/accountant.am acquisition | Protected acquisition foundation implemented; full production corpus and source-specific rights evidence remain HOLD. |
+| C4 | Reproducible ARLIS/SRC/DataLex/accountant.am acquisition | Protected acquisition foundation implemented. Dated source-specific terms and robots evidence captured; commercial corpus rights remain HOLD. |
 | C5 | Local Armenian model/embedding evaluation | Pending exact model, corpus, quality and license evidence. Retrieval remains model-independent. |
 | C6 | Customer policy and external channels | Pending per-customer Telegram/WhatsApp/voice registrations and privacy controls. |
 | C7 | Native-Linux provider release | Pending exact production corpus, provider matrix and separately signed tuple. |
@@ -53,6 +53,8 @@ retry transient failures within a fixed bound, reject unsafe redirects and
 destinations, and publish atomically into ignored owner-only storage.
 
 The acquisition code is production-shaped, but it is not production-cleared.
-The exact four-source terms/robots evidence, full Armenian corpus, content and
-legal review, evaluation thresholds, native-Linux provider evidence, and
-signed provider tuple remain required.
+The exact four-source terms/robots evidence is now privately captured and
+publicly hash-bound without page bodies. Full Armenian corpus rights, content
+and legal review, evaluation thresholds, native-Linux provider evidence, and a
+signed provider tuple remain required. Robots absence or allow-all rules have
+no production-rights effect.

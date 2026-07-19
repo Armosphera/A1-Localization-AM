@@ -433,6 +433,7 @@ copilot-source-validate:
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. \
 		$(PYTHON) -m pytest -q tests/test_legal_source_intake_policy.py \
 		tests/test_acquire_legal_source.py tests/test_acquire_legal_source_metadata.py \
+		tests/test_capture_legal_source_rights.py \
 		tests/test_extract_arlis_act.py tests/test_legal_corpus_snapshot.py \
 		tests/test_validate_legal_source_acquisition.py
 

@@ -8,7 +8,7 @@
     "authority": "A1 Suite owner and product owner",
     "evidence_type": "explicit_owner_instruction_in_active_codex_task",
     "cryptographic_signature_present": false,
-    "private_owner_receipt_sha256": "5e837274e3e89793e7a2aa91b7bb456db9066481c8c218936eb17acb99807745"
+    "private_owner_receipt_sha256": "eaaa9257b9694e204a5cb7a6f4d455366418bbe4abc3f57622f45668f76cd46e"
   },
   "decision": {
     "permission_email_response_required_before_development": false,

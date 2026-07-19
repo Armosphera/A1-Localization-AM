@@ -20,7 +20,9 @@ The exact machine contracts are:
 - `data/governance/legal_source_development_policy.json` for acquisition modes
   and content classes; and
 - `data/governance/legal_source_terms_registry_v1.json` for source-specific
-  rights and robots evidence.
+  rights dispositions and evidence bindings; and
+- `data/governance/legal_source_rights_evidence_v1.json` for the value-free,
+  dated terms/robots capture manifest.
 
 ## Preflight
 
@@ -96,6 +98,12 @@ and a separately signed provider tuple.
 ## Current hold
 
 All four sources remain `HOLD` for production corpus distribution. The current
-terms registry intentionally records pending source-specific terms and robots
-snapshots and keeps `body_promotion_permitted` false. Owner authorization
-permits controlled development; it does not replace external rights evidence.
+terms registry binds the completed 2026-07-19 source-specific terms and robots
+evidence and keeps `body_promotion_permitted` false. ARLIS and DataLex had no
+root robots file; SRC and Accountant.am exposed allow-all crawl signals. Those
+signals do not grant commercial reuse or redistribution rights. Owner
+authorization permits controlled development; it does not replace written
+source rights or an accepted legal basis for a sold corpus.
+
+See `docs/runbooks/legal_source_rights_evidence.md` for recapture and
+verification instructions.

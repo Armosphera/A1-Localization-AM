@@ -1,0 +1,173 @@
+{
+  "as_of_date": "2026-07-19",
+  "captured_at": "2026-07-19T16:25:18Z",
+  "evidence_id": "a1-legal-source-rights-evidence-v1",
+  "owner_authorization_sha256": "eaaa9257b9694e204a5cb7a6f4d455366418bbe4abc3f57622f45668f76cd46e",
+  "private_capture_id": "e341117870eda03a8912d639b9812a087beb03c1c2b55d5dc4eed22f68fd966d",
+  "private_receipt_sha256": "4ddaeeff6e772fd8571df417062f41760030bafe0a6965c6ca77661e4f776868",
+  "production_release_enabled": false,
+  "public_corpus_redistribution_enabled": false,
+  "robots_signals_are_not_reuse_licenses": true,
+  "schema_version": 1,
+  "sources": [
+    {
+      "body_promotion_permitted": false,
+      "capture_profile": "metadata_only",
+      "production_rights_granted": false,
+      "production_rights_status": "HOLD_NO_REUSE_LICENSE_FOUND_METADATA_ONLY",
+      "public_body_included": false,
+      "rights_basis_code": "NO_EXPLICIT_SOLD_CORPUS_REUSE_LICENSE_LOCATED",
+      "robots": {
+        "attempt_count": 1,
+        "content_type": "text/plain",
+        "final_url": "https://www.accountant.am/robots.txt",
+        "http_status": 200,
+        "peer_certificate_sha256": "1359add0fab65d9c42183a83c21e4c283a9ac389d4584296aaf454daa540e45d",
+        "redirects": [],
+        "requested_url": "https://www.accountant.am/robots.txt",
+        "response_bytes": 175,
+        "response_sha256": "4527269bef739d98730a9a6f4949ff213be6e95a7a187e53317bc8bf01ab96c8",
+        "selected_headers": {}
+      },
+      "robots_crawl_signal": "ALLOW_ALL_OBSERVED",
+      "robots_is_reuse_license": false,
+      "robots_snapshot_status": "CAPTURED_ALLOW_ALL_OBSERVED",
+      "runtime_source_key": "accountant-am",
+      "source_id": "accountant_am",
+      "terms": {
+        "attempt_count": 1,
+        "content_type": "text/html",
+        "final_url": "https://www.accountant.am/privacy-policy/",
+        "http_status": 200,
+        "peer_certificate_sha256": "1359add0fab65d9c42183a83c21e4c283a9ac389d4584296aaf454daa540e45d",
+        "redirects": [],
+        "requested_url": "https://www.accountant.am/privacy-policy/",
+        "response_bytes": 88172,
+        "response_sha256": "ad7d83f7df50aba01dcf84dde748185f8cdc0249f0f0d765c120a293ef1ecda7",
+        "selected_headers": {}
+      },
+      "terms_snapshot_status": "CAPTURED_PRIVATE_HASH_BOUND_NO_REUSE_GRANT"
+    },
+    {
+      "body_promotion_permitted": false,
+      "capture_profile": "protected_official_content",
+      "production_rights_granted": false,
+      "production_rights_status": "HOLD_ALL_RIGHTS_RESERVED_NO_COMMERCIAL_REUSE_LICENSE",
+      "public_body_included": false,
+      "rights_basis_code": "PUBLIC_COPYRIGHT_NOTICE_NO_SOLD_CORPUS_LICENSE",
+      "robots": {
+        "attempt_count": 1,
+        "content_type": "text/html",
+        "final_url": "https://www.arlis.am/hy/error/404",
+        "http_status": 404,
+        "peer_certificate_sha256": "a5397baadef6f4b5d7d4238deea47f1f96b80aa271069d23a1540f6362a84cd8",
+        "redirects": [
+          "https://www.arlis.am/hy/error/404"
+        ],
+        "requested_url": "https://www.arlis.am/robots.txt",
+        "response_bytes": 18594,
+        "response_sha256": "3de89941eda5cc3822c66a915f0464066770e388d88c63ce3438418b97394423",
+        "selected_headers": {}
+      },
+      "robots_crawl_signal": "NO_ROOT_ROBOTS_FILE_OBSERVED",
+      "robots_is_reuse_license": false,
+      "robots_snapshot_status": "CAPTURED_NO_ROOT_ROBOTS_FILE_OBSERVED",
+      "runtime_source_key": "arlis",
+      "source_id": "arlis_am",
+      "terms": {
+        "attempt_count": 1,
+        "content_type": "text/html",
+        "final_url": "https://www.arlis.am/hy/",
+        "http_status": 200,
+        "peer_certificate_sha256": "a5397baadef6f4b5d7d4238deea47f1f96b80aa271069d23a1540f6362a84cd8",
+        "redirects": [
+          "https://www.arlis.am/hy/"
+        ],
+        "requested_url": "https://www.arlis.am/",
+        "response_bytes": 1438345,
+        "response_sha256": "0466517294d8e5a4eef2b9074c704ff3e8a27a010941aa729e95961f8e268ed1",
+        "selected_headers": {}
+      },
+      "terms_snapshot_status": "CAPTURED_PRIVATE_HASH_BOUND_NO_REUSE_GRANT"
+    },
+    {
+      "body_promotion_permitted": false,
+      "capture_profile": "metadata_only",
+      "production_rights_granted": false,
+      "production_rights_status": "HOLD_NO_REUSE_LICENSE_FOUND_METADATA_ONLY",
+      "public_body_included": false,
+      "rights_basis_code": "NO_EXPLICIT_SOLD_CORPUS_REUSE_LICENSE_LOCATED",
+      "robots": {
+        "attempt_count": 1,
+        "content_type": "text/html",
+        "final_url": "https://datalex.am/robots.txt",
+        "http_status": 404,
+        "peer_certificate_sha256": "9bdbea5e7501f20e5d2bb6b6fe1e895e8417f6b3882c12227ef39413952bc0d1",
+        "redirects": [],
+        "requested_url": "https://datalex.am/robots.txt",
+        "response_bytes": 208,
+        "response_sha256": "e10aa5cfb3a2675cfb50f056b3c0b1b08e96f4ed5da21c4a7744773374e35fbe",
+        "selected_headers": {}
+      },
+      "robots_crawl_signal": "NO_ROOT_ROBOTS_FILE_OBSERVED",
+      "robots_is_reuse_license": false,
+      "robots_snapshot_status": "CAPTURED_NO_ROOT_ROBOTS_FILE_OBSERVED",
+      "runtime_source_key": "datalex",
+      "source_id": "datalex_am",
+      "terms": {
+        "attempt_count": 1,
+        "content_type": "text/html",
+        "final_url": "https://datalex.am/",
+        "http_status": 200,
+        "peer_certificate_sha256": "9bdbea5e7501f20e5d2bb6b6fe1e895e8417f6b3882c12227ef39413952bc0d1",
+        "redirects": [],
+        "requested_url": "https://datalex.am/",
+        "response_bytes": 18737,
+        "response_sha256": "78755d6f04fd9a0f312a3872799275ad4c32bad6795bcb73c9c72048933ad610",
+        "selected_headers": {}
+      },
+      "terms_snapshot_status": "CAPTURED_PRIVATE_HASH_BOUND_NO_REUSE_GRANT"
+    },
+    {
+      "body_promotion_permitted": false,
+      "capture_profile": "protected_official_content",
+      "production_rights_granted": false,
+      "production_rights_status": "HOLD_ALL_RIGHTS_RESERVED_NO_COMMERCIAL_REUSE_LICENSE",
+      "public_body_included": false,
+      "rights_basis_code": "PUBLIC_COPYRIGHT_NOTICE_NO_SOLD_CORPUS_LICENSE",
+      "robots": {
+        "attempt_count": 1,
+        "content_type": "text/plain",
+        "final_url": "https://www.src.am/robots.txt",
+        "http_status": 200,
+        "peer_certificate_sha256": "076f95324e9ad2b16a6d9d759e705667bc7c0ce4f6838b70104ab853be1fe0c2",
+        "redirects": [],
+        "requested_url": "https://www.src.am/robots.txt",
+        "response_bytes": 26,
+        "response_sha256": "9133ceedd6bece0761cc791489df7a3fdbfaaa32d6316d98b92e6f8ff76e397a",
+        "selected_headers": {
+          "etag": "\"40601-1a-5ea215d8e9900\"",
+          "last-modified": "Mon, 03 Oct 2022 13:31:48 GMT"
+        }
+      },
+      "robots_crawl_signal": "ALLOW_ALL_OBSERVED",
+      "robots_is_reuse_license": false,
+      "robots_snapshot_status": "CAPTURED_ALLOW_ALL_OBSERVED",
+      "runtime_source_key": "src-tax-customs",
+      "source_id": "petekamutner_am",
+      "terms": {
+        "attempt_count": 1,
+        "content_type": "text/html",
+        "final_url": "https://www.src.am/en/legal",
+        "http_status": 200,
+        "peer_certificate_sha256": "076f95324e9ad2b16a6d9d759e705667bc7c0ce4f6838b70104ab853be1fe0c2",
+        "redirects": [],
+        "requested_url": "https://www.src.am/en/legal",
+        "response_bytes": 277341,
+        "response_sha256": "7db137692162b9df88e367024f1ba0bdfb3f07d8d239c96c4a1061f3cf6f4ba4",
+        "selected_headers": {}
+      },
+      "terms_snapshot_status": "CAPTURED_PRIVATE_HASH_BOUND_NO_REUSE_GRANT"
+    }
+  ]
+}
