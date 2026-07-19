@@ -35,6 +35,36 @@ def _keys() -> tuple[bytes, bytes]:
     )
 
 
+def _owner_authorization(*, issued_at: str = "2026-07-19") -> bytes:
+    return release_tuple.canonical_json(
+        {
+            "schema_version": 1,
+            "gate": "OWNER_BLANKET_REVIEW_AUTHORIZATION",
+            "status": "AUTHORIZED",
+            "issued_at": issued_at,
+            "owner": "Samvel Stepanyan",
+            "authorization_scope": ["Owner-side review decisions."],
+            "non_waivable_limits": ["Engineering gates remain independent."],
+            "provenance": (
+                f"Processed by AI under the owner's explicit {issued_at} blanket authorization "
+                "in the active Codex task."
+            ),
+        }
+    )
+
+
+def test_owner_authorization_provenance_is_exact_and_date_bound():
+    payload = _owner_authorization()
+    assert release_tuple.owner_authorization_provenance(payload).endswith(
+        "2026-07-19 blanket authorization in the active Codex task."
+    )
+
+    value = json.loads(payload)
+    value["provenance"] = value["provenance"].replace("2026-07-19", "2026-07-18")
+    with pytest.raises(release_tuple.A1ReleaseTupleError, match="provenance is invalid"):
+        release_tuple.owner_authorization_provenance(release_tuple.canonical_json(value))
+
+
 def _body() -> dict:
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     body = {field: "" for field in release_tuple.BODY_KEYS}

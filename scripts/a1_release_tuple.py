@@ -43,6 +43,16 @@ REQUIRED_HOLDS = (
     "native_linux_production_site_backup_restore_certification",
     "optional_customer_connector_provider_and_channel_certifications",
 )
+OWNER_AUTHORIZATION_KEYS = {
+    "schema_version",
+    "gate",
+    "status",
+    "issued_at",
+    "owner",
+    "authorization_scope",
+    "non_waivable_limits",
+    "provenance",
+}
 BODY_KEYS = {
     "approval_scope",
     "base_release",
@@ -320,6 +330,36 @@ def _private_key(payload: bytes) -> Ed25519PrivateKey:
     return key
 
 
+def owner_authorization_provenance(payload: bytes) -> str:
+    """Validate the exact owner receipt and return its signed provenance text."""
+    value = _strict_json_bytes(payload, label="owner authorization")
+    _require(set(value) == OWNER_AUTHORIZATION_KEYS, "owner authorization fields drifted")
+    issued_at = value.get("issued_at")
+    _require(
+        value.get("schema_version") == 1
+        and value.get("gate") == "OWNER_BLANKET_REVIEW_AUTHORIZATION"
+        and value.get("status") == "AUTHORIZED"
+        and value.get("owner") == "Samvel Stepanyan"
+        and isinstance(issued_at, str)
+        and re.fullmatch(r"20[0-9]{2}-[0-9]{2}-[0-9]{2}", issued_at) is not None,
+        "owner authorization identity is invalid",
+    )
+    for field in ("authorization_scope", "non_waivable_limits"):
+        items = value.get(field)
+        _require(
+            isinstance(items, list)
+            and bool(items)
+            and all(isinstance(item, str) and item.strip() for item in items),
+            f"owner authorization {field} is invalid",
+        )
+    expected = (
+        f"Processed by AI under the owner's explicit {issued_at} blanket authorization "
+        "in the active Codex task."
+    )
+    _require(value.get("provenance") == expected, "owner authorization provenance is invalid")
+    return expected
+
+
 def _public_json(root: Path, relative: str) -> dict[str, Any]:
     path = root / relative
     _require(path.is_file() and not path.is_symlink(), f"required public evidence is missing: {relative}")
@@ -336,12 +376,19 @@ def build_body(
     root: Path,
     authorization_sha256: str,
     engineering_evidence_sha256: str,
+    owner_approval_provenance: str,
     issued_at: dt.datetime,
     expires_at: dt.datetime,
 ) -> dict[str, Any]:
     root = root.resolve()
     _require(SHA256_RE.fullmatch(authorization_sha256) is not None, "owner authorization hash is invalid")
     _require(SHA256_RE.fullmatch(engineering_evidence_sha256) is not None, "engineering evidence hash is invalid")
+    _require(
+        isinstance(owner_approval_provenance, str)
+        and owner_approval_provenance.startswith("Processed by AI under the owner's explicit ")
+        and owner_approval_provenance.endswith(" blanket authorization in the active Codex task."),
+        "owner approval provenance is invalid",
+    )
     issued = issued_at.astimezone(dt.timezone.utc).replace(microsecond=0)
     expires = expires_at.astimezone(dt.timezone.utc).replace(microsecond=0)
     _require(issued < expires <= issued + dt.timedelta(days=366), "successor tuple validity window is invalid")
@@ -401,7 +448,7 @@ def build_body(
         "source_manifest_sha256": _sha256_json(records),
         "owner_authorization_sha256": authorization_sha256,
         "engineering_evidence_sha256": engineering_evidence_sha256,
-        "owner_approval_provenance": "Processed by AI under the owner's explicit 2026-07-18 blanket authorization.",
+        "owner_approval_provenance": owner_approval_provenance,
         "h2_completion_sha256": sha256_file(root / "data/review/translation_h2_completion.json"),
         "h2_graph_sha256": completion["graph_sha256"],
         "h2_total_approved_decisions": completion["total_approved_decisions"],
@@ -564,10 +611,14 @@ def validate_tuple(
             "successor tuple no longer matches the exact Git source state",
         )
     if authorization_path is not None:
+        authorization_payload = _owner_file(authorization_path, label="owner authorization")
         _require(
-            hashlib.sha256(_owner_file(authorization_path, label="owner authorization")).hexdigest()
-            == body["owner_authorization_sha256"],
+            hashlib.sha256(authorization_payload).hexdigest() == body["owner_authorization_sha256"],
             "successor tuple owner authorization hash differs",
+        )
+        _require(
+            owner_authorization_provenance(authorization_payload) == body["owner_approval_provenance"],
+            "successor tuple owner authorization provenance differs",
         )
     if engineering_evidence_path is not None:
         evidence_payload = _owner_file(engineering_evidence_path, label="engineering evidence")
@@ -636,6 +687,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         _require(args.acknowledge_candidate_holds is True, "--acknowledge-candidate-holds is required")
         authorization_payload = _owner_file(args.authorization, label="owner authorization")
+        approval_provenance = owner_authorization_provenance(authorization_payload)
         engineering_payload = _owner_file(args.engineering_evidence, label="engineering evidence")
         engineering = _strict_json_bytes(engineering_payload, label="engineering evidence")
         _require(
@@ -648,6 +700,7 @@ def main(argv: list[str] | None = None) -> int:
             root=root,
             authorization_sha256=hashlib.sha256(authorization_payload).hexdigest(),
             engineering_evidence_sha256=hashlib.sha256(engineering_payload).hexdigest(),
+            owner_approval_provenance=approval_provenance,
             issued_at=args.issued_at,
             expires_at=args.expires_at,
         )
