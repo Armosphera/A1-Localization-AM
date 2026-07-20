@@ -18,6 +18,11 @@ class A1FinanceLedgerLine(models.Model):
     reporting_account_code = fields.Char(required=True, index=True)
     official_coa_account_id = fields.Many2one("a1.coa.account", ondelete="restrict")
     partner_code = fields.Char(index=True)
+    # Descriptive identity of the party named by partner_code. Deliberately
+    # NOT part of _hash_vals: the hash is the dedup key for an accounting
+    # fact, and a corrected spelling must not let the same fact import twice.
+    partner_name = fields.Char(index=True)
+    partner_tin = fields.Char(index=True)
     department = fields.Char(index=True)
     project = fields.Char(index=True)
     amount_debit = fields.Monetary(currency_field="company_currency_id")
