@@ -7,6 +7,7 @@ import argparse
 import base64
 import datetime as dt
 import hashlib
+import io
 import json
 import os
 import re
@@ -62,6 +63,7 @@ POLICY_KEYS = {
     "component_licenses",
     "component_version",
     "customer_activation_holds",
+    "installation",
     "license_texts",
     "maximum_archive_entries",
     "maximum_file_bytes",
@@ -181,25 +183,50 @@ def sha256_bytes(payload: bytes) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
-def _stable_payload(path: Path, *, maximum: int, label: str) -> tuple[bytes, int]:
+def _descriptor_payload(
+    path: Path,
+    *,
+    maximum: int,
+    label: str,
+    allowed_modes: set[int],
+) -> tuple[bytes, int]:
+    flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
     try:
-        before = os.lstat(path)
-        payload = path.read_bytes()
-        after = os.lstat(path)
+        descriptor = os.open(path, flags)
     except OSError as exc:
         raise ComponentReleaseError(f"{label} cannot be read") from exc
+    try:
+        with os.fdopen(descriptor, "rb") as stream:
+            before = os.fstat(stream.fileno())
+            payload = stream.read(maximum + 1)
+            after = os.fstat(stream.fileno())
+    except OSError as exc:
+        raise ComponentReleaseError(f"{label} cannot be read") from exc
+    mode = stat.S_IMODE(after.st_mode)
     _require(
         stat.S_ISREG(after.st_mode)
-        and not stat.S_ISLNK(after.st_mode)
         and (before.st_dev, before.st_ino, before.st_mode, before.st_size, before.st_mtime_ns)
         == (after.st_dev, after.st_ino, after.st_mode, after.st_size, after.st_mtime_ns)
         and len(payload) == after.st_size
-        and len(payload) <= maximum,
-        f"{label} is unsafe, oversized, or changed while read",
+        and len(payload) <= maximum
+        and mode in allowed_modes,
+        f"{label} is unsafe, oversized, changed while read, or has an invalid mode",
     )
-    mode = stat.S_IMODE(after.st_mode)
-    _require(mode in {0o644, 0o755}, f"{label} mode must be 0644 or 0755")
     return payload, mode
+
+
+def _stable_payload(path: Path, *, maximum: int, label: str) -> tuple[bytes, int]:
+    return _descriptor_payload(path, maximum=maximum, label=label, allowed_modes={0o644, 0o755})
+
+
+def _stable_archive_payload(path: Path, *, maximum: int) -> bytes:
+    payload, _mode = _descriptor_payload(
+        path,
+        maximum=maximum,
+        label="component bundle archive",
+        allowed_modes={0o400, 0o440, 0o444, 0o600, 0o640, 0o644},
+    )
+    return payload
 
 
 def _path(value: object, *, label: str) -> PurePosixPath:
@@ -266,13 +293,38 @@ def _read_policy(root: Path, relative: Path = DEFAULT_POLICY) -> tuple[dict[str,
     signing = policy["signing"]
     _require(
         isinstance(signing, dict)
-        and set(signing) == {"algorithm", "maximum_validity_days", "public_key_path", "tuple_path"}
+        and set(signing)
+        == {"algorithm", "maximum_validity_days", "public_key_path", "public_key_sha256", "tuple_path"}
         and signing["algorithm"] == "Ed25519"
         and signing["maximum_validity_days"] == 366,
         "component signing policy is invalid",
     )
     _path(signing["public_key_path"], label="component public key")
+    _require(
+        isinstance(signing["public_key_sha256"], str) and SHA256_RE.fullmatch(signing["public_key_sha256"]),
+        "component trusted public-key hash is invalid",
+    )
     _path(signing["tuple_path"], label="component tuple")
+    installation = policy["installation"]
+    _require(
+        isinstance(installation, dict)
+        and set(installation)
+        == {
+            "candidate_install_forbidden_at_default_root",
+            "default_root",
+            "maximum_installed_releases",
+            "provider_activation_managed",
+            "service_activation_managed",
+            "state_schema_version",
+        }
+        and installation["candidate_install_forbidden_at_default_root"] is True
+        and installation["default_root"] == "/opt/a1-suite/components/a1_whatsapp_bridge"
+        and installation["maximum_installed_releases"] == 8
+        and installation["provider_activation_managed"] is False
+        and installation["service_activation_managed"] is False
+        and installation["state_schema_version"] == 1,
+        "component installation policy is invalid",
+    )
     component_licenses = policy["component_licenses"]
     _require(
         isinstance(component_licenses, list)
@@ -511,6 +563,7 @@ def runtime_evidence_from_payloads(
     boundary = release.get("release_boundary", {})
     bundle = release.get("component_bundle", {})
     expected_bundle = {
+        "atomic_install_and_rollback_supported": True,
         "component_distribution_ready": False,
         "customer_activation_approved": False,
         "customer_activation_holds": policy["customer_activation_holds"],
@@ -714,6 +767,10 @@ def verify_tuple(
     source_revision: str,
     now: dt.datetime | None = None,
 ) -> dict[str, Any]:
+    _require(
+        sha256_bytes(public_key_payload) == policy["signing"]["public_key_sha256"],
+        "component public key differs from the policy trust root",
+    )
     value = strict_json_bytes(payload, label="signed component tuple")
     _require(set(value) == TUPLE_KEYS, "signed component tuple fields drifted")
     _require(
@@ -937,6 +994,10 @@ def build_bundle(
     public_relative = _path(policy["signing"]["public_key_path"], label="component public key")
     public_key_payload = source[public_relative][0]
     _public_key(public_key_payload)
+    _require(
+        sha256_bytes(public_key_payload) == policy["signing"]["public_key_sha256"],
+        "component source public key differs from the policy trust root",
+    )
     tuple_relative = _path(policy["signing"]["tuple_path"], label="component tuple")
     tuple_file = root / tuple_relative
     tuple_payload: bytes | None = None
@@ -1093,18 +1154,15 @@ def _read_archive(
     policy_path: Path,
     root: Path,
     require_signed_release: bool,
-) -> tuple[dict[str, Any], dict[PurePosixPath, bytes], dict[PurePosixPath, int]]:
+) -> tuple[dict[str, Any], dict[PurePosixPath, bytes], dict[PurePosixPath, int], str]:
     policy, policy_raw, policy_sha256 = _read_policy(root, policy_path)
-    archive_path = archive_path.resolve()
+    archive_path = archive_path.expanduser().absolute()
     try:
-        archive_info = os.lstat(archive_path)
-        _require(
-            stat.S_ISREG(archive_info.st_mode)
-            and not stat.S_ISLNK(archive_info.st_mode)
-            and archive_info.st_size <= policy["maximum_uncompressed_bytes"] + 4 * 1024 * 1024,
-            "component bundle archive file is unsafe or oversized",
+        archive_payload = _stable_archive_payload(
+            archive_path,
+            maximum=policy["maximum_uncompressed_bytes"] + 4 * 1024 * 1024,
         )
-        archive = zipfile.ZipFile(archive_path)
+        archive = zipfile.ZipFile(io.BytesIO(archive_payload))
     except (OSError, zipfile.BadZipFile) as exc:
         raise ComponentReleaseError("component bundle is not a readable ZIP archive") from exc
     with archive:
@@ -1254,7 +1312,11 @@ def _read_archive(
     public_key_payload = files[PUBLIC_KEY_PATH]
     _public_key(public_key_payload)
     configured_public = _path(policy["signing"]["public_key_path"], label="component public key")
-    _require(public_key_payload == source[configured_public][0], "component archive public key differs from source")
+    _require(
+        public_key_payload == source[configured_public][0]
+        and sha256_bytes(public_key_payload) == policy["signing"]["public_key_sha256"],
+        "component archive public key differs from the policy trust root",
+    )
     tuple_present = TUPLE_PATH in files
     _require(manifest["signed_tuple_present"] is tuple_present, "component tuple presence differs")
     if tuple_present:
@@ -1293,7 +1355,7 @@ def _read_archive(
     _require(manifest["holds"] == expected_holds, "component release holds differ")
     if require_signed_release:
         _require(ready and not expected_holds, "component bundle is valid but not a signed release")
-    return manifest, files, modes
+    return manifest, files, modes, sha256_bytes(archive_payload)
 
 
 def validate_bundle(
@@ -1303,7 +1365,7 @@ def validate_bundle(
     policy_path: Path = DEFAULT_POLICY,
     require_signed_release: bool = False,
 ) -> dict[str, Any]:
-    manifest, files, _modes = _read_archive(
+    manifest, files, _modes, bundle_sha256 = _read_archive(
         archive_path,
         policy_path=policy_path,
         root=root.resolve(),
@@ -1311,7 +1373,7 @@ def validate_bundle(
     )
     return {
         "archive": str(archive_path.resolve()),
-        "bundle_sha256": sha256_bytes(archive_path.resolve().read_bytes()),
+        "bundle_sha256": bundle_sha256,
         "component": manifest["component"],
         "component_distribution_ready": manifest["component_distribution_ready"],
         "customer_activation_approved": False,
@@ -1333,6 +1395,10 @@ def inspect_release_state(root: Path = ROOT, policy_path: Path = DEFAULT_POLICY)
     public_path = _path(policy["signing"]["public_key_path"], label="component public key")
     public_payload = source[public_path][0]
     _public_key(public_payload)
+    _require(
+        sha256_bytes(public_payload) == policy["signing"]["public_key_sha256"],
+        "component source public key differs from the policy trust root",
+    )
     tuple_path = root / _path(policy["signing"]["tuple_path"], label="component tuple")
     tuple_present = tuple_path.exists() or tuple_path.is_symlink()
     if tuple_present:
@@ -1384,12 +1450,39 @@ def restore_bundle(
     policy_path: Path = DEFAULT_POLICY,
     require_signed_release: bool = False,
 ) -> dict[str, Any]:
-    manifest, files, modes = _read_archive(
+    manifest, files, modes, _bundle_sha256 = _read_archive(
         archive_path,
         policy_path=policy_path,
         root=root.resolve(),
         require_signed_release=require_signed_release,
     )
+    _restore_payloads(destination, files=files, modes=modes)
+    restored_records = source_records(
+        {
+            PurePosixPath(*path.parts[1:]): (files[path], modes[path])
+            for path in files
+            if path.parts and path.parts[0] == "source" and len(path.parts) > 1
+        }
+    )
+    _require(
+        manifest_sha256(restored_records) == manifest["source_manifest_sha256"],
+        "component restored source manifest differs",
+    )
+    return {
+        "component_distribution_ready": manifest["component_distribution_ready"],
+        "destination": str(destination.expanduser().absolute()),
+        "file_count": len(files),
+        "source_manifest_sha256": manifest["source_manifest_sha256"],
+        "status": "PASS_COMPONENT_BUNDLE_RESTORE",
+    }
+
+
+def _restore_payloads(
+    destination: Path,
+    *,
+    files: Mapping[PurePosixPath, bytes],
+    modes: Mapping[PurePosixPath, int],
+) -> None:
     destination = destination.expanduser().absolute()
     _require(not destination.exists() and not destination.is_symlink(), "component restore destination must be new")
     parent = destination.parent
@@ -1410,24 +1503,6 @@ def restore_bundle(
     except Exception:
         shutil.rmtree(temporary, ignore_errors=True)
         raise
-    restored_records = source_records(
-        {
-            PurePosixPath(*path.parts[1:]): (files[path], modes[path])
-            for path in files
-            if path.parts and path.parts[0] == "source" and len(path.parts) > 1
-        }
-    )
-    _require(
-        manifest_sha256(restored_records) == manifest["source_manifest_sha256"],
-        "component restored source manifest differs",
-    )
-    return {
-        "component_distribution_ready": manifest["component_distribution_ready"],
-        "destination": str(destination),
-        "file_count": len(files),
-        "source_manifest_sha256": manifest["source_manifest_sha256"],
-        "status": "PASS_COMPONENT_BUNDLE_RESTORE",
-    }
 
 
 def generate_keypair(private_path: Path, public_path: Path) -> tuple[Path, Path]:
@@ -1482,6 +1557,10 @@ def _issue_from_files(args: argparse.Namespace) -> dict[str, Any]:
         required_mode=0o644,
     )
     _require(supplied_public == configured_payload, "component public key does not match policy")
+    _require(
+        sha256_bytes(supplied_public) == policy["signing"]["public_key_sha256"],
+        "component public key differs from the policy trust root",
+    )
     authorization = _owner_file(args.authorization, label="component owner authorization")
     body = build_tuple_body(
         policy=policy,

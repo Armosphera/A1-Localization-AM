@@ -50,6 +50,64 @@ policy, Linux evidence, and owner authorization hash. Validate a sellable
 archive with `whatsapp-component-release-validate`. Neither command satisfies
 the separate customer activation holds or enables the Meta provider.
 
+### Atomic install and rollback
+
+The versioned component root defaults to
+`/opt/a1-suite/components/a1_whatsapp_bridge`. Create its parent under the
+dedicated updater account (or root), with mode `0750` or tighter, then
+initialize the root once:
+
+```bash
+make whatsapp-component-initialize \
+  WHATSAPP_COMPONENT_INSTALL_ROOT=/opt/a1-suite/components/a1_whatsapp_bridge
+make whatsapp-component-status \
+  WHATSAPP_COMPONENT_INSTALL_ROOT=/opt/a1-suite/components/a1_whatsapp_bridge
+```
+
+A production install accepts only an exact signed component release:
+
+```bash
+make whatsapp-component-install \
+  WHATSAPP_COMPONENT_INSTALL_ROOT=/opt/a1-suite/components/a1_whatsapp_bridge \
+  WHATSAPP_COMPONENT_BUNDLE=/owner-only/inbox/a1-whatsapp-bridge-0.1.0.zip
+```
+
+The installer validates the pinned public-key hash, release signature, payload
+hashes and modes, embedded policy, source manifest, license/SBOM metadata, and
+model-off Linux contract from one stable archive snapshot. It restores to a
+new versioned slot, runs offline bridge and Linux validation, atomically moves
+the `current` symlink, and records mode-`0600` state plus a hash-chained audit.
+Reinstalling the same archive is an audited no-op. An interrupted operation is
+recovered fail-closed before the next status, install, or rollback command.
+
+Rollback defaults to the previously active signed release; use
+`WHATSAPP_COMPONENT_RELEASE_ID` to select another retained signed slot:
+
+```bash
+make whatsapp-component-rollback \
+  WHATSAPP_COMPONENT_INSTALL_ROOT=/opt/a1-suite/components/a1_whatsapp_bridge
+```
+
+Unsigned candidates are prohibited at the default production root. For an
+isolated engineering root, create an owner-only parent and use the visibly
+separate candidate commands:
+
+```bash
+install -d -m 0700 "$HOME/a1-component-lab"
+make whatsapp-component-initialize \
+  WHATSAPP_COMPONENT_INSTALL_ROOT="$HOME/a1-component-lab/whatsapp"
+make whatsapp-component-install-candidate \
+  WHATSAPP_COMPONENT_INSTALL_ROOT="$HOME/a1-component-lab/whatsapp" \
+  WHATSAPP_COMPONENT_BUNDLE=/owner-only/inbox/a1-whatsapp-candidate.zip
+make whatsapp-component-rollback-candidate \
+  WHATSAPP_COMPONENT_INSTALL_ROOT="$HOME/a1-component-lab/whatsapp"
+```
+
+The component installer never writes credentials, installs customer identity,
+starts or enables a service, changes Nginx, or clears activation holds. It
+retains at most eight slots and refuses automatic pruning; archive/removal
+requires a separate reviewed operator procedure.
+
 ## Required evidence
 
 Create a private customer packet containing:

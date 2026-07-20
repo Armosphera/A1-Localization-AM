@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:a1-suite-44ddc11f-2ebd-0be0-f2e1-bb336a155ea3",
+  "serialNumber": "urn:uuid:a1-suite-db03479c-118e-45e6-30b9-53f688f27195",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-07-20T22:12:28Z",
+    "timestamp": "2026-07-20T22:53:47Z",
     "component": {
       "type": "application",
       "name": "A1 Suite, built on Odoo Community 19",
@@ -716,7 +716,7 @@
         },
         {
           "name": "a1:component_bundle_policy_sha256",
-          "value": "50256d463b71e26e95f1812087bbf860c2b458152745d1da652af6e09ea7b62b"
+          "value": "7eecb9ba228a2b3349c41c60174fe544f9a350a0b9e0467a8b7c9fc4782508cb"
         },
         {
           "name": "a1:distribution_state",
@@ -742,7 +742,7 @@
         },
         {
           "name": "a1:component_bundle_policy_sha256",
-          "value": "50256d463b71e26e95f1812087bbf860c2b458152745d1da652af6e09ea7b62b"
+          "value": "7eecb9ba228a2b3349c41c60174fe544f9a350a0b9e0467a8b7c9fc4782508cb"
         },
         {
           "name": "a1:distribution_state",

@@ -71,3 +71,10 @@ Ed25519 tuple; the builder never treats a candidate as a signed release.
 Bundle validation and restore do not activate WhatsApp. Customer registration,
 credentials, sender identity, Linux/TLS/peer/egress proof, privacy review, and
 the separate customer activation receipt remain mandatory.
+
+`scripts/component_install.py` provides signed-release-only production install,
+versioned slots, atomic `current` switching, deterministic crash recovery,
+hash-chained audit, bounded status, and explicit rollback. Unsigned candidates
+require a separate command and are rejected at the default production root.
+The installer does not manage credentials, Nginx, provider activation, or
+systemd activation. See the onboarding runbook for exact operator commands.

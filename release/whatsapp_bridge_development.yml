@@ -59,9 +59,10 @@ component_bundle:
   schema_version: 1
   status: deterministic_unsigned_candidate
   policy: data/governance/whatsapp_component_bundle_policy_v1.json
-  policy_sha256: 50256d463b71e26e95f1812087bbf860c2b458152745d1da652af6e09ea7b62b
+  policy_sha256: 7eecb9ba228a2b3349c41c60174fe544f9a350a0b9e0467a8b7c9fc4782508cb
   independently_updatable: true
   exact_source_and_restore_supported: true
+  atomic_install_and_rollback_supported: true
   cyclonedx_sbom_and_license_inventory_included: true
   signed_component_release_tuple_present: false
   component_distribution_ready: false

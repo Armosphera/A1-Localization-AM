@@ -38,6 +38,14 @@
       "source": "https://www.gnu.org/licenses/lgpl-3.0.txt"
     }
   ],
+  "installation": {
+    "candidate_install_forbidden_at_default_root": true,
+    "default_root": "/opt/a1-suite/components/a1_whatsapp_bridge",
+    "maximum_installed_releases": 8,
+    "provider_activation_managed": false,
+    "service_activation_managed": false,
+    "state_schema_version": 1
+  },
   "maximum_archive_entries": 512,
   "maximum_file_bytes": 2097152,
   "maximum_uncompressed_bytes": 16777216,
@@ -54,12 +62,14 @@
     "packaging/whatsapp_linux_cert/lock.sha256",
     "release/a1-suite-successor-ed25519-public.pem",
     "release/whatsapp_bridge_development.yml",
+    "scripts/component_install.py",
     "scripts/component_release.py",
     "scripts/test.sh",
     "services/a1_agent/LICENSE.md",
     "services/a1_agent/VERSION",
     "services/a1_whatsapp_bridge/LICENSE.md",
-    "services/a1_whatsapp_bridge/VERSION"
+    "services/a1_whatsapp_bridge/VERSION",
+    "tests/test_component_install.py"
   ],
   "runtime_evidence": {
     "api_contract_path": "data/governance/whatsapp_cloud_api_contract_v1.json",
@@ -77,6 +87,7 @@
     "algorithm": "Ed25519",
     "maximum_validity_days": 366,
     "public_key_path": "release/a1-suite-successor-ed25519-public.pem",
+    "public_key_sha256": "5c8a6bb40293d0220cbf333680297fb8ec7eb25380e748538ccf5df14ef7c593",
     "tuple_path": "release/a1-whatsapp-bridge-release-tuple.json"
   },
   "source_roots": [
@@ -100,6 +111,7 @@
     "release/a1-suite-successor-ed25519-public.pem",
     "release/whatsapp_bridge_development.yml",
     "requirements.txt",
+    "scripts/component_install.py",
     "scripts/component_release.py",
     "scripts/release_files.py",
     "scripts/release_time.py",
@@ -111,6 +123,7 @@
     "services/a1_agent",
     "services/a1_whatsapp_bridge",
     "tests/test_a1_agent.py",
+    "tests/test_component_install.py",
     "tests/test_component_release.py",
     "tests/test_whatsapp_bridge.py",
     "tests/test_whatsapp_bridge_validator.py",

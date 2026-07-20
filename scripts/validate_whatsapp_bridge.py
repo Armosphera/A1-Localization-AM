@@ -22,6 +22,7 @@ REQUIRED_FILES = (
     Path("licenses/GPL-3.0-only.txt"),
     Path("licenses/LGPL-3.0-only.txt"),
     Path("release/a1-suite-successor-ed25519-public.pem"),
+    Path("scripts/component_install.py"),
     Path("scripts/component_release.py"),
     Path("services/a1_agent/LICENSE.md"),
     Path("services/a1_whatsapp_bridge/LICENSE.md"),
@@ -56,6 +57,7 @@ REQUIRED_FILES = (
     Path("scripts/run_whatsapp_linux_certification.py"),
     Path("scripts/validate_whatsapp_linux.py"),
     Path("tests/test_whatsapp_bridge.py"),
+    Path("tests/test_component_install.py"),
     Path("tests/test_component_release.py"),
     Path("tests/test_whatsapp_linux_certification.py"),
 )
@@ -101,8 +103,10 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
     release = _yaml(root / RELEASE)
     component_policy_path = root / COMPONENT_POLICY
     component_policy = _json(component_policy_path)
+    public_key_path = root / "release/a1-suite-successor-ed25519-public.pem"
     contract_sha256 = hashlib.sha256(contract_path.read_bytes()).hexdigest()
     component_policy_sha256 = hashlib.sha256(component_policy_path.read_bytes()).hexdigest()
+    public_key_sha256 = hashlib.sha256(public_key_path.read_bytes()).hexdigest()
 
     _require(contract.get("schema_version") == 1, "WhatsApp contract schema is unsupported")
     _require(contract.get("product") == "A1 Suite, built on Odoo Community 19", "product attribution is invalid")
@@ -170,6 +174,22 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
         "WhatsApp customer activation holds are not exact",
     )
     _require(
+        component_policy.get("installation")
+        == {
+            "candidate_install_forbidden_at_default_root": True,
+            "default_root": "/opt/a1-suite/components/a1_whatsapp_bridge",
+            "maximum_installed_releases": 8,
+            "provider_activation_managed": False,
+            "service_activation_managed": False,
+            "state_schema_version": 1,
+        },
+        "WhatsApp component installation policy differs",
+    )
+    _require(
+        component_policy.get("signing", {}).get("public_key_sha256") == public_key_sha256,
+        "WhatsApp component signing trust root differs",
+    )
+    _require(
         component_bundle
         == {
             "schema_version": 1,
@@ -178,6 +198,7 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
             "policy_sha256": component_policy_sha256,
             "independently_updatable": True,
             "exact_source_and_restore_supported": True,
+            "atomic_install_and_rollback_supported": True,
             "cyclonedx_sbom_and_license_inventory_included": True,
             "signed_component_release_tuple_present": False,
             "component_distribution_ready": False,
@@ -251,8 +272,10 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
 
     pyproject = (root / "pyproject.toml").read_text(encoding="utf-8")
     test_script = (root / "scripts/test.sh").read_text(encoding="utf-8")
+    makefile = (root / "Makefile").read_text(encoding="utf-8")
     _require('"services/a1_whatsapp_bridge"' in pyproject, "pytest path omits the WhatsApp bridge")
     _require("tests/test_whatsapp_bridge.py" in test_script, "default test gate omits WhatsApp tests")
+    _require("tests/test_component_install.py" in test_script, "default test gate omits component install tests")
     _require("tests/test_component_release.py" in test_script, "default test gate omits component release tests")
     _require(
         "tests/test_whatsapp_linux_certification.py" in test_script,
@@ -260,7 +283,17 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
     )
     _require("scripts/validate_whatsapp_bridge.py" in test_script, "default test gate omits WhatsApp validator")
     _require("scripts/validate_whatsapp_linux.py" in test_script, "default test gate omits WhatsApp Linux validator")
+    _require("scripts/component_install.py" in test_script, "default test gate omits component installer syntax")
     _require("scripts/component_release.py" in test_script, "default test gate omits component release inspection")
+    for target in (
+        "whatsapp-component-initialize:",
+        "whatsapp-component-status:",
+        "whatsapp-component-install:",
+        "whatsapp-component-install-candidate:",
+        "whatsapp-component-rollback:",
+        "whatsapp-component-rollback-candidate:",
+    ):
+        _require(target in makefile, f"operator Make target is missing: {target}")
 
     return {
         "component": "a1_whatsapp_bridge",

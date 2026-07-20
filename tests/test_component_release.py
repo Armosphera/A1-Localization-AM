@@ -55,11 +55,14 @@ def _signing_fixture() -> tuple[bytes, bytes]:
 
 
 def _tuple_fixture(now: datetime | None = None) -> tuple[dict, bytes, bytes, dict, str, list[dict], dict]:
-    policy, _raw, policy_sha256 = release._read_policy(ROOT)
-    source = release.source_payloads(ROOT, policy)
+    tracked_policy, _raw, _policy_sha256 = release._read_policy(ROOT)
+    source = release.source_payloads(ROOT, tracked_policy)
     records = release.source_records(source)
-    runtime = release.runtime_evidence_from_payloads(source, policy)
+    runtime = release.runtime_evidence_from_payloads(source, tracked_policy)
     private_payload, public_payload = _signing_fixture()
+    policy = copy.deepcopy(tracked_policy)
+    policy["signing"]["public_key_sha256"] = release.sha256_bytes(public_payload)
+    policy_sha256 = release.sha256_bytes(release.canonical_json(policy))
     issued = (now or datetime.now(timezone.utc)).replace(microsecond=0) - timedelta(minutes=1)
     body = release.build_tuple_body(
         policy=policy,
@@ -102,6 +105,17 @@ def test_candidate_bundle_is_byte_reproducible_and_not_a_signed_release(tmp_path
     assert "signed_component_release_tuple_missing" in result["holds"]
     with pytest.raises(release.ComponentReleaseError, match="not a signed release"):
         release.validate_bundle(first, root=ROOT, require_signed_release=True)
+
+
+def test_owner_only_archive_is_accepted_and_symlinked_archive_is_rejected(tmp_path: Path) -> None:
+    bundle = _candidate(tmp_path)
+    bundle.chmod(0o600)
+    assert release.validate_bundle(bundle, root=ROOT)["status"] == "PASS_COMPONENT_BUNDLE"
+
+    linked = tmp_path / "linked.zip"
+    linked.symlink_to(bundle)
+    with pytest.raises(release.ComponentReleaseError, match="cannot be read"):
+        release.validate_bundle(linked, root=ROOT)
 
 
 def test_candidate_contains_exact_source_sbom_licenses_and_activation_boundary(tmp_path: Path) -> None:
@@ -218,7 +232,7 @@ def test_signature_binds_source_runtime_policy_revision_and_expiry() -> None:
         )
 
     _wrong_private, wrong_public = _signing_fixture()
-    with pytest.raises(release.ComponentReleaseError, match="trust identity differs"):
+    with pytest.raises(release.ComponentReleaseError, match="policy trust root"):
         release.verify_tuple(
             payload,
             wrong_public,
@@ -290,6 +304,13 @@ def test_source_manifest_has_unique_normalized_records_and_no_ephemeral_paths() 
     assert all(PurePosixPath(item["path"]).parts[0] not in {"private", "secrets"} for item in records)
     assert all("__pycache__" not in item["path"] for item in records)
     assert release.manifest_sha256(records) == release.manifest_sha256(copy.deepcopy(records))
+
+
+def test_component_policy_pins_the_exact_tracked_public_key() -> None:
+    policy, _raw, _digest = release._read_policy(ROOT)
+    key_path = ROOT / policy["signing"]["public_key_path"]
+
+    assert release.sha256_bytes(key_path.read_bytes()) == policy["signing"]["public_key_sha256"]
 
 
 def test_runtime_evidence_rejects_component_bundle_overclaim() -> None:

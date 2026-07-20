@@ -27,7 +27,11 @@
   Ed25519 release tuples, and atomic exact restore. Unsigned candidates remain
   visibly non-distributable, and component signing never clears customer
   registration, credential, privacy, site-runtime, or provider activation
-  holds.
+  holds. Added a pinned signing trust-root hash plus versioned atomic install,
+  one-snapshot archive validation, fail-closed transaction recovery,
+  hash-chained operator audit, idempotent upgrades, and explicit rollback.
+  Production roots accept signed releases only; candidate roots and commands
+  remain visibly separate and no install command starts services or providers.
 - Added the self-contained `services/a1_agent` model-off operational edge for
   Armenian, English, Russian, and Arabic channel requests. It selects exactly
   one allowlisted Copilot capability, requires exact document identities for

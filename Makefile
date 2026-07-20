@@ -2,7 +2,7 @@ SHELL := /usr/bin/env bash
 PYTHON ?= python3
 ROOT := $(CURDIR)
 
-.PHONY: help test smoke pytest secrets product-identity control e2e policy completion-audit completion-audit-check successor-tuple-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean translation-graph translation-graph-status translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-report-exact oca-fetch oca-check oca-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test voice-stt-validate voice-stt-test copilot-test whatsapp-linux-validate whatsapp-linux-certify whatsapp-component-inspect whatsapp-component-test whatsapp-component-candidate whatsapp-component-release whatsapp-component-validate whatsapp-component-release-validate whatsapp-component-restore
+.PHONY: help test smoke pytest secrets product-identity control e2e policy completion-audit completion-audit-check successor-tuple-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean translation-graph translation-graph-status translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-report-exact oca-fetch oca-check oca-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test voice-stt-validate voice-stt-test copilot-test whatsapp-linux-validate whatsapp-linux-certify whatsapp-component-inspect whatsapp-component-test whatsapp-component-candidate whatsapp-component-release whatsapp-component-validate whatsapp-component-release-validate whatsapp-component-restore whatsapp-component-install-test whatsapp-component-initialize whatsapp-component-status whatsapp-component-install whatsapp-component-install-candidate whatsapp-component-rollback whatsapp-component-rollback-candidate
 
 help:
 	@echo "A1 Suite, built on Odoo Community 19 developer commands"
@@ -73,6 +73,13 @@ help:
 	@echo "  make whatsapp-component-validate Validate a component bundle"
 	@echo "  make whatsapp-component-release-validate Require a signed component release"
 	@echo "  make whatsapp-component-restore Restore a validated bundle (set WHATSAPP_COMPONENT_RESTORE)"
+	@echo "  make whatsapp-component-install-test Test atomic install, recovery, and rollback"
+	@echo "  make whatsapp-component-initialize Initialize an owner-controlled versioned install root"
+	@echo "  make whatsapp-component-status Validate and report bounded component install state"
+	@echo "  make whatsapp-component-install Atomically install a signed component release"
+	@echo "  make whatsapp-component-install-candidate Install an unsigned candidate outside the production root"
+	@echo "  make whatsapp-component-rollback Atomically roll back to a signed installed release"
+	@echo "  make whatsapp-component-rollback-candidate Roll back to an unsigned development candidate"
 
 smoke:
 	bash scripts/test.sh
@@ -331,7 +338,7 @@ whatsapp-component-inspect:
 
 whatsapp-component-test:
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_agent:services/a1_whatsapp_bridge \
-		$(PYTHON) -m pytest -q tests/test_component_release.py
+		$(PYTHON) -m pytest -q tests/test_component_release.py tests/test_component_install.py
 
 whatsapp-component-candidate:
 	@test -n "$(WHATSAPP_COMPONENT_BUNDLE)" || { echo "Set WHATSAPP_COMPONENT_BUNDLE to a new ZIP path outside the repository" >&2; exit 2; }
@@ -353,3 +360,38 @@ whatsapp-component-restore:
 	@test -n "$(WHATSAPP_COMPONENT_BUNDLE)" || { echo "Set WHATSAPP_COMPONENT_BUNDLE to the component ZIP" >&2; exit 2; }
 	@test -n "$(WHATSAPP_COMPONENT_RESTORE)" || { echo "Set WHATSAPP_COMPONENT_RESTORE to a new destination directory" >&2; exit 2; }
 	$(PYTHON) scripts/component_release.py restore "$(WHATSAPP_COMPONENT_BUNDLE)" --destination "$(WHATSAPP_COMPONENT_RESTORE)"
+
+whatsapp-component-install-test:
+	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_agent:services/a1_whatsapp_bridge \
+		$(PYTHON) -m pytest -q tests/test_component_install.py
+
+whatsapp-component-initialize:
+	@test -n "$(WHATSAPP_COMPONENT_INSTALL_ROOT)" || { echo "Set WHATSAPP_COMPONENT_INSTALL_ROOT to the owner-controlled component root" >&2; exit 2; }
+	$(PYTHON) scripts/component_install.py --install-root "$(WHATSAPP_COMPONENT_INSTALL_ROOT)" initialize
+
+whatsapp-component-status:
+	@test -n "$(WHATSAPP_COMPONENT_INSTALL_ROOT)" || { echo "Set WHATSAPP_COMPONENT_INSTALL_ROOT to the component root" >&2; exit 2; }
+	$(PYTHON) scripts/component_install.py --install-root "$(WHATSAPP_COMPONENT_INSTALL_ROOT)" status
+
+whatsapp-component-install:
+	@test -n "$(WHATSAPP_COMPONENT_INSTALL_ROOT)" || { echo "Set WHATSAPP_COMPONENT_INSTALL_ROOT to the component root" >&2; exit 2; }
+	@test -n "$(WHATSAPP_COMPONENT_BUNDLE)" || { echo "Set WHATSAPP_COMPONENT_BUNDLE to the signed component ZIP" >&2; exit 2; }
+	$(PYTHON) scripts/component_install.py --install-root "$(WHATSAPP_COMPONENT_INSTALL_ROOT)" install \
+		"$(WHATSAPP_COMPONENT_BUNDLE)" --acknowledge-provider-disabled
+
+whatsapp-component-install-candidate:
+	@test -n "$(WHATSAPP_COMPONENT_INSTALL_ROOT)" || { echo "Set WHATSAPP_COMPONENT_INSTALL_ROOT to a non-production component root" >&2; exit 2; }
+	@test -n "$(WHATSAPP_COMPONENT_BUNDLE)" || { echo "Set WHATSAPP_COMPONENT_BUNDLE to the unsigned candidate ZIP" >&2; exit 2; }
+	$(PYTHON) scripts/component_install.py --install-root "$(WHATSAPP_COMPONENT_INSTALL_ROOT)" install \
+		"$(WHATSAPP_COMPONENT_BUNDLE)" --allow-unsigned-candidate --acknowledge-provider-disabled
+
+whatsapp-component-rollback:
+	@test -n "$(WHATSAPP_COMPONENT_INSTALL_ROOT)" || { echo "Set WHATSAPP_COMPONENT_INSTALL_ROOT to the component root" >&2; exit 2; }
+	$(PYTHON) scripts/component_install.py --install-root "$(WHATSAPP_COMPONENT_INSTALL_ROOT)" rollback \
+		$(if $(WHATSAPP_COMPONENT_RELEASE_ID),--to "$(WHATSAPP_COMPONENT_RELEASE_ID)") --acknowledge-provider-disabled
+
+whatsapp-component-rollback-candidate:
+	@test -n "$(WHATSAPP_COMPONENT_INSTALL_ROOT)" || { echo "Set WHATSAPP_COMPONENT_INSTALL_ROOT to a non-production component root" >&2; exit 2; }
+	$(PYTHON) scripts/component_install.py --install-root "$(WHATSAPP_COMPONENT_INSTALL_ROOT)" rollback \
+		$(if $(WHATSAPP_COMPONENT_RELEASE_ID),--to "$(WHATSAPP_COMPONENT_RELEASE_ID)") \
+		--allow-unsigned-candidate --acknowledge-provider-disabled
