@@ -1,5 +1,7 @@
 # A1 WhatsApp Bridge
 
+**License:** LGPL-3.0-only
+
 `a1_whatsapp_bridge` is an optional, customer-scoped WhatsApp Cloud API edge for
 A1 Suite. It is not part of the default Odoo graph and is provider-disabled in
 the repository.
@@ -55,3 +57,17 @@ disabled. Run `make whatsapp-linux-validate`; rebuilding the matrix requires a
 new mode-0600 receipt path via `make whatsapp-linux-certify`.
 
 This matrix does not activate Meta or replace customer-site certification.
+
+## Independent source bundle
+
+The bridge and its model-off A1 Agent dependency ship through a deterministic
+optional-component source bundle. `make whatsapp-component-inspect` validates
+the exact source, Linux evidence, LGPL/GPL texts, and inactive provider state.
+Use `make whatsapp-component-candidate WHATSAPP_COMPONENT_BUNDLE=/new/path.zip`
+for an unsigned engineering candidate. A sellable component archive must use
+`make whatsapp-component-release` and therefore requires the exact clean-source
+Ed25519 tuple; the builder never treats a candidate as a signed release.
+
+Bundle validation and restore do not activate WhatsApp. Customer registration,
+credentials, sender identity, Linux/TLS/peer/egress proof, privacy review, and
+the separate customer activation receipt remain mandatory.

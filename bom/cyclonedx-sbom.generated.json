@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:a1-suite-ce672927-bc0b-18ec-b0bd-1bcbd2d60b4d",
+  "serialNumber": "urn:uuid:a1-suite-44ddc11f-2ebd-0be0-f2e1-bb336a155ea3",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-07-20T21:28:33Z",
+    "timestamp": "2026-07-20T22:12:28Z",
     "component": {
       "type": "application",
       "name": "A1 Suite, built on Odoo Community 19",
@@ -695,6 +695,58 @@
         {
           "name": "a1:source_path",
           "value": "mcp/a1-legal-rag-mcp/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "a1_agent",
+      "version": "0.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "services/a1_agent"
+        },
+        {
+          "name": "a1:component_bundle_policy_sha256",
+          "value": "50256d463b71e26e95f1812087bbf860c2b458152745d1da652af6e09ea7b62b"
+        },
+        {
+          "name": "a1:distribution_state",
+          "value": "provider_disabled_optional_component"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "a1_whatsapp_bridge",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "services/a1_whatsapp_bridge"
+        },
+        {
+          "name": "a1:component_bundle_policy_sha256",
+          "value": "50256d463b71e26e95f1812087bbf860c2b458152745d1da652af6e09ea7b62b"
+        },
+        {
+          "name": "a1:distribution_state",
+          "value": "provider_disabled_optional_component"
         }
       ]
     },

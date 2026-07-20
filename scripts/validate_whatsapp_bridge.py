@@ -14,9 +14,17 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = Path("data/governance/whatsapp_cloud_api_contract_v1.json")
 RELEASE = Path("release/whatsapp_bridge_development.yml")
+COMPONENT_POLICY = Path("data/governance/whatsapp_component_bundle_policy_v1.json")
 REQUIRED_FILES = (
     CONTRACT,
     RELEASE,
+    COMPONENT_POLICY,
+    Path("licenses/GPL-3.0-only.txt"),
+    Path("licenses/LGPL-3.0-only.txt"),
+    Path("release/a1-suite-successor-ed25519-public.pem"),
+    Path("scripts/component_release.py"),
+    Path("services/a1_agent/LICENSE.md"),
+    Path("services/a1_whatsapp_bridge/LICENSE.md"),
     Path("services/a1_whatsapp_bridge/VERSION"),
     Path("services/a1_whatsapp_bridge/README.md"),
     Path("services/a1_whatsapp_bridge/identity-registry.example.json"),
@@ -48,6 +56,7 @@ REQUIRED_FILES = (
     Path("scripts/run_whatsapp_linux_certification.py"),
     Path("scripts/validate_whatsapp_linux.py"),
     Path("tests/test_whatsapp_bridge.py"),
+    Path("tests/test_component_release.py"),
     Path("tests/test_whatsapp_linux_certification.py"),
 )
 
@@ -90,7 +99,10 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
     contract_path = root / CONTRACT
     contract = _json(contract_path)
     release = _yaml(root / RELEASE)
+    component_policy_path = root / COMPONENT_POLICY
+    component_policy = _json(component_policy_path)
     contract_sha256 = hashlib.sha256(contract_path.read_bytes()).hexdigest()
+    component_policy_sha256 = hashlib.sha256(component_policy_path.read_bytes()).hexdigest()
 
     _require(contract.get("schema_version") == 1, "WhatsApp contract schema is unsupported")
     _require(contract.get("product") == "A1 Suite, built on Odoo Community 19", "product attribution is invalid")
@@ -141,6 +153,59 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
     boundary = release.get("release_boundary", {})
     _require(boundary and all(value is False for value in boundary.values()), "release boundary must remain inactive")
 
+    component_bundle = release.get("component_bundle", {})
+    customer_holds = component_policy.get("customer_activation_holds")
+    _require(
+        component_policy.get("schema_version") == 1
+        and component_policy.get("product") == "A1 Suite, built on Odoo Community 19"
+        and component_policy.get("component") == "a1_whatsapp_bridge"
+        and component_policy.get("component_version") == version
+        and component_policy.get("artifact_kind") == "a1-optional-component-source-bundle",
+        "WhatsApp component-bundle policy identity is invalid",
+    )
+    _require(
+        isinstance(customer_holds, list)
+        and customer_holds == sorted(customer_holds)
+        and len(customer_holds) == len(set(customer_holds)),
+        "WhatsApp customer activation holds are not exact",
+    )
+    _require(
+        component_bundle
+        == {
+            "schema_version": 1,
+            "status": "deterministic_unsigned_candidate",
+            "policy": str(COMPONENT_POLICY),
+            "policy_sha256": component_policy_sha256,
+            "independently_updatable": True,
+            "exact_source_and_restore_supported": True,
+            "cyclonedx_sbom_and_license_inventory_included": True,
+            "signed_component_release_tuple_present": False,
+            "component_distribution_ready": False,
+            "provider_enabled": False,
+            "production_runtime_enabled": False,
+            "customer_activation_approved": False,
+            "customer_activation_holds": customer_holds,
+        },
+        "WhatsApp component-bundle state is stale or over-claimed",
+    )
+    for license_record in component_policy.get("license_texts", []):
+        license_path = root / license_record.get("path", "")
+        _require(
+            license_path.is_file()
+            and not license_path.is_symlink()
+            and hashlib.sha256(license_path.read_bytes()).hexdigest() == license_record.get("sha256"),
+            f"WhatsApp component license text differs: {license_record.get('path')}",
+        )
+    for component in component_policy.get("component_licenses", []):
+        source_path = root / component.get("source_path", "")
+        expression = component.get("license_expression")
+        _require(
+            expression == "LGPL-3.0-only"
+            and f"SPDX-License-Identifier: {expression}" in (source_path / "LICENSE.md").read_text(encoding="utf-8")
+            and f"**License:** {expression}" in (source_path / "README.md").read_text(encoding="utf-8"),
+            f"WhatsApp component source license differs: {component.get('name')}",
+        )
+
     registration_unit = (root / "packaging/systemd/a1-suite-whatsapp-registration.service").read_text()
     webhook_unit = (root / "packaging/systemd/a1-suite-whatsapp-webhook.service").read_text()
     worker_unit = (root / "packaging/systemd/a1-suite-whatsapp-worker.service").read_text()
@@ -188,16 +253,20 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
     test_script = (root / "scripts/test.sh").read_text(encoding="utf-8")
     _require('"services/a1_whatsapp_bridge"' in pyproject, "pytest path omits the WhatsApp bridge")
     _require("tests/test_whatsapp_bridge.py" in test_script, "default test gate omits WhatsApp tests")
+    _require("tests/test_component_release.py" in test_script, "default test gate omits component release tests")
     _require(
         "tests/test_whatsapp_linux_certification.py" in test_script,
         "default test gate omits WhatsApp Linux tests",
     )
     _require("scripts/validate_whatsapp_bridge.py" in test_script, "default test gate omits WhatsApp validator")
     _require("scripts/validate_whatsapp_linux.py" in test_script, "default test gate omits WhatsApp Linux validator")
+    _require("scripts/component_release.py" in test_script, "default test gate omits component release inspection")
 
     return {
         "component": "a1_whatsapp_bridge",
         "component_version": version,
+        "component_bundle_status": "deterministic_unsigned_candidate",
+        "component_policy_sha256": component_policy_sha256,
         "contract_sha256": contract_sha256,
         "provider_enabled": False,
         "production_enabled": False,

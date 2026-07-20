@@ -21,6 +21,13 @@
   a non-root user with a read-only filesystem, no capabilities, no network,
   bounded resources, no model, and no provider configuration. The generic
   matrix does not replace customer-site Linux, TLS/peer, or egress proof.
+  Added a deterministic independently updatable component source bundle with
+  exact payload/mode hashes, official LGPLv3/GPLv3 texts, exact runtime
+  dependency license inventory, CycloneDX SBOM, byte-reproducible ZIPs, fail-closed
+  Ed25519 release tuples, and atomic exact restore. Unsigned candidates remain
+  visibly non-distributable, and component signing never clears customer
+  registration, credential, privacy, site-runtime, or provider activation
+  holds.
 - Added the self-contained `services/a1_agent` model-off operational edge for
   Armenian, English, Russian, and Arabic channel requests. It selects exactly
   one allowlisted Copilot capability, requires exact document identities for

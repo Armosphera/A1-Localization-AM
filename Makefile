@@ -2,7 +2,7 @@ SHELL := /usr/bin/env bash
 PYTHON ?= python3
 ROOT := $(CURDIR)
 
-.PHONY: help test smoke pytest secrets product-identity control e2e policy completion-audit completion-audit-check successor-tuple-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean translation-graph translation-graph-status translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-report-exact oca-fetch oca-check oca-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test voice-stt-validate voice-stt-test copilot-test whatsapp-linux-validate whatsapp-linux-certify
+.PHONY: help test smoke pytest secrets product-identity control e2e policy completion-audit completion-audit-check successor-tuple-validate release-report codex-plan package distribution-bundle distribution-validate distribution-preflight clean translation-graph translation-graph-status translation-h2-check translation-h2-build translation-h2-review-check translation-h2-review translation-model-verify translation-runtime-certify translation-report-exact oca-fetch oca-check oca-validate oca-test-docker oca-optional-test-docker oca-sign-review-docker odoo-source-fetch odoo-source-check odoo-source-validate odoo-static odoo-install-plan odoo-install-docker odoo-optional-docker odoo-upgrade-docker odoo-optional-upgrade-docker odoo-runtime-dry-run odoo-runtime-uat runtime-evidence-sample rc1-report rc1-validate rc1-checksums armsoft-mirror-test armsoft-mirror-validate armsoft-source-modes-validate armsoft-online-api-validate armsoft-principal-validate armsoft-h2-validate armsoft-linux-validate armsoft-linux-certify bank-api-onboarding-test voice-stt-validate voice-stt-test copilot-test whatsapp-linux-validate whatsapp-linux-certify whatsapp-component-inspect whatsapp-component-test whatsapp-component-candidate whatsapp-component-release whatsapp-component-validate whatsapp-component-release-validate whatsapp-component-restore
 
 help:
 	@echo "A1 Suite, built on Odoo Community 19 developer commands"
@@ -66,6 +66,13 @@ help:
 	@echo "  make copilot-test  Run the model-off copilot routing and security tests"
 	@echo "  make whatsapp-linux-validate Validate the pinned model-off WhatsApp Linux matrix"
 	@echo "  make whatsapp-linux-certify Build amd64/arm64 evidence (set WHATSAPP_LINUX_EVIDENCE)"
+	@echo "  make whatsapp-component-inspect Validate the independently updatable component source state"
+	@echo "  make whatsapp-component-test Run deterministic bundle, tamper, signature, and restore tests"
+	@echo "  make whatsapp-component-candidate Build an unsigned candidate (set WHATSAPP_COMPONENT_BUNDLE)"
+	@echo "  make whatsapp-component-release Build only with an exact signed component tuple"
+	@echo "  make whatsapp-component-validate Validate a component bundle"
+	@echo "  make whatsapp-component-release-validate Require a signed component release"
+	@echo "  make whatsapp-component-restore Restore a validated bundle (set WHATSAPP_COMPONENT_RESTORE)"
 
 smoke:
 	bash scripts/test.sh
@@ -318,3 +325,31 @@ whatsapp-linux-certify:
 	@test -n "$(WHATSAPP_LINUX_EVIDENCE)" || { echo "Set WHATSAPP_LINUX_EVIDENCE to a new file in an owner-only directory" >&2; exit 2; }
 	PYTHONPATH=services/a1_agent:services/a1_whatsapp_bridge $(PYTHON) scripts/run_whatsapp_linux_certification.py \
 		--output "$(WHATSAPP_LINUX_EVIDENCE)"
+
+whatsapp-component-inspect:
+	$(PYTHON) scripts/component_release.py inspect
+
+whatsapp-component-test:
+	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:services/a1_agent:services/a1_whatsapp_bridge \
+		$(PYTHON) -m pytest -q tests/test_component_release.py
+
+whatsapp-component-candidate:
+	@test -n "$(WHATSAPP_COMPONENT_BUNDLE)" || { echo "Set WHATSAPP_COMPONENT_BUNDLE to a new ZIP path outside the repository" >&2; exit 2; }
+	$(PYTHON) scripts/component_release.py build --candidate --output "$(WHATSAPP_COMPONENT_BUNDLE)"
+
+whatsapp-component-release:
+	@test -n "$(WHATSAPP_COMPONENT_BUNDLE)" || { echo "Set WHATSAPP_COMPONENT_BUNDLE to a new ZIP path outside the repository" >&2; exit 2; }
+	$(PYTHON) scripts/component_release.py build --output "$(WHATSAPP_COMPONENT_BUNDLE)"
+
+whatsapp-component-validate:
+	@test -n "$(WHATSAPP_COMPONENT_BUNDLE)" || { echo "Set WHATSAPP_COMPONENT_BUNDLE to the component ZIP" >&2; exit 2; }
+	$(PYTHON) scripts/component_release.py validate "$(WHATSAPP_COMPONENT_BUNDLE)"
+
+whatsapp-component-release-validate:
+	@test -n "$(WHATSAPP_COMPONENT_BUNDLE)" || { echo "Set WHATSAPP_COMPONENT_BUNDLE to the component ZIP" >&2; exit 2; }
+	$(PYTHON) scripts/component_release.py validate --require-signed-release "$(WHATSAPP_COMPONENT_BUNDLE)"
+
+whatsapp-component-restore:
+	@test -n "$(WHATSAPP_COMPONENT_BUNDLE)" || { echo "Set WHATSAPP_COMPONENT_BUNDLE to the component ZIP" >&2; exit 2; }
+	@test -n "$(WHATSAPP_COMPONENT_RESTORE)" || { echo "Set WHATSAPP_COMPONENT_RESTORE to a new destination directory" >&2; exit 2; }
+	$(PYTHON) scripts/component_release.py restore "$(WHATSAPP_COMPONENT_BUNDLE)" --destination "$(WHATSAPP_COMPONENT_RESTORE)"

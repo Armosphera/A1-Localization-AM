@@ -53,6 +53,7 @@ python3 -m py_compile \
   scripts/build_release_manifest.py \
   scripts/build_release_zip.py \
   scripts/build_distribution_bundle.py \
+  scripts/component_release.py \
   scripts/validate_distribution_bundle.py \
   scripts/validate_license_policy.py \
   scripts/validate_release_evidence.py \
@@ -119,6 +120,9 @@ echo "[A1] WhatsApp signed-webhook, model-off worker, and provider-disabled rele
 
 python3 scripts/validate_whatsapp_linux.py >/tmp/a1_whatsapp_linux_validate.log
 echo "[A1] WhatsApp model-off native-Linux amd64/arm64 matrix lock OK"
+
+python3 scripts/component_release.py inspect >/tmp/a1_whatsapp_component_release.log
+echo "[A1] WhatsApp deterministic component source, license, restore, and activation boundary OK"
 
 python3 -m a1_finance_import.cli \
   --input tests/fixtures/armsoft_balanced_journal.csv \
@@ -327,6 +331,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_cashflow_bank_xml.py \
     tests/test_cashflow_template_parser.py \
     tests/test_voice_stt_linux.py \
+    tests/test_component_release.py \
     tests/test_whatsapp_bridge.py \
     tests/test_whatsapp_bridge_validator.py \
     tests/test_whatsapp_linux_certification.py
@@ -396,6 +401,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_cashflow_bank_xml.py \
     tests/test_cashflow_template_parser.py \
     tests/test_voice_stt_linux.py \
+    tests/test_component_release.py \
     tests/test_whatsapp_bridge.py \
     tests/test_whatsapp_bridge_validator.py \
     tests/test_whatsapp_linux_certification.py

@@ -32,7 +32,11 @@ def test_validator_rejects_activation_overclaim(tmp_path: Path):
     (replacement_root / "release").mkdir()
     for item in (ROOT / "release").iterdir():
         if item.name != release_path.name:
-            (replacement_root / "release" / item.name).symlink_to(item, target_is_directory=item.is_dir())
+            target = replacement_root / "release" / item.name
+            if item.name == "a1-suite-successor-ed25519-public.pem":
+                target.write_bytes(item.read_bytes())
+            else:
+                target.symlink_to(item, target_is_directory=item.is_dir())
     (replacement_root / "release" / release_path.name).write_text(yaml.safe_dump(changed), encoding="utf-8")
     with pytest.raises(ValidationError, match="production must remain disabled"):
         validate(replacement_root)

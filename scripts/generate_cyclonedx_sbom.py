@@ -106,6 +106,28 @@ def main() -> int:
         lic = data.get('license') or 'NOASSERTION'
         components.append(comp(str(name), str(version), 'application', str(lic), mf.relative_to(root).as_posix()))
 
+    # Independently updatable A1 service components are outside the Odoo addon
+    # graph but remain first-class shipped source and must not disappear from
+    # the distribution inventory.
+    component_policy_path = root / 'data/governance/whatsapp_component_bundle_policy_v1.json'
+    if component_policy_path.exists():
+        component_policy = read_json(component_policy_path)
+        policy_sha256 = hashlib.sha256(component_policy_path.read_bytes()).hexdigest()
+        for item in component_policy['component_licenses']:
+            components.append(
+                comp(
+                    item['name'],
+                    item['version'],
+                    'application' if item['name'] == component_policy['component'] else 'library',
+                    item['license_expression'],
+                    item['source_path'],
+                    extra_properties={
+                        'a1:component_bundle_policy_sha256': policy_sha256,
+                        'a1:distribution_state': 'provider_disabled_optional_component',
+                    },
+                )
+            )
+
     # Python helper requirements
     req = root / 'requirements.txt'
     if req.exists():

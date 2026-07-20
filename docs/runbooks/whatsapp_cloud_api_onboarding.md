@@ -15,6 +15,41 @@ prerequisite, not customer activation evidence. Every installed customer site
 must still certify its exact service users, numeric Nginx peer UID, filesystem,
 TLS, DNS, firewall/egress policy, backup/restore, and signed release tuple.
 
+## Independently updatable component package
+
+The WhatsApp edge is versioned and packaged separately from Odoo, OCA, and A1
+addons. Its source bundle contains the exact bridge and A1 Agent source,
+deployment profiles, API contract, Linux lock, checksums, official LGPLv3/GPLv3
+texts, license inventory, CycloneDX SBOM, public verification key, and release
+boundary notice. It intentionally contains no customer registry, credential,
+private evidence, or provider activation.
+
+Inspect the tracked component state and run the adversarial bundle tests:
+
+```bash
+make whatsapp-component-inspect
+make whatsapp-component-test
+```
+
+Build and independently validate an unsigned engineering candidate at a new
+path outside the repository:
+
+```bash
+make whatsapp-component-candidate \
+  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.1.0-candidate.zip
+make whatsapp-component-validate \
+  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.1.0-candidate.zip
+make whatsapp-component-restore \
+  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.1.0-candidate.zip \
+  WHATSAPP_COMPONENT_RESTORE=/tmp/a1-whatsapp-bridge-restored
+```
+
+`whatsapp-component-release` omits the candidate override and fails unless a
+valid, unexpired Ed25519 component tuple binds the exact clean source revision,
+policy, Linux evidence, and owner authorization hash. Validate a sellable
+archive with `whatsapp-component-release-validate`. Neither command satisfies
+the separate customer activation holds or enables the Meta provider.
+
 ## Required evidence
 
 Create a private customer packet containing:

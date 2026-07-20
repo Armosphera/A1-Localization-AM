@@ -55,6 +55,26 @@ linux_certification:
   provider_enabled: false
   production_enabled: false
 
+component_bundle:
+  schema_version: 1
+  status: deterministic_unsigned_candidate
+  policy: data/governance/whatsapp_component_bundle_policy_v1.json
+  policy_sha256: 50256d463b71e26e95f1812087bbf860c2b458152745d1da652af6e09ea7b62b
+  independently_updatable: true
+  exact_source_and_restore_supported: true
+  cyclonedx_sbom_and_license_inventory_included: true
+  signed_component_release_tuple_present: false
+  component_distribution_ready: false
+  provider_enabled: false
+  production_runtime_enabled: false
+  customer_activation_approved: false
+  customer_activation_holds:
+    - customer_bound_ed25519_production_activation
+    - customer_site_linux_tls_unix_peer_and_bounded_egress
+    - exact_customer_waba_and_phone_registration
+    - mode_0600_customer_credentials
+    - reviewed_sender_identity_and_privacy_retention
+
 activation_gates:
   all_currently_satisfied: false
   generic_native_linux_matrix: satisfied
