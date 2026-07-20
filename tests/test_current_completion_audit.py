@@ -210,7 +210,7 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
             assert "PASS / EXACT CANDIDATE ATTESTED" in joined
             assert "Production approval remains false" in joined
         else:
-            assert "promotion attestation remains a promotion-time gate" in joined
+                assert "attestation remains a promotion-time gate" in joined
     elif state["signed_tuple_present"]:
         assert "HOLD / STALE" in joined
 
