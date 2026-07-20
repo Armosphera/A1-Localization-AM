@@ -1,0 +1,3 @@
+# TensorFlow is isolated in this optional loopback sidecar. It is not added
+# to the Odoo or Telegram launcher runtimes.
+tensorflow==2.21.0
