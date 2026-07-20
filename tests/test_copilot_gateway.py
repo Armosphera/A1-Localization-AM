@@ -438,7 +438,8 @@ def test_gateway_reports_semantic_model_use_without_weakening_citations(tmp_path
             "model_id": EXPECTED_MODEL_ID,
             "model_lock_sha256": "e" * 64,
             "model_revision": EXPECTED_MODEL_REVISION,
-            "minimum_cosine_score": 0.7,
+            "minimum_cosine_score": 0.6,
+            "query_normalizer": "transliterate-1.10.2-conservative-latin-armenian-v1",
         }
 
         def binds_corpus(self, value):

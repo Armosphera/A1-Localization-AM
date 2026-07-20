@@ -3,10 +3,19 @@
   "embedding": {
     "dimension": 1024,
     "max_input_tokens": 512,
-    "minimum_cosine_score": 0.7,
+    "minimum_cosine_score": 0.6,
     "normalization": "l2",
     "passage_prefix": "passage: ",
     "pooling": "attention_mask_mean",
+    "query_normalizer": {
+      "component": "transliterate",
+      "license_selection": "LGPL-2.1-only",
+      "minimum_signal_count": 2,
+      "mode": "conservative_latin_armenian_v1",
+      "source_commit": "05b148d9181393bceceb3561dc6d3e0e90237ad6",
+      "wheel_sha256": "010a5021bf6021689c4fade0985f3f7b3db1f2f16a48a09a56797f171c08ed42",
+      "version": "1.10.2"
+    },
     "query_prefix": "query: "
   },
   "model": {
@@ -86,7 +95,7 @@
     "customer_production_enabled": false,
     "domain_evaluation_status": "pending_full_armenian_accounting_and_tax_benchmark",
     "fallback_policy": "explicit_lexical_mode_only_no_silent_model_substitution",
-    "minimum_cosine_score_status": "conservative_development_threshold_pending_domain_calibration",
+    "minimum_cosine_score_status": "empirical_synthetic_smoke_threshold_pending_full_domain_calibration",
     "model_can_generate_answers": false,
     "production_provider_tuple_signed": false,
     "runtime_architecture_certifications": [],
@@ -98,8 +107,9 @@
     "local_files_only": true,
     "safetensors": "0.6.2",
     "tokenizers": "0.21.4",
-    "torch": "2.7.1",
+    "torch": "2.7.1+cpu",
     "transformers": "4.55.3",
+    "transliterate": "1.10.2",
     "trust_remote_code": false
   },
   "schema_version": 1

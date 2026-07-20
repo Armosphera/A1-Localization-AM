@@ -94,6 +94,11 @@ python3 -m py_compile \
   scripts/armsoft_sql_principal.py \
   scripts/run_armsoft_linux_certification.py \
   scripts/run_copilot_linux_certification.py \
+  scripts/ate2_linux_runtime_probe.py \
+  scripts/build_ate2_linux_certification_lock.py \
+  scripts/fetch_ate2_model_snapshot.py \
+  scripts/lock_ate2_semantic_dependencies.py \
+  scripts/run_ate2_linux_certification.py \
   scripts/run_voice_receptionist_linux_certification.py \
   scripts/lock_voice_receptionist_dependencies.py \
   scripts/validate_copilot_linux.py \
@@ -324,6 +329,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_finance_import_multiformat.py \
     tests/test_legal_rag_engine.py \
     tests/test_ate2_semantic_retrieval.py \
+    tests/test_ate2_linux_certification.py \
     tests/test_odoo_json2_client.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
@@ -403,6 +409,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_finance_import_multiformat.py \
     tests/test_legal_rag_engine.py \
     tests/test_ate2_semantic_retrieval.py \
+    tests/test_ate2_linux_certification.py \
     tests/test_odoo_json2_client.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \

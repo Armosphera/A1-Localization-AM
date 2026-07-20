@@ -35,17 +35,18 @@ semantic_retrieval:
   status: implemented_exact_ate2_candidate_runtime_and_domain_hold
   role: candidate_generation_and_ranking_only
   model_lock: data/governance/ate2_legal_semantic_lock_v1.json
-  model_lock_sha256: 64dc0279550d25ee4000f8b47c554900475ece1732ea8e54759db06cb75cfb81
+  model_lock_sha256: 4ed3b150a64021aa22fe0a26406a3e0e91bc1470dbb413bf125be7cfa97a63a9
   model_id: Metric-AI/armenian-text-embeddings-2-large
   model_revision: 49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe
   model_license: MIT
   embedding_dimension: 1024
-  minimum_cosine_score: 0.7
-  minimum_cosine_score_status: conservative_development_threshold_pending_domain_calibration
+  minimum_cosine_score: 0.6
+  minimum_cosine_score_status: empirical_synthetic_smoke_threshold_pending_full_domain_calibration
   query_prefix: "query: "
   passage_prefix: "passage: "
   pooling: attention_mask_mean
   normalization: l2
+  query_normalizer: transliterate-1.10.2-conservative-latin-armenian-v1
   local_files_only: true
   silent_model_substitution: false
   authority_and_temporal_gates_after_retrieval: true
@@ -53,6 +54,20 @@ semantic_retrieval:
   runtime_architecture_certifications: []
   full_armenian_accounting_tax_evaluation_passed: false
   provider_tuple_signed: false
+  production_enabled: false
+
+semantic_linux_certification:
+  status: pass_exact_model_arm64_native_amd64_emulated_candidate
+  lock: packaging/copilot_semantic_linux/lock.json
+  lock_sha256: 58bd1b2aca8414bfea3c732c44628663e34a66908679918ba911f5e9bc8506cc
+  model_snapshot_materialized_outside_git: true
+  arm64_execution: native
+  arm64_receipt_sha256: ded85e91a48980928a66d1397affe5d6c4fab1bf2ca0dbf2d396e614eb7412a0
+  amd64_execution: emulated
+  amd64_receipt_sha256: 631d2a3dff53ec948c5b997ef81dc196cb6bb209cd9e0f6f0115162f3a7365ef
+  native_amd64_required_for_cross_architecture_promotion: true
+  full_domain_evaluation_passed: false
+  production_approval_effect: none
   production_enabled: false
 
 acquisition_contract:

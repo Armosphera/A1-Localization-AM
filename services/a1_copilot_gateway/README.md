@@ -72,7 +72,7 @@ python3 scripts/build_legal_semantic_index.py \
   --policy data/governance/legal_rag_source_policy_v1.json \
   --model-dir /opt/a1-suite/models/armenian-text-embeddings-2-large \
   --model-lock data/governance/ate2_legal_semantic_lock_v1.json \
-  --expected-model-lock-sha256 64dc0279550d25ee4000f8b47c554900475ece1732ea8e54759db06cb75cfb81 \
+  --expected-model-lock-sha256 4ed3b150a64021aa22fe0a26406a3e0e91bc1470dbb413bf125be7cfa97a63a9 \
   --output /var/lib/a1-suite/legal/legal-ate2.sqlite3
 ```
 

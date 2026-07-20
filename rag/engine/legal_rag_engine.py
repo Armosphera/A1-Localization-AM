@@ -764,11 +764,19 @@ def _semantic_query_rows(
     _require(
         isinstance(identity, dict)
         and set(identity)
-        == {"dimension", "minimum_cosine_score", "model_id", "model_lock_sha256", "model_revision"}
+        == {
+            "dimension",
+            "minimum_cosine_score",
+            "model_id",
+            "model_lock_sha256",
+            "model_revision",
+            "query_normalizer",
+        }
         and identity["model_id"] == "Metric-AI/armenian-text-embeddings-2-large"
         and identity["model_revision"] == "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe"
         and identity["dimension"] == 1024
-        and identity["minimum_cosine_score"] == 0.7
+        and identity["minimum_cosine_score"] == 0.6
+        and identity["query_normalizer"] == "transliterate-1.10.2-conservative-latin-armenian-v1"
         and isinstance(identity["model_lock_sha256"], str)
         and SHA256_RE.fullmatch(identity["model_lock_sha256"]) is not None,
         "semantic retriever identity is invalid",
@@ -838,6 +846,7 @@ def _semantic_query_rows(
         "model_lock_sha256": identity["model_lock_sha256"],
         "model_revision": identity["model_revision"],
         "minimum_cosine_score": identity["minimum_cosine_score"],
+        "query_normalizer": identity["query_normalizer"],
         "semantic_used": True,
     }
 

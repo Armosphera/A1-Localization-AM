@@ -586,6 +586,8 @@ def load_state(root: Path) -> dict[str, Any]:
     copilot_linux = copilot.get("linux_certification", {})
     copilot_corpus = copilot.get("corpus_contract", {})
     copilot_acquisition = copilot.get("acquisition_contract", {})
+    copilot_semantic = copilot.get("semantic_retrieval", {})
+    copilot_semantic_linux = copilot.get("semantic_linux_certification", {})
     _require(
         copilot.get("release_boundary", {}).get("production_approved") is False
         and copilot_linux.get("status") == "pass_model_off_native_linux_matrix"
@@ -622,6 +624,25 @@ def load_state(root: Path) -> dict[str, Any]:
         == _sha256_file(root, copilot_acquisition.get("rights_capture_spec", ""))
         and copilot_acquisition.get("rights_evidence_sha256")
         == _sha256_file(root, copilot_acquisition.get("rights_evidence", ""))
+        and copilot_semantic.get("status") == "implemented_exact_ate2_candidate_runtime_and_domain_hold"
+        and copilot_semantic.get("minimum_cosine_score") == 0.6
+        and copilot_semantic.get("query_normalizer")
+        == "transliterate-1.10.2-conservative-latin-armenian-v1"
+        and copilot_semantic.get("production_enabled") is False
+        and copilot_semantic_linux.get("status")
+        == "pass_exact_model_arm64_native_amd64_emulated_candidate"
+        and copilot_semantic_linux.get("lock") == "packaging/copilot_semantic_linux/lock.json"
+        and copilot_semantic_linux.get("lock_sha256")
+        == _sha256_file(root, "packaging/copilot_semantic_linux/lock.json")
+        and copilot_semantic_linux.get("model_snapshot_materialized_outside_git") is True
+        and copilot_semantic_linux.get("arm64_execution") == "native"
+        and _is_sha256(copilot_semantic_linux.get("arm64_receipt_sha256"))
+        and copilot_semantic_linux.get("amd64_execution") == "emulated"
+        and _is_sha256(copilot_semantic_linux.get("amd64_receipt_sha256"))
+        and copilot_semantic_linux.get("native_amd64_required_for_cross_architecture_promotion") is True
+        and copilot_semantic_linux.get("full_domain_evaluation_passed") is False
+        and copilot_semantic_linux.get("production_approval_effect") == "none"
+        and copilot_semantic_linux.get("production_enabled") is False
         and copilot.get("activation_gates", {}).get("all_currently_satisfied") is False,
         "Copilot Linux development evidence is incomplete or over-claimed",
     )
@@ -1127,8 +1148,8 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         ),
         (
             "Community AI copilot and Armenian accounting/tax legal RAG",
-            "ATE-2 RETRIEVAL CANDIDATE / OPTIONAL HOLD",
-            "The hardened local launcher and value-free model-off native `linux/amd64` and `linux/arm64` matrix pass. An exact-locked ATE-2-large semantic index/runtime is implemented for candidate ranking only; document/content identities are revalidated and all source authority, temporal, conflict, citation, and refusal controls run afterwards. The 2.26 GB model snapshot is not bundled. The immutable source-policy/corpus contract, protected official acquisition, metadata-only secondary acquisition, and five-case synthetic authority/refusal evaluation pass with no production effect. Commercial corpus rights, a reproducible production corpus, native Linux ATE-2 model-load/latency evidence, full Armenian accounting/tax semantic evaluation, exact corpus review, customer policy, and signed provider tuple remain HOLD.",
+            "EXACT ATE-2 ARM64-NATIVE / AMD64-EMULATED CANDIDATE / OPTIONAL HOLD",
+            "The hardened local launcher and value-free model-off native `linux/amd64` and `linux/arm64` matrix pass. The exact 2.26 GB ATE-2-large snapshot is materialized outside Git and the real model, index, Armenian query, conservative Latin-Armenian normalization, tax query, and authority refusal pass on native Linux arm64 and under amd64 emulation. ATE-2 remains candidate ranking only; downstream authority, temporal, conflict, citation, and refusal controls stay mandatory. Commercial corpus rights, a reproducible production corpus, native amd64 evidence, full Armenian accounting/tax semantic evaluation, exact corpus review, customer policy, and signed provider tuple remain HOLD.",
             "`addons_a1/a1_suite_copilot`, `services/a1_copilot_gateway`, `release/copilot_gateway_development.yml`, `docs/legal_rag_governance.md`",
         ),
         (
@@ -1397,7 +1418,7 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Armsoft online API / hybrid | **EXACT HYBRID TRACE CANDIDATE / PRODUCTION ACTIVATION HOLD** | Eight GET document families remain locked. Storage-input and material-movement lines now have exact non-publishing REST-to-SQL trace bindings with authoritative SQL journal identity, immutable lineage, full cardinality, and multiplicity-preserving transaction controls. Other routes remain quarantined. Production still requires full route/customer reconciliation, a production cursor and projection, entitlement, customer-native Linux, H5/rights, and signed customer controls. No silent fallback or guessed document type. |",
             "| Ameriabank live feed | **SIGNED PROJECTION + ACTIVATION CERTIFIER + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, append-only Odoo cash-flow projection, a fail-closed signed customer/provider certifier, and provider-off Linux amd64/arm64 packaging pass. No production receipt exists; exact bank agreement/API/sandbox tie-out, network-enabled signed launchers, IP allowlist, customer tie-out, secret store, and provider tuple remain required. |",
             "| Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |",
-            "| Community Copilot / legal RAG | **EXACT ATE-2 RETRIEVAL CANDIDATE + ACQUISITION/EVALUATION PASS / OPTIONAL HOLD** | The model-off Linux amd64/arm64 launcher matrix and lexical mode pass. ATE-2-large is exact-locked and implemented only for corpus/content-bound candidate ranking; authority, temporal, conflict, citation, and refusal gates remain downstream. Model weights are not bundled. Commercial corpus rights, production corpus, native Linux ATE-2 model-load/latency evidence, full Armenian accounting/tax semantic evaluation, exact corpus review, customer policy, and signed provider tuple remain required. |",
+            "| Community Copilot / legal RAG | **EXACT ATE-2 ARM64-NATIVE + AMD64-EMULATED CANDIDATE / OPTIONAL HOLD** | The model-off Linux amd64/arm64 launcher matrix and lexical mode pass. The exact 2.26 GB snapshot is materialized outside Git; real-model indexing, Armenian and normalized transliterated retrieval, tax retrieval, and authority refusal pass natively on arm64 and functionally under amd64 emulation. ATE-2 remains ranking-only and its weights are not bundled. Commercial corpus rights, production corpus, native amd64 evidence, full Armenian accounting/tax evaluation, exact corpus review, customer policy, and signed provider tuple remain required. |",
             f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",
             "| Armenian voice TTS | **HOLD / NO DEFAULT** | Natural Eastern Armenian commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 certification remain required. |",
             f"| Voice assistant / receptionist | **OPTIONAL HOLD** | {voice_gate} |",
@@ -1444,7 +1465,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             "- Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.",
             "- Ameriabank agreement/sandbox, network-enabled launcher, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix already passes both architectures.",
             "- Telegram/WhatsApp registration and per-customer activation evidence.",
-            "- Community copilot commercial corpus rights, production corpus, exact ATE-2 model snapshot, native Linux model-load/latency evidence, full Armenian accounting/tax semantic evaluation, exact corpus review, customer policy, and signed provider tuple; the exact retrieval-only ATE-2 implementation, dated terms/robots evidence, protected acquisition contract, immutable corpus contract, synthetic evaluation, and fresh generic model-off Linux matrix already pass.",
+            "- Community copilot commercial corpus rights, production corpus, native amd64 model-load/latency evidence, full Armenian accounting/tax semantic evaluation, exact corpus review, customer policy, and signed provider tuple; the exact ATE-2 snapshot, native arm64 and emulated amd64 candidate runs, retrieval-only implementation, dated terms/robots evidence, protected acquisition contract, immutable corpus contract, synthetic evaluation, and generic model-off Linux matrix already pass.",
         ]
     )
     return "\n".join(

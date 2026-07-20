@@ -14,7 +14,7 @@ import sqlite3
 import stat
 import struct
 import tempfile
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -30,8 +30,17 @@ EXPECTED_MODEL_ID = "Metric-AI/armenian-text-embeddings-2-large"
 EXPECTED_MODEL_REVISION = "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe"
 EXPECTED_MODEL_SNAPSHOT_TREE_SHA256 = "ff25d9abf04978448ef2644fd211494aef1e8f8ab81273ad2c49cc912aa94562"
 EXPECTED_DIMENSION = 1024
-EXPECTED_MINIMUM_COSINE_SCORE = 0.7
+EXPECTED_MINIMUM_COSINE_SCORE = 0.6
 EXPECTED_PREFIXES = {"query_prefix": "query: ", "passage_prefix": "passage: "}
+EXPECTED_QUERY_NORMALIZER = "transliterate-1.10.2-conservative-latin-armenian-v1"
+ARMENIAN_RE = re.compile(r"[\u0531-\u058F]")
+LATIN_RE = re.compile(r"[A-Za-z]")
+TRANSLITERATION_SIGNAL_RE = re.compile(
+    r"(?:^|\s)(?:inch|ov|vor|vortegh|ete|ev|isk|hark|hashvapah)\b|(?:ayin|akan|utyun|ner|ats|ogh)\b",
+    re.IGNORECASE,
+)
+VOWEL_Y_VOWEL_RE = re.compile(r"(?<=[aeiou])y(?=[aeiou])", re.IGNORECASE)
+STANDALONE_E_RE = re.compile(r"(?<!\w)e(?!\w)", re.IGNORECASE)
 
 
 class SemanticContractError(ValueError):
@@ -155,6 +164,15 @@ def load_ate2_lock(path: Path, *, expected_sha256: str = "") -> tuple[dict[str, 
             "normalization": "l2",
             "passage_prefix": "passage: ",
             "pooling": "attention_mask_mean",
+            "query_normalizer": {
+                "component": "transliterate",
+                "license_selection": "LGPL-2.1-only",
+                "minimum_signal_count": 2,
+                "mode": "conservative_latin_armenian_v1",
+                "source_commit": "05b148d9181393bceceb3561dc6d3e0e90237ad6",
+                "wheel_sha256": "010a5021bf6021689c4fade0985f3f7b3db1f2f16a48a09a56797f171c08ed42",
+                "version": "1.10.2",
+            },
             "query_prefix": "query: ",
         },
         "semantic embedding contract differs",
@@ -189,8 +207,9 @@ def load_ate2_lock(path: Path, *, expected_sha256: str = "") -> tuple[dict[str, 
             "local_files_only": True,
             "safetensors": "0.6.2",
             "tokenizers": "0.21.4",
-            "torch": "2.7.1",
+            "torch": "2.7.1+cpu",
             "transformers": "4.55.3",
+            "transliterate": "1.10.2",
             "trust_remote_code": False,
         },
         "semantic runtime dependency contract differs",
@@ -202,7 +221,7 @@ def load_ate2_lock(path: Path, *, expected_sha256: str = "") -> tuple[dict[str, 
             "customer_production_enabled": False,
             "domain_evaluation_status": "pending_full_armenian_accounting_and_tax_benchmark",
             "fallback_policy": "explicit_lexical_mode_only_no_silent_model_substitution",
-            "minimum_cosine_score_status": "conservative_development_threshold_pending_domain_calibration",
+            "minimum_cosine_score_status": "empirical_synthetic_smoke_threshold_pending_full_domain_calibration",
             "model_can_generate_answers": False,
             "production_provider_tuple_signed": False,
             "runtime_architecture_certifications": [],
@@ -248,6 +267,30 @@ def verify_model_snapshot(model_dir: Path, lock: dict[str, Any]) -> str:
         _require(candidate.stat().st_size == item["size"], "semantic model snapshot size differs")
         _require(_sha256_file(candidate) == item["sha256"], "semantic model snapshot hash differs")
     return lock["model"]["snapshot_tree_sha256"]
+
+
+def normalize_transliterated_armenian_query(query: str) -> tuple[str, bool]:
+    """Conservatively normalize likely Latin-script Armenian before embedding."""
+
+    if ARMENIAN_RE.search(query) or len(LATIN_RE.findall(query)) < 3:
+        return query, False
+    if len(TRANSLITERATION_SIGNAL_RE.findall(query)) < 2:
+        return query, False
+    prepared = VOWEL_Y_VOWEL_RE.sub(lambda match: "J" if match.group().isupper() else "j", query)
+    prepared = STANDALONE_E_RE.sub(lambda match: "E'" if match.group().isupper() else "e'", prepared)
+    try:
+        transliterate = importlib.import_module("transliterate")
+        normalized = transliterate.translit(prepared, "hy")
+    except Exception as exc:
+        raise SemanticContractError("Armenian query normalizer is unavailable") from exc
+    _require(
+        isinstance(normalized, str)
+        and normalized != query
+        and ARMENIAN_RE.search(normalized) is not None
+        and len(normalized) <= MAX_QUERY_CHARS,
+        "Armenian query normalization failed",
+    )
+    return normalized, True
 
 
 def _normalized_vector(values: Sequence[Any], *, dimension: int) -> list[float]:
@@ -516,6 +559,7 @@ class LocalATE2Embedder:
             ("safetensors", "safetensors"),
             ("tokenizers", "tokenizers"),
             ("huggingface-hub", "huggingface_hub"),
+            ("transliterate", "transliterate"),
         ):
             try:
                 version = importlib.metadata.version(package)
@@ -573,6 +617,7 @@ class SQLiteATE2SemanticRetriever:
         model_lock_path: Path,
         expected_model_lock_sha256: str,
         embedder: EmbeddingProvider | None = None,
+        query_normalizer: Callable[[str], tuple[str, bool]] | None = None,
     ) -> None:
         _require(SHA256_RE.fullmatch(expected_index_sha256) is not None, "semantic expected index hash is invalid")
         self.index_path = index_path.expanduser()
@@ -584,6 +629,7 @@ class SQLiteATE2SemanticRetriever:
             expected_sha256=expected_model_lock_sha256,
         )
         self._embedder = embedder
+        self._query_normalizer = query_normalizer or normalize_transliterated_armenian_query
         self._runtime_embedder: EmbeddingProvider | None = None
 
     @property
@@ -594,6 +640,7 @@ class SQLiteATE2SemanticRetriever:
             "model_lock_sha256": self.model_lock_sha256,
             "model_revision": self.lock["model"]["revision"],
             "minimum_cosine_score": self.lock["embedding"]["minimum_cosine_score"],
+            "query_normalizer": EXPECTED_QUERY_NORMALIZER,
         }
 
     @property
@@ -637,7 +684,8 @@ class SQLiteATE2SemanticRetriever:
         _require(self.available and self.binds_corpus(corpus_sha256), "semantic retriever is unavailable")
         embedder = self._embedder or self._runtime_embedder
         _require(embedder is not None, "semantic embedder is unavailable")
-        query_vector = _normalized_vector(embedder.encode([query.strip()], role="query")[0], dimension=embedder.dimension)
+        normalized_query, _normalized = self._query_normalizer(query.strip())
+        query_vector = _normalized_vector(embedder.encode([normalized_query], role="query")[0], dimension=embedder.dimension)
         try:
             with sqlite3.connect(f"file:{self.index_path}?mode=ro", uri=True) as connection:
                 rows = connection.execute(

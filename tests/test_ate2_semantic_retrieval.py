@@ -78,6 +78,7 @@ def _retriever(tmp_path: Path):
         model_lock_path=MODEL_LOCK,
         expected_model_lock_sha256=lock_sha256,
         embedder=DeterministicATE2Double(),
+        query_normalizer=lambda value: (value, False),
     )
 
 
@@ -118,7 +119,8 @@ def test_transliterated_armenian_query_uses_semantic_candidates_then_authority_g
         "model_id": EXPECTED_MODEL_ID,
         "model_lock_sha256": hashlib.sha256(MODEL_LOCK.read_bytes()).hexdigest(),
         "model_revision": EXPECTED_MODEL_REVISION,
-        "minimum_cosine_score": 0.7,
+        "minimum_cosine_score": 0.6,
+        "query_normalizer": "transliterate-1.10.2-conservative-latin-armenian-v1",
         "semantic_used": True,
     }
 
@@ -129,7 +131,8 @@ class FixedSemanticRetriever:
         "model_id": EXPECTED_MODEL_ID,
         "model_lock_sha256": hashlib.sha256(MODEL_LOCK.read_bytes()).hexdigest(),
         "model_revision": EXPECTED_MODEL_REVISION,
-        "minimum_cosine_score": 0.7,
+        "minimum_cosine_score": 0.6,
+        "query_normalizer": "transliterate-1.10.2-conservative-latin-armenian-v1",
     }
 
     def __init__(self, hits):
@@ -240,7 +243,7 @@ def test_semantic_retriever_rejects_below_threshold_hit(tmp_path):
                     {
                         "content_sha256": document.content_sha256,
                         "document_id": document.id,
-                        "score": 0.69999999,
+                    "score": 0.59999999,
                     }
                 ]
             ),
@@ -274,5 +277,23 @@ def test_optional_linux_profile_preserves_the_lean_model_off_default():
     assert "MemoryMax=6G" in semantic
     assert "HF_HUB_OFFLINE=1" in semantic
     assert "TRANSFORMERS_OFFLINE=1" in semantic
-    for exact in ("torch==2.7.1", "transformers==4.55.3", "tokenizers==0.21.4"):
+    for exact in ("torch==2.7.1+cpu", "transformers==4.55.3", "tokenizers==0.21.4"):
         assert exact in requirements
+
+
+def test_ate2_linux_dependency_contract_is_architecture_bound_and_cpu_only():
+    locks = {
+        "amd64": ("x86_64", "8f8b3cfc53010a4b4a3c7ecb88c212e9decc4f5eeb6af75c3c803937d2d60947"),
+        "arm64": ("aarch64", "3bf2db5adf77b433844f080887ade049c4705ddf9fe1a32023ff84ff735aa5ad"),
+    }
+    payloads = {}
+    for architecture, (wheel_architecture, wheel_sha256) in locks.items():
+        path = ROOT / f"packaging/copilot_semantic_linux/requirements.linux-{architecture}.lock.txt"
+        payload = path.read_text(encoding="utf-8")
+        payloads[architecture] = payload
+        assert "--index-url https://pypi.org/simple" in payload
+        assert "--only-binary :all:" in payload
+        assert f"manylinux_2_28_{wheel_architecture}.whl#sha256={wheel_sha256}" in payload
+        assert "torch==" not in payload
+        assert not any(token in payload.casefold() for token in ("nvidia", "cuda", "triton", "rocm"))
+    assert payloads["amd64"] != payloads["arm64"]

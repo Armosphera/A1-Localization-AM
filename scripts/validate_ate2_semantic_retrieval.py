@@ -12,6 +12,21 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+EXPECTED_SEMANTIC_LINUX = {
+    "status": "pass_exact_model_arm64_native_amd64_emulated_candidate",
+    "lock": "packaging/copilot_semantic_linux/lock.json",
+    "lock_sha256": "58bd1b2aca8414bfea3c732c44628663e34a66908679918ba911f5e9bc8506cc",
+    "model_snapshot_materialized_outside_git": True,
+    "arm64_execution": "native",
+    "arm64_receipt_sha256": "ded85e91a48980928a66d1397affe5d6c4fab1bf2ca0dbf2d396e614eb7412a0",
+    "amd64_execution": "emulated",
+    "amd64_receipt_sha256": "631d2a3dff53ec948c5b997ef81dc196cb6bb209cd9e0f6f0115162f3a7365ef",
+    "native_amd64_required_for_cross_architecture_promotion": True,
+    "full_domain_evaluation_passed": False,
+    "production_approval_effect": "none",
+    "production_enabled": False,
+}
+
 from rag.engine.ate2_semantic_retrieval import load_ate2_lock  # noqa: E402
 
 
@@ -39,6 +54,7 @@ def validate(root: Path = ROOT) -> list[str]:
         "passage_prefix": lock["embedding"]["passage_prefix"],
         "pooling": lock["embedding"]["pooling"],
         "normalization": lock["embedding"]["normalization"],
+        "query_normalizer": "transliterate-1.10.2-conservative-latin-armenian-v1",
         "local_files_only": True,
         "silent_model_substitution": False,
         "authority_and_temporal_gates_after_retrieval": True,
@@ -50,6 +66,14 @@ def validate(root: Path = ROOT) -> list[str]:
     }
     if not isinstance(release, dict) or release.get("semantic_retrieval") != expected:
         problems.append("ATE-2 semantic release lock is stale or overclaims readiness")
+    if release.get("semantic_linux_certification") != EXPECTED_SEMANTIC_LINUX:
+        problems.append("ATE-2 semantic Linux certification summary is stale or overclaims readiness")
+    semantic_linux_lock = root / EXPECTED_SEMANTIC_LINUX["lock"]
+    if (
+        not semantic_linux_lock.is_file()
+        or hashlib.sha256(semantic_linux_lock.read_bytes()).hexdigest() != EXPECTED_SEMANTIC_LINUX["lock_sha256"]
+    ):
+        problems.append("ATE-2 semantic Linux certification lock differs")
     if (root / "services/a1_copilot_gateway/VERSION").read_text(encoding="utf-8").strip() != "0.3.0":
         problems.append("Copilot gateway version does not identify the semantic candidate")
     if lock["release_controls"]["model_can_generate_answers"] is not False:
