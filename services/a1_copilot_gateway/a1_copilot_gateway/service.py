@@ -65,6 +65,22 @@ def _safe_key(value: Any, label: str) -> str:
     return value.strip()
 
 
+def _semantic_retriever(policy: RuntimePolicy) -> Any | None:
+    if policy.legal_semantic_index is None:
+        return None
+    if policy.legal_semantic_model_dir is None or policy.legal_semantic_model_lock is None:
+        raise ContractError("semantic retrieval artifacts are incomplete")
+    from rag.engine.ate2_semantic_retrieval import SQLiteATE2SemanticRetriever
+
+    return SQLiteATE2SemanticRetriever(
+        policy.legal_semantic_index,
+        expected_index_sha256=policy.legal_semantic_expected_index_sha256,
+        model_dir=policy.legal_semantic_model_dir,
+        model_lock_path=policy.legal_semantic_model_lock,
+        expected_model_lock_sha256=policy.legal_semantic_expected_model_lock_sha256,
+    )
+
+
 class CopilotService:
     def __init__(
         self,
@@ -81,6 +97,7 @@ class CopilotService:
                 expected_corpus_sha256=policy.legal_rag_expected_corpus_sha256,
                 expected_index_sha256=policy.legal_rag_expected_index_sha256,
                 mode=policy.legal_rag_mode,
+                semantic_retriever=_semantic_retriever(policy),
             )
             if policy.legal_rag_db is not None
             else UnavailableLegalProvider()
@@ -223,6 +240,9 @@ class CopilotService:
                 "armsoft_available": bool(self.armsoft.available),
                 "model_required": False,
                 "model_used": False,
+                "semantic_available": bool(getattr(self.legal, "semantic_available", False)),
+                "semantic_mode": self.policy.legal_semantic_mode,
+                "semantic_model": getattr(self.legal, "semantic_model_identity", {}),
                 "external_channels": sorted(self.policy.enabled_channels - {"odoo"}),
             }
         if capability == "legal.answer":
@@ -301,10 +321,12 @@ class CopilotService:
                 company_id=company_id,
                 role=role,
             )
+            retrieval = provider_result.get("retrieval")
+            model_used = bool(isinstance(retrieval, dict) and retrieval.get("semantic_used") is True)
             result = {
                 "schema_version": 1,
                 "capability": capability,
-                "model_used": False,
+                "model_used": model_used,
                 "display_text": self._display(capability, provider_result),
                 "citations": provider_result.get("citations", []),
                 "data": provider_result,

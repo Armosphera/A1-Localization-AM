@@ -80,11 +80,13 @@ class SQLiteLegalProvider:
         expected_corpus_sha256: str,
         expected_index_sha256: str,
         mode: str,
+        semantic_retriever: Any | None = None,
     ) -> None:
         self.database = database.expanduser()
         self.expected_corpus_sha256 = expected_corpus_sha256
         self.expected_index_sha256 = expected_index_sha256
         self.mode = mode
+        self.semantic_retriever = semantic_retriever
 
     def _index_sha256(self) -> str:
         digest = hashlib.sha256()
@@ -111,7 +113,22 @@ class SQLiteLegalProvider:
             raise ProviderUnavailable("legal RAG provider is unavailable")
         if self.mode not in {"evaluation", "production"}:
             raise ProviderUnavailable("legal RAG provider is unavailable")
+        if self.semantic_retriever is not None and (
+            not self.semantic_retriever.available
+            or not self.semantic_retriever.binds_corpus(metadata["corpus_sha256"])
+        ):
+            raise ProviderUnavailable("legal semantic retrieval is unavailable")
         return metadata
+
+    @property
+    def semantic_available(self) -> bool:
+        return bool(self.semantic_retriever is not None and self.available)
+
+    @property
+    def semantic_model_identity(self) -> dict[str, Any]:
+        if self.semantic_retriever is None:
+            return {}
+        return dict(self.semantic_retriever.model_identity)
 
     @property
     def available(self) -> bool:
@@ -138,9 +155,13 @@ class SQLiteLegalProvider:
     def answer(self, question: str) -> dict[str, Any]:
         if not self.available:
             raise ProviderUnavailable("legal RAG provider is unavailable")
-        from rag.engine.legal_rag_engine import answer
+        from rag.engine.ate2_semantic_retrieval import SemanticContractError
+        from rag.engine.legal_rag_engine import CorpusContractError, answer
 
-        result = answer(self.database, question)
+        try:
+            result = answer(self.database, question, semantic_retriever=self.semantic_retriever)
+        except (CorpusContractError, SemanticContractError) as exc:
+            raise ProviderUnavailable("legal semantic retrieval is unavailable") from exc
         if not isinstance(result, dict):
             raise ContractError("legal RAG provider returned an invalid result")
         result["corpus_mode"] = self.mode

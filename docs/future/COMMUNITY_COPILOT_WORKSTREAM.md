@@ -26,7 +26,7 @@ no imitation of Enterprise source, no native Odoo accounting postings.
 | C2 | Deterministic authority, temporal, conflict and refusal engine | Implemented and regression-tested. |
 | C3 | Armenian legal/accounting retrieval evaluation harness | Five-case synthetic contract evaluation passes; full semantic evaluation HOLD. |
 | C4 | Reproducible ARLIS/SRC/DataLex/accountant.am acquisition | Protected acquisition foundation implemented. Dated source-specific terms and robots evidence captured; commercial corpus rights remain HOLD. |
-| C5 | Local Armenian model/embedding evaluation | Pending exact model, corpus, quality and license evidence. Retrieval remains model-independent. |
+| C5 | Local Armenian model/embedding evaluation | Exact ATE-2-large retrieval-only implementation and lock are complete. Model weights are not bundled; native Linux model-load/latency and full Armenian accounting/tax semantic benchmarks remain HOLD. Lexical mode remains independently operational. |
 | C6 | Customer policy and external channels | Pending per-customer Telegram/WhatsApp/voice registrations and privacy controls. |
 | C7 | Native-Linux provider release | Pending exact production corpus, provider matrix and separately signed tuple. |
 

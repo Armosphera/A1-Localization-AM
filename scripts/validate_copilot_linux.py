@@ -25,11 +25,12 @@ from a1_copilot_gateway.linux_certification import (  # noqa: E402
     service_tree_sha256,
 )
 
+from rag.engine.ate2_semantic_retrieval import load_ate2_lock  # noqa: E402
 from rag.engine.legal_rag_engine import create_index, evaluate, load_corpus  # noqa: E402
 from scripts.run_copilot_linux_certification import validate_support_files  # noqa: E402
 
 HEX64_RE = re.compile(r"[0-9a-f]{64}\Z")
-EXPECTED_MATRIX_RECEIPT_SHA256 = "186179540d37d291559c4c579c0b20498f5f79900ab8670b12dd21a9ea664502"
+EXPECTED_MATRIX_RECEIPT_SHA256 = "442350942d45222af6d9478b8b78ce27d492230d068704601c182c6a0c30593b"
 
 
 def _read_yaml(path: Path) -> dict[str, Any]:
@@ -69,6 +70,7 @@ def validate(root: Path = ROOT) -> list[str]:
     rights_evidence_path = root / "data/governance/legal_source_rights_evidence_v1.json"
     manifest_path = root / "rag/fixtures/legal_corpus_v1/manifest.json"
     evaluation_path = root / "rag/evaluations/legal_retrieval_contract_v1.json"
+    semantic_lock_path = root / "data/governance/ate2_legal_semantic_lock_v1.json"
     try:
         snapshot = load_corpus(manifest_path, policy_path)
         with tempfile.TemporaryDirectory(prefix="a1-copilot-contract-") as temporary:
@@ -77,6 +79,10 @@ def validate(root: Path = ROOT) -> list[str]:
             evaluation = evaluate(database, evaluation_path)
     except Exception as exc:
         return [f"Copilot legal corpus contract is invalid: {exc}"]
+    try:
+        semantic_lock, semantic_lock_sha256 = load_ate2_lock(semantic_lock_path)
+    except Exception as exc:
+        return [f"Copilot semantic retrieval contract is invalid: {exc}"]
     expected = {
         "schema_version": 1,
         "release_boundary": {
@@ -87,7 +93,7 @@ def validate(root: Path = ROOT) -> list[str]:
         },
         "gateway": {
             "name": "a1_copilot_gateway",
-            "version": "0.2.0",
+            "version": "0.3.0",
             "transport": "unix_domain_socket_only",
             "network_listener_present": False,
             "model_required": False,
@@ -109,6 +115,30 @@ def validate(root: Path = ROOT) -> list[str]:
             "evaluation_status": "pass_synthetic_contract_evaluation",
             "production_approval_effect": "none",
             "production_corpus_present": False,
+        },
+        "semantic_retrieval": {
+            "status": "implemented_exact_ate2_candidate_runtime_and_domain_hold",
+            "role": "candidate_generation_and_ranking_only",
+            "model_lock": "data/governance/ate2_legal_semantic_lock_v1.json",
+            "model_lock_sha256": semantic_lock_sha256,
+            "model_id": semantic_lock["model"]["model_id"],
+            "model_revision": semantic_lock["model"]["revision"],
+            "model_license": semantic_lock["model"]["license"],
+            "embedding_dimension": semantic_lock["embedding"]["dimension"],
+            "minimum_cosine_score": semantic_lock["embedding"]["minimum_cosine_score"],
+            "minimum_cosine_score_status": semantic_lock["release_controls"]["minimum_cosine_score_status"],
+            "query_prefix": semantic_lock["embedding"]["query_prefix"],
+            "passage_prefix": semantic_lock["embedding"]["passage_prefix"],
+            "pooling": semantic_lock["embedding"]["pooling"],
+            "normalization": semantic_lock["embedding"]["normalization"],
+            "local_files_only": True,
+            "silent_model_substitution": False,
+            "authority_and_temporal_gates_after_retrieval": True,
+            "bundled_model_snapshot_present": False,
+            "runtime_architecture_certifications": [],
+            "full_armenian_accounting_tax_evaluation_passed": False,
+            "provider_tuple_signed": False,
+            "production_enabled": False,
         },
         "acquisition_contract": {
             "schema_version": 1,
@@ -163,6 +193,9 @@ def validate(root: Path = ROOT) -> list[str]:
             "armenian_h2": "required",
             "production_corpus_review": "required",
             "legal_answer_evaluation": "required",
+            "exact_ate2_model_snapshot_and_semantic_index": "required_for_semantic_mode",
+            "ate2_native_linux_runtime_certification": "required_for_semantic_mode",
+            "full_armenian_accounting_tax_semantic_evaluation": "required_for_semantic_mode",
             "provider_tuple_signature": "required",
             "customer_identity_and_retention_policy": "required",
             "telegram_registration": "optional_separate_gate",

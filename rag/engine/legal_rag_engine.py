@@ -13,16 +13,17 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import sqlite3
 import stat
 import tempfile
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 from urllib.parse import urlsplit
 
 SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
@@ -73,6 +74,13 @@ QUERY_STOP_WORDS = frozenset(
 
 class CorpusContractError(ValueError):
     """The corpus cannot be trusted under the A1 legal-source contract."""
+
+
+class SemanticRetriever(Protocol):
+    @property
+    def model_identity(self) -> dict[str, Any]: ...
+
+    def retrieve(self, query: str, *, corpus_sha256: str, limit: int) -> list[dict[str, Any]]: ...
 
 
 def _canonical_json(value: Any) -> bytes:
@@ -672,7 +680,7 @@ def _risk_level(question: str, requested: str | None) -> str:
     return "high" if any(term in lowered for term in HIGH_RISK_TERMS) else "normal"
 
 
-def _eligibility(row: sqlite3.Row, *, as_of_date: date, risk_level: str) -> str:
+def _eligibility(row: Mapping[str, Any], *, as_of_date: date, risk_level: str) -> str:
     if row["status"] != ACTIVE_STATUS:
         return "source_status_not_active"
     effective_from = date.fromisoformat(row["effective_from"]) if row["effective_from"] else None
@@ -702,7 +710,7 @@ def _query_terms(query: str) -> list[str]:
     ][:12]
 
 
-def _query_rows(db_path: Path, query: str, *, maximum: int = 100) -> list[sqlite3.Row]:
+def _lexical_query_rows(db_path: Path, query: str, *, maximum: int = 100) -> list[dict[str, Any]]:
     safe_terms = _query_terms(query)
     if not safe_terms:
         return []
@@ -726,15 +734,159 @@ def _query_rows(db_path: Path, query: str, *, maximum: int = 100) -> list[sqlite
     except sqlite3.Error as exc:
         raise CorpusContractError("legal index query failed") from exc
     minimum_matches = 1 if len(safe_terms) <= 2 else 2
-    filtered: list[sqlite3.Row] = []
+    filtered: list[dict[str, Any]] = []
     for row in rows:
         haystack = f"{row['title']} {row['text']} {row['tags_json']}".casefold()
         if sum(term in haystack for term in safe_terms) >= minimum_matches:
-            filtered.append(row)
+            materialized = dict(row)
+            materialized["lexical_rank_position"] = len(filtered) + 1
+            materialized["semantic_rank_position"] = None
+            materialized["semantic_score"] = None
+            materialized["retrieval_mode"] = "lexical"
+            filtered.append(materialized)
     return filtered
 
 
-def _public_hit(row: sqlite3.Row) -> dict[str, Any]:
+def _semantic_snippet(text: str) -> str:
+    words = text.split()
+    return " ".join(words[:48]) + ("…" if len(words) > 48 else "")
+
+
+def _semantic_query_rows(
+    db_path: Path,
+    query: str,
+    *,
+    corpus_sha256: str,
+    retriever: SemanticRetriever,
+    maximum: int,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    identity = retriever.model_identity
+    _require(
+        isinstance(identity, dict)
+        and set(identity)
+        == {"dimension", "minimum_cosine_score", "model_id", "model_lock_sha256", "model_revision"}
+        and identity["model_id"] == "Metric-AI/armenian-text-embeddings-2-large"
+        and identity["model_revision"] == "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe"
+        and identity["dimension"] == 1024
+        and identity["minimum_cosine_score"] == 0.7
+        and isinstance(identity["model_lock_sha256"], str)
+        and SHA256_RE.fullmatch(identity["model_lock_sha256"]) is not None,
+        "semantic retriever identity is invalid",
+    )
+    hits = retriever.retrieve(query, corpus_sha256=corpus_sha256, limit=maximum)
+    _require(isinstance(hits, list) and len(hits) <= maximum, "semantic result shape is invalid")
+    seen: set[str] = set()
+    ordered_ids: list[str] = []
+    by_id: dict[str, dict[str, Any]] = {}
+    for index, hit in enumerate(hits, start=1):
+        _require(isinstance(hit, dict) and set(hit) == {"content_sha256", "document_id", "score"}, "semantic hit shape is invalid")
+        document_id = hit["document_id"]
+        score = hit["score"]
+        _require(
+            isinstance(document_id, str)
+            and SAFE_ID_RE.fullmatch(document_id) is not None
+            and document_id not in seen,
+            "semantic hit document identity is invalid",
+        )
+        _require(
+            isinstance(hit["content_sha256"], str) and SHA256_RE.fullmatch(hit["content_sha256"]) is not None,
+            "semantic hit content identity is invalid",
+        )
+        _require(
+            isinstance(score, (int, float))
+            and not isinstance(score, bool)
+            and math.isfinite(float(score))
+            and identity["minimum_cosine_score"] <= float(score) <= 1.0001,
+            "semantic hit score is invalid",
+        )
+        seen.add(document_id)
+        ordered_ids.append(document_id)
+        by_id[document_id] = {**hit, "semantic_rank_position": index}
+    rows_by_id: dict[str, dict[str, Any]] = {}
+    if ordered_ids:
+        placeholders = ",".join("?" for _ in ordered_ids)
+        try:
+            with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as connection:
+                connection.row_factory = sqlite3.Row
+                rows = connection.execute(
+                    f"SELECT * FROM legal_documents WHERE id IN ({placeholders}) ORDER BY id",  # noqa: S608
+                    ordered_ids,
+                ).fetchall()
+        except sqlite3.Error as exc:
+            raise CorpusContractError("semantic legal index query failed") from exc
+        rows_by_id = {row["id"]: dict(row) for row in rows}
+        _require(set(rows_by_id) == set(ordered_ids), "semantic retriever returned an unknown document")
+    materialized: list[dict[str, Any]] = []
+    for document_id in ordered_ids:
+        row = rows_by_id[document_id]
+        hit = by_id[document_id]
+        _require(row["content_sha256"] == hit["content_sha256"], "semantic document content identity differs")
+        row.update(
+            {
+                "lexical_rank_position": None,
+                "rank": -float(hit["score"]),
+                "retrieval_mode": "semantic",
+                "semantic_rank_position": hit["semantic_rank_position"],
+                "semantic_score": float(hit["score"]),
+                "snippet": _semantic_snippet(row["text"]),
+            }
+        )
+        materialized.append(row)
+    return materialized, {
+        "mode": "hybrid_ate2_lexical",
+        "model_id": identity["model_id"],
+        "model_lock_sha256": identity["model_lock_sha256"],
+        "model_revision": identity["model_revision"],
+        "minimum_cosine_score": identity["minimum_cosine_score"],
+        "semantic_used": True,
+    }
+
+
+def _query_rows(
+    db_path: Path,
+    query: str,
+    *,
+    corpus_sha256: str,
+    semantic_retriever: SemanticRetriever | None = None,
+    maximum: int = 100,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    lexical = _lexical_query_rows(db_path, query, maximum=maximum)
+    if semantic_retriever is None:
+        return lexical, {
+            "mode": "lexical",
+            "model_id": "",
+            "model_lock_sha256": "",
+            "model_revision": "",
+            "semantic_used": False,
+        }
+    semantic, retrieval = _semantic_query_rows(
+        db_path,
+        query,
+        corpus_sha256=corpus_sha256,
+        retriever=semantic_retriever,
+        maximum=maximum,
+    )
+    merged: dict[str, dict[str, Any]] = {}
+    fusion: dict[str, float] = {}
+    for rows, field in ((lexical, "lexical_rank_position"), (semantic, "semantic_rank_position")):
+        for row in rows:
+            position = row[field]
+            fusion[row["id"]] = fusion.get(row["id"], 0.0) + 1.0 / (60.0 + float(position))
+            existing = merged.get(row["id"])
+            if existing is None:
+                merged[row["id"]] = dict(row)
+            else:
+                if field == "semantic_rank_position":
+                    existing["semantic_rank_position"] = row["semantic_rank_position"]
+                    existing["semantic_score"] = row["semantic_score"]
+                existing["retrieval_mode"] = "hybrid"
+    for document_id, row in merged.items():
+        row["rank"] = -fusion[document_id]
+    ordered = sorted(merged.values(), key=lambda row: (row["precedence"], row["rank"], row["id"]))
+    return ordered[:maximum], retrieval
+
+
+def _public_hit(row: Mapping[str, Any]) -> dict[str, Any]:
     return {
         "id": row["id"],
         "source_key": row["source_key"],
@@ -753,6 +905,8 @@ def _public_hit(row: sqlite3.Row) -> dict[str, Any]:
         "content_sha256": row["content_sha256"],
         "snippet": row["snippet"],
         "rank": row["rank"],
+        "retrieval_mode": row["retrieval_mode"],
+        "semantic_score": row["semantic_score"],
         "conflict_group": row["conflict_group"],
         "position_key": row["position_key"],
         "conflict_resolved": bool(row["conflict_resolved"]),
@@ -766,16 +920,29 @@ def search(
     *,
     as_of_date: str | None = None,
     risk_level: str | None = None,
+    semantic_retriever: SemanticRetriever | None = None,
 ) -> list[dict[str, Any]]:
     _require(isinstance(limit, int) and not isinstance(limit, bool) and 1 <= limit <= 20, "legal search limit is invalid")
     metadata = inspect_index(db_path)
     effective_date = date.fromisoformat(_iso_date(as_of_date or metadata["as_of_date"], "answer as_of_date"))
     risk = _risk_level(query, risk_level)
-    rows = _query_rows(db_path, query)
+    rows, _retrieval = _query_rows(
+        db_path,
+        query,
+        corpus_sha256=metadata["corpus_sha256"],
+        semantic_retriever=semantic_retriever,
+    )
     return [_public_hit(row) for row in rows if _eligibility(row, as_of_date=effective_date, risk_level=risk) == "eligible"][:limit]
 
 
-def _refusal(*, reason_code: str, as_of_date: str, corpus_sha256: str, risk_level: str) -> dict[str, Any]:
+def _refusal(
+    *,
+    reason_code: str,
+    as_of_date: str,
+    corpus_sha256: str,
+    risk_level: str,
+    retrieval: dict[str, Any],
+) -> dict[str, Any]:
     return {
         "refusal": True,
         "reason_code": reason_code,
@@ -785,6 +952,7 @@ def _refusal(*, reason_code: str, as_of_date: str, corpus_sha256: str, risk_leve
         "as_of_date": as_of_date,
         "corpus_sha256": corpus_sha256,
         "risk_level": risk_level,
+        "retrieval": retrieval,
         "disclaimer": "Սա իրավաբանական խորհրդատվություն չէ։ Գործելուց առաջ ստուգեք պաշտոնական աղբյուրը և մասնագիտական եզրակացությունը։",
     }
 
@@ -795,16 +963,28 @@ def answer(
     *,
     as_of_date: str | None = None,
     risk_level: str | None = None,
+    semantic_retriever: SemanticRetriever | None = None,
 ) -> dict[str, Any]:
     _require(isinstance(question, str) and question.strip(), "legal question is empty")
     metadata = inspect_index(db_path)
     answer_date = _iso_date(as_of_date or metadata["as_of_date"], "answer as_of_date")
     effective_date = date.fromisoformat(answer_date)
     risk = _risk_level(question, risk_level)
-    rows = _query_rows(db_path, question)
+    rows, retrieval = _query_rows(
+        db_path,
+        question,
+        corpus_sha256=metadata["corpus_sha256"],
+        semantic_retriever=semantic_retriever,
+    )
     if not rows:
-        return _refusal(reason_code="no_matching_source", as_of_date=answer_date, corpus_sha256=metadata["corpus_sha256"], risk_level=risk)
-    eligible: list[sqlite3.Row] = []
+        return _refusal(
+            reason_code="no_matching_source",
+            as_of_date=answer_date,
+            corpus_sha256=metadata["corpus_sha256"],
+            risk_level=risk,
+            retrieval=retrieval,
+        )
+    eligible: list[dict[str, Any]] = []
     rejected_reasons: list[str] = []
     for row in rows:
         reason = _eligibility(row, as_of_date=effective_date, risk_level=risk)
@@ -814,7 +994,13 @@ def answer(
             rejected_reasons.append(reason)
     if not eligible:
         reason = rejected_reasons[0] if len(set(rejected_reasons)) == 1 else "no_current_authoritative_source"
-        return _refusal(reason_code=reason, as_of_date=answer_date, corpus_sha256=metadata["corpus_sha256"], risk_level=risk)
+        return _refusal(
+            reason_code=reason,
+            as_of_date=answer_date,
+            corpus_sha256=metadata["corpus_sha256"],
+            risk_level=risk,
+            retrieval=retrieval,
+        )
     conflict_positions: dict[str, set[str]] = {}
     unresolved_groups: set[str] = set()
     for row in eligible:
@@ -824,7 +1010,13 @@ def answer(
             if not row["conflict_resolved"]:
                 unresolved_groups.add(group)
     if any(len(positions) > 1 and group in unresolved_groups for group, positions in conflict_positions.items()):
-        return _refusal(reason_code="unresolved_source_conflict", as_of_date=answer_date, corpus_sha256=metadata["corpus_sha256"], risk_level=risk)
+        return _refusal(
+            reason_code="unresolved_source_conflict",
+            as_of_date=answer_date,
+            corpus_sha256=metadata["corpus_sha256"],
+            risk_level=risk,
+            retrieval=retrieval,
+        )
     hits = [_public_hit(row) for row in eligible[:5]]
     return {
         "refusal": False,
@@ -853,11 +1045,17 @@ def answer(
         "as_of_date": answer_date,
         "corpus_sha256": metadata["corpus_sha256"],
         "risk_level": risk,
+        "retrieval": retrieval,
         "disclaimer": "Սա իրավաբանական խորհրդատվություն չէ։ Գործելուց առաջ ստուգեք պաշտոնական աղբյուրը և մասնագիտական եզրակացությունը։",
     }
 
 
-def evaluate(db_path: Path, cases_path: Path) -> dict[str, Any]:
+def evaluate(
+    db_path: Path,
+    cases_path: Path,
+    *,
+    semantic_retriever: SemanticRetriever | None = None,
+) -> dict[str, Any]:
     payload = _load_json(cases_path)
     _require(isinstance(payload, dict), "legal evaluation pack must be an object")
     _exact_keys(payload, {"schema_version", "evaluation_id", "corpus_sha256", "as_of_date", "cases"}, "legal evaluation pack")
@@ -885,7 +1083,13 @@ def evaluate(db_path: Path, cases_path: Path) -> dict[str, Any]:
         _require(isinstance(case["expected_refusal"], bool), f"legal evaluation case {case['id']} refusal is invalid")
         for field in ("required_document_ids", "required_source_keys", "forbidden_source_keys"):
             _require(isinstance(case[field], list) and all(isinstance(item, str) for item in case[field]), f"legal evaluation case {case['id']} {field} is invalid")
-        result = answer(db_path, case["question"], as_of_date=payload["as_of_date"], risk_level=case["risk_level"])
+        result = answer(
+            db_path,
+            case["question"],
+            as_of_date=payload["as_of_date"],
+            risk_level=case["risk_level"],
+            semantic_retriever=semantic_retriever,
+        )
         citations = result["citations"]
         document_ids = {citation["document_id"] for citation in citations}
         source_keys = {citation["source_key"] for citation in citations}

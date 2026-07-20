@@ -76,6 +76,33 @@ the risk level, or part of an unresolved conflicting position. Search ignores
 Armenian and English stop words and requires multiple meaningful terms for a
 multi-term question.
 
+## ATE-2 semantic candidate
+
+The optional semantic layer uses the MIT-licensed
+[ATE-2-large model](https://huggingface.co/Metric-AI/armenian-text-embeddings-2-large)
+revision
+`49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe`. Its exact 1024-dimensional,
+512-token, `query: ` / `passage: `, attention-mask mean-pooling, and L2
+normalization contract is pinned in
+`data/governance/ate2_legal_semantic_lock_v1.json`.
+
+ATE-2 is a candidate generator and ranker only. It cannot generate legal
+answers, modify source authority, or make an ineligible source eligible. The
+engine joins semantic results back to exact document and content hashes before
+applying precedence, status, effective-date, freshness, high-impact authority,
+conflict, citation, and refusal controls. Unknown, duplicated, drifted, or
+ambiguous semantic identities fail closed.
+
+The semantic index is an immutable mode-0600 SQLite read model bound to the
+exact corpus, exact model lock, model revision, document content hashes, and
+normalized float32 vectors. A configured but unavailable semantic model does
+not silently fall back. Operators must either configure the complete exact
+semantic contract or explicitly run the independent lexical-only mode.
+
+The locked `0.70` cosine cutoff is a conservative development setting, not a
+certified quality threshold. Production promotion requires calibration against
+the exact Armenian accounting/tax corpus and a versioned evaluation set.
+
 ## Runtime activation
 
 The local copilot gateway is fail-closed. Configuring a database path alone is
@@ -87,6 +114,13 @@ A1_LEGAL_RAG_MODE=evaluation|production
 A1_LEGAL_RAG_EXPECTED_CORPUS_SHA256=<exact corpus SHA-256>
 A1_LEGAL_RAG_EXPECTED_INDEX_SHA256=<exact deployed SQLite SHA-256>
 A1_LEGAL_RAG_PRODUCTION_APPROVED=false|true
+A1_LEGAL_RAG_SEMANTIC_INDEX=/var/lib/a1-suite/legal/legal-ate2.sqlite3
+A1_LEGAL_RAG_SEMANTIC_MODE=evaluation|production
+A1_LEGAL_RAG_SEMANTIC_EXPECTED_INDEX_SHA256=<exact semantic index SHA-256>
+A1_LEGAL_RAG_ATE2_MODEL_DIR=/opt/a1-suite/models/armenian-text-embeddings-2-large
+A1_LEGAL_RAG_ATE2_MODEL_LOCK=/opt/a1-suite/locks/ate2_legal_semantic_lock_v1.json
+A1_LEGAL_RAG_ATE2_EXPECTED_LOCK_SHA256=<exact model lock SHA-256>
+A1_LEGAL_RAG_SEMANTIC_PRODUCTION_APPROVED=false|true
 ```
 
 Evaluation mode requires both exact hashes and is blocked on Telegram/WhatsApp.
@@ -94,6 +128,20 @@ Production mode additionally requires a production-kind, internally approved
 index and explicit release activation. A copied synthetic or drifted database
 is unavailable. The older TypeScript MCP fixtures are disabled unless both
 synthetic-fixture evaluation flags are explicitly set.
+
+The repository deliberately excludes the 2.26 GB ATE-2 snapshot. Build the
+semantic index only after materializing every exact snapshot file from the
+pinned revision and verifying it with the tracked file-size and SHA-256 list:
+
+```bash
+python3 scripts/build_legal_semantic_index.py \
+  --manifest /secure/legal-corpus/manifest.json \
+  --policy data/governance/legal_rag_source_policy_v1.json \
+  --model-dir /opt/a1-suite/models/armenian-text-embeddings-2-large \
+  --model-lock data/governance/ate2_legal_semantic_lock_v1.json \
+  --expected-model-lock-sha256 64dc0279550d25ee4000f8b47c554900475ece1732ea8e54759db06cb75cfb81 \
+  --output /var/lib/a1-suite/legal/legal-ate2.sqlite3
+```
 
 ## Reproducible checks
 
@@ -130,6 +178,10 @@ HOLD until all of the following exist for the exact corpus and release tuple:
 - a reproducible full Armenian accounting/tax corpus with update receipts;
 - status/effective-date coverage and unresolved-conflict count of zero;
 - a versioned Armenian legal/accounting evaluation set and passing thresholds;
+- exact ATE-2 model-load and latency certification on native Linux amd64/arm64
+  for semantic mode;
+- transliterated and Armenian-script accounting/tax semantic retrieval,
+  authority-adversarial, bias, and refusal benchmarks for the exact corpus;
 - exact H2 review of user-facing outputs;
 - customer identity, privacy, retention and channel policy;
 - native-Linux provider certification and a separately signed provider tuple.

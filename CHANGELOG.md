@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Added an optional exact-locked ATE-2-large semantic retrieval path to the
+  Community Armenian accounting/legal copilot. Immutable corpus-bound vectors,
+  exact document/content joins, deterministic hybrid ranking, downstream
+  authority/temporal/conflict/refusal gates, and fail-closed gateway activation
+  prevent the embedding model from generating or approving answers. The model
+  snapshot is not bundled; the conservative development threshold, native Linux
+  runtime, full Armenian accounting/tax evaluation, corpus rights, customer
+  policy, and signed provider tuple remain production holds.
 - Added Armsoft mirror connector 0.4.0 exact hybrid reconciliation. Signed,
   closed-session Accountant 9 REST evidence now binds to the same customer and
   exact SQL document, journal, and source-row identities; document types, raw

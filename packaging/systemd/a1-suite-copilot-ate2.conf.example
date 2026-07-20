@@ -1,0 +1,7 @@
+[Service]
+# Optional ATE-2 profile. Install only with a certified exact model/runtime tuple.
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+MemoryMax=6G
+TasksMax=64
+TimeoutStartSec=120s

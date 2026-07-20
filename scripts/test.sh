@@ -97,6 +97,8 @@ python3 -m py_compile \
   scripts/run_voice_receptionist_linux_certification.py \
   scripts/lock_voice_receptionist_dependencies.py \
   scripts/validate_copilot_linux.py \
+  scripts/validate_ate2_semantic_retrieval.py \
+  scripts/build_legal_semantic_index.py \
   scripts/voice_stt_linux.py \
   scripts/voice_stt_benchmark.py \
   scripts/validate_voice_tts_selection.py \
@@ -110,6 +112,7 @@ python3 -m py_compile \
   scripts/operator/validate_signoff_form.py \
   clients/odoo_json2/odoo_json2_client.py \
   rag/engine/legal_rag_engine.py \
+  rag/engine/ate2_semantic_retrieval.py \
   libs/a1_finance_import/a1_finance_import/*.py \
   libs/a1_legacy_discovery/a1_legacy_discovery/*.py \
   connectors/a1_bank_readonly/a1_bank_readonly/*.py \
@@ -144,6 +147,9 @@ echo "[A1] Four-language voice receptionist provider and transport selection OK"
 
 python3 scripts/validate_copilot_linux.py >/tmp/a1_copilot_linux_validate.log
 echo "[A1] Copilot model-off native-Linux launcher and matrix lock OK"
+
+python3 scripts/validate_ate2_semantic_retrieval.py >/tmp/a1_ate2_semantic_validate.log
+echo "[A1] Exact ATE-2 retrieval-only semantic candidate OK"
 
 python3 -m a1_finance_import.cli \
   --input tests/fixtures/armsoft_balanced_journal.csv \
@@ -317,6 +323,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_finance_import_validator.py \
     tests/test_finance_import_multiformat.py \
     tests/test_legal_rag_engine.py \
+    tests/test_ate2_semantic_retrieval.py \
     tests/test_odoo_json2_client.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
@@ -395,6 +402,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_finance_import_validator.py \
     tests/test_finance_import_multiformat.py \
     tests/test_legal_rag_engine.py \
+    tests/test_ate2_semantic_retrieval.py \
     tests/test_odoo_json2_client.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
