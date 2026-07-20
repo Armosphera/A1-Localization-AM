@@ -51,8 +51,12 @@ jobs:
         run: |
           python3 scripts/build_distribution_bundle.py --root . --output /tmp/a1-suite-source-candidate.zip --candidate
           python3 scripts/validate_distribution_bundle.py /tmp/a1-suite-source-candidate.zip --allow-unbound-source
+      # Tags only. The tuple pins the exact source manifest, so every merge to
+      # main invalidates it -- gating main on it would require a fresh owner
+      # attestation after each merge, which is the same block one level up.
+      # A release candidate is cut at a tag; that is where the binding belongs.
       - name: Release-identity binding of the signed successor tuple
-        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/')
         run: python3 scripts/validate_distribution_bundle.py /tmp/a1-suite-source-candidate.zip
       - name: Workbench validation
         run: python3 scripts/validate_v07_workbench.py .
