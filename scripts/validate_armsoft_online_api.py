@@ -13,6 +13,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CONNECTOR = ROOT / "connectors/a1_armsoft_mirror"
 PROFILE_EXAMPLE = ROOT / "packaging/systemd/a1-suite-armsoft-online-profile.example.json"
+DOCUMENT_PROFILE_EXAMPLE = ROOT / "packaging/systemd/a1-suite-armsoft-online-document-profile.example.json"
 SCHEDULE_EXAMPLE = ROOT / "packaging/systemd/a1-suite-armsoft-online-schedule.example.json"
 SELECTION_EXAMPLE = ROOT / "packaging/systemd/a1-suite-armsoft-online-source-selection.example.json"
 ENQUEUE_SERVICE = ROOT / "packaging/systemd/a1-suite-armsoft-online-enqueue.service"
@@ -23,6 +24,7 @@ RELEASE_LOCK = ROOT / "release/armsoft_mirror_development.yml"
 INBOX_MODULE = CONNECTOR / "a1_armsoft_mirror/online_inbox.py"
 SYNC_MODULE = CONNECTOR / "a1_armsoft_mirror/online_sync.py"
 STAGING_MODULE = CONNECTOR / "a1_armsoft_mirror/online_staging.py"
+DOCUMENT_DETAIL_MODULE = CONNECTOR / "a1_armsoft_mirror/online_document_detail.py"
 WORKER_MODULE = CONNECTOR / "a1_armsoft_mirror/online_worker.py"
 ACTIVATION_MODULE = CONNECTOR / "a1_armsoft_mirror/online_activation.py"
 ACTIVATION_SCRIPT = ROOT / "scripts/armsoft_online_activation.py"
@@ -30,6 +32,8 @@ sys.path.insert(0, str(CONNECTOR))
 
 from a1_armsoft_mirror import (  # noqa: E402
     AccountantApiContract,
+    AccountantDocumentDetailClient,
+    AccountantDocumentDetailContract,
     ImmutableApiInbox,
     MirrorContract,
     OnlineAcquisitionSchedule,
@@ -38,6 +42,7 @@ from a1_armsoft_mirror import (  # noqa: E402
     OnlineSyncRunner,
     OnlineSyncStateRepository,
     VerifiedApiInboxStager,
+    VerifiedDocumentDetailStager,
     enqueue_daily_online_from_env,
     online_activation_readiness,
 )
@@ -83,6 +88,25 @@ def validate() -> list[str]:
         ):
             problems.append("Armsoft online mapping coverage or fail-closed dispositions drifted")
     try:
+        document_contract = AccountantDocumentDetailContract.load()
+    except ContractError as exc:
+        problems.append(str(exc))
+        document_contract = None
+    if document_contract is not None:
+        document_dispositions = [operation.disposition for operation in document_contract.operations.values()]
+        if (
+            len(document_contract.operations) != 8
+            or document_contract.base_online_contract_sha256 != contract.digest
+            or document_contract.openapi_sha256 != contract.openapi_sha256
+            or document_dispositions.count("exact-lines") != 6
+            or document_dispositions.count("requires-review") != 1
+            or document_dispositions.count("header-only") != 1
+            or document_contract.operations["memorial_order"].line_identity_fields
+            or document_contract.operations["payment_order"].line_collection is not None
+            or document_contract.operations["storage_input_order"].line_identity_fields != ("rowId",)
+        ):
+            problems.append("Armsoft online document-detail contract or dispositions drifted")
+    try:
         example = json.loads(PROFILE_EXAMPLE.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         problems.append(f"Armsoft API example profile cannot be loaded: {exc}")
@@ -99,6 +123,34 @@ def validate() -> list[str]:
         or example.get("network_exposed") is not False
     ):
         problems.append("Armsoft API example profile drifted from the contract or safety boundary")
+    try:
+        document_profile_example = json.loads(DOCUMENT_PROFILE_EXAMPLE.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        problems.append(f"Armsoft document-detail example profile cannot be loaded: {exc}")
+        document_profile_example = {}
+    document_profile_keys = {
+        "approved_read_only",
+        "base_profile_sha256",
+        "document_contract_sha256",
+        "document_type_routes",
+        "maximum_lines_per_document",
+        "native_odoo_accounting_writes",
+        "production_publication_permitted",
+        "profile_generation",
+        "profile_id",
+        "schema_version",
+        "source_writes",
+    }
+    if (
+        set(document_profile_example) != document_profile_keys
+        or document_profile_example.get("approved_read_only") is not True
+        or document_profile_example.get("source_writes") is not False
+        or document_profile_example.get("native_odoo_accounting_writes") is not False
+        or document_profile_example.get("production_publication_permitted") is not False
+        or document_profile_example.get("document_type_routes")
+        != {"EXACT-ARMSOFT-DOCUMENT-TYPE-REQUIRED": "storage_input_order"}
+    ):
+        problems.append("Armsoft document-detail example profile safety boundary drifted")
     try:
         schedule_example = json.loads(SCHEDULE_EXAMPLE.read_text(encoding="utf-8"))
         selection_example = json.loads(SELECTION_EXAMPLE.read_text(encoding="utf-8"))
@@ -133,12 +185,10 @@ def validate() -> list[str]:
         or inbox.get("inbox_publication_atomic") is not True
         or inbox.get("inbox_model_independent") is not True
         or inbox.get("inbox_projection_created") is not False
-        or inbox.get("online_mapping_contract")
-        != "connectors/a1_armsoft_mirror/online_mapping_lock.json"
+        or inbox.get("online_mapping_contract") != "connectors/a1_armsoft_mirror/online_mapping_lock.json"
         or mapping is None
         or inbox.get("online_mapping_contract_sha256") != mapping.digest
-        or inbox.get("verified_staging_runtime")
-        != "a1_armsoft_mirror.VerifiedApiInboxStager"
+        or inbox.get("verified_staging_runtime") != "a1_armsoft_mirror.VerifiedApiInboxStager"
         or inbox.get("verified_raw_reconstruction") is not True
         or inbox.get("source_neutral_staging_present") is not True
         or inbox.get("staged_dataset_count") != 5
@@ -146,6 +196,19 @@ def validate() -> list[str]:
         or inbox.get("quarantined_dataset_count") != 4
         or inbox.get("online_target_table_inventory_count") != 17
         or inbox.get("cross_dataset_reference_controls") is not True
+        or document_contract is None
+        or inbox.get("document_detail_contract") != "connectors/a1_armsoft_mirror/online_document_detail_lock.json"
+        or inbox.get("document_detail_contract_sha256") != document_contract.digest
+        or inbox.get("document_detail_operation_count") != 8
+        or inbox.get("document_detail_exact_line_operation_count") != 6
+        or inbox.get("document_detail_quarantined_operation_count") != 1
+        or inbox.get("document_detail_header_only_operation_count") != 1
+        or inbox.get("document_detail_runtime") != "a1_armsoft_mirror.AccountantDocumentDetailClient"
+        or inbox.get("document_detail_verified_stager") != "a1_armsoft_mirror.VerifiedDocumentDetailStager"
+        or inbox.get("document_detail_signed_raw_evidence") is not True
+        or inbox.get("document_type_mapping_customer_profile_bound") is not True
+        or inbox.get("document_detail_mirror_projection_present") is not False
+        or inbox.get("document_detail_journal_linkage_certified") is not False
         or inbox.get("financial_reconciliation_present") is not False
         or inbox.get("orchestration_runtime") != "a1_armsoft_mirror.OnlineSyncRunner"
         or inbox.get("acquisition_state_repository_present") is not True
@@ -157,12 +220,9 @@ def validate() -> list[str]:
         or inbox.get("scheduler_enabled_by_default") is not False
         or inbox.get("scheduler_activation_marker_required") is not True
         or inbox.get("scheduler_signed_activation_required") is not True
-        or inbox.get("scheduler_activation_runtime")
-        != "a1_armsoft_mirror.online_activation"
-        or inbox.get("scheduler_activation_receipt_scope")
-        != "signed_inbox_acquisition_only"
-        or inbox.get("scheduler_activation_cli")
-        != "scripts/armsoft_online_activation.py"
+        or inbox.get("scheduler_activation_runtime") != "a1_armsoft_mirror.online_activation"
+        or inbox.get("scheduler_activation_receipt_scope") != "signed_inbox_acquisition_only"
+        or inbox.get("scheduler_activation_cli") != "scripts/armsoft_online_activation.py"
         or inbox.get("scheduler_activation_binds_inbox_public_key") is not True
         or inbox.get("scheduler_activation_verifies_immutable_inbox") is not True
         or inbox.get("packaged_execstartpre_validation") is not True
@@ -177,9 +237,10 @@ def validate() -> list[str]:
         or inbox.get("publication_eligible") is not False
     ):
         problems.append("Armsoft online inbox release boundary drifted")
-    if CONTROL_VALUES.get("publication_eligible") is not False or CONTROL_VALUES.get(
-        "production_cursor_advanced"
-    ) is not False:
+    if (
+        CONTROL_VALUES.get("publication_eligible") is not False
+        or CONTROL_VALUES.get("production_cursor_advanced") is not False
+    ):
         problems.append("Armsoft online inbox can advance a production state")
     if ImmutableApiInbox.__module__ != "a1_armsoft_mirror.online_inbox":
         problems.append("Armsoft online inbox public runtime export drifted")
@@ -191,20 +252,24 @@ def validate() -> list[str]:
     if VerifiedApiInboxStager.__module__ != "a1_armsoft_mirror.online_staging":
         problems.append("Armsoft online verified staging public runtime export drifted")
     if (
+        AccountantDocumentDetailClient.__module__ != "a1_armsoft_mirror.online_document_detail"
+        or VerifiedDocumentDetailStager.__module__ != "a1_armsoft_mirror.online_document_detail"
+    ):
+        problems.append("Armsoft online document-detail public runtime export drifted")
+    if (
         OnlineAcquisitionSchedule.__module__ != "a1_armsoft_mirror.online_worker"
         or enqueue_daily_online_from_env.__module__ != "a1_armsoft_mirror.online_worker"
     ):
         problems.append("Armsoft online scheduler public runtime export drifted")
     if (
-        OnlineActivationEvidencePaths.__module__
-        != "a1_armsoft_mirror.online_activation"
-        or online_activation_readiness.__module__
-        != "a1_armsoft_mirror.online_activation"
+        OnlineActivationEvidencePaths.__module__ != "a1_armsoft_mirror.online_activation"
+        or online_activation_readiness.__module__ != "a1_armsoft_mirror.online_activation"
     ):
         problems.append("Armsoft online activation public runtime export drifted")
     for module_path in (
         INBOX_MODULE,
         STAGING_MODULE,
+        DOCUMENT_DETAIL_MODULE,
         SYNC_MODULE,
         WORKER_MODULE,
         ACTIVATION_MODULE,
@@ -222,7 +287,9 @@ def validate() -> list[str]:
             elif isinstance(node, ast.ImportFrom) and node.module:
                 imported_roots.add(node.module.split(".", 1)[0])
         if imported_roots & forbidden_imports:
-            problems.append("Armsoft online source path improperly depends on Odoo, source SQL, MCP, or a model runtime")
+            problems.append(
+                "Armsoft online source path improperly depends on Odoo, source SQL, MCP, or a model runtime"
+            )
     try:
         enqueue_service = ENQUEUE_SERVICE.read_text(encoding="utf-8")
         enqueue_timer = ENQUEUE_TIMER.read_text(encoding="utf-8")
@@ -232,12 +299,9 @@ def validate() -> list[str]:
         problems.append(f"Armsoft online systemd runtime cannot be loaded: {exc}")
     else:
         marker = "ConditionPathExists=/etc/a1-suite/armsoft-online.enabled"
-        signed_preflight = (
-            "ExecStartPre=/usr/bin/python3 scripts/armsoft_online_activation.py validate"
-        )
+        signed_preflight = "ExecStartPre=/usr/bin/python3 scripts/armsoft_online_activation.py validate"
         signed_inbox_preflight = (
-            "--inbox ${A1_ARMSOFT_ONLINE_INBOX} "
-            "--inbox-public-key ${A1_ARMSOFT_ONLINE_SIGNING_PUBLIC_KEY}"
+            "--inbox ${A1_ARMSOFT_ONLINE_INBOX} --inbox-public-key ${A1_ARMSOFT_ONLINE_SIGNING_PUBLIC_KEY}"
         )
         if (
             marker not in enqueue_service
@@ -272,11 +336,7 @@ def validate() -> list[str]:
     except (OSError, UnicodeError, SyntaxError) as exc:
         problems.append(f"Armsoft online activation CLI cannot be inspected: {exc}")
     else:
-        names = {
-            node.name
-            for node in ast.walk(activation_syntax)
-            if isinstance(node, ast.FunctionDef)
-        }
+        names = {node.name for node in ast.walk(activation_syntax) if isinstance(node, ast.FunctionDef)}
         if "main" not in names or "_release_binding" not in names or "_connector_binding" not in names:
             problems.append("Armsoft online activation CLI lacks exact release binding")
     status = {item["mode"]: item for item in source_mode_status()["modes"]}
@@ -287,18 +347,15 @@ def validate() -> list[str]:
         or online.get("implementation_status") != "implemented_signed_acquisition_candidate"
         or online.get("mirror_worker_supported") is not False
         or online.get("production_enabled_by_default") is not False
-        or online.get("unavailable_reason")
-        != "CUSTOMER_SIGNED_ACQUISITION_AND_PRODUCTION_PROJECTION_REQUIRED"
+        or online.get("unavailable_reason") != "CUSTOMER_SIGNED_ACQUISITION_AND_PRODUCTION_PROJECTION_REQUIRED"
     ):
         problems.append("Armsoft online API source-mode boundary drifted")
     if (
         hybrid.get("runtime") != "a1_armsoft_mirror.compare_hybrid_controls"
-        or hybrid.get("implementation_status")
-        != "implemented_signed_acquisition_control_candidate"
+        or hybrid.get("implementation_status") != "implemented_signed_acquisition_control_candidate"
         or hybrid.get("mirror_worker_supported") is not False
         or hybrid.get("production_enabled_by_default") is not False
-        or hybrid.get("unavailable_reason")
-        != "CUSTOMER_SIGNED_HYBRID_ACQUISITION_AND_PROJECTION_REQUIRED"
+        or hybrid.get("unavailable_reason") != "CUSTOMER_SIGNED_HYBRID_ACQUISITION_AND_PROJECTION_REQUIRED"
     ):
         problems.append("Armsoft hybrid source-mode boundary drifted")
     return problems

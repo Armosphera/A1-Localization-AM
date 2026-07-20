@@ -678,6 +678,13 @@ def prepare_online_activation_body(
         )
     _require(approval_scope == ACQUISITION_SCOPE, "online activation approval scope is invalid")
     _require(readiness["acquisition_ready"] is True, "online activation full signed baseline is incomplete")
+    _require(
+        all(
+            record.get("connector_version") == connector.version
+            for record in readiness["acquisition_baseline"]["records"]
+        ),
+        "online activation signed baseline connector version differs",
+    )
     evidence_digests, evidence_valid_until = validate_online_activation_evidence(
         evidence,
         profile=profile,
@@ -830,6 +837,10 @@ def validate_online_activation_body(body: Any, *, now: dt.datetime | None = None
             _sha256(record[field], field=f"acquisition_baseline.{field}")
         _timestamp(record["last_full_at"], field="acquisition_baseline.last_full_at")
         datasets.append(record["dataset"])
+        _require(
+            record["connector_version"] == body["connector"]["version"],
+            "online activation acquisition baseline connector version differs",
+        )
     _require(
         datasets == sorted(datasets)
         and len(set(datasets)) == len(datasets)

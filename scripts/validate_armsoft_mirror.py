@@ -22,6 +22,7 @@ sys.path.insert(0, str(CONNECTOR))
 
 from a1_armsoft_mirror import (  # noqa: E402
     AccountantApiContract,
+    AccountantDocumentDetailContract,
     MirrorContract,
     OnlineMirrorMappingContract,
 )
@@ -80,7 +81,7 @@ FORBIDDEN_MODELS = {
     "stock.quant",
     "stock.valuation.layer",
 }
-EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "08dc4804cdefce6cf350664bca0dad9c92ee3f90fb32440f975308416431351d"
+EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "cadd02363807523bd50dbe21211ff46913d3183bf0b62a1e460a238530e1a194"
 
 
 def _read(path: Path) -> str:
@@ -209,7 +210,7 @@ def validate() -> list[str]:
         }:
             problems.append("development lock weakens the signed v1.0.0 boundary")
         if (
-            connector.get("version") != "0.2.0"
+            connector.get("version") != "0.3.0"
             or connector.get("contract_sha256") != contract.digest
             or connector.get("imported_tables") != 17
             or connector.get("known_table_dispositions") != 84
@@ -256,6 +257,11 @@ def validate() -> list[str]:
             except Exception as exc:
                 problems.append(f"online mapping contract lock is invalid: {exc}")
                 online_mapping = None
+            try:
+                document_contract = AccountantDocumentDetailContract.load()
+            except Exception as exc:
+                problems.append(f"online document-detail contract lock is invalid: {exc}")
+                document_contract = None
             if connector.get("online_api_candidate") != {
                 "contract": "connectors/a1_armsoft_mirror/online_contract_lock.json",
                 "contract_sha256": online_contract.digest,
@@ -282,6 +288,20 @@ def validate() -> list[str]:
                 "quarantined_dataset_count": 4,
                 "online_target_table_inventory_count": 17,
                 "cross_dataset_reference_controls": True,
+                "document_detail_contract": "connectors/a1_armsoft_mirror/online_document_detail_lock.json",
+                "document_detail_contract_sha256": (
+                    document_contract.digest if document_contract is not None else None
+                ),
+                "document_detail_operation_count": 8,
+                "document_detail_exact_line_operation_count": 6,
+                "document_detail_quarantined_operation_count": 1,
+                "document_detail_header_only_operation_count": 1,
+                "document_detail_runtime": "a1_armsoft_mirror.AccountantDocumentDetailClient",
+                "document_detail_verified_stager": "a1_armsoft_mirror.VerifiedDocumentDetailStager",
+                "document_detail_signed_raw_evidence": True,
+                "document_type_mapping_customer_profile_bound": True,
+                "document_detail_mirror_projection_present": False,
+                "document_detail_journal_linkage_certified": False,
                 "financial_reconciliation_present": False,
                 "orchestration_runtime": "a1_armsoft_mirror.OnlineSyncRunner",
                 "acquisition_state_repository_present": True,

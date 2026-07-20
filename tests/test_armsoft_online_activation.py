@@ -34,6 +34,7 @@ from a1_armsoft_mirror import (  # noqa: E402
     online_activation_readiness,
     prepare_online_activation_body,
     run_online_worker_once_from_env,
+    validate_online_activation_body,
     write_online_activation_receipt,
 )
 from a1_armsoft_mirror.canonical import canonical_json  # noqa: E402
@@ -44,6 +45,7 @@ from a1_armsoft_mirror.online_activation import (  # noqa: E402
     HYBRID_GATE_FILE,
     PRODUCTION_SCOPE,
 )
+from a1_armsoft_mirror.version import __version__  # noqa: E402
 from test_armsoft_online_scheduler import (  # noqa: E402
     FakeTransport,
     _page,
@@ -183,7 +185,7 @@ def _evidence(
 def _bindings(mapping: OnlineMirrorMappingContract, profile: AccountantApiProfile):
     release = OnlineReleaseBinding("1" * 64, "1.0.0", "2" * 64, "3" * 40)
     connector = OnlineConnectorBinding(
-        "0.2.0",
+        __version__,
         "4" * 64,
         "5" * 64,
         profile.online_contract_sha256,
@@ -279,13 +281,24 @@ def test_signed_acquisition_activation_is_value_free_and_revalidates(tmp_path):
     assert body["production_cursor_present"] is False
     assert body["mirror_projection_present"] is False
     baseline_record = body["acquisition_baseline"]["records"][0]
-    assert baseline_record["connector_version"] == "0.2.0"
+    assert baseline_record["connector_version"] == __version__
     assert baseline_record["page_count"] == 1
     assert baseline_record["row_count"] == 1
     serialized = canonical_json(body)
     assert profile.source_company_code not in serialized
     assert profile.api_base_url not in serialized
     assert "synthetic-online-schedule-key-id" not in serialized
+
+
+def test_activation_body_rejects_a_baseline_from_another_connector_version(tmp_path):
+    _context, _evidence, _release, _connector, _public, body, _receipt_path = _issue(
+        tmp_path
+    )
+    changed = json.loads(canonical_json(body))
+    changed["connector"]["version"] = "9.9.9"
+
+    with pytest.raises(ContractError, match="baseline connector version differs"):
+        validate_online_activation_body(changed, now=NOW)
 
 
 def test_inbox_evidence_and_signing_key_changes_invalidate_activation(tmp_path):

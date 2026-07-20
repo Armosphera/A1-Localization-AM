@@ -37,6 +37,10 @@ SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:@/-]{1,127}\Z")
 SAFE_VERSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.+() /:-]{0,127}\Z")
 SAFE_FIELD = re.compile(r"[A-Za-z][A-Za-z0-9]{0,95}\Z")
 SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
+DOCUMENT_DETAIL_GET_PATH_RE = re.compile(
+    r"/v1/documents/(?:invoice|materialskitting|materialsmovement|memorialorder|paymentorder|retailsale|"
+    r"storageinputorder|transferinvoice)/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\Z"
+)
 MAX_PROFILE_BYTES = 128 * 1024
 MAX_SECRET_BYTES = 16 * 1024
 RETRYABLE_STATUSES = frozenset({429, 502, 503, 504})
@@ -215,8 +219,7 @@ class AccountantApiContract:
             or payload.get("version_path") != "/api/Version"
             or payload.get("api_key_header") != "apiKey"
             or payload.get("openapi_url") != "https://api.armsoft.am/accountant/swagger/v1/swagger.json"
-            or payload.get("official_documentation")
-            != "https://online.armsoft.am/acc7/rest_api_general_info.htm"
+            or payload.get("official_documentation") != "https://online.armsoft.am/acc7/rest_api_general_info.htm"
             or not isinstance(payload.get("openapi_sha256"), str)
             or not SHA256_RE.fullmatch(payload["openapi_sha256"])
         ):
@@ -790,9 +793,7 @@ def parse_paginated_api_page(
         canonical_id = str(uuid.UUID(session_id))
     except (TypeError, ValueError, AttributeError) as exc:
         raise SourceError("Armsoft API pagination identity is invalid") from exc
-    if session_id.lower() != canonical_id or (
-        expected_session_id is not None and session_id != expected_session_id
-    ):
+    if session_id.lower() != canonical_id or (expected_session_id is not None and session_id != expected_session_id):
         raise SourceError("Armsoft API pagination identity changed during the request")
     has_more = value.get("hasMore")
     data = value.get("data")
@@ -860,9 +861,7 @@ def project_api_rows(
                 }
             )
             if business_identity in strict_identities:
-                raise SourceError(
-                    f"Armsoft API duplicate exact identity detected for dataset {operation.dataset}"
-                )
+                raise SourceError(f"Armsoft API duplicate exact identity detected for dataset {operation.dataset}")
             strict_identities.add(business_identity)
         content_sha256 = digest(values)
         projected.append(
@@ -903,9 +902,7 @@ def normalize_api_cursor_timestamp(
             raise
         offset = dt.timezone(dt.timedelta(minutes=naive_timestamp_utc_offset_minutes))
         localized = parsed.replace(tzinfo=offset)
-        return localized.astimezone(dt.timezone.utc).isoformat(timespec="seconds").replace(
-            "+00:00", "Z"
-        )
+        return localized.astimezone(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
 def proposed_api_cursor(
@@ -984,12 +981,25 @@ class AccountantApiClient:
         path: str,
         request_payload: Mapping[str, Any] | None,
         authenticated: bool,
+        contract_locked_additional_operation: tuple[str, str] | None = None,
     ) -> HttpResponse:
         allowed_operations = {(self.contract.version_method, self.contract.version_path)}
         for operation in self.contract.operations.values():
             allowed_operations.add((operation.method, operation.path))
             if operation.next_path is not None:
                 allowed_operations.add(("POST", operation.next_path))
+        if contract_locked_additional_operation is not None:
+            if (
+                not isinstance(contract_locked_additional_operation, tuple)
+                or len(contract_locked_additional_operation) != 2
+                or contract_locked_additional_operation != (method, path)
+                or method != "GET"
+                or request_payload is not None
+                or authenticated is not True
+                or not DOCUMENT_DETAIL_GET_PATH_RE.fullmatch(path)
+            ):
+                raise ContractError("Armsoft API additional read operation is not contract-locked")
+            allowed_operations.add(contract_locked_additional_operation)
         if (
             (method, path) not in allowed_operations
             or (path == self.contract.version_path) is authenticated
@@ -1098,9 +1108,7 @@ class AccountantApiClient:
             raise ContractError("Armsoft API parameter is outside the operation allowlist")
         if not set(operation.required_parameters) <= set(parameters):
             raise ContractError("Armsoft API required parameters are missing")
-        result = {
-            str(key): self._validate_scalar(value, field_name=str(key)) for key, value in parameters.items()
-        }
+        result = {str(key): self._validate_scalar(value, field_name=str(key)) for key, value in parameters.items()}
         if {"startDate", "endDate"} <= set(result):
             start = dt.date.fromisoformat(result["startDate"])
             end = dt.date.fromisoformat(result["endDate"])
@@ -1235,16 +1243,14 @@ class AccountantApiClient:
                 while True:
                     if page_index >= self.profile.maximum_pages:
                         raise SourceError("Armsoft API page limit was reached before completion")
-                    session_id, has_more, raw_rows = self._parse_page(
-                        response, expected_session_id=session_id
-                    )
+                    session_id, has_more, raw_rows = self._parse_page(response, expected_session_id=session_id)
                     request_body = request_parameters if page_index == 0 else {"id": session_id, "close": False}
                     response_sha = hashlib.sha256(response.body).hexdigest()
                     pages.append(
                         ApiPageEvidence(
                             page_index=page_index,
                             path=operation.path if page_index == 0 else operation.next_path or "",
-                    request_sha256=hashlib.sha256(canonical_api_request_body(request_body)).hexdigest(),
+                            request_sha256=hashlib.sha256(canonical_api_request_body(request_body)).hexdigest(),
                             response_sha256=response_sha,
                             response_bytes=len(response.body),
                             raw_body=response.body,

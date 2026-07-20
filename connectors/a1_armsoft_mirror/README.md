@@ -1,4 +1,4 @@
-# A1 Armsoft Source Mirror 0.2.0
+# A1 Armsoft Source Mirror 0.3.0
 
 **Status:** optional post-v1.0.0 development candidate; not production approved
 
@@ -42,6 +42,20 @@ and document identities. The API key is omitted from the version probe,
 redacted from object representations and failures, and added only to an
 allowlisted authenticated read request. New vendor response fields remain in
 raw evidence but do not silently enter the application projection.
+
+The separate `online_document_detail_lock.json` covers all eight documented
+Accountant 9 document GET families. A mode-0600 customer profile must map each
+exact numeric Armsoft document type to one approved route; unmapped types are
+rejected without probing alternative endpoints. Invoice, retail-sale, storage-
+input, transfer-invoice, materials-kitting, and materials-movement lines use
+the vendor's system-defined `rowId` together with document ISN and collection
+name. Payment orders remain header-only. Memorial-order transaction lines are
+retained in signed raw evidence but quarantined because their public schema has
+neither `rowId` nor `rowNumber`; amount and array position are never treated as
+source identity. `VerifiedDocumentDetailStager` independently rebuilds the
+normalized header and line projection from the signed raw response. This
+hydration is still non-publishing and does not certify linkage to SQL journal
+keys, supplier balances, P&L, or native Odoo accounting.
 
 `ImmutableApiInbox` accepts only closed, non-publishing API bundles whose raw
 page and normalized-row hashes still match. It writes under a mode `0700`

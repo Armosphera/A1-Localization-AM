@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "profile_id": "customer-accountant9-generation-1",
+  "profile_generation": 1,
+  "base_profile_sha256": "EXACT-BASE-PROFILE-SHA256-REQUIRED",
+  "document_contract_sha256": "EXACT-DOCUMENT-CONTRACT-SHA256-REQUIRED",
+  "document_type_routes": {
+    "EXACT-ARMSOFT-DOCUMENT-TYPE-REQUIRED": "storage_input_order"
+  },
+  "maximum_lines_per_document": 10000,
+  "approved_read_only": true,
+  "native_odoo_accounting_writes": false,
+  "production_publication_permitted": false,
+  "source_writes": false
+}

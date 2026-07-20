@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Added Armsoft mirror connector 0.3.0 document-detail hydration for all eight
+  hash-locked Accountant 9 GET families. Customer profiles bind exact numeric
+  document types to approved routes; six line-bearing families retain the
+  vendor `rowId`, payment orders remain header-only, and unidentified memorial
+  lines stay in deterministic quarantine. Signed raw responses can be rebuilt
+  independently, arbitrary GETs and guessed routes fail closed, and no journal,
+  supplier-balance, reporting, P&L, or native Odoo accounting projection is
+  activated. The exact connector tree passes the value-free native Linux
+  `amd64`/`arm64` matrix; customer-specific linkage and reconciliation remain
+  production gates.
 - Added Armsoft mirror connector 0.2.0 signed online and hybrid acquisition
   activation. Short-lived Ed25519 receipts now bind the exact customer source
   profile, selection, schedule, immutable full-dataset inbox baseline, inbox

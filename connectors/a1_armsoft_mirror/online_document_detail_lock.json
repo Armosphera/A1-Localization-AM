@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "contract_version": "0.1.0",
+  "source_family": "armsoft-accountant9-document-detail-rest",
+  "base_online_contract_sha256": "5dd3fe14fe5e2e106c575127adfff8d6eb96e079ba1ed7f338f69fa4d7e6ff6d",
+  "openapi_sha256": "0f3c0bb318830f5ff4992f10bb0c2e59605df13e3c406f51f3a4df1f0a79240a",
+  "controls": {
+    "amount_only_line_identity_permitted": false,
+    "native_odoo_accounting_writes": false,
+    "production_publication_permitted": false,
+    "raw_evidence_required": true,
+    "read_only": true,
+    "source_writes": false,
+    "unmapped_document_types_rejected": true
+  },
+  "operations": {
+    "invoice": {
+      "path_template": "/v1/documents/invoice/{isn}",
+      "response_schema": "Invoice",
+      "line_collection": "itemList",
+      "disposition": "exact-lines",
+      "reason": "Invoice lines expose a system-defined rowId; document ISN plus collection plus rowId is the exact line identity.",
+      "header_field_map": {
+        "date": "documentDate",
+        "documentNumber": "documentNumber",
+        "state": "documentState",
+        "currency": "currency",
+        "totalAmount": "documentTotalAmount",
+        "customer": "partnerCode",
+        "customerName": "partnerName",
+        "customerAccount": "partnerAccount",
+        "storage": "warehouseCode",
+        "comment": "sourceComment",
+        "contract": "contractNumber",
+        "contractDate": "contractDate",
+        "analytic1": "analytic1",
+        "analytic2": "analytic2"
+      },
+      "line_field_map": {
+        "rowId": "sourceRowId",
+        "rowNumber": "sourceRowNumber",
+        "type": "itemType",
+        "id": "itemId",
+        "code": "itemCode",
+        "name": "itemName",
+        "unitAbbreviation": "unit",
+        "quantity": "quantity",
+        "price": "unitPrice",
+        "discountPercent": "discountPercent",
+        "discountedPrice": "discountedPrice",
+        "amount": "lineAmount",
+        "vat": "vatIncluded",
+        "incomeAccount": "incomeAccount",
+        "expenseAccount": "expenseAccount",
+        "storage": "warehouseCode",
+        "dealType": "dealType"
+      },
+      "line_identity_fields": [
+        "rowId"
+      ]
+    },
+    "materials_kitting": {
+      "path_template": "/v1/documents/materialskitting/{isn}",
+      "response_schema": "MaterialsKitting",
+      "line_collection": "kitComponents",
+      "disposition": "exact-lines",
+      "reason": "Kitting component lines expose a system-defined rowId.",
+      "header_field_map": {
+        "date": "documentDate",
+        "documentNumber": "documentNumber",
+        "state": "documentState",
+        "kit": "itemCode",
+        "quantity": "quantity",
+        "storageInput": "storageInput",
+        "storageOutput": "storageOutput",
+        "comment": "sourceComment",
+        "analytic1": "analytic1",
+        "analytic2": "analytic2"
+      },
+      "line_field_map": {
+        "rowId": "sourceRowId",
+        "type": "itemType",
+        "id": "itemId",
+        "code": "itemCode",
+        "name": "itemName",
+        "unitAbbreviation": "unit",
+        "quantity": "quantity",
+        "amount": "lineAmount",
+        "account": "account"
+      },
+      "line_identity_fields": [
+        "rowId"
+      ]
+    },
+    "materials_movement": {
+      "path_template": "/v1/documents/materialsmovement/{isn}",
+      "response_schema": "MaterialsMovement",
+      "line_collection": "materialsList",
+      "disposition": "exact-lines",
+      "reason": "Material movement lines expose a system-defined rowId.",
+      "header_field_map": {
+        "date": "documentDate",
+        "documentNumber": "documentNumber",
+        "state": "documentState",
+        "storageInput": "storageInput",
+        "storageOutput": "storageOutput",
+        "comment": "sourceComment",
+        "contract": "contractNumber",
+        "contractDate": "contractDate",
+        "analytic1": "analytic1",
+        "analytic2": "analytic2"
+      },
+      "line_field_map": {
+        "rowId": "sourceRowId",
+        "id": "itemId",
+        "code": "itemCode",
+        "name": "itemName",
+        "unitAbbreviation": "unit",
+        "quantity": "quantity",
+        "amount": "lineAmount",
+        "account": "account"
+      },
+      "line_identity_fields": [
+        "rowId"
+      ]
+    },
+    "memorial_order": {
+      "path_template": "/v1/documents/memorialorder/{isn}",
+      "response_schema": "MemorialOrder",
+      "line_collection": "transactionsList",
+      "disposition": "requires-review",
+      "reason": "The public MemorialOrder transaction schema exposes no rowId or rowNumber; amount or array position is not an exact source identity.",
+      "header_field_map": {
+        "date": "documentDate",
+        "documentNumber": "documentNumber",
+        "state": "documentState",
+        "currency": "currency",
+        "amount": "documentAmount",
+        "comment": "sourceComment",
+        "analytic1": "analytic1",
+        "analytic2": "analytic2"
+      },
+      "line_field_map": {
+        "amount": "lineAmount",
+        "currencyAmount": "currencyAmount",
+        "comment": "sourceComment",
+        "debitAccount": "debitAccount",
+        "debitAnalytic1": "debitAnalytic1",
+        "debitAnalytic2": "debitAnalytic2",
+        "debitCurrency": "debitCurrency",
+        "debitPartner": "debitPartner",
+        "creditAccount": "creditAccount",
+        "creditAnalytic1": "creditAnalytic1",
+        "creditAnalytic2": "creditAnalytic2",
+        "creditCurrency": "creditCurrency",
+        "creditPartner": "creditPartner"
+      },
+      "line_identity_fields": []
+    },
+    "payment_order": {
+      "path_template": "/v1/documents/paymentorder/{isn}",
+      "response_schema": "PaymentOrder",
+      "line_collection": null,
+      "disposition": "header-only",
+      "reason": "The public PaymentOrder response is a document header and exposes no line collection.",
+      "header_field_map": {
+        "date": "documentDate",
+        "documentNumber": "documentNumber",
+        "state": "documentState",
+        "currency": "currency",
+        "amount": "documentAmount",
+        "partnerCode": "partnerCode",
+        "receiverName": "partnerName",
+        "paymentAim": "sourceComment",
+        "analytic1": "analytic1",
+        "analytic2": "analytic2"
+      },
+      "line_field_map": {},
+      "line_identity_fields": []
+    },
+    "retail_sale": {
+      "path_template": "/v1/documents/retailsale/{isn}",
+      "response_schema": "RetailSale",
+      "line_collection": "itemList",
+      "disposition": "exact-lines",
+      "reason": "Retail sale lines expose a system-defined rowId; document ISN plus collection plus rowId is the exact line identity.",
+      "header_field_map": {
+        "date": "documentDate",
+        "documentNumber": "documentNumber",
+        "state": "documentState",
+        "totalAmount": "documentTotalAmount",
+        "customer": "partnerCode",
+        "customerName": "partnerName",
+        "customerAccount": "partnerAccount",
+        "storage": "warehouseCode",
+        "cashDesk": "cashDesk",
+        "comment": "sourceComment",
+        "contract": "contractNumber",
+        "contractDate": "contractDate",
+        "analytic1": "analytic1",
+        "analytic2": "analytic2"
+      },
+      "line_field_map": {
+        "rowId": "sourceRowId",
+        "rowNumber": "sourceRowNumber",
+        "type": "itemType",
+        "id": "itemId",
+        "code": "itemCode",
+        "name": "itemName",
+        "unitAbbreviation": "unit",
+        "quantity": "quantity",
+        "price": "unitPrice",
+        "discountPercent": "discountPercent",
+        "discountedPrice": "discountedPrice",
+        "amount": "lineAmount",
+        "vat": "vatIncluded",
+        "incomeAccount": "incomeAccount",
+        "expenseAccount": "expenseAccount",
+        "storage": "warehouseCode",
+        "dealType": "dealType"
+      },
+      "line_identity_fields": [
+        "rowId"
+      ]
+    },
+    "storage_input_order": {
+      "path_template": "/v1/documents/storageinputorder/{isn}",
+      "response_schema": "StorageInputOrder",
+      "line_collection": "materialsList",
+      "disposition": "exact-lines",
+      "reason": "Storage input lines expose a system-defined rowId; document ISN plus collection plus rowId is the exact line identity.",
+      "header_field_map": {
+        "date": "documentDate",
+        "documentNumber": "documentNumber",
+        "state": "documentState",
+        "currency": "currency",
+        "totalAmount": "documentTotalAmount",
+        "supplierCode": "partnerCode",
+        "supplierName": "partnerName",
+        "supplierAccount": "partnerAccount",
+        "storage": "warehouseCode",
+        "comment": "sourceComment",
+        "analytic1": "analytic1",
+        "analytic2": "analytic2"
+      },
+      "line_field_map": {
+        "rowId": "sourceRowId",
+        "rowNumber": "sourceRowNumber",
+        "id": "itemId",
+        "code": "itemCode",
+        "name": "itemName",
+        "unitAbbreviation": "unit",
+        "quantity": "quantity",
+        "price": "unitPrice",
+        "discountPercent": "discountPercent",
+        "discountedPrice": "discountedPrice",
+        "amount": "lineAmount",
+        "vat": "vatIncluded",
+        "account": "account"
+      },
+      "line_identity_fields": [
+        "rowId"
+      ]
+    },
+    "transfer_invoice": {
+      "path_template": "/v1/documents/transferinvoice/{isn}",
+      "response_schema": "TransferInvoice",
+      "line_collection": "itemList",
+      "disposition": "exact-lines",
+      "reason": "Transfer invoice lines expose a system-defined rowId; document ISN plus collection plus rowId is the exact line identity.",
+      "header_field_map": {
+        "date": "documentDate",
+        "documentNumber": "documentNumber",
+        "state": "documentState",
+        "currency": "currency",
+        "totalAmount": "documentTotalAmount",
+        "customer": "partnerCode",
+        "customerName": "partnerName",
+        "storage": "warehouseCode",
+        "comment": "sourceComment",
+        "contract": "contractNumber",
+        "contractDate": "contractDate"
+      },
+      "line_field_map": {
+        "rowId": "sourceRowId",
+        "rowNumber": "sourceRowNumber",
+        "type": "itemType",
+        "id": "itemId",
+        "code": "itemCode",
+        "name": "itemName",
+        "unitAbbreviation": "unit",
+        "quantity": "quantity",
+        "price": "unitPrice",
+        "discountPercent": "discountPercent",
+        "discountedPrice": "discountedPrice",
+        "amount": "lineAmount",
+        "vat": "vatIncluded",
+        "storage": "warehouseCode"
+      },
+      "line_identity_fields": [
+        "rowId"
+      ]
+    }
+  }
+}

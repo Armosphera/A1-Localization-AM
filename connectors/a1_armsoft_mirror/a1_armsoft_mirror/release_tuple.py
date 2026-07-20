@@ -28,7 +28,7 @@ from .source import SqlSourceProfile
 COMPONENT_TUPLE = MappingProxyType(
     {
         "addon": "a1_suite_armsoft_trace:19.0.0.1.0",
-        "connector": "a1_armsoft_mirror:0.2.0",
+        "connector": "a1_armsoft_mirror:0.3.0",
         "service": "a1_armsoft_mcp:0.1.0",
     }
 )
@@ -77,6 +77,7 @@ RUNTIME_FILES = (
     "packaging/systemd/a1-suite-armsoft-online-enqueue.service",
     "packaging/systemd/a1-suite-armsoft-online-enqueue.timer",
     "packaging/systemd/a1-suite-armsoft-online-profile.example.json",
+    "packaging/systemd/a1-suite-armsoft-online-document-profile.example.json",
     "packaging/systemd/a1-suite-armsoft-online-schedule.example.json",
     "packaging/systemd/a1-suite-armsoft-online-source-selection.example.json",
     "packaging/systemd/a1-suite-armsoft-online-worker.service",

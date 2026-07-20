@@ -27,6 +27,23 @@ summary datasets are controls, and four journal/line datasets are quarantined.
 This is validation evidence, not authorization to create SQL mirror rows,
 advance report freshness, or expose online mode in Odoo.
 
+Document-detail hydration uses a second owner-only profile copied from
+`packaging/systemd/a1-suite-armsoft-online-document-profile.example.json`.
+Before adding any mapping, obtain the exact numeric document type from the
+customer's approved Armsoft API/report metadata and bind it to one of the eight
+locked routes. Do not infer a type from document number, caption, amount, or a
+different customer. The profile must retain mode `0600` and bind the SHA-256 of
+the exact base online profile and `online_document_detail_lock.json`.
+
+The hydrator performs one GET for one exact canonical document ISN. Six line-
+bearing families retain the vendor `rowId`; payment orders remain header-only;
+memorial-order transactions are quarantined because the public schema has no
+line ID. Publish the resulting `source_bundle` through `ImmutableApiInbox`,
+then use `VerifiedDocumentDetailStager` to rebuild it from signed raw evidence.
+This is trace evidence only. Do not connect these rows to supplier balances,
+journals, P&L, reports, or a production cursor until exact journal linkage and
+source-to-A1 reconciliation pass.
+
 The developer candidate also has `OnlineSyncStateRepository`,
 `OnlineSyncRunner`, and disabled-by-default systemd acquisition timers. The
 owner-only mode-`0600` state database may advance only

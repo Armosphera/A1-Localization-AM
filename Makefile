@@ -339,6 +339,7 @@ armsoft-mirror-test:
 		tests/test_armsoft_online_api.py \
 		tests/test_armsoft_online_inbox.py \
 		tests/test_armsoft_online_staging.py \
+		tests/test_armsoft_online_document_detail.py \
 		tests/test_armsoft_online_sync.py \
 		tests/test_armsoft_online_scheduler.py \
 		tests/test_armsoft_online_activation.py \

@@ -32,7 +32,7 @@ Today A1 has two independent source paths:
 |---|---|---|---|
 | Certified file intake | `a1_armsoft_import` | An owner uploads or drops a certified export. A1 hashes, validates, quarantines, approves, and projects it into the external reporting ledger. | Freshness depends on the export/drop schedule. |
 | Private database mirror | `a1_armsoft_mirror.ReadOnlySqlExtractor` | The worker connects to a private SQL Server source over ODBC with `ApplicationIntent=ReadOnly`, proves a dedicated object-scoped principal, performs incremental and correction-safe reads, and publishes only after full reconciliation. | The production worker is SQL-specific; the Odoo selector records a request but does not provision or activate a profile. |
-| Supported online API acquisition | `a1_armsoft_mirror.OnlineSyncRunner` | A network-isolated timer queues idempotent daily requests; a short-lived outbound worker fetches exact allowlisted datasets into the signed immutable inbox. Both packaged services require a current signed acquisition receipt. | Acquisition only. Production projection, reconciliation publication, and reporting cursor are absent. |
+| Supported online API acquisition | `a1_armsoft_mirror.OnlineSyncRunner` | A network-isolated timer queues idempotent daily requests; a short-lived outbound worker fetches exact allowlisted datasets into the signed immutable inbox. A separate customer-bound hydrator can fetch one approved document by exact ISN and preserve its header and system-identified lines. Both paths remain signed and non-publishing. | Acquisition only. Production projection, reconciliation publication, and reporting cursor are absent. |
 
 The current SQL worker is configured through owner-only files referenced by:
 
@@ -224,6 +224,27 @@ An assessment over a set of staged bundles also checks exact partner, material,
 service, and storage references and reports missing enabled datasets. It never
 coerces identifiers, and its pass flag covers reference completeness only;
 financial reconciliation and publication eligibility remain hard-coded false.
+
+### Exact document-detail hydration
+
+The exact-hash `online_document_detail_lock.json` adds the eight documented
+read-only Accountant 9 document GET families without broadening the 13-dataset
+report/directory scheduler. A separate mode-`0600` profile maps the customer's
+actual numeric Armsoft document types to approved routes. A1 never guesses a
+route, probes several routes, or borrows another customer's mapping.
+
+| Detail disposition | Document families | Identity and use |
+|---|---|---|
+| `exact-lines` | invoice, retail sale, storage input order, transfer invoice, materials kitting, materials movement | Each line is identified by exact document ISN, the documented collection name, and system-defined `rowId`; `rowNumber` is retained when exposed. |
+| `header-only` | payment order | The document header is retained; no line collection is invented. |
+| `requires-review` | memorial order | Transaction rows are preserved in signed raw evidence and deterministic quarantine because the public schema exposes neither `rowId` nor `rowNumber`. |
+
+`VerifiedDocumentDetailStager` independently reparses the signed raw response,
+verifies the requested and returned UUID, customer type-to-route mapping,
+endpoint path, profile/contract hashes, normalized projection, and bundle
+digest. It does not establish SQL keys `(fBASE, fTRANS, fDBCR, fROWNUM)`, join
+an online line to an accounting entry, update supplier balances, or activate a
+P&L/reporting projection. Those remain separate reconciliation gates.
 
 `a1_armsoft_mirror.OnlineSyncRunner` now supplies the next receipt-only layer.
 Its owner-local mode-`0600` SQLite ledger persists idempotent dataset requests,

@@ -242,8 +242,8 @@ def connector_tree_manifest(root: Path) -> list[dict[str, Any]]:
         raise ContractError("Armsoft connector package is incomplete or symbolic")
     candidates = [
         base / "VERSION",
-        base / "contract_lock.json",
-        base / "contract_lock.sha256",
+        *sorted(base.glob("*_lock.json")),
+        *sorted(base.glob("*_lock.sha256")),
         base / "requirements.lock",
         base / "requirements.txt",
         *sorted((base / "a1_armsoft_mirror").glob("*.py")),
