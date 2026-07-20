@@ -75,3 +75,46 @@ secrets never committed, MCP services stay local, etc.).
 
 - This file (`AGENTS.md`) is for every AI coding agent that opens the repo (OpenCode, Codex, Cursor, Aider, Devin, Gemini CLI, Mavis, …). Do not inject vendor-specific sections.
 - The Mavis multi-agent team lives in `.harness/` (orchestrator at `.harness/agent.md`, reins under `.harness/reins/`). It is one consumer of `AGENTS.md`, not the only one.
+
+## Cross-repo context (added 2026-07-20, informational only)
+
+`~/A1 Sol by Odoo F` is a SEPARATE, unrelated local git repository — no shared
+commit history with this repo, no remote — where a different agent has spent
+the last several days on the same product concept (Armenian on-premise ERP,
+Odoo 19, import-only finance from Armsoft). None of the following has been
+applied here; nothing in this repo's code or tests currently reflects it. It
+is left here as read-only reference in case any of it is worth porting
+deliberately. The two repos have not been reconciled and that is being left
+alone for now, not decided here.
+
+Findings that looked reusable enough to note:
+
+- **Ledger evidence should be immutable, but batches still need a retraction
+  path.** If finance reporting rows can never be deleted (correct — do not
+  weaken this), a corrected re-import of the same source still needs a way to
+  stop being the reporting truth. The pattern that worked: a terminal
+  `superseded` state that deletes nothing, moves the batch out of whatever set
+  blocks dedup against future imports, and withdraws its lines from reporting
+  via a boolean flag that every downstream report/analytic query already
+  filters on — never an unlink.
+- **A per-counterparty balance is a common miscalculation in a debit/credit
+  correspondence model.** If every source line becomes two ledger rows (one
+  debit, one credit) and both carry the same partner, summing "this partner's
+  whole ledger" always nets to exactly zero — a confident, wrong answer, not
+  an error. It has to be scoped to receivable/payable accounts only. Tax
+  accounts need excluding on both sides too (a VAT payable tagged with a
+  supplier's name is owed to the tax authority, not the supplier) — this
+  inflated one real balance by 3x before being caught by cross-checking
+  against a raw SQL aggregate, not by unit tests, which had all been green.
+- **A local Ollama model may not honor a `tools=` payload at all** — it can
+  silently ignore it and answer from its own imagination instead of calling
+  anything. Verified with `armenian-cfo:latest` vs `qwen3.6-35b`: same
+  request, one emits a tool call, the other free-text hallucinates a specific
+  number. Any tool-routed path needs to either confirm the model supports
+  tool calling, or discard prose returned instead of a tool call rather than
+  shipping it — a routed data question answered as prose from a
+  non-tool-calling model is exactly how a fabricated figure reaches a user.
+
+Full detail, code, and commit history for all of this is in
+`~/A1 Sol by Odoo F` if useful; nothing there is expected to apply directly
+given the two codebases have already drifted.
