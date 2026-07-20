@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Added the self-contained `services/a1_agent` model-off operational edge for
+  Armenian, English, Russian, and Arabic channel requests. It selects exactly
+  one allowlisted Copilot capability, requires exact document identities for
+  trace requests, and keeps Armsoft synchronization owner-confirmed,
+  idempotent, and behind the existing local Unix gateway controls.
+- Made `pytest==8.3.4` an exact-locked CI dependency and fail the standard test
+  runner when pytest is unavailable, so a green CI result can no longer omit
+  the repository's Python test suite.
+- Preserved optional Armsoft partner identity from accepted import rows through
+  the immutable reporting read model without binding partner display names into
+  the source-evidence content hash.
 - Added `a1_suite_configuration`, a governed Community-native configuration
   baseline. Hash-bound owner-approved revisions create only multilingual,
   company-dependent scalar fields on ten exact operational models and a fixed

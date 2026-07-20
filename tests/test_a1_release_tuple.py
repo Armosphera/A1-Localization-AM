@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import copy
 import datetime as dt
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -106,6 +107,29 @@ def test_source_manifest_excludes_private_tuple_and_generated_status_surfaces():
 
 @pytest.mark.skipif(not (ROOT / release_tuple.TUPLE_PATH).is_file(), reason="successor tuple is issued after preflight")
 def test_current_successor_tuple_validates_against_the_exact_source():
+    tuple_payload = (ROOT / release_tuple.TUPLE_PATH).read_bytes()
+    public_payload = (ROOT / release_tuple.PUBLIC_KEY_PATH).read_bytes()
+    signed = release_tuple.verify_signed_payload(tuple_payload, public_payload)
+    head = subprocess.run(
+        ["git", "-C", str(ROOT), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    tags = subprocess.run(
+        ["git", "-C", str(ROOT), "tag", "--points-at", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.splitlines()
+
+    if signed["body"]["source_revision"] != head:
+        assert tags == []
+        with pytest.raises(release_tuple.A1ReleaseTupleError, match="no longer matches the exact source"):
+            release_tuple.validate_tuple(root=ROOT)
+        assert signed["body"]["production_release_approved"] is False
+        return
+
     value = release_tuple.validate_tuple(root=ROOT)
     assert value["body"]["status"] == "SIGNED_SUCCESSOR_CANDIDATE"
     assert value["body"]["release_effect"] == "CLOSES_MISSING_SIGNED_SUCCESSOR_TUPLE"

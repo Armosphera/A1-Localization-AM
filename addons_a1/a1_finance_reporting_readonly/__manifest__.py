@@ -1,7 +1,7 @@
 {
     'name': 'A1 Read-Only Finance Reporting',
     'summary': 'Read-only reporting ledger and finance analysis views.',
-    'version': '19.0.1.1.1',
+    'version': '19.0.1.2.0',
     'category': 'A1 Suite',
     'author': 'A1 Suite',
     'website': 'https://example.local/a1-suite',

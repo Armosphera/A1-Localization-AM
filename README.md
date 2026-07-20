@@ -191,6 +191,14 @@ mapping, retention/privacy review, local bridge peer authorization, and owner
 activation. Provider and bank credentials never belong in Odoo fields, chat,
 Git, fixtures, or audit logs.
 
+`services/a1_agent` is the model-off multilingual edge used by approved local
+and messaging bridges. It maps Armenian, English, Russian, or Arabic requests
+to one typed Copilot capability, requires an exact document identity for
+traces, and keeps Armsoft synchronization behind a separate owner-confirmed
+idempotent command. It opens no listener and inherits the gateway's company,
+user, role, channel, and Unix-peer controls. See
+`docs/agents/A1_AGENT_POLICY.md`.
+
 ## Current deliverable status
 
 The immutable `v1.0.0` tag is the approved production-pilot baseline under the

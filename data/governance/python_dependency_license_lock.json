@@ -9,6 +9,10 @@
       "license_expression": "MIT",
       "source": "https://pypi.org/project/openpyxl/3.1.5/"
     },
+    "pytest==8.3.4": {
+      "license_expression": "MIT",
+      "source": "https://pypi.org/project/pytest/8.3.4/"
+    },
     "PyYAML==6.0.3": {
       "license_expression": "MIT",
       "source": "https://pypi.org/project/PyYAML/6.0.3/"

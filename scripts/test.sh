@@ -4,7 +4,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "${ROOT_DIR}"
 
-export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${ROOT_DIR}/connectors/a1_bank_readonly:${ROOT_DIR}/services/a1_voice_stt:${ROOT_DIR}/services/a1_copilot_gateway:${PYTHONPATH:-}"
+export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${ROOT_DIR}/connectors/a1_bank_readonly:${ROOT_DIR}/services/a1_voice_stt:${ROOT_DIR}/services/a1_copilot_gateway:${ROOT_DIR}/services/a1_agent:${PYTHONPATH:-}"
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 
 echo "[A1] Running v1.0 RC1 release-candidate, v0.9 runtime/UAT, v0.8 install-harness, v0.7 workbench, v0.6 governance/MCP-security, v0.5 staging validation tests"
@@ -93,7 +93,8 @@ python3 -m py_compile \
   libs/a1_legacy_discovery/a1_legacy_discovery/*.py \
   connectors/a1_bank_readonly/a1_bank_readonly/*.py \
   services/a1_voice_stt/a1_voice_stt/*.py \
-  services/a1_copilot_gateway/a1_copilot_gateway/*.py >/dev/null
+  services/a1_copilot_gateway/a1_copilot_gateway/*.py \
+  services/a1_agent/a1_agent/*.py >/dev/null
 echo "[A1] Python syntax OK"
 
 python3 scripts/validate_product_identity.py --root . >/tmp/a1_product_identity.log
@@ -303,6 +304,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_armsoft_mcp.py \
     tests/test_copilot_gateway.py \
     tests/test_copilot_linux_certification.py \
+    tests/test_a1_agent.py \
     tests/test_armsoft_sql_principal.py \
     tests/test_armsoft_mirror_validator.py \
     tests/test_armsoft_trace_h2_packet.py \
@@ -366,6 +368,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_armsoft_mcp.py \
     tests/test_copilot_gateway.py \
     tests/test_copilot_linux_certification.py \
+    tests/test_a1_agent.py \
     tests/test_armsoft_sql_principal.py \
     tests/test_armsoft_mirror_validator.py \
     tests/test_armsoft_trace_h2_packet.py \
@@ -376,7 +379,8 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_cashflow_template_parser.py \
     tests/test_voice_stt_linux.py
 else
-  echo "pytest not available; CLI smoke tests passed"
+  echo "pytest is a required validation dependency; refusing to report a partial test pass" >&2
+  exit 1
 fi
 
 python3 scripts/check_no_secrets.py .

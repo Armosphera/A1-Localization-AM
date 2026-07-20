@@ -109,6 +109,8 @@ class A1ArmsoftImportBatch(models.Model):
                     "source_line_id": line.id,
                     "accounting_date": line.document_date or batch.accounting_date,
                     "partner_code": line.partner_code,
+                    "partner_name": line.partner_name,
+                    "partner_tin": line.partner_tin,
                     "department": line.department,
                     "project": line.project,
                     "memo": line.memo,
@@ -150,6 +152,10 @@ class A1ArmsoftImportLineRaw(models.Model):
     currency_id = fields.Many2one("res.currency", default=lambda self: self.env.company.currency_id)
     fx_rate = fields.Float(default=1.0)
     partner_code = fields.Char(index=True)
+    # Armsoft identifies a counterparty by code; the name and TIN travel with
+    # it so the reporting ledger can be queried the way people actually ask.
+    partner_name = fields.Char(index=True)
+    partner_tin = fields.Char(index=True)
     cost_center = fields.Char(index=True)
     department = fields.Char(index=True)
     project = fields.Char(index=True)

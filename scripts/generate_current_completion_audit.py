@@ -76,6 +76,8 @@ def load_state(root: Path) -> dict[str, Any]:
     pins = _read_yaml(root, "addons_oca/pins.yml")
     armsoft = _read_yaml(root, "release/armsoft_mirror_development.yml")
     copilot = _read_yaml(root, "release/copilot_gateway_development.yml")
+    a1_agent_version = (root / "services/a1_agent/VERSION").read_text(encoding="ascii").strip()
+    _require(a1_agent_version == "0.1.1", "A1 operational-agent version is not the reviewed release candidate")
 
     version_path = root / "VERSION"
     _require(version_path.is_file(), "VERSION is missing")
@@ -337,6 +339,7 @@ def load_state(root: Path) -> dict[str, Any]:
     _require(addon_manifests, "no A1 addon manifests found")
 
     return {
+        "a1_agent_version": a1_agent_version,
         "addon_manifest_count": len(addon_manifests),
         "armsoft": armsoft,
         "baseline_version": baseline_version,
@@ -475,6 +478,12 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
             "OPTIONAL IMPLEMENTATION",
             "The hardened local launcher and value-free model-off native `linux/amd64` and `linux/arm64` matrix pass. Production corpus, legal-answer evaluations, H2, reviewer approval, customer policy, and a signed provider tuple remain HOLD.",
             "`addons_a1/a1_suite_copilot`, `services/a1_copilot_gateway`, `release/copilot_gateway_development.yml`, `docs/legal_rag_governance.md`",
+        ),
+        (
+            "Local multilingual A1 operational agent",
+            "MODEL-OFF OPTIONAL IMPLEMENTATION",
+            f"Version `{state['a1_agent_version']}` maps Armenian, English, Russian, and Arabic requests to exactly one typed Copilot capability. It rejects amount-only or ambiguous document identities, keeps Armsoft synchronization behind a separate owner-confirmed idempotent command, opens no listener, and inherits the Unix peer, company, user, role, and channel gates of the Copilot gateway.",
+            "`services/a1_agent`, `docs/agents/A1_AGENT_POLICY.md`",
         ),
         (
             "Telegram and WhatsApp copilot channels",
