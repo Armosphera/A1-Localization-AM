@@ -44,10 +44,22 @@ jobs:
             npm --prefix "$service" test
             npm --prefix "$service" run build
           done
+      # Every ref proves the bundle builds deterministically and validates,
+      # including the embedded tuple's signature. The release-identity binding
+      # (tuple pins this exact source manifest) is checked only on main and
+      # tags: it is invalidated by construction on any branch that changes a
+      # source file, so requiring it everywhere blocks all feature work.
       - name: Deterministic source distribution candidate
         run: |
           python3 scripts/build_distribution_bundle.py --root . --output /tmp/a1-suite-source-candidate.zip --candidate
-          python3 scripts/validate_distribution_bundle.py /tmp/a1-suite-source-candidate.zip
+          python3 scripts/validate_distribution_bundle.py /tmp/a1-suite-source-candidate.zip --allow-unbound-source
+      # Tags only. The tuple pins the exact source manifest, so every merge to
+      # main invalidates it -- gating main on it would require a fresh owner
+      # attestation after each merge, which is the same block one level up.
+      # A release candidate is cut at a tag; that is where the binding belongs.
+      - name: Release-identity binding of the signed successor tuple
+        if: startsWith(github.ref, 'refs/tags/')
+        run: python3 scripts/validate_distribution_bundle.py /tmp/a1-suite-source-candidate.zip
       - name: Workbench validation
         run: python3 scripts/validate_v07_workbench.py .
       - name: Odoo JSON-2 contract tests

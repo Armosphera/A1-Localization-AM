@@ -148,6 +148,47 @@
   recovery cannot satisfy the site gate, containerized runners and WSL are
   rejected, no public ports or external integrations are present, and the
   receipt does not grant production GO.
+- Added the optional DM-only Telegram bridge and local multilingual voice
+  sidecars. Telegram chat identity is mapped to one A1 actor/company/role,
+  operational answers follow the deterministic model-off A1 Agent path, and
+  bot registration, token custody, sender registry, privacy review, and
+  customer activation remain external gates.
+- Added the separately versioned, provider-disabled WhatsApp Cloud API bridge.
+  It verifies the raw webhook HMAC before strict parsing, binds exact
+  WABA/phone/contact/sender/A1 identity, preserves retention-bounded raw values
+  plus immutable hash evidence and hash-chained audit, and invokes the model-off
+  A1 Agent in a separate worker. The outbound text path pins Meta Graph API
+  `v25.0`, retries only explicit rate limits, and stops uncertain delivery.
+  Registration-only and production service modes require distinct,
+  customer-bound Ed25519 receipts; no credential, sender, public listener,
+  provider call, or activation ships in the tracked tree.
+  Added an exact dependency/license lock and a value-free model-off native
+  Linux certification harness for `linux/amd64` and `linux/arm64`. Both run as
+  a non-root user with a read-only filesystem, no capabilities, no network,
+  bounded resources, no model, and no provider configuration. The generic
+  matrix does not replace customer-site Linux, TLS/peer, or egress proof.
+  Added a deterministic independently updatable component source bundle with
+  exact payload/mode hashes, official LGPLv3/GPLv3 texts, exact runtime
+  dependency license inventory, CycloneDX SBOM, byte-reproducible ZIPs, fail-closed
+  Ed25519 release tuples, and atomic exact restore. Unsigned candidates remain
+  visibly non-distributable, and component signing never clears customer
+  registration, credential, privacy, site-runtime, or provider activation
+  holds. Added a pinned signing trust-root hash plus versioned atomic install,
+  one-snapshot archive validation, fail-closed transaction recovery,
+  hash-chained operator audit, idempotent upgrades, and explicit rollback.
+  Production roots accept signed releases only; candidate roots and commands
+  remain visibly separate and no install command starts services or providers.
+- Added the self-contained `services/a1_agent` model-off operational edge for
+  Armenian, English, Russian, and Arabic channel requests. It selects exactly
+  one allowlisted Copilot capability, requires exact document identities for
+  trace requests, and keeps Armsoft synchronization owner-confirmed,
+  idempotent, and behind the existing local Unix gateway controls.
+- Made `pytest==8.3.4` an exact-locked CI dependency and fail the standard test
+  runner when pytest is unavailable, so a green CI result can no longer omit
+  the repository's Python test suite.
+- Preserved optional Armsoft partner identity from accepted import rows through
+  the immutable reporting read model without binding partner display names into
+  the source-evidence content hash.
 - Added `a1_suite_configuration`, a governed Community-native configuration
   baseline. Hash-bound owner-approved revisions create only multilingual,
   company-dependent scalar fields on ten exact operational models and a fixed

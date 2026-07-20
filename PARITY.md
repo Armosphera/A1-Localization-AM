@@ -16,9 +16,11 @@ The exact graph contains 129 modules: 20 A1, 14 default OCA, and 95 Odoo Communi
 | Documents and sign-off | Controlled documents and authenticated internal acknowledgement, not qualified e-signature parity. |
 | AI copilot and legal RAG | Optional Community-native implementation; no Enterprise source or imitation code. |
 | Voice assistant and receptionist | Optional Armenian-first four-language control plane; all media and model providers remain certification-gated. |
+| Telegram channel | Implemented DM-only model-off bridge with local multilingual voice sidecars; activation remains customer-specific. |
+| WhatsApp channel | Signed-webhook/model-off candidate pinned to Meta Graph API v25.0 with a passing generic Linux amd64/arm64 matrix; provider disabled until customer registration, site/egress certification, and Ed25519 activation. |
 | Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |
 | Marketplace apps | Certified discovery baseline: 4 popular free OCA modules are exact-pin-bound (2 default, 2 optional); 21 reviewed candidates are explicitly rejected. Popularity never auto-admits code. |
 | Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has signed non-publishing acquisition scheduling and verified source-neutral staging, while exact journal/line linkage, production projection and reconciliation, and per-customer activation/certification remain pending. |
 | Bank cash-flow connectivity | Signed append-only projection, fail-closed customer/provider activation certifier, and provider-off Linux amd64/arm64 packaging pass; no production receipt exists and every live bank/customer tuple remains contract, sandbox, launcher, secret-store, reconciliation, and activation gated. |
 
-The current expanded profile is **SIGNED CANDIDATE / PRODUCTION HOLD** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.
+The current expanded profile is **HOLD** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.

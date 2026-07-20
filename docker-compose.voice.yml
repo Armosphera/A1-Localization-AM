@@ -1,0 +1,102 @@
+# Voice sidecars for the unified Telegram agent: STT, TTS, transcript guard.
+#
+# Deliberately a separate compose project from the Odoo stack. These are
+# host-side sidecars for the bridge, not Odoo dependencies, and keeping them
+# apart means `docker compose up` on the main stack neither starts nor stops
+# them. The explicit name pins the project regardless of which directory or
+# git worktree it is launched from.
+#
+#   docker compose -f docker-compose.voice.yml up -d
+#
+# Models are bind-mounted from a host cache rather than baked into images or
+# copied into named volumes: they are large, licence-bound, and per-install.
+# Override the paths below for a machine that stores them elsewhere.
+name: a1-voice
+
+services:
+  stt:
+    build: ./services/a1_dictation
+    image: a1-suite-stt:dev
+    init: true
+    restart: unless-stopped
+    # Loopback only. The sidecars carry no authentication of their own; the
+    # bridge is their only client and it runs on this host.
+    ports:
+      - "127.0.0.1:${A1_STT_PORT:-8091}:8091"
+    environment:
+      A1_DICTATION_BIND: 0.0.0.0
+      A1_DICTATION_MODEL_DIR: /models/active
+      A1_DICTATION_GENERIC_MODEL_DIR: /models/generic
+      A1_DICTATION_HOTWORDS_FILE: /etc/a1/vocabulary.hy.txt
+      # Optional cloud STT for non-Armenian voice — all empty by default, so the
+      # service is fully local unless the operator sets these on the host. See
+      # services/a1_dictation/a1-dictation.env.example. Armenian is never sent.
+      A1_DICTATION_REMOTE_STT_URL: ${A1_DICTATION_REMOTE_STT_URL:-}
+      A1_DICTATION_REMOTE_STT_MODEL: ${A1_DICTATION_REMOTE_STT_MODEL:-google/chirp-3}
+      A1_DICTATION_REMOTE_LANGS: ${A1_DICTATION_REMOTE_LANGS:-}
+      # The key file is mounted below; this points at its in-container path only
+      # when a host key file is provided.
+      A1_DICTATION_REMOTE_STT_KEY_FILE: ${A1_DICTATION_REMOTE_STT_KEY:+/run/secrets/openrouter_key}
+    volumes:
+      # The Armenian fine-tune serves hy and must never see other languages;
+      # the generic multilingual model serves ru/en/ar/auto.
+      - ${A1_STT_MODEL_DIR:-${HOME}/.cache/a1_dictation/ct2-armenian-turbo}:/models/active:ro
+      - ${A1_STT_GENERIC_DIR:-${HOME}/.cache/a1_dictation/ct2-generic-turbo}:/models/generic:ro
+      # Per-install domain vocabulary, edited on the host and read-only here.
+      - ./services/a1_dictation/vocabulary.hy.txt:/etc/a1/vocabulary.hy.txt:ro
+      # Cloud STT key, read-only, only when A1_DICTATION_REMOTE_STT_KEY points at
+      # a host file. Absent by default; the empty-string fallback maps to
+      # /dev/null so compose stays valid when the feature is off.
+      - ${A1_DICTATION_REMOTE_STT_KEY:-/dev/null}:/run/secrets/openrouter_key:ro
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8091/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  tts:
+    build: ./services/a1_tts
+    image: a1-suite-tts:dev
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${A1_TTS_PORT:-8092}:8092"
+    environment:
+      A1_TTS_BIND: 0.0.0.0
+      A1_TTS_VOICE_DIR: /voices
+    volumes:
+      # One Piper voice per supported reply language (hy/ru/en/ar).
+      - ${A1_TTS_VOICE_DIR:-${HOME}/.cache/a1_dictation/piper-voices}:/voices:ro
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8092/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  stt-guard:
+    build: ./services/a1_stt_guard
+    image: a1-suite-stt-guard:dev
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${A1_STT_GUARD_PORT:-8093}:8093"
+    environment:
+      A1_STT_GUARD_BIND: 0.0.0.0
+      # Empty by design: with no signed model the guard reports "unavailable"
+      # and the bridge treats that as non-blocking. Enforce mode requires a
+      # signed model artifact, which is a separate governed decision.
+      A1_STT_GUARD_MODEL_PATH: ${A1_STT_GUARD_MODEL_PATH:-}
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8093/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s

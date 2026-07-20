@@ -1,0 +1,103 @@
+component: a1_whatsapp_bridge
+component_version: 0.1.0
+product: A1 Suite, built on Odoo Community 19
+status: development_candidate_provider_disabled
+
+contract:
+  path: data/governance/whatsapp_cloud_api_contract_v1.json
+  sha256: c0c456a973a38b1196bde69798a573e9c44d9db3757f3d047cf939afe841fdca
+  graph_api_version: v25.0
+  provider: Meta WhatsApp Cloud API
+
+implemented_controls:
+  - raw_body_hmac_sha256_before_parse
+  - duplicate_key_and_nonfinite_json_rejection
+  - exact_waba_phone_contact_and_sender_identity
+  - customer_scoped_mode_0600_inbox
+  - immutable_hash_evidence_and_hash_chained_audit
+  - hashed_sender_recipient_evidence
+  - retention_deletion_without_evidence_rewrite
+  - sqlite_secure_delete
+  - replay_idempotency_and_conflicting_duplicate_rejection
+  - separate_model_off_agent_worker
+  - explicit_rate_limit_retry_only
+  - no_automatic_retry_after_uncertain_delivery
+  - monotonic_signed_delivery_status_trace
+  - pinned_graph_api_v25_text_sender
+  - linux_reverse_proxy_peer_uid_enforcement
+  - ed25519_customer_activation_receipt
+
+runtime:
+  public_tcp_listener: false
+  webhook_transport: local_unix_socket
+  database_publicly_exposed: false
+  agent_gateway_transport: local_unix_socket
+  model_required: false
+  provider_enabled: false
+  registration_enabled: false
+  production_enabled: false
+
+linux_certification:
+  status: pass_model_off_native_linux_matrix
+  lock: packaging/whatsapp_linux_cert/lock.json
+  lock_sha256: a09d15bdae420e7e9edceb37eb35ed55c9ba5fd75e2df733ded3e2429caaf468
+  runtime_tree_sha256: 6119a062f2ed78bf3753cc7b9c86491a64f069c4a59c8ba9544f990c0a6d2263
+  matrix_receipt_sha256: c03e15ddff03582146dd0315c1b41fa5ff425d868c33a20c6e90a88ea7b8c449
+  platforms: [linux/amd64, linux/arm64]
+  generic_value_free_evidence_present: true
+  build_network_used_for_pinned_inputs: true
+  runtime_network_operation_attempted: false
+  model_operation_attempted: false
+  provider_operation_attempted: false
+  credential_used: false
+  customer_data_used: false
+  private_data_emitted: false
+  provider_enabled: false
+  production_enabled: false
+
+component_bundle:
+  schema_version: 1
+  status: deterministic_unsigned_candidate
+  policy: data/governance/whatsapp_component_bundle_policy_v1.json
+  policy_sha256: 7eecb9ba228a2b3349c41c60174fe544f9a350a0b9e0467a8b7c9fc4782508cb
+  independently_updatable: true
+  exact_source_and_restore_supported: true
+  atomic_install_and_rollback_supported: true
+  cyclonedx_sbom_and_license_inventory_included: true
+  signed_component_release_tuple_present: false
+  component_distribution_ready: false
+  provider_enabled: false
+  production_runtime_enabled: false
+  customer_activation_approved: false
+  customer_activation_holds:
+    - customer_bound_ed25519_production_activation
+    - customer_site_linux_tls_unix_peer_and_bounded_egress
+    - exact_customer_waba_and_phone_registration
+    - mode_0600_customer_credentials
+    - reviewed_sender_identity_and_privacy_retention
+
+activation_gates:
+  all_currently_satisfied: false
+  generic_native_linux_matrix: satisfied
+  registration_scope:
+    - exact_customer_waba_and_phone_id
+    - owner_registration_authorization
+    - trusted_reverse_proxy_uid
+    - mode_0600_verify_token
+  production_scope:
+    - whatsapp_business_registration
+    - reviewed_sender_allowlist
+    - approved_privacy_and_retention_policy
+    - customer_site_native_linux_runtime_certification
+    - exact_release_tuple
+    - owner_activation
+    - mode_0600_app_secret_and_access_token
+    - tls_reverse_proxy_and_bounded_egress
+
+release_boundary:
+  included_in_default_odoo_graph: false
+  production_approved: false
+  provider_credentials_present: false
+  customer_identity_registry_present: false
+  signed_activation_present: false
+  real_messages_processed: false

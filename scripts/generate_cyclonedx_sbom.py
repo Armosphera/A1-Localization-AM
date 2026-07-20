@@ -106,6 +106,28 @@ def main() -> int:
         lic = data.get('license') or 'NOASSERTION'
         components.append(comp(str(name), str(version), 'application', str(lic), mf.relative_to(root).as_posix()))
 
+    # Independently updatable A1 service components are outside the Odoo addon
+    # graph but remain first-class shipped source and must not disappear from
+    # the distribution inventory.
+    component_policy_path = root / 'data/governance/whatsapp_component_bundle_policy_v1.json'
+    if component_policy_path.exists():
+        component_policy = read_json(component_policy_path)
+        policy_sha256 = hashlib.sha256(component_policy_path.read_bytes()).hexdigest()
+        for item in component_policy['component_licenses']:
+            components.append(
+                comp(
+                    item['name'],
+                    item['version'],
+                    'application' if item['name'] == component_policy['component'] else 'library',
+                    item['license_expression'],
+                    item['source_path'],
+                    extra_properties={
+                        'a1:component_bundle_policy_sha256': policy_sha256,
+                        'a1:distribution_state': 'provider_disabled_optional_component',
+                    },
+                )
+            )
+
     # Python helper requirements
     req = root / 'requirements.txt'
     if req.exists():
@@ -116,6 +138,47 @@ def main() -> int:
                     f"{item['name']}=={item['version']}", {}
                 ).get('license_expression', 'NOASSERTION')
                 components.append(comp(item['name'], item['version'], 'library', locked_license, 'requirements.txt', f"pkg:pypi/{item['name']}@{item['version']}"))
+
+    # The WhatsApp certification image resolves an exact cross-platform wheel
+    # set. Record transitive libraries as shipped components and bind their
+    # license expressions to the central dependency-license registry.
+    whatsapp_lock_path = root / 'packaging' / 'whatsapp_linux_cert' / 'lock.json'
+    if whatsapp_lock_path.exists():
+        whatsapp_lock = read_json(whatsapp_lock_path)
+        existing_python = {
+            (component['name'].casefold(), component['version']): component
+            for component in components
+            if str(component.get('purl', '')).startswith('pkg:pypi/')
+        }
+        for name, version in sorted(whatsapp_lock['dependency_versions'].items()):
+            locked = python_license_lock.get(f'{name}=={version}', {})
+            image_license = whatsapp_lock['dependency_licenses'].get(name, {})
+            expression = locked.get('license_expression')
+            if not expression or expression != image_license.get('license_expression'):
+                raise SystemExit(f'WhatsApp Linux dependency license is missing or inconsistent: {name}=={version}')
+            properties = {
+                'a1:distribution_state': 'hash_locked_container_dependency',
+                'a1:license_files': ','.join(image_license.get('license_files', [])),
+                'a1:required_by': 'a1_whatsapp_bridge_linux_cert',
+            }
+            key = (name.casefold(), version)
+            if key in existing_python:
+                existing_python[key]['properties'].extend(
+                    {'name': property_name, 'value': value}
+                    for property_name, value in sorted(properties.items())
+                )
+                continue
+            component = comp(
+                name,
+                version,
+                'library',
+                expression,
+                whatsapp_lock_path.relative_to(root).as_posix(),
+                f'pkg:pypi/{name}@{version}',
+                properties,
+            )
+            components.append(component)
+            existing_python[key] = component
 
     # MCP Node packages
     for pkg in sorted((root / 'mcp').glob('*/package.json')):

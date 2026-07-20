@@ -19,6 +19,8 @@ def test_generate_and_validate_sbom(tmp_path):
     assert data['components']
     names = {c['name'] for c in data['components']}
     assert 'openpyxl' in names
+    assert 'cffi' in names
+    assert 'pycparser' in names
     assert 'openupgradelib' in names
     assert 'python-barcode' in names
     assert 'Odoo Community' in names
@@ -86,6 +88,20 @@ def test_generate_and_validate_sbom(tmp_path):
     assert barcode_properties['a1:source_archive'].endswith(
         'python_barcode-0.16.1.tar.gz'
     )
+    cffi = next(c for c in data['components'] if c['name'] == 'cffi')
+    cffi_properties = {item['name']: item['value'] for item in cffi['properties']}
+    assert cffi['version'] == '2.1.0'
+    assert cffi['licenses'] == [{'license': {'id': 'MIT-0'}}]
+    assert cffi_properties['a1:distribution_state'] == 'hash_locked_container_dependency'
+    assert cffi_properties['a1:required_by'] == 'a1_whatsapp_bridge_linux_cert'
+    pycparser = next(c for c in data['components'] if c['name'] == 'pycparser')
+    assert pycparser['version'] == '3.0'
+    assert pycparser['licenses'] == [{'license': {'id': 'BSD-3-Clause'}}]
+    cryptography = next(c for c in data['components'] if c['name'] == 'cryptography')
+    cryptography_properties = {
+        item['name']: item['value'] for item in cryptography['properties']
+    }
+    assert cryptography_properties['a1:required_by'] == 'a1_whatsapp_bridge_linux_cert'
     odoo = next(c for c in data['components'] if c['name'] == 'Odoo Community')
     odoo_properties = {item['name']: item['value'] for item in odoo['properties']}
     assert odoo['version'] == '19.0.20260630'

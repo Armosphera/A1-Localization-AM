@@ -291,6 +291,15 @@ def load_state(root: Path) -> dict[str, Any]:
         and bank_activation.get("all_currently_satisfied") is False,
         "Ameriabank application or activation boundary is over-claimed",
     )
+    whatsapp = _read_yaml(root, "release/whatsapp_bridge_development.yml")
+    whatsapp_contract_path = root / "data/governance/whatsapp_cloud_api_contract_v1.json"
+    whatsapp_contract = _read_json(root, "data/governance/whatsapp_cloud_api_contract_v1.json")
+    whatsapp_contract_sha256 = hashlib.sha256(whatsapp_contract_path.read_bytes()).hexdigest()
+    whatsapp_linux_lock_path = root / "packaging/whatsapp_linux_cert/lock.json"
+    whatsapp_linux_lock = _read_json(root, "packaging/whatsapp_linux_cert/lock.json")
+    whatsapp_linux_lock_sha256 = hashlib.sha256(whatsapp_linux_lock_path.read_bytes()).hexdigest()
+    whatsapp_version = (root / "services/a1_whatsapp_bridge/VERSION").read_text(encoding="ascii").strip()
+    _require(whatsapp_version == "0.1.0", "WhatsApp bridge version is not the reviewed development candidate")
 
     version_path = root / "VERSION"
     _require(version_path.is_file(), "VERSION is missing")
@@ -730,6 +739,62 @@ def load_state(root: Path) -> dict[str, Any]:
         },
         "hardened on-premise deployment profile is incomplete, stale, or over-claimed",
     )
+    whatsapp_runtime = whatsapp.get("runtime", {})
+    whatsapp_boundary = whatsapp.get("release_boundary", {})
+    whatsapp_activation = whatsapp.get("activation_gates", {})
+    whatsapp_linux = whatsapp.get("linux_certification", {})
+    whatsapp_engineering = whatsapp_contract.get("engineering_certification", {})
+    _require(
+        whatsapp.get("component") == "a1_whatsapp_bridge"
+        and whatsapp.get("component_version") == whatsapp_version
+        and whatsapp.get("status") == "development_candidate_provider_disabled"
+        and whatsapp.get("contract", {}).get("sha256") == whatsapp_contract_sha256
+        and whatsapp.get("contract", {}).get("graph_api_version") == "v25.0"
+        and whatsapp_contract.get("component_version") == whatsapp_version
+        and whatsapp_contract.get("default_posture", {}).get("provider_enabled") is False
+        and whatsapp_runtime.get("public_tcp_listener") is False
+        and whatsapp_runtime.get("webhook_transport") == "local_unix_socket"
+        and whatsapp_runtime.get("model_required") is False
+        and whatsapp_runtime.get("provider_enabled") is False
+        and whatsapp_runtime.get("production_enabled") is False
+        and whatsapp_activation.get("all_currently_satisfied") is False
+        and whatsapp_activation.get("generic_native_linux_matrix") == "satisfied"
+        and "customer_site_native_linux_runtime_certification"
+        in whatsapp_activation.get("production_scope", [])
+        and whatsapp_boundary.get("included_in_default_odoo_graph") is False
+        and whatsapp_boundary.get("production_approved") is False
+        and whatsapp_boundary.get("signed_activation_present") is False
+        and whatsapp_engineering
+        == {
+            "generic_native_linux_matrix_required": True,
+            "expected_platforms": ["linux/amd64", "linux/arm64"],
+            "runtime_network_mode": "none",
+            "synthetic_values_only": True,
+            "model_operation_permitted": False,
+            "provider_operation_permitted": False,
+            "customer_site_certification_remains_separate": True,
+            "generic_matrix_satisfies_customer_activation": False,
+        }
+        and whatsapp_linux.get("status") == "pass_model_off_native_linux_matrix"
+        and whatsapp_linux.get("lock") == "packaging/whatsapp_linux_cert/lock.json"
+        and whatsapp_linux.get("lock_sha256") == whatsapp_linux_lock_sha256
+        and whatsapp_linux.get("runtime_tree_sha256") == whatsapp_linux_lock.get("runtime_tree_sha256")
+        and isinstance(whatsapp_linux.get("matrix_receipt_sha256"), str)
+        and len(whatsapp_linux["matrix_receipt_sha256"]) == 64
+        and all(character in "0123456789abcdef" for character in whatsapp_linux["matrix_receipt_sha256"])
+        and whatsapp_linux.get("platforms") == ["linux/amd64", "linux/arm64"]
+        and whatsapp_linux.get("generic_value_free_evidence_present") is True
+        and whatsapp_linux.get("build_network_used_for_pinned_inputs") is True
+        and whatsapp_linux.get("runtime_network_operation_attempted") is False
+        and whatsapp_linux.get("model_operation_attempted") is False
+        and whatsapp_linux.get("provider_operation_attempted") is False
+        and whatsapp_linux.get("credential_used") is False
+        and whatsapp_linux.get("customer_data_used") is False
+        and whatsapp_linux.get("private_data_emitted") is False
+        and whatsapp_linux.get("provider_enabled") is False
+        and whatsapp_linux.get("production_enabled") is False,
+        "WhatsApp development evidence is incomplete or over-claimed",
+    )
 
     provider_chain = voice.get("provider_chain")
     profiles = voice.get("model_profiles")
@@ -1079,6 +1144,9 @@ def load_state(root: Path) -> dict[str, Any]:
         "voice_receptionist_lock": voice_receptionist_lock,
         "wav_adapter_version": wav_adapter_version,
         "wav_evaluation": wav_evaluation,
+        "whatsapp": whatsapp,
+        "whatsapp_contract": whatsapp_contract,
+        "whatsapp_version": whatsapp_version,
     }
 
 
@@ -1221,10 +1289,16 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
             "`services/a1_agent`, `docs/agents/A1_AGENT_POLICY.md`",
         ),
         (
-            "Telegram and WhatsApp copilot channels",
-            "PREPARED, DISABLED",
-            "Per-customer registration, sender allowlists, privacy/retention approval, bridge peer identity, and owner activation are required.",
-            "`services/a1_copilot_gateway/README.md`",
+            "Telegram copilot and multilingual voice channel",
+            "IMPLEMENTED / CUSTOMER ACTIVATION HOLD",
+            "The DM-only long-poll bridge binds every chat to an existing A1 actor, company, and role, calls the deterministic model-off agent, opens no listener, and keeps bot registration, token custody, sender allowlisting, privacy/retention review, sidecar models, and owner activation customer-specific.",
+            "`services/a1_telegram_bridge`, `services/a1_dictation`, `services/a1_tts`, `services/a1_stt_guard`",
+        ),
+        (
+            "WhatsApp Cloud API copilot channel",
+            "IMPLEMENTED DEVELOPMENT CANDIDATE / PROVIDER DISABLED",
+            f"Version `{state['whatsapp_version']}` verifies the raw HMAC before strict parsing, binds the exact WABA, phone, sender registry, A1 actor/company/role, preserves immutable evidence with bounded payload retention, runs the A1 Agent model-off in a separate worker, and never retries uncertain delivery. Meta Graph API `v25.0` is exact-pinned, and the value-free model-off native `linux/amd64` and `linux/arm64` matrix passes with a read-only, network-none, non-root runtime. No credential, customer registry, signed activation, public listener, provider call, or production enablement exists in the tracked tree; registration, customer-site Linux/egress certification, and production each remain customer-bound gates.",
+            "`services/a1_whatsapp_bridge`, `release/whatsapp_bridge_development.yml`, `docs/runbooks/whatsapp_cloud_api_onboarding.md`",
         ),
         (
             "Armenian voice STT",
@@ -1434,6 +1508,8 @@ def render_parity(state: dict[str, Any]) -> str:
             "| Documents and sign-off | Controlled documents and authenticated internal acknowledgement, not qualified e-signature parity. |",
             "| AI copilot and legal RAG | Optional Community-native implementation; no Enterprise source or imitation code. |",
             "| Voice assistant and receptionist | Optional Armenian-first four-language control plane; all media and model providers remain certification-gated. |",
+            "| Telegram channel | Implemented DM-only model-off bridge with local multilingual voice sidecars; activation remains customer-specific. |",
+            "| WhatsApp channel | Signed-webhook/model-off candidate pinned to Meta Graph API v25.0 with a passing generic Linux amd64/arm64 matrix; provider disabled until customer registration, site/egress certification, and Ed25519 activation. |",
             "| Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |",
             f"| Marketplace apps | Certified discovery baseline: {state['marketplace']['summary']['admitted']} popular free OCA modules are exact-pin-bound ({state['marketplace']['summary']['admitted_default']} default, {state['marketplace']['summary']['admitted_optional']} optional); {state['marketplace']['summary']['rejected']} reviewed candidates are explicitly rejected. Popularity never auto-admits code. |",
             "| Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has signed non-publishing acquisition scheduling and verified source-neutral staging, while exact journal/line linkage, production projection and reconciliation, and per-customer activation/certification remain pending. |",
@@ -1509,7 +1585,8 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |",
             "| Armsoft online API / hybrid | **EXACT HYBRID TRACE CANDIDATE / PRODUCTION ACTIVATION HOLD** | Eight GET document families remain locked. Storage-input and material-movement lines now have exact non-publishing REST-to-SQL trace bindings with authoritative SQL journal identity, immutable lineage, full cardinality, and multiplicity-preserving transaction controls. Other routes remain quarantined. Production still requires full route/customer reconciliation, a production cursor and projection, entitlement, customer-native Linux, H5/rights, and signed customer controls. No silent fallback or guessed document type. |",
             "| Ameriabank live feed | **SIGNED PROJECTION + ACTIVATION CERTIFIER + PROVIDER-OFF LINUX PASS / ACTIVATION HOLD** | Generic GET-only acquisition, signed raw evidence, immutable normalized versions, cursor safety, reconciliation, append-only Odoo cash-flow projection, a fail-closed signed customer/provider certifier, and provider-off Linux amd64/arm64 packaging pass. No production receipt exists; exact bank agreement/API/sandbox tie-out, network-enabled signed launchers, IP allowlist, customer tie-out, secret store, and provider tuple remain required. |",
-            "| Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |",
+            "| Telegram | **CUSTOMER ACTIVATION HOLD** | Bot registration, private token custody, sender registry, privacy/retention, sidecar certification, and owner approval per customer. |",
+            "| WhatsApp | **PROVIDER DISABLED / CUSTOMER ACTIVATION HOLD** | Generic value-free Linux amd64/arm64 passes; exact WABA/phone registration, reviewed sender registry, privacy/retention, customer-site Linux/TLS/Unix-peer/egress proof, release tuple, secrets, and customer-bound Ed25519 production receipt remain required. |",
             "| Community Copilot / legal RAG | **EXACT ATE-2 ARM64-NATIVE + AMD64-EMULATED CANDIDATE / DEVELOPMENT BENCHMARK PASS / PRODUCTION HOLD** | The model-off Linux amd64/arm64 launcher matrix and lexical mode pass. The exact 2.26 GB snapshot is materialized outside Git; the frozen 51-case Armenian accounting/tax benchmark passes with unchanged labels and thresholds. Real-model indexing, deterministic Eastern Armenian transliteration, tax retrieval, and authority refusal pass natively on arm64 and functionally under amd64 emulation. ATE-2 remains ranking-only and its weights are not bundled. Commercial corpus rights, a reviewed production corpus, native amd64 evidence, expert review, customer policy, and signed provider tuple remain required. |",
             f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",
             "| Armenian voice TTS | **HOLD / NO DEFAULT** | Natural Eastern Armenian commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 certification remain required. |",
@@ -1558,7 +1635,8 @@ def render_handoff(state: dict[str, Any]) -> str:
             "- Natural Eastern Armenian TTS has no production default; commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and dual-architecture Linux evidence remain mandatory.",
             "- Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.",
             "- Ameriabank agreement/sandbox, network-enabled launcher, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix already passes both architectures.",
-            "- Telegram/WhatsApp registration and per-customer activation evidence.",
+            "- Telegram bot registration, private token custody, sender registry, privacy/retention review, sidecar certification, and per-customer activation evidence.",
+            "- WhatsApp Business registration, sender/privacy review, customer-site Linux and egress evidence, exact component release tuple, private credentials, and customer-bound Ed25519 production activation; the generic model-off Linux matrix already passes both architectures.",
             "- Community copilot commercial corpus rights, reviewed production corpus, native amd64 model-load/latency evidence, expert benchmark/corpus review, customer policy, and signed provider tuple; the exact ATE-2 snapshot, native arm64 and emulated amd64 candidate runs, retrieval-only implementation, frozen 51-case Armenian accounting/tax development benchmark, dated terms/robots evidence, protected acquisition contract, immutable corpus contract, and generic model-off Linux matrix already pass.",
         ]
     )
@@ -1614,6 +1692,8 @@ def render_handoff(state: dict[str, Any]) -> str:
             "python3 scripts/validate_copilot_linux.py",
             "python3 scripts/validate_bank_linux.py",
             "make a1-linux-release-validate",
+            "python3 scripts/validate_whatsapp_bridge.py",
+            "python3 scripts/validate_whatsapp_linux.py",
             "python3 scripts/sync_a1_hy_catalogs.py",
             "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_current_completion_audit.py tests/test_product_identity.py tests/test_validate_translations.py",
             "make test",

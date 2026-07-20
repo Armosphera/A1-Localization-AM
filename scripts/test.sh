@@ -14,7 +14,7 @@ python3() {
   command "${PYTHON_BIN}" "$@"
 }
 
-export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${ROOT_DIR}/connectors/a1_bank_readonly:${ROOT_DIR}/services/a1_voice_stt:${ROOT_DIR}/services/a1_voice_tts:${ROOT_DIR}/services/a1_voice_receptionist:${ROOT_DIR}/services/a1_copilot_gateway:${ROOT_DIR}/services/a1_agent:${ROOT_DIR}/services/a1_voice_wav_am:${PYTHONPATH:-}"
+export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${ROOT_DIR}/connectors/a1_bank_readonly:${ROOT_DIR}/services/a1_voice_stt:${ROOT_DIR}/services/a1_voice_tts:${ROOT_DIR}/services/a1_voice_receptionist:${ROOT_DIR}/services/a1_copilot_gateway:${ROOT_DIR}/services/a1_agent:${ROOT_DIR}/services/a1_voice_wav_am:${ROOT_DIR}/services/a1_telegram_bridge:${ROOT_DIR}/services/a1_whatsapp_bridge:${PYTHONPATH:-}"
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 
 echo "[A1] Running v1.0 RC1 release-candidate, v0.9 runtime/UAT, v0.8 install-harness, v0.7 workbench, v0.6 governance/MCP-security, v0.5 staging validation tests"
@@ -66,6 +66,8 @@ python3 -m py_compile \
   scripts/build_release_manifest.py \
   scripts/build_release_zip.py \
   scripts/build_distribution_bundle.py \
+  scripts/component_install.py \
+  scripts/component_release.py \
   scripts/validate_distribution_bundle.py \
   scripts/validate_license_policy.py \
   scripts/validate_release_evidence.py \
@@ -107,6 +109,10 @@ python3 -m py_compile \
   scripts/extract_arlis_profiled_act.py \
   scripts/build_legal_rag_domain_corpus.py \
   scripts/evaluate_ate2_domain_benchmark.py \
+  scripts/validate_whatsapp_bridge.py \
+  scripts/validate_whatsapp_linux.py \
+  scripts/run_whatsapp_linux_certification.py \
+  scripts/whatsapp_activation.py \
   scripts/voice_stt_linux.py \
   scripts/voice_stt_benchmark.py \
   scripts/validate_voice_tts_selection.py \
@@ -129,7 +135,9 @@ python3 -m py_compile \
   services/a1_voice_receptionist/a1_voice_receptionist/*.py \
   services/a1_copilot_gateway/a1_copilot_gateway/*.py \
   services/a1_agent/a1_agent/*.py \
-  services/a1_voice_wav_am/a1_voice_wav_am/*.py >/dev/null
+  services/a1_voice_wav_am/a1_voice_wav_am/*.py \
+  services/a1_telegram_bridge/a1_telegram_bridge/*.py \
+  services/a1_whatsapp_bridge/a1_whatsapp_bridge/*.py >/dev/null
 echo "[A1] Python syntax OK"
 
 python3 scripts/validate_product_identity.py --root . >/tmp/a1_product_identity.log
@@ -158,6 +166,15 @@ echo "[A1] Copilot model-off native-Linux launcher and matrix lock OK"
 
 python3 scripts/validate_ate2_semantic_retrieval.py >/tmp/a1_ate2_semantic_validate.log
 echo "[A1] Exact ATE-2 retrieval-only semantic candidate OK"
+
+python3 scripts/validate_whatsapp_bridge.py >/tmp/a1_whatsapp_bridge_validate.log
+echo "[A1] WhatsApp signed-webhook, model-off worker, and provider-disabled release boundary OK"
+
+python3 scripts/validate_whatsapp_linux.py >/tmp/a1_whatsapp_linux_validate.log
+echo "[A1] WhatsApp model-off native-Linux amd64/arm64 matrix lock OK"
+
+python3 scripts/component_release.py inspect >/tmp/a1_whatsapp_component_release.log
+echo "[A1] WhatsApp deterministic component source, license, restore, and activation boundary OK"
 
 python3 -m a1_finance_import.cli \
   --input tests/fixtures/armsoft_balanced_journal.csv \
@@ -338,6 +355,8 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_evaluate_ate2_domain_benchmark.py \
     tests/test_validate_ate2_semantic_retrieval.py \
     tests/test_odoo_json2_client.py \
+    tests/test_telegram_bridge.py \
+    tests/test_dictation_remote_stt.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
     tests/test_exact_translation_graph.py \
@@ -387,6 +406,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_a1_agent.py \
     tests/test_wav_am_adapter.py \
     tests/test_copilot_linux_certification.py \
+    tests/test_a1_agent.py \
     tests/test_armsoft_sql_principal.py \
     tests/test_armsoft_mirror_validator.py \
     tests/test_armsoft_trace_h2_packet.py \
@@ -401,7 +421,12 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_voice_stt_benchmark.py \
     tests/test_voice_tts_selection.py \
     tests/test_voice_receptionist.py \
-    tests/test_voice_receptionist_linux.py
+    tests/test_voice_receptionist_linux.py \
+    tests/test_component_install.py \
+    tests/test_component_release.py \
+    tests/test_whatsapp_bridge.py \
+    tests/test_whatsapp_bridge_validator.py \
+    tests/test_whatsapp_linux_certification.py
 elif python3 -m pytest --version >/dev/null 2>&1; then
   python3 -m pytest -q \
     tests/test_extract_arlis_coa.py \
@@ -422,6 +447,8 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_evaluate_ate2_domain_benchmark.py \
     tests/test_validate_ate2_semantic_retrieval.py \
     tests/test_odoo_json2_client.py \
+    tests/test_telegram_bridge.py \
+    tests/test_dictation_remote_stt.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
     tests/test_exact_translation_graph.py \
@@ -471,6 +498,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_a1_agent.py \
     tests/test_wav_am_adapter.py \
     tests/test_copilot_linux_certification.py \
+    tests/test_a1_agent.py \
     tests/test_armsoft_sql_principal.py \
     tests/test_armsoft_mirror_validator.py \
     tests/test_armsoft_trace_h2_packet.py \
@@ -485,9 +513,15 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_voice_stt_benchmark.py \
     tests/test_voice_tts_selection.py \
     tests/test_voice_receptionist.py \
-    tests/test_voice_receptionist_linux.py
+    tests/test_voice_receptionist_linux.py \
+    tests/test_component_install.py \
+    tests/test_component_release.py \
+    tests/test_whatsapp_bridge.py \
+    tests/test_whatsapp_bridge_validator.py \
+    tests/test_whatsapp_linux_certification.py
 else
-  echo "pytest not available; CLI smoke tests passed"
+  echo "pytest is a required validation dependency; refusing to report a partial test pass" >&2
+  exit 1
 fi
 
 python3 scripts/check_no_secrets.py .

@@ -144,6 +144,16 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
                 else "the detached exact-candidate promotion attestation is absent",
             )
         assert state["current_holds"] == expected_holds
+    assert state["whatsapp_version"] == "0.1.0"
+    assert state["whatsapp"]["status"] == "development_candidate_provider_disabled"
+    assert state["whatsapp"]["runtime"]["provider_enabled"] is False
+    assert state["whatsapp"]["runtime"]["production_enabled"] is False
+    assert state["whatsapp"]["linux_certification"]["status"] == "pass_model_off_native_linux_matrix"
+    assert state["whatsapp"]["linux_certification"]["platforms"] == ["linux/amd64", "linux/arm64"]
+    assert state["whatsapp"]["linux_certification"]["provider_enabled"] is False
+    assert state["whatsapp"]["linux_certification"]["production_enabled"] is False
+    assert state["whatsapp"]["activation_gates"]["generic_native_linux_matrix"] == "satisfied"
+    assert state["whatsapp"]["activation_gates"]["all_currently_satisfied"] is False
 
 
 def test_generated_completion_surfaces_are_in_sync():
@@ -211,9 +221,14 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
             assert "PASS / EXACT CANDIDATE ATTESTED" in joined
             assert "Production approval remains false" in joined
         else:
-                assert "attestation remains a promotion-time gate" in joined
+            assert "attestation remains a promotion-time gate" in joined
     elif state["signed_tuple_present"]:
         assert "HOLD / STALE" in joined
+    assert "Meta Graph API `v25.0` is exact-pinned" in joined
+    assert "customer-site Linux/egress certification" in joined
+    assert "Generic value-free Linux amd64/arm64 passes" in joined
+    assert "PROVIDER DISABLED / CUSTOMER ACTIVATION HOLD" in joined
+    assert "customer-bound Ed25519 production receipt" in joined
 
 
 def test_generated_surfaces_do_not_embed_customer_specific_pilot_details():

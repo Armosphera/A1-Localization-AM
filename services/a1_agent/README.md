@@ -1,5 +1,7 @@
 # A1 Agent
 
+**License:** LGPL-3.0-only
+
 `a1_agent` is a local operational assistant for A1 Suite. It accepts plain
 Armenian, English, Russian, or Arabic requests, produces one bounded plan, and calls the
 existing A1 Copilot Unix gateway with a typed capability. It uses no language

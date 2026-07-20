@@ -1,0 +1,10 @@
+[
+  {
+    "channel": "telegram",
+    "chat_id": 100000001,
+    "actor_id": 2,
+    "company_id": 1,
+    "role": "viewer",
+    "locale": "hy_AM"
+  }
+]

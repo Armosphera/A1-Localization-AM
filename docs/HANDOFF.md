@@ -4,9 +4,9 @@
 
 - Canonical product identity: **A1 Suite, built on Odoo Community 19**.
 - Immutable v1.0.0 pilot baseline: GO and unchanged.
-- Expanded development graph: **SIGNED CANDIDATE / PRODUCTION HOLD**; it is not covered by the historical GO.
-- Owner promotion review: COMPLETE under the exact signed owner-authorized successor tuple; all non-owner production gates remain independent.
-- Detached promotion attestation: VALID for the exact clean install, clone-upgrade, deterministic bundle, and destructive restore/rollback candidate gates; production approval remains false.
+- Expanded development graph: **HOLD**; it is not covered by the historical GO.
+- Owner promotion review: not proven by the current exact signed tuple.
+- Detached promotion attestation: absent or stale; exact-candidate engineering promotion is not attested.
 - Native Linux production-site certification: the one-input fail-closed certifier is ready; run `make a1-linux-production-certify A1_LINUX_BACKUP_DIR=/secure/path/to/actual-backup` on the deployed native Linux target. The actual-site receipt remains mandatory.
 - Exact translation graph: 32,025/32,025, H2 complete; 11,606 decisions cover 15,436 occurrences and pending is zero.
 - Default profile: 20 A1 modules and 14 OCA modules; the marketplace registry binds 4 popular free apps to existing exact pins and records 21 explicit rejections.
@@ -34,6 +34,8 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_ar
 python3 scripts/validate_copilot_linux.py
 python3 scripts/validate_bank_linux.py
 make a1-linux-release-validate
+python3 scripts/validate_whatsapp_bridge.py
+python3 scripts/validate_whatsapp_linux.py
 python3 scripts/sync_a1_hy_catalogs.py
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_current_completion_audit.py tests/test_product_identity.py tests/test_validate_translations.py
 make test
@@ -43,12 +45,13 @@ Run disposable Odoo clean-install and clone-upgrade gates only when preparing an
 
 ## Remaining release holds
 
-- Current signed release tuple: valid for the exact graph.
-- Detached exact-candidate promotion attestation: valid.
+- Current signed release tuple: absent.
+- Detached exact-candidate promotion attestation: absent.
 - Customer-bound native Linux/ODBC evidence and a signed tuple for the Armsoft mirror; the generic value-free Armsoft matrix already passes both supported architectures.
 - Voice STT consented Armenian business-language quality certification and a signed deployment tuple; both supported Linux architectures currently pass only the non-promoting model-load candidate gate.
 - Natural Eastern Armenian TTS has no production default; commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and dual-architecture Linux evidence remain mandatory.
 - Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.
 - Ameriabank agreement/sandbox, network-enabled launcher, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix already passes both architectures.
-- Telegram/WhatsApp registration and per-customer activation evidence.
+- Telegram bot registration, private token custody, sender registry, privacy/retention review, sidecar certification, and per-customer activation evidence.
+- WhatsApp Business registration, sender/privacy review, customer-site Linux and egress evidence, exact component release tuple, private credentials, and customer-bound Ed25519 production activation; the generic model-off Linux matrix already passes both architectures.
 - Community copilot commercial corpus rights, reviewed production corpus, native amd64 model-load/latency evidence, expert benchmark/corpus review, customer policy, and signed provider tuple; the exact ATE-2 snapshot, native arm64 and emulated amd64 candidate runs, retrieval-only implementation, frozen 51-case Armenian accounting/tax development benchmark, dated terms/robots evidence, protected acquisition contract, immutable corpus contract, and generic model-off Linux matrix already pass.

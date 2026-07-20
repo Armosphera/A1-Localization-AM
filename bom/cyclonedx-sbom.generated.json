@@ -1,14 +1,14 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:a1-suite-0c75b5f3-c242-f03c-79bf-b2b13694f54a",
+  "serialNumber": "urn:uuid:a1-suite-347d1eeb-01fc-f3b5-fad4-41567ebbcc22",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-07-11T17:44:10Z",
+    "timestamp": "2026-07-20T18:58:29Z",
     "component": {
       "type": "application",
       "name": "A1 Suite, built on Odoo Community 19",
-      "version": "1.0.0"
+      "version": "0.7"
     },
     "properties": [
       {
@@ -97,7 +97,7 @@
     {
       "type": "application",
       "name": "A1 Armenia Base Localization",
-      "version": "19.0.1.1.0",
+      "version": "19.0.1.2.0",
       "licenses": [
         {
           "license": {
@@ -115,7 +115,7 @@
     {
       "type": "application",
       "name": "A1 Armenia Official COA Reference",
-      "version": "19.0.1.2.0",
+      "version": "19.0.1.4.0",
       "licenses": [
         {
           "license": {
@@ -151,7 +151,7 @@
     {
       "type": "application",
       "name": "A1 Armsoft Import-Only Finance",
-      "version": "19.0.1.2.0",
+      "version": "19.0.1.3.0",
       "licenses": [
         {
           "license": {
@@ -204,8 +204,26 @@
     },
     {
       "type": "application",
-      "name": "A1 Dynamic Cash Flow",
+      "name": "A1 Controlled Documents and Sign-Off",
       "version": "19.0.1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "addons_a1/a1_suite_documents_sign/__manifest__.py"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "A1 Dynamic Cash Flow",
+      "version": "19.0.1.1.0",
       "licenses": [
         {
           "license": {
@@ -235,6 +253,24 @@
         {
           "name": "a1:source_path",
           "value": "addons_a1/a1_suite_approvals/__manifest__.py"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "A1 Governed Configuration",
+      "version": "19.0.1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "addons_a1/a1_suite_configuration/__manifest__.py"
         }
       ]
     },
@@ -301,7 +337,7 @@
     {
       "type": "application",
       "name": "A1 Read-Only Finance Reporting",
-      "version": "19.0.1.1.1",
+      "version": "19.0.1.2.0",
       "licenses": [
         {
           "license": {
@@ -367,6 +403,24 @@
         {
           "name": "a1:source_path",
           "value": "addons_a1/a1_suite_armsoft_trace/__manifest__.py"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "A1 Suite Community Copilot",
+      "version": "19.0.0.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "addons_a1/a1_suite_copilot/__manifest__.py"
         }
       ]
     },
@@ -646,6 +700,89 @@
     },
     {
       "type": "library",
+      "name": "a1_agent",
+      "version": "0.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "services/a1_agent"
+        },
+        {
+          "name": "a1:component_bundle_policy_sha256",
+          "value": "7eecb9ba228a2b3349c41c60174fe544f9a350a0b9e0467a8b7c9fc4782508cb"
+        },
+        {
+          "name": "a1:distribution_state",
+          "value": "provider_disabled_optional_component"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "a1_whatsapp_bridge",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "services/a1_whatsapp_bridge"
+        },
+        {
+          "name": "a1:component_bundle_policy_sha256",
+          "value": "7eecb9ba228a2b3349c41c60174fe544f9a350a0b9e0467a8b7c9fc4782508cb"
+        },
+        {
+          "name": "a1:distribution_state",
+          "value": "provider_disabled_optional_component"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cffi",
+      "version": "2.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT-0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "packaging/whatsapp_linux_cert/lock.json"
+        },
+        {
+          "name": "a1:distribution_state",
+          "value": "hash_locked_container_dependency"
+        },
+        {
+          "name": "a1:license_files",
+          "value": "LICENSE"
+        },
+        {
+          "name": "a1:required_by",
+          "value": "a1_whatsapp_bridge_linux_cert"
+        }
+      ],
+      "purl": "pkg:pypi/cffi@2.1.0"
+    },
+    {
+      "type": "library",
       "name": "cryptography",
       "version": "49.0.0",
       "licenses": [
@@ -657,6 +794,18 @@
         {
           "name": "a1:source_path",
           "value": "requirements.txt"
+        },
+        {
+          "name": "a1:distribution_state",
+          "value": "hash_locked_container_dependency"
+        },
+        {
+          "name": "a1:license_files",
+          "value": "LICENSE,LICENSE.APACHE,LICENSE.BSD"
+        },
+        {
+          "name": "a1:required_by",
+          "value": "a1_whatsapp_bridge_linux_cert"
         }
       ],
       "purl": "pkg:pypi/cryptography@49.0.0"
@@ -3281,6 +3430,56 @@
     },
     {
       "type": "library",
+      "name": "pycparser",
+      "version": "3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "packaging/whatsapp_linux_cert/lock.json"
+        },
+        {
+          "name": "a1:distribution_state",
+          "value": "hash_locked_container_dependency"
+        },
+        {
+          "name": "a1:license_files",
+          "value": "LICENSE"
+        },
+        {
+          "name": "a1:required_by",
+          "value": "a1_whatsapp_bridge_linux_cert"
+        }
+      ],
+      "purl": "pkg:pypi/pycparser@3.0"
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "8.3.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "a1:source_path",
+          "value": "requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/pytest@8.3.4"
+    },
+    {
+      "type": "library",
       "name": "python-barcode",
       "version": "0.16.1",
       "licenses": [
@@ -3439,7 +3638,7 @@
     {
       "type": "library",
       "name": "vitest",
-      "version": "2.1.8",
+      "version": "4.1.10",
       "licenses": [
         {
           "license": {
@@ -3453,7 +3652,7 @@
           "value": "mcp/a1-legal-rag-mcp/package.json"
         }
       ],
-      "purl": "pkg:npm/vitest@2.1.8"
+      "purl": "pkg:npm/vitest@4.1.10"
     },
     {
       "type": "library",
