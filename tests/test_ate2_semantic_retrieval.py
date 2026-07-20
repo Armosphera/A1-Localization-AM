@@ -16,6 +16,7 @@ from rag.engine.ate2_semantic_retrieval import (
     create_semantic_index,
     inspect_semantic_index,
     load_ate2_lock,
+    normalize_transliterated_armenian_query,
 )
 from rag.engine.legal_rag_engine import CorpusContractError, answer, create_index, load_corpus
 
@@ -100,6 +101,71 @@ def test_exact_ate2_lock_and_semantic_index_are_hash_bound_and_deterministic(tmp
     assert first.read_bytes() == second.read_bytes()
 
 
+def test_calibration_scores_can_include_candidates_below_the_locked_runtime_threshold(tmp_path):
+    snapshot, retriever = _retriever(tmp_path)
+
+    runtime = retriever.retrieve("հարկային", corpus_sha256=snapshot.metadata["corpus_sha256"], limit=10)
+    calibration = retriever.score_candidates(
+        "հարկային",
+        corpus_sha256=snapshot.metadata["corpus_sha256"],
+        limit=10,
+        minimum_score=-1.0,
+    )
+
+    assert len(runtime) < len(calibration) == 4
+    assert calibration == sorted(calibration, key=lambda item: (-item["score"], item["document_id"]))
+
+
+@pytest.mark.parametrize("minimum_score", [-1.01, 1.01, float("nan"), True])
+def test_calibration_threshold_is_bounded(minimum_score, tmp_path):
+    snapshot, retriever = _retriever(tmp_path)
+    with pytest.raises(SemanticContractError, match="calibration threshold"):
+        retriever.score_candidates(
+            "հարկային",
+            corpus_sha256=snapshot.metadata["corpus_sha256"],
+            limit=10,
+            minimum_score=minimum_score,
+        )
+
+
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        (
+            "harkayin gumarnery inchpes en hashvarkvum",
+            "հարկային գումարները ինչպես են հաշվարկվում",
+        ),
+        (
+            "storagrutyan iravunknery hashvapahakan pastatghterum",
+            "ստորագրության իրավունքները հաշվապահական փաստաթղթերում",
+        ),
+        (
+            "artaarjuytov gorcarqnery petq e grancel",
+            "արտարժույթով գործարքները պետք է գրանցել",
+        ),
+        (
+            "mikrodzernarkatirutyan subyekti hashvarky",
+            "միկրոձեռնարկատիրության սուբյեկտի հաշվարկը",
+        ),
+    ],
+)
+def test_eastern_armenian_query_normalizer_uses_domain_safe_deterministic_forms(query, expected):
+    assert normalize_transliterated_armenian_query(query) == (expected, True)
+
+
+@pytest.mark.parametrize("query", ["overall shipping charges", "tax calculation rules", "ԱԱՀ rate calculation"])
+def test_eastern_armenian_query_normalizer_does_not_rewrite_english_or_mixed_script(query):
+    assert normalize_transliterated_armenian_query(query) == (query, False)
+
+
+def test_eastern_armenian_query_normalizer_preserves_business_terms_and_document_codes():
+    query = "harkayin VAT hashvarky Armsoft B8030260210 AMD"
+    assert normalize_transliterated_armenian_query(query) == (
+        "հարկային VAT հաշվարկը Armsoft B8030260210 AMD",
+        True,
+    )
+
+
 def test_transliterated_armenian_query_uses_semantic_candidates_then_authority_gate(tmp_path):
     snapshot, retriever = _retriever(tmp_path)
     database = tmp_path / "legal.sqlite3"
@@ -120,7 +186,7 @@ def test_transliterated_armenian_query_uses_semantic_candidates_then_authority_g
         "model_lock_sha256": hashlib.sha256(MODEL_LOCK.read_bytes()).hexdigest(),
         "model_revision": EXPECTED_MODEL_REVISION,
         "minimum_cosine_score": 0.6,
-        "query_normalizer": "transliterate-1.10.2-conservative-latin-armenian-v1",
+        "query_normalizer": "a1-eastern-armenian-latin-v2",
         "semantic_used": True,
     }
 
@@ -132,7 +198,7 @@ class FixedSemanticRetriever:
         "model_lock_sha256": hashlib.sha256(MODEL_LOCK.read_bytes()).hexdigest(),
         "model_revision": EXPECTED_MODEL_REVISION,
         "minimum_cosine_score": 0.6,
-        "query_normalizer": "transliterate-1.10.2-conservative-latin-armenian-v1",
+        "query_normalizer": "a1-eastern-armenian-latin-v2",
     }
 
     def __init__(self, hits):

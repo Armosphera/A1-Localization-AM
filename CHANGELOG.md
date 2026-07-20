@@ -6,10 +6,14 @@
   Community Armenian accounting/legal copilot. Immutable corpus-bound vectors,
   exact document/content joins, deterministic hybrid ranking, downstream
   authority/temporal/conflict/refusal gates, and fail-closed gateway activation
-  prevent the embedding model from generating or approving answers. The model
-  snapshot is not bundled; the conservative development threshold, native Linux
-  runtime, full Armenian accounting/tax evaluation, corpus rights, customer
-  policy, and signed provider tuple remain production holds.
+  prevent the embedding model from generating or approving answers. The locked
+  `0.60` floor and project-native Eastern Armenian Latin normalizer pass a frozen
+  51-case protected accounting/tax development benchmark without changing its
+  labels or thresholds; arm64 passes natively and amd64 passes functionally
+  under emulation. The model snapshot, protected cases, and source bodies are
+  not bundled. Rights-cleared reviewed production sources, expert review,
+  native amd64 evidence, customer policy, and a signed provider tuple remain
+  production holds.
 - Added Armsoft mirror connector 0.4.0 exact hybrid reconciliation. Signed,
   closed-session Accountant 9 REST evidence now binds to the same customer and
   exact SQL document, journal, and source-row identities; document types, raw

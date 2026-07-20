@@ -14,8 +14,8 @@
   ],
   "inputs": {
     "data/governance/ate2_legal_semantic_lock_v1.json": {
-      "sha256": "4ed3b150a64021aa22fe0a26406a3e0e91bc1470dbb413bf125be7cfa97a63a9",
-      "size": 3986
+      "sha256": "c62e6eefc597be9e1a9f3bd1d4ccc86af57cd1df74d7440e9d1f26470b2a59e7",
+      "size": 3934
     },
     "data/governance/legal_rag_source_policy_v1.json": {
       "sha256": "e2a65d04c0bcee38b085c6d524706f804623c04b75ef7f151c3323b7902b418f",
@@ -30,12 +30,12 @@
       "size": 702
     },
     "packaging/copilot_semantic_linux/requirements.linux-amd64.lock.txt": {
-      "sha256": "3835812948e7e6283f9c882aa529e010ed7f7704261b424f4cb58e45a3f18599",
-      "size": 42959
+      "sha256": "58721c98e7a78667a6f4527d15f78c85619bc48f05f5e6d1582c4a0b48b9832e",
+      "size": 42585
     },
     "packaging/copilot_semantic_linux/requirements.linux-arm64.lock.txt": {
-      "sha256": "ca683746c2a4da9e76907bedf99a25a1fbf71282ae3e2a52400f09288dfbb4b6",
-      "size": 42960
+      "sha256": "08dad2195b6bf7885bdcc2a5dbe47b11cd45b4da13ca33ab21270595d8983d72",
+      "size": 42586
     },
     "rag/__init__.py": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -46,12 +46,12 @@
       "size": 0
     },
     "rag/engine/ate2_semantic_retrieval.py": {
-      "sha256": "2dc2eaf16ec8f1f745431cb2078b07465328738c53b9e9e59db6e38e1be05c5a",
-      "size": 31970
+      "sha256": "685f252c0acffbdc67cc896e42fde215de33269e8a8e908cd8a585c8fbd5dd50",
+      "size": 35699
     },
     "rag/engine/legal_rag_engine.py": {
-      "sha256": "69671e427b08ceb5ba47dc48ab0f73b6d809a0daf15437b61e542bef409556c5",
-      "size": 53854
+      "sha256": "4915b990c16c5ecd99a049fda6110d73170dea67ce545170ac8e5388de6da942",
+      "size": 53831
     },
     "rag/fixtures/legal_corpus_v1/documents/accountant-secondary-commentary.json": {
       "sha256": "db85cf51f584489d40291c3b100fe4bacc739b17cb13fded7b493ec9fd1f332f",
@@ -74,15 +74,15 @@
       "size": 1288
     },
     "scripts/ate2_linux_runtime_probe.py": {
-      "sha256": "e3518b513a5090d7ab6c70a6ea5920128a4f4de7906186a45fd2248beffbc453",
-      "size": 10582
+      "sha256": "7b9b3bb6a49c6f6b304b3a8a121ce98141999ca712f07984b6063c4924abcde5",
+      "size": 10667
     },
     "scripts/run_ate2_linux_certification.py": {
-      "sha256": "6fc5f941251abf04fdf31f4dc396d9b907e103c9b06a1096b2a63e430494d3c0",
-      "size": 18890
+      "sha256": "3d7b44cff88e99a60e40d62652d20d14579241685f06810a55a2fba471f30434",
+      "size": 19073
     }
   },
-  "model_lock_sha256": "4ed3b150a64021aa22fe0a26406a3e0e91bc1470dbb413bf125be7cfa97a63a9",
+  "model_lock_sha256": "c62e6eefc597be9e1a9f3bd1d4ccc86af57cd1df74d7440e9d1f26470b2a59e7",
   "model_snapshot_tree_sha256": "ff25d9abf04978448ef2644fd211494aef1e8f8ab81273ad2c49cc912aa94562",
   "platform_manifests": {
     "linux/amd64": "c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
@@ -95,8 +95,8 @@
   "production_enabled": false,
   "python_version": "3.12.11",
   "requirements_sha256": {
-    "linux/amd64": "3835812948e7e6283f9c882aa529e010ed7f7704261b424f4cb58e45a3f18599",
-    "linux/arm64": "ca683746c2a4da9e76907bedf99a25a1fbf71282ae3e2a52400f09288dfbb4b6"
+    "linux/amd64": "58721c98e7a78667a6f4527d15f78c85619bc48f05f5e6d1582c4a0b48b9832e",
+    "linux/arm64": "08dad2195b6bf7885bdcc2a5dbe47b11cd45b4da13ca33ab21270595d8983d72"
   },
   "runtime_controls": {
     "cap_drop": "ALL",

@@ -4,6 +4,10 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
+
+from scripts.run_ate2_linux_certification import _validate_runtime_receipt
+
 ROOT = Path(__file__).resolve().parents[1]
 CERT_ROOT = ROOT / "packaging/copilot_semantic_linux"
 
@@ -65,5 +69,42 @@ def test_ate2_linux_harness_is_offline_nonroot_and_mounts_only_the_exact_model()
     ):
         assert control in runner
     assert '"production_approval_effect": "none"' in probe
+    assert '"query_normalizer": EXPECTED_QUERY_NORMALIZER' in probe
+    assert '"minimum_cosine_score"' in probe
     assert "source_authority_is_insufficient" in probe
     assert "transliterated_coa" in probe
+
+
+def test_ate2_linux_runtime_receipt_binds_normalizer_and_runtime_floor():
+    lock = {
+        "model_lock_sha256": "a" * 64,
+        "model_snapshot_tree_sha256": "b" * 64,
+        "python_version": "3.11.13",
+    }
+    receipt = {
+        "authority_refusal": {"passed": True, "reason_code": "source_authority_is_insufficient"},
+        "certification_lock_sha256": "c" * 64,
+        "corpus_sha256": "d" * 64,
+        "dependencies": {},
+        "document_count": 4,
+        "index_sha256": "e" * 64,
+        "measured": {},
+        "minimum_cosine_score": 0.6,
+        "model_id": "Metric-AI/armenian-text-embeddings-2-large",
+        "model_lock_sha256": "a" * 64,
+        "model_revision": "f" * 40,
+        "model_snapshot_tree_sha256": "b" * 64,
+        "platform": "linux/arm64",
+        "production_approval_effect": "none",
+        "python_version": "3.11.13",
+        "query_normalizer": "a1-eastern-armenian-latin-v2",
+        "queries": [{}, {}, {}],
+        "schema_version": 1,
+        "status": "PASS_EXACT_ATE2_LINUX_RUNTIME_CANDIDATE",
+    }
+
+    _validate_runtime_receipt(receipt, lock=lock, lock_sha256="c" * 64, platform_name="linux/arm64")
+
+    stale = dict(receipt, query_normalizer="transliterate-1.10.2-conservative-latin-armenian-v1")
+    with pytest.raises(RuntimeError, match="contract differs"):
+        _validate_runtime_receipt(stale, lock=lock, lock_sha256="c" * 64, platform_name="linux/arm64")

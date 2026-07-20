@@ -776,7 +776,7 @@ def _semantic_query_rows(
         and identity["model_revision"] == "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe"
         and identity["dimension"] == 1024
         and identity["minimum_cosine_score"] == 0.6
-        and identity["query_normalizer"] == "transliterate-1.10.2-conservative-latin-armenian-v1"
+        and identity["query_normalizer"] == "a1-eastern-armenian-latin-v2"
         and isinstance(identity["model_lock_sha256"], str)
         and SHA256_RE.fullmatch(identity["model_lock_sha256"]) is not None,
         "semantic retriever identity is invalid",

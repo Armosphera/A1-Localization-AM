@@ -194,6 +194,7 @@ def _validate_runtime_receipt(receipt: Any, *, lock: Mapping[str, Any], lock_sha
         "document_count",
         "index_sha256",
         "measured",
+        "minimum_cosine_score",
         "model_id",
         "model_lock_sha256",
         "model_revision",
@@ -201,6 +202,7 @@ def _validate_runtime_receipt(receipt: Any, *, lock: Mapping[str, Any], lock_sha
         "platform",
         "production_approval_effect",
         "python_version",
+        "query_normalizer",
         "queries",
         "schema_version",
         "status",
@@ -214,6 +216,8 @@ def _validate_runtime_receipt(receipt: Any, *, lock: Mapping[str, Any], lock_sha
         or receipt["certification_lock_sha256"] != lock_sha256
         or receipt["model_lock_sha256"] != lock["model_lock_sha256"]
         or receipt["model_snapshot_tree_sha256"] != lock["model_snapshot_tree_sha256"]
+        or receipt["minimum_cosine_score"] != 0.6
+        or receipt["query_normalizer"] != "a1-eastern-armenian-latin-v2"
         or receipt["production_approval_effect"] != "none"
         or receipt["python_version"] != lock["python_version"]
         or receipt["document_count"] != 4

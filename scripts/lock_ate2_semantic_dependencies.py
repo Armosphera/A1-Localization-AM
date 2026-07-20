@@ -26,7 +26,6 @@ EXPECTED_DIRECT = {
     "safetensors": "0.6.2",
     "tokenizers": "0.21.4",
     "transformers": "4.55.3",
-    "transliterate": "1.10.2",
 }
 PLATFORMS = {
     "linux/amd64": {
@@ -112,7 +111,7 @@ def _validate_payload(payload: str, *, torch_url: str, torch_sha256: str) -> Non
     if payload.count(expected_torch) != 1 or "torch==" in payload:
         raise RuntimeError("ATE-2 dependency lock is not bound to one architecture CPU wheel")
     packages = [match.group(1).lower().replace("_", "-") for line in payload.splitlines() if (match := PACKAGE_RE.match(line))]
-    if len(packages) != len(set(packages)) or len(packages) != 27:
+    if len(packages) != len(set(packages)) or len(packages) != 25:
         raise RuntimeError("ATE-2 dependency lock package set is ambiguous")
     for package, version in EXPECTED_DIRECT.items():
         if f"{package}=={version} " not in payload:

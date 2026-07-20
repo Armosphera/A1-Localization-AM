@@ -48,15 +48,15 @@ The 2026-07-20 candidate evidence passed natively on Linux arm64 and under
 amd64 emulation. Emulation proves functional compatibility, not native amd64
 performance or production-site readiness.
 
-The provisional `0.60` cosine cutoff is based only on the exact synthetic
-Armenian smoke corpus and remains a production hold. Latin-script Armenian is
-conservatively normalized with the exact `transliterate==1.10.2` wheel before
-ATE-2; the original request remains the audited user input. Both the cutoff and
-normalizer must pass the full Armenian accounting/tax benchmark before semantic
-mode can be promoted to production. The normalizer is selected under its
-`LGPL-2.1-only` option and bound to source commit
-`05b148d9181393bceceb3561dc6d3e0e90237ad6` and wheel SHA-256
-`010a5021bf6021689c4fade0985f3f7b3db1f2f16a48a09a56797f171c08ed42`.
+The locked `0.60` cosine floor and deterministic
+`a1-eastern-armenian-latin-v2` normalizer pass the frozen 51-case protected
+accounting/tax development benchmark. Armenian held-out recall@5 is 0.9286;
+transliterated recall@5 and MRR are 1.0. The project-native normalizer is
+Eastern-Armenian-first, query-only, preserves bounded business identifiers, and
+has no third-party runtime dependency. The original request remains the audited
+user input. The query-free tracked result is
+`data/governance/ate2_domain_benchmark_result_v1.json`; protected queries,
+case-level labels, source bodies, and model weights remain outside Git.
 
 Install the systemd drop-in only for a certified semantic deployment. The base
 gateway remains capped at 512 MB and continues to work with all models off.
@@ -64,7 +64,8 @@ gateway remains capped at 512 MB and continues to work with all models off.
 Open gates:
 
 - native Linux amd64 model-load, memory, latency, and failure evidence;
-- full Armenian-script and transliterated accounting/tax retrieval benchmark;
+- rights-cleared, current, independently reviewed production corpus and expert
+  review of the frozen benchmark labels;
 - authority-adversarial, stale-source, conflict, bias, and refusal tests over
-  the exact production corpus;
+  that exact production corpus;
 - signed provider tuple and customer policy.

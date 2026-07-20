@@ -32,15 +32,95 @@ EXPECTED_MODEL_SNAPSHOT_TREE_SHA256 = "ff25d9abf04978448ef2644fd211494aef1e8f8ab
 EXPECTED_DIMENSION = 1024
 EXPECTED_MINIMUM_COSINE_SCORE = 0.6
 EXPECTED_PREFIXES = {"query_prefix": "query: ", "passage_prefix": "passage: "}
-EXPECTED_QUERY_NORMALIZER = "transliterate-1.10.2-conservative-latin-armenian-v1"
+EXPECTED_QUERY_NORMALIZER = "a1-eastern-armenian-latin-v2"
 ARMENIAN_RE = re.compile(r"[\u0531-\u058F]")
 LATIN_RE = re.compile(r"[A-Za-z]")
-TRANSLITERATION_SIGNAL_RE = re.compile(
-    r"(?:^|\s)(?:inch|ov|vor|vortegh|ete|ev|isk|hark|hashvapah)\b|(?:ayin|akan|utyun|ner|ats|ogh)\b",
-    re.IGNORECASE,
+LATIN_WORD_RE = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]+(?![A-Za-z0-9])")
+TRANSLITERATION_STRONG_PREFIXES = (
+    "apranq",
+    "artaarjuyt",
+    "dzernark",
+    "finans",
+    "glkhavor",
+    "gorcarq",
+    "gumar",
+    "hamarvel",
+    "hark",
+    "hashv",
+    "himnavov",
+    "iravun",
+    "karogh",
+    "matakarar",
+    "mikro",
+    "napatak",
+    "nerkayac",
+    "partakan",
+    "pastat",
+    "storagr",
+    "subyekt",
+    "texapox",
 )
-VOWEL_Y_VOWEL_RE = re.compile(r"(?<=[aeiou])y(?=[aeiou])", re.IGNORECASE)
-STANDALONE_E_RE = re.compile(r"(?<!\w)e(?!\w)", re.IGNORECASE)
+TRANSLITERATION_STRONG_WORDS = frozenset(
+    {"erb", "ev", "inch", "inchpes", "ov", "uni", "vor", "voronq", "vorpes", "vortegh", "vortex"}
+)
+TRANSLITERATION_SECONDARY_RE = re.compile(r"(?:kh|gh|sh|ch|zh|dz|ts|utyun|utyan|akan|ayin|ner|vum|ats|ogh)")
+PRESERVED_LATIN_TERMS = frozenset({"amd", "api", "armsoft", "csv", "ifrs", "odoo", "pdf", "sql", "vat", "xlsx", "xml"})
+EASTERN_ARMENIAN_PREFIXES = (
+    ("mikrodzernarkatir", "միկրոձեռնարկատիր"),
+    ("pastatght", "փաստաթղթ"),
+    ("artaarjuyt", "արտարժույթ"),
+    ("himnavov", "հիմնավորվ"),
+    ("texapox", "տեղափոխ"),
+    ("gorcarq", "գործարք"),
+    ("iravunk", "իրավունք"),
+    ("vortegh", "որտեղ"),
+    ("vortex", "որտեղ"),
+    ("voronq", "որոնք"),
+    ("napatak", "նպատակ"),
+    ("chsht", "ճշտ"),
+    ("vor", "որ"),
+)
+EASTERN_ARMENIAN_SEQUENCES = (
+    ("utyun", "ություն"),
+    ("utyan", "ության"),
+    ("sh", "շ"),
+    ("ch", "չ"),
+    ("zh", "ժ"),
+    ("dz", "ձ"),
+    ("ts", "ծ"),
+    ("gh", "ղ"),
+    ("kh", "խ"),
+    ("th", "թ"),
+    ("ph", "փ"),
+    ("rr", "ռ"),
+)
+EASTERN_ARMENIAN_LETTERS = {
+    "a": "ա",
+    "b": "բ",
+    "c": "ց",
+    "d": "դ",
+    "e": "ե",
+    "f": "ֆ",
+    "g": "գ",
+    "h": "հ",
+    "i": "ի",
+    "j": "ջ",
+    "k": "կ",
+    "l": "լ",
+    "m": "մ",
+    "n": "ն",
+    "o": "ո",
+    "p": "պ",
+    "q": "ք",
+    "r": "ր",
+    "s": "ս",
+    "t": "տ",
+    "u": "ու",
+    "v": "վ",
+    "w": "վ",
+    "x": "խ",
+    "z": "զ",
+}
 
 
 class SemanticContractError(ValueError):
@@ -165,13 +245,13 @@ def load_ate2_lock(path: Path, *, expected_sha256: str = "") -> tuple[dict[str, 
             "passage_prefix": "passage: ",
             "pooling": "attention_mask_mean",
             "query_normalizer": {
-                "component": "transliterate",
-                "license_selection": "LGPL-2.1-only",
+                "component": "a1_eastern_armenian_latin_normalizer",
+                "contract_version": "2.0.0",
                 "minimum_signal_count": 2,
-                "mode": "conservative_latin_armenian_v1",
-                "source_commit": "05b148d9181393bceceb3561dc6d3e0e90237ad6",
-                "wheel_sha256": "010a5021bf6021689c4fade0985f3f7b3db1f2f16a48a09a56797f171c08ed42",
-                "version": "1.10.2",
+                "mode": "deterministic_eastern_armenian_domain_safe_v2",
+                "strong_signal_required": True,
+                "third_party_runtime_dependency": False,
+                "tracked_source": "rag/engine/ate2_semantic_retrieval.py",
             },
             "query_prefix": "query: ",
         },
@@ -209,7 +289,6 @@ def load_ate2_lock(path: Path, *, expected_sha256: str = "") -> tuple[dict[str, 
             "tokenizers": "0.21.4",
             "torch": "2.7.1+cpu",
             "transformers": "4.55.3",
-            "transliterate": "1.10.2",
             "trust_remote_code": False,
         },
         "semantic runtime dependency contract differs",
@@ -219,9 +298,9 @@ def load_ate2_lock(path: Path, *, expected_sha256: str = "") -> tuple[dict[str, 
         == {
             "authority_gates_run_after_retrieval": True,
             "customer_production_enabled": False,
-            "domain_evaluation_status": "pending_full_armenian_accounting_and_tax_benchmark",
+            "domain_evaluation_status": "frozen_full_domain_development_benchmark_required",
             "fallback_policy": "explicit_lexical_mode_only_no_silent_model_substitution",
-            "minimum_cosine_score_status": "empirical_synthetic_smoke_threshold_pending_full_domain_calibration",
+            "minimum_cosine_score_status": "locked_runtime_floor_must_pass_full_domain_benchmark",
             "model_can_generate_answers": False,
             "production_provider_tuple_signed": False,
             "runtime_architecture_certifications": [],
@@ -269,20 +348,60 @@ def verify_model_snapshot(model_dir: Path, lock: dict[str, Any]) -> str:
     return lock["model"]["snapshot_tree_sha256"]
 
 
+def _transliterate_eastern_armenian_word(word: str) -> str:
+    lowered = word.casefold()
+    if lowered == "e":
+        return "է"
+    if lowered == "ev":
+        return "և"
+    prefix = ""
+    for candidate, replacement in EASTERN_ARMENIAN_PREFIXES:
+        if lowered.startswith(candidate):
+            prefix = replacement
+            lowered = lowered[len(candidate) :]
+            break
+    output: list[str] = [prefix]
+    offset = 0
+    while offset < len(lowered):
+        if lowered[offset] == "y":
+            previous = lowered[offset - 1] if offset else ""
+            output.append("ը" if offset == len(lowered) - 1 and previous not in "aeiouy" else "յ")
+            offset += 1
+            continue
+        for candidate, replacement in EASTERN_ARMENIAN_SEQUENCES:
+            if lowered.startswith(candidate, offset):
+                output.append(replacement)
+                offset += len(candidate)
+                break
+        else:
+            replacement = EASTERN_ARMENIAN_LETTERS.get(lowered[offset])
+            _require(replacement is not None, "Eastern Armenian transliteration encountered an invalid letter")
+            output.append(replacement)
+            offset += 1
+    return "".join(output)
+
+
 def normalize_transliterated_armenian_query(query: str) -> tuple[str, bool]:
-    """Conservatively normalize likely Latin-script Armenian before embedding."""
+    """Conservatively normalize likely Eastern Armenian Latin input before embedding."""
 
     if ARMENIAN_RE.search(query) or len(LATIN_RE.findall(query)) < 3:
         return query, False
-    if len(TRANSLITERATION_SIGNAL_RE.findall(query)) < 2:
+    words = [word.casefold() for word in LATIN_WORD_RE.findall(query)]
+    strong = sum(
+        word in TRANSLITERATION_STRONG_WORDS
+        or any(word.startswith(prefix) for prefix in TRANSLITERATION_STRONG_PREFIXES)
+        for word in words
+    )
+    secondary = sum(TRANSLITERATION_SECONDARY_RE.search(word) is not None for word in words)
+    if strong < 1 or strong + secondary < 2:
         return query, False
-    prepared = VOWEL_Y_VOWEL_RE.sub(lambda match: "J" if match.group().isupper() else "j", query)
-    prepared = STANDALONE_E_RE.sub(lambda match: "E'" if match.group().isupper() else "e'", prepared)
-    try:
-        transliterate = importlib.import_module("transliterate")
-        normalized = transliterate.translit(prepared, "hy")
-    except Exception as exc:
-        raise SemanticContractError("Armenian query normalizer is unavailable") from exc
+    def replace(match: re.Match[str]) -> str:
+        word = match.group()
+        if word.casefold() in PRESERVED_LATIN_TERMS or (len(word) >= 2 and word.isupper()):
+            return word
+        return _transliterate_eastern_armenian_word(word)
+
+    normalized = LATIN_WORD_RE.sub(replace, query)
     _require(
         isinstance(normalized, str)
         and normalized != query
@@ -559,7 +678,6 @@ class LocalATE2Embedder:
             ("safetensors", "safetensors"),
             ("tokenizers", "tokenizers"),
             ("huggingface-hub", "huggingface_hub"),
-            ("transliterate", "transliterate"),
         ):
             try:
                 version = importlib.metadata.version(package)
@@ -679,8 +797,31 @@ class SQLiteATE2SemanticRetriever:
         return metadata["corpus_sha256"] == corpus_sha256
 
     def retrieve(self, query: str, *, corpus_sha256: str, limit: int) -> list[dict[str, Any]]:
+        return self.score_candidates(
+            query,
+            corpus_sha256=corpus_sha256,
+            limit=limit,
+            minimum_score=self.lock["embedding"]["minimum_cosine_score"],
+        )
+
+    def score_candidates(
+        self,
+        query: str,
+        *,
+        corpus_sha256: str,
+        limit: int,
+        minimum_score: float = -1.0,
+    ) -> list[dict[str, Any]]:
+        """Return exact cosine-ranked candidates for offline threshold calibration."""
         _require(isinstance(query, str) and 0 < len(query.strip()) <= MAX_QUERY_CHARS and "\x00" not in query, "semantic query is invalid")
         _require(isinstance(limit, int) and not isinstance(limit, bool) and 1 <= limit <= MAX_RESULTS, "semantic result limit is invalid")
+        _require(
+            isinstance(minimum_score, (int, float))
+            and not isinstance(minimum_score, bool)
+            and math.isfinite(float(minimum_score))
+            and -1.0 <= float(minimum_score) <= 1.0,
+            "semantic calibration threshold is invalid",
+        )
         _require(self.available and self.binds_corpus(corpus_sha256), "semantic retriever is unavailable")
         embedder = self._embedder or self._runtime_embedder
         _require(embedder is not None, "semantic embedder is unavailable")
@@ -698,7 +839,7 @@ class SQLiteATE2SemanticRetriever:
             vector = _decode_vector(blob, dimension=embedder.dimension)
             score = sum(left * right for left, right in zip(query_vector, vector, strict=True))
             _require(math.isfinite(score) and -1.0001 <= score <= 1.0001, "semantic score is invalid")
-            if score >= self.lock["embedding"]["minimum_cosine_score"]:
+            if score >= float(minimum_score):
                 scored.append(
                     {
                         "content_sha256": content_sha256,

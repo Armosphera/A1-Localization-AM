@@ -21,6 +21,7 @@ from typing import Any
 sys.path.insert(0, "/opt/a1")
 
 from rag.engine.ate2_semantic_retrieval import (  # noqa: E402
+    EXPECTED_QUERY_NORMALIZER,
     LocalATE2Embedder,
     SQLiteATE2SemanticRetriever,
     create_semantic_index,
@@ -28,7 +29,7 @@ from rag.engine.ate2_semantic_retrieval import (  # noqa: E402
 )
 from rag.engine.legal_rag_engine import answer, create_index, load_corpus  # noqa: E402
 
-DEPENDENCIES = ("huggingface-hub", "safetensors", "tokenizers", "torch", "transformers", "transliterate")
+DEPENDENCIES = ("huggingface-hub", "safetensors", "tokenizers", "torch", "transformers")
 ARCHITECTURES = {"x86_64": "linux/amd64", "aarch64": "linux/arm64"}
 QUERIES = (
     ("armenian_coa", "օրինակելի հաշվային պլանը որտեղ է սահմանված", "arlis-coa-39n"),
@@ -202,7 +203,6 @@ def run(arguments: argparse.Namespace) -> dict[str, Any]:
         "tokenizers": model_lock["runtime"]["tokenizers"],
         "torch": model_lock["runtime"]["torch"],
         "transformers": model_lock["runtime"]["transformers"],
-        "transliterate": model_lock["runtime"]["transliterate"],
     }:
         raise RuntimeError("ATE-2 runtime dependency identity differs")
     return {
@@ -220,9 +220,11 @@ def run(arguments: argparse.Namespace) -> dict[str, Any]:
         "model_lock_sha256": model_lock_sha256,
         "model_revision": model_lock["model"]["revision"],
         "model_snapshot_tree_sha256": model_lock["model"]["snapshot_tree_sha256"],
+        "minimum_cosine_score": model_lock["embedding"]["minimum_cosine_score"],
         "platform": expected_platform,
         "production_approval_effect": "none",
         "python_version": platform.python_version(),
+        "query_normalizer": EXPECTED_QUERY_NORMALIZER,
         "queries": query_results,
         "schema_version": 1,
         "status": "PASS_EXACT_ATE2_LINUX_RUNTIME_CANDIDATE",

@@ -104,6 +104,9 @@ python3 -m py_compile \
   scripts/validate_copilot_linux.py \
   scripts/validate_ate2_semantic_retrieval.py \
   scripts/build_legal_semantic_index.py \
+  scripts/extract_arlis_profiled_act.py \
+  scripts/build_legal_rag_domain_corpus.py \
+  scripts/evaluate_ate2_domain_benchmark.py \
   scripts/voice_stt_linux.py \
   scripts/voice_stt_benchmark.py \
   scripts/validate_voice_tts_selection.py \
@@ -330,6 +333,10 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_legal_rag_engine.py \
     tests/test_ate2_semantic_retrieval.py \
     tests/test_ate2_linux_certification.py \
+    tests/test_extract_arlis_profiled_act.py \
+    tests/test_build_legal_rag_domain_corpus.py \
+    tests/test_evaluate_ate2_domain_benchmark.py \
+    tests/test_validate_ate2_semantic_retrieval.py \
     tests/test_odoo_json2_client.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
@@ -410,6 +417,10 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_legal_rag_engine.py \
     tests/test_ate2_semantic_retrieval.py \
     tests/test_ate2_linux_certification.py \
+    tests/test_extract_arlis_profiled_act.py \
+    tests/test_build_legal_rag_domain_corpus.py \
+    tests/test_evaluate_ate2_domain_benchmark.py \
+    tests/test_validate_ate2_semantic_retrieval.py \
     tests/test_odoo_json2_client.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \

@@ -78,7 +78,7 @@ secrets never committed, MCP services stay local, etc.).
 
 ## Cross-repo context (added 2026-07-20, informational only)
 
-`~/A1 Sol by Odoo F` is a SEPARATE, unrelated local git repository — no shared
+`~/A1\ Sol\ by\ Odoo\ F` is a SEPARATE, unrelated local git repository — no shared
 commit history with this repo, no remote — where a different agent has spent
 the last several days on the same product concept (Armenian on-premise ERP,
 Odoo 19, import-only finance from Armsoft). None of the following has been
@@ -116,5 +116,5 @@ Findings that looked reusable enough to note:
   non-tool-calling model is exactly how a fabricated figure reaches a user.
 
 Full detail, code, and commit history for all of this is in
-`~/A1 Sol by Odoo F` if useful; nothing there is expected to apply directly
+`~/A1\ Sol\ by\ Odoo\ F` if useful; nothing there is expected to apply directly
 given the two codebases have already drifted.

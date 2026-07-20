@@ -28,6 +28,10 @@ from a1_copilot_gateway.linux_certification import (  # noqa: E402
 from rag.engine.ate2_semantic_retrieval import load_ate2_lock  # noqa: E402
 from rag.engine.legal_rag_engine import create_index, evaluate, load_corpus  # noqa: E402
 from scripts.run_copilot_linux_certification import validate_support_files  # noqa: E402
+from scripts.validate_ate2_semantic_retrieval import (  # noqa: E402
+    domain_evaluation_release_summary,
+    load_domain_evaluation_summary,
+)
 
 HEX64_RE = re.compile(r"[0-9a-f]{64}\Z")
 EXPECTED_MATRIX_RECEIPT_SHA256 = "442350942d45222af6d9478b8b78ce27d492230d068704601c182c6a0c30593b"
@@ -81,6 +85,7 @@ def validate(root: Path = ROOT) -> list[str]:
         return [f"Copilot legal corpus contract is invalid: {exc}"]
     try:
         semantic_lock, semantic_lock_sha256 = load_ate2_lock(semantic_lock_path)
+        domain_summary = load_domain_evaluation_summary(root, model_lock_sha256=semantic_lock_sha256)
     except Exception as exc:
         return [f"Copilot semantic retrieval contract is invalid: {exc}"]
     expected = {
@@ -117,7 +122,7 @@ def validate(root: Path = ROOT) -> list[str]:
             "production_corpus_present": False,
         },
         "semantic_retrieval": {
-            "status": "implemented_exact_ate2_candidate_runtime_and_domain_hold",
+            "status": "implemented_exact_ate2_candidate_runtime_domain_development_pass",
             "role": "candidate_generation_and_ranking_only",
             "model_lock": "data/governance/ate2_legal_semantic_lock_v1.json",
             "model_lock_sha256": semantic_lock_sha256,
@@ -131,27 +136,30 @@ def validate(root: Path = ROOT) -> list[str]:
             "passage_prefix": semantic_lock["embedding"]["passage_prefix"],
             "pooling": semantic_lock["embedding"]["pooling"],
             "normalization": semantic_lock["embedding"]["normalization"],
-            "query_normalizer": "transliterate-1.10.2-conservative-latin-armenian-v1",
+            "query_normalizer": "a1-eastern-armenian-latin-v2",
             "local_files_only": True,
             "silent_model_substitution": False,
             "authority_and_temporal_gates_after_retrieval": True,
             "bundled_model_snapshot_present": False,
             "runtime_architecture_certifications": [],
-            "full_armenian_accounting_tax_evaluation_passed": False,
+            "full_domain_development_evaluation_passed": True,
+            "full_armenian_accounting_tax_production_evaluation_passed": False,
             "provider_tuple_signed": False,
             "production_enabled": False,
         },
+        "semantic_domain_evaluation": domain_evaluation_release_summary(domain_summary),
         "semantic_linux_certification": {
             "status": "pass_exact_model_arm64_native_amd64_emulated_candidate",
             "lock": "packaging/copilot_semantic_linux/lock.json",
-            "lock_sha256": "58bd1b2aca8414bfea3c732c44628663e34a66908679918ba911f5e9bc8506cc",
+            "lock_sha256": "b4c7b24a931db1b1cc3439bfa03fe7119a07fdf97f3a8126c2187d76951dc718",
             "model_snapshot_materialized_outside_git": True,
             "arm64_execution": "native",
-            "arm64_receipt_sha256": "ded85e91a48980928a66d1397affe5d6c4fab1bf2ca0dbf2d396e614eb7412a0",
+            "arm64_receipt_sha256": "d2e44bc487496650fc5196978b6addbd2857117687f1ccd0a8dfffeab2c02fa7",
             "amd64_execution": "emulated",
-            "amd64_receipt_sha256": "631d2a3dff53ec948c5b997ef81dc196cb6bb209cd9e0f6f0115162f3a7365ef",
+            "amd64_receipt_sha256": "62b94df05e0dc64017ddef5413f2c7b2aecb8f116b7ede6d4435686cdc5a8cbb",
             "native_amd64_required_for_cross_architecture_promotion": True,
-            "full_domain_evaluation_passed": False,
+            "full_domain_development_evaluation_passed": True,
+            "full_armenian_accounting_tax_production_evaluation_passed": False,
             "production_approval_effect": "none",
             "production_enabled": False,
         },
@@ -210,7 +218,7 @@ def validate(root: Path = ROOT) -> list[str]:
             "legal_answer_evaluation": "required",
             "exact_ate2_model_snapshot_and_semantic_index": "required_for_semantic_mode",
             "ate2_native_linux_runtime_certification": "required_for_semantic_mode",
-            "full_armenian_accounting_tax_semantic_evaluation": "required_for_semantic_mode",
+            "full_armenian_accounting_tax_production_evaluation": "required_for_semantic_mode",
             "provider_tuple_signature": "required",
             "customer_identity_and_retention_policy": "required",
             "telegram_registration": "optional_separate_gate",

@@ -99,18 +99,27 @@ normalized float32 vectors. A configured but unavailable semantic model does
 not silently fall back. Operators must either configure the complete exact
 semantic contract or explicitly run the independent lexical-only mode.
 
-The provisional `0.60` cosine cutoff is an empirical synthetic-smoke setting,
-not a certified quality threshold. Conservative Latin-script Armenian queries
-are normalized with exact `transliterate==1.10.2` bytes before ATE-2.
-Production promotion still requires the full Armenian accounting/tax corpus
-and a versioned evaluation set.
+The locked `0.60` cosine floor and the project-native
+`a1-eastern-armenian-latin-v2` query normalizer pass the frozen 51-case
+accounting/tax development benchmark. The normalizer is deterministic,
+Eastern-Armenian-first, query-only, preserves bounded business identifiers, and
+has no third-party runtime dependency. The protected development corpus binds
+two official acts, 503 articles, and 1,692 immutable fragments; all
+machine-unreviewed source statuses remain unknown and therefore answer-inactive.
+The query-free aggregate result is pinned in
+`data/governance/ate2_domain_benchmark_result_v1.json`: Armenian held-out
+recall@5 is 0.9286, transliterated recall@5 and MRR are 1.0, negative rejection
+and authority refusal are 1.0. This is development evidence, not production
+corpus approval or expert legal/accounting review.
 
 The exact-model Linux harness is independently bound by
 `packaging/copilot_semantic_linux/lock.json`. The 2026-07-20 candidate passed
 on native Linux arm64 and functionally under amd64 emulation with network off,
 non-root execution, a read-only root filesystem, and an exact read-only model
-mount. These receipts have no production-approval effect; native amd64 and the
-full domain evaluation remain required.
+mount. Fresh receipts bind the v2 normalizer and locked runtime floor. They have
+no production-approval effect; native amd64, reviewed/current production
+sources, commercial corpus rights, expert review, and the signed provider tuple
+remain required.
 
 ## Runtime activation
 
@@ -184,13 +193,16 @@ authorization recorded in ignored private release evidence. Production remains
 HOLD until all of the following exist for the exact corpus and release tuple:
 
 - source-specific acquisition/redistribution terms snapshots;
-- a reproducible full Armenian accounting/tax corpus with update receipts;
+- a reproducible, rights-cleared Armenian accounting/tax production corpus with
+  update receipts;
 - status/effective-date coverage and unresolved-conflict count of zero;
-- a versioned Armenian legal/accounting evaluation set and passing thresholds;
+- independent expert review of the frozen benchmark labels and exact production
+  corpus; owner-authorized AI processing is not represented as expert review;
 - exact ATE-2 model-load and latency certification on native Linux amd64/arm64
   for semantic mode;
 - transliterated and Armenian-script accounting/tax semantic retrieval,
-  authority-adversarial, bias, and refusal benchmarks for the exact corpus;
+  authority-adversarial, bias, and refusal benchmarks for the exact production
+  corpus;
 - exact H2 review of user-facing outputs;
 - customer identity, privacy, retention and channel policy;
 - native-Linux provider certification and a separately signed provider tuple.
