@@ -47,6 +47,7 @@ EXCLUDE_PREFIXES = {
     PurePosixPath("i18n/.export"),
     PurePosixPath("i18n/.runtime"),
     PurePosixPath("i18n/.runtime-addons"),
+    PurePosixPath("i18n/.runtime-code-report.json"),
     PurePosixPath("i18n/.work"),
 }
 

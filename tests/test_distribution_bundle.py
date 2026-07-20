@@ -128,6 +128,7 @@ def _candidate_bundle(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str
         "ArmSoftDB Armosphera/database.bak",
         ".ruff_cache/cache",
         "i18n/.runtime-addons/base/hy.po",
+        "i18n/.runtime-code-report.json",
         "i18n/.work/catalog.po",
         "RELEASE_MANIFEST.json",
         "data/release/rc1_runtime_evidence_intake_run-001.json",

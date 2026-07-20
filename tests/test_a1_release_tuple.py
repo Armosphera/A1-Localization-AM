@@ -152,6 +152,7 @@ def test_wrong_public_key_is_rejected_at_issue():
 def test_source_manifest_excludes_private_tuple_and_generated_status_surfaces():
     paths = {item["path"] for item in release_tuple.source_manifest(ROOT)}
     assert "private" not in {Path(path).parts[0] for path in paths}
+    assert "i18n/.runtime-code-report.json" not in paths
     assert release_tuple.TUPLE_PATH.as_posix() not in paths
     assert {item.as_posix() for item in release_tuple.SOURCE_EXCLUSIONS}.isdisjoint(paths)
 
