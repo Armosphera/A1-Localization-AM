@@ -373,6 +373,104 @@ def test_prepare_body_rejects_non_identical_rebuild(tmp_path: Path, monkeypatch)
         )
 
 
+def test_full_validation_routes_bundle_count_only_to_engineering_evidence(tmp_path: Path, monkeypatch) -> None:
+    (tmp_path / "release").mkdir()
+    tuple_path = tmp_path / a1_release_tuple.TUPLE_PATH
+    tuple_path.write_text("tuple", encoding="utf-8")
+    tuple_sha256 = hashlib.sha256(tuple_path.read_bytes()).hexdigest()
+    attestation_path = tmp_path / "attestation.json"
+    attestation_path.write_text("attestation", encoding="utf-8")
+    public_path = tmp_path / "public.pem"
+    public_path.write_text("public", encoding="utf-8")
+    bundle_path = tmp_path / "bundle.zip"
+    bundle_path.write_text("bundle", encoding="utf-8")
+    rebuild_path = tmp_path / "bundle-rebuild.zip"
+    rebuild_path.write_text("bundle", encoding="utf-8")
+    restore_path = tmp_path / "restore.json"
+    restore_path.write_text("restore", encoding="utf-8")
+    engineering_path = tmp_path / "engineering.json"
+    engineering_path.write_text("engineering", encoding="utf-8")
+    body = _body()
+    source = _source_body()
+    bundle_sha256 = hashlib.sha256(bundle_path.read_bytes()).hexdigest()
+    body.update(
+        {
+            "bundle_sha256": bundle_sha256,
+            "rebuild_bundle_sha256": bundle_sha256,
+            "restore_receipt_sha256": "8" * 64,
+            "engineering_receipt_sha256": "9" * 64,
+            "source_file_count": source["source_file_count"],
+            "source_manifest_sha256": source["source_manifest_sha256"],
+            "source_revision": source["source_revision"],
+            "tuple_sha256": tuple_sha256,
+        }
+    )
+    monkeypatch.setattr(promotion, "verify_signed_payload", lambda *_args, **_kwargs: {"body": body})
+    monkeypatch.setattr(promotion.a1_release_tuple, "validate_tuple", lambda **_kwargs: {"body": source})
+    monkeypatch.setattr(
+        promotion,
+        "validate_bundle",
+        lambda _path: {
+            "file_count": 102,
+            "signed_successor_tuple": {"tuple_sha256": tuple_sha256},
+        },
+    )
+    evidence_calls: list[tuple[str, dict]] = []
+
+    def restore_evidence(_path, *, tuple_sha256, bundle_sha256, source_body):
+        evidence_calls.append(
+            (
+                "restore",
+                {
+                    "bundle_sha256": bundle_sha256,
+                    "source_body": source_body,
+                    "tuple_sha256": tuple_sha256,
+                },
+            )
+        )
+        return {}, body["restore_receipt_sha256"]
+
+    def engineering_evidence(
+        _path,
+        *,
+        tuple_sha256,
+        bundle_sha256,
+        bundle_file_count,
+        restore_receipt_sha256,
+        source_body,
+    ):
+        evidence_calls.append(
+            (
+                "engineering",
+                {
+                    "bundle_file_count": bundle_file_count,
+                    "bundle_sha256": bundle_sha256,
+                    "restore_receipt_sha256": restore_receipt_sha256,
+                    "source_body": source_body,
+                    "tuple_sha256": tuple_sha256,
+                },
+            )
+        )
+        return {}, body["engineering_receipt_sha256"]
+
+    monkeypatch.setattr(promotion, "_restore_evidence", restore_evidence)
+    monkeypatch.setattr(promotion, "_engineering_evidence", engineering_evidence)
+
+    result = promotion.validate_attestation(
+        root=tmp_path,
+        attestation_path=attestation_path,
+        public_key_path=public_path,
+        bundle_path=bundle_path,
+        rebuild_bundle_path=rebuild_path,
+        restore_receipt_path=restore_path,
+        engineering_receipt_path=engineering_path,
+    )
+
+    assert result["status"] == "PASS_SUCCESSOR_PROMOTION_ATTESTATION"
+    assert [name for name, _value in evidence_calls] == ["restore", "engineering"]
+    assert evidence_calls[1][1]["bundle_file_count"] == 102
+
+
 def test_promotion_attestation_is_detached_from_source_and_bundle() -> None:
     assert release_files.should_exclude(promotion.ATTESTATION_PATH)
     assert promotion.ATTESTATION_PATH in a1_release_tuple.SOURCE_EXCLUSIONS

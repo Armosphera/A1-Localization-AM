@@ -629,7 +629,6 @@ def validate_attestation(
             restore_receipt_path,
             tuple_sha256=tuple_sha256,
             bundle_sha256=body["bundle_sha256"],
-            bundle_file_count=body["bundle_file_count"],
             source_body=source_body,
         )
         _require(body["restore_receipt_sha256"] == restore_sha256, "promotion restore receipt hash differs")
@@ -638,6 +637,7 @@ def validate_attestation(
             engineering_receipt_path,
             tuple_sha256=tuple_sha256,
             bundle_sha256=body["bundle_sha256"],
+            bundle_file_count=body["bundle_file_count"],
             restore_receipt_sha256=body["restore_receipt_sha256"],
             source_body=source_body,
         )
