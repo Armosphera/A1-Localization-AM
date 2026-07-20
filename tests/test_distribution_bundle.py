@@ -213,6 +213,63 @@ def test_detached_status_surfaces_cannot_change_bundle_bytes(
     assert not any(any(name.endswith(f"/source/{relative}") for name in names) for relative in detached)
 
 
+def test_excluded_attestation_cannot_change_embedded_validation_context(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _fixture_root(tmp_path)
+    (root / "h2.md").write_text(
+        "Production readiness is **PASS**: 0 candidate(s) remain.\n",
+        encoding="utf-8",
+    )
+    (root / "tuple.json").write_text("{}\n", encoding="utf-8")
+    (root / "odoo.lock.json").write_text("{}\n", encoding="utf-8")
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1700000000")
+    monkeypatch.setattr(builder, "source_status_lines", lambda _root: [])
+    monkeypatch.setattr(
+        builder,
+        "validate_tuple",
+        lambda **_kwargs: {
+            "body": {
+                "git_worktree_clean": True,
+                "production_release_approved": False,
+                "promotion_ready": False,
+                "required_holds": ["native_linux_production_site_backup_restore_certification"],
+                "source_manifest_sha256": "a" * 64,
+                "status": "SIGNED_SUCCESSOR_CANDIDATE",
+            }
+        },
+    )
+
+    def command(_root: Path, arguments: list[str]) -> tuple[bool, str]:
+        if "scripts/validate_product_identity.py" in arguments:
+            scanned = sum(path.is_file() for path in root.rglob("*"))
+            return True, json.dumps(
+                {
+                    "historical_artifacts": 0,
+                    "product_name": "A1 Suite",
+                    "public_attribution": builder.PRODUCT,
+                    "required_surfaces": 1,
+                    "scanned_files": scanned,
+                    "status": "PASS_PRODUCT_IDENTITY",
+                },
+                sort_keys=True,
+            )
+        return True, "fixture"
+
+    monkeypatch.setattr(builder, "_command", command)
+    monkeypatch.setattr(builder, "_generate_sbom", lambda _root, _version, _temp: _sbom())
+
+    first = tmp_path / "before-attestation.zip"
+    builder.build_bundle(root, first, candidate=True, epoch=1700000000)
+    attestation = root / "release/a1-suite-promotion-attestation.json"
+    attestation.parent.mkdir(parents=True)
+    attestation.write_text('{"status":"detached"}\n', encoding="utf-8")
+    second = tmp_path / "after-attestation.zip"
+    builder.build_bundle(root, second, candidate=True, epoch=1700000000)
+
+    assert hashlib.sha256(first.read_bytes()).hexdigest() == hashlib.sha256(second.read_bytes()).hexdigest()
+
+
 def test_bundle_normalizes_source_modes_for_unprivileged_linux_runtime(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

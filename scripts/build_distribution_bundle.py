@@ -71,6 +71,20 @@ def _command(root: Path, arguments: list[str]) -> tuple[bool, str]:
     return result.returncode == 0, output[-4000:]
 
 
+def _stable_check_output(name: str, output: str) -> str:
+    """Remove diagnostics that depend on files outside the release selection."""
+    if name != "product_identity":
+        return output
+    try:
+        value = json.loads(output)
+    except json.JSONDecodeError:
+        return output
+    if not isinstance(value, dict) or value.get("status") != "PASS_PRODUCT_IDENTITY":
+        return output
+    value.pop("scanned_files", None)
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
 def _git_value(root: Path, *arguments: str) -> str:
     ok, output = _command(root, ["git", *arguments])
     return output.strip() if ok else "UNKNOWN"
@@ -140,7 +154,7 @@ def _production_holds(root: Path, policy: dict[str, Any]) -> tuple[list[dict[str
         ("production_source_pins", [sys.executable, "scripts/validate_source_pins.py", "--root", ".", "--production"]),
     ):
         passed, output = _command(root, command)
-        checks[name] = {"passed": passed, "output": output}
+        checks[name] = {"passed": passed, "output": _stable_check_output(name, output)}
         if not passed:
             holds.append({"code": f"{name}_failed", "detail": output or "validator failed"})
 

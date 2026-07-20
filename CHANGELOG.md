@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Stabilized distribution validation evidence across detached attestation
+  issuance. The bundle still runs the complete product-identity validator, but
+  omits its workspace-wide `scanned_files` diagnostic from the embedded
+  manifest so an excluded status/attestation file cannot change archive bytes.
+  A live `_production_holds` regression adds the detached attestation between
+  builds and requires byte-identical archives.
 - Detached generated status surfaces are now excluded from source distribution
   archives as well as from the signed source identity. This removes the
   attestation/archive hash cycle: issuing a promotion attestation may update
