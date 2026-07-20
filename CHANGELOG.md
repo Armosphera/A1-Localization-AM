@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Made signed-source selection reproducible when runtime logs exist locally.
+  Release walkers now exclude every `.log` except the tracked v0.9 parser
+  fixture, whose exact bytes are committed and explicitly unignored. This
+  prevents ignored workstation evidence from changing a successor manifest or
+  candidate archive between signing and clean-clone validation.
 - Added a detached Ed25519 promotion attestation for the exact signed successor
   candidate. It independently validates two byte-identical distribution builds,
   binds clean default/optional install and clone-upgrade results, host and

@@ -130,6 +130,7 @@ def _candidate_bundle(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str
         "i18n/.runtime-addons/base/hy.po",
         "i18n/.runtime-code-report.json",
         "i18n/.work/catalog.po",
+        "runtime/candidate-build.log",
         "RELEASE_MANIFEST.json",
         "release/a1-suite-promotion-attestation.json",
         "data/release/rc1_runtime_evidence_intake_run-001.json",
@@ -141,6 +142,12 @@ def test_release_selector_excludes_sensitive_and_generated_paths(path: str) -> N
 
 def test_release_selector_keeps_runtime_intake_template() -> None:
     assert not release_files.should_exclude(Path("data/release/rc1_runtime_evidence_intake_template.json"))
+
+
+def test_release_selector_keeps_only_the_required_runtime_log_fixture() -> None:
+    fixture = Path("data/evidence/sample_v0.9/docker-compose.full.log")
+    assert not release_files.should_exclude(fixture)
+    assert release_files.should_exclude(Path("data/evidence/runtime/live/docker-compose.full.log"))
 
 
 def test_release_selector_rejects_included_symlink(tmp_path: Path) -> None:
