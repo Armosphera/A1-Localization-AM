@@ -36,3 +36,7 @@ i18n/.runtime-code-report.json
 # and embedded in release bundles, but is too large for ordinary Git hosting.
 vendor/source/odoo_19.0.20260630.tar.xz
 vendor/source/odoo_19.0.20260630.tar.xz.part
+
+# Required v0.9 runtime evidence sample: the blanket *.log rule above
+# excluded it, so CI could never run make runtime-evidence-sample.
+!data/evidence/sample_v0.9/docker-compose.full.log

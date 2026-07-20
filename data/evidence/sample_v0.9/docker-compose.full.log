@@ -1,0 +1,15 @@
+2026-07-10 07:00:00,001 1 INFO a1_runtime_uat odoo.modules.loading: loading 1 modules...
+2026-07-10 07:00:01,011 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_base_branding
+2026-07-10 07:00:01,112 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_l10n_am
+2026-07-10 07:00:01,213 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_hy_translation_pack
+2026-07-10 07:00:01,314 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_l10n_am_coa_reference
+2026-07-10 07:00:01,415 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_armsoft_import
+2026-07-10 07:00:01,516 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_finance_reporting_readonly
+2026-07-10 07:00:01,617 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_legacy_bridge
+2026-07-10 07:00:01,718 1 INFO a1_runtime_uat odoo.modules.loading: loading a1_security_lockdown
+2026-07-10 07:00:02,000 1 INFO a1_runtime_uat odoo.tests: tagged a1_install post_install tests started
+2026-07-10 07:00:02,101 1 INFO a1_runtime_uat odoo.addons.a1_l10n_am_coa_reference.tests.test_coa_seed: ok
+2026-07-10 07:00:02,202 1 INFO a1_runtime_uat odoo.addons.a1_armsoft_import.tests.test_import_batch: ok
+2026-07-10 07:00:02,303 1 INFO a1_runtime_uat odoo.addons.a1_finance_reporting_readonly.tests.test_readonly_ledger: ok
+2026-07-10 07:00:02,404 1 INFO a1_runtime_uat odoo.addons.a1_legacy_bridge.tests.test_json2_staging: ok
+2026-07-10 07:00:03,000 1 INFO a1_runtime_uat odoo.service.server: Initiating shutdown

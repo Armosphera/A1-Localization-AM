@@ -18,4 +18,4 @@
 | Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |
 | Community Copilot / legal RAG | **OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix passes; production corpus, evaluations, H2, customer policy, and signed provider tuple remain required. |
 | Armenian voice STT | **HOLD** | `hold_native_linux_and_a1_armenian_benchmark`. |
-| Expanded successor release | **READY FOR PROMOTION REVIEW** | A new owner promotion decision may occur only after every applicable gate passes. |
+| Expanded successor release | **HOLD** | A new owner promotion decision may occur only after every applicable gate passes. |

@@ -4,7 +4,7 @@
 
 - Canonical product identity: **A1 Suite, built on Odoo Community 19**.
 - Immutable v1.0.0 pilot baseline: GO and unchanged.
-- Expanded development graph: **READY FOR PROMOTION REVIEW**; it is not covered by the historical GO.
+- Expanded development graph: **HOLD**; it is not covered by the historical GO.
 - Exact translation graph: 31,907/31,907, H2 complete; 9,504 decisions cover 12,036 occurrences and pending is zero.
 - Default profile: 20 A1 modules and 14 OCA modules; optional and held items remain explicit.
 - Official ARLIS COA extraction: 961 source rows / 959 unique codes / 11 source-review items; the versioned addon migration binds existing installations to the exact source hash, while H3 promotion remains blocked.

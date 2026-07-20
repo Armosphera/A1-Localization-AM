@@ -296,6 +296,7 @@ def load_state(root: Path) -> dict[str, Any]:
     tuple_path = root / tuple_relative
     tuple_present = tuple_path.is_file() and not tuple_path.is_symlink()
     tuple_status = None
+    tuple_valid = False
     if tuple_present:
         try:
             from scripts import a1_release_tuple
@@ -304,8 +305,19 @@ def load_state(root: Path) -> dict[str, Any]:
                 raise
             import a1_release_tuple
 
-        signed_tuple = a1_release_tuple.validate_tuple(root=root, tuple_path=tuple_path)
-        tuple_status = signed_tuple["body"]["status"]
+        # A tuple that no longer matches the tree is a HOLD, not a crash.
+        # Surfacing it as a hold keeps this generator usable on every branch
+        # and working tree, while `make successor-tuple-validate` stays the
+        # fail-closed promotion gate. Hard-failing here made the generated
+        # surfaces unproducible whenever the tuple was stale, which blocked
+        # routine work on a promotion-time condition.
+        try:
+            signed_tuple = a1_release_tuple.validate_tuple(root=root, tuple_path=tuple_path)
+        except a1_release_tuple.A1ReleaseTupleError:
+            tuple_status = None
+        else:
+            tuple_status = signed_tuple["body"]["status"]
+            tuple_valid = True
 
     current_holds: list[str] = []
     if translation_h2.get("occurrence_count"):
@@ -315,6 +327,10 @@ def load_state(root: Path) -> dict[str, Any]:
         )
     if not tuple_present:
         current_holds.append("the current signed release tuple is absent")
+    elif not tuple_valid:
+        current_holds.append(
+            "the current signed release tuple does not match this exact source tree"
+        )
     current_status = "HOLD" if current_holds else "READY FOR PROMOTION REVIEW"
 
     addon_manifests = sorted((root / "addons_a1").glob("*/__manifest__.py"))
@@ -344,6 +360,7 @@ def load_state(root: Path) -> dict[str, Any]:
         "runtime": runtime,
         "signed_tuple_path": tuple_relative,
         "signed_tuple_present": tuple_present,
+        "signed_tuple_valid": tuple_valid,
         "signed_tuple_status": tuple_status,
         "source_modes": source_modes,
         "translation_h2": translation_h2,
@@ -355,7 +372,7 @@ def load_state(root: Path) -> dict[str, Any]:
 
 def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
     modes = state["source_modes"]["modes"]
-    if state["signed_tuple_present"]:
+    if state["signed_tuple_present"] and state["signed_tuple_valid"]:
         platform_gate = (
             "The signed successor candidate is present and valid; clean-bundle install and clone-upgrade remain "
             "promotion-time gates."
@@ -520,7 +537,7 @@ def render_completion_audit(state: dict[str, Any]) -> str:
             f"{h2['occurrence_count']:,} uncovered installed-graph occurrences; preserve the exact "
             f"{h2['carryforward_covered_decisions']:,}-decision signed carry-forward binding."
         )
-    if not state["signed_tuple_present"]:
+    if not (state["signed_tuple_present"] and state["signed_tuple_valid"]):
         blockers.append(
             f"Produce and validate `{state['signed_tuple_path']}` against the exact successor source manifest and runtime tuple."
         )
