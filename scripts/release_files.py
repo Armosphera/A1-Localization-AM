@@ -50,6 +50,9 @@ EXCLUDE_PREFIXES = {
     PurePosixPath("i18n/.runtime-code-report.json"),
     PurePosixPath("i18n/.work"),
 }
+EXCLUDE_PATHS = {
+    PurePosixPath("release/a1-suite-promotion-attestation.json"),
+}
 
 
 def normalized_relative_path(value: Path | PurePosixPath | str) -> PurePosixPath:
@@ -66,6 +69,8 @@ def normalized_relative_path(value: Path | PurePosixPath | str) -> PurePosixPath
 def should_exclude(value: Path | PurePosixPath | str) -> bool:
     """Return whether a repository-relative path is outside release scope."""
     relative = normalized_relative_path(value)
+    if relative in EXCLUDE_PATHS:
+        return True
     if any(part in EXCLUDE_PARTS for part in relative.parts):
         return True
     if relative.name in EXCLUDE_NAMES or Path(relative.name).suffix in EXCLUDE_SUFFIXES:

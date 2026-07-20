@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Added a detached Ed25519 promotion attestation for the exact signed successor
+  candidate. It independently validates two byte-identical distribution builds,
+  binds clean default/optional install and clone-upgrade results, host and
+  translation gates, and destructive exact-archive restore evidence, while
+  remaining outside the signed source/archive graph to avoid circular hashes.
+  The value-free sidecar cannot approve production or waive native-Linux site,
+  customer, provider, rights, security, reconciliation, or expert-review holds.
 - Added an optional exact-locked ATE-2-large semantic retrieval path to the
   Community Armenian accounting/legal copilot. Immutable corpus-bound vectors,
   exact document/content joins, deterministic hybrid ranking, downstream

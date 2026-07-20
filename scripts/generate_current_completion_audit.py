@@ -36,6 +36,7 @@ SIGNED_HOLD_DESCRIPTIONS = {
         "customer-bound optional connector, provider, and channel certifications remain required"
     ),
 }
+PROMOTION_ATTESTATION_PATH = "release/a1-suite-promotion-attestation.json"
 
 
 def _require(condition: bool, message: str) -> None:
@@ -967,6 +968,32 @@ def load_state(root: Path) -> dict[str, Any]:
                 and _is_sha256(signed_tuple["body"]["owner_authorization_sha256"])
             )
 
+    promotion_attestation_path = root / PROMOTION_ATTESTATION_PATH
+    promotion_attestation_present = promotion_attestation_path.is_file() and not promotion_attestation_path.is_symlink()
+    promotion_attestation_valid = False
+    promotion_attestation_error = None
+    promotion_attestation: dict[str, Any] | None = None
+    if promotion_attestation_present:
+        try:
+            from scripts import a1_promotion_attestation
+        except ModuleNotFoundError as exc:
+            if exc.name != "scripts":
+                raise
+            import a1_promotion_attestation
+
+        try:
+            promotion_attestation = a1_promotion_attestation.validate_attestation(
+                root=root,
+                attestation_path=promotion_attestation_path,
+            )
+        except (
+            a1_promotion_attestation.PromotionAttestationError,
+            a1_promotion_attestation.a1_release_tuple.A1ReleaseTupleError,
+        ) as exc:
+            promotion_attestation_error = str(exc)
+        else:
+            promotion_attestation_valid = True
+
     current_holds: list[str] = []
     if translation_h2.get("occurrence_count"):
         current_holds.append(
@@ -978,6 +1005,10 @@ def load_state(root: Path) -> dict[str, Any]:
     elif not tuple_valid:
         current_holds.append("the existing signed release tuple is stale for the current exact source graph")
     else:
+        if not promotion_attestation_present:
+            current_holds.append("the detached exact-candidate promotion attestation is absent")
+        elif not promotion_attestation_valid:
+            current_holds.append("the detached exact-candidate promotion attestation is stale")
         current_holds.extend(
             SIGNED_HOLD_DESCRIPTIONS.get(code, f"signed release hold `{code}` remains required")
             for code in tuple_required_holds
@@ -1029,6 +1060,11 @@ def load_state(root: Path) -> dict[str, Any]:
         "signed_tuple_owner_review_complete": tuple_owner_review_complete,
         "signed_tuple_status": tuple_status,
         "signed_tuple_required_holds": tuple_required_holds,
+        "promotion_attestation_path": PROMOTION_ATTESTATION_PATH,
+        "promotion_attestation_present": promotion_attestation_present,
+        "promotion_attestation_valid": promotion_attestation_valid,
+        "promotion_attestation_error": promotion_attestation_error,
+        "promotion_attestation": promotion_attestation,
         "source_modes": source_modes,
         "translation_h2": translation_h2,
         "translation_h2_complete": translation_h2_complete,
@@ -1053,24 +1089,25 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         else "A fresh exact-graph signed successor tuple also remains required."
     )
     if state["signed_tuple_valid"]:
-        if "native_linux_production_site_backup_restore_certification" in state["signed_tuple_required_holds"]:
+        if state["promotion_attestation_valid"]:
             platform_gate = (
                 "The signed successor candidate and exact-candidate install, clone-upgrade, and restore engineering "
-                "gates pass. A one-input fail-closed certifier is ready; an actual-backup restore receipt from the "
-                "deployed native Linux site remains required."
+                "gates are bound by the detached Ed25519 promotion attestation. A one-input fail-closed certifier is "
+                "ready; an actual-backup restore receipt from the deployed native Linux site remains required."
             )
             distribution_gate = (
                 "The v1.0.0 pilot artifact is immutable and the expanded graph has a valid restore-tested successor "
-                "candidate; production still requires the native-Linux site receipt and the other signed holds."
+                "candidate with detached promotion attestation; production still requires the native-Linux site "
+                "receipt and the other signed holds."
             )
         else:
             platform_gate = (
-                "The signed successor candidate is present and valid; clean-bundle install and clone-upgrade remain "
-                "promotion-time gates."
+                "The signed successor candidate is present and valid; a detached exact-candidate install, "
+                "clone-upgrade, bundle, and restore attestation remains a promotion-time gate."
             )
             distribution_gate = (
                 "The v1.0.0 pilot artifact is immutable; the expanded current graph has a valid signed successor "
-                "candidate, while a clean promotion run and exact-bundle runtime gates remain required."
+                "candidate, while its detached clean-promotion attestation remains required."
             )
     else:
         platform_gate = "A clean install, clone-upgrade, and signed successor tuple are promotion-time gates."
@@ -1098,7 +1135,8 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
             "IMPLEMENTED",
             platform_gate,
             "`data/governance/odoo_install_matrix_v0.8.json`, `addons_oca/pins.yml`, "
-            "`release/a1_suite_linux_development.yml`, `packaging/onprem/lock.json`, "
+            "`release/a1_suite_linux_development.yml`, `release/a1-suite-promotion-attestation.json`, "
+            "`packaging/onprem/lock.json`, "
             "`packaging/a1_linux_release_cert/lock.json`",
         ),
         (
@@ -1278,6 +1316,12 @@ def render_completion_audit(state: dict[str, Any]) -> str:
         blockers.append(
             f"{tuple_action} `{state['signed_tuple_path']}` against the exact successor source manifest and runtime tuple."
         )
+    elif not state["promotion_attestation_valid"]:
+        attestation_action = "Replace the stale" if state["promotion_attestation_present"] else "Issue and validate a"
+        blockers.append(
+            f"{attestation_action} detached `{state['promotion_attestation_path']}` after the exact clean install, "
+            "clone-upgrade, deterministic bundle, and destructive restore/rollback gates pass."
+        )
     if "native_linux_production_site_backup_restore_certification" in state["signed_tuple_required_holds"]:
         release_blocker = (
             "The one-input fail-closed certifier is ready. Run "
@@ -1334,6 +1378,8 @@ def render_completion_audit(state: dict[str, Any]) -> str:
         *h2_rows,
         f"| Current signed release tuple | "
         f"{'VALID' if state['signed_tuple_valid'] else 'STALE' if state['signed_tuple_present'] else 'ABSENT'} |",
+        f"| Detached promotion attestation | "
+        f"{'VALID' if state['promotion_attestation_valid'] else 'STALE' if state['promotion_attestation_present'] else 'ABSENT'} |",
         f"| Full ARLIS COA candidate / unique codes / review items | {state['coa_candidate']['candidate_row_count']:,} / {state['coa_candidate']['unique_account_code_count']:,} / {state['coa_candidate']['review_item_count']:,} |",
         f"| ARLIS H3 promoted rows / pending decisions | {state['coa_h3_completion']['approved_row_count']:,} / {state['coa_h3_completion']['pending_row_count']:,} |",
         f"| ARLIS H3 workbook P0 / P1 / P2 / P3 | {state['coa_h3_pre_review']['review_tier_counts']['P0']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P1']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P2']:,} / {state['coa_h3_pre_review']['review_tier_counts']['P3']:,} |",
@@ -1417,6 +1463,28 @@ def render_gates(state: dict[str, Any]) -> str:
         + "One Armenian-quality route, privacy/disclosure, telephony, four-language latency, and provider "
         "certification remain required before activation."
     )
+    if state["promotion_attestation_valid"]:
+        attestation = state["promotion_attestation"]
+        verification = attestation["verification"]
+        promotion_gate = (
+            "| Current clean install, clone-upgrade, bundle, and restore | **PASS / EXACT CANDIDATE ATTESTED** | "
+            f"Detached Ed25519 evidence binds tuple `{attestation['tuple_sha256'][:12]}...`, archive "
+            f"`{attestation['bundle_sha256'][:12]}...`, {verification['full_pytest_passed']:,} host tests, "
+            f"{verification['default_install']['post_tests']}/{verification['optional_install']['post_tests']} "
+            "default/optional install tests, "
+            f"{verification['default_upgrade']['post_tests']}/{verification['optional_upgrade']['post_tests']} "
+            f"upgrade tests, and {verification['restore']['post_tests']} restore tests. Production approval remains false. |"
+        )
+    elif state["promotion_attestation_present"]:
+        promotion_gate = (
+            "| Current clean install, clone-upgrade, bundle, and restore | **HOLD / STALE ATTESTATION** | "
+            f"Replace and validate `{state['promotion_attestation_path']}` for the exact current tuple. |"
+        )
+    else:
+        promotion_gate = (
+            "| Current clean install, clone-upgrade, bundle, and restore | **PROMOTION GATE** | "
+            f"Issue and validate detached `{state['promotion_attestation_path']}` after the exact candidate gates pass. |"
+        )
     return "\n".join(
         [
             "# A1 Suite Gates",
@@ -1432,7 +1500,7 @@ def render_gates(state: dict[str, Any]) -> str:
             f"| Current signed release tuple | **{'VALID' if state['signed_tuple_valid'] else 'HOLD / STALE' if state['signed_tuple_present'] else 'HOLD / ABSENT'}** | "
             f"`{state['signed_tuple_path']}` "
             f"{'passes exact-source validation' if state['signed_tuple_valid'] else 'exists but does not match the current exact source graph' if state['signed_tuple_present'] else 'is absent'}. |",
-            "| Current clean install and clone-upgrade | **PROMOTION GATE** | Run against the exact candidate tuple after the worktree is clean. |",
+            promotion_gate,
             "| Accounting and valuation lockdown | **REQUIRED INVARIANT** | Zero unauthorized native accounting, payment, reconciliation, analytic, and valuation writes. |",
             f"| ARLIS COA review | **PASS / H3 COMPLETE** | {state['coa_h3_completion']['approved_row_count']:,} reviewed rows / "
             f"{state['coa_h3_completion']['source_correction_count']} source-corroborated changes / "
@@ -1482,6 +1550,8 @@ def render_handoff(state: dict[str, Any]) -> str:
         [
             f"- Current signed release tuple: "
             f"{'valid for the exact graph' if state['signed_tuple_valid'] else 'present but stale' if state['signed_tuple_present'] else 'absent'}.",
+            f"- Detached exact-candidate promotion attestation: "
+            f"{'valid' if state['promotion_attestation_valid'] else 'present but stale' if state['promotion_attestation_present'] else 'absent'}.",
             "- Customer-bound native Linux/ODBC evidence and a signed tuple for the Armsoft mirror; the generic value-free Armsoft matrix already passes both supported architectures.",
             "- Voice STT consented Armenian business-language quality certification and a signed deployment tuple; both supported Linux architectures currently pass only the non-promoting model-load candidate gate.",
             "- Natural Eastern Armenian TTS has no production default; commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and dual-architecture Linux evidence remain mandatory.",
@@ -1505,6 +1575,12 @@ def render_handoff(state: dict[str, Any]) -> str:
                 "all non-owner production gates remain independent."
                 if state["signed_tuple_owner_review_complete"]
                 else "- Owner promotion review: not proven by the current exact signed tuple."
+            ),
+            (
+                "- Detached promotion attestation: VALID for the exact clean install, clone-upgrade, deterministic "
+                "bundle, and destructive restore/rollback candidate gates; production approval remains false."
+                if state["promotion_attestation_valid"]
+                else "- Detached promotion attestation: absent or stale; exact-candidate engineering promotion is not attested."
             ),
             "- Native Linux production-site certification: the one-input fail-closed certifier is ready; run "
             "`make a1-linux-production-certify A1_LINUX_BACKUP_DIR=/secure/path/to/actual-backup` on the deployed "

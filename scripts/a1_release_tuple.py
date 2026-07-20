@@ -34,6 +34,7 @@ SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
 REVISION_RE = re.compile(r"[0-9a-f]{40}\Z")
 SOURCE_EXCLUSIONS = {
     PurePosixPath(TUPLE_PATH.as_posix()),
+    PurePosixPath("release/a1-suite-promotion-attestation.json"),
     PurePosixPath("docs/CURRENT_COMPLETION_AUDIT.md"),
     PurePosixPath("docs/HANDOFF.md"),
     PurePosixPath("GATES.md"),

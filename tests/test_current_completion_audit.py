@@ -4,7 +4,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from scripts.generate_current_completion_audit import OUTPUT_PATHS, load_state, render_outputs, update_outputs
+from scripts.generate_current_completion_audit import (
+    OUTPUT_PATHS,
+    load_state,
+    render_gates,
+    render_outputs,
+    update_outputs,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,6 +63,11 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["signed_tuple_present"] is tuple_exists
     assert state["signed_tuple_valid"] is (tuple_exists and state["signed_tuple_error"] is None)
     assert state["signed_tuple_owner_review_complete"] is state["signed_tuple_valid"]
+    attestation_exists = (ROOT / state["promotion_attestation_path"]).is_file()
+    assert state["promotion_attestation_present"] is attestation_exists
+    assert state["promotion_attestation_valid"] is (
+        attestation_exists and state["promotion_attestation_error"] is None
+    )
     assert state["copilot"]["linux_certification"]["status"] == "pass_model_off_native_linux_matrix"
     assert state["copilot"]["linux_certification"]["production_enabled"] is False
     assert state["a1_agent_version"] == "0.1.1"
@@ -120,10 +131,18 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
         "SIGNED CANDIDATE / PRODUCTION HOLD" if state["signed_tuple_valid"] else "HOLD"
     )
     if state["signed_tuple_valid"]:
-        assert state["current_holds"] == [
+        expected_holds = [
             "native Linux production-site backup/restore certification remains required",
             "customer-bound optional connector, provider, and channel certifications remain required",
         ]
+        if not state["promotion_attestation_valid"]:
+            expected_holds.insert(
+                0,
+                "the detached exact-candidate promotion attestation is stale"
+                if state["promotion_attestation_present"]
+                else "the detached exact-candidate promotion attestation is absent",
+            )
+        assert state["current_holds"] == expected_holds
 
 
 def test_generated_completion_surfaces_are_in_sync():
@@ -187,6 +206,11 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     if state["signed_tuple_valid"]:
         assert "signed successor candidate" in joined
         assert "needs its own clean promotion run and signed tuple" not in joined
+        if state["promotion_attestation_valid"]:
+            assert "PASS / EXACT CANDIDATE ATTESTED" in joined
+            assert "Production approval remains false" in joined
+        else:
+            assert "promotion attestation remains a promotion-time gate" in joined
     elif state["signed_tuple_present"]:
         assert "HOLD / STALE" in joined
 
@@ -196,3 +220,39 @@ def test_generated_surfaces_do_not_embed_customer_specific_pilot_details():
 
     for forbidden in ("Armosphera", "OrganicFruits", "Spayka", "B8030260210"):
         assert forbidden not in joined
+
+
+def test_gate_surface_reports_exact_detached_promotion_attestation() -> None:
+    state = load_state(ROOT)
+    state["signed_tuple_valid"] = True
+    state["promotion_attestation_present"] = True
+    state["promotion_attestation_valid"] = True
+    state["promotion_attestation"] = {
+        "bundle_sha256": "b" * 64,
+        "tuple_sha256": "a" * 64,
+        "verification": {
+            "default_install": {"module_count": 129, "post_tests": 13, "status": "PASS"},
+            "default_upgrade": {"module_count": 0, "post_tests": 91, "status": "PASS"},
+            "full_pytest_passed": 973,
+            "governance": "PASS",
+            "make_test": "PASS",
+            "optional_install": {"module_count": 158, "post_tests": 15, "status": "PASS"},
+            "optional_upgrade": {"module_count": 0, "post_tests": 106, "status": "PASS"},
+            "pre_commit": "PASS",
+            "restore": {"module_count": 129, "post_tests": 91, "status": "PASS"},
+            "translation": {
+                "entry_count": 32025,
+                "graph_sha256": "c" * 64,
+                "module_count": 129,
+                "status": "PASS",
+            },
+        },
+    }
+
+    gates = render_gates(state)
+    assert "PASS / EXACT CANDIDATE ATTESTED" in gates
+    assert "973 host tests" in gates
+    assert "13/15 default/optional install tests" in gates
+    assert "91/106 upgrade tests" in gates
+    assert "91 restore tests" in gates
+    assert "Production approval remains false" in gates
