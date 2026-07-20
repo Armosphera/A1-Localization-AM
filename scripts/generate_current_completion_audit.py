@@ -715,6 +715,7 @@ def load_state(root: Path) -> dict[str, Any]:
         onprem_profile
         == {
             "status": "pass_digest_pinned_hardened_onprem_profile",
+            "profile_version": onprem_result["profile"],
             "compose": "packaging/onprem/docker-compose.onprem.yml",
             "lock": "packaging/onprem/lock.json",
             "lock_sha256": onprem_result["lock_sha256"],

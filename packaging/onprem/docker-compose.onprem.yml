@@ -38,6 +38,7 @@ x-odoo-service: &a1-odoo-service
     - ../../addons_oca:/mnt/extra-addons/oca:ro
     - ../../vendor/python:/opt/a1/vendor/python:ro
     - ../odoo_install_test/install-full-suite.sh:/opt/a1/install-full-suite.sh:ro
+    - ./preflight_runtime_mounts.py:/opt/a1/preflight-runtime-mounts.py:ro
     - ./render_odoo_config.py:/opt/a1/render-odoo-config.py:ro
     - ./start-odoo.sh:/opt/a1/start-odoo.sh:ro
     - odoo_filestore:/var/lib/odoo

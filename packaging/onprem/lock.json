@@ -1,5 +1,5 @@
 {
-  "deployment_profile_version": "1.0",
+  "deployment_profile_version": "1.1",
   "expected_host_os": "linux",
   "images": {
     "odoo": "odoo:19@sha256:f54272f31d5f77e4146b887efb3761c98480317daf687e4b4b5e76ed8bcc08c5",
@@ -20,15 +20,16 @@
     "private_backend_network": true
   },
   "support_files": {
-    "compose_sha256": "328c94a46c7580cacedf0e1d58e42deeb4ac1716e1aaa7dcda621fd20b56894a",
+    "compose_sha256": "788f603791f58f8f38f89b905ca622a7c5c61cd865066f0deff46b6933b364b7",
     "config_renderer_sha256": "9e656d5293cf604c66ab0d96ef75f82527dc43a4315081c6f78ba0a99c5f26ce",
     "egress_firewall_sha256": "6f3b6e6da6639a597c3c0ce746984d7ba3182feaa14b23a495443c953126106f",
     "environment_example_sha256": "f26ff9efad5d1dcefa3b569d38a8359104e2358df0aad9f760b635feefa646a9",
     "install_script_sha256": "9006a9511e8cda2a4a100066b02f8a6634a30b3b6a08d3e7f73272430cf35613",
     "nginx_site_sha256": "080f42cf2493db20795480ea6edcf1daf1664e984d0314cf24b937bee8a7d9d5",
-    "readme_sha256": "fe2f7e9005d1b5cc92f43d7588dbb97b09214b3922d01c41e49e8b988983f072",
-    "startup_sha256": "6c21f39c294f335814b58e0f2e4a86184e6660cfb596a9fb3b07814ff00f9e20",
-    "validator_sha256": "e47fc5742cce514b4e82a4deacc843c0e79a9b38ed1be713077097a9e3e92140"
+    "readme_sha256": "cef8da81022bf6c3d78c25e31eeeca5f261857fe5b6ca0b2df81a95d71a85f52",
+    "runtime_mount_preflight_sha256": "022f7d1306994540cbb3903adda1c97317ef6d818d93e8c96121a2b9824b8edd",
+    "startup_sha256": "9f6f53bc09f5c9c5b358fabaf67dab11775f34d28e6d72e60351d0560d71cc3a",
+    "validator_sha256": "59067500735f2afec3d64311f5c42eba98aeeab361b9a815beb9fb5f9eec43e8"
   },
   "supported_platforms": [
     "linux/amd64",

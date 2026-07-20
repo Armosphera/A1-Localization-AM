@@ -110,6 +110,7 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["linux_release"]["certification"]["production_operator_required_inputs"] == ["backup_dir"]
     assert state["linux_release"]["certification"]["value_free_paths_derived_from_manifest_hash"] is True
     assert state["onprem_profile"]["status"] == "pass_digest_pinned_hardened_onprem_profile"
+    assert state["onprem_profile"]["profile_version"] == "1.1"
     assert state["onprem_profile"]["database_host_port_published"] is False
     assert state["onprem_profile"]["odoo_loopback_only"] is True
     assert state["onprem_profile"]["host_egress_firewall_required"] is True

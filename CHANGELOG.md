@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Fixed the hardened Odoo 19 on-prem launcher to override the official image's
+  pre-set `ODOO_RC` before Odoo performs its early configuration load. Both
+  initializer and server now preflight every mounted addon/vendor tree and bind
+  the owner-only tmpfs configuration instead of silently retaining the image's
+  default local database and addon paths when extraction modes are unreadable;
+  the deployment validator and regression tests fail closed on that fallback.
 - Stabilized distribution validation evidence across detached attestation
   issuance. The bundle still runs the complete product-identity validator, but
   omits its workspace-wide `scanned_files` diagnostic from the embedded

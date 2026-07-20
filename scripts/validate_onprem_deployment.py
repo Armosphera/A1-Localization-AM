@@ -30,6 +30,7 @@ SUPPORT_FILES = {
     "environment_example_sha256": Path("packaging/onprem/.env.example"),
     "install_script_sha256": Path("packaging/odoo_install_test/install-full-suite.sh"),
     "nginx_site_sha256": Path("packaging/onprem/nginx-site.conf"),
+    "runtime_mount_preflight_sha256": Path("packaging/onprem/preflight_runtime_mounts.py"),
     "readme_sha256": Path("packaging/onprem/README.md"),
     "startup_sha256": Path("packaging/onprem/start-odoo.sh"),
     "validator_sha256": Path("scripts/validate_onprem_deployment.py"),
@@ -113,7 +114,7 @@ def _images(root: Path) -> dict[str, str]:
 def build_lock(root: Path = ROOT) -> dict[str, Any]:
     root = root.resolve()
     return {
-        "deployment_profile_version": "1.0",
+        "deployment_profile_version": "1.1",
         "expected_host_os": "linux",
         "images": _images(root),
         "product": PRODUCT,
@@ -198,6 +199,10 @@ def validate_compose(path: Path, *, images: dict[str, str]) -> None:
         _require(isinstance(volumes, list), f"{name} volume contract is missing")
         for source in ("../../addons_a1", "../../addons_oca", "../../vendor/python"):
             _require(any(isinstance(item, str) and item.startswith(f"{source}:") and item.endswith(":ro") for item in volumes), f"{name} source mount is not read-only: {source}")
+        _require(
+            "./preflight_runtime_mounts.py:/opt/a1/preflight-runtime-mounts.py:ro" in volumes,
+            f"{name} runtime mount preflight is missing",
+        )
         environment = _environment(service, name=name)
         _require(environment.get("PASSWORD_FILE") == "/run/secrets/postgres_password", f"{name} must use the PostgreSQL secret file")
         _require("PASSWORD" not in environment and "ADMIN_PASSWD" not in environment, f"{name} contains a literal credential environment variable")
@@ -226,7 +231,12 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
     _require("ssl_protocols TLSv1.2 TLSv1.3;" in nginx, "Nginx TLS protocol floor is invalid")
     _require("^/web/database" in nginx and "return 404;" in nginx, "Odoo database manager is not blocked")
     startup = _stable_regular_bytes(root / "packaging/onprem/start-odoo.sh").decode("utf-8")
-    _require("/run/a1/odoo.conf" in startup and "exec /entrypoint.sh odoo" in startup, "Odoo startup contract is invalid")
+    _require(
+        "python3 /opt/a1/preflight-runtime-mounts.py" in startup
+        and "export ODOO_RC=/run/a1/odoo.conf" in startup
+        and "exec /entrypoint.sh odoo" in startup,
+        "Odoo startup contract does not preserve the rendered ODOO_RC",
+    )
     installer = _stable_regular_bytes(root / "packaging/odoo_install_test/install-full-suite.sh").decode("utf-8")
     _require("${A1_ODOO_CONFIG:-/etc/odoo/odoo.conf}" in installer and "${A1_DATABASE:-a1_install_test}" in installer, "installer does not honor the on-premise target")
     firewall = _stable_regular_bytes(root / "packaging/onprem/apply-egress-firewall.sh").decode("utf-8")

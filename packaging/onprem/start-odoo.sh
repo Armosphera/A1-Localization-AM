@@ -2,7 +2,9 @@
 set -eu
 umask 077
 
+python3 /opt/a1/preflight-runtime-mounts.py
 python3 /opt/a1/render-odoo-config.py
+export ODOO_RC=/run/a1/odoo.conf
 
 case "${A1_ODOO_MODE:-serve}" in
     initialize)

@@ -8,6 +8,7 @@ This profile is the production deployment baseline for **A1 Suite, built on Odoo
 - PostgreSQL has no published host port; PostgreSQL and the initializer stay on an internal-only backend network.
 - The long-running Odoo service also joins a loopback-bound frontend so the host Nginx/TLS proxy can reach it. A fail-closed `DOCKER-USER` rule permits established replies and rejects new outbound connections from that bridge.
 - Database and Odoo master credentials enter only through Docker secret files. The host files are readable only by root and a dedicated, non-login secret-reader group; the credential-bearing Odoo configuration exists only in container tmpfs with mode `0600`.
+- Startup validates every mounted addon and vendor path as the unprivileged Odoo user, then explicitly overrides the official image's `ODOO_RC` with the rendered tmpfs configuration before Odoo imports its configuration module. This is required because an inaccessible addon directory can make Odoo 19 abandon later file options and silently fall back to its local database defaults.
 - Containers use read-only root filesystems, bounded resources, dropped Odoo capabilities, `no-new-privileges`, log rotation, and persistent named volumes only for PostgreSQL and the Odoo filestore.
 - Armsoft, bank, Telegram, WhatsApp, mail, Copilot, MCP, and other outbound integrations are absent from this profile. Add them only through their separately certified customer profiles.
 
@@ -60,6 +61,8 @@ docker compose \
 ```
 
 The initializer installs the exact versioned graph and runs the A1 installation invariants before the long-running service starts. `create odoo` creates the fixed frontend bridge without starting Odoo, allowing the host firewall to fail closed before `start odoo`. It is idempotent for the same locked graph; upgrades still require the normal clone-upgrade, backup, and rollback gates.
+
+Extract the signed archive with modes that remain readable by uid 100 inside the container. The runtime mount preflight refuses inaccessible directories, unreadable files, symlinks, empty roots, and unbounded trees before Odoo starts. The initializer log must report the rendered path and the expected database host, not `default@default:default`; treat that fallback identity as a deployment failure even when the renderer itself reported PASS.
 
 Reapply the firewall command after host or Docker restart before starting Odoo. Production startup is a HOLD if the two `DOCKER-USER` rules do not validate. Docker Desktop can exercise the container profile locally, but its hidden Linux VM does not satisfy this native-host firewall or release-certification gate.
 
