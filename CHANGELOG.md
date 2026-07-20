@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Detached generated status surfaces are now excluded from source distribution
+  archives as well as from the signed source identity. This removes the
+  attestation/archive hash cycle: issuing a promotion attestation may update
+  `GATES.md`, `PARITY.md`, the current completion audit, and the handoff without
+  changing the candidate archive. A byte-identity regression covers all five
+  detached paths, including the attestation itself.
 - Made signed-source selection reproducible when runtime logs exist locally.
   Release walkers now exclude every `.log` except the tracked v0.9 parser
   fixture, whose exact bytes are committed and explicitly unignored. This

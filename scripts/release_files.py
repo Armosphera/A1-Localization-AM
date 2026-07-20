@@ -54,6 +54,10 @@ EXCLUDE_PREFIXES = {
     PurePosixPath("i18n/.work"),
 }
 EXCLUDE_PATHS = {
+    PurePosixPath("GATES.md"),
+    PurePosixPath("PARITY.md"),
+    PurePosixPath("docs/CURRENT_COMPLETION_AUDIT.md"),
+    PurePosixPath("docs/HANDOFF.md"),
     PurePosixPath("release/a1-suite-promotion-attestation.json"),
 }
 

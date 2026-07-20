@@ -132,6 +132,10 @@ def _candidate_bundle(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str
         "i18n/.work/catalog.po",
         "runtime/candidate-build.log",
         "RELEASE_MANIFEST.json",
+        "GATES.md",
+        "PARITY.md",
+        "docs/CURRENT_COMPLETION_AUDIT.md",
+        "docs/HANDOFF.md",
         "release/a1-suite-promotion-attestation.json",
         "data/release/rc1_runtime_evidence_intake_run-001.json",
     ],
@@ -171,6 +175,42 @@ def test_candidate_bundle_is_reproducible_and_records_holds(tmp_path: Path, monk
     assert result["holds"] == [{"code": "armenian_h2_pending", "detail": "pending_decisions=1"}]
     with pytest.raises(validator.DistributionValidationError, match="not production-release-ready"):
         validator.validate(first, require_production_ready=True)
+
+
+def test_detached_status_surfaces_cannot_change_bundle_bytes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _fixture_root(tmp_path)
+    detached = (
+        "GATES.md",
+        "PARITY.md",
+        "docs/CURRENT_COMPLETION_AUDIT.md",
+        "docs/HANDOFF.md",
+        "release/a1-suite-promotion-attestation.json",
+    )
+    for relative in detached:
+        path = root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("before\n", encoding="utf-8")
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1700000000")
+    monkeypatch.setattr(
+        builder,
+        "_production_holds",
+        lambda _root, _policy: ([{"code": "open_gate", "detail": "candidate"}], {}),
+    )
+    monkeypatch.setattr(builder, "_generate_sbom", lambda _root, _version, _temp: _sbom())
+
+    first = tmp_path / "before-status.zip"
+    builder.build_bundle(root, first, candidate=True, epoch=1700000000)
+    for relative in detached:
+        (root / relative).write_text("after\n", encoding="utf-8")
+    second = tmp_path / "after-status.zip"
+    builder.build_bundle(root, second, candidate=True, epoch=1700000000)
+
+    assert hashlib.sha256(first.read_bytes()).hexdigest() == hashlib.sha256(second.read_bytes()).hexdigest()
+    with zipfile.ZipFile(second) as archive:
+        names = set(archive.namelist())
+    assert not any(any(name.endswith(f"/source/{relative}") for name in names) for relative in detached)
 
 
 def test_bundle_normalizes_source_modes_for_unprivileged_linux_runtime(

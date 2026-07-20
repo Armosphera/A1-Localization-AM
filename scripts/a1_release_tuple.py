@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
-from release_files import iter_release_files, sha256_file  # noqa: E402
+from release_files import EXCLUDE_PATHS, iter_release_files, sha256_file  # noqa: E402
 
 PRODUCT = "A1 Suite, built on Odoo Community 19"
 TUPLE_PATH = Path("release/a1-suite-release-tuple.json")
@@ -34,11 +34,7 @@ SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
 REVISION_RE = re.compile(r"[0-9a-f]{40}\Z")
 SOURCE_EXCLUSIONS = {
     PurePosixPath(TUPLE_PATH.as_posix()),
-    PurePosixPath("release/a1-suite-promotion-attestation.json"),
-    PurePosixPath("docs/CURRENT_COMPLETION_AUDIT.md"),
-    PurePosixPath("docs/HANDOFF.md"),
-    PurePosixPath("GATES.md"),
-    PurePosixPath("PARITY.md"),
+    *EXCLUDE_PATHS,
 }
 REQUIRED_HOLDS = (
     "native_linux_production_site_backup_restore_certification",
