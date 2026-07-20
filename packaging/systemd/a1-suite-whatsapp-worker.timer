@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the A1 Suite WhatsApp worker every minute
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=1s
+Persistent=false
+Unit=a1-suite-whatsapp-worker.service
+
+# Deliberately no [Install] section. Install it only after production activation.

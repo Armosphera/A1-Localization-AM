@@ -1,0 +1,111 @@
+# WhatsApp Cloud API onboarding
+
+## Release position
+
+The WhatsApp bridge is a separately activated optional component. The tracked
+tree contains no Meta credential, customer sender, signed activation, public
+listener, or enabled timer. Installing these files does not activate a channel.
+
+The implementation is pinned to Meta Graph API `v25.0`. A customer using a
+different or later API version must pass a new contract and simulator test; the
+bridge must never silently choose a nearest version.
+
+## Required evidence
+
+Create a private customer packet containing:
+
+- exact Meta Business Portfolio, WhatsApp Business Account ID, business phone
+  number ID, approved display number, app ID, and Graph API version;
+- approved WhatsApp Business registration evidence;
+- sender allowlist mapping each `wa_id` to one existing A1 actor, company, role,
+  and locale;
+- privacy notice, lawful purpose, retention period from 1 through 30 days,
+  deletion owner, and incident contact;
+- native-Linux service, TLS, reverse-proxy UID, Unix-socket permissions, backup,
+  restore, and outbound-egress evidence;
+- exact A1 release tuple and owner activation decision.
+
+The access token, app secret, and verification token are secrets. Record only
+their custody and non-secret hashes in evidence. Never paste their values into
+Odoo, Git, shell history, an issue, a message, or an activation receipt.
+
+## Two-stage activation
+
+### 1. Registration only
+
+1. Install the bridge under `/opt/a1-suite/whatsapp` and create the dedicated
+   `a1-whatsapp` service account.
+2. Put the exact customer registry in
+   `/etc/a1-suite/whatsapp/identity-registry.json`; set owner/root ownership and
+   mode `0600` or root-owned group-readable `0640`.
+3. Put the random verification token in a separate mode-`0600`/`0640` file.
+4. Bind the exact registry hash, contract hash, component version, customer,
+   WABA, phone ID, and Nginx worker UID into an Ed25519 registration receipt.
+   Its only evidence field is `owner_registration_authorization_sha256`.
+5. Run `a1-whatsapp-bridge check --scope registration ...`.
+6. Start `a1-suite-whatsapp-registration.service` manually and load the
+   reviewed TLS Nginx virtual host.
+7. Enter the HTTPS callback ending in `/whatsapp/webhook` and the verification
+   token in Meta. The service answers only the GET challenge; POST returns 503.
+8. Stop the registration unit after Meta confirms the callback.
+
+### 2. Production message receipt
+
+1. Complete all six production evidence items listed in
+   `data/governance/whatsapp_cloud_api_contract_v1.json`.
+2. Store the Meta app secret and access token in separate private files. Use a
+   dedicated least-privilege system-user access token and the minimum WhatsApp
+   permissions required by the reviewed Meta application.
+3. Issue a new production receipt with status `APPROVED_PRODUCTION`. A
+   registration receipt cannot start the webhook receiver or worker.
+4. Run `a1-whatsapp-bridge check --scope production ...` and the native-Linux
+   acceptance suite.
+5. Restrict outbound HTTPS at the host firewall or approved egress proxy to the
+   reviewed Meta Graph API route. The webhook service itself remains
+   `IPAddressDeny=any` and AF_UNIX-only.
+6. Grant the reviewed Nginx worker account access to the `a1-whatsapp` runtime
+   group (or an equivalent explicit ACL), restart Nginx, and verify that only
+   that worker UID can connect to `/run/a1-suite-whatsapp/webhook.sock`. Bind
+   the same numeric UID in the signed activation receipt.
+7. Start `a1-suite-whatsapp-webhook.service`, send one allowlisted test message,
+   then invoke `a1-suite-whatsapp-worker.service` once manually.
+8. Verify the immutable receipt, model-off A1 Agent result, outbound message,
+   delivery status, retention purge, restart recovery, and backup/restore.
+9. Only then install the worker timer as an explicit customer activation step.
+
+## Sender registry
+
+The registry schema is illustrated by
+`services/a1_whatsapp_bridge/identity-registry.example.json`. The tracked
+example is disabled and contains no customer identity. Production rules:
+
+- one `wa_id` may appear exactly once;
+- `actor_id` and `company_id` must already exist and belong together in A1;
+- `owner` is granted only after owner review; all others are `viewer`;
+- removing, disabling, or changing any sender requires a newly signed activation
+  because the activation binds the complete registry hash;
+- a service restart is required after a reviewed registry replacement.
+
+## Operations and incidents
+
+- `status` prints table counts only; it emits no sender, prompt, response, token,
+  or provider message ID.
+- A 429 response is retried with bounded delay, at most five times, without
+  replanning the A1 Agent answer.
+- `delivery_unknown` is a stop state. Reconcile in Meta before an owner chooses
+  whether a new, separately audited message is appropriate.
+- A conflicting replay, changed registry, invalid signature, wrong WABA/phone,
+  wrong Unix peer, expired receipt, unavailable raw payload, or model-backed
+  response fails closed.
+- Rotate a compromised token in Meta first, stop both bridge units, replace the
+  private secret file, review audit hashes and delivery state, issue new
+  activation evidence when bound facts changed, and then repeat production UAT.
+
+## Provider references
+
+- Meta send-message contract:
+  <https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages>
+- Meta webhook components:
+  <https://developers.facebook.com/docs/whatsapp/cloud-api/webhooks/components>
+- Meta sample repository used only to verify public protocol names (no source
+  copied): <https://github.com/fbsamples/whatsapp-api-examples>

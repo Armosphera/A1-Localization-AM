@@ -1,0 +1,63 @@
+component: a1_whatsapp_bridge
+component_version: 0.1.0
+product: A1 Suite, built on Odoo Community 19
+status: development_candidate_provider_disabled
+
+contract:
+  path: data/governance/whatsapp_cloud_api_contract_v1.json
+  sha256: b0e4493bd422970965c2cc0f7c19a9247fcec90db57ee7afe3bdaea51169b4c7
+  graph_api_version: v25.0
+  provider: Meta WhatsApp Cloud API
+
+implemented_controls:
+  - raw_body_hmac_sha256_before_parse
+  - duplicate_key_and_nonfinite_json_rejection
+  - exact_waba_phone_contact_and_sender_identity
+  - customer_scoped_mode_0600_inbox
+  - immutable_hash_evidence_and_hash_chained_audit
+  - hashed_sender_recipient_evidence
+  - retention_deletion_without_evidence_rewrite
+  - sqlite_secure_delete
+  - replay_idempotency_and_conflicting_duplicate_rejection
+  - separate_model_off_agent_worker
+  - explicit_rate_limit_retry_only
+  - no_automatic_retry_after_uncertain_delivery
+  - monotonic_signed_delivery_status_trace
+  - pinned_graph_api_v25_text_sender
+  - linux_reverse_proxy_peer_uid_enforcement
+  - ed25519_customer_activation_receipt
+
+runtime:
+  public_tcp_listener: false
+  webhook_transport: local_unix_socket
+  database_publicly_exposed: false
+  agent_gateway_transport: local_unix_socket
+  model_required: false
+  provider_enabled: false
+  registration_enabled: false
+  production_enabled: false
+
+activation_gates:
+  all_currently_satisfied: false
+  registration_scope:
+    - exact_customer_waba_and_phone_id
+    - owner_registration_authorization
+    - trusted_reverse_proxy_uid
+    - mode_0600_verify_token
+  production_scope:
+    - whatsapp_business_registration
+    - reviewed_sender_allowlist
+    - approved_privacy_and_retention_policy
+    - native_linux_runtime_certification
+    - exact_release_tuple
+    - owner_activation
+    - mode_0600_app_secret_and_access_token
+    - tls_reverse_proxy_and_bounded_egress
+
+release_boundary:
+  included_in_default_odoo_graph: false
+  production_approved: false
+  provider_credentials_present: false
+  customer_identity_registry_present: false
+  signed_activation_present: false
+  real_messages_processed: false

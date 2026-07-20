@@ -27,6 +27,7 @@ python3 scripts/exact_translation_graph.py validate --root . --allow-incomplete
 python3 scripts/apply_translation_h2_receipt.py check
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_arlis_coa_full_candidate.py tests/test_coa_upgrade_migration.py tests/test_promote_arlis_coa.py
 python3 scripts/validate_copilot_linux.py
+python3 scripts/validate_whatsapp_bridge.py
 python3 scripts/sync_a1_hy_catalogs.py
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_current_completion_audit.py tests/test_product_identity.py tests/test_validate_translations.py
 make test
@@ -40,5 +41,6 @@ Run disposable Odoo clean-install and clone-upgrade gates only when preparing an
 - Full 961-row ARLIS COA finance review, including 11 exact source-anomaly dispositions and signed seed promotion.
 - Customer-bound native Linux/ODBC evidence and signed tuples for Armsoft mirror and voice STT; the generic value-free Armsoft matrix already passes both supported architectures.
 - Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.
-- Ameriabank agreement/sandbox controls and Telegram/WhatsApp registration/activation evidence.
+- Ameriabank agreement and sandbox controls; Telegram bot/customer activation evidence.
+- WhatsApp Business registration, sender/privacy review, native Linux and egress evidence, exact release tuple, private credentials, and customer-bound Ed25519 production activation.
 - Community copilot production corpus, legal-answer evaluation, customer policy, and signed provider tuple; the generic model-off Linux matrix already passes both architectures.

@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+"""Repository entrypoint for the A1 Suite WhatsApp bridge."""
+
+from a1_whatsapp_bridge.cli import main
+
+raise SystemExit(main())

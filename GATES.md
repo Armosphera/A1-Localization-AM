@@ -15,7 +15,8 @@
 | Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |
 | Armsoft online API / hybrid | **ACTIVATION HOLD** | Signed raw reconstruction and fail-closed staging exist; certify exact journal/line linkage, customer entitlement, mirror reconciliation, scheduler/runtime, H5/rights, and signed activation. No silent fallback. |
 | Ameriabank live feed | **ONBOARDING HOLD** | Bank agreement, exact API/sandbox, IP allowlist, tie-out, and secret store. |
-| Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |
+| Telegram | **CUSTOMER ACTIVATION HOLD** | Bot registration, private token custody, sender registry, privacy/retention, sidecar certification, and owner approval per customer. |
+| WhatsApp | **PROVIDER DISABLED / CUSTOMER ACTIVATION HOLD** | Exact WABA/phone registration, reviewed sender registry, privacy/retention, TLS/Unix peer, native Linux runtime, egress, release tuple, secrets, and customer-bound Ed25519 production receipt. |
 | Community Copilot / legal RAG | **OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix passes; production corpus, evaluations, H2, customer policy, and signed provider tuple remain required. |
 | Armenian voice STT | **HOLD** | `hold_native_linux_and_a1_armenian_benchmark`. |
 | Expanded successor release | **HOLD** | A new owner promotion decision may occur only after every applicable gate passes. |

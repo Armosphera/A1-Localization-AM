@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "product": "A1 Suite, built on Odoo Community 19",
+  "component": "a1_whatsapp_bridge",
+  "component_version": "0.1.0",
+  "status": "development_candidate_provider_disabled",
+  "provider": "Meta WhatsApp Cloud API",
+  "provider_api": {
+    "graph_api_origin": "https://graph.facebook.com",
+    "graph_api_version": "v25.0",
+    "send_method": "POST",
+    "send_path": "/{phone_number_id}/messages",
+    "webhook_object": "whatsapp_business_account",
+    "webhook_field": "messages",
+    "webhook_signature_header": "X-Hub-Signature-256",
+    "webhook_signature_algorithm": "HMAC-SHA256",
+    "verification_query_fields": [
+      "hub.mode",
+      "hub.verify_token",
+      "hub.challenge"
+    ],
+    "official_sources": [
+      "https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages",
+      "https://developers.facebook.com/docs/whatsapp/cloud-api/webhooks/components",
+      "https://github.com/fbsamples/whatsapp-api-examples"
+    ],
+    "version_policy": "Only v25.0 is admitted by this contract. Any later Graph API version requires a new contract, simulator evidence, compatibility tests, and separately signed customer activation."
+  },
+  "inbound_contract": {
+    "transport": "TLS reverse proxy to local AF_UNIX socket",
+    "exact_path": "/whatsapp/webhook",
+    "maximum_request_bytes": 262144,
+    "maximum_entries": 20,
+    "maximum_changes": 40,
+    "maximum_messages": 100,
+    "maximum_statuses": 200,
+    "accepted_message_types": [
+      "text"
+    ],
+    "maximum_text_characters": 4096,
+    "raw_body_signature_verified_before_json_parse": true,
+    "duplicate_json_keys_rejected": true,
+    "exact_business_account_and_phone_binding": true,
+    "exact_sender_registry_binding": true,
+    "message_id_deduplication": true,
+    "conflicting_duplicate_rejected": true
+  },
+  "persistence_contract": {
+    "database": "customer-scoped local SQLite",
+    "database_mode": "0600",
+    "immutable_evidence": true,
+    "hash_chained_audit": true,
+    "raw_payload_retention_days_minimum": 1,
+    "raw_payload_retention_days_maximum": 30,
+    "retained_payloads_updateable": false,
+    "retained_payloads_deletable_on_expiry": true,
+    "plaintext_not_written_to_audit": true,
+    "sender_and_recipient_plaintext_excluded_from_immutable_evidence": true,
+    "sqlite_secure_delete_required": true
+  },
+  "agent_contract": {
+    "engine": "services/a1_agent",
+    "gateway_transport": "AF_UNIX",
+    "channel": "whatsapp",
+    "identity_source": "signed customer sender registry",
+    "model_required": false,
+    "model_use_permitted": false,
+    "inline_webhook_agent_execution": false,
+    "owner_capabilities_require_owner_registry_role": true
+  },
+  "outbound_contract": {
+    "message_type": "text",
+    "recipient_type": "individual",
+    "maximum_text_characters": 4096,
+    "redirects_followed": false,
+    "provider_response_maximum_bytes": 131072,
+    "rate_limit_retry_maximum": 5,
+    "network_or_server_uncertainty_retried": false,
+    "uncertain_delivery_state": "delivery_unknown",
+    "signed_delivery_statuses_preserved_and_applied_monotonically": true
+  },
+  "activation_contract": {
+    "signature_algorithm": "Ed25519",
+    "registration_scope_allows_get_challenge_only": true,
+    "production_scope_required_for_webhook_post": true,
+    "production_scope_required_for_worker": true,
+    "exact_registry_hash_required": true,
+    "exact_contract_hash_required": true,
+    "exact_bridge_version_required": true,
+    "reverse_proxy_peer_uid_required": true,
+    "required_production_evidence": [
+      "native_linux_runtime_sha256",
+      "owner_activation_sha256",
+      "privacy_retention_review_sha256",
+      "release_tuple_sha256",
+      "sender_allowlist_review_sha256",
+      "whatsapp_business_registration_sha256"
+    ]
+  },
+  "default_posture": {
+    "provider_enabled": false,
+    "public_listener_in_product_graph": false,
+    "credential_present_in_repository": false,
+    "customer_sender_present_in_repository": false,
+    "production_activation_present_in_repository": false
+  }
+}

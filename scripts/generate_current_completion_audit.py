@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -76,8 +77,14 @@ def load_state(root: Path) -> dict[str, Any]:
     pins = _read_yaml(root, "addons_oca/pins.yml")
     armsoft = _read_yaml(root, "release/armsoft_mirror_development.yml")
     copilot = _read_yaml(root, "release/copilot_gateway_development.yml")
+    whatsapp = _read_yaml(root, "release/whatsapp_bridge_development.yml")
+    whatsapp_contract_path = root / "data/governance/whatsapp_cloud_api_contract_v1.json"
+    whatsapp_contract = _read_json(root, "data/governance/whatsapp_cloud_api_contract_v1.json")
+    whatsapp_contract_sha256 = hashlib.sha256(whatsapp_contract_path.read_bytes()).hexdigest()
     a1_agent_version = (root / "services/a1_agent/VERSION").read_text(encoding="ascii").strip()
     _require(a1_agent_version == "0.1.1", "A1 operational-agent version is not the reviewed release candidate")
+    whatsapp_version = (root / "services/a1_whatsapp_bridge/VERSION").read_text(encoding="ascii").strip()
+    _require(whatsapp_version == "0.1.0", "WhatsApp bridge version is not the reviewed development candidate")
 
     version_path = root / "VERSION"
     _require(version_path.is_file(), "VERSION is missing")
@@ -285,6 +292,27 @@ def load_state(root: Path) -> dict[str, Any]:
         and copilot.get("activation_gates", {}).get("all_currently_satisfied") is False,
         "Copilot Linux development evidence is incomplete or over-claimed",
     )
+    whatsapp_runtime = whatsapp.get("runtime", {})
+    whatsapp_boundary = whatsapp.get("release_boundary", {})
+    _require(
+        whatsapp.get("component") == "a1_whatsapp_bridge"
+        and whatsapp.get("component_version") == whatsapp_version
+        and whatsapp.get("status") == "development_candidate_provider_disabled"
+        and whatsapp.get("contract", {}).get("sha256") == whatsapp_contract_sha256
+        and whatsapp.get("contract", {}).get("graph_api_version") == "v25.0"
+        and whatsapp_contract.get("component_version") == whatsapp_version
+        and whatsapp_contract.get("default_posture", {}).get("provider_enabled") is False
+        and whatsapp_runtime.get("public_tcp_listener") is False
+        and whatsapp_runtime.get("webhook_transport") == "local_unix_socket"
+        and whatsapp_runtime.get("model_required") is False
+        and whatsapp_runtime.get("provider_enabled") is False
+        and whatsapp_runtime.get("production_enabled") is False
+        and whatsapp.get("activation_gates", {}).get("all_currently_satisfied") is False
+        and whatsapp_boundary.get("included_in_default_odoo_graph") is False
+        and whatsapp_boundary.get("production_approved") is False
+        and whatsapp_boundary.get("signed_activation_present") is False,
+        "WhatsApp development evidence is incomplete or over-claimed",
+    )
 
     provider_chain = voice.get("provider_chain")
     profiles = voice.get("model_profiles")
@@ -370,6 +398,9 @@ def load_state(root: Path) -> dict[str, Any]:
         "translation_h2_complete": translation_h2_complete,
         "version": version,
         "voice": voice,
+        "whatsapp": whatsapp,
+        "whatsapp_contract": whatsapp_contract,
+        "whatsapp_version": whatsapp_version,
     }
 
 
@@ -486,10 +517,16 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
             "`services/a1_agent`, `docs/agents/A1_AGENT_POLICY.md`",
         ),
         (
-            "Telegram and WhatsApp copilot channels",
-            "PREPARED, DISABLED",
-            "Per-customer registration, sender allowlists, privacy/retention approval, bridge peer identity, and owner activation are required.",
-            "`services/a1_copilot_gateway/README.md`",
+            "Telegram copilot and multilingual voice channel",
+            "IMPLEMENTED / CUSTOMER ACTIVATION HOLD",
+            "The DM-only long-poll bridge binds every chat to an existing A1 actor, company, and role, calls the deterministic model-off agent, opens no listener, and keeps bot registration, token custody, sender allowlisting, privacy/retention review, sidecar models, and owner activation customer-specific.",
+            "`services/a1_telegram_bridge`, `services/a1_dictation`, `services/a1_tts`, `services/a1_stt_guard`",
+        ),
+        (
+            "WhatsApp Cloud API copilot channel",
+            "IMPLEMENTED DEVELOPMENT CANDIDATE / PROVIDER DISABLED",
+            f"Version `{state['whatsapp_version']}` verifies the raw HMAC before strict parsing, binds the exact WABA, phone, sender registry, A1 actor/company/role, preserves immutable evidence with bounded payload retention, runs the A1 Agent model-off in a separate worker, and never retries uncertain delivery. Meta Graph API `v25.0` is exact-pinned. No credential, customer registry, signed activation, public listener, provider call, or production enablement exists in the tracked tree; registration and production each require their own customer-bound Ed25519 receipt.",
+            "`services/a1_whatsapp_bridge`, `release/whatsapp_bridge_development.yml`, `docs/runbooks/whatsapp_cloud_api_onboarding.md`",
         ),
         (
             "Armenian voice STT",
@@ -637,6 +674,8 @@ def render_parity(state: dict[str, Any]) -> str:
             "| Budgeting and cash flow | A1 default modules over the reconciled external-finance ledger. |",
             "| Documents and sign-off | Controlled documents and authenticated internal acknowledgement, not qualified e-signature parity. |",
             "| AI copilot and legal RAG | Optional Community-native implementation; no Enterprise source or imitation code. |",
+            "| Telegram channel | Implemented DM-only model-off bridge with local multilingual voice sidecars; activation remains customer-specific. |",
+            "| WhatsApp channel | Implemented signed-webhook/model-off development candidate pinned to Meta Graph API v25.0; provider disabled until customer registration and Ed25519 activation. |",
             "| Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |",
             "| Marketplace apps | No popularity-based auto-admission; each module must pass the normal certification gate. |",
             "| Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has verified source-neutral staging but remains pending exact journal/line linkage, mirror reconciliation, scheduling, and per-customer certification. |",
@@ -675,7 +714,8 @@ def render_gates(state: dict[str, Any]) -> str:
             "| Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |",
             "| Armsoft online API / hybrid | **ACTIVATION HOLD** | Signed raw reconstruction and fail-closed staging exist; certify exact journal/line linkage, customer entitlement, mirror reconciliation, scheduler/runtime, H5/rights, and signed activation. No silent fallback. |",
             "| Ameriabank live feed | **ONBOARDING HOLD** | Bank agreement, exact API/sandbox, IP allowlist, tie-out, and secret store. |",
-            "| Telegram / WhatsApp | **ACTIVATION HOLD** | Registration, sender allowlist, privacy/retention, bridge identity, and owner approval per customer. |",
+            "| Telegram | **CUSTOMER ACTIVATION HOLD** | Bot registration, private token custody, sender registry, privacy/retention, sidecar certification, and owner approval per customer. |",
+            "| WhatsApp | **PROVIDER DISABLED / CUSTOMER ACTIVATION HOLD** | Exact WABA/phone registration, reviewed sender registry, privacy/retention, TLS/Unix peer, native Linux runtime, egress, release tuple, secrets, and customer-bound Ed25519 production receipt. |",
             "| Community Copilot / legal RAG | **OPTIONAL HOLD** | Model-off Linux amd64/arm64 launcher matrix passes; production corpus, evaluations, H2, customer policy, and signed provider tuple remain required. |",
             f"| Armenian voice STT | **HOLD** | `{state['voice']['release_status']}`. |",
             f"| Expanded successor release | **{state['current_status']}** | A new owner promotion decision may occur only after every applicable gate passes. |",
@@ -715,7 +755,8 @@ def render_handoff(state: dict[str, Any]) -> str:
             f"{state['coa_candidate']['review_item_count']} exact source-anomaly dispositions and signed seed promotion.",
             "- Customer-bound native Linux/ODBC evidence and signed tuples for Armsoft mirror and voice STT; the generic value-free Armsoft matrix already passes both supported architectures.",
             "- Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.",
-            "- Ameriabank agreement/sandbox controls and Telegram/WhatsApp registration/activation evidence.",
+            "- Ameriabank agreement and sandbox controls; Telegram bot/customer activation evidence.",
+            "- WhatsApp Business registration, sender/privacy review, native Linux and egress evidence, exact release tuple, private credentials, and customer-bound Ed25519 production activation.",
             "- Community copilot production corpus, legal-answer evaluation, customer policy, and signed provider tuple; the generic model-off Linux matrix already passes both architectures.",
         ]
     )
@@ -752,6 +793,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             h2_verification,
             "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_arlis_coa_full_candidate.py tests/test_coa_upgrade_migration.py tests/test_promote_arlis_coa.py",
             "python3 scripts/validate_copilot_linux.py",
+            "python3 scripts/validate_whatsapp_bridge.py",
             "python3 scripts/sync_a1_hy_catalogs.py",
             "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q tests/test_current_completion_audit.py tests/test_product_identity.py tests/test_validate_translations.py",
             "make test",

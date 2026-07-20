@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- Added the optional DM-only Telegram bridge and local multilingual voice
+  sidecars. Telegram chat identity is mapped to one A1 actor/company/role,
+  operational answers follow the deterministic model-off A1 Agent path, and
+  bot registration, token custody, sender registry, privacy review, and
+  customer activation remain external gates.
+- Added the separately versioned, provider-disabled WhatsApp Cloud API bridge.
+  It verifies the raw webhook HMAC before strict parsing, binds exact
+  WABA/phone/contact/sender/A1 identity, preserves retention-bounded raw values
+  plus immutable hash evidence and hash-chained audit, and invokes the model-off
+  A1 Agent in a separate worker. The outbound text path pins Meta Graph API
+  `v25.0`, retries only explicit rate limits, and stops uncertain delivery.
+  Registration-only and production service modes require distinct,
+  customer-bound Ed25519 receipts; no credential, sender, public listener,
+  provider call, or activation ships in the tracked tree.
 - Added the self-contained `services/a1_agent` model-off operational edge for
   Armenian, English, Russian, and Arabic channel requests. It selects exactly
   one allowlisted Copilot capability, requires exact document identities for

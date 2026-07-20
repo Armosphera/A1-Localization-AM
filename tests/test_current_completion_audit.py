@@ -38,6 +38,11 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["copilot"]["linux_certification"]["status"] == "pass_model_off_native_linux_matrix"
     assert state["copilot"]["linux_certification"]["production_enabled"] is False
     assert state["a1_agent_version"] == "0.1.1"
+    assert state["whatsapp_version"] == "0.1.0"
+    assert state["whatsapp"]["status"] == "development_candidate_provider_disabled"
+    assert state["whatsapp"]["runtime"]["provider_enabled"] is False
+    assert state["whatsapp"]["runtime"]["production_enabled"] is False
+    assert state["whatsapp"]["activation_gates"]["all_currently_satisfied"] is False
     assert state["current_status"] == ("READY FOR PROMOTION REVIEW" if state["signed_tuple_valid"] else "HOLD")
 
 
@@ -68,6 +73,9 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "qualified electronic signature" in joined
     assert "no Enterprise source or imitation code" in joined
     assert "value-free model-off native `linux/amd64` and `linux/arm64` matrix pass" in joined
+    assert "Meta Graph API `v25.0` is exact-pinned" in joined
+    assert "PROVIDER DISABLED / CUSTOMER ACTIVATION HOLD" in joined
+    assert "customer-bound Ed25519 production receipt" in joined
     if state["signed_tuple_valid"]:
         assert "signed successor candidate is present and valid" in joined
         assert "needs its own clean promotion run and signed tuple" not in joined
