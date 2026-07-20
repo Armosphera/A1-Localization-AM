@@ -40,9 +40,15 @@ bearing families retain the vendor `rowId`; payment orders remain header-only;
 memorial-order transactions are quarantined because the public schema has no
 line ID. Publish the resulting `source_bundle` through `ImmutableApiInbox`,
 then use `VerifiedDocumentDetailStager` to rebuild it from signed raw evidence.
-This is trace evidence only. Do not connect these rows to supplier balances,
-journals, P&L, reports, or a production cursor until exact journal linkage and
-source-to-A1 reconciliation pass.
+This hydration is trace evidence only. In a certified hybrid profile,
+`reconcile_hybrid_document` may compare it with the already reconciled SQL
+mirror. It permits only the checksummed storage-input and material-movement
+route bindings, requires exact SQL document and `(fBASE, fTRANS, fDBCR)` journal
+evidence, validates raw lineage and full line cardinality, and treats amounts as
+controls rather than keys. Its passing output is still a non-publishing
+candidate certificate. Do not connect it to supplier balances, P&L, reports,
+or a production cursor until the complete customer reconciliation and remaining
+activation gates pass.
 
 The developer candidate also has `OnlineSyncStateRepository`,
 `OnlineSyncRunner`, and disabled-by-default systemd acquisition timers. The
@@ -52,7 +58,8 @@ the API fetch leaves it unchanged. Do not interpret this as reconciliation or
 report freshness. Online mode is still not production-reporting operational: a
 signed non-publishing acquisition receipt can authorize customer-specific
 source receipt, but no production cursor, REST-to-mirror projection, or
-customer reconciliation publication exists yet.
+customer-wide reconciliation publication exists yet. The document-level hybrid
+candidate does not change that boundary.
 
 ### Online acquisition runtime
 

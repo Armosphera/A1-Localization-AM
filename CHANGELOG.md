@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Added Armsoft mirror connector 0.4.0 exact hybrid reconciliation. Signed,
+  closed-session Accountant 9 REST evidence now binds to the same customer and
+  exact SQL document, journal, and source-row identities; document types, raw
+  page hashes, immutable lineage, line cardinality, quantities, prices, and
+  amounts fail closed. Transaction windows remain multiset controls rather
+  than guessed row links, unsupported document families stay quarantined, and
+  neither production publication nor native Odoo accounting is enabled.
 - Added Armsoft mirror connector 0.3.0 document-detail hydration for all eight
   hash-locked Accountant 9 GET families. Customer profiles bind exact numeric
   document types to approved routes; six line-bearing families retain the

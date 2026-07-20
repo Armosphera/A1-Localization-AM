@@ -23,6 +23,7 @@ sys.path.insert(0, str(CONNECTOR))
 from a1_armsoft_mirror import (  # noqa: E402
     AccountantApiContract,
     AccountantDocumentDetailContract,
+    HybridReconciliationContract,
     MirrorContract,
     OnlineMirrorMappingContract,
 )
@@ -81,7 +82,7 @@ FORBIDDEN_MODELS = {
     "stock.quant",
     "stock.valuation.layer",
 }
-EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "cadd02363807523bd50dbe21211ff46913d3183bf0b62a1e460a238530e1a194"
+EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "c055f4b131c6e0ad9c37a5fc912643994e9a564c2629986874ce82b4a586a9a0"
 
 
 def _read(path: Path) -> str:
@@ -210,7 +211,7 @@ def validate() -> list[str]:
         }:
             problems.append("development lock weakens the signed v1.0.0 boundary")
         if (
-            connector.get("version") != "0.3.0"
+            connector.get("version") != "0.4.0"
             or connector.get("contract_sha256") != contract.digest
             or connector.get("imported_tables") != 17
             or connector.get("known_table_dispositions") != 84
@@ -244,6 +245,7 @@ def validate() -> list[str]:
             }
         ):
             problems.append("connector development lock identity is invalid")
+        hybrid_contract = None
         try:
             online_contract = AccountantApiContract.load()
         except Exception as exc:
@@ -262,6 +264,15 @@ def validate() -> list[str]:
             except Exception as exc:
                 problems.append(f"online document-detail contract lock is invalid: {exc}")
                 document_contract = None
+            try:
+                hybrid_contract = HybridReconciliationContract.load(
+                    online_contract=online_contract,
+                    document_contract=document_contract,
+                    mirror_contract=contract,
+                ) if document_contract is not None else None
+            except Exception as exc:
+                problems.append(f"online hybrid reconciliation contract lock is invalid: {exc}")
+                hybrid_contract = None
             if connector.get("online_api_candidate") != {
                 "contract": "connectors/a1_armsoft_mirror/online_contract_lock.json",
                 "contract_sha256": online_contract.digest,
@@ -302,6 +313,15 @@ def validate() -> list[str]:
                 "document_type_mapping_customer_profile_bound": True,
                 "document_detail_mirror_projection_present": False,
                 "document_detail_journal_linkage_certified": False,
+                "hybrid_reconciliation_contract": (
+                    "connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json"
+                ),
+                "hybrid_reconciliation_contract_sha256": (
+                    hybrid_contract.digest if hybrid_contract is not None else None
+                ),
+                "exact_hybrid_route_count": 2,
+                "exact_hybrid_document_linkage_candidate_present": True,
+                "exact_hybrid_transaction_multiset_control_present": True,
                 "financial_reconciliation_present": False,
                 "orchestration_runtime": "a1_armsoft_mirror.OnlineSyncRunner",
                 "acquisition_state_repository_present": True,
@@ -332,10 +352,22 @@ def validate() -> list[str]:
             }:
                 problems.append("Armsoft online API development lock identity is invalid")
         if connector.get("hybrid_candidate") != {
-            "runtime": "a1_armsoft_mirror.compare_hybrid_controls",
+            "runtime": "a1_armsoft_mirror.reconcile_hybrid_document",
+            "transaction_control_runtime": "a1_armsoft_mirror.reconcile_hybrid_transaction_controls",
+            "contract": "connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json",
+            "contract_sha256": hybrid_contract.digest if hybrid_contract is not None else None,
+            "sql_journal_identity_authoritative": True,
+            "api_transaction_identity_claim": "control_multiset_only",
+            "exact_document_isn_required": True,
+            "exact_line_identity_required": True,
+            "supported_exact_line_routes": ["materials_movement", "storage_input_order"],
+            "unsupported_routes_quarantined": True,
+            "source_lineage_required": True,
+            "candidate_projection_only": True,
             "exact_control_keys": True,
             "row_coalescing": False,
             "automatic_failover": False,
+            "native_odoo_accounting_writes": False,
             "publication_eligible": False,
         }:
             problems.append("Armsoft hybrid development lock identity is invalid")

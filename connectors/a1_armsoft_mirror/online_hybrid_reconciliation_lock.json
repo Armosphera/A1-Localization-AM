@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "contract_version": "0.2.0",
+  "source_family": "armsoft-accountant9-rest-over-authoritative-sql-mirror",
+  "online_contract_sha256": "5dd3fe14fe5e2e106c575127adfff8d6eb96e079ba1ed7f338f69fa4d7e6ff6d",
+  "document_detail_contract_sha256": "f2c3a5812116d1eb1f1a350acf298ac9d714d949640427eee917a3e58e438fe6",
+  "sql_mirror_contract_sha256": "2d46e66021fd52e53b6b0a1d4b0fd0525ca2c1210924944507168fd6f244ef6a",
+  "controls": {
+    "amount_only_links_permitted": false,
+    "api_only_finance_publication_permitted": false,
+    "closed_source_session_required": true,
+    "exact_customer_identity_required": true,
+    "exact_document_type_required": true,
+    "exact_row_business_identity_required": true,
+    "native_odoo_accounting_writes": false,
+    "production_publication_permitted": false,
+    "raw_page_hashes_required": true,
+    "sql_journal_identity_authoritative": true,
+    "unsupported_routes_quarantined": true
+  },
+  "transaction_control": {
+    "dataset": "transactions",
+    "request_policy": "unfiltered_bounded_date_window",
+    "control_fields": [
+      "isn",
+      "date",
+      "documentNumber",
+      "type",
+      "debitAccount",
+      "creditAccount",
+      "amount",
+      "currencyAmount"
+    ],
+    "identity_claim": "control_multiset_only",
+    "row_coalescing": false
+  },
+  "routes": {
+    "invoice": {
+      "disposition": "requires-review",
+      "reason": "The public invoice route does not by itself prove whether its lines correspond to the received-tax-invoice SQL table; a customer document-type certification is required.",
+      "target_entity_type": null,
+      "api_identity_field": null,
+      "target_identity_field": null,
+      "header_controls": {},
+      "line_controls": {}
+    },
+    "materials_kitting": {
+      "disposition": "requires-review",
+      "reason": "The current minimized SQL mirror has no independently certified kitting-component entity contract.",
+      "target_entity_type": null,
+      "api_identity_field": null,
+      "target_identity_field": null,
+      "header_controls": {},
+      "line_controls": {}
+    },
+    "materials_movement": {
+      "disposition": "exact-hybrid-candidate",
+      "reason": "Document ISN and system rowId bind exactly to normalized MTMOVELIST material-movement rows; values are controls only.",
+      "target_entity_type": "material_movement",
+      "api_identity_field": "sourceRowId",
+      "target_identity_field": "source_row_id",
+      "header_controls": {
+        "documentDate": {"target_field": "date", "value_kind": "date"},
+        "documentNumber": {"target_field": "document_number", "value_kind": "text"},
+        "documentState": {"target_field": "document_state", "value_kind": "integer"}
+      },
+      "line_controls": {
+        "itemId": {"target_field": "item_key", "value_kind": "material_key"},
+        "lineAmount": {"target_field": "amount", "value_kind": "decimal"},
+        "quantity": {"target_field": "quantity", "value_kind": "decimal"},
+        "sourceRowId": {"target_field": "source_row_id", "value_kind": "integer"}
+      }
+    },
+    "memorial_order": {
+      "disposition": "requires-review",
+      "reason": "Memorial-order API lines expose neither fTRANS nor fDBCR nor a stable row identity.",
+      "target_entity_type": null,
+      "api_identity_field": null,
+      "target_identity_field": null,
+      "header_controls": {},
+      "line_controls": {}
+    },
+    "payment_order": {
+      "disposition": "requires-review",
+      "reason": "The public payment-order response is header-only and cannot certify a business-document line projection.",
+      "target_entity_type": null,
+      "api_identity_field": null,
+      "target_identity_field": null,
+      "header_controls": {},
+      "line_controls": {}
+    },
+    "retail_sale": {
+      "disposition": "requires-review",
+      "reason": "Retail-sale API line IDs have no independently certified target-line table in the minimized SQL mirror.",
+      "target_entity_type": null,
+      "api_identity_field": null,
+      "target_identity_field": null,
+      "header_controls": {},
+      "line_controls": {}
+    },
+    "storage_input_order": {
+      "disposition": "exact-hybrid-candidate",
+      "reason": "Document ISN and system rowId bind exactly to normalized MTINCOMELIST material-receipt rows; values are controls only.",
+      "target_entity_type": "material_receipt",
+      "api_identity_field": "sourceRowId",
+      "target_identity_field": "source_row_id",
+      "header_controls": {
+        "documentDate": {"target_field": "date", "value_kind": "date"},
+        "documentNumber": {"target_field": "document_number", "value_kind": "text"},
+        "documentState": {"target_field": "document_state", "value_kind": "integer"},
+        "documentTotalAmount": {"target_field": "amount", "value_kind": "decimal"}
+      },
+      "line_controls": {
+        "itemId": {"target_field": "item_key", "value_kind": "material_key"},
+        "lineAmount": {"target_field": "amount", "value_kind": "decimal"},
+        "quantity": {"target_field": "quantity", "value_kind": "decimal"},
+        "sourceRowId": {"target_field": "source_row_id", "value_kind": "integer"},
+        "sourceRowNumber": {"target_field": "source_row_number", "value_kind": "integer"},
+        "unitPrice": {"target_field": "unit_cost", "value_kind": "decimal"}
+      }
+    },
+    "transfer_invoice": {
+      "disposition": "requires-review",
+      "reason": "Transfer-invoice API line IDs have no independently certified target-line table in the minimized SQL mirror.",
+      "target_entity_type": null,
+      "api_identity_field": null,
+      "target_identity_field": null,
+      "header_controls": {},
+      "line_controls": {}
+    }
+  }
+}

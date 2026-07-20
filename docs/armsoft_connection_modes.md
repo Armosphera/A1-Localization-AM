@@ -3,8 +3,8 @@
 **Decision:** accepted product requirement, 17 July 2026
 
 **Status:** file intake and private SQL mirror are implemented. The online API
-client, disabled-by-default signed acquisition scheduler, and hybrid control
-comparator are implemented as non-publishing candidates and are not
+client, disabled-by-default signed acquisition scheduler, and exact-key hybrid
+reconciler are implemented as non-publishing candidates and are not
 production-enabled.
 
 ## Product Decision
@@ -33,6 +33,7 @@ Today A1 has two independent source paths:
 | Certified file intake | `a1_armsoft_import` | An owner uploads or drops a certified export. A1 hashes, validates, quarantines, approves, and projects it into the external reporting ledger. | Freshness depends on the export/drop schedule. |
 | Private database mirror | `a1_armsoft_mirror.ReadOnlySqlExtractor` | The worker connects to a private SQL Server source over ODBC with `ApplicationIntent=ReadOnly`, proves a dedicated object-scoped principal, performs incremental and correction-safe reads, and publishes only after full reconciliation. | The production worker is SQL-specific; the Odoo selector records a request but does not provision or activate a profile. |
 | Supported online API acquisition | `a1_armsoft_mirror.OnlineSyncRunner` | A network-isolated timer queues idempotent daily requests; a short-lived outbound worker fetches exact allowlisted datasets into the signed immutable inbox. A separate customer-bound hydrator can fetch one approved document by exact ISN and preserve its header and system-identified lines. Both paths remain signed and non-publishing. | Acquisition only. Production projection, reconciliation publication, and reporting cursor are absent. |
+| Exact hybrid trace candidate | `a1_armsoft_mirror.reconcile_hybrid_document` | Signed REST detail evidence is checked against the authoritative SQL-normalized document, complete journal pair, raw lineage, and exact material row ID. An unfiltered REST transaction window is compared to SQL journals as a multiplicity-preserving control multiset. | Only storage-input and material-movement lines are contract-bound today. Candidate evidence never activates publication. |
 
 The current SQL worker is configured through owner-only files referenced by:
 
@@ -76,8 +77,9 @@ PYTHONPATH=connectors/a1_armsoft_mirror \
 
 The status command currently reports only `database_mirror` as supported by
 the mirror publication worker. File import uses its existing separate intake
-runtime. Online API has a tested acquisition scheduler and hybrid has a tested
-control comparator, but both return stable unavailable reasons until customer
+runtime. Online API has a tested acquisition scheduler and hybrid has tested
+exact-key document linkage plus transaction controls, but both return stable
+unavailable reasons until customer
 certification and a reconciled application projection exist.
 
 ## Static Backup Pilot Qualification
@@ -106,7 +108,7 @@ The machine-readable contract is
 | `file_import` | Import an approved Armsoft XLSX/XML/other certified export manually or through a watched private inbox. | Any version with a certified export contract; disconnected sites. | Implemented. |
 | `database_mirror` | A1 regularly reads the customer-private Armsoft database with a dedicated read-only SQL principal. | Accountant 7/on-premise and exact certified schemas. | Implemented development candidate; customer certification required. |
 | `online_api` | A1 regularly pulls approved reports/directories through a vendor-supported API using a dedicated Armsoft user/key. | Accountant 9 cloud REST and future certified APIs. | Signed non-publishing acquisition candidate; customer entitlement and runtime evidence are required, while production mapping and reconciliation remain blocked. |
-| `hybrid` | Frequent online API pulls are checked against a separately certified database or export control snapshot. | Customers needing low latency plus a stronger periodic tie-out. | Signed acquisition/control candidate; customer dual-source certification and production projection remain blocked. |
+| `hybrid` | Frequent online API pulls are checked against a separately certified SQL mirror or export control snapshot. | Customers needing low latency plus a stronger periodic tie-out. | Exact-key non-publishing candidate for storage-input and material-movement lines; customer dual-source certification, full coverage, production cursor, and reporting activation remain blocked. |
 
 Accountant 9 officially documents a REST API key created by an administrator
 and bound to a selected Armsoft user. Some read/report calls use `POST`, so A1
@@ -245,6 +247,18 @@ endpoint path, profile/contract hashes, normalized projection, and bundle
 digest. It does not establish SQL keys `(fBASE, fTRANS, fDBCR, fROWNUM)`, join
 an online line to an accounting entry, update supplier balances, or activate a
 P&L/reporting projection. Those remain separate reconciliation gates.
+
+The checksummed `online_hybrid_reconciliation_lock.json` supplies the next
+non-publishing boundary. SQL remains authoritative for journals and preserves
+the exact `(fBASE, fTRANS, fDBCR)` pair. For the two certified material routes,
+REST `documentIsn + rowId` must equal the SQL-normalized `fISN + fROWID`; raw
+lineage, line cardinality, item, quantity, price/cost, and amount controls must
+also pass. Dates, numbers, names, and amounts are controls only and never become
+linkage keys. Unsupported routes receive stable `requires-review` evidence.
+An unfiltered, bounded `transactions` window is compared with SQL journals as a
+control multiset that preserves duplicate multiplicity and explicitly makes no
+REST row-identity claim. Both outputs retain
+`production_publication_eligible=false`.
 
 `a1_armsoft_mirror.OnlineSyncRunner` now supplies the next receipt-only layer.
 Its owner-local mode-`0600` SQLite ledger persists idempotent dataset requests,

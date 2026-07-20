@@ -157,7 +157,7 @@ def validate(path: Path = REGISTRY) -> list[str]:
     hybrid = modes.get("hybrid", {})
     if (
         hybrid.get("publication_contract")
-        != "dataset_authority_matrix_no_cross_source_row_coalescing_publish_only_after_control_reconciliation"
+        != "sql_authoritative_exact_key_linkage_no_cross_source_row_coalescing_publish_only_after_full_customer_reconciliation"
     ):
         problems.append("hybrid source authority and reconciliation contract drifted")
 

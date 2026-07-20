@@ -1,4 +1,4 @@
-# A1 Armsoft Source Mirror 0.3.0
+# A1 Armsoft Source Mirror 0.4.0
 
 **Status:** optional post-v1.0.0 development candidate; not production approved
 
@@ -27,8 +27,14 @@ candidates remain non-publishing. A checksummed mapping lock and independent
 request, row, cursor, projection, and bundle digest, and classify all 13 REST
 datasets. Five exact-identity datasets enter source-neutral candidate staging,
 four summary datasets remain analytics-only controls, and four journal/line
-datasets are quarantined because the API omits exact linkage keys. The current
-publication worker remains SQL-only until those journal/line gaps, full source
+datasets are quarantined because the API omits exact linkage keys. In hybrid
+mode, `online_hybrid_reconciliation_lock.json` permits two explicit line
+bindings only: storage-input `rowId` to `MTINCOMELIST.fROWID`, and material-
+movement `rowId` to `MTMOVELIST.fROWID`, both under the exact document ISN.
+The authoritative SQL graph must also supply at least one complete journal pair
+identified by `(fBASE, fTRANS, fDBCR)`. A separate unfiltered REST transaction-
+window multiset checks SQL journal controls without claiming REST row identity.
+The current publication worker remains SQL-only until full source
 reconciliation, runtime proof, and separate activation are certified. See
 `docs/armsoft_connection_modes.md` and
 `data/governance/armsoft_source_modes_v1.json`.
@@ -54,8 +60,10 @@ retained in signed raw evidence but quarantined because their public schema has
 neither `rowId` nor `rowNumber`; amount and array position are never treated as
 source identity. `VerifiedDocumentDetailStager` independently rebuilds the
 normalized header and line projection from the signed raw response. This
-hydration is still non-publishing and does not certify linkage to SQL journal
-keys, supplier balances, P&L, or native Odoo accounting.
+hydration alone is still non-publishing. The hybrid reconciler may issue a
+deterministic candidate trace certificate only when exact SQL document,
+journal, raw-lineage, line-identity, cardinality, and value controls all pass.
+It cannot update supplier balances, P&L, or native Odoo accounting.
 
 `ImmutableApiInbox` accepts only closed, non-publishing API bundles whose raw
 page and normalized-row hashes still match. It writes under a mode `0700`
@@ -90,8 +98,10 @@ signature, page/row counts, cursor, and receive-audit fingerprint. The
 scheduler still cannot create
 a projection, advance a production cursor, or mark data publication-eligible.
 `scripts/armsoft_online_activation.py readiness` reports stable production
-blockers; the current public REST mapping remains blocked on exact journal and
-line identities and source-to-A1 reconciliation.
+blockers; API-only publication remains blocked on exact journal and line
+identities. Hybrid has document-level exact linkage for two routes, but full
+customer source-to-A1 reconciliation, the production cursor, and reporting
+activation remain blocked.
 
 `VerifiedApiInboxStager` accepts only a signature-verified bundle with all raw
 pages present and an exact customer profile binding. It independently verifies

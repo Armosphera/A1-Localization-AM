@@ -11,7 +11,7 @@ release_boundary:
 
 connector:
   name: a1_armsoft_mirror
-  version: 0.3.0
+  version: 0.4.0
   license: LGPL-3.0-only
   status: optional_development
   source_family: armsoft-accountant-onprem-source-mirror
@@ -75,6 +75,11 @@ connector:
     document_type_mapping_customer_profile_bound: true
     document_detail_mirror_projection_present: false
     document_detail_journal_linkage_certified: false
+    hybrid_reconciliation_contract: connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json
+    hybrid_reconciliation_contract_sha256: edd39c2aab4311cb0066d0cd941f07881c123b68c59b55df3da42e4f7c05d0bb
+    exact_hybrid_route_count: 2
+    exact_hybrid_document_linkage_candidate_present: true
+    exact_hybrid_transaction_multiset_control_present: true
     financial_reconciliation_present: false
     orchestration_runtime: a1_armsoft_mirror.OnlineSyncRunner
     acquisition_state_repository_present: true
@@ -103,10 +108,22 @@ connector:
     production_readiness_report_present: true
     production_activation_supported: false
   hybrid_candidate:
-    runtime: a1_armsoft_mirror.compare_hybrid_controls
+    runtime: a1_armsoft_mirror.reconcile_hybrid_document
+    transaction_control_runtime: a1_armsoft_mirror.reconcile_hybrid_transaction_controls
+    contract: connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json
+    contract_sha256: edd39c2aab4311cb0066d0cd941f07881c123b68c59b55df3da42e4f7c05d0bb
+    sql_journal_identity_authoritative: true
+    api_transaction_identity_claim: control_multiset_only
+    exact_document_isn_required: true
+    exact_line_identity_required: true
+    supported_exact_line_routes: [materials_movement, storage_input_order]
+    unsupported_routes_quarantined: true
+    source_lineage_required: true
+    candidate_projection_only: true
     exact_control_keys: true
     row_coalescing: false
     automatic_failover: false
+    native_odoo_accounting_writes: false
     publication_eligible: false
   sql_runtime:
     driver_package: pyodbc
@@ -122,9 +139,9 @@ connector:
     matrix: [linux/amd64, linux/arm64]
     driver: FreeTDS
     status: pass_value_free_native_linux_matrix
-    lock_sha256: 09addb31e2b0353f326a7eb78b0685a5bd1063c059e4071707723619c27cc999
-    connector_tree_sha256: 8a86a80b25f91e3b189af290eb557b20f83673ab11e0b3bb13e1ee72c9428d64
-    matrix_receipt_sha256: cadd02363807523bd50dbe21211ff46913d3183bf0b62a1e460a238530e1a194
+    lock_sha256: 959cd8f1470413af499b4fb16b6f294d01f0fe1c152c30a1dac49dcbe67d7c42
+    connector_tree_sha256: 5304786a19ca8e23ffc211c5d65024d0bccea329204594229aa3d62fb0a841eb
+    matrix_receipt_sha256: c055f4b131c6e0ad9c37a5fc912643994e9a564c2629986874ce82b4a586a9a0
     generic_value_free_matrix_evidence_present: true
     source_connection_attempted: false
     private_data_emitted: false

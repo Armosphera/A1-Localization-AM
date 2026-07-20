@@ -80,12 +80,12 @@
     "hybrid": {
       "label": "Online API plus database or export control snapshot",
       "adapter_id": "armsoft_hybrid_control_v1",
-      "availability": "implemented_signed_acquisition_control_candidate",
-      "runtime": "a1_armsoft_mirror.compare_hybrid_controls",
+      "availability": "implemented_exact_hybrid_linkage_candidate",
+      "runtime": "a1_armsoft_mirror.reconcile_hybrid_document",
       "source_access": "online_api_primary_with_separately_certified_control_source",
       "credential_model": "separate_least_privilege_secret_per_adapter",
       "freshness": "frequent_api_pull_plus_scheduled_control_snapshot",
-      "publication_contract": "dataset_authority_matrix_no_cross_source_row_coalescing_publish_only_after_control_reconciliation",
+      "publication_contract": "sql_authoritative_exact_key_linkage_no_cross_source_row_coalescing_publish_only_after_full_customer_reconciliation",
       "armsoft_writes": false,
       "native_odoo_accounting_writes": false,
       "automatic_failover": false

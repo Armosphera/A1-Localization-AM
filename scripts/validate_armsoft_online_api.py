@@ -25,6 +25,7 @@ INBOX_MODULE = CONNECTOR / "a1_armsoft_mirror/online_inbox.py"
 SYNC_MODULE = CONNECTOR / "a1_armsoft_mirror/online_sync.py"
 STAGING_MODULE = CONNECTOR / "a1_armsoft_mirror/online_staging.py"
 DOCUMENT_DETAIL_MODULE = CONNECTOR / "a1_armsoft_mirror/online_document_detail.py"
+HYBRID_RECONCILIATION_MODULE = CONNECTOR / "a1_armsoft_mirror/online_hybrid_reconciliation.py"
 WORKER_MODULE = CONNECTOR / "a1_armsoft_mirror/online_worker.py"
 ACTIVATION_MODULE = CONNECTOR / "a1_armsoft_mirror/online_activation.py"
 ACTIVATION_SCRIPT = ROOT / "scripts/armsoft_online_activation.py"
@@ -34,6 +35,7 @@ from a1_armsoft_mirror import (  # noqa: E402
     AccountantApiContract,
     AccountantDocumentDetailClient,
     AccountantDocumentDetailContract,
+    HybridReconciliationContract,
     ImmutableApiInbox,
     MirrorContract,
     OnlineAcquisitionSchedule,
@@ -45,6 +47,8 @@ from a1_armsoft_mirror import (  # noqa: E402
     VerifiedDocumentDetailStager,
     enqueue_daily_online_from_env,
     online_activation_readiness,
+    reconcile_hybrid_document,
+    reconcile_hybrid_transaction_controls,
 )
 from a1_armsoft_mirror.errors import ContractError  # noqa: E402
 from a1_armsoft_mirror.online_inbox import CONTROL_VALUES, INBOX_SCHEMA_VERSION  # noqa: E402
@@ -53,6 +57,7 @@ from a1_armsoft_mirror.source_modes import HYBRID, ONLINE_API, source_mode_statu
 
 def validate() -> list[str]:
     problems: list[str] = []
+    mirror_contract = None
     try:
         contract = AccountantApiContract.load()
     except ContractError as exc:
@@ -106,6 +111,40 @@ def validate() -> list[str]:
             or document_contract.operations["storage_input_order"].line_identity_fields != ("rowId",)
         ):
             problems.append("Armsoft online document-detail contract or dispositions drifted")
+    try:
+        hybrid_contract = HybridReconciliationContract.load(
+            online_contract=contract,
+            document_contract=document_contract,
+            mirror_contract=mirror_contract,
+        ) if document_contract is not None and mirror_contract is not None else None
+    except ContractError as exc:
+        problems.append(str(exc))
+        hybrid_contract = None
+    if hybrid_contract is not None:
+        exact_routes = {
+            route
+            for route, binding in hybrid_contract.routes.items()
+            if binding.disposition == "exact-hybrid-candidate"
+        }
+        if (
+            exact_routes != {"materials_movement", "storage_input_order"}
+            or hybrid_contract.routes["storage_input_order"].target_entity_type
+            != "material_receipt"
+            or hybrid_contract.routes["materials_movement"].target_entity_type
+            != "material_movement"
+            or tuple(hybrid_contract.transaction_control_fields)
+            != (
+                "isn",
+                "date",
+                "documentNumber",
+                "type",
+                "debitAccount",
+                "creditAccount",
+                "amount",
+                "currencyAmount",
+            )
+        ):
+            problems.append("Armsoft exact hybrid reconciliation contract drifted")
     try:
         example = json.loads(PROFILE_EXAMPLE.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
@@ -209,6 +248,13 @@ def validate() -> list[str]:
         or inbox.get("document_type_mapping_customer_profile_bound") is not True
         or inbox.get("document_detail_mirror_projection_present") is not False
         or inbox.get("document_detail_journal_linkage_certified") is not False
+        or hybrid_contract is None
+        or inbox.get("hybrid_reconciliation_contract")
+        != "connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json"
+        or inbox.get("hybrid_reconciliation_contract_sha256") != hybrid_contract.digest
+        or inbox.get("exact_hybrid_route_count") != 2
+        or inbox.get("exact_hybrid_document_linkage_candidate_present") is not True
+        or inbox.get("exact_hybrid_transaction_multiset_control_present") is not True
         or inbox.get("financial_reconciliation_present") is not False
         or inbox.get("orchestration_runtime") != "a1_armsoft_mirror.OnlineSyncRunner"
         or inbox.get("acquisition_state_repository_present") is not True
@@ -257,6 +303,12 @@ def validate() -> list[str]:
     ):
         problems.append("Armsoft online document-detail public runtime export drifted")
     if (
+        reconcile_hybrid_document.__module__ != "a1_armsoft_mirror.online_hybrid_reconciliation"
+        or reconcile_hybrid_transaction_controls.__module__
+        != "a1_armsoft_mirror.online_hybrid_reconciliation"
+    ):
+        problems.append("Armsoft online hybrid reconciliation public runtime export drifted")
+    if (
         OnlineAcquisitionSchedule.__module__ != "a1_armsoft_mirror.online_worker"
         or enqueue_daily_online_from_env.__module__ != "a1_armsoft_mirror.online_worker"
     ):
@@ -270,6 +322,7 @@ def validate() -> list[str]:
         INBOX_MODULE,
         STAGING_MODULE,
         DOCUMENT_DETAIL_MODULE,
+        HYBRID_RECONCILIATION_MODULE,
         SYNC_MODULE,
         WORKER_MODULE,
         ACTIVATION_MODULE,
@@ -351,8 +404,8 @@ def validate() -> list[str]:
     ):
         problems.append("Armsoft online API source-mode boundary drifted")
     if (
-        hybrid.get("runtime") != "a1_armsoft_mirror.compare_hybrid_controls"
-        or hybrid.get("implementation_status") != "implemented_signed_acquisition_control_candidate"
+        hybrid.get("runtime") != "a1_armsoft_mirror.reconcile_hybrid_document"
+        or hybrid.get("implementation_status") != "implemented_exact_hybrid_linkage_candidate"
         or hybrid.get("mirror_worker_supported") is not False
         or hybrid.get("production_enabled_by_default") is not False
         or hybrid.get("unavailable_reason") != "CUSTOMER_SIGNED_HYBRID_ACQUISITION_AND_PROJECTION_REQUIRED"
