@@ -36,9 +36,19 @@ REQUIRED_FILES = (
     Path("packaging/systemd/a1-suite-whatsapp-worker.service"),
     Path("packaging/systemd/a1-suite-whatsapp-worker.timer"),
     Path("packaging/nginx/a1-suite-whatsapp.conf.example"),
+    Path("packaging/whatsapp_linux_cert/Dockerfile"),
+    Path("packaging/whatsapp_linux_cert/Dockerfile.dockerignore"),
+    Path("packaging/whatsapp_linux_cert/README.md"),
+    Path("packaging/whatsapp_linux_cert/lock.json"),
+    Path("packaging/whatsapp_linux_cert/lock.sha256"),
+    Path("packaging/whatsapp_linux_cert/requirements.in"),
+    Path("packaging/whatsapp_linux_cert/requirements.lock"),
     Path("docs/runbooks/whatsapp_cloud_api_onboarding.md"),
     Path("scripts/whatsapp_activation.py"),
+    Path("scripts/run_whatsapp_linux_certification.py"),
+    Path("scripts/validate_whatsapp_linux.py"),
     Path("tests/test_whatsapp_bridge.py"),
+    Path("tests/test_whatsapp_linux_certification.py"),
 )
 
 
@@ -121,6 +131,12 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
     _require(runtime.get("webhook_transport") == "local_unix_socket", "webhook must stay on Unix socket")
     _require(runtime.get("provider_enabled") is False, "provider must remain disabled in the tracked tree")
     _require(runtime.get("production_enabled") is False, "production must remain disabled in the tracked tree")
+    linux = release.get("linux_certification", {})
+    _require(linux.get("status") == "pass_model_off_native_linux_matrix", "Linux matrix status is missing")
+    _require(linux.get("platforms") == ["linux/amd64", "linux/arm64"], "Linux matrix platforms are incomplete")
+    _require(linux.get("runtime_network_operation_attempted") is False, "Linux runtime used networking")
+    _require(linux.get("provider_enabled") is False, "Linux matrix must not enable the provider")
+    _require(linux.get("production_enabled") is False, "Linux matrix must not enable production")
     _require(release.get("activation_gates", {}).get("all_currently_satisfied") is False, "activation cannot be pre-cleared")
     boundary = release.get("release_boundary", {})
     _require(boundary and all(value is False for value in boundary.values()), "release boundary must remain inactive")
@@ -172,7 +188,12 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
     test_script = (root / "scripts/test.sh").read_text(encoding="utf-8")
     _require('"services/a1_whatsapp_bridge"' in pyproject, "pytest path omits the WhatsApp bridge")
     _require("tests/test_whatsapp_bridge.py" in test_script, "default test gate omits WhatsApp tests")
+    _require(
+        "tests/test_whatsapp_linux_certification.py" in test_script,
+        "default test gate omits WhatsApp Linux tests",
+    )
     _require("scripts/validate_whatsapp_bridge.py" in test_script, "default test gate omits WhatsApp validator")
+    _require("scripts/validate_whatsapp_linux.py" in test_script, "default test gate omits WhatsApp Linux validator")
 
     return {
         "component": "a1_whatsapp_bridge",

@@ -16,6 +16,11 @@
   Registration-only and production service modes require distinct,
   customer-bound Ed25519 receipts; no credential, sender, public listener,
   provider call, or activation ships in the tracked tree.
+  Added an exact dependency/license lock and a value-free model-off native
+  Linux certification harness for `linux/amd64` and `linux/arm64`. Both run as
+  a non-root user with a read-only filesystem, no capabilities, no network,
+  bounded resources, no model, and no provider configuration. The generic
+  matrix does not replace customer-site Linux, TLS/peer, or egress proof.
 - Added the self-contained `services/a1_agent` model-off operational edge for
   Armenian, English, Russian, and Arabic channel requests. It selects exactly
   one allowlisted Copilot capability, requires exact document identities for

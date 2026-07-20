@@ -42,6 +42,11 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["whatsapp"]["status"] == "development_candidate_provider_disabled"
     assert state["whatsapp"]["runtime"]["provider_enabled"] is False
     assert state["whatsapp"]["runtime"]["production_enabled"] is False
+    assert state["whatsapp"]["linux_certification"]["status"] == "pass_model_off_native_linux_matrix"
+    assert state["whatsapp"]["linux_certification"]["platforms"] == ["linux/amd64", "linux/arm64"]
+    assert state["whatsapp"]["linux_certification"]["provider_enabled"] is False
+    assert state["whatsapp"]["linux_certification"]["production_enabled"] is False
+    assert state["whatsapp"]["activation_gates"]["generic_native_linux_matrix"] == "satisfied"
     assert state["whatsapp"]["activation_gates"]["all_currently_satisfied"] is False
     assert state["current_status"] == ("READY FOR PROMOTION REVIEW" if state["signed_tuple_valid"] else "HOLD")
 
@@ -74,6 +79,8 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "no Enterprise source or imitation code" in joined
     assert "value-free model-off native `linux/amd64` and `linux/arm64` matrix pass" in joined
     assert "Meta Graph API `v25.0` is exact-pinned" in joined
+    assert "customer-site Linux/egress certification" in joined
+    assert "Generic value-free Linux amd64/arm64 passes" in joined
     assert "PROVIDER DISABLED / CUSTOMER ACTIVATION HOLD" in joined
     assert "customer-bound Ed25519 production receipt" in joined
     if state["signed_tuple_valid"]:

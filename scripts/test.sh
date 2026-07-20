@@ -80,6 +80,8 @@ python3 -m py_compile \
   scripts/run_copilot_linux_certification.py \
   scripts/validate_copilot_linux.py \
   scripts/validate_whatsapp_bridge.py \
+  scripts/validate_whatsapp_linux.py \
+  scripts/run_whatsapp_linux_certification.py \
   scripts/whatsapp_activation.py \
   scripts/voice_stt_linux.py \
   scripts/release_time.py \
@@ -114,6 +116,9 @@ echo "[A1] Copilot model-off native-Linux launcher and matrix lock OK"
 
 python3 scripts/validate_whatsapp_bridge.py >/tmp/a1_whatsapp_bridge_validate.log
 echo "[A1] WhatsApp signed-webhook, model-off worker, and provider-disabled release boundary OK"
+
+python3 scripts/validate_whatsapp_linux.py >/tmp/a1_whatsapp_linux_validate.log
+echo "[A1] WhatsApp model-off native-Linux amd64/arm64 matrix lock OK"
 
 python3 -m a1_finance_import.cli \
   --input tests/fixtures/armsoft_balanced_journal.csv \
@@ -323,7 +328,8 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_cashflow_template_parser.py \
     tests/test_voice_stt_linux.py \
     tests/test_whatsapp_bridge.py \
-    tests/test_whatsapp_bridge_validator.py
+    tests/test_whatsapp_bridge_validator.py \
+    tests/test_whatsapp_linux_certification.py
 elif python3 -m pytest --version >/dev/null 2>&1; then
   python3 -m pytest -q \
     tests/test_extract_arlis_coa.py \
@@ -391,7 +397,8 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_cashflow_template_parser.py \
     tests/test_voice_stt_linux.py \
     tests/test_whatsapp_bridge.py \
-    tests/test_whatsapp_bridge_validator.py
+    tests/test_whatsapp_bridge_validator.py \
+    tests/test_whatsapp_linux_certification.py
 else
   echo "pytest is a required validation dependency; refusing to report a partial test pass" >&2
   exit 1

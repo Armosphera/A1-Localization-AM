@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import base64
 import datetime as dt
+import errno
 import hashlib
 import hmac
 import json
@@ -216,7 +217,11 @@ def unix_http_request(server: UnixWebhookServer, request: bytes) -> bytes:
             client.settimeout(2)
             client.connect(str(server.socket_path))
             client.sendall(request)
-            client.shutdown(socket.SHUT_WR)
+            try:
+                client.shutdown(socket.SHUT_WR)
+            except OSError as exc:
+                if exc.errno not in {errno.ENOTCONN, errno.EPIPE}:
+                    raise
             response = bytearray()
             while True:
                 chunk = client.recv(16_384)

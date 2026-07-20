@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import __version__
 from .activation import ActivationError, load_activation, trusted_file_sha256
+from .linux_certification import LinuxCertificationError
 from .registry import RegistryError, load_registry, read_private_file
 from .sender import PermanentSendError, load_access_token
 from .server import ServerError, UnixWebhookServer, serve
@@ -77,6 +78,13 @@ def build_parser() -> argparse.ArgumentParser:
     status = subparsers.add_parser("status", help="print non-sensitive local evidence counts")
     _common(status)
     status.add_argument("--database", required=True, type=_path)
+
+    runtime = subparsers.add_parser("emit-linux-runtime-receipt", help=argparse.SUPPRESS)
+    runtime.add_argument("--bridge-root", required=True, type=_path)
+    runtime.add_argument("--agent-root", required=True, type=_path)
+    runtime.add_argument("--lock", required=True, type=_path)
+    runtime.add_argument("--lock-digest", required=True, type=_path)
+    runtime.add_argument("--requirements", required=True, type=_path)
     return parser
 
 
@@ -97,6 +105,23 @@ def _load_common(args: argparse.Namespace, *, scope: str):  # noqa: ANN202
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if args.command == "emit-linux-runtime-receipt":
+            from .linux_certification import collect_linux_runtime_receipt, load_linux_certification_lock
+
+            lock, _lock_sha256 = load_linux_certification_lock(
+                args.lock,
+                args.lock_digest,
+                bridge_root=args.bridge_root,
+                agent_root=args.agent_root,
+                requirements_path=args.requirements,
+            )
+            receipt = collect_linux_runtime_receipt(
+                bridge_root=args.bridge_root,
+                agent_root=args.agent_root,
+                lock=lock,
+            )
+            sys.stdout.buffer.write(json.dumps(receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode())
+            return 0
         required_scope = (
             args.scope
             if args.command == "check"
@@ -167,7 +192,14 @@ def main(argv: list[str] | None = None) -> int:
             results = worker.run_once()
             print(json.dumps({"actions": [item.action for item in results], "status": "PASS"}, sort_keys=True))
             return 0
-    except (ActivationError, PermanentSendError, RegistryError, ServerError, StoreError) as exc:
+    except (
+        ActivationError,
+        LinuxCertificationError,
+        PermanentSendError,
+        RegistryError,
+        ServerError,
+        StoreError,
+    ) as exc:
         print(f"a1-whatsapp-bridge: {exc}", file=sys.stderr)
         return 2
 

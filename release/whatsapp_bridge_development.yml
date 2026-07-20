@@ -5,7 +5,7 @@ status: development_candidate_provider_disabled
 
 contract:
   path: data/governance/whatsapp_cloud_api_contract_v1.json
-  sha256: b0e4493bd422970965c2cc0f7c19a9247fcec90db57ee7afe3bdaea51169b4c7
+  sha256: c0c456a973a38b1196bde69798a573e9c44d9db3757f3d047cf939afe841fdca
   graph_api_version: v25.0
   provider: Meta WhatsApp Cloud API
 
@@ -37,8 +37,27 @@ runtime:
   registration_enabled: false
   production_enabled: false
 
+linux_certification:
+  status: pass_model_off_native_linux_matrix
+  lock: packaging/whatsapp_linux_cert/lock.json
+  lock_sha256: a09d15bdae420e7e9edceb37eb35ed55c9ba5fd75e2df733ded3e2429caaf468
+  runtime_tree_sha256: 6119a062f2ed78bf3753cc7b9c86491a64f069c4a59c8ba9544f990c0a6d2263
+  matrix_receipt_sha256: c03e15ddff03582146dd0315c1b41fa5ff425d868c33a20c6e90a88ea7b8c449
+  platforms: [linux/amd64, linux/arm64]
+  generic_value_free_evidence_present: true
+  build_network_used_for_pinned_inputs: true
+  runtime_network_operation_attempted: false
+  model_operation_attempted: false
+  provider_operation_attempted: false
+  credential_used: false
+  customer_data_used: false
+  private_data_emitted: false
+  provider_enabled: false
+  production_enabled: false
+
 activation_gates:
   all_currently_satisfied: false
+  generic_native_linux_matrix: satisfied
   registration_scope:
     - exact_customer_waba_and_phone_id
     - owner_registration_authorization
@@ -48,7 +67,7 @@ activation_gates:
     - whatsapp_business_registration
     - reviewed_sender_allowlist
     - approved_privacy_and_retention_policy
-    - native_linux_runtime_certification
+    - customer_site_native_linux_runtime_certification
     - exact_release_tuple
     - owner_activation
     - mode_0600_app_secret_and_access_token

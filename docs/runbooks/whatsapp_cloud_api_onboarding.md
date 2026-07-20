@@ -10,6 +10,11 @@ The implementation is pinned to Meta Graph API `v25.0`. A customer using a
 different or later API version must pass a new contract and simulator test; the
 bridge must never silently choose a nearest version.
 
+The generic `linux/amd64` and `linux/arm64` model-off matrix is an engineering
+prerequisite, not customer activation evidence. Every installed customer site
+must still certify its exact service users, numeric Nginx peer UID, filesystem,
+TLS, DNS, firewall/egress policy, backup/restore, and signed release tuple.
+
 ## Required evidence
 
 Create a private customer packet containing:
@@ -58,8 +63,8 @@ Odoo, Git, shell history, an issue, a message, or an activation receipt.
    permissions required by the reviewed Meta application.
 3. Issue a new production receipt with status `APPROVED_PRODUCTION`. A
    registration receipt cannot start the webhook receiver or worker.
-4. Run `a1-whatsapp-bridge check --scope production ...` and the native-Linux
-   acceptance suite.
+4. Run `make whatsapp-linux-validate`, then run `a1-whatsapp-bridge check
+   --scope production ...` and the customer-site native-Linux acceptance suite.
 5. Restrict outbound HTTPS at the host firewall or approved egress proxy to the
    reviewed Meta Graph API route. The webhook service itself remains
    `IPAddressDeny=any` and AF_UNIX-only.

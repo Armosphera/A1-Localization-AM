@@ -97,6 +97,19 @@
       "whatsapp_business_registration_sha256"
     ]
   },
+  "engineering_certification": {
+    "generic_native_linux_matrix_required": true,
+    "expected_platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "runtime_network_mode": "none",
+    "synthetic_values_only": true,
+    "model_operation_permitted": false,
+    "provider_operation_permitted": false,
+    "customer_site_certification_remains_separate": true,
+    "generic_matrix_satisfies_customer_activation": false
+  },
   "default_posture": {
     "provider_enabled": false,
     "public_listener_in_product_graph": false,

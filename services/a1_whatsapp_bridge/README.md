@@ -45,3 +45,13 @@ python3 scripts/validate_whatsapp_bridge.py
 
 The activation and operating sequence is documented in
 `docs/runbooks/whatsapp_cloud_api_onboarding.md`.
+
+## Native-Linux engineering matrix
+
+`packaging/whatsapp_linux_cert` binds the exact bridge, A1 Agent, deployment,
+base image, and hash-pinned dependency trees. Its value-free amd64/arm64 runtime
+self-test uses synthetic messages and an injected sender with networking
+disabled. Run `make whatsapp-linux-validate`; rebuilding the matrix requires a
+new mode-0600 receipt path via `make whatsapp-linux-certify`.
+
+This matrix does not activate Meta or replace customer-site certification.
