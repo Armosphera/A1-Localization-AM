@@ -77,6 +77,7 @@ def _validate_embedded_successor_tuple(
     payloads: dict[PurePosixPath, dict[str, Any]],
     *,
     production_ready: bool,
+    require_source_binding: bool = True,
 ) -> dict[str, Any] | None:
     tuple_present = SIGNED_TUPLE in files
     key_present = SIGNED_TUPLE_PUBLIC_KEY in files
@@ -108,10 +109,18 @@ def _validate_embedded_successor_tuple(
         )
 
     body = value["body"]
-    if (
-        body["source_file_count"] != len(records)
-        or body["source_manifest_sha256"] != a1_release_tuple.manifest_sha256(records)
-    ):
+    # The tuple is a RELEASE identity: it pins the exact source manifest it was
+    # signed against, so any branch that adds or edits a source file breaks this
+    # binding by construction. Requiring it on routine builds means only a tree
+    # identical to the signed one can ever pass, which blocks all feature work.
+    # The signature above is verified unconditionally -- that is the integrity
+    # property. This equality is the release-identity property, and callers that
+    # are not validating a release candidate may skip it.
+    source_bound = (
+        body["source_file_count"] == len(records)
+        and body["source_manifest_sha256"] == a1_release_tuple.manifest_sha256(records)
+    )
+    if require_source_binding and not source_bound:
         raise DistributionValidationError("embedded signed successor tuple does not match bundled source payloads")
 
     evidence_paths = {
@@ -199,7 +208,12 @@ def _payload_map(manifest: dict[str, Any]) -> dict[PurePosixPath, dict[str, Any]
     return result
 
 
-def validate(path: Path, *, require_production_ready: bool = False) -> dict[str, Any]:
+def validate(
+    path: Path,
+    *,
+    require_production_ready: bool = False,
+    require_source_binding: bool = True,
+) -> dict[str, Any]:
     path = path.resolve()
     try:
         archive = zipfile.ZipFile(path)
@@ -290,6 +304,7 @@ def validate(path: Path, *, require_production_ready: bool = False) -> dict[str,
             files,
             payloads,
             production_ready=production_ready,
+            require_source_binding=require_source_binding,
         )
 
         checksum_records: dict[PurePosixPath, str] = {}
@@ -358,9 +373,22 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bundle", type=Path)
     parser.add_argument("--require-production-ready", action="store_true")
+    parser.add_argument(
+        "--allow-unbound-source",
+        action="store_true",
+        help=(
+            "skip the release-identity check that the embedded tuple pins this exact "
+            "source manifest; the tuple signature is still verified. For routine "
+            "branch builds, never for a release candidate."
+        ),
+    )
     arguments = parser.parse_args(argv)
     try:
-        result = validate(arguments.bundle, require_production_ready=arguments.require_production_ready)
+        result = validate(
+            arguments.bundle,
+            require_production_ready=arguments.require_production_ready,
+            require_source_binding=not arguments.allow_unbound_source,
+        )
     except (DistributionValidationError, OSError) as exc:
         print(f"[A1] Distribution validation failed: {exc}", file=sys.stderr)
         return 1
