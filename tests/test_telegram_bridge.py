@@ -460,3 +460,59 @@ def test_routing_failure_speaks_the_asked_language():
     assert "ledger" in _engine.routing_failed("en")
     assert "մատյանի" in _engine.routing_failed("hy")
     assert _engine.routing_failed("zz") == _engine.routing_failed("hy")
+
+
+# --- selectable STT engine --------------------------------------------------
+
+def test_stt_command_persists_and_lists(tmp_path):
+    registry = _identity_registry(tmp_path)
+    bridge = _bridge(tmp_path, StubTransport([]), registry)
+    reply = bridge.handle(Incoming(update_id=1, chat_id=42, text="/stt chirp"))
+    assert "chirp" in reply
+    assert bridge._prefs.stt_engine(42) == "chirp"
+    # bare/invalid shows the menu and the current choice, and states the rule
+    reply = bridge.handle(Incoming(update_id=2, chat_id=42, text="/stt bogus"))
+    assert "Whisper large-v3" in reply and "Chirp 3" in reply
+    assert "Armenian is always local" in reply
+
+
+def test_stt_engine_maps_to_sidecar_backend():
+    assert _engine._ENGINE_TO_BACKEND["local"] == "local"
+    assert _engine._ENGINE_TO_BACKEND["chirp"] == "remote"
+    assert _engine._ENGINE_TO_BACKEND["auto"] == "auto"
+
+
+def test_stt_engine_default_and_invalid_fall_back(tmp_path):
+    store = _engine.PrefStore(tmp_path / "prefs.json")
+    assert store.stt_engine(999) == _engine.STT_ENGINE_DEFAULT
+    store.set_stt_engine(999, "nonsense")
+    assert store.stt_engine(999) == _engine.STT_ENGINE_DEFAULT  # invalid ignored
+    store.set_stt_engine(999, "chirp")
+    assert store.stt_engine(999) == "chirp"
+
+
+def test_transcribe_sends_backend_and_returns_it(monkeypatch):
+    captured = {}
+
+    class _Resp:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self):
+            return b'{"text": "hi", "language": "en", "backend": "remote"}'
+
+    def fake_urlopen(request, timeout=None):
+        captured["url"] = request.full_url
+        return _Resp()
+
+    monkeypatch.setattr(_engine.urllib.request, "urlopen", fake_urlopen)
+    text, lang, backend = _engine.transcribe(b"a", "en", "chirp")
+    assert (text, lang, backend) == ("hi", "en", "remote")
+    assert "backend=remote" in captured["url"]
+
+
+def test_stt_badge_distinguishes_all_three_engines():
+    assert _engine.stt_badge("remote", "ru") == "☁️ Chirp 3"
+    assert _engine.stt_badge("local", "ru") == "🔒 Whisper large-v3 (local)"
+    # Armenian never shows the cloud badge and is labelled as its own model.
+    assert _engine.stt_badge("local", "hy") == "🔒 Armenian model (local)"
+    assert _engine.stt_badge("local", "") == "🔒 Armenian model (local)"

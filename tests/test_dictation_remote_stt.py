@@ -151,3 +151,33 @@ def test_auto_omits_the_language_field(monkeypatch):
     # The public helper is exercised through remote_transcribe's field-building;
     # here we assert the branch directly.
     assert srv.remote_eligible("auto") is True
+
+
+# --- selectable engine (backend param) -------------------------------------
+
+def test_backend_local_forces_local_even_when_remote_is_eligible(monkeypatch):
+    srv = _load(monkeypatch,
+                A1_DICTATION_REMOTE_STT_URL="https://x/audio/transcriptions",
+                A1_DICTATION_REMOTE_LANGS="ru,en")
+    srv._remote_key = "sk-test"
+    # ru is fully eligible, but the caller asked for local.
+    assert srv.use_remote("local", "ru") is False
+    assert srv.use_remote("auto", "ru") is True
+    assert srv.use_remote("remote", "ru") is True
+
+
+def test_backend_choice_cannot_override_the_armenian_exclusion(monkeypatch):
+    srv = _load(monkeypatch,
+                A1_DICTATION_REMOTE_STT_URL="https://x/audio/transcriptions",
+                A1_DICTATION_REMOTE_LANGS="ru")
+    srv.REMOTE_LANGS = frozenset({"hy", "ru"})  # even if misconfigured
+    srv._remote_key = "sk-test"
+    for backend in ("auto", "remote", "local"):
+        assert srv.use_remote(backend, "hy") is False
+
+
+def test_backend_remote_without_config_resolves_to_local(monkeypatch):
+    srv = _load(monkeypatch)  # nothing configured
+    srv._remote_key = ""
+    assert srv.use_remote("remote", "ru") is False
+    assert srv.use_remote("auto", "ru") is False

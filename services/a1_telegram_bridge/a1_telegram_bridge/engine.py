@@ -56,6 +56,35 @@ CONFIRM_TTL = 600
 VOICE_LANG = os.environ.get("A1_BRIDGE_VOICE_LANG", "hy")
 VOICE_LANGS = ("hy", "ru", "en", "ar", "auto")
 
+# Selectable STT engine for non-Armenian voice. "local" is the on-machine
+# Whisper large-v3; "chirp" is the cloud Google Chirp 3; "auto" uses the cloud
+# when the sidecar has it configured and the local model otherwise. Armenian is
+# always transcribed locally by its fine-tune regardless of this choice — the
+# sidecar enforces that — so the engine only affects ru/en/ar/auto.
+STT_ENGINES = ("auto", "local", "chirp")
+STT_ENGINE_DEFAULT = os.environ.get("A1_BRIDGE_STT_ENGINE", "auto")
+STT_ENGINE_LABELS = {
+    "auto": "Auto (cloud if available, else local)",
+    "local": "Whisper large-v3 (local, on-machine)",
+    "chirp": "Google Chirp 3 (cloud)",
+}
+# The sidecar speaks backend=auto|local|remote; map the user-facing name.
+_ENGINE_TO_BACKEND = {"auto": "auto", "local": "local", "chirp": "remote"}
+
+
+def stt_badge(backend: str, lang: str) -> str:
+    """Human label of the engine that actually transcribed a clip.
+
+    Armenian rides its own local fine-tune, not the multilingual large-v3, so
+    the two on-machine models are labelled distinctly and neither is confused
+    with the cloud path.
+    """
+    if backend == "remote":
+        return "☁️ Chirp 3"
+    if lang in ("", "hy"):
+        return "🔒 Armenian model (local)"
+    return "🔒 Whisper large-v3 (local)"
+
 FFMPEG = (shutil.which("ffmpeg") or next(
     (p for p in ("/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg")
      if os.path.exists(p)), ""))
@@ -684,13 +713,23 @@ def stt_guard_blocks(result: dict) -> bool:
 
 # --- voice -------------------------------------------------------------------
 
-def transcribe(audio: bytes, lang: str) -> tuple[str, str]:
+def transcribe(audio: bytes, lang: str,
+               engine: str = "auto") -> tuple[str, str, str]:
+    """Transcribe via the sidecar. Returns (text, detected_lang, backend).
+
+    `engine` is the user's choice (auto|local|chirp); the sidecar maps it to a
+    backend and reports which one actually answered, so the caller can show it.
+    """
+    backend = _ENGINE_TO_BACKEND.get(engine, "auto")
     request = urllib.request.Request(
-        f"{STT_URL}/transcribe?lang={urllib.parse.quote(lang or VOICE_LANG)}",
+        f"{STT_URL}/transcribe?lang={urllib.parse.quote(lang or VOICE_LANG)}"
+        f"&backend={backend}",
         data=audio, headers={"Content-Type": "application/octet-stream"})
     with urllib.request.urlopen(request, timeout=STT_TIMEOUT) as response:
         data = json.loads(response.read().decode())
-    return (data.get("text") or "").strip(), (data.get("language") or "")
+    return ((data.get("text") or "").strip(),
+            (data.get("language") or ""),
+            (data.get("backend") or "local"))
 
 
 def synth_opus(text: str, lang: str) -> tuple[bytes, str, str] | None:
@@ -732,6 +771,17 @@ class PrefStore:
 
     def set_voice_lang(self, chat_id: int, lang: str) -> None:
         self.data.setdefault(str(chat_id), {})["voice_lang"] = lang
+        self._flush()
+
+    def stt_engine(self, chat_id: int) -> str:
+        value = (self.data.get(str(chat_id)) or {}).get("stt_engine", "")
+        return value if value in STT_ENGINES else STT_ENGINE_DEFAULT
+
+    def set_stt_engine(self, chat_id: int, engine: str) -> None:
+        self.data.setdefault(str(chat_id), {})["stt_engine"] = engine
+        self._flush()
+
+    def _flush(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(self.data, ensure_ascii=False, indent=1),
                              encoding="utf-8")
