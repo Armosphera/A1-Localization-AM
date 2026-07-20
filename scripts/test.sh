@@ -261,6 +261,8 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_finance_import_multiformat.py \
     tests/test_legal_rag_engine.py \
     tests/test_odoo_json2_client.py \
+    tests/test_telegram_bridge.py \
+    tests/test_dictation_remote_stt.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
     tests/test_exact_translation_graph.py \
@@ -325,6 +327,8 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_finance_import_multiformat.py \
     tests/test_legal_rag_engine.py \
     tests/test_odoo_json2_client.py \
+    tests/test_telegram_bridge.py \
+    tests/test_dictation_remote_stt.py \
     tests/test_validate_armsoft_journal.py \
     tests/test_validate_translations.py \
     tests/test_exact_translation_graph.py \

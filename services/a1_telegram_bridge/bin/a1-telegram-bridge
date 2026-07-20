@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Launch the A1 Telegram bridge from its packaged service tree."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+SERVICE_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SERVICE_ROOT))
+sys.path.insert(0, str(SERVICE_ROOT.parent / "a1_agent"))
+
+from a1_telegram_bridge.__main__ import main  # noqa: E402
+
+raise SystemExit(main())

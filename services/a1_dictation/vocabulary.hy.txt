@@ -1,0 +1,32 @@
+# A1 Dictation — Armenian domain vocabulary (hotwords).
+#
+# Whisper invents plausible-sounding words for names it has never seen:
+# "Արմոսֆերա" came back as "արմոսհրայի", "Սպայկային" as "սպայկ էին".
+# Listing a term here biases the decoder toward it.
+#
+# One term per line; '#' starts a comment. Reloaded on sidecar restart.
+# Keep this list SHORT — it is a bias, not a dictionary, and a long list
+# dilutes every entry. Add a term only after hearing it mis-transcribed.
+#
+# Each install owns its own copy: add your counterparties, then restart
+# the stt service. Mounted at /etc/a1/vocabulary.hy.txt in the container.
+
+# --- entities ---
+Արմոսֆերա
+Սպայկա
+Ամերիաբանկ
+Արմսվիսբանկ
+
+# --- systems ---
+ՀԾ
+Հայկական Ծրագրեր
+
+# --- accounting terms most often dictated ---
+հաշիվ-ապրանքագիր
+շրջանառության թերթիկ
+հաշվեկշիռ
+պարտք
+կանխավճար
+մատակարար
+գնորդ
+ԱԱՀ
