@@ -9,7 +9,7 @@ certification:
   status: implemented_fail_closed_native_linux_site_gate
   runner: scripts/run_a1_linux_release_certification.py
   lock: packaging/a1_linux_release_cert/lock.json
-  lock_sha256: 4c21fed9c50734b98e445303fda70cff4791d87ad14126baeccce1d51162bd32
+  lock_sha256: 0c9cf344bc3d81a3349a308ab4429f557e13aa5a662ff51dbc2e25b8d7a0129e
   platforms: [linux/amd64, linux/arm64]
   actual_backup_required: true
   containerized_runner_permitted: false

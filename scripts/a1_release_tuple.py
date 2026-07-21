@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
-from release_files import EXCLUDE_PATHS, iter_release_files, sha256_file  # noqa: E402
+from release_files import EXCLUDE_PATHS, iter_release_files, portable_source_mode, sha256_file  # noqa: E402
 
 PRODUCT = "A1 Suite, built on Odoo Community 19"
 TUPLE_PATH = Path("release/a1-suite-release-tuple.json")
@@ -164,7 +164,7 @@ def _stable_record(path: Path, *, root: Path, relative: PurePosixPath) -> dict[s
         f"source file changed while hashing: {relative}",
     )
     return {
-        "mode": f"{stat.S_IMODE(after.st_mode):04o}",
+        "mode": f"{portable_source_mode(path):04o}",
         "path": relative.as_posix(),
         "sha256": hashlib.sha256(payload).hexdigest(),
         "size": len(payload),

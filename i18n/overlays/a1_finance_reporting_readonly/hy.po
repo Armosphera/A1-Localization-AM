@@ -40,7 +40,7 @@ msgid "Amount Debit"
 msgstr "Դեբետային գումար"
 
 #. module: a1_finance_reporting_readonly
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:a1_finance_reporting_readonly.field_a1_finance_ledger_line__reporting_enabled
 msgid "Cleared when the source batch is superseded by a corrected re-import. The line is retained as evidence but must be excluded from every report, aggregate, and balance. Consumers that query this model directly (without joining the batch status) must filter on this flag."
@@ -153,7 +153,7 @@ msgstr "Պաշտոնական հաշվային պլանի հաշիվ"
 
 #. module: a1_finance_reporting_readonly
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
 msgid "Only an administrator may withdraw superseded reporting rows."
@@ -161,7 +161,7 @@ msgstr "Փոխարինված հաշվետվական տողերը հաշվետվ�
 
 #. module: a1_finance_reporting_readonly
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
 msgid "Only an imported batch can be withdrawn from reporting."
@@ -263,7 +263,7 @@ msgstr "Աղբյուր տող"
 
 #. module: a1_finance_reporting_readonly
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
 msgid "The batch reporting projection has already been withdrawn."

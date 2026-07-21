@@ -38,12 +38,17 @@ jobs:
           make odoo-source-validate
       - name: Offline validation suite
         run: bash scripts/test.sh
-      # The main-only release-identity step (test_a1_release_tuple,
-      # test_a1_promotion_attestation) is intentionally absent: it can only
-      # pass once the successor tuple is re-signed for current main, and
-      # until then it keeps main red for a known, documented reason.
-      # Re-add it in the same change that re-signs the tuple:
-      #   git revert <this commit>  (see PR #30)
+      - name: Release identity binds to the exact source (main only)
+        # Any commit on any branch legitimately invalidates the signed
+        # successor tuple, so these are meaningful only where the tuple is
+        # issued: the exact source state of main. Running them on PRs would
+        # fail every branch for reasons unrelated to it (see
+        # tests/test_ci_test_list_complete.py MAIN_ONLY_TESTS).
+        if: github.ref == 'refs/heads/main'
+        run: |
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. python3 -m pytest -q \
+            tests/test_a1_release_tuple.py \
+            tests/test_a1_promotion_attestation.py
       - name: Provider-off bank Linux harness
         run: make bank-linux-validate
       - name: Locked MCP tests and builds

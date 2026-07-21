@@ -157,6 +157,20 @@ def test_source_manifest_excludes_private_tuple_and_generated_status_surfaces():
     assert {item.as_posix() for item in release_tuple.SOURCE_EXCLUSIONS}.isdisjoint(paths)
 
 
+def test_source_manifest_uses_portable_modes_for_restrictive_local_files(tmp_path: Path):
+    regular = tmp_path / "source.txt"
+    executable = tmp_path / "run.sh"
+    regular.write_text("source\n", encoding="utf-8")
+    executable.write_text("#!/bin/sh\n", encoding="utf-8")
+    regular.chmod(0o600)
+    executable.chmod(0o700)
+
+    records = {item["path"]: item for item in release_tuple.source_manifest(tmp_path)}
+
+    assert records["source.txt"]["mode"] == "0644"
+    assert records["run.sh"]["mode"] == "0755"
+
+
 def test_source_status_preserves_leading_porcelain_column_and_excludes_generated_surfaces(tmp_path: Path):
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     subprocess.run(["git", "-C", str(tmp_path), "config", "user.email", "a1@example.invalid"], check=True)
