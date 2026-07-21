@@ -31,7 +31,7 @@ deployment_profile:
   profile_version: "1.1"
   compose: packaging/onprem/docker-compose.onprem.yml
   lock: packaging/onprem/lock.json
-  lock_sha256: 2c0704fc48e0dafb60e78e16bc52e6ff115c24659669896eeb0bc18c98984069
+  lock_sha256: 97371a55758320229dd7d82e80726cdfcfe1d116c978798b20418783e4a68fe5
   database_host_port_published: false
   odoo_loopback_only: true
   host_tls_proxy_required: true

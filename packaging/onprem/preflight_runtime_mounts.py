@@ -25,7 +25,11 @@ def _require(condition: bool, message: str) -> None:
         raise RuntimeMountError(message)
 
 
-def validate_runtime_mounts(roots: Sequence[Path] = RUNTIME_ROOTS) -> int:
+def validate_runtime_mounts(roots: Sequence[Path] | None = None) -> int:
+    # Resolve defaults at call time so RUNTIME_ROOTS remains patchable in tests
+    # and operators can override without rebinding a frozen default argument.
+    if roots is None:
+        roots = RUNTIME_ROOTS
     count = 0
     for raw_root in roots:
         root = raw_root.absolute()

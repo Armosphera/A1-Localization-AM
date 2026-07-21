@@ -27,7 +27,7 @@
     "install_script_sha256": "9006a9511e8cda2a4a100066b02f8a6634a30b3b6a08d3e7f73272430cf35613",
     "nginx_site_sha256": "080f42cf2493db20795480ea6edcf1daf1664e984d0314cf24b937bee8a7d9d5",
     "readme_sha256": "cef8da81022bf6c3d78c25e31eeeca5f261857fe5b6ca0b2df81a95d71a85f52",
-    "runtime_mount_preflight_sha256": "022f7d1306994540cbb3903adda1c97317ef6d818d93e8c96121a2b9824b8edd",
+    "runtime_mount_preflight_sha256": "a3eb15b9d990216b81a1d54645e0aee8214e9684475ee644e041a11b2a273122",
     "startup_sha256": "9f6f53bc09f5c9c5b358fabaf67dab11775f34d28e6d72e60351d0560d71cc3a",
     "validator_sha256": "59067500735f2afec3d64311f5c42eba98aeeab361b9a815beb9fb5f9eec43e8"
   },

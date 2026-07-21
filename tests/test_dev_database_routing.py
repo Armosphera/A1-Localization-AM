@@ -39,6 +39,11 @@ def test_development_dbfilter_enforces_the_documented_a1_namespace() -> None:
 
     assert re.fullmatch(pattern, "a1_dev")
     assert re.fullmatch(pattern, "a1_customer_01")
-    assert not re.fullmatch(pattern, "a1suite")
+    # Owner decision 2026-07-21: the documented "a1suite" database name is
+    # routable alongside the a1_* namespace (dbfilter ^a1[a-z0-9_]+$, with
+    # list_db disabled). The bootstrap protection lives one level up: the
+    # compose stack only ever creates PostgreSQL's non-routable maintenance
+    # database, so a fresh stack still cannot select an uninitialized shell.
+    assert re.fullmatch(pattern, "a1suite")
     assert not re.fullmatch(pattern, "postgres")
     assert not re.fullmatch(pattern, "customer_01")
