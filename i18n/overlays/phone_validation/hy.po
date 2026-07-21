@@ -9,39 +9,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: phone_validation\n"
-"X-A1-Source-POT-SHA256: d895a511baef8c853bb7bed7826f455bedbe749af61dc6e70705bd375b07ddad\n"
+"X-A1-Source-POT-SHA256: aac5d82988833fc89ae095fd7c4d5a1af878970b8c9ce3b81b81d5f55e9dcaea\n"
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/models/phone_blacklist.py:0
 msgid "%(error)s Please correct the number and try again."
 msgstr "%(error)s Խնդրում ենք ուղղել համարը և կրկին փորձել:"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__message_needaction model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__message_needaction model:ir.model.fields,field_description:phone_validation.field_res_partner__message_needaction
 msgid "Action Needed"
 msgstr "Գործողություն է պահանջվում"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__active
 msgid "Active"
 msgstr "Ակտիվ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.actions.act_window,help:phone_validation.phone_blacklist_action
 msgid "Add a phone number in the blacklist"
 msgstr "Ավելացնել հեռախոսահամար սև ցուցակում"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_view_form model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_view_search
 msgid "Archived"
@@ -49,7 +49,7 @@ msgstr "Վերացված"
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/models/mail_thread_phone.py:0
 msgid "Are you sure you want to unblacklist this Phone Number?"
@@ -57,49 +57,49 @@ msgstr "Վստա՞հ եք, որ ցանկանում եք հեռացնել այս 
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/models/phone_blacklist.py:0
 msgid "Are you sure you want to unblacklist this phone number?"
 msgstr "Վստա՞հ եք, որ ցանկանում եք հեռացնել այս հեռախոսահամարը սև ցուցակից:"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__message_attachment_count model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__message_attachment_count model:ir.model.fields,field_description:phone_validation.field_res_partner__message_attachment_count
 msgid "Attachment Count"
 msgstr "Կցորդների քանակ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_view_form
 msgid "Blacklist"
 msgstr "Սև ցուցակ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_view_tree
 msgid "Blacklist Date"
 msgstr "Սև ցուցակի ամսաթիվը"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:phone_validation.phone_blacklist_action
 msgid "Blacklisted Phone Numbers"
 msgstr "Սև ցուցակի հեռախոսահամարներ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__phone_blacklisted model:ir.model.fields,field_description:phone_validation.field_res_partner__phone_blacklisted model:ir.model.fields,field_description:phone_validation.field_res_users__phone_blacklisted
 msgid "Blacklisted Phone is Phone"
 msgstr "Հեռախոսահամարը գտնվում է սև ցուցակում"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.actions.act_window,help:phone_validation.phone_blacklist_action
 msgid "Blacklisted phone numbers won't receive SMS Mailings anymore."
@@ -107,91 +107,91 @@ msgstr "Սև ցուցակի հեռախոսահամարներին այլևս SMS 
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/models/res_users.py:0
 msgid "Blocked by deletion of portal account %(portal_user_name)s by %(user_name)s (#%(user_id)s)"
 msgstr "Արգելափակված պորտալի հաշվի ջնջմամբ … կողմից %(portal_user_name)s կողմից %(user_name)s (#%(user_id)s)"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__create_uid model:ir.model.fields,field_description:phone_validation.field_phone_blacklist_remove__create_uid
 msgid "Created by"
 msgstr "Ստեղծող"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__create_date model:ir.model.fields,field_description:phone_validation.field_phone_blacklist_remove__create_date
 msgid "Created on"
 msgstr "Ստեղծման ամսաթիվ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_remove_view_form
 msgid "Discard"
 msgstr "Դադարեցնել"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__display_name model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__display_name model:ir.model.fields,field_description:phone_validation.field_phone_blacklist_remove__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:phone_validation.field_mail_thread_phone__phone_sanitized model:ir.model.fields,help:phone_validation.field_res_partner__phone_sanitized model:ir.model.fields,help:phone_validation.field_res_users__phone_sanitized
 msgid "Field used to store sanitized phone number. Helps speeding up searches and comparisons."
 msgstr "Օգտագործվում է մաքրված հեռախոսահամարը պահելու համար։ Օգնում է արագացնել որոնումներն ու համեմատությունները։"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__message_follower_ids model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__message_follower_ids model:ir.model.fields,field_description:phone_validation.field_res_partner__message_follower_ids
 msgid "Followers"
 msgstr "Հետևորդներ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__message_partner_ids model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__message_partner_ids model:ir.model.fields,field_description:phone_validation.field_res_partner__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Հետևորդներ (գործընկերներ)"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__has_message model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__has_message model:ir.model.fields,field_description:phone_validation.field_res_partner__has_message
 msgid "Has Message"
 msgstr "Առկա է հաղորդագրություն"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__id model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__id model:ir.model.fields,field_description:phone_validation.field_phone_blacklist_remove__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:phone_validation.field_mail_thread_phone__message_needaction model:ir.model.fields,help:phone_validation.field_phone_blacklist__message_needaction model:ir.model.fields,help:phone_validation.field_res_partner__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "Նշված լինելու դեպքում նոր հաղորդագրությունները պահանջում են ձեր ուշադրությունը։"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:phone_validation.field_mail_thread_phone__message_has_error model:ir.model.fields,help:phone_validation.field_phone_blacklist__message_has_error model:ir.model.fields,help:phone_validation.field_res_partner__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Նշված լինելու դեպքում որոշ հաղորդագրությունների առաքման ժամանակ սխալ է առաջացել։"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:phone_validation.field_mail_thread_phone__phone_sanitized_blacklisted model:ir.model.fields,help:phone_validation.field_res_partner__phone_sanitized_blacklisted model:ir.model.fields,help:phone_validation.field_res_users__phone_sanitized_blacklisted
 msgid "If the sanitized phone number is on the blacklist, the contact won't receive mass mailing sms anymore, from any list"
@@ -199,7 +199,7 @@ msgstr "Եթե մաքրված հեռախոսահամարը գտնվում է ս�
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/tools/phone_validation.py:0
 msgid "Impossible number %s: not a valid country prefix."
@@ -207,7 +207,7 @@ msgstr "Անհնարին համար %s: վավեր երկրի կոդ չէ:"
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/tools/phone_validation.py:0
 msgid "Impossible number %s: not enough digits."
@@ -215,14 +215,14 @@ msgstr "Անհնարին համար %s: բավարար նիշքեր չկան:"
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/tools/phone_validation.py:0
 msgid "Impossible number %s: too many digits."
 msgstr "Անհնարին համար %s: չափազանց շատ նիշքեր կան:"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:phone_validation.field_mail_thread_phone__phone_blacklisted model:ir.model.fields,help:phone_validation.field_res_partner__phone_blacklisted model:ir.model.fields,help:phone_validation.field_res_users__phone_blacklisted
 msgid "Indicates if a blacklisted sanitized phone number is a phone number. Helps distinguish which number is blacklisted             when there is both a mobile and phone field in a model."
@@ -230,7 +230,7 @@ msgstr "Ցույց է տալիս, թե արդյոք սև ցուցակում գտ
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/tools/phone_validation.py:0
 msgid "Invalid number %s: probably incorrect prefix."
@@ -238,42 +238,42 @@ msgstr "Սխալ համար %s: ամենայն հավանականությամբ 
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/models/mail_thread_phone.py:0
 msgid "Invalid primary phone field on model %s"
 msgstr "Մոդելում հիմնական հեռախոսի դաշտը սխալ է %s"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__message_is_follower model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__message_is_follower model:ir.model.fields,field_description:phone_validation.field_res_partner__message_is_follower
 msgid "Is Follower"
 msgstr "Հետևորդ է"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__write_uid model:ir.model.fields,field_description:phone_validation.field_phone_blacklist_remove__write_uid
 msgid "Last Updated by"
 msgstr "Վերջին թարմացնող"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__write_date model:ir.model.fields,field_description:phone_validation.field_phone_blacklist_remove__write_date
 msgid "Last Updated on"
 msgstr "Վերջին թարմացման ամսաթիվ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__message_has_error model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__message_has_error model:ir.model.fields,field_description:phone_validation.field_res_partner__message_has_error
 msgid "Message Delivery error"
 msgstr "Հաղորդագրության առաքման սխալ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__message_ids model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__message_ids model:ir.model.fields,field_description:phone_validation.field_res_partner__message_ids
 msgid "Messages"
@@ -281,84 +281,84 @@ msgstr "Հաղորդագրություններ"
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/models/mail_thread_phone.py:0
 msgid "Missing definition of phone fields."
 msgstr "Հեռախոսի դաշտերի սահմանումը բացակայում է:"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.constraint,message:phone_validation.constraint_phone_blacklist_unique_number
 msgid "Number already exists"
 msgstr "Համարն արդեն գոյություն ունի"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__message_needaction_counter model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__message_needaction_counter model:ir.model.fields,field_description:phone_validation.field_res_partner__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Գործողությունների քանակ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__message_has_error_counter model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__message_has_error_counter model:ir.model.fields,field_description:phone_validation.field_res_partner__message_has_error_counter
 msgid "Number of errors"
 msgstr "Սխալների քանակ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:phone_validation.field_mail_thread_phone__message_needaction_counter model:ir.model.fields,help:phone_validation.field_phone_blacklist__message_needaction_counter model:ir.model.fields,help:phone_validation.field_res_partner__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "Գործողություն պահանջող հաղորդագրությունների քանակ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:phone_validation.field_mail_thread_phone__message_has_error_counter model:ir.model.fields,help:phone_validation.field_phone_blacklist__message_has_error_counter model:ir.model.fields,help:phone_validation.field_res_partner__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "Առաքման սխալով հաղորդագրությունների քանակ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:phone_validation.field_phone_blacklist__number
 msgid "Number should be E164 formatted"
 msgstr "Համարը պետք է լինի E164 ձևաչափով"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:phone_validation.phone_menu_main
 msgid "Phone / SMS"
 msgstr "Հեռախոս / SMS"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:phone_validation.model_phone_blacklist model:ir.ui.menu,name:phone_validation.phone_blacklist_menu model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_view_form model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_view_tree
 msgid "Phone Blacklist"
 msgstr "Սև ցուցակ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:phone_validation.model_mail_thread_phone
 msgid "Phone Blacklist Mixin"
 msgstr "Հեռախոսի սև ցուցակի միքսին"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__phone_sanitized_blacklisted model:ir.model.fields,field_description:phone_validation.field_res_partner__phone_sanitized_blacklisted model:ir.model.fields,field_description:phone_validation.field_res_users__phone_sanitized_blacklisted
 msgid "Phone Blacklisted"
 msgstr "Հեռախոսը սև ցանկում է"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__phone_mobile_search model:ir.model.fields,field_description:phone_validation.field_phone_blacklist__number model:ir.model.fields,field_description:phone_validation.field_phone_blacklist_remove__phone model:ir.model.fields,field_description:phone_validation.field_res_partner__phone_mobile_search model:ir.model.fields,field_description:phone_validation.field_res_users__phone_mobile_search model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_remove_view_form
 msgid "Phone Number"
@@ -366,28 +366,28 @@ msgstr "Հեռախոսահամար"
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/models/mail_thread_phone.py:0
 msgid "Please enter at least 3 characters when searching a Phone number."
 msgstr "Խնդրում ենք նվազագույնը 3 նիշ ներմուծել հեռախոսահամար փնտրելիս:"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_phone_blacklist_remove__reason model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_remove_view_form
 msgid "Reason"
 msgstr "Պատճառ"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:phone_validation.model_phone_blacklist_remove model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_remove_view_form
 msgid "Remove phone from blacklist"
 msgstr "Հեռախոսը հեռացնել սև ցուցակից"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:phone_validation.field_mail_thread_phone__phone_sanitized model:ir.model.fields,field_description:phone_validation.field_res_partner__phone_sanitized model:ir.model.fields,field_description:phone_validation.field_res_users__phone_sanitized
 msgid "Sanitized Number"
@@ -395,7 +395,7 @@ msgstr "Մաքրված համար"
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/tools/phone_validation.py:0
 msgid "The phone number %s is invalid! Let's fix it - you are not dialing aliens."
@@ -403,14 +403,14 @@ msgstr "Հեռախոսահամարը ... սխալ է: Եկեք այն ուղղե
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/tools/phone_validation.py:0
 msgid "Unable to parse %(phone)s: %(error)s"
 msgstr "Չհաջողվեց վերլուծել %(phone)s: %(error)s"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_view_form
 msgid "Unblacklist"
@@ -418,7 +418,7 @@ msgstr "Հեռացնել սև ցանկից"
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/wizard/phone_blacklist_remove.py:0
 msgid "Unblock Reason: %(reason)s"
@@ -426,21 +426,21 @@ msgstr "Ազատման պատճառը: %(reason)s"
 
 #. module: phone_validation
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/phone_validation/models/mail_thread_phone.py:0
 msgid "You do not have the access right to unblacklist phone numbers. Please contact your administrator."
 msgstr "Դուք իրավունք չունեք հեռախոսահամարները սև ցուցակից հեռացնելու: Խնդրում ենք կապվել ձեր վարչական աշխատակցի հետ:"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_remove_view_form
 msgid "e.g \"Asked to receive our next newsletters\""
 msgstr "օր․ «Պատվիրել ենք մեր հաջորդ նյութերը»"
 
 #. module: phone_validation
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_remove_view_form
 msgid "phone_blacklist_removal"

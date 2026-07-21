@@ -9,6 +9,9 @@ Conclusion: A1 Suite, built on Odoo Community 19 must be deployed as a private o
 - Use VPN/private tunnel for remote administration.
 - Maintain a source IP allowlist for administrative endpoints.
 - Deny public access to PostgreSQL, filestore, backup storage and MCP ports.
+- Keep PostgreSQL and initialization on the internal backend network only.
+- Bind the Odoo frontend to loopback and apply the locked `DOCKER-USER` egress rules before Odoo starts.
+- Revalidate the egress rules after every host or Docker restart.
 
 ## Reverse proxy
 
@@ -36,8 +39,9 @@ Conclusion: A1 Suite, built on Odoo Community 19 must be deployed as a private o
 
 ## Secrets
 
-- Real secrets must live in `.env`, vault, systemd environment files or secret manager.
+- Real secrets must live in owner-only Docker secret files, a vault, or an equivalent secret manager.
 - `.env` must not be committed.
+- Keep the generated credential-bearing Odoo configuration only in container tmpfs at mode `0600`.
 - Rotate the initial legacy service account secret after discovery prototype.
 - Do not log bearer API keys, cookies, ASP.NET session IDs, `__VIEWSTATE`, or hidden token values.
 

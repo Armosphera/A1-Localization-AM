@@ -37,7 +37,49 @@ A1_COPILOT_ENABLED_CHANNELS=odoo
 A1_COPILOT_AUDIT_LOG=/var/lib/a1-suite/copilot/audit.jsonl
 A1_ARMSOFT_GATEWAY_SOCKET=/run/a1-suite/armsoft.sock
 A1_LEGAL_RAG_DB=/var/lib/a1-suite/legal/legal.sqlite3
+A1_LEGAL_RAG_MODE=production
+A1_LEGAL_RAG_EXPECTED_CORPUS_SHA256=<exact signed corpus SHA-256>
+A1_LEGAL_RAG_EXPECTED_INDEX_SHA256=<exact deployed SQLite SHA-256>
+A1_LEGAL_RAG_PRODUCTION_APPROVED=true
+A1_LEGAL_RAG_SEMANTIC_INDEX=/var/lib/a1-suite/legal/legal-ate2.sqlite3
+A1_LEGAL_RAG_SEMANTIC_MODE=production
+A1_LEGAL_RAG_SEMANTIC_EXPECTED_INDEX_SHA256=<exact semantic index SHA-256>
+A1_LEGAL_RAG_ATE2_MODEL_DIR=/opt/a1-suite/models/armenian-text-embeddings-2-large
+A1_LEGAL_RAG_ATE2_MODEL_LOCK=/opt/a1-suite/locks/ate2_legal_semantic_lock_v1.json
+A1_LEGAL_RAG_ATE2_EXPECTED_LOCK_SHA256=<exact tracked lock SHA-256>
+A1_LEGAL_RAG_SEMANTIC_PRODUCTION_APPROVED=true
 ```
+
+Setting only `A1_LEGAL_RAG_DB` is deliberately insufficient. Evaluation mode
+requires exact corpus and deployed-index hashes and remains Odoo-local. Production mode also
+requires an index whose embedded manifest is `production_approved`, plus the
+explicit release activation flag. A copied, stale, synthetic, or hash-drifted
+SQLite file is reported unavailable and cannot answer.
+
+ATE-2 semantic retrieval is optional and never silently substituted. When its
+index is configured, the exact local model snapshot, lock, corpus-bound vector
+index, and hashes must all validate or the legal provider is unavailable. The
+model only proposes and ranks document candidates. Source authority, temporal
+status, freshness, conflict, citation, and refusal checks run afterwards and
+remain decisive. Leave semantic mode disabled for the fully supported
+model-off lexical path.
+
+Build an index only from a locally materialized exact model snapshot:
+
+```bash
+python3 scripts/build_legal_semantic_index.py \
+  --manifest /secure/legal-corpus/manifest.json \
+  --policy data/governance/legal_rag_source_policy_v1.json \
+  --model-dir /opt/a1-suite/models/armenian-text-embeddings-2-large \
+  --model-lock data/governance/ate2_legal_semantic_lock_v1.json \
+  --expected-model-lock-sha256 4ed3b150a64021aa22fe0a26406a3e0e91bc1470dbb413bf125be7cfa97a63a9 \
+  --output /var/lib/a1-suite/legal/legal-ate2.sqlite3
+```
+
+The checked-in release graph does not include the 2.26 GB model snapshot and
+does not certify semantic production use. Exact snapshot materialization,
+native Linux model loading, and the full Armenian accounting/tax retrieval
+benchmark remain separate promotion gates.
 
 `A1_COPILOT_ENABLED_CHANNELS` must remain `odoo` until the Telegram or
 WhatsApp registration, sender allowlist, bridge peer UID, retention policy,

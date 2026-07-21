@@ -9,38 +9,38 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: stock_warehouse_calendar\n"
-"X-A1-Source-POT-SHA256: 074fa7bd0e4569b3d4fe7534d19d803837a224119d899576aa25c5097b7b619b\n"
+"X-A1-Source-POT-SHA256: d96023225f960d7e703f6a256ca340a9ccc59de58cce122a45a5b3bc610ca519\n"
 
 #. module: stock_warehouse_calendar
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
+#. A1 provenance: reference-module-exact:rc1-exact-reference
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:stock_warehouse_calendar.field_stock_rule__display_name model:ir.model.fields,field_description:stock_warehouse_calendar.field_stock_warehouse__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: stock_warehouse_calendar
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:rc1-exact-reference
+#. A1 provenance: reference-module-exact:rc1-exact-reference
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:stock_warehouse_calendar.field_stock_rule__id model:ir.model.fields,field_description:stock_warehouse_calendar.field_stock_warehouse__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: stock_warehouse_calendar
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:stock_warehouse_calendar.model_stock_rule
 msgid "Stock Rule"
 msgstr "Պաշարային կանոն"
 
 #. module: stock_warehouse_calendar
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:a1-research-finance-glossary
+#. A1 provenance: reference-module-exact:a1-research-finance-glossary
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:stock_warehouse_calendar.model_stock_warehouse
 msgid "Warehouse"
 msgstr "Պահեստ"
 
 #. module: stock_warehouse_calendar
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:stock_warehouse_calendar.field_stock_warehouse__calendar_id
 msgid "Working Schedules"

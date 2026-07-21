@@ -41,7 +41,7 @@ def _coverage(root: Path) -> None:
     )
 
 
-def test_exact_report_refuses_stale_runtime_evidence(tmp_path):
+def test_exact_report_refuses_untracked_runtime_evidence(tmp_path):
     root = tmp_path / "repo"
     _coverage(root)
     _write(
@@ -68,31 +68,21 @@ def test_exact_report_refuses_stale_runtime_evidence(tmp_path):
     assert "Runtime result | PASS" not in report
 
 
-def test_exact_report_accepts_only_complete_current_graph_evidence(tmp_path):
+def test_exact_report_accepts_valid_tracked_runtime_evidence(tmp_path, monkeypatch):
     root = tmp_path / "repo"
     _coverage(root)
-    _write(
-        root / "i18n/.runtime-code-report.json",
-        {
-            "graph_sha256": "current-graph",
-            "installed_modules_sha256": "current-modules",
-            "python_entries": 2,
-            "javascript_entries": 3,
-            "ok": True,
-        },
-    )
-    _write(
-        root / "i18n/.runtime/roundtrip.json",
-        {
-            "graph_sha256": "current-graph",
-            "installed_modules_sha256": "current-modules",
-            "modules": 1,
-            "expected_entries": 1,
-            "compared_entries": 1,
-            "source_equal_normalized_entries": 0,
-            "ok": True,
+    monkeypatch.setattr(
+        "scripts.generate_translation_coverage_report.validate_runtime_evidence",
+        lambda _root: {
+            "runtime": {
+                "python_entries": 2,
+                "javascript_entries": 3,
+                "roundtrip_compared_entries": 1,
+                "source_equal_normalized_entries": 0,
+            },
+            "status": "PASS_EXACT_GRAPH_RUNTIME",
         },
     )
     report = render_exact_graph(root)
-    assert "Runtime result | PASS" in report
+    assert "Runtime result | PASS_EXACT_GRAPH_RUNTIME" in report
     assert "Runtime certification | PENDING" not in report

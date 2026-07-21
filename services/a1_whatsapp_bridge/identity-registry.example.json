@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "channel": "whatsapp",
+  "business_account_id": "11111111111",
+  "phone_number_id": "22222222222",
+  "retention_days": 7,
+  "identities": [
+    {
+      "wa_id": "37400000000",
+      "actor_id": 1,
+      "company_id": 1,
+      "role": "viewer",
+      "locale": "hy_AM",
+      "enabled": false
+    }
+  ]
+}

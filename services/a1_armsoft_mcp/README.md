@@ -14,6 +14,13 @@ This service exposes seven curated tools over an already validated local mirror:
 - `a1.armsoft.reconcile`
 - `a1.armsoft.unmapped_records`
 
+When an operator configures both optional owner-only online application paths,
+`sync_status` includes the durable queue state and latest non-publishing cycle,
+while `unmapped_records` includes the cycle's bounded diagnostics. The default
+runtime leaves both paths empty and does not open or activate those stores. The
+nested results never change SQL mirror publication state and cannot advance an
+acquisition or production cursor.
+
 `sync_now` only creates an idempotent durable request after explicit
 confirmation. It never opens the source inline, approves a mapping, publishes
 a failed run, or writes Armsoft/Odoo accounting data. The MCP transport is

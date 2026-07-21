@@ -1,0 +1,107 @@
+from __future__ import annotations
+
+import copy
+from pathlib import Path
+
+import pytest
+from a1_voice_tts import VoiceTTSError
+from a1_voice_tts.linux_certification import (
+    digest,
+    load_lock,
+    runtime_tree_sha256,
+    validate_matrix_receipt,
+    validate_probe_receipt,
+)
+
+from scripts.run_voice_tts_linux_certification import main
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCK = ROOT / "packaging/voice_tts_linux/runtime-lock.json"
+CHECKSUM = ROOT / "packaging/voice_tts_linux/runtime-lock.sha256"
+
+
+def _probe(lock: dict, lock_sha256: str, platform_name: str) -> dict:
+    return {
+        "architecture": lock["expected_architectures"][platform_name],
+        "audio_bytes": 1000,
+        "candidate_id": lock["candidate_id"],
+        "customer_data_used": False,
+        "gid": 65534,
+        "latency_ms": 250,
+        "lock_sha256": lock_sha256,
+        "manifest_sha256": lock["manifest_sha256"],
+        "network_operation_attempted": False,
+        "output_sha256": "a" * 64,
+        "platform": "linux",
+        "production_enabled": False,
+        "provider": "piper_local",
+        "quality_certified": False,
+        "schema_version": 1,
+        "selection_sha256": lock["selection_sha256"],
+        "status": "PASS_TTS_LINUX_RUNTIME_CANDIDATE",
+        "synthetic_input": True,
+        "uid": 65534,
+    }
+
+
+def _matrix(lock: dict, lock_sha256: str) -> dict:
+    platforms = []
+    for index, platform_name in enumerate(lock["expected_architectures"], start=1):
+        probe = _probe(lock, lock_sha256, platform_name)
+        platforms.append(
+            {
+                "image_id": f"sha256:{index:064x}",
+                "platform": platform_name,
+                "probe": probe,
+                "probe_sha256": digest(probe),
+            }
+        )
+    return {
+        "build_network_used_for_hash_pinned_dependencies": True,
+        "certified_at": "2026-07-21T00:00:00Z",
+        "customer_data_used": False,
+        "lock_sha256": lock_sha256,
+        "platforms": platforms,
+        "production_enabled": False,
+        "quality_certified": False,
+        "runtime_network": "none",
+        "runtime_tree_sha256": lock["runtime_tree_sha256"],
+        "schema_version": 1,
+        "status": "PASS_TTS_DUAL_ARCH_LINUX_RUNTIME_CANDIDATE",
+    }
+
+
+def test_current_linux_lock_binds_runtime_and_stays_non_promoting(capsys):
+    lock, lock_sha256 = load_lock(ROOT, LOCK, CHECKSUM)
+    assert lock["runtime_tree_sha256"] == runtime_tree_sha256(ROOT)
+    assert list(lock["expected_architectures"]) == ["linux/amd64", "linux/arm64"]
+    assert lock["quality_certified"] is False
+    assert lock["production_enabled"] is False
+    assert main(["validate"]) == 0
+    assert lock_sha256 in capsys.readouterr().out
+
+
+def test_probe_and_matrix_receipts_reject_quality_or_production_bypass():
+    lock, lock_sha256 = load_lock(ROOT, LOCK, CHECKSUM)
+    for platform_name in lock["expected_architectures"]:
+        validate_probe_receipt(
+            _probe(lock, lock_sha256, platform_name),
+            lock=lock,
+            lock_sha256=lock_sha256,
+            platform_name=platform_name,
+        )
+    matrix = _matrix(lock, lock_sha256)
+    validate_matrix_receipt(matrix, lock=lock, lock_sha256=lock_sha256)
+    promoted = copy.deepcopy(matrix)
+    promoted["quality_certified"] = True
+    with pytest.raises(VoiceTTSError, match="tts_linux_matrix_receipt_invalid"):
+        validate_matrix_receipt(promoted, lock=lock, lock_sha256=lock_sha256)
+
+
+def test_lock_checksum_or_source_drift_is_rejected(tmp_path):
+    lock = tmp_path / "runtime-lock.json"
+    checksum = tmp_path / "runtime-lock.sha256"
+    lock.write_bytes(LOCK.read_bytes() + b" ")
+    checksum.write_text(CHECKSUM.read_text(encoding="ascii"), encoding="ascii")
+    with pytest.raises(VoiceTTSError, match="tts_linux_lock_mismatch"):
+        load_lock(ROOT, lock, checksum)

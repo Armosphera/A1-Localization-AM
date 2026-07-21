@@ -1,0 +1,50 @@
+schema_version: 1
+release_boundary:
+  base_tag: v1.0.0
+  production_approved: false
+  signed_successor_required: true
+  production_site_receipt_committed: false
+
+certification:
+  status: implemented_fail_closed_native_linux_site_gate
+  runner: scripts/run_a1_linux_release_certification.py
+  lock: packaging/a1_linux_release_cert/lock.json
+  lock_sha256: 4c21fed9c50734b98e445303fda70cff4791d87ad14126baeccce1d51162bd32
+  platforms: [linux/amd64, linux/arm64]
+  actual_backup_required: true
+  containerized_runner_permitted: false
+  fresh_target_volumes_required: true
+  validation_volumes_destroyed_required: true
+  exact_signed_artifact_required: true
+  external_integrations_enabled: false
+  public_ports_permitted: false
+  synthetic_candidate_dr_satisfies_site_gate: false
+  private_receipt_mode: "0600"
+  customer_values_in_public_evidence: false
+  minimal_input_production_workflow: true
+  production_operator_required_inputs: [backup_dir]
+  value_free_paths_derived_from_manifest_hash: true
+  production_site_evidence_present: false
+
+deployment_profile:
+  status: pass_digest_pinned_hardened_onprem_profile
+  profile_version: "1.1"
+  compose: packaging/onprem/docker-compose.onprem.yml
+  lock: packaging/onprem/lock.json
+  lock_sha256: 2c0704fc48e0dafb60e78e16bc52e6ff115c24659669896eeb0bc18c98984069
+  database_host_port_published: false
+  odoo_loopback_only: true
+  host_tls_proxy_required: true
+  host_egress_firewall_required: true
+  docker_secret_files_required: true
+  docker_secret_reader_group_required: true
+  container_roots_read_only: true
+  external_integrations_enabled: false
+
+activation_gates:
+  native_linux_production_site_backup_restore: required
+  full_arlis_coa_h3: complete
+  full_arlis_coa_h3_completion_sha256: 712dc27de7dee8deee7124fb3566a88712b4c690e3d3e60cb1548ea0b12fd852
+  optional_customer_profiles: required_when_enabled
+  owner_h4_go_live: required
+  all_currently_satisfied: false

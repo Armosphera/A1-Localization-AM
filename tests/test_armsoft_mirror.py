@@ -42,6 +42,7 @@ from a1_armsoft_mirror.normalization import TraceNormalizer  # noqa: E402
 
 PURCHASE_ISN = "00000000-0000-4000-8000-000000000501"
 INVOICE_ISN = "00000000-0000-4000-8000-000000000502"
+OUTBOUND_INVOICE_ISN = "00000000-0000-4000-8000-000000000503"
 CHANGED_AT = "2026-07-15T08:00:00Z"
 
 
@@ -254,6 +255,7 @@ def synthetic_rows(amount: str = "120.0000") -> dict[str, list[dict]]:
                 "fROWID": 0,
             }
         ],
+        "MTINVOICELIST": [],
         "MTMOVELIST": [],
         "PARTIES": [
             {
@@ -335,6 +337,34 @@ def synthetic_rows(amount: str = "120.0000") -> dict[str, list[dict]]:
         ],
         "SERVICES": [],
         "STORAGE": [{"fCODE": "001", "fCAPTION": "Synthetic main warehouse", "fDEFAULT": True, "fTS": _ts(10)}],
+    }
+
+
+def synthetic_outbound_invoice_line() -> dict:
+    return {
+        "fISN": OUTBOUND_INVOICE_ISN,
+        "fROWNUM": 1,
+        "fITEMTYPE": 1,
+        "fITEMID": 300,
+        "fITEMNAME": "Synthetic packaged item",
+        "fUNITBRIEF": "box",
+        "fSTORAGE": "001",
+        "fQUANTITY": "6.0000",
+        "fINITPRICE": "32.0000",
+        "fDISCOUNT": "0.0000",
+        "fPRICE": "32.0000",
+        "fSUMMA": "192.0000",
+        "fSUMMA1": "192.0000",
+        "fENVFEEPERCENT": "0.0000",
+        "fENVFEESUMMA": "0.0000",
+        "fVAT": False,
+        "fEXPMETHOD": "1",
+        "fACCEXPENSE": "7111",
+        "fACCINCOME": "6111",
+        "fPARTYMETHOD": False,
+        "fROWID": 0,
+        "fROWISN": None,
+        "fDEALTYPE": "",
     }
 
 
@@ -499,7 +529,10 @@ class TestArmsoftMirror(unittest.TestCase):
         self.assertEqual(first.blocking_issue_count, 0)
         self.assertEqual(self.database.stat().st_mode & 0o777, 0o600)
         status = self.repository.status("synthetic-profile")
-        self.assertEqual(status["cursor_count"], 17)
+        self.assertEqual(
+            status["cursor_count"],
+            len([table for table in self.contract.tables.values() if table.imports_rows]),
+        )
         self.assertEqual(
             {cursor["source_table"] for cursor in status["cursors"]},
             {name for name, table in self.contract.tables.items() if table.imports_rows},
@@ -561,6 +594,111 @@ class TestArmsoftMirror(unittest.TestCase):
             [payables[0]["entity_key"]],
         )
         self.assertTrue({"journal", "document", "invoice_line", "material", "unit", "warehouse"} <= supplier_types)
+
+    def test_outbound_invoice_lines_preserve_exact_links_without_financial_duplication(self):
+        rows = synthetic_rows()
+        rows["DOCUMENTS"].append(
+            {
+                "fISN": OUTBOUND_INVOICE_ISN,
+                "fDOCTYPE": 77,
+                "fDOCSTATE": 2,
+                "fDATE": "2026-01-03",
+                "fDOCNUM": "SYN-OUT-001",
+                "fCUR": "AMD",
+                "fSUMM": "192.0000",
+                "fPARTNAME": "Synthetic customer",
+                "fBASEISN": None,
+                "fPARTID": -1,
+                "fCRPARTID": -1,
+                "fMTID": -1,
+                "fINVN": "SYN-OUT-001",
+                "fINVDATE": "2026-01-03",
+                "fENTRYSTATE": 2,
+                "fCHANGEDATE": "2026-07-15T08:00:00.000",
+                "fTS": _ts(11),
+            }
+        )
+        rows["MTINVOICELIST"] = [synthetic_outbound_invoice_line()]
+
+        result = self.engine.sync(
+            make_bundle(
+                self.contract,
+                extraction_id="synthetic-outbound-invoice",
+                rows=rows,
+                changed_parents=(PURCHASE_ISN, INVOICE_ISN, OUTBOUND_INVOICE_ISN),
+            )
+        )
+
+        self.assertTrue(result.published)
+        trace = self.repository.trace_document(
+            "synthetic-profile",
+            source_isn=OUTBOUND_INVOICE_ISN,
+        )
+        line = next(
+            record
+            for record in trace["records"]
+            if record["entity_type"] == "outbound_invoice_line"
+        )
+        self.assertEqual(
+            line["entity_key"],
+            f"outbound_invoice_line:{OUTBOUND_INVOICE_ISN}:0",
+        )
+        self.assertEqual(line["payload"]["source_row_id"], 0)
+        self.assertEqual(line["payload"]["item_key"], "material:300")
+        self.assertEqual(line["payload"]["unit_key"], "unit:001")
+        self.assertEqual(line["payload"]["storage_key"], "warehouse:001")
+        self.assertEqual(line["payload"]["expense_method"], "1")
+        self.assertFalse(line["payload"]["party_method"])
+        self.assertEqual(line["payload"]["deal_type"], "")
+        self.assertFalse(line["payload"]["amount_only_link_used"])
+        self.assertNotIn("journal", {record["entity_type"] for record in trace["records"]})
+
+        gates = {item["gate"]: item for item in self.repository.reconciliations(result.run_id)}
+        self.assertEqual(gates["normalized_cardinality:MTINVOICELIST"]["mirror_value"], "1")
+        self.assertEqual(gates["journal_debit_total"]["mirror_value"], "120.0000")
+        self.assertEqual(gates["invoice_total"]["mirror_value"], "120.0000")
+        self.assertEqual(gates["product_line_total"]["mirror_value"], "120.0000")
+
+    def test_outbound_invoice_row_retains_multiple_stable_link_issues(self):
+        rows = synthetic_rows()
+        line = synthetic_outbound_invoice_line()
+        line["fITEMID"] = 999
+        line["fSTORAGE"] = "MISS"
+        rows["MTINVOICELIST"] = [line]
+
+        first = self.engine.sync(
+            make_bundle(
+                self.contract,
+                extraction_id="synthetic-outbound-missing-links",
+                rows=rows,
+                changed_parents=(PURCHASE_ISN, INVOICE_ISN, OUTBOUND_INVOICE_ISN),
+            )
+        )
+        first_issues = self.repository.unmapped_records("synthetic-profile")["issues"]
+        retry = self.engine.sync(
+            make_bundle(
+                self.contract,
+                extraction_id="synthetic-outbound-missing-links-retry",
+                rows=rows,
+                retry_of=first.run_id,
+                changed_parents=(PURCHASE_ISN, INVOICE_ISN, OUTBOUND_INVOICE_ISN),
+            )
+        )
+        retry_issues = self.repository.unmapped_records("synthetic-profile")["issues"]
+
+        expected_rules = {
+            "OUTBOUND_INLINE_ITEM_NO_DIRECTORY_LINK",
+            "OUTBOUND_INVOICE_DOCUMENT_MISSING",
+            "OUTBOUND_INVOICE_ITEM_MISSING",
+            "OUTBOUND_INVOICE_STORAGE_MISSING",
+        }
+        self.assertEqual(first.state, "quarantined")
+        self.assertEqual(retry.state, "quarantined")
+        self.assertTrue(expected_rules <= {issue["rule_code"] for issue in retry_issues})
+        self.assertTrue(
+            {issue["fingerprint"] for issue in first_issues}
+            <= {issue["fingerprint"] for issue in retry_issues}
+        )
 
     def test_multicurrency_journal_reconciles_side_specific_currency_amounts(self):
         rows = synthetic_rows("39120.0000")

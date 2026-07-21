@@ -1,0 +1,16 @@
+**
+!services/
+!services/a1_voice_receptionist/
+!services/a1_voice_receptionist/VERSION
+!services/a1_voice_receptionist/bin/
+!services/a1_voice_receptionist/bin/a1-voice-receptionist
+!services/a1_voice_receptionist/a1_voice_receptionist/
+!services/a1_voice_receptionist/a1_voice_receptionist/*.py
+!packaging/
+!packaging/voice_receptionist_linux/
+!packaging/voice_receptionist_linux/Dockerfile
+!packaging/voice_receptionist_linux/lock.json
+!packaging/voice_receptionist_linux/lock.sha256
+!packaging/voice_receptionist_linux/requirements.lock
+!packaging/voice_receptionist_linux/selection.json
+!packaging/voice_receptionist_linux/selection.sha256

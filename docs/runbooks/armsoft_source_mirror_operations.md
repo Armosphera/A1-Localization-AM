@@ -27,26 +27,61 @@ summary datasets are controls, and four journal/line datasets are quarantined.
 This is validation evidence, not authorization to create SQL mirror rows,
 advance report freshness, or expose online mode in Odoo.
 
+Document-detail hydration uses a second owner-only profile copied from
+`packaging/systemd/a1-suite-armsoft-online-document-profile.example.json`.
+Before adding any mapping, obtain the exact numeric document type from the
+customer's approved Armsoft API/report metadata and bind it to one of the eight
+locked routes. Do not infer a type from document number, caption, amount, or a
+different customer. The profile must retain mode `0600` and bind the SHA-256 of
+the exact base online profile and `online_document_detail_lock.json`.
+
+The hydrator performs one GET for one exact canonical document ISN. Six line-
+bearing families retain the vendor `rowId`; payment orders remain header-only;
+memorial-order transactions are quarantined because the public schema has no
+line ID. Publish the resulting `source_bundle` through `ImmutableApiInbox`,
+then use `VerifiedDocumentDetailStager` to rebuild it from signed raw evidence.
+This hydration is trace evidence only. In a certified hybrid profile,
+`reconcile_hybrid_document` may compare it with the already reconciled SQL
+mirror. It permits only the checksummed outbound-invoice, storage-input, and
+material-movement route bindings, requires the exact customer profile's numeric
+type-to-route mapping plus SQL document and `(fBASE, fTRANS, fDBCR)` journal
+evidence, validates raw lineage and full line cardinality, and treats amounts as
+controls rather than keys. Its passing output is still a non-publishing
+candidate certificate. Do not connect it to supplier balances, P&L, reports,
+or a production cursor until the complete customer reconciliation and remaining
+activation gates pass.
+
 The developer candidate also has `OnlineSyncStateRepository`,
-`OnlineSyncRunner`, and disabled-by-default systemd acquisition timers. The
+`OnlineSyncRunner`, `OnlineApplicationPipelineRunner`, and disabled-by-default
+systemd acquisition and application-staging timers. The
 owner-only mode-`0600` state database may advance only
 the acquisition cursor after a signed bundle exists; failure before or after
 the API fetch leaves it unchanged. Do not interpret this as reconciliation or
-report freshness. Online mode is still not production-operational: no customer-
-certified schedule, production cursor, REST-to-mirror projection, customer
-reconciliation, or activation exists yet.
+report freshness. Online mode is still not production-reporting operational: a
+signed non-publishing acquisition-and-staging receipt can authorize
+customer-specific source receipt and append-only normalized application
+staging, but no production
+cursor, production mirror projection, or customer-wide reconciliation
+publication exists yet. The document-level hybrid
+candidate does not change that boundary.
 
 ### Online acquisition runtime
 
-The online runtime uses two services so the scheduler never needs the API key:
+The online runtime uses three services so neither scheduler nor application
+stager needs the API key:
 
 1. `a1-suite-armsoft-online-enqueue.service` runs with `PrivateNetwork=true`,
    reads the exact profile/selection/schedule, and idempotently queues daily
-   dataset requests.
+   dataset requests and one application request bound to their exact IDs.
 2. `a1-suite-armsoft-online-worker.service` is a short-lived outbound process.
    It claims one request, then reads the owner-only API key and Ed25519 signing
    key, fetches allowlisted pages, and atomically publishes a signed inbox
    bundle.
+3. `a1-suite-armsoft-online-application-worker.service` runs with
+   `PrivateNetwork=true` and does not load the API key. It waits for every exact
+   acquisition request to reach `received`, re-verifies all signed raw pages,
+   and appends one deterministic non-publishing application cycle. A retry after
+   a stop between append and queue completion reuses the same cycle.
 
 Install the `.service`, `.timer`, and `.env.example` files from
 `packaging/systemd/`. Render the online profile, source selection, and schedule
@@ -55,7 +90,74 @@ with mode `0600`. State and inbox data live under
 `/var/lib/a1-suite-armsoft-online/`. Never put a key value in the environment
 file. Do not create `/etc/a1-suite/armsoft-online.enabled` or enable the timers
 until the customer-specific entitlement, exact product/build/API contract,
-least-privilege user, H5/rights, native Linux, and activation review pass.
+least-privilege user, H5/rights, native Linux, and signed acquisition activation
+pass.
+
+After the first complete signed-inbox baseline, generate exact-profile evidence
+templates. They are mode `0600`, remain `PENDING`, and contain only false
+attestations until an operator verifies the underlying evidence:
+
+```sh
+A1_ISSUED_AT=REPLACE_WITH_CURRENT_UTC_TIMESTAMP
+A1_EXPIRES_AT=REPLACE_WITH_UTC_EXPIRY_WITHIN_31_DAYS
+
+python3 scripts/armsoft_online_activation.py init-evidence \
+  --profile /etc/a1-suite/private/armsoft-online/profile.json \
+  --selection /etc/a1-suite/private/armsoft-online/source-selection.json \
+  --schedule /etc/a1-suite/private/armsoft-online/schedule.json \
+  --state /var/lib/a1-suite-armsoft-online/online-state.sqlite3 \
+  --inbox /var/lib/a1-suite-armsoft-online/inbox \
+  --inbox-public-key /etc/a1-suite/private/armsoft-online/inbox-signing-public.pem \
+  --output-dir /etc/a1-suite/private/armsoft-online/activation-evidence \
+  --issued-at "$A1_ISSUED_AT" --expires-at "$A1_EXPIRES_AT"
+```
+
+Replace every distinct source-evidence digest, verify each attestation, and set
+a gate to `APPROVED` only when its exact contract is satisfied. Online mode
+requires contract/entitlement, read-only principal, production H5, secret
+store, native Linux, and owner-activation files. Hybrid mode also requires the
+independent-control file.
+
+Inspect acquisition and production readiness without loading the API key:
+
+```sh
+python3 scripts/armsoft_online_activation.py readiness \
+  --profile /etc/a1-suite/private/armsoft-online/profile.json \
+  --selection /etc/a1-suite/private/armsoft-online/source-selection.json \
+  --schedule /etc/a1-suite/private/armsoft-online/schedule.json \
+  --state /var/lib/a1-suite-armsoft-online/online-state.sqlite3 \
+  --inbox /var/lib/a1-suite-armsoft-online/inbox \
+  --inbox-public-key /etc/a1-suite/private/armsoft-online/inbox-signing-public.pem
+```
+
+Generate a dedicated keypair and issue only the non-publishing acquisition
+scope. Issuance validates the exact signed A1 successor tuple, connector tree,
+Linux lock, evidence set, and full signed baseline:
+
+```sh
+python3 scripts/armsoft_online_activation.py keygen \
+  --private-key /secure/offline/armsoft-online-activation-private.pem \
+  --public-key /etc/a1-suite/private/armsoft-online/activation-public.pem
+
+python3 scripts/armsoft_online_activation.py issue \
+  --profile /etc/a1-suite/private/armsoft-online/profile.json \
+  --selection /etc/a1-suite/private/armsoft-online/source-selection.json \
+  --schedule /etc/a1-suite/private/armsoft-online/schedule.json \
+  --state /var/lib/a1-suite-armsoft-online/online-state.sqlite3 \
+  --inbox /var/lib/a1-suite-armsoft-online/inbox \
+  --inbox-public-key /etc/a1-suite/private/armsoft-online/inbox-signing-public.pem \
+  --evidence-dir /etc/a1-suite/private/armsoft-online/activation-evidence \
+  --private-key /secure/offline/armsoft-online-activation-private.pem \
+  --output /etc/a1-suite/private/armsoft-online/activation-receipt.json \
+  --actor customer-owner --issued-at "$A1_ISSUED_AT" \
+  --expires-at "$A1_EXPIRES_AT" --approve-online-acquisition
+```
+
+The packaged services revalidate this receipt and every bound inbox signature,
+manifest, checksum, and page hash with `ExecStartPre` before every enqueue and
+worker run. Do not bypass it. Production finance publication stays
+blocked until the readiness report has no exact-mapping, projection, cursor, or
+source-to-A1 reconciliation blocker.
 
 The schedule must list exactly the profile datasets, use `Asia/Yerevan`, bind
 the profile and source-selection hashes, and keep
@@ -118,7 +220,7 @@ The source profile records only the exact customer/version binding:
 The separate ODBC secret contains the driver, private server, database,
 dedicated username, password, and TLS policy. Use verified TLS in production.
 The principal must have database `VIEW DEFINITION`, explicit object `SELECT`
-on the 17 imported tables only, and no database-wide `SELECT`. It must have no
+on the 18 imported tables only, and no database-wide `SELECT`. It must have no
 row access to any non-imported table and no database or object `INSERT`,
 `UPDATE`, `DELETE`, `ALTER`, `CONTROL`, database-role membership, `db_owner`,
 or `sysadmin`. This includes `db_datareader` and custom roles: use only direct
@@ -332,6 +434,10 @@ The first publication must also pass exact received-invoice line controls by
 `fISN` + `fROWNUM`, grouped invoice totals by source document, and grouped
 product totals by source document/item. Matching only global totals is not
 sufficient.
+
+Outbound `MTINVOICELIST` rows must independently pass exact `(fISN, fROWID)`
+cardinality and immutable-lineage controls. They are trace evidence only and
+must not change journal, payable, P&L, received-invoice, or product-total gates.
 
 The environment-driven worker has no ungated maintenance mode. Before the
 first publication it requires the one-time approval plus all six evidence

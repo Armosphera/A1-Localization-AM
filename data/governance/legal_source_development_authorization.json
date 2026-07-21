@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "authorization_id": "a1-public-legal-source-development-2026-07-19",
+  "authorized_on": "2026-07-19",
+  "status": "owner_authorized_controlled_development",
+  "owner": {
+    "name": "Samvel Stepanyan",
+    "authority": "A1 Suite owner and product owner",
+    "evidence_type": "explicit_owner_instruction_in_active_codex_task",
+    "cryptographic_signature_present": false,
+    "private_owner_receipt_sha256": "eaaa9257b9694e204a5cb7a6f4d455366418bbe4abc3f57622f45668f76cd46e"
+  },
+  "decision": {
+    "permission_email_response_required_before_development": false,
+    "controlled_public_source_development_permitted": true,
+    "production_release_permitted": false,
+    "legal_advice": false
+  },
+  "scope": {
+    "policy_path": "data/governance/legal_source_development_policy.json",
+    "permitted_purposes": [
+      "local_corpus_development",
+      "retrieval_evaluation",
+      "citation_bound_answer_evaluation",
+      "source_freshness_and_versioning_development"
+    ],
+    "not_authorized": [
+      "model_training_or_fine_tuning",
+      "public_corpus_redistribution",
+      "private_or_restricted_source_access",
+      "personal_data_ingestion_without_approved_redaction",
+      "production_or_sold_product_activation",
+      "unbounded_bulk_crawling"
+    ],
+    "additional_sources_require_explicit_registry_entry": true,
+    "datalex_metadata_sourcing_enabled": true,
+    "datalex_source_body_embedding_enabled": false,
+    "accountant_am_metadata_link_enabled": true,
+    "accountant_am_published_article_embedding_enabled": false
+  },
+  "record_note": "Processed by AI under the owner's explicit 2026-07-19 blanket authorization. Official ARLIS and SRC content may be acquired for controlled local development. DataLex and Accountant.am remain metadata/link discovery only. This record is not an independent legal opinion and does not approve production use or redistribution."
+}

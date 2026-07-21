@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Generate a lightweight translation coverage report for A1/Odoo PO files."""
+
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import sys
 from dataclasses import dataclass
@@ -12,7 +14,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.validate_translations import parse_po as parse_po_entries
+from scripts.translation_runtime_evidence import (  # noqa: E402
+    TranslationRuntimeEvidenceError,
+)
+from scripts.translation_runtime_evidence import (  # noqa: E402
+    validate_manifest as validate_runtime_evidence,
+)
+from scripts.validate_translations import parse_po as parse_po_entries  # noqa: E402
 
 
 @dataclass
@@ -43,7 +51,7 @@ def parse_po(path: Path, root: Path) -> PoStats:
 
 
 def find_po_files(root: Path) -> list[Path]:
-    return sorted(root.rglob('hy.po'))
+    return sorted(root.rglob("hy.po"))
 
 
 def render(stats: list[PoStats]) -> str:
@@ -53,29 +61,33 @@ def render(stats: list[PoStats]) -> str:
     total_fuzzy = sum(item.fuzzy for item in stats)
     total_coverage = (total_translated / total_strings * 100) if total_strings else 100.0
     lines = [
-        '# A1 Armenian Translation Coverage Report',
-        '',
-        '## Conclusion',
-        '',
-        f'The current A1-owned catalogs contain {total_strings} entries: {total_translated} translated, {total_empty} empty, and {total_fuzzy} fuzzy ({total_coverage:.1f}% automated coverage).',
-        '',
-        'This scope excludes Odoo Community core and OCA modules. It does not replace Weblate audit or Armenian human review.',
-        '',
-        '| Module | Language | PO file | Strings | Translated | Empty | Fuzzy | Coverage |',
-        '|---|---|---|---:|---:|---:|---:|---:|',
+        "# A1 Armenian Translation Coverage Report",
+        "",
+        "## Conclusion",
+        "",
+        f"The current A1-owned catalogs contain {total_strings} entries: {total_translated} translated, {total_empty} empty, and {total_fuzzy} fuzzy ({total_coverage:.1f}% automated coverage).",
+        "",
+        "This scope excludes Odoo Community core and OCA modules. It does not replace Weblate audit or Armenian human review.",
+        "",
+        "| Module | Language | PO file | Strings | Translated | Empty | Fuzzy | Coverage |",
+        "|---|---|---|---:|---:|---:|---:|---:|",
     ]
     for item in stats:
         coverage = (item.translated / item.strings * 100) if item.strings else 100.0
-        lines.append(f'| {item.module} | {item.language} | `{item.file.as_posix()}` | {item.strings} | {item.translated} | {item.empty} | {item.fuzzy} | {coverage:.1f}% |')
+        lines.append(
+            f"| {item.module} | {item.language} | `{item.file.as_posix()}` | {item.strings} | {item.translated} | {item.empty} | {item.fuzzy} | {coverage:.1f}% |"
+        )
     if not stats:
-        lines.append('| n/a | n/a | n/a | 0 | 0 | 0 | 0 | 0.0% |')
-    lines.extend([
-        '',
-        '## Review rule',
-        '',
-        'Critical finance, security, import and legal-warning strings must be manually reviewed before production release.',
-    ])
-    return '\n'.join(lines) + '\n'
+        lines.append("| n/a | n/a | n/a | 0 | 0 | 0 | 0 | 0.0% |")
+    lines.extend(
+        [
+            "",
+            "## Review rule",
+            "",
+            "Critical finance, security, import and legal-warning strings must be manually reviewed before production release.",
+        ]
+    )
+    return "\n".join(lines) + "\n"
 
 
 def render_exact_graph(root: Path) -> str:
@@ -114,51 +126,35 @@ def render_exact_graph(root: Path) -> str:
     for state, count in sorted(review_states.items()):
         lines.append(f"| {state} | {count} | {'yes' if state in approved else 'no'} |")
 
-    code_report_path = root / "i18n/.runtime-code-report.json"
-    roundtrip_path = root / "i18n/.runtime/roundtrip.json"
-    runtime_bound = False
-    if code_report_path.is_file() and roundtrip_path.is_file():
-        code = json.loads(code_report_path.read_text(encoding="utf-8"))
-        roundtrip = json.loads(roundtrip_path.read_text(encoding="utf-8"))
-        runtime_bound = (
-            code.get("graph_sha256") == coverage.get("graph_sha256")
-            and roundtrip.get("graph_sha256") == coverage.get("graph_sha256")
-            and code.get("installed_modules_sha256")
-            == coverage.get("installed_modules_sha256")
-            and roundtrip.get("installed_modules_sha256")
-            == coverage.get("installed_modules_sha256")
-            and roundtrip.get("modules") == totals["modules"]
-            and roundtrip.get("expected_entries") == totals["translated"]
-            and roundtrip.get("compared_entries") == totals["translated"]
-        )
-    if runtime_bound:
+    runtime_evidence = None
+    with contextlib.suppress(OSError, TranslationRuntimeEvidenceError):
+        runtime_evidence = validate_runtime_evidence(root)
+    if runtime_evidence is not None:
+        runtime = runtime_evidence["runtime"]
         lines.extend(
             [
                 "",
-                "## Disposable runtime evidence",
+                "## Tracked runtime evidence",
                 "",
                 "| Check | Result |",
                 "|---|---:|",
-                f"| Python code translations | {code['python_entries']} exact lookups |",
-                f"| JavaScript translations | {code['javascript_entries']} exact lookups |",
-                f"| Post-import round-trip identities | {roundtrip['compared_entries']} |",
-                (
-                    "| Odoo source-equal normalizations | "
-                    f"{roundtrip.get('source_equal_normalized_entries', 0)} |"
-                ),
-                f"| Runtime result | {'PASS' if code['ok'] and roundtrip['ok'] else 'FAIL'} |",
+                f"| Python code translations | {runtime['python_entries']} exact lookups |",
+                f"| JavaScript translations | {runtime['javascript_entries']} exact lookups |",
+                f"| Post-import round-trip identities | {runtime['roundtrip_compared_entries']} |",
+                (f"| Odoo source-equal normalizations | {runtime['source_equal_normalized_entries']} |"),
+                f"| Runtime result | {runtime_evidence['status']} |",
             ]
         )
     else:
         lines.extend(
             [
                 "",
-                "## Disposable runtime evidence",
+                "## Tracked runtime evidence",
                 "",
                 "| Check | Result |",
                 "|---|---|",
                 (
-                    "| Runtime certification | PENDING - no complete evidence is bound to "
+                    "| Runtime certification | PENDING - no valid tracked evidence is bound to "
                     f"graph `{coverage.get('graph_sha256', 'unknown')}` |"
                 ),
             ]
@@ -194,9 +190,9 @@ def render_exact_graph(root: Path) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument('--root', default='addons_a1')
-    parser.add_argument('--output', required=True)
-    parser.add_argument('--exact-graph', action='store_true')
+    parser.add_argument("--root", default="addons_a1")
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--exact-graph", action="store_true")
     args = parser.parse_args(argv)
     root = Path(args.root)
     if args.exact_graph:
@@ -204,10 +200,10 @@ def main(argv: list[str] | None = None) -> int:
     else:
         stats = [parse_po(path, root) for path in find_po_files(root)]
         report = render(stats)
-    Path(args.output).write_text(report, encoding='utf-8')
-    print(f'[A1] wrote translation coverage report: {args.output}')
+    Path(args.output).write_text(report, encoding="utf-8")
+    print(f"[A1] wrote translation coverage report: {args.output}")
     return 0
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     raise SystemExit(main())

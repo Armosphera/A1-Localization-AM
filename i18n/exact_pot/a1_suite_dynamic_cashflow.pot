@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20260630\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-18 02:59+0000\n"
-"PO-Revision-Date: 2026-07-18 02:59+0000\n"
+"POT-Creation-Date: 2026-07-19 11:28+0000\n"
+"PO-Revision-Date: 2026-07-19 11:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -70,6 +70,18 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "A canonical Ed25519 bank projection public key is required."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "A canonical credential-free HTTPS bank API origin is required."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
 #: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
 msgid "A cash-flow plan cannot exceed ten years."
 msgstr ""
@@ -90,6 +102,12 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "A prepared read-only API projection profile is required."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
 #: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
 msgid ""
 "A previously accepted bank transaction identity now has different content."
@@ -103,8 +121,29 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "A signed bank projection bundle is required."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
 #: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
 msgid "A workbook attachment is required."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_bank_api_account_batch
+msgid "A1 Bank API Account Batch Link"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_bank_api_issue
+msgid "A1 Bank API Projection Issue"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_bank_api_transaction_batch
+msgid "A1 Bank API Transaction Batch Link"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -143,6 +182,21 @@ msgid "A1 Dynamic Cash-Flow Plan"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_bank_api_account_version
+msgid "A1 Immutable Bank API Account Version"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_bank_api_batch
+msgid "A1 Immutable Bank API Projection Batch"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_bank_api_transaction_version
+msgid "A1 Immutable Bank API Transaction Version"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model:ir.model,name:a1_suite_dynamic_cashflow.model_a1_cashflow_bank_batch
 msgid "A1 Immutable Bank Statement Batch"
 msgstr ""
@@ -170,12 +224,47 @@ msgstr ""
 #. module: a1_suite_dynamic_cashflow
 #. odoo-python
 #: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "A1 bank API projection profiles must remain read-only and disabled."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
 msgid "A1 bank providers must be read-only."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #: model:tier.definition,name:a1_suite_dynamic_cashflow.tier_definition_a1_cashflow_owner
 msgid "A1 cash-flow owner approval"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.actions.act_window,name:a1_suite_dynamic_cashflow.action_a1_cashflow_bank_api_account
+#: model:ir.ui.menu,name:a1_suite_dynamic_cashflow.menu_a1_cashflow_bank_api_account
+msgid "API Account Versions"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.actions.act_window,name:a1_suite_dynamic_cashflow.action_a1_cashflow_bank_api_transaction
+#: model:ir.ui.menu,name:a1_suite_dynamic_cashflow.menu_a1_cashflow_bank_api_transaction
+msgid "API Transaction Versions"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_provider__state__api_candidate
+msgid "API projection candidate"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "Accepted bank API account versions are immutable."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "Accepted bank API transaction versions are immutable."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -190,8 +279,35 @@ msgid "Accepted external finance"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_api_issue__record_kind__account
+msgid "Account"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__account_count
+msgid "Account Count"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__account_link_ids
+msgid "Account Link"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__account_reference_masked
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__account_reference_masked
 msgid "Account Reference Masked"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_batch__account_version_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__account_version_id
+msgid "Account Version"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_api_batch_form
+msgid "Accounts"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -240,6 +356,7 @@ msgid "Ameriabank XML profile"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__amount
 #: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
 msgid "Amount"
 msgstr ""
@@ -254,6 +371,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__amount_currency
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__amount_currency
 msgid "Amount Currency"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "An exact lowercase SHA-256 %(field)s fingerprint is required."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -291,6 +414,11 @@ msgid "Approved and superseded cash-flow plans are immutable."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__as_of
+msgid "As Of"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #. odoo-python
 #: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
 msgid "At least one valid cash-flow event is required in the horizon."
@@ -304,6 +432,93 @@ msgstr ""
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__audit_event_ids
 msgid "Audit Event"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__available_balance
+msgid "Available Balance"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__available_balance_text
+msgid "Available Balance Text"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_api_account_form
+msgid "Bank API Account Version"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_api_transaction_form
+msgid "Bank API Transaction Version"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "Bank API account batch links are immutable."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "Bank API account links are created only by deterministic projection."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid ""
+"Bank API account versions are created only by deterministic projection."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "Bank API issues are created only by deterministic validation."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "Bank API issues are immutable."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "Bank API projection state is controlled by deterministic validation."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "Bank API transaction batch links are immutable."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid ""
+"Bank API transaction links are created only by deterministic projection."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid ""
+"Bank API transaction versions are created only by deterministic projection."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__bank_api_batch_ids
+msgid "Bank Api Batch"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__bank_api_transaction_version_id
+msgid "Bank Api Transaction Version"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -358,12 +573,19 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Bank actuals are created only by deterministic bank projection."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
 #: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
 msgid "Bank batch state is controlled by deterministic validation."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
 #: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
 msgid "Bank evidence owner access is required."
 msgstr ""
@@ -399,6 +621,9 @@ msgid "Bank transactions are created only by deterministic import."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_batch__batch_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__batch_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_batch__batch_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__batch_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction_batch__batch_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__batch_id
@@ -406,17 +631,21 @@ msgid "Batch"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__batch_link_ids
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__batch_link_ids
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__batch_link_ids
 msgid "Batch Link"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_api_issue__severity__blocking
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_issue__severity__blocking
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_import_issue__severity__blocking
 msgid "Blocking"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__booking_date
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__booking_date
 msgid "Booking Date"
 msgstr ""
@@ -449,6 +678,26 @@ msgstr ""
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__source_type__budget_assumption
 msgid "Budget assumption"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_api_issue__record_kind__bundle
+msgid "Bundle"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__bundle_data
+msgid "Bundle Data"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__bundle_name
+msgid "Bundle Name"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__bundle_sha256
+msgid "Bundle Sha256"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -561,12 +810,6 @@ msgid "Certified and disabled bank provider contracts cannot be deleted."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
-#. odoo-python
-#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
-msgid "Certified bank provider contracts are immutable."
-msgstr ""
-
-#. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_provider__state__certified
 msgid "Certified contract"
 msgstr ""
@@ -582,11 +825,25 @@ msgid "Certify file contract"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "Changed bank account content requires a strictly newer as-of date."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid ""
+"Changed bank transaction content requires a strictly newer source timestamp."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_list
 msgid "Closing"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__closing_balance
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__closing_balance
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__closing_balance
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__closing_balance
@@ -594,6 +851,12 @@ msgid "Closing Balance"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__closing_balance_text
+msgid "Closing Balance Text"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__code
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__code
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__code
 msgid "Code"
@@ -601,6 +864,12 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_batch__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_batch__company_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__company_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__company_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__company_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__company_id
@@ -631,6 +900,8 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__content_hash
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__content_hash
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__content_hash
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__content_hash
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__content_hash
 msgid "Content Hash"
@@ -643,6 +914,13 @@ msgid "Contract Reference"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__contract_sha256
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__contract_sha256
+msgid "Contract Sha256"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__counterparty
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__counterparty
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__counterparty
 msgid "Counterparty"
@@ -655,6 +933,12 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_batch__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_batch__create_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__create_uid
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__create_uid
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__create_uid
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__create_uid
@@ -672,6 +956,12 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_batch__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_batch__create_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__create_date
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__create_date
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__create_date
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__create_date
@@ -688,8 +978,24 @@ msgid "Created on"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__credit
+msgid "Credit"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__credit_text
+msgid "Credit Text"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__credit_total
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__credit_total
 msgid "Credit Total"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__credit_total_text
+msgid "Credit Total Text"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -716,11 +1022,24 @@ msgid "Creditor schedule"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__currency_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__currency_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__currency_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__currency_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__currency_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__currency_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__currency_id
 msgid "Currency"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__cursor_after
+msgid "Cursor After"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__cursor_before
+msgid "Cursor Before"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -735,8 +1054,24 @@ msgid "Day"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__debit
+msgid "Debit"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__debit_text
+msgid "Debit Text"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__debit_total
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__debit_total
 msgid "Debit Total"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__debit_total_text
+msgid "Debit Total Text"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -745,6 +1080,20 @@ msgid "Department"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid ""
+"Derived bank actuals are changed only by deterministic bank projection."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
+msgid "Derived bank actuals cannot be deleted."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__direction
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__direction
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__direction
 msgid "Direction"
@@ -762,6 +1111,12 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_batch__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_batch__display_name
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__display_name
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__display_name
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__display_name
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__display_name
@@ -778,6 +1133,7 @@ msgid "Display Name"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__document_reference
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__document_reference
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__document_reference
 msgid "Document Reference"
@@ -884,6 +1240,7 @@ msgid "File intake"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__fingerprint
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__fingerprint
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__fingerprint
 msgid "Fingerprint"
@@ -953,6 +1310,12 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_batch__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_batch__id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__id
@@ -1023,12 +1386,14 @@ msgid "Import workbook"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__imported_at
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__imported_at
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__imported_at
 msgid "Imported At"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__imported_by
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__imported_by
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__imported_by
 msgid "Imported By"
@@ -1036,6 +1401,7 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__inflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_api_transaction_version__direction__inflow
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_transaction__direction__inflow
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__direction__inflow
 msgid "Inflow"
@@ -1073,6 +1439,7 @@ msgid "Is Follower"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__issue_ids
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__issue_ids
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__issue_ids
 msgid "Issue"
@@ -1084,6 +1451,7 @@ msgid "Issue Code"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__issue_count
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__issue_count
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__issue_count
 msgid "Issue Count"
@@ -1101,6 +1469,12 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_batch__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_batch__write_uid
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__write_uid
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__write_uid
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__write_uid
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__write_uid
@@ -1118,6 +1492,12 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_batch__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_batch__write_date
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__write_date
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__write_date
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__write_date
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__write_date
@@ -1202,6 +1582,11 @@ msgid "Location Code"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__manifest_json
+msgid "Manifest Json"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__source_type__manual_assumption
 msgid "Manual approved assumption"
 msgstr ""
@@ -1217,6 +1602,7 @@ msgid "Maturity Date"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__message
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__message
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__message
 msgid "Message"
@@ -1323,6 +1709,12 @@ msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__observed_at
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__observed_at
+msgid "Observed At"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #. odoo-python
 #: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
 msgid "Only a draft bank provider contract may be certified."
@@ -1338,6 +1730,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
 msgid "Only a draft or rejected cash-flow plan may be submitted."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "Only a draft read-only API profile may be prepared."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -1371,15 +1769,29 @@ msgid "Only an evidence owner may delete an unparsed workbook batch."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid ""
+"Only company-currency bank projections may enter cash flow until exact FX "
+"evidence is approved."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_list
 msgid "Opening"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__opening_balance
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__opening_balance
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__opening_balance
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__opening_balance
 msgid "Opening Balance"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__opening_balance_text
+msgid "Opening Balance Text"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -1394,6 +1806,7 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__outflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_api_transaction_version__direction__outflow
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_transaction__direction__outflow
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__direction__outflow
 msgid "Outflow"
@@ -1413,6 +1826,12 @@ msgstr ""
 #. module: a1_suite_dynamic_cashflow
 #: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_plan_form
 msgid "Owner approve"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__projection_public_key_pem
+msgid ""
+"Owner-approved Ed25519 public key for normalized bank projection bundles."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -1447,6 +1866,8 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_audit_event__plan_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__plan_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__plan_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__plan_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__plan_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bucket__plan_id
@@ -1461,6 +1882,11 @@ msgstr ""
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan__plan_code
 msgid "Plan Code"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__plan_line_ids
+msgid "Plan Line"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -1482,6 +1908,18 @@ msgid "Planning reviewer access is required."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_provider_form
+msgid "Prepare API projection"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid ""
+"Prepared, certified, and disabled bank provider contracts are immutable."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__product_code
 msgid "Product Code"
 msgstr ""
@@ -1493,11 +1931,45 @@ msgid "Profile"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__profile_binding_sha256
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__profile_binding_sha256
+msgid "Profile Binding Sha256"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__project
 msgid "Project"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_api_batch__status__projected
+msgid "Projected"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__projected_at
+msgid "Projected At"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__projection_public_key_pem
+msgid "Projection Public Key Pem"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__projection_public_key_sha256
+msgid "Projection Public Key Sha256"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_api_batch_form
+msgid "Projection reconciliation"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__provider_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__provider_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__provider_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__provider_id
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__provider
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__provider_id
@@ -1510,16 +1982,38 @@ msgid "Provider Contracts"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__publication_key
+msgid "Publication Key"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__purpose
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__purpose
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__purpose
 msgid "Purpose"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_api_batch__status__quarantined
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_batch__status__quarantined
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_import_batch__status__quarantined
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__status__quarantined
 msgid "Quarantined"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__raw_bundle_id
+msgid "Raw Bundle"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__raw_content_sha256
+msgid "Raw Content Sha256"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__raw_manifest_sha256
+msgid "Raw Manifest Sha256"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -1570,8 +2064,19 @@ msgid "Reconciliation Hash"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__reconciliation_sha256
+msgid "Reconciliation Sha256"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__record_index
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__record_index
 msgid "Record Index"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__record_kind
+msgid "Record Kind"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -1629,6 +2134,12 @@ msgid "Return rejected"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__reused_account_count
+msgid "Reused Account Count"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__reused_transaction_count
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__reused_transaction_count
 msgid "Reused Transaction Count"
 msgstr ""
@@ -1659,8 +2170,18 @@ msgid "Rolling buckets"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__profile_binding_sha256
+msgid "SHA-256 binding of the exact owner-approved bank connector profile."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__schema_fingerprint
 msgid "SHA-256 of the exact approved XML tag-path contract or API schema."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,help:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_provider__contract_sha256
+msgid "SHA-256 of the exact read-only bank API extraction contract."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -1680,9 +2201,48 @@ msgid "Schema Fingerprint"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__severity
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__severity
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__severity
 msgid "Severity"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.actions.act_window,name:a1_suite_dynamic_cashflow.action_a1_cashflow_bank_api_batch
+#: model:ir.ui.menu,name:a1_suite_dynamic_cashflow.menu_a1_cashflow_bank_api_batch
+msgid "Signed API Projections"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_api_batch_form
+msgid "Signed Bank API Projection"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "Signed bank API projection evidence cannot be deleted."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_api_batch_form
+msgid "Signed manifest"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_provider_form
+msgid "Signed normalized API projection"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__source_account_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__source_account_id
+msgid "Source Account"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__source_completed_at
+msgid "Source Completed At"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -1691,6 +2251,7 @@ msgid "Source Content Hash"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__source_field
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_issue__source_field
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__source_field
 msgid "Source Field"
@@ -1702,10 +2263,23 @@ msgid "Source Freshness At"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_issue__source_identity
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__source_identity
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_facility__source_identity
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__source_identity
 msgid "Source Identity"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__source_observed_at
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__source_observed_at
+msgid "Source Observed At"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__source_payload_json
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__source_payload_json
+msgid "Source Payload Json"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -1714,13 +2288,33 @@ msgid "Source Row"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__source_run_id
+msgid "Source Run"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_issue__source_sheet
 msgid "Source Sheet"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__source_transaction_id
+msgid "Source Transaction"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__source_type
 msgid "Source Type"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__source_updated_at
+msgid "Source Updated At"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__source_updated_at_exact
+msgid "Source Updated At Exact"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -1736,14 +2330,26 @@ msgid "Source evidence"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_api_batch_form
+msgid "Source run controls"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_import_wizard_form
 msgid "Stage and validate"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_api_batch__status__staged
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_batch__status__staged
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_import_batch__status__staged
 msgid "Staged"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "Staged bank API projection evidence is immutable."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -1776,6 +2382,7 @@ msgid "Statement controls"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__status
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__status
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_import_batch__status
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_plan_line__status
@@ -1843,15 +2450,57 @@ msgid "Submitted, approved, and superseded cash-flow plans cannot be deleted."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__successor_ids
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__successor_ids
+msgid "Successor"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_audit_event__event_type__superseded
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__state__superseded
 msgid "Superseded"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_account_version__supersedes_id
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__supersedes_id
+msgid "Supersedes"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "The bank API projection profile is not an eligible disabled candidate."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "The bank account projection regressed to an older accepted version."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #. odoo-python
 #: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
 msgid "The bank field mapping contract is invalid."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "The bank projection attachment is not valid base64 data."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "The bank projection public key fingerprint differs."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "The bank projection public key is invalid."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -1881,6 +2530,13 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid ""
+"The bank transaction projection regressed to an older accepted version."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
 #: code:addons/a1_suite_dynamic_cashflow/models/cashflow.py:0
 msgid "The cash-flow horizon start must not follow its end."
 msgstr ""
@@ -1899,6 +2555,18 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "The exact bank API version is required."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "The signed bank projection bundle failed deterministic validation."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
 #: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
 msgid "The source currency is not installed in A1 Suite."
 msgstr ""
@@ -1912,12 +2580,14 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
 #: code:addons/a1_suite_dynamic_cashflow/models/import_batch.py:0
 msgid "The target cash-flow plan is no longer editable."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
 #: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
 msgid "The target plan must be an editable plan for the provider company."
 msgstr ""
@@ -1935,6 +2605,11 @@ msgid "The workbook failed deterministic container or schema validation."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_api_account_batch_link_unique
+msgid "This bank account version is already linked to the projection batch."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_provider_provider_unique
 msgid "This bank provider contract is already registered for the company."
 msgstr ""
@@ -1945,8 +2620,25 @@ msgid "This bank statement file has already been staged for the provider."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_api_batch_publication_unique
+msgid "This bank synchronization run has already been projected."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/api_projection.py:0
+msgid "This bank synchronization run is already projected."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_transaction_batch_link_unique
 msgid "This bank transaction is already linked to the statement batch."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_api_transaction_batch_link_unique
+msgid ""
+"This bank transaction version is already linked to the projection batch."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -1960,6 +2652,11 @@ msgid "This cash-flow source event is already present in the plan."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_api_issue_fingerprint_unique
+msgid "This deterministic bank API issue already exists."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_issue_fingerprint_unique
 msgid "This deterministic bank issue already exists."
 msgstr ""
@@ -1970,13 +2667,35 @@ msgid "This deterministic cash-flow issue already exists."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_api_account_version_source_unique
+msgid "This exact bank account version is already accepted."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_transaction_source_unique
 msgid "This exact bank transaction identity already exists for the provider."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_api_transaction_version_source_unique
+msgid "This exact bank transaction version is already accepted."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_facility_source_unique
 msgid "This facility source version is already present in the plan."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#. odoo-python
+#: code:addons/a1_suite_dynamic_cashflow/models/bank.py:0
+msgid "This projection contract supports the Ameriabank Business API profile."
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.constraint,message:a1_suite_dynamic_cashflow.constraint_a1_cashflow_bank_api_batch_bundle_unique
+msgid ""
+"This signed bank projection bundle has already been staged for the provider."
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -1992,21 +2711,30 @@ msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction_batch__transaction_id
+#: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_bank_api_issue__record_kind__transaction
 msgid "Transaction"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__transaction_count
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__transaction_count
 msgid "Transaction Count"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__transaction_link_ids
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_batch__transaction_link_ids
 msgid "Transaction Link"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_batch__transaction_version_id
+msgid "Transaction Version"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
 #: model:ir.ui.menu,name:a1_suite_dynamic_cashflow.menu_a1_cashflow_bank_transaction
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_api_batch_form
 #: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_batch_form
 msgid "Transactions"
 msgstr ""
@@ -2049,6 +2777,7 @@ msgid "Validation Status"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_api_batch_form
 #: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_batch_form
 msgid "Validation issues"
 msgstr ""
@@ -2059,6 +2788,7 @@ msgid "Validations"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_transaction_version__value_date
 #: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_transaction__value_date
 msgid "Value Date"
 msgstr ""
@@ -2066,6 +2796,11 @@ msgstr ""
 #. module: a1_suite_dynamic_cashflow
 #: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_import_wizard_form
 msgid "Varker 2026"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model_terms:ir.ui.view,arch_db:a1_suite_dynamic_cashflow.view_a1_cashflow_bank_api_batch_form
+msgid "Verify and project"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow
@@ -2098,6 +2833,16 @@ msgstr ""
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan__granularity__week
 #: model:ir.model.fields.selection,name:a1_suite_dynamic_cashflow.selection__a1_cashflow_plan_line__bucket_precision__week
 msgid "Week"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__window_from
+msgid "Window From"
+msgstr ""
+
+#. module: a1_suite_dynamic_cashflow
+#: model:ir.model.fields,field_description:a1_suite_dynamic_cashflow.field_a1_cashflow_bank_api_batch__window_to
+msgid "Window To"
 msgstr ""
 
 #. module: a1_suite_dynamic_cashflow

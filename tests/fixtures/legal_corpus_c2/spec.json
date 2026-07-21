@@ -1,0 +1,35 @@
+{
+  "contract_version": "0.1.0-dev",
+  "corpus_id": "a1-legal-c2-synthetic",
+  "corpus_version": "2026.07.14.1",
+  "created_at": "2026-07-14T09:00:00Z",
+  "development_only": true,
+  "documents": [
+    {
+      "document_id": "synthetic-arlis-act-82753-v1",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "extracted_text_file": "extracted.txt",
+      "extraction": {
+        "method": "a1_authored_fixture",
+        "performed_at": "2026-07-14T09:00:00Z",
+        "review_status": "synthetic",
+        "reviewed_by": "A1 synthetic fixture",
+        "tool": "manual",
+        "version": "1"
+      },
+      "jurisdiction": "AM",
+      "language": "hy",
+      "official_identifier": "A1-SYNTHETIC-C2-001",
+      "publication_date": "2025-12-15",
+      "request_file": "request.json",
+      "source_file": "source.txt",
+      "source_media_type": "text/plain",
+      "supersedes_document_id": null,
+      "title": "A1 C2 synthetic Armenian legal-style fixture"
+    }
+  ],
+  "production_release_enabled": false,
+  "schema_version": 1,
+  "synthetic_only": true
+}

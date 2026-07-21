@@ -4,13 +4,25 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "${ROOT_DIR}"
 
-export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${ROOT_DIR}/connectors/a1_bank_readonly:${ROOT_DIR}/services/a1_voice_stt:${ROOT_DIR}/services/a1_copilot_gateway:${ROOT_DIR}/services/a1_agent:${PYTHONPATH:-}"
+PYTHON_BIN="${PYTHON:-python3}"
+PYTHON_EXECUTABLE="$(command "${PYTHON_BIN}" -c 'import sys; print(sys.executable)' 2>/dev/null || true)"
+if [[ -z "${PYTHON_EXECUTABLE}" ]]; then
+  echo "Configured Python interpreter did not execute: ${PYTHON_BIN}" >&2
+  exit 1
+fi
+python3() {
+  command "${PYTHON_BIN}" "$@"
+}
+
+export PYTHONPATH="${ROOT_DIR}:${ROOT_DIR}/libs/a1_finance_import:${ROOT_DIR}/connectors/a1_bank_readonly:${ROOT_DIR}/services/a1_voice_stt:${ROOT_DIR}/services/a1_voice_tts:${ROOT_DIR}/services/a1_voice_receptionist:${ROOT_DIR}/services/a1_copilot_gateway:${ROOT_DIR}/services/a1_agent:${ROOT_DIR}/services/a1_voice_wav_am:${ROOT_DIR}/services/a1_telegram_bridge:${ROOT_DIR}/services/a1_whatsapp_bridge:${PYTHONPATH:-}"
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 
 echo "[A1] Running v1.0 RC1 release-candidate, v0.9 runtime/UAT, v0.8 install-harness, v0.7 workbench, v0.6 governance/MCP-security, v0.5 staging validation tests"
 python3 -m py_compile \
   scripts/extract_arlis_coa.py \
   scripts/review_arlis_coa.py \
+  scripts/arlis_coa_h3_review_workbook.py \
+  scripts/arlis_coa_h3_review_assistant.py \
   scripts/validate_armsoft_journal.py \
   scripts/validate_armsoft_file.py \
   scripts/project_journal_to_ledger.py \
@@ -46,6 +58,7 @@ python3 -m py_compile \
   scripts/fetch_oca.py \
   scripts/audit_oca_sign_candidate.py \
   scripts/validate_oca_module_policy.py \
+  scripts/validate_marketplace_admission.py \
   scripts/validate_source_pins.py \
   scripts/validate_odoo_source_lock.py \
   scripts/fetch_odoo_source.py \
@@ -53,6 +66,8 @@ python3 -m py_compile \
   scripts/build_release_manifest.py \
   scripts/build_release_zip.py \
   scripts/build_distribution_bundle.py \
+  scripts/component_install.py \
+  scripts/component_release.py \
   scripts/validate_distribution_bundle.py \
   scripts/validate_license_policy.py \
   scripts/validate_release_evidence.py \
@@ -63,6 +78,8 @@ python3 -m py_compile \
   scripts/static_odoo_addon_lint.py \
   scripts/generate_odoo_install_plan.py \
   scripts/run_odoo_install_harness.py \
+  scripts/run_a1_linux_release_certification.py \
+  scripts/validate_onprem_deployment.py \
   scripts/run_odoo_runtime_uat.py \
   scripts/parse_odoo_runtime_logs.py \
   scripts/write_runtime_evidence_manifest.py \
@@ -70,6 +87,7 @@ python3 -m py_compile \
   scripts/generate_rc1_gate_report.py \
   scripts/validate_rc1_release_package.py \
   scripts/build_rc1_checksum_manifest.py \
+  scripts/backup_restore.py \
   scripts/validate_armsoft_source_modes.py \
   scripts/validate_armsoft_mirror.py \
   scripts/build_armsoft_trace_h2_packet.py \
@@ -78,8 +96,30 @@ python3 -m py_compile \
   scripts/armsoft_sql_principal.py \
   scripts/run_armsoft_linux_certification.py \
   scripts/run_copilot_linux_certification.py \
+  scripts/ate2_linux_runtime_probe.py \
+  scripts/build_ate2_linux_certification_lock.py \
+  scripts/fetch_ate2_model_snapshot.py \
+  scripts/lock_ate2_semantic_dependencies.py \
+  scripts/run_ate2_linux_certification.py \
+  scripts/run_voice_receptionist_linux_certification.py \
+  scripts/lock_voice_receptionist_dependencies.py \
   scripts/validate_copilot_linux.py \
+  scripts/validate_ate2_semantic_retrieval.py \
+  scripts/build_legal_semantic_index.py \
+  scripts/extract_arlis_profiled_act.py \
+  scripts/build_legal_rag_domain_corpus.py \
+  scripts/evaluate_ate2_domain_benchmark.py \
+  scripts/validate_whatsapp_bridge.py \
+  scripts/validate_whatsapp_linux.py \
+  scripts/run_whatsapp_linux_certification.py \
+  scripts/whatsapp_activation.py \
   scripts/voice_stt_linux.py \
+  scripts/voice_stt_benchmark.py \
+  scripts/voice_tts_benchmark.py \
+  scripts/validate_voice_tts_selection.py \
+  scripts/validate_voice_tts_runtime.py \
+  scripts/run_voice_tts_linux_certification.py \
+  scripts/validate_voice_receptionist_selection.py \
   scripts/release_time.py \
   scripts/operator/capture_backup_drill.py \
   scripts/operator/capture_restore_drill.py \
@@ -89,16 +129,26 @@ python3 -m py_compile \
   scripts/operator/validate_signoff_form.py \
   clients/odoo_json2/odoo_json2_client.py \
   rag/engine/legal_rag_engine.py \
+  rag/engine/ate2_semantic_retrieval.py \
   libs/a1_finance_import/a1_finance_import/*.py \
   libs/a1_legacy_discovery/a1_legacy_discovery/*.py \
   connectors/a1_bank_readonly/a1_bank_readonly/*.py \
   services/a1_voice_stt/a1_voice_stt/*.py \
+  services/a1_voice_tts/a1_voice_tts/*.py \
+  services/a1_tts/server.py \
+  services/a1_voice_receptionist/a1_voice_receptionist/*.py \
   services/a1_copilot_gateway/a1_copilot_gateway/*.py \
-  services/a1_agent/a1_agent/*.py >/dev/null
+  services/a1_agent/a1_agent/*.py \
+  services/a1_voice_wav_am/a1_voice_wav_am/*.py \
+  services/a1_telegram_bridge/a1_telegram_bridge/*.py \
+  services/a1_whatsapp_bridge/a1_whatsapp_bridge/*.py >/dev/null
 echo "[A1] Python syntax OK"
 
 python3 scripts/validate_product_identity.py --root . >/tmp/a1_product_identity.log
 echo "[A1] Approved product identity and historical exceptions OK"
+
+python3 scripts/validate_onprem_deployment.py validate >/tmp/a1_onprem_deployment.log
+echo "[A1] Hardened digest-pinned on-premise deployment profile OK"
 
 python3 scripts/generate_current_completion_audit.py --check >/tmp/a1_current_completion_audit.log
 echo "[A1] Current completion, parity, gate, and handoff surfaces are synchronized"
@@ -106,8 +156,35 @@ echo "[A1] Current completion, parity, gate, and handoff surfaces are synchroniz
 python3 scripts/voice_stt_linux.py validate >/tmp/a1_voice_stt_validate.log
 echo "[A1] Exact Armenian-primary and Whisper large-v3 fallback lock OK"
 
+python3 scripts/voice_stt_benchmark.py validate >/tmp/a1_voice_stt_benchmark_validate.log
+echo "[A1] Fail-closed Armenian voice benchmark contract OK"
+
+python3 scripts/validate_voice_tts_selection.py >/tmp/a1_voice_tts_validate.log
+echo "[A1] Armenian-release-blocking TTS quality and commercial-rights selection OK"
+
+python3 scripts/validate_voice_tts_runtime.py >/tmp/a1_voice_tts_runtime_validate.log
+echo "[A1] Exact Armenian TTS runtime, benchmark, dependency, and no-fallback packaging OK"
+
+python3 scripts/run_voice_tts_linux_certification.py validate >/tmp/a1_voice_tts_linux_validate.log
+echo "[A1] Exact Armenian TTS dual-architecture development lock OK"
+
+python3 scripts/validate_voice_receptionist_selection.py >/tmp/a1_voice_receptionist_validate.log
+echo "[A1] Four-language voice receptionist provider and transport selection OK"
+
 python3 scripts/validate_copilot_linux.py >/tmp/a1_copilot_linux_validate.log
 echo "[A1] Copilot model-off native-Linux launcher and matrix lock OK"
+
+python3 scripts/validate_ate2_semantic_retrieval.py >/tmp/a1_ate2_semantic_validate.log
+echo "[A1] Exact ATE-2 retrieval-only semantic candidate OK"
+
+python3 scripts/validate_whatsapp_bridge.py >/tmp/a1_whatsapp_bridge_validate.log
+echo "[A1] WhatsApp signed-webhook, model-off worker, and provider-disabled release boundary OK"
+
+python3 scripts/validate_whatsapp_linux.py >/tmp/a1_whatsapp_linux_validate.log
+echo "[A1] WhatsApp model-off native-Linux amd64/arm64 matrix lock OK"
+
+python3 scripts/component_release.py inspect >/tmp/a1_whatsapp_component_release.log
+echo "[A1] WhatsApp deterministic component source, license, restore, and activation boundary OK"
 
 python3 -m a1_finance_import.cli \
   --input tests/fixtures/armsoft_balanced_journal.csv \
@@ -163,14 +240,31 @@ python3 scripts/build_odoo_staging_payload.py \
 python3 scripts/validate_odoo_staging_payload.py /tmp/a1_partner_staging_payload.json --entity partner >/tmp/a1_staging_payload_validate.log
 echo "[A1] Legacy discovery and non-accounting staging payload checks OK"
 
-python3 rag/engine/legal_rag_engine.py index --fixture rag/fixtures/initial_legal_fixture.json --db /tmp/a1_legal.sqlite >/tmp/a1_legal_index.log
-python3 rag/engine/legal_rag_engine.py answer --db /tmp/a1_legal.sqlite --question "export customs certificate" >/tmp/a1_legal_answer.json
+python3 rag/engine/legal_rag_engine.py validate-corpus \
+  --manifest rag/fixtures/legal_corpus_v1/manifest.json \
+  --policy data/governance/legal_rag_source_policy_v1.json >/tmp/a1_legal_corpus_validate.log
+python3 rag/engine/legal_rag_engine.py index \
+  --manifest rag/fixtures/legal_corpus_v1/manifest.json \
+  --policy data/governance/legal_rag_source_policy_v1.json \
+  --db /tmp/a1_legal.sqlite >/tmp/a1_legal_index.log
+python3 rag/engine/legal_rag_engine.py answer \
+  --db /tmp/a1_legal.sqlite \
+  --question "օրինակելի հաշվային պլան" \
+  --risk-level high >/tmp/a1_legal_answer.json
+python3 rag/engine/legal_rag_engine.py evaluate \
+  --db /tmp/a1_legal.sqlite \
+  --cases rag/evaluations/legal_retrieval_contract_v1.json \
+  --output /tmp/a1_legal_evaluation.json >/tmp/a1_legal_evaluation.log
 python3 - <<'PYCODE'
 import json
 from pathlib import Path
 payload = json.loads(Path('/tmp/a1_legal_answer.json').read_text(encoding='utf-8'))
 assert payload['citations'], 'legal answer must include citations'
-print('[A1] Legal RAG fixture engine OK')
+assert payload['corpus_sha256'] == '45796a81ddc86f53e80734e7f5b043c99c136dfbc4d6060e78d9677e3ed231ab'
+evaluation = json.loads(Path('/tmp/a1_legal_evaluation.json').read_text(encoding='utf-8'))
+assert evaluation['status'] == 'PASS_SYNTHETIC_CONTRACT_EVALUATION'
+assert evaluation['production_approval_effect'] == 'none'
+print('[A1] Legal RAG immutable corpus, citation, authority and refusal contract OK')
 PYCODE
 
 # v0.7 developer workbench offline
@@ -214,8 +308,9 @@ python3 scripts/validate_source_pins.py --production >/tmp/a1_source_pins.log 2>
 python3 scripts/validate_odoo_source_lock.py --root . >/tmp/a1_odoo_source_lock.log 2>&1 || { echo "Odoo corresponding-source lock failed" >&2; tail -40 /tmp/a1_odoo_source_lock.log >&2; exit 1; }
 python3 scripts/fetch_oca.py --validate-only >/tmp/a1_oca_lock.log 2>&1 || { echo "OCA exact source lock failed" >&2; tail -40 /tmp/a1_oca_lock.log >&2; exit 1; }
 python3 scripts/validate_oca_module_policy.py >/tmp/a1_oca_module_policy.log 2>&1 || { echo "OCA module policy failed" >&2; tail -40 /tmp/a1_oca_module_policy.log >&2; exit 1; }
+python3 scripts/validate_marketplace_admission.py >/tmp/a1_marketplace_admission.log 2>&1 || { echo "Odoo Apps marketplace admission validation failed" >&2; tail -40 /tmp/a1_marketplace_admission.log >&2; exit 1; }
 python3 scripts/audit_oca_sign_candidate.py >/tmp/a1_oca_sign_audit.log 2>&1 || { echo "OCA Sign candidate audit failed" >&2; tail -40 /tmp/a1_oca_sign_audit.log >&2; exit 1; }
-echo "[A1] Source pins validator OK"
+echo "[A1] Source pins and marketplace admission validators OK"
 
 python3 scripts/validate_license_policy.py >/tmp/a1_license.log 2>&1 || { echo "license policy validator failed" >&2; tail -40 /tmp/a1_license.log >&2; exit 1; }
 echo "[A1] License policy validator OK"
@@ -256,10 +351,19 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_coa_review.py \
     tests/test_promote_arlis_coa.py \
     tests/test_arlis_coa_full_candidate.py \
+    tests/test_arlis_coa_h3_packet.py \
+    tests/test_arlis_coa_h3_review_workbook.py \
+    tests/test_arlis_coa_h3_review_assistant.py \
     tests/test_coa_upgrade_migration.py \
     tests/test_finance_import_validator.py \
     tests/test_finance_import_multiformat.py \
     tests/test_legal_rag_engine.py \
+    tests/test_ate2_semantic_retrieval.py \
+    tests/test_ate2_linux_certification.py \
+    tests/test_extract_arlis_profiled_act.py \
+    tests/test_build_legal_rag_domain_corpus.py \
+    tests/test_evaluate_ate2_domain_benchmark.py \
+    tests/test_validate_ate2_semantic_retrieval.py \
     tests/test_odoo_json2_client.py \
     tests/test_telegram_bridge.py \
     tests/test_dictation_remote_stt.py \
@@ -286,25 +390,33 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_v07_supply_chain.py \
     tests/test_fetch_oca.py \
     tests/test_oca_module_policy.py \
+    tests/test_marketplace_admission.py \
     tests/test_oca_sign_candidate_audit.py \
     tests/test_governed_configuration.py \
     tests/test_v08_odoo_install_harness.py \
     tests/test_v09_odoo_runtime_uat.py \
     tests/test_v10_release_candidate_pack.py \
     tests/test_release_package_reproducibility.py \
+    tests/test_a1_linux_release_certification.py \
     tests/test_distribution_bundle.py \
     tests/test_rc1_operator_helpers.py \
     tests/test_armsoft_source_modes.py \
     tests/test_armsoft_online_api.py \
     tests/test_armsoft_online_inbox.py \
     tests/test_armsoft_online_staging.py \
+    tests/test_armsoft_online_application.py \
+    tests/test_armsoft_online_application_pipeline.py \
+    tests/test_armsoft_online_document_detail.py \
     tests/test_armsoft_online_sync.py \
     tests/test_armsoft_online_scheduler.py \
+    tests/test_armsoft_online_activation.py \
     tests/test_armsoft_mirror.py \
     tests/test_armsoft_activation.py \
     tests/test_armsoft_source.py \
     tests/test_armsoft_mcp.py \
     tests/test_copilot_gateway.py \
+    tests/test_a1_agent.py \
+    tests/test_wav_am_adapter.py \
     tests/test_copilot_linux_certification.py \
     tests/test_a1_agent.py \
     tests/test_armsoft_sql_principal.py \
@@ -313,19 +425,43 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_armsoft_release_evidence.py \
     tests/test_armsoft_linux_certification.py \
     tests/test_bank_api_onboarding.py \
+    tests/test_bank_api_sync.py \
+    tests/test_bank_provider_activation.py \
     tests/test_cashflow_bank_xml.py \
     tests/test_cashflow_template_parser.py \
-    tests/test_voice_stt_linux.py
+    tests/test_voice_stt_linux.py \
+    tests/test_voice_stt_benchmark.py \
+    tests/test_voice_tts_selection.py \
+    tests/test_voice_tts_runtime.py \
+    tests/test_voice_tts_runtime_validator.py \
+    tests/test_voice_tts_linux_certification.py \
+    tests/test_a1_tts_server.py \
+    tests/test_voice_receptionist.py \
+    tests/test_voice_receptionist_linux.py \
+    tests/test_component_install.py \
+    tests/test_component_release.py \
+    tests/test_whatsapp_bridge.py \
+    tests/test_whatsapp_bridge_validator.py \
+    tests/test_whatsapp_linux_certification.py
 elif python3 -m pytest --version >/dev/null 2>&1; then
   python3 -m pytest -q \
     tests/test_extract_arlis_coa.py \
     tests/test_coa_review.py \
     tests/test_promote_arlis_coa.py \
     tests/test_arlis_coa_full_candidate.py \
+    tests/test_arlis_coa_h3_packet.py \
+    tests/test_arlis_coa_h3_review_workbook.py \
+    tests/test_arlis_coa_h3_review_assistant.py \
     tests/test_coa_upgrade_migration.py \
     tests/test_finance_import_validator.py \
     tests/test_finance_import_multiformat.py \
     tests/test_legal_rag_engine.py \
+    tests/test_ate2_semantic_retrieval.py \
+    tests/test_ate2_linux_certification.py \
+    tests/test_extract_arlis_profiled_act.py \
+    tests/test_build_legal_rag_domain_corpus.py \
+    tests/test_evaluate_ate2_domain_benchmark.py \
+    tests/test_validate_ate2_semantic_retrieval.py \
     tests/test_odoo_json2_client.py \
     tests/test_telegram_bridge.py \
     tests/test_dictation_remote_stt.py \
@@ -352,25 +488,33 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_v07_supply_chain.py \
     tests/test_fetch_oca.py \
     tests/test_oca_module_policy.py \
+    tests/test_marketplace_admission.py \
     tests/test_oca_sign_candidate_audit.py \
     tests/test_governed_configuration.py \
     tests/test_v08_odoo_install_harness.py \
     tests/test_v09_odoo_runtime_uat.py \
     tests/test_v10_release_candidate_pack.py \
     tests/test_release_package_reproducibility.py \
+    tests/test_a1_linux_release_certification.py \
     tests/test_distribution_bundle.py \
     tests/test_rc1_operator_helpers.py \
     tests/test_armsoft_source_modes.py \
     tests/test_armsoft_online_api.py \
     tests/test_armsoft_online_inbox.py \
     tests/test_armsoft_online_staging.py \
+    tests/test_armsoft_online_application.py \
+    tests/test_armsoft_online_application_pipeline.py \
+    tests/test_armsoft_online_document_detail.py \
     tests/test_armsoft_online_sync.py \
     tests/test_armsoft_online_scheduler.py \
+    tests/test_armsoft_online_activation.py \
     tests/test_armsoft_mirror.py \
     tests/test_armsoft_activation.py \
     tests/test_armsoft_source.py \
     tests/test_armsoft_mcp.py \
     tests/test_copilot_gateway.py \
+    tests/test_a1_agent.py \
+    tests/test_wav_am_adapter.py \
     tests/test_copilot_linux_certification.py \
     tests/test_a1_agent.py \
     tests/test_armsoft_sql_principal.py \
@@ -379,9 +523,24 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_armsoft_release_evidence.py \
     tests/test_armsoft_linux_certification.py \
     tests/test_bank_api_onboarding.py \
+    tests/test_bank_api_sync.py \
+    tests/test_bank_provider_activation.py \
     tests/test_cashflow_bank_xml.py \
     tests/test_cashflow_template_parser.py \
-    tests/test_voice_stt_linux.py
+    tests/test_voice_stt_linux.py \
+    tests/test_voice_stt_benchmark.py \
+    tests/test_voice_tts_selection.py \
+    tests/test_voice_tts_runtime.py \
+    tests/test_voice_tts_runtime_validator.py \
+    tests/test_voice_tts_linux_certification.py \
+    tests/test_a1_tts_server.py \
+    tests/test_voice_receptionist.py \
+    tests/test_voice_receptionist_linux.py \
+    tests/test_component_install.py \
+    tests/test_component_release.py \
+    tests/test_whatsapp_bridge.py \
+    tests/test_whatsapp_bridge_validator.py \
+    tests/test_whatsapp_linux_certification.py
 else
   echo "pytest is a required validation dependency; refusing to report a partial test pass" >&2
   exit 1

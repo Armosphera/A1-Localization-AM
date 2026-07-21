@@ -11,7 +11,10 @@ The package is designed so that official accounting remains in Armenian Software
 
 Armenian, English, and Russian are activated as the three default product
 languages, in that display order. Module-owned and exact-graph catalogs remain
-separately versioned and review-gated.
+separately versioned and review-gated. High-quality natural Eastern Armenian is
+a release requirement across UI text, PDFs, voice, copilot answers, and
+customer-facing output; catalog coverage or machine translation alone is not a
+quality certification.
 
 The install graph may carry Odoo's `account` models as dependencies, but
 `a1_suite_accounting_lockdown` hides their menus, strips mutation ACLs, blocks
@@ -33,6 +36,10 @@ cost-revaluation, analytic, and accounting write. `mrp_account` remains absent.
 7. Local services must not be exposed directly to the public internet.
 8. Voice transcription is local, listener-free, release-pinned, and must pass
    without a cloud speech provider or language model.
+9. Natural Eastern Armenian quality is release-blocking. No Armenian-facing
+   language tool is promoted from availability or self-reported metrics alone;
+   it needs exact licensing, reproducible A1 evaluation, and the applicable
+   native-review gate.
 
 ## Repository layout
 
@@ -59,7 +66,21 @@ bash scripts/test.sh
 docker compose up -d
 ```
 
-The provided `docker-compose.yml` is a starter template. Before production, pin exact image digests, configure TLS/reverse proxy, backups, restore tests, and local network allowlists.
+The root `docker-compose.yml` remains a developer starter. The supported
+deployment baseline is `packaging/onprem/docker-compose.onprem.yml`: exact Odoo
+19 and PostgreSQL 16.14 digests, Docker secret files, read-only container roots,
+an internal database network, a loopback-only Odoo frontend, host egress
+firewall enforcement, and the locked Nginx/TLS site. Validate it with
+`python3 scripts/validate_onprem_deployment.py validate`; follow
+`packaging/onprem/README.md` for initialization and startup. Customer production
+still requires the site-specific backup/restore certificate and remaining gates.
+
+The signed distribution includes a separate native-Linux production-site DR
+gate. `make a1-linux-site-certify` restores an actual quiesced backup into
+fresh isolated volumes and emits owner-only evidence. The certifier must run
+directly on a Linux VM or physical host, never inside a container or WSL; the
+synthetic release engineering drill cannot replace this site check. See
+`docs/backup_restore_dr_runbook.md`.
 
 ## Optional Armsoft source mirror
 
@@ -159,11 +180,14 @@ separately certified trust-provider integration. See
 ## Optional Armenian voice transcription
 
 `services/a1_voice_stt` provides one Linux-only CLI for Telegram and WhatsApp
-voice notes delivered through OpenClaw. It runs the exact Apache-2.0 Armenian
-fine-tune `Chillarmo/whisper-large-v3-turbo-armenian` first and uses full
-multilingual Whisper large-v3 only when the primary process or its Armenian
-language, script, and confidence gates fail. No listener, cloud STT endpoint,
-desktop companion, transcript store, or model download exists in the runtime.
+voice notes delivered through OpenClaw. An explicit Armenian locale routes to
+the exact Apache-2.0 Armenian fine-tune
+`Chillarmo/whisper-large-v3-turbo-armenian`, with full multilingual Whisper
+large-v3 as the bounded fallback. Automatic, Russian, Arabic, and English
+routing goes directly to the multilingual model so an Armenian-only checkpoint
+cannot force Armenian-looking output for another language. No listener, cloud
+STT endpoint, desktop companion, transcript store, or model download exists in
+the runtime.
 
 The compatibility tuple in `packaging/voice_stt_linux/lock.json` binds both
 model artifacts to `whisper.cpp` 1.8.6 and a checksummed offline conversion
@@ -172,6 +196,14 @@ HOLD until native `linux/amd64` and `linux/arm64` binaries, the A1 Armenian
 business-audio benchmark, and an owner-controlled deployment approval are all
 bound into the release lock. See
 `docs/runbooks/voice_stt_linux_operations.md`.
+
+`services/a1_voice_wav_am` adds a separate, disabled-by-default WAV.am cloud or
+on-prem evaluation adapter for Armenian STT and TTS. It requires WAV's
+authenticated official API schema, an exact contract hash, an owner-only token file, and explicit data
+classification approvals; it does not guess private web endpoints. The free
+cloud credit is synthetic-test-only until commercial rights, customer data
+processing, Eastern Armenian quality, and the exact provider tuple are signed.
+See `docs/research/WAV_AM_A1_EVALUATION_20260719.md`.
 
 ## Optional Community copilot
 
@@ -185,11 +217,17 @@ synchronization; it never fetches inline or approves a publication.
 
 Odoo conversations and messages are company/user scoped and immutable after
 creation. Audit records contain request/result hashes, not prompt or result
-values. Telegram and WhatsApp are represented by a strict channel contract but
-remain disabled until each customer completes provider registration, sender
-mapping, retention/privacy review, local bridge peer authorization, and owner
-activation. Provider and bank credentials never belong in Odoo fields, chat,
-Git, fixtures, or audit logs.
+values. `services/a1_telegram_bridge` provides the implemented DM-only,
+long-poll, model-off Telegram edge and its optional local voice sidecars.
+`services/a1_whatsapp_bridge` provides a separate signed-webhook candidate with
+an immutable retention-bounded inbox, exact WABA/phone/sender identity, a
+separate model-off worker, Meta Graph API `v25.0` lock, and customer-bound
+Ed25519 registration and production receipts. Both providers remain disabled
+until each customer completes provider registration, sender mapping,
+retention/privacy review, local bridge identity, native-Linux certification,
+secret custody, and owner activation. Provider and bank credentials never
+belong in Odoo fields, chat, Git, fixtures, or audit logs. See
+`docs/runbooks/whatsapp_cloud_api_onboarding.md` for the WhatsApp boundary.
 
 `services/a1_agent` is the model-off multilingual edge used by approved local
 and messaging bridges. It maps Armenian, English, Russian, or Arabic requests
@@ -197,6 +235,21 @@ to one typed Copilot capability, requires an exact document identity for
 traces, and keeps Armsoft synchronization behind a separate owner-confirmed
 idempotent command. It opens no listener and inherits the gateway's company,
 user, role, channel, and Unix-peer controls. See
+`docs/agents/A1_AGENT_POLICY.md`.
+
+## Local A1 operational agent
+
+`services/a1_agent` adds a model-off, Armenian-first agent over the existing
+Copilot Unix gateway. It converts plain Armenian, English, Russian, or Arabic requests
+into one allowlisted typed capability and returns a stable response containing
+`status`, `summary`, `next_actions`, and `artifacts`. It can be used
+interactively in a terminal or through `--json` by an approved local bridge.
+
+The agent is read-only by default. Natural language cannot start an Armsoft
+synchronization; a Copilot Owner must use a separate confirmed idempotent
+command, which only queues the existing read-only job. The agent adds no public
+listener, no unrestricted ORM/shell/SQL tool, and no native Odoo accounting
+write path. See `services/a1_agent/README.md` and
 `docs/agents/A1_AGENT_POLICY.md`.
 
 ## Current deliverable status

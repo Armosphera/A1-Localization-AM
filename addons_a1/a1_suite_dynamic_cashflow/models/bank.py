@@ -4,12 +4,16 @@ import base64
 import hashlib
 import json
 import re
+import urllib.parse
 from decimal import Decimal
 
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 from ..lib import inspect_bank_xml, parse_bank_xml, validate_bank_mapping
+from .api_projection import _bank_api_context, _bank_api_internal
 
 SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
 
@@ -46,7 +50,11 @@ class A1CashflowBankProvider(models.Model):
         required=True,
         help="SHA-256 of the exact approved XML tag-path contract or API schema.",
     )
-    mapping_json = fields.Text(required=True, groups="a1_suite_dynamic_cashflow.group_a1_cashflow_bank_owner")
+    mapping_json = fields.Text(
+        required=True,
+        default="{}",
+        groups="a1_suite_dynamic_cashflow.group_a1_cashflow_bank_owner",
+    )
     contract_reference = fields.Char(
         help="Owner-controlled bank agreement/evidence reference. Do not store credentials here."
     )
@@ -55,8 +63,24 @@ class A1CashflowBankProvider(models.Model):
     )
     read_only = fields.Boolean(required=True, default=True, readonly=True)
     live_sync_enabled = fields.Boolean(default=False, readonly=True)
+    profile_binding_sha256 = fields.Char(
+        help="SHA-256 binding of the exact owner-approved bank connector profile."
+    )
+    contract_sha256 = fields.Char(
+        help="SHA-256 of the exact read-only bank API extraction contract."
+    )
+    projection_public_key_pem = fields.Text(
+        groups="a1_suite_dynamic_cashflow.group_a1_cashflow_bank_owner",
+        help="Owner-approved Ed25519 public key for normalized bank projection bundles.",
+    )
+    projection_public_key_sha256 = fields.Char(readonly=True, index=True)
     state = fields.Selection(
-        [("draft", "Draft"), ("certified", "Certified contract"), ("disabled", "Disabled")],
+        [
+            ("draft", "Draft"),
+            ("api_candidate", "API projection candidate"),
+            ("certified", "Certified contract"),
+            ("disabled", "Disabled"),
+        ],
         required=True,
         default="draft",
         readonly=True,
@@ -74,14 +98,36 @@ class A1CashflowBankProvider(models.Model):
     def create(self, vals_list):
         if not self.env.user.has_group("a1_suite_dynamic_cashflow.group_a1_cashflow_bank_owner"):
             raise AccessError(self.env._("Bank evidence owner access is required."))
+        allowed = {
+            "name",
+            "company_id",
+            "provider",
+            "input_mode",
+            "exact_version",
+            "schema_fingerprint",
+            "mapping_json",
+            "contract_reference",
+            "endpoint_base",
+            "profile_binding_sha256",
+            "contract_sha256",
+            "projection_public_key_pem",
+        }
+        if any(set(vals) - allowed for vals in vals_list):
+            raise AccessError(self.env._("Use the governed provider certification workflow."))
         return super().create(vals_list)
 
     def write(self, vals):
-        if any(profile.state == "certified" for profile in self) and not self.env.context.get("a1_bank_contract"):
-            raise AccessError(self.env._("Certified bank provider contracts are immutable."))
-        if {"state", "live_sync_enabled", "certified_by", "certified_at"} & set(vals) and not self.env.context.get(
-            "a1_bank_contract"
-        ):
+        governed = _bank_api_internal(self.env)
+        if any(profile.state != "draft" for profile in self) and not governed:
+            raise AccessError(self.env._("Prepared, certified, and disabled bank provider contracts are immutable."))
+        if {
+            "state",
+            "read_only",
+            "live_sync_enabled",
+            "certified_by",
+            "certified_at",
+            "projection_public_key_sha256",
+        } & set(vals) and not governed:
             raise AccessError(self.env._("Use the governed provider certification workflow."))
         return super().write(vals)
 
@@ -101,6 +147,66 @@ class A1CashflowBankProvider(models.Model):
             raise ValidationError(self.env._("The bank field mapping contract is invalid.")) from exc
         return mapping
 
+    def _projection_public_key(self):
+        self.ensure_one()
+        try:
+            payload = (self.projection_public_key_pem or "").encode("ascii")
+            key = serialization.load_pem_public_key(payload)
+        except (UnicodeError, TypeError, ValueError) as exc:
+            raise ValidationError(self.env._("The bank projection public key is invalid.")) from exc
+        canonical = key.public_bytes(
+            encoding=serialization.Encoding.PEM,
+            format=serialization.PublicFormat.SubjectPublicKeyInfo,
+        )
+        if not isinstance(key, Ed25519PublicKey) or payload != canonical:
+            raise ValidationError(self.env._("A canonical Ed25519 bank projection public key is required."))
+        digest = hashlib.sha256(payload).hexdigest()
+        if self.projection_public_key_sha256 and self.projection_public_key_sha256 != digest:
+            raise ValidationError(self.env._("The bank projection public key fingerprint differs."))
+        return payload, digest
+
+    def action_prepare_api_projection(self):
+        if not self.env.user.has_group("a1_suite_dynamic_cashflow.group_a1_cashflow_bank_owner"):
+            raise AccessError(self.env._("Bank evidence owner access is required."))
+        for profile in self:
+            if profile.state != "draft" or profile.input_mode != "api":
+                raise UserError(self.env._("Only a draft read-only API profile may be prepared."))
+            if profile.provider != "ameriabank_business_api":
+                raise ValidationError(self.env._("This projection contract supports the Ameriabank Business API profile."))
+            if (profile.exact_version or "").strip().lower() in {"", "unknown", "pending", "tbd"}:
+                raise ValidationError(self.env._("The exact bank API version is required."))
+            for field_name, value in (
+                ("schema", profile.schema_fingerprint),
+                ("profile", profile.profile_binding_sha256),
+                ("contract", profile.contract_sha256),
+            ):
+                if not SHA256_RE.fullmatch(value or ""):
+                    raise ValidationError(
+                        self.env._("An exact lowercase SHA-256 %(field)s fingerprint is required.", field=field_name)
+                    )
+            endpoint = urllib.parse.urlsplit(profile.endpoint_base or "")
+            if (
+                endpoint.scheme != "https"
+                or not endpoint.hostname
+                or endpoint.username
+                or endpoint.password
+                or endpoint.query
+                or endpoint.fragment
+                or endpoint.path not in {"", "/"}
+            ):
+                raise ValidationError(self.env._("A canonical credential-free HTTPS bank API origin is required."))
+            if not profile.read_only or profile.live_sync_enabled:
+                raise ValidationError(self.env._("A1 bank API projection profiles must remain read-only and disabled."))
+            _public_key, public_key_sha256 = profile._projection_public_key()
+            _bank_api_context(profile).write(
+                {
+                    "state": "api_candidate",
+                    "projection_public_key_sha256": public_key_sha256,
+                    "live_sync_enabled": False,
+                }
+            )
+        return True
+
     def action_certify(self):
         if not self.env.user.has_group("a1_suite_dynamic_cashflow.group_a1_cashflow_bank_owner"):
             raise AccessError(self.env._("Bank evidence owner access is required."))
@@ -109,7 +215,6 @@ class A1CashflowBankProvider(models.Model):
                 raise UserError(self.env._("Only a draft bank provider contract may be certified."))
             if not SHA256_RE.fullmatch(profile.schema_fingerprint or ""):
                 raise ValidationError(self.env._("An exact lowercase SHA-256 schema fingerprint is required."))
-            profile._mapping()
             if not profile.read_only:
                 raise ValidationError(self.env._("A1 bank providers must be read-only."))
             if profile.input_mode == "api":
@@ -118,7 +223,8 @@ class A1CashflowBankProvider(models.Model):
                         "Business API contracts remain blocked until the bank supplies an approved schema, sandbox evidence, and a separately signed launcher tuple."
                     )
                 )
-            profile.with_context(a1_bank_contract=True).write(
+            profile._mapping()
+            _bank_api_context(profile).write(
                 {
                     "state": "certified",
                     "certified_by": self.env.uid,
@@ -131,7 +237,7 @@ class A1CashflowBankProvider(models.Model):
     def action_disable(self):
         if not self.env.user.has_group("a1_suite_dynamic_cashflow.group_a1_cashflow_bank_owner"):
             raise AccessError(self.env._("Bank evidence owner access is required."))
-        self.with_context(a1_bank_contract=True).write(
+        _bank_api_context(self).write(
             {"state": "disabled", "live_sync_enabled": False}
         )
         return True
@@ -190,6 +296,9 @@ class A1CashflowBankBatch(models.Model):
         if not self.env.user.has_group("a1_suite_dynamic_cashflow.group_a1_cashflow_bank_owner"):
             raise AccessError(self.env._("Bank evidence owner access is required."))
         for vals in vals_list:
+            unexpected = set(vals) - {"provider_id", "plan_id", "file_name", "file_data"}
+            if unexpected:
+                raise AccessError(self.env._("Bank batch state is controlled by deterministic validation."))
             provider = self.env["a1.cashflow.bank.provider"].browse(vals.get("provider_id")).exists()
             if not provider or provider.state != "certified" or provider.input_mode != "file":
                 raise AccessError(self.env._("A certified file-based bank provider is required."))
@@ -208,7 +317,7 @@ class A1CashflowBankBatch(models.Model):
     def write(self, vals):
         if {"provider_id", "plan_id", "file_name", "file_data", "file_hash"} & set(vals):
             raise AccessError(self.env._("Staged bank statement evidence is immutable."))
-        if not self.env.context.get("a1_bank_import"):
+        if not _bank_api_internal(self.env):
             raise AccessError(self.env._("Bank batch state is controlled by deterministic validation."))
         return super().write(vals)
 
@@ -240,7 +349,7 @@ class A1CashflowBankBatch(models.Model):
         )
         if existing:
             return existing
-        return self.env["a1.cashflow.bank.issue"].sudo().with_context(a1_bank_issue=True).create(
+        return _bank_api_context(self.env["a1.cashflow.bank.issue"].sudo()).create(
             {
                 "batch_id": self.id,
                 "plan_id": self.plan_id.id or False,
@@ -270,11 +379,11 @@ class A1CashflowBankBatch(models.Model):
                 "xml",
                 self.env._("The bank statement failed deterministic XML validation."),
             )
-            self.with_context(a1_bank_import=True).write(
+            _bank_api_context(self).write(
                 {"status": "quarantined", "issue_count": 1}
             )
             return True
-        self.with_context(a1_bank_import=True).write(
+        _bank_api_context(self).write(
             {"schema_fingerprint": inspection["schema_fingerprint"]}
         )
         if inspection["schema_fingerprint"] != self.provider_id.schema_fingerprint:
@@ -285,7 +394,7 @@ class A1CashflowBankBatch(models.Model):
                 "schema",
                 self.env._("The bank statement schema does not match the certified provider contract."),
             )
-            self.with_context(a1_bank_import=True).write(
+            _bank_api_context(self).write(
                 {"status": "quarantined", "issue_count": 1}
             )
             return True
@@ -376,7 +485,7 @@ class A1CashflowBankBatch(models.Model):
             "issue_count": issue_count,
         }
         if blocking:
-            self.with_context(a1_bank_import=True).write(
+            _bank_api_context(self).write(
                 {
                     **summary_values,
                     "status": "quarantined",
@@ -396,9 +505,7 @@ class A1CashflowBankBatch(models.Model):
                 record = existing
                 reused += 1
             else:
-                record = self.env["a1.cashflow.bank.transaction"].sudo().with_context(
-                    a1_bank_transaction=True
-                ).create(
+                record = _bank_api_context(self.env["a1.cashflow.bank.transaction"].sudo()).create(
                     {
                         "provider_id": self.provider_id.id,
                         "company_id": self.company_id.id,
@@ -419,9 +526,7 @@ class A1CashflowBankBatch(models.Model):
                     }
                 )
                 created += 1
-            self.env["a1.cashflow.bank.transaction.batch"].sudo().with_context(
-                a1_bank_transaction=True
-            ).create(
+            _bank_api_context(self.env["a1.cashflow.bank.transaction.batch"].sudo()).create(
                 {"batch_id": self.id, "transaction_id": record.id}
             )
             if self.plan_id and not self.env["a1.cashflow.plan.line"].search_count(
@@ -452,8 +557,8 @@ class A1CashflowBankBatch(models.Model):
                     }
                 )
         if plan_line_vals:
-            self.env["a1.cashflow.plan.line"].with_context(a1_cashflow_import=True).create(plan_line_vals)
-        self.with_context(a1_bank_import=True).write(
+            _bank_api_context(self.env["a1.cashflow.plan.line"]).create(plan_line_vals)
+        _bank_api_context(self).write(
             {
                 **summary_values,
                 "status": "parsed",
@@ -505,7 +610,7 @@ class A1CashflowBankTransaction(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        if not self.env.context.get("a1_bank_transaction"):
+        if not _bank_api_internal(self.env):
             raise AccessError(self.env._("Bank transactions are created only by deterministic import."))
         return super().create(vals_list)
 
@@ -531,7 +636,7 @@ class A1CashflowBankTransactionBatch(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        if not self.env.context.get("a1_bank_transaction"):
+        if not _bank_api_internal(self.env):
             raise AccessError(self.env._("Bank transaction links are created only by deterministic import."))
         return super().create(vals_list)
 
@@ -568,7 +673,7 @@ class A1CashflowBankIssue(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        if not self.env.context.get("a1_bank_issue"):
+        if not _bank_api_internal(self.env):
             raise AccessError(self.env._("Bank issues are created only by deterministic validation."))
         return super().create(vals_list)
 

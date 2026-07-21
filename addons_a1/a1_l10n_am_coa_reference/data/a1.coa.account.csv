@@ -1,10 +1,962 @@
 id,version_id:id,class_code,account_code,account_name_hy,account_name_ru,account_name_en,parent_code,level,normal_balance,account_type,statement_section
-a1_coa_class_1,a1_coa_version_arlis_39n_2026,1,1,Ոչ ընթացիկ ակտիվներ,Внеоборотные активы,Non-current assets,,1,debit,class,balance_sheet_assets
-a1_coa_class_2,a1_coa_version_arlis_39n_2026,2,2,Ընթացիկ ակտիվներ,Оборотные активы,Current assets,,1,debit,class,balance_sheet_assets
-a1_coa_class_3,a1_coa_version_arlis_39n_2026,3,3,Սեփական կապիտալ,Собственный капитал,Equity,,1,credit,class,balance_sheet_equity
-a1_coa_class_4,a1_coa_version_arlis_39n_2026,4,4,Ոչ ընթացիկ պարտավորություններ,Долгосрочные обязательства,Non-current liabilities,,1,credit,class,balance_sheet_liabilities
-a1_coa_class_5,a1_coa_version_arlis_39n_2026,5,5,Ընթացիկ պարտավորություններ,Текущие обязательства,Current liabilities,,1,credit,class,balance_sheet_liabilities
-a1_coa_class_6,a1_coa_version_arlis_39n_2026,6,6,Եկամուտներ,Доходы,Income,,1,credit,class,profit_and_loss
-a1_coa_class_7,a1_coa_version_arlis_39n_2026,7,7,Ծախսեր,Расходы,Expenses,,1,debit,class,profit_and_loss
-a1_coa_class_8,a1_coa_version_arlis_39n_2026,8,8,Կառավարչական հաշվառման հաշիվներ,Счета управленческого учета,Management accounting accounts,,1,both,class,management_accounting
-a1_coa_class_9,a1_coa_version_arlis_39n_2026,9,9,Արտահաշվեկշռային հաշիվներ,Забалансовые счета,Off-balance accounts,,1,off_balance,class,off_balance
+a1_coa_class_1,a1_coa_version_arlis_39n_2026,1,1,Ոչ ընթացիկ ակտիվներ,,,,1,debit,class,balance_sheet_asset
+a1_coa_group_range_11_12,a1_coa_version_arlis_39n_2026,1,11-12,ՈՉ ԸՆԹԱՑԻԿ ՆՅՈՒԹԱԿԱՆ ԱԿՏԻՎՆԵՐ,,,1,2,debit,group_range,balance_sheet_asset
+a1_coa_account_111,a1_coa_version_arlis_39n_2026,1,111,Մաշվող հիմնական միջոցներ,,,11-12,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1111,a1_coa_version_arlis_39n_2026,1,1111,Շենքեր,,,111,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1112,a1_coa_version_arlis_39n_2026,1,1112,Կառուցվածքներ,,,111,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1113,a1_coa_version_arlis_39n_2026,1,1113,Փոխանցող հարմարանքներ,,,111,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1114,a1_coa_version_arlis_39n_2026,1,1114,Մեքենաներ և սարքավորումներ,,,111,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1115,a1_coa_version_arlis_39n_2026,1,1115,Տրանսպորտային միջոցներ,,,111,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1116,a1_coa_version_arlis_39n_2026,1,1116,"Արտադրական գույք, տնտեսական գույք, գործիքներ",,,111,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1117,a1_coa_version_arlis_39n_2026,1,1117,Բերքատու բույսեր,,,111,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1119,a1_coa_version_arlis_39n_2026,1,1119,Այլ հիմնական միջոցներ,,,111,4,debit,second_order,balance_sheet_asset
+a1_coa_account_112,a1_coa_version_arlis_39n_2026,1,112,Հիմնական միջոցների մաշվածություն,,,11-12,3,credit,first_order,balance_sheet_asset
+a1_coa_account_1121,a1_coa_version_arlis_39n_2026,1,1121,Շենքերի մաշվածություն,,,112,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1122,a1_coa_version_arlis_39n_2026,1,1122,Կառուցվածքների մաշվածություն,,,112,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1123,a1_coa_version_arlis_39n_2026,1,1123,Փոխանցող հարմարանքների մաշվածություն,,,112,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1124,a1_coa_version_arlis_39n_2026,1,1124,Մեքենաների և սարքավորումների մաշվածություն,,,112,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1125,a1_coa_version_arlis_39n_2026,1,1125,Տրանսպորտային միջոցների մաշվածություն,,,112,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1126,a1_coa_version_arlis_39n_2026,1,1126,"Արտադրական գույքի, տնտեսական գույքի, գործիքների մաշվածություն",,,112,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1127,a1_coa_version_arlis_39n_2026,1,1127,Բերքատու բույսերի մաշվածություն,,,112,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1129,a1_coa_version_arlis_39n_2026,1,1129,Այլ հիմնական միջոցների մաշվածություն,,,112,4,credit,second_order,balance_sheet_asset
+a1_coa_account_115,a1_coa_version_arlis_39n_2026,1,115,Հողամասեր,,,11-12,3,debit,first_order,balance_sheet_asset
+a1_coa_account_116,a1_coa_version_arlis_39n_2026,1,116,Կենսաբանական ակտիվներ,,,11-12,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1161,a1_coa_version_arlis_39n_2026,1,1161,Իրական արժեքով հաշվառվող կենսաբանական ակտիվներ,,,116,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1162,a1_coa_version_arlis_39n_2026,1,1162,Սկզբնական արժեքով հաշվառվող կենսաբանական ակտիվներ,,,116,4,debit,second_order,balance_sheet_asset
+a1_coa_account_117,a1_coa_version_arlis_39n_2026,1,117,Սկզբնական արժեքով հաշվառվող կենսաբանական ակտիվների մաշվածություն,,,11-12,3,credit,first_order,balance_sheet_asset
+a1_coa_account_118,a1_coa_version_arlis_39n_2026,1,118,Օգտագործման համար ոչ մատչելի հիմնական միջոցներ,,,11-12,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1181,a1_coa_version_arlis_39n_2026,1,1181,Օգտագործման համար ոչ մատչելի շենքեր,,,118,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1182,a1_coa_version_arlis_39n_2026,1,1182,Օգտագործման համար ոչ մատչելի կառուցվածքներ,,,118,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1183,a1_coa_version_arlis_39n_2026,1,1183,Օգտագործման համար ոչ մատչելի փոխանցող հարմարանքներ,,,118,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1184,a1_coa_version_arlis_39n_2026,1,1184,Օգտագործման համար ոչ մատչելի մեքենաներ և սարքավորումներ,,,118,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1185,a1_coa_version_arlis_39n_2026,1,1185,Օգտագործման համար ոչ մատչելի տրանսպորտային միջոցներ,,,118,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1186,a1_coa_version_arlis_39n_2026,1,1186,"Օգտագործման համար ոչ մատչելի արտադրական գույք, տնտեսական գույք, գործիքներ",,,118,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1187,a1_coa_version_arlis_39n_2026,1,1187,Օգտագործման համար ոչ մատչելի բերքատու բույսեր,,,118,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1188,a1_coa_version_arlis_39n_2026,1,1188,"Հիմնական միջոցների արժեքին ավելացման ենթակա հումք, նյութեր և մասեր",,,118,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1189,a1_coa_version_arlis_39n_2026,1,1189,Օգտագործման համար ոչ մատչելի այլ հիմնական միջոցներ,,,118,4,debit,second_order,balance_sheet_asset
+a1_coa_account_119,a1_coa_version_arlis_39n_2026,1,119,Օգտագործման իրավունքի ձևով հիմնական միջոցներ,,,11-12,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1191,a1_coa_version_arlis_39n_2026,1,1191,Օգտագործման իրավունքի ձևով շենքեր,,,119,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1192,a1_coa_version_arlis_39n_2026,1,1192,Օգտագործման իրավունքի ձևով կառուցվածքներ,,,119,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1193,a1_coa_version_arlis_39n_2026,1,1193,Օգտագործման իրավունքի ձևով փոխանցող հարմարանքներ,,,119,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1194,a1_coa_version_arlis_39n_2026,1,1194,Օգտագործման իրավունքի ձևով մեքենաներ և սարքավորումներ,,,119,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1195,a1_coa_version_arlis_39n_2026,1,1195,Օգտագործման իրավունքի ձևով տրանսպորտային միջոցներ,,,119,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1196,a1_coa_version_arlis_39n_2026,1,1196,"Օգտագործման իրավունքի ձևով արտադրական գույք, տնտեսական գույք, գործիքներ",,,119,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1197,a1_coa_version_arlis_39n_2026,1,1197,Օգտագործման իրավունքի ձևով բերքատու բույսեր,,,119,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1198,a1_coa_version_arlis_39n_2026,1,1198,Օգտագործման իրավունքի ձևով հողամասեր,,,119,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1199,a1_coa_version_arlis_39n_2026,1,1199,Օգտագործման իրավունքի ձևով այլ հիմնական միջոցներ,,,119,4,debit,second_order,balance_sheet_asset
+a1_coa_account_121,a1_coa_version_arlis_39n_2026,1,121,Օգտագործման իրավունքի ձևով հիմնական միջոցների մաշվածություն,,,11-12,3,credit,first_order,balance_sheet_asset
+a1_coa_account_1211,a1_coa_version_arlis_39n_2026,1,1211,Օգտագործման իրավունքի ձևով շենքերի մաշվածություն,,,121,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1212,a1_coa_version_arlis_39n_2026,1,1212,Օգտագործման իրավունքի ձևով կառուցվածքների մաշվածություն,,,121,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1213,a1_coa_version_arlis_39n_2026,1,1213,Օգտագործման իրավունքի ձևով փոխանցող հարմարանքների մաշվածություն,,,121,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1214,a1_coa_version_arlis_39n_2026,1,1214,Օգտագործման իրավունքի ձևով մեքենաների և սարքավորումների մաշվածություն,,,121,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1215,a1_coa_version_arlis_39n_2026,1,1215,Օգտագործման իրավունքի ձևով տրանսպորտային միջոցների մաշվածություն,,,121,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1216,a1_coa_version_arlis_39n_2026,1,1216,"Օգտագործման իրավունքի ձևով արտադրական գույքի, տնտեսական գույքի, գործիքների մաշվածություն",,,121,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1217,a1_coa_version_arlis_39n_2026,1,1217,Օգտագործման իրավունքի ձևով բերքատու բույսերի մաշվածություն,,,121,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1218,a1_coa_version_arlis_39n_2026,1,1218,Օգտագործման իրավունքի ձևով հողամասերի մաշվածություն,,,121,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1219,a1_coa_version_arlis_39n_2026,1,1219,Օգտագործման իրավունքի ձևով այլ հիմնական միջոցների մաշվածություն,,,121,4,credit,second_order,balance_sheet_asset
+a1_coa_account_122,a1_coa_version_arlis_39n_2026,1,122,Ներդրումային գույք,,,11-12,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1221,a1_coa_version_arlis_39n_2026,1,1221,Իրական արժեքով հաշվառվող սեփական ներդրումային գույք,,,122,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1222,a1_coa_version_arlis_39n_2026,1,1222,Սկզբնական արժեքով հաշվառվող սեփական ներդրումային գույք,,,122,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1223,a1_coa_version_arlis_39n_2026,1,1223,Իրական արժեքով հաշվառվող օգտագործման իրավունքի ձևով ներդրումային գույք,,,122,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1224,a1_coa_version_arlis_39n_2026,1,1224,Սկզբնական արժեքով հաշվառվող օգտագործման իրավունքի ձևով ներդրումային գույք,,,122,4,debit,second_order,balance_sheet_asset
+a1_coa_account_123,a1_coa_version_arlis_39n_2026,1,123,Սկզբնական արժեքով հաշվառվող ներդրումային գույքի մաշվածություն,,,11-12,3,credit,first_order,balance_sheet_asset
+a1_coa_account_1231,a1_coa_version_arlis_39n_2026,1,1231,Սկզբնական արժեքով հաշվառվող սեփական ներդրումային գույքի մաշվածություն,,,123,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1232,a1_coa_version_arlis_39n_2026,1,1232,Սկզբնական արժեքով հաշվառվող օգտագործման իրավունքի ձևով ներդրումային գույքի մաշվածություն,,,123,4,credit,second_order,balance_sheet_asset
+a1_coa_account_124,a1_coa_version_arlis_39n_2026,1,124,Ոչ ընթացիկ նյութական ակտիվների արժեզրկում,,,11-12,3,credit,first_order,balance_sheet_asset
+a1_coa_account_1241,a1_coa_version_arlis_39n_2026,1,1241,Մաշվող հիմնական միջոցների արժեզրկում,,,124,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1242,a1_coa_version_arlis_39n_2026,1,1242,Հողամասերի արժեզրկում,,,124,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1243,a1_coa_version_arlis_39n_2026,1,1243,Կենսաբանական ակտիվների արժեզրկում,,,124,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1244,a1_coa_version_arlis_39n_2026,1,1244,Անավարտ ոչ ընթացիկ նյութական ակտիվների արժեզրկում,,,124,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1245,a1_coa_version_arlis_39n_2026,1,1245,Օգտագործման իրավունքի ձևով հիմնական միջոցների արժեզրկում,,,124,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1246,a1_coa_version_arlis_39n_2026,1,1246,Ներդրումային գույքի արժեզրկում,,,124,4,credit,second_order,balance_sheet_asset
+a1_coa_account_13,a1_coa_version_arlis_39n_2026,1,13,ՈՉ ՆՅՈՒԹԱԿԱՆ ԱԿՏԻՎՆԵՐ,,,1,2,debit,group,balance_sheet_asset
+a1_coa_account_131,a1_coa_version_arlis_39n_2026,1,131,Ոչ նյութական ակտիվներ,,,13,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1311,a1_coa_version_arlis_39n_2026,1,1311,Ֆիրմային անուններ,,,131,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1312,a1_coa_version_arlis_39n_2026,1,1312,Հրապարակումների անուններ,,,131,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1313,a1_coa_version_arlis_39n_2026,1,1313,Համակարգչային ծրագրեր,,,131,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1314,a1_coa_version_arlis_39n_2026,1,1314,Լիցենզիաներ և վստահագրեր (ֆրանշիզներ),,,131,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1315,a1_coa_version_arlis_39n_2026,1,1315,Հեղինակային իրավունքներ,,,131,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1316,a1_coa_version_arlis_39n_2026,1,1316,Արտոնագրեր,,,131,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1317,a1_coa_version_arlis_39n_2026,1,1317,Ծառայությունների մատուցման և շահագործման իրավունքներ,,,131,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1318,a1_coa_version_arlis_39n_2026,1,1318,"Բանաձևեր, մոդելներ, նախագծեր, բաղադրատոմսեր և փորձանմուշներ",,,131,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1319,a1_coa_version_arlis_39n_2026,1,1319,Այլ ոչ նյութական ակտիվներ,,,131,4,debit,second_order,balance_sheet_asset
+a1_coa_account_132,a1_coa_version_arlis_39n_2026,1,132,Ոչ նյութական ակտիվների ամորտիզացիա,,,13,3,credit,first_order,balance_sheet_asset
+a1_coa_account_1321,a1_coa_version_arlis_39n_2026,1,1321,Ֆիրմային անունների ամորտիզացիա,,,132,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1322,a1_coa_version_arlis_39n_2026,1,1322,Հրապարակումների անունների ամորտիզացիա,,,132,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1323,a1_coa_version_arlis_39n_2026,1,1323,Համակարգչային ծրագրերի ամորտիզացիա,,,132,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1324,a1_coa_version_arlis_39n_2026,1,1324,Լիցենզիաների և վստահագրերի (ֆրանշիզների) ամորտիզացիա,,,132,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1325,a1_coa_version_arlis_39n_2026,1,1325,Հեղինակային իրավունքների ամորտիզացիա,,,132,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1326,a1_coa_version_arlis_39n_2026,1,1326,Արտոնագրերի ամորտիզացիա,,,132,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1327,a1_coa_version_arlis_39n_2026,1,1327,Ծառայությունների մատուցման և շահագործման իրավունքների ամորտիզացիա,,,132,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1328,a1_coa_version_arlis_39n_2026,1,1328,"Բանաձևերի, մոդելների, նախագծերի, բաղադրատոմսերի և փորձանմուշների ամորտիզացիա",,,132,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1329,a1_coa_version_arlis_39n_2026,1,1329,Այլ ոչ նյութական ակտիվների ամորտիզացիա,,,132,4,credit,second_order,balance_sheet_asset
+a1_coa_account_133,a1_coa_version_arlis_39n_2026,1,133,Անավարտ ոչ նյութական ակտիվներ,,,13,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1331,a1_coa_version_arlis_39n_2026,1,1331,Մշակման ընթացքում գտնվող ոչ նյութական ակտիվներ,,,133,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1332,a1_coa_version_arlis_39n_2026,1,1332,Ոչ նյութական ակտիվների վրա կապիտալացվող հետագա ծախսումներ,,,133,4,debit,second_order,balance_sheet_asset
+a1_coa_account_134,a1_coa_version_arlis_39n_2026,1,134,Օգտագործման իրավունքի ձևով ոչ նյութական ակտիվներ,,,13,3,debit,first_order,balance_sheet_asset
+a1_coa_account_135,a1_coa_version_arlis_39n_2026,1,135,Օգտագործման իրավունքի ձևով ոչ նյութական ակտիվների ամորտիզացիա,,,13,3,credit,first_order,balance_sheet_asset
+a1_coa_account_136,a1_coa_version_arlis_39n_2026,1,136,Գուդվիլ,,,13,3,debit,first_order,balance_sheet_asset
+a1_coa_account_137,a1_coa_version_arlis_39n_2026,1,137,Ոչ նյութական ակտիվների արժեզրկում,,,13,3,credit,first_order,balance_sheet_asset
+a1_coa_account_1371,a1_coa_version_arlis_39n_2026,1,1371,Սեփական ոչ նյութական ակտիվների արժեզրկում,,,137,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1372,a1_coa_version_arlis_39n_2026,1,1372,Մշակման ընթացքում գտնվող ոչ նյութական ակտիվների արժեզրկում,,,137,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1373,a1_coa_version_arlis_39n_2026,1,1373,Օգտագործման իրավունիքի ձևով ոչ նյութական ակտիվների արժեզրկում,,,137,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1374,a1_coa_version_arlis_39n_2026,1,1374,Գուդվիլի արժեզրկում,,,137,4,credit,second_order,balance_sheet_asset
+a1_coa_group_range_14_15,a1_coa_version_arlis_39n_2026,1,14-15,ՈՉ ԸՆԹԱՑԻԿ ՖԻՆԱՆՍԱԿԱՆ ԱԿՏԻՎՆԵՐ,,,1,2,debit,group_range,balance_sheet_asset
+a1_coa_account_141,a1_coa_version_arlis_39n_2026,1,141,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումներ,,,14-15,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1411,a1_coa_version_arlis_39n_2026,1,1411,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումներ դուստր կազմակերպությունների բաժնային գործիքներում,,,141,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1412,a1_coa_version_arlis_39n_2026,1,1412,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումներ ասոցիացված կազմակերպությունների բաժնային գործիքներում,,,141,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1413,a1_coa_version_arlis_39n_2026,1,1413,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումներ համատեղ ձեռնարկումների բաժնային գործիքներում,,,141,4,debit,second_order,balance_sheet_asset
+a1_coa_account_142,a1_coa_version_arlis_39n_2026,1,142,Սկզբնական արժեքով հաշվառվող ոչ ընթացիկ ներդրումներ կապակցված կազմակերպությունների բաժնային գործիքներում,,,14-15,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1421,a1_coa_version_arlis_39n_2026,1,1421,Սկզբնական արժեքով հաշվառվող ներդրումներ դուստր ընկերությունների բաժնային գործիքներում,,,142,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1422,a1_coa_version_arlis_39n_2026,1,1422,Սկզբնական արժեքով հաշվառվող ներդրումներ ասոցիացված կազմակերպությունների բաժնային գործիքներում,,,142,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1423,a1_coa_version_arlis_39n_2026,1,1423,Սկզբնական արժեքով հաշվառվող ներդրումներ համատեղ ձեռնարկումների բաժնային գործիքներում,,,142,4,debit,second_order,balance_sheet_asset
+a1_coa_account_143,a1_coa_version_arlis_39n_2026,1,143,Իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ոչ ընթացիկ ֆինանսական ակտիվներ․ բաժնային գործիքներ,,,14-15,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1431,a1_coa_version_arlis_39n_2026,1,1431,Իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ներդրումներ դուստր կազմակերպությունների բաժնային գործիքներում,,,143,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1432,a1_coa_version_arlis_39n_2026,1,1432,Իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ներդրումներ ասոցիացված կազմակերպությունների բաժնային գործիքներում,,,143,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1433,a1_coa_version_arlis_39n_2026,1,1433,Իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ներդրումներ համատեղ ձեռնարկումների բաժնային գործիքներում,,,143,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1434,a1_coa_version_arlis_39n_2026,1,1434,Իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ոչ ընթացիկ ներդրումներ չկապակցված կողմերի բաժնային գործիքներում,,,143,4,debit,second_order,balance_sheet_asset
+a1_coa_account_144,a1_coa_version_arlis_39n_2026,1,144,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ոչ ընթացիկ ֆինանսական ակտիվներ․ բաժնային գործիքներ,,,14-15,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1441,a1_coa_version_arlis_39n_2026,1,1441,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ներդրումներ դուստր կազմակերպությունների բաժնային գործիքներում,,,144,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1442,a1_coa_version_arlis_39n_2026,1,1442,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ներդրումներ ասոցիացված կազմակերպությունների բաժնային գործիքներում,,,144,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1443,a1_coa_version_arlis_39n_2026,1,1443,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ներդրումներ համատեղ ձեռնարկումների բաժնային գործիքներում,,,144,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1444,a1_coa_version_arlis_39n_2026,1,1444,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ոչ ընթացիկ ներդրումներ չկապակցված կողմերի բաժնային գործիքներում,,,144,4,debit,second_order,balance_sheet_asset
+a1_coa_account_145,a1_coa_version_arlis_39n_2026,1,145,Իրական արժեքով չափվող ոչ ընթացիկ ֆինանսական ակտիվներ․ ածանցյալ գործիքներ,,,14-15,3,debit,first_order,balance_sheet_asset
+a1_coa_account_146,a1_coa_version_arlis_39n_2026,1,146,Իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ոչ ընթացիկ ֆինանսական ակտիվներ․ պարտքային գործիքներ,,,14-15,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1461,a1_coa_version_arlis_39n_2026,1,1461,Սկզբնական ճանաչման պահին որպես իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող նախորոշված ոչ ընթացիկ պարտքային գործիքներ,,,146,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1469,a1_coa_version_arlis_39n_2026,1,1469,Իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող այլ ոչ ընթացիկ պարտքային գործիքներ,,,146,4,debit,second_order,balance_sheet_asset
+a1_coa_account_147,a1_coa_version_arlis_39n_2026,1,147,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ոչ ընթացիկ ֆինանսական ակտիվներ․ պարտքային գործիքներ,,,14-15,3,both,first_order,balance_sheet_asset
+a1_coa_account_1471,a1_coa_version_arlis_39n_2026,1,1471,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ոչ ընթացիկ ֆինանսական ակտիվների «համախառն հաշվեկշռային արժեք»,,,147,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1472,a1_coa_version_arlis_39n_2026,1,1472,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ոչ ընթացիկ ֆինանսական ակտիվների «համախառն հաշվեկշռային արժեքի» և իրական արժեքի տարբերություն,,,147,4,both,second_order,balance_sheet_asset
+a1_coa_account_148,a1_coa_version_arlis_39n_2026,1,148,Ամորտիզացված արժեքով չափվող ոչ ընթացիկ ֆինանսական ակտիվների գծով ստացվելիք համախառն մուտքեր,,,14-15,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1481,a1_coa_version_arlis_39n_2026,1,1481,Ամորտիզացված արժեքով չափվող տրամադրված ոչ ընթացիկ փոխառությունների գծով ստացվելիք համախառն մուտքեր,,,148,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1482,a1_coa_version_arlis_39n_2026,1,1482,Ամորտիզացված արժեքով չափվող ոչ ընթացիկ ավանդների գծով ստացվելիք համախառն մուտքեր,,,148,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1483,a1_coa_version_arlis_39n_2026,1,1483,Պարտատոմսերում և մուրհակներում ամորտիզացված արժեքով չափվող ոչ ընթացիկ ներդրումների գծով ստացվելիք համախառն մուտքեր,,,148,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1489,a1_coa_version_arlis_39n_2026,1,1489,Ամորտիզացված արժեքով չափվող այլ ոչ ընթացիկ ներդրումների գծով ստացվելիք համախառն մուտքեր,,,148,4,debit,second_order,balance_sheet_asset
+a1_coa_account_149,a1_coa_version_arlis_39n_2026,1,149,Ֆինանսական վարձակալության գծով ստացվելիք համախառն մուտքեր,,,14-15,3,debit,first_order,balance_sheet_asset
+a1_coa_account_151,a1_coa_version_arlis_39n_2026,1,151,Չվաստակած ֆինանսական եկամուտ ոչ ընթացիկ ֆինանսական ակտիվների գծով,,,14-15,3,credit,first_order,balance_sheet_asset
+a1_coa_account_1511,a1_coa_version_arlis_39n_2026,1,1511,Չվաստակած ֆինանսական եկամուտ ամորտիզացված արժեքով չափվող ոչ ընթացիկ ֆինանսական ակտիվների գծով,,,151,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1512,a1_coa_version_arlis_39n_2026,1,1512,Չվաստակած ֆինանսական եկամուտ ֆինանսական վարձակալության դեբիտորական պարտքի գծով,,,151,4,credit,second_order,balance_sheet_asset
+a1_coa_account_152,a1_coa_version_arlis_39n_2026,1,152,Որպես հեջավորման գործիք նախորոշված ոչ ընթացիկ ֆինանսական ակտիվներ,,,14-15,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1521,a1_coa_version_arlis_39n_2026,1,1521,Որպես հեջավորման գործիք նախորոշված ածանցյալ ոչ ընթացիկ ֆինանսական ակտիվներ,,,152,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1522,a1_coa_version_arlis_39n_2026,1,1522,Որպես հեջավորման գործիք նախորոշված ոչ ածանցյալ ոչ ընթացիկ ֆինանսական ակտիվներ,,,152,4,debit,second_order,balance_sheet_asset
+a1_coa_account_153,a1_coa_version_arlis_39n_2026,1,153,Իրական արժեքի հեջավորման գծով որպես հեջավորված հոդված նախորոշված ոչ ընթացիկ ֆինանսական ակտիվներ,,,14-15,3,debit,first_order,balance_sheet_asset
+a1_coa_account_154,a1_coa_version_arlis_39n_2026,1,154,Ոչ ընթացիկ ֆինանսական ակտիվների ճանաչման պահին իրական արժեքի և գործարքի գնի միջև տարբերությունից առաջացող հետաձգված օգուտներ կամ կորուստներ,,,14-15,3,both,first_order,balance_sheet_asset
+a1_coa_account_1541,a1_coa_version_arlis_39n_2026,1,1541,Հետաձգված օգուտներ և կորուստներ բաժնային գործիք հանդիսացող իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ոչ ընթացիկ ֆինանսական ակտիվների գծով,,,154,4,both,second_order,balance_sheet_asset
+a1_coa_account_1542,a1_coa_version_arlis_39n_2026,1,1542,Հետաձգված օգուտներ և կորուստներ բաժնային գործիք հանդիսացող իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ոչ ընթացիկ ֆինանսական ակտիվների գծով,,,154,4,both,second_order,balance_sheet_asset
+a1_coa_account_1543,a1_coa_version_arlis_39n_2026,1,1543,Հետաձգված օգուտներ և կորուստներ ոչ ընթացիկ ածանցյալ ֆինանսական ակտիվների գծով,,,154,4,both,second_order,balance_sheet_asset
+a1_coa_account_1544,a1_coa_version_arlis_39n_2026,1,1544,Հետաձգված օգուտներ և կորուստներ պարտքային գործիք հանդիսացող իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ոչ ընթացիկ ֆինանսական ակտիվների գծով,,,154,4,both,second_order,balance_sheet_asset
+a1_coa_account_1545,a1_coa_version_arlis_39n_2026,1,1545,Հետաձգված օգուտներ և կորուստներ պարտքային գործիք հանդիսացող իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ոչ ընթացիկ ֆինանսական ակտիվների գծով,,,154,4,both,second_order,balance_sheet_asset
+a1_coa_account_1546,a1_coa_version_arlis_39n_2026,1,1546,Հետաձգված օգուտներ և կորուստներ ամորտիզացված արժեքով չափվող ոչ ընթացիկ ֆինանսական ակտիվների գծով,,,154,4,both,second_order,balance_sheet_asset
+a1_coa_account_155,a1_coa_version_arlis_39n_2026,1,155,Ոչ ընթացիկ ֆինանսական ակտիվների արժեզրկումներ և ակնկալվող պարտքային կորուստներ,,,14-15,3,both,first_order,balance_sheet_asset
+a1_coa_account_1551,a1_coa_version_arlis_39n_2026,1,1551,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումների արժեզրկումներ,,,155,4,both,second_order,balance_sheet_asset
+a1_coa_account_1552,a1_coa_version_arlis_39n_2026,1,1552,Կապակցված կազմակերպությունների բաժնային գործիքներում սկզբնական արժեքի մեթոդով հաշվառվող ներդրումների արժեզրկումներ,,,155,4,both,second_order,balance_sheet_asset
+a1_coa_account_1553,a1_coa_version_arlis_39n_2026,1,1553,Ամորտիզացված արժեքով չափվող ոչ ընթացիկ ֆինանսական ակտիվների գծով ակնկալվող պարտքային կորուստներ,,,155,4,both,second_order,balance_sheet_asset
+a1_coa_account_1554,a1_coa_version_arlis_39n_2026,1,1554,Ֆինանսական վարձակալության դեբիտորական պարտքերի գծով ակնկալվող պարտքային կորուստներ,,,155,4,both,second_order,balance_sheet_asset
+a1_coa_group_range_16_17,a1_coa_version_arlis_39n_2026,1,16-17,ԱՅԼ ՈՉ ԸՆԹԱՑԻԿ ԱԿՏԻՎՆԵՐ,,,1,2,debit,group_range,balance_sheet_asset
+a1_coa_account_161,a1_coa_version_arlis_39n_2026,1,161,Հետաձգված հարկային ակտիվներ,,,16-17,3,debit,first_order,balance_sheet_asset
+a1_coa_account_162,a1_coa_version_arlis_39n_2026,1,162,Կանխավճարներ ոչ ընթացիկ ակտիվներ ձեռք բերելու համար,,,16-17,3,debit,first_order,balance_sheet_asset
+a1_coa_account_163,a1_coa_version_arlis_39n_2026,1,163,Սահմանված հատուցումների պլանների ակտիվներ,,,16-17,3,debit,first_order,balance_sheet_asset
+a1_coa_account_164,a1_coa_version_arlis_39n_2026,1,164,Պայմանագրի կնքման և կատարման ծախսումների գծով ոչ ընթացիկ ակտիվներ,,,16-17,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1641,a1_coa_version_arlis_39n_2026,1,1641,Պայմանագրի կնքման (ստացման) լրացուցիչ ծախսումների գծով ոչ ընթացիկ ակտիվներ,,,164,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1642,a1_coa_version_arlis_39n_2026,1,1642,Պայմանագրի կատարման ծախսումների գծով ոչ ընթացիկ ակտիվներ,,,164,4,debit,second_order,balance_sheet_asset
+a1_coa_account_165,a1_coa_version_arlis_39n_2026,1,165,Պայմանագրի կնքման և կատարման ծախսումների գծով ոչ ընթացիկ ակտիվների ամորտիզացիա,,,16-17,3,credit,first_order,balance_sheet_asset
+a1_coa_account_1651,a1_coa_version_arlis_39n_2026,1,1651,Պայմանագրի կնքման (ստացման) լրացուցիչ ծախսումների գծով ոչ ընթացիկ ակտիվների ամորտիզացիա,,,165,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1652,a1_coa_version_arlis_39n_2026,1,1652,Պայմանագրի կատարման ծախսումների գծով ոչ ընթացիկ ակտիվների ամորտիզացիա,,,165,4,credit,second_order,balance_sheet_asset
+a1_coa_account_166,a1_coa_version_arlis_39n_2026,1,166,Այլ ոչ ընթացիկ ակտիվներ հետաձգված ծախսերի գծով,,,16-17,3,debit,first_order,balance_sheet_asset
+a1_coa_account_1661,a1_coa_version_arlis_39n_2026,1,1661,Հողի բարելավման ծախսումներ,,,166,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1662,a1_coa_version_arlis_39n_2026,1,1662,Օգտակար հանածոների հետախուզման և գնահատման ակտիվներ,,,166,4,debit,second_order,balance_sheet_asset
+a1_coa_account_1669,a1_coa_version_arlis_39n_2026,1,1669,Հետաձգված ծախսերի գծով այլ ոչ ընթացիկ ակտիվներ,,,166,4,debit,second_order,balance_sheet_asset
+a1_coa_account_167,a1_coa_version_arlis_39n_2026,1,167,Հետաձգված ծախսերի գծով այլ ոչ ընթացիկ ակտիվների ամորտիզացիա,,,16-17,3,credit,first_order,balance_sheet_asset
+a1_coa_account_1671,a1_coa_version_arlis_39n_2026,1,1671,Հողի բարելավման ծախսումների ամորտիզացիա,,,167,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1672,a1_coa_version_arlis_39n_2026,1,1672,Օգտակար հանածոների հետախուզման և գնահատման ակտիվների ամորտիզացիա,,,167,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1679,a1_coa_version_arlis_39n_2026,1,1679,Հետաձգված ծախսերի գծով այլ ոչ ընթացիկ ակտիվների ամորտիզացիա,,,167,4,credit,second_order,balance_sheet_asset
+a1_coa_account_168,a1_coa_version_arlis_39n_2026,1,168,Այլ ոչ ընթացիկ ակտիվների արժեզրկումներ,,,16-17,3,credit,first_order,balance_sheet_asset
+a1_coa_account_1681,a1_coa_version_arlis_39n_2026,1,1681,Ոչ ընթացիկ ակտիվների ձեռքբերման համար տրված կանխավճարների արժեզրկումներ,,,168,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1682,a1_coa_version_arlis_39n_2026,1,1682,Պայմանագրի կնքման (ստացման) լրացուցիչ ծախսումների գծով ոչ ընթացիկ ակտիվների արժեզրկումներ,,,168,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1683,a1_coa_version_arlis_39n_2026,1,1683,Պայմանագրի կատարման ծախսումների գծով ոչ ընթացիկ ակտիվների արժեզրկումներ,,,168,4,credit,second_order,balance_sheet_asset
+a1_coa_account_1689,a1_coa_version_arlis_39n_2026,1,1689,Հետաձգված ծախսերի գծով այլ ոչ ընթացիկ ակտիվների արժեզրկումներ,,,168,4,credit,second_order,balance_sheet_asset
+a1_coa_account_169,a1_coa_version_arlis_39n_2026,1,169,Պահուստների փոխհատուցման գծով ոչ ընթացիկ ակտիվներ,,,16-17,3,debit,first_order,balance_sheet_asset
+a1_coa_account_171,a1_coa_version_arlis_39n_2026,1,171,Ձեռնարկատիրական գործունեության միավորումներ,,,16-17,3,both,first_order,balance_sheet_asset
+a1_coa_class_2,a1_coa_version_arlis_39n_2026,2,2,Ընթացիկ ակտիվներ,,,,1,debit,class,balance_sheet_asset
+a1_coa_account_21,a1_coa_version_arlis_39n_2026,2,21,ՊԱՇԱՐՆԵՐ ԵՎ ԿԵՆՍԱԲԱՆԱԿԱՆ ԱԿՏԻՎՆԵՐ,,,2,2,debit,group,balance_sheet_asset
+a1_coa_account_211,a1_coa_version_arlis_39n_2026,2,211,Նյութեր,,,21,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2111,a1_coa_version_arlis_39n_2026,2,2111,Հումք և նյութեր,,,211,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2112,a1_coa_version_arlis_39n_2026,2,2112,"Գնովի կիսապատրաստուկներ, համալրող շինվածքներ և դետալներ",,,211,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2113,a1_coa_version_arlis_39n_2026,2,2113,Վառելիք,,,211,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2114,a1_coa_version_arlis_39n_2026,2,2114,Տարա և տարանյութեր,,,211,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2115,a1_coa_version_arlis_39n_2026,2,2115,Պահեստամասեր,,,211,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2116,a1_coa_version_arlis_39n_2026,2,2116,Շինանյութեր,,,211,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2117,a1_coa_version_arlis_39n_2026,2,2117,Գյուղատնտեսական նշանակության նյութեր,,,211,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2118,a1_coa_version_arlis_39n_2026,2,2118,Վերամշակման հանձնված նյութեր,,,211,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2119,a1_coa_version_arlis_39n_2026,2,2119,Այլ նյութեր,,,211,4,debit,second_order,balance_sheet_asset
+a1_coa_account_212,a1_coa_version_arlis_39n_2026,2,212,Սպառվող կենսաբանական ակտիվներ,,,21,3,debit,first_order,balance_sheet_asset
+a1_coa_account_214,a1_coa_version_arlis_39n_2026,2,214,Անավարտ արտադրություն,,,21,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2141,a1_coa_version_arlis_39n_2026,2,2141,Արտադրանքի գծով անավարտ արտադրություն,,,214,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2142,a1_coa_version_arlis_39n_2026,2,2142,Աշխատանքների գծով անավարտ արտադրություն,,,214,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2143,a1_coa_version_arlis_39n_2026,2,2143,Ծառայությունների գծով անավարտ արտադրություն,,,214,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2144,a1_coa_version_arlis_39n_2026,2,2144,Օժանդակ արտադրության գծով անավարտ արտադրություն,,,214,4,debit,second_order,balance_sheet_asset
+a1_coa_account_215,a1_coa_version_arlis_39n_2026,2,215,Արտադրանք,,,21,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2151,a1_coa_version_arlis_39n_2026,2,2151,Պատրաստի արտադրանք,,,215,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2152,a1_coa_version_arlis_39n_2026,2,2152,Սեփական արտադրության կիսապատրաստուկներ,,,215,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2153,a1_coa_version_arlis_39n_2026,2,2153,Կոնսիգնացիոն և կոմիսիոն հիմունքներով վաճառքի հանձնված արտադրանք,,,215,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2154,a1_coa_version_arlis_39n_2026,2,2154,Առաքված արտադրանք,,,215,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2155,a1_coa_version_arlis_39n_2026,2,2155,Վերադարձման իրավունքով վաճառված արտադրանքի հնարավոր հետվերադարձի գծով ակտիվ,,,215,4,debit,second_order,balance_sheet_asset
+a1_coa_account_216,a1_coa_version_arlis_39n_2026,2,216,Ապրանքներ,,,21,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2161,a1_coa_version_arlis_39n_2026,2,2161,Ապրանքներ պահեստում,,,216,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2162,a1_coa_version_arlis_39n_2026,2,2162,Ապրանքներ մանրածախ առևտրում,,,216,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2163,a1_coa_version_arlis_39n_2026,2,2163,Տարա և տարանյութեր,,,216,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2164,a1_coa_version_arlis_39n_2026,2,2164,Կոնսիգնացիոն և կոմիսիոն հիմունքներով վաճառքի հանձնված ապրանքներ,,,216,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2165,a1_coa_version_arlis_39n_2026,2,2165,Առաքված ապրանքներ,,,216,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2166,a1_coa_version_arlis_39n_2026,2,2166,Այլ ապրանքներ,,,216,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2167,a1_coa_version_arlis_39n_2026,2,2167,Վերադարձման իրավունքով վաճառված ապրանքների հնարավոր հետվերադարձի գծով ակտիվ,,,216,4,debit,second_order,balance_sheet_asset
+a1_coa_account_217,a1_coa_version_arlis_39n_2026,2,217,Ապրանքների վաճառքի գնի և ինքնարժեքի տարբերություն,,,21,3,credit,first_order,balance_sheet_asset
+a1_coa_account_2171,a1_coa_version_arlis_39n_2026,2,2171,Առևտրական հավելագին,,,217,4,credit,second_order,balance_sheet_asset
+a1_coa_account_2172,a1_coa_version_arlis_39n_2026,2,2172,Ավելացված արժեքի հարկ,,,217,4,credit,second_order,balance_sheet_asset
+a1_coa_account_2173,a1_coa_version_arlis_39n_2026,2,2173,Ակցիզային հարկ,,,217,4,credit,second_order,balance_sheet_asset
+a1_coa_account_218,a1_coa_version_arlis_39n_2026,2,218,Պաշարների արժեքի նվազում,,,21,3,credit,first_order,balance_sheet_asset
+a1_coa_account_2181,a1_coa_version_arlis_39n_2026,2,2181,Նյութերի արժեքի նվազում,,,218,4,credit,second_order,balance_sheet_asset
+a1_coa_account_2184,a1_coa_version_arlis_39n_2026,2,2184,Անավարտ արտադրանքի արժեքի նվազում,,,218,4,credit,second_order,balance_sheet_asset
+a1_coa_account_2185,a1_coa_version_arlis_39n_2026,2,2185,Արտադրանքի արժեքի նվազում,,,218,4,credit,second_order,balance_sheet_asset
+a1_coa_account_2186,a1_coa_version_arlis_39n_2026,2,2186,Ապրանքների արժեքի նվազում,,,218,4,credit,second_order,balance_sheet_asset
+a1_coa_account_22,a1_coa_version_arlis_39n_2026,2,22,"ԳՈՐԾԱՌՆԱԿԱՆ ԵՎ ԱՅԼ ԸՆԹԱՑԻԿ ԴԵԲԻՏՈՐԱԿԱՆ ՊԱՐՏՔԵՐ, ՏՐՎԱԾ ԿԱՆԽԱՎՃԱՐՆԵՐ ԵՎ ՊԱՅՄԱՆԱԳՐԻ ԳԾՈՎ ԱԿՏԻՎՆԵՐ",,,2,2,debit,group,balance_sheet_asset
+a1_coa_account_221,a1_coa_version_arlis_39n_2026,2,221,Դեբիտորական պարտքեր վաճառքների գծով,,,22,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2211,a1_coa_version_arlis_39n_2026,2,2211,"Դեբիտորական պարտքեր արտադրանքի, ապրանքների վաճառքների գծով",,,221,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2212,a1_coa_version_arlis_39n_2026,2,2212,"Դեբիտորական պարտքեր մատուցած ծառայությունների, կատարած աշխատանքների գծով",,,221,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2213,a1_coa_version_arlis_39n_2026,2,2213,Դեբիտորական պարտքեր այլ պաշարների վաճառքների գծով,,,221,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2214,a1_coa_version_arlis_39n_2026,2,2214,Դեբիտորական պարտքեր ֆինանսական ներդրումների վաճառքների գծով,,,221,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2215,a1_coa_version_arlis_39n_2026,2,2215,Դեբիտորական պարտքեր հիմնական միջոցների վաճառքների գծով,,,221,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2219,a1_coa_version_arlis_39n_2026,2,2219,Դեբիտորական պարտքեր այլ վաճառքների գծով,,,221,4,debit,second_order,balance_sheet_asset
+a1_coa_account_222,a1_coa_version_arlis_39n_2026,2,222,Դեբիտորական պարտքեր այլ եկամուտների գծով,,,22,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2221,a1_coa_version_arlis_39n_2026,2,2221,Դեբիտորական պարտքեր գործառնական վարձակալության գծով,,,222,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2222,a1_coa_version_arlis_39n_2026,2,2222,Դեբիտորական պարտքեր ստացվելիք շահաբաժինների գծով,,,222,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2223,a1_coa_version_arlis_39n_2026,2,2223,Դեբիտորական պարտքեր ստացվելիք տոկոսների գծով,,,222,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2224,a1_coa_version_arlis_39n_2026,2,2224,Դեբիտորական պարտքեր ապահովագրական հատուցումների գծով,,,222,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2225,a1_coa_version_arlis_39n_2026,2,2225,"Դեբիտորական պարտքեր տույժերի, տուգանքների գծով",,,222,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2226,a1_coa_version_arlis_39n_2026,2,2226,Դեբիտորական պարտքեր նյութական վնասի փոխհատուցման գծով,,,222,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2229,a1_coa_version_arlis_39n_2026,2,2229,Դեբիտորական պարտքեր այլ եկամուտների գծով,,,222,4,debit,second_order,balance_sheet_asset
+a1_coa_account_223,a1_coa_version_arlis_39n_2026,2,223,Պայմանագրի գծով ակտիվներ,,,22,3,debit,first_order,balance_sheet_asset
+a1_coa_account_224,a1_coa_version_arlis_39n_2026,2,224,Տրված ընթացիկ կանխավճարներ,,,22,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2241,a1_coa_version_arlis_39n_2026,2,2241,Տրված կանխավճարներ նյութեր ձեռք բերելու համար,,,224,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2242,a1_coa_version_arlis_39n_2026,2,2242,Տրված կանխավճարներ ապրանքներ ձեռք բերելու համար,,,224,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2243,a1_coa_version_arlis_39n_2026,2,2243,"Տրված կանխավճարներ աշխատանքներ, ծառայություններ ձեռք բերելու համար",,,224,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2249,a1_coa_version_arlis_39n_2026,2,2249,Այլ նպատակներով տրված ընթացիկ կանխավճարներ,,,224,4,debit,second_order,balance_sheet_asset
+a1_coa_account_225,a1_coa_version_arlis_39n_2026,2,225,Դեբիտորական պարտքեր հարկերի և այլ պարտադիր վճարների գծով,,,22,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2251,a1_coa_version_arlis_39n_2026,2,2251,Դեբիտորական պարտքեր շահութահարկի գծով,,,225,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2252,a1_coa_version_arlis_39n_2026,2,2252,Դեբիտորական պարտքեր դրոշմանիշային վճարի գծով,,,225,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2253,a1_coa_version_arlis_39n_2026,2,2253,Դեբիտորական պարտքեր ավելացված արժեքի հարկի գծով,,,225,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2254,a1_coa_version_arlis_39n_2026,2,2254,Դեբիտորական պարտքեր ակցիզային հարկի գծով,,,225,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2255,a1_coa_version_arlis_39n_2026,2,2255,Դեբիտորական պարտքեր փոխադրամիջոցների գույքահարկի գծով,,,225,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2256,a1_coa_version_arlis_39n_2026,2,2256,Դեբիտորական պարտքեր անշարժ գույքի հարկի գծով,,,225,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2257,a1_coa_version_arlis_39n_2026,2,2257,Դեբիտորական պարտքեր մաքսային վճարների գծով,,,225,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2259,a1_coa_version_arlis_39n_2026,2,2259,Դեբիտորական պարտքեր այլ տուրքերի և պարտադիր վճարների գծով,,,225,4,debit,second_order,balance_sheet_asset
+a1_coa_account_226,a1_coa_version_arlis_39n_2026,2,226,Հաշվանցման (փոխհատուցման) ենթակա անուղղակի հարկեր,,,22,3,debit,first_order,balance_sheet_asset
+a1_coa_account_227,a1_coa_version_arlis_39n_2026,2,227,Դեբիտորական պարտքեր առհաշիվ տրված գումարների գծով,,,22,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2271,a1_coa_version_arlis_39n_2026,2,2271,Առհաշիվ տրված գումարներ նյութեր ձեռք բերելու համար,,,227,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2272,a1_coa_version_arlis_39n_2026,2,2272,Առհաշիվ տրված գումարներ ապրանքներ ձեռք բերելու համար,,,227,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2273,a1_coa_version_arlis_39n_2026,2,2273,Առհաշիվ տրված գումարներ ծառայություններ ձեռք բերելու համար,,,227,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2274,a1_coa_version_arlis_39n_2026,2,2274,Առհաշիվ տրված գումարներ գործուղումների համար,,,227,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2279,a1_coa_version_arlis_39n_2026,2,2279,Այլ նպատակներով առհաշիվ տրված գումարներ,,,227,4,debit,second_order,balance_sheet_asset
+a1_coa_account_228,a1_coa_version_arlis_39n_2026,2,228,Այլ դեբիտորական պարտքեր,,,22,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2281,a1_coa_version_arlis_39n_2026,2,2281,Դեբիտորական պարտքեր աշխատավարձի վճարման գծով,,,228,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2282,a1_coa_version_arlis_39n_2026,2,2282,Դեբիտորական պարտքեր աշխատակիցների հետ այլ գործառնությունների գծով,,,228,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2283,a1_coa_version_arlis_39n_2026,2,2283,Դեբիտորական պարտքեր բողոքարկումների գծով,,,228,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2284,a1_coa_version_arlis_39n_2026,2,2284,Դեբիտորական պարտքեր բաժնեմասնակցության մեթոդով հաշվառվող ներդրումներից ստացվելիք շահաբաժինների գծով,,,228,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2285,a1_coa_version_arlis_39n_2026,2,2285,Դեբիտորական պարտքեր ստացման ենթակա շնորհների գծով,,,228,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2286,a1_coa_version_arlis_39n_2026,2,2286,"Ստացվելիք անվերապահ հատուցում մինչև արտադրանքի, ապրանքների վաճառքը կամ ծառայությունների մատուցումը",,,228,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2289,a1_coa_version_arlis_39n_2026,2,2289,Այլ դեբիտորական պարտքեր,,,228,4,debit,second_order,balance_sheet_asset
+a1_coa_account_229,a1_coa_version_arlis_39n_2026,2,229,Դեբիտորական պարտքերի և պայմանագրի գծով ակտիվների արժեզրկումներ և ակնկալվող պարտքային կորուստներ,,,22,3,credit,first_order,balance_sheet_asset
+a1_coa_account_2291,a1_coa_version_arlis_39n_2026,2,2291,Վաճառքների գծով դեբիտորական պարտքերի ակնկալվող պարտքային կորուստներ,,,229,4,credit,second_order,balance_sheet_asset
+a1_coa_account_2292,a1_coa_version_arlis_39n_2026,2,2292,Այլ եկամուտների գծով դեբիտորական պարտքերի ակնկալվող պարտքային կորուստներ,,,229,4,credit,second_order,balance_sheet_asset
+a1_coa_account_2293,a1_coa_version_arlis_39n_2026,2,2293,Պայմանագրի գծով ակտիվների ակնկալվող պարտքային կորուստներ,,,229,4,credit,second_order,balance_sheet_asset
+a1_coa_account_2294,a1_coa_version_arlis_39n_2026,2,2294,Տրված ընթացիկ կանխավճարների արժեզրկումներ,,,229,4,credit,second_order,balance_sheet_asset
+a1_coa_account_2295,a1_coa_version_arlis_39n_2026,2,2295,Առհաշիվ տրված գումարների արժեզրկումներ,,,229,4,credit,second_order,balance_sheet_asset
+a1_coa_account_2299,a1_coa_version_arlis_39n_2026,2,2299,Այլ դեբիտորական պարտքերի ակնկալվող պարտքային կորուստներ,,,229,4,credit,second_order,balance_sheet_asset
+a1_coa_group_range_23_24,a1_coa_version_arlis_39n_2026,2,23-24,ԸՆԹԱՑԻԿ ՖԻՆԱՆՍԱԿԱՆ ՆԵՐԴՐՈՒՄՆԵՐ,,,2,2,debit,group_range,balance_sheet_asset
+a1_coa_account_231,a1_coa_version_arlis_39n_2026,2,231,Իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ընթացիկ ֆինանսական ակտիվներ. առևտրական նպատակով պահվող բաժնային գործիքներ,,,23-24,3,debit,first_order,balance_sheet_asset
+a1_coa_account_232,a1_coa_version_arlis_39n_2026,2,232,Իրական արժեքով չափվող ընթացիկ ֆինանսական ակտիվներ. ածանցյալ գործիքներ,,,23-24,3,debit,first_order,balance_sheet_asset
+a1_coa_account_233,a1_coa_version_arlis_39n_2026,2,233,Իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ընթացիկ ֆինանսական ակտիվներ. պարտքային գործիքներ,,,23-24,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2331,a1_coa_version_arlis_39n_2026,2,2331,Առևտրական նպատակով պահվող պարտքային գործիքներ,,,233,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2332,a1_coa_version_arlis_39n_2026,2,2332,Սկզբնական ճանաչման պահին որպես իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող նախորոշված ընթացիկ պարտքային գործիքներ,,,233,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2333,a1_coa_version_arlis_39n_2026,2,2333,Իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող այլ ընթացիկ պարտքային գործիքներ,,,233,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2334,a1_coa_version_arlis_39n_2026,2,2334,Սկզբնական ճանաչման պահին որպես իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող նախորոշված ոչ ընթացիկ պարտքային գործիքների ընթացիկ մաս,,,233,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2339,a1_coa_version_arlis_39n_2026,2,2339,Իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող այլ ոչ ընթացիկ պարտքային գործիքների ընթացիկ մաս,,,233,4,debit,second_order,balance_sheet_asset
+a1_coa_account_234,a1_coa_version_arlis_39n_2026,2,234,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ընթացիկ ֆինանսական ակտիվներ․ պարտքային գործիքներ,,,23-24,3,both,first_order,balance_sheet_asset
+a1_coa_account_2341,a1_coa_version_arlis_39n_2026,2,2341,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ընթացիկ ֆինանսական ակտիվների «համախառն հաշվեկշռային արժեք»,,,234,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2342,a1_coa_version_arlis_39n_2026,2,2342,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ընթացիկ ֆինանսական ակտիվների «համախառն հաշվեկշռային արժեքի» և իրական արժեքի տարբերություն,,,234,4,both,second_order,balance_sheet_asset
+a1_coa_account_2343,a1_coa_version_arlis_39n_2026,2,2343,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ոչ ընթացիկ ֆինանսական ակտիվների «համախառն հաշվեկշռային արժեքի» ընթացիկ մաս,,,234,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2344,a1_coa_version_arlis_39n_2026,2,2344,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ոչ ընթացիկ ֆինանսական ակտիվների «համախառն հաշվեկշռային արժեքի» և իրական արժեքի տարբերության ընթացիկ մաս,,,234,4,both,second_order,balance_sheet_asset
+a1_coa_account_235,a1_coa_version_arlis_39n_2026,2,235,Ամորտիզացված արժեքով չափվող ընթացիկ ֆինանսական ակտիվների գծով ստացվելիք համախառն մուտքեր,,,23-24,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2351,a1_coa_version_arlis_39n_2026,2,2351,Ամորտիզացված արժեքով չափվող տրամադրված ընթացիկ փոխառությունների գծով ստացվելիք համախառն մուտքեր,,,235,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2352,a1_coa_version_arlis_39n_2026,2,2352,Ամորտիզացված արժեքով չափվող ընթացիկ ավանդների գծով ստացվելիք համախառն մուտքեր,,,235,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2353,a1_coa_version_arlis_39n_2026,2,2353,Պարտատոմսերում և մուրհակներում ամորտիզացված արժեքով չափվող ընթացիկ ներդրումների գծով ստացվելիք համախառն մուտքեր,,,235,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2354,a1_coa_version_arlis_39n_2026,2,2354,Ամորտիզացված արժեքով չափվող այլ ընթացիկ ներդրումների գծով ստացվելիք համախառն մուտքեր,,,235,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2355,a1_coa_version_arlis_39n_2026,2,2355,Ամորտիզացված արժեքով չափվող տրամադրված ոչ ընթացիկ փոխառությունների ընթացիկ մասի գծով ստացվելիք համախառն մուտքեր,,,235,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2356,a1_coa_version_arlis_39n_2026,2,2356,Ամորտիզացված արժեքով չափվող ոչ ընթացիկ ավանդների ընթացիկ մասի գծով ստացվելիք համախառն մուտքեր,,,235,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2357,a1_coa_version_arlis_39n_2026,2,2357,Պարտատոմսերում և մուրհակներում ամորտիզացված արժեքով չափվող ոչ ընթացիկ ներդրումների ընթացիկ մասի գծով ստացվելիք համախառն մուտքեր,,,235,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2359,a1_coa_version_arlis_39n_2026,2,2359,Ամորտիզացված արժեքով չափվող այլ ոչ ընթացիկ ներդրումների ընթացիկ մասի գծով ստացվելիք համախառն մուտքեր,,,235,4,debit,second_order,balance_sheet_asset
+a1_coa_account_236,a1_coa_version_arlis_39n_2026,2,236,Ֆինանսական վարձակալության գծով ստացվելիք համախառն մուտքերի ընթացիկ մաս,,,23-24,3,debit,first_order,balance_sheet_asset
+a1_coa_account_237,a1_coa_version_arlis_39n_2026,2,237,Չվաստակած ֆինանսական եկամուտ ընթացիկ ֆինանսական ակտիվների գծով,,,23-24,3,credit,first_order,balance_sheet_asset
+a1_coa_account_2371,a1_coa_version_arlis_39n_2026,2,2371,Չվաստակած ֆինանսական եկամուտ ամորտիզացված արժեքով չափվող ընթացիկ ֆինանսական ակտիվների գծով,,,237,4,credit,second_order,balance_sheet_asset
+a1_coa_account_2372,a1_coa_version_arlis_39n_2026,2,2372,Չվաստակած ֆինանսական եկամուտ ամորտիզացված արժեքով չափվող ոչ ընթացիկ ֆինանսական ակտիվների ընթացիկ մասի գծով,,,237,4,credit,second_order,balance_sheet_asset
+a1_coa_account_2373,a1_coa_version_arlis_39n_2026,2,2373,Չվաստակած ֆինանսական եկամուտ ֆինանսական վարձակալության դեբիտորական պարտքի ընթացիկ մասի գծով,,,237,4,credit,second_order,balance_sheet_asset
+a1_coa_account_238,a1_coa_version_arlis_39n_2026,2,238,Որպես հեջավորման գործիք նախորոշված ընթացիկ ֆինանսական ակտիվներ,,,23-24,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2381,a1_coa_version_arlis_39n_2026,2,2381,Որպես հեջավորման գործիք նախորոշված ածանցյալ ընթացիկ ֆինանսական ակտիվներ,,,238,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2382,a1_coa_version_arlis_39n_2026,2,2382,Որպես հեջավորման գործիք նախորոշված ոչ ածանցյալ ընթացիկ ֆինանսական ակտիվներ,,,238,4,debit,second_order,balance_sheet_asset
+a1_coa_account_239,a1_coa_version_arlis_39n_2026,2,239,Իրական արժեքի հեջավորման գծով որպես հեջավորված հոդված նախորոշված ընթացիկ ֆինանսական ակտիվներ,,,23-24,3,debit,first_order,balance_sheet_asset
+a1_coa_account_241,a1_coa_version_arlis_39n_2026,2,241,Ընթացիկ ֆինանսական ակտիվների ճանաչման պահին իրական արժեքի և գործարքի գնի միջև տարբերությունից առաջացող հետաձգված օգուտներ կամ կորուստներ,,,23-24,3,both,first_order,balance_sheet_asset
+a1_coa_account_2411,a1_coa_version_arlis_39n_2026,2,2411,Հետաձգված օգուտներ և կորուստներ առևտրական նպատակով պահվող բաժնային գործիքների գծով,,,241,4,both,second_order,balance_sheet_asset
+a1_coa_account_2412,a1_coa_version_arlis_39n_2026,2,2412,Հետաձգված օգուտներ և կորուստներ իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ընթացիկ ածանցյալ ֆինանսական ակտիվների գծով,,,241,4,both,second_order,balance_sheet_asset
+a1_coa_account_2413,a1_coa_version_arlis_39n_2026,2,2413,Հետաձգված օգուտներ և կորուստներ պարտքային գործիք հանդիսացող իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ընթացիկ ֆինանսական ակտիվների գծով,,,241,4,both,second_order,balance_sheet_asset
+a1_coa_account_2414,a1_coa_version_arlis_39n_2026,2,2414,Հետաձգված օգուտներ և կորուստներ պարտքային գործիք հանդիսացող իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ընթացիկ ֆինանսական ակտիվների գծով,,,241,4,both,second_order,balance_sheet_asset
+a1_coa_account_2415,a1_coa_version_arlis_39n_2026,2,2415,Հետաձգված օգուտներ և կորուստներ ամորտիզացված արժեքով չափվող ընթացիկ ֆինանսական ակտիվների գծով,,,241,4,both,second_order,balance_sheet_asset
+a1_coa_account_2416,a1_coa_version_arlis_39n_2026,2,2416,Հետաձգված օգուտներ և կորուստներ պարտքային գործիք հանդիսացող իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ոչ ընթացիկ ֆինանսական ակտիվների ընթացիկ մասի գծով,,,241,4,both,second_order,balance_sheet_asset
+a1_coa_account_2417,a1_coa_version_arlis_39n_2026,2,2417,Հետաձգված օգուտներ և կորուստներ պարտքային գործիք հանդիսացող իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ոչ ընթացիկ ֆինանսական ակտիվների ընթացիկ մասի գծով,,,241,4,both,second_order,balance_sheet_asset
+a1_coa_account_2418,a1_coa_version_arlis_39n_2026,2,2418,Հետաձգված օգուտներ և կորուստներ ամորտիզացված արժեքով չափվող ոչ ընթացիկ ֆինանսական ակտիվների ընթացիկ մասի գծով,,,241,4,both,second_order,balance_sheet_asset
+a1_coa_account_242,a1_coa_version_arlis_39n_2026,2,242,Ընթացիկ ֆինանսական ակտիվների գծով ակնկալվող պարտքային կորուստներ,,,23-24,3,both,first_order,balance_sheet_asset
+a1_coa_account_2421,a1_coa_version_arlis_39n_2026,2,2421,Ամորտիզացված արժեքով չափվող ընթացիկ ֆինանսական ակտիվների գծով ակնկալվող պարտքային կորուստներ,,,242,4,both,second_order,balance_sheet_asset
+a1_coa_account_2422,a1_coa_version_arlis_39n_2026,2,2422,Ամորտիզացված արժեքով չափվող ոչ ընթացիկ ֆինանսական ակտիվների ընթացիկ մասի գծով ակնկալվող պարտքային կորուստներ,,,242,4,both,second_order,balance_sheet_asset
+a1_coa_account_2423,a1_coa_version_arlis_39n_2026,2,2423,Ֆինանսական վարձակալության գծով ստացվելիք գումարների ընթացիկ մասի ակնկալվող պարտքային կորուստներ,,,242,4,both,second_order,balance_sheet_asset
+a1_coa_account_25,a1_coa_version_arlis_39n_2026,2,25,ԴՐԱՄԱԿԱՆ ՄԻՋՈՑՆԵՐ,,,2,2,debit,group,balance_sheet_asset
+a1_coa_account_251,a1_coa_version_arlis_39n_2026,2,251,Դրամարկղ,,,25,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2511,a1_coa_version_arlis_39n_2026,2,2511,Ազգային արժույթի դրամարկղ,,,251,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2512,a1_coa_version_arlis_39n_2026,2,2512,Արտարժույթի դրամարկղ,,,251,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2513,a1_coa_version_arlis_39n_2026,2,2513,Սառեցված գումարներ դրամարկղում,,,251,4,debit,second_order,balance_sheet_asset
+a1_coa_account_252,a1_coa_version_arlis_39n_2026,2,252,Հաշվարկային հաշիվ,,,25,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2521,a1_coa_version_arlis_39n_2026,2,2521,Հաշվարկային հաշիվ,,,252,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2522,a1_coa_version_arlis_39n_2026,2,2522,Սառեցված գումարներ հաշվարկային հաշվում,,,252,4,debit,second_order,balance_sheet_asset
+a1_coa_account_253,a1_coa_version_arlis_39n_2026,2,253,Արտարժութային հաշիվ,,,25,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2531,a1_coa_version_arlis_39n_2026,2,2531,Արտարժութային հաշիվ երկրի ներսում,,,253,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2532,a1_coa_version_arlis_39n_2026,2,2532,Արտարժութային հաշիվ արտերկրում,,,253,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2533,a1_coa_version_arlis_39n_2026,2,2533,Սառեցված գումարներ արտարժութային հաշվում,,,253,4,debit,second_order,balance_sheet_asset
+a1_coa_account_254,a1_coa_version_arlis_39n_2026,2,254,Այլ հաշիվներ բանկերում,,,25,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2541,a1_coa_version_arlis_39n_2026,2,2541,Ակրեդիտիվներ,,,254,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2542,a1_coa_version_arlis_39n_2026,2,2542,Չեկային գրքույկներ,,,254,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2543,a1_coa_version_arlis_39n_2026,2,2543,Այլ հաշիվներ բանկերում,,,254,4,debit,second_order,balance_sheet_asset
+a1_coa_account_255,a1_coa_version_arlis_39n_2026,2,255,Դրամական միջոցներ ճանապարհին,,,25,3,debit,first_order,balance_sheet_asset
+a1_coa_account_256,a1_coa_version_arlis_39n_2026,2,256,Դրամական փաստաթղթեր,,,25,3,debit,first_order,balance_sheet_asset
+a1_coa_account_257,a1_coa_version_arlis_39n_2026,2,257,Գանձապետական միասնական հաշիվ,,,25,3,debit,first_order,balance_sheet_asset
+a1_coa_account_26,a1_coa_version_arlis_39n_2026,2,26,ԱՅԼ ԸՆԹԱՑԻԿ ԱԿՏԻՎՆԵՐ,,,2,2,debit,group,balance_sheet_asset
+a1_coa_account_261,a1_coa_version_arlis_39n_2026,2,261,Ընթացիկ ակտիվներ հաշվանցումը հետաձգված անուղղակի հարկերի գծով,,,26,3,debit,first_order,balance_sheet_asset
+a1_coa_account_262,a1_coa_version_arlis_39n_2026,2,262,Պայմանագրի կնքման և կատարման ծախսումների գծով ընթացիկ ակտիվներ,,,26,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2621,a1_coa_version_arlis_39n_2026,2,2621,Պայմանագրի կնքման (ստացման) լրացուցիչ ծախսումների գծով ընթացիկ ակտիվներ,,,262,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2622,a1_coa_version_arlis_39n_2026,2,2622,Պայմանագրի կատարման ծախսումների գծով ընթացիկ ակտիվներ,,,262,4,debit,second_order,balance_sheet_asset
+a1_coa_account_263,a1_coa_version_arlis_39n_2026,2,263,Պայմանագրի կնքման և կատարման ծախսումների գծով ընթացիկ ակտիվների արժեզրկումներ,,,26,3,credit,first_order,balance_sheet_asset
+a1_coa_account_2631,a1_coa_version_arlis_39n_2026,2,2631,Պայմանագրի կնքման (ստացման) լրացուցիչ ծախսումների գծով ընթացիկ ակտիվների արժեզրկումներ,,,263,4,credit,second_order,balance_sheet_asset
+a1_coa_account_2632,a1_coa_version_arlis_39n_2026,2,2632,Պայմանագրի կատարման ծախսումների գծով ընթացիկ ակտիվների արժեզրկումներ,,,263,4,credit,second_order,balance_sheet_asset
+a1_coa_account_264,a1_coa_version_arlis_39n_2026,2,264,Պահուստների փոխհատուցման գծով ընթացիկ ակտիվներ,,,26,3,debit,first_order,balance_sheet_asset
+a1_coa_account_265,a1_coa_version_arlis_39n_2026,2,265,Որպես վաճառքի համար պահվող դասակարգված ակտիվներ,,,26,3,debit,first_order,balance_sheet_asset
+a1_coa_account_2651,a1_coa_version_arlis_39n_2026,2,2651,Որպես վաճառքի համար պահվող դասակարգված հիմնական միջոցներ,,,265,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2652,a1_coa_version_arlis_39n_2026,2,2652,Որպես վաճառքի համար պահվող դասակարգված ոչ նյութական ակտիվներ,,,265,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2653,a1_coa_version_arlis_39n_2026,2,2653,Որպես վաճառքի համար պահվող դասակարգված օտարման խմբում ներառված ընթացիկ ակտիվներ,,,265,4,debit,second_order,balance_sheet_asset
+a1_coa_account_2659,a1_coa_version_arlis_39n_2026,2,2659,Որպես վաճառքի համար պահվող դասակարգված այլ ոչ ընթացիկ ակտիվներ,,,265,4,debit,second_order,balance_sheet_asset
+a1_coa_class_3,a1_coa_version_arlis_39n_2026,3,3,Սեփական կապիտալ,,,,1,credit,class,balance_sheet_equity
+a1_coa_account_31,a1_coa_version_arlis_39n_2026,3,31,ԿԱՆՈՆԱԴՐԱԿԱՆ ԿԱՊԻՏԱԼ ԵՎ ԷՄԻՍԻՈՆ ԵԿԱՄՈՒՏ,,,3,2,credit,group,balance_sheet_equity
+a1_coa_account_311,a1_coa_version_arlis_39n_2026,3,311,Կանոնադրական կապիտալ,,,31,3,credit,first_order,balance_sheet_equity
+a1_coa_account_3111,a1_coa_version_arlis_39n_2026,3,3111,Հասարակ բաժնետոմսեր,,,311,4,credit,second_order,balance_sheet_equity
+a1_coa_account_3112,a1_coa_version_arlis_39n_2026,3,3112,Արտոնյալ բաժնետոմսեր,,,311,4,credit,second_order,balance_sheet_equity
+a1_coa_account_3113,a1_coa_version_arlis_39n_2026,3,3113,Բաժնեմասեր,,,311,4,credit,second_order,balance_sheet_equity
+a1_coa_account_3114,a1_coa_version_arlis_39n_2026,3,3114,Փայեր,,,311,4,credit,second_order,balance_sheet_equity
+a1_coa_account_312,a1_coa_version_arlis_39n_2026,3,312,Չվճարված կապիտալ,,,31,3,debit,first_order,balance_sheet_equity
+a1_coa_account_3121,a1_coa_version_arlis_39n_2026,3,3121,Թողարկված և չտեղաբաշխված կապիտալ,,,312,4,debit,second_order,balance_sheet_equity
+a1_coa_account_3122,a1_coa_version_arlis_39n_2026,3,3122,Տեղաբաշխված և չվճարված կապիտալ՝ մինչև անվանական արժեքի չափով,,,312,4,debit,second_order,balance_sheet_equity
+a1_coa_account_3123,a1_coa_version_arlis_39n_2026,3,3123,Տեղաբաշխված և չվճարված կապիտալ՝ անվանական արժեքը գերազանցող չափով,,,312,4,debit,second_order,balance_sheet_equity
+a1_coa_account_313,a1_coa_version_arlis_39n_2026,3,313,Հետ գնված կապիտալ,,,31,3,debit,first_order,balance_sheet_equity
+a1_coa_account_3131,a1_coa_version_arlis_39n_2026,3,3131,Հետ գնված հասարակ բաժնետոմսեր՝ անվանական արժեքով,,,313,4,debit,second_order,balance_sheet_equity
+a1_coa_account_3132,a1_coa_version_arlis_39n_2026,3,3132,Հետ գնված հասարակ բաժնետոմսեր՝ անվանական արժեքի և հետգնման գնի տարբերության չափով,,,313,4,debit,second_order,balance_sheet_equity
+a1_coa_account_3133,a1_coa_version_arlis_39n_2026,3,3133,Հետ գնված արտոնյալ բաժնետոմսեր՝ անվանական արժեքով,,,313,4,debit,second_order,balance_sheet_equity
+a1_coa_account_3134,a1_coa_version_arlis_39n_2026,3,3134,Հետ գնված արտոնյալ բաժնետոմսեր՝ անվանական արժեքի և հետգնման գնի տարբերության չափով,,,313,4,debit,second_order,balance_sheet_equity
+a1_coa_account_3135,a1_coa_version_arlis_39n_2026,3,3135,Հետ գնված բաժնեմասեր՝ անվանական արժեքով,,,313,4,debit,second_order,balance_sheet_equity
+a1_coa_account_3136,a1_coa_version_arlis_39n_2026,3,3136,Հետ գնված բաժնեմասեր՝ անվանական արժեքի և հետգնման գնի տարբերության չափով,,,313,4,debit,second_order,balance_sheet_equity
+a1_coa_account_3137,a1_coa_version_arlis_39n_2026,3,3137,Հետ գնված փայեր՝ անվանական արժեքով,,,313,4,debit,second_order,balance_sheet_equity
+a1_coa_account_3138,a1_coa_version_arlis_39n_2026,3,3138,Հետ գնված փայեր՝ անվանական արժեքի և հետգնման գնի տարբերության չափով,,,313,4,debit,second_order,balance_sheet_equity
+a1_coa_account_314,a1_coa_version_arlis_39n_2026,3,314,Էմիսիոն եկամուտ (էմիսիոն վնաս),,,31,3,both,first_order,balance_sheet_equity
+a1_coa_account_32,a1_coa_version_arlis_39n_2026,3,32,ՎԵՐԱԳՆԱՀԱՏՈՒՄԻՑ ԵՎ ՎԵՐԱՉԱՓՈՒՄԻՑ ՏԱՐԲԵՐՈՒԹՅՈՒՆՆԵՐ,,,3,2,credit,group,balance_sheet_equity
+a1_coa_account_321,a1_coa_version_arlis_39n_2026,3,321,"Հիմնական միջոցների, ոչ նյութական ակտիվների և օգտագործմանն իրավունքի ձևով ակտիվների վերագնահատումից արժեքի աճ",,,32,3,credit,first_order,balance_sheet_equity
+a1_coa_account_3211,a1_coa_version_arlis_39n_2026,3,3211,Հիմնական միջոցների վերագնահատումից արժեքի աճ,,,321,4,credit,second_order,balance_sheet_equity
+a1_coa_account_3212,a1_coa_version_arlis_39n_2026,3,3212,Ոչ նյութական ակտիվների վերագնահատումից արժեքի աճ,,,321,4,credit,second_order,balance_sheet_equity
+a1_coa_account_3213,a1_coa_version_arlis_39n_2026,3,3213,Օգտագործման իրավունքի ձևով ակտիվների վերագնահատումից արժեքի աճ,,,321,4,credit,second_order,balance_sheet_equity
+a1_coa_account_322,a1_coa_version_arlis_39n_2026,3,322,Հեջավորման գործիք չհանդիսացող ֆինանսական գործիքների` իրական արժեքով վերաչափումից չիրացված օգուտներ և կորուստներ,,,32,3,both,first_order,balance_sheet_equity
+a1_coa_account_3221,a1_coa_version_arlis_39n_2026,3,3221,Կապակցված կողմերի բաժնային գործիքներում իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ներդրումների՝ իրական արժեքով վերաչափումից չիրացված օգուտներ և կորուստներ,,,322,4,both,second_order,balance_sheet_equity
+a1_coa_account_3222,a1_coa_version_arlis_39n_2026,3,3222,Չկապակցված կողմերի բաժնային գործիքներում իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ներդրումների՝ իրական արժեքով վերաչափումից չիրացված օգուտներ և կորուստներ,,,322,4,both,second_order,balance_sheet_equity
+a1_coa_account_3223,a1_coa_version_arlis_39n_2026,3,3223,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող պարտքային գործիքներ հանդիսացող ֆինանսական ակտիվների՝ իրական արժեքով վերաչափումից չիրացված օգուտներ և կորուստներ,,,322,4,both,second_order,balance_sheet_equity
+a1_coa_account_3224,a1_coa_version_arlis_39n_2026,3,3224,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող պարտքային գործիքներ հանդիսացող ֆինանսական ակտիվների գծով ակնկալվող պարտքային կորուստներ,,,322,4,both,second_order,balance_sheet_equity
+a1_coa_account_3225,a1_coa_version_arlis_39n_2026,3,3225,Իրական արժեքով չափվող նախորոշված ոչ առևտրական ֆինանսական պարտավորությունների պարտքային ռիսկի փոփոխություններից չիրացված օգուտներ և կորուստներ,,,322,4,both,second_order,balance_sheet_equity
+a1_coa_account_323,a1_coa_version_arlis_39n_2026,3,323,Հեջավորման գործիքների` իրական արժեքով վերաչափումից չիրացված օգուտներ և կորուստներ,,,32,3,both,first_order,balance_sheet_equity
+a1_coa_account_3231,a1_coa_version_arlis_39n_2026,3,3231,Իրական արժեքի հեջավորման գործիքների` իրական արժեքով վերաչափումից չիրացված օգուտներ և կորուստներ,,,323,4,both,second_order,balance_sheet_equity
+a1_coa_account_3232,a1_coa_version_arlis_39n_2026,3,3232,Դրամական հոսքերի հեջավորման գործիքների` իրական արժեքով վերաչափումից չիրացված օգուտների և կորուստների արդյունավետ մաս,,,323,4,both,second_order,balance_sheet_equity
+a1_coa_account_3233,a1_coa_version_arlis_39n_2026,3,3233,"Հեջավորման ծախսումների գծով պահուստ (օպցիոնի ժամանակային արժեք, ֆորվարդի ֆորվարդային տարր)",,,323,4,both,second_order,balance_sheet_equity
+a1_coa_account_324,a1_coa_version_arlis_39n_2026,3,324,Փոխարժեքային տարբերություններ՝ կապված արտերկրյա ստորաբաժանումների հետ,,,32,3,both,first_order,balance_sheet_equity
+a1_coa_account_3241,a1_coa_version_arlis_39n_2026,3,3241,Փոխարժեքային տարբերություններ՝ արտերկրյա ստորաբաժանումների ֆինանսական հաշվետվությունների վերահաշվարկումից,,,324,4,both,second_order,balance_sheet_equity
+a1_coa_account_3242,a1_coa_version_arlis_39n_2026,3,3242,Փոխարժեքային տարբերություններ՝ արտերկրյա ստորաբաժանումներում զուտ ներդրման մաս համարվող դրամային հոդվածի գծով,,,324,4,both,second_order,balance_sheet_equity
+a1_coa_account_3243,a1_coa_version_arlis_39n_2026,3,3243,Փոխարժեքային տարբերություններ՝ արտերկրյա ստորաբաժանումներում զուտ ներդրման հեջերի գծով,,,324,4,both,second_order,balance_sheet_equity
+a1_coa_account_326,a1_coa_version_arlis_39n_2026,3,326,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումներից այլ համապարփակ ֆինանսական արդյունքներ,,,32,3,both,first_order,balance_sheet_equity
+a1_coa_account_3261,a1_coa_version_arlis_39n_2026,3,3261,"Հիմնական միջոցների, ոչ նյութական ակտիվների և օգտագործման իրավունքի ձևով ակտիվների վերագնահատումից արժեքի աճ",,,326,4,both,second_order,balance_sheet_equity
+a1_coa_account_3262,a1_coa_version_arlis_39n_2026,3,3262,Հեջավորման գործիք չհանդիսացող ֆինանսական գործիքների՝ իրական արժեքով վերաչափումից չիրացված օգուտներ և կորուստներ,,,326,4,both,second_order,balance_sheet_equity
+a1_coa_account_3263,a1_coa_version_arlis_39n_2026,3,3263,Հեջավորման գործիքների՝ իրական արժեքով վերաչափումից չիրացված օգուտներ և կորուստներ,,,326,4,both,second_order,balance_sheet_equity
+a1_coa_account_3264,a1_coa_version_arlis_39n_2026,3,3264,Փոխարժեքային տարբերություններ՝ կապված արտերկրյա ստորաբաժանումների հետ,,,326,4,both,second_order,balance_sheet_equity
+a1_coa_account_33,a1_coa_version_arlis_39n_2026,3,33,ՖԻՆԱՆՍԱԿԱՆ ԱՐԴՅՈՒՆՔ,,,3,2,credit,group,balance_sheet_equity
+a1_coa_account_331,a1_coa_version_arlis_39n_2026,3,331,Շահույթ կամ վնաս,,,33,3,both,first_order,balance_sheet_equity
+a1_coa_account_3311,a1_coa_version_arlis_39n_2026,3,3311,Շարունակվող գործունեությունից շահույթ կամ վնաս,,,331,4,both,second_order,balance_sheet_equity
+a1_coa_account_3312,a1_coa_version_arlis_39n_2026,3,3312,Ընդհատված գործունեությունից շահույթ կամ վնաս,,,331,4,both,second_order,balance_sheet_equity
+a1_coa_account_34,a1_coa_version_arlis_39n_2026,3,34,ՉԲԱՇԽՎԱԾ ՇԱՀՈՒՅԹ (ՉԾԱԾԿՎԱԾ ՎՆԱՍ),,,3,2,credit,group,balance_sheet_equity
+a1_coa_account_341,a1_coa_version_arlis_39n_2026,3,341,Նախորդ տարիների ֆինանսական արդյունքների ճշգրտում,,,34,3,both,first_order,balance_sheet_equity
+a1_coa_account_3411,a1_coa_version_arlis_39n_2026,3,3411,Նախորդ տարիների սխալների ուղղման հետընթաց կիրառման արդյունքում առաջացած ճշգրտում,,,341,4,both,second_order,balance_sheet_equity
+a1_coa_account_3412,a1_coa_version_arlis_39n_2026,3,3412,Հաշվապահական հաշվառման քաղաքականության փոփոխությունների հետընթաց կիրառման արդյունքում առաջացած ճշգրտում,,,341,4,both,second_order,balance_sheet_equity
+a1_coa_account_342,a1_coa_version_arlis_39n_2026,3,342,Նախորդ տարիների չբաշխված շահույթ (չծածկված վնաս),,,34,3,both,first_order,balance_sheet_equity
+a1_coa_account_343,a1_coa_version_arlis_39n_2026,3,343,Հաշվետու տարվա զուտ շահույթ (վնաս),,,34,3,both,first_order,balance_sheet_equity
+a1_coa_account_344,a1_coa_version_arlis_39n_2026,3,344,Միջանկյալ շահաբաժիններ,,,34,3,debit,first_order,balance_sheet_equity
+a1_coa_account_35,a1_coa_version_arlis_39n_2026,3,35,ՍԵՓԱԿԱՆ ԿԱՊԻՏԱԼԻ ԱՅԼ ՀՈԴՎԱԾՆԵՐ,,,3,2,credit,group,balance_sheet_equity
+a1_coa_account_351,a1_coa_version_arlis_39n_2026,3,351,Պահուստային կապիտալ,,,35,3,credit,first_order,balance_sheet_equity
+a1_coa_account_352,a1_coa_version_arlis_39n_2026,3,352,Որպես սեփական կապիտալի գործիքներ դասակարգված ածանցյալ գործիքներ,,,35,3,credit,first_order,balance_sheet_equity
+a1_coa_account_359,a1_coa_version_arlis_39n_2026,3,359,Սեփական կապիտալի այլ տարրեր,,,35,3,credit,first_order,balance_sheet_equity
+a1_coa_class_4,a1_coa_version_arlis_39n_2026,4,4,Ոչ ընթացիկ պարտավորություններ,,,,1,credit,class,balance_sheet_liability
+a1_coa_account_41,a1_coa_version_arlis_39n_2026,4,41,ՈՉ ԸՆԹԱՑԻԿ ՖԻՆԱՆՍԱԿԱՆ ՊԱՐՏԱՎՈՐՈՒԹՅՈՒՆՆԵՐ,,,4,2,credit,group,balance_sheet_liability
+a1_coa_account_411,a1_coa_version_arlis_39n_2026,4,411,Ամորտիզացված արժեքով հաշվառվող ստացված ոչ ընթացիկ վարկերի գծով վճարվելիք համախառն գումարներ,,,41,3,credit,first_order,balance_sheet_liability
+a1_coa_account_412,a1_coa_version_arlis_39n_2026,4,412,Ամորտիզացված արժեքով հաշվառվող ստացված ոչ ընթացիկ փոխառությունների գծով վճարվելիք համախառն գումարներ,,,41,3,credit,first_order,balance_sheet_liability
+a1_coa_account_4121,a1_coa_version_arlis_39n_2026,4,4121,Ոչ ընթացիկ մուրհակների գծով վճարվելիք համախառն գումարներ,,,412,4,credit,second_order,balance_sheet_liability
+a1_coa_account_4122,a1_coa_version_arlis_39n_2026,4,4122,Ոչ ընթացիկ չփոխարկելի պարտատոմսերի գծով վճարվելիք համախառն գումարներ,,,412,4,credit,second_order,balance_sheet_liability
+a1_coa_account_4123,a1_coa_version_arlis_39n_2026,4,4123,Ոչ ընթացիկ փոխարկելի պարտատոմսերի գծով վճարվելիք համախառն գումարներ,,,412,4,credit,second_order,balance_sheet_liability
+a1_coa_account_4124,a1_coa_version_arlis_39n_2026,4,4124,Մարելի արտոնյալ բաժնետոմսերի գծով վճարվելիք համախառն գումարներ,,,412,4,credit,second_order,balance_sheet_liability
+a1_coa_account_4129,a1_coa_version_arlis_39n_2026,4,4129,Այլ ոչ ընթացիկ փոխառությունների գծով վճարվելիք համախառն գումարներ,,,412,4,credit,second_order,balance_sheet_liability
+a1_coa_account_413,a1_coa_version_arlis_39n_2026,4,413,Վարձակալության գծով համախառն ոչ ընթացիկ պարտավորություններ,,,41,3,credit,first_order,balance_sheet_liability
+a1_coa_account_414,a1_coa_version_arlis_39n_2026,4,414,Չկրած տոկոսային ծախսեր ոչ ընթացիկ ֆինանսական պարտավորությունների գծով,,,41,3,debit,first_order,balance_sheet_liability
+a1_coa_account_4141,a1_coa_version_arlis_39n_2026,4,4141,Չկրած տոկոսային ծախսեր ստացված ոչ ընթացիկ վարկերի գծով,,,414,4,debit,second_order,balance_sheet_liability
+a1_coa_account_4142,a1_coa_version_arlis_39n_2026,4,4142,Չկրած տոկոսային ծախսեր ստացված ոչ ընթացիկ փոխառությունների գծով,,,414,4,debit,second_order,balance_sheet_liability
+a1_coa_account_4143,a1_coa_version_arlis_39n_2026,4,4143,Չկրած տոկոսային ծախսեր վարձակալության ոչ ընթացիկ պարտավորության գծով,,,414,4,debit,second_order,balance_sheet_liability
+a1_coa_account_415,a1_coa_version_arlis_39n_2026,4,415,Որպես հեջավորման գործիք նախորոշված ոչ ընթացիկ ֆինանսական պարտավորություններ,,,41,3,credit,first_order,balance_sheet_liability
+a1_coa_account_4151,a1_coa_version_arlis_39n_2026,4,4151,Որպես հեջավորման գործիք նախորոշված ածանցյալ ոչ ընթացիկ ֆինանսական պարտավորություններ,,,415,4,credit,second_order,balance_sheet_liability
+a1_coa_account_4152,a1_coa_version_arlis_39n_2026,4,4152,Որպես հեջավորման գործիք նախորոշված ոչ ածանցյալ ոչ ընթացիկ ֆինանսական պարտավորություններ,,,415,4,credit,second_order,balance_sheet_liability
+a1_coa_account_416,a1_coa_version_arlis_39n_2026,4,416,Իրական արժեքի հեջավորման գծով որպես հեջավորված հոդված նախորոշված ոչ ընթացիկ ֆինանսական պարտավորություններ,,,41,3,credit,first_order,balance_sheet_liability
+a1_coa_account_417,a1_coa_version_arlis_39n_2026,4,417,Այլ ոչ ընթացիկ ֆինանսական պարտավորություններ,,,41,3,credit,first_order,balance_sheet_liability
+a1_coa_account_4171,a1_coa_version_arlis_39n_2026,4,4171,Իրական արժեքով չափվող ոչ ընթացիկ ֆինանսական պարտավորություններ․ ածանցյալ գործիքներ,,,417,4,credit,second_order,balance_sheet_liability
+a1_coa_account_4172,a1_coa_version_arlis_39n_2026,4,4172,Սկզբնական ճանաչման պահին որպես իրական արժեքով չափվող նախորոշված պարտքային գործիքների գծով ոչ ընթացիկ ֆինանսական պարտավորություններ,,,417,4,credit,second_order,balance_sheet_liability
+a1_coa_account_4173,a1_coa_version_arlis_39n_2026,4,4173,Ֆինանսական երաշխավորության պայմանագրերի գծով ոչ ընթացիկ պարտավորություններ,,,417,4,credit,second_order,balance_sheet_liability
+a1_coa_account_4179,a1_coa_version_arlis_39n_2026,4,4179,Այլ ոչ ընթացիկ ֆինանսական պարտավորություններ,,,417,4,credit,second_order,balance_sheet_liability
+a1_coa_account_418,a1_coa_version_arlis_39n_2026,4,418,Ոչ ընթացիկ ֆինանսական պարտավորությունների ճանաչման պահին իրական արժեքի և գործարքի գնի միջև տարբերությունից առաջացող հետաձգված օգուտներ կամ կորուստներ,,,41,3,both,first_order,balance_sheet_liability
+a1_coa_account_4181,a1_coa_version_arlis_39n_2026,4,4181,Հետաձգված օգուտներ և կորուստներ ստացված ոչ ընթացիկ վարկերի գծով,,,418,4,both,second_order,balance_sheet_liability
+a1_coa_account_4182,a1_coa_version_arlis_39n_2026,4,4182,Հետաձգված օգուտներ և կորուստներ ստացված ոչ ընթացիկ փոխառությունների գծով,,,418,4,both,second_order,balance_sheet_liability
+a1_coa_account_4183,a1_coa_version_arlis_39n_2026,4,4183,Հետաձգված օգուտներ և կորուստներ ոչ ընթացիկ ածանցյալ ֆինանսական պարտավորությունների գծով,,,418,4,both,second_order,balance_sheet_liability
+a1_coa_account_4184,a1_coa_version_arlis_39n_2026,4,4184,Հետաձգված օգուտներ և կորուստներ սկզբնական ճանաչման պահին որպես իրական արժեքով չափվող նախորոշված պարտքային ոչ ընթացիկ ֆինանսական պարտավորությունների գծով,,,418,4,both,second_order,balance_sheet_liability
+a1_coa_account_4189,a1_coa_version_arlis_39n_2026,4,4189,Հետաձգված օգուտներ և կորուստներ այլ ոչ ընթացիկ ֆինանսական պարտավորությունների գծով,,,418,4,both,second_order,balance_sheet_liability
+a1_coa_account_42,a1_coa_version_arlis_39n_2026,4,42,ԱՅԼ ՈՉ ԸՆԹԱՑԻԿ ՊԱՐՏԱՎՈՐՈՒԹՅՈՒՆՆԵՐ,,,4,2,credit,group,balance_sheet_liability
+a1_coa_account_421,a1_coa_version_arlis_39n_2026,4,421,Ակտիվներին վերաբերող շնորհներ,,,42,3,credit,first_order,balance_sheet_liability
+a1_coa_account_422,a1_coa_version_arlis_39n_2026,4,422,Հետաձգված հարկային պարտավորություններ,,,42,3,credit,first_order,balance_sheet_liability
+a1_coa_account_423,a1_coa_version_arlis_39n_2026,4,423,Ոչ ընթացիկ պահուստներ,,,42,3,credit,first_order,balance_sheet_liability
+a1_coa_account_424,a1_coa_version_arlis_39n_2026,4,424,Սահմանված հատուցումների պլանների գծով պարտականության ներկա արժեքը,,,42,3,credit,first_order,balance_sheet_liability
+a1_coa_account_425,a1_coa_version_arlis_39n_2026,4,425,Պայմանագրի գծով ոչ ընթացիկ պարտավորություններ,,,42,3,credit,first_order,balance_sheet_liability
+a1_coa_account_4251,a1_coa_version_arlis_39n_2026,4,4251,Ստացված (անվերապահ ստացման ենթակա) կանխավճարներ վաճառվելիք արտադրանքի և ապրանքների գծով,,,425,4,credit,second_order,balance_sheet_liability
+a1_coa_account_4252,a1_coa_version_arlis_39n_2026,4,4252,Ստացված (անվերապահ ստացման ենթակա) կանխավճարներ մատուցման ենթակա ծառայությունների և կատարման ենթակա աշխատանքների գծով,,,425,4,credit,second_order,balance_sheet_liability
+a1_coa_account_4253,a1_coa_version_arlis_39n_2026,4,4253,Հաճախորդների հավատարմության ծրագրերի գծով պարտավորություններ,,,425,4,credit,second_order,balance_sheet_liability
+a1_coa_account_4254,a1_coa_version_arlis_39n_2026,4,4254,Ծառայություն տեսակի երաշխիքներ,,,425,4,credit,second_order,balance_sheet_liability
+a1_coa_account_4255,a1_coa_version_arlis_39n_2026,4,4255,Լրացուցիչ ապրանքների կամ ծառայությունների գծով օպցիոններ,,,425,4,credit,second_order,balance_sheet_liability
+a1_coa_account_4256,a1_coa_version_arlis_39n_2026,4,4256,Չվերադարձվող սկզբնավճարներ,,,425,4,credit,second_order,balance_sheet_liability
+a1_coa_account_426,a1_coa_version_arlis_39n_2026,4,426,Այլ ստացված ոչ ընթացիկ կանխավճարներ,,,42,3,credit,first_order,balance_sheet_liability
+a1_coa_class_5,a1_coa_version_arlis_39n_2026,5,5,Ընթացիկ պարտավորություններ,,,,1,credit,class,balance_sheet_liability
+a1_coa_account_51,a1_coa_version_arlis_39n_2026,5,51,"ԸՆԹԱՑԻԿ ՍՏԱՑՎԱԾ ՓՈԽԱՌՈՒԹՅՈՒՆՆԵՐ, ՎԱՐԿԵՐ, ՀԵՋԱՎՈՐՄԱՆ ԳՈՐԾԻՔՆԵՐ ԵՎ ԱՅԼ ՖԻՆԱՆՍԱԿԱՆ ՊԱՐՏԱՎՈՐՈՒԹՅՈՒՆՆԵՐ",,,5,2,credit,group,balance_sheet_liability
+a1_coa_account_511,a1_coa_version_arlis_39n_2026,5,511,Ընթացիկ պարտավորություններ. ամորտիզացված արժեքով հաշվառվող ստացված վարկերի գծով վճարվելիք համախառն գումարներ,,,51,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5111,a1_coa_version_arlis_39n_2026,5,5111,Ամորտիզացված արժեքով հաշվառվող ստացված ընթացիկ վարկերի գծով վճարվելիք համախառն գումարներ,,,511,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5112,a1_coa_version_arlis_39n_2026,5,5112,Ամորտիզացված արժեքով հաշվառվող ստացված ոչ ընթացիկ վարկերի ընթացիկ մասի գծով վճարվելիք համախառն գումարներ,,,511,4,credit,second_order,balance_sheet_liability
+a1_coa_account_512,a1_coa_version_arlis_39n_2026,5,512,Ընթացիկ պարտավորություններ. ամորտիզացված արժեքով հաշվառվող ստացված փոխառությունների գծով վճարվելիք համախառն գումարներ,,,51,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5121,a1_coa_version_arlis_39n_2026,5,5121,Ընթացիկ մուրհակների գծով վճարվելիք համախառն գումարներ,,,512,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5122,a1_coa_version_arlis_39n_2026,5,5122,Ընթացիկ չփոխարկելի պարտատոմսերի գծով վճարվելիք համախառն գումարներ,,,512,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5123,a1_coa_version_arlis_39n_2026,5,5123,Ընթացիկ փոխարկելի պարտատոմսերի գծով վճարվելիք համախառն գումարներ,,,512,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5124,a1_coa_version_arlis_39n_2026,5,5124,Այլ ընթացիկ փոխառությունների գծով վճարվելիք համախառն գումարներ,,,512,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5125,a1_coa_version_arlis_39n_2026,5,5125,Ոչ ընթացիկ մուրհակների ընթացիկ մասի գծով վճարվելիք համախառն գումարներ,,,512,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5126,a1_coa_version_arlis_39n_2026,5,5126,Ոչ ընթացիկ չփոխարկելի պարտատոմսերի ընթացիկ մասի գծով վճարվելիք համախառն գումարներ,,,512,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5127,a1_coa_version_arlis_39n_2026,5,5127,Ոչ ընթացիկ փոխարկելի պարտատոմսերի ընթացիկ մասի գծով վճարվելիք համախառն գումարներ,,,512,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5128,a1_coa_version_arlis_39n_2026,5,5128,Մարելի արտոնյալ բաժնետոմսերի ընթացիկ մասի գծով վճարվելիք համախառն գումարներ,,,512,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5129,a1_coa_version_arlis_39n_2026,5,5129,Այլ ոչ ընթացիկ փոխառությունների ընթացիկ մասի գծով վճարվելիք համախառն գումարներ,,,512,4,credit,second_order,balance_sheet_liability
+a1_coa_account_513,a1_coa_version_arlis_39n_2026,5,513,Վարձակալության գծով համախառն ընթացիկ պարտավորություններ,,,51,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5131,a1_coa_version_arlis_39n_2026,5,5131,Վարձակալության գծով համախառն ոչ ընթացիկ պարտավորությունների ընթացիկ մաս,,,513,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5132,a1_coa_version_arlis_39n_2026,5,5132,Կարճաժամկետ վարձակալությունների գծով համախառն ընթացիկ պարտավորություններ,,,513,4,credit,second_order,balance_sheet_liability
+a1_coa_account_514,a1_coa_version_arlis_39n_2026,5,514,Չկրած տոկոսային ծախսեր ընթացիկ ֆինանսական պարտավորությունների գծով,,,51,3,debit,first_order,balance_sheet_liability
+a1_coa_account_5141,a1_coa_version_arlis_39n_2026,5,5141,Չկրած տոկոսային ծախսեր ստացված ընթացիկ վարկերի գծով,,,514,4,debit,second_order,balance_sheet_liability
+a1_coa_account_5142,a1_coa_version_arlis_39n_2026,5,5142,Չկրած տոկոսային ծախսեր ստացված ընթացիկ փոխառությունների գծով,,,514,4,debit,second_order,balance_sheet_liability
+a1_coa_account_5143,a1_coa_version_arlis_39n_2026,5,5143,Չկրած տոկոսային ծախսեր ստացված ոչ ընթացիկ վարկերի ընթացիկ մասի գծով,,,514,4,debit,second_order,balance_sheet_liability
+a1_coa_account_5144,a1_coa_version_arlis_39n_2026,5,5144,Չկրած տոկոսային ծախսեր ստացված ոչ ընթացիկ փոխառությունների ընթացիկ մասի գծով,,,514,4,debit,second_order,balance_sheet_liability
+a1_coa_account_5145,a1_coa_version_arlis_39n_2026,5,5145,Չկրած տոկոսային ծախսեր վարձակալության ընթացիկ պարտավորությունների գծով,,,514,4,debit,second_order,balance_sheet_liability
+a1_coa_account_515,a1_coa_version_arlis_39n_2026,5,515,Որպես հեջավորման գործիք նախորոշված ընթացիկ ֆինանսական պարտավորություններ,,,51,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5151,a1_coa_version_arlis_39n_2026,5,5151,Որպես հեջավորման գործիք նախորոշված ածանցյալ գործիքների գծով ընթացիկ ֆինանսական պարտավորություններ,,,515,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5152,a1_coa_version_arlis_39n_2026,5,5152,Որպես հեջավորման գործիք նախորոշված ոչ ածանցյալ գործիքների գծով ընթացիկ ֆինանսական պարտավորություններ,,,515,4,credit,second_order,balance_sheet_liability
+a1_coa_account_516,a1_coa_version_arlis_39n_2026,5,516,Իրական արժեքի հեջավորման գծով որպես հեջավորված հոդված նախորոշված ընթացիկ ֆինանսական պարտավորություններ,,,51,3,credit,first_order,balance_sheet_liability
+a1_coa_account_517,a1_coa_version_arlis_39n_2026,5,517,Այլ ընթացիկ ֆինանսական պարտավորություններ,,,51,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5171,a1_coa_version_arlis_39n_2026,5,5171,Առևտրական նպատակներով ֆինանսական պարտավորություններ ածանցյալ գործիքների գծով,,,517,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5172,a1_coa_version_arlis_39n_2026,5,5172,Առևտրական նպատակներով պահվող այլ ֆինանսական պարտավորություններ,,,517,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5173,a1_coa_version_arlis_39n_2026,5,5173,Սկզբնական ճանաչման պահին որպես իրական արժեքով չափվող նախորոշված ընթացիկ պարտքային գործիքներ,,,517,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5174,a1_coa_version_arlis_39n_2026,5,5174,Սկզբնական ճանաչման պահին որպես իրական արժեքով չափվող նախորոշված ոչ ընթացիկ պարտքային գործիքների ընթացիկ մաս,,,517,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5175,a1_coa_version_arlis_39n_2026,5,5175,Ֆինանսական երաշխավորության պայմանագրերի գծով ընթացիկ պարտավորություններ,,,517,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5176,a1_coa_version_arlis_39n_2026,5,5176,Ֆինանսական երաշխավորության պայմանագրերի գծով ոչ ընթացիկ պարտավորությունների ընթացիկ մաս,,,517,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5177,a1_coa_version_arlis_39n_2026,5,5177,Ցածր տոկոսով փոխառություն տրամադրելու հանձնառությունների գծով պարտավորություններ,,,517,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5178,a1_coa_version_arlis_39n_2026,5,5178,Արտահաշվեկշռային ցուցանիշների գծով ակնկալվող պարտքային կորուստներ,,,517,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5179,a1_coa_version_arlis_39n_2026,5,5179,Այլ ընթացիկ ֆինանսական պարտավորություններ,,,517,4,credit,second_order,balance_sheet_liability
+a1_coa_account_518,a1_coa_version_arlis_39n_2026,5,518,Ընթացիկ ֆինանսական պարտավորությունների ճանաչման պահին իրական արժեքի և գործարքի գնի միջև տարբերությունից առաջացող հետաձգված օգուտներ կամ կորուստներ,,,51,3,both,first_order,balance_sheet_liability
+a1_coa_account_5181,a1_coa_version_arlis_39n_2026,5,5181,Հետաձգված օգուտներ և կորուստներ ստացված ընթացիկ վարկերի գծով,,,518,4,both,second_order,balance_sheet_liability
+a1_coa_account_5182,a1_coa_version_arlis_39n_2026,5,5182,Հետաձգված օգուտներ և կորուստներ ստացված ընթացիկ փոխառությունների գծով,,,518,4,both,second_order,balance_sheet_liability
+a1_coa_account_5183,a1_coa_version_arlis_39n_2026,5,5183,Հետաձգված օգուտներ և կորուստներ առևտրական նպատակով պահվող ֆինանսական պարտավորությունների գծով,,,518,4,both,second_order,balance_sheet_liability
+a1_coa_account_5184,a1_coa_version_arlis_39n_2026,5,5184,Հետաձգված օգուտներ և կորուստներ սկզբնական ճանաչման պահին որպես իրական արժեքով չափվող նախորոշված պարտքային ընթացիկ ֆինանսական պարտավորությունների գծով,,,518,4,both,second_order,balance_sheet_liability
+a1_coa_account_5185,a1_coa_version_arlis_39n_2026,5,5185,Հետաձգված օգուտներ և կորուստներ այլ ընթացիկ ֆինանսական պարտավորությունների գծով,,,518,4,both,second_order,balance_sheet_liability
+a1_coa_account_5186,a1_coa_version_arlis_39n_2026,5,5186,Հետաձգված օգուտներ և կորուստներ ստացված ոչ ընթացիկ վարկերի ընթացիկ մասի գծով,,,518,4,both,second_order,balance_sheet_liability
+a1_coa_account_5187,a1_coa_version_arlis_39n_2026,5,5187,Հետաձգված օգուտներ և կորուստներ ստացված ոչ ընթացիկ փոխառությունների ընթացիկ մասի գծով,,,518,4,both,second_order,balance_sheet_liability
+a1_coa_account_5188,a1_coa_version_arlis_39n_2026,5,5188,Հետաձգված օգուտներ և կորուստներ սկզբնական ճանաչման պահին որպես իրական արժեքով չափվող նախորոշված պարտքային ոչ ընթացիկ ֆինանսական պարտավորությունների ընթացիկ մասի գծով,,,518,4,both,second_order,balance_sheet_liability
+a1_coa_account_5189,a1_coa_version_arlis_39n_2026,5,5189,Հետաձգված օգուտներ և կորուստներ այլ ոչ ընթացիկ ֆինանսական պարտավորությունների ընթացիկ մասի գծով,,,518,4,both,second_order,balance_sheet_liability
+a1_coa_group_range_52_53,a1_coa_version_arlis_39n_2026,5,52-53,"ԳՈՐԾԱՌՆԱԿԱՆ ԵՎ ԱՅԼ ԸՆԹԱՑԻԿ ԿՐԵԴԻՏՈՐԱԿԱՆ ՊԱՐՏՔԵՐ, ՍՏԱՑՎԱԾ ԿԱՆԽԱՎՃԱՐՆԵՐ ԵՎ ՊԱՅՄԱՆԱԳՐԻ ԳԾՈՎ ՊԱՐԱՏԱՎՈՐՈՒԹՅՈՒՆՆԵՐ",,,5,2,credit,group_range,balance_sheet_liability
+a1_coa_account_521,a1_coa_version_arlis_39n_2026,5,521,Կրեդիտորական պարտքեր գնումների գծով,,,52-53,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5211,a1_coa_version_arlis_39n_2026,5,5211,"Կրեդիտորական պարտքեր ստացված հումքի, նյութերի գծով",,,521,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5212,a1_coa_version_arlis_39n_2026,5,5212,Կրեդիտորական պարտքեր ապրանքների գնումների գծով,,,521,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5213,a1_coa_version_arlis_39n_2026,5,5213,"Կրեդիտորական պարտքեր ստացված ծառայությունների, ընդունված աշխատանքների գծով",,,521,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5214,a1_coa_version_arlis_39n_2026,5,5214,Կրեդիտորական պարտքեր ստացված ֆինանսական ակտիվների գծով,,,521,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5215,a1_coa_version_arlis_39n_2026,5,5215,"Կրեդիտորական պարտքեր ստացված հիմնական միջոցների, ոչ նյութական ակտիվների և ներդրումային գույքի գծով գծով",,,521,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5219,a1_coa_version_arlis_39n_2026,5,5219,Կրեդիտորական պարտքեր այլ գնումների գծով,,,521,4,credit,second_order,balance_sheet_liability
+a1_coa_account_522,a1_coa_version_arlis_39n_2026,5,522,Պայմանագրի գծով ընթացիկ պարտավորություններ,,,52-53,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5221,a1_coa_version_arlis_39n_2026,5,5221,Ստացված (անվերապահ ստացման ենթակա) կանխավճարներ վաճառվելիք արտադրանքի և ապրանքների գծով,,,522,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5222,a1_coa_version_arlis_39n_2026,5,5222,Ստացված (անվերապահ ստացման ենթակա) կանխավճարներ մատուցման ենթակա ծառայությունների և կատարման ենթակա աշխատանքների գծով,,,522,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5223,a1_coa_version_arlis_39n_2026,5,5223,Հաճախորդների հավատարմության ծրագրերի գծով պարտավորություններ,,,522,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5224,a1_coa_version_arlis_39n_2026,5,5224,Ծառայություն տեսակի երաշխիքներ,,,522,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5225,a1_coa_version_arlis_39n_2026,5,5225,Լրացուցիչ ապրանքների կամ ծառայությունների գծով օպցիոններ,,,522,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5226,a1_coa_version_arlis_39n_2026,5,5226,Չվերադարձվող սկզբնավճարներ,,,522,4,credit,second_order,balance_sheet_liability
+a1_coa_account_523,a1_coa_version_arlis_39n_2026,5,523,Այլ ստացված կանխավճարներ,,,52-53,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5231,a1_coa_version_arlis_39n_2026,5,5231,Ստացված կանխավճարներ վաճառվելիք ոչ ընթացիկ ակտիվների գծով,,,523,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5232,a1_coa_version_arlis_39n_2026,5,5232,Ստացված կանխավճարներ գործառնական վարձակալության գծով,,,523,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5239,a1_coa_version_arlis_39n_2026,5,5239,Այլ նպատակներով ստացված կանխավճարներ,,,523,4,credit,second_order,balance_sheet_liability
+a1_coa_account_524,a1_coa_version_arlis_39n_2026,5,524,Պարտքեր հարկերի և այլ պարտադիր վճարների գծով,,,52-53,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5241,a1_coa_version_arlis_39n_2026,5,5241,Պարտքեր շահութահարկի գծով,,,524,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5242,a1_coa_version_arlis_39n_2026,5,5242,Պարտքեր եկամտային հարկի գծով,,,524,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5243,a1_coa_version_arlis_39n_2026,5,5243,Պարտքեր ավելացված արժեքի հարկի գծով,,,524,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5244,a1_coa_version_arlis_39n_2026,5,5244,Պարտքեր ակցիզային հարկի գծով,,,524,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5245,a1_coa_version_arlis_39n_2026,5,5245,Պարտքեր գույքահարկի գծով,,,524,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5246,a1_coa_version_arlis_39n_2026,5,5246,Պարտքեր հողի հարկի գծով,,,524,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5247,a1_coa_version_arlis_39n_2026,5,5247,Պարտքեր մաքսատուրքի գծով,,,524,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5248,a1_coa_version_arlis_39n_2026,5,5248,"Պարտքեր հարկերի դիմաց հաշվարկված տույժերի, տուգանքների գծով",,,524,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5249,a1_coa_version_arlis_39n_2026,5,5249,Պարտքեր այլ պարտադիր վճարների գծով,,,524,4,credit,second_order,balance_sheet_liability
+a1_coa_account_525,a1_coa_version_arlis_39n_2026,5,525,Պարտքեր պարտադիր սոցիալական ապահովության գծով,,,52-53,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5251,a1_coa_version_arlis_39n_2026,5,5251,Պարտքեր պարտադիր սոցիալական ապահովության վճարների գծով՝ աշխատակիցների հաշվին,,,525,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5252,a1_coa_version_arlis_39n_2026,5,5252,Պարտքեր պարտադիր սոցիալական ապահովության վճարների գծով՝ գործատուների հաշվին,,,525,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5253,a1_coa_version_arlis_39n_2026,5,5253,Պարտավորություններ՝ փոխհատուցելի բացակայությունների գծով հաշվեգրվելիք պարտադիր սոցիալական ապահովության վճարների գծով,,,525,4,credit,second_order,balance_sheet_liability
+a1_coa_account_526,a1_coa_version_arlis_39n_2026,5,526,Պարտքեր դրոշմանիշային վճարների գծով,,,52-53,3,credit,first_order,balance_sheet_liability
+a1_coa_account_527,a1_coa_version_arlis_39n_2026,5,527,Պարտքեր աշխատավարձի և աշխատակիցների այլ կարճաժամկետ հատուցումների գծով,,,52-53,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5271,a1_coa_version_arlis_39n_2026,5,5271,Պարտքեր աշխատավարձի վճարման գծով,,,527,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5272,a1_coa_version_arlis_39n_2026,5,5272,Պարտքեր արձակուրդային վճարների գծով,,,527,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5273,a1_coa_version_arlis_39n_2026,5,5273,Պարտքեր հիվանդության հետ կապված վճարովի բացակայությունների գծով,,,527,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5274,a1_coa_version_arlis_39n_2026,5,5274,Պարտքեր այլ փոխհատուցելի բացակայությունների գծով,,,527,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5275,a1_coa_version_arlis_39n_2026,5,5275,Պարտքեր պարգևավճարների գծով,,,527,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5276,a1_coa_version_arlis_39n_2026,5,5276,Պարտքեր ավանդագրված հատուցումների գծով,,,527,4,credit,second_order,balance_sheet_liability
+a1_coa_account_528,a1_coa_version_arlis_39n_2026,5,528,Պարտքեր աշխատակիցներին այլ գործառնությունների գծով,,,52-53,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5281,a1_coa_version_arlis_39n_2026,5,5281,Պարտքեր աշխատակիցներին առհաշիվ գումարների գծով,,,528,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5289,a1_coa_version_arlis_39n_2026,5,5289,Պարտքեր աշխատակիցներին այլ գործառնությունների գծով,,,528,4,credit,second_order,balance_sheet_liability
+a1_coa_account_529,a1_coa_version_arlis_39n_2026,5,529,Պարտքեր շահաբաժինների գծով,,,52-53,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5291,a1_coa_version_arlis_39n_2026,5,5291,Վճարվելիք շահաբաժիններ սովորական բաժնետոմսերի գծով,,,529,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5292,a1_coa_version_arlis_39n_2026,5,5292,Վճարվելիք շահաբաժիններ արտոնյալ բաժնետոմսերի գծով,,,529,4,credit,second_order,balance_sheet_liability
+a1_coa_account_531,a1_coa_version_arlis_39n_2026,5,531,Հետվերադարձման (փոխհատուցման) գծով պարտավորություններ,,,52-53,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5311,a1_coa_version_arlis_39n_2026,5,5311,Վաճառված արտադրանքը գնորդներից հետվերադարձման (փոխհատուցման) գծով պարտավորություն,,,531,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5312,a1_coa_version_arlis_39n_2026,5,5312,Վաճառված ապրանքները գնորդներից հետվերադարձման (փոխհատուցման) գծով պարտավորություն,,,531,4,credit,second_order,balance_sheet_liability
+a1_coa_account_539,a1_coa_version_arlis_39n_2026,5,539,Այլ ընթացիկ պարտավորություններ,,,52-53,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5391,a1_coa_version_arlis_39n_2026,5,5391,Կարճաժամկետ վարձակալությունների գծով պարտավորություններ՝ երբ կիրառվում է օգտագործման իրավունքի գծով ակտիվի ճանաչման ազատումը,,,539,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5392,a1_coa_version_arlis_39n_2026,5,5392,Փոքրարժեք ակտիվների վարձակալության գծով պարտավորություններ՝ երբ կիրառվում է օգտագործման իրավունքի գծով ակտիվի ճանաչման ազատումը,,,539,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5393,a1_coa_version_arlis_39n_2026,5,5393,"Պարտքեր տույժերի, տուգանքների գծով",,,539,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5394,a1_coa_version_arlis_39n_2026,5,5394,Պարտքեր ապահովագրավճարների գծով,,,539,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5395,a1_coa_version_arlis_39n_2026,5,5395,Որպես գործակալ պրինցիպալին վճարման ենթակա գումարների գծով պարտավորություններ,,,539,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5396,a1_coa_version_arlis_39n_2026,5,5396,Գնորդներին վճարման ենթակա այլ հատուցումներ,,,539,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5399,a1_coa_version_arlis_39n_2026,5,5399,Այլ ընթացիկ պարտավորություններ,,,539,4,credit,second_order,balance_sheet_liability
+a1_coa_account_54,a1_coa_version_arlis_39n_2026,5,54,ԱՅԼ ԸՆԹԱՑԻԿ ՊԱՐՏԱՎՈՐՈՒԹՅՈՒՆՆԵՐ,,,5,2,credit,group,balance_sheet_liability
+a1_coa_account_541,a1_coa_version_arlis_39n_2026,5,541,Եկամուտներին վերաբերող շնորհներ,,,54,3,credit,first_order,balance_sheet_liability
+a1_coa_account_542,a1_coa_version_arlis_39n_2026,5,542,Վճարումը հետաձգված հարկային պարտավորություններ,,,54,3,credit,first_order,balance_sheet_liability
+a1_coa_account_543,a1_coa_version_arlis_39n_2026,5,543,Ընթացիկ պահուստներ,,,54,3,credit,first_order,balance_sheet_liability
+a1_coa_account_5431,a1_coa_version_arlis_39n_2026,5,5431,Երաշխիքային վաճառքների գծով ընթացիկ պահուստներ,,,543,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5432,a1_coa_version_arlis_39n_2026,5,5432,Անբարենպաստ պայմանագրերի գծով ընթացիկ պահուստներ,,,543,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5433,a1_coa_version_arlis_39n_2026,5,5433,Տրամադրված երաշխավորությունների և երաշխիքների գծով ընթացիկ պահուստներ,,,543,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5434,a1_coa_version_arlis_39n_2026,5,5434,Ոչ ընթացիկ պահուստների ընթացիկ մաս,,,543,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5435,a1_coa_version_arlis_39n_2026,5,5435,Վաստակած արձակուրդայինի գծով պահուստ,,,543,4,credit,second_order,balance_sheet_liability
+a1_coa_account_5439,a1_coa_version_arlis_39n_2026,5,5439,Այլ ընթացիկ պահուստներ,,,543,4,credit,second_order,balance_sheet_liability
+a1_coa_account_544,a1_coa_version_arlis_39n_2026,5,544,Որպես վաճառքի համար պահվող դասակարգված օտարման խմբում ներառված պարտավորություններ,,,54,3,credit,first_order,balance_sheet_liability
+a1_coa_class_6,a1_coa_version_arlis_39n_2026,6,6,Եկամուտներ,,,,1,credit,class,profit_or_loss_income
+a1_coa_account_61,a1_coa_version_arlis_39n_2026,6,61,ԳՈՐԾԱՌՆԱԿԱՆ ԳՈՐԾՈՒՆԵՈՒԹՅՈՒՆԻՑ ԵԿԱՄՈՒՏՆԵՐ,,,6,2,credit,group,profit_or_loss_income
+a1_coa_account_611,a1_coa_version_arlis_39n_2026,6,611,"Արտադրանքի, ապրանքների, աշխատանքների, ծառայությունների իրացումից հասույթ",,,61,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6111,a1_coa_version_arlis_39n_2026,6,6111,Արտադրանքի վաճառքներից հասույթ,,,611,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6112,a1_coa_version_arlis_39n_2026,6,6112,Ապրանքների վաճառքներից հասույթ,,,611,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6113,a1_coa_version_arlis_39n_2026,6,6113,Աշխատանքների կատարումից հասույթ,,,611,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6114,a1_coa_version_arlis_39n_2026,6,6114,Ծառայությունների մատուցումից հասույթ,,,611,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6115,a1_coa_version_arlis_39n_2026,6,6115,Սպառվող կենսաբանական ակտիվների վաճառքներից հասույթ,,,611,4,credit,second_order,profit_or_loss_income
+a1_coa_account_612,a1_coa_version_arlis_39n_2026,6,612,"Իրացված արտադրանքի, ապրանքների հետ վերադարձումից հասույթի ճշգրտում",,,61,3,debit,first_order,profit_or_loss_income
+a1_coa_account_6121,a1_coa_version_arlis_39n_2026,6,6121,Վաղաժամկետ վճարման զեղչեր,,,612,4,debit,second_order,profit_or_loss_income
+a1_coa_account_6122,a1_coa_version_arlis_39n_2026,6,6122,"Արտադրանքի, ապրանքների հետ վերադարձումից հասույթի ճշգրտում",,,612,4,debit,second_order,profit_or_loss_income
+a1_coa_account_6123,a1_coa_version_arlis_39n_2026,6,6123,Գնորդներին վճարման ենթակա հատուցման գծով հասույթի ճշգրտում,,,612,4,debit,second_order,profit_or_loss_income
+a1_coa_account_614,a1_coa_version_arlis_39n_2026,6,614,Պաշարների արժեքի իջեցման հակադարձումից եկամուտներ,,,61,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6141,a1_coa_version_arlis_39n_2026,6,6141,Ապրանքների արժեքի իջեցման հակադարձումից եկամուտներ,,,614,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6142,a1_coa_version_arlis_39n_2026,6,6142,Պատրաստի արտադրանքի արժեքի իջեցման հակադարձումից եկամուտներ,,,614,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6143,a1_coa_version_arlis_39n_2026,6,6143,Անավարտ արտադրանքի արժեքի իջեցման հակադարձումից եկամուտներ,,,614,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6144,a1_coa_version_arlis_39n_2026,6,6144,Հումքի արժեքի իջեցման հակադարձումից եկամուտներ,,,614,4,credit,second_order,profit_or_loss_income
+a1_coa_account_615,a1_coa_version_arlis_39n_2026,6,615,Գյուղատնտեսական գործունեությունից եկամուտ,,,61,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6151,a1_coa_version_arlis_39n_2026,6,6151,Բերքահավաքից (ներառյալ՝ ծնաճից) եկամուտ,,,615,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6152,a1_coa_version_arlis_39n_2026,6,6152,Կենսաբանական ակտիվները «իրական արժեք՝ հանած վաճառքի ծախսումներ»-ով վերաչափումից օգուտ՝ պայմանավորված գնի փոփոխությամբ,,,615,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6153,a1_coa_version_arlis_39n_2026,6,6153,Կենսաբանական ակտիվները «իրական արժեք՝ հանած վաճառքի ծախսումներ»-ով վերաչափումից օգուտ՝ պայմանավորված ֆիզիկական փոփոխությամբ,,,615,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6154,a1_coa_version_arlis_39n_2026,6,6154,Սկզբնական արժեքով հաշվառվող կենսաբանական ակտիվների արժեզրկման հակադարձումից օգուտներ,,,615,4,credit,second_order,profit_or_loss_income
+a1_coa_account_619,a1_coa_version_arlis_39n_2026,6,619,Գործառնական այլ եկամուտներ,,,61,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6191,a1_coa_version_arlis_39n_2026,6,6191,Այլ պաշարների օտարումից եկամուտներ,,,619,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6192,a1_coa_version_arlis_39n_2026,6,6192,Գործառնական վարձակալությունից եկամուտներ,,,619,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6193,a1_coa_version_arlis_39n_2026,6,6193,Դեբիտորական պարտքերի և պայմանագրի գծով ակտիվների արժեզրկման հակադարձումից օգուտներ,,,619,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6194,a1_coa_version_arlis_39n_2026,6,6194,"Եկամուտներ տույժերից, տուգանքներից",,,619,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6195,a1_coa_version_arlis_39n_2026,6,6195,Նյութական վնասի փոխհատուցումից եկամուտներ,,,619,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6199,a1_coa_version_arlis_39n_2026,6,6199,Գործառնական այլ եկամուտներ,,,619,4,credit,second_order,profit_or_loss_income
+a1_coa_account_62,a1_coa_version_arlis_39n_2026,6,62,ՇԱՐՈՒՆԱԿՎՈՂ ԳՈՐԾՈՒՆԵՈՒԹՅԱՆ ԱՅԼ ԵԿԱՄՈՒՏՆԵՐ,,,6,2,credit,group,profit_or_loss_income
+a1_coa_account_621,a1_coa_version_arlis_39n_2026,6,621,Ոչ ընթացիկ ակտիվների օտարումից եկամուտներ,,,62,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6211,a1_coa_version_arlis_39n_2026,6,6211,Հիմնական միջոցների օտարումից եկամուտներ,,,621,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6212,a1_coa_version_arlis_39n_2026,6,6212,Ոչ նյութական ակտիվների օտարումից եկամուտներ,,,621,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6213,a1_coa_version_arlis_39n_2026,6,6213,Օգտագործման իրավունքի ձևով ակտիվների օտարումից եկամուտներ,,,621,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6214,a1_coa_version_arlis_39n_2026,6,6214,Բերքատու կենսաբանական ակտիվների օտարումից եկամուտներ,,,621,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6219,a1_coa_version_arlis_39n_2026,6,6219,Այլ ոչ ընթացիկ ակտիվների օտարումից եկամուտներ,,,621,4,credit,second_order,profit_or_loss_income
+a1_coa_account_622,a1_coa_version_arlis_39n_2026,6,622,Ֆինանսական գործիքների ապաճանաչումներից եկամուտներ,,,62,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6221,a1_coa_version_arlis_39n_2026,6,6221,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումների ապաճանաչումներից եկամուտներ,,,622,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6222,a1_coa_version_arlis_39n_2026,6,6222,Կապակցված կազմակերպությունների բաժնային գործիքներում սկզբնական արժեքով հաշվառվող ներդրումների ապաճանաչումներից եկամուտներ,,,622,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6223,a1_coa_version_arlis_39n_2026,6,6223,Ամորտիզացված արժեքով չափվող ֆինանսական ակտիվների ապաճանաչումներից եկամուտներ,,,622,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6224,a1_coa_version_arlis_39n_2026,6,6224,Իրական արժեքով չափվող ֆինանսական ակտիվների ապաճանաչումներից եկամուտներ,,,622,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6225,a1_coa_version_arlis_39n_2026,6,6225,Ֆինանսական պարտավորությունների ապաճանաչումներից եկամուտներ,,,622,4,credit,second_order,profit_or_loss_income
+a1_coa_account_623,a1_coa_version_arlis_39n_2026,6,623,Ոչ գործառնական ֆինանսական գործիքների արժեզրկման հակադարձումից օգուտներ,,,62,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6231,a1_coa_version_arlis_39n_2026,6,6231,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող պարտքային գործիքներ հանդիսացող ֆինանսական ակտիվների արժեզրկման հակադարձումից օգուտներ,,,623,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6232,a1_coa_version_arlis_39n_2026,6,6232,Ամորտիզացված արժեքով չափվող ֆինանսական ակտիվների արժեզրկման հակադարձումից օգուտներ,,,623,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6233,a1_coa_version_arlis_39n_2026,6,6233,Ֆինանսական վարձակալության գծով ստացվելիք գումարների արժեզրկման հակադարձումից օգուտներ,,,623,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6234,a1_coa_version_arlis_39n_2026,6,6234,Կապակցված կազմակերպությունների բաժնային գործիքներում սկզբնական արժեքով հաշվառվող ներդրումների գծով արժեզրկման հակադարձումից օգուտ,,,623,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6235,a1_coa_version_arlis_39n_2026,6,6235,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումների գծով արժեզրկման հակադարձումից օգուտներ,,,623,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6239,a1_coa_version_arlis_39n_2026,6,6239,Այլ ֆինանսական գործիքների արժեզրկման հակադարձումից օգուտներ,,,623,4,credit,second_order,profit_or_loss_income
+a1_coa_account_624,a1_coa_version_arlis_39n_2026,6,624,Ոչ ընթացիկ նյութական ակտիվների և ոչ նյութական ակտիվների վերաչափումից օգուտներ,,,62,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6241,a1_coa_version_arlis_39n_2026,6,6241,Հիմնական միջոցների վերագնահատումից օգուտներ,,,624,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6242,a1_coa_version_arlis_39n_2026,6,6242,Ոչ նյութական ակտիվների վերագնահատումից օգուտներ,,,624,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6243,a1_coa_version_arlis_39n_2026,6,6243,Հիմնական միջոցների գծով արժեզրկման կորստի հակադարձումից օգուտներ,,,624,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6244,a1_coa_version_arlis_39n_2026,6,6244,Ոչ նյութական ակտիվների գծով արժեզրկման կորստի հակադարձումից օգուտներ,,,624,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6245,a1_coa_version_arlis_39n_2026,6,6245,Ներդրումային գույքի վերաչափումից օգուտներ,,,624,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6246,a1_coa_version_arlis_39n_2026,6,6246,Ներդրումային գույքի գծով արժեզրկման կորստի հակադարձումից օգուտներ,,,624,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6247,a1_coa_version_arlis_39n_2026,6,6247,Որպես վաճառքի համար պահվող դասակարգված ոչ ընթացիկ ակտիվների վերաչափումից (արժեզրկման հակադարձումից) օգուտներ,,,624,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6248,a1_coa_version_arlis_39n_2026,6,6248,Օգտագործման իրավունքի ձևով ակտիվների վերագնահատումից օգուտներ,,,624,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6249,a1_coa_version_arlis_39n_2026,6,6249,Օգտագործման իրավունքի ձևով ակտիվների արժեզրկման կորստի հակադարձումից օգհուտներ,,,624,4,credit,second_order,profit_or_loss_income
+a1_coa_account_625,a1_coa_version_arlis_39n_2026,6,625,Արտարժույթի փոխարժեքային տարբերություններից օգուտներ,,,62,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6251,a1_coa_version_arlis_39n_2026,6,6251,Արտարժույթի փոխարժեքային տարբերություններից գործառնական գործունեության օգուտներ,,,625,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6252,a1_coa_version_arlis_39n_2026,6,6252,Արտարժույթի փոխարժեքային տարբերություններից ներդրումային գործունեության օգուտներ,,,625,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6253,a1_coa_version_arlis_39n_2026,6,6253,Արտարժույթի փոխարժեքային տարբերություններից ֆինանսավորման գործունեության օգուտներ,,,625,4,credit,second_order,profit_or_loss_income
+a1_coa_account_626,a1_coa_version_arlis_39n_2026,6,626,Ոչ գործառնական ֆինանսական գործիքների վերաչափումներից օգուտներ,,,62,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6261,a1_coa_version_arlis_39n_2026,6,6261,Իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ֆինանսական ակտիվների և պարտավորությունների վերաչափումից օգուտներ,,,626,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6262,a1_coa_version_arlis_39n_2026,6,6262,Ամորտիզացված արժեքով հաշվառվող ֆինանսական ակտիվների և ֆինանսական պարտավորությունների վերաչափումներից օգուտներ,,,626,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6263,a1_coa_version_arlis_39n_2026,6,6263,Վարձակալության գծով պարտքերի վերաչափումներից օգուտներ,,,626,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6264,a1_coa_version_arlis_39n_2026,6,6264,Հեջավորման գործիքների վերաչափումից օգուտներ,,,626,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6265,a1_coa_version_arlis_39n_2026,6,6265,Ֆինանսական գործիքների վերափոխումներից օգուտներ,,,626,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6269,a1_coa_version_arlis_39n_2026,6,6269,Ֆինանսական գործիքների այլ վերաչափումներից օգուտներ,,,626,4,credit,second_order,profit_or_loss_income
+a1_coa_account_627,a1_coa_version_arlis_39n_2026,6,627,Տոկոսների և շահաբաժինների գծով եկամուտներ,,,62,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6271,a1_coa_version_arlis_39n_2026,6,6271,Շահաբաժինների գծով եկամուտներ,,,627,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6272,a1_coa_version_arlis_39n_2026,6,6272,Ամորտիզացված արժեքով չափվող ֆինանսական ակտիվների գծով տոկոսային եկամուտներ,,,627,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6273,a1_coa_version_arlis_39n_2026,6,6273,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող պարտքային ֆինանսական ակտիվների գծով տոկոսային եկամուտներ,,,627,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6274,a1_coa_version_arlis_39n_2026,6,6274,Ֆինանսական վարձակալությունից տոկոսային եկամուտներ,,,627,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6275,a1_coa_version_arlis_39n_2026,6,6275,Պայմանագրի գծով ակտիվներից տոկոսային եկամուտներ,,,627,4,credit,second_order,profit_or_loss_income
+a1_coa_account_628,a1_coa_version_arlis_39n_2026,6,628,Շնորհներից և անհատույց ստացումներից եկամուտներ,,,62,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6281,a1_coa_version_arlis_39n_2026,6,6281,Ակտիվներին վերաբերող շնորհներից եկամուտներ,,,628,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6282,a1_coa_version_arlis_39n_2026,6,6282,Եկամուտներին վերաբերող շնորհներից եկամուտներ,,,628,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6289,a1_coa_version_arlis_39n_2026,6,6289,Այլ անհատույց ստացված ակտիվների և ծառայությունների գծով եկամուտներ,,,628,4,credit,second_order,profit_or_loss_income
+a1_coa_account_629,a1_coa_version_arlis_39n_2026,6,629,Այլ եկամուտներ,,,62,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6291,a1_coa_version_arlis_39n_2026,6,6291,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումների գծով շահույթի բաժնեմասը,,,629,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6292,a1_coa_version_arlis_39n_2026,6,6292,Գործառնական վարձակալությունից եկամուտներ,,,629,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6293,a1_coa_version_arlis_39n_2026,6,6293,Ոչ գործառնական դեբիտորական պարտքերի արժեզրկման հակադարձումից օգուտներ,,,629,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6299,a1_coa_version_arlis_39n_2026,6,6299,Այլ եկամուտներ,,,629,4,credit,second_order,profit_or_loss_income
+a1_coa_account_63,a1_coa_version_arlis_39n_2026,6,63,ԸՆԴՀԱՏՎԱԾ ԳՈՐԾՈՒՆԵՈՒԹՅՈՒՆԻՑ ԵԿԱՄՈՒՏՆԵՐ,,,6,2,credit,group,profit_or_loss_income
+a1_coa_account_631,a1_coa_version_arlis_39n_2026,6,631,"Արտադրանքի, ապրանքների, աշխատանքների, ծառայությունների իրացումից հասույթ՝ ընդհատված գործունեությունից",,,63,3,credit,first_order,profit_or_loss_income
+a1_coa_account_632,a1_coa_version_arlis_39n_2026,6,632,Ընդհատված գործունեությունը կազմող ակտիվների կամ օտարման խմբերի օտարումից և (կամ) վերաչափումից եկամուտներ,,,63,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6321,a1_coa_version_arlis_39n_2026,6,6321,Ընդհատված գործունեությունը կազմող ակտիվների կամ օտարման խմբերի օտարումից եկամուտներ,,,632,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6322,a1_coa_version_arlis_39n_2026,6,6322,Ընդհատված գործունեությունը կազմող ակտիվների կամ օտարման խմբերի «իրական արժեք հանած վաճառքի ծախսումներ»-ով վերաչափումից օգուտներ,,,632,4,credit,second_order,profit_or_loss_income
+a1_coa_account_64,a1_coa_version_arlis_39n_2026,6,64,ՎԵՐԱԴԱՍԱԿԱՐԳՄԱՆ ՃՇԳՐՏՈՒՄՆԵՐ. ՕԳՈՒՏՆԵՐ,,,6,2,credit,group,profit_or_loss_income
+a1_coa_account_642,a1_coa_version_arlis_39n_2026,6,642,Վերադասակարգման ճշգրտումներ. իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող պարտքային գործիքներ հանդիսացող ֆինանսական ակտիվների իրական արժեքով վերաչափումից իրացված օգուտներ,,,64,3,credit,first_order,profit_or_loss_income
+a1_coa_account_643,a1_coa_version_arlis_39n_2026,6,643,Վերադասակարգման ճշգրտումներ. Հեջավորման գործիքների` իրական արժեքով վերաչափումից իրացված օգուտներ,,,64,3,credit,first_order,profit_or_loss_income
+a1_coa_account_644,a1_coa_version_arlis_39n_2026,6,644,Վերադասակարգման ճշգրտումներ. արտերկրյա ստորաբաժանումների հետ կապված փոխարժեքային տարբերություններից իրացված օգուտներ,,,64,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6441,a1_coa_version_arlis_39n_2026,6,6441,Վերադասակարգման ճշգրտումներ. փոխարժեքային իրացված օգուտներ՝ արտերկրյա ստորաբաժանումների ֆինանսական հաշվետվությունների վերահաշվարկումից,,,644,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6442,a1_coa_version_arlis_39n_2026,6,6442,Վերադասակարգման ճշգրտումներ. փոխարժեքային իրացված օգուտներ՝ արտերկրյա ստորաբաժանումներում զուտ ներդրման մաս համարվող դրամային հոդվածի գծով,,,644,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6443,a1_coa_version_arlis_39n_2026,6,6443,Վերադասակարգման ճշգրտումներ. փոխարժեքային իրացված կորուստներ՝ արտերկրյա ստորաբաժանումներում զուտ ներդրման հեջերի գծով,,,644,4,credit,second_order,profit_or_loss_income
+a1_coa_account_646,a1_coa_version_arlis_39n_2026,6,646,Վերադասակարգման ճշգրտումներ․ բաժնեմասնակցության մեթոդով ներդրումների հաշվառման այլ համապարփակ եկամուտների գծով իրացված օգուտներ,,,64,3,credit,first_order,profit_or_loss_income
+a1_coa_account_67,a1_coa_version_arlis_39n_2026,6,67,ԱՅԼ ՀԱՄԱՊԱՐՓԱԿ ՖԻՆԱՆՍԱԿԱՆ ԱՐԴՅՈՒՆՔՈՒՄ ՃԱՆԱՉՎՈՂ ԵԿԱՄՈՒՏՆԵՐ,,,6,2,credit,group,profit_or_loss_income
+a1_coa_account_671,a1_coa_version_arlis_39n_2026,6,671,"Հիմնական միջոցների, ոչ նյութական ակտիվների և օգտագործման իրավունքի ձևով ակտիվների վերաչափումից օգուտներ",,,67,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6711,a1_coa_version_arlis_39n_2026,6,6711,Հիմնական միջոցների վերագնահատումից օգուտներ,,,671,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6712,a1_coa_version_arlis_39n_2026,6,6712,Հիմնական միջոցների արժեզրկման հակադարձումից օգուտներ,,,671,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6713,a1_coa_version_arlis_39n_2026,6,6713,Ոչ նյութական ակտիվների վերագնահատումից օգուտներ,,,671,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6714,a1_coa_version_arlis_39n_2026,6,6714,Ոչ նյութական ակտիվների արժեզրկման հակադարձումից օգուտներ,,,671,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6715,a1_coa_version_arlis_39n_2026,6,6715,Օգտագործման իրավունքի ձևով ակտիվների վերագնահատումից օգուտներ,,,671,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6716,a1_coa_version_arlis_39n_2026,6,6716,Օգտագործման իրավունքի ձևով ակտիվների արժեզրկման հակադարձումից օգուտներ,,,671,4,credit,second_order,profit_or_loss_income
+a1_coa_account_672,a1_coa_version_arlis_39n_2026,6,672,Հեջավորման գործիք չհանդիսացող ֆինանսական գործիքների՝ իրական արժեքով վերաչափումից օգուտներ,,,67,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6721,a1_coa_version_arlis_39n_2026,6,6721,Կապակցված կազմակերպությունների բաժնային գործիքներում իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ներդրումների՝ իրական արժեքով վերաչափումից օգուտներ,,,672,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6722,a1_coa_version_arlis_39n_2026,6,6722,Չկապակցված կազմակերպությունների բաժնային գործիքներում իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ներդրումների՝ իրական արժեքով վերաչափումից օգուտներ,,,672,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6723,a1_coa_version_arlis_39n_2026,6,6723,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող պարտքային գործիքներ հանդիսացող ֆինանսական ակտիվների՝ իրական արժեքով վերաչափումից օգուտներ,,,672,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6724,a1_coa_version_arlis_39n_2026,6,6724,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող պարտքային գործիքներ հանդիսացող ֆինանսական ակտիվների գծով արժեզրկումից կորուստներ,,,672,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6725,a1_coa_version_arlis_39n_2026,6,6725,Իրական արժեքով չափվող ոչ առևտրական ֆինանսական պարտավորությունների պարտքային ռիսկի փոփոխությունից օգուտներ,,,672,4,credit,second_order,profit_or_loss_income
+a1_coa_account_673,a1_coa_version_arlis_39n_2026,6,673,Հեջավորման գործիքների` իրական արժեքով վերաչափումից օգուտներ,,,67,3,credit,first_order,profit_or_loss_income
+a1_coa_account_674,a1_coa_version_arlis_39n_2026,6,674,Արտերկրյա ստորաբաժանումների հետ կապված փոխարժեքային օգուտներ,,,67,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6741,a1_coa_version_arlis_39n_2026,6,6741,Փոխարժեքային օգուտներ՝ արտերկրյա ստորաբաժանումների ֆինանսական հաշվետվությունների վերահաշվարկումից,,,674,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6742,a1_coa_version_arlis_39n_2026,6,6742,Փոխարժեքային օգուտներ՝ արտերկրյա ստորաբաժանումներում զուտ ներդրման մաս համարվող դրամային հոդվածի գծով,,,674,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6743,a1_coa_version_arlis_39n_2026,6,6743,Փոխարժեքային օգուտներ՝ արտերկրյա ստորաբաժանումներում զուտ ներդրման հեջերի գծով,,,674,4,credit,second_order,profit_or_loss_income
+a1_coa_account_675,a1_coa_version_arlis_39n_2026,6,675,Սահմանված հատուցումների պլանի գծով զուտ պարտավորության (ակտիվի) վերաչափումից օգուտներ,,,67,3,credit,first_order,profit_or_loss_income
+a1_coa_account_676,a1_coa_version_arlis_39n_2026,6,676,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումների գծով այլ համապարփակ եկամուտներ,,,67,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6761,a1_coa_version_arlis_39n_2026,6,6761,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումների գծով վերադասակարգվող այլ համապարփակ եկամուտներ,,,676,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6762,a1_coa_version_arlis_39n_2026,6,6762,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումների գծով չվերադասակարգվող այլ համապարփակ եկամուտներ,,,676,4,credit,second_order,profit_or_loss_income
+a1_coa_account_677,a1_coa_version_arlis_39n_2026,6,677,Այլ համապարփակ ֆինանսական արդյունքներում ճանաչվող շահութահարկի գծով եկամուտներ,,,67,3,credit,first_order,profit_or_loss_income
+a1_coa_account_6771,a1_coa_version_arlis_39n_2026,6,6771,"Հիմնական միջոցների, ոչ նյութական ակտիվների և օգտագործման իրավունքի ձևով ակտիվների վերաչափումից շահութահարկի գծով այլ համապարփակ եկամուտ",,,677,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6772,a1_coa_version_arlis_39n_2026,6,6772,Հեջավորման գործիք չհանդիսացող ֆինանսական գործիքների՝ իրական արժեքով վերաչափումից շահութահարկի գծով այլ համապարփակ եկամուտ,,,677,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6773,a1_coa_version_arlis_39n_2026,6,6773,Հեջավորման գործիքների` իրական արժեքով վերաչափումից շահութահարկի գծով այլ համապարփակ եկամուտ,,,677,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6774,a1_coa_version_arlis_39n_2026,6,6774,Արտերկրյա ստորաբաժանումների հետ կապված փոխարժեքային փոփոխություններից շահութահարկի գծով այլ համապարփակ եկամուտ,,,677,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6775,a1_coa_version_arlis_39n_2026,6,6775,Սահմանված հատուցումների պլանի գծով զուտ պարտավորության (ակտիվի) վերաչափումից շահութահարկի գծով այլ համապարփակ եկամուտ,,,677,4,credit,second_order,profit_or_loss_income
+a1_coa_account_6776,a1_coa_version_arlis_39n_2026,6,6776,Ներդրումները բաժնեմասնակցության մեթոդով հաշվառումից առաջացող շահութահարկի գծով այլ համապարփակ եկամուտներ,,,677,4,credit,second_order,profit_or_loss_income
+a1_coa_class_7,a1_coa_version_arlis_39n_2026,7,7,Ծախսեր,,,,1,debit,class,profit_or_loss_expense
+a1_coa_account_71,a1_coa_version_arlis_39n_2026,7,71,ԳՈՐԾԱՌՆԱԿԱՆ ԳՈՐԾՈՒՆԵՈՒԹՅԱՆ ԾԱԽՍԵՐ,,,7,2,debit,group,profit_or_loss_expense
+a1_coa_account_711,a1_coa_version_arlis_39n_2026,7,711,"Իրացված արտադրանքի, ապրանքների, աշխատանքների, ծառայությունների ինքնարժեք",,,71,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7111,a1_coa_version_arlis_39n_2026,7,7111,Վաճառված արտադրանքի ինքնարժեք,,,711,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7112,a1_coa_version_arlis_39n_2026,7,7112,Վաճառված ապրանքների ինքնարժեք,,,711,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7113,a1_coa_version_arlis_39n_2026,7,7113,Կատարված աշխատանքների ինքնարժեք,,,711,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7114,a1_coa_version_arlis_39n_2026,7,7114,Մատուցված ծառայությունների ինքնարժեք,,,711,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7115,a1_coa_version_arlis_39n_2026,7,7115,Վաճառված սպառվող կենսաբանական ակտիվների ինքնարժեք,,,711,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_712,a1_coa_version_arlis_39n_2026,7,712,Իրացման ծախսեր,,,71,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7121,a1_coa_version_arlis_39n_2026,7,7121,"Աշխատանքի վճարման ծախսեր, սոցիալական ապահովության վճարներ",,,712,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7122,a1_coa_version_arlis_39n_2026,7,7122,"Հիմնական միջոցների և ոչ նյութական ակտիվների մաշվածության (ամորտիզացիայի), դրանց նորոգման և սպասարկման գծով ծախսեր",,,712,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7123,a1_coa_version_arlis_39n_2026,7,7123,"Պահեստում գտնվող արտադրանքի, ապրանքների փաթեթավորման, տարայի, տեսակավորման, պահպանման ծախսեր",,,712,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7124,a1_coa_version_arlis_39n_2026,7,7124,"Արտադրանքի, ապրանքների իրացման տրանսպորտային և ապահովության ծախսեր",,,712,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7125,a1_coa_version_arlis_39n_2026,7,7125,Կոմիսիոն և կոնսիգնացիոն վարձատրություն,,,712,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7126,a1_coa_version_arlis_39n_2026,7,7126,Մարկետինգի և գովազդի ծախսեր,,,712,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7127,a1_coa_version_arlis_39n_2026,7,7127,"Վաճառված ապրանքների, արտադրանքի երաշխիքային սպասարկման և վերանորոգման գծով ծախսեր",,,712,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7129,a1_coa_version_arlis_39n_2026,7,7129,Իրացման այլ ծախսեր,,,712,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_713,a1_coa_version_arlis_39n_2026,7,713,Վարչական ծախսեր,,,71,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7131,a1_coa_version_arlis_39n_2026,7,7131,"Աշխատանքի վճարման ծախսեր, սոցիալական ապահովության վճարներ",,,713,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7132,a1_coa_version_arlis_39n_2026,7,7132,"Հիմնական միջոցների և ոչ նյութական ակտիվների մաշվածության (ամորտիզացիայի), դրանց նորոգման և սպասարկման ծախսեր",,,713,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7133,a1_coa_version_arlis_39n_2026,7,7133,Գործուղման և ներկայացուցչական ծախսեր,,,713,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7134,a1_coa_version_arlis_39n_2026,7,7134,Փոստի և հեռահաղորդակցության ծախսեր,,,713,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7135,a1_coa_version_arlis_39n_2026,7,7135,Գրասենյակային և կոմունալ ծախսեր,,,713,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7136,a1_coa_version_arlis_39n_2026,7,7136,Աուդիտորական և խորհրդատվական ծախսեր,,,713,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7137,a1_coa_version_arlis_39n_2026,7,7137,"Բանկային ծառայությունների ծախսեր, ապահովության ծախսեր",,,713,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7138,a1_coa_version_arlis_39n_2026,7,7138,Չփոխհատուցվող հարկերից ծախսեր,,,713,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7139,a1_coa_version_arlis_39n_2026,7,7139,Վարչական այլ ծախսեր,,,713,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_714,a1_coa_version_arlis_39n_2026,7,714,Պաշարների արժեքի իջեցման և կորստի հետ կապված ծախսեր,,,71,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7141,a1_coa_version_arlis_39n_2026,7,7141,Ապրանքների արժեքի իջեցման գծով ծախսեր,,,714,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7142,a1_coa_version_arlis_39n_2026,7,7142,Պատրաստի արտադրանքի արժեքի իջեցման գծով ծախսեր,,,714,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7143,a1_coa_version_arlis_39n_2026,7,7143,Անավարտ արտադրանքի արժեքի իջեցման գծով ծախսեր,,,714,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7144,a1_coa_version_arlis_39n_2026,7,7144,Հումքի արժեքի իջեցման գծով ծախսեր,,,714,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7145,a1_coa_version_arlis_39n_2026,7,7145,Արտադրական ծախսումների սովորական (նորմալ) մակարդակը գերազանցող ծախսեր,,,714,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7146,a1_coa_version_arlis_39n_2026,7,7146,Խոտանված արտադրանքի հետ կապված ծախսեր,,,714,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_715,a1_coa_version_arlis_39n_2026,7,715,Գյուղատնտեսական գործունեությունից ծախսեր,,,71,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7151,a1_coa_version_arlis_39n_2026,7,7151,Գյուղատնտեսական գործունեության ծախսումներ,,,715,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7152,a1_coa_version_arlis_39n_2026,7,7152,Կենսաբանական ակտիվները «իրական արժեք՝ հանած վաճառքի ծախսումներ»-ով վերաչափումից կորուստ՝ պայմանավորված գնի փոփոխությամբ,,,715,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7153,a1_coa_version_arlis_39n_2026,7,7153,Կենսաբանական ակտիվները «իրական արժեք՝ հանած վաճառքի ծախսումներ»-ով վերաչափումից կորուստ՝ պայմանավորված ֆիզիկական փոփոխությամբ,,,715,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7159,a1_coa_version_arlis_39n_2026,7,7159,Գյուղատնտեսական գործունեության գծով այլ ծախսեր,,,715,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_719,a1_coa_version_arlis_39n_2026,7,719,Գործառնական այլ ծախսեր,,,71,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7191,a1_coa_version_arlis_39n_2026,7,7191,Այլ պաշարների օտարումից ծախսեր,,,719,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7192,a1_coa_version_arlis_39n_2026,7,7192,Գործառնական վարձակալության տրված հիմնական միջոցների և ներդրումային գույքի մաշվածության ծախսեր,,,719,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7193,a1_coa_version_arlis_39n_2026,7,7193,Դեբիտորական պարտքերի և պայմանագրի գծով ակտիվների արժեզրկումից կորուստներ,,,719,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7194,a1_coa_version_arlis_39n_2026,7,7194,"Ծախսեր տույժերից, տուգանքներից, դատական ծախսեր",,,719,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7195,a1_coa_version_arlis_39n_2026,7,7195,Արժեքների պակասորդներ և փչացումից կորուստներ,,,719,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7196,a1_coa_version_arlis_39n_2026,7,7196,Հետազոտության և մշակման ծախսեր,,,719,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7197,a1_coa_version_arlis_39n_2026,7,7197,Հիմնական միջոցների լուծարման ծախսեր,,,719,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7199,a1_coa_version_arlis_39n_2026,7,7199,Գործառնական այլ ծախսեր,,,719,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_72,a1_coa_version_arlis_39n_2026,7,72,ՇԱՐՈՒՆԱԿՎՈՂ ԳՈՐԾՈՒՆԵՈՒԹՅԱՆ ԱՅԼ ԾԱԽՍԵՐ,,,7,2,debit,group,profit_or_loss_expense
+a1_coa_account_721,a1_coa_version_arlis_39n_2026,7,721,Ոչ ընթացիկ ակտիվների օտարումից ծախսեր,,,72,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7211,a1_coa_version_arlis_39n_2026,7,7211,Հիմնական միջոցների օտարումից ծախսեր,,,721,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7212,a1_coa_version_arlis_39n_2026,7,7212,Ոչ նյութական ակտիվների օտարումից ծախսեր,,,721,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7213,a1_coa_version_arlis_39n_2026,7,7213,Օգտագործման իրավունքի գծով ակտիվների օտարումից ծախսեր,,,721,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7214,a1_coa_version_arlis_39n_2026,7,7214,Բերքատու կենսաբանական ակտիվների օտարումից ծախսեր,,,721,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7219,a1_coa_version_arlis_39n_2026,7,7219,Այլ ոչ ընթացիկ ակտիվների օտարումից ծախսեր,,,721,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_722,a1_coa_version_arlis_39n_2026,7,722,Ֆինանսական գործիքների ապաճանաչումներից ծախսեր,,,72,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7221,a1_coa_version_arlis_39n_2026,7,7221,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումների ապաճանաչումներից ծախսեր,,,722,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7222,a1_coa_version_arlis_39n_2026,7,7222,Սկզբնական արժեքով հաշվառվող ներդրումների ապաճանաչումներից ծախսեր,,,722,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7223,a1_coa_version_arlis_39n_2026,7,7223,Ամորտիզացված արժեքով չափվող ֆինանսական ակտիվների ապաճանաչումներից ծախսեր,,,722,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7224,a1_coa_version_arlis_39n_2026,7,7224,Իրական արժեքով չափվող ֆինանսական ակտիվների ապաճանաչումներից ծախսեր,,,722,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7225,a1_coa_version_arlis_39n_2026,7,7225,Ֆինանսական պարտավորությունների ապաճանաչումներից ծախսեր,,,722,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_723,a1_coa_version_arlis_39n_2026,7,723,Ոչ գործառնական ֆինանսական գործիքների գծով արժեզրկումից կորուստներ,,,72,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7231,a1_coa_version_arlis_39n_2026,7,7231,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող պարտքային գործիքներ հանդիսացող ֆինանսական ակտիվների արժեզրկումից կորուստներ,,,723,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7232,a1_coa_version_arlis_39n_2026,7,7232,Ամորտիզացված արժեքով չափվող ֆինանսական ակտիվների արժեզրկումից կորուստներ,,,723,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7233,a1_coa_version_arlis_39n_2026,7,7233,Ֆինանսական վարձակալության գծով ստացվելիք գումարների արժեզրկումից կորուստներ,,,723,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7234,a1_coa_version_arlis_39n_2026,7,7234,Կապակցված կազմակերպությունների բաժնային գործիքներում սկզբնական արժեքով հաշվառվող ներդրումների գծով արժեզրկումից կորուստներ,,,723,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7235,a1_coa_version_arlis_39n_2026,7,7235,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումների արժեզրկումից կորուստներ,,,723,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7239,a1_coa_version_arlis_39n_2026,7,7239,Այլ ֆինանսական գործիքների գծով արժեզրկումից կորուստներ,,,723,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_724,a1_coa_version_arlis_39n_2026,7,724,Ոչ ընթացիկ նյութական ակտիվների և ոչ նյութական ակտիվների վերաչափումից կորուստներ,,,72,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7241,a1_coa_version_arlis_39n_2026,7,7241,Հիմնական միջոցների վերագնահատումից կորուստներ,,,724,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7242,a1_coa_version_arlis_39n_2026,7,7242,Ոչ նյութական ակտիվների վերագնահատումից կորուստներ,,,724,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7243,a1_coa_version_arlis_39n_2026,7,7243,Հիմնական միջոցների գծով արժեզրկումից կորուստներ,,,724,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7244,a1_coa_version_arlis_39n_2026,7,7244,Ոչ նյութական ակտիվների գծով արժեզրկումից կորուստներ,,,724,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7245,a1_coa_version_arlis_39n_2026,7,7245,Ներդրումային գույքի վերաչափումից կորուստներ,,,724,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7246,a1_coa_version_arlis_39n_2026,7,7246,Ներդրումային գույքի գծով արժեզրկումից կորուստներ,,,724,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7247,a1_coa_version_arlis_39n_2026,7,7247,Որպես վաճառքի համար պահվող դասակարգված ոչ ընթացիկ ակտիվների վերաչափումից (արժեզրկումից) կորուստներ,,,724,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7248,a1_coa_version_arlis_39n_2026,7,7248,Օգտագործման իրավունքի ձևով ակտիվների վերագնահատումից կորուստներ,,,724,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7249,a1_coa_version_arlis_39n_2026,7,7249,Օգտագործման իրավունքի ձևով ակտիվների արժեզրկումից կորուստներ,,,724,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_725,a1_coa_version_arlis_39n_2026,7,725,Արտարժույթի փոխարժեքային տարբերություններից կորուստներ,,,72,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7251,a1_coa_version_arlis_39n_2026,7,7251,Արտարժույթի փոխարժեքային տարբերություններից գործառնական գործունեության կորուստներ,,,725,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7252,a1_coa_version_arlis_39n_2026,7,7252,Արտարժույթի փոխարժեքային տարբերություններից ներդրումային գործունեության կորուստներ,,,725,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7253,a1_coa_version_arlis_39n_2026,7,7253,Արտարժույթի փոխարժեքային տարբերություններից ֆինանսավորման գործունեության կորուստներ,,,725,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_726,a1_coa_version_arlis_39n_2026,7,726,Ոչ գործառնական ֆինանսական գործիքների վերաչափումներից կորուստներ,,,72,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7261,a1_coa_version_arlis_39n_2026,7,7261,Իրական արժեքով՝ շահույթի կամ վնասի միջոցով չափվող ֆինանսական ակտիվների և պարտավորությունների վերաչափումից կորուստներ,,,726,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7262,a1_coa_version_arlis_39n_2026,7,7262,Ամորտիզացված արժեքով հաշվառվող ֆինանսական ակտիվների և ֆինանսական պարտավորությունների վերաչափումներից կորուստներ,,,726,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7263,a1_coa_version_arlis_39n_2026,7,7263,Վարձակալության գծով պարտքերի վերաչափումներից կորուստներ,,,726,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7264,a1_coa_version_arlis_39n_2026,7,7264,Հեջավորման գործիքների վերաչափումից կորուստներ,,,726,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7265,a1_coa_version_arlis_39n_2026,7,7265,Ֆինանսական գործիքների վերափոխումներից կորուստներ,,,726,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7269,a1_coa_version_arlis_39n_2026,7,7269,Ֆինանսական գործիքների այլ վերաչափումներից կորուստներ,,,726,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_727,a1_coa_version_arlis_39n_2026,7,727,Ֆինանսական ծախսեր,,,72,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7271,a1_coa_version_arlis_39n_2026,7,7271,Վարկերի և փոխառությունների գծով տոկոսային ծախսեր՝ հաշվի առած գործարքի հետ կապված ծախսումները,,,727,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7272,a1_coa_version_arlis_39n_2026,7,7272,Վարձակալության գծով տոկոսային ծախսեր,,,727,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7273,a1_coa_version_arlis_39n_2026,7,7273,Ստացված երկարաժամկետ կանխավճարների գծով տոկոսային ծախսեր,,,727,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7274,a1_coa_version_arlis_39n_2026,7,7274,Պահուստների զեղչման ազդեցության ճշգրտման հետևանքով առաջացած տոկոսային ծախսեր,,,727,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7275,a1_coa_version_arlis_39n_2026,7,7275,Որպես պարտավորություն դասակարգված արտոնյալ բաժնետոմսերի գծով շահաբաժիններ և տոկոսներ,,,727,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_728,a1_coa_version_arlis_39n_2026,7,728,Անհատույց տրված ակտիվների գծով ծախսեր,,,72,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_729,a1_coa_version_arlis_39n_2026,7,729,Այլ ծախսեր,,,72,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7291,a1_coa_version_arlis_39n_2026,7,7291,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումների գծով վնասի բաժնեմասը,,,729,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7292,a1_coa_version_arlis_39n_2026,7,7292,Գործառնական վարձակալության տրված հիմնական միջոցների և ներդրումային գույքի մաշվածության ծախսեր,,,729,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7293,a1_coa_version_arlis_39n_2026,7,7293,Ոչ գործառնական դեբիտորական պարտքերի արժեզրկումից կորուստներ,,,729,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7299,a1_coa_version_arlis_39n_2026,7,7299,Այլ ծախսեր,,,729,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_73,a1_coa_version_arlis_39n_2026,7,73,ԸՆԴՀԱՏՎԱԾ ԳՈՐԾՈՒՆԵՈՒԹՅՈՒՆԻՑ ԾԱԽՍԵՐ,,,7,2,debit,group,profit_or_loss_expense
+a1_coa_account_731,a1_coa_version_arlis_39n_2026,7,731,"Իրացված արտադրանքի, ապրանքների, աշխատանքների, ծառայությունների ինքնարժեք՝ ընդհատված գործունեությունից",,,73,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_732,a1_coa_version_arlis_39n_2026,7,732,Ընդհատված գործունեությունը կազմող ակտիվների կամ օտարման խմբերի օտարումից և (կամ) վերաչափումից ծախսեր,,,73,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7321,a1_coa_version_arlis_39n_2026,7,7321,Ընդհատված գործունեությունը կազմող ակտիվների կամ օտարման խմբերի օտարումից ծախսեր,,,732,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7322,a1_coa_version_arlis_39n_2026,7,7322,Ընդհատված գործունեությունը կազմող ակտիվների կամ օտարման խմբերի՝ «իրական արժեք հանած վաճառքի ծախսումներ»-ով վերաչափումից կորուստներ,,,732,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_733,a1_coa_version_arlis_39n_2026,7,733,Շահութահարկ ընդհատված գործունեության,,,73,3,both,first_order,profit_or_loss_expense
+a1_coa_account_7331,a1_coa_version_arlis_39n_2026,7,7331,Ընդհատված գործունեության շահույթի կամ վնասի գծով շահութահարկ,,,733,4,both,second_order,profit_or_loss_expense
+a1_coa_account_7332,a1_coa_version_arlis_39n_2026,7,7332,Ընդհատված գործունեությունը կազմող ակտիվների կամ օտարման խմբերի օտարումից կամ վերաչափումից օգուտի կամ կորստի գծով շահութահարկ,,,733,4,both,second_order,profit_or_loss_expense
+a1_coa_account_74,a1_coa_version_arlis_39n_2026,7,74,ՎԵՐԱԴԱՍԱԿԱՐԳՄԱՆ ՃՇԳՐՏՈՒՄՆԵՐ. ԿՈՐՈՒՍՏՆԵՐ,,,7,2,debit,group,profit_or_loss_expense
+a1_coa_account_742,a1_coa_version_arlis_39n_2026,7,742,Վերադասակարգման ճշգրտումներ. իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող պարտքային գործիքներ հանդիսացող ֆինանսական ակտիվների իրական արժեքով վերաչափումից իրացված կորուստներ,,,74,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_743,a1_coa_version_arlis_39n_2026,7,743,Վերադասակարգման ճշգրտումներ. Հեջավորման գործիքների` իրական արժեքով վերաչափումից իրացված կորուստներ,,,74,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_744,a1_coa_version_arlis_39n_2026,7,744,Վերադասակարգման ճշգրտումներ. արտերկրյա ստորաբաժանումների հետ կապված փոխարժեքային տարբերություններից իրացված կորուստներ,,,74,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7441,a1_coa_version_arlis_39n_2026,7,7441,Վերադասակարգման ճշգրտումներ. Փոխարժեքային իրացված կորուստներ՝ արտերկրյա ստորաբաժանումների ֆինանսական հաշվետվությունների վերահաշվարկումից,,,744,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7442,a1_coa_version_arlis_39n_2026,7,7442,Վերադասակարգման ճշգրտումներ. Փոխարժեքային իրացված կորուստներ՝ արտերկրյա ստորաբաժանումներում զուտ ներդրման մաս համարվող դրամային հոդվածի գծով,,,744,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7443,a1_coa_version_arlis_39n_2026,7,7443,Վերադասակարգման ճշգրտումներ. Փոխարժեքային իրացված կորուստներ՝ արտերկրյա ստորաբաժանումներում զուտ ներդրման հեջերի գծով,,,744,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_746,a1_coa_version_arlis_39n_2026,7,746,Վերադասակարգման ճշգրտումներ․ բաժնեմասնակցության մեթոդով ներդրումների հաշվառման այլ համապարփակ ծախսերի գծով իրացված կորուստներ,,,74,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_75,a1_coa_version_arlis_39n_2026,7,75,ՇԱՀՈՒԹԱՀԱՐԿԻ ԳԾՈՎ ԾԱԽՍ (ԵԿԱՄՈՒՏ),,,7,2,debit,group,profit_or_loss_expense
+a1_coa_account_751,a1_coa_version_arlis_39n_2026,7,751,Շահութահարկի գծով ծախս (եկամուտ),,,75,3,both,first_order,profit_or_loss_expense
+a1_coa_account_7511,a1_coa_version_arlis_39n_2026,7,7511,Ընթացիկ հարկի գծով ծախս (եկամուտ),,,751,4,both,second_order,profit_or_loss_expense
+a1_coa_account_7512,a1_coa_version_arlis_39n_2026,7,7512,Հետաձգված հարկի գծով ծախս (եկամուտ),,,751,4,both,second_order,profit_or_loss_expense
+a1_coa_account_77,a1_coa_version_arlis_39n_2026,7,77,ԱՅԼ ՀԱՄԱՊԱՐՓԱԿ ՖԻՆԱՆՍԱԿԱՆ ԱՐԴՅՈՒՆՔՈՒՄ ՃԱՆԱՉՎՈՂ ԾԱԽՍԵՐ,,,7,2,debit,group,profit_or_loss_expense
+a1_coa_account_771,a1_coa_version_arlis_39n_2026,7,771,"Հիմնական միջոցների, ոչ նյութական ակտիվների և օգտագործման իրավունքի ձևով ակտիվների վերաչափումից կորուստներ",,,77,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7711,a1_coa_version_arlis_39n_2026,7,7711,Հիմնական միջոցների վերագնահատումից կորուստ,,,771,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7712,a1_coa_version_arlis_39n_2026,7,7712,Ոչ նյութական ակտիվների արժեզրկումից կորուստ,,,771,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7713,a1_coa_version_arlis_39n_2026,7,7713,Ոչ նյութական ակտիվների վերագնահատումից կորուստ,,,771,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7714,a1_coa_version_arlis_39n_2026,7,7714,Ոչ նյութական ակտիվների արժեզրկումից կորուստ,,,771,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7715,a1_coa_version_arlis_39n_2026,7,7715,Օգտագործման իրավունքի ձևով ակտիվների վերագնահատումից կորուստներ,,,771,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7716,a1_coa_version_arlis_39n_2026,7,7716,Օգտագործման իրավունքի ձևով ակտիվների արժեզրկումից կորուստներ,,,771,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_772,a1_coa_version_arlis_39n_2026,7,772,Հեջավորման գործիք չհանդիսացող ֆինանսական գործիքների՝ իրական արժեքով վերաչափումից կորուստներ,,,77,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7721,a1_coa_version_arlis_39n_2026,7,7721,Կապակցված կազմակերպությունների բաժնային գործիքներում իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ներդրումների՝ իրական արժեքով վերաչափումից կորուստներ,,,772,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7722,a1_coa_version_arlis_39n_2026,7,7722,Չկապակցված կազմակերպությունների բաժնային գործիքներում իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող ներդրումների՝ իրական արժեքով վերաչափումից կորուստներ,,,772,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7723,a1_coa_version_arlis_39n_2026,7,7723,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող պարտքային գործիքներ հանդիսացող ֆինանսական ակտիվների՝ իրական արժեքով վերաչափումից կորուստներ,,,772,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7724,a1_coa_version_arlis_39n_2026,7,7724,Իրական արժեքով՝ այլ համապարփակ ֆինանսական արդյունքի միջոցով չափվող պարտքային գործիքներ հանդիսացող ֆինանսական ակտիվների գծով արժեզրկման հակադարձումից օգուտներ,,,772,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7725,a1_coa_version_arlis_39n_2026,7,7725,Իրական արժեքով չափվող ոչ առևտրական ֆինանսական պարտավորությունների պարտքային ռիսկի փոփոխությունից կորուստներ,,,772,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_773,a1_coa_version_arlis_39n_2026,7,773,Հեջավորման գործիքների` իրական արժեքով վերաչափումից կորուստներ,,,77,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_774,a1_coa_version_arlis_39n_2026,7,774,Արտերկրյա ստորաբաժանումների հետ կապված փոխարժեքային տարբերություններից կորուստներ,,,77,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7741,a1_coa_version_arlis_39n_2026,7,7741,Փոխարժեքային կորուստներ՝ արտերկրյա ստորաբաժանումների ֆինանսական հաշվետվությունների վերահաշվարկումից,,,774,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7742,a1_coa_version_arlis_39n_2026,7,7742,Փոխարժեքային կորուստներ՝ արտերկրյա ստորաբաժանումներում զուտ ներդրման մաս համարվող դրամային հոդվածի գծով,,,774,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7743,a1_coa_version_arlis_39n_2026,7,7743,Փոխարժեքային կորուստներ՝ արտերկրյա ստորաբաժանումներում զուտ ներդրման հեջերի գծով,,,774,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_775,a1_coa_version_arlis_39n_2026,7,775,Սահմանված հատուցումների պլանի գծով զուտ պարտավորության (ակտիվի) վերաչափումից կորուստներ,,,77,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_776,a1_coa_version_arlis_39n_2026,7,776,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումների գծով այլ համապարփակ ծախսեր,,,77,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7761,a1_coa_version_arlis_39n_2026,7,7761,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումների գծով վերադասակարգվող այլ համապարփակ ծախսեր,,,776,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7762,a1_coa_version_arlis_39n_2026,7,7762,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումների գծով չվերադասակարգվող այլ համապարփակ ծախսեր,,,776,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_777,a1_coa_version_arlis_39n_2026,7,777,Այլ համապարփակ ֆինանսական արդյունքներում ճանաչվող շահութահարկի գծով ծախսեր,,,77,3,debit,first_order,profit_or_loss_expense
+a1_coa_account_7771,a1_coa_version_arlis_39n_2026,7,7771,"Հիմնական միջոցների, ոչ նյութական ակտիվների և օգտագործման իրավունքի ձևով ակտիվների վերաչափումից շահութահարկի գծով այլ համապարփակ ծախս",,,777,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7772,a1_coa_version_arlis_39n_2026,7,7772,Հեջավորման գործիք չհանդիսացող ֆինանսական գործիքների՝ իրական արժեքով վերաչափումից շահութահարկի գծով այլ համապարփակ ծախս,,,777,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7773,a1_coa_version_arlis_39n_2026,7,7773,Հեջավորման գործիքների` իրական արժեքով վերաչափումից շահութահարկի գծով այլ համապարփակ ծախս,,,777,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7774,a1_coa_version_arlis_39n_2026,7,7774,Արտերկրյա ստորաբաժանումների հետ կապված փոխարժեքային փոփոխություններից շահութահարկի գծով այլ համապարփակ ծախս,,,777,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7775,a1_coa_version_arlis_39n_2026,7,7775,Սահմանված հատուցումների պլանի գծով զուտ պարտավորության (ակտիվի) վերաչափումից շահութահարկի գծով այլ համապարփակ ծախս,,,777,4,debit,second_order,profit_or_loss_expense
+a1_coa_account_7776,a1_coa_version_arlis_39n_2026,7,7776,Ներդրումները բաժնեմասնակցության մեթոդով հաշվառումից առաջացող շահութահարկի գծով այլ համապարփակ ծախս,,,777,4,debit,second_order,profit_or_loss_expense
+a1_coa_class_8,a1_coa_version_arlis_39n_2026,8,8,Կառավարչական հաշվառման հաշիվներ,,,,1,both,class,management_accounting
+a1_coa_account_81,a1_coa_version_arlis_39n_2026,8,81,ԱՐՏԱԴՐԱԿԱՆ ԾԱԽՍՈՒՄՆԵՐ,,,8,2,both,group,management_accounting
+a1_coa_account_811,a1_coa_version_arlis_39n_2026,8,811,Հիմնական արտադրություն,,,81,3,debit,first_order,management_accounting
+a1_coa_account_8111,a1_coa_version_arlis_39n_2026,8,8111,Ուղղակի նյութական ծախսումներ,,,811,4,debit,second_order,management_accounting
+a1_coa_account_8112,a1_coa_version_arlis_39n_2026,8,8112,Ուղղակի ծախսումներ աշխատանքի վճարման գծով,,,811,4,debit,second_order,management_accounting
+a1_coa_account_8113,a1_coa_version_arlis_39n_2026,8,8113,Ուղղակի ծախսումներ սոցիալական ապահովության վճարների գծով,,,811,4,debit,second_order,management_accounting
+a1_coa_account_8114,a1_coa_version_arlis_39n_2026,8,8114,Ուղղակի արտադրական այլ ծախսումներ,,,811,4,debit,second_order,management_accounting
+a1_coa_account_8115,a1_coa_version_arlis_39n_2026,8,8115,Օժանդակ արտադրության ծախսումներ,,,811,4,debit,second_order,management_accounting
+a1_coa_account_8116,a1_coa_version_arlis_39n_2026,8,8116,Անուղղակի արտադրական ծախսումներ,,,811,4,debit,second_order,management_accounting
+a1_coa_account_812,a1_coa_version_arlis_39n_2026,8,812,Օժանդակ արտադրություն,,,81,3,debit,first_order,management_accounting
+a1_coa_account_8121,a1_coa_version_arlis_39n_2026,8,8121,Ուղղակի նյութական ծախսումներ,,,812,4,debit,second_order,management_accounting
+a1_coa_account_8122,a1_coa_version_arlis_39n_2026,8,8122,Ուղղակի ծախսումներ աշխատանքի վճարման գծով,,,812,4,debit,second_order,management_accounting
+a1_coa_account_8123,a1_coa_version_arlis_39n_2026,8,8123,Ուղղակի ծախսումներ սոցիալական ապահովության վճարների գծով,,,812,4,debit,second_order,management_accounting
+a1_coa_account_8124,a1_coa_version_arlis_39n_2026,8,8124,Օժանդակ արտադրության այլ ուղղակի ծախսումներ,,,812,4,debit,second_order,management_accounting
+a1_coa_account_8125,a1_coa_version_arlis_39n_2026,8,8125,Անուղղակի արտադրական ծախսումներ,,,812,4,debit,second_order,management_accounting
+a1_coa_account_813,a1_coa_version_arlis_39n_2026,8,813,Անուղղակի արտադրական ծախսումներ,,,81,3,debit,first_order,management_accounting
+a1_coa_account_8131,a1_coa_version_arlis_39n_2026,8,8131,Արտադրական ստորաբաժանումների կառավարչական և սպասարկող անձնակազմի աշխատանքի վճարման ծախսումներ,,,813,4,debit,second_order,management_accounting
+a1_coa_account_8132,a1_coa_version_arlis_39n_2026,8,8132,Արտադրական ստորաբաժանումների կառավարչական և սպասարկող անձնակազմի սոցիալական ապահովության վճարներ,,,813,4,debit,second_order,management_accounting
+a1_coa_account_8133,a1_coa_version_arlis_39n_2026,8,8133,Արտադրական նշանակության հիմնական միջոցների մաշվածություն,,,813,4,debit,second_order,management_accounting
+a1_coa_account_8134,a1_coa_version_arlis_39n_2026,8,8134,"Արտադրական նշանակության հիմնական միջոցների նորոգման, սպասարկման ծախսումներ",,,813,4,debit,second_order,management_accounting
+a1_coa_account_8135,a1_coa_version_arlis_39n_2026,8,8135,Արտադրական նշանակության ոչ նյութական ակտիվների ամորտիզացիա,,,813,4,debit,second_order,management_accounting
+a1_coa_account_8136,a1_coa_version_arlis_39n_2026,8,8136,Աշխատանքի պաշտպանության և տեխնիկայի անվտանգության ծախսումներ,,,813,4,debit,second_order,management_accounting
+a1_coa_account_8137,a1_coa_version_arlis_39n_2026,8,8137,Արտադրական անձնակազմի գործուղման ծախսումներ,,,813,4,debit,second_order,management_accounting
+a1_coa_account_8138,a1_coa_version_arlis_39n_2026,8,8138,Անուղղակի արտադրական այլ ծախսումներ,,,813,4,debit,second_order,management_accounting
+a1_coa_account_814,a1_coa_version_arlis_39n_2026,8,814,Խոտան և դրա շտկման ծախսումներ,,,81,3,debit,first_order,management_accounting
+a1_coa_account_8141,a1_coa_version_arlis_39n_2026,8,8141,Խոտան արտադրանք,,,814,4,debit,second_order,management_accounting
+a1_coa_account_8142,a1_coa_version_arlis_39n_2026,8,8142,Խոտանի ուղղման նյութական ծախսումներ,,,814,4,debit,second_order,management_accounting
+a1_coa_account_8143,a1_coa_version_arlis_39n_2026,8,8143,Խոտանի ուղղման աշխատանքային ծախսումներ,,,814,4,debit,second_order,management_accounting
+a1_coa_account_8144,a1_coa_version_arlis_39n_2026,8,8144,Խոտանի ուղղման գծով սոցիալական ապահովության վճարներ,,,814,4,debit,second_order,management_accounting
+a1_coa_account_8145,a1_coa_version_arlis_39n_2026,8,8145,Խոտանի ուղղման այլ ծախսումներ,,,814,4,debit,second_order,management_accounting
+a1_coa_account_82,a1_coa_version_arlis_39n_2026,8,82,Ոչ ընթացիկ ակտիվների կառուցման (ստեղծման) ծախսումներ,,,8,2,both,group,management_accounting
+a1_coa_account_821,a1_coa_version_arlis_39n_2026,8,821,Ոչ ընթացիկ նյութական ակտիվների կառուցման (ստեղծման) ծախսումներ,,,82,3,debit,first_order,management_accounting
+a1_coa_account_8211,a1_coa_version_arlis_39n_2026,8,8211,Ուղղակի նյութական ծախսումներ,,,821,4,debit,second_order,management_accounting
+a1_coa_account_8212,a1_coa_version_arlis_39n_2026,8,8212,Ուղղակի ծախսումներ աշխատանքի վճարման գծով,,,821,4,debit,second_order,management_accounting
+a1_coa_account_8213,a1_coa_version_arlis_39n_2026,8,8213,Ուղղակի ծախսումներ սոցիալական ապահովության վճարների գծով,,,821,4,debit,second_order,management_accounting
+a1_coa_account_8214,a1_coa_version_arlis_39n_2026,8,8214,Այլ ուղղակի ծախսումներ,,,821,4,debit,second_order,management_accounting
+a1_coa_account_8215,a1_coa_version_arlis_39n_2026,8,8215,Անուղղակի ծախսումներ,,,821,4,debit,second_order,management_accounting
+a1_coa_account_822,a1_coa_version_arlis_39n_2026,8,822,Սարքավորումների տեղակայման ծախսումներ,,,82,3,debit,first_order,management_accounting
+a1_coa_account_8221,a1_coa_version_arlis_39n_2026,8,8221,Ուղղակի նյութական ծախսումներ,,,822,4,debit,second_order,management_accounting
+a1_coa_account_8222,a1_coa_version_arlis_39n_2026,8,8222,Ուղղակի ծախսումներ աշխատանքի վճարման գծով,,,822,4,debit,second_order,management_accounting
+a1_coa_account_8223,a1_coa_version_arlis_39n_2026,8,8223,Ուղղակի ծախսումներ սոցիալական ապահովության վճարների գծով,,,822,4,debit,second_order,management_accounting
+a1_coa_account_8224,a1_coa_version_arlis_39n_2026,8,8224,Այլ ուղղակի ծախսումներ,,,822,4,debit,second_order,management_accounting
+a1_coa_account_8225,a1_coa_version_arlis_39n_2026,8,8225,Անուղղակի ծախսումներ,,,822,4,debit,second_order,management_accounting
+a1_coa_account_823,a1_coa_version_arlis_39n_2026,8,823,Ոչ ընթացիկ նյութական ակտիվների վրա կապիտալացվող հետագա ծախսումներ,,,82,3,debit,first_order,management_accounting
+a1_coa_account_8231,a1_coa_version_arlis_39n_2026,8,8231,Ուղղակի նյութական ծախսումներ,,,823,4,debit,second_order,management_accounting
+a1_coa_account_8232,a1_coa_version_arlis_39n_2026,8,8232,Ուղղակի ծախսումներ աշխատանքի վճարման գծով,,,823,4,debit,second_order,management_accounting
+a1_coa_account_8233,a1_coa_version_arlis_39n_2026,8,8233,Ուղղակի ծախսումներ սոցիալական ապահովության վճարների գծով,,,823,4,debit,second_order,management_accounting
+a1_coa_account_8234,a1_coa_version_arlis_39n_2026,8,8234,Այլ ուղղակի ծախսումներ,,,823,4,debit,second_order,management_accounting
+a1_coa_account_8235,a1_coa_version_arlis_39n_2026,8,8235,Անուղղակի ծախսումներ,,,823,4,debit,second_order,management_accounting
+a1_coa_account_824,a1_coa_version_arlis_39n_2026,8,824,Ոչ նյութական ակտիվների ներստեղծման ծախսումներ,,,82,3,debit,first_order,management_accounting
+a1_coa_account_8241,a1_coa_version_arlis_39n_2026,8,8241,Ուղղակի նյութական ծախսումներ,,,824,4,debit,second_order,management_accounting
+a1_coa_account_8242,a1_coa_version_arlis_39n_2026,8,8242,Ուղղակի ծախսումներ աշխատանքի վճարման գծով,,,824,4,debit,second_order,management_accounting
+a1_coa_account_8243,a1_coa_version_arlis_39n_2026,8,8243,Ուղղակի ծախսումներ սոցիալական ապահովության վճարների գծով,,,824,4,debit,second_order,management_accounting
+a1_coa_account_8244,a1_coa_version_arlis_39n_2026,8,8244,Այլ ուղղակի ծախսումներ,,,824,4,debit,second_order,management_accounting
+a1_coa_account_8245,a1_coa_version_arlis_39n_2026,8,8245,Անուղղակի ծախսումներ,,,824,4,debit,second_order,management_accounting
+a1_coa_account_825,a1_coa_version_arlis_39n_2026,8,825,Ոչ նյութական ակտիվների վրա կապիտալացվող հետագա ծախսումներ,,,82,3,debit,first_order,management_accounting
+a1_coa_account_8251,a1_coa_version_arlis_39n_2026,8,8251,Ուղղակի նյութական ծախսումներ,,,825,4,debit,second_order,management_accounting
+a1_coa_account_8252,a1_coa_version_arlis_39n_2026,8,8252,Ուղղակի ծախսումներ աշխատանքի վճարման գծով,,,825,4,debit,second_order,management_accounting
+a1_coa_account_8253,a1_coa_version_arlis_39n_2026,8,8253,Ուղղակի ծախսումներ սոցիալական ապահովության վճարների գծով,,,825,4,debit,second_order,management_accounting
+a1_coa_account_8254,a1_coa_version_arlis_39n_2026,8,8254,Այլ ուղղակի ծախսումներ,,,825,4,debit,second_order,management_accounting
+a1_coa_account_8255,a1_coa_version_arlis_39n_2026,8,8255,Անուղղակի ծախսումներ,,,825,4,debit,second_order,management_accounting
+a1_coa_account_826,a1_coa_version_arlis_39n_2026,8,826,Այլ ոչ ընթացիկ ակտիվների ստեղծման ծախսումներ,,,82,3,debit,first_order,management_accounting
+a1_coa_account_8261,a1_coa_version_arlis_39n_2026,8,8261,Ուղղակի նյութական ծախսումներ,,,826,4,debit,second_order,management_accounting
+a1_coa_account_8262,a1_coa_version_arlis_39n_2026,8,8262,Ուղղակի ծախսումներ աշխատանքի վճարման գծով,,,826,4,debit,second_order,management_accounting
+a1_coa_account_8263,a1_coa_version_arlis_39n_2026,8,8263,Ուղղակի ծախսումներ սոցիալական ապահովության վճարների գծով,,,826,4,debit,second_order,management_accounting
+a1_coa_account_8264,a1_coa_version_arlis_39n_2026,8,8264,Այլ ուղղակի ծախսումներ,,,826,4,debit,second_order,management_accounting
+a1_coa_account_8265,a1_coa_version_arlis_39n_2026,8,8265,Անուղղակի ծախսումներ,,,826,4,debit,second_order,management_accounting
+a1_coa_class_9,a1_coa_version_arlis_39n_2026,9,9,Արտահաշվեկշռային հաշիվներ,,,,1,off_balance,class,off_balance_sheet
+a1_coa_account_91,a1_coa_version_arlis_39n_2026,9,91,ԿԱԶՄԱԿԵՐՊՈՒԹՅԱՆԸ ՉՊԱՏԿԱՆՈՂ ԱԿՏԻՎՆԵՐ,,,9,2,off_balance,group,off_balance_sheet
+a1_coa_account_911,a1_coa_version_arlis_39n_2026,9,911,Կարճաժամկետ վարձակալությամբ կամ փոքրարժեք ակտիվների վարձակալությամբ ընդունված ակտիվներ՝ երբ կիրառվում է օգտագործման իրավունքի գծով ակտիվի ճանաչման ազատումը,,,91,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_912,a1_coa_version_arlis_39n_2026,9,912,Պատասխանատու պահպանման ընդունված ապրանքանյութական արժեքներ,,,91,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_913,a1_coa_version_arlis_39n_2026,9,913,Վերամշակման ընդունված նյութեր,,,91,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_914,a1_coa_version_arlis_39n_2026,9,914,Տեղակայման ընդունված սարքավորումներ,,,91,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_915,a1_coa_version_arlis_39n_2026,9,915,Կոմիսիայի և կոնսիգնացիայի պայմանագրերով ընդունված ապրանքներ,,,91,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_916,a1_coa_version_arlis_39n_2026,9,916,Որպես գրավ պահվող ակտիվներ,,,91,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_92,a1_coa_version_arlis_39n_2026,9,92,ԲՐՈՔԵՐԱՅԻՆ ԵՎ ՀԱՎԱՏԱՐՄԱԳՐԱՅԻՆ ԿԱՌԱՎԱՐՄԱՆ ԳՈՐԾՈՒՆԵՈՒԹՅԱՆ ԱՐՏԱՀԱՇՎԵԿՇՌԱՅԻՆ ՀԱՇԻՎՆԵՐ,,,9,2,off_balance,group,off_balance_sheet
+a1_coa_account_921,a1_coa_version_arlis_39n_2026,9,921,Հավատարմագրային կառավարման պայմանագրի համաձայն կառավարվող միջոցներ,,,92,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_9211,a1_coa_version_arlis_39n_2026,9,9211,Հավատարմագրային կառավարման պայմանագրի համաձայն կառավարվող դրամական միջոցներ,,,921,4,off_balance,second_order,off_balance_sheet
+a1_coa_account_9212,a1_coa_version_arlis_39n_2026,9,9212,Հավատարմագրային կառավարման պայմանագրի համաձայն կառավարվող արժեթղթեր,,,921,4,off_balance,second_order,off_balance_sheet
+a1_coa_account_922,a1_coa_version_arlis_39n_2026,9,922,Կոմիսիայի և կոնսիգնացիայի պայմանագրերի համաձայն ստացված միջոցներ,,,92,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_9221,a1_coa_version_arlis_39n_2026,9,9221,Կոմիսիայի և կոնսիգնացիայի պայմանագրերի համաձայն արժեթղթերում ներդրումներ կատարելու համար դրամական միջոցներ,,,922,4,off_balance,second_order,off_balance_sheet
+a1_coa_account_9222,a1_coa_version_arlis_39n_2026,9,9222,Կոմիսիայի և կոնսիգնացիայի պայմանագրերի համաձայն ստացված արժեթղթեր,,,922,4,off_balance,second_order,off_balance_sheet
+a1_coa_account_9223,a1_coa_version_arlis_39n_2026,9,9223,Կոմիսիայի և կոնսիգնացիայի պայմանագրերի համաձայն ձեռք բերված արժեթղթեր,,,922,4,off_balance,second_order,off_balance_sheet
+a1_coa_account_9224,a1_coa_version_arlis_39n_2026,9,9224,Կոմիսիայի և կոնսիգնացիայի պայմանագրերի համաձայն ընդունված (ձեռք բերված) արժեթղթերի իրացումից դրամական միջոցներ,,,922,4,off_balance,second_order,off_balance_sheet
+a1_coa_account_923,a1_coa_version_arlis_39n_2026,9,923,Հավատարմագրային կառավարմամբ և բրոքերային գործունեությամբ առաջացած դեբիտորական պարտքեր և տրամադրված փոխառություններ,,,92,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_9231,a1_coa_version_arlis_39n_2026,9,9231,Դեբիտորական պարտքեր արժեթղթերի վաճառքների գծով,,,923,4,off_balance,second_order,off_balance_sheet
+a1_coa_account_9232,a1_coa_version_arlis_39n_2026,9,9232,Դեբիտորական պարտքեր հաշվեգրված տոկոսների գծով,,,923,4,off_balance,second_order,off_balance_sheet
+a1_coa_account_9233,a1_coa_version_arlis_39n_2026,9,9233,Դեբիտորական պարտքեր հայտարարված շահաբաժինների գծով,,,923,4,off_balance,second_order,off_balance_sheet
+a1_coa_account_9234,a1_coa_version_arlis_39n_2026,9,9234,Տրամադրված փոխառություններ,,,923,4,off_balance,second_order,off_balance_sheet
+a1_coa_account_924,a1_coa_version_arlis_39n_2026,9,924,Հավատարմագրային կառավարման և կոմիսիայի ու կոնսիգնացիայի պայմանագրերի համաձայն ստացված միջոցների գծով պարտավորություններ,,,92,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_9241,a1_coa_version_arlis_39n_2026,9,9241,Պարտավորություններ հավատարմագրային կառավարման պայմանագրի համաձայն ստացված միջոցների գծով,,,924,4,off_balance,second_order,off_balance_sheet
+a1_coa_account_9242,a1_coa_version_arlis_39n_2026,9,9242,Պարտավորություններ կոմիսիայի և կոնսիգնացիայի պայմանագրերի համաձայն ստացված միջոցների գծով,,,924,4,off_balance,second_order,off_balance_sheet
+a1_coa_account_925,a1_coa_version_arlis_39n_2026,9,925,Հիմնադրի (հաճախորդի) ֆինանսական արդյունք,,,92,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_926,a1_coa_version_arlis_39n_2026,9,926,Հավատարմագրային կառավարմամբ և բրոքերային գործունեությամբ առաջացած կրեդիտորական պարտքեր և ստացված փոխառություններ,,,92,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_9261,a1_coa_version_arlis_39n_2026,9,9261,Հավատարմագրային կառավարմամբ և բրոքերային գործունեությամբ առաջացած կրեդիտորական պարտքեր,,,926,4,off_balance,second_order,off_balance_sheet
+a1_coa_account_9262,a1_coa_version_arlis_39n_2026,9,9262,Ստացված փոխառություններ,,,926,4,off_balance,second_order,off_balance_sheet
+a1_coa_account_93,a1_coa_version_arlis_39n_2026,9,93,ՊԱՅՄԱՆԱԿԱՆ ՊԱՐՏԱՎՈՐՈՒԹՅՈՒՆՆԵՐ ԵՎ ԱԿՏԻՎՆԵՐ,,,9,2,off_balance,group,off_balance_sheet
+a1_coa_account_931,a1_coa_version_arlis_39n_2026,9,931,Պայմանական պարտավորություններ,,,93,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_932,a1_coa_version_arlis_39n_2026,9,932,Պայմանական ակտիվներ,,,93,3,off_balance,first_order,off_balance_sheet
+a1_coa_group_range_94_95,a1_coa_version_arlis_39n_2026,9,94-95,ԱՅԼ ՄԻՋՈՑՆԵՐ ԵՎ ՊԱՐՏԱՎՈՐՈՒԹՅՈՒՆՆԵՐ,,,9,2,off_balance,group_range,off_balance_sheet
+a1_coa_account_941,a1_coa_version_arlis_39n_2026,9,941,Հարկային հաշվառման նպատակներով դուրս գրված դեբիտորական պարտքեր,,,94-95,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_942,a1_coa_version_arlis_39n_2026,9,942,Հարկային հաշվառման նպատակներով դուրս գրված կրեդիտորական պարտքեր,,,94-95,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_943,a1_coa_version_arlis_39n_2026,9,943,Չհատուցված հարկային վնաս,,,94-95,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_944,a1_coa_version_arlis_39n_2026,9,944,Գրավադրված ակտիվներ,,,94-95,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_945,a1_coa_version_arlis_39n_2026,9,945,Խիստ հաշվառման բլանկներ,,,94-95,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_946,a1_coa_version_arlis_39n_2026,9,946,Պարբերական և մասնագիտական գրականություն,,,94-95,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_947,a1_coa_version_arlis_39n_2026,9,947,Շահագործման մեջ գտնվող փոքրարժեք հիմնական միջոցներ և արագամաշ առարկաներ,,,94-95,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_948,a1_coa_version_arlis_39n_2026,9,948,Բաժնեմասնակցության մեթոդով հաշվառվող ներդրումների գծով չճանաչված վնասներ,,,94-95,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_949,a1_coa_version_arlis_39n_2026,9,949,Չճանաչված հետաձգված հարկային ակտիվներ,,,94-95,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_951,a1_coa_version_arlis_39n_2026,9,951,Տրամադրված ֆինանսական երաշխավորություններ,,,94-95,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_952,a1_coa_version_arlis_39n_2026,9,952,Ածանցյալ ֆինանսական գործիքների գծով փոխանակման ենթակա գումարներ,,,94-95,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_953,a1_coa_version_arlis_39n_2026,9,953,Չճանաչված հեջավորված հոդվածներ,,,94-95,3,off_balance,first_order,off_balance_sheet
+a1_coa_account_959,a1_coa_version_arlis_39n_2026,9,959,Արտահաշվեկշռային այլ ցուցանիշներ,,,94-95,3,off_balance,first_order,off_balance_sheet

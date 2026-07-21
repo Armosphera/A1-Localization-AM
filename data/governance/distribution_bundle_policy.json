@@ -11,6 +11,7 @@
     "addons_oca/pins.yml",
     "data/governance/product_identity.json",
     "docs/oca_parity_matrix.md",
+    "packaging/onprem",
     "packaging/odoo_install_test/docker-compose.install-test.yml",
     "pyproject.toml",
     "requirements.txt",

@@ -45,7 +45,7 @@ def test_provisioning_script_is_deterministic_exact_scope_and_credential_free():
 
     assert first == second
     validate_provisioning_sql(first, "a1_armsoft_reader", contract)
-    assert first.count("GRANT SELECT ON OBJECT::") == 17
+    assert first.count("GRANT SELECT ON OBJECT::") == 18
     assert first.count("REVOKE SELECT, INSERT, UPDATE, DELETE, ALTER, CONTROL ON OBJECT::") == 84
     assert "CREATE LOGIN" not in first
     assert "CREATE USER" not in first

@@ -9,192 +9,192 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: base_territory\n"
-"X-A1-Source-POT-SHA256: bc66a3a1b8782ef4f2bdbc413cb64f408f8a0833c2cfe8b7ec9a218f79ace75b\n"
+"X-A1-Source-POT-SHA256: 604fd9dfeaeefefed2fef891842cdf94473cb5dfd499f27996a34e7370da57ad\n"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_territory__branch_id model_terms:ir.ui.view,arch_db:base_territory.res_branch_form_view
 msgid "Branch"
 msgstr "Մասնաճյուղ"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_branch__partner_id
 msgid "Branch Manager"
 msgstr "Մասնաճյուղի մենեջեր"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base_territory.action_res_branch model:ir.ui.menu,name:base_territory.menu_res_branch
 msgid "Branches"
 msgstr "Մասնաճյուղեր"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-global-exact:odoo-native-hy-export
+#. A1 provenance: reference-module-exact:odoo-native-hy-export
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:base_territory.selection__res_territory__type__country
 msgid "Country"
 msgstr "Երկիր"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_territory__country_ids
 msgid "Country Names"
 msgstr "Երկրների անվանումներ"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_branch__create_uid model:ir.model.fields,field_description:base_territory.field_res_district__create_uid model:ir.model.fields,field_description:base_territory.field_res_region__create_uid model:ir.model.fields,field_description:base_territory.field_res_territory__create_uid
 msgid "Created by"
 msgstr "Ստեղծող"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_branch__create_date model:ir.model.fields,field_description:base_territory.field_res_district__create_date model:ir.model.fields,field_description:base_territory.field_res_region__create_date model:ir.model.fields,field_description:base_territory.field_res_territory__create_date
 msgid "Created on"
 msgstr "Ստեղծման ամսաթիվ"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:base_territory.res_territory_form_view
 msgid "Definition"
 msgstr "Սահմանում"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_branch__description model:ir.model.fields,field_description:base_territory.field_res_district__description model:ir.model.fields,field_description:base_territory.field_res_region__description model:ir.model.fields,field_description:base_territory.field_res_territory__description
 msgid "Description"
 msgstr "Նկարագրություն"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_branch__display_name model:ir.model.fields,field_description:base_territory.field_res_district__display_name model:ir.model.fields,field_description:base_territory.field_res_region__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:base_territory.model_res_district model:ir.model.fields,field_description:base_territory.field_res_branch__district_id model:ir.model.fields,field_description:base_territory.field_res_territory__district_id model_terms:ir.ui.view,arch_db:base_territory.res_district_form_view
 msgid "District"
 msgstr "Շրջան"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_district__partner_id
 msgid "District Manager"
 msgstr "Շրջանի մենեջեր"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base_territory.action_res_district model:ir.ui.menu,name:base_territory.menu_res_district
 msgid "Districts"
 msgstr "Շրջաններ"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_branch__id model:ir.model.fields,field_description:base_territory.field_res_district__id model:ir.model.fields,field_description:base_territory.field_res_region__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_branch__write_uid model:ir.model.fields,field_description:base_territory.field_res_district__write_uid model:ir.model.fields,field_description:base_territory.field_res_region__write_uid model:ir.model.fields,field_description:base_territory.field_res_territory__write_uid
 msgid "Last Updated by"
 msgstr "Վերջին թարմացնող"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_branch__write_date model:ir.model.fields,field_description:base_territory.field_res_district__write_date model:ir.model.fields,field_description:base_territory.field_res_region__write_date model:ir.model.fields,field_description:base_territory.field_res_territory__write_date
 msgid "Last Updated on"
 msgstr "Վերջին թարմացման ամսաթիվ"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_branch__name model:ir.model.fields,field_description:base_territory.field_res_district__name model:ir.model.fields,field_description:base_territory.field_res_region__name model:ir.model.fields,field_description:base_territory.field_res_territory__name
 msgid "Name"
 msgstr "Անուն"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:base_territory.model_res_region model:ir.model.fields,field_description:base_territory.field_res_district__region_id model:ir.model.fields,field_description:base_territory.field_res_territory__region_id model_terms:ir.ui.view,arch_db:base_territory.res_region_form_view
 msgid "Region"
 msgstr "Մարզ"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_region__partner_id
 msgid "Region Manager"
 msgstr "Տարածաշրջանի մենեջեր"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base_territory.action_res_region model:ir.model.fields,field_description:base_territory.field_res_country__region_ids model:ir.ui.menu,name:base_territory.menu_res_region
 msgid "Regions"
 msgstr "Տարածաշրջաններ"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:base_territory.selection__res_territory__type__state
 msgid "State"
 msgstr "Կարգավիճակ"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base_territory.action_res_territory model:ir.ui.menu,name:base_territory.menu_res_territory
 msgid "Territories"
 msgstr "Տարածաշրջաններ"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_country__territory_id model_terms:ir.ui.view,arch_db:base_territory.res_territory_form_view
 msgid "Territory"
 msgstr "Տարածք"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_territory__type
 msgid "Type"
 msgstr "Տեսակ"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:base_territory.field_res_territory__zip_codes
 msgid "ZIP Codes"
 msgstr "Փոստային ինդեքսներ"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:base_territory.selection__res_territory__type__zip
 msgid "Zip"
 msgstr "Հետհայց"
 
 #. module: base_territory
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:base_territory.model_res_branch
 msgid "branch"

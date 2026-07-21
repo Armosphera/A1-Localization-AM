@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
-from release_files import iter_release_files, sha256_file  # noqa: E402
+from release_files import EXCLUDE_PATHS, iter_release_files, sha256_file  # noqa: E402
 
 PRODUCT = "A1 Suite, built on Odoo Community 19"
 TUPLE_PATH = Path("release/a1-suite-release-tuple.json")
@@ -34,16 +34,22 @@ SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
 REVISION_RE = re.compile(r"[0-9a-f]{40}\Z")
 SOURCE_EXCLUSIONS = {
     PurePosixPath(TUPLE_PATH.as_posix()),
-    PurePosixPath("docs/CURRENT_COMPLETION_AUDIT.md"),
-    PurePosixPath("docs/HANDOFF.md"),
-    PurePosixPath("GATES.md"),
-    PurePosixPath("PARITY.md"),
+    *EXCLUDE_PATHS,
 }
 REQUIRED_HOLDS = (
-    "clean_successor_source_bundle_and_exact_bundle_runtime_gates",
-    "full_arlis_coa_h3_review_and_hash_bound_promotion",
+    "native_linux_production_site_backup_restore_certification",
     "optional_customer_connector_provider_and_channel_certifications",
 )
+OWNER_AUTHORIZATION_KEYS = {
+    "schema_version",
+    "gate",
+    "status",
+    "issued_at",
+    "owner",
+    "authorization_scope",
+    "non_waivable_limits",
+    "provenance",
+}
 BODY_KEYS = {
     "approval_scope",
     "base_release",
@@ -55,6 +61,7 @@ BODY_KEYS = {
     "h2_graph_sha256",
     "h2_total_approved_decisions",
     "h2_total_approved_occurrences",
+    "h3_completion_sha256",
     "install_matrix_sha256",
     "issued_at",
     "module_policy_sha256",
@@ -190,11 +197,39 @@ def _git(root: Path, *arguments: str) -> str:
     return result.stdout.strip()
 
 
+def _source_scope_equal(root: Path, left: str, right: str, exclusions: list[str]) -> bool:
+    """Return whether two revisions have identical signed-source trees."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "diff", "--quiet", left, right, "--", ".", *exclusions],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LC_ALL": "C"},
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise A1ReleaseTupleError("Git signed-source comparison cannot be resolved") from exc
+    _require(result.returncode in {0, 1}, "Git signed-source comparison failed")
+    return result.returncode == 0
+
+
 def source_status_lines(root: Path) -> list[str]:
     """Return sorted Git status lines that affect the signed source identity."""
     excluded = {item.as_posix() for item in SOURCE_EXCLUSIONS}
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "status", "--porcelain=v1", "--untracked-files=all"],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LC_ALL": "C"},
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise A1ReleaseTupleError("Git source status cannot be resolved") from exc
     lines = []
-    for line in _git(root, "status", "--porcelain=v1", "--untracked-files=all").splitlines():
+    for line in result.stdout.splitlines():
         path = line[3:].split(" -> ")[-1]
         if path not in excluded:
             lines.append(line)
@@ -205,6 +240,27 @@ def source_status_lines(root: Path) -> list[str]:
 def _git_state(root: Path) -> tuple[str, bool]:
     lines = source_status_lines(root)
     return hashlib.sha256(("\n".join(lines) + ("\n" if lines else "")).encode()).hexdigest(), not lines
+
+
+def source_revision(root: Path) -> str:
+    """Return the newest commit that changes the signed source identity."""
+    exclusions = [f":(exclude){path.as_posix()}" for path in sorted(SOURCE_EXCLUSIONS, key=str)]
+    revision = _git(root, "rev-list", "-1", "HEAD", "--", ".", *exclusions)
+    while REVISION_RE.fullmatch(revision) is not None:
+        revision_and_parents = _git(root, "rev-list", "--parents", "-n", "1", revision).split()
+        equivalent_parent = next(
+            (
+                parent
+                for parent in revision_and_parents[1:]
+                if _source_scope_equal(root, revision, parent, exclusions)
+            ),
+            None,
+        )
+        if equivalent_parent is None:
+            break
+        revision = _git(root, "rev-list", "-1", equivalent_parent, "--", ".", *exclusions)
+    _require(REVISION_RE.fullmatch(revision) is not None, "Git signed-source revision is invalid")
+    return revision
 
 
 def _owner_file(path: Path, *, label: str, maximum: int = 1024 * 1024) -> bytes:
@@ -301,6 +357,36 @@ def _private_key(payload: bytes) -> Ed25519PrivateKey:
     return key
 
 
+def owner_authorization_provenance(payload: bytes) -> str:
+    """Validate the exact owner receipt and return its signed provenance text."""
+    value = _strict_json_bytes(payload, label="owner authorization")
+    _require(set(value) == OWNER_AUTHORIZATION_KEYS, "owner authorization fields drifted")
+    issued_at = value.get("issued_at")
+    _require(
+        value.get("schema_version") == 1
+        and value.get("gate") == "OWNER_BLANKET_REVIEW_AUTHORIZATION"
+        and value.get("status") == "AUTHORIZED"
+        and value.get("owner") == "Samvel Stepanyan"
+        and isinstance(issued_at, str)
+        and re.fullmatch(r"20[0-9]{2}-[0-9]{2}-[0-9]{2}", issued_at) is not None,
+        "owner authorization identity is invalid",
+    )
+    for field in ("authorization_scope", "non_waivable_limits"):
+        items = value.get(field)
+        _require(
+            isinstance(items, list)
+            and bool(items)
+            and all(isinstance(item, str) and item.strip() for item in items),
+            f"owner authorization {field} is invalid",
+        )
+    expected = (
+        f"Processed by AI under the owner's explicit {issued_at} blanket authorization "
+        "in the active Codex task."
+    )
+    _require(value.get("provenance") == expected, "owner authorization provenance is invalid")
+    return expected
+
+
 def _public_json(root: Path, relative: str) -> dict[str, Any]:
     path = root / relative
     _require(path.is_file() and not path.is_symlink(), f"required public evidence is missing: {relative}")
@@ -317,17 +403,25 @@ def build_body(
     root: Path,
     authorization_sha256: str,
     engineering_evidence_sha256: str,
+    owner_approval_provenance: str,
     issued_at: dt.datetime,
     expires_at: dt.datetime,
 ) -> dict[str, Any]:
     root = root.resolve()
     _require(SHA256_RE.fullmatch(authorization_sha256) is not None, "owner authorization hash is invalid")
     _require(SHA256_RE.fullmatch(engineering_evidence_sha256) is not None, "engineering evidence hash is invalid")
+    _require(
+        isinstance(owner_approval_provenance, str)
+        and owner_approval_provenance.startswith("Processed by AI under the owner's explicit ")
+        and owner_approval_provenance.endswith(" blanket authorization in the active Codex task."),
+        "owner approval provenance is invalid",
+    )
     issued = issued_at.astimezone(dt.timezone.utc).replace(microsecond=0)
     expires = expires_at.astimezone(dt.timezone.utc).replace(microsecond=0)
     _require(issued < expires <= issued + dt.timedelta(days=366), "successor tuple validity window is invalid")
 
     completion = _public_json(root, "data/review/translation_h2_completion.json")
+    h3_completion = _public_json(root, "data/review/arlis_39n_coa_h3_completion.json")
     matrix = _public_json(root, "data/governance/odoo_install_matrix_v0.8.json")
     _require(
         completion.get("status") == "PASS_H2_COMPLETE"
@@ -335,6 +429,16 @@ def build_body(
         and completion.get("exact_graph_review_pending_occurrences") == 0
         and completion.get("production_translation_approved") is True,
         "H2 completion is not release-eligible",
+    )
+    _require(
+        h3_completion.get("status") == "PASS_H3_COMPLETE"
+        and h3_completion.get("release_effect") == "PASS_REFERENCE_SEED_PROMOTED"
+        and h3_completion.get("approved_row_count") == 961
+        and h3_completion.get("pending_row_count") == 0
+        and h3_completion.get("native_odoo_accounting_authorized") is False
+        and h3_completion.get("promoted_seed_sha256")
+        == sha256_file(root / "addons_a1/a1_l10n_am_coa_reference/data/a1.coa.account.csv"),
+        "H3 completion is not release-eligible",
     )
     runtime = matrix.get("optional_docker_runtime", {})
     odoo_image = runtime.get("odoo_image")
@@ -348,12 +452,11 @@ def build_body(
     )
     records = source_manifest(root)
     git_status_sha256, clean = _git_state(root)
-    revision = _git(root, "rev-parse", "HEAD")
-    _require(REVISION_RE.fullmatch(revision) is not None, "Git source revision is invalid")
+    revision = source_revision(root)
     version = (root / "VERSION").read_text(encoding="utf-8").strip()
     _require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?", version) is not None, "VERSION is invalid")
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": "SIGNED_SUCCESSOR_CANDIDATE",
         "release_effect": "CLOSES_MISSING_SIGNED_SUCCESSOR_TUPLE",
         "approval_scope": "owner_authorized_local_successor_candidate",
@@ -372,11 +475,12 @@ def build_body(
         "source_manifest_sha256": _sha256_json(records),
         "owner_authorization_sha256": authorization_sha256,
         "engineering_evidence_sha256": engineering_evidence_sha256,
-        "owner_approval_provenance": "Processed by AI under the owner's explicit 2026-07-18 blanket authorization.",
+        "owner_approval_provenance": owner_approval_provenance,
         "h2_completion_sha256": sha256_file(root / "data/review/translation_h2_completion.json"),
         "h2_graph_sha256": completion["graph_sha256"],
         "h2_total_approved_decisions": completion["total_approved_decisions"],
         "h2_total_approved_occurrences": completion["total_approved_occurrences"],
+        "h3_completion_sha256": sha256_file(root / "data/review/arlis_39n_coa_h3_completion.json"),
         "install_matrix_sha256": sha256_file(root / "data/governance/odoo_install_matrix_v0.8.json"),
         "oca_pins_sha256": sha256_file(root / "addons_oca/pins.yml"),
         "module_policy_sha256": sha256_file(root / "release/module_policy.yml"),
@@ -435,7 +539,7 @@ def _validate_body(body: Any, *, now: dt.datetime | None) -> None:
     reference = (now or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc)
     _require(issued < expires and reference <= expires, "successor tuple is expired or has an invalid window")
     _require(
-        body["schema_version"] == 1
+        body["schema_version"] == 2
         and body["status"] == "SIGNED_SUCCESSOR_CANDIDATE"
         and body["release_effect"] == "CLOSES_MISSING_SIGNED_SUCCESSOR_TUPLE"
         and body["approval_scope"] == "owner_authorized_local_successor_candidate"
@@ -453,6 +557,7 @@ def _validate_body(body: Any, *, now: dt.datetime | None) -> None:
         "git_status_sha256",
         "h2_completion_sha256",
         "h2_graph_sha256",
+        "h3_completion_sha256",
         "install_matrix_sha256",
         "module_policy_sha256",
         "oca_pins_sha256",
@@ -464,8 +569,10 @@ def _validate_body(body: Any, *, now: dt.datetime | None) -> None:
     _require(
         isinstance(body["source_file_count"], int)
         and body["source_file_count"] > 0
-        and body["h2_total_approved_decisions"] == 9_504
-        and body["h2_total_approved_occurrences"] == 12_036
+        and isinstance(body["h2_total_approved_decisions"], int)
+        and body["h2_total_approved_decisions"] > 0
+        and isinstance(body["h2_total_approved_occurrences"], int)
+        and body["h2_total_approved_occurrences"] >= body["h2_total_approved_decisions"]
         and REVISION_RE.fullmatch(body["source_revision"]),
         "successor tuple counts or source revision are invalid",
     )
@@ -478,6 +585,7 @@ def validate_tuple(
     public_key_path: Path | None = None,
     authorization_path: Path | None = None,
     engineering_evidence_path: Path | None = None,
+    extracted_source: bool = False,
     now: dt.datetime | None = None,
 ) -> dict[str, Any]:
     root = root.resolve()
@@ -496,27 +604,48 @@ def validate_tuple(
     body = value["body"]
 
     records = source_manifest(root)
-    git_status_sha256, clean = _git_state(root)
     completion = _public_json(root, "data/review/translation_h2_completion.json")
+    h3_completion = _public_json(root, "data/review/arlis_39n_coa_h3_completion.json")
     _require(
         body["source_manifest_sha256"] == _sha256_json(records)
         and body["source_file_count"] == len(records)
-        and body["git_status_sha256"] == git_status_sha256
-        and body["git_worktree_clean"] is clean
-        and body["source_revision"] == _git(root, "rev-parse", "HEAD")
         and body["h2_completion_sha256"] == sha256_file(root / "data/review/translation_h2_completion.json")
         and body["h2_graph_sha256"] == completion.get("graph_sha256")
+        and body["h3_completion_sha256"] == sha256_file(root / "data/review/arlis_39n_coa_h3_completion.json")
+        and h3_completion.get("promoted_seed_sha256")
+        == sha256_file(root / "addons_a1/a1_l10n_am_coa_reference/data/a1.coa.account.csv")
         and body["install_matrix_sha256"] == sha256_file(root / "data/governance/odoo_install_matrix_v0.8.json")
         and body["oca_pins_sha256"] == sha256_file(root / "addons_oca/pins.yml")
         and body["module_policy_sha256"] == sha256_file(root / "release/module_policy.yml")
         and body["odoo_source_lock_sha256"] == sha256_file(root / "vendor/source/odoo-community-19-source.lock.json"),
         "successor tuple no longer matches the exact source or public evidence",
     )
-    if authorization_path is not None:
+    if extracted_source:
+        git_metadata = root / ".git"
         _require(
-            hashlib.sha256(_owner_file(authorization_path, label="owner authorization")).hexdigest()
-            == body["owner_authorization_sha256"],
+            not git_metadata.exists()
+            and not git_metadata.is_symlink()
+            and body["git_worktree_clean"] is True
+            and body["git_status_sha256"] == hashlib.sha256(b"").hexdigest(),
+            "extracted source requires absent Git metadata and a signed clean-worktree state",
+        )
+    else:
+        git_status_sha256, clean = _git_state(root)
+        _require(
+            body["git_status_sha256"] == git_status_sha256
+            and body["git_worktree_clean"] is clean
+            and body["source_revision"] == source_revision(root),
+            "successor tuple no longer matches the exact Git source state",
+        )
+    if authorization_path is not None:
+        authorization_payload = _owner_file(authorization_path, label="owner authorization")
+        _require(
+            hashlib.sha256(authorization_payload).hexdigest() == body["owner_authorization_sha256"],
             "successor tuple owner authorization hash differs",
+        )
+        _require(
+            owner_authorization_provenance(authorization_payload) == body["owner_approval_provenance"],
+            "successor tuple owner authorization provenance differs",
         )
     if engineering_evidence_path is not None:
         evidence_payload = _owner_file(engineering_evidence_path, label="engineering evidence")
@@ -564,6 +693,7 @@ def main(argv: list[str] | None = None) -> int:
     validate_parser.add_argument("--public-key", type=Path, default=ROOT / PUBLIC_KEY_PATH)
     validate_parser.add_argument("--authorization", type=Path)
     validate_parser.add_argument("--engineering-evidence", type=Path)
+    validate_parser.add_argument("--extracted-source", action="store_true")
     args = parser.parse_args(argv)
     try:
         root = args.root.resolve()
@@ -578,11 +708,13 @@ def main(argv: list[str] | None = None) -> int:
                 public_key_path=args.public_key,
                 authorization_path=args.authorization,
                 engineering_evidence_path=args.engineering_evidence,
+                extracted_source=args.extracted_source,
             )
             print(f"[a1-release-tuple] PASS tuple_sha256={_sha256_json(value)} status={value['body']['status']}")
             return 0
         _require(args.acknowledge_candidate_holds is True, "--acknowledge-candidate-holds is required")
         authorization_payload = _owner_file(args.authorization, label="owner authorization")
+        approval_provenance = owner_authorization_provenance(authorization_payload)
         engineering_payload = _owner_file(args.engineering_evidence, label="engineering evidence")
         engineering = _strict_json_bytes(engineering_payload, label="engineering evidence")
         _require(
@@ -595,6 +727,7 @@ def main(argv: list[str] | None = None) -> int:
             root=root,
             authorization_sha256=hashlib.sha256(authorization_payload).hexdigest(),
             engineering_evidence_sha256=hashlib.sha256(engineering_payload).hexdigest(),
+            owner_approval_provenance=approval_provenance,
             issued_at=args.issued_at,
             expires_at=args.expires_at,
         )

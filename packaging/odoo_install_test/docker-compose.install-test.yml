@@ -46,3 +46,4 @@ volumes:
 networks:
   a1_odoo_install_net:
     driver: bridge
+    internal: true

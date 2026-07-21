@@ -35,12 +35,14 @@ numbers, and mixed-language audio before customer activation.
 
 ## Routing Contract
 
-- `hy` and `auto` hints try the Armenian primary first.
+- Only an explicit `hy` hint tries the Armenian primary first.
 - A primary process failure, timeout, invalid JSON, missing confidence,
   unsupported language/script, low confidence, or failed Armenian-letter ratio
   advances once to full Whisper large-v3.
-- Explicit `ru` or `en` hints route directly to full Whisper large-v3 because
-  an Armenian-only checkpoint cannot reliably detect those languages.
+- `auto`, `ru`, `ar`, and `en` route directly to full Whisper large-v3 because
+  an Armenian-only checkpoint can force Armenian-looking output for speech in
+  another language. Automatic language detection belongs to the multilingual
+  fallback.
 - The fallback is never an online provider. A1 remains functional with all
   language models and external networks disabled.
 
@@ -56,15 +58,38 @@ because its version is newer.
 
 Production remains fail-closed until all of these exist:
 
-1. Native `linux/amd64` binary and model-tuple evidence.
-2. Native `linux/arm64` binary and model-tuple evidence.
-3. A versioned A1 Armenian business-audio corpus with consent and retention
+1. Native `linux/amd64` and `linux/arm64` binary/model-tuple evidence. Both
+   exact tuples passed the non-promoting model-load candidate gate on
+   2026-07-18; their value-free receipt hashes are bound in
+   `release/voice_stt_development.yml`.
+2. A versioned A1 Armenian business-audio corpus with consent and retention
    rules, including domain terms, names, dates, quantities, money, and mixed
    Armenian/Russian/English samples.
-4. Reproducible WER, CER, numeric-accuracy, language-routing, silence,
+3. Reproducible WER, CER, numeric-accuracy, language-routing, silence,
    hallucination, latency, and memory results with acceptance thresholds.
-5. An owner-controlled deployment approval and disabled-by-default OpenClaw
+4. An owner-controlled deployment approval and disabled-by-default OpenClaw
    profile promoted through the release process.
+
+The checksummed public benchmark contract is
+`data/governance/armenian_voice_stt_benchmark_v1.json`. It binds the exact
+CC-BY-4.0 FLEURS `hy_am` development split for reproducible cross-domain
+read-speech comparison. Passing it cannot replace the consented A1 business
+corpus, native Linux matrix, or owner approval.
+
+The dual-architecture result proves runtime compatibility only. The amd64
+receipt was produced under QEMU and is explicitly not latency evidence. These
+receipts do not override the current public benchmark HOLD, satisfy Armenian
+business-language quality, or authorize a customer deployment.
+
+## Continuous Tool Review
+
+The local Codex automation `a1-armenian-ai-model-watch` runs every Monday at
+10:00 Asia/Yerevan. It reviews current Armenian STT, TTS, LLM, embedding, OCR,
+and translation-QA candidates from primary sources against exact licensing,
+commercial redistribution, privacy, quality, and hardware evidence. It may
+recommend a candidate but cannot download weights, alter locks, activate a
+provider, or promote a release graph. Every adoption still requires a separate
+checksummed tuple and the applicable A1 benchmark and review gates.
 
 ## Upstream References
 

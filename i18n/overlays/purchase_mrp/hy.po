@@ -9,31 +9,31 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: purchase_mrp\n"
-"X-A1-Source-POT-SHA256: 1f8bc3e0a9b46a3f6bd9ed6d244b30497754eeb5a24fe478433df577fa218f34\n"
+"X-A1-Source-POT-SHA256: 5e953789fd9e1fb7394036ad7da1718f5552e5a2caebcd803a4072325ef72514\n"
 
 #. module: purchase_mrp
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:purchase_mrp.purchase_order_form_mrp
 msgid "<span class=\"o_stat_text\">Manufacturing</span>"
 msgstr "<span class=\"o_stat_text\">Արտադրություն</span>"
 
 #. module: purchase_mrp
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:purchase_mrp.mrp_production_form_view_purchase
 msgid "<span class=\"o_stat_text\">Purchases</span>"
 msgstr "<span class=\"o_stat_text\">Գնումներ</span>"
 
 #. module: purchase_mrp
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:purchase_mrp.model_report_mrp_report_bom_structure
 msgid "BOM Overview Report"
 msgstr "Բաղադրատոմսերի համառոտագիր հաշվետվություն"
 
 #. module: purchase_mrp
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:purchase_mrp.model_mrp_bom_line
 msgid "Bill of Material Line"
@@ -41,49 +41,49 @@ msgstr "Նյութերի ցանկի տող"
 
 #. module: purchase_mrp
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/purchase_mrp/models/mrp_bom.py:0
 msgid "Components cost share have to be positive or equals to zero."
 msgstr "Բաղադրիչների ծախսերի բաժինը պետք է լինի դրական կամ հավասար զրոյի:"
 
 #. module: purchase_mrp
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:purchase_mrp.field_mrp_bom_line__cost_share
 msgid "Cost Share (%)"
 msgstr "Ծախսերի բաժին (%)"
 
 #. module: purchase_mrp
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:purchase_mrp.field_purchase_order__mrp_production_count
 msgid "Count of MO Source"
 msgstr "Աղբյուր արտադրական հրամանների (MO) քանակը"
 
 #. module: purchase_mrp
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:purchase_mrp.field_mrp_production__purchase_order_count
 msgid "Count of generated PO"
 msgstr "Ստեղծված գնման պատվերների (PO) քանակը"
 
 #. module: purchase_mrp
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:rc1-exact-reference
+#. A1 provenance: reference-module-exact:rc1-exact-reference
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:purchase_mrp.field_mrp_bom_line__display_name model:ir.model.fields,field_description:purchase_mrp.field_report_mrp_report_bom_structure__display_name model:ir.model.fields,field_description:purchase_mrp.field_report_mrp_report_mo_overview__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: purchase_mrp
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:rc1-exact-reference
+#. A1 provenance: reference-module-exact:rc1-exact-reference
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:purchase_mrp.field_mrp_bom_line__id model:ir.model.fields,field_description:purchase_mrp.field_report_mrp_report_bom_structure__id model:ir.model.fields,field_description:purchase_mrp.field_report_mrp_report_mo_overview__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: purchase_mrp
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:purchase_mrp.model_report_mrp_report_mo_overview
 msgid "MO Overview Report"
@@ -91,7 +91,7 @@ msgstr "ԱՊ Ամփոփման հաշվետվություն"
 
 #. module: purchase_mrp
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/purchase_mrp/models/purchase.py:0
 msgid "Manufacturing Source of %s"
@@ -99,7 +99,7 @@ msgstr "%s արտադրության աղբյուրը"
 
 #. module: purchase_mrp
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/purchase_mrp/models/stock_move.py:0
 msgid "Odoo is not able to generate the anglo saxon entries. The total valuation of %s is zero."
@@ -107,14 +107,14 @@ msgstr "Odoo-ն չի կարողանում ստեղծել անգլոսաքսոն�
 
 #. module: purchase_mrp
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/purchase_mrp/models/mrp_production.py:0
 msgid "Purchase Order generated from %s"
 msgstr "Գնման պատվերը ստեղծվել է %s-ից"
 
 #. module: purchase_mrp
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:purchase_mrp.field_mrp_bom_line__cost_share
 msgid "The percentage of the component repartition cost when purchasing a kit.The total of all components' cost have to be equal to 100."
@@ -122,7 +122,7 @@ msgstr "Բաղադրիչների վերաբաշխման տոկոսային ծա�
 
 #. module: purchase_mrp
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/purchase_mrp/models/mrp_bom.py:0
 msgid "The total cost share for a BoM's component have to be 100"

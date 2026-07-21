@@ -19,12 +19,16 @@ def test_generate_and_validate_sbom(tmp_path):
     assert data['components']
     names = {c['name'] for c in data['components']}
     assert 'openpyxl' in names
+    assert 'cffi' in names
+    assert 'pycparser' in names
     assert 'openupgradelib' in names
     assert 'python-barcode' in names
     assert 'Odoo Community' in names
     assert 'whisper.cpp runtime' in names
     assert 'A1 Voice STT: primary' in names
     assert 'A1 Voice STT: fallback' in names
+    assert 'A1 Voice TTS candidate: piper-gor-v3-evaluation' in names
+    assert 'piper-tts' in names
     assert 'A1 password blocklist: SecLists 10k' in names
     assert {
         'OCA: auditlog',
@@ -86,6 +90,20 @@ def test_generate_and_validate_sbom(tmp_path):
     assert barcode_properties['a1:source_archive'].endswith(
         'python_barcode-0.16.1.tar.gz'
     )
+    cffi = next(c for c in data['components'] if c['name'] == 'cffi')
+    cffi_properties = {item['name']: item['value'] for item in cffi['properties']}
+    assert cffi['version'] == '2.1.0'
+    assert cffi['licenses'] == [{'license': {'id': 'MIT-0'}}]
+    assert cffi_properties['a1:distribution_state'] == 'hash_locked_container_dependency'
+    assert cffi_properties['a1:required_by'] == 'a1_whatsapp_bridge_linux_cert'
+    pycparser = next(c for c in data['components'] if c['name'] == 'pycparser')
+    assert pycparser['version'] == '3.0'
+    assert pycparser['licenses'] == [{'license': {'id': 'BSD-3-Clause'}}]
+    cryptography = next(c for c in data['components'] if c['name'] == 'cryptography')
+    cryptography_properties = {
+        item['name']: item['value'] for item in cryptography['properties']
+    }
+    assert cryptography_properties['a1:required_by'] == 'a1_whatsapp_bridge_linux_cert'
     odoo = next(c for c in data['components'] if c['name'] == 'Odoo Community')
     odoo_properties = {item['name']: item['value'] for item in odoo['properties']}
     assert odoo['version'] == '19.0.20260630'
@@ -103,6 +121,20 @@ def test_generate_and_validate_sbom(tmp_path):
     assert voice_properties['a1:runtime_sha256'] == (
         '381e511b099560f3eeb0c988ad4658a7fe0d169fb78421ec381b2043fb01c793'
     )
+    piper = next(c for c in data['components'] if c['name'] == 'piper-tts')
+    piper_properties = {item['name']: item['value'] for item in piper['properties']}
+    assert piper['version'] == '1.5.0'
+    assert piper['licenses'] == [{'license': {'id': 'GPL-3.0-or-later'}}]
+    assert piper_properties['a1:required_by'] == 'a1_voice_tts_local_evaluator'
+    tts_model = next(
+        c for c in data['components']
+        if c['name'] == 'A1 Voice TTS candidate: piper-gor-v3-evaluation'
+    )
+    tts_properties = {item['name']: item['value'] for item in tts_model['properties']}
+    assert tts_model['licenses'] == [{'license': {'id': 'GPL-2.0'}}]
+    assert tts_properties['a1:model_sha256'] == (
+        '1c91fc33fecbbfc6b7921f9d11fd7487a859053a3a1987147f5c361155b89e7c'
+    )
     p = run('scripts/validate_sbom.py', str(out))
     assert p.returncode == 0, p.stdout
 
@@ -115,6 +147,27 @@ def test_license_policy_validator():
 def test_ci_workflow_validator():
     p = run('scripts/validate_ci_workflows.py', '.github/workflows/ci.yml')
     assert p.returncode == 0, p.stdout
+
+
+def test_ci_workflow_validator_rejects_shallow_signed_source_checkout(tmp_path):
+    workflow = Path('.github/workflows/ci.yml').read_text(encoding='utf-8')
+    full_checkout = (
+        '      - uses: actions/checkout@v4\n'
+        '        with:\n'
+        '          # Release identity compares the PR merge commit with its parents.\n'
+        '          fetch-depth: 0\n'
+    )
+    assert full_checkout in workflow
+    shallow_workflow = tmp_path / 'ci.yml'
+    shallow_workflow.write_text(
+        workflow.replace(full_checkout, '      - uses: actions/checkout@v4\n'),
+        encoding='utf-8',
+    )
+
+    p = run('scripts/validate_ci_workflows.py', str(shallow_workflow))
+
+    assert p.returncode == 1
+    assert 'full history for signed-source merge identity' in p.stdout
 
 
 def test_release_evidence_generator(tmp_path):

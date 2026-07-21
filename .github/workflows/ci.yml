@@ -12,6 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Release identity compares the PR merge commit with its parents.
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -35,6 +38,8 @@ jobs:
           make odoo-source-validate
       - name: Offline validation suite
         run: bash scripts/test.sh
+      - name: Provider-off bank Linux harness
+        run: make bank-linux-validate
       - name: Locked MCP tests and builds
         run: |
           for service in mcp/a1-legal-rag-mcp mcp/a1-legacy-erp-mcp; do

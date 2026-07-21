@@ -1,7 +1,7 @@
 # Independently versioned post-v1.0.0 development lock. This file does not
 # rewrite the signed v1.0.0 tag, images, or owner decision.
 schema_version: 1
-recorded: "2026-07-17"
+recorded: "2026-07-21"
 release_boundary:
   base_tag: v1.0.0
   base_graph_changed: false
@@ -11,13 +11,13 @@ release_boundary:
 
 connector:
   name: a1_armsoft_mirror
-  version: 0.1.0
+  version: 0.6.0
   license: LGPL-3.0-only
   status: optional_development
   source_family: armsoft-accountant-onprem-source-mirror
   contract: connectors/a1_armsoft_mirror/contract_lock.json
-  contract_sha256: 2d46e66021fd52e53b6b0a1d4b0fd0525ca2c1210924944507168fd6f244ef6a
-  imported_tables: 17
+  contract_sha256: 4c265f3d326af91ef327ef7821a86d49cb6c1053c35a2dd3de4aa9f54e9aebe6
+  imported_tables: 18
   known_table_dispositions: 84
   source_access: approved_read_only_only
   armsoft_writes: false
@@ -54,15 +54,49 @@ connector:
     inbox_model_independent: true
     inbox_projection_created: false
     online_mapping_contract: connectors/a1_armsoft_mirror/online_mapping_lock.json
-    online_mapping_contract_sha256: 73b832da28fd15cfcad2c0c44ef1112ae5780cdf019ca8199f8f05ed63518245
+    online_mapping_contract_sha256: e5180a0b5b6ac9b13cd7eadcfb3795ef057dc6dd1c5e5c38f788a01c4144ccb1
     verified_staging_runtime: a1_armsoft_mirror.VerifiedApiInboxStager
     verified_raw_reconstruction: true
     source_neutral_staging_present: true
     staged_dataset_count: 5
     analytics_only_dataset_count: 4
     quarantined_dataset_count: 4
-    online_target_table_inventory_count: 17
+    online_target_table_inventory_count: 18
     cross_dataset_reference_controls: true
+    application_staging_runtime: a1_armsoft_mirror.OnlineApplicationRepository
+    application_staging_schema_version: 1
+    application_staging_append_only: true
+    application_staging_idempotent: true
+    application_staging_complete_dataset_inventory: true
+    application_staging_complete_target_inventory: true
+    application_staging_queue_runtime: a1_armsoft_mirror.OnlineApplicationQueueRepository
+    application_staging_queue_schema_version: 1
+    application_staging_pipeline_runtime: a1_armsoft_mirror.OnlineApplicationPipelineRunner
+    application_staging_scheduler_wired: true
+    application_staging_exact_acquisition_request_binding: true
+    application_staging_signed_inbox_reverification: true
+    application_staging_idempotent_crash_recovery: true
+    application_staging_worker_network_disabled: true
+    application_staging_worker_secret_free: true
+    application_staging_financial_reconciliation_eligible: false
+    application_staging_publication_eligible: false
+    document_detail_contract: connectors/a1_armsoft_mirror/online_document_detail_lock.json
+    document_detail_contract_sha256: f2c3a5812116d1eb1f1a350acf298ac9d714d949640427eee917a3e58e438fe6
+    document_detail_operation_count: 8
+    document_detail_exact_line_operation_count: 6
+    document_detail_quarantined_operation_count: 1
+    document_detail_header_only_operation_count: 1
+    document_detail_runtime: a1_armsoft_mirror.AccountantDocumentDetailClient
+    document_detail_verified_stager: a1_armsoft_mirror.VerifiedDocumentDetailStager
+    document_detail_signed_raw_evidence: true
+    document_type_mapping_customer_profile_bound: true
+    document_detail_mirror_projection_present: false
+    document_detail_journal_linkage_certified: false
+    hybrid_reconciliation_contract: connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json
+    hybrid_reconciliation_contract_sha256: f1df4e9168fb0a9df0a89a36c8d5968845704a7ff53278888c23077b5e5d0ae3
+    exact_hybrid_route_count: 3
+    exact_hybrid_document_linkage_candidate_present: true
+    exact_hybrid_transaction_multiset_control_present: true
     financial_reconciliation_present: false
     orchestration_runtime: a1_armsoft_mirror.OnlineSyncRunner
     acquisition_state_repository_present: true
@@ -70,10 +104,17 @@ connector:
     acquisition_overlap_and_periodic_full_refresh: true
     bounded_retry_and_lease_fencing: true
     scheduler_present: true
-    scheduler_runtime: a1_armsoft_mirror.enqueue_daily_online_from_env
+    scheduler_runtime: a1_armsoft_mirror.enqueue_daily_online_pipeline_from_env
     scheduler_enabled_by_default: false
     scheduler_activation_marker_required: true
-    scheduler_acquisition_only: true
+    scheduler_signed_activation_required: true
+    scheduler_activation_runtime: a1_armsoft_mirror.online_activation
+    scheduler_activation_receipt_scope: signed_inbox_acquisition_and_nonpublishing_application_staging
+    scheduler_activation_cli: scripts/armsoft_online_activation.py
+    scheduler_activation_binds_inbox_public_key: true
+    scheduler_activation_verifies_immutable_inbox: true
+    packaged_execstartpre_validation: true
+    scheduler_acquisition_and_nonpublishing_staging_only: true
     scheduler_secret_free_enqueue: true
     scheduler_worker_secret_isolated: true
     production_cursor_repository_present: false
@@ -81,11 +122,25 @@ connector:
     live_customer_tested: false
     cursor_repository_present: false
     mirror_projection_present: false
+    production_readiness_report_present: true
+    production_activation_supported: false
   hybrid_candidate:
-    runtime: a1_armsoft_mirror.compare_hybrid_controls
+    runtime: a1_armsoft_mirror.reconcile_hybrid_document
+    transaction_control_runtime: a1_armsoft_mirror.reconcile_hybrid_transaction_controls
+    contract: connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json
+    contract_sha256: f1df4e9168fb0a9df0a89a36c8d5968845704a7ff53278888c23077b5e5d0ae3
+    sql_journal_identity_authoritative: true
+    api_transaction_identity_claim: control_multiset_only
+    exact_document_isn_required: true
+    exact_line_identity_required: true
+    supported_exact_line_routes: [invoice, materials_movement, storage_input_order]
+    unsupported_routes_quarantined: true
+    source_lineage_required: true
+    candidate_projection_only: true
     exact_control_keys: true
     row_coalescing: false
     automatic_failover: false
+    native_odoo_accounting_writes: false
     publication_eligible: false
   sql_runtime:
     driver_package: pyodbc
@@ -101,9 +156,9 @@ connector:
     matrix: [linux/amd64, linux/arm64]
     driver: FreeTDS
     status: pass_value_free_native_linux_matrix
-    lock_sha256: 775eb1429edf80f6990879f3caf8c226b0b36ba7fa3b3ea1702a7b06c2413dd5
-    connector_tree_sha256: 0c23e5fc6474070fb29455e547e6b135963aef7b0157d214090a262d699caefb
-    matrix_receipt_sha256: ac492c8193bd2cf59be09888f1c5a5ee64581feae3286f6e2458358f63c8d3e0
+    lock_sha256: f4cfe78853b83fe84f7ce1c21301e373a97815eea18f62b473ed64cce649086f
+    connector_tree_sha256: 29ef36f30e8424e345335f50664c60fbbc6a6a10d1efb27d7b7d08f8b50c2275
+    matrix_receipt_sha256: 6706d3dfeb72733742178bd7afdb69bb3b605c40a21599c70565e3f044066a6c
     generic_value_free_matrix_evidence_present: true
     source_connection_attempted: false
     private_data_emitted: false
@@ -154,3 +209,22 @@ activation_gates:
   initial_reconciliation_control: one_time_prepublication_all_evidence_required
   boolean_only_activation_permitted: false
   all_currently_satisfied: false
+
+online_activation_gates:
+  receipt_scope: signed_inbox_acquisition_and_nonpublishing_application_staging
+  signature_algorithm: Ed25519
+  exact_customer_product_edition_version_build: required
+  licensed_online_interface: required
+  read_only_principal: required
+  production_h5: required
+  owner_only_secret_store: required
+  full_signed_inbox_baseline: required
+  native_linux_runtime: required
+  owner_activation: required
+  hybrid_independent_control: required_for_hybrid
+  exact_mapping_for_production: unresolved
+  source_to_a1_reconciliation_for_production: unresolved
+  production_cursor: absent
+  normalized_mirror_projection: absent
+  native_odoo_accounting_writes: false
+  production_publication_enabled: false

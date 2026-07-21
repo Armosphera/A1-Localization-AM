@@ -13,6 +13,21 @@
 !packaging/
 !packaging/odoo/
 !packaging/odoo/Dockerfile.translation-runtime
+!packaging/voice_tts_linux/
+!packaging/voice_tts_linux/selection.json
+!packaging/voice_tts_linux/selection.sha256
+!packaging/voice_tts_linux/voice-manifest.example.json
+!packaging/voice_tts_linux/voice-manifest.example.sha256
+!packaging/voice_tts_linux/runtime-lock.json
+!packaging/voice_tts_linux/runtime-lock.sha256
+!services/
+!services/a1_tts/
+!services/a1_tts/Dockerfile
+!services/a1_tts/requirements.lock
+!services/a1_tts/server.py
+!services/a1_voice_tts/
+!services/a1_voice_tts/a1_voice_tts/
+!services/a1_voice_tts/a1_voice_tts/**
 
 **/.git/
 **/__pycache__/

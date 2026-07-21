@@ -19,12 +19,30 @@ sources:
 
   - source_key: src_tax_customs
     source_name: State Revenue Committee tax and customs legislation
-    base_url: https://www.src.am/en
+    base_url: https://www.src.am/am
     authority: State Revenue Committee of Armenia
     jurisdiction: AM
     source_type: tax_customs
     update_policy: scheduled_with_hash_check
     priority: 1
+
+  - source_key: datalex
+    source_name: DataLex Armenian judicial information
+    base_url: https://datalex.am/
+    authority: Armenian judicial information system
+    jurisdiction: AM
+    source_type: official_case_law
+    update_policy: metadata_first_scheduled_with_hash_check
+    priority: 2
+
+  - source_key: accountant_am
+    source_name: Accountant.am professional commentary
+    base_url: https://www.accountant.am/
+    authority: Accountant.am editorial and participant content
+    jurisdiction: AM
+    source_type: secondary_professional_commentary
+    update_policy: metadata_and_link_only_until_terms_snapshot
+    priority: 3
 
   - source_key: food_safety_export
     source_name: Food Safety Inspection Body export requirements

@@ -1,0 +1,40 @@
+schema_version: 1
+service: a1_voice_tts
+status: pass_dual_arch_linux_runtime_candidate_quality_hold
+selection:
+  path: packaging/voice_tts_linux/selection.json
+  sha256: 9c22b329ebb3d2b885dff2766d2d611f23cc6e86cdb09bfc53b38231bc1fe790
+runtime_lock:
+  path: packaging/voice_tts_linux/runtime-lock.json
+  sha256: 285f91755d9945bd3b0c3d80bde0c7dea5a3ad7c35712b14013d9e3f3aa287d1
+  runtime_tree_sha256: 58b31f30fd910d034f7328f3880ec079744c89cbce216279f6b47c36f697753e
+linux_certification:
+  status: pass_dual_arch_linux_runtime_candidate
+  matrix_receipt_sha256: 67c484090ff001b221834cc892eb34cd5906faf560b9e75f0f33d002aed91dd4
+  platforms:
+    - linux/amd64
+    - linux/arm64
+  build_network_used_for_hash_pinned_dependencies: true
+  runtime_network: none
+  read_only_root: true
+  run_as_uid: 65534
+  customer_data_used: false
+  quality_certified: false
+  production_enabled: false
+listening_packet:
+  corpus_id: a1-eastern-armenian-business-tts-v1
+  item_count: 12
+  packet_sha256: c5eb67ee62163ba44f2cf598aaf29e9a814721d769da68a086810958cf85c84a
+  status: NATIVE_REVIEW_REQUIRED
+  customer_data_used: false
+  roundtrip_stt_is_promotion_evidence: false
+activation_gates:
+  exact_training_data_and_commercial_rights: pending
+  native_eastern_armenian_listening: pending
+  finance_number_and_name_pronunciation: pending
+  streaming_first_audio_latency: pending
+  customer_provider_and_privacy_controls: pending
+  exact_signed_successor_tuple: pending
+  all_currently_satisfied: false
+quality_certified: false
+production_enabled: false

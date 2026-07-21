@@ -237,7 +237,7 @@
   "online_contract_sha256": "5dd3fe14fe5e2e106c575127adfff8d6eb96e079ba1ed7f338f69fa4d7e6ff6d",
   "schema_version": 1,
   "source_family": "armsoft-accountant9-public-rest",
-  "sql_mirror_contract_sha256": "2d46e66021fd52e53b6b0a1d4b0fd0525ca2c1210924944507168fd6f244ef6a",
+  "sql_mirror_contract_sha256": "4c265f3d326af91ef327ef7821a86d49cb6c1053c35a2dd3de4aa9f54e9aebe6",
   "target_family": "a1-armsoft-source-neutral-online-staging",
   "target_tables": {
     "ACCREST": {
@@ -303,6 +303,11 @@
       ],
       "disposition": "requires-review",
       "reason": "REST received-item rows lack exact source row and typed item identities."
+    },
+    "MTINVOICELIST": {
+      "datasets": [],
+      "disposition": "excluded",
+      "reason": "Outbound invoice REST detail is governed by the separate customer-profile-gated hybrid reconciliation contract."
     },
     "MTMOVELIST": {
       "datasets": [

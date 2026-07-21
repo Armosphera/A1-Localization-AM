@@ -1,0 +1,59 @@
+{
+  "base_image": "python:3.12-slim@sha256:57cd7c3a7a273101a6485ba99423ee568157882804b1124b4dd04266317710de",
+  "candidate_id": "piper-gor-v3-evaluation",
+  "config_sha256": "955e32363a4636fa13ca6b0cf70d12ac2f2745470b026e0919cd33d5f82cb19c",
+  "dependency_licenses": {
+    "flatbuffers": {
+      "license": "Apache-2.0",
+      "version": "25.12.19"
+    },
+    "numpy": {
+      "license": "BSD-3-Clause",
+      "version": "2.5.1"
+    },
+    "onnxruntime": {
+      "license": "MIT",
+      "version": "1.27.0"
+    },
+    "packaging": {
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "version": "26.2"
+    },
+    "pathvalidate": {
+      "license": "MIT",
+      "version": "3.3.1"
+    },
+    "piper-tts": {
+      "license": "GPL-3.0-or-later",
+      "version": "1.5.0"
+    },
+    "protobuf": {
+      "license": "BSD-3-Clause",
+      "version": "7.35.1"
+    }
+  },
+  "expected_architectures": {
+    "linux/amd64": "x86_64",
+    "linux/arm64": "aarch64"
+  },
+  "manifest_sha256": "114e57e871cac17c7e23042fd4935ff46486c8cd624af94f54afe6f32dd96c8b",
+  "model_sha256": "1c91fc33fecbbfc6b7921f9d11fd7487a859053a3a1987147f5c361155b89e7c",
+  "production_enabled": false,
+  "quality_certified": false,
+  "requirements_sha256": "3fe933ad60359d6066b142c784c888fdd6d749f3396ee69f2466812f456a71e7",
+  "runtime_controls": {
+    "cap_drop": [
+      "ALL"
+    ],
+    "network": "none",
+    "no_new_privileges": true,
+    "read_only_root": true,
+    "run_as_uid": 65534,
+    "voice_mount_read_only": true
+  },
+  "runtime_tree_sha256": "58b31f30fd910d034f7328f3880ec079744c89cbce216279f6b47c36f697753e",
+  "schema_version": 1,
+  "selection_sha256": "9c22b329ebb3d2b885dff2766d2d611f23cc6e86cdb09bfc53b38231bc1fe790",
+  "service": "a1_voice_tts_linux",
+  "status": "development_candidate_quality_hold"
+}

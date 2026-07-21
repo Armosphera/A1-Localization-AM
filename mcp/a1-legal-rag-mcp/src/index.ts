@@ -8,7 +8,7 @@ import { redactObject } from './security/redaction.js';
 import { fixtureDocs, LegalStore } from './store/LegalStore.js';
 
 const config = loadConfig();
-const store = new LegalStore(fixtureDocs);
+const store = new LegalStore(config.corpusMode === 'synthetic_fixture' ? fixtureDocs : []);
 const server = new McpServer({ name: 'a1-legal-rag-mcp', version: '0.6.0' });
 
 function text(payload: unknown) {
@@ -74,11 +74,19 @@ safeTool(
 
 safeTool(
   'legal.check_export_requirements',
-  'Create an export documentation checklist from indexed sources. Fixture mode only.',
+  'Create an evaluation-only export documentation checklist from explicitly enabled synthetic fixtures.',
   { product: z.string().min(2), destinationCountry: z.string().min(2) },
   async ({ product, destinationCountry }) => {
     const exportHits = store.search(`${product} ${destinationCountry} export certificate customs food safety`).slice(0, 5);
     const citations = exportHits.map((hit) => ({ title: hit.document.title, sourceUrl: hit.document.sourceUrl, status: hit.document.status, authority: hit.document.authority }));
+    if (!citations.length) {
+      return {
+        refusal: true,
+        reason: 'No approved corpus is enabled. The static fixture is disabled by default.',
+        citations: [],
+        disclaimer: 'This is not legal advice. Check product-specific and destination-specific requirements.'
+      };
+    }
     const result = {
       product,
       destinationCountry,

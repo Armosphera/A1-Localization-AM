@@ -1214,17 +1214,24 @@ def main(argv: list[str] | None = None) -> int:
         if completion_path.is_file():
             from scripts import apply_translation_h2_receipt
 
-            if args.command != "check":
-                raise TranslationH2PacketError(
-                    "exact H2 is already complete; historical packet mutation commands are disabled"
+            completion = _strict_json(completion_path)
+            coverage = _strict_json(ROOT / "i18n/coverage.json", maximum=8 * 1024 * 1024)
+            if completion.get("graph_sha256") == coverage.get("graph_sha256"):
+                if args.command != "check":
+                    raise TranslationH2PacketError(
+                        "exact H2 is already complete; historical packet mutation commands are disabled"
+                    )
+                completion = apply_translation_h2_receipt.check(root=ROOT)
+                print(
+                    "[translation-h2] PASS status=PASS_H2_ALREADY_COMPLETE "
+                    f"decisions={completion['total_approved_decisions']} "
+                    f"occurrences={completion['total_approved_occurrences']}"
                 )
-            completion = apply_translation_h2_receipt.check(root=ROOT)
-            print(
-                "[translation-h2] PASS status=PASS_H2_ALREADY_COMPLETE "
-                f"decisions={completion['total_approved_decisions']} "
-                f"occurrences={completion['total_approved_occurrences']}"
+                return 0
+            _require(
+                isinstance(coverage.get("review_pending"), int) and coverage["review_pending"] > 0,
+                "completed H2 graph changed without a reviewable successor delta",
             )
-            return 0
         if args.command == "write-public":
             manifest = write_public_files()
             print(f"[translation-h2] WROTE decisions={manifest['decision_count']} occurrences={manifest['occurrence_count']}")

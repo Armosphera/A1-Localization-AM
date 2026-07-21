@@ -2,6 +2,220 @@
 
 ## Unreleased
 
+- Hardened the optional WhatsApp bridge 0.2.0 privacy boundary. Exact webhook
+  bodies now remain memory-only for HMAC and normalization while immutable
+  receipts preserve hashes and counts; unsupported and unregistered sender and
+  message identifiers are hash-only. Upgrades securely delete and drop the
+  legacy raw-body table, hash legacy unsupported IDs, and require a completed
+  `VACUUM`. DELETE journaling, `secure_delete`, no-sidecar checks, non-buffering
+  Nginx, no swap/core dumps, byte-level regression tests, and a new value-free
+  amd64/arm64 matrix bind the logical-overwrite guarantee without claiming
+  physical erasure from snapshots, backups, copy-on-write media, or SSDs.
+- Added Armsoft mirror connector 0.6.0 automatic acquisition-to-application
+  staging. Each daily cycle is bound to the exact acquisition request IDs for
+  every enabled dataset; a separate API-secret-free, network-disabled worker
+  waits for the complete signed set, independently reconstructs every raw page,
+  and appends one deterministic non-publishing cycle. Durable leases, stable
+  failures, profile fencing, waiting without retry consumption, and idempotent
+  recovery after a post-append crash prevent ambiguous or duplicate evidence.
+  Owner-only MCP status can expose bounded queue and cycle state. Activation
+  receipts now explicitly authorize acquisition plus non-publishing staging;
+  financial reconciliation, production projection/cursor, reporting, source
+  writes, and native Odoo accounting remain disabled.
+- Replaced the Armenian TTS sidecar's filename discovery and cross-language
+  fallback with an exact, checksum-bound Armenian runtime. The optional local
+  Piper evaluator now uses hash-only dependencies and model artifacts, a
+  deterministic finance-text normalizer, bounded provider adapters, hardened
+  non-root Linux `amd64`/`arm64` certification, and a 12-case native-listening
+  packet. Natural Eastern Armenian quality, training-data/commercial rights,
+  streaming latency, customer/provider controls, and a signed successor tuple
+  remain explicit production holds.
+- Fixed the hardened Odoo 19 on-prem launcher to override the official image's
+  pre-set `ODOO_RC` before Odoo performs its early configuration load. Both
+  initializer and server now preflight every mounted addon/vendor tree and bind
+  the owner-only tmpfs configuration instead of silently retaining the image's
+  default local database and addon paths when extraction modes are unreadable;
+  the deployment validator and regression tests fail closed on that fallback.
+- Stabilized distribution validation evidence across detached attestation
+  issuance. The bundle still runs the complete product-identity validator, but
+  omits its workspace-wide `scanned_files` diagnostic from the embedded
+  manifest so an excluded status/attestation file cannot change archive bytes.
+  A live `_production_holds` regression adds the detached attestation between
+  builds and requires byte-identical archives.
+- Detached generated status surfaces are now excluded from source distribution
+  archives as well as from the signed source identity. This removes the
+  attestation/archive hash cycle: issuing a promotion attestation may update
+  `GATES.md`, `PARITY.md`, the current completion audit, and the handoff without
+  changing the candidate archive. A byte-identity regression covers all five
+  detached paths, including the attestation itself.
+- Made signed-source selection reproducible when runtime logs exist locally.
+  Release walkers now exclude every `.log` except the tracked v0.9 parser
+  fixture, whose exact bytes are committed and explicitly unignored. This
+  prevents ignored workstation evidence from changing a successor manifest or
+  candidate archive between signing and clean-clone validation.
+- Added a detached Ed25519 promotion attestation for the exact signed successor
+  candidate. It independently validates two byte-identical distribution builds,
+  binds clean default/optional install and clone-upgrade results, host and
+  translation gates, and destructive exact-archive restore evidence, while
+  remaining outside the signed source/archive graph to avoid circular hashes.
+  The value-free sidecar cannot approve production or waive native-Linux site,
+  customer, provider, rights, security, reconciliation, or expert-review holds.
+- Added an optional exact-locked ATE-2-large semantic retrieval path to the
+  Community Armenian accounting/legal copilot. Immutable corpus-bound vectors,
+  exact document/content joins, deterministic hybrid ranking, downstream
+  authority/temporal/conflict/refusal gates, and fail-closed gateway activation
+  prevent the embedding model from generating or approving answers. The locked
+  `0.60` floor and project-native Eastern Armenian Latin normalizer pass a frozen
+  51-case protected accounting/tax development benchmark without changing its
+  labels or thresholds; arm64 passes natively and amd64 passes functionally
+  under emulation. The model snapshot, protected cases, and source bodies are
+  not bundled. Rights-cleared reviewed production sources, expert review,
+  native amd64 evidence, customer policy, and a signed provider tuple remain
+  production holds.
+- Added Armsoft mirror connector 0.5.0 outbound invoice trace coverage.
+  `MTINVOICELIST` is now an immutable, count-reconciled source table whose
+  normalized lines preserve exact `(fISN, fROWID)` identities plus material or
+  service, unit, and warehouse links. The Accountant 9 invoice REST route can
+  produce a non-publishing hybrid candidate only when the exact customer
+  profile binds its numeric document type and every source-row/value control
+  reconciles. Outbound rows never enter journal, payable, P&L,
+  received-invoice, or product-total controls. The exact 0.5.0 connector tree
+  passes the value-free native Linux `amd64`/`arm64` matrix; customer-specific
+  live reconciliation and signed activation remain required.
+- Added Armsoft mirror connector 0.4.0 exact hybrid reconciliation. Signed,
+  closed-session Accountant 9 REST evidence now binds to the same customer and
+  exact SQL document, journal, and source-row identities; document types, raw
+  page hashes, immutable lineage, line cardinality, quantities, prices, and
+  amounts fail closed. Transaction windows remain multiset controls rather
+  than guessed row links, unsupported document families stay quarantined, and
+  neither production publication nor native Odoo accounting is enabled.
+- Added Armsoft mirror connector 0.3.0 document-detail hydration for all eight
+  hash-locked Accountant 9 GET families. Customer profiles bind exact numeric
+  document types to approved routes; six line-bearing families retain the
+  vendor `rowId`, payment orders remain header-only, and unidentified memorial
+  lines stay in deterministic quarantine. Signed raw responses can be rebuilt
+  independently, arbitrary GETs and guessed routes fail closed, and no journal,
+  supplier-balance, reporting, P&L, or native Odoo accounting projection is
+  activated. The exact connector tree passes the value-free native Linux
+  `amd64`/`arm64` matrix; customer-specific linkage and reconciliation remain
+  production gates.
+- Added Armsoft mirror connector 0.2.0 signed online and hybrid acquisition
+  activation. Short-lived Ed25519 receipts now bind the exact customer source
+  profile, selection, schedule, immutable full-dataset inbox baseline, inbox
+  signing key, evidence set, connector/Linux locks, and A1 successor tuple.
+  Packaged schedulers fail closed in `ExecStartPre`; changed evidence, raw
+  pages, cursors, contracts, keys, or release identity invalidate activation.
+  This enables acquisition only: normalized finance publication, production
+  cursors, source-to-A1 reconciliation, source writes, and native Odoo
+  accounting remain disabled.
+- Recovered and hardened the Community Copilot legal-source acquisition path.
+  ARLIS and SRC now use bounded one-document HTTPS capture with public-IP
+  pinning, redirect revalidation, transient retry, immutable checksums, atomic
+  owner-only storage, and deterministic extraction/snapshot verification.
+  DataLex and Accountant.am use a separate metadata-only adapter that stores
+  title, description, canonical link, response identity, and receipt while
+  discarding the fetched body. All four profiles remain development-only;
+  source-specific terms evidence, a reviewed production corpus, Armenian
+  evaluation, native-Linux provider evidence, and a signed tuple remain HOLD.
+- Added a pinned provider-off native-Linux certification matrix for the
+  read-only bank connector on `linux/amd64` and `linux/arm64`. The minimal
+  containers run non-root with no network, credentials, provider operation,
+  mounts, ports, source-write capability, or customer data, and produce a
+  canonical owner-only receipt. The generic matrix does not activate
+  Ameriabank: exact agreement/API/schema, sandbox tie-out, egress allowlist,
+  secret store, customer reconciliation, network-enabled launchers, and a
+  signed provider tuple remain mandatory.
+- Added the bank connector 0.4.0 signed customer/provider activation contract.
+  It binds the exact A1 successor tuple, connector and Linux locks, sandbox API
+  contract, ten distinct customer gate receipts, latest completed
+  reconciliation, and exported projection in a short-lived Ed25519 receipt.
+  Provider-off launch evidence, stale or failed runs, changed evidence,
+  release drift, key substitution, and credential-bearing output fail closed;
+  no production receipt or live bank launcher is included.
+- Promoted the complete 961-row ARLIS N 39-Ն chart into the immutable A1 reference seed through owner-authorized, row-level H3 decisions, schema-v2 signoff, fail-closed upgrade migration, and hash-only public completion evidence; native Odoo accounting remains disabled.
+- Pinned Pipecat 1.5.0, self-hosted LiveKit Server 1.13.1, and the LiveKit
+  Agents 1.6.6 evaluation alternative for the optional four-language voice
+  receptionist. Added a universal hash-locked dependency graph, deterministic
+  media adapter, hardened model-off container, and owner-only Linux amd64/arm64
+  matrix receipt. Both architectures pass four-language frame, interruption,
+  and accounting-block controls without models, providers, credentials,
+  runtime network, ports, mounts, capabilities, or private data. Live Armenian
+  quality, natural TTS, customer telephony/TLS/TURN, privacy, provider, and
+  successor-release gates remain closed.
+- Added an optional Armenian-first voice assistant and receptionist control
+  plane for Armenian, Russian, English, and Arabic. It provides sticky language
+  switching, exact-playback interruption, confirmed and idempotent allowlisted
+  actions, human handoff, digest-only audit, explicit OS-UID/company/role
+  isolation, and a dedicated non-human Odoo gateway principal. A checksum-bound
+  candidate matrix records LiveKit/Pipecat, sovereign, Gemini Live,
+  ElevenLabs, Azure, Newo, Deepgram, and local Armenian TTS findings without
+  activating any provider. Armenian quality, privacy, exact runtime locks,
+  four-language latency, native Linux, and a new signed successor tuple remain
+  mandatory production holds.
+- Added a production-oriented, digest-pinned on-premise Compose profile for
+  Odoo Community 19 and PostgreSQL 16.14. It uses owner-supplied Docker secret
+  files, a mode-0600 tmpfs Odoo configuration, read-only container roots,
+  bounded resources, an internal database network, a loopback-only frontend,
+  fail-closed host egress rules, and a locked Nginx/TLS site. A canonical
+  support-file lock, adversarial validator, clean 129-module initialization,
+  and zero-row native accounting/valuation checks prevent the developer
+  starter Compose file from being mistaken for a production profile.
+- Added a deterministic Armenian accountant workbook for the full 961-row
+  ARLIS H3 packet. It presents P0-P3 risk tiers, locks source and proposal
+  identity, and permits only explicit approve, correct, or reject decisions.
+  The owner-only exporter rejects formulas, active or external workbook
+  content, static-cell drift, incomplete or unexplained decisions, invalid
+  hierarchy, rejected rows, and packet/hash mismatch before producing a
+  reviewed CSV, validator receipt, and unsigned schema-v2 signoff template.
+  The workbook itself is never H3 approval, and the nine-class seed remains
+  installed until separate accountable signature and promotion validation.
+- Added a source-corroborated, non-approving H3 pre-review packet for the full
+  ARLIS N 39-Ն chart of accounts. It binds five exact official instruction
+  paragraphs, proposes 19 deterministic structural corrections, resolves the
+  candidate to 961 unique codes, and supplies explicit normal-balance review
+  suggestions while leaving all 961 decisions pending. Promotion now requires
+  exact candidate identity and order, immutable source fields, a schema-v2
+  mode-0600 signature with accountable reviewer scope and provenance, and an
+  atomically written private receipt. The nine-class installed seed and the
+  prohibition on native Odoo accounting remain unchanged until H3 approval.
+- Added a fail-closed native-Linux production-site recovery certification.
+  It requires an actual quiesced A1 backup, exact embedded signed artifact,
+  pinned Odoo/PostgreSQL images, matching host/Docker architecture, fresh
+  disposable volumes, restored filestore recount, the full base-graph Odoo
+  invariant suite, and mode-0600 minimized evidence. Synthetic candidate
+  recovery cannot satisfy the site gate, containerized runners and WSL are
+  rejected, no public ports or external integrations are present, and the
+  receipt does not grant production GO.
+- Added the optional DM-only Telegram bridge and local multilingual voice
+  sidecars. Telegram chat identity is mapped to one A1 actor/company/role,
+  operational answers follow the deterministic model-off A1 Agent path, and
+  bot registration, token custody, sender registry, privacy review, and
+  customer activation remain external gates.
+- Added the separately versioned, provider-disabled WhatsApp Cloud API bridge.
+  It verifies the raw webhook HMAC before strict parsing, binds exact
+  WABA/phone/contact/sender/A1 identity, preserves retention-bounded raw values
+  plus immutable hash evidence and hash-chained audit, and invokes the model-off
+  A1 Agent in a separate worker. The outbound text path pins Meta Graph API
+  `v25.0`, retries only explicit rate limits, and stops uncertain delivery.
+  Registration-only and production service modes require distinct,
+  customer-bound Ed25519 receipts; no credential, sender, public listener,
+  provider call, or activation ships in the tracked tree.
+  Added an exact dependency/license lock and a value-free model-off native
+  Linux certification harness for `linux/amd64` and `linux/arm64`. Both run as
+  a non-root user with a read-only filesystem, no capabilities, no network,
+  bounded resources, no model, and no provider configuration. The generic
+  matrix does not replace customer-site Linux, TLS/peer, or egress proof.
+  Added a deterministic independently updatable component source bundle with
+  exact payload/mode hashes, official LGPLv3/GPLv3 texts, exact runtime
+  dependency license inventory, CycloneDX SBOM, byte-reproducible ZIPs, fail-closed
+  Ed25519 release tuples, and atomic exact restore. Unsigned candidates remain
+  visibly non-distributable, and component signing never clears customer
+  registration, credential, privacy, site-runtime, or provider activation
+  holds. Added a pinned signing trust-root hash plus versioned atomic install,
+  one-snapshot archive validation, fail-closed transaction recovery,
+  hash-chained operator audit, idempotent upgrades, and explicit rollback.
+  Production roots accept signed releases only; candidate roots and commands
+  remain visibly separate and no install command starts services or providers.
 - Added the self-contained `services/a1_agent` model-off operational edge for
   Armenian, English, Russian, and Arabic channel requests. It selects exactly
   one allowlisted Copilot capability, requires exact document identities for
@@ -132,6 +346,16 @@
   validator with exact schema/launcher hashes, GET-only data-path allowlists,
   bounded cursor/network controls, and secret-store references without loading
   credential values or enabling production synchronization.
+- Added the independently versioned `a1_bank_readonly` 0.3.0 signed projection
+  boundary. Every eligible completed incremental run can produce one canonical
+  Ed25519-signed bundle of its immutable normalized account and transaction
+  versions. The dynamic cash-flow module verifies the exact key, profile,
+  contract, hashes, row counts, totals, and currencies before appending
+  company-isolated evidence and derived bank actuals. Replays are idempotent;
+  newer corrections append linked versions and retire only prior derived lines;
+  ambiguous chronology and all validation failures quarantine without partial
+  projection. Live bank access, credentials, scheduling, payments, and native
+  Odoo accounting remain disabled.
 - Hardened exact-graph Armenian QA for generated OCA module descriptions:
   RST directives, roles, substitutions, hashes, delimiters, links, and line
   structure are now protected and validated. Added resumable segmented

@@ -1,0 +1,13 @@
+**
+!connectors/
+!connectors/a1_bank_readonly/
+!connectors/a1_bank_readonly/VERSION
+!connectors/a1_bank_readonly/requirements.txt
+!connectors/a1_bank_readonly/a1_bank_readonly/
+!connectors/a1_bank_readonly/a1_bank_readonly/*.py
+!packaging/
+!packaging/bank_linux_cert/
+!packaging/bank_linux_cert/Dockerfile
+!packaging/bank_linux_cert/lock.json
+!packaging/bank_linux_cert/lock.sha256
+!packaging/bank_linux_cert/requirements.lock

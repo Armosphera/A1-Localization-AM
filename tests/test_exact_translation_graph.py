@@ -11,6 +11,7 @@ import pytest
 from scripts.exact_translation_graph import (
     PoEntry,
     TranslationGraphError,
+    _a1_candidate_order,
     archive_files,
     build,
     install_phases,
@@ -44,6 +45,18 @@ def _catalog(
     else:
         lines.append(f'msgstr "{msgstr}"')
     return ("\n".join(lines) + "\n").encode()
+
+
+def _catalog_with_timestamp(msgid: str, msgstr: str, timestamp: str) -> bytes:
+    return (
+        'msgid ""\n'
+        'msgstr ""\n'
+        f'"POT-Creation-Date: {timestamp}\\n"\n'
+        f'"PO-Revision-Date: {timestamp}\\n"\n'
+        '"Language: hy_AM\\n"\n\n'
+        f'msgid "{msgid}"\n'
+        f'msgstr "{msgstr}"\n'
+    ).encode()
 
 
 def _archive(path: Path, files: dict[str, bytes]) -> None:
@@ -122,9 +135,7 @@ def test_parser_preserves_context_plural_and_structure(tmp_path):
     assert validate_translation(entry, entry) == []
 
     entry.msgstr_plural[1] = "Շատ"
-    assert validate_translation(parse_po(path)[0], entry) == [
-        "plural[1] brace mismatch"
-    ]
+    assert validate_translation(parse_po(path)[0], entry) == ["plural[1] brace mismatch"]
 
 
 def test_rst_control_tokens_cannot_be_translated_or_dropped():
@@ -149,9 +160,7 @@ def test_rst_control_tokens_cannot_be_translated_or_dropped():
 
     invalid = PoEntry(
         msgid=source.msgid,
-        msgstr=valid.msgstr.replace(".. image::", ".. պատկեր::").replace(
-            ":target:", ":թիրախ:"
-        ),
+        msgstr=valid.msgstr.replace(".. image::", ".. պատկեր::").replace(":target:", ":թիրախ:"),
     )
     assert validate_translation(source, invalid) == ["rst-token mismatch"]
 
@@ -194,15 +203,11 @@ def test_install_phases_and_default_profile_are_fail_closed(tmp_path):
         ("purchase_landed_cost", "forbidden finance modules"),
     ],
 )
-def test_default_profile_rejects_modules_outside_release_contract(
-    tmp_path, extra_module, message
-):
+def test_default_profile_rejects_modules_outside_release_contract(tmp_path, extra_module, message):
     root = tmp_path / "repo"
     _profile_contract(root)
     modules = root / "installed.txt"
-    installed = sorted(
-        {"a1_guard", "a1_pack", "account", "base", "oca_default", extra_module}
-    )
+    installed = sorted({"a1_guard", "a1_pack", "account", "base", "oca_default", extra_module})
     modules.write_text("\n".join(installed) + "\n", encoding="utf-8")
 
     with pytest.raises(TranslationGraphError, match=message):
@@ -231,8 +236,8 @@ def test_overlay_preserves_odoo_code_translation_marker(tmp_path):
     modules.write_text("a1_mod\n", encoding="utf-8")
     payload = (
         'msgid ""\nmsgstr ""\n"Language: hy_AM\\n"\n\n'
-        '#. module: a1_mod\n#. odoo-python\n'
-        '#: code:addons/a1_mod/models/example.py:0\n'
+        "#. module: a1_mod\n#. odoo-python\n"
+        "#: code:addons/a1_mod/models/example.py:0\n"
         'msgid "Save"\nmsgstr "Պահպանել"\n'
     ).encode()
     pot = root / "pot.tgz"
@@ -321,16 +326,12 @@ def test_build_inventories_all_modules_and_holds_missing_coverage(tmp_path):
         "current-a1-module-catalog": 1,
         "reference-global-exact:reference-module:other": 1,
     }
-    assert "#. module: base" in (root / "i18n/overlays/base/hy.po").read_text(
-        encoding="utf-8"
-    )
+    assert "#. module: base" in (root / "i18n/overlays/base/hy.po").read_text(encoding="utf-8")
 
     status = validate(root, modules)
     assert status["complete"] is False
     assert status["totals"]["missing"] == 1
-    [work_item] = (root / "i18n/work_queue.jsonl").read_text(
-        encoding="utf-8"
-    ).splitlines()
+    [work_item] = (root / "i18n/work_queue.jsonl").read_text(encoding="utf-8").splitlines()
     assert json.loads(work_item)["msgid"] == "Needs review"
 
 
@@ -424,6 +425,95 @@ def test_later_reference_root_preserves_current_overlay_during_rebuild(tmp_path)
     assert validate(root, modules)["review_states"] == {"machine_draft": 1}
 
 
+def test_rebuild_is_stable_and_preserves_identical_a1_owner_review(tmp_path):
+    root = tmp_path / "repo"
+    _manifest(root, "addons_a1", "a1_mod")
+    matrix = root / "data/governance/odoo_install_matrix_v0.8.json"
+    matrix.parent.mkdir(parents=True)
+    matrix.write_text('{"install_order": ["a1_mod"]}\n', encoding="utf-8")
+    modules = root / "installed.txt"
+    modules.write_text("a1_mod\n", encoding="utf-8")
+    reference = root / "reference/i18n/overlays/a1_mod/hy.po"
+    reference.parent.mkdir(parents=True)
+    reference.write_text(
+        'msgid ""\n'
+        'msgstr ""\n'
+        '"Language: hy_AM\\n"\n\n'
+        "#. A1 provenance: owner-approved\n"
+        "#. A1 review-state: owner_reviewed_reference\n"
+        'msgid "Open"\n'
+        'msgstr "Բացել"\n',
+        encoding="utf-8",
+    )
+
+    first_pot = root / "first-pot.tgz"
+    first_native = root / "first-native.tgz"
+    _archive(
+        first_pot,
+        {"a1_mod/i18n/a1_mod.pot": _catalog_with_timestamp("Open", "", "2026-07-19 10:00+0000")},
+    )
+    _archive(first_native, {"a1_mod/i18n/hy_AM.po": _catalog("Open", "Բացել")})
+    first = build(
+        argparse.Namespace(
+            root=root,
+            modules=modules,
+            pot_archive=first_pot,
+            native_archive=first_native,
+            odoo_image_id="sha256:test",
+            reference_root=root / "reference",
+        )
+    )
+    first_pot_bytes = (root / "i18n/exact_pot/a1_mod.pot").read_bytes()
+    first_overlay = (root / "i18n/overlays/a1_mod/hy.po").read_bytes()
+
+    second_pot = root / "second-pot.tgz"
+    _archive(
+        second_pot,
+        {"a1_mod/i18n/a1_mod.pot": _catalog_with_timestamp("Open", "", "2026-07-19 17:19+0000")},
+    )
+    second = build(
+        argparse.Namespace(
+            root=root,
+            modules=modules,
+            pot_archive=second_pot,
+            native_archive=first_native,
+            odoo_image_id="sha256:test",
+            reference_root=root,
+        )
+    )
+
+    overlay = (root / "i18n/overlays/a1_mod/hy.po").read_text(encoding="utf-8")
+    assert first["graph_sha256"] == second["graph_sha256"]
+    assert first_pot_bytes == (root / "i18n/exact_pot/a1_mod.pot").read_bytes()
+    assert first_overlay == overlay.encode()
+    assert "POT-Creation-Date: 2026-07-19 11:28+0000" in (root / "i18n/exact_pot/a1_mod.pot").read_text(
+        encoding="utf-8"
+    )
+    assert "#. A1 provenance: reference-module-exact:owner-approved" in overlay
+    assert "reference-module-exact:reference-module-exact:" not in overlay
+    assert validate(root, modules)["review_states"] == {"owner_reviewed_reference": 1}
+
+
+def test_changed_a1_translation_does_not_inherit_owner_review(tmp_path):
+    native = PoEntry(msgid="Open", msgstr="Բացել նոր")
+    reviewed = PoEntry(msgid="Open", msgstr="Բացել")
+    selected = _a1_candidate_order(
+        native,
+        (
+            reviewed,
+            "reference-module-exact:owner-approved",
+            "owner_reviewed_reference",
+        ),
+        (None, "reference-global-exact", "existing_unreviewed"),
+    )
+
+    assert selected[0] == (
+        native,
+        "current-a1-module-catalog",
+        "automated_qa_only",
+    )
+
+
 def test_conflicting_global_reference_is_not_silently_selected(tmp_path):
     root = tmp_path / "repo"
     matrix = root / "data/governance/odoo_install_matrix_v0.8.json"
@@ -453,9 +543,7 @@ def test_conflicting_global_reference_is_not_silently_selected(tmp_path):
     )
     assert inventory["totals"]["translated"] == 0
     assert inventory["reference_conflicting_identities"] == 1
-    [row] = (root / "i18n/work_queue.jsonl").read_text(
-        encoding="utf-8"
-    ).splitlines()
+    [row] = (root / "i18n/work_queue.jsonl").read_text(encoding="utf-8").splitlines()
     assert json.loads(row)["reference_conflict"] is True
 
 

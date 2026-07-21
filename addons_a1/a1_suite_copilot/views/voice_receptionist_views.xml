@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_a1_voice_profile_list" model="ir.ui.view">
+        <field name="name">a1.voice.receptionist.profile.list</field>
+        <field name="model">a1.voice.receptionist.profile</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="state == 'evaluation'" decoration-muted="state == 'disabled'">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="audience"/>
+                <field name="provider_route"/>
+                <field name="preferred_language"/>
+                <field name="state"/>
+                <field name="session_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_a1_voice_profile_form" model="ir.ui.view">
+        <field name="name">a1.voice.receptionist.profile.form</field>
+        <field name="model">a1.voice.receptionist.profile</field>
+        <field name="arch" type="xml">
+            <form string="Voice Assistant Profile">
+                <sheet>
+                    <div class="alert alert-warning" role="alert">
+                        Voice routes are evaluation-only until the exact Armenian quality, privacy, and Linux release gates pass.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="audience"/>
+                            <field name="state" widget="badge"/>
+                        </group>
+                        <group>
+                            <field name="provider_route"/>
+                            <field name="preferred_language"/>
+                            <field name="cloud_processing_allowed"/>
+                            <field name="raw_audio_retention"/>
+                        </group>
+                    </group>
+                    <group string="Channels" col="4">
+                        <field name="web_enabled"/>
+                        <field name="sip_enabled"/>
+                        <field name="telegram_enabled"/>
+                        <field name="whatsapp_enabled"/>
+                    </group>
+                    <group string="Release Evidence">
+                        <field name="selection_sha256" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_a1_voice_profiles" model="ir.actions.act_window">
+        <field name="name">Voice Profiles</field>
+        <field name="res_model">a1.voice.receptionist.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_a1_voice_session_list" model="ir.ui.view">
+        <field name="name">a1.voice.receptionist.session.list</field>
+        <field name="model">a1.voice.receptionist.session</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-danger="state == 'failed'" decoration-info="state == 'handoff'">
+                <field name="started_at"/>
+                <field name="session_key"/>
+                <field name="profile_id"/>
+                <field name="channel"/>
+                <field name="language"/>
+                <field name="state" widget="badge"/>
+                <field name="event_count"/>
+                <field name="ended_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_a1_voice_session_form" model="ir.ui.view">
+        <field name="name">a1.voice.receptionist.session.form</field>
+        <field name="model">a1.voice.receptionist.session</field>
+        <field name="arch" type="xml">
+            <form string="Voice Assistant Session" create="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="session_key"/>
+                            <field name="profile_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="audience"/>
+                        </group>
+                        <group>
+                            <field name="channel"/>
+                            <field name="language"/>
+                            <field name="state" widget="badge"/>
+                            <field name="event_count"/>
+                        </group>
+                    </group>
+                    <group string="Digest-only Evidence">
+                        <field name="caller_hash"/>
+                        <field name="transcript_digest"/>
+                        <field name="started_at"/>
+                        <field name="ended_at"/>
+                    </group>
+                    <notebook>
+                        <page string="Governed Actions">
+                            <field name="action_ids" readonly="1">
+                                <list create="0" delete="0">
+                                    <field name="requested_at"/>
+                                    <field name="capability"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="idempotency_key"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Human Handoffs">
+                            <field name="handoff_ids" readonly="1">
+                                <list create="0" delete="0">
+                                    <field name="requested_at"/>
+                                    <field name="reason_code"/>
+                                    <field name="target"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_a1_voice_sessions" model="ir.actions.act_window">
+        <field name="name">Voice Sessions</field>
+        <field name="res_model">a1.voice.receptionist.session</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <record id="view_a1_voice_action_list" model="ir.ui.view">
+        <field name="name">a1.voice.receptionist.action.list</field>
+        <field name="model">a1.voice.receptionist.action</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-danger="state in ('denied', 'failed')">
+                <field name="requested_at"/>
+                <field name="session_id"/>
+                <field name="capability"/>
+                <field name="idempotency_key"/>
+                <field name="state" widget="badge"/>
+                <field name="denial_code"/>
+                <field name="payload_digest" optional="hide"/>
+                <field name="result_digest" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_a1_voice_actions" model="ir.actions.act_window">
+        <field name="name">Voice Actions</field>
+        <field name="res_model">a1.voice.receptionist.action</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <record id="view_a1_voice_handoff_list" model="ir.ui.view">
+        <field name="name">a1.voice.receptionist.handoff.list</field>
+        <field name="model">a1.voice.receptionist.handoff</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-danger="state == 'failed'">
+                <field name="requested_at"/>
+                <field name="session_id"/>
+                <field name="reason_code"/>
+                <field name="target"/>
+                <field name="state" widget="badge"/>
+                <field name="context_digest" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_a1_voice_handoffs" model="ir.actions.act_window">
+        <field name="name">Human Handoffs</field>
+        <field name="res_model">a1.voice.receptionist.handoff</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <menuitem
+        id="menu_a1_voice_root"
+        name="A1 Voice Assistant"
+        sequence="76"
+        groups="a1_suite_copilot.group_a1_copilot_owner"
+    />
+    <menuitem
+        id="menu_a1_voice_profiles"
+        name="Profiles"
+        parent="menu_a1_voice_root"
+        action="action_a1_voice_profiles"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_a1_voice_sessions"
+        name="Sessions"
+        parent="menu_a1_voice_root"
+        action="action_a1_voice_sessions"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_a1_voice_actions"
+        name="Governed Actions"
+        parent="menu_a1_voice_root"
+        action="action_a1_voice_actions"
+        sequence="30"
+    />
+    <menuitem
+        id="menu_a1_voice_handoffs"
+        name="Human Handoffs"
+        parent="menu_a1_voice_root"
+        action="action_a1_voice_handoffs"
+        sequence="40"
+    />
+</odoo>

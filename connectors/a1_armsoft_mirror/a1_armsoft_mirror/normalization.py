@@ -81,6 +81,7 @@ class TraceNormalizer:
         self._journals(documents, partners, accounts, currencies)
         self._balances(partners, accounts, currencies)
         self._invoice_lines(documents, materials, services, units)
+        self._outbound_invoice_lines(documents, materials, services, units, warehouses)
         self._received_service_lines(documents, services)
         receipt_lines = self._material_lines("MTINCOMELIST", "material_receipt", documents, materials)
         self._material_lines("MTMOVELIST", "material_movement", documents, materials)
@@ -935,6 +936,282 @@ class TraceNormalizer:
                 }
                 self._add(
                     Entity("invoice_line", payload["invoice_line_key"], payload, _lineage(version)),
+                    version=version,
+                )
+            except Exception as exc:
+                self.issues.append(_value_issue(version, exc))
+
+    def _outbound_invoice_lines(
+        self,
+        documents: Mapping[str, RawVersion],
+        materials: Mapping[int, RawVersion],
+        services: Mapping[int, RawVersion],
+        units: Mapping[str, RawVersion],
+        warehouses: Mapping[str, RawVersion],
+    ) -> None:
+        """Preserve outbound invoice lines under their exact SQL identities.
+
+        These operational trace rows never contribute journal, P&L, payable,
+        or received-invoice control totals. A customer document-type profile
+        must independently authorize any REST-to-SQL candidate trace.
+        """
+
+        for version in self._versions("MTINVOICELIST"):
+            row = version.payload
+            try:
+                isn = uuid_text(row["fISN"], field="MTINVOICELIST.fISN")
+                assert isn is not None
+                row_id = integer(row["fROWID"], field="MTINVOICELIST.fROWID", signed=False)
+                row_number = integer(row["fROWNUM"], field="MTINVOICELIST.fROWNUM", signed=False)
+                document = documents.get(isn)
+                if document is None:
+                    self._issue(
+                        version,
+                        "OUTBOUND_INVOICE_DOCUMENT_MISSING",
+                        "Outbound invoice line fISN has no exact DOCUMENTS.fISN row.",
+                        field="fISN",
+                        expected="MTINVOICELIST.fISN = DOCUMENTS.fISN",
+                        evidence={"fISN": isn},
+                    )
+
+                item_type = integer(
+                    row["fITEMTYPE"],
+                    field="MTINVOICELIST.fITEMTYPE",
+                    signed=False,
+                )
+                item_id = (
+                    integer(row["fITEMID"], field="MTINVOICELIST.fITEMID")
+                    if row["fITEMID"] is not None
+                    else -1
+                )
+                catalog: Mapping[int, RawVersion]
+                entity_type: str
+                if item_type == 1:
+                    catalog, entity_type = materials, "material"
+                elif item_type == 2:
+                    catalog, entity_type = services, "service"
+                else:
+                    catalog, entity_type = {}, "unknown"
+                    self._issue(
+                        version,
+                        "OUTBOUND_INVOICE_ITEM_TYPE_UNKNOWN",
+                        "Outbound invoice item type is outside the certified material/service set.",
+                        field="fITEMTYPE",
+                        evidence={"item_type": item_type},
+                    )
+
+                catalog_version = catalog.get(item_id) if item_id >= 0 else None
+                if item_id >= 0 and entity_type in {"material", "service"} and catalog_version is None:
+                    self._issue(
+                        version,
+                        "OUTBOUND_INVOICE_ITEM_MISSING",
+                        "Outbound invoice item ID has no exact certified catalog row.",
+                        field="fITEMID",
+                        expected="fITEMID must identify MATERIALS.fMTID or SERVICES.fSERVID by fITEMTYPE.",
+                        evidence={"item_type": item_type, "item_id": item_id},
+                    )
+
+                if catalog_version is not None:
+                    source_code_field = "fMTCODE" if entity_type == "material" else "fSERVCODE"
+                    source_id_field = "fMTID" if entity_type == "material" else "fSERVID"
+                    catalog_item_id = integer(
+                        catalog_version.payload[source_id_field],
+                        field=f"catalog.{source_id_field}",
+                    )
+                    item_key = _key(entity_type, catalog_item_id)
+                    item_code = text(
+                        catalog_version.payload[source_code_field],
+                        field=f"catalog.{source_code_field}",
+                        maximum=20,
+                    )
+                    unit_code = text(
+                        catalog_version.payload["fUNIT"],
+                        field="catalog.fUNIT",
+                        required=True,
+                        maximum=3,
+                    )
+                    unit_key = _key("unit", unit_code)
+                    unit_version = units.get(unit_code)
+                    if unit_version is None:
+                        self._issue(
+                            version,
+                            "OUTBOUND_INVOICE_UNIT_MISSING",
+                            "Outbound invoice catalog unit has no exact QNTUNIT.fCODE row.",
+                            field="fUNITBRIEF",
+                            expected="Item directory fUNIT = QNTUNIT.fCODE",
+                            evidence={"unit_code": unit_code},
+                        )
+                    else:
+                        line_brief = text(
+                            row["fUNITBRIEF"],
+                            field="MTINVOICELIST.fUNITBRIEF",
+                            maximum=6,
+                        )
+                        catalog_brief = text(
+                            unit_version.payload["fBRIEF"],
+                            field="QNTUNIT.fBRIEF",
+                            maximum=6,
+                        )
+                        if line_brief and catalog_brief and line_brief != catalog_brief:
+                            self._issue(
+                                version,
+                                "OUTBOUND_INVOICE_UNIT_BRIEF_MISMATCH",
+                                "Outbound invoice unit brief differs from the exact catalog-unit row.",
+                                field="fUNITBRIEF",
+                                severity="warning",
+                                evidence={
+                                    "line_brief": line_brief,
+                                    "catalog_brief": catalog_brief,
+                                },
+                            )
+                    item_link_method = "exact_catalog_id"
+                    unit_link_method = "catalog_unit_code"
+                else:
+                    item_key = _key("inline_item", "outbound", isn, row_id)
+                    item_code = ""
+                    unit_key = None
+                    item_link_method = "inline_source_text"
+                    unit_link_method = "inline_brief_only"
+                    self._issue(
+                        version,
+                        "OUTBOUND_INLINE_ITEM_NO_DIRECTORY_LINK",
+                        "Outbound invoice line has no usable exact directory identity; source text is retained without inference.",
+                        field="fITEMID",
+                        severity="warning" if item_id < 0 else "blocking",
+                        evidence={"item_type": item_type, "item_id": item_id},
+                    )
+                    self._add(
+                        Entity(
+                            "inline_item",
+                            item_key,
+                            {
+                                "item_key": item_key,
+                                "item_type": entity_type,
+                                "item_code": item_code,
+                                "name": text(
+                                    row["fITEMNAME"],
+                                    field="MTINVOICELIST.fITEMNAME",
+                                    maximum=255,
+                                ),
+                            },
+                            _lineage(version),
+                        ),
+                        version=version,
+                    )
+
+                storage_code = text(
+                    row["fSTORAGE"],
+                    field="MTINVOICELIST.fSTORAGE",
+                    maximum=5,
+                )
+                storage_key = _key("warehouse", storage_code) if storage_code else None
+                if storage_code and storage_code not in warehouses:
+                    self._issue(
+                        version,
+                        "OUTBOUND_INVOICE_STORAGE_MISSING",
+                        "Outbound invoice storage code has no exact STORAGE.fCODE row.",
+                        field="fSTORAGE",
+                        expected="MTINVOICELIST.fSTORAGE = STORAGE.fCODE",
+                        evidence={"storage_code": storage_code},
+                    )
+
+                document_state, document_deleted, reporting_eligible = _document_controls(document)
+                payload = {
+                    "outbound_invoice_line_key": _key("outbound_invoice_line", isn, row_id),
+                    "document_key": _key("document", isn),
+                    "document_number": (
+                        text(document.payload["fDOCNUM"], field="DOCUMENTS.fDOCNUM", maximum=12)
+                        if document
+                        else ""
+                    ),
+                    "date": (
+                        date_text(document.payload["fDATE"], field="DOCUMENTS.fDATE")
+                        if document
+                        else None
+                    ),
+                    "document_state": document_state,
+                    "source_document_state": document_state,
+                    "document_deleted": document_deleted,
+                    "financial_reporting_eligible": reporting_eligible,
+                    "source_isn": isn,
+                    "source_row_id": row_id,
+                    "source_row_number": row_number,
+                    "source_row_isn": uuid_text(
+                        row["fROWISN"],
+                        field="MTINVOICELIST.fROWISN",
+                        nullable=True,
+                    ),
+                    "source_item_type": item_type,
+                    "source_item_id": item_id,
+                    "item_key": item_key,
+                    "item_code": item_code,
+                    "item_name": text(
+                        row["fITEMNAME"],
+                        field="MTINVOICELIST.fITEMNAME",
+                        required=True,
+                        maximum=255,
+                    ),
+                    "item_link_method": item_link_method,
+                    "unit_key": unit_key,
+                    "unit_brief": text(
+                        row["fUNITBRIEF"],
+                        field="MTINVOICELIST.fUNITBRIEF",
+                        maximum=6,
+                    ),
+                    "unit_link_method": unit_link_method,
+                    "storage_key": storage_key,
+                    "storage_code": storage_code,
+                    "quantity": format(decimal(row["fQUANTITY"], field="MTINVOICELIST.fQUANTITY"), "f"),
+                    "initial_unit_price": format(
+                        decimal(row["fINITPRICE"], field="MTINVOICELIST.fINITPRICE"),
+                        "f",
+                    ),
+                    "discount": format(decimal(row["fDISCOUNT"], field="MTINVOICELIST.fDISCOUNT"), "f"),
+                    "unit_price": format(decimal(row["fPRICE"], field="MTINVOICELIST.fPRICE"), "f"),
+                    "amount": format(decimal(row["fSUMMA"], field="MTINVOICELIST.fSUMMA"), "f"),
+                    "amount_secondary": format(
+                        decimal(row["fSUMMA1"], field="MTINVOICELIST.fSUMMA1"),
+                        "f",
+                    ),
+                    "environmental_fee_percent": format(
+                        decimal(row["fENVFEEPERCENT"], field="MTINVOICELIST.fENVFEEPERCENT"),
+                        "f",
+                    ),
+                    "environmental_fee_amount": format(
+                        decimal(row["fENVFEESUMMA"], field="MTINVOICELIST.fENVFEESUMMA"),
+                        "f",
+                    ),
+                    "vat_included": boolean(row["fVAT"], field="MTINVOICELIST.fVAT"),
+                    "expense_method": text(
+                        row["fEXPMETHOD"],
+                        field="MTINVOICELIST.fEXPMETHOD",
+                        maximum=1,
+                    ),
+                    "expense_account": text(
+                        row["fACCEXPENSE"],
+                        field="MTINVOICELIST.fACCEXPENSE",
+                        maximum=12,
+                    ),
+                    "income_account": text(
+                        row["fACCINCOME"],
+                        field="MTINVOICELIST.fACCINCOME",
+                        maximum=12,
+                    ),
+                    "party_method": boolean(row["fPARTYMETHOD"], field="MTINVOICELIST.fPARTYMETHOD"),
+                    "deal_type": text(
+                        row["fDEALTYPE"],
+                        field="MTINVOICELIST.fDEALTYPE",
+                        maximum=1,
+                    ),
+                    "amount_only_link_used": False,
+                }
+                self._add(
+                    Entity(
+                        "outbound_invoice_line",
+                        payload["outbound_invoice_line_key"],
+                        payload,
+                        _lineage(version),
+                    ),
                     version=version,
                 )
             except Exception as exc:

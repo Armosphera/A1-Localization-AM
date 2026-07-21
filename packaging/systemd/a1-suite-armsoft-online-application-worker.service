@@ -1,0 +1,43 @@
+[Unit]
+Description=A1 Suite verified Armsoft online application staging worker
+After=a1-suite-armsoft-online-worker.service
+ConditionPathExists=/etc/a1-suite/armsoft-online.enabled
+
+[Service]
+Type=oneshot
+User=a1-armsoft
+Group=a1suite
+UMask=0077
+WorkingDirectory=/opt/a1-suite/current
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONPATH=/opt/a1-suite/current/connectors/a1_armsoft_mirror
+EnvironmentFile=/etc/a1-suite/armsoft-online.env
+ExecStartPre=/usr/bin/python3 scripts/armsoft_online_activation.py validate --profile ${A1_ARMSOFT_ONLINE_PROFILE} --selection ${A1_ARMSOFT_SOURCE_SELECTION_FILE} --schedule ${A1_ARMSOFT_ONLINE_SCHEDULE} --state ${A1_ARMSOFT_ONLINE_STATE_DB} --inbox ${A1_ARMSOFT_ONLINE_INBOX} --inbox-public-key ${A1_ARMSOFT_ONLINE_SIGNING_PUBLIC_KEY} --evidence-dir ${A1_ARMSOFT_ONLINE_ACTIVATION_EVIDENCE_DIR} --receipt ${A1_ARMSOFT_ONLINE_ACTIVATION_RECEIPT} --public-key ${A1_ARMSOFT_ONLINE_ACTIVATION_PUBLIC_KEY} --extracted-source
+ExecStart=/usr/bin/python3 -m a1_armsoft_mirror --online-application-worker-once
+StateDirectory=a1-suite-armsoft-online
+StateDirectoryMode=0700
+NoNewPrivileges=true
+CapabilityBoundingSet=
+LockPersonality=true
+MemoryDenyWriteExecute=true
+PrivateDevices=true
+PrivateNetwork=true
+PrivateTmp=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectProc=invisible
+ProtectSystem=strict
+ReadOnlyPaths=/etc/a1-suite/private/armsoft-online
+ReadWritePaths=/var/lib/a1-suite-armsoft-online
+RemoveIPC=true
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+TimeoutStartSec=30min

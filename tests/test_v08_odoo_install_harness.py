@@ -222,10 +222,19 @@ def test_harness_exposes_isolated_oca_and_clone_upgrade_modes():
     assert "docker-optional" in source
     assert "docker-optional-upgrade" in source
     assert "docker-upgrade" in source
+    assert "docker-restore-rollback" in source
+    assert "docker-site-restore" in source
     assert "include_optional=True" in source
     assert "CREATE DATABASE" in source
     assert "WITH TEMPLATE" in source
     assert "shutil.copytree" in source
+    assert "PASS_EXACT_BUNDLE_RESTORE_ROLLBACK" in source
+    assert "PASS_DEPLOYED_SITE_BACKUP_RESTORE" in source
+    assert '"validation_volumes_destroyed": True' in source
+    assert "source_volumes_destroyed_before_restore" in source
+    assert "failed_upgrade_mutation" in source
+    assert "_validate_exact_release_artifact" in source
+    assert "release artifact does not match the exact source root" in source
 
 
 def test_compose_install_always_starts_from_an_empty_database(monkeypatch, tmp_path):
@@ -268,6 +277,88 @@ def test_compose_install_always_starts_from_an_empty_database(monkeypatch, tmp_p
     assert len(calls) == 2
 
 
+def test_disposable_database_refuses_to_start_when_volume_reset_fails(monkeypatch, tmp_path):
+    from scripts import run_odoo_install_harness as harness
+
+    calls = []
+
+    def fail_reset(command, cwd):
+        calls.append((command, cwd))
+        return 17
+
+    monkeypatch.setattr(harness, "run", fail_reset)
+    compose_file = tmp_path / "compose.yml"
+
+    assert harness.start_disposable_database("docker", compose_file, tmp_path) == 17
+    assert len(calls) == 1
+    assert calls[0][0][-3:] == ["down", "-v", "--remove-orphans"]
+
+
+def test_deployed_site_restore_writes_pass_only_after_volume_cleanup(monkeypatch, tmp_path):
+    from scripts import run_odoo_install_harness as harness
+
+    root = tmp_path / "source"
+    (root / "i18n").mkdir(parents=True)
+    (root / "i18n/coverage.json").write_text(json.dumps({"totals": {"modules": 2}}), encoding="utf-8")
+    backup_dir = tmp_path / "backup"
+    backup_dir.mkdir()
+    release_artifact = backup_dir / "release.zip"
+    release_artifact.write_bytes(b"exact-release")
+    database_dump = backup_dir / "database.dump"
+    database_dump.write_bytes(b"database")
+    filestore = backup_dir / "filestore.tar"
+    filestore.write_bytes(b"filestore")
+    evidence = tmp_path / "private" / "site-restore.json"
+    cleanup_calls = []
+    capture_values = iter([(0, "2\n"), (0, "2\n")])
+
+    monkeypatch.setattr(
+        harness,
+        "verify_backup",
+        lambda _path: {
+            "filestore_file_count": 2,
+            "manifest": {"source_database": "a1_source"},
+            "manifest_sha256": "1" * 64,
+        },
+    )
+    monkeypatch.setattr(
+        harness,
+        "component_path",
+        lambda _backup, _manifest, kind: {
+            "release_artifact": release_artifact,
+            "postgresql_dump": database_dump,
+            "odoo_filestore": filestore,
+        }[kind],
+    )
+    monkeypatch.setattr(
+        harness,
+        "_validate_exact_release_artifact",
+        lambda _root, _artifact: {"tuple_sha256": "2" * 64},
+    )
+    monkeypatch.setattr(harness, "start_disposable_database", lambda *_args: 0)
+    monkeypatch.setattr(harness, "stop_disposable_database", lambda *_args: cleanup_calls.append(True) or 0)
+    monkeypatch.setattr(harness, "run", lambda *_args: 0)
+    monkeypatch.setattr(harness, "run_with_input", lambda *_args: 0)
+    monkeypatch.setattr(harness, "run_capture", lambda *_args: next(capture_values))
+    monkeypatch.setattr(harness, "install_modules", lambda _root: ["base", "a1_suite_base"])
+
+    assert (
+        harness.run_site_restore(
+            "docker",
+            tmp_path / "compose.yml",
+            root,
+            backup_dir=backup_dir,
+            evidence_output=evidence,
+            target_database="a1_restored",
+        )
+        == 0
+    )
+    payload = json.loads(evidence.read_text(encoding="utf-8"))
+    assert cleanup_calls == [True]
+    assert payload["status"] == "PASS_DEPLOYED_SITE_BACKUP_RESTORE"
+    assert payload["checks"]["validation_volumes_destroyed"] is True
+
+
 def test_docker_compose_install_harness_is_community_and_disposable():
     compose = (ROOT / "packaging/odoo_install_test/docker-compose.install-test.yml").read_text(encoding="utf-8")
     phased_installer = (
@@ -294,6 +385,7 @@ def test_docker_compose_install_harness_is_community_and_disposable():
         "sh",
         "/opt/a1/install-full-suite.sh",
     ]
+    assert parsed["networks"]["a1_odoo_install_net"]["internal"] is True
     assert "../../addons_oca:/mnt/oca-addons:ro" in compose
     assert "../../vendor/python:/opt/a1/vendor/python:ro" in compose
     assert "openupgradelib-3.13.5-py2.py3-none-any.whl" in compose

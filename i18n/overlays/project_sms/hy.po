@@ -9,59 +9,59 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: project_sms\n"
-"X-A1-Source-POT-SHA256: 196767baaa937d08a701a87703f3d752921da52a181c414de42615477f426fd4\n"
+"X-A1-Source-POT-SHA256: 39fd6e17de25236cac9b74f3a0bf0468b6bf37c16dd3816250fded5a497a4df5\n"
 
 #. module: project_sms
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:project_sms.field_project_project_stage__display_name model:ir.model.fields,field_description:project_sms.field_project_task_type__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: project_sms
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:project_sms.field_project_project_stage__id model:ir.model.fields,field_description:project_sms.field_project_task_type__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: project_sms
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:project_sms.field_project_project_stage__sms_template_id
 msgid "If set, an SMS Text Message will be automatically sent to the customer when the project reaches this stage."
 msgstr "Եթե նշված է, երբ նախագիծը հասնում է այս փուլին, հաճախորդին ավտոմատ կերպով SMS տեքստային հաղորդագրություն կուղարկվի:"
 
 #. module: project_sms
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,help:project_sms.field_project_task_type__sms_template_id
 msgid "If set, an SMS Text Message will be automatically sent to the customer when the task reaches this stage."
 msgstr "Եթե նշված է, երբ առաջադրանքը հասնում է այս փուլին, հաճախորդին ավտոմատ կերպով SMS տեքստային հաղորդագրություն կուղարկվի:"
 
 #. module: project_sms
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:project_sms.model_project_project_stage
 msgid "Project Stage"
 msgstr "Նախագծի փուլ"
 
 #. module: project_sms
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:project_sms.field_project_project_stage__sms_template_id model:ir.model.fields,field_description:project_sms.field_project_task_type__sms_template_id
 msgid "SMS Template"
 msgstr "ծՏ ձևանմուշ"
 
 #. module: project_sms
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:reference-module-exact:reference-global-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v27;glossary:ead8c5cd2d3da248487cfa80c07fa66778f9ada22d9e7a9222a7829219036ca1;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v27;glossary:ead8c5cd2d3da248487cfa80c07fa66778f9ada22d9e7a9222a7829219036ca1;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:project_sms.project_project_act_window_sms_composer model:ir.actions.act_window,name:project_sms.project_task_act_window_sms_composer
 msgid "Send SMS"
 msgstr "Ուղարկել SMS"
 
 #. module: project_sms
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:project_sms.model_project_task_type
 msgid "Task Stage"

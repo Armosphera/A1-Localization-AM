@@ -126,3 +126,29 @@ and build a new owner-local workbook:
 Never reuse a reviewed workbook or signoff across graph hashes. Only exact
 content identities that pass the carry-forward validator may retain their
 prior signed decision.
+
+## Successor graph after H2 completion
+
+A later installed-graph change does not erase or silently reopen a completed
+H2 cycle. Before rebuilding the public packet, archive the prior completion
+and carry-forward manifest byte-for-byte under
+`data/review/translation_h2_history/<prior-graph-sha256>/`. The normal
+carry-forward and packet builders then operate only when the current coverage
+graph differs and has a non-empty reviewable delta.
+
+After the successor workbook, signoff, validator receipt, and packet-bound
+owner authorization pass, apply the metadata-only decision with:
+
+```bash
+.venv/bin/python scripts/apply_translation_h2_receipt.py apply-successor \
+  --reviewed-workbook private/review/translation_h2/<graph-prefix>/reviewed.xlsx \
+  --signoff private/review/translation_h2/<graph-prefix>/signoff.json \
+  --receipt private/review/translation_h2/<graph-prefix>/receipt.json \
+  --authorization private/review/translation_h2/<graph-prefix>/authorization.json \
+  --application-receipt private/review/translation_h2/<graph-prefix>/application.json
+```
+
+The successor completion records the predecessor file paths and hashes,
+current-cycle counts, cumulative counts, and exact source authorization hash.
+It never changes translation content and refuses an unarchived, same-graph, or
+unbound predecessor.

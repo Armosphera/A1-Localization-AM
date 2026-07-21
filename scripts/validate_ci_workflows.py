@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, re
+
+import argparse
+import re
 from pathlib import Path
 
 
@@ -19,6 +21,12 @@ def main() -> int:
         errors.append('CI must not reference local legacy ERP')
     if not re.search(r'^permissions:\s*\n\s+contents:\s+read', text, flags=re.M):
         errors.append('workflow must define top-level permissions: contents: read')
+    if not re.search(
+        r'^\s*-\s+uses:\s+actions/checkout@v4\s*\n\s+with:\s*\n(?:\s+#.*\n)*\s+fetch-depth:\s+0\s*$',
+        text,
+        flags=re.M,
+    ):
+        errors.append('checkout must fetch full history for signed-source merge identity')
     if 'LEGACY_ERP_PASSWORD' in text:
         errors.append('workflow must not reference legacy ERP password')
     if errors:

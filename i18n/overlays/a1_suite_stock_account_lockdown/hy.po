@@ -9,10 +9,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: a1_suite_stock_account_lockdown\n"
-"X-A1-Source-POT-SHA256: 3b23f154846d21c8ffc6b1bd246c1fa6f5e2f946f7da8a7b27264fef62777847\n"
+"X-A1-Source-POT-SHA256: ea63e0f6457bdeb596034cbea0a45fec9bba57b5f64e0446638b2bab74b705f9\n"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_suite_stock_account_lockdown.model_a1_stock_lockdown_receipt
 msgid "A1 Stock Lockdown Installation Receipt"
@@ -20,7 +20,7 @@ msgstr "A1 Stock Lockdown Installation Receipt"
 
 #. module: a1_suite_stock_account_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_stock_account_lockdown/hooks.py:0
 msgid "A1 Suite cannot enable the warehouse bridge because native-valued stock moves already exist."
@@ -28,77 +28,77 @@ msgstr "A1 Suite cannot enable the warehouse bridge because native-valued stock 
 
 #. module: a1_suite_stock_account_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_stock_account_lockdown/hooks.py:0
 msgid "A1 Suite cannot enable the warehouse bridge because pre-existing native stock valuation evidence was found. Review and remove the bridge outside the production database."
 msgstr "A1 Suite cannot enable the warehouse bridge because pre-existing native stock valuation evidence was found. Review and remove the bridge outside the production database."
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__bootstrap_rows_sha256
 msgid "Bootstrap Rows SHA-256"
 msgstr "Bootstrap Rows SHA-256"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:rc1-exact-reference
+#. A1 provenance: reference-module-exact:rc1-exact-reference
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__create_uid
 msgid "Created by"
 msgstr "Ստեղծող"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:rc1-exact-reference
+#. A1 provenance: reference-module-exact:rc1-exact-reference
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__create_date
 msgid "Created on"
 msgstr "Ստեղծման ամսաթիվ"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:rc1-exact-reference
+#. A1 provenance: reference-module-exact:rc1-exact-reference
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:rc1-exact-reference
+#. A1 provenance: reference-module-exact:rc1-exact-reference
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__installed_at
 msgid "Installed At"
 msgstr "Installed At"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:rc1-exact-reference
+#. A1 provenance: reference-module-exact:rc1-exact-reference
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__write_uid
 msgid "Last Updated by"
 msgstr "Վերջին թարմացնող"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-global-exact:rc1-exact-reference
+#. A1 provenance: reference-module-exact:rc1-exact-reference
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__write_date
 msgid "Last Updated on"
 msgstr "Վերջին թարմացման ամսաթիվ"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__source_module_version
 msgid "Odoo Stock Accounting Version"
 msgstr "Odoo Ստոկի հաշվապահական տարբերակ"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__bootstrap_row_count
 msgid "Removed Bootstrap Rows"
@@ -106,7 +106,7 @@ msgstr "Հեռացված Bootstrap տողեր"
 
 #. module: a1_suite_stock_account_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_stock_account_lockdown/models/receipt.py:0
 msgid "Stock lockdown receipts are immutable."
@@ -114,7 +114,7 @@ msgstr "Ստոկի կասեցման ընդունումները անփոփոխ ե
 
 #. module: a1_suite_stock_account_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_stock_account_lockdown/models/receipt.py:0
 msgid "Stock lockdown receipts are system-generated."

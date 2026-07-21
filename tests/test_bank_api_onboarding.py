@@ -134,6 +134,10 @@ def test_owner_only_canonical_receipt_loads_without_reading_credentials(tmp_path
             "endpoint_origin is invalid",
         ),
         (
+            lambda body: body.update(endpoint_origin="https://sandbox-api.ameriabank.am/base"),
+            "HTTPS origin",
+        ),
+        (
             lambda body: body["secret_store"].update(reference="bearer-value"),
             "credential value",
         ),

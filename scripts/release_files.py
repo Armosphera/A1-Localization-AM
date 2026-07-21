@@ -42,12 +42,23 @@ EXCLUDE_NAMES = {
     ".env",
     "RELEASE_MANIFEST.json",
 }
-EXCLUDE_SUFFIXES = {".pyc", ".pyo"}
+EXCLUDE_SUFFIXES = {".log", ".pyc", ".pyo"}
+INCLUDE_PATHS = {
+    PurePosixPath("data/evidence/sample_v0.9/docker-compose.full.log"),
+}
 EXCLUDE_PREFIXES = {
     PurePosixPath("i18n/.export"),
     PurePosixPath("i18n/.runtime"),
     PurePosixPath("i18n/.runtime-addons"),
+    PurePosixPath("i18n/.runtime-code-report.json"),
     PurePosixPath("i18n/.work"),
+}
+EXCLUDE_PATHS = {
+    PurePosixPath("GATES.md"),
+    PurePosixPath("PARITY.md"),
+    PurePosixPath("docs/CURRENT_COMPLETION_AUDIT.md"),
+    PurePosixPath("docs/HANDOFF.md"),
+    PurePosixPath("release/a1-suite-promotion-attestation.json"),
 }
 
 
@@ -65,6 +76,10 @@ def normalized_relative_path(value: Path | PurePosixPath | str) -> PurePosixPath
 def should_exclude(value: Path | PurePosixPath | str) -> bool:
     """Return whether a repository-relative path is outside release scope."""
     relative = normalized_relative_path(value)
+    if relative in INCLUDE_PATHS:
+        return False
+    if relative in EXCLUDE_PATHS:
+        return True
     if any(part in EXCLUDE_PARTS for part in relative.parts):
         return True
     if relative.name in EXCLUDE_NAMES or Path(relative.name).suffix in EXCLUDE_SUFFIXES:

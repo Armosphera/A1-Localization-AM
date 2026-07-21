@@ -1,6 +1,6 @@
 # Backup, Restore and Disaster Recovery Runbook
 
-Conclusion: a backup policy is not acceptable until a restore test proves that Odoo, PostgreSQL, filestore, A1 add-ons, MCP configuration and Legal RAG data can be recovered together into a working environment.
+Conclusion: a backup is not accepted until `scripts/backup_restore.py verify` passes and an isolated restore proves that the database, matching filestore, exact release artifact, deployed configuration, and enabled service exports are recoverable together.
 
 ## Backup scope
 
@@ -24,36 +24,90 @@ The backup set must include:
 
 ## Backup procedure
 
-```bash
-# Example placeholder only. Adapt paths before production.
-export A1_BACKUP_DIR=/var/backups/a1-suite
-bash scripts/backup.sh
-python3 scripts/build_release_manifest.py --version 0.6
-```
+1. Enter a maintenance window and stop writes to Odoo and its import workers.
+2. Prepare a secret-free deployed-configuration archive. Export Legal RAG and MCP audit stores when those services are enabled.
+3. Put PostgreSQL credentials in an owner-only `PGPASSFILE` with mode `0600`.
+4. Copy `packaging/backup/backup.env.example` outside Git, set the real paths, and confirm encrypted-at-rest storage.
+5. Run `bash scripts/backup.sh`.
+6. Run `python3 scripts/backup_restore.py verify --backup-dir <new-backup-directory>`.
 
-The production script must write a manifest containing:
+The command creates a new owner-only directory and refuses overwrite. Its canonical manifest binds:
 
 - database dump filename and checksum;
 - filestore archive checksum;
 - release artifact checksum;
 - timestamp;
 - operator;
-- source host;
-- target retention class.
+- source database, site, operator, and quiesce assertion;
+- secret-free deployed configuration and any enabled Legal RAG/MCP audit exports;
+- an exact component inventory with no undeclared files.
 
 ## Restore drill procedure
 
-1. Provision isolated restore host or VM.
-2. Install the same A1 release artifact.
-3. Restore PostgreSQL database.
-4. Restore filestore.
-5. Restore Legal RAG store if used.
-6. Start Odoo.
-7. Open a sample ERP screen.
-8. Open a sample imported finance report.
-9. Run a Legal RAG fixture query.
-10. Run `bash scripts/test.sh`.
-11. Record evidence and sign the drill.
+1. Provision an isolated host or VM with no live channel, bank, email, or Armsoft credentials.
+2. Choose a new database name and empty filestore/component roots. Restoring over the source is forbidden.
+3. Set the `A1_RESTORE_*` values from the environment template and run `bash scripts/restore_test.sh`.
+4. Inspect the generated receipt. Optional component artifacts are `RESTORED_NOT_ACTIVATED`; activate them only after their own integrity and service tests pass.
+5. Start the exact release artifact, run ERP/finance/Legal RAG smoke checks, and record control totals.
+6. Run `make test`. Preserve the receipt and backup manifest as private release evidence.
+
+For the release engineering gate, run the destructive disposable drill from the extracted source directory of the same archive:
+
+```bash
+A1_RESTORE_RELEASE_ARTIFACT=/secure-release/a1-suite-source-candidate.zip \
+A1_RESTORE_BACKUP_OUTPUT=/secure-evidence/exact-backup \
+A1_RESTORE_EVIDENCE_OUTPUT=/secure-evidence/restore-rollback.json \
+make odoo-restore-rollback-docker
+```
+
+The harness validates the archive's embedded Ed25519 tuple, proves the extracted source manifest matches it, installs the graph, backs up DB and filestore, simulates a failed upgrade, destroys both Docker volumes, restores to a new database, and reruns the post-restore Odoo invariants. A current-checkout run against a different archive fails before Docker starts.
+
+## Native Linux production-site certification
+
+The synthetic exact-candidate drill above is necessary but does not satisfy the
+production-site gate. Before go-live, create an actual quiesced site backup and
+run the native-Linux certifier from the extracted directory of the same signed
+artifact:
+
+```bash
+make a1-linux-production-certify \
+  A1_LINUX_BACKUP_DIR=/secure/a1-backups/site-backup
+```
+
+This is the preferred production command. The actual backup directory is its
+only required input. The certifier derives a value-free target database and a
+mode-0700 sibling evidence directory from the backup manifest hash, then emits
+mode-0600 restore evidence and receipt files. It never uses a customer, site,
+operator, or source-database name in those derived identifiers. Revalidation
+uses the same single input:
+
+```bash
+make a1-linux-production-receipt-validate \
+  A1_LINUX_BACKUP_DIR=/secure/a1-backups/site-backup
+```
+
+Use the lower-level form only for explicit output locations or UAT:
+
+```bash
+A1_LINUX_BACKUP_DIR=/secure/a1-backups/site-backup \
+A1_LINUX_RESTORE_EVIDENCE=/secure/a1-evidence/site-restore.json \
+A1_LINUX_SITE_RECEIPT=/secure/a1-evidence/linux-site-receipt.json \
+A1_LINUX_TARGET_DATABASE=a1_restore_validation \
+A1_LINUX_SITE_CLASS=production \
+make a1-linux-site-certify
+```
+
+The certifier fails off native Linux, requires the Docker architecture to match
+the host, rejects WSL and a runner launched inside Docker, Podman, Kubernetes,
+or LXC even when that runner can reach the host Docker socket, validates the
+exact signed release embedded in the backup, restores
+the actual database and filestore into fresh disposable volumes, keeps all
+external integrations absent, and runs the base graph's post-restore tests.
+The validation network is internal-only and publishes no host ports. A PASS is
+written only after the temporary database and filestore volumes have been
+destroyed. The final mode-0600 receipt contains only runtime identities and
+SHA-256 site and operator bindings. Its hash enters the private H4 packet; it
+never enters Git and does not itself approve production GO.
 
 ## Disaster recovery decision points
 
@@ -64,18 +118,4 @@ The production script must write a manifest containing:
 
 ## Evidence template
 
-```text
-Drill ID:
-Date/time:
-Operator:
-Source backup timestamp:
-Target host:
-Database checksum:
-Filestore checksum:
-Release artifact checksum:
-Smoke test result:
-Finance tie-out sample:
-Legal RAG citation sample:
-Decision: passed / failed
-Reviewer:
-```
+The machine-readable evidence is the canonical restore receipt plus the backup `manifest.json` and `CHECKSUMS.sha256`. Record the drill ID, target identity, finance control totals, Legal RAG citation sample when enabled, operator decision, and reviewer sign-off alongside those hashes. Never commit the private evidence.

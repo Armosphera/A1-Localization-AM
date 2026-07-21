@@ -1,0 +1,97 @@
+# Independently versioned post-v1.0.0 development lock. This file records the
+# generic sandbox data plane only; it does not activate a bank or customer.
+schema_version: 1
+recorded: "2026-07-19"
+
+release_boundary:
+  base_tag: v1.0.0
+  included_in_base_images: false
+  production_approved: false
+  promotion_requires_separate_signed_tuple: true
+
+connector:
+  name: a1_bank_readonly
+  version: 0.4.0
+  license: LGPL-3.0-only
+  status: sandbox_data_plane_signed_projection_and_activation_contract_implemented
+  provider_family: ameria_business_api_bank_supplied_contract
+  connector_tree_sha256: 2d3343f28963b8961c5643da4c48aaaedfead05d2caceb994cf172be8338f0b1
+  request_method_allowlist: [GET]
+  inherited_proxy_disabled: true
+  redirects_disabled: true
+  bounded_payloads: true
+  bounded_pagination: true
+  bounded_retries: true
+  expired_lease_recovery: true
+  stale_attempt_fencing: true
+  bounded_rate: true
+  persisted_cursor: true
+  overlap_window: true
+  idempotency: true
+  corrected_content_appended: true
+  raw_evidence_immutable: true
+  raw_bundle_atomic: true
+  raw_bundle_signature: Ed25519
+  normalized_read_model: owner_only_sqlite
+  normalized_versions_immutable: true
+  normalized_projection_bundle: canonical_signed_zip
+  normalized_projection_signature: Ed25519
+  normalized_projection_odoo_append_only: true
+  normalized_projection_customer_enabled: false
+  reconciliation_before_cursor_advance: true
+  cursor_advance_atomic_with_publication: true
+  credential_values_persisted: false
+  credential_values_logged: false
+  payment_or_write_operations_present: false
+  native_odoo_accounting_writes: false
+  mcp_or_model_required: false
+
+linux_certification:
+  status: pass_provider_off_native_linux_matrix
+  lock: packaging/bank_linux_cert/lock.json
+  lock_sha256: e4a1dc064b3af57bc2ebb7d1a11489a389af601880fdb7894b08ca8f182d2913
+  connector_tree_sha256: 1d0198b434daf591dbdfc77c3db4cd33a32a570beaa5121ab96199396051fe81
+  matrix_receipt_sha256: 3c9b247fbc4596837cebb1fabd2b99882e735a304580e0bf43fe8a1eb5ef325c
+  platforms: [linux/amd64, linux/arm64]
+  generic_provider_off_evidence_present: true
+  credential_material_loaded: false
+  network_operation_attempted: false
+  provider_operation_attempted: false
+  source_write_capability_present: false
+  private_data_emitted: false
+  provider_tuple_signed: false
+  production_enabled: false
+
+application_plane:
+  odoo_file_intake_present: true
+  odoo_online_projection_present: true
+  odoo_online_projection_enabled: false
+  reason: signed_append_only_projection_certified_offline_live_provider_activation_blocked
+
+provider_activation:
+  signed_customer_tuple_tooling: implemented
+  exact_release_binding: required
+  exact_connector_and_linux_lock_binding: required
+  latest_reconciled_projection_binding: required
+  external_gate_receipts_required: 10
+  provider_off_receipts_accepted_for_live_launcher: false
+  credential_values_embedded: false
+  production_receipt_present: false
+  production_enabled: false
+
+activation_gates:
+  exact_bank_product_and_entitlement: required
+  exact_api_version_and_schema: required
+  exact_get_path_allowlist: required
+  bank_sandbox_tie_out: required
+  written_read_only_confirmation: required
+  approved_egress_ip_allowlist: required
+  secret_store_receipt: required
+  generic_provider_off_linux_matrix: satisfied
+  network_enabled_provider_launcher_linux_amd64: required
+  network_enabled_provider_launcher_linux_arm64: required
+  customer_h5_and_retention_policy: required
+  customer_reconciliation: required
+  signed_provider_tuple: required
+  production_scheduler: disabled
+  all_currently_satisfied: false

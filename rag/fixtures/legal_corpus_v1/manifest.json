@@ -1,0 +1,36 @@
+{
+  "as_of_date": "2026-07-19",
+  "corpus_id": "a1-legal-contract-fixture-20260719",
+  "corpus_kind": "synthetic_test",
+  "corpus_sha256": "45796a81ddc86f53e80734e7f5b043c99c136dfbc4d6060e78d9677e3ed231ab",
+  "documents": [
+    {
+      "bytes": 1203,
+      "document_id": "accountant-secondary-commentary",
+      "path": "documents/accountant-secondary-commentary.json",
+      "sha256": "db85cf51f584489d40291c3b100fe4bacc739b17cb13fded7b493ec9fd1f332f"
+    },
+    {
+      "bytes": 1409,
+      "document_id": "arlis-coa-39n",
+      "path": "documents/arlis-coa-39n.json",
+      "sha256": "40cbbf669fb38c119e86c29b5febe4065d47795c24321722648fadac62c43aaa"
+    },
+    {
+      "bytes": 1205,
+      "document_id": "arlis-tax-code-article-1",
+      "path": "documents/arlis-tax-code-article-1.json",
+      "sha256": "90bb1e405f19ba644008060249c35a8dc93042a9a9e89332e419b996ce201ddf"
+    },
+    {
+      "bytes": 1235,
+      "document_id": "src-tax-customs-index",
+      "path": "documents/src-tax-customs-index.json",
+      "sha256": "4a2882f9a967dc381b8a7c0d8005da2a33752df23e46946dfeeb387965fe9d14"
+    }
+  ],
+  "generated_at": "2026-07-19",
+  "production_approved": false,
+  "schema_version": 1,
+  "source_policy_sha256": "e7c8ba6d13d796a474d00dedd9bc6b2f5fc13d450ef4fb4f4c9d124b7cde944a"
+}

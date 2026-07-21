@@ -22,6 +22,8 @@ sys.path.insert(0, str(CONNECTOR))
 
 from a1_armsoft_mirror import (  # noqa: E402
     AccountantApiContract,
+    AccountantDocumentDetailContract,
+    HybridReconciliationContract,
     MirrorContract,
     OnlineMirrorMappingContract,
 )
@@ -31,9 +33,9 @@ from a1_armsoft_mirror.linux_certification import (  # noqa: E402
 )
 
 EXPECTED_DISPOSITIONS = {
-    "analytics-only": 22,
+    "analytics-only": 21,
     "excluded": 32,
-    "imported": 17,
+    "imported": 18,
     "rejected": 4,
     "staged": 9,
 }
@@ -80,7 +82,7 @@ FORBIDDEN_MODELS = {
     "stock.quant",
     "stock.valuation.layer",
 }
-EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "ac492c8193bd2cf59be09888f1c5a5ee64581feae3286f6e2458358f63c8d3e0"
+EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "6706d3dfeb72733742178bd7afdb69bb3b605c40a21599c70565e3f044066a6c"
 
 
 def _read(path: Path) -> str:
@@ -199,6 +201,7 @@ def validate() -> list[str]:
         service = development_lock.get("service", {})
         addon = development_lock.get("addon", {})
         activation = development_lock.get("activation_gates", {})
+        online_activation = development_lock.get("online_activation_gates", {})
         if boundary != {
             "base_tag": "v1.0.0",
             "base_graph_changed": False,
@@ -208,9 +211,9 @@ def validate() -> list[str]:
         }:
             problems.append("development lock weakens the signed v1.0.0 boundary")
         if (
-            connector.get("version") != "0.1.0"
+            connector.get("version") != "0.6.0"
             or connector.get("contract_sha256") != contract.digest
-            or connector.get("imported_tables") != 17
+            or connector.get("imported_tables") != 18
             or connector.get("known_table_dispositions") != 84
             or connector.get("armsoft_writes") is not False
             or connector.get("native_odoo_accounting_writes") is not False
@@ -242,6 +245,7 @@ def validate() -> list[str]:
             }
         ):
             problems.append("connector development lock identity is invalid")
+        hybrid_contract = None
         try:
             online_contract = AccountantApiContract.load()
         except Exception as exc:
@@ -255,6 +259,20 @@ def validate() -> list[str]:
             except Exception as exc:
                 problems.append(f"online mapping contract lock is invalid: {exc}")
                 online_mapping = None
+            try:
+                document_contract = AccountantDocumentDetailContract.load()
+            except Exception as exc:
+                problems.append(f"online document-detail contract lock is invalid: {exc}")
+                document_contract = None
+            try:
+                hybrid_contract = HybridReconciliationContract.load(
+                    online_contract=online_contract,
+                    document_contract=document_contract,
+                    mirror_contract=contract,
+                ) if document_contract is not None else None
+            except Exception as exc:
+                problems.append(f"online hybrid reconciliation contract lock is invalid: {exc}")
+                hybrid_contract = None
             if connector.get("online_api_candidate") != {
                 "contract": "connectors/a1_armsoft_mirror/online_contract_lock.json",
                 "contract_sha256": online_contract.digest,
@@ -279,8 +297,48 @@ def validate() -> list[str]:
                 "staged_dataset_count": 5,
                 "analytics_only_dataset_count": 4,
                 "quarantined_dataset_count": 4,
-                "online_target_table_inventory_count": 17,
+                "online_target_table_inventory_count": 18,
                 "cross_dataset_reference_controls": True,
+                "application_staging_runtime": "a1_armsoft_mirror.OnlineApplicationRepository",
+                "application_staging_schema_version": 1,
+                "application_staging_append_only": True,
+                "application_staging_idempotent": True,
+                "application_staging_complete_dataset_inventory": True,
+                "application_staging_complete_target_inventory": True,
+                "application_staging_queue_runtime": "a1_armsoft_mirror.OnlineApplicationQueueRepository",
+                "application_staging_queue_schema_version": 1,
+                "application_staging_pipeline_runtime": "a1_armsoft_mirror.OnlineApplicationPipelineRunner",
+                "application_staging_scheduler_wired": True,
+                "application_staging_exact_acquisition_request_binding": True,
+                "application_staging_signed_inbox_reverification": True,
+                "application_staging_idempotent_crash_recovery": True,
+                "application_staging_worker_network_disabled": True,
+                "application_staging_worker_secret_free": True,
+                "application_staging_financial_reconciliation_eligible": False,
+                "application_staging_publication_eligible": False,
+                "document_detail_contract": "connectors/a1_armsoft_mirror/online_document_detail_lock.json",
+                "document_detail_contract_sha256": (
+                    document_contract.digest if document_contract is not None else None
+                ),
+                "document_detail_operation_count": 8,
+                "document_detail_exact_line_operation_count": 6,
+                "document_detail_quarantined_operation_count": 1,
+                "document_detail_header_only_operation_count": 1,
+                "document_detail_runtime": "a1_armsoft_mirror.AccountantDocumentDetailClient",
+                "document_detail_verified_stager": "a1_armsoft_mirror.VerifiedDocumentDetailStager",
+                "document_detail_signed_raw_evidence": True,
+                "document_type_mapping_customer_profile_bound": True,
+                "document_detail_mirror_projection_present": False,
+                "document_detail_journal_linkage_certified": False,
+                "hybrid_reconciliation_contract": (
+                    "connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json"
+                ),
+                "hybrid_reconciliation_contract_sha256": (
+                    hybrid_contract.digest if hybrid_contract is not None else None
+                ),
+                "exact_hybrid_route_count": 3,
+                "exact_hybrid_document_linkage_candidate_present": True,
+                "exact_hybrid_transaction_multiset_control_present": True,
                 "financial_reconciliation_present": False,
                 "orchestration_runtime": "a1_armsoft_mirror.OnlineSyncRunner",
                 "acquisition_state_repository_present": True,
@@ -288,10 +346,17 @@ def validate() -> list[str]:
                 "acquisition_overlap_and_periodic_full_refresh": True,
                 "bounded_retry_and_lease_fencing": True,
                 "scheduler_present": True,
-                "scheduler_runtime": "a1_armsoft_mirror.enqueue_daily_online_from_env",
+                "scheduler_runtime": "a1_armsoft_mirror.enqueue_daily_online_pipeline_from_env",
                 "scheduler_enabled_by_default": False,
                 "scheduler_activation_marker_required": True,
-                "scheduler_acquisition_only": True,
+                "scheduler_signed_activation_required": True,
+                "scheduler_activation_runtime": "a1_armsoft_mirror.online_activation",
+                "scheduler_activation_receipt_scope": "signed_inbox_acquisition_and_nonpublishing_application_staging",
+                "scheduler_activation_cli": "scripts/armsoft_online_activation.py",
+                "scheduler_activation_binds_inbox_public_key": True,
+                "scheduler_activation_verifies_immutable_inbox": True,
+                "packaged_execstartpre_validation": True,
+                "scheduler_acquisition_and_nonpublishing_staging_only": True,
                 "scheduler_secret_free_enqueue": True,
                 "scheduler_worker_secret_isolated": True,
                 "production_cursor_repository_present": False,
@@ -299,13 +364,27 @@ def validate() -> list[str]:
                 "live_customer_tested": False,
                 "cursor_repository_present": False,
                 "mirror_projection_present": False,
+                "production_readiness_report_present": True,
+                "production_activation_supported": False,
             }:
                 problems.append("Armsoft online API development lock identity is invalid")
         if connector.get("hybrid_candidate") != {
-            "runtime": "a1_armsoft_mirror.compare_hybrid_controls",
+            "runtime": "a1_armsoft_mirror.reconcile_hybrid_document",
+            "transaction_control_runtime": "a1_armsoft_mirror.reconcile_hybrid_transaction_controls",
+            "contract": "connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json",
+            "contract_sha256": hybrid_contract.digest if hybrid_contract is not None else None,
+            "sql_journal_identity_authoritative": True,
+            "api_transaction_identity_claim": "control_multiset_only",
+            "exact_document_isn_required": True,
+            "exact_line_identity_required": True,
+            "supported_exact_line_routes": ["invoice", "materials_movement", "storage_input_order"],
+            "unsupported_routes_quarantined": True,
+            "source_lineage_required": True,
+            "candidate_projection_only": True,
             "exact_control_keys": True,
             "row_coalescing": False,
             "automatic_failover": False,
+            "native_odoo_accounting_writes": False,
             "publication_eligible": False,
         }:
             problems.append("Armsoft hybrid development lock identity is invalid")
@@ -365,6 +444,27 @@ def validate() -> list[str]:
         }
         if activation != expected_activation:
             problems.append("Armsoft activation gate contract is invalid")
+        expected_online_activation = {
+            "receipt_scope": "signed_inbox_acquisition_and_nonpublishing_application_staging",
+            "signature_algorithm": "Ed25519",
+            "exact_customer_product_edition_version_build": "required",
+            "licensed_online_interface": "required",
+            "read_only_principal": "required",
+            "production_h5": "required",
+            "owner_only_secret_store": "required",
+            "full_signed_inbox_baseline": "required",
+            "native_linux_runtime": "required",
+            "owner_activation": "required",
+            "hybrid_independent_control": "required_for_hybrid",
+            "exact_mapping_for_production": "unresolved",
+            "source_to_a1_reconciliation_for_production": "unresolved",
+            "production_cursor": "absent",
+            "normalized_mirror_projection": "absent",
+            "native_odoo_accounting_writes": False,
+            "production_publication_enabled": False,
+        }
+        if online_activation != expected_online_activation:
+            problems.append("Armsoft online activation gate contract is invalid")
 
     try:
         manifest = ast.literal_eval(_read(ADDON / "__manifest__.py"))

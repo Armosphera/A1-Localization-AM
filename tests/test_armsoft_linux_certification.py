@@ -10,15 +10,14 @@ from pathlib import Path
 
 import pytest
 
-
 ROOT = Path(__file__).resolve().parents[1]
 CONNECTOR_ROOT = ROOT / "connectors/a1_armsoft_mirror"
 CERT_ROOT = ROOT / "packaging/armsoft_linux_cert"
 sys.path.insert(0, str(CONNECTOR_ROOT))
 
-from a1_armsoft_mirror.canonical import canonical_json, digest
-from a1_armsoft_mirror.errors import ContractError
-from a1_armsoft_mirror.linux_certification import (
+from a1_armsoft_mirror.canonical import canonical_json, digest  # noqa: E402
+from a1_armsoft_mirror.errors import ContractError  # noqa: E402
+from a1_armsoft_mirror.linux_certification import (  # noqa: E402
     connector_tree_manifest,
     connector_tree_sha256,
     load_linux_certification_lock,
@@ -27,7 +26,9 @@ from a1_armsoft_mirror.linux_certification import (
     validate_linux_runtime_receipt,
     write_linux_matrix_receipt,
 )
-from scripts.run_armsoft_linux_certification import (
+from a1_armsoft_mirror.version import LINUX_CERTIFICATION_VERSION, __version__  # noqa: E402
+
+from scripts.run_armsoft_linux_certification import (  # noqa: E402
     EXPECTED_ENTRYPOINT,
     prepare_minimal_build_context,
     validate_base_image_index,
@@ -112,6 +113,9 @@ def matrix_receipt(lock: dict, lock_sha256: str) -> dict:
 def test_lock_checksum_identity_and_runtime_controls_are_exact():
     lock, lock_sha256 = locked()
     assert lock_sha256 == hashlib.sha256((CERT_ROOT / "lock.json").read_bytes()).hexdigest()
+    assert (CONNECTOR_ROOT / "VERSION").read_text(encoding="ascii").strip() == __version__
+    assert lock["connector_version"] == __version__
+    assert lock["certification_version"] == LINUX_CERTIFICATION_VERSION
     assert lock["expected_platforms"] == ["linux/amd64", "linux/arm64"]
     assert lock["platform_variants"] == {"linux/amd64": "", "linux/arm64": "v8"}
     validate_harness_files(lock=lock)

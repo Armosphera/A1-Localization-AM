@@ -1,0 +1,77 @@
+{
+  "artifacts": {
+    "livekit_agents": {
+      "package_name": "livekit-agents",
+      "source_commit": "e731eac7c2f2e6d94c5d473bfd66637881027647",
+      "version": "1.6.6",
+      "wheel_sha256": "c511553f6d4dd0e97c6b0953bdcc2471155ca0a72080d58518beabbbec1c5099"
+    },
+    "livekit_server": {
+      "image": "livekit/livekit-server:v1.13.1@sha256:2c6869d2d5ff6c9c0166f47be1c92dad6928bfecfa5e4060a6ece48db8accfa3",
+      "image_index_sha256": "2c6869d2d5ff6c9c0166f47be1c92dad6928bfecfa5e4060a6ece48db8accfa3",
+      "platform_manifests": {
+        "linux/amd64": "4d1cc81b039b236b2b2580714cb5d89321a7313e604274f7131cf76f7a43ef80",
+        "linux/arm64": "e1ba221e78aa2af97c6be6b78184b2943d21c8976f6348bea660a4c8f0278c98"
+      },
+      "platform_variants": {
+        "linux/amd64": "",
+        "linux/arm64": ""
+      },
+      "source_commit": "46c4309554d37d23ee8da88a8a7e02a68fba09c1",
+      "version": "1.13.1"
+    },
+    "pipecat": {
+      "package_name": "pipecat-ai",
+      "source_commit": "f97595f9ccdec52ece7561ecf642c0eec63fdefe",
+      "version": "1.5.0",
+      "wheel_sha256": "6089ac7ec418b310975c9c16dd472c16f99838810aae707d669b4f6f5981cf8a"
+    }
+  },
+  "base_image": "python:3.12.11-slim-bookworm@sha256:519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7",
+  "base_image_index_sha256": "519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7",
+  "certification_version": "0.2.0",
+  "expected_platforms": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "harness": {
+    "dependency_locker_sha256": "ca8dcb669c623c677ab82bedddb5bc008ba9d54f8d3273273ddddc0ba2c16375",
+    "dockerfile_sha256": "87f14e5bc4f361a4ba09b75a94cc9423390e304b3b83ed40aad0ea2572bff880",
+    "dockerignore_sha256": "4460faac28e94c7bc27a1b736f96ec3986fe81a89fc3681e3561ba02d3cb1abd",
+    "requirements_input_sha256": "6836c9f79f95dedd614a7a5191e7ba7b37fc61ca0d79a81e1f4e193a30eb8a81",
+    "runner_sha256": "8cae29944baef5760a138483782a81f794ff5ed32ce2e9e753e5a9c5f27a6189"
+  },
+  "nonroot_user": "10001:10001",
+  "package_versions": {
+    "livekit": "1.1.13",
+    "livekit-api": "1.2.0",
+    "pipecat-ai": "1.5.0"
+  },
+  "platform_manifests": {
+    "linux/amd64": "c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+    "linux/arm64": "9bb659dc6d5218917236f3711e866a5634bb4c2f208de9d4533aa4863f57c1d3"
+  },
+  "platform_variants": {
+    "linux/amd64": "",
+    "linux/arm64": "v8"
+  },
+  "production_enabled": false,
+  "provider_tuple_signed": false,
+  "python_version": "3.12.11",
+  "requirements_sha256": "c8a57278d2ac7c855c25bfaebc0703265cd83e13c3b7feca75f4b88734f01073",
+  "runtime_controls": {
+    "cap_drop": "ALL",
+    "memory_bytes": 1073741824,
+    "nano_cpus": 1500000000,
+    "network_mode": "none",
+    "no_new_privileges": true,
+    "pids_limit": 128,
+    "read_only_rootfs": true,
+    "tmpfs": "/tmp:rw,noexec,nosuid,nodev,size=67108864",
+    "user": "10001:10001"
+  },
+  "schema_version": 1,
+  "selection_sha256": "6d4b4689deb74192d699eeb1e3ecc6ef3f88a2c370836e3f514651e9f6364782",
+  "service_tree_sha256": "a42042b08cee0e98ce7032419346076c6ee8ff6a3e47c815b487876fe9cf79d2",
+  "service_version": "0.2.0"
+}

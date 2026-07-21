@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "product": "A1 Suite, built on Odoo Community 19",
+  "captured_on": "2026-07-19",
+  "source": {
+    "publisher": "Odoo S.A.",
+    "store_url": "https://apps.odoo.com/apps",
+    "official_filter_url": "https://apps.odoo.com/apps/modules/browse?order=Downloads&price=Free&series=19.0",
+    "filters": {
+      "series": "19.0",
+      "price": "Free",
+      "order": "Downloads"
+    },
+    "ranking_is_time_variant": true,
+    "result_count_is_not_release_evidence": true,
+    "purpose": "discovery_only"
+  },
+  "policy": {
+    "refresh_cadence": "monthly_release_candidate_review",
+    "network_access_required_for_validation": false,
+    "popularity_can_auto_admit": false,
+    "exact_oca_pin_required_for_admission": true,
+    "allowed_distribution_licenses": [
+      "AGPL-3",
+      "Apache-2.0",
+      "LGPL-3",
+      "MIT"
+    ],
+    "forbidden_admission_risks": [
+      "arbitrary_database_query",
+      "broad_crud_and_model_exposure",
+      "destructive_admin_surface",
+      "enterprise_dependency",
+      "native_accounting",
+      "native_accounting_and_payroll",
+      "redistribution_prohibited"
+    ],
+    "required_gates": [
+      "source_identity",
+      "redistribution_license",
+      "odoo_19_compatibility",
+      "exact_commit_tree_and_content_pin",
+      "dependency_inventory",
+      "clean_install",
+      "clone_upgrade",
+      "armenian_translation_graph",
+      "security_and_acl_review",
+      "finance_and_valuation_lockdown",
+      "rollback",
+      "corresponding_source"
+    ]
+  },
+  "admitted_modules": [
+    {
+      "module": "report_xlsx",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/report_xlsx",
+      "publisher": "Odoo Community Association (OCA)",
+      "observed_downloads": 36431,
+      "disposition": "integrated",
+      "risk_codes": [],
+      "pin": {
+        "commit": "9a8e9884539eb210b0ac8860beb4ec81d16a446e",
+        "tree_sha": "bd5fbad2917fff912c28f8cd864a5a38b72a097c",
+        "content_sha256": "e135a7d1be61481cde4d2c5a0503b84fee8f539329a1ee77e1a192b631a0a8d6",
+        "manifest_version": "19.0.1.0.2",
+        "license": "AGPL-3",
+        "maturity": "Mature",
+        "distribution_tier": "default"
+      },
+      "a1_boundary": "XLSX output may expose only reconciled operational or external-finance projections."
+    },
+    {
+      "module": "web_responsive",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/web_responsive",
+      "publisher": "Odoo Community Association (OCA)",
+      "observed_downloads": 39182,
+      "disposition": "integrated",
+      "risk_codes": [],
+      "pin": {
+        "commit": "26e0a633350eea3a4b129f46355f75df033025e2",
+        "tree_sha": "26b36d3be4a3bd4364fdd7934c870590be20cada",
+        "content_sha256": "ef41c513b22954833ebac42902eb4c52184c60002d1dd95393602d5e493b46e7",
+        "manifest_version": "19.0.1.0.2",
+        "license": "LGPL-3",
+        "maturity": "Production/Stable",
+        "distribution_tier": "default"
+      },
+      "a1_boundary": "Backend responsiveness remains covered by the exact installed Armenian graph and browser QA."
+    },
+    {
+      "module": "auditlog",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/auditlog",
+      "publisher": "Odoo Community Association (OCA)",
+      "observed_downloads": 21455,
+      "disposition": "integrated_optional",
+      "risk_codes": [],
+      "pin": {
+        "commit": "aa581560a2dccd3d266dbfbaff8ecac8934ba989",
+        "tree_sha": "ef33d7ee2607cbe40df5dc5b17ac6c651b1ba030",
+        "content_sha256": "41423f593a0179c2009d163d2e85e69f505d0c3cae9cbfd1bdb1d57668c9a725",
+        "manifest_version": "19.0.1.0.1",
+        "license": "AGPL-3",
+        "maturity": "Beta",
+        "distribution_tier": "optional"
+      },
+      "a1_boundary": "Optional rules must exclude raw Armsoft payload values, secrets, and unrestricted personal data."
+    },
+    {
+      "module": "stock_no_negative",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/stock_no_negative",
+      "publisher": "Odoo Community Association (OCA)",
+      "observed_downloads": 13891,
+      "disposition": "integrated_optional",
+      "risk_codes": [],
+      "pin": {
+        "commit": "a239308827c924879d2e67ff52892a8a6324fae3",
+        "tree_sha": "d4716a9fdc93bb4daed1c5e0692cf494496fb2f8",
+        "content_sha256": "7ef6398889609ccfc6993bf5f915342cb68327ae72ab19dbd5665290a0b761cf",
+        "manifest_version": "19.0.1.0.0",
+        "license": "AGPL-3",
+        "maturity": "Beta",
+        "distribution_tier": "optional"
+      },
+      "a1_boundary": "Customer activation requires warehouse fit-gap and preserves zero native valuation or accounting writes."
+    }
+  ],
+  "reviewed_candidates": [
+    {
+      "module": "synconics_bi_dashboard",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/synconics_bi_dashboard",
+      "license": "OPL-1",
+      "disposition": "rejected",
+      "reason_code": "redistribution_prohibited",
+      "reason": "The marketplace license terms do not permit A1 Suite redistribution, resale, or rebranding."
+    },
+    {
+      "module": "it_hardware",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/it_hardware",
+      "license": "OEEL-1",
+      "disposition": "rejected",
+      "reason_code": "enterprise_dependency",
+      "reason": "The app requires Odoo Enterprise and is outside the Community-only product contract."
+    },
+    {
+      "module": "om_account_accountant",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/om_account_accountant",
+      "license": "LGPL-3",
+      "disposition": "rejected",
+      "reason_code": "native_accounting",
+      "reason": "It adds native accounting, assets, budgets, bank statement import, and financial statements that conflict with import-only finance."
+    },
+    {
+      "module": "base_accounting_kit",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/base_accounting_kit",
+      "license": "not_certified",
+      "disposition": "rejected",
+      "reason_code": "native_accounting",
+      "reason": "It restores native Odoo accounting functions that A1 Suite deliberately blocks."
+    },
+    {
+      "module": "ohrms_core",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/ohrms_core",
+      "license": "not_certified",
+      "disposition": "rejected",
+      "reason_code": "native_accounting_and_payroll",
+      "reason": "Its payroll and accounting scope is explicitly excluded from the current product contract."
+    },
+    {
+      "module": "hide_menu_user",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/hide_menu_user",
+      "license": "not_certified",
+      "disposition": "rejected",
+      "reason_code": "redundant_security_control",
+      "reason": "Menu concealment is not an authorization boundary and duplicates A1 RBAC and record-rule controls."
+    },
+    {
+      "module": "dynamic_accounts_report",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/dynamic_accounts_report",
+      "license": "not_certified",
+      "disposition": "rejected",
+      "reason_code": "native_accounting",
+      "reason": "Its reports and journal drill-down operate on native Odoo accounting instead of the immutable external-finance ledger."
+    },
+    {
+      "module": "auto_database_backup",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/auto_database_backup",
+      "license": "not_certified",
+      "disposition": "rejected",
+      "reason_code": "duplicate_privileged_backup_surface",
+      "reason": "A second credential-bearing local/cloud backup path would bypass the hardened A1 backup, restore, and secret controls."
+    },
+    {
+      "module": "construction",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/construction",
+      "license": "OEEL-1",
+      "disposition": "rejected",
+      "reason_code": "enterprise_dependency",
+      "reason": "The app requires Odoo Enterprise and cannot enter the Community distribution."
+    },
+    {
+      "module": "industry_real_estate",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/industry_real_estate",
+      "license": "OEEL-1",
+      "disposition": "rejected",
+      "reason_code": "enterprise_dependency",
+      "reason": "The app requires Odoo Enterprise and cannot enter the Community distribution."
+    },
+    {
+      "module": "pharmacy_retail",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/pharmacy_retail",
+      "license": "OEEL-1",
+      "disposition": "rejected",
+      "reason_code": "enterprise_dependency",
+      "reason": "The app requires Odoo Enterprise and cannot enter the Community distribution."
+    },
+    {
+      "module": "query_deluxe",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/query_deluxe",
+      "license": "not_certified",
+      "disposition": "rejected",
+      "reason_code": "arbitrary_database_query",
+      "reason": "An arbitrary PostgreSQL query surface conflicts with least privilege, bounded payloads, and the curated reporting model."
+    },
+    {
+      "module": "hr_payroll_community",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/hr_payroll_community",
+      "license": "not_certified",
+      "disposition": "rejected",
+      "reason_code": "native_accounting_and_payroll",
+      "reason": "Armenian payroll is a separate future workstream and native payroll postings are outside the current product contract."
+    },
+    {
+      "module": "bi_print_journal_entries",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/bi_print_journal_entries",
+      "license": "not_certified",
+      "disposition": "rejected",
+      "reason_code": "native_accounting",
+      "reason": "It prints native Odoo journal entries, which A1 Suite must not create or treat as source evidence."
+    },
+    {
+      "module": "app_odoo_customize",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/app_odoo_customize",
+      "license": "LGPL-3",
+      "disposition": "rejected",
+      "reason_code": "destructive_admin_surface",
+      "reason": "Broad OEM changes, sequence resets, and data-deletion controls exceed A1's governed configuration boundary."
+    },
+    {
+      "module": "powered_by_odoo_remove",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/powered_by_odoo_remove",
+      "license": "not_certified",
+      "disposition": "rejected",
+      "reason_code": "redundant_branding_control",
+      "reason": "A1 branding is already implemented under the approved product-identity and trademark wording controls."
+    },
+    {
+      "module": "hotel",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/hotel",
+      "license": "OEEL-1",
+      "disposition": "rejected",
+      "reason_code": "enterprise_dependency",
+      "reason": "The app requires Odoo Enterprise and cannot enter the Community distribution."
+    },
+    {
+      "module": "accounting_pdf_reports",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/accounting_pdf_reports",
+      "license": "not_certified",
+      "disposition": "rejected",
+      "reason_code": "native_accounting",
+      "reason": "Its statements read native Odoo accounting rather than the reconciled A1 reporting ledger."
+    },
+    {
+      "module": "hide_powered_by_odoo",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/hide_powered_by_odoo",
+      "license": "LGPL-3",
+      "disposition": "rejected",
+      "reason_code": "redundant_branding_control",
+      "reason": "It duplicates A1's controlled branding overlay and adds no certified product capability."
+    },
+    {
+      "module": "automobile",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/automobile",
+      "license": "OEEL-1",
+      "disposition": "rejected",
+      "reason_code": "enterprise_dependency",
+      "reason": "The app requires Odoo Enterprise and cannot enter the Community distribution."
+    },
+    {
+      "module": "mcp_server",
+      "marketplace_url": "https://apps.odoo.com/apps/modules/19.0/mcp_server",
+      "license": "LGPL-3",
+      "disposition": "rejected",
+      "reason_code": "broad_crud_and_model_exposure",
+      "reason": "Generic remote model CRUD, credentials, and unrestricted model access conflict with A1's local allowlisted owner-only MCP tools."
+    }
+  ],
+  "summary": {
+    "admitted": 4,
+    "admitted_default": 2,
+    "admitted_optional": 2,
+    "rejected": 21,
+    "rejected_by_reason": {
+      "arbitrary_database_query": 1,
+      "broad_crud_and_model_exposure": 1,
+      "destructive_admin_surface": 1,
+      "duplicate_privileged_backup_surface": 1,
+      "enterprise_dependency": 6,
+      "native_accounting": 5,
+      "native_accounting_and_payroll": 2,
+      "redistribution_prohibited": 1,
+      "redundant_branding_control": 2,
+      "redundant_security_control": 1
+    }
+  }
+}

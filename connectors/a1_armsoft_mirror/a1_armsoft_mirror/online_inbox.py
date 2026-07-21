@@ -31,10 +31,11 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey,
 from .canonical import canonical_json, digest
 from .errors import ContractError
 from .online_api import ApiDatasetBundle
+from .version import SUPPORTED_INBOX_CONNECTOR_VERSIONS, __version__
 
 INBOX_SCHEMA_VERSION = "1.0"
 CONNECTOR_NAME = "a1_armsoft_mirror"
-CONNECTOR_VERSION = "0.1.0"
+CONNECTOR_VERSION = __version__
 SIGNATURE_DOMAIN = b"A1-ARMSOFT-ONLINE-INBOX-V1\x00"
 SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
 SAFE_BUNDLE_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\Z")
@@ -572,7 +573,13 @@ class ImmutableApiInbox:
         for field in ("api_bundle_content_sha256", "normalized_projection_sha256"):
             if not isinstance(manifest[field], str) or not SHA256_RE.fullmatch(manifest[field]):
                 raise ContractError("Armsoft online inbox manifest digest is invalid")
-        if manifest["connector"] != {"name": CONNECTOR_NAME, "version": CONNECTOR_VERSION}:
+        connector = manifest["connector"]
+        if (
+            not isinstance(connector, dict)
+            or set(connector) != {"name", "version"}
+            or connector["name"] != CONNECTOR_NAME
+            or connector["version"] not in SUPPORTED_INBOX_CONNECTOR_VERSIONS
+        ):
             raise ContractError("Armsoft online inbox connector identity drifted")
         contract = manifest["contract"]
         if not isinstance(contract, dict) or set(contract) != {"online_contract_sha256", "openapi_sha256"}:

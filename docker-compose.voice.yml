@@ -58,18 +58,24 @@ services:
       start_period: 60s
 
   tts:
-    build: ./services/a1_tts
+    build:
+      context: .
+      dockerfile: services/a1_tts/Dockerfile
     image: a1-suite-tts:dev
     init: true
     restart: unless-stopped
+    read_only: true
     ports:
       - "127.0.0.1:${A1_TTS_PORT:-8092}:8092"
     environment:
       A1_TTS_BIND: 0.0.0.0
-      A1_TTS_VOICE_DIR: /voices
     volumes:
-      # One Piper voice per supported reply language (hy/ru/en/ar).
+      # Exact-hash local evaluation voices only; no language fallback occurs.
       - ${A1_TTS_VOICE_DIR:-${HOME}/.cache/a1_dictation/piper-voices}:/voices:ro
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
     security_opt:
       - no-new-privileges:true
     healthcheck:

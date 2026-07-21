@@ -1,0 +1,57 @@
+{
+  "armenian_locale": "hy-AM-eastern",
+  "business_corpus_gate": {
+    "consent_and_retention_receipt_required": true,
+    "critical_number_accuracy_minimum": 1.0,
+    "document_id_accuracy_minimum": 1.0,
+    "maximum_cer": 0.025,
+    "maximum_critical_number_errors": 0,
+    "maximum_wer": 0.1,
+    "minimum_samples": 120,
+    "minimum_speakers": 8,
+    "required_domains": [
+      "accounting",
+      "agriculture",
+      "banking",
+      "currency_and_amounts",
+      "customer_and_supplier_names",
+      "dates_and_document_ids",
+      "inventory_and_units",
+      "tax"
+    ],
+    "status": "required_not_versioned"
+  },
+  "normalization_version": 1,
+  "production_policy": {
+    "automatic_promotion_allowed": false,
+    "public_read_speech_can_satisfy_business_gate": false,
+    "release_effect": "HOLD_UNTIL_BUSINESS_CORPUS_NATIVE_LINUX_AND_OWNER_APPROVAL",
+    "requires_linux_amd64_and_arm64": true,
+    "requires_owner_approval": true
+  },
+  "public_corpus": {
+    "audio_archive_sha256": "d881e8f14c602bafe8953f5770bd387c37cdc6bbef8188c7316dd468166bcb33",
+    "audio_archive_size": 208927496,
+    "corpus_id": "google-fleurs-hy-am-dev-70bb2e84",
+    "dataset_repository": "google/fleurs",
+    "license": "CC-BY-4.0",
+    "maximum_cer": 0.06,
+    "maximum_wer": 0.2,
+    "minimum_armenian_letter_ratio": 0.98,
+    "minimum_exact_match_ratio": 0.3,
+    "required_sample_count": 395,
+    "role": "public_cross_domain_read_speech",
+    "sample_seed": "a1-fleurs-hy-am-v1",
+    "snapshot_sha": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "split": "dev",
+    "tsv_sha256": "7091af66bfa3c2954d9e04783a9ef1a7cff86bbaf56c0c6877e2287c5f22639b",
+    "tsv_size": 368752
+  },
+  "schema_version": 1,
+  "service": "a1_voice_stt_benchmark",
+  "smoke_sample_count": 24,
+  "supported_profiles": [
+    "armenian-whisper-large-v3-turbo-44df5fa4-f16",
+    "whisper-large-v3-5359861c-f16"
+  ]
+}

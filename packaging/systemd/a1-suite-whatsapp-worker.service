@@ -1,0 +1,44 @@
+[Unit]
+Description=A1 Suite one-shot WhatsApp agent worker
+After=local-fs.target network-online.target a1-suite-copilot-gateway.service
+Wants=network-online.target
+ConditionPathIsExecutable=/opt/a1-suite/whatsapp/bin/a1-whatsapp-bridge
+
+[Service]
+Type=oneshot
+User=a1-whatsapp
+Group=a1-whatsapp
+SupplementaryGroups=a1-suite
+UMask=0077
+StateDirectory=a1-suite-whatsapp
+StateDirectoryMode=0750
+EnvironmentFile=/etc/a1-suite/whatsapp-bridge.env
+ExecStart=/opt/a1-suite/whatsapp/bin/a1-whatsapp-bridge worker-once --registry ${A1_WHATSAPP_REGISTRY} --activation ${A1_WHATSAPP_ACTIVATION} --activation-public-key ${A1_WHATSAPP_ACTIVATION_PUBLIC_KEY} --contract ${A1_WHATSAPP_CONTRACT} --database ${A1_WHATSAPP_DATABASE} --access-token-file ${A1_WHATSAPP_ACCESS_TOKEN_FILE} --gateway-socket ${A1_COPILOT_GATEWAY_SOCKET}
+TimeoutStartSec=90s
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=strict
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RemoveIPC=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+LimitNOFILE=256
+TasksMax=8
+MemoryMax=256M
+
+# Outbound HTTPS must be restricted at the host firewall or approved egress proxy
+# to graph.facebook.com:443 before the companion timer is enabled.

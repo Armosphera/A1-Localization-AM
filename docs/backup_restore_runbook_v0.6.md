@@ -2,14 +2,14 @@
 
 ## Conclusion
 
-Backups are not considered valid until a restore rehearsal succeeds on an isolated test environment. A1 Suite, built on Odoo Community 19 must back up PostgreSQL, Odoo filestore, configuration snapshots, release manifests, selected Legal RAG indexes, and audit logs.
+Backups are not considered valid until the canonical verifier and an isolated restore rehearsal pass. `scripts/backup_restore.py` is the fail-closed implementation; `scripts/backup.sh` and `scripts/restore_test.sh` are operator wrappers.
 
 ## Backup components
 
 1. PostgreSQL dump.
 2. Odoo filestore archive.
-3. Odoo and A1 configuration snapshot.
-4. A1 custom modules release manifest.
+3. Secret-free deployed configuration snapshot.
+4. Exact signed A1 release artifact, including its release tuple and manifest.
 5. Legal RAG document store and vector/full-text index metadata.
 6. MCP audit logs.
 7. COA source/review artifacts.
@@ -25,17 +25,21 @@ Backups are not considered valid until a restore rehearsal succeeds on an isolat
 | Pre-upgrade | Until next stable release | Yes |
 | Pre-import bulk batch | Until batch signed off | Yes |
 
+Every component is SHA-256 bound in `manifest.json`; `CHECKSUMS.sha256` must cover the exact declared payload set. Files are owner-only, symlinks and special files are rejected, and the storage layer must already provide encryption at rest.
+
 ## Restore rehearsal
 
 1. Provision isolated test host or VM.
 2. Restore PostgreSQL dump to a new database name.
 3. Restore filestore to isolated path.
-4. Restore configuration using test-only secrets.
+4. Restore configuration and enabled service exports as inactive artifacts; inject test-only secrets separately.
 5. Start Odoo without sending external emails or live integrations.
 6. Run smoke tests.
 7. Verify finance reports against saved control totals.
 8. Verify Legal RAG source counts and citation search.
-9. Record checksums and sign the restore log.
+9. Record the canonical restore receipt and sign the drill decision.
+
+The production helper intentionally does not drop a partially restored database after failure. Keep it isolated for diagnosis, then remove it through the database operator's approved cleanup procedure before retrying with a new target name.
 
 ## Failure handling
 

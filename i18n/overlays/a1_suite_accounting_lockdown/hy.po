@@ -9,10 +9,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: a1_suite_accounting_lockdown\n"
-"X-A1-Source-POT-SHA256: 3141ec75f2efa2155f194f3b70071c50980eccc85e22d7c04042d31b6eef8185\n"
+"X-A1-Source-POT-SHA256: ff693ba2b0140a9f264dc53ffb84937979bb2a7c5ab410a71c4c4f82fd1c28d9\n"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:a1_suite_accounting_lockdown.model_a1_lockdown_audit
 msgid "A1 Suite Blocked Accounting Attempt"
@@ -20,105 +20,105 @@ msgstr "A1 Suite-ի արգելափակված հաշվապահական գործո
 
 #. module: a1_suite_accounting_lockdown
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_accounting_lockdown/models/mixins.py:0
 msgid "A1 Suite uses external finance only. Odoo accounting mutations are blocked; correct the source system and import a reversal or replacement."
 msgstr "A1 Suite-ն օգտագործում է միայն արտաքին ֆինանսական համակարգը: Odoo-ի հաշվապահական հաշվառման փոփոխությունները արգելափակված են; ուղղեք աղբյուրային համակարգը և ներմուծեք հակադարձ կամ փոխարինող գրառում:"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__attempt_size
 msgid "Attempt Size"
 msgstr "Փորձի ծավալ"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:a1_suite_accounting_lockdown.action_a1_lockdown_audit
 msgid "Blocked Accounting Attempts"
 msgstr "Արգելափակված հաշվապահական գործողությունների փորձեր"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__operation
 msgid "Blocked Operation"
 msgstr "Արգելափակված գործողություն"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__company_id
 msgid "Company"
 msgstr "Ընկերություն"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__company_name
 msgid "Company Name"
 msgstr "Ընկերության անվանում"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__company_ref_id
 msgid "Company Reference ID"
 msgstr "Ընկերության նույնացուցիչ"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__create_uid
 msgid "Created by"
 msgstr "Ստեղծող"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__create_date
 msgid "Created on"
 msgstr "Ստեղծման ամսաթիվ"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
 msgid "Day"
 msgstr "Օր"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
 msgid "HTTP Requests"
 msgstr "HTTP հարցումներ"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__write_uid
 msgid "Last Updated by"
 msgstr "Վերջին թարմացնող"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__write_date
 msgid "Last Updated on"
@@ -126,7 +126,7 @@ msgstr "Վերջին թարմացման ամսաթիվ"
 
 #. module: a1_suite_accounting_lockdown
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_accounting_lockdown/models/audit.py:0
 msgid "Lockdown audit records are append-only."
@@ -134,77 +134,77 @@ msgstr "Արգելափակման աուդիտային գրառումները մ�
 
 #. module: a1_suite_accounting_lockdown
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_suite_accounting_lockdown/models/audit.py:0
 msgid "Lockdown audit records are immutable."
 msgstr "Արգելափակման աուդիտային գրառումներն անփոփոխելի են։"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__model_name model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
 msgid "Model"
 msgstr "Մոդել"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__occurred_at
 msgid "Occurred At"
 msgstr "Տեղի ունենալու ամսաթիվ"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
 msgid "Operation"
 msgstr "Գործառնություն"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__outcome
 msgid "Outcome"
 msgstr "Արդյունք"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__record_ids
 msgid "Record IDs"
 msgstr "Գրառման ID-ներ"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__request_path
 msgid "Request Path"
 msgstr "Հարցման ուղի"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__source
 msgid "Source"
 msgstr "Աղբյուր"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__user_id model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
 msgid "User"
 msgstr "Օգտատեր"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__user_login model_terms:ir.ui.view,arch_db:a1_suite_accounting_lockdown.view_a1_lockdown_audit_search
 msgid "User Login"
 msgstr "Օգտատիրոջ մուտքի անուն"
 
 #. module: a1_suite_accounting_lockdown
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_suite_accounting_lockdown.field_a1_lockdown_audit__user_ref_id
 msgid "User Reference ID"

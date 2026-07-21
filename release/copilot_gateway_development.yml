@@ -8,18 +8,124 @@ release_boundary:
 
 gateway:
   name: a1_copilot_gateway
-  version: 0.1.0
+  version: 0.3.0
   transport: unix_domain_socket_only
   network_listener_present: false
   model_required: false
   external_channels_enabled: false
 
+corpus_contract:
+  schema_version: 1
+  status: pass_synthetic_contract_only
+  source_policy: data/governance/legal_rag_source_policy_v1.json
+  source_policy_file_sha256: e2a65d04c0bcee38b085c6d524706f804623c04b75ef7f151c3323b7902b418f
+  source_policy_content_sha256: e7c8ba6d13d796a474d00dedd9bc6b2f5fc13d450ef4fb4f4c9d124b7cde944a
+  fixture_manifest: rag/fixtures/legal_corpus_v1/manifest.json
+  fixture_manifest_sha256: fbd29b8b834ee3d7bc01625fcbf7bbcbf16801e0d3576b555dbe8f3df34490dd
+  fixture_corpus_sha256: 45796a81ddc86f53e80734e7f5b043c99c136dfbc4d6060e78d9677e3ed231ab
+  fixture_document_count: 4
+  evaluation: rag/evaluations/legal_retrieval_contract_v1.json
+  evaluation_sha256: 9a02db60ee66cb53408376c57e802139be25acca6826b341f4dfd72e3c1521a3
+  evaluation_case_count: 5
+  evaluation_status: pass_synthetic_contract_evaluation
+  production_approval_effect: none
+  production_corpus_present: false
+
+semantic_retrieval:
+  status: implemented_exact_ate2_candidate_runtime_domain_development_pass
+  role: candidate_generation_and_ranking_only
+  model_lock: data/governance/ate2_legal_semantic_lock_v1.json
+  model_lock_sha256: c62e6eefc597be9e1a9f3bd1d4ccc86af57cd1df74d7440e9d1f26470b2a59e7
+  model_id: Metric-AI/armenian-text-embeddings-2-large
+  model_revision: 49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe
+  model_license: MIT
+  embedding_dimension: 1024
+  minimum_cosine_score: 0.6
+  minimum_cosine_score_status: locked_runtime_floor_must_pass_full_domain_benchmark
+  query_prefix: "query: "
+  passage_prefix: "passage: "
+  pooling: attention_mask_mean
+  normalization: l2
+  query_normalizer: a1-eastern-armenian-latin-v2
+  local_files_only: true
+  silent_model_substitution: false
+  authority_and_temporal_gates_after_retrieval: true
+  bundled_model_snapshot_present: false
+  runtime_architecture_certifications: []
+  full_domain_development_evaluation_passed: true
+  full_armenian_accounting_tax_production_evaluation_passed: false
+  provider_tuple_signed: false
+  production_enabled: false
+
+semantic_domain_evaluation:
+  status: pass_full_domain_development_benchmark
+  summary: data/governance/ate2_domain_benchmark_result_v1.json
+  summary_sha256: 3c4d21fd54e883c649e26cd0e3385420560cc2b8e1c3d11e5b56c74dab579b5c
+  benchmark_id: de173de92a3e84e203286e8722c194dda0d3283c7fddd309cca61932c29d4d67
+  case_count: 51
+  label_set_sha256: 5d75e252d2e14b05c3be66e0a7b554d100431f15c8c720bef462807c51467ba9
+  thresholds_sha256: 4935c47154925f4adb8c4f60f3a50daafe5b9242c3c2ee392efc9db6c7fea22e
+  query_normalizer: a1-eastern-armenian-latin-v2
+  runtime_minimum_cosine_score: 0.6
+  held_out_armenian_recall_at_5: 0.92857143
+  held_out_armenian_mrr: 0.86071429
+  held_out_transliterated_recall_at_5: 1.0
+  held_out_transliterated_mrr: 1.0
+  held_out_negative_rejection_rate: 1.0
+  authority_refusal_rate: 1.0
+  case_level_details_committed: false
+  expert_benchmark_label_reviewed: false
+  full_domain_development_evaluation_passed: true
+  full_armenian_accounting_tax_production_evaluation_passed: false
+  production_approval_effect: none
+  production_enabled: false
+
+semantic_linux_certification:
+  status: pass_exact_model_arm64_native_amd64_emulated_candidate
+  lock: packaging/copilot_semantic_linux/lock.json
+  lock_sha256: b4c7b24a931db1b1cc3439bfa03fe7119a07fdf97f3a8126c2187d76951dc718
+  model_snapshot_materialized_outside_git: true
+  arm64_execution: native
+  arm64_receipt_sha256: d2e44bc487496650fc5196978b6addbd2857117687f1ccd0a8dfffeab2c02fa7
+  amd64_execution: emulated
+  amd64_receipt_sha256: 62b94df05e0dc64017ddef5413f2c7b2aecb8f116b7ede6d4435686cdc5a8cbb
+  native_amd64_required_for_cross_architecture_promotion: true
+  full_domain_development_evaluation_passed: true
+  full_armenian_accounting_tax_production_evaluation_passed: false
+  production_approval_effect: none
+  production_enabled: false
+
+acquisition_contract:
+  schema_version: 1
+  status: pass_protected_foundation_with_rights_evidence_hold
+  authorization: data/governance/legal_source_development_authorization.json
+  authorization_sha256: c3628cb45faa15908d519a833511d502de23ae6bb97d85bae3cbe6daa33d8b70
+  policy: data/governance/legal_source_development_policy.json
+  policy_sha256: 529f0aa4d4d80ab70f3fad5d7fad8460d9874ce4d2e545ee1c9a6383a1e049d8
+  terms_registry: data/governance/legal_source_terms_registry_v1.json
+  terms_registry_sha256: edc19719e6b0396184b5ea6b3e04fd4dbf38f9f4571aa53c056baed2a12bf3f4
+  rights_capture_spec: data/governance/legal_source_rights_capture_v1.json
+  rights_capture_spec_sha256: b64fbcfdb9e07d99f27cd0d18a6e33d09e9c3719bbe86a7b642bd41621b6d3c4
+  rights_evidence: data/governance/legal_source_rights_evidence_v1.json
+  rights_evidence_sha256: 72dd2f01e42ce1742391cde166d645e4435fae7b8992b6743545efbf33a1c956
+  protected_content_sources: [arlis, src-tax-customs]
+  metadata_only_sources: [datalex, accountant-am]
+  transient_retry_attempts: 3
+  atomic_owner_only_storage: true
+  source_body_may_enter_git: false
+  metadata_only_body_persisted: false
+  source_specific_terms_complete: true
+  commercial_corpus_rights_cleared: false
+  robots_grant_reuse_rights: false
+  production_corpus_present: false
+  production_enabled: false
+
 linux_certification:
   status: pass_model_off_native_linux_matrix
   lock: packaging/copilot_linux_cert/lock.json
-  lock_sha256: 24483315e737ad3f1fcca2b9ff593fefb1cf88d5feffed3fb6741689b8104e1b
-  service_tree_sha256: 9af9ba6a87d0577a7cd432fa955ae6661804b8e6a5421a929b3b9d07c39ed8bc
-  matrix_receipt_sha256: e909e932702fa4f5abfb2815529d0634631a63a04d0ec50bcbbbb4e72c050c88
+  lock_sha256: 818f3aa124d93fb6a07e5de433241a25a37387a1543b84cefdbf0cb41c590c5a
+  service_tree_sha256: 922859a86df46a3e362361615031d09c986e3f5b0c2993a7ec1d90cb67b4356f
+  matrix_receipt_sha256: 442350942d45222af6d9478b8b78ce27d492230d068704601c182c6a0c30593b
   platforms: [linux/amd64, linux/arm64]
   generic_value_free_evidence_present: true
   network_operation_attempted: false
@@ -42,6 +148,9 @@ activation_gates:
   armenian_h2: required
   production_corpus_review: required
   legal_answer_evaluation: required
+  exact_ate2_model_snapshot_and_semantic_index: required_for_semantic_mode
+  ate2_native_linux_runtime_certification: required_for_semantic_mode
+  full_armenian_accounting_tax_production_evaluation: required_for_semantic_mode
   provider_tuple_signature: required
   customer_identity_and_retention_policy: required
   telegram_registration: optional_separate_gate

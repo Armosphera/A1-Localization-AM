@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+SERVICE_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+PYTHONPATH="$SERVICE_DIR${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m a1_voice_wav_am.bootstrap "$@"

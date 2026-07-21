@@ -6,7 +6,11 @@ import re
 from collections.abc import Callable
 from typing import Any
 
-from a1_armsoft_mirror import MirrorRepository
+from a1_armsoft_mirror import (
+    MirrorRepository,
+    OnlineApplicationQueueRepository,
+    OnlineApplicationRepository,
+)
 from a1_armsoft_mirror.canonical import digest
 from a1_armsoft_mirror.source_modes import (
     CAPABILITY_BY_MODE,
@@ -29,10 +33,30 @@ class ArmsoftMirrorService:
         *,
         policy: RuntimePolicy,
         repository: MirrorRepository | None = None,
+        online_application_repository: OnlineApplicationRepository | None = None,
+        online_application_queue_repository: OnlineApplicationQueueRepository | None = None,
         labels: DisplayLabelCatalog | None = None,
     ) -> None:
         self.policy = policy
         self.repository = repository or MirrorRepository(policy.mirror_database, create=False)
+        self.online_application_repository = (
+            online_application_repository
+            if online_application_repository is not None
+            else (
+                OnlineApplicationRepository(policy.online_application_database, create=False)
+                if policy.online_application_database is not None
+                else None
+            )
+        )
+        self.online_application_queue_repository = (
+            online_application_queue_repository
+            if online_application_queue_repository is not None
+            else (
+                OnlineApplicationQueueRepository(policy.online_application_queue_database, create=False)
+                if policy.online_application_queue_database is not None
+                else None
+            )
+        )
         self.labels = labels or (
             DisplayLabelCatalog.load(policy.display_labels_file, profile_id=policy.profile_id)
             if policy.display_labels_file is not None
@@ -67,7 +91,22 @@ class ArmsoftMirrorService:
 
     def sync_status(self) -> dict[str, Any]:
         tool = "a1.armsoft.sync_status"
-        return self._call(tool, {}, lambda: self.repository.status(self.policy.profile_id))
+
+        def execute() -> dict[str, Any]:
+            result = self.repository.status(self.policy.profile_id)
+            result["online_application_staging"] = (
+                self.online_application_repository.latest_cycle(self.policy.profile_id)
+                if self.online_application_repository is not None
+                else None
+            )
+            result["online_application_queue"] = (
+                dict(self.online_application_queue_repository.status(profile_id=self.policy.profile_id))
+                if self.online_application_queue_repository is not None
+                else None
+            )
+            return result
+
+        return self._call(tool, {}, execute)
 
     def source_mode_status(self) -> dict[str, Any]:
         tool = "a1.armsoft.source_mode_status"
@@ -281,10 +320,23 @@ class ArmsoftMirrorService:
 
     def unmapped_records(self, *, limit: int = 200) -> dict[str, Any]:
         tool = "a1.armsoft.unmapped_records"
+
+        def execute() -> dict[str, Any]:
+            result = self.repository.unmapped_records(self.policy.profile_id, limit=limit)
+            result["online_application_staging"] = (
+                self.online_application_repository.unmapped_records(
+                    self.policy.profile_id,
+                    limit=limit,
+                )
+                if self.online_application_repository is not None
+                else None
+            )
+            return result
+
         return self._call(
             tool,
             {"limit": limit},
-            lambda: self.repository.unmapped_records(self.policy.profile_id, limit=limit),
+            execute,
         )
 
     def supplier_balances(
@@ -346,4 +398,7 @@ class ArmsoftMirrorService:
         publication = result.get("latest_publication")
         if isinstance(publication, dict) and isinstance(publication.get("run_id"), str):
             values.append(publication["run_id"])
+        online_staging = result.get("online_application_staging")
+        if isinstance(online_staging, dict) and isinstance(online_staging.get("cycle_id"), str):
+            values.append(online_staging["cycle_id"])
         return tuple(values[:20])

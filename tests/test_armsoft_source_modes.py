@@ -180,7 +180,10 @@ def test_online_selection_is_explicit_but_cannot_run_in_sql_worker(tmp_path):
         adapter_profile_path=profile_path,
     )
 
-    with pytest.raises(ContractError, match="CUSTOMER_API_CERTIFICATION_AND_MIRROR_PROJECTION_REQUIRED"):
+    with pytest.raises(
+        ContractError,
+        match="CUSTOMER_SIGNED_ACQUISITION_AND_PRODUCTION_PROJECTION_REQUIRED",
+    ):
         require_mirror_worker_selection(selection)
 
     profile = SqlSourceProfile(
@@ -197,7 +200,10 @@ def test_online_selection_is_explicit_but_cannot_run_in_sql_worker(tmp_path):
         def extract(self, **_kwargs):
             raise AssertionError("unsupported mode must be rejected before extraction")
 
-    with pytest.raises(ContractError, match="CUSTOMER_API_CERTIFICATION_AND_MIRROR_PROJECTION_REQUIRED"):
+    with pytest.raises(
+        ContractError,
+        match="CUSTOMER_SIGNED_ACQUISITION_AND_PRODUCTION_PROJECTION_REQUIRED",
+    ):
         SyncWorker(
             repository=repository,
             profile=profile,
@@ -217,9 +223,9 @@ def test_source_mode_status_exposes_reasons_without_claiming_production_readines
     assert {mode for mode, item in modes.items() if item["mirror_worker_supported"]} == {
         DATABASE_MIRROR
     }
-    assert modes[ONLINE_API]["implementation_status"] == "implemented_synthetic_contract_candidate"
+    assert modes[ONLINE_API]["implementation_status"] == "implemented_signed_acquisition_candidate"
     assert modes[ONLINE_API]["unavailable_reason"] == (
-        "CUSTOMER_API_CERTIFICATION_AND_MIRROR_PROJECTION_REQUIRED"
+        "CUSTOMER_SIGNED_ACQUISITION_AND_PRODUCTION_PROJECTION_REQUIRED"
     )
     assert all(item["production_enabled_by_default"] is False for item in modes.values())
 

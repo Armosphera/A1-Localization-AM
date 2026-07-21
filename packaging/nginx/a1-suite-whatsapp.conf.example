@@ -1,0 +1,45 @@
+# Separate customer-reviewed TLS virtual host for the WhatsApp webhook.
+# Include only after the signed registration or production activation passes.
+limit_req_zone $binary_remote_addr zone=a1_whatsapp_per_ip:10m rate=120r/m;
+
+upstream a1_whatsapp_webhook {
+    server unix:/run/a1-suite-whatsapp/webhook.sock;
+    keepalive 4;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name whatsapp.example.am;
+
+    # ssl_certificate /etc/ssl/a1-whatsapp/fullchain.pem;
+    # ssl_certificate_key /etc/ssl/a1-whatsapp/privkey.pem;
+
+    # The GET verification token is carried in the query string; never log it.
+    access_log off;
+    error_log /var/log/nginx/a1-whatsapp-error.log warn;
+
+    location = /whatsapp/webhook {
+        limit_except GET POST { deny all; }
+        limit_req zone=a1_whatsapp_per_ip burst=60 nodelay;
+        limit_req_status 429;
+
+        client_max_body_size 256k;
+        client_body_buffer_size 256k;
+        client_body_in_file_only off;
+        client_body_in_single_buffer on;
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 30s;
+        proxy_send_timeout 30s;
+        proxy_pass http://a1_whatsapp_webhook;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header Connection close;
+    }
+
+    location / {
+        return 404;
+    }
+}

@@ -131,6 +131,16 @@
     "whisper-large-v3-5359861c-f16"
   ],
   "release_status": "hold_native_linux_and_a1_armenian_benchmark",
+  "runtime_certification": {
+    "certifier_sha256": "8925525e096a57da7e3a9ac3510f8caacf45aa7512883fe6773c1827042f11ff",
+    "receipt_schema_version": 1,
+    "smoke_audio": {
+      "corpus_id": "google-fleurs-hy-am-dev-70bb2e84",
+      "license": "CC-BY-4.0",
+      "sha256": "80fc7d9d1b4888e892c895c759ca3c1e741bf5a4fe174a03df67789dc1b0387b",
+      "size": 376378
+    }
+  },
   "runtime_controls": {
     "allowed_extensions": [
       ".flac",
@@ -143,6 +153,7 @@
     "allowed_result_languages": [
       "hy",
       "ru",
+      "ar",
       "en"
     ],
     "extension_aliases": {

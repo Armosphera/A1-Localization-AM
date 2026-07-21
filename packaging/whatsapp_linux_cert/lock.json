@@ -1,0 +1,81 @@
+{
+  "agent_tree_sha256": "0419c8181fd837f8990ca998aea6006c88a79f97c07741f2d8016e4c04fd24c4",
+  "agent_version": "0.1.1",
+  "base_image": "python:3.12.11-slim-bookworm@sha256:519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7",
+  "base_image_index_sha256": "519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7",
+  "bridge_tree_sha256": "cd05352d39c25c8b8c11ba70c6ff4afb2421b81d0df2b38111414a818d068a2e",
+  "bridge_version": "0.2.0",
+  "certification_version": "0.1.0",
+  "dependency_lock_sha256": "945fd7620689d38962297a61f5e888f3156b90780e7ea8d3bf62a1459d75d0f4",
+  "dependency_licenses": {
+    "cffi": {
+      "license_expression": "MIT-0",
+      "license_files": [
+        "LICENSE"
+      ]
+    },
+    "cryptography": {
+      "license_expression": "Apache-2.0 OR BSD-3-Clause",
+      "license_files": [
+        "LICENSE",
+        "LICENSE.APACHE",
+        "LICENSE.BSD"
+      ]
+    },
+    "pycparser": {
+      "license_expression": "BSD-3-Clause",
+      "license_files": [
+        "LICENSE"
+      ]
+    }
+  },
+  "dependency_versions": {
+    "cffi": "2.1.0",
+    "cryptography": "49.0.0",
+    "pycparser": "3.0"
+  },
+  "deployment": {
+    "environment_sha256": "1cf82ccdbd0627847aa558cd10af74e172f28d542d25ea107db0109eeb7ec814",
+    "nginx_sha256": "a4a66e1d75b591a4cac80ff2629d669f97de6c914925ec98f4e46e8f25e9665a",
+    "registration_unit_sha256": "896e12917ea84de931453c186310f87348ab84ba0be317688b5f631b912050fe",
+    "webhook_unit_sha256": "451aa5fba5c96b382ca4daad1a8e26c5c281c472ed8e3fe93060ab8468545e5b",
+    "worker_timer_sha256": "ed52c54eed8fa0cf0c1a2b8a86aaec8da5494d4896512af72b30bf88c57c277b",
+    "worker_unit_sha256": "ead87ff4df98ae716cee898d65d4ab5b0c8a211d58d1a005236cedbf4ed06d3a"
+  },
+  "expected_platforms": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "harness": {
+    "dockerfile_sha256": "148d9668f8bb0bcd57c3ff31f5e923b46ba609dc9ca2e109873d6534a247b867",
+    "dockerignore_sha256": "b5d6cc95efd3ed563673fe947804996e585e262dfb3c4903d66e0b9e47301d6e",
+    "requirements_input_sha256": "d5b937414245e4fb32db031c55333d8b10144cdde9e4b9ec2f4574a887eb9ec9",
+    "requirements_sha256": "945fd7620689d38962297a61f5e888f3156b90780e7ea8d3bf62a1459d75d0f4",
+    "runner_sha256": "6007eb1d11b48d3ae3f5628d5b3d562948adeb71e1d4824a64d6f4882e21eb18"
+  },
+  "nonroot_user": "10001:10001",
+  "platform_manifests": {
+    "linux/amd64": "c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+    "linux/arm64": "9bb659dc6d5218917236f3711e866a5634bb4c2f208de9d4533aa4863f57c1d3"
+  },
+  "platform_variants": {
+    "linux/amd64": "",
+    "linux/arm64": "v8"
+  },
+  "production_enabled": false,
+  "provider_enabled": false,
+  "python_version": "3.12.11",
+  "runtime_controls": {
+    "cap_drop": "ALL",
+    "memory_bytes": 268435456,
+    "nano_cpus": 1000000000,
+    "network_mode": "none",
+    "no_new_privileges": true,
+    "pids_limit": 64,
+    "read_only_rootfs": true,
+    "tmpfs": "/tmp:rw,noexec,nosuid,nodev,size=33554432",
+    "user": "10001:10001"
+  },
+  "runtime_tree_sha256": "63df8c9e7a1ddbba04512922338a18751a146e19987d07b2ecf5eb915f8dc61f",
+  "schema_version": 1
+}

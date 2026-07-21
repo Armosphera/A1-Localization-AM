@@ -1,7 +1,7 @@
 {
     "name": "A1 Dynamic Cash Flow",
     "summary": "Reconciled rolling cash forecasts from external finance, creditor schedules, loans, and bank evidence.",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "A1 Suite/Planning",
     "author": "A1 Suite",
     "website": "https://example.local/a1-suite",
@@ -10,7 +10,7 @@
         "mail",
         "a1_suite_budgeting",
     ],
-    "external_dependencies": {"python": ["openpyxl"]},
+    "external_dependencies": {"python": ["cryptography", "openpyxl"]},
     "data": [
         "security/cashflow_security.xml",
         "security/ir.model.access.csv",

@@ -10,8 +10,12 @@ The ordered model chain is:
    `Chillarmo/whisper-large-v3-turbo-armenian` at snapshot
    `44df5fa4c1f349ac68505fb17dc1933cfc465180`, converted to GGML with the
    exact upstream converter; then
-2. the exact MIT multilingual `ggml-large-v3.bin` fallback for low-confidence,
+2. the exact MIT multilingual `ggml-large-v3.bin` fallback for auto-detected,
    non-Armenian, mixed-language, or failed primary output.
+
+The Armenian fine-tune is invoked only for an explicit `hy` request because it
+can Armenianize speech in other languages. `auto`, `ru`, `ar`, and `en` route
+directly to the multilingual model.
 
 Both models run through statically built `whisper.cpp` 1.8.6. Runtime drift is
 not allowed: a newer host `whisper-cli` is not a substitute. The primary GGML
@@ -37,3 +41,18 @@ storage, runs without a shell or network service, captures bounded engine
 output, deletes all temporary audio/output, and prints transcript text only.
 Value-free audit events contain provider ID, success/failure, and fallback use,
 never audio, transcript, file path, or command content.
+
+## Current certification state
+
+The exact `linux/amd64` and `linux/arm64` tuples have passed the native
+model-load candidate gate: both pinned models loaded and transcribed the exact
+hash-bound Armenian FLEURS smoke sample on each architecture. The minimized
+private receipts are bound by SHA-256 in `release/voice_stt_development.yml`;
+no audio, transcript, path, or customer value is committed. The amd64 receipt
+was produced under QEMU and is compatibility evidence, not latency evidence.
+
+This is deliberately not a production or quality certification. The
+consented Armenian business/ERP corpus, acceptance thresholds, native-target
+latency evidence, and owner deployment approval remain mandatory. The lock
+therefore keeps `architecture_certifications` empty and
+`customer_production_enabled: false`.

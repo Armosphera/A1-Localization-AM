@@ -1,0 +1,115 @@
+{
+  "candidate_status": "implementation_complete_runtime_and_domain_certification_hold",
+  "embedding": {
+    "dimension": 1024,
+    "max_input_tokens": 512,
+    "minimum_cosine_score": 0.6,
+    "normalization": "l2",
+    "passage_prefix": "passage: ",
+    "pooling": "attention_mask_mean",
+    "query_normalizer": {
+      "component": "a1_eastern_armenian_latin_normalizer",
+      "contract_version": "2.0.0",
+      "minimum_signal_count": 2,
+      "mode": "deterministic_eastern_armenian_domain_safe_v2",
+      "strong_signal_required": true,
+      "third_party_runtime_dependency": false,
+      "tracked_source": "rag/engine/ate2_semantic_retrieval.py"
+    },
+    "query_prefix": "query: "
+  },
+  "model": {
+    "architecture": "XLMRobertaModel",
+    "base_model": "intfloat/multilingual-e5-large",
+    "license": "MIT",
+    "model_id": "Metric-AI/armenian-text-embeddings-2-large",
+    "parameter_count": 559890432,
+    "revision": "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe",
+    "snapshot_files": [
+      {
+        "path": ".gitattributes",
+        "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+        "size": 1570
+      },
+      {
+        "path": "1_Pooling/config.json",
+        "sha256": "a30548e8bc4255aafe5e5c638f6b15712eebbc8e84ea5988a5835f976c412907",
+        "size": 313
+      },
+      {
+        "path": "README.md",
+        "sha256": "5f724a3ef66456e727d19901ad92573daf58204a2784fb41620f8f51ed3e61fc",
+        "size": 7372
+      },
+      {
+        "path": "config.json",
+        "sha256": "0641e714116bcf6064a006ee3ff53c3e763b9a2f4ccc6a0e26383116e6be4e16",
+        "size": 663
+      },
+      {
+        "path": "config_sentence_transformers.json",
+        "sha256": "e5524572e81306227de9f2bf135c4ebd2157e54cc0dc10bc20ab7ed67f1eb1d3",
+        "size": 287
+      },
+      {
+        "path": "model.safetensors",
+        "sha256": "07f70095240a43c452de80e14e39cf5bffb996dae02f65a210626dcc571e81c5",
+        "size": 2239607176
+      },
+      {
+        "path": "modules.json",
+        "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+        "size": 349
+      },
+      {
+        "path": "sentence_bert_config.json",
+        "sha256": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529",
+        "size": 57
+      },
+      {
+        "path": "sentencepiece.bpe.model",
+        "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "size": 5069051
+      },
+      {
+        "path": "special_tokens_map.json",
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+        "size": 964
+      },
+      {
+        "path": "tokenizer.json",
+        "sha256": "3a56def25aa40facc030ea8b0b87f3688e4b3c39eb8b45d5702b3a1300fe2a20",
+        "size": 17082734
+      },
+      {
+        "path": "tokenizer_config.json",
+        "sha256": "dfb4021b23969fc942e96b2c4ac906d94712b4b96ef7081cb66a0ea211896d51",
+        "size": 1177
+      }
+    ],
+    "snapshot_tree_sha256": "ff25d9abf04978448ef2644fd211494aef1e8f8ab81273ad2c49cc912aa94562",
+    "version": "2.0"
+  },
+  "release_controls": {
+    "authority_gates_run_after_retrieval": true,
+    "customer_production_enabled": false,
+    "domain_evaluation_status": "frozen_full_domain_development_benchmark_required",
+    "fallback_policy": "explicit_lexical_mode_only_no_silent_model_substitution",
+    "minimum_cosine_score_status": "locked_runtime_floor_must_pass_full_domain_benchmark",
+    "model_can_generate_answers": false,
+    "production_provider_tuple_signed": false,
+    "runtime_architecture_certifications": [],
+    "semantic_role": "candidate_generation_and_ranking_only"
+  },
+  "runtime": {
+    "device": "cpu",
+    "huggingface_hub": "0.34.4",
+    "local_files_only": true,
+    "safetensors": "0.6.2",
+    "tokenizers": "0.21.4",
+    "torch": "2.7.1+cpu",
+    "transformers": "4.55.3",
+    "trust_remote_code": false
+  },
+  "schema_version": 1
+}

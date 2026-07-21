@@ -71,6 +71,20 @@ def _command(root: Path, arguments: list[str]) -> tuple[bool, str]:
     return result.returncode == 0, output[-4000:]
 
 
+def _stable_check_output(name: str, output: str) -> str:
+    """Remove diagnostics that depend on files outside the release selection."""
+    if name != "product_identity":
+        return output
+    try:
+        value = json.loads(output)
+    except json.JSONDecodeError:
+        return output
+    if not isinstance(value, dict) or value.get("status") != "PASS_PRODUCT_IDENTITY":
+        return output
+    value.pop("scanned_files", None)
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
 def _git_value(root: Path, *arguments: str) -> str:
     ok, output = _command(root, ["git", *arguments])
     return output.strip() if ok else "UNKNOWN"
@@ -136,10 +150,11 @@ def _production_holds(root: Path, policy: dict[str, Any]) -> tuple[list[dict[str
     checks: dict[str, dict[str, Any]] = {}
     for name, command in (
         ("product_identity", [sys.executable, "scripts/validate_product_identity.py", "--root", "."]),
+        ("onprem_deployment", [sys.executable, "scripts/validate_onprem_deployment.py", "validate"]),
         ("production_source_pins", [sys.executable, "scripts/validate_source_pins.py", "--root", ".", "--production"]),
     ):
         passed, output = _command(root, command)
-        checks[name] = {"passed": passed, "output": output}
+        checks[name] = {"passed": passed, "output": _stable_check_output(name, output)}
         if not passed:
             holds.append({"code": f"{name}_failed", "detail": output or "validator failed"})
 
@@ -315,6 +330,11 @@ def _compression_for(path: PurePosixPath) -> int:
     return zipfile.ZIP_STORED if any(name.endswith(suffix) for suffix in ALREADY_COMPRESSED_SUFFIXES) else zipfile.ZIP_DEFLATED
 
 
+def _portable_source_mode(path: Path) -> int:
+    permissions = stat.S_IMODE(path.stat().st_mode)
+    return 0o755 if permissions & 0o111 else 0o644
+
+
 def build_bundle(
     root: Path,
     output: Path,
@@ -338,7 +358,7 @@ def build_bundle(
 
     payloads: dict[PurePosixPath, tuple[bytes, int]] = {}
     for source, relative in iter_release_files(root):
-        payloads[PurePosixPath("source") / relative] = (source.read_bytes(), source.stat().st_mode & 0o777)
+        payloads[PurePosixPath("source") / relative] = (source.read_bytes(), _portable_source_mode(source))
 
     with tempfile.TemporaryDirectory(prefix="a1-distribution-") as temp:
         sbom = _generate_sbom(root, selected_version, Path(temp))

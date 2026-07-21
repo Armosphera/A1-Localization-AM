@@ -1,4 +1,4 @@
-# A1 Armsoft Source Mirror 0.1.0
+# A1 Armsoft Source Mirror 0.6.0
 
 **Status:** optional post-v1.0.0 development candidate; not production approved
 
@@ -22,13 +22,26 @@ sorted SHA-256 checksums, and an Ed25519 signature. The inbox records but never
 advances the proposed cursor and has no Odoo, source-SQL, mirror-projection,
 MCP, or model execution path. A separate owner-local orchestration database may
 advance only an acquisition cursor after that signed receipt exists. Both
-candidates remain non-publishing. A checksummed mapping lock and independent
+candidates remain non-publishing. A separate owner-only application database
+can now persist complete normalized staging cycles, including every dataset and
+target-table disposition, exact row/content hashes, all deterministic issues,
+and an append-only audit trail. It never advances a production cursor and is
+not yet invoked automatically by the acquisition scheduler. A checksummed
+mapping lock and independent
 `VerifiedApiInboxStager` now reparse the signed original pages, recompute every
 request, row, cursor, projection, and bundle digest, and classify all 13 REST
 datasets. Five exact-identity datasets enter source-neutral candidate staging,
 four summary datasets remain analytics-only controls, and four journal/line
-datasets are quarantined because the API omits exact linkage keys. The current
-publication worker remains SQL-only until those journal/line gaps, full source
+datasets are quarantined because the API omits exact linkage keys. In hybrid
+mode, `online_hybrid_reconciliation_lock.json` permits three explicit line
+bindings only: customer-profile-mapped outbound invoice `rowId` to
+`MTINVOICELIST.fROWID`, storage-input `rowId` to `MTINCOMELIST.fROWID`, and
+material-movement `rowId` to `MTMOVELIST.fROWID`, all under the exact document
+ISN.
+The authoritative SQL graph must also supply at least one complete journal pair
+identified by `(fBASE, fTRANS, fDBCR)`. A separate unfiltered REST transaction-
+window multiset checks SQL journal controls without claiming REST row identity.
+The current publication worker remains SQL-only until full source
 reconciliation, runtime proof, and separate activation are certified. See
 `docs/armsoft_connection_modes.md` and
 `data/governance/armsoft_source_modes_v1.json`.
@@ -42,6 +55,22 @@ and document identities. The API key is omitted from the version probe,
 redacted from object representations and failures, and added only to an
 allowlisted authenticated read request. New vendor response fields remain in
 raw evidence but do not silently enter the application projection.
+
+The separate `online_document_detail_lock.json` covers all eight documented
+Accountant 9 document GET families. A mode-0600 customer profile must map each
+exact numeric Armsoft document type to one approved route; unmapped types are
+rejected without probing alternative endpoints. Invoice, retail-sale, storage-
+input, transfer-invoice, materials-kitting, and materials-movement lines use
+the vendor's system-defined `rowId` together with document ISN and collection
+name. Payment orders remain header-only. Memorial-order transaction lines are
+retained in signed raw evidence but quarantined because their public schema has
+neither `rowId` nor `rowNumber`; amount and array position are never treated as
+source identity. `VerifiedDocumentDetailStager` independently rebuilds the
+normalized header and line projection from the signed raw response. This
+hydration alone is still non-publishing. The hybrid reconciler may issue a
+deterministic candidate trace certificate only when exact SQL document,
+journal, raw-lineage, line-identity, cardinality, and value controls all pass.
+It cannot update supplier balances, P&L, or native Odoo accounting.
 
 `ImmutableApiInbox` accepts only closed, non-publishing API bundles whose raw
 page and normalized-row hashes still match. It writes under a mode `0700`
@@ -61,32 +90,74 @@ and the exact request/plan/profile hashes still match. A fetch, inbox,
 validation, lease, or profile failure leaves that cursor unchanged. This cursor
 tracks source receipt coverage; it is not a reporting/publication cursor.
 
-`enqueue_daily_online_from_env` and the packaged systemd units provide a
-disabled-by-default acquisition scheduler. Its daily enqueuer is network-
-isolated and does not load the API key. A separate short-lived outbound worker
-claims one durable request, then reads the key and signing key from owner-only
-files. Both require an explicit activation marker and exact profile, selection,
-and schedule bindings. The scheduler cannot create a projection, advance a
-production cursor, or mark data publication-eligible.
+`enqueue_daily_online_pipeline_from_env` and the packaged systemd units provide
+a disabled-by-default acquisition and application-staging scheduler. Its daily
+enqueuer is network-isolated and does not load the API key. It binds one durable
+application request to the exact acquisition request ID for every enabled
+dataset. A separate short-lived outbound worker claims one acquisition request,
+then reads the key and signing key from owner-only files. A third worker has no
+network access and no API-secret dependency; it waits for the complete signed
+set, independently re-verifies every raw page, and persists the exact staging
+cycle. The packaged services require both an explicit activation marker and a
+current Ed25519-signed, exact-profile acquisition-and-staging receipt before
+any process starts. That receipt binds the product/edition/version/build, profile,
+selection, schedule, full signed-inbox baseline, current A1 successor tuple,
+connector tree, Linux lock, entitlement, read-only principal, H5, secret store,
+native Linux, and owner activation evidence. Every preflight re-opens the
+immutable bundle and verifies its bound public key, manifest, checksums,
+signature, page/row counts, cursor, and receive-audit fingerprint. The
+scheduler still cannot create a production projection, advance a production
+cursor, or mark data publication-eligible.
+`scripts/armsoft_online_activation.py readiness` reports stable production
+blockers; API-only publication remains blocked on exact journal and line
+identities. Hybrid has document-level exact linkage for three routes, but full
+customer source-to-A1 reconciliation, the production cursor, and reporting
+activation remain blocked.
 
 `VerifiedApiInboxStager` accepts only a signature-verified bundle with all raw
 pages present and an exact customer profile binding. It independently verifies
 pagination completion, request hashes, strict JSON, row schemas, source
 identities, minimized content hashes, proposed cursors, and the complete API
 bundle digest. `online_mapping_lock.json` inventories every REST dataset and
-all 17 SQL trace tables. `documents`, `materials`, `partners`, `services`, and
+all 18 SQL trace tables. `documents`, `materials`, `partners`, `services`, and
 `storages` produce source-neutral candidate fields; they do not create SQL
 mirror or Odoo rows. Balance/turnover reports are controls only. Transactions,
 partner transactions, material operations, and received item/service rows are
 quarantined with stable issues until exact `fBASE`/`fTRANS`/`fDBCR` or source
 line identities are available. The stager is deterministic and has no
 persistence, publication, source-write, Odoo, MCP, or model path; scheduling is
-confined to the separate acquisition-only runner.
+confined to the separate acquisition and no-network staging workers.
 `assess_dataset_set()` additionally checks exact partner, material, service,
 and storage references across supplied dataset bundles, reports missing or
 ambiguous directory rows with stable fingerprints, and records incomplete
 enabled-dataset coverage. It is explicitly not a financial reconciliation gate
 and can never mark a bundle publication-eligible.
+
+`OnlineApplicationRepository` is the restart-safe application-plane boundary
+for those results. It stores one immutable cycle for one exact profile, date,
+mapping lock, and signed evidence set in a mode-`0600` SQLite database under an
+owner-only directory. Every cycle inventories all 13 REST datasets and all 18
+trace tables; enabled datasets without signed evidence are `rejected`, disabled
+datasets are `excluded`, and unresolved rows retain every stable issue rather
+than collapsing to one error. Replaying identical evidence is idempotent;
+profile drift, evidence aliases, cycle-ID reuse, payload drift, symlinks, or
+unsafe permissions fail closed. Bounded `coverage()` and `unmapped_records()`
+queries expose only governed staging metadata and identities. The store has no
+Armsoft network client, Odoo model access, financial publication path, or
+production/reporting cursor. Its `validated_nonpublishing` state means only
+that signed evidence and source-reference controls passed; financial
+reconciliation remains a separate mandatory gate.
+
+`OnlineApplicationQueueRepository` and `OnlineApplicationPipelineRunner` close
+the acquisition-to-staging handoff without merging the two trust planes. The
+mode-`0600` queue stores only profile, contract, request, and receipt identities.
+Waiting for incomplete acquisition evidence does not consume a staging retry;
+terminal acquisition failures remain visible. Once every exact request is
+`received`, a fenced lease starts, the signed inbox is reconstructed again, and
+the application cycle is appended. If the process stops after that append but
+before queue completion, the next attempt replays the same deterministic cycle
+and records the existing receipt rather than duplicating rows. Neither queue nor
+worker can advance a production/reporting cursor or make a cycle publishable.
 
 The worker has a source-neutral extractor seam and an owner-only, secret-free
 selection profile. New configurations bind the selected mode and adapter to the
@@ -97,7 +168,7 @@ remain explicitly inferred as `database_mirror`. Run
 availability and denial reasons without loading credentials. Only the SQL
 database-mirror adapter is accepted by this worker today.
 
-The checksummed contract imports the minimum fields from 17 tables and records
+The checksummed contract imports the minimum fields from 18 tables and records
 a disposition and reason for every other known populated table. Unknown
 populated tables fail closed as `requires-review`. Exact source identities are
 preserved for every raw version; accepted raw and normalized versions are
@@ -123,6 +194,10 @@ mutable.
   exact invoice lines by `fISN` + `fROWNUM`, per-document invoice totals,
   per-document/item product totals, journal pairs, and document links all
   reconcile.
+- `MTINVOICELIST` outbound lines are count- and lineage-reconciled under exact
+  `(fISN, fROWID)` identities. They are operational trace evidence only and do
+  not contribute to journal, payable, P&L, received-invoice, or product-total
+  controls.
 - Paired journals preserve debit and credit currency identities and currency
   amounts separately. `fCURSUMM` is a side amount, not a shared journal-pair
   control; when both sides identify the same currency, unequal side amounts
@@ -157,7 +232,7 @@ Configuration and credentials are separate owner-only JSON files; both are
 outside Git. `SqlSourceProfile` binds the customer, exact visible product and
 version, source-database identity hash, and physical imported-schema hash.
 The production SQL principal receives database `VIEW DEFINITION`, object-level
-`SELECT` on the 17 imported tables only, and no database-wide `SELECT` or row
+`SELECT` on the 18 imported tables only, and no database-wide `SELECT` or row
 access to non-imported tables. It may not inherit any database role, including
 `db_datareader`, or hold server/database/object write permissions. Complete
 non-imported inventory uses catalog row counts; exact `COUNT_BIG`

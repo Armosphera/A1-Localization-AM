@@ -1,0 +1,115 @@
+{
+  "base_image": "python:3.12.11-slim-bookworm@sha256:519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7",
+  "base_image_index_sha256": "519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7",
+  "candidate_thresholds": {
+    "cold_load_max_seconds": 600,
+    "four_document_index_max_seconds": 180,
+    "peak_rss_max_bytes": 5905580032,
+    "query_p95_max_seconds": 30
+  },
+  "certification_version": "0.1.0",
+  "expected_platforms": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "inputs": {
+    "data/governance/ate2_legal_semantic_lock_v1.json": {
+      "sha256": "c62e6eefc597be9e1a9f3bd1d4ccc86af57cd1df74d7440e9d1f26470b2a59e7",
+      "size": 3934
+    },
+    "data/governance/legal_rag_source_policy_v1.json": {
+      "sha256": "e2a65d04c0bcee38b085c6d524706f804623c04b75ef7f151c3323b7902b418f",
+      "size": 2954
+    },
+    "packaging/copilot_semantic_linux/Dockerfile": {
+      "sha256": "faa019f2aa9bca347e1d6d1d687c96011d2604e38ae53341895ef8975ac9bdab",
+      "size": 1929
+    },
+    "packaging/copilot_semantic_linux/Dockerfile.dockerignore": {
+      "sha256": "53f2d5a883cec37579e74b4266c9c7d111926c688ccaef63c9f564268c4e3fb8",
+      "size": 702
+    },
+    "packaging/copilot_semantic_linux/requirements.linux-amd64.lock.txt": {
+      "sha256": "58721c98e7a78667a6f4527d15f78c85619bc48f05f5e6d1582c4a0b48b9832e",
+      "size": 42585
+    },
+    "packaging/copilot_semantic_linux/requirements.linux-arm64.lock.txt": {
+      "sha256": "08dad2195b6bf7885bdcc2a5dbe47b11cd45b4da13ca33ab21270595d8983d72",
+      "size": 42586
+    },
+    "rag/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "rag/engine/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "rag/engine/ate2_semantic_retrieval.py": {
+      "sha256": "685f252c0acffbdc67cc896e42fde215de33269e8a8e908cd8a585c8fbd5dd50",
+      "size": 35699
+    },
+    "rag/engine/legal_rag_engine.py": {
+      "sha256": "4915b990c16c5ecd99a049fda6110d73170dea67ce545170ac8e5388de6da942",
+      "size": 53831
+    },
+    "rag/fixtures/legal_corpus_v1/documents/accountant-secondary-commentary.json": {
+      "sha256": "db85cf51f584489d40291c3b100fe4bacc739b17cb13fded7b493ec9fd1f332f",
+      "size": 1203
+    },
+    "rag/fixtures/legal_corpus_v1/documents/arlis-coa-39n.json": {
+      "sha256": "40cbbf669fb38c119e86c29b5febe4065d47795c24321722648fadac62c43aaa",
+      "size": 1409
+    },
+    "rag/fixtures/legal_corpus_v1/documents/arlis-tax-code-article-1.json": {
+      "sha256": "90bb1e405f19ba644008060249c35a8dc93042a9a9e89332e419b996ce201ddf",
+      "size": 1205
+    },
+    "rag/fixtures/legal_corpus_v1/documents/src-tax-customs-index.json": {
+      "sha256": "4a2882f9a967dc381b8a7c0d8005da2a33752df23e46946dfeeb387965fe9d14",
+      "size": 1235
+    },
+    "rag/fixtures/legal_corpus_v1/manifest.json": {
+      "sha256": "fbd29b8b834ee3d7bc01625fcbf7bbcbf16801e0d3576b555dbe8f3df34490dd",
+      "size": 1288
+    },
+    "scripts/ate2_linux_runtime_probe.py": {
+      "sha256": "7b9b3bb6a49c6f6b304b3a8a121ce98141999ca712f07984b6063c4924abcde5",
+      "size": 10667
+    },
+    "scripts/run_ate2_linux_certification.py": {
+      "sha256": "3d7b44cff88e99a60e40d62652d20d14579241685f06810a55a2fba471f30434",
+      "size": 19073
+    }
+  },
+  "model_lock_sha256": "c62e6eefc597be9e1a9f3bd1d4ccc86af57cd1df74d7440e9d1f26470b2a59e7",
+  "model_snapshot_tree_sha256": "ff25d9abf04978448ef2644fd211494aef1e8f8ab81273ad2c49cc912aa94562",
+  "platform_manifests": {
+    "linux/amd64": "c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49",
+    "linux/arm64": "9bb659dc6d5218917236f3711e866a5634bb4c2f208de9d4533aa4863f57c1d3"
+  },
+  "platform_variants": {
+    "linux/amd64": "",
+    "linux/arm64": "v8"
+  },
+  "production_enabled": false,
+  "python_version": "3.12.11",
+  "requirements_sha256": {
+    "linux/amd64": "58721c98e7a78667a6f4527d15f78c85619bc48f05f5e6d1582c4a0b48b9832e",
+    "linux/arm64": "08dad2195b6bf7885bdcc2a5dbe47b11cd45b4da13ca33ab21270595d8983d72"
+  },
+  "runtime_controls": {
+    "cap_drop": "ALL",
+    "memory_bytes": 6442450944,
+    "model_mount_container_path": "/opt/a1/model",
+    "model_mount_read_only": true,
+    "nano_cpus": 4000000000,
+    "network_mode": "none",
+    "no_new_privileges": true,
+    "pids_limit": 256,
+    "read_only_rootfs": true,
+    "tmpfs": "/tmp:rw,noexec,nosuid,nodev,size=536870912",
+    "user": "10001:10001"
+  },
+  "schema_version": 1
+}

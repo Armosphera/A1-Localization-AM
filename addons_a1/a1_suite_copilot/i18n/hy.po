@@ -75,6 +75,51 @@ msgid "A1 Copilot is unavailable."
 msgstr "A1 Copilot-ը հասանելի չէ։"
 
 #. module: a1_suite_copilot
+#: model:ir.ui.menu,name:a1_suite_copilot.menu_a1_voice_root
+msgid "A1 Voice Assistant"
+msgstr "A1 ձայնային օգնական"
+
+#. module: a1_suite_copilot
+#: model:ir.model,name:a1_suite_copilot.model_a1_voice_receptionist_profile
+msgid "A1 Voice Assistant Profile"
+msgstr "A1 ձայնային օգնականի պրոֆիլ"
+
+#. module: a1_suite_copilot
+#: model:ir.model,name:a1_suite_copilot.model_a1_voice_receptionist_session
+msgid "A1 Voice Assistant Session"
+msgstr "A1 ձայնային օգնականի սեանս"
+
+#. module: a1_suite_copilot
+#: model:ir.model,name:a1_suite_copilot.model_a1_voice_receptionist_action
+msgid "A1 Voice Governed Action"
+msgstr "A1 վերահսկվող ձայնային գործողություն"
+
+#. module: a1_suite_copilot
+#: model:ir.model,name:a1_suite_copilot.model_a1_voice_receptionist_handoff
+msgid "A1 Voice Human Handoff"
+msgstr "A1 ձայնային հարցման փոխանցում աշխատակցին"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__provider_route__a1_sovereign
+msgid "A1 sovereign cascade"
+msgstr "A1 ինքնավար ծառայությունների շղթա"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__action_ids
+msgid "Action"
+msgstr "Գործողություն"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__action_key
+msgid "Action Key"
+msgstr "Գործողության բանալի"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_action__state__failed
+msgid "Action failed"
+msgstr "Գործողությունը ձախողվել է"
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__state__active
 msgid "Active"
 msgstr "Ակտիվ"
@@ -90,9 +135,21 @@ msgid "Allowed"
 msgstr "Թույլատրված"
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__preferred_language__ar
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__language__ar
+msgid "Arabic"
+msgstr "Արաբերեն"
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__state__archived
 msgid "Archived"
 msgstr "Արխիվացված"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__preferred_language__hy
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__language__hy
+msgid "Armenian"
+msgstr "Հայերեն"
 
 #. module: a1_suite_copilot
 #. odoo-javascript
@@ -118,14 +175,31 @@ msgid "Assistant"
 msgstr "Օգնական"
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__audience
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__audience
+msgid "Audience"
+msgstr "Օգտագործման շրջանակ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__provider_route__azure_speech
+msgid "Azure Speech evaluation"
+msgstr "Azure Speech-ի փորձարկում"
+
+#. module: a1_suite_copilot
 #. odoo-javascript
 #: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
 msgid "Bounded session view"
 msgstr "Սահմանափակ նիստի դիտում"
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__caller_hash
+msgid "Caller Hash"
+msgstr "Զանգահարողի հեշ"
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__capability
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__capability
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__capability
 msgid "Capability"
 msgstr "Հնարավորություն"
 
@@ -133,8 +207,14 @@ msgstr "Հնարավորություն"
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__channel
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__channel
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__channel
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__channel
 msgid "Channel"
 msgstr "Ալիք"
+
+#. module: a1_suite_copilot
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_profile_form
+msgid "Channels"
+msgstr "Կապուղիներ"
 
 #. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__citations_json
@@ -142,18 +222,44 @@ msgid "Citations Json"
 msgstr "Հղումների JSON"
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__cloud_processing_allowed
+msgid "Cloud Processing Allowed"
+msgstr "Ամպային մշակում թույլատրված է"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Cloud voice evaluation requires explicit tenant opt-in."
+msgstr "Ամպային ձայնային ծառայության փորձարկման համար պահանջվում է կազմակերպության հստակ համաձայնությունը։"
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__company_id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__company_id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__company_id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__company_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__company_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__company_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__company_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__company_id
 msgid "Company"
 msgstr "Ընկերություն"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_action__state__completed
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__state__completed
+msgid "Completed"
+msgstr "Ավարտված"
 
 #. module: a1_suite_copilot
 #. odoo-python
 #: code:addons/a1_suite_copilot/models/copilot.py:0
 msgid "Confirm the read-only Armsoft synchronization task."
 msgstr "Հաստատեք Armsoft-ի՝ միայն ընթերցման համաժամացման առաջադրանքը։"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_handoff__state__connected
+msgid "Connected"
+msgstr "Միացված"
 
 #. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__content
@@ -164,6 +270,11 @@ msgstr "Բովանդակություն"
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__content_hash
 msgid "Content Hash"
 msgstr "Բովանդակության հեշ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__context_digest
+msgid "Context Digest"
+msgstr "Համատեքստի հեշ"
 
 #. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__conversation_id
@@ -269,6 +380,10 @@ msgstr "Ստեղծման ամսաթիվ"
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__create_uid
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__create_uid
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__create_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__create_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__create_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__create_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__create_uid
 msgid "Created by"
 msgstr "Ստեղծող"
 
@@ -277,6 +392,10 @@ msgstr "Ստեղծող"
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__create_date
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__create_date
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__create_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__create_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__create_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__create_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__create_date
 msgid "Created on"
 msgstr "Ստեղծման ամսաթիվ"
 
@@ -287,15 +406,35 @@ msgid "Current evidence"
 msgstr "Ընթացիկ ապացույցներ"
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__denial_code
+msgid "Denial Code"
+msgstr "Մերժման կոդ"
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__outcome__denied
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_action__state__denied
 msgid "Denied"
 msgstr "Մերժված"
+
+#. module: a1_suite_copilot
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_session_form
+msgid "Digest-only Evidence"
+msgstr "Միայն հեշերով ապացույցներ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__state__disabled
+msgid "Disabled"
+msgstr "Անջատված"
 
 #. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__display_name
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__display_name
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__display_name
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__display_name
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__display_name
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__display_name
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__display_name
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__display_name
 msgid "Display Name"
 msgstr "Ցուցադրվող անվանում"
 
@@ -304,6 +443,27 @@ msgstr "Ցուցադրվող անվանում"
 #: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
 msgid "Document and item trace"
 msgstr "Փաստաթղթի և ապրանքի հետագծում"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__state__draft
+msgid "Draft"
+msgstr "Սևագիր"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__provider_route__elevenlabs
+msgid "ElevenLabs managed evaluation"
+msgstr "ElevenLabs կառավարվող ծառայության փորձարկում"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__ended_at
+msgid "Ended At"
+msgstr "Ավարտի ժամ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__preferred_language__en
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__language__en
+msgid "English"
+msgstr "Անգլերեն"
 
 #. module: a1_suite_copilot
 #. odoo-python
@@ -324,6 +484,23 @@ msgid "Enter an Armsoft document number or source identity."
 msgstr "Մուտքագրեք Armsoft-ի փաստաթղթի համարը կամ աղբյուրի նույնացուցիչը։"
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__state__evaluation
+msgid "Evaluation only"
+msgstr "Միայն փորձարկման համար"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__event_count
+msgid "Event Count"
+msgstr "Իրադարձությունների քանակ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,help:a1_suite_copilot.field_a1_voice_receptionist_profile__cloud_processing_allowed
+msgid ""
+"Explicit tenant opt-in for an evaluation route. It does not certify or "
+"activate that provider."
+msgstr "Կազմակերպության հստակ համաձայնությունը վերաբերում է միայն փորձնական երթուղուն և չի հավաստագրում կամ ակտիվացնում մատակարարին։"
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__external_request_id
 msgid "External Request"
 msgstr "Արտաքին հարցում"
@@ -340,17 +517,70 @@ msgid "External copilot channels require the approved bridge."
 msgstr "Copilot-ի արտաքին ալիքների համար պահանջվում է հաստատված կապակցիչ։"
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__audience__external_receptionist
+msgid "External receptionist"
+msgstr "Արտաքին ընդունարանի օգնական"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__provider_route__gemini_live
+msgid "Gemini Live native audio evaluation"
+msgstr "Gemini Live բնական ձայնային ծառայության փորձարկում"
+
+#. module: a1_suite_copilot
+#: model:ir.ui.menu,name:a1_suite_copilot.menu_a1_voice_actions
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_session_form
+msgid "Governed Actions"
+msgstr "Վերահսկվող գործողություններ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__handoff_ids
+msgid "Handoff"
+msgstr "Փոխանցում"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_handoff__state__failed
+msgid "Handoff failed"
+msgstr "Փոխանցումը չի հաջողվել"
+
+#. module: a1_suite_copilot
+#: model:ir.actions.act_window,name:a1_suite_copilot.action_a1_voice_handoffs
+#: model:ir.ui.menu,name:a1_suite_copilot.menu_a1_voice_handoffs
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_session_form
+msgid "Human Handoffs"
+msgstr "Փոխանցումներ աշխատակցին"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__state__handoff
+msgid "Human handoff"
+msgstr "Փոխանցում աշխատակցին"
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__id
 msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__idempotency_key
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__idempotency_key
 msgid "Idempotency Key"
 msgstr "Իդեմպոտենտության բանալի"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__audience__internal_assistant
+msgid "Internal assistant"
+msgstr "Ներքին օգնական"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__language
+msgid "Language"
+msgstr "Լեզու"
 
 #. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__last_message_at
@@ -362,6 +592,10 @@ msgstr "Վերջին հաղորդագրության ամսաթիվ"
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__write_uid
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__write_uid
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__write_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__write_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__write_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__write_uid
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__write_uid
 msgid "Last Updated by"
 msgstr "Վերջին թարմացնող"
 
@@ -370,8 +604,17 @@ msgstr "Վերջին թարմացնող"
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__write_date
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__write_date
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__write_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__write_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__write_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__write_date
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__write_date
 msgid "Last Updated on"
 msgstr "Վերջին թարմացման ամսաթիվ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__state__listening
+msgid "Listening"
+msgstr "Լսում է"
 
 #. module: a1_suite_copilot
 #. odoo-javascript
@@ -408,6 +651,7 @@ msgstr "Օգտագործված մոդել"
 
 #. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__name
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__name
 msgid "Name"
 msgstr "Անվանում"
 
@@ -433,8 +677,15 @@ msgstr "Տեղի ունենալու ամսաթիվ"
 #. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__channel__odoo
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__channel__odoo
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__channel__odoo
 msgid "Odoo"
 msgstr "Odoo"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Only a Copilot Owner can configure voice profiles."
+msgstr "Ձայնային պրոֆիլները կարող է կարգավորել միայն Copilot-ի սեփականատերը։"
 
 #. module: a1_suite_copilot
 #. odoo-javascript
@@ -446,6 +697,31 @@ msgstr "Գործարկման կամընտիր նույնացուցիչ"
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__outcome
 msgid "Outcome"
 msgstr "Արդյունք"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__payload_digest
+msgid "Payload Digest"
+msgstr "Տվյալների հեշ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__preferred_language
+msgid "Preferred Language"
+msgstr "Նախընտրելի լեզու"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__profile_id
+msgid "Profile"
+msgstr "Պրոֆիլ"
+
+#. module: a1_suite_copilot
+#: model:ir.ui.menu,name:a1_suite_copilot.menu_a1_voice_profiles
+msgid "Profiles"
+msgstr "Պրոֆիլներ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__provider_route
+msgid "Provider Route"
+msgstr "Ծառայության երթուղի"
 
 #. module: a1_suite_copilot
 #. odoo-javascript
@@ -461,8 +737,20 @@ msgstr "Հերթագրել Armsoft-ի՝ միայն ընթերցման համաժ
 
 #. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_task__state__queued
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_action__state__queued
 msgid "Queued"
 msgstr "Հերթագրված"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__raw_audio_retention
+msgid "Raw Audio Retention"
+msgstr "Չմշակված ձայնագրության պահպանում"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Raw voice audio retention is disabled."
+msgstr "Չմշակված ձայնագրությունների պահպանումն անջատված է։"
 
 #. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_task__task_type__armsoft_sync
@@ -470,7 +758,13 @@ msgid "Read-only Armsoft synchronization"
 msgstr "Armsoft-ի՝ միայն ընթերցման համաժամացում"
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_action__state__ready_to_enqueue
+msgid "Ready to enqueue"
+msgstr "Պատրաստ է հերթագրման"
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__reason_code
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__reason_code
 msgid "Reason Code"
 msgstr "Պատճառի կոդ"
 
@@ -486,6 +780,11 @@ msgid "Rejected"
 msgstr "Մերժված"
 
 #. module: a1_suite_copilot
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_profile_form
+msgid "Release Evidence"
+msgstr "Թողարկման ապացույց"
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__request_id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_message__request_id
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__request_id
@@ -496,6 +795,22 @@ msgstr "Հայտ"
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__request_hash
 msgid "Request Hash"
 msgstr "Հարցման հեշ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_handoff__state__requested
+msgid "Requested"
+msgstr "Հարցումն ուղարկված է"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__requested_at
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__requested_at
+msgid "Requested At"
+msgstr "Հարցման ամսաթիվ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__result_digest
+msgid "Result Digest"
+msgstr "Արդյունքի հեշ"
 
 #. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_audit_event__result_hash
@@ -516,16 +831,59 @@ msgid "Run Armsoft reconciliation checks"
 msgstr "Գործարկել Armsoft-ի համադրման ստուգումները"
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_profile__preferred_language__ru
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__language__ru
+msgid "Russian"
+msgstr "Ռուսերեն"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__sip_enabled
+msgid "SIP Channel Requested"
+msgstr "Պահանջել SIP կապուղի"
+
+#. module: a1_suite_copilot
 #. odoo-javascript
 #: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
 msgid "Select an answer to inspect its sources and curated data."
 msgstr "Ընտրեք պատասխանը՝ դրա աղբյուրներն ու ընտրված տվյալները դիտելու համար։"
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__selection_sha256
+msgid "Selection Sha256"
+msgstr "Ընտրության SHA-256"
+
+#. module: a1_suite_copilot
 #. odoo-javascript
 #: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
 msgid "Send"
 msgstr "Ուղարկել"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__session_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__session_id
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__session_ids
+msgid "Session"
+msgstr "Սեանս"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__session_count
+msgid "Session Count"
+msgstr "Սեանսների քանակ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__session_key
+msgid "Session Key"
+msgstr "Սեանսի բանալի"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__state__failed
+msgid "Session failed"
+msgstr "Սեանսը ձախողվել է"
+
+#. module: a1_suite_copilot
+#: model:ir.ui.menu,name:a1_suite_copilot.menu_a1_voice_sessions
+msgid "Sessions"
+msgstr "Սեանսներ"
 
 #. module: a1_suite_copilot
 #. odoo-python
@@ -552,8 +910,22 @@ msgid "Sources"
 msgstr "Աղբյուրներ"
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__state__speaking
+msgid "Speaking"
+msgstr "Խոսում է"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__started_at
+msgid "Started At"
+msgstr "Մեկնարկի ժամ"
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_conversation__state
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__state
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_action__state
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__state
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__state
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__state
 msgid "State"
 msgstr "Կարգավիճակ"
 
@@ -587,6 +959,11 @@ msgid "System"
 msgstr "Համակարգ"
 
 #. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_handoff__target
+msgid "Target"
+msgstr "Թիրախ"
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_copilot_task__task_type
 msgid "Task Type"
 msgstr "Առաջադրանքի տեսակ"
@@ -594,8 +971,19 @@ msgstr "Առաջադրանքի տեսակ"
 #. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__channel__telegram
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__channel__telegram
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__channel__telegram
 msgid "Telegram"
 msgstr "Telegram"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__telegram_enabled
+msgid "Telegram Channel Requested"
+msgstr "Պահանջել Telegram կապուղի"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__channel__sip
+msgid "Telephone / SIP"
+msgstr "Հեռախոս / SIP"
 
 #. module: a1_suite_copilot
 #. odoo-python
@@ -647,6 +1035,29 @@ msgstr "Առաջադրանքի իդեմպոտենտության բանալին �
 
 #. module: a1_suite_copilot
 #. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "The voice profile does not belong to the active company."
+msgstr "Ձայնային պրոֆիլը չի պատկանում ակտիվ ընկերությանը։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "The voice provider selection digest is invalid."
+msgstr "Ձայնային ծառայության ընտրության հեշն անվավեր է։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "The voice session identity is invalid."
+msgstr "Ձայնային սեանսի նույնականացումն անվավեր է։"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__state__thinking
+msgid "Thinking"
+msgstr "Մշակում է"
+
+#. module: a1_suite_copilot
+#. odoo-python
 #: code:addons/a1_suite_copilot/models/copilot.py:0
 msgid "This conversation belongs to another company."
 msgstr "Այս զրույցը պատկանում է այլ ընկերության։"
@@ -675,6 +1086,32 @@ msgid "This copilot task requires owner access."
 msgstr "Copilot-ի այս առաջադրանքի համար պահանջվում է սեփականատիրոջ հասանելիություն։"
 
 #. module: a1_suite_copilot
+#: model:ir.model.constraint,message:a1_suite_copilot.constraint_a1_voice_receptionist_action_action_key_unique
+msgid "This voice action identity already exists."
+msgstr "Այս ձայնային գործողության նույնականացումն արդեն գոյություն ունի։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "This voice action is outside the approved capability boundary."
+msgstr "Այս ձայնային գործողությունը դուրս է թույլատրված հնարավորությունների շրջանակից։"
+
+#. module: a1_suite_copilot
+#: model:ir.model.constraint,message:a1_suite_copilot.constraint_a1_voice_receptionist_action_action_idempotency_unique
+msgid "This voice action request already exists."
+msgstr "Այս ձայնային գործողության հարցումն արդեն գոյություն ունի։"
+
+#. module: a1_suite_copilot
+#: model:ir.model.constraint,message:a1_suite_copilot.constraint_a1_voice_receptionist_session_session_key_unique
+msgid "This voice session identity already exists."
+msgstr "Այս ձայնային սեանսի նույնականացումն արդեն գոյություն ունի։"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_session__transcript_digest
+msgid "Transcript Digest"
+msgstr "Վերծանման հեշ"
+
+#. module: a1_suite_copilot
 #. odoo-javascript
 #: code:addons/a1_suite_copilot/static/src/copilot/copilot.xml:0
 msgid "Unmapped records"
@@ -689,10 +1126,159 @@ msgid "User"
 msgstr "Օգտատեր"
 
 #. module: a1_suite_copilot
+#: model:ir.actions.act_window,name:a1_suite_copilot.action_a1_voice_actions
+msgid "Voice Actions"
+msgstr "Ձայնային գործողություններ"
+
+#. module: a1_suite_copilot
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_profile_form
+msgid "Voice Assistant Profile"
+msgstr "Ձայնային օգնականի պրոֆիլ"
+
+#. module: a1_suite_copilot
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_session_form
+msgid "Voice Assistant Session"
+msgstr "Ձայնային օգնականի սեանս"
+
+#. module: a1_suite_copilot
+#: model:res.groups,name:a1_suite_copilot.group_a1_voice_gateway
+msgid "Voice Gateway Service"
+msgstr "Ձայնային օգնականի միջնորդ ծառայություն"
+
+#. module: a1_suite_copilot
+#: model:ir.actions.act_window,name:a1_suite_copilot.action_a1_voice_profiles
+msgid "Voice Profiles"
+msgstr "Ձայնային պրոֆիլներ"
+
+#. module: a1_suite_copilot
+#: model:ir.actions.act_window,name:a1_suite_copilot.action_a1_voice_sessions
+msgid "Voice Sessions"
+msgstr "Ձայնային սեանսներ"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice action evidence contains an invalid digest."
+msgstr "Ձայնային գործողության ապացույցը պարունակում է անվավեր հեշ։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice action identity is immutable."
+msgstr "Ձայնային գործողության նույնականացումն անփոփոխելի է։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice action results are updated only by an approved executor."
+msgstr "Ձայնային գործողության արդյունքները կարող է թարմացնել միայն թույլատրված կատարողը։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice actions are created only by the local receptionist gateway."
+msgstr "Ձայնային գործողությունները ստեղծվում են միայն տեղային ձայնային օգնականի միջնորդ ծառայության միջոցով։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice actions cannot be deleted."
+msgstr "Ձայնային գործողությունները չեն կարող ջնջվել։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice handoff evidence cannot be deleted."
+msgstr "Աշխատակցին փոխանցման ապացույցը չի կարող ջնջվել։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice handoff evidence contains an invalid digest."
+msgstr "Աշխատակցին փոխանցման ապացույցը պարունակում է անվավեր հեշ։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice handoffs are created only by the local receptionist gateway."
+msgstr "Աշխատակցին փոխանցումները ստեղծվում են միայն տեղային ձայնային օգնականի միջնորդ ծառայության միջոցով։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice handoffs are updated only by the local receptionist gateway."
+msgstr "Աշխատակցին փոխանցումները թարմացվում են միայն տեղային ձայնային օգնականի միջնորդ ծառայության միջոցով։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice profile ownership and raw-audio policy are immutable."
+msgstr "Ձայնային պրոֆիլի պատկանելությունը և չմշակված ձայնագրության քաղաքականությունն անփոփոխելի են։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice profiles cannot be deleted."
+msgstr "Ձայնային պրոֆիլները չեն կարող ջնջվել։"
+
+#. module: a1_suite_copilot
+#: model_terms:ir.ui.view,arch_db:a1_suite_copilot.view_a1_voice_profile_form
+msgid ""
+"Voice routes are evaluation-only until the exact Armenian quality, privacy, "
+"and Linux release gates pass."
+msgstr "Ձայնային երթուղիները հասանելի են միայն փորձարկման համար, մինչև անցնեն հայերենի որակի, գաղտնիության և Linux թողարկման բոլոր սահմանված ստուգումները։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice session evidence contains an invalid digest."
+msgstr "Ձայնային սեանսի ապացույցը պարունակում է անվավեր հեշ։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice session identity is immutable."
+msgstr "Ձայնային սեանսի նույնականացումն անփոփոխելի է։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice sessions are created only by the local receptionist gateway."
+msgstr "Ձայնային սեանսները ստեղծվում են միայն տեղային ձայնային օգնականի միջնորդ ծառայության միջոցով։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice sessions are updated only by the local receptionist gateway."
+msgstr "Ձայնային սեանսները թարմացվում են միայն տեղային ձայնային օգնականի միջնորդ ծառայության միջոցով։"
+
+#. module: a1_suite_copilot
+#. odoo-python
+#: code:addons/a1_suite_copilot/models/voice_receptionist.py:0
+msgid "Voice sessions cannot be deleted."
+msgstr "Ձայնային սեանսները չեն կարող ջնջվել։"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__channel__web
+msgid "Web"
+msgstr "Վեբ"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__web_enabled
+msgid "Web Channel Requested"
+msgstr "Պահանջել վեբ կապուղի"
+
+#. module: a1_suite_copilot
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_audit_event__channel__whatsapp
 #: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_copilot_conversation__channel__whatsapp
+#: model:ir.model.fields.selection,name:a1_suite_copilot.selection__a1_voice_receptionist_session__channel__whatsapp
 msgid "WhatsApp"
 msgstr "WhatsApp"
+
+#. module: a1_suite_copilot
+#: model:ir.model.fields,field_description:a1_suite_copilot.field_a1_voice_receptionist_profile__whatsapp_enabled
+msgid "WhatsApp Channel Requested"
+msgstr "Պահանջել WhatsApp կապուղի"
 
 #. module: a1_suite_copilot
 #. odoo-javascript

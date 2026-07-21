@@ -1,0 +1,107 @@
+component: a1_whatsapp_bridge
+component_version: 0.2.0
+product: A1 Suite, built on Odoo Community 19
+status: development_candidate_provider_disabled
+
+contract:
+  path: data/governance/whatsapp_cloud_api_contract_v1.json
+  sha256: 0ac301ed0cac496d971ec64e815e662c39cbeac2747f00d69b13c623cf216446
+  graph_api_version: v25.0
+  provider: Meta WhatsApp Cloud API
+
+implemented_controls:
+  - raw_body_hmac_sha256_before_parse
+  - raw_body_memory_only_and_hash_only_receipt
+  - reverse_proxy_request_body_disk_buffering_disabled
+  - duplicate_key_and_nonfinite_json_rejection
+  - exact_waba_phone_contact_and_sender_identity
+  - customer_scoped_mode_0600_inbox
+  - immutable_hash_evidence_and_hash_chained_audit
+  - hashed_sender_recipient_evidence
+  - hashed_unsupported_message_identity
+  - retention_deletion_without_evidence_rewrite
+  - sqlite_secure_delete_delete_journal_no_wal
+  - legacy_raw_webhook_drop_and_vacuum_migration
+  - replay_idempotency_and_conflicting_duplicate_rejection
+  - separate_model_off_agent_worker
+  - explicit_rate_limit_retry_only
+  - no_automatic_retry_after_uncertain_delivery
+  - monotonic_signed_delivery_status_trace
+  - pinned_graph_api_v25_text_sender
+  - linux_reverse_proxy_peer_uid_enforcement
+  - ed25519_customer_activation_receipt
+
+runtime:
+  public_tcp_listener: false
+  webhook_transport: local_unix_socket
+  database_publicly_exposed: false
+  agent_gateway_transport: local_unix_socket
+  model_required: false
+  provider_enabled: false
+  registration_enabled: false
+  production_enabled: false
+
+linux_certification:
+  status: pass_model_off_native_linux_matrix
+  lock: packaging/whatsapp_linux_cert/lock.json
+  lock_sha256: 68c40eaf2a48a253975604066bbd722984adac184237decb841f42db0a552328
+  runtime_tree_sha256: 63df8c9e7a1ddbba04512922338a18751a146e19987d07b2ecf5eb915f8dc61f
+  matrix_receipt_sha256: cb5cde98b09558dd01826b70487b0c5d54cc0ad7f35c07e97575fef81ef85cee
+  platforms: [linux/amd64, linux/arm64]
+  generic_value_free_evidence_present: true
+  build_network_used_for_pinned_inputs: true
+  runtime_network_operation_attempted: false
+  model_operation_attempted: false
+  provider_operation_attempted: false
+  credential_used: false
+  customer_data_used: false
+  private_data_emitted: false
+  provider_enabled: false
+  production_enabled: false
+
+component_bundle:
+  schema_version: 1
+  status: deterministic_unsigned_candidate
+  policy: data/governance/whatsapp_component_bundle_policy_v1.json
+  policy_sha256: e53622644592fd05f2dee38d85efbe56893ac9125f3586d324dc9cc6584d62fb
+  independently_updatable: true
+  exact_source_and_restore_supported: true
+  atomic_install_and_rollback_supported: true
+  cyclonedx_sbom_and_license_inventory_included: true
+  signed_component_release_tuple_present: false
+  component_distribution_ready: false
+  provider_enabled: false
+  production_runtime_enabled: false
+  customer_activation_approved: false
+  customer_activation_holds:
+    - customer_bound_ed25519_production_activation
+    - customer_site_linux_tls_unix_peer_and_bounded_egress
+    - exact_customer_waba_and_phone_registration
+    - mode_0600_customer_credentials
+    - reviewed_sender_identity_and_privacy_retention
+
+activation_gates:
+  all_currently_satisfied: false
+  generic_native_linux_matrix: satisfied
+  registration_scope:
+    - exact_customer_waba_and_phone_id
+    - owner_registration_authorization
+    - trusted_reverse_proxy_uid
+    - mode_0600_verify_token
+  production_scope:
+    - whatsapp_business_registration
+    - reviewed_sender_allowlist
+    - approved_privacy_and_retention_policy
+    - customer_site_native_linux_runtime_certification
+    - exact_release_tuple
+    - owner_activation
+    - mode_0600_app_secret_and_access_token
+    - tls_reverse_proxy_and_bounded_egress
+
+release_boundary:
+  included_in_default_odoo_graph: false
+  production_approved: false
+  provider_credentials_present: false
+  customer_identity_registry_present: false
+  signed_activation_present: false
+  real_messages_processed: false

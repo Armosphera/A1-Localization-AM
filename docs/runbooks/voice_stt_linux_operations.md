@@ -85,6 +85,41 @@ does not certify speech quality and does not change the lock. Architecture
 evidence and A1 benchmark evidence must be reviewed and promoted through a new
 release lock before production can be enabled.
 
+Run the stronger model-load certification with the exact FLEURS WAV bound in
+the lock. The output parent must already be an owner-only mode-0700 directory,
+and the output file must not exist:
+
+```bash
+make voice-stt-runtime-certify \
+  VOICE_STT_BINARY=/opt/a1-suite/voice-stt/bin/whisper-cli \
+  VOICE_STT_PRIMARY_MODEL=/opt/a1-suite/voice-stt/models/armenian-primary-f16.bin \
+  VOICE_STT_FALLBACK_MODEL=/opt/a1-suite/voice-stt/models/ggml-large-v3.bin \
+  VOICE_STT_SMOKE_AUDIO=/var/lib/a1-suite/voice-stt/evidence/fleurs-hy-am.wav \
+  VOICE_STT_RUNTIME_RECEIPT=/var/lib/a1-suite/voice-stt/evidence/runtime-receipt.json
+```
+
+The certifier rejects containers and WSL, binds its own source hash, re-hashes
+the executable, models, and audio around execution, and stores only minimized
+identities and model-load outcomes. Revalidate a copied receipt before using
+its hash in a development descriptor:
+
+The default per-model timeout is 300 seconds. A release engineer may raise it
+to at most 3,600 seconds only for cross-architecture QEMU compatibility proof;
+the receipt records the exact value. Emulated elapsed time is never production
+latency evidence and cannot satisfy the Armenian business-quality gate. Set
+`VOICE_STT_CERT_THREADS` and `VOICE_STT_CERT_TIMEOUT_SECONDS` on the `make`
+invocation; do not edit the lock or certifier at the target site.
+
+```bash
+make voice-stt-runtime-receipt-validate \
+  VOICE_STT_RUNTIME_RECEIPT=/var/lib/a1-suite/voice-stt/evidence/runtime-receipt.json
+```
+
+As of 2026-07-18, both `linux/amd64` and `linux/arm64` have value-free candidate
+receipts. The amd64 receipt was produced under QEMU and proves compatibility,
+not production latency. Neither architecture is promoted in the release lock,
+and the Armenian quality gate remains HOLD.
+
 ## Evaluation Approval
 
 For a local, non-production evaluation on a native Linux host, create a private
@@ -135,10 +170,30 @@ The current template is schema-validated against OpenClaw 2026.7.1 and its
 SHA-256 is bound into the voice lock. Certify and lock each supported OpenClaw
 version independently; do not assume an older or newer version is compatible.
 
-The static OpenClaw profile uses `--language-hint auto`. A future channel or
-user-locale integration may pass `hy`, `ru`, or `en`: known Russian and English
-audio goes directly to the multilingual fallback, while Armenian and automatic
-routing remain Armenian-primary first.
+The static OpenClaw profile uses `--language-hint auto`, which routes directly
+to the multilingual fallback for language detection. A future channel or
+user-locale integration may pass `hy`, `ru`, `ar`, or `en`; only explicit
+`hy` invokes the Armenian fine-tune. The Armenian-only checkpoint must never
+receive automatic or known non-Armenian traffic because it can force
+Armenian-looking output.
+
+## Reproducible Quality Benchmark
+
+Validate the source-controlled quality contract before using any private
+runtime evidence:
+
+```bash
+make voice-stt-benchmark-validate
+make voice-stt-benchmark-test
+```
+
+`scripts/voice_stt_benchmark.py run` verifies the exact release lock, engine,
+model, FLEURS snapshot, TSV, audio archive, and extracted file set. It selects
+samples deterministically, writes mode-0600 hash-minimized details and an
+aggregate WER/CER/critical-number receipt, and never places audio or transcript
+text in Git. Compare exact primary and fallback receipts with its `compare`
+command. Public read speech is comparison evidence only; it cannot satisfy the
+consented business/ERP corpus, native Linux, or owner gates.
 
 ## Runtime Safety
 

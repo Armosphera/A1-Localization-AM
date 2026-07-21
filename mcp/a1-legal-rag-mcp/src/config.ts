@@ -10,6 +10,8 @@ export interface LegalRagConfig {
   networkExposed: boolean;
   localStudioMode: boolean;
   caller: string;
+  corpusMode: 'disabled' | 'synthetic_fixture';
+  syntheticFixtureApproved: boolean;
 }
 
 function boolEnv(name: string, defaultValue = false): boolean {
@@ -39,6 +41,17 @@ export function loadConfig(): LegalRagConfig {
     }
   }
   const localStudioMode = boolEnv('A1_LOCAL_STUDIO_MODE', true);
+  const corpusMode = (process.env.A1_LEGAL_RAG_CORPUS_MODE ?? 'disabled').toLowerCase() as LegalRagConfig['corpusMode'];
+  if (corpusMode !== 'disabled' && corpusMode !== 'synthetic_fixture') {
+    throw new Error('A1_LEGAL_RAG_CORPUS_MODE must be "disabled" or "synthetic_fixture".');
+  }
+  const syntheticFixtureApproved = boolEnv('A1_LEGAL_RAG_SYNTHETIC_FIXTURE_APPROVED');
+  if (corpusMode === 'synthetic_fixture' && !syntheticFixtureApproved) {
+    throw new Error('Synthetic legal fixture mode requires explicit approval.');
+  }
+  if (corpusMode === 'disabled' && syntheticFixtureApproved) {
+    throw new Error('Synthetic legal fixture approval is invalid while the corpus is disabled.');
+  }
   const config: LegalRagConfig = {
     role,
     bindHost,
@@ -47,6 +60,8 @@ export function loadConfig(): LegalRagConfig {
     networkExposed,
     localStudioMode,
     caller: process.env.A1_CALLER ?? 'unknown',
+    corpusMode,
+    syntheticFixtureApproved,
   };
   return config;
 }

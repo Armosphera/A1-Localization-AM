@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "registry_id": "a1-legal-source-terms-registry-v1",
+  "as_of_date": "2026-07-19",
+  "owner_authorization_sha256": "eaaa9257b9694e204a5cb7a6f4d455366418bbe4abc3f57622f45668f76cd46e",
+  "development_policy_path": "data/governance/legal_source_development_policy.json",
+  "retrieval_policy_path": "data/governance/legal_rag_source_policy_v1.json",
+  "rights_capture_spec_path": "data/governance/legal_source_rights_capture_v1.json",
+  "rights_capture_spec_sha256": "b64fbcfdb9e07d99f27cd0d18a6e33d09e9c3719bbe86a7b642bd41621b6d3c4",
+  "rights_evidence_path": "data/governance/legal_source_rights_evidence_v1.json",
+  "rights_evidence_sha256": "72dd2f01e42ce1742391cde166d645e4435fae7b8992b6743545efbf33a1c956",
+  "source_specific_evidence_complete": true,
+  "production_release_enabled": false,
+  "public_corpus_redistribution_enabled": false,
+  "sources": [
+    {
+      "source_id": "arlis_am",
+      "runtime_source_key": "arlis",
+      "capture_profile": "protected_official_content",
+      "terms_snapshot_status": "CAPTURED_PRIVATE_HASH_BOUND_NO_REUSE_GRANT",
+      "robots_snapshot_status": "CAPTURED_NO_ROOT_ROBOTS_FILE_OBSERVED",
+      "production_rights_status": "HOLD_ALL_RIGHTS_RESERVED_NO_COMMERCIAL_REUSE_LICENSE",
+      "body_promotion_permitted": false,
+      "metadata_discovery_permitted": true
+    },
+    {
+      "source_id": "petekamutner_am",
+      "runtime_source_key": "src-tax-customs",
+      "capture_profile": "protected_official_content",
+      "terms_snapshot_status": "CAPTURED_PRIVATE_HASH_BOUND_NO_REUSE_GRANT",
+      "robots_snapshot_status": "CAPTURED_ALLOW_ALL_OBSERVED",
+      "production_rights_status": "HOLD_ALL_RIGHTS_RESERVED_NO_COMMERCIAL_REUSE_LICENSE",
+      "body_promotion_permitted": false,
+      "metadata_discovery_permitted": true
+    },
+    {
+      "source_id": "datalex_am",
+      "runtime_source_key": "datalex",
+      "capture_profile": "metadata_only",
+      "terms_snapshot_status": "CAPTURED_PRIVATE_HASH_BOUND_NO_REUSE_GRANT",
+      "robots_snapshot_status": "CAPTURED_NO_ROOT_ROBOTS_FILE_OBSERVED",
+      "production_rights_status": "HOLD_NO_REUSE_LICENSE_FOUND_METADATA_ONLY",
+      "body_promotion_permitted": false,
+      "metadata_discovery_permitted": true
+    },
+    {
+      "source_id": "accountant_am",
+      "runtime_source_key": "accountant-am",
+      "capture_profile": "metadata_only",
+      "terms_snapshot_status": "CAPTURED_PRIVATE_HASH_BOUND_NO_REUSE_GRANT",
+      "robots_snapshot_status": "CAPTURED_ALLOW_ALL_OBSERVED",
+      "production_rights_status": "HOLD_NO_REUSE_LICENSE_FOUND_METADATA_ONLY",
+      "body_promotion_permitted": false,
+      "metadata_discovery_permitted": true
+    }
+  ]
+}

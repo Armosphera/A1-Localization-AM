@@ -128,10 +128,14 @@ def test_current_exact_graph_is_completed_and_bound():
     completion = apply_translation_h2_receipt.check(root=packet.ROOT)
 
     assert completion["status"] == "PASS_H2_COMPLETE"
-    assert completion["total_approved_decisions"] == 9_504
-    assert completion["total_approved_occurrences"] == 12_036
-    assert completion["newly_approved_decisions"] == 4_960
-    assert completion["newly_approved_occurrences"] == 5_374
+    assert completion["schema_version"] == 3
+    assert completion["review_cycle"] == 3
+    assert completion["cycle_total_approved_decisions"] == 1_281
+    assert completion["cycle_total_approved_occurrences"] == 1_700
+    assert completion["total_approved_decisions"] == 11_606
+    assert completion["total_approved_occurrences"] == 15_436
+    assert completion["newly_approved_decisions"] == 1_051
+    assert completion["newly_approved_occurrences"] == 1_177
 
 
 def test_workbook_build_is_byte_reproducible(current_packet: dict):

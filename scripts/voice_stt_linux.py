@@ -6,9 +6,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import platform
 import stat
 import subprocess
 import sys
+import tempfile
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -18,20 +21,24 @@ SERVICE_ROOT = ROOT / "services/a1_voice_stt"
 sys.path.insert(0, str(SERVICE_ROOT))
 
 from a1_voice_stt.contract import (  # noqa: E402
+    MAX_RUNTIME_CERTIFICATION_TIMEOUT_SECONDS,
     canonical_json,
     identity_payload,
     load_approval,
     load_lock,
+    load_runtime_certification_receipt,
     parse_json_object,
     parse_utc,
     platform_name,
     profile_map,
     sha256_file,
+    validate_runtime_certification_receipt,
     write_private_json,
 )
 from a1_voice_stt.errors import VoiceSTTError  # noqa: E402
 
 MAX_HELP_BYTES = 256 * 1024
+MAX_SMOKE_STREAM_BYTES = 1024 * 1024
 LAUNCHER_PACKAGE_FILES = (
     "__init__.py",
     "__main__.py",
@@ -87,6 +94,177 @@ def _inspect_binary(path: Path) -> None:
     )
     if result.returncode != 0 or any(item not in output for item in required):
         raise VoiceSTTError("binary_contract_mismatch")
+
+
+def _detect_virtualization(mode: str) -> str:
+    try:
+        completed = subprocess.run(
+            ["systemd-detect-virt", mode],
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            timeout=10,
+            check=False,
+            env={"HOME": "/tmp", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "PATH": "/usr/bin:/bin"},
+        )
+    except (OSError, subprocess.SubprocessError):
+        return "none"
+    if len(completed.stdout) + len(completed.stderr) > 4096:
+        raise VoiceSTTError("native_linux_host_invalid")
+    value = completed.stdout.decode("ascii", errors="ignore").strip().casefold()
+    return value if completed.returncode == 0 and value else "none"
+
+
+def _native_linux_host_identity() -> dict[str, str]:
+    current_platform = platform_name()
+    if Path("/.dockerenv").exists() or Path("/run/.containerenv").exists():
+        raise VoiceSTTError("native_linux_host_required")
+    try:
+        kernel_text = Path("/proc/sys/kernel/osrelease").read_text(encoding="ascii", errors="ignore")[:4096]
+    except OSError as exc:
+        raise VoiceSTTError("native_linux_host_invalid") from exc
+    if "microsoft" in kernel_text.casefold() or _detect_virtualization("--container") != "none":
+        raise VoiceSTTError("native_linux_host_required")
+    try:
+        os_release = platform.freedesktop_os_release()
+    except OSError as exc:
+        raise VoiceSTTError("native_linux_host_invalid") from exc
+    os_id = str(os_release.get("ID", "")).casefold()
+    os_version = str(os_release.get("VERSION_ID", ""))
+    kernel = platform.release()
+    virtualization = _detect_virtualization("--vm")
+    if not all(value and len(value) <= 256 and "\n" not in value for value in (os_id, os_version, kernel, virtualization)):
+        raise VoiceSTTError("native_linux_host_invalid")
+    return {
+        "execution_environment": "native_linux_host",
+        "kernel_release": kernel,
+        "os_id": os_id,
+        "os_version_id": os_version,
+        "platform": current_platform,
+        "virtualization": virtualization,
+    }
+
+
+def _minimized_identity(identity: dict[str, Any]) -> dict[str, Any]:
+    return {"sha256": identity["sha256"], "size": identity["size"]}
+
+
+def _validate_certifier_identity(lock: dict[str, Any]) -> str:
+    observed = sha256_file(Path(__file__).resolve())
+    if observed != lock["runtime_certification"]["certifier_sha256"]:
+        raise VoiceSTTError("runtime_certifier_identity_mismatch")
+    return observed
+
+
+def _validate_smoke_audio(path: Path, *, lock: dict[str, Any]) -> dict[str, Any]:
+    audio = _absolute_regular(path)
+    identity = identity_payload(audio)
+    controls = lock["runtime_controls"]
+    expected = lock["runtime_certification"]["smoke_audio"]
+    if (
+        audio.suffix.casefold() != ".wav"
+        or (identity["sha256"], identity["size"]) != (expected["sha256"], expected["size"])
+        or not controls["min_audio_bytes"] <= identity["size"] <= controls["max_audio_bytes"]
+    ):
+        raise VoiceSTTError("runtime_certification_audio_invalid")
+    try:
+        with audio.open("rb") as handle:
+            header = handle.read(12)
+    except OSError as exc:
+        raise VoiceSTTError("runtime_certification_audio_invalid") from exc
+    if len(header) != 12 or header[:4] != b"RIFF" or header[8:] != b"WAVE":
+        raise VoiceSTTError("runtime_certification_audio_invalid")
+    return identity
+
+
+def _run_model_smoke(
+    *,
+    binary: Path,
+    model: Path,
+    audio: Path,
+    output_parent: Path,
+    controls: dict[str, Any],
+    threads: int,
+    timeout_seconds: int,
+) -> dict[str, Any]:
+    before = identity_payload(model)
+    started = time.monotonic()
+    try:
+        with tempfile.TemporaryDirectory(prefix="a1-voice-runtime-cert-", dir=output_parent) as temporary:
+            work = Path(temporary)
+            output_base = work / "result"
+            stdout_path = work / "stdout"
+            stderr_path = work / "stderr"
+            command = [
+                str(binary),
+                "-m",
+                str(model),
+                "-f",
+                str(audio),
+                "-l",
+                "hy",
+                "-t",
+                str(threads),
+                "-bo",
+                "1",
+                "-bs",
+                "1",
+                "-tp",
+                "0",
+                "-nf",
+                "-sns",
+                "-np",
+                "-nt",
+                "-ojf",
+                "-of",
+                str(output_base),
+            ]
+            with stdout_path.open("xb") as stdout, stderr_path.open("xb") as stderr:
+                completed = subprocess.run(
+                    command,
+                    cwd=work,
+                    env={"HOME": str(work), "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "PATH": "/usr/bin:/bin"},
+                    stdin=subprocess.DEVNULL,
+                    stdout=stdout,
+                    stderr=stderr,
+                    timeout=timeout_seconds,
+                    check=False,
+                    close_fds=True,
+                    start_new_session=True,
+                )
+            elapsed = time.monotonic() - started
+            if stdout_path.stat().st_size > MAX_SMOKE_STREAM_BYTES or stderr_path.stat().st_size > MAX_SMOKE_STREAM_BYTES:
+                raise VoiceSTTError("runtime_certification_stream_oversize")
+            output_path = output_base.with_suffix(".json")
+            output_info = _absolute_regular(output_path)
+            if output_info.stat().st_size > controls["max_output_bytes"]:
+                raise VoiceSTTError("runtime_certification_output_oversize")
+            payload = parse_json_object(output_path.read_bytes(), code="runtime_certification_output_invalid")
+            result = payload.get("result")
+            transcription = payload.get("transcription")
+            if (
+                completed.returncode != 0
+                or not isinstance(result, dict)
+                or result.get("language") not in controls["allowed_result_languages"]
+                or not isinstance(transcription, list)
+                or not transcription
+                or any(not isinstance(item, dict) or not isinstance(item.get("text"), str) for item in transcription)
+                or sum(len(item["text"]) for item in transcription) > controls["max_transcript_chars"]
+            ):
+                raise VoiceSTTError("runtime_certification_model_load_failed")
+            smoke = {
+                "detected_language": result["language"],
+                "elapsed_seconds": round(elapsed, 6),
+                "output_sha256": sha256_file(output_path),
+                "output_size": output_info.stat().st_size,
+                "status": "PASS_MODEL_LOAD",
+            }
+    except subprocess.TimeoutExpired as exc:
+        raise VoiceSTTError("runtime_certification_model_timeout") from exc
+    except OSError as exc:
+        raise VoiceSTTError("runtime_certification_model_launch_failed") from exc
+    if identity_payload(model) != before:
+        raise VoiceSTTError("runtime_certification_model_changed")
+    return smoke
 
 
 def _inspect_production_launcher(path: Path) -> Path:
@@ -222,6 +400,7 @@ def _approval_payload(args: argparse.Namespace) -> tuple[dict[str, Any], dict[st
 
 def command_validate(args: argparse.Namespace) -> int:
     lock, lock_sha256 = load_lock(args.lock, args.lock_checksum)
+    _validate_certifier_identity(lock)
     template = _absolute_regular(args.template)
     if sha256_file(template) != lock["openclaw_contract"]["template_sha256"]:
         raise VoiceSTTError("openclaw_template_checksum_mismatch")
@@ -279,6 +458,97 @@ def command_verify_runtime(args: argparse.Namespace) -> int:
                 "model_sha256": {profile_id: identity["sha256"] for profile_id, identity in models.items()},
                 "platform": platform,
                 "status": "PASS_RUNTIME_CANDIDATE",
+            },
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def command_certify_runtime(args: argparse.Namespace) -> int:
+    if not args.output.is_absolute() or args.output.exists() or args.output.is_symlink():
+        raise VoiceSTTError("runtime_certification_output_invalid")
+    if (
+        not 1 <= args.threads <= 64
+        or not 30 <= args.timeout_seconds <= MAX_RUNTIME_CERTIFICATION_TIMEOUT_SECONDS
+    ):
+        raise VoiceSTTError("runtime_certification_runtime_invalid")
+    lock, lock_sha256 = load_lock(args.lock, args.lock_checksum)
+    certifier_sha256 = _validate_certifier_identity(lock)
+    host = _native_linux_host_identity()
+    binary = _absolute_regular(args.binary, executable=True)
+    _inspect_binary(binary)
+    models = _model_identities(lock, args.primary_model, args.fallback_model)
+    smoke_audio = _validate_smoke_audio(args.smoke_audio, lock=lock)
+    binary_identity = identity_payload(binary)
+    model_paths = {
+        lock["provider_chain"][0]: _absolute_regular(args.primary_model),
+        lock["provider_chain"][1]: _absolute_regular(args.fallback_model),
+    }
+    model_receipts: dict[str, Any] = {}
+    for profile_id in lock["provider_chain"]:
+        model_receipts[profile_id] = {
+            **_minimized_identity(models[profile_id]),
+            "smoke": _run_model_smoke(
+                binary=binary,
+                model=model_paths[profile_id],
+                audio=Path(smoke_audio["path"]),
+                output_parent=args.output.parent,
+                controls=lock["runtime_controls"],
+                threads=args.threads,
+                timeout_seconds=args.timeout_seconds,
+            ),
+        }
+    if identity_payload(binary) != binary_identity or identity_payload(Path(smoke_audio["path"])) != smoke_audio:
+        raise VoiceSTTError("runtime_certification_artifact_changed")
+    receipt = {
+        "audio_or_transcript_emitted": False,
+        "binary": _minimized_identity(binary_identity),
+        "certifier_sha256": certifier_sha256,
+        "created_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "customer_production_certified": False,
+        "host": host,
+        "lock_sha256": lock_sha256,
+        "models": model_receipts,
+        "production_gate_satisfied": False,
+        "quality_gate_satisfied": False,
+        "release_effect": "none",
+        "runtime": {"threads": args.threads, "timeout_seconds": args.timeout_seconds},
+        "schema_version": 1,
+        "smoke_audio": _minimized_identity(smoke_audio),
+        "source_network_used": False,
+        "status": "PASS_NATIVE_LINUX_RUNTIME_CANDIDATE",
+    }
+    validate_runtime_certification_receipt(receipt, lock=lock, lock_sha256=lock_sha256)
+    write_private_json(args.output, receipt)
+    load_runtime_certification_receipt(args.output, lock=lock, lock_sha256=lock_sha256)
+    print(
+        json.dumps(
+            {
+                "model_load_smokes": len(model_receipts),
+                "platform": host["platform"],
+                "production_gate_satisfied": False,
+                "receipt_sha256": sha256_file(args.output),
+                "status": receipt["status"],
+            },
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def command_validate_runtime_receipt(args: argparse.Namespace) -> int:
+    lock, lock_sha256 = load_lock(args.lock, args.lock_checksum)
+    _validate_certifier_identity(lock)
+    receipt = load_runtime_certification_receipt(args.receipt, lock=lock, lock_sha256=lock_sha256)
+    print(
+        json.dumps(
+            {
+                "model_load_smokes": len(receipt["models"]),
+                "platform": receipt["host"]["platform"],
+                "production_gate_satisfied": False,
+                "receipt_sha256": sha256_file(args.receipt),
+                "status": "PASS_RUNTIME_RECEIPT",
             },
             sort_keys=True,
         )
@@ -392,6 +662,24 @@ def build_parser() -> argparse.ArgumentParser:
     runtime.add_argument("--primary-model", type=Path, required=True)
     runtime.add_argument("--fallback-model", type=Path, required=True)
     runtime.set_defaults(function=command_verify_runtime)
+
+    certify = subparsers.add_parser("certify-runtime")
+    certify.add_argument("--lock", type=Path, default=ROOT / "packaging/voice_stt_linux/lock.json")
+    certify.add_argument("--lock-checksum", type=Path, default=ROOT / "packaging/voice_stt_linux/lock.sha256")
+    certify.add_argument("--binary", type=Path, required=True)
+    certify.add_argument("--primary-model", type=Path, required=True)
+    certify.add_argument("--fallback-model", type=Path, required=True)
+    certify.add_argument("--smoke-audio", type=Path, required=True)
+    certify.add_argument("--threads", type=int, default=4)
+    certify.add_argument("--timeout-seconds", type=int, default=300)
+    certify.add_argument("--output", type=Path, required=True)
+    certify.set_defaults(function=command_certify_runtime)
+
+    receipt = subparsers.add_parser("validate-runtime-receipt")
+    receipt.add_argument("--lock", type=Path, default=ROOT / "packaging/voice_stt_linux/lock.json")
+    receipt.add_argument("--lock-checksum", type=Path, default=ROOT / "packaging/voice_stt_linux/lock.sha256")
+    receipt.add_argument("--receipt", type=Path, required=True)
+    receipt.set_defaults(function=command_validate_runtime_receipt)
 
     approve = subparsers.add_parser("approve")
     approve.add_argument("--lock", type=Path, required=True)

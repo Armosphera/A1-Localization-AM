@@ -10,6 +10,7 @@ from decimal import Decimal
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
+from .api_projection import _bank_api_internal
 
 MAIL_WRITE_FIELDS = {
     "activity_ids",
@@ -116,6 +117,7 @@ class A1CashflowPlan(models.Model):
     bucket_ids = fields.One2many("a1.cashflow.bucket", "plan_id", readonly=True, copy=False)
     import_batch_ids = fields.One2many("a1.cashflow.import.batch", "plan_id", readonly=True, copy=False)
     bank_batch_ids = fields.One2many("a1.cashflow.bank.batch", "plan_id", readonly=True, copy=False)
+    bank_api_batch_ids = fields.One2many("a1.cashflow.bank.api.batch", "plan_id", readonly=True, copy=False)
     audit_event_ids = fields.One2many("a1.cashflow.audit.event", "plan_id", readonly=True, copy=False)
     inflow_total = fields.Monetary(compute="_compute_totals", currency_field="company_currency_id")
     outflow_total = fields.Monetary(compute="_compute_totals", currency_field="company_currency_id")
@@ -266,6 +268,8 @@ class A1CashflowPlan(models.Model):
             [("plan_id", "=", self.id), ("severity", "=", "blocking")]
         ) + self.env["a1.cashflow.bank.issue"].sudo().search_count(
             [("plan_id", "=", self.id), ("severity", "=", "blocking")]
+        ) + self.env["a1.cashflow.bank.api.issue"].sudo().search_count(
+            [("plan_id", "=", self.id), ("severity", "=", "blocking")]
         )
 
     def _bucket_ranges(self):
@@ -288,7 +292,10 @@ class A1CashflowPlan(models.Model):
         for plan in self:
             if plan.state not in {"draft", "rejected"}:
                 raise UserError(self.env._("Only a draft or rejected cash-flow plan may be reconciled."))
-            if plan._blocking_issues() or plan.line_ids.filtered(lambda line: line.status == "quarantined"):
+            unresolved_lines = plan.line_ids.filtered(
+                lambda line: line.status == "quarantined" and line.issue_code != "bank_api_superseded"
+            )
+            if plan._blocking_issues() or unresolved_lines:
                 raise ValidationError(self.env._("Resolve all blocking cash-flow issues before reconciliation."))
             in_horizon = plan.line_ids.filtered(
                 lambda line: plan.horizon_start <= line.event_date <= plan.horizon_end and line.status == "valid"
@@ -347,6 +354,7 @@ class A1CashflowPlan(models.Model):
                 value
                 for value in plan.import_batch_ids.mapped("imported_at")
                 + plan.bank_batch_ids.mapped("imported_at")
+                + plan.bank_api_batch_ids.filtered(lambda batch: batch.status == "projected").mapped("projected_at")
                 if value
             ]
             freshness = max(freshness_values) if freshness_values else False
@@ -562,6 +570,11 @@ class A1CashflowPlanLine(models.Model):
     facility_id = fields.Many2one("a1.cashflow.facility", ondelete="restrict", index=True)
     import_batch_id = fields.Many2one("a1.cashflow.import.batch", ondelete="restrict", index=True)
     bank_transaction_id = fields.Many2one("a1.cashflow.bank.transaction", ondelete="restrict", index=True)
+    bank_api_transaction_version_id = fields.Many2one(
+        "a1.cashflow.bank.api.transaction.version",
+        ondelete="restrict",
+        index=True,
+    )
 
     _source_unique = models.Constraint(
         "UNIQUE (plan_id, source_type, source_identity, source_version)",
@@ -570,11 +583,13 @@ class A1CashflowPlanLine(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        if not self.env.context.get("a1_cashflow_import") and not self.env.user.has_group(
+        if not self.env.context.get("a1_cashflow_import") and not _bank_api_internal(self.env) and not self.env.user.has_group(
             "a1_suite_budgeting.group_a1_budget_planner"
         ):
             raise AccessError(self.env._("Planning access is required."))
         for vals in vals_list:
+            if vals.get("source_type") == "bank_actual" and not _bank_api_internal(self.env):
+                raise AccessError(self.env._("Bank actuals are created only by deterministic bank projection."))
             plan = self.env["a1.cashflow.plan"].browse(vals.get("plan_id")).exists()
             if not plan or plan.state not in {"draft", "rejected"}:
                 raise AccessError(self.env._("Cash-flow events may be added only to a draft or rejected plan."))
@@ -585,6 +600,11 @@ class A1CashflowPlanLine(models.Model):
         return records
 
     def write(self, vals):
+        if (
+            (any(line.source_type == "bank_actual" for line in self) or vals.get("source_type") == "bank_actual")
+            and not _bank_api_internal(self.env)
+        ):
+            raise AccessError(self.env._("Derived bank actuals are changed only by deterministic bank projection."))
         if any(line.plan_id.state not in {"draft", "rejected"} for line in self):
             raise AccessError(self.env._("Submitted and approved cash-flow events are immutable."))
         result = super().write(vals)
@@ -592,6 +612,8 @@ class A1CashflowPlanLine(models.Model):
         return result
 
     def unlink(self):
+        if any(line.source_type == "bank_actual" for line in self) and not _bank_api_internal(self.env):
+            raise AccessError(self.env._("Derived bank actuals cannot be deleted."))
         if any(line.plan_id.state not in {"draft", "rejected"} for line in self):
             raise AccessError(self.env._("Submitted and approved cash-flow events cannot be deleted."))
         plans = self.mapped("plan_id")

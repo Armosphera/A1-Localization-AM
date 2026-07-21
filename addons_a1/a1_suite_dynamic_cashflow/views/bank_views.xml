@@ -4,7 +4,8 @@
         <field name="name">a1.cashflow.bank.provider.list</field>
         <field name="model">a1.cashflow.bank.provider</field>
         <field name="arch" type="xml">
-            <list decoration-success="state == 'certified'" decoration-muted="state == 'disabled'">
+            <list decoration-success="state == 'certified'" decoration-info="state == 'api_candidate'"
+                  decoration-muted="state == 'disabled'">
                 <field name="name"/>
                 <field name="provider"/>
                 <field name="input_mode"/>
@@ -26,8 +27,10 @@
                 <header>
                     <button name="action_certify" type="object" string="Certify file contract" class="btn-primary"
                             invisible="state != 'draft' or input_mode != 'file'"/>
+                    <button name="action_prepare_api_projection" type="object" string="Prepare API projection"
+                            class="btn-primary" invisible="state != 'draft' or input_mode != 'api'"/>
                     <button name="action_disable" type="object" string="Disable" invisible="state == 'disabled'"/>
-                    <field name="state" widget="statusbar" statusbar_visible="draft,certified,disabled"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,api_candidate,certified,disabled"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
@@ -52,7 +55,13 @@
                     </group>
                     <group string="Exact schema contract">
                         <field name="schema_fingerprint"/>
-                        <field name="mapping_json" widget="text"/>
+                        <field name="mapping_json" widget="text" invisible="input_mode != 'file'"/>
+                    </group>
+                    <group string="Signed normalized API projection" invisible="input_mode != 'api'">
+                        <field name="profile_binding_sha256"/>
+                        <field name="contract_sha256"/>
+                        <field name="projection_public_key_sha256" readonly="1"/>
+                        <field name="projection_public_key_pem" widget="text"/>
                     </group>
                 </sheet>
             </form>
@@ -163,6 +172,217 @@
         </field>
     </record>
 
+    <record id="view_a1_cashflow_bank_api_batch_list" model="ir.ui.view">
+        <field name="name">a1.cashflow.bank.api.batch.list</field>
+        <field name="model">a1.cashflow.bank.api.batch</field>
+        <field name="arch" type="xml">
+            <list decoration-success="status == 'projected'" decoration-danger="status == 'quarantined'">
+                <field name="imported_at"/>
+                <field name="provider_id"/>
+                <field name="plan_id"/>
+                <field name="source_run_id"/>
+                <field name="cursor_after"/>
+                <field name="currency_id"/>
+                <field name="debit_total"/>
+                <field name="credit_total"/>
+                <field name="account_count"/>
+                <field name="transaction_count"/>
+                <field name="issue_count"/>
+                <field name="status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_a1_cashflow_bank_api_batch_form" model="ir.ui.view">
+        <field name="name">a1.cashflow.bank.api.batch.form</field>
+        <field name="model">a1.cashflow.bank.api.batch</field>
+        <field name="arch" type="xml">
+            <form string="Signed Bank API Projection">
+                <header>
+                    <button name="action_project" type="object" string="Verify and project" class="btn-primary"
+                            invisible="status != 'staged'"/>
+                    <field name="status" widget="statusbar" statusbar_visible="staged,projected,quarantined"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="provider_id" domain="[('state', '=', 'api_candidate'), ('input_mode', '=', 'api')]"/>
+                            <field name="plan_id" domain="[('company_id', '=', company_id), ('state', 'in', ('draft', 'rejected'))]"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="bundle_data" filename="bundle_name" readonly="status != 'staged'"/>
+                            <field name="bundle_name" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="imported_by" readonly="1"/>
+                            <field name="imported_at" readonly="1"/>
+                            <field name="projected_at" readonly="1"/>
+                            <field name="bundle_sha256" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Source run controls">
+                        <group>
+                            <field name="source_run_id" readonly="1"/>
+                            <field name="raw_bundle_id" readonly="1"/>
+                            <field name="profile_binding_sha256" readonly="1"/>
+                            <field name="contract_sha256" readonly="1"/>
+                            <field name="reconciliation_sha256" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="window_from" readonly="1"/>
+                            <field name="window_to" readonly="1"/>
+                            <field name="cursor_before" readonly="1"/>
+                            <field name="cursor_after" readonly="1"/>
+                            <field name="source_completed_at" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Projection reconciliation">
+                        <field name="currency_id" readonly="1"/>
+                        <field name="debit_total" readonly="1"/>
+                        <field name="credit_total" readonly="1"/>
+                        <field name="account_count" readonly="1"/>
+                        <field name="transaction_count" readonly="1"/>
+                        <field name="reused_account_count" readonly="1"/>
+                        <field name="reused_transaction_count" readonly="1"/>
+                        <field name="issue_count" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Accounts">
+                            <field name="account_link_ids" readonly="1">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="account_version_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Transactions">
+                            <field name="transaction_link_ids" readonly="1">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="transaction_version_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Validation issues">
+                            <field name="issue_ids" readonly="1">
+                                <list create="0" edit="0" delete="0" decoration-danger="severity == 'blocking'">
+                                    <field name="record_kind"/>
+                                    <field name="record_index"/>
+                                    <field name="source_identity"/>
+                                    <field name="code"/>
+                                    <field name="source_field"/>
+                                    <field name="message"/>
+                                    <field name="fingerprint" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Signed manifest">
+                            <field name="manifest_json" widget="text" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_a1_cashflow_bank_api_account_list" model="ir.ui.view">
+        <field name="name">a1.cashflow.bank.api.account.version.list</field>
+        <field name="model">a1.cashflow.bank.api.account.version</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="as_of"/>
+                <field name="provider_id"/>
+                <field name="account_reference_masked"/>
+                <field name="currency_id"/>
+                <field name="opening_balance"/>
+                <field name="closing_balance"/>
+                <field name="available_balance"/>
+                <field name="source_account_id" optional="hide"/>
+                <field name="content_hash" optional="hide"/>
+                <field name="supersedes_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_a1_cashflow_bank_api_account_form" model="ir.ui.view">
+        <field name="name">a1.cashflow.bank.api.account.version.form</field>
+        <field name="model">a1.cashflow.bank.api.account.version</field>
+        <field name="arch" type="xml">
+            <form string="Bank API Account Version" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="provider_id"/>
+                            <field name="source_account_id"/>
+                            <field name="account_reference_masked"/>
+                            <field name="as_of"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group>
+                            <field name="opening_balance"/>
+                            <field name="closing_balance"/>
+                            <field name="available_balance"/>
+                            <field name="content_hash"/>
+                            <field name="supersedes_id"/>
+                        </group>
+                    </group>
+                    <field name="source_payload_json" widget="text"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_a1_cashflow_bank_api_transaction_list" model="ir.ui.view">
+        <field name="name">a1.cashflow.bank.api.transaction.version.list</field>
+        <field name="model">a1.cashflow.bank.api.transaction.version</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="booking_date"/>
+                <field name="value_date" optional="show"/>
+                <field name="provider_id"/>
+                <field name="direction"/>
+                <field name="amount"/>
+                <field name="currency_id"/>
+                <field name="counterparty"/>
+                <field name="purpose"/>
+                <field name="document_reference"/>
+                <field name="account_version_id" optional="show"/>
+                <field name="source_transaction_id" optional="hide"/>
+                <field name="source_updated_at" optional="hide"/>
+                <field name="supersedes_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_a1_cashflow_bank_api_transaction_form" model="ir.ui.view">
+        <field name="name">a1.cashflow.bank.api.transaction.version.form</field>
+        <field name="model">a1.cashflow.bank.api.transaction.version</field>
+        <field name="arch" type="xml">
+            <form string="Bank API Transaction Version" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="provider_id"/>
+                            <field name="account_version_id"/>
+                            <field name="source_transaction_id"/>
+                            <field name="booking_date"/>
+                            <field name="value_date"/>
+                            <field name="source_updated_at"/>
+                        </group>
+                        <group>
+                            <field name="direction"/>
+                            <field name="debit"/>
+                            <field name="credit"/>
+                            <field name="currency_id"/>
+                            <field name="counterparty"/>
+                            <field name="document_reference"/>
+                            <field name="supersedes_id"/>
+                        </group>
+                    </group>
+                    <field name="purpose"/>
+                    <field name="source_payload_json" widget="text"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
     <record id="action_a1_cashflow_bank_provider" model="ir.actions.act_window">
         <field name="name">Bank Provider Contracts</field>
         <field name="res_model">a1.cashflow.bank.provider</field>
@@ -178,6 +398,21 @@
         <field name="res_model">a1.cashflow.bank.transaction</field>
         <field name="view_mode">list</field>
     </record>
+    <record id="action_a1_cashflow_bank_api_batch" model="ir.actions.act_window">
+        <field name="name">Signed API Projections</field>
+        <field name="res_model">a1.cashflow.bank.api.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_a1_cashflow_bank_api_account" model="ir.actions.act_window">
+        <field name="name">API Account Versions</field>
+        <field name="res_model">a1.cashflow.bank.api.account.version</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_a1_cashflow_bank_api_transaction" model="ir.actions.act_window">
+        <field name="name">API Transaction Versions</field>
+        <field name="res_model">a1.cashflow.bank.api.transaction.version</field>
+        <field name="view_mode">list,form</field>
+    </record>
 
     <menuitem id="menu_a1_cashflow_bank_root" name="Bank Evidence"
               parent="a1_suite_budgeting.menu_a1_planning_root" sequence="30"
@@ -185,8 +420,17 @@
     <menuitem id="menu_a1_cashflow_bank_batch" name="Statement Batches"
               parent="menu_a1_cashflow_bank_root" action="action_a1_cashflow_bank_batch" sequence="10"
               groups="a1_suite_dynamic_cashflow.group_a1_cashflow_bank_owner"/>
+    <menuitem id="menu_a1_cashflow_bank_api_batch" name="Signed API Projections"
+              parent="menu_a1_cashflow_bank_root" action="action_a1_cashflow_bank_api_batch" sequence="15"
+              groups="a1_suite_dynamic_cashflow.group_a1_cashflow_bank_owner"/>
     <menuitem id="menu_a1_cashflow_bank_transaction" name="Transactions"
               parent="menu_a1_cashflow_bank_root" action="action_a1_cashflow_bank_transaction" sequence="20"
+              groups="a1_suite_dynamic_cashflow.group_a1_cashflow_evidence_owner"/>
+    <menuitem id="menu_a1_cashflow_bank_api_account" name="API Account Versions"
+              parent="menu_a1_cashflow_bank_root" action="action_a1_cashflow_bank_api_account" sequence="22"
+              groups="a1_suite_dynamic_cashflow.group_a1_cashflow_evidence_owner"/>
+    <menuitem id="menu_a1_cashflow_bank_api_transaction" name="API Transaction Versions"
+              parent="menu_a1_cashflow_bank_root" action="action_a1_cashflow_bank_api_transaction" sequence="24"
               groups="a1_suite_dynamic_cashflow.group_a1_cashflow_evidence_owner"/>
     <menuitem id="menu_a1_cashflow_bank_provider" name="Provider Contracts"
               parent="menu_a1_cashflow_bank_root" action="action_a1_cashflow_bank_provider" sequence="30"

@@ -220,6 +220,7 @@ def _runtime(
             "A1_ARMSOFT_ONLINE_PROFILE": str(profile_path),
             "A1_ARMSOFT_ONLINE_SCHEDULE": str(schedule_path),
             "A1_ARMSOFT_ONLINE_SIGNING_KEY": str(private_key),
+            "A1_ARMSOFT_ONLINE_SIGNING_PUBLIC_KEY": str(public_key),
             "A1_ARMSOFT_ONLINE_STATE_DB": str(state / "online.sqlite3"),
             "A1_ARMSOFT_SOURCE_SELECTION_FILE": str(selection_path),
         },

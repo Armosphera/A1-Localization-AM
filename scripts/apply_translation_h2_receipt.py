@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts import build_translation_h2_packet as packet_builder
-from scripts import translation_h2_carryforward
-from scripts.exact_translation_graph import (
+from scripts import build_translation_h2_packet as packet_builder  # noqa: E402
+from scripts import translation_h2_carryforward  # noqa: E402
+from scripts.exact_translation_graph import (  # noqa: E402
     APPROVED_REVIEW_STATES,
     PROVENANCE_PREFIX,
     REVIEW_STATE_PREFIX,
@@ -32,6 +32,7 @@ from scripts.exact_translation_graph import (
 )
 
 COMPLETION_PATH = Path("data/review/translation_h2_completion.json")
+HISTORY_ROOT = Path("data/review/translation_h2_history")
 OWNER_REVIEW_STATE = "owner_reviewed_reference"
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
 
@@ -98,7 +99,11 @@ def _authorization(
         "provenance",
         "schema_version",
     }
-    _require(set(value) == expected_fields, "owner authorization fields drifted")
+    optional_fields = {"source_owner_authorization_sha256"}
+    _require(
+        frozenset(value) in {frozenset(expected_fields), frozenset(expected_fields | optional_fields)},
+        "owner authorization fields drifted",
+    )
     binding = value.get("binding")
     _require(isinstance(binding, dict), "owner authorization binding is missing")
     manifest = packet["manifest"]
@@ -124,6 +129,12 @@ def _authorization(
         and binding.get("exact_graph_review_pending_occurrences") == len(full_inventory["occurrences"]),
         "owner authorization is not bound to the exact H2 packet",
     )
+    if "source_owner_authorization_sha256" in value:
+        _require(
+            isinstance(value["source_owner_authorization_sha256"], str)
+            and SHA256_RE.fullmatch(value["source_owner_authorization_sha256"]),
+            "source owner authorization hash is invalid",
+        )
     return value
 
 
@@ -166,6 +177,10 @@ def _validated_inputs(
     return {
         "authorization": owner_authorization,
         "authorization_sha256": sha256_file(authorization),
+        "source_owner_authorization_sha256": owner_authorization.get(
+            "source_owner_authorization_sha256",
+            sha256_file(authorization),
+        ),
         "carryforward": carryforward,
         "full": full,
         "packet": packet,
@@ -255,6 +270,56 @@ def _atomic_write(path: Path, payload: bytes) -> None:
     os.replace(temporary, path)
 
 
+def _load_successor_predecessor(root: Path, *, current_graph_sha256: str) -> dict[str, Any]:
+    completion_path = root / COMPLETION_PATH
+    completion = _strict_json(completion_path, maximum=256 * 1024)
+    predecessor_graph = completion.get("graph_sha256")
+    _require(
+        completion.get("schema_version") in {1, 2, 3}
+        and completion.get("status") == "PASS_H2_COMPLETE"
+        and completion.get("release_effect") == "PASS"
+        and completion.get("catalog_review_state_applied") is True
+        and completion.get("production_translation_approved") is True
+        and isinstance(predecessor_graph, str)
+        and SHA256_RE.fullmatch(predecessor_graph)
+        and predecessor_graph != current_graph_sha256,
+        "successor H2 predecessor is invalid or matches the current graph",
+    )
+    history_dir = HISTORY_ROOT / predecessor_graph
+    historical_completion = history_dir / "translation_h2_completion.json"
+    historical_carryforward = history_dir / "translation_h2_carryforward_manifest.json"
+    completion_archive_path = root / historical_completion
+    carryforward_archive_path = root / historical_carryforward
+    _require(
+        completion_archive_path.is_file()
+        and not completion_archive_path.is_symlink()
+        and completion_archive_path.read_bytes() == completion_path.read_bytes(),
+        "successor H2 predecessor completion is not archived byte-for-byte",
+    )
+    _require(
+        carryforward_archive_path.is_file()
+        and not carryforward_archive_path.is_symlink()
+        and sha256_file(carryforward_archive_path) == completion.get("carryforward_manifest_sha256"),
+        "successor H2 predecessor carry-forward archive is missing or differs",
+    )
+    _require(
+        isinstance(completion.get("total_approved_decisions"), int)
+        and completion["total_approved_decisions"] > 0
+        and isinstance(completion.get("total_approved_occurrences"), int)
+        and completion["total_approved_occurrences"] >= completion["total_approved_decisions"],
+        "successor H2 predecessor approval counts are invalid",
+    )
+    return {
+        "completion": completion,
+        "completion_path": historical_completion.as_posix(),
+        "completion_sha256": sha256_file(completion_archive_path),
+        "carryforward_path": historical_carryforward.as_posix(),
+        "carryforward_sha256": sha256_file(carryforward_archive_path),
+        "graph_sha256": predecessor_graph,
+        "review_cycle": completion.get("review_cycle", 1),
+    }
+
+
 def apply(
     *,
     root: Path,
@@ -263,10 +328,14 @@ def apply(
     receipt: Path,
     authorization: Path,
     application_receipt: Path,
+    successor: bool = False,
 ) -> dict[str, Any]:
     root = root.resolve()
     completion_path = root / COMPLETION_PATH
-    _require(not completion_path.exists(), "H2 completion already exists; use check")
+    _require(
+        successor is completion_path.exists(),
+        "use apply-successor for a changed graph with an existing H2 completion",
+    )
     _require(not application_receipt.exists(), "H2 application receipt already exists; use check")
     validated = _validated_inputs(
         root=root,
@@ -274,6 +343,14 @@ def apply(
         signoff=signoff,
         receipt=receipt,
         authorization=authorization,
+    )
+    predecessor = (
+        _load_successor_predecessor(
+            root,
+            current_graph_sha256=validated["packet"]["manifest"]["graph_sha256"],
+        )
+        if successor
+        else None
     )
     with tempfile.TemporaryDirectory(prefix="a1-h2-apply-") as temporary:
         staged = _stage_overlays(root, validated, Path(temporary))
@@ -298,14 +375,17 @@ def apply(
 
     packet = validated["packet"]
     carryforward = validated["carryforward"]
+    cycle_total_decisions = len(validated["full"]["decisions"])
+    cycle_total_occurrences = len(validated["full"]["occurrences"])
     application = {
-        "schema_version": 1,
+        "schema_version": 2 if predecessor else 1,
         "gate": "TRANSLATION_H2",
         "status": "PASS_H2_APPLIED_TO_EXACT_GRAPH",
         "release_effect": "PASS",
         "graph_sha256": packet["manifest"]["graph_sha256"],
         "packet_set_sha256": packet["manifest"]["packet_set_sha256"],
         "authorization_sha256": validated["authorization_sha256"],
+        "source_owner_authorization_sha256": validated["source_owner_authorization_sha256"],
         "review_receipt_sha256": validated["receipt_sha256"],
         "reviewed_workbook_sha256": validated["receipt"]["reviewed_workbook_sha256"],
         "carryforward_manifest_sha256": packet["manifest"]["carryforward_manifest_sha256"],
@@ -313,8 +393,10 @@ def apply(
         "carryforward_covered_occurrences": carryforward["covered_occurrences"],
         "newly_approved_decisions": packet["manifest"]["decision_count"],
         "newly_approved_occurrences": packet["manifest"]["occurrence_count"],
-        "total_approved_decisions": len(validated["full"]["decisions"]),
-        "total_approved_occurrences": len(validated["full"]["occurrences"]),
+        "cycle_total_approved_decisions": cycle_total_decisions,
+        "cycle_total_approved_occurrences": cycle_total_occurrences,
+        "total_approved_decisions": cycle_total_decisions,
+        "total_approved_occurrences": cycle_total_occurrences,
         "changed_module_count": len(staged["modules"]),
         "changed_occurrence_count": staged["changed_occurrences"],
         "post_apply_review_pending": coverage["review_pending"],
@@ -331,14 +413,27 @@ def apply(
             }
         ),
         "translation_content_changed": False,
-        "provenance": "Processed by AI under the owner's explicit 2026-07-18 blanket authorization.",
+        "provenance": (
+            "Processed by AI under the owner's explicit 2026-07-19 blanket authorization."
+            if predecessor
+            else "Processed by AI under the owner's explicit 2026-07-18 blanket authorization."
+        ),
     }
+    if predecessor:
+        application.update(
+            {
+                "predecessor_completion_path": predecessor["completion_path"],
+                "predecessor_completion_sha256": predecessor["completion_sha256"],
+                "predecessor_graph_sha256": predecessor["graph_sha256"],
+                "review_cycle": predecessor["review_cycle"] + 1,
+            }
+        )
     application_path = packet_builder._write_owner_file(
         application_receipt,
         packet_builder.canonical_bytes(application),
     )
     completion = {
-        "schema_version": 1,
+        "schema_version": 3 if predecessor else 1,
         "gate": "TRANSLATION_H2",
         "status": "PASS_H2_COMPLETE",
         "release_effect": "PASS",
@@ -348,6 +443,7 @@ def apply(
         "packet_set_sha256": application["packet_set_sha256"],
         "application_receipt_sha256": sha256_file(application_path),
         "authorization_sha256": application["authorization_sha256"],
+        "source_owner_authorization_sha256": application["source_owner_authorization_sha256"],
         "review_receipt_sha256": application["review_receipt_sha256"],
         "reviewed_workbook_sha256": application["reviewed_workbook_sha256"],
         "carryforward_manifest_sha256": application["carryforward_manifest_sha256"],
@@ -355,14 +451,46 @@ def apply(
         "carryforward_covered_occurrences": application["carryforward_covered_occurrences"],
         "newly_approved_decisions": application["newly_approved_decisions"],
         "newly_approved_occurrences": application["newly_approved_occurrences"],
-        "total_approved_decisions": application["total_approved_decisions"],
-        "total_approved_occurrences": application["total_approved_occurrences"],
+        "cycle_total_approved_decisions": application["cycle_total_approved_decisions"],
+        "cycle_total_approved_occurrences": application["cycle_total_approved_occurrences"],
+        "total_approved_decisions": (
+            predecessor["completion"]["total_approved_decisions"] + application["newly_approved_decisions"]
+            if predecessor
+            else application["cycle_total_approved_decisions"]
+        ),
+        "total_approved_occurrences": (
+            predecessor["completion"]["total_approved_occurrences"] + application["cycle_total_approved_occurrences"]
+            if predecessor
+            else application["cycle_total_approved_occurrences"]
+        ),
         "exact_graph_review_pending_occurrences": 0,
         "catalog_review_state_applied": True,
         "production_translation_approved": True,
-        "translation_content_changed": False,
+        "translation_content_changed": bool(
+            predecessor and predecessor["completion"].get("translation_content_changed")
+        ),
         "provenance": application["provenance"],
     }
+    if predecessor:
+        completion.update(
+            {
+                "review_cycle": application["review_cycle"],
+                "predecessor_completion_path": predecessor["completion_path"],
+                "predecessor_completion_sha256": predecessor["completion_sha256"],
+                "predecessor_carryforward_manifest_path": predecessor["carryforward_path"],
+                "predecessor_carryforward_manifest_sha256": predecessor["carryforward_sha256"],
+                "predecessor_graph_sha256": predecessor["graph_sha256"],
+            }
+        )
+        for field in (
+            "mechanical_content_delta_applied",
+            "mechanical_delta_count",
+            "mechanical_delta_manifest_sha256",
+            "mechanical_delta_receipt_sha256",
+            "translation_content_change_scope",
+        ):
+            if field in predecessor["completion"]:
+                completion[field] = predecessor["completion"][field]
     _atomic_write(completion_path, json.dumps(completion, ensure_ascii=False, indent=2, sort_keys=True).encode() + b"\n")
     return completion
 
@@ -373,17 +501,19 @@ def check(*, root: Path, application_receipt: Path | None = None) -> dict[str, A
     completion = _strict_json(completion_path, maximum=256 * 1024)
     status = validate(root)
     schema_version = completion.get("schema_version")
-    mechanical_delta = schema_version == 2
+    content_changed = completion.get("translation_content_changed")
     _require(
-        schema_version in {1, 2}
+        schema_version in {1, 2, 3}
         and completion.get("status") == "PASS_H2_COMPLETE"
         and completion.get("release_effect") == "PASS"
         and completion.get("catalog_review_state_applied") is True
         and completion.get("production_translation_approved") is True
-        and completion.get("translation_content_changed") is mechanical_delta,
+        and type(content_changed) is bool
+        and (schema_version != 1 or content_changed is False)
+        and (schema_version != 2 or content_changed is True),
         "public H2 completion state is invalid",
     )
-    if mechanical_delta:
+    if content_changed:
         _require(
             completion.get("mechanical_content_delta_applied") is True
             and completion.get("mechanical_delta_count") == 20
@@ -416,16 +546,66 @@ def check(*, root: Path, application_receipt: Path | None = None) -> dict[str, A
         sha256_file(carryforward_path) == completion["carryforward_manifest_sha256"],
         "public H2 carry-forward manifest hash differs from the completed evidence",
     )
-    _require(
-        completion.get("total_approved_occurrences")
-        == completion.get("carryforward_covered_occurrences") + completion.get("newly_approved_occurrences"),
-        "H2 completion occurrence counts do not reconcile",
+    count_fields = (
+        "carryforward_covered_decisions",
+        "carryforward_covered_occurrences",
+        "newly_approved_decisions",
+        "newly_approved_occurrences",
+        "total_approved_decisions",
+        "total_approved_occurrences",
     )
     _require(
-        completion.get("total_approved_decisions")
-        == completion.get("carryforward_covered_decisions") + completion.get("newly_approved_decisions"),
-        "H2 completion decision counts do not reconcile",
+        all(isinstance(completion.get(field), int) and completion[field] >= 0 for field in count_fields),
+        "H2 completion approval counts are invalid",
     )
+    cycle_decisions = completion["carryforward_covered_decisions"] + completion["newly_approved_decisions"]
+    cycle_occurrences = completion["carryforward_covered_occurrences"] + completion["newly_approved_occurrences"]
+    if schema_version == 3:
+        predecessor_graph = completion.get("predecessor_graph_sha256")
+        _require(
+            isinstance(predecessor_graph, str) and SHA256_RE.fullmatch(predecessor_graph),
+            "H2 successor predecessor graph is invalid",
+        )
+        expected_history = HISTORY_ROOT / predecessor_graph
+        expected_completion_path = (expected_history / "translation_h2_completion.json").as_posix()
+        expected_carryforward_path = (expected_history / "translation_h2_carryforward_manifest.json").as_posix()
+        _require(
+            completion.get("predecessor_completion_path") == expected_completion_path
+            and completion.get("predecessor_carryforward_manifest_path") == expected_carryforward_path,
+            "H2 successor predecessor paths are invalid",
+        )
+        predecessor_path = root / expected_completion_path
+        predecessor_carryforward_path = root / expected_carryforward_path
+        predecessor = _strict_json(predecessor_path, maximum=256 * 1024)
+        _require(
+            sha256_file(predecessor_path) == completion.get("predecessor_completion_sha256")
+            and predecessor.get("graph_sha256") == predecessor_graph
+            and predecessor.get("status") == "PASS_H2_COMPLETE"
+            and predecessor.get("release_effect") == "PASS"
+            and sha256_file(predecessor_carryforward_path)
+            == completion.get("predecessor_carryforward_manifest_sha256")
+            == predecessor.get("carryforward_manifest_sha256"),
+            "H2 successor predecessor evidence differs",
+        )
+        _require(
+            completion.get("review_cycle") == predecessor.get("review_cycle", 1) + 1
+            and completion.get("cycle_total_approved_decisions") == cycle_decisions
+            and completion.get("cycle_total_approved_occurrences") == cycle_occurrences
+            and completion.get("total_approved_decisions")
+            == predecessor.get("total_approved_decisions") + completion.get("newly_approved_decisions")
+            and completion.get("total_approved_occurrences")
+            == predecessor.get("total_approved_occurrences") + cycle_occurrences,
+            "H2 successor cumulative counts do not reconcile",
+        )
+    else:
+        _require(
+            completion.get("total_approved_occurrences") == cycle_occurrences,
+            "H2 completion occurrence counts do not reconcile",
+        )
+        _require(
+            completion.get("total_approved_decisions") == cycle_decisions,
+            "H2 completion decision counts do not reconcile",
+        )
     if application_receipt is not None:
         application = _strict_json(application_receipt, maximum=256 * 1024)
         _require(
@@ -447,17 +627,18 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     commands = parser.add_subparsers(dest="command", required=True)
-    apply_parser = commands.add_parser("apply")
-    apply_parser.add_argument("--reviewed-workbook", type=Path, required=True)
-    apply_parser.add_argument("--signoff", type=Path, required=True)
-    apply_parser.add_argument("--receipt", type=Path, required=True)
-    apply_parser.add_argument("--authorization", type=Path, required=True)
-    apply_parser.add_argument("--application-receipt", type=Path, required=True)
+    for command in ("apply", "apply-successor"):
+        apply_parser = commands.add_parser(command)
+        apply_parser.add_argument("--reviewed-workbook", type=Path, required=True)
+        apply_parser.add_argument("--signoff", type=Path, required=True)
+        apply_parser.add_argument("--receipt", type=Path, required=True)
+        apply_parser.add_argument("--authorization", type=Path, required=True)
+        apply_parser.add_argument("--application-receipt", type=Path, required=True)
     check_parser = commands.add_parser("check")
     check_parser.add_argument("--application-receipt", type=Path)
     args = parser.parse_args(argv)
     try:
-        if args.command == "apply":
+        if args.command in {"apply", "apply-successor"}:
             result = apply(
                 root=args.root,
                 reviewed_workbook=args.reviewed_workbook,
@@ -465,6 +646,7 @@ def main(argv: list[str] | None = None) -> int:
                 receipt=args.receipt,
                 authorization=args.authorization,
                 application_receipt=args.application_receipt,
+                successor=args.command == "apply-successor",
             )
         else:
             result = check(root=args.root, application_receipt=args.application_receipt)

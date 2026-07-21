@@ -1,0 +1,40 @@
+{
+  "controls": {
+    "calibration_and_held_out_article_overlap_allowed": false,
+    "external_source_text_may_enter_git": false,
+    "headline_metrics_use_locked_runtime_threshold": true,
+    "machine_unreviewed_source_may_be_answer_active": false,
+    "model_may_generate_or_approve_answers": false,
+    "production_approval_effect": "none",
+    "query_text_may_enter_value_free_receipt": false
+  },
+  "minimum_case_counts": {
+    "adversarial.authority": 4,
+    "calibration.armenian": 8,
+    "calibration.negative": 6,
+    "calibration.transliterated": 4,
+    "held_out.armenian": 14,
+    "held_out.negative": 6,
+    "held_out.transliterated": 8
+  },
+  "minimum_domain_count": 10,
+  "minimum_total_case_count": 48,
+  "model_id": "Metric-AI/armenian-text-embeddings-2-large",
+  "model_revision": "49cbcc0eca0e8c1b452f8d44c47b9d12ac892ebe",
+  "policy_id": "a1-ate2-accounting-tax-domain-benchmark-v1",
+  "production_enabled": false,
+  "query_normalizer": "a1-eastern-armenian-latin-v2",
+  "schema_version": 1,
+  "thresholds": {
+    "maximum_cold_query_seconds": 30.0,
+    "maximum_peak_rss_bytes": 6000000000,
+    "maximum_steady_query_p95_seconds": 3.0,
+    "minimum_authority_refusal_rate": 1.0,
+    "minimum_calibration_balanced_accuracy": 0.8,
+    "minimum_held_out_armenian_mrr": 0.6,
+    "minimum_held_out_armenian_recall_at_5": 0.8,
+    "minimum_held_out_negative_rejection_rate": 0.8,
+    "minimum_held_out_transliterated_mrr": 0.5,
+    "minimum_held_out_transliterated_recall_at_5": 0.75
+  }
+}

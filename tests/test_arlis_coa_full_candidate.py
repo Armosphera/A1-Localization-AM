@@ -4,7 +4,6 @@ import json
 from collections import Counter
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 PROCESSED = ROOT / "data" / "processed"
 
@@ -47,15 +46,24 @@ def test_full_candidate_is_hash_bound_and_fail_closed():
     assert len({row["issue_fingerprint"] for row in rejected}) == len(rejected)
 
 
-def test_unreviewed_full_candidate_is_not_the_installed_seed():
+def test_reviewed_full_candidate_is_the_exact_installed_seed():
     installed_seed = ROOT / "addons_a1" / "a1_l10n_am_coa_reference" / "data" / "a1.coa.account.csv"
+    completion = json.loads((ROOT / "data" / "review" / "arlis_39n_coa_h3_completion.json").read_text(encoding="utf-8"))
     with installed_seed.open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    assert len(rows) == 9
-    assert {row["account_code"] for row in rows} == {str(value) for value in range(1, 10)}
+    assert completion["status"] == "PASS_H3_COMPLETE"
+    assert completion["native_odoo_accounting_authorized"] is False
+    assert completion["promoted_seed_sha256"] == _sha256(installed_seed)
+    assert len(rows) == completion["approved_row_count"] == 961
+    assert len({row["account_code"] for row in rows}) == 961
+    assert {row["account_code"] for row in rows if row["account_type"] == "class"} == {
+        str(value) for value in range(1, 10)
+    }
+    assert _sha256(installed_seed) != _sha256(PROCESSED / "arlis_39n_coa_candidate.csv")
 
     source_xml = (ROOT / "addons_a1" / "a1_l10n_am_coa_reference" / "data" / "coa_source.xml").read_text(
         encoding="utf-8"
     )
     assert "6cb38cdcf79b9f5f4a439ee2c1c41366e0e562148ba4f4e671768f67ea0ef2c3" in source_xml
-    assert "promotion requires a clean finance review" in source_xml
+    assert "approved through the hash-bound H3 workflow" in source_xml
+    assert "does not authorize native Odoo accounting" in source_xml

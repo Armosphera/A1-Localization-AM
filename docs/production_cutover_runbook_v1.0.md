@@ -27,11 +27,14 @@ v1.0.0 production pilot GO is recorded with runtime UAT, restore-drill evidence,
 ### Phase 3 — Restore drill
 
 - Create a backup.
-- Restore to a separate database/server.
+- Restore the actual site backup to a separate database/server on the native
+  Linux target with `make a1-linux-site-certify`; a synthetic engineering
+  restore cannot satisfy this gate.
 - Confirm Odoo starts after restore.
 - Confirm filestore consistency.
 - Confirm MCP services remain disabled unless intentionally started.
-- Attach restore evidence to RC1 gate report.
+- Attach the owner-only restore evidence and native-Linux receipt hashes to the
+  H4 gate report.
 
 ### Phase 4 — Pilot launch
 

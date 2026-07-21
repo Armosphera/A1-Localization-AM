@@ -65,7 +65,7 @@ def main() -> int:
             candidate.unlink()
     docs = load_fixture(ROOT / 'rag/fixtures/initial_legal_fixture.json')
     create_index(db, docs)
-    legal_answer = answer(db, 'export customs certificate')
+    legal_answer = answer(db, 'օրինակելի հաշվային պլան', risk_level='high')
     if not legal_answer.get('citations'):
         errors.append('Legal RAG fixture answer should include citations')
     print('[A1] Legal RAG fixture OK')

@@ -52,9 +52,7 @@ class TestArmsoftMcp(unittest.TestCase):
         self.temp.cleanup()
 
     def test_mcp_server_exposes_bounded_supplier_query_and_trace_tools(self):
-        server_source = (SERVICE_ROOT / "a1_armsoft_mcp" / "server.py").read_text(
-            encoding="utf-8"
-        )
+        server_source = (SERVICE_ROOT / "a1_armsoft_mcp" / "server.py").read_text(encoding="utf-8")
         observed = set(re.findall(r'@server\.tool\(name="([^"]+)"', server_source))
 
         self.assertEqual(
@@ -86,14 +84,67 @@ class TestArmsoftMcp(unittest.TestCase):
 
         self.assertEqual(status["tool"], "a1.armsoft.sync_status")
         self.assertEqual(status["latest_publication"]["run_id"], self.result.run_id)
-        self.assertEqual(status["cursor_count"], 17)
+        self.assertEqual(status["cursor_count"], 18)
         self.assertTrue(status["latest_reconciliation"]["passed"])
         self.assertTrue(all("cursor_token" not in cursor for cursor in status["cursors"]))
         self.assertFalse(trace["amount_only_link_used"])
         self.assertEqual(supplier_trace["balance_key"], payable["entity_key"])
         self.assertTrue(reconciliation["passed"])
         self.assertEqual(unmapped["run_id"], self.result.run_id)
+        self.assertIsNone(status["online_application_staging"])
+        self.assertIsNone(status["online_application_queue"])
+        self.assertIsNone(unmapped["online_application_staging"])
         self.assertNotIn("raw_values", str(trace))
+
+    def test_owner_status_and_unmapped_can_include_online_application_staging(self):
+        online_application = mock.Mock()
+        online_queue = mock.Mock()
+        online_application.latest_cycle.return_value = {
+            "cycle_id": "online-stage-synthetic",
+            "state": "quarantined",
+            "publication_eligible": False,
+        }
+        online_application.unmapped_records.return_value = {
+            "cycle_id": "online-stage-synthetic",
+            "state": "quarantined",
+            "records": [{"kind": "dataset", "dataset": "transactions"}],
+            "publication_eligible": False,
+        }
+        online_queue.status.return_value = {
+            "profile_id": "synthetic-profile",
+            "request_counts": {"waiting": 1},
+            "latest_request": {"request_id": "online-app-request-synthetic", "state": "waiting"},
+            "production_cursor_present": False,
+            "publication_eligible": False,
+        }
+        service = ArmsoftMirrorService(
+            policy=self.policy,
+            repository=self.repository,
+            online_application_repository=online_application,
+            online_application_queue_repository=online_queue,
+        )
+
+        status = service.sync_status()
+        unmapped = service.unmapped_records(limit=25)
+
+        self.assertEqual(
+            status["online_application_staging"]["cycle_id"],
+            "online-stage-synthetic",
+        )
+        self.assertFalse(status["online_application_staging"]["publication_eligible"])
+        self.assertEqual(status["online_application_queue"]["request_counts"], {"waiting": 1})
+        self.assertFalse(status["online_application_queue"]["publication_eligible"])
+        self.assertIn("online-stage-synthetic", service._result_ids(status))
+        self.assertEqual(
+            unmapped["online_application_staging"]["records"][0]["dataset"],
+            "transactions",
+        )
+        online_application.latest_cycle.assert_called_once_with("synthetic-profile")
+        online_queue.status.assert_called_once_with(profile_id="synthetic-profile")
+        online_application.unmapped_records.assert_called_once_with(
+            "synthetic-profile",
+            limit=25,
+        )
 
     def test_sync_now_requires_confirmation_and_only_enqueues_idempotently(self):
         with self.assertRaises(RequestDenied):
@@ -168,8 +219,7 @@ class TestArmsoftMcp(unittest.TestCase):
 
         with self.repository._connect() as connection:
             requests = connection.execute(
-                "SELECT * FROM audit_events WHERE action='a1.armsoft.request_source_mode' "
-                "AND outcome='allowed'"
+                "SELECT * FROM audit_events WHERE action='a1.armsoft.request_source_mode' AND outcome='allowed'"
             ).fetchall()
         self.assertEqual(len(requests), 1)
         self.assertNotIn("mode-online-2026-07-18", str(dict(requests[0])))
@@ -189,6 +239,8 @@ class TestArmsoftMcp(unittest.TestCase):
         }
         valid = RuntimePolicy.from_env(base)
         self.assertEqual(valid.profile_id, "synthetic-profile")
+        self.assertIsNone(valid.online_application_database)
+        self.assertIsNone(valid.online_application_queue_database)
 
         with self.assertRaises(AuthorizationError):
             RuntimePolicy.from_env({**base, "A1_MCP_ROLE": "viewer"})
@@ -200,6 +252,8 @@ class TestArmsoftMcp(unittest.TestCase):
             RuntimePolicy.from_env({**base, "A1_ARMSOFT_WRITE_ENABLED": "true"})
         with self.assertRaises(ContractError):
             RuntimePolicy.from_env({key: value for key, value in base.items() if key != "A1_ARMSOFT_ODOO_PEER_UID"})
+        with self.assertRaises(ContractError):
+            RuntimePolicy.from_env({**base, "A1_ARMSOFT_ONLINE_APPLICATION_DB": "/tmp/application.sqlite3"})
 
     def test_gateway_reads_kernel_authenticated_peer_uid(self):
         left, right = socket.socketpair()
@@ -305,16 +359,17 @@ class TestArmsoftMcp(unittest.TestCase):
             connection.execute("UPDATE audit_events SET outcome='changed'")
 
     def test_unexpected_service_failure_is_denied_and_audited_without_values(self):
-        with mock.patch.object(
-            self.repository,
-            "trace_document",
-            side_effect=RuntimeError("sensitive source value"),
-        ), self.assertRaises(RuntimeError):
+        with (
+            mock.patch.object(
+                self.repository,
+                "trace_document",
+                side_effect=RuntimeError("sensitive source value"),
+            ),
+            self.assertRaises(RuntimeError),
+        ):
             self.service.trace_document(document_number="SYN-001", limit=20)
         with self.repository._connect() as connection:
-            audit = connection.execute(
-                "SELECT * FROM audit_events WHERE action='a1.armsoft.trace_document'"
-            ).fetchall()
+            audit = connection.execute("SELECT * FROM audit_events WHERE action='a1.armsoft.trace_document'").fetchall()
         self.assertEqual(len(audit), 1)
         self.assertEqual(audit[0]["outcome"], "denied")
         self.assertEqual(audit[0]["reason_code"], "RuntimeError")

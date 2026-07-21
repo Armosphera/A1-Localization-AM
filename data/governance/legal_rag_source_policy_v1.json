@@ -1,0 +1,89 @@
+{
+  "policy_id": "a1-legal-source-policy-v1",
+  "schema_version": 1,
+  "sources": [
+    {
+      "allowed_hosts": [
+        "arlis.am",
+        "www.arlis.am"
+      ],
+      "allowed_path_prefixes": [
+        "/en/acts/",
+        "/hy/acts/"
+      ],
+      "authority": "Հայաստանի իրավական տեղեկատվական համակարգ (ARLIS)",
+      "authority_class": "official_legislation",
+      "can_support_answers": true,
+      "can_support_high_impact": true,
+      "content_capture_status": "owner_authorized_controlled_public_source_development",
+      "max_freshness_days": 7,
+      "name": "ARLIS official legal acts",
+      "precedence": 10,
+      "redistribution_status": "not_cleared_for_public_bundle",
+      "source_key": "arlis",
+      "source_type": "official_law"
+    },
+    {
+      "allowed_hosts": [
+        "petekamutner.am",
+        "src.am",
+        "www.petekamutner.am",
+        "www.src.am"
+      ],
+      "allowed_path_prefixes": [
+        "/"
+      ],
+      "authority": "ՀՀ պետական եկամուտների կոմիտե",
+      "authority_class": "official_administrative_guidance",
+      "can_support_answers": true,
+      "can_support_high_impact": true,
+      "content_capture_status": "owner_authorized_controlled_public_source_development",
+      "max_freshness_days": 7,
+      "name": "State Revenue Committee tax and customs sources",
+      "precedence": 20,
+      "redistribution_status": "not_cleared_for_public_bundle",
+      "source_key": "src-tax-customs",
+      "source_type": "official_tax_customs_guidance"
+    },
+    {
+      "allowed_hosts": [
+        "datalex.am",
+        "www.datalex.am"
+      ],
+      "allowed_path_prefixes": [
+        "/"
+      ],
+      "authority": "Դատական տեղեկատվական համակարգ (DataLex)",
+      "authority_class": "official_case_law",
+      "can_support_answers": true,
+      "can_support_high_impact": false,
+      "content_capture_status": "owner_authorized_metadata_first_development",
+      "max_freshness_days": 14,
+      "name": "DataLex Armenian judicial information",
+      "precedence": 30,
+      "redistribution_status": "not_cleared_for_public_bundle",
+      "source_key": "datalex",
+      "source_type": "official_case_law"
+    },
+    {
+      "allowed_hosts": [
+        "accountant.am",
+        "www.accountant.am"
+      ],
+      "allowed_path_prefixes": [
+        "/"
+      ],
+      "authority": "Accountant.am editorial source",
+      "authority_class": "professional_commentary",
+      "can_support_answers": true,
+      "can_support_high_impact": false,
+      "content_capture_status": "owner_authorized_metadata_and_link_development",
+      "max_freshness_days": 14,
+      "name": "Accountant.am professional commentary",
+      "precedence": 40,
+      "redistribution_status": "not_cleared_for_public_bundle",
+      "source_key": "accountant-am",
+      "source_type": "secondary_professional_commentary"
+    }
+  ]
+}

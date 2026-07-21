@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "mirror_version": "0.1.0",
+  "mirror_version": "0.2.0",
   "source_family": "armsoft-accountant-onprem-source-mirror",
   "source_access": "approved_read_only_only",
   "armsoft_writes_permitted": false,
@@ -243,8 +243,12 @@
       "row_number_field": "fROWNUM"
     },
     "MTINVOICELIST": {
-      "disposition": "analytics-only",
-      "reason": "Outbound material invoice-line coverage is count-inventoried pending a sales-document extension."
+      "disposition": "imported",
+      "reason": "Outbound invoice lines expose exact document and source row identities for customer-profile-gated REST trace reconciliation.",
+      "identity": ["fISN", "fROWID"],
+      "fields": ["fISN", "fROWNUM", "fITEMTYPE", "fITEMID", "fITEMNAME", "fUNITBRIEF", "fSTORAGE", "fQUANTITY", "fINITPRICE", "fDISCOUNT", "fPRICE", "fSUMMA", "fSUMMA1", "fENVFEEPERCENT", "fENVFEESUMMA", "fVAT", "fEXPMETHOD", "fACCEXPENSE", "fACCINCOME", "fPARTYMETHOD", "fROWID", "fROWISN", "fDEALTYPE"],
+      "change_strategy": "full-snapshot",
+      "row_number_field": "fROWNUM"
     },
     "MTMOVELIST": {
       "disposition": "imported",

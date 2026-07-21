@@ -679,16 +679,25 @@ def main(argv: list[str] | None = None) -> int:
         completion_path = ROOT / "data/review/translation_h2_completion.json"
         if completion_path.is_file():
             from scripts import apply_translation_h2_receipt
+            from scripts import build_translation_h2_packet as packet_builder
 
-            _require(args.command == "check", "exact H2 is already complete; carry-forward rebuild is disabled")
-            completion = apply_translation_h2_receipt.check(root=ROOT)
-            print(
-                "[translation-h2-carryforward] PASS status=PASS_H2_ALREADY_COMPLETE "
-                f"covered={completion['carryforward_covered_decisions']} "
-                f"total={completion['total_approved_decisions']}"
+            completion = packet_builder._strict_json(completion_path)
+            coverage = packet_builder._strict_json(ROOT / "i18n/coverage.json", maximum=8 * 1024 * 1024)
+            if completion.get("graph_sha256") == coverage.get("graph_sha256"):
+                _require(args.command == "check", "exact H2 is already complete; carry-forward rebuild is disabled")
+                completion = apply_translation_h2_receipt.check(root=ROOT)
+                print(
+                    "[translation-h2-carryforward] PASS status=PASS_H2_ALREADY_COMPLETE "
+                    f"covered={completion['carryforward_covered_decisions']} "
+                    f"total={completion['total_approved_decisions']}"
+                )
+                return 0
+            _require(
+                isinstance(coverage.get("review_pending"), int) and coverage["review_pending"] > 0,
+                "completed H2 graph changed without a reviewable successor delta",
             )
-            return 0
-        from scripts import build_translation_h2_packet as packet_builder
+        else:
+            from scripts import build_translation_h2_packet as packet_builder
 
         inventory = packet_builder.load_full_pending_inventory()
         if args.command == "build":
