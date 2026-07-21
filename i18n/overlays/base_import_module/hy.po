@@ -28,11 +28,11 @@ msgstr "Ակտիվացնել"
 
 #. module: base_import_module
 #. odoo-python
-#. A1 provenance: reference-module-exact:reviewed-reference-global-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/base_import_module/models/ir_module.py:0 model_terms:ir.ui.view,arch_db:base_import_module.view_module_filter_apps_inherit
 msgid "Apps"
-msgstr "Ծրագրեր"
+msgstr "Հավելվածներ"
 
 #. module: base_import_module
 #. A1 provenance: reference-module-exact:reviewed-reference-global-exact

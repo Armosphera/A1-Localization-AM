@@ -33,8 +33,13 @@ from scripts.exact_translation_graph import (  # noqa: E402
 
 COMPLETION_PATH = Path("data/review/translation_h2_completion.json")
 HISTORY_ROOT = Path("data/review/translation_h2_history")
+CHROME_MENU_DELTA_PATH = Path("data/review/chrome_menu_repair_delta.json")
 OWNER_REVIEW_STATE = "owner_reviewed_reference"
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
+MECHANICAL_ONLY_SCOPE = "owner_authorized_mechanical_placeholder_repair_only"
+MECHANICAL_AND_CHROME_SCOPE = (
+    "owner_authorized_mechanical_placeholder_and_chrome_menu_repairs"
+)
 
 
 class TranslationH2ApplicationError(ValueError):
@@ -78,6 +83,73 @@ def _sha256_bytes(payload: bytes) -> str:
 
 def _sha256_json(value: Any) -> str:
     return _sha256_bytes(packet_builder.canonical_bytes(value))
+
+
+def _validate_chrome_menu_delta(
+    completion: dict[str, Any],
+    chrome_delta: dict[str, Any],
+    *,
+    manifest_sha256: str,
+) -> None:
+    repairs = chrome_delta.get("repairs")
+    repair_count = chrome_delta.get("repair_count")
+    _require(
+        chrome_delta.get("schema_version") == 1
+        and chrome_delta.get("gate") == "TRANSLATION_CHROME_MENU_DELTA"
+        and chrome_delta.get("status") == "PASS_CHROME_MENU_DELTA"
+        and chrome_delta.get("release_effect") == "PASS"
+        and chrome_delta.get("graph_sha256") == completion.get("graph_sha256")
+        and isinstance(repair_count, int)
+        and not isinstance(repair_count, bool)
+        and repair_count > 0
+        and isinstance(repairs, list)
+        and len(repairs) == repair_count
+        and isinstance(chrome_delta.get("repair_set_sha256"), str)
+        and SHA256_RE.fullmatch(chrome_delta["repair_set_sha256"])
+        and isinstance(chrome_delta.get("owner_authorization_sha256"), str)
+        and SHA256_RE.fullmatch(chrome_delta["owner_authorization_sha256"]),
+        "public H2 chrome-menu delta state is invalid",
+    )
+    _require(
+        all(
+            isinstance(record, dict)
+            and all(
+                isinstance(record.get(field), str) and bool(record[field])
+                for field in ("module", "msgid", "before", "after", "rationale")
+            )
+            and record["before"] != record["after"]
+            and record.get("source_sha256")
+            == _sha256_bytes(record["msgid"].encode("utf-8"))
+            and record.get("before_target_sha256")
+            == _sha256_bytes(record["before"].encode("utf-8"))
+            and record.get("after_target_sha256")
+            == _sha256_bytes(record["after"].encode("utf-8"))
+            for record in repairs
+        ),
+        "public H2 chrome-menu repair records are invalid",
+    )
+    identities = [(record["module"], record["msgid"]) for record in repairs]
+    _require(
+        identities == sorted(set(identities))
+        and chrome_delta["repair_set_sha256"]
+        == _sha256_json(
+            [
+                [record["module"], record["msgid"], record["before"], record["after"]]
+                for record in repairs
+            ]
+        ),
+        "public H2 chrome-menu repair set differs",
+    )
+    _require(
+        completion.get("chrome_menu_delta_applied") is True
+        and completion.get("chrome_menu_delta_count") == repair_count
+        and completion.get("chrome_menu_delta_manifest_sha256") == manifest_sha256
+        and isinstance(completion.get("chrome_menu_delta_receipt_sha256"), str)
+        and SHA256_RE.fullmatch(completion["chrome_menu_delta_receipt_sha256"])
+        and completion.get("superseded_completion_sha256")
+        == chrome_delta.get("superseded_completion_sha256"),
+        "public H2 chrome-menu delta binding differs",
+    )
 
 
 def _authorization(
@@ -514,11 +586,11 @@ def check(*, root: Path, application_receipt: Path | None = None) -> dict[str, A
         "public H2 completion state is invalid",
     )
     if content_changed:
+        content_scope = completion.get("translation_content_change_scope")
         _require(
             completion.get("mechanical_content_delta_applied") is True
             and completion.get("mechanical_delta_count") == 20
-            and completion.get("translation_content_change_scope")
-            == "owner_authorized_mechanical_placeholder_repair_only",
+            and content_scope in {MECHANICAL_ONLY_SCOPE, MECHANICAL_AND_CHROME_SCOPE},
             "public H2 mechanical delta state is invalid",
         )
         delta_path = root / "data/review/translation_h2_mechanical_delta.json"
@@ -526,6 +598,19 @@ def check(*, root: Path, application_receipt: Path | None = None) -> dict[str, A
             sha256_file(delta_path) == completion.get("mechanical_delta_manifest_sha256"),
             "public H2 mechanical delta hash differs",
         )
+        if content_scope == MECHANICAL_AND_CHROME_SCOPE:
+            chrome_delta_path = root / CHROME_MENU_DELTA_PATH
+            chrome_delta = _strict_json(chrome_delta_path, maximum=512 * 1024)
+            _validate_chrome_menu_delta(
+                completion,
+                chrome_delta,
+                manifest_sha256=sha256_file(chrome_delta_path),
+            )
+        else:
+            _require(
+                completion.get("chrome_menu_delta_applied") is not True,
+                "public H2 chrome-menu delta scope is missing",
+            )
     _require(
         completion.get("graph_sha256") == status.get("graph_sha256")
         and status.get("review_pending") == 0

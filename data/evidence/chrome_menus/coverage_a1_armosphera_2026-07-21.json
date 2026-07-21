@@ -1,6 +1,6 @@
 {
   "issues": [
-    "base_setup.menu_config: database hy_AM 'Հիմանակն լարքեր' drifted from overlay 'ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ'"
+    "base_setup.menu_config: database hy_AM 'Հիմանակն լարքեր' drifted from overlay 'Ընդհանուր կարգավորումներ'"
   ],
   "menu_dump": "menus_a1_armosphera_2026-07-21.tsv",
   "ok": false,

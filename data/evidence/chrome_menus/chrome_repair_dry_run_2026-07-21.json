@@ -1,6 +1,6 @@
 {
   "gate": "TRANSLATION_CHROME_MENU_DELTA",
-  "graph_sha256": "5dc45614d2260333a2ccc538de92b502576a082a4aba28711c5a876bf5e6c548",
+  "graph_sha256": "7684b85f35e44d9c3bad2d015e66cb5cddb8f73263b20da008572500a869fd36",
   "mode": "dry_run",
   "modules": [
     "account",
@@ -372,44 +372,44 @@
   "schema_version": 1,
   "staged_overlays": {
     "i18n/overlays/account/hy.po": {
-      "after_sha256": "a542143c7c9099a7e32799fe582694f47fb49b7e20bf5eafd9cc9831f008a458",
-      "before_sha256": "2e0d3feeb0dbb8c4d627e23f0728c21872901795e0311e249f1b72a957c34376"
+      "after_sha256": "cf8baad46bfa92e79540de7744c7e4144ea91bdc5730b5925400464a20ee679a",
+      "before_sha256": "81201bed7ec3220f167ea9092cb07c07ddc69c0dcfacce55d9b2e7e096eb54e6"
     },
     "i18n/overlays/base/hy.po": {
-      "after_sha256": "ebd3beb095a385e529ad78433e1ca8936b74a9d5f58e6e9fec384ca7992ea345",
-      "before_sha256": "424bdaa55cab8b539b3debc4745c030f3492ab2a98adc59d4e16b7c96c900e5a"
+      "after_sha256": "c92a1d0fc2ef1b456d6c59a94fe76d1badbfaee8d7656430d6eb2b74e59a2a24",
+      "before_sha256": "17762ec58a482f2de46b5c68e5549d30822cc262c1331472488a4cca9a05f09e"
     },
     "i18n/overlays/base_import_module/hy.po": {
-      "after_sha256": "9e14fd1261897d2a7c387b89d01748e48760293f71fcf3a6a9af72d0da7af099",
-      "before_sha256": "e9f8d15de65280fa518f84defbe5913ed728a7ebea7035003f124796dd5823f4"
+      "after_sha256": "4e2ff43ebe1021331bdedff23c63282bab35cdfb1045593d9759d50c9b427c12",
+      "before_sha256": "7dac1df2879587542c597e06a23000969b68c130b96d2de939dae71be27b3682"
     },
     "i18n/overlays/base_setup/hy.po": {
-      "after_sha256": "4cbdacd68a3ab6b233e8c3c37cbec1a5cb85871c26398b0fe10efae1a5f229aa",
-      "before_sha256": "d7a1d8e9eec6e93b12e430079055d88cd15f709aef7895d0cf474fec9ba7178b"
+      "after_sha256": "c444e0e40efd5edecdbffae2d0b7a2f8c2cedc5d5fb930154cdf2014445c7cef",
+      "before_sha256": "cb84d0426fdbfc9a8c5d1d6ef4dee9f184d4b9781b37412085e16b25ee3b3c28"
     },
     "i18n/overlays/mail/hy.po": {
-      "after_sha256": "b84da80dac3107fa6ca7ca4f2819736f64d6781aafcb0da28ce684712d3c4208",
-      "before_sha256": "dacfece21a53f9c34d97d9ed2dbf9773bd6cbc495d35e1164540a8045f863395"
+      "after_sha256": "f6593479ab17426e059051111cddcfaa29bd2157b6e0fa10c4fd61a951e3ddf1",
+      "before_sha256": "b46df3dd172947595e2286546fb231e74367e5a7b2f91e7c33cba5b3b4db8e01"
     },
     "i18n/overlays/mrp/hy.po": {
-      "after_sha256": "aa876f0b91c5bc89ab9d7538974cd84a856018f032ff8a51783ac6dba5ff61a4",
-      "before_sha256": "c5a48b58cf060bcdd545b49402b87ab9971ec24c7ea81384067a16c8a4291bb9"
+      "after_sha256": "7d58b62a93dc93b07e9cd49ed09e336de9cdd923a96d0fc8bef269f30a37d00d",
+      "before_sha256": "7003855c68472897f0af413e684989cfc8dda7643c6e9e8c0b457482ae67d891"
     },
     "i18n/overlays/phone_validation/hy.po": {
-      "after_sha256": "9a7e30e7574dc92d0dbc476e0332575dc660fd319b7092e7b1e3175a11c05eb3",
-      "before_sha256": "2c716159e1d5f78a3d7aa635e472f30e7016366c21b4ebeb261162be49d65f96"
+      "after_sha256": "2d193bbbd9de40796503879ffff8744b90b0df170ca4698778e73afd1cdb8ae9",
+      "before_sha256": "524a3e14e97a9168b0054e516e43a673689782f912ba3d677dc6342543cbee95"
     },
     "i18n/overlays/project/hy.po": {
-      "after_sha256": "ba6c39eed76b859b951d4d42c7cfd87b0e36c471a96b43d573644a2b36a2b61e",
-      "before_sha256": "9094b48fa33efda4cf734d1ec57b35fbccd604a8eb64e6de45121777e0c69301"
+      "after_sha256": "bee5e809288b50912ddbbe726e1a8739b2c3fe48936ffe9906b0efe9008e9e65",
+      "before_sha256": "6811229d87f027a72f29e2dbb701a4a1dd10aacc4c225558d838af1a4ff1cdc1"
     },
     "i18n/overlays/sale/hy.po": {
-      "after_sha256": "e04e484f52fc5510ff8f91c07b308a9b6d56d7c4233d4313b6e0d6b03711d2f2",
-      "before_sha256": "9682ae1425b1baced7394c79a00b5795caa0f46c83197789ff1b0729268ad154"
+      "after_sha256": "05c081a5ee09ce78f0fb61a863696a60f1ef4da5e0e3b564739e21bfbf9d5af6",
+      "before_sha256": "887f2aefff4a5be96ebd6b20e82596b266f85411e79651d7440d1f297dae7a69"
     },
     "i18n/overlays/sms/hy.po": {
-      "after_sha256": "24a1b061386bb1db9845808a39717727f74835cc4ae2cf6fe4723f808ae1f184",
-      "before_sha256": "bda19011b584e171a593e3cb50013b2462d3f0cde3e0c4039015d393ffdc904a"
+      "after_sha256": "8c1e5aafb6e8c0500c3664ada3108cba3442d6028280b71475244585ba6d7628",
+      "before_sha256": "ade7a57c7ee6bb52f21f6de036ba3ae2b8e2e42c14322ec524e045e41c18753e"
     }
   }
 }

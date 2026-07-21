@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
 
+from scripts import apply_translation_h2_receipt as h2
 from scripts import repair_chrome_menu_translations as chrome
 from scripts.exact_translation_graph import load_unique_entries, sha256_file
 
@@ -53,7 +55,7 @@ TOY_REPAIRS = {
 }
 
 
-def _toy_root(tmp_path: Path) -> Path:
+def _toy_root(tmp_path: Path, *, completion_schema: int = 2) -> Path:
     (tmp_path / "i18n/exact_pot").mkdir(parents=True)
     (tmp_path / "i18n/overlays/demo").mkdir(parents=True)
     (tmp_path / "data/review").mkdir(parents=True)
@@ -84,7 +86,7 @@ def _toy_root(tmp_path: Path) -> Path:
         json.dumps({"graph_sha256": graph_sha}), encoding="utf-8"
     )
     completion = {
-        "schema_version": 2,
+        "schema_version": completion_schema,
         "status": "PASS_H2_COMPLETE",
         "release_effect": "PASS",
         "production_translation_approved": True,
@@ -115,6 +117,35 @@ def _authorization_file(tmp_path: Path, *, graph_sha: str, repair_set: str) -> P
         encoding="utf-8",
     )
     return path
+
+
+def _chrome_delta_binding():
+    graph_sha = "0" * 64
+    manifest_sha = "1" * 64
+    receipt_sha = "2" * 64
+    superseded_sha = "3" * 64
+    repairs = chrome.repair_records(TOY_REPAIRS)
+    delta = {
+        "schema_version": 1,
+        "gate": "TRANSLATION_CHROME_MENU_DELTA",
+        "status": "PASS_CHROME_MENU_DELTA",
+        "release_effect": "PASS",
+        "graph_sha256": graph_sha,
+        "owner_authorization_sha256": "4" * 64,
+        "repair_count": len(repairs),
+        "repair_set_sha256": chrome.repair_set_sha256(TOY_REPAIRS),
+        "repairs": repairs,
+        "superseded_completion_sha256": superseded_sha,
+    }
+    completion = {
+        "graph_sha256": graph_sha,
+        "chrome_menu_delta_applied": True,
+        "chrome_menu_delta_count": len(repairs),
+        "chrome_menu_delta_manifest_sha256": manifest_sha,
+        "chrome_menu_delta_receipt_sha256": receipt_sha,
+        "superseded_completion_sha256": superseded_sha,
+    }
+    return completion, delta, manifest_sha
 
 
 def test_repair_table_shape_is_sound():
@@ -192,6 +223,27 @@ def test_authorization_must_bind_graph_and_repair_set(tmp_path):
         )
 
 
+def test_h2_validator_binds_complete_chrome_delta():
+    completion, delta, manifest_sha = _chrome_delta_binding()
+    h2._validate_chrome_menu_delta(
+        completion, delta, manifest_sha256=manifest_sha
+    )
+
+
+def test_h2_validator_rejects_tampered_chrome_translation():
+    completion, delta, manifest_sha = _chrome_delta_binding()
+    tampered = deepcopy(delta)
+    tampered["repairs"][0]["after"] = "Փոփոխված"
+
+    with pytest.raises(
+        h2.TranslationH2ApplicationError,
+        match="repair records are invalid",
+    ):
+        h2._validate_chrome_menu_delta(
+            completion, tampered, manifest_sha256=manifest_sha
+        )
+
+
 def test_apply_end_to_end_on_toy_root(tmp_path, monkeypatch):
     root = _toy_root(tmp_path)
     monkeypatch.setattr(chrome, "REPAIRS", TOY_REPAIRS)
@@ -238,6 +290,25 @@ def test_apply_end_to_end_on_toy_root(tmp_path, monkeypatch):
     assert receipt.exists()
 
 
+def test_apply_accepts_current_successor_h2_completion_schema(tmp_path, monkeypatch):
+    root = _toy_root(tmp_path, completion_schema=3)
+    monkeypatch.setattr(chrome, "REPAIRS", TOY_REPAIRS)
+    authorization = _authorization_file(
+        tmp_path,
+        graph_sha="0" * 64,
+        repair_set=chrome.repair_set_sha256(TOY_REPAIRS),
+    )
+
+    completion = chrome.apply(
+        root=root,
+        authorization=authorization,
+        receipt=tmp_path / "owner" / "receipt.json",
+    )
+
+    assert completion["schema_version"] == 3
+    assert completion["chrome_menu_delta_applied"] is True
+
+
 def test_apply_refuses_a_second_run(tmp_path, monkeypatch):
     root = _toy_root(tmp_path)
     monkeypatch.setattr(chrome, "REPAIRS", TOY_REPAIRS)
@@ -248,11 +319,7 @@ def test_apply_refuses_a_second_run(tmp_path, monkeypatch):
     )
     receipt = tmp_path / "owner" / "receipt.json"
     chrome.apply(root=root, authorization=authorization, receipt=receipt)
-    # The superseded completion (schema 3) trips the gate before the
-    # delta-exists check ever runs; either way a second run is refused.
-    with pytest.raises(
-        chrome.ChromeMenuRepairError, match="mechanically-repaired H2"
-    ):
+    with pytest.raises(chrome.ChromeMenuRepairError, match="already exists"):
         chrome.apply(
             root=root,
             authorization=authorization,

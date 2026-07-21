@@ -428,8 +428,11 @@ def apply(*, root: Path, authorization: Path, receipt: Path) -> dict[str, Any]:
     completion = apply_translation_h2_receipt._strict_json(
         completion_path, maximum=256 * 1024
     )
+    completion_schema = completion.get("schema_version")
     _require(
-        completion.get("schema_version") == 2
+        isinstance(completion_schema, int)
+        and not isinstance(completion_schema, bool)
+        and completion_schema >= 2
         and completion.get("status") == "PASS_H2_COMPLETE"
         and completion.get("release_effect") == "PASS"
         and completion.get("production_translation_approved") is True
@@ -510,7 +513,7 @@ def apply(*, root: Path, authorization: Path, receipt: Path) -> dict[str, Any]:
 
     superseding = {
         **completion,
-        "schema_version": 3,
+        "schema_version": max(completion_schema, 3),
         "chrome_menu_delta_applied": True,
         "chrome_menu_delta_count": len(records),
         "chrome_menu_delta_manifest_sha256": sha256_file(delta_path),

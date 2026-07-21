@@ -1017,11 +1017,11 @@ msgid "SMS Template Reset"
 msgstr "ծՏ ձևանմուշի վերականգնում"
 
 #. module: sms
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:sms.model_sms_template model:ir.ui.menu,name:sms.sms_template_menu model_terms:ir.ui.view,arch_db:sms.sms_sms_view_tree model_terms:ir.ui.view,arch_db:sms.sms_template_view_form model_terms:ir.ui.view,arch_db:sms.sms_template_view_tree
 msgid "SMS Templates"
-msgstr "ծՏ ձևանմուշներ"
+msgstr "SMS ձևանմուշներ"
 
 #. module: sms
 #. odoo-python
