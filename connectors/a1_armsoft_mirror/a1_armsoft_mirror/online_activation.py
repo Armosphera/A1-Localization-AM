@@ -2,9 +2,9 @@
 
 The current public Accountant 9 REST contract cannot publish a normalized
 finance mirror because it omits exact journal and line identities.  This module
-therefore signs only non-publishing acquisition approvals today, while exposing
-deterministic production blockers for a future certified contract.  It never
-turns human approval into technical evidence.
+therefore signs only non-publishing acquisition and application-staging
+approvals today, while exposing deterministic production blockers for a future
+certified contract. It never turns human approval into technical evidence.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
 REVISION_RE = re.compile(r"[0-9a-f]{40}\Z")
 VERSION_RE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?\Z")
 SAFE_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:@/-]{1,127}\Z")
-ACQUISITION_SCOPE = "signed_inbox_acquisition_only"
+ACQUISITION_SCOPE = "signed_inbox_acquisition_and_nonpublishing_application_staging"
 PRODUCTION_SCOPE = "normalized_finance_mirror"
 
 GATE_ATTESTATIONS: dict[str, frozenset[str]] = {
@@ -97,6 +97,7 @@ GATE_ATTESTATIONS: dict[str, frozenset[str]] = {
     "A1_ARMSOFT_ONLINE_OWNER_ACTIVATION": frozenset(
         {
             "acquisition_approved",
+            "application_staging_approved",
             "incident_runbook_approved",
             "mode_approved",
             "rollback_approved",
@@ -429,7 +430,7 @@ class OnlineActivationReceipt:
     baseline_sha256: str
     mode: str
     expires_at: str
-    status: str = "APPROVED_FOR_NONPUBLISHING_ONLINE_ACQUISITION"
+    status: str = "APPROVED_FOR_NONPUBLISHING_ONLINE_ACQUISITION_AND_STAGING"
     production_enabled: bool = False
     publication_eligible: bool = False
 
@@ -722,7 +723,7 @@ def prepare_online_activation_body(
         "selection_sha256": selection_sha256,
         "source_identity_sha256": _source_identity(profile),
         "source_write_capability": False,
-        "status": "APPROVED_FOR_NONPUBLISHING_ONLINE_ACQUISITION",
+        "status": "APPROVED_FOR_NONPUBLISHING_ONLINE_ACQUISITION_AND_STAGING",
     }
     validate_online_activation_body(body, now=issued)
     return body
@@ -733,7 +734,7 @@ def validate_online_activation_body(body: Any, *, now: dt.datetime | None = None
     _require(
         type(body["schema_version"]) is int
         and body["schema_version"] == 1
-        and body["status"] == "APPROVED_FOR_NONPUBLISHING_ONLINE_ACQUISITION"
+        and body["status"] == "APPROVED_FOR_NONPUBLISHING_ONLINE_ACQUISITION_AND_STAGING"
         and body["approval_scope"] == ACQUISITION_SCOPE
         and body["mode"] in {ONLINE_API, HYBRID}
         and body["scheduler_enabled"] is True

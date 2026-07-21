@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Added Armsoft mirror connector 0.6.0 automatic acquisition-to-application
+  staging. Each daily cycle is bound to the exact acquisition request IDs for
+  every enabled dataset; a separate API-secret-free, network-disabled worker
+  waits for the complete signed set, independently reconstructs every raw page,
+  and appends one deterministic non-publishing cycle. Durable leases, stable
+  failures, profile fencing, waiting without retry consumption, and idempotent
+  recovery after a post-append crash prevent ambiguous or duplicate evidence.
+  Owner-only MCP status can expose bounded queue and cycle state. Activation
+  receipts now explicitly authorize acquisition plus non-publishing staging;
+  financial reconciliation, production projection/cursor, reporting, source
+  writes, and native Odoo accounting remain disabled.
 - Replaced the Armenian TTS sidecar's filename discovery and cross-language
   fallback with an exact, checksum-bound Armenian runtime. The optional local
   Piper evaluator now uses hash-only dependencies and model artifacts, a

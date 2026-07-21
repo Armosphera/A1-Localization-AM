@@ -275,7 +275,7 @@ def test_signed_acquisition_activation_is_value_free_and_revalidates(tmp_path):
         now=NOW,
     )
 
-    assert result.status == "APPROVED_FOR_NONPUBLISHING_ONLINE_ACQUISITION"
+    assert result.status == "APPROVED_FOR_NONPUBLISHING_ONLINE_ACQUISITION_AND_STAGING"
     assert result.production_enabled is False
     assert result.publication_eligible is False
     assert body["production_cursor_present"] is False
@@ -291,9 +291,7 @@ def test_signed_acquisition_activation_is_value_free_and_revalidates(tmp_path):
 
 
 def test_activation_body_rejects_a_baseline_from_another_connector_version(tmp_path):
-    _context, _evidence, _release, _connector, _public, body, _receipt_path = _issue(
-        tmp_path
-    )
+    _context, _evidence, _release, _connector, _public, body, _receipt_path = _issue(tmp_path)
     changed = json.loads(canonical_json(body))
     changed["connector"]["version"] = "9.9.9"
 
@@ -546,6 +544,7 @@ def test_hybrid_requires_independent_control_evidence(tmp_path):
 
 def test_packaged_online_services_require_signed_preflight():
     for name in (
+        "a1-suite-armsoft-online-application-worker.service",
         "a1-suite-armsoft-online-enqueue.service",
         "a1-suite-armsoft-online-worker.service",
     ):

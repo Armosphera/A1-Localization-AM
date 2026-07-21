@@ -41,6 +41,8 @@ class RuntimePolicy:
     odoo_owner_user_ids: frozenset[int] = frozenset()
     odoo_peer_uid: int | None = None
     display_labels_file: Path | None = None
+    online_application_database: Path | None = None
+    online_application_queue_database: Path | None = None
 
     @classmethod
     def from_env(cls, environment: Mapping[str, str] | None = None) -> RuntimePolicy:
@@ -62,6 +64,8 @@ class RuntimePolicy:
         ]
         peer_uid_value = values.get("A1_ARMSOFT_ODOO_PEER_UID", "").strip()
         labels_value = values.get("A1_ARMSOFT_DISPLAY_LABELS", "").strip()
+        online_application_value = values.get("A1_ARMSOFT_ONLINE_APPLICATION_DB", "").strip()
+        online_queue_value = values.get("A1_ARMSOFT_ONLINE_APPLICATION_QUEUE_DB", "").strip()
         if not SAFE_ID.fullmatch(actor) or not SAFE_ID.fullmatch(profile_id):
             raise ContractError("Armsoft MCP actor and profile must be explicit safe identifiers")
         if role != "armsoft_owner":
@@ -115,6 +119,15 @@ class RuntimePolicy:
         labels = Path(labels_value).expanduser() if labels_value else None
         if labels is not None and (not labels.is_absolute() or labels.is_symlink()):
             raise ContractError("Armsoft display-label catalog must use an absolute non-symlink path")
+        if bool(online_application_value) is not bool(online_queue_value):
+            raise ContractError("Armsoft online application status requires both local database paths")
+        online_application = Path(online_application_value).expanduser() if online_application_value else None
+        online_queue = Path(online_queue_value).expanduser() if online_queue_value else None
+        if any(
+            path is not None and (not path.is_absolute() or path.is_symlink())
+            for path in (online_application, online_queue)
+        ):
+            raise ContractError("Armsoft online application status paths must be absolute non-symlink paths")
         return cls(
             actor=actor,
             role=role,
@@ -125,6 +138,12 @@ class RuntimePolicy:
             odoo_owner_user_ids=owner_user_ids,
             odoo_peer_uid=peer_uid,
             display_labels_file=labels.resolve(strict=False) if labels is not None else None,
+            online_application_database=(
+                online_application.resolve(strict=False) if online_application is not None else None
+            ),
+            online_application_queue_database=(
+                online_queue.resolve(strict=False) if online_queue is not None else None
+            ),
         )
 
     def authorize(self, tool: str) -> None:

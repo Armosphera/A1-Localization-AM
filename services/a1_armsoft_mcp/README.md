@@ -14,11 +14,12 @@ This service exposes seven curated tools over an already validated local mirror:
 - `a1.armsoft.reconcile`
 - `a1.armsoft.unmapped_records`
 
-When an operator explicitly injects the optional owner-only online application
-staging repository, `sync_status` and `unmapped_records` include its latest
-non-publishing cycle as a nested result. The default runtime does not open or
-activate that store. The nested result never changes the SQL mirror publication
-state and cannot advance an acquisition or production cursor.
+When an operator configures both optional owner-only online application paths,
+`sync_status` includes the durable queue state and latest non-publishing cycle,
+while `unmapped_records` includes the cycle's bounded diagnostics. The default
+runtime leaves both paths empty and does not open or activate those stores. The
+nested results never change SQL mirror publication state and cannot advance an
+acquisition or production cursor.
 
 `sync_now` only creates an idempotent durable request after explicit
 confirmation. It never opens the source inline, approves a mapping, publishes

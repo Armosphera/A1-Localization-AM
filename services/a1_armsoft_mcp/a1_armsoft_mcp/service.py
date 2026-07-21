@@ -6,7 +6,11 @@ import re
 from collections.abc import Callable
 from typing import Any
 
-from a1_armsoft_mirror import MirrorRepository, OnlineApplicationRepository
+from a1_armsoft_mirror import (
+    MirrorRepository,
+    OnlineApplicationQueueRepository,
+    OnlineApplicationRepository,
+)
 from a1_armsoft_mirror.canonical import digest
 from a1_armsoft_mirror.source_modes import (
     CAPABILITY_BY_MODE,
@@ -30,11 +34,29 @@ class ArmsoftMirrorService:
         policy: RuntimePolicy,
         repository: MirrorRepository | None = None,
         online_application_repository: OnlineApplicationRepository | None = None,
+        online_application_queue_repository: OnlineApplicationQueueRepository | None = None,
         labels: DisplayLabelCatalog | None = None,
     ) -> None:
         self.policy = policy
         self.repository = repository or MirrorRepository(policy.mirror_database, create=False)
-        self.online_application_repository = online_application_repository
+        self.online_application_repository = (
+            online_application_repository
+            if online_application_repository is not None
+            else (
+                OnlineApplicationRepository(policy.online_application_database, create=False)
+                if policy.online_application_database is not None
+                else None
+            )
+        )
+        self.online_application_queue_repository = (
+            online_application_queue_repository
+            if online_application_queue_repository is not None
+            else (
+                OnlineApplicationQueueRepository(policy.online_application_queue_database, create=False)
+                if policy.online_application_queue_database is not None
+                else None
+            )
+        )
         self.labels = labels or (
             DisplayLabelCatalog.load(policy.display_labels_file, profile_id=policy.profile_id)
             if policy.display_labels_file is not None
@@ -75,6 +97,11 @@ class ArmsoftMirrorService:
             result["online_application_staging"] = (
                 self.online_application_repository.latest_cycle(self.policy.profile_id)
                 if self.online_application_repository is not None
+                else None
+            )
+            result["online_application_queue"] = (
+                dict(self.online_application_queue_repository.status(profile_id=self.policy.profile_id))
+                if self.online_application_queue_repository is not None
                 else None
             )
             return result

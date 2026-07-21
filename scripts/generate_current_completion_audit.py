@@ -577,7 +577,17 @@ def load_state(root: Path) -> dict[str, Any]:
         and online_candidate.get("application_staging_idempotent") is True
         and online_candidate.get("application_staging_complete_dataset_inventory") is True
         and online_candidate.get("application_staging_complete_target_inventory") is True
-        and online_candidate.get("application_staging_scheduler_wired") is False
+        and online_candidate.get("application_staging_queue_runtime")
+        == "a1_armsoft_mirror.OnlineApplicationQueueRepository"
+        and online_candidate.get("application_staging_queue_schema_version") == 1
+        and online_candidate.get("application_staging_pipeline_runtime")
+        == "a1_armsoft_mirror.OnlineApplicationPipelineRunner"
+        and online_candidate.get("application_staging_scheduler_wired") is True
+        and online_candidate.get("application_staging_exact_acquisition_request_binding") is True
+        and online_candidate.get("application_staging_signed_inbox_reverification") is True
+        and online_candidate.get("application_staging_idempotent_crash_recovery") is True
+        and online_candidate.get("application_staging_worker_network_disabled") is True
+        and online_candidate.get("application_staging_worker_secret_free") is True
         and online_candidate.get("application_staging_financial_reconciliation_eligible") is False
         and online_candidate.get("application_staging_publication_eligible") is False
         and online_candidate.get("financial_reconciliation_present") is False
@@ -585,18 +595,19 @@ def load_state(root: Path) -> dict[str, Any]:
         and online_candidate.get("acquisition_state_repository_present") is True
         and online_candidate.get("acquisition_cursor_advances_after_signed_inbox_only") is True
         and online_candidate.get("scheduler_present") is True
-        and online_candidate.get("scheduler_runtime") == "a1_armsoft_mirror.enqueue_daily_online_from_env"
+        and online_candidate.get("scheduler_runtime")
+        == "a1_armsoft_mirror.enqueue_daily_online_pipeline_from_env"
         and online_candidate.get("scheduler_enabled_by_default") is False
         and online_candidate.get("scheduler_activation_marker_required") is True
         and online_candidate.get("scheduler_signed_activation_required") is True
         and online_candidate.get("scheduler_activation_runtime")
         == "a1_armsoft_mirror.online_activation"
         and online_candidate.get("scheduler_activation_receipt_scope")
-        == "signed_inbox_acquisition_only"
+        == "signed_inbox_acquisition_and_nonpublishing_application_staging"
         and online_candidate.get("scheduler_activation_binds_inbox_public_key") is True
         and online_candidate.get("scheduler_activation_verifies_immutable_inbox") is True
         and online_candidate.get("packaged_execstartpre_validation") is True
-        and online_candidate.get("scheduler_acquisition_only") is True
+        and online_candidate.get("scheduler_acquisition_and_nonpublishing_staging_only") is True
         and online_candidate.get("scheduler_secret_free_enqueue") is True
         and online_candidate.get("scheduler_worker_secret_isolated") is True
         and online_candidate.get("production_cursor_repository_present") is False
@@ -1308,7 +1319,7 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         (
             "Armsoft online API and explicit hybrid control mode",
             "NON-PUBLISHING DEVELOPMENT CANDIDATES",
-            f"API: `{modes['online_api']['availability']}` with an atomic signed raw-page inbox, receipt-only acquisition cursor, independent raw reconstruction, fail-closed source-neutral staging, and an owner-bound scheduler whose packaged services require both the activation marker and a current signed non-publishing acquisition receipt; hybrid: `{modes['hybrid']['availability']}`. An owner-only append-only application store now persists exact-profile staging cycles, normalized row/content hashes, every issue, all 13 dataset dispositions, and all 18 target-table dispositions with idempotent replay and bounded diagnostics. Five datasets stage exact-identity candidates, four remain analytics-only, and four are quarantined for missing linkage keys. The exact-hash document hydrator covers eight GET families. A separate contract now binds customer-profile-mapped outbound invoice, storage-input, and material-movement `documentIsn + rowId` to the authoritative SQL mirror's `fISN + fROWID`, requires exact SQL `(fBASE, fTRANS, fDBCR)` journal evidence and immutable lineage, and provides an unfiltered transaction-window multiset control. Unsupported routes remain quarantined; all hybrid results remain non-publishing. The value-free connector matrix passes on Linux amd64/arm64 for this exact connector tree. Automatic acquisition-to-staging orchestration, full route coverage, customer-wide reconciliation, production cursor, reconciliation publication, and reporting activation remain blocked. No broad administrator account, silent fallback, or guessed nearest version is allowed; document types are never guessed, and owner review cannot waive engineering evidence.",
+            f"API: `{modes['online_api']['availability']}` with an atomic signed raw-page inbox, receipt-only acquisition cursor, independent raw reconstruction, fail-closed source-neutral staging, and an owner-bound scheduler whose packaged services require both the activation marker and a current signed non-publishing acquisition-and-staging receipt; hybrid: `{modes['hybrid']['availability']}`. A durable owner-only handoff binds each daily staging request to the exact acquisition request IDs, waits for the complete signed dataset set, independently re-verifies every raw page, and persists append-only exact-profile cycles with normalized row/content hashes, every issue, all 13 dataset dispositions, and all 18 target-table dispositions. Crash-after-stage recovery replays the same cycle idempotently; the staging worker has neither network access nor an API-secret dependency. Five datasets stage exact-identity candidates, four remain analytics-only, and four are quarantined for missing linkage keys. The exact-hash document hydrator covers eight GET families. A separate contract now binds customer-profile-mapped outbound invoice, storage-input, and material-movement `documentIsn + rowId` to the authoritative SQL mirror's `fISN + fROWID`, requires exact SQL `(fBASE, fTRANS, fDBCR)` journal evidence and immutable lineage, and provides an unfiltered transaction-window multiset control. Unsupported routes remain quarantined; all hybrid results remain non-publishing. The value-free connector matrix passes on Linux amd64/arm64 for this exact connector tree. Full route coverage, customer-wide reconciliation, production cursor, reconciliation publication, and reporting activation remain blocked. No broad administrator account, silent fallback, or guessed nearest version is allowed; document types are never guessed, and owner review cannot waive engineering evidence.",
             "`connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json`, `docs/armsoft_connection_modes.md`, `data/governance/armsoft_source_modes_v1.json`",
         ),
         (
@@ -1559,7 +1570,7 @@ def render_parity(state: dict[str, Any]) -> str:
             "| WhatsApp channel | Signed-webhook/model-off candidate pinned to Meta Graph API v25.0 with a passing generic Linux amd64/arm64 matrix; provider disabled until customer registration, site/egress certification, and Ed25519 activation. |",
             "| Studio / low-code | Implemented governed scalar configuration baseline; generic builder deferred. |",
             f"| Marketplace apps | Certified discovery baseline: {state['marketplace']['summary']['admitted']} popular free OCA modules are exact-pin-bound ({state['marketplace']['summary']['admitted_default']} default, {state['marketplace']['summary']['admitted_optional']} optional); {state['marketplace']['summary']['rejected']} reviewed candidates are explicitly rejected. Popularity never auto-admits code. |",
-            "| Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has signed non-publishing acquisition scheduling plus append-only exact-profile staging cycles with complete dataset/table dispositions and bounded owner diagnostics. Automatic acquisition-to-staging orchestration, exact journal/line linkage, production projection and reconciliation, and per-customer activation/certification remain pending. |",
+                "| Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has signed acquisition scheduling plus a durable exact-request handoff to a network-disabled, secret-free, append-only application stager with complete dataset/table dispositions and bounded owner diagnostics. Full customer-wide reconciliation, production projection/cursor, and per-customer activation/certification remain pending. |",
             "| Bank cash-flow connectivity | Signed append-only projection, fail-closed customer/provider activation certifier, and provider-off Linux amd64/arm64 packaging pass; no production receipt exists and every live bank/customer tuple remains contract, sandbox, launcher, secret-store, reconciliation, and activation gated. |",
             "",
             f"The current expanded profile is **{state['current_status']}** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.",

@@ -52,27 +52,36 @@ or a production cursor until the complete customer reconciliation and remaining
 activation gates pass.
 
 The developer candidate also has `OnlineSyncStateRepository`,
-`OnlineSyncRunner`, and disabled-by-default systemd acquisition timers. The
+`OnlineSyncRunner`, `OnlineApplicationPipelineRunner`, and disabled-by-default
+systemd acquisition and application-staging timers. The
 owner-only mode-`0600` state database may advance only
 the acquisition cursor after a signed bundle exists; failure before or after
 the API fetch leaves it unchanged. Do not interpret this as reconciliation or
 report freshness. Online mode is still not production-reporting operational: a
-signed non-publishing acquisition receipt can authorize customer-specific
-source receipt, but no production cursor, REST-to-mirror projection, or
-customer-wide reconciliation publication exists yet. The document-level hybrid
+signed non-publishing acquisition-and-staging receipt can authorize
+customer-specific source receipt and append-only normalized application
+staging, but no production
+cursor, production mirror projection, or customer-wide reconciliation
+publication exists yet. The document-level hybrid
 candidate does not change that boundary.
 
 ### Online acquisition runtime
 
-The online runtime uses two services so the scheduler never needs the API key:
+The online runtime uses three services so neither scheduler nor application
+stager needs the API key:
 
 1. `a1-suite-armsoft-online-enqueue.service` runs with `PrivateNetwork=true`,
    reads the exact profile/selection/schedule, and idempotently queues daily
-   dataset requests.
+   dataset requests and one application request bound to their exact IDs.
 2. `a1-suite-armsoft-online-worker.service` is a short-lived outbound process.
    It claims one request, then reads the owner-only API key and Ed25519 signing
    key, fetches allowlisted pages, and atomically publishes a signed inbox
    bundle.
+3. `a1-suite-armsoft-online-application-worker.service` runs with
+   `PrivateNetwork=true` and does not load the API key. It waits for every exact
+   acquisition request to reach `received`, re-verifies all signed raw pages,
+   and appends one deterministic non-publishing application cycle. A retry after
+   a stop between append and queue completion reuses the same cycle.
 
 Install the `.service`, `.timer`, and `.env.example` files from
 `packaging/systemd/`. Render the online profile, source selection, and schedule

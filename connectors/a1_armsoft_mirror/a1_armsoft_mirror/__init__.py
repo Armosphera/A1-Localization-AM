@@ -70,6 +70,13 @@ from .online_application import (
     OnlineApplicationCycleReceipt,
     OnlineApplicationRepository,
 )
+from .online_application_worker import (
+    OnlineApplicationPipelineRunner,
+    OnlineApplicationQueueRepository,
+    application_pipeline_runner_from_env,
+    enqueue_daily_online_pipeline_from_env,
+    run_online_application_worker_once_from_env,
+)
 from .online_document_detail import (
     AccountantDocumentDetailClient,
     AccountantDocumentDetailContract,
@@ -193,6 +200,8 @@ __all__ = [
     "ONLINE_API",
     "OnlineAcquisitionSchedule",
     "OnlineApplicationCycleReceipt",
+    "OnlineApplicationPipelineRunner",
+    "OnlineApplicationQueueRepository",
     "OnlineApplicationRepository",
     "OnlineActivationEvidencePaths",
     "OnlineActivationReceipt",
@@ -225,6 +234,7 @@ __all__ = [
     "VerifiedApiStagingBundle",
     "VerifiedDocumentDetailStager",
     "activation_receipt_sha256",
+    "application_pipeline_runner_from_env",
     "certify_principal",
     "compare_hybrid_controls",
     "database_identity_sha256",
@@ -232,6 +242,7 @@ __all__ = [
     "generate_online_activation_keypair",
     "generate_online_inbox_keypair",
     "enqueue_daily_online_from_env",
+    "enqueue_daily_online_pipeline_from_env",
     "issue_activation_receipt",
     "issue_online_activation_receipt",
     "load_activation_receipt",
@@ -252,6 +263,7 @@ __all__ = [
     "require_mirror_worker_selection",
     "resolve_source_selection",
     "run_online_worker_once_from_env",
+    "run_online_application_worker_once_from_env",
     "schedule_context_from_env",
     "source_mode_status",
     "validate_activation_evidence",

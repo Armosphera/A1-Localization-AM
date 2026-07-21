@@ -1,5 +1,5 @@
 [Unit]
-Description=Queue approved daily A1 Armsoft online acquisition requests
+Description=Queue approved daily A1 Armsoft acquisition and non-publishing staging requests
 ConditionPathExists=/etc/a1-suite/armsoft-online.enabled
 
 [Service]

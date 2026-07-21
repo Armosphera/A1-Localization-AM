@@ -82,7 +82,7 @@ FORBIDDEN_MODELS = {
     "stock.quant",
     "stock.valuation.layer",
 }
-EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "3f2746bada579b62b14a0737f21bd409e404251d355ea98ee3855e856931812a"
+EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "6706d3dfeb72733742178bd7afdb69bb3b605c40a21599c70565e3f044066a6c"
 
 
 def _read(path: Path) -> str:
@@ -211,7 +211,7 @@ def validate() -> list[str]:
         }:
             problems.append("development lock weakens the signed v1.0.0 boundary")
         if (
-            connector.get("version") != "0.5.0"
+            connector.get("version") != "0.6.0"
             or connector.get("contract_sha256") != contract.digest
             or connector.get("imported_tables") != 18
             or connector.get("known_table_dispositions") != 84
@@ -305,7 +305,15 @@ def validate() -> list[str]:
                 "application_staging_idempotent": True,
                 "application_staging_complete_dataset_inventory": True,
                 "application_staging_complete_target_inventory": True,
-                "application_staging_scheduler_wired": False,
+                "application_staging_queue_runtime": "a1_armsoft_mirror.OnlineApplicationQueueRepository",
+                "application_staging_queue_schema_version": 1,
+                "application_staging_pipeline_runtime": "a1_armsoft_mirror.OnlineApplicationPipelineRunner",
+                "application_staging_scheduler_wired": True,
+                "application_staging_exact_acquisition_request_binding": True,
+                "application_staging_signed_inbox_reverification": True,
+                "application_staging_idempotent_crash_recovery": True,
+                "application_staging_worker_network_disabled": True,
+                "application_staging_worker_secret_free": True,
                 "application_staging_financial_reconciliation_eligible": False,
                 "application_staging_publication_eligible": False,
                 "document_detail_contract": "connectors/a1_armsoft_mirror/online_document_detail_lock.json",
@@ -338,17 +346,17 @@ def validate() -> list[str]:
                 "acquisition_overlap_and_periodic_full_refresh": True,
                 "bounded_retry_and_lease_fencing": True,
                 "scheduler_present": True,
-                "scheduler_runtime": "a1_armsoft_mirror.enqueue_daily_online_from_env",
+                "scheduler_runtime": "a1_armsoft_mirror.enqueue_daily_online_pipeline_from_env",
                 "scheduler_enabled_by_default": False,
                 "scheduler_activation_marker_required": True,
                 "scheduler_signed_activation_required": True,
                 "scheduler_activation_runtime": "a1_armsoft_mirror.online_activation",
-                "scheduler_activation_receipt_scope": "signed_inbox_acquisition_only",
+                "scheduler_activation_receipt_scope": "signed_inbox_acquisition_and_nonpublishing_application_staging",
                 "scheduler_activation_cli": "scripts/armsoft_online_activation.py",
                 "scheduler_activation_binds_inbox_public_key": True,
                 "scheduler_activation_verifies_immutable_inbox": True,
                 "packaged_execstartpre_validation": True,
-                "scheduler_acquisition_only": True,
+                "scheduler_acquisition_and_nonpublishing_staging_only": True,
                 "scheduler_secret_free_enqueue": True,
                 "scheduler_worker_secret_isolated": True,
                 "production_cursor_repository_present": False,
@@ -437,7 +445,7 @@ def validate() -> list[str]:
         if activation != expected_activation:
             problems.append("Armsoft activation gate contract is invalid")
         expected_online_activation = {
-            "receipt_scope": "signed_inbox_acquisition_only",
+            "receipt_scope": "signed_inbox_acquisition_and_nonpublishing_application_staging",
             "signature_algorithm": "Ed25519",
             "exact_customer_product_edition_version_build": "required",
             "licensed_online_interface": "required",

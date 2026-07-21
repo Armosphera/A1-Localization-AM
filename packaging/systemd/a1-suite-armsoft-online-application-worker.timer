@@ -1,0 +1,13 @@
+[Unit]
+Description=Stage one complete signed A1 Armsoft online acquisition cycle
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=1min
+AccuracySec=5s
+RandomizedDelaySec=10s
+Persistent=true
+Unit=a1-suite-armsoft-online-application-worker.service
+
+[Install]
+WantedBy=timers.target

@@ -20,6 +20,9 @@ ENQUEUE_SERVICE = ROOT / "packaging/systemd/a1-suite-armsoft-online-enqueue.serv
 ENQUEUE_TIMER = ROOT / "packaging/systemd/a1-suite-armsoft-online-enqueue.timer"
 WORKER_SERVICE = ROOT / "packaging/systemd/a1-suite-armsoft-online-worker.service"
 WORKER_TIMER = ROOT / "packaging/systemd/a1-suite-armsoft-online-worker.timer"
+APPLICATION_WORKER_SERVICE = ROOT / "packaging/systemd/a1-suite-armsoft-online-application-worker.service"
+APPLICATION_WORKER_TIMER = ROOT / "packaging/systemd/a1-suite-armsoft-online-application-worker.timer"
+ENVIRONMENT_EXAMPLE = ROOT / "packaging/systemd/a1-suite-armsoft-online.env.example"
 RELEASE_LOCK = ROOT / "release/armsoft_mirror_development.yml"
 INBOX_MODULE = CONNECTOR / "a1_armsoft_mirror/online_inbox.py"
 SYNC_MODULE = CONNECTOR / "a1_armsoft_mirror/online_sync.py"
@@ -27,6 +30,7 @@ STAGING_MODULE = CONNECTOR / "a1_armsoft_mirror/online_staging.py"
 DOCUMENT_DETAIL_MODULE = CONNECTOR / "a1_armsoft_mirror/online_document_detail.py"
 HYBRID_RECONCILIATION_MODULE = CONNECTOR / "a1_armsoft_mirror/online_hybrid_reconciliation.py"
 WORKER_MODULE = CONNECTOR / "a1_armsoft_mirror/online_worker.py"
+APPLICATION_WORKER_MODULE = CONNECTOR / "a1_armsoft_mirror/online_application_worker.py"
 ACTIVATION_MODULE = CONNECTOR / "a1_armsoft_mirror/online_activation.py"
 ACTIVATION_SCRIPT = ROOT / "scripts/armsoft_online_activation.py"
 sys.path.insert(0, str(CONNECTOR))
@@ -40,12 +44,15 @@ from a1_armsoft_mirror import (  # noqa: E402
     MirrorContract,
     OnlineAcquisitionSchedule,
     OnlineActivationEvidencePaths,
+    OnlineApplicationPipelineRunner,
+    OnlineApplicationQueueRepository,
     OnlineMirrorMappingContract,
     OnlineSyncRunner,
     OnlineSyncStateRepository,
     VerifiedApiInboxStager,
     VerifiedDocumentDetailStager,
     enqueue_daily_online_from_env,
+    enqueue_daily_online_pipeline_from_env,
     online_activation_readiness,
     reconcile_hybrid_document,
     reconcile_hybrid_transaction_controls,
@@ -237,6 +244,17 @@ def validate() -> list[str]:
         or inbox.get("quarantined_dataset_count") != 4
         or inbox.get("online_target_table_inventory_count") != 18
         or inbox.get("cross_dataset_reference_controls") is not True
+        or inbox.get("application_staging_queue_runtime")
+        != "a1_armsoft_mirror.OnlineApplicationQueueRepository"
+        or inbox.get("application_staging_queue_schema_version") != 1
+        or inbox.get("application_staging_pipeline_runtime")
+        != "a1_armsoft_mirror.OnlineApplicationPipelineRunner"
+        or inbox.get("application_staging_scheduler_wired") is not True
+        or inbox.get("application_staging_exact_acquisition_request_binding") is not True
+        or inbox.get("application_staging_signed_inbox_reverification") is not True
+        or inbox.get("application_staging_idempotent_crash_recovery") is not True
+        or inbox.get("application_staging_worker_network_disabled") is not True
+        or inbox.get("application_staging_worker_secret_free") is not True
         or document_contract is None
         or inbox.get("document_detail_contract") != "connectors/a1_armsoft_mirror/online_document_detail_lock.json"
         or inbox.get("document_detail_contract_sha256") != document_contract.digest
@@ -264,17 +282,19 @@ def validate() -> list[str]:
         or inbox.get("acquisition_overlap_and_periodic_full_refresh") is not True
         or inbox.get("bounded_retry_and_lease_fencing") is not True
         or inbox.get("scheduler_present") is not True
-        or inbox.get("scheduler_runtime") != "a1_armsoft_mirror.enqueue_daily_online_from_env"
+        or inbox.get("scheduler_runtime")
+        != "a1_armsoft_mirror.enqueue_daily_online_pipeline_from_env"
         or inbox.get("scheduler_enabled_by_default") is not False
         or inbox.get("scheduler_activation_marker_required") is not True
         or inbox.get("scheduler_signed_activation_required") is not True
         or inbox.get("scheduler_activation_runtime") != "a1_armsoft_mirror.online_activation"
-        or inbox.get("scheduler_activation_receipt_scope") != "signed_inbox_acquisition_only"
+        or inbox.get("scheduler_activation_receipt_scope")
+        != "signed_inbox_acquisition_and_nonpublishing_application_staging"
         or inbox.get("scheduler_activation_cli") != "scripts/armsoft_online_activation.py"
         or inbox.get("scheduler_activation_binds_inbox_public_key") is not True
         or inbox.get("scheduler_activation_verifies_immutable_inbox") is not True
         or inbox.get("packaged_execstartpre_validation") is not True
-        or inbox.get("scheduler_acquisition_only") is not True
+        or inbox.get("scheduler_acquisition_and_nonpublishing_staging_only") is not True
         or inbox.get("scheduler_secret_free_enqueue") is not True
         or inbox.get("scheduler_worker_secret_isolated") is not True
         or inbox.get("production_cursor_repository_present") is not False
@@ -299,6 +319,15 @@ def validate() -> list[str]:
         problems.append("Armsoft online sync public runtime export drifted")
     if VerifiedApiInboxStager.__module__ != "a1_armsoft_mirror.online_staging":
         problems.append("Armsoft online verified staging public runtime export drifted")
+    if (
+        OnlineApplicationPipelineRunner.__module__
+        != "a1_armsoft_mirror.online_application_worker"
+        or OnlineApplicationQueueRepository.__module__
+        != "a1_armsoft_mirror.online_application_worker"
+        or enqueue_daily_online_pipeline_from_env.__module__
+        != "a1_armsoft_mirror.online_application_worker"
+    ):
+        problems.append("Armsoft online application pipeline public runtime export drifted")
     if (
         AccountantDocumentDetailClient.__module__ != "a1_armsoft_mirror.online_document_detail"
         or VerifiedDocumentDetailStager.__module__ != "a1_armsoft_mirror.online_document_detail"
@@ -327,6 +356,7 @@ def validate() -> list[str]:
         HYBRID_RECONCILIATION_MODULE,
         SYNC_MODULE,
         WORKER_MODULE,
+        APPLICATION_WORKER_MODULE,
         ACTIVATION_MODULE,
     ):
         try:
@@ -350,6 +380,9 @@ def validate() -> list[str]:
         enqueue_timer = ENQUEUE_TIMER.read_text(encoding="utf-8")
         worker_service = WORKER_SERVICE.read_text(encoding="utf-8")
         worker_timer = WORKER_TIMER.read_text(encoding="utf-8")
+        application_worker_service = APPLICATION_WORKER_SERVICE.read_text(encoding="utf-8")
+        application_worker_timer = APPLICATION_WORKER_TIMER.read_text(encoding="utf-8")
+        environment_example = ENVIRONMENT_EXAMPLE.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as exc:
         problems.append(f"Armsoft online systemd runtime cannot be loaded: {exc}")
     else:
@@ -381,11 +414,30 @@ def validate() -> list[str]:
         ):
             problems.append("Armsoft online worker service boundary drifted")
         if (
+            marker not in application_worker_service
+            or signed_preflight not in application_worker_service
+            or signed_inbox_preflight not in application_worker_service
+            or "A1_ARMSOFT_ONLINE_ACTIVATION_RECEIPT" not in application_worker_service
+            or "--online-application-worker-once" not in application_worker_service
+            or "PrivateNetwork=true" not in application_worker_service
+            or "RestrictAddressFamilies=AF_UNIX" not in application_worker_service
+            or "ReadOnlyPaths=/etc/a1-suite/private/armsoft-online" not in application_worker_service
+            or "A1_ARMSOFT_API_KEY_SECRET" in application_worker_service
+            or "--online-worker-once" in application_worker_service
+        ):
+            problems.append("Armsoft online application worker is not secret-free and network-isolated")
+        if (
             "Asia/Yerevan" not in enqueue_timer
             or "Unit=a1-suite-armsoft-online-enqueue.service" not in enqueue_timer
             or "Unit=a1-suite-armsoft-online-worker.service" not in worker_timer
+            or "Unit=a1-suite-armsoft-online-application-worker.service" not in application_worker_timer
         ):
             problems.append("Armsoft online timer boundary drifted")
+        if (
+            "A1_ARMSOFT_ONLINE_APPLICATION_QUEUE_DB=" not in environment_example
+            or "A1_ARMSOFT_ONLINE_APPLICATION_DB=" not in environment_example
+        ):
+            problems.append("Armsoft online application state paths are absent from the environment contract")
     try:
         activation_syntax = ast.parse(ACTIVATION_SCRIPT.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, SyntaxError) as exc:
@@ -426,7 +478,7 @@ def main() -> int:
     print(
         "Armsoft Accountant 9 API candidate OK: "
         f"{len(contract.operations)} exact read datasets; OpenAPI {contract.openapi_sha256}; "
-        "signed acquisition activation and fail-closed staging present; online publication remains disabled"
+        "signed acquisition-and-staging activation present; online publication remains disabled"
     )
     return 0
 

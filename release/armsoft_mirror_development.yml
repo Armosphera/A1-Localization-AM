@@ -11,7 +11,7 @@ release_boundary:
 
 connector:
   name: a1_armsoft_mirror
-  version: 0.5.0
+  version: 0.6.0
   license: LGPL-3.0-only
   status: optional_development
   source_family: armsoft-accountant-onprem-source-mirror
@@ -69,7 +69,15 @@ connector:
     application_staging_idempotent: true
     application_staging_complete_dataset_inventory: true
     application_staging_complete_target_inventory: true
-    application_staging_scheduler_wired: false
+    application_staging_queue_runtime: a1_armsoft_mirror.OnlineApplicationQueueRepository
+    application_staging_queue_schema_version: 1
+    application_staging_pipeline_runtime: a1_armsoft_mirror.OnlineApplicationPipelineRunner
+    application_staging_scheduler_wired: true
+    application_staging_exact_acquisition_request_binding: true
+    application_staging_signed_inbox_reverification: true
+    application_staging_idempotent_crash_recovery: true
+    application_staging_worker_network_disabled: true
+    application_staging_worker_secret_free: true
     application_staging_financial_reconciliation_eligible: false
     application_staging_publication_eligible: false
     document_detail_contract: connectors/a1_armsoft_mirror/online_document_detail_lock.json
@@ -96,17 +104,17 @@ connector:
     acquisition_overlap_and_periodic_full_refresh: true
     bounded_retry_and_lease_fencing: true
     scheduler_present: true
-    scheduler_runtime: a1_armsoft_mirror.enqueue_daily_online_from_env
+    scheduler_runtime: a1_armsoft_mirror.enqueue_daily_online_pipeline_from_env
     scheduler_enabled_by_default: false
     scheduler_activation_marker_required: true
     scheduler_signed_activation_required: true
     scheduler_activation_runtime: a1_armsoft_mirror.online_activation
-    scheduler_activation_receipt_scope: signed_inbox_acquisition_only
+    scheduler_activation_receipt_scope: signed_inbox_acquisition_and_nonpublishing_application_staging
     scheduler_activation_cli: scripts/armsoft_online_activation.py
     scheduler_activation_binds_inbox_public_key: true
     scheduler_activation_verifies_immutable_inbox: true
     packaged_execstartpre_validation: true
-    scheduler_acquisition_only: true
+    scheduler_acquisition_and_nonpublishing_staging_only: true
     scheduler_secret_free_enqueue: true
     scheduler_worker_secret_isolated: true
     production_cursor_repository_present: false
@@ -148,9 +156,9 @@ connector:
     matrix: [linux/amd64, linux/arm64]
     driver: FreeTDS
     status: pass_value_free_native_linux_matrix
-    lock_sha256: 829a5aa8a8ebd0080e3db3c3c0b3d2cd5bc2496f947859999aac7e5115500fec
-    connector_tree_sha256: 6e50391926a78c5c34412193dfef0773ec16e57ad02ad803d8539589a2d6074e
-    matrix_receipt_sha256: 3f2746bada579b62b14a0737f21bd409e404251d355ea98ee3855e856931812a
+    lock_sha256: f4cfe78853b83fe84f7ce1c21301e373a97815eea18f62b473ed64cce649086f
+    connector_tree_sha256: 29ef36f30e8424e345335f50664c60fbbc6a6a10d1efb27d7b7d08f8b50c2275
+    matrix_receipt_sha256: 6706d3dfeb72733742178bd7afdb69bb3b605c40a21599c70565e3f044066a6c
     generic_value_free_matrix_evidence_present: true
     source_connection_attempted: false
     private_data_emitted: false
@@ -203,7 +211,7 @@ activation_gates:
   all_currently_satisfied: false
 
 online_activation_gates:
-  receipt_scope: signed_inbox_acquisition_only
+  receipt_scope: signed_inbox_acquisition_and_nonpublishing_application_staging
   signature_algorithm: Ed25519
   exact_customer_product_edition_version_build: required
   licensed_online_interface: required

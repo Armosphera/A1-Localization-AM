@@ -920,6 +920,101 @@ class OnlineSyncStateRepository:
             ).fetchone()
         return dict(row) if row else None
 
+    def application_evidence_set(
+        self,
+        *,
+        profile: AccountantApiProfile,
+        through_date: str,
+        request_ids: Mapping[str, str],
+    ) -> Mapping[str, Any]:
+        """Resolve one exact scheduler cycle without selecting evidence by amount or date alone."""
+
+        normalized_through = date_text(through_date, field="through_date") or ""
+        if (
+            not isinstance(request_ids, Mapping)
+            or set(request_ids) != set(profile.enabled_datasets)
+            or any(
+                not isinstance(dataset, str) or not isinstance(request_id, str) or not request_id
+                for dataset, request_id in request_ids.items()
+            )
+            or len(set(request_ids.values())) != len(request_ids)
+        ):
+            raise ContractError("Armsoft online application request inventory differs from the exact profile")
+        for request_id in request_ids.values():
+            _safe_id(request_id, field="request identity")
+
+        records: list[dict[str, Any]] = []
+        with self._lock, self._connect() as connection:
+            connection.execute("BEGIN")
+            self._assert_profile_binding(
+                connection,
+                profile_id=profile.profile_id,
+                profile_sha256=profile.digest,
+            )
+            for dataset in sorted(profile.enabled_datasets):
+                request_id = request_ids[dataset]
+                row = connection.execute(
+                    """
+                    SELECT request_id, profile_id, profile_sha256, dataset,
+                           through_date, state, attempt_count, max_attempts,
+                           inbox_bundle_id, api_bundle_content_sha256,
+                           manifest_sha256, acquisition_cursor_after,
+                           failure_code, failure_fingerprint
+                    FROM online_sync_requests
+                    WHERE request_id=? AND profile_id=?
+                    """,
+                    (request_id, profile.profile_id),
+                ).fetchone()
+                if row is None:
+                    raise ContractError("Armsoft online application acquisition request is missing")
+                if (
+                    row["profile_sha256"] != profile.digest
+                    or row["dataset"] != dataset
+                    or row["through_date"] != normalized_through
+                ):
+                    raise ContractError("Armsoft online application acquisition request identity drifted")
+                if row["state"] == "received" and (
+                    not row["inbox_bundle_id"]
+                    or not row["api_bundle_content_sha256"]
+                    or not row["manifest_sha256"]
+                    or not row["acquisition_cursor_after"]
+                ):
+                    raise ContractError("Armsoft online application received evidence is incomplete")
+                records.append(dict(row))
+
+        failed = tuple(record["dataset"] for record in records if record["state"] == "failed")
+        waiting = tuple(record["dataset"] for record in records if record["state"] != "received")
+        state = "source_failed" if failed else ("waiting" if waiting else "ready")
+        evidence_records = [
+            {
+                "acquisition_cursor_after": record["acquisition_cursor_after"],
+                "api_bundle_content_sha256": record["api_bundle_content_sha256"],
+                "dataset": record["dataset"],
+                "failure_code": record["failure_code"],
+                "failure_fingerprint": record["failure_fingerprint"],
+                "inbox_bundle_id": record["inbox_bundle_id"],
+                "manifest_sha256": record["manifest_sha256"],
+                "request_id": record["request_id"],
+                "state": record["state"],
+            }
+            for record in records
+        ]
+        bundle_ids = {record["dataset"]: record["inbox_bundle_id"] for record in records} if state == "ready" else {}
+        return MappingProxyType(
+            {
+                "bundle_ids": MappingProxyType(bundle_ids),
+                "evidence_sha256": digest(evidence_records),
+                "failed_datasets": failed,
+                "production_cursor_advanced": False,
+                "profile_id": profile.profile_id,
+                "publication_eligible": False,
+                "records": tuple(MappingProxyType(record) for record in evidence_records),
+                "state": state,
+                "through_date": normalized_through,
+                "waiting_datasets": waiting,
+            }
+        )
+
     def acquisition_cursor(self, *, profile_id: str, dataset: str) -> dict[str, Any] | None:
         with self._lock, self._connect() as connection:
             row = connection.execute(

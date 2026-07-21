@@ -64,13 +64,16 @@ profile/dataset, exact parameter and bundle hashes, overlap-window planning,
 periodic/explicit full refreshes, and immutable audit events. Only a fully
 signed inbox bundle can advance this acquisition cursor. It never indicates
 that normalized data reconciled or became reportable; the production cursor
-and all projections remain absent.
+and all production projections remain absent.
 
-The runner is packaged as a disabled-by-default two-process systemd runtime.
+The runner is packaged as a disabled-by-default three-process systemd runtime.
 The daily enqueuer is network-isolated and does not read the API secret; the
-short-lived outbound worker reads the owner-only key only after a queued claim.
-Both require an explicit customer activation marker. This closes deterministic
-acquisition scheduling, not publication or production synchronization.
+short-lived outbound worker reads the owner-only key only after a queued claim;
+the network-disabled application worker reads no API secret and consumes only
+the exact complete signed request set. All require an explicit customer
+activation marker and signed acquisition-and-staging receipt. This closes deterministic
+acquisition-to-append-only-staging orchestration, not publication or production
+synchronization.
 
 ## Imported source surface
 

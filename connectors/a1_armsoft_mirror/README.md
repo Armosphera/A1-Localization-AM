@@ -1,4 +1,4 @@
-# A1 Armsoft Source Mirror 0.5.0
+# A1 Armsoft Source Mirror 0.6.0
 
 **Status:** optional post-v1.0.0 development candidate; not production approved
 
@@ -90,20 +90,24 @@ and the exact request/plan/profile hashes still match. A fetch, inbox,
 validation, lease, or profile failure leaves that cursor unchanged. This cursor
 tracks source receipt coverage; it is not a reporting/publication cursor.
 
-`enqueue_daily_online_from_env` and the packaged systemd units provide a
-disabled-by-default acquisition scheduler. Its daily enqueuer is network-
-isolated and does not load the API key. A separate short-lived outbound worker
-claims one durable request, then reads the key and signing key from owner-only
-files. The packaged services require both an explicit activation marker and a
-current Ed25519-signed, exact-profile acquisition receipt before either process
-starts. That receipt binds the product/edition/version/build, profile,
+`enqueue_daily_online_pipeline_from_env` and the packaged systemd units provide
+a disabled-by-default acquisition and application-staging scheduler. Its daily
+enqueuer is network-isolated and does not load the API key. It binds one durable
+application request to the exact acquisition request ID for every enabled
+dataset. A separate short-lived outbound worker claims one acquisition request,
+then reads the key and signing key from owner-only files. A third worker has no
+network access and no API-secret dependency; it waits for the complete signed
+set, independently re-verifies every raw page, and persists the exact staging
+cycle. The packaged services require both an explicit activation marker and a
+current Ed25519-signed, exact-profile acquisition-and-staging receipt before
+any process starts. That receipt binds the product/edition/version/build, profile,
 selection, schedule, full signed-inbox baseline, current A1 successor tuple,
 connector tree, Linux lock, entitlement, read-only principal, H5, secret store,
 native Linux, and owner activation evidence. Every preflight re-opens the
 immutable bundle and verifies its bound public key, manifest, checksums,
 signature, page/row counts, cursor, and receive-audit fingerprint. The
-scheduler still cannot create
-a projection, advance a production cursor, or mark data publication-eligible.
+scheduler still cannot create a production projection, advance a production
+cursor, or mark data publication-eligible.
 `scripts/armsoft_online_activation.py readiness` reports stable production
 blockers; API-only publication remains blocked on exact journal and line
 identities. Hybrid has document-level exact linkage for three routes, but full
@@ -122,7 +126,7 @@ partner transactions, material operations, and received item/service rows are
 quarantined with stable issues until exact `fBASE`/`fTRANS`/`fDBCR` or source
 line identities are available. The stager is deterministic and has no
 persistence, publication, source-write, Odoo, MCP, or model path; scheduling is
-confined to the separate acquisition-only runner.
+confined to the separate acquisition and no-network staging workers.
 `assess_dataset_set()` additionally checks exact partner, material, service,
 and storage references across supplied dataset bundles, reports missing or
 ambiguous directory rows with stable fingerprints, and records incomplete
@@ -143,6 +147,17 @@ Armsoft network client, Odoo model access, financial publication path, or
 production/reporting cursor. Its `validated_nonpublishing` state means only
 that signed evidence and source-reference controls passed; financial
 reconciliation remains a separate mandatory gate.
+
+`OnlineApplicationQueueRepository` and `OnlineApplicationPipelineRunner` close
+the acquisition-to-staging handoff without merging the two trust planes. The
+mode-`0600` queue stores only profile, contract, request, and receipt identities.
+Waiting for incomplete acquisition evidence does not consume a staging retry;
+terminal acquisition failures remain visible. Once every exact request is
+`received`, a fenced lease starts, the signed inbox is reconstructed again, and
+the application cycle is appended. If the process stops after that append but
+before queue completion, the next attempt replays the same deterministic cycle
+and records the existing receipt rather than duplicating rows. Neither queue nor
+worker can advance a production/reporting cursor or make a cycle publishable.
 
 The worker has a source-neutral extractor seam and an owner-only, secret-free
 selection profile. New configurations bind the selected mode and adapter to the
