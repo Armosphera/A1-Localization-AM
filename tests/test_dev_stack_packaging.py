@@ -22,7 +22,13 @@ def test_dev_stack_routes_only_its_a1_database_namespace() -> None:
     options = parser["options"]
     database_filter = re.compile(options["dbfilter"])
 
-    assert database_filter.fullmatch(match.group("default")) is not None
+    # The compose bootstrap database exists only for PostgreSQL itself and
+    # must stay unroutable; the documented development databases (ODOO_DB
+    # "a1suite" and a1_* test names) must stay reachable once an operator
+    # creates them. Routing the bootstrap default would let a fresh stack
+    # select an uninitialized shell.
+    assert database_filter.fullmatch(match.group("default")) is None
+    assert database_filter.fullmatch("a1suite") is not None
     assert database_filter.fullmatch("a1_test") is not None
     assert database_filter.fullmatch("postgres") is None
     assert options.getboolean("list_db") is False
