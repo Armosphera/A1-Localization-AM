@@ -23,7 +23,10 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "8069:8069"
+      # Loopback by default: this profile ships a placeholder master password and
+      # leaves the database manager listable, so it must not be reachable off-host.
+      # Override A1_DEV_BIND_ADDRESS only on a disposable, isolated network.
+      - "${A1_DEV_BIND_ADDRESS:-127.0.0.1}:${A1_DEV_BIND_PORT:-8069}:8069"
     environment:
       HOST: db
       USER: ${POSTGRES_USER:-odoo}
