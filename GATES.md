@@ -9,7 +9,7 @@
 | Exact Armenian structural graph | **PASS** | 32,105/32,105; graph `71afcc90e7c4d2af3085990195986ad2d579d6ee1a6928e13d6c0db89fcdd30a`. |
 | Armenian linguistic H2 | **PASS** | Exact owner-authorized review is applied: 11,691 decisions cover 15,523 occurrences; pending is zero. |
 | Current signed release tuple | **VALID** | `release/a1-suite-release-tuple.json` passes exact-source validation. |
-| Current clean install, clone-upgrade, bundle, and restore | **HOLD / STALE ATTESTATION** | Replace and validate `release/a1-suite-promotion-attestation.json` for the exact current tuple. |
+| Current clean install, clone-upgrade, bundle, and restore | **PASS / EXACT CANDIDATE ATTESTED** | Detached Ed25519 evidence binds tuple `c4ec4b3d5bda...`, archive `0fd22fdcceae...`, 1,268 host tests, 13/15 default/optional install tests, 115/130 upgrade tests, and 115 restore tests. Production approval remains false. |
 | Accounting and valuation lockdown | **REQUIRED INVARIANT** | Zero unauthorized native accounting, payment, reconciliation, analytic, and valuation writes. |
 | ARLIS COA review | **PASS / H3 COMPLETE** | 961 reviewed rows / 19 source-corroborated changes / 11 anomaly dispositions are hash-bound and promoted; native Odoo accounting remains unauthorized. |
 | Armsoft database mirror | **OPTIONAL HOLD** | Exact customer profile, source rights, read-only principal proof, full reconciliation, Linux, H2, and signed connector tuple. |
