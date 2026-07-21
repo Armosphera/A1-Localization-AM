@@ -81,6 +81,24 @@ def test_armsoft_source_mode_gate_rejects_write_or_silent_failover(tmp_path):
     assert "Armsoft source-mode selection control drifted: automatic_mode_switch" in problems
 
 
+def test_armsoft_source_mode_gate_rejects_profile_admission_bypass(tmp_path):
+    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    registry["selection_policy"]["exact_profile_admission_required_for_new_profiles"] = False
+    registry["global_invariants"]["profile_admission_enables_production"] = True
+    registry["profile_admission"]["production_enabled"] = True
+    candidate = tmp_path / "source-modes.json"
+    candidate.write_text(json.dumps(registry), encoding="utf-8")
+
+    problems = validate(candidate)
+
+    assert (
+        "Armsoft source-mode selection control drifted: "
+        "exact_profile_admission_required_for_new_profiles"
+    ) in problems
+    assert "Armsoft source-mode invariant must remain disabled: profile_admission_enables_production" in problems
+    assert "Armsoft profile admission governance drifted: production_enabled" in problems
+
+
 def test_accountant7_deprecation_and_accountant9_user_binding_are_explicit():
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     adapters = registry["modes"]["online_api"]["adapters"]
@@ -220,6 +238,10 @@ def test_source_mode_status_exposes_reasons_without_claiming_production_readines
     assert status["automatic_mode_switch"] is False
     assert status["mode_change_requires_new_profile"] is True
     assert status["mode_change_requires_full_reconciliation"] is True
+    assert status["profile_admission_required_for_new_profiles"] is True
+    assert status["rolling_recent_version_window_years"] == 2
+    assert status["legacy_online_and_hybrid_admission"] is False
+    assert status["profile_admission_enables_production"] is False
     assert {mode for mode, item in modes.items() if item["mirror_worker_supported"]} == {
         DATABASE_MIRROR
     }

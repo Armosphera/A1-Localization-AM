@@ -1,7 +1,7 @@
 # Independently versioned post-v1.0.0 development lock. This file does not
 # rewrite the signed v1.0.0 tag, images, or owner decision.
 schema_version: 1
-recorded: "2026-07-21"
+recorded: "2026-07-22"
 release_boundary:
   base_tag: v1.0.0
   base_graph_changed: false
@@ -11,7 +11,7 @@ release_boundary:
 
 connector:
   name: a1_armsoft_mirror
-  version: 0.6.0
+  version: 0.7.0
   license: LGPL-3.0-only
   status: optional_development
   source_family: armsoft-accountant-onprem-source-mirror
@@ -39,6 +39,13 @@ connector:
     automatic_mode_switch: false
     mode_change_requires_new_profile: true
     mode_change_requires_full_reconciliation: true
+    exact_profile_admission_required_for_new_profiles: true
+    profile_admission_policy: connectors/a1_armsoft_mirror/profile_admission_policy.json
+    profile_admission_policy_sha256: 2543ae7d982607154ebb7c5480ec7b79612160033923ce1b3c8d4342d3c39b9f
+    rolling_recent_version_window_years: 2
+    legacy_online_and_hybrid_admission: false
+    profile_admission_enables_production: false
+    activation_binding_status: required_downstream_gate
   online_api_candidate:
     contract: connectors/a1_armsoft_mirror/online_contract_lock.json
     contract_sha256: 5dd3fe14fe5e2e106c575127adfff8d6eb96e079ba1ed7f338f69fa4d7e6ff6d
@@ -156,9 +163,9 @@ connector:
     matrix: [linux/amd64, linux/arm64]
     driver: FreeTDS
     status: pass_value_free_native_linux_matrix
-    lock_sha256: f4cfe78853b83fe84f7ce1c21301e373a97815eea18f62b473ed64cce649086f
-    connector_tree_sha256: 29ef36f30e8424e345335f50664c60fbbc6a6a10d1efb27d7b7d08f8b50c2275
-    matrix_receipt_sha256: 6706d3dfeb72733742178bd7afdb69bb3b605c40a21599c70565e3f044066a6c
+    lock_sha256: 79977c73445b579b0af775f8fd645a627de15cd89bacdc4b9b7626b69540ed5d
+    connector_tree_sha256: b80eac83c58f24da52cda29feb2cfcedc43f897e7eaef7e6a36d3fa5ad3181e6
+    matrix_receipt_sha256: 0b7e027d9003375866f7fb92c2375d6890be85cc69d1a321935db0f008b907cd
     generic_value_free_matrix_evidence_present: true
     source_connection_attempted: false
     private_data_emitted: false

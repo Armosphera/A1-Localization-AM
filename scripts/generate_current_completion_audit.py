@@ -122,6 +122,15 @@ def load_state(root: Path) -> dict[str, Any]:
     runtime = _read_json(root, "data/release/rc1_runtime_evidence_intake_20260710_190852_a1_runtime_uat.json")
     distribution = _read_json(root, "data/governance/distribution_bundle_policy.json")
     source_modes = _read_json(root, "data/governance/armsoft_source_modes_v1.json")
+    profile_admission_policy_path = root / "connectors/a1_armsoft_mirror/profile_admission_policy.json"
+    profile_admission_policy = _read_json(
+        root,
+        "connectors/a1_armsoft_mirror/profile_admission_policy.json",
+    )
+    profile_admission_policy_sha256 = hashlib.sha256(profile_admission_policy_path.read_bytes()).hexdigest()
+    profile_admission_digest = (
+        root / "connectors/a1_armsoft_mirror/profile_admission_policy.sha256"
+    ).read_text(encoding="ascii").strip().split("  ", 1)
     marketplace = _read_json(root, "data/governance/odoo_apps_marketplace_admission_v1.json")
     coa_candidate = _read_json(root, "data/processed/arlis_39n_coa_candidate_manifest.json")
     coa_validation = _read_json(root, "data/processed/arlis_39n_coa_candidate_validation.json")
@@ -470,6 +479,28 @@ def load_state(root: Path) -> dict[str, Any]:
     _require(
         source_modes.get("global_invariants", {}).get("native_odoo_accounting_writes") is False,
         "Armsoft source mode policy must forbid native accounting writes",
+    )
+    _require(
+        source_modes.get("selection_policy", {}).get("exact_profile_admission_required_for_new_profiles") is True
+        and source_modes.get("global_invariants", {}).get("profile_admission_enables_production") is False,
+        "Armsoft exact-profile admission can be bypassed or enable production",
+    )
+    governed_admission = source_modes.get("profile_admission", {})
+    _require(
+        profile_admission_digest == [profile_admission_policy_sha256, profile_admission_policy_path.name]
+        and profile_admission_policy.get("policy_id") == governed_admission.get("policy_id")
+        and profile_admission_policy.get("rolling_recent_window_years") == 2
+        and governed_admission.get("rolling_recent_window_years") == 2
+        and governed_admission.get("effect") == "candidate_for_customer_certification_only"
+        and all(
+            governed_admission.get(field) is False
+            for field in ("production_enabled", "publication_enabled", "scheduling_enabled")
+        )
+        and all(
+            profile_admission_policy.get("invariants", {}).get(field) is False
+            for field in ("production_enabled", "publication_enabled", "scheduling_enabled", "source_writes")
+        ),
+        "Armsoft exact-profile admission policy is stale or over-claims activation",
     )
     _require(
         coa_candidate.get("schema_version") == 2
@@ -1193,6 +1224,8 @@ def load_state(root: Path) -> dict[str, Any]:
         "promotion_attestation_error": promotion_attestation_error,
         "promotion_attestation": promotion_attestation,
         "source_modes": source_modes,
+        "profile_admission_policy": profile_admission_policy,
+        "profile_admission_policy_sha256": profile_admission_policy_sha256,
         "translation_h2": translation_h2,
         "translation_h2_complete": translation_h2_complete,
         "version": version,
@@ -1294,8 +1327,14 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         (
             "Armsoft certified file import",
             "IMPLEMENTED",
-            f"Mode status: `{modes['file_import']['availability']}`; every customer still needs an exact product/version profile and source reconciliation.",
+            f"Mode status: `{modes['file_import']['availability']}`; every customer still needs an exact product/version/build profile and source reconciliation.",
             "`data/governance/armsoft_source_modes_v1.json`",
+        ),
+        (
+            "Armsoft exact product/version/build admission",
+            "IMPLEMENTED / CERTIFICATION CANDIDATE ONLY",
+            f"Policy `{state['profile_admission_policy']['policy_id']}` is SHA-256 locked as `{state['profile_admission_policy_sha256']}`. Exact vendor-supported releases use a rolling {state['profile_admission_policy']['rolling_recent_window_years']}-calendar-year window; older exact profiles require a customer-specific legacy exception and remain file/SQL only. The short-lived owner-only receipt cannot enable credentials, networking, scheduling, synchronization, publication, source writes, or native Odoo accounting and must be bound into later customer certification and signed activation evidence.",
+            "`connectors/a1_armsoft_mirror/profile_admission_policy.json`, `docs/runbooks/armsoft_profile_admission.md`",
         ),
         (
             "Armsoft private read-only database mirror and drill-down trace",

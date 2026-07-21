@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "policy_id": "A1-ARMSOFT-PROFILE-ADMISSION-2026-07-22",
+  "purpose": "Capability-driven admission of exact customer Armsoft product/version/mode profiles without guessing compatibility or enabling production.",
+  "rolling_recent_window_years": 2,
+  "request_maximum_age_days": 31,
+  "receipt_validity_days": 31,
+  "source_support_statuses": [
+    "vendor_supported",
+    "legacy_customer_exception"
+  ],
+  "product_families": {
+    "accountant": {
+      "recent_modes": [
+        "file_import",
+        "database_mirror",
+        "online_api",
+        "hybrid"
+      ],
+      "legacy_modes": [
+        "file_import",
+        "database_mirror"
+      ]
+    },
+    "trade": {
+      "recent_modes": [
+        "file_import"
+      ],
+      "legacy_modes": [
+        "file_import"
+      ]
+    },
+    "enterprise": {
+      "recent_modes": [
+        "file_import"
+      ],
+      "legacy_modes": [
+        "file_import"
+      ]
+    },
+    "other_armsoft": {
+      "recent_modes": [
+        "file_import"
+      ],
+      "legacy_modes": [
+        "file_import"
+      ]
+    }
+  },
+  "mode_contracts": {
+    "file_import": {
+      "adapter_id": "a1_armsoft_file_intake_v1",
+      "contract_path": "data/governance/armsoft_source_modes_v1.json",
+      "contract_sha256": "a5aab28193a30ca7d4d569123278e0bbe91eaa09b6fe7427d3d7081b41d20e83"
+    },
+    "database_mirror": {
+      "adapter_id": "armsoft_sql_odbc_v1",
+      "contract_path": "connectors/a1_armsoft_mirror/contract_lock.json",
+      "contract_sha256": "4c265f3d326af91ef327ef7821a86d49cb6c1053c35a2dd3de4aa9f54e9aebe6"
+    },
+    "online_api": {
+      "adapter_id": "armsoft_accountant9_rest_v1",
+      "contract_path": "connectors/a1_armsoft_mirror/online_contract_lock.json",
+      "contract_sha256": "5dd3fe14fe5e2e106c575127adfff8d6eb96e079ba1ed7f338f69fa4d7e6ff6d"
+    },
+    "hybrid": {
+      "adapter_id": "armsoft_hybrid_control_v1",
+      "contract_path": "connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json",
+      "contract_sha256": "f1df4e9168fb0a9df0a89a36c8d5968845704a7ff53278888c23077b5e5d0ae3"
+    }
+  },
+  "common_next_gates": [
+    "customer_h5_and_source_rights",
+    "full_customer_source_to_a1_reconciliation",
+    "customer_native_linux_certification",
+    "signed_customer_activation_tuple"
+  ],
+  "mode_next_gates": {
+    "file_import": [
+      "certified_export_format_and_encoding_fixture"
+    ],
+    "database_mirror": [
+      "dedicated_read_only_principal_and_exact_schema_receipt"
+    ],
+    "online_api": [
+      "live_version_probe_and_interface_entitlement",
+      "production_projection_and_cursor_certification"
+    ],
+    "hybrid": [
+      "independent_dual_source_entitlement",
+      "exact_cross_source_identity_and_control_reconciliation",
+      "production_projection_and_cursor_certification"
+    ]
+  },
+  "invariants": {
+    "automatic_failover": false,
+    "native_odoo_accounting_writes": false,
+    "network_exposed": false,
+    "production_enabled": false,
+    "publication_enabled": false,
+    "scheduling_enabled": false,
+    "source_writes": false
+  },
+  "official_references": [
+    "https://online.armsoft.am/acc7/rest_api.htm",
+    "https://online.armsoft.am/acc7/rest_api_getting_key.htm",
+    "https://online.armsoft.am/acc7/web-service.htm"
+  ]
+}

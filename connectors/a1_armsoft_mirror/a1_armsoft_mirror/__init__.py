@@ -133,6 +133,15 @@ from .principal import (
     write_principal_receipt,
     write_provisioning_sql,
 )
+from .profile_admission import (
+    ProfileAdmissionPolicy,
+    ProfileAdmissionRequest,
+    admit_profile_request,
+    evaluate_profile_admission,
+    load_profile_admission_request,
+    validate_profile_admission_receipt,
+    write_profile_admission_receipt,
+)
 from .repository import MirrorRepository
 from .source import ReadOnlySqlExtractor, SqlSourceProfile, database_identity_sha256
 from .source_modes import (
@@ -214,6 +223,8 @@ __all__ = [
     "OnlineSyncRunner",
     "OnlineSyncStateRepository",
     "OnlineTargetCoverage",
+    "ProfileAdmissionPolicy",
+    "ProfileAdmissionRequest",
     "ReconciliationError",
     "ReconciliationResult",
     "ReadOnlySqlExtractor",
@@ -234,6 +245,7 @@ __all__ = [
     "VerifiedApiStagingBundle",
     "VerifiedDocumentDetailStager",
     "activation_receipt_sha256",
+    "admit_profile_request",
     "application_pipeline_runner_from_env",
     "certify_principal",
     "compare_hybrid_controls",
@@ -243,10 +255,12 @@ __all__ = [
     "generate_online_inbox_keypair",
     "enqueue_daily_online_from_env",
     "enqueue_daily_online_pipeline_from_env",
+    "evaluate_profile_admission",
     "issue_activation_receipt",
     "issue_online_activation_receipt",
     "load_activation_receipt",
     "load_online_activation_receipt",
+    "load_profile_admission_request",
     "load_principal_receipt",
     "load_source_selection",
     "online_runner_from_env",
@@ -270,10 +284,12 @@ __all__ = [
     "validate_activation_body",
     "validate_online_activation_body",
     "validate_online_activation_evidence",
+    "validate_profile_admission_receipt",
     "validate_principal_receipt",
     "validate_provisioning_sql",
     "write_activation_receipt",
     "write_online_activation_receipt",
+    "write_profile_admission_receipt",
     "write_principal_receipt",
     "write_provisioning_sql",
     "__version__",

@@ -82,7 +82,7 @@ FORBIDDEN_MODELS = {
     "stock.quant",
     "stock.valuation.layer",
 }
-EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "6706d3dfeb72733742178bd7afdb69bb3b605c40a21599c70565e3f044066a6c"
+EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "0b7e027d9003375866f7fb92c2375d6890be85cc69d1a321935db0f008b907cd"
 
 
 def _read(path: Path) -> str:
@@ -211,7 +211,7 @@ def validate() -> list[str]:
         }:
             problems.append("development lock weakens the signed v1.0.0 boundary")
         if (
-            connector.get("version") != "0.6.0"
+            connector.get("version") != "0.7.0"
             or connector.get("contract_sha256") != contract.digest
             or connector.get("imported_tables") != 18
             or connector.get("known_table_dispositions") != 84
@@ -235,6 +235,13 @@ def validate() -> list[str]:
                 "automatic_mode_switch": False,
                 "mode_change_requires_new_profile": True,
                 "mode_change_requires_full_reconciliation": True,
+                "exact_profile_admission_required_for_new_profiles": True,
+                "profile_admission_policy": "connectors/a1_armsoft_mirror/profile_admission_policy.json",
+                "profile_admission_policy_sha256": "2543ae7d982607154ebb7c5480ec7b79612160033923ce1b3c8d4342d3c39b9f",
+                "rolling_recent_version_window_years": 2,
+                "legacy_online_and_hybrid_admission": False,
+                "profile_admission_enables_production": False,
+                "activation_binding_status": "required_downstream_gate",
             }
             or connector.get("activation_runtime")
             != {

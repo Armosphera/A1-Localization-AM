@@ -24,6 +24,28 @@ Armsoft remains authoritative in every mode. No mode may write Armsoft or
 create native Odoo accounting, payment, bank, asset, stock valuation, or stock
 quantity evidence from imported history.
 
+## Exact Product Admission
+
+Every new customer profile first passes the hash-locked policy in
+`connectors/a1_armsoft_mirror/profile_admission_policy.json`. A recent profile
+must identify the exact product, edition, version, and build; bind the selected
+adapter and its exact contract hash; prove a source release date within the
+rolling prior two calendar years; and provide separate vendor-support,
+entitlement, read-only, rights, and capability-probe evidence.
+
+An older or no-longer-supported profile is not silently rejected or mapped to
+the nearest version. It enters the explicit legacy path and requires its own
+customer exception evidence. Legacy Accountant profiles may use only certified
+`file_import` or `database_mirror`; `online_api` and `hybrid` remain blocked.
+The known Accountant 7.3.33 build `R18 6C0E0755` follows this legacy path.
+
+Admission produces a short-lived, value-free candidate receipt. It does not
+activate credentials, networking, synchronization, scheduling, publication,
+or production. The receipt must later be bound into the customer-specific
+source selection and signed activation evidence after the normal H5, rights,
+Linux, reconciliation, and release-tuple gates pass. See
+`docs/runbooks/armsoft_profile_admission.md`.
+
 ## Current Configuration
 
 Today A1 has two independent source paths:
@@ -67,6 +89,19 @@ owner-only configuration store, set mode `0600`, replace the profile identity
 and digest, and reference it from the environment. The selection file contains
 no password or API key.
 
+Before creating that selection for a new profile, an operator generates the
+separate admission receipt from an owner-only canonical request:
+
+```sh
+PYTHONPATH=connectors/a1_armsoft_mirror \
+  python3 -m a1_armsoft_mirror \
+    --admit-profile /absolute/private/path/profile-admission-request.json \
+    --admission-output /absolute/private/path/profile-admission-receipt.json
+```
+
+Both files must live in an owner-only directory and use mode `0600`. The output
+prints only candidate state and hashes, never a raw customer profile ID.
+
 Operators can inspect implementation availability without loading a profile or
 credential:
 
@@ -109,6 +144,10 @@ The machine-readable contract is
 | `database_mirror` | A1 regularly reads the customer-private Armsoft database with a dedicated read-only SQL principal. | Accountant 7/on-premise and exact certified schemas. | Implemented development candidate; customer certification required. |
 | `online_api` | A1 regularly pulls approved reports/directories through a vendor-supported API using a dedicated Armsoft user/key. | Accountant 9 cloud REST and future certified APIs. | Signed non-publishing acquisition candidate; customer entitlement and runtime evidence are required, while production mapping and reconciliation remain blocked. |
 | `hybrid` | Frequent online API pulls are checked against a separately certified SQL mirror or export control snapshot. | Customers needing low latency plus a stronger periodic tie-out. | Exact-key non-publishing candidate for customer-profile-mapped outbound invoice, storage-input, and material-movement lines; customer dual-source certification, full coverage, production cursor, and reporting activation remain blocked. |
+
+The table describes adapter capability, not automatic version compatibility.
+Each customer and exact build must pass profile admission and the downstream
+customer certification gates. A1 has no nearest-version fallback.
 
 Accountant 9 officially documents a REST API key created by an administrator
 and bound to a selected Armsoft user. Some read/report calls use `POST`, so A1

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Added Armsoft mirror connector 0.7.0 with a customer-neutral exact-profile
+  admission gate. Every new
+  profile binds product, edition, version/build, source release and support
+  evidence, selected mode, adapter, and contract hash before certification.
+  Vendor-supported releases use a rolling prior-two-calendar-year window;
+  older profiles require an explicit legacy exception and remain file/SQL
+  only. Owner-only, value-free receipts never enable production, scheduling,
+  publication, source writes, or native Odoo accounting.
 - Sealed the complete Armsoft file-import evidence boundary. Source attachments,
   normalized raw rows, deterministic validation issues, source identity, and
   lifecycle fields are now ORM-immutable even under `sudo`; an unforgeable

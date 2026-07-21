@@ -8,6 +8,7 @@
     "automatic_mode_switch": false,
     "change_requires_new_profile": true,
     "change_requires_full_reconciliation": true,
+    "exact_profile_admission_required_for_new_profiles": true,
     "unsupported_modes_are_visible_with_reason": true
   },
   "global_invariants": {
@@ -20,7 +21,19 @@
     "immutable_raw_evidence": true,
     "quarantine_and_reconciliation_required": true,
     "exact_product_version_contract_required": true,
+    "profile_admission_enables_production": false,
     "silent_failover": false
+  },
+  "profile_admission": {
+    "policy_id": "A1-ARMSOFT-PROFILE-ADMISSION-2026-07-22",
+    "policy_path": "connectors/a1_armsoft_mirror/profile_admission_policy.json",
+    "rolling_recent_window_years": 2,
+    "recent_policy": "exact_release_date_within_rolling_window_and_vendor_support_evidence",
+    "legacy_policy": "exact_customer_profile_with_explicit_exception_evidence_file_or_database_only",
+    "effect": "candidate_for_customer_certification_only",
+    "production_enabled": false,
+    "publication_enabled": false,
+    "scheduling_enabled": false
   },
   "modes": {
     "file_import": {
@@ -93,6 +106,7 @@
   },
   "required_capability_probe": [
     "exact_product_edition_version_build",
+    "source_release_date_and_support_evidence",
     "cloud_or_on_premise_deployment",
     "licensed_interfaces_and_entitlement",
     "available_read_only_user_permissions",

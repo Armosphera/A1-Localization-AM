@@ -141,6 +141,10 @@ def test_current_completion_state_reconciles_exact_repository_evidence():
     assert state["coa_h3_completion"]["approved_row_count"] == 961
     assert state["coa_h3_completion"]["pending_row_count"] == 0
     assert state["coa_h3_completion"]["native_odoo_accounting_authorized"] is False
+    assert state["profile_admission_policy"]["policy_id"] == "A1-ARMSOFT-PROFILE-ADMISSION-2026-07-22"
+    assert state["profile_admission_policy"]["rolling_recent_window_years"] == 2
+    assert len(state["profile_admission_policy_sha256"]) == 64
+    assert state["source_modes"]["profile_admission"]["production_enabled"] is False
     assert state["current_status"] == (
         "SIGNED CANDIDATE / PRODUCTION HOLD" if state["signed_tuple_valid"] else "HOLD"
     )
@@ -263,6 +267,9 @@ def test_generated_surfaces_keep_release_and_scope_claims_honest():
     assert "no production receipt exists" in joined.lower()
     assert "reconciliation before cursor advance" in joined
     assert "No broad administrator account, silent fallback, or guessed nearest version" in joined
+    assert "Armsoft exact product/version/build admission" in joined
+    assert "CERTIFICATION CANDIDATE ONLY" in joined
+    assert "older exact profiles require a customer-specific legacy exception" in joined
     assert "qualified electronic signature" in joined
     assert "no Enterprise source or imitation code" in joined
     assert "value-free model-off native `linux/amd64` and `linux/arm64` matrix pass" in joined

@@ -305,5 +305,9 @@ def source_mode_status() -> dict[str, Any]:
         "automatic_mode_switch": False,
         "mode_change_requires_new_profile": True,
         "mode_change_requires_full_reconciliation": True,
+        "profile_admission_required_for_new_profiles": True,
+        "rolling_recent_version_window_years": 2,
+        "legacy_online_and_hybrid_admission": False,
+        "profile_admission_enables_production": False,
         "modes": [asdict(item) for item in SOURCE_MODE_CAPABILITIES],
     }
