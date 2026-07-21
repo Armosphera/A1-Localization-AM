@@ -30,9 +30,16 @@ from .gate_evidence import (
 )
 from .linux_certification import connector_tree_sha256
 from .principal import load_principal_receipt, profile_binding_sha256
+from .profile_admission import load_profile_admission_evidence
 from .release_tuple import COMPONENT_TUPLE, load_release_tuple_bytes
 from .repository import MirrorRepository
 from .source import SqlSourceProfile
+from .source_modes import (
+    DATABASE_MIRROR,
+    ResolvedSourceSelection,
+    require_admitted_source_selection,
+    source_selection_binding,
+)
 
 SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
 SAFE_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:@/-]{1,127}\Z")
@@ -45,6 +52,8 @@ EVIDENCE_KEYS = frozenset(
         "armenian_russian_h2_sha256",
         "connector_release_public_key_sha256",
         "native_linux_runtime_sha256",
+        "profile_admission_receipt_file_sha256",
+        "profile_admission_request_file_sha256",
         "production_h5_sha256",
         "read_only_principal_sha256",
         "signed_connector_tuple_sha256",
@@ -68,6 +77,7 @@ BODY_KEYS = frozenset(
         "schema_version",
         "source_database_identity_sha256",
         "source_schema_sha256",
+        "source_selection",
         "status",
     }
 )
@@ -191,6 +201,8 @@ class ActivationEvidencePaths:
     signed_connector_tuple: Path
     connector_release_public_key: Path
     armenian_russian_h2: Path
+    profile_admission_request: Path
+    profile_admission_receipt: Path
     distribution_root: Path
 
     @classmethod
@@ -203,6 +215,8 @@ class ActivationEvidencePaths:
             "signed_connector_tuple": "A1_ARMSOFT_SIGNED_TUPLE_EVIDENCE",
             "connector_release_public_key": "A1_ARMSOFT_RELEASE_PUBLIC_KEY",
             "armenian_russian_h2": "A1_ARMSOFT_H2_EVIDENCE",
+            "profile_admission_request": "A1_ARMSOFT_PROFILE_ADMISSION_REQUEST",
+            "profile_admission_receipt": "A1_ARMSOFT_PROFILE_ADMISSION_RECEIPT",
             "distribution_root": "A1_ARMSOFT_DISTRIBUTION_ROOT",
         }
         values = {field: environment.get(variable, "").strip() for field, variable in variables.items()}
@@ -233,6 +247,12 @@ class ActivationEvidencePaths:
             "armenian_russian_h2_sha256": _file_sha256(
                 self.armenian_russian_h2, label="Armsoft Armenian/Russian H2 evidence"
             ),
+            "profile_admission_request_file_sha256": _file_sha256(
+                self.profile_admission_request, label="Armsoft profile admission request"
+            ),
+            "profile_admission_receipt_file_sha256": _file_sha256(
+                self.profile_admission_receipt, label="Armsoft profile admission receipt"
+            ),
         }
         if len(set(result.values())) != len(result):
             raise ContractError("Armsoft activation requires distinct evidence for every gate")
@@ -242,13 +262,31 @@ class ActivationEvidencePaths:
 def validate_activation_evidence(
     *,
     profile: SqlSourceProfile,
+    selection: ResolvedSourceSelection,
     evidence: ActivationEvidencePaths,
     contract: MirrorContract | None = None,
     now: dt.datetime | None = None,
-) -> dict[str, str]:
-    """Semantically validate every gate and return its exact value-free digest."""
+) -> tuple[dict[str, str], dt.datetime]:
+    """Semantically validate every gate and return digests plus earliest expiry."""
 
     active_contract = contract or MirrorContract.load()
+    require_admitted_source_selection(selection)
+    if (
+        selection.mode != DATABASE_MIRROR
+        or selection.profile_id != profile.profile_id
+    ):
+        raise ContractError("Armsoft SQL activation source selection differs from the exact profile")
+    admission = load_profile_admission_evidence(
+        evidence.profile_admission_request,
+        evidence.profile_admission_receipt,
+        selection=selection,
+        now=now,
+    )
+    if (
+        admission.request.source_product != profile.source_product
+        or admission.request.source_version != profile.source_version
+    ):
+        raise ContractError("Armsoft SQL activation admission identity differs from the source profile")
     supplied_root = evidence.distribution_root.expanduser()
     if not supplied_root.is_absolute():
         raise ContractError("Armsoft activation distribution root must be absolute")
@@ -350,10 +388,12 @@ def validate_activation_evidence(
         "signed_connector_tuple_sha256": evidence_sha256(tuple_payload),
         "connector_release_public_key_sha256": evidence_sha256(release_key_payload),
         "armenian_russian_h2_sha256": evidence_sha256(h2_payload),
+        "profile_admission_request_file_sha256": admission.request_file_sha256,
+        "profile_admission_receipt_file_sha256": admission.receipt_sha256,
     }
     if len(set(result.values())) != len(result):
         raise ContractError("Armsoft activation requires distinct evidence for every gate")
-    return result
+    return result, admission.valid_until
 
 
 def _reconciliation_controls(repository: MirrorRepository, run_id: str) -> dict[str, Any]:
@@ -390,6 +430,7 @@ def _assert_full_baseline(
 def prepare_activation_body(
     *,
     profile: SqlSourceProfile,
+    selection: ResolvedSourceSelection,
     repository: MirrorRepository,
     evidence: ActivationEvidencePaths,
     issued_at: dt.datetime,
@@ -407,12 +448,15 @@ def prepare_activation_body(
     expires = expires_at.astimezone(dt.timezone.utc).replace(microsecond=0)
     if not issued < expires <= issued + MAX_VALIDITY:
         raise ContractError("Armsoft activation validity window is invalid")
-    evidence_digests = validate_activation_evidence(
+    evidence_digests, evidence_valid_until = validate_activation_evidence(
         profile=profile,
+        selection=selection,
         evidence=evidence,
         contract=active_contract,
         now=issued,
     )
+    if expires > evidence_valid_until:
+        raise ContractError("Armsoft activation outlives profile admission evidence")
     status = repository.status(profile.profile_id)
     latest = status["latest_run"]
     publication = status["latest_publication"]
@@ -433,7 +477,7 @@ def prepare_activation_body(
     _assert_full_baseline(repository, profile, active_contract)
     controls = _reconciliation_controls(repository, publication["run_id"])
     body = {
-        "schema_version": 2,
+        "schema_version": 3,
         "status": "APPROVED_FOR_SCHEDULED_SYNC",
         "approval_scope": "daily_incremental_read_only_source_mirror",
         "issued_at": issued.isoformat().replace("+00:00", "Z"),
@@ -441,6 +485,7 @@ def prepare_activation_body(
         "profile_binding_sha256": profile_binding_sha256(profile),
         "source_database_identity_sha256": profile.source_database_identity_sha256,
         "source_schema_sha256": profile.source_schema_sha256,
+        "source_selection": source_selection_binding(selection),
         "mirror_version": active_contract.version,
         "mirror_contract_sha256": active_contract.digest,
         "component_tuple": dict(COMPONENT_TUPLE),
@@ -449,7 +494,13 @@ def prepare_activation_body(
         **controls,
         "evidence": evidence_digests,
     }
-    validate_activation_body(body, profile=profile, contract=active_contract, now=issued)
+    validate_activation_body(
+        body,
+        profile=profile,
+        selection=selection,
+        contract=active_contract,
+        now=issued,
+    )
     return body
 
 
@@ -457,6 +508,7 @@ def validate_activation_body(
     body: dict[str, Any],
     *,
     profile: SqlSourceProfile,
+    selection: ResolvedSourceSelection,
     contract: MirrorContract | None = None,
     now: dt.datetime | None = None,
 ) -> None:
@@ -465,7 +517,7 @@ def validate_activation_body(
         raise ContractError("Armsoft activation receipt body shape is invalid")
     if (
         type(body["schema_version"]) is not int
-        or body["schema_version"] != 2
+        or body["schema_version"] != 3
         or body["status"] != "APPROVED_FOR_SCHEDULED_SYNC"
         or body["approval_scope"] != "daily_incremental_read_only_source_mirror"
         or body["mirror_version"] != active_contract.version
@@ -474,6 +526,7 @@ def validate_activation_body(
         or body["profile_binding_sha256"] != profile_binding_sha256(profile)
         or body["source_database_identity_sha256"] != profile.source_database_identity_sha256
         or body["source_schema_sha256"] != profile.source_schema_sha256
+        or body["source_selection"] != source_selection_binding(selection)
     ):
         raise ContractError("Armsoft activation receipt identity is invalid")
     for field in (
@@ -540,10 +593,11 @@ def issue_activation_receipt(
     private_key_path: Path,
     *,
     profile: SqlSourceProfile,
+    selection: ResolvedSourceSelection,
     contract: MirrorContract | None = None,
     now: dt.datetime | None = None,
 ) -> dict[str, Any]:
-    validate_activation_body(body, profile=profile, contract=contract, now=now)
+    validate_activation_body(body, profile=profile, selection=selection, contract=contract, now=now)
     private_payload = _read_owner_file(
         private_key_path, label="Armsoft activation private key", maximum=16 * 1024
     )
@@ -584,6 +638,7 @@ def load_activation_receipt(
     *,
     public_key_path: Path,
     profile: SqlSourceProfile,
+    selection: ResolvedSourceSelection,
     repository: MirrorRepository,
     evidence: ActivationEvidencePaths,
     contract: MirrorContract | None = None,
@@ -608,7 +663,13 @@ def load_activation_receipt(
         "value",
     }:
         raise ContractError("Armsoft activation receipt signature shape is invalid")
-    validate_activation_body(body, profile=profile, contract=active_contract, now=now)
+    validate_activation_body(
+        body,
+        profile=profile,
+        selection=selection,
+        contract=active_contract,
+        now=now,
+    )
     public_payload = _read_owner_file(
         public_key_path, label="Armsoft activation public key", maximum=16 * 1024
     )
@@ -631,14 +692,17 @@ def load_activation_receipt(
         raise ContractError("Armsoft activation receipt signature is invalid") from exc
     if text != canonical_json(receipt) + "\n":
         raise ContractError("Armsoft activation receipt is not canonical JSON")
-    evidence_digests = validate_activation_evidence(
+    evidence_digests, evidence_valid_until = validate_activation_evidence(
         profile=profile,
+        selection=selection,
         evidence=evidence,
         contract=active_contract,
         now=now,
     )
     if evidence_digests != body["evidence"]:
         raise ContractError("Armsoft activation evidence changed after approval")
+    if _utc_timestamp(body["expires_at"], field="expires_at") > evidence_valid_until:
+        raise ContractError("Armsoft activation outlives current profile admission evidence")
     baseline = repository.publication(profile.profile_id, body["baseline_run_id"])
     if (
         baseline is None

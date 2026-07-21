@@ -179,6 +179,10 @@ def _evidence(
                 source_seed=f"{index}:{field}:{gate}",
             ),
         )
+    for filename in ("profile-admission-request.json", "profile-admission-receipt.json"):
+        target = root / filename
+        target.write_bytes((tmp_path / "config" / filename).read_bytes())
+        target.chmod(0o600)
     return OnlineActivationEvidencePaths.from_directory(root, mode=selection.mode)
 
 

@@ -12,11 +12,14 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from types import MappingProxyType
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from .canonical import canonical_json, digest
 from .errors import ContractError
 from .source_modes import CAPABILITY_BY_MODE
+
+if TYPE_CHECKING:
+    from .source_modes import ResolvedSourceSelection
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -555,8 +558,19 @@ class ProfileAdmissionRequest:
         return digest(self.canonical_payload)
 
 
-def load_profile_admission_request(path: Path) -> ProfileAdmissionRequest:
-    raw = _owner_file_bytes(path, label="Armsoft profile admission request", maximum=MAX_REQUEST_BYTES)
+@dataclass(frozen=True)
+class ProfileAdmissionEvidence:
+    request: ProfileAdmissionRequest
+    receipt: Mapping[str, Any]
+    policy_sha256: str
+    request_sha256: str
+    request_file_sha256: str
+    receipt_sha256: str
+    source_identity_sha256: str
+    valid_until: dt.datetime
+
+
+def _profile_admission_request_from_raw(raw: bytes) -> ProfileAdmissionRequest:
     try:
         payload = json.loads(raw, object_pairs_hook=_strict_object)
     except ContractError:
@@ -568,6 +582,89 @@ def load_profile_admission_request(path: Path) -> ProfileAdmissionRequest:
         "Armsoft profile admission request is not canonical JSON",
     )
     return ProfileAdmissionRequest.from_mapping(payload)
+
+
+def load_profile_admission_request(path: Path) -> ProfileAdmissionRequest:
+    raw = _owner_file_bytes(path, label="Armsoft profile admission request", maximum=MAX_REQUEST_BYTES)
+    return _profile_admission_request_from_raw(raw)
+
+
+def load_profile_admission_evidence(
+    request_path: Path,
+    receipt_path: Path,
+    *,
+    selection: ResolvedSourceSelection,
+    policy: ProfileAdmissionPolicy | None = None,
+    now: dt.datetime | None = None,
+) -> ProfileAdmissionEvidence:
+    """Load and verify the exact admission pair bound into an owner selection."""
+
+    from .source_modes import require_admitted_source_selection
+
+    require_admitted_source_selection(selection)
+    active_policy = policy or ProfileAdmissionPolicy.load()
+    request_raw = _owner_file_bytes(
+        request_path,
+        label="Armsoft profile admission request",
+        maximum=MAX_REQUEST_BYTES,
+    )
+    request = _profile_admission_request_from_raw(request_raw)
+    raw = _owner_file_bytes(
+        receipt_path,
+        label="Armsoft profile admission receipt",
+        maximum=MAX_RECEIPT_BYTES,
+    )
+    try:
+        receipt = json.loads(raw, object_pairs_hook=_strict_object)
+    except ContractError:
+        raise
+    except (UnicodeError, json.JSONDecodeError) as exc:
+        raise ContractError("Armsoft profile admission receipt cannot be parsed") from exc
+    _require(isinstance(receipt, dict), "Armsoft profile admission receipt must contain an object")
+    _require(
+        raw == (json.dumps(receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode(),
+        "Armsoft profile admission receipt is not canonical JSON",
+    )
+    validate_profile_admission_receipt(receipt, request=request, policy=active_policy, now=now)
+    selected = _canonical_timestamp(selection.selected_at, field="source selection selected_at")
+    evaluated = _canonical_timestamp(receipt["evaluated_at"], field="receipt evaluated_at")
+    expires = _canonical_timestamp(receipt["expires_at"], field="receipt expires_at")
+    _require(
+        evaluated <= selected < expires,
+        "Armsoft source selection was not made during the admission validity window",
+    )
+    receipt_sha256 = hashlib.sha256(raw).hexdigest()
+    expected_binding = {
+        "adapter_id": request.adapter_id,
+        "mode": request.mode,
+        "profile_generation": request.profile_generation,
+        "profile_id": request.profile_id,
+        "source_profile_sha256": request.source_profile_sha256,
+    }
+    actual_binding = {field: getattr(selection, field) for field in expected_binding}
+    _require(
+        actual_binding == expected_binding,
+        "Armsoft profile admission evidence is bound to another source selection",
+    )
+    _require(
+        selection.profile_admission_policy_sha256 == active_policy.digest
+        and selection.profile_admission_policy_sha256 == receipt.get("policy_sha256")
+        and selection.profile_admission_request_sha256 == request.request_sha256
+        and selection.profile_admission_request_sha256 == receipt.get("request_sha256")
+        and selection.profile_admission_receipt_sha256 == receipt_sha256
+        and selection.profile_admission_source_identity_sha256 == receipt.get("source_identity_sha256"),
+        "Armsoft source selection admission digest binding differs",
+    )
+    return ProfileAdmissionEvidence(
+        request=request,
+        receipt=MappingProxyType(receipt),
+        policy_sha256=active_policy.digest,
+        request_sha256=request.request_sha256,
+        request_file_sha256=hashlib.sha256(request_raw).hexdigest(),
+        receipt_sha256=receipt_sha256,
+        source_identity_sha256=receipt["source_identity_sha256"],
+        valid_until=expires,
+    )
 
 
 def evaluate_profile_admission(

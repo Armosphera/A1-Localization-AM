@@ -22,6 +22,7 @@ from a1_armsoft_mirror import (  # noqa: E402
     generate_activation_keypair,
     issue_activation_receipt,
     load_activation_receipt,
+    load_source_selection,
     prepare_activation_body,
     write_activation_receipt,
 )
@@ -50,12 +51,15 @@ def _evidence(arguments: argparse.Namespace) -> ActivationEvidencePaths:
         signed_connector_tuple=arguments.signed_tuple,
         connector_release_public_key=arguments.release_public_key,
         armenian_russian_h2=arguments.h2,
+        profile_admission_request=arguments.profile_admission_request,
+        profile_admission_receipt=arguments.profile_admission_receipt,
         distribution_root=arguments.distribution_root,
     )
 
 
 def _add_runtime_arguments(command: argparse.ArgumentParser) -> None:
     command.add_argument("--profile", required=True, type=Path)
+    command.add_argument("--selection", required=True, type=Path)
     command.add_argument("--mirror", required=True, type=Path)
     command.add_argument("--principal-receipt", required=True, type=Path)
     command.add_argument("--source-rights", required=True, type=Path)
@@ -64,6 +68,8 @@ def _add_runtime_arguments(command: argparse.ArgumentParser) -> None:
     command.add_argument("--signed-tuple", required=True, type=Path)
     command.add_argument("--release-public-key", required=True, type=Path)
     command.add_argument("--h2", required=True, type=Path)
+    command.add_argument("--profile-admission-request", required=True, type=Path)
+    command.add_argument("--profile-admission-receipt", required=True, type=Path)
     command.add_argument("--distribution-root", type=Path, default=ROOT)
 
 
@@ -104,6 +110,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[armsoft-activation] PRIVATE keep-offline={private_key}")
             return 0
         profile = SqlSourceProfile.load(arguments.profile)
+        selection = load_source_selection(arguments.selection, adapter_profile_path=arguments.profile)
         repository = MirrorRepository(arguments.mirror, create=False)
         evidence = _evidence(arguments)
         if arguments.command == "validate":
@@ -111,6 +118,7 @@ def main(argv: list[str] | None = None) -> int:
                 arguments.receipt,
                 public_key_path=arguments.public_key,
                 profile=profile,
+                selection=selection,
                 repository=repository,
                 evidence=evidence,
             )
@@ -127,6 +135,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         body = prepare_activation_body(
             profile=profile,
+            selection=selection,
             repository=repository,
             evidence=evidence,
             issued_at=arguments.issued_at,
@@ -136,6 +145,7 @@ def main(argv: list[str] | None = None) -> int:
             body,
             arguments.private_key,
             profile=profile,
+            selection=selection,
         )
         output = write_activation_receipt(arguments.output, receipt)
         receipt_sha256 = activation_receipt_sha256(output)

@@ -1,6 +1,6 @@
 """Connector and evidence-format version identities."""
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
 LINUX_CERTIFICATION_VERSION = "0.6.0"
 SUPPORTED_INBOX_CONNECTOR_VERSIONS = frozenset(
     {"0.1.0", "0.2.0", "0.3.0", "0.5.0", "0.6.0", __version__}

@@ -112,6 +112,12 @@ python3 scripts/armsoft_online_activation.py init-evidence \
   --issued-at "$A1_ISSUED_AT" --expires-at "$A1_EXPIRES_AT"
 ```
 
+The command creates gate templates only. Copy the exact canonical
+`profile-admission-request.json` and `profile-admission-receipt.json` already
+bound by the schema-v2 source selection into that evidence directory, preserving
+mode `0600`. Issuance revalidates them and refuses a substituted, expired, or
+identity-mismatched pair.
+
 Replace every distinct source-evidence digest, verify each attestation, and set
 a gate to `APPROVED` only when its exact contract is satisfied. Online mode
 requires contract/entitlement, read-only principal, production H5, secret
@@ -178,9 +184,11 @@ For every new profile, copy
 owner-only configuration directory, set mode `0600`, assign a unique selection
 and profile identity, and bind `source_profile_sha256` to the exact adapter
 profile. Set `A1_ARMSOFT_SOURCE_SELECTION_FILE` to that path. Never put a
-password or API key in the selection file. Existing SQL installations without
-this variable continue in explicit legacy-compatible `database_mirror` mode;
-that compatibility path must not be used for a mode change.
+password or API key in the selection file. Schema v2 must bind the exact
+profile-admission policy, request, receipt, and source-identity hashes. Existing
+SQL installations without this variable continue in legacy-compatible
+`database_mirror` mode for migration/lab use only; inferred and schema-v1
+selections cannot pass reconciliation or signed activation.
 
 Do not use a normal Armsoft administrator account as a runtime identity. For
 Accountant 9, an administrator creates the API key and binds it to a dedicated
@@ -499,14 +507,16 @@ After every listed production gate is independently signed, issue the receipt
 with the exact evidence files. The command refuses a restore-lab profile, a
 stale or failed latest run, an incomplete full baseline, failed reconciliation,
 duplicate evidence, another source/profile/contract tuple, or a validity window
-longer than 366 days. `--approve-scheduled-sync` is the explicit owner action.
+longer than the bound profile-admission receipt (currently at most 31 days).
+`--approve-scheduled-sync` is the explicit owner action.
 
 ```sh
 A1_ISSUED_AT=REPLACE_WITH_CURRENT_UTC_TIMESTAMP
-A1_EXPIRES_AT=REPLACE_WITH_UTC_EXPIRY_WITHIN_366_DAYS
+A1_EXPIRES_AT=REPLACE_WITH_UTC_EXPIRY_WITHIN_ADMISSION_RECEIPT
 PYTHONPATH=connectors/a1_armsoft_mirror \
   python3 scripts/armsoft_sync_activation.py issue \
   --profile /etc/a1-suite/private/armsoft/source-profile.json \
+  --selection /etc/a1-suite/private/armsoft/source-selection.json \
   --mirror /var/lib/a1-suite-armsoft/mirror.sqlite3 \
   --principal-receipt /etc/a1-suite/private/armsoft/principal-receipt.json \
   --source-rights /etc/a1-suite/private/armsoft/source-rights-evidence.json \
@@ -515,6 +525,8 @@ PYTHONPATH=connectors/a1_armsoft_mirror \
   --signed-tuple /etc/a1-suite/private/armsoft/signed-connector-tuple.json \
   --release-public-key /etc/a1-suite/private/armsoft/connector-release-public.pem \
   --h2 /etc/a1-suite/private/armsoft/armenian-russian-h2-evidence.json \
+  --profile-admission-request /etc/a1-suite/private/armsoft/profile-admission-request.json \
+  --profile-admission-receipt /etc/a1-suite/private/armsoft/profile-admission-receipt.json \
   --distribution-root /opt/a1-suite/current \
   --private-key /secure/offline/armsoft-activation-private.pem \
   --output /etc/a1-suite/private/armsoft/activation-receipt.json \
@@ -524,14 +536,15 @@ PYTHONPATH=connectors/a1_armsoft_mirror \
   --approve-scheduled-sync
 ```
 
-Validate the installed receipt with the same profile, mirror, public key, and
-seven evidence paths before creating the enable marker. The receipt and every
+Validate the installed receipt with the same profile, selection, mirror, public
+key, and nine evidence paths before creating the enable marker. The receipt and every
 evidence file must be a regular, non-symlink, owner-owned mode-0600 file.
 
 ```sh
 PYTHONPATH=connectors/a1_armsoft_mirror \
   python3 scripts/armsoft_sync_activation.py validate \
   --profile /etc/a1-suite/private/armsoft/source-profile.json \
+  --selection /etc/a1-suite/private/armsoft/source-selection.json \
   --mirror /var/lib/a1-suite-armsoft/mirror.sqlite3 \
   --principal-receipt /etc/a1-suite/private/armsoft/principal-receipt.json \
   --source-rights /etc/a1-suite/private/armsoft/source-rights-evidence.json \
@@ -540,6 +553,8 @@ PYTHONPATH=connectors/a1_armsoft_mirror \
   --signed-tuple /etc/a1-suite/private/armsoft/signed-connector-tuple.json \
   --release-public-key /etc/a1-suite/private/armsoft/connector-release-public.pem \
   --h2 /etc/a1-suite/private/armsoft/armenian-russian-h2-evidence.json \
+  --profile-admission-request /etc/a1-suite/private/armsoft/profile-admission-request.json \
+  --profile-admission-receipt /etc/a1-suite/private/armsoft/profile-admission-receipt.json \
   --distribution-root /opt/a1-suite/current \
   --receipt /etc/a1-suite/private/armsoft/activation-receipt.json \
   --public-key /etc/a1-suite/private/armsoft/activation-public.pem

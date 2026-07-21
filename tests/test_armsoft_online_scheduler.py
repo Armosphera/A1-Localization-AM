@@ -12,6 +12,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 CONNECTOR_ROOT = ROOT / "connectors/a1_armsoft_mirror"
 sys.path.insert(0, str(CONNECTOR_ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
 
 from a1_armsoft_mirror import (  # noqa: E402
     AccountantApiContract,
@@ -23,6 +24,7 @@ from a1_armsoft_mirror import (  # noqa: E402
     generate_online_inbox_keypair,
     run_online_worker_once_from_env,
 )
+from armsoft_profile_admission_support import write_admitted_selection  # noqa: E402
 
 SESSION_ID = "11111111-1111-4111-8111-111111111111"
 SYNTHETIC_API_KEY = "synthetic-online-scheduler-key"
@@ -167,25 +169,22 @@ def _runtime(
         "online_api": ("armsoft_accountant9_rest_v1", "A1_ARMSOFT_API_KEY_SECRET"),
     }
     adapter_id, credential_reference = adapter_by_mode[mode]
-    selection_path = _owner_json(
-        config / "selection.json",
-        {
-            "adapter_id": adapter_id,
-            "approved_read_only": True,
-            "automatic_failover": False,
-            "credential_reference": credential_reference,
-            "mode": mode,
-            "native_odoo_accounting_writes": False,
-            "network_exposed": False,
-            "profile_generation": profile.profile_generation,
-            "profile_id": profile.profile_id,
-            "schema_version": 1,
-            "selected_at": "2026-07-18T00:00:00Z",
-            "selected_by": "customer_owner",
-            "selection_id": "synthetic-online-selection",
-            "source_profile_sha256": hashlib.sha256(profile_path.read_bytes()).hexdigest(),
-            "source_writes": False,
-        },
+    del adapter_id, credential_reference
+    selection_path, admission_request, admission_receipt = write_admitted_selection(
+        config,
+        profile_path=profile_path,
+        profile_id=profile.profile_id,
+        profile_generation=profile.profile_generation,
+        mode=mode,
+        source_product=profile.source_product,
+        source_edition=profile.source_edition,
+        source_version=profile.source_version,
+        source_build=profile.source_build,
+        evaluated_at=dt.datetime(2026, 7, 17, 23, 59, tzinfo=dt.timezone.utc),
+        selected_at=dt.datetime(2026, 7, 18, 0, 0, tzinfo=dt.timezone.utc),
+        source_release_date="2026-01-15",
+        source_support_status="vendor_supported",
+        selection_id="synthetic-online-selection",
     )
     schedule_path = _owner_json(
         config / "schedule.json",
@@ -223,6 +222,8 @@ def _runtime(
             "A1_ARMSOFT_ONLINE_SIGNING_PUBLIC_KEY": str(public_key),
             "A1_ARMSOFT_ONLINE_STATE_DB": str(state / "online.sqlite3"),
             "A1_ARMSOFT_SOURCE_SELECTION_FILE": str(selection_path),
+            "A1_ARMSOFT_PROFILE_ADMISSION_REQUEST": str(admission_request),
+            "A1_ARMSOFT_PROFILE_ADMISSION_RECEIPT": str(admission_receipt),
         },
         profile,
     )

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import json
 import sys
@@ -16,10 +17,13 @@ from a1_armsoft_mirror.source_modes import (  # noqa: E402
     DATABASE_MIRROR,
     ONLINE_API,
     SOURCE_SELECTION_ENV,
+    require_admitted_source_selection,
     require_mirror_worker_selection,
     resolve_source_selection,
     source_mode_status,
+    source_selection_binding,
 )
+from armsoft_profile_admission_support import write_admitted_selection  # noqa: E402
 
 from scripts.validate_armsoft_source_modes import REGISTRY, validate  # noqa: E402
 
@@ -144,6 +148,49 @@ def test_explicit_database_selection_is_hash_bound_and_secret_free(tmp_path):
     assert selection.credential_reference == "A1_ARMSOFT_ODBC_SECRET"
     assert "password" not in selection.__dict__
     assert "api_key" not in selection.__dict__
+
+
+def test_legacy_v1_selection_cannot_cross_a_signed_activation_boundary(tmp_path):
+    profile_path = _write_owner_file(tmp_path / "profile.json", b'{"synthetic":true}\n')
+    selection_path = _write_selection(tmp_path / "selection.json", _selection_payload(profile_path))
+    selection = resolve_source_selection(
+        {SOURCE_SELECTION_ENV: str(selection_path)},
+        profile_id="synthetic-profile",
+        adapter_profile_path=profile_path,
+    )
+
+    with pytest.raises(ContractError, match="explicit admission-bound"):
+        require_admitted_source_selection(selection)
+
+
+def test_v2_selection_binds_exact_profile_admission_without_credentials(tmp_path):
+    profile_path = _write_owner_file(tmp_path / "profile.json", b'{"synthetic":true}\n')
+    selection_path, _request_path, _receipt_path = write_admitted_selection(
+        tmp_path,
+        profile_path=profile_path,
+        profile_id="synthetic-profile",
+        profile_generation=1,
+        mode=DATABASE_MIRROR,
+        source_product="Armenian Software Accountant",
+        source_edition="Accountant 7 synthetic",
+        source_version="7.3.33",
+        source_build="R18 SYNTHETIC",
+        evaluated_at=dt.datetime(2026, 7, 22, 7, 59, tzinfo=dt.timezone.utc),
+        selected_at=dt.datetime(2026, 7, 22, 8, 0, tzinfo=dt.timezone.utc),
+        source_release_date=None,
+        source_support_status="legacy_customer_exception",
+    )
+    selection = resolve_source_selection(
+        {SOURCE_SELECTION_ENV: str(selection_path)},
+        profile_id="synthetic-profile",
+        adapter_profile_path=profile_path,
+    )
+
+    require_admitted_source_selection(selection)
+    binding = source_selection_binding(selection)
+    assert binding["schema_version"] == 2
+    assert binding["selection_sha256"] == hashlib.sha256(selection_path.read_bytes()).hexdigest()
+    assert all("password" not in key and "api_key" not in key for key in binding)
 
 
 @pytest.mark.parametrize(

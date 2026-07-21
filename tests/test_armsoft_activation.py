@@ -28,6 +28,7 @@ from a1_armsoft_mirror import (  # noqa: E402
     generate_activation_keypair,
     issue_activation_receipt,
     load_activation_receipt,
+    load_source_selection,
     prepare_activation_body,
     write_activation_receipt,
     write_principal_receipt,
@@ -43,6 +44,7 @@ from a1_armsoft_mirror.release_tuple import (  # noqa: E402
     issue_release_tuple,
 )
 from a1_armsoft_mirror.worker import enqueue_daily_from_env, worker_from_env  # noqa: E402
+from armsoft_profile_admission_support import write_admitted_selection  # noqa: E402
 from test_armsoft_source import FakeConnection, FakeCursor, physical_schema, profile  # noqa: E402
 
 from scripts.armsoft_sync_activation import main as activation_main  # noqa: E402
@@ -92,6 +94,20 @@ def _activation_fixture(*, issued_at: dt.datetime | None = None, expires_at: dt.
     contract = MirrorContract.load()
     schema_rows = physical_schema(contract)
     source_profile = profile(contract, schema_rows)
+    profile_path = _write_owner_json(
+        root / "profile.json",
+        {
+            "profile_id": source_profile.profile_id,
+            "source_company_code": source_profile.source_company_code,
+            "source_product": source_profile.source_product,
+            "source_version": source_profile.source_version,
+            "source_database_identity_sha256": source_profile.source_database_identity_sha256,
+            "source_schema_sha256": source_profile.source_schema_sha256,
+            "allow_privileged_restore_lab": False,
+            "approved_read_only": True,
+            "network_exposed": False,
+        },
+    )
     repository = MirrorRepository(root / "mirror.sqlite3")
     extraction = ReadOnlySqlExtractor(
         lambda: FakeConnection(FakeCursor(contract, schema_rows=schema_rows)),
@@ -115,6 +131,23 @@ def _activation_fixture(*, issued_at: dt.datetime | None = None, expires_at: dt.
     principal_path = write_principal_receipt(root / "principal-receipt.json", principal_receipt)
     current = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     activation_issued = issued_at or current - dt.timedelta(minutes=1)
+    selection_path, admission_request, admission_receipt = write_admitted_selection(
+        root,
+        profile_path=profile_path,
+        profile_id=source_profile.profile_id,
+        profile_generation=1,
+        mode="database_mirror",
+        source_product=source_profile.source_product,
+        source_edition="Accountant 7 synthetic",
+        source_version=source_profile.source_version,
+        source_build="R18 SYNTHETIC",
+        evaluated_at=activation_issued - dt.timedelta(minutes=2),
+        selected_at=activation_issued - dt.timedelta(minutes=1),
+        source_release_date=None,
+        source_support_status="legacy_customer_exception",
+        selection_id="synthetic-sql-selection",
+    )
+    source_selection = load_source_selection(selection_path, adapter_profile_path=profile_path)
     release_issued = min(current - dt.timedelta(minutes=2), activation_issued - dt.timedelta(minutes=1))
     release_expires = current + dt.timedelta(days=30)
     release_private_payload, release_public_payload = generate_release_keypair()
@@ -227,6 +260,8 @@ def _activation_fixture(*, issued_at: dt.datetime | None = None, expires_at: dt.
         signed_connector_tuple=release_path,
         connector_release_public_key=release_public,
         armenian_russian_h2=_write_owner_json(root / "h2.json", h2_receipt),
+        profile_admission_request=admission_request,
+        profile_admission_receipt=admission_receipt,
         distribution_root=ROOT,
     )
     private_key, public_key = generate_activation_keypair(
@@ -235,6 +270,7 @@ def _activation_fixture(*, issued_at: dt.datetime | None = None, expires_at: dt.
     now = current
     body = prepare_activation_body(
         profile=source_profile,
+        selection=source_selection,
         repository=repository,
         evidence=evidence,
         issued_at=issued_at or now - dt.timedelta(minutes=1),
@@ -247,23 +283,10 @@ def _activation_fixture(*, issued_at: dt.datetime | None = None, expires_at: dt.
             body,
             private_key,
             profile=source_profile,
+            selection=source_selection,
             contract=contract,
             now=dt.datetime.fromisoformat(body["issued_at"].replace("Z", "+00:00")),
         ),
-    )
-    profile_path = _write_owner_json(
-        root / "profile.json",
-        {
-            "profile_id": source_profile.profile_id,
-            "source_company_code": source_profile.source_company_code,
-            "source_product": source_profile.source_product,
-            "source_version": source_profile.source_version,
-            "source_database_identity_sha256": source_profile.source_database_identity_sha256,
-            "source_schema_sha256": source_profile.source_schema_sha256,
-            "allow_privileged_restore_lab": False,
-            "approved_read_only": True,
-            "network_exposed": False,
-        },
     )
     secret_path = _write_owner_json(
         root / "odbc-secret.json",
@@ -279,6 +302,7 @@ def _activation_fixture(*, issued_at: dt.datetime | None = None, expires_at: dt.
     )
     environment = {
         "A1_ARMSOFT_PROFILE_FILE": str(profile_path),
+        "A1_ARMSOFT_SOURCE_SELECTION_FILE": str(selection_path),
         "A1_ARMSOFT_ODBC_SECRET": str(secret_path),
         "A1_ARMSOFT_MIRROR_DB": str(repository.path),
         "A1_ARMSOFT_WORKER_ACTOR": "synthetic-owner",
@@ -292,14 +316,25 @@ def _activation_fixture(*, issued_at: dt.datetime | None = None, expires_at: dt.
         "A1_ARMSOFT_SIGNED_TUPLE_EVIDENCE": str(evidence.signed_connector_tuple),
         "A1_ARMSOFT_RELEASE_PUBLIC_KEY": str(evidence.connector_release_public_key),
         "A1_ARMSOFT_H2_EVIDENCE": str(evidence.armenian_russian_h2),
+        "A1_ARMSOFT_PROFILE_ADMISSION_REQUEST": str(evidence.profile_admission_request),
+        "A1_ARMSOFT_PROFILE_ADMISSION_RECEIPT": str(evidence.profile_admission_receipt),
         "A1_ARMSOFT_DISTRIBUTION_ROOT": str(evidence.distribution_root),
     }
-    return temporary, source_profile, repository, evidence, public_key, receipt_path, environment
+    return (
+        temporary,
+        source_profile,
+        source_selection,
+        repository,
+        evidence,
+        public_key,
+        receipt_path,
+        environment,
+    )
 
 
 def test_signed_activation_allows_one_idempotent_daily_request():
     fixture = _activation_fixture()
-    temporary, _profile, _repository, _evidence, _public_key, _receipt, environment = fixture
+    temporary, _profile, _selection, _repository, _evidence, _public_key, _receipt, environment = fixture
     try:
         first = enqueue_daily_from_env(environment)
         replay = enqueue_daily_from_env(environment)
@@ -312,12 +347,14 @@ def test_signed_activation_allows_one_idempotent_daily_request():
 
 def test_activation_cli_validates_the_exact_installed_evidence(capsys):
     fixture = _activation_fixture()
-    temporary, _profile, _repository, _evidence, _public_key, _receipt, environment = fixture
+    temporary, _profile, _selection, _repository, _evidence, _public_key, _receipt, environment = fixture
     try:
         arguments = [
             "validate",
             "--profile",
             environment["A1_ARMSOFT_PROFILE_FILE"],
+            "--selection",
+            environment["A1_ARMSOFT_SOURCE_SELECTION_FILE"],
             "--mirror",
             environment["A1_ARMSOFT_MIRROR_DB"],
             "--principal-receipt",
@@ -334,6 +371,10 @@ def test_activation_cli_validates_the_exact_installed_evidence(capsys):
             environment["A1_ARMSOFT_RELEASE_PUBLIC_KEY"],
             "--h2",
             environment["A1_ARMSOFT_H2_EVIDENCE"],
+            "--profile-admission-request",
+            environment["A1_ARMSOFT_PROFILE_ADMISSION_REQUEST"],
+            "--profile-admission-receipt",
+            environment["A1_ARMSOFT_PROFILE_ADMISSION_RECEIPT"],
             "--distribution-root",
             environment["A1_ARMSOFT_DISTRIBUTION_ROOT"],
             "--receipt",
@@ -349,7 +390,7 @@ def test_activation_cli_validates_the_exact_installed_evidence(capsys):
 
 def test_environment_worker_requires_activation_after_the_first_publication():
     fixture = _activation_fixture()
-    temporary, source_profile, _repository, _evidence, _public_key, _receipt, environment = fixture
+    temporary, source_profile, _selection, _repository, _evidence, _public_key, _receipt, environment = fixture
     try:
         worker = worker_from_env(environment)
         assert worker.profile == source_profile
@@ -369,7 +410,7 @@ def test_environment_worker_requires_activation_after_the_first_publication():
 
 def test_one_time_initial_reconciliation_is_evidence_complete_and_prepublication_only():
     fixture = _activation_fixture()
-    temporary, source_profile, _repository, _evidence, _public_key, _receipt, environment = fixture
+    temporary, source_profile, _selection, _repository, _evidence, _public_key, _receipt, environment = fixture
     try:
         empty_repository = MirrorRepository(Path(temporary.name) / "initial-mirror.sqlite3")
         initial = {
@@ -397,7 +438,7 @@ def test_one_time_initial_reconciliation_is_evidence_complete_and_prepublication
 
 def test_boolean_flag_without_activation_paths_cannot_enable_scheduling():
     fixture = _activation_fixture()
-    temporary, _profile, _repository, _evidence, _public_key, _receipt, environment = fixture
+    temporary, _profile, _selection, _repository, _evidence, _public_key, _receipt, environment = fixture
     try:
         stripped = {
             key: value
@@ -414,7 +455,7 @@ def test_boolean_flag_without_activation_paths_cannot_enable_scheduling():
 
 def test_changed_gate_evidence_is_denied_and_audited():
     fixture = _activation_fixture()
-    temporary, _profile, repository, evidence, _public_key, _receipt, environment = fixture
+    temporary, _profile, _selection, repository, evidence, _public_key, _receipt, environment = fixture
     try:
         _write_owner_json(
             evidence.production_h5,
@@ -433,7 +474,7 @@ def test_changed_gate_evidence_is_denied_and_audited():
 
 def test_h2_review_after_activation_issuance_is_rejected():
     fixture = _activation_fixture()
-    temporary, source_profile, repository, evidence, public_key, receipt_path, _environment = fixture
+    temporary, source_profile, source_selection, repository, evidence, public_key, receipt_path, _environment = fixture
     try:
         activation = json.loads(receipt_path.read_text(encoding="utf-8"))
         issued_at = dt.datetime.fromisoformat(activation["body"]["issued_at"].replace("Z", "+00:00"))
@@ -448,6 +489,7 @@ def test_h2_review_after_activation_issuance_is_rejected():
                 receipt_path,
                 public_key_path=public_key,
                 profile=source_profile,
+                selection=source_selection,
                 repository=repository,
                 evidence=evidence,
                 now=issued_at,
@@ -458,7 +500,7 @@ def test_h2_review_after_activation_issuance_is_rejected():
 
 def test_signature_tampering_and_wrong_public_key_fail_closed():
     fixture = _activation_fixture()
-    temporary, source_profile, repository, evidence, public_key, receipt_path, _environment = fixture
+    temporary, source_profile, source_selection, repository, evidence, public_key, receipt_path, _environment = fixture
     try:
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
         receipt["body"]["baseline_gate_count"] += 1
@@ -469,6 +511,7 @@ def test_signature_tampering_and_wrong_public_key_fail_closed():
                 receipt_path,
                 public_key_path=public_key,
                 profile=source_profile,
+                selection=source_selection,
                 repository=repository,
                 evidence=evidence,
             )
@@ -482,6 +525,7 @@ def test_signature_tampering_and_wrong_public_key_fail_closed():
                 receipt_path,
                 public_key_path=wrong_public,
                 profile=source_profile,
+                selection=source_selection,
                 repository=repository,
                 evidence=evidence,
             )
@@ -495,13 +539,14 @@ def test_expired_receipt_is_rejected():
         issued_at=now - dt.timedelta(days=3),
         expires_at=now - dt.timedelta(days=2),
     )
-    temporary, source_profile, repository, evidence, public_key, receipt_path, _environment = fixture
+    temporary, source_profile, source_selection, repository, evidence, public_key, receipt_path, _environment = fixture
     try:
         with pytest.raises(ContractError, match="validity window"):
             load_activation_receipt(
                 receipt_path,
                 public_key_path=public_key,
                 profile=source_profile,
+                selection=source_selection,
                 repository=repository,
                 evidence=evidence,
             )
@@ -511,7 +556,7 @@ def test_expired_receipt_is_rejected():
 
 def test_failed_latest_run_blocks_a_previously_valid_activation():
     fixture = _activation_fixture()
-    temporary, source_profile, repository, evidence, public_key, receipt_path, _environment = fixture
+    temporary, source_profile, source_selection, repository, evidence, public_key, receipt_path, _environment = fixture
     try:
         contract = MirrorContract.load()
         schema_rows = physical_schema(contract)
@@ -542,6 +587,7 @@ def test_failed_latest_run_blocks_a_previously_valid_activation():
                 receipt_path,
                 public_key_path=public_key,
                 profile=source_profile,
+                selection=source_selection,
                 repository=repository,
                 evidence=evidence,
             )
@@ -551,7 +597,7 @@ def test_failed_latest_run_blocks_a_previously_valid_activation():
 
 def test_restore_lab_profile_and_duplicate_gate_evidence_cannot_be_activated():
     fixture = _activation_fixture()
-    temporary, source_profile, repository, evidence, _public_key, _receipt, _environment = fixture
+    temporary, source_profile, source_selection, repository, evidence, _public_key, _receipt, _environment = fixture
     try:
         privileged = type(source_profile)(
             **{**source_profile.__dict__, "allow_privileged_restore_lab": True}
@@ -560,6 +606,7 @@ def test_restore_lab_profile_and_duplicate_gate_evidence_cannot_be_activated():
         with pytest.raises(ContractError, match="restore-lab"):
             prepare_activation_body(
                 profile=privileged,
+                selection=source_selection,
                 repository=repository,
                 evidence=evidence,
                 issued_at=now,
@@ -570,10 +617,66 @@ def test_restore_lab_profile_and_duplicate_gate_evidence_cannot_be_activated():
         with pytest.raises(ContractError, match="native-Linux evidence shape"):
             prepare_activation_body(
                 profile=source_profile,
+                selection=source_selection,
                 repository=repository,
                 evidence=evidence,
                 issued_at=now,
                 expires_at=now + dt.timedelta(days=1),
+            )
+    finally:
+        temporary.cleanup()
+
+
+def test_activation_rejects_selection_or_admission_substitution():
+    fixture = _activation_fixture()
+    temporary, source_profile, source_selection, repository, evidence, public_key, receipt_path, environment = fixture
+    try:
+        selection_value = json.loads(Path(environment["A1_ARMSOFT_SOURCE_SELECTION_FILE"]).read_text())
+        selection_value["selection_id"] = "synthetic-sql-selection-replacement"
+        replacement_path = _write_owner_json(Path(temporary.name) / "replacement-selection.json", selection_value)
+        replacement = load_source_selection(
+            replacement_path,
+            adapter_profile_path=Path(environment["A1_ARMSOFT_PROFILE_FILE"]),
+        )
+        with pytest.raises(ContractError, match="identity is invalid"):
+            load_activation_receipt(
+                receipt_path,
+                public_key_path=public_key,
+                profile=source_profile,
+                selection=replacement,
+                repository=repository,
+                evidence=evidence,
+            )
+
+        admission = json.loads(evidence.profile_admission_receipt.read_text())
+        admission["production_enabled"] = True
+        _write_owner_json(evidence.profile_admission_receipt, admission)
+        with pytest.raises(ContractError, match="does not match"):
+            load_activation_receipt(
+                receipt_path,
+                public_key_path=public_key,
+                profile=source_profile,
+                selection=source_selection,
+                repository=repository,
+                evidence=evidence,
+            )
+    finally:
+        temporary.cleanup()
+
+
+def test_activation_cannot_outlive_profile_admission():
+    fixture = _activation_fixture()
+    temporary, source_profile, source_selection, repository, evidence, _public, _receipt, _environment = fixture
+    try:
+        now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+        with pytest.raises(ContractError, match="outlives profile admission evidence"):
+            prepare_activation_body(
+                profile=source_profile,
+                selection=source_selection,
+                repository=repository,
+                evidence=evidence,
+                issued_at=now,
+                expires_at=now + dt.timedelta(days=32),
             )
     finally:
         temporary.cleanup()

@@ -59,6 +59,9 @@ def validate(path: Path = REGISTRY) -> list[str]:
             "change_requires_new_profile": True,
             "change_requires_full_reconciliation": True,
             "exact_profile_admission_required_for_new_profiles": True,
+            "selection_schema_version": 2,
+            "admission_binding_required_for_signed_activation": True,
+            "legacy_v1_signed_activation": False,
             "unsupported_modes_are_visible_with_reason": True,
         }
         for key, expected in required_selection.items():
@@ -128,6 +131,8 @@ def validate(path: Path = REGISTRY) -> list[str]:
         or runtime_status.get("mode_change_requires_new_profile") is not True
         or runtime_status.get("mode_change_requires_full_reconciliation") is not True
         or runtime_status.get("profile_admission_required_for_new_profiles") is not True
+        or runtime_status.get("signed_activation_requires_admission_bound_selection") is not True
+        or runtime_status.get("legacy_selection_activation_allowed") is not False
         or runtime_status.get("rolling_recent_version_window_years") != 2
         or runtime_status.get("legacy_online_and_hybrid_admission") is not False
         or runtime_status.get("profile_admission_enables_production") is not False

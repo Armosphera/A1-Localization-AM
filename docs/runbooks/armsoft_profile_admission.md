@@ -94,6 +94,21 @@ The admission receipt becomes one evidence input to those later gates. Runtime
 activation must continue to fail closed until the exact customer profile has
 passed every mode-specific and common gate listed in the policy.
 
+## Bind The Selection And Activation
+
+While the candidate receipt is valid, create a schema-v2 source selection that
+binds the exact adapter-profile file hash plus the policy hash, semantic request
+hash, canonical receipt-file hash, and `source_identity_sha256` from the
+receipt. Keep the request, receipt, selection, and adapter profile owner-only at
+mode `0600`; none may contain credentials.
+
+SQL and online activation validate the request and receipt again, prove that
+their exact product/version/mode/profile identity matches the selected adapter,
+and include the complete source-selection binding in the signed activation
+body. An activation cannot outlive the admission receipt. Inferred legacy SQL
+selection and explicit schema-v1 selection remain migration/lab inputs only and
+are rejected at reconciliation and signed-activation boundaries.
+
 ## Official Interface References
 
 - [Accountant 9 REST API](https://online.armsoft.am/acc7/rest_api.htm)

@@ -9,6 +9,9 @@
     "change_requires_new_profile": true,
     "change_requires_full_reconciliation": true,
     "exact_profile_admission_required_for_new_profiles": true,
+    "selection_schema_version": 2,
+    "admission_binding_required_for_signed_activation": true,
+    "legacy_v1_signed_activation": false,
     "unsupported_modes_are_visible_with_reason": true
   },
   "global_invariants": {

@@ -51,7 +51,7 @@
     "file_import": {
       "adapter_id": "a1_armsoft_file_intake_v1",
       "contract_path": "data/governance/armsoft_source_modes_v1.json",
-      "contract_sha256": "a5aab28193a30ca7d4d569123278e0bbe91eaa09b6fe7427d3d7081b41d20e83"
+      "contract_sha256": "00278f9446f7f0bbe1252789ce15eb538c08ae767b3672800f4bbe9db20fedb8"
     },
     "database_mirror": {
       "adapter_id": "armsoft_sql_odbc_v1",

@@ -33,7 +33,14 @@ from .online_inbox import ImmutableApiInbox
 from .online_staging import OnlineMirrorMappingContract
 from .online_sync import OnlineSyncStateRepository
 from .online_worker import OnlineAcquisitionSchedule
-from .source_modes import HYBRID, ONLINE_API, ResolvedSourceSelection
+from .profile_admission import load_profile_admission_evidence
+from .source_modes import (
+    HYBRID,
+    ONLINE_API,
+    ResolvedSourceSelection,
+    require_admitted_source_selection,
+    source_selection_binding,
+)
 
 MAX_EVIDENCE_BYTES = 4 * 1024 * 1024
 MAX_RECEIPT_BYTES = 256 * 1024
@@ -144,6 +151,10 @@ BASE_GATE_FILES = {
 HYBRID_GATE_FILE = {
     "hybrid_control_sha256": ("hybrid-control.json", "A1_ARMSOFT_HYBRID_CONTROL")
 }
+ADMISSION_EVIDENCE_FILES = {
+    "profile_admission_request_file_sha256": "profile-admission-request.json",
+    "profile_admission_receipt_file_sha256": "profile-admission-receipt.json",
+}
 
 GATE_KEYS = frozenset(
     {
@@ -206,8 +217,25 @@ BODY_KEYS = frozenset(
         "schema_version",
         "selection_sha256",
         "source_identity_sha256",
+        "source_selection",
         "source_write_capability",
         "status",
+    }
+)
+SOURCE_SELECTION_KEYS = frozenset(
+    {
+        "adapter_id",
+        "mode",
+        "profile_admission_policy_sha256",
+        "profile_admission_receipt_sha256",
+        "profile_admission_request_sha256",
+        "profile_admission_source_identity_sha256",
+        "profile_generation",
+        "profile_id",
+        "schema_version",
+        "selection_id",
+        "selection_sha256",
+        "source_profile_sha256",
     }
 )
 
@@ -395,6 +423,8 @@ class OnlineConnectorBinding:
 class OnlineActivationEvidencePaths:
     root: Path
     gates: Mapping[str, Path]
+    profile_admission_request: Path
+    profile_admission_receipt: Path
 
     @classmethod
     def from_directory(cls, root: Path, *, mode: str) -> OnlineActivationEvidencePaths:
@@ -419,6 +449,8 @@ class OnlineActivationEvidencePaths:
         return cls(
             root=candidate,
             gates=MappingProxyType({field: candidate / value[0] for field, value in files.items()}),
+            profile_admission_request=candidate / ADMISSION_EVIDENCE_FILES["profile_admission_request_file_sha256"],
+            profile_admission_receipt=candidate / ADMISSION_EVIDENCE_FILES["profile_admission_receipt_file_sha256"],
         )
 
 
@@ -484,6 +516,10 @@ def online_activation_readiness(
 ) -> dict[str, Any]:
     active_mapping = mapping or OnlineMirrorMappingContract.load()
     acquisition_blockers: list[str] = []
+    try:
+        require_admitted_source_selection(selection)
+    except ContractError:
+        acquisition_blockers.append("SOURCE_SELECTION_NOT_PROFILE_ADMISSION_BOUND")
     if selection.mode not in {ONLINE_API, HYBRID}:
         acquisition_blockers.append("SOURCE_MODE_NOT_ONLINE_OR_HYBRID")
     if selection.profile_id != profile.profile_id or selection.profile_generation != profile.profile_generation:
@@ -596,6 +632,7 @@ def validate_online_activation_evidence(
 ) -> tuple[dict[str, str], dt.datetime]:
     _require(now.tzinfo is not None and now.utcoffset() is not None, "online activation time lacks a timezone")
     current = now.astimezone(dt.timezone.utc).replace(microsecond=0)
+    require_admitted_source_selection(selection)
     expected_files = dict(BASE_GATE_FILES)
     if selection.mode == HYBRID:
         expected_files.update(HYBRID_GATE_FILE)
@@ -619,6 +656,26 @@ def validate_online_activation_evidence(
         source_hashes.add(source_hash)
         digests[field] = gate_digest
         expiries.append(expiry)
+    admission = load_profile_admission_evidence(
+        evidence.profile_admission_request,
+        evidence.profile_admission_receipt,
+        selection=selection,
+        now=current,
+    )
+    if (
+        admission.request.source_product != profile.source_product
+        or admission.request.source_edition != profile.source_edition
+        or admission.request.source_version != profile.source_version
+        or admission.request.source_build != profile.source_build
+    ):
+        raise ContractError("Armsoft online activation admission identity differs from the API profile")
+    digests.update(
+        {
+            "profile_admission_request_file_sha256": admission.request_file_sha256,
+            "profile_admission_receipt_file_sha256": admission.receipt_sha256,
+        }
+    )
+    expiries.append(admission.valid_until)
     _require(len(set(digests.values())) == len(digests), "online activation evidence files must be distinct")
     return digests, min(expiries)
 
@@ -644,10 +701,12 @@ def prepare_online_activation_body(
     profile.validate(contract)
     active_mapping = mapping or OnlineMirrorMappingContract.load(online_contract=contract)
     _require(selection.mode in {ONLINE_API, HYBRID}, "online activation requires online_api or hybrid mode")
+    require_admitted_source_selection(selection)
     _require(selection.profile_id == profile.profile_id, "online activation source selection differs")
     _require(selection.profile_generation == profile.profile_generation, "online activation generation differs")
     _require(schedule.profile_sha256 == profile.digest, "online activation schedule differs")
     _sha256(selection_sha256, field="selection_sha256")
+    _require(selection_sha256 == selection.selection_sha256, "online activation selection file binding differs")
     _require(
         connector.online_contract_sha256 == contract.digest
         and connector.mapping_contract_sha256 == active_mapping.digest,
@@ -719,8 +778,9 @@ def prepare_online_activation_body(
         "release": release.value(),
         "schedule_sha256": schedule.digest,
         "scheduler_enabled": True,
-        "schema_version": 1,
+        "schema_version": 2,
         "selection_sha256": selection_sha256,
+        "source_selection": source_selection_binding(selection),
         "source_identity_sha256": _source_identity(profile),
         "source_write_capability": False,
         "status": "APPROVED_FOR_NONPUBLISHING_ONLINE_ACQUISITION_AND_STAGING",
@@ -733,7 +793,7 @@ def validate_online_activation_body(body: Any, *, now: dt.datetime | None = None
     _require(isinstance(body, dict) and set(body) == BODY_KEYS, "online activation body shape is invalid")
     _require(
         type(body["schema_version"]) is int
-        and body["schema_version"] == 1
+        and body["schema_version"] == 2
         and body["status"] == "APPROVED_FOR_NONPUBLISHING_ONLINE_ACQUISITION_AND_STAGING"
         and body["approval_scope"] == ACQUISITION_SCOPE
         and body["mode"] in {ONLINE_API, HYBRID}
@@ -769,8 +829,27 @@ def validate_online_activation_body(body: Any, *, now: dt.datetime | None = None
     )
     OnlineReleaseBinding(**body["release"])
     OnlineConnectorBinding(**body["connector"])
+    source_selection = body["source_selection"]
+    _require(
+        isinstance(source_selection, dict)
+        and set(source_selection) == SOURCE_SELECTION_KEYS
+        and source_selection["schema_version"] == 2
+        and source_selection["mode"] == body["mode"]
+        and source_selection["profile_generation"] == body["profile_generation"]
+        and source_selection["selection_sha256"] == body["selection_sha256"],
+        "online activation source selection binding is invalid",
+    )
+    for field in (
+        "profile_admission_policy_sha256",
+        "profile_admission_receipt_sha256",
+        "profile_admission_request_sha256",
+        "profile_admission_source_identity_sha256",
+        "selection_sha256",
+        "source_profile_sha256",
+    ):
+        _sha256(source_selection[field], field=f"source_selection.{field}")
     evidence = body["evidence"]
-    expected_evidence = set(BASE_GATE_FILES)
+    expected_evidence = set(BASE_GATE_FILES) | set(ADMISSION_EVIDENCE_FILES)
     if body["mode"] == HYBRID:
         expected_evidence.update(HYBRID_GATE_FILE)
     _require(
@@ -1000,6 +1079,10 @@ def load_online_activation_receipt(
         "online activation customer or contract identity changed",
     )
     _require(
+        body["source_selection"] == source_selection_binding(selection),
+        "online activation source selection changed after approval",
+    )
+    _require(
         body["inbox_public_key_sha256"] == _inbox_public_key_sha256(inbox_public_key_path),
         "online activation inbox signing key changed",
     )
@@ -1021,6 +1104,7 @@ def load_online_activation_receipt(
 
 __all__ = [
     "ACQUISITION_SCOPE",
+    "ADMISSION_EVIDENCE_FILES",
     "BASE_GATE_FILES",
     "GATE_ATTESTATIONS",
     "HYBRID_GATE_FILE",

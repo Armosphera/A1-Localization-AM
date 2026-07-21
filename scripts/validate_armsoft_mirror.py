@@ -82,7 +82,7 @@ FORBIDDEN_MODELS = {
     "stock.quant",
     "stock.valuation.layer",
 }
-EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "0b7e027d9003375866f7fb92c2375d6890be85cc69d1a321935db0f008b907cd"
+EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "4983d976f360b00fa457140a720334f4ea3e55ca84ff3ef7dbbca31e8bcbd9a9"
 
 
 def _read(path: Path) -> str:
@@ -211,7 +211,7 @@ def validate() -> list[str]:
         }:
             problems.append("development lock weakens the signed v1.0.0 boundary")
         if (
-            connector.get("version") != "0.7.0"
+            connector.get("version") != "0.8.0"
             or connector.get("contract_sha256") != contract.digest
             or connector.get("imported_tables") != 18
             or connector.get("known_table_dispositions") != 84
@@ -226,7 +226,7 @@ def validate() -> list[str]:
             or connector.get("customer_principal_proof_present") is not False
             or connector.get("source_mode_selection")
             != {
-                "schema_version": 1,
+                "schema_version": 2,
                 "registry": "data/governance/armsoft_source_modes_v1.json",
                 "secret_free_profile_binding": "sha256",
                 "legacy_sql_compatibility": True,
@@ -237,11 +237,13 @@ def validate() -> list[str]:
                 "mode_change_requires_full_reconciliation": True,
                 "exact_profile_admission_required_for_new_profiles": True,
                 "profile_admission_policy": "connectors/a1_armsoft_mirror/profile_admission_policy.json",
-                "profile_admission_policy_sha256": "2543ae7d982607154ebb7c5480ec7b79612160033923ce1b3c8d4342d3c39b9f",
+                "profile_admission_policy_sha256": "b5a12f33b619615e98ec6e4767b5be6edb4f0db9a7e21d1a74cc51ed5be7c1ec",
                 "rolling_recent_version_window_years": 2,
                 "legacy_online_and_hybrid_admission": False,
                 "profile_admission_enables_production": False,
-                "activation_binding_status": "required_downstream_gate",
+                "admission_binding_required_for_signed_activation": True,
+                "legacy_v1_signed_activation": False,
+                "activation_binding_status": "implemented_fail_closed",
             }
             or connector.get("activation_runtime")
             != {
@@ -440,8 +442,10 @@ def validate() -> list[str]:
             "native_linux_runtime": "required",
             "signed_connector_tuple": "required",
             "armenian_russian_h2": "required",
+            "profile_admission_request_and_receipt": "required",
+            "source_selection_schema": 2,
             "scheduler_control": "ed25519_profile_evidence_baseline_receipt",
-            "activation_receipt_schema": 2,
+            "activation_receipt_schema": 3,
             "evidence_validation": "semantic_profile_bound_exact_schema",
             "connector_tuple_signature": "ed25519_trusted_release_key",
             "generic_linux_matrix_accepted_for_production": False,
@@ -462,6 +466,9 @@ def validate() -> list[str]:
             "full_signed_inbox_baseline": "required",
             "native_linux_runtime": "required",
             "owner_activation": "required",
+            "profile_admission_request_and_receipt": "required",
+            "source_selection_schema": 2,
+            "activation_receipt_schema": 2,
             "hybrid_independent_control": "required_for_hybrid",
             "exact_mapping_for_production": "unresolved",
             "source_to_a1_reconciliation_for_production": "unresolved",
@@ -750,6 +757,8 @@ def validate() -> list[str]:
         "A1_ARMSOFT_SIGNED_TUPLE_EVIDENCE=",
         "A1_ARMSOFT_RELEASE_PUBLIC_KEY=",
         "A1_ARMSOFT_H2_EVIDENCE=",
+        "A1_ARMSOFT_PROFILE_ADMISSION_REQUEST=",
+        "A1_ARMSOFT_PROFILE_ADMISSION_RECEIPT=",
         "A1_ARMSOFT_DISTRIBUTION_ROOT=",
         "A1_ARMSOFT_INITIAL_RECONCILIATION_APPROVED=",
     ):

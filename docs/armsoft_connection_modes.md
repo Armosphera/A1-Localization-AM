@@ -41,9 +41,11 @@ The known Accountant 7.3.33 build `R18 6C0E0755` follows this legacy path.
 
 Admission produces a short-lived, value-free candidate receipt. It does not
 activate credentials, networking, synchronization, scheduling, publication,
-or production. The receipt must later be bound into the customer-specific
-source selection and signed activation evidence after the normal H5, rights,
-Linux, reconciliation, and release-tuple gates pass. See
+or production. Source-selection schema v2 now binds the exact policy, semantic
+request, canonical receipt file, and source identity hashes. SQL and online
+signed activation receipts revalidate those owner-only files and sign the exact
+selection binding after the normal H5, rights, Linux, reconciliation, and
+release-tuple gates pass. See
 `docs/runbooks/armsoft_profile_admission.md`.
 
 ## Current Configuration
@@ -60,7 +62,9 @@ Today A1 has two independent source paths:
 The current SQL worker is configured through owner-only files referenced by:
 
 ```text
-A1_ARMSOFT_SOURCE_SELECTION_FILE (optional for legacy SQL; required for new profiles)
+A1_ARMSOFT_SOURCE_SELECTION_FILE (required for certification and activation)
+A1_ARMSOFT_PROFILE_ADMISSION_REQUEST
+A1_ARMSOFT_PROFILE_ADMISSION_RECEIPT
 A1_ARMSOFT_PROFILE_FILE
 A1_ARMSOFT_ODBC_SECRET
 A1_ARMSOFT_MIRROR_DB
@@ -80,10 +84,13 @@ still create a new customer profile, bind its exact version/build and adapter
 hashes, prove the read-only boundary, complete a full baseline reconciliation,
 and sign activation evidence before a schedule can run.
 
-The implementation now includes a secret-free source-selection contract. It
-binds `mode`, `adapter_id`, and `profile_generation` to the SHA-256 of the exact
-adapter profile. Existing deployments that omit the selection file resolve to
-`database_mirror` for compatibility. New deployments copy
+The secret-free source-selection schema v2 binds `mode`, `adapter_id`,
+`profile_generation`, and the SHA-256 of the exact adapter profile to the
+admission policy, request, receipt, and exact source identity. Existing
+deployments that omit the selection file still resolve to `database_mirror`
+for migration and lab compatibility, but that inferred path and explicit v1
+selections are rejected by initial-reconciliation and signed-activation
+boundaries. New deployments copy
 `packaging/systemd/a1-suite-armsoft-source-selection.example.json` into the
 owner-only configuration store, set mode `0600`, replace the profile identity
 and digest, and reference it from the environment. The selection file contains
@@ -99,8 +106,9 @@ PYTHONPATH=connectors/a1_armsoft_mirror \
     --admission-output /absolute/private/path/profile-admission-receipt.json
 ```
 
-Both files must live in an owner-only directory and use mode `0600`. The output
-prints only candidate state and hashes, never a raw customer profile ID.
+Both files must live in an owner-only directory and use mode `0600`. Copy their
+exact bindings into the v2 source selection while the receipt is valid. The
+output prints only candidate state and hashes, never a raw customer profile ID.
 
 Operators can inspect implementation availability without loading a profile or
 credential:

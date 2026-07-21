@@ -1,4 +1,4 @@
-# A1 Armsoft Source Mirror 0.7.0
+# A1 Armsoft Source Mirror 0.8.0
 
 **Status:** optional post-v1.0.0 development candidate; not production approved
 
@@ -53,7 +53,11 @@ two calendar years, or an explicit customer-specific legacy exception. Legacy
 Accountant profiles are file/SQL only; they cannot use online or hybrid mode.
 The resulting owner-only receipt is a short-lived certification candidate and
 hard-codes production, publication, scheduling, source writes, and native Odoo
-accounting writes to false. See `docs/runbooks/armsoft_profile_admission.md`.
+accounting writes to false. Source-selection schema v2 binds its policy,
+request, canonical receipt, source identity, and exact adapter profile hashes;
+SQL and online signed activation revalidate and sign that binding. Legacy v1 or
+inferred selections cannot activate a production worker. See
+`docs/runbooks/armsoft_profile_admission.md`.
 
 The REST lock covers 13 vendor-documented read datasets: materials, services,
 partners, storages, documents, transactions, account balances/turnover,
@@ -268,8 +272,9 @@ revalidates that baseline and the latest publication before every enqueue.
 
 The production worker also fails closed. Before the first publication it runs
 only under the one-time `A1_ARMSOFT_INITIAL_RECONCILIATION_APPROVED=true`
-control with all seven gate-evidence files, the trusted connector-release public
-key, exact distribution root, and a valid principal receipt. After
+control with all nine gate-evidence files, including the exact profile-admission
+request and receipt, the trusted connector-release public key, exact
+distribution root, and a valid principal receipt. After
 that publication, scheduled and manually enqueued requests both require the
 signed activation receipt. Restore-lab work uses direct controlled lab tooling,
 not the production worker entry point.

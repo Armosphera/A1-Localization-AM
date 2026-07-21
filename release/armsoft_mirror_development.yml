@@ -11,7 +11,7 @@ release_boundary:
 
 connector:
   name: a1_armsoft_mirror
-  version: 0.7.0
+  version: 0.8.0
   license: LGPL-3.0-only
   status: optional_development
   source_family: armsoft-accountant-onprem-source-mirror
@@ -30,7 +30,7 @@ connector:
   database_role_memberships_permitted: false
   customer_principal_proof_present: false
   source_mode_selection:
-    schema_version: 1
+    schema_version: 2
     registry: data/governance/armsoft_source_modes_v1.json
     secret_free_profile_binding: sha256
     legacy_sql_compatibility: true
@@ -41,11 +41,13 @@ connector:
     mode_change_requires_full_reconciliation: true
     exact_profile_admission_required_for_new_profiles: true
     profile_admission_policy: connectors/a1_armsoft_mirror/profile_admission_policy.json
-    profile_admission_policy_sha256: 2543ae7d982607154ebb7c5480ec7b79612160033923ce1b3c8d4342d3c39b9f
+    profile_admission_policy_sha256: b5a12f33b619615e98ec6e4767b5be6edb4f0db9a7e21d1a74cc51ed5be7c1ec
     rolling_recent_version_window_years: 2
     legacy_online_and_hybrid_admission: false
     profile_admission_enables_production: false
-    activation_binding_status: required_downstream_gate
+    admission_binding_required_for_signed_activation: true
+    legacy_v1_signed_activation: false
+    activation_binding_status: implemented_fail_closed
   online_api_candidate:
     contract: connectors/a1_armsoft_mirror/online_contract_lock.json
     contract_sha256: 5dd3fe14fe5e2e106c575127adfff8d6eb96e079ba1ed7f338f69fa4d7e6ff6d
@@ -163,9 +165,9 @@ connector:
     matrix: [linux/amd64, linux/arm64]
     driver: FreeTDS
     status: pass_value_free_native_linux_matrix
-    lock_sha256: 79977c73445b579b0af775f8fd645a627de15cd89bacdc4b9b7626b69540ed5d
-    connector_tree_sha256: b80eac83c58f24da52cda29feb2cfcedc43f897e7eaef7e6a36d3fa5ad3181e6
-    matrix_receipt_sha256: 0b7e027d9003375866f7fb92c2375d6890be85cc69d1a321935db0f008b907cd
+    lock_sha256: eee941c2961a9b9424c8567e5e4b0b737f0eba7794279bb82e9d7207693fe7f3
+    connector_tree_sha256: cff0d83a7953d5c18f5455ebf09f698b8e35a63a2b0e71cabf8c22fb26047b7f
+    matrix_receipt_sha256: 4983d976f360b00fa457140a720334f4ea3e55ca84ff3ef7dbbca31e8bcbd9a9
     generic_value_free_matrix_evidence_present: true
     source_connection_attempted: false
     private_data_emitted: false
@@ -208,8 +210,10 @@ activation_gates:
   native_linux_runtime: required
   signed_connector_tuple: required
   armenian_russian_h2: required
+  profile_admission_request_and_receipt: required
+  source_selection_schema: 2
   scheduler_control: ed25519_profile_evidence_baseline_receipt
-  activation_receipt_schema: 2
+  activation_receipt_schema: 3
   evidence_validation: semantic_profile_bound_exact_schema
   connector_tuple_signature: ed25519_trusted_release_key
   generic_linux_matrix_accepted_for_production: false
@@ -228,6 +232,9 @@ online_activation_gates:
   full_signed_inbox_baseline: required
   native_linux_runtime: required
   owner_activation: required
+  profile_admission_request_and_receipt: required
+  source_selection_schema: 2
+  activation_receipt_schema: 2
   hybrid_independent_control: required_for_hybrid
   exact_mapping_for_production: unresolved
   source_to_a1_reconciliation_for_production: unresolved

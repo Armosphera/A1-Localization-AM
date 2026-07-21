@@ -482,6 +482,9 @@ def load_state(root: Path) -> dict[str, Any]:
     )
     _require(
         source_modes.get("selection_policy", {}).get("exact_profile_admission_required_for_new_profiles") is True
+        and source_modes.get("selection_policy", {}).get("selection_schema_version") == 2
+        and source_modes.get("selection_policy", {}).get("admission_binding_required_for_signed_activation") is True
+        and source_modes.get("selection_policy", {}).get("legacy_v1_signed_activation") is False
         and source_modes.get("global_invariants", {}).get("profile_admission_enables_production") is False,
         "Armsoft exact-profile admission can be bypassed or enable production",
     )
@@ -1333,13 +1336,13 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         (
             "Armsoft exact product/version/build admission",
             "IMPLEMENTED / CERTIFICATION CANDIDATE ONLY",
-            f"Policy `{state['profile_admission_policy']['policy_id']}` is SHA-256 locked as `{state['profile_admission_policy_sha256']}`. Exact vendor-supported releases use a rolling {state['profile_admission_policy']['rolling_recent_window_years']}-calendar-year window; older exact profiles require a customer-specific legacy exception and remain file/SQL only. The short-lived owner-only receipt cannot enable credentials, networking, scheduling, synchronization, publication, source writes, or native Odoo accounting and must be bound into later customer certification and signed activation evidence.",
+            f"Policy `{state['profile_admission_policy']['policy_id']}` is SHA-256 locked as `{state['profile_admission_policy_sha256']}`. Exact vendor-supported releases use a rolling {state['profile_admission_policy']['rolling_recent_window_years']}-calendar-year window; older exact profiles require a customer-specific legacy exception and remain file/SQL only. Source-selection schema v2 now binds the short-lived owner-only policy/request/receipt/source-identity evidence, and SQL plus online activation revalidate and sign that exact binding. Admission still cannot enable credentials, networking, synchronization, publication, source writes, or native Odoo accounting by itself; inferred and schema-v1 selections cannot activate.",
             "`connectors/a1_armsoft_mirror/profile_admission_policy.json`, `docs/runbooks/armsoft_profile_admission.md`",
         ),
         (
             "Armsoft private read-only database mirror and drill-down trace",
             "OPTIONAL DEVELOPMENT CANDIDATE",
-            f"Mode status: `{modes['database_mirror']['availability']}`; the value-free native `linux/amd64` and `linux/arm64` engineering matrix passes for the exact current connector tree. A dedicated least-privilege source principal, customer-bound native Linux and ODBC evidence, H2, reconciliation, and a signed connector tuple remain required.",
+            f"Mode status: `{modes['database_mirror']['availability']}`; the value-free native `linux/amd64` and `linux/arm64` engineering matrix passes for the exact current connector tree. Signed activation now requires the exact schema-v2 owner selection and admission pair. A dedicated least-privilege source principal, customer-bound native Linux and ODBC evidence, H2, reconciliation, and a signed connector tuple remain required.",
             "`release/armsoft_mirror_development.yml`, `docs/runbooks/armsoft_source_mirror_operations.md`",
         ),
         (
