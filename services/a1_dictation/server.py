@@ -79,11 +79,13 @@ REMOTE_STT_MODEL = os.environ.get(
     "A1_DICTATION_REMOTE_STT_MODEL", "google/chirp-3")
 REMOTE_STT_KEY_FILE = os.environ.get("A1_DICTATION_REMOTE_STT_KEY_FILE", "")
 REMOTE_STT_TIMEOUT = float(os.environ.get("A1_DICTATION_REMOTE_STT_TIMEOUT", "30"))
-# Configured eligible languages, with Armenian filtered out unconditionally.
+# Configured eligible languages. Armenian and unknown-language audio are filtered
+# out unconditionally: an "auto" clip may be Armenian, so it cannot cross the
+# privacy boundary before local language detection.
 REMOTE_LANGS = frozenset(
     token.strip()
     for token in os.environ.get("A1_DICTATION_REMOTE_LANGS", "").lower().split(",")
-    if token.strip() and token.strip() != "hy")
+    if token.strip() and token.strip() not in {"hy", "auto"})
 
 
 def load_hotwords() -> str:
@@ -119,12 +121,23 @@ def load_remote_key() -> str:
 def remote_eligible(lang: str) -> bool:
     """Whether this request may use the cloud transcriber.
 
-    Armenian is refused here in code, not only by being absent from the
-    configured set, so the boundary holds even if the routing above is later
-    refactored or the operator mislists the languages.
+    Armenian and unknown-language audio are refused here in code, not only by
+    being absent from the configured set. "auto" cannot be sent remotely because
+    it may contain Armenian speech that has not yet been identified locally.
     """
     return bool(REMOTE_STT_URL and _remote_key
-                and lang != "hy" and lang in REMOTE_LANGS)
+                and lang not in {"hy", "auto"} and lang in REMOTE_LANGS)
+
+
+def use_remote(backend: str, lang: str) -> bool:
+    """Whether to call the cloud backend for this engine choice and language.
+
+    "local" always stays on the machine; "remote"/"auto" use the cloud only
+    for an explicit eligible non-Armenian language. Unknown-language requests
+    stay local because they may contain Armenian. An unconfigured "remote" is
+    therefore not an error — it simply resolves to local.
+    """
+    return backend in ("auto", "remote") and remote_eligible(lang)
 
 
 def _multipart(audio: bytes, fields: dict) -> tuple[bytes, str]:
@@ -290,9 +303,14 @@ class Handler(BaseHTTPRequestHandler):
         audio = self.rfile.read(length)
         query = self.path.partition("?")[2]
         raw_lang = ""
+        backend = "auto"  # auto | local | remote — the caller's engine choice
         for pair in query.split("&"):
             if pair.startswith("lang="):
                 raw_lang = pair[5:].strip().lower()
+            elif pair.startswith("backend="):
+                candidate = pair[8:].strip().lower()
+                if candidate in ("auto", "local", "remote"):
+                    backend = candidate
         # Route by language. The Armenian fine-tune answers ONLY hy — it
         # transliterates foreign speech into Armenian letters instead of
         # transcribing it — so everything else, including auto, goes to the
@@ -312,10 +330,13 @@ class Handler(BaseHTTPRequestHandler):
                 decode_lang = "hy"
                 hotwords = _hotwords or None
             else:
-                # Cloud backend first when eligible; on any failure fall through
-                # to the local model, so dictation never depends on the network.
+                # The caller picks the engine: "local" forces the local Whisper,
+                # "remote" and "auto" use the cloud transcriber when eligible.
+                # Explicit Armenian never reaches here, and "auto" remains local
+                # because unidentified audio may be Armenian. An unconfigured
+                # "remote" also falls to local.
                 remote = (remote_transcribe(audio, lang)
-                          if remote_eligible(lang) else None)
+                          if use_remote(backend, lang) else None)
                 if remote is not None:
                     remote_text, remote_lang = remote
                     self._json(200, {
