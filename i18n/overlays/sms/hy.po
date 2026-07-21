@@ -1017,7 +1017,7 @@ msgid "SMS Template Reset"
 msgstr "ծՏ ձևանմուշի վերականգնում"
 
 #. module: sms
-#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
+#. A1 provenance: reference-module-exact:owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:sms.model_sms_template model:ir.ui.menu,name:sms.sms_template_menu model_terms:ir.ui.view,arch_db:sms.sms_sms_view_tree model_terms:ir.ui.view,arch_db:sms.sms_template_view_form model_terms:ir.ui.view,arch_db:sms.sms_template_view_tree
 msgid "SMS Templates"

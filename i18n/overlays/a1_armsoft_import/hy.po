@@ -9,7 +9,47 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-A1-Module: a1_armsoft_import\n"
-"X-A1-Source-POT-SHA256: 09cb3113e2a1f6642e589ef67ac59c453d2db2d63793b6ac8db9b89643a55a29\n"
+"X-A1-Source-POT-SHA256: da637c6b786aa5f9ec6acdfe02caa65ec167fdf383aafc1ccb5d16c844ebb4ed\n"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A batch cannot supersede itself."
+msgstr "Փաթեթը չի կարող փոխարինել ինքն իրեն։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A meaningful supersession reason of at least 10 characters is required."
+msgstr "Պահանջվում է փոխարինման առնվազն 10 նիշից բաղկացած բովանդակային պատճառ։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A source attachment is required for non-fixture import batches."
+msgstr "Փորձնական նմուշ չհանդիսացող ներմուծման փաթեթների համար պահանջվում է սկզբնաղբյուրի կցորդ։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A staged raw row cannot be redirected to another batch."
+msgstr "Փուլային մշակման ընդունված չմշակված տողը չի կարող վերահասցեագրվել այլ փաթեթի։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A superseding batch is required."
+msgstr "Փոխարինող փաթեթը պարտադիր է։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
@@ -82,12 +122,35 @@ msgid "Active"
 msgstr "Ակտիվ"
 
 #. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_user_id
+msgid "Administrator who approved the corrected re-import supersession."
+msgstr "Ուղղված վերաներմուծմամբ փոխարինումը հաստատած ադմինիստրատորը։"
+
+#. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
-#. A1 review-state: owner_reviewed_reference
+#. A1 review-state: automated_qa_only
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
-msgid "All lines must have debit and credit account codes before validation."
-msgstr "Վավերացումից առաջ բոլոր տողերում պետք է նշված լինեն դեբետային և կրեդիտային հաշիվների կոդերը։"
+msgid "All rows need unique identities and required account codes before validation."
+msgstr "Վավերացումից առաջ բոլոր տողերը պետք է ունենան եզակի նույնացուցիչներ և հաշիվների պարտադիր կոդերը։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "An import issue cannot reference a row from another batch."
+msgstr "Ներմուծման խնդիրը չի կարող հղում կատարել այլ փաթեթի տողի։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "An import issue code is required."
+msgstr "Ներմուծման խնդրի կոդը պարտադիր է։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
@@ -95,6 +158,62 @@ msgstr "Վավերացումից առաջ բոլոր տողերում պետք �
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__source_system__armsoft model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__source_system__armsoft
 msgid "Armenian Software / Armsoft"
 msgstr "Հայկական ծրագրեր / Armsoft"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import batch evidence cannot be deleted."
+msgstr "Armsoft-ի ներմուծման փաթեթի ապացույցը չի կարող ջնջվել։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import batch evidence cannot be duplicated."
+msgstr "Armsoft-ի ներմուծման փաթեթի ապացույցը չի կարող կրկնօրինակվել։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import issues are immutable."
+msgstr "Armsoft-ի ներմուծման խնդիրներն անփոփոխելի են։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import issues cannot be deleted."
+msgstr "Armsoft-ի ներմուծման խնդիրները չեն կարող ջնջվել։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import issues cannot be duplicated."
+msgstr "Armsoft-ի ներմուծման խնդիրները չեն կարող կրկնօրինակվել։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft source attachments are immutable."
+msgstr "Armsoft-ի սկզբնաղբյուրի կցորդներն անփոփոխելի են։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft source attachments cannot be deleted."
+msgstr "Armsoft-ի սկզբնաղբյուրի կցորդները չեն կարող ջնջվել։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
@@ -141,6 +260,14 @@ msgid "Blocking"
 msgstr "Արգելափակող"
 
 #. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Both the original and superseding batches must be imported."
+msgstr "Ե՛վ սկզբնական, և՛ փոխարինող փաթեթները պետք է ներմուծված լինեն։"
+
+#. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:reviewed-reference-global-exact
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__csv
@@ -161,6 +288,13 @@ msgstr "Չեղարկել"
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "Cannot validate an empty import batch."
 msgstr "Դատարկ ներմուծման փաթեթը հնարավոր չէ վավերացնել։"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__code
+msgid "Code"
+msgstr "Կոդ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
@@ -306,6 +440,34 @@ msgstr "Սխալներ"
 #. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_hash
+msgid "Evidence Hash"
+msgstr "Ապացույցի հեշ"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_legacy_gap
+msgid "Evidence Legacy Gap"
+msgstr "Ժառանգված ապացույցի բաց"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_sealed_at
+msgid "Evidence Sealed At"
+msgstr "Ապացույցի կնքման պահ"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__field_name
+msgid "Field Name"
+msgstr "Դաշտի անվանում"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__file_data
 msgid "File Data"
 msgstr "Ֆայլի տվյալներ"
@@ -323,6 +485,13 @@ msgstr "Ֆայլի հեշ"
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__file_name model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__file_name
 msgid "File Name"
 msgstr "Ֆայլի անվանում"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__fingerprint
+msgid "Fingerprint"
+msgstr "Թվային մատնահետք"
 
 #. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
@@ -379,6 +548,38 @@ msgstr "Նշված լինելու դեպքում որոշ հաղորդագրու
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__import_date
 msgid "Import Date"
 msgstr "Ներմուծման ամսաթիվ"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Import batch lifecycle fields are controlled by the evidence pipeline."
+msgstr "Ներմուծման փաթեթի կենսափուլի դաշտերը կառավարվում են ապացույցների մշակման հոսքով։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Import issue identity does not match its evidence batch."
+msgstr "Ներմուծման խնդրի նույնական տվյալները չեն համապատասխանում դրա ապացույցների փաթեթին։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Import issues can be created only by deterministic validation."
+msgstr "Ներմուծման խնդիրները կարող են ստեղծվել միայն դետերմինացված վավերացմամբ։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Import issues require a stable code and fingerprint."
+msgstr "Ներմուծման խնդիրների համար պահանջվում են կայուն կոդ և մատնահետք։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
@@ -480,6 +681,14 @@ msgid "Lines"
 msgstr "Տողեր"
 
 #. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Manual fixture batches require an explicit test-only source hash."
+msgstr "Ձեռքով ստեղծված փորձնական նմուշների փաթեթների համար պահանջվում է միայն փորձարկման նպատակով հստակ նշված սկզբնաղբյուրի հեշ։"
+
+#. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__source_system__manual_fixture model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__source_system__manual_fixture
@@ -552,6 +761,30 @@ msgstr "Առաքման սխալով հաղորդագրությունների ք�
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Only a draft import batch can be validated."
+msgstr "Վավերացնել կարելի է միայն ներմուծման սևագիր փաթեթը։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Only an administrator may supersede import batches."
+msgstr "Ներմուծման փաթեթները կարող է փոխարինել միայն ադմինիստրատորը։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Only draft evidence can be sealed by the import pipeline."
+msgstr "Ներմուծման մշակման հոսքը կարող է կնքել միայն սևագիր ապացույցը։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "Only validated batches can be imported into reporting ledger."
@@ -563,6 +796,20 @@ msgstr "Հաշվետվական մատյան կարելի է ներմուծել �
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__partner_code
 msgid "Partner Code"
 msgstr "Գործընկերոջ կոդ"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__partner_name
+msgid "Partner Name"
+msgstr "Գործընկերոջ անվանում"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__partner_tin
+msgid "Partner Tin"
+msgstr "Գործընկերոջ ՀՎՀՀ"
 
 #. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
@@ -586,11 +833,66 @@ msgid "Quarantined"
 msgstr "Մեկուսացված"
 
 #. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw Armsoft rows can be attached only to unsealed draft batches."
+msgstr "Armsoft-ի չմշակված տողերը կարող են կցվել միայն չկնքված սևագիր փաթեթներին։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw Armsoft rows can be created only by the controlled staging pipeline."
+msgstr "Armsoft-ի չմշակված տողերը կարող են ստեղծվել միայն վերահսկվող փուլային մշակման հոսքով։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw Armsoft source rows are immutable."
+msgstr "Armsoft-ի սկզբնաղբյուրի չմշակված տողերն անփոփոխելի են։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw Armsoft source rows cannot be deleted."
+msgstr "Armsoft-ի սկզբնաղբյուրի չմշակված տողերը չեն կարող ջնջվել։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw Armsoft source rows cannot be duplicated."
+msgstr "Armsoft-ի սկզբնաղբյուրի չմշակված տողերը չեն կարող կրկնօրինակվել։"
+
+#. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__raw_payload
 msgid "Raw Payload"
 msgstr "Չմշակված տվյալների փաթեթ"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw rows may be staged only before the batch evidence is sealed."
+msgstr "Չմշակված տողերը կարող են ընդունվել փուլային մշակման միայն մինչև փաթեթի ապացույցի կնքումը։"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__supersession_reason
+msgid "Required audit reason for replacing this batch in reporting."
+msgstr "Հաշվետվություններում այս փաթեթը փոխարինելու պարտադիր աուդիտային պատճառը։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
@@ -602,10 +904,49 @@ msgstr "Հակադարձված"
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
-#. A1 review-state: owner_reviewed_reference
+#. A1 review-state: automated_qa_only
 #: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
-msgid "Row %(row)s missing required fields: %(fields)s"
-msgstr "%(row)s տողում բացակայում են պարտադիր դաշտերը՝ %(fields)s"
+msgid "Row %(row)s has an invalid document date."
+msgstr "%(row)s տողում փաստաթղթի ամսաթիվն անվավեր է։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Row %(row)s has an invalid numeric value in %(field)s."
+msgstr "%(row)s տողի %(field)s դաշտում թվային արժեքն անվավեր է։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Row %(row)s has an invalid source-row identity."
+msgstr "%(row)s տողի սկզբնաղբյուրային նույնացուցիչն անվավեր է։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0 code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Row %(row)s is missing required field %(field)s."
+msgstr "%(row)s տողում բացակայում է %(field)s պարտադիր դաշտը։"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_hash
+msgid "SHA-256 seal over the source identity and complete normalized raw-row set."
+msgstr "SHA-256 կնիք՝ սկզբնաղբյուրի նույնական տվյալների և նորմալացված չմշակված տողերի ամբողջական հավաքակազմի նկատմամբ։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Sealed Armsoft source attachments are immutable."
+msgstr "Armsoft-ի կնքված սկզբնաղբյուրի կցորդներն անփոփոխելի են։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
@@ -643,6 +984,14 @@ msgid "Source file"
 msgstr "Աղբյուր ֆայլ"
 
 #. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Source row %(row)s is duplicated."
+msgstr "Սկզբնաղբյուրի %(row)s տողը կրկնվում է։"
+
+#. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:a1_armsoft_import.a1_armsoft_import_wizard_action model:ir.ui.menu,name:a1_armsoft_import.a1_armsoft_import_wizard_menu model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_import_wizard_form
@@ -655,6 +1004,14 @@ msgstr "Նախապատրաստել օրական մատյանի ֆայլը"
 #: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_import_wizard_form
 msgid "Stage File"
 msgstr "Նախապատրաստել ֆայլը"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Staged Armsoft batch evidence and lifecycle fields are immutable."
+msgstr "Փուլային մշակման ընդունված Armsoft փաթեթի ապացույցը և կենսափուլի դաշտերն անփոփոխելի են։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
@@ -673,9 +1030,59 @@ msgstr "Հաշիվների խիստ ստուգում"
 #. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__superseded
+msgid "Superseded"
+msgstr "Փոխարինված"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_at
+msgid "Superseded At"
+msgstr "Փոխարինման ամսաթիվ"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_id
+msgid "Superseded By"
+msgstr "Փոխարինող փաթեթ"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_user_id
+msgid "Superseded By User"
+msgstr "Փոխարինումը հաստատած օգտվող"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__supersession_reason
+msgid "Supersession Reason"
+msgstr "Փոխարինման պատճառ"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__target_field
 msgid "Target Field"
 msgstr "Նպատակային դաշտ"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The batch evidence has not been sealed."
+msgstr "Փաթեթի ապացույցը կնքված չէ։"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_id
+msgid "The corrected re-import that replaced this batch's reporting lines."
+msgstr "Ուղղված վերաներմուծումը, որը փոխարինել է այս փաթեթի հաշվետվական տողերը։"
 
 #. module: a1_armsoft_import
 #. odoo-python
@@ -692,6 +1099,133 @@ msgstr "Օրական մատյանի փաթեթը պատրաստ է հաշվետ�
 #: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
 msgid "The file contains no journal lines."
 msgstr "Ֆայլում մատյանի տողեր չկան։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The immutable source attachment is missing."
+msgstr "Անփոփոխելի սկզբնաղբյուրի կցորդը բացակայում է։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The import batch cannot move from %(source)s to %(target)s."
+msgstr "Ներմուծման փաթեթը չի կարող %(source)s վիճակից անցնել %(target)s վիճակի։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The sealed batch evidence no longer matches its source rows."
+msgstr "Փաթեթի կնքված ապացույցն այլևս չի համապատասխանում իր սկզբնաղբյուրային տողերին։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The source attachment is empty."
+msgstr "Սկզբնաղբյուրի կցորդը դատարկ է։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The source attachment is not valid base64 data."
+msgstr "Սկզբնաղբյուրի կցորդը վավեր base64 տվյալ չէ։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "The source file could not be parsed as the selected journal format: %(error)s"
+msgstr "Չհաջողվեց սկզբնաղբյուրի ֆայլը վերլուծել որպես մատյանի ընտրված ձևաչափ՝ %(error)s"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "The source file was retained but contains rows requiring correction at source."
+msgstr "Սկզբնաղբյուրի ֆայլը պահպանվել է, սակայն պարունակում է սկզբնաղբյուր համակարգում ուղղում պահանջող տողեր։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The stored source attachment is not valid base64 data."
+msgstr "Պահպանված սկզբնաղբյուրի կցորդը վավեր base64 տվյալ չէ։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The stored source attachment no longer matches its immutable hash."
+msgstr "Պահպանված սկզբնաղբյուրի կցորդն այլևս չի համապատասխանում իր անփոփոխելի հեշին։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch belongs to another company."
+msgstr "Փոխարինող փաթեթը պատկանում է այլ կազմակերպության։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch has a different source system."
+msgstr "Փոխարինող փաթեթն ունի այլ սկզբնաղբյուր համակարգ։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch must cover the same accounting date and period."
+msgstr "Փոխարինող փաթեթը պետք է ընդգրկի նույն հաշվապահական ամսաթիվը և ժամանակաշրջանը։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch must have a distinct source-file hash."
+msgstr "Փոխարինող փաթեթը պետք է ունենա սկզբնաղբյուր ֆայլի տարբերվող հեշ։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The supersession reason must not exceed 1000 characters."
+msgstr "Փոխարինման պատճառը չպետք է գերազանցի 1000 նիշը։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The supplied source-file hash does not match the attachment."
+msgstr "Տրամադրված սկզբնաղբյուր ֆայլի հեշը չի համապատասխանում կցորդին։"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.constraint,message:a1_armsoft_import.constraint_a1_armsoft_import_error_fingerprint_unique
+msgid "This deterministic import issue is already recorded."
+msgstr "Ներմուծման այս դետերմինացված խնդիրն արդեն գրանցված է։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
@@ -711,10 +1245,33 @@ msgstr "Այս հեշով ֆայլն արդեն նախապատրաստվել կ�
 #. module: a1_armsoft_import
 #. odoo-python
 #. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "This upgraded legacy batch is missing its original source attachment and cannot be promoted."
+msgstr "Թարմացված այս ժառանգված փաթեթի սկզբնական սկզբնաղբյուրի կցորդը բացակայում է, ուստի փաթեթը չի կարող առաջ մղվել։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Unexpected fields were supplied to the controlled batch transition."
+msgstr "Փաթեթի վերահսկվող անցման համար տրամադրվել են չնախատեսված դաշտեր։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
 msgid "Unsupported import format: %(format)s"
 msgstr "Ներմուծման չաջակցվող ձևաչափ՝ %(format)s"
+
+#. module: a1_armsoft_import
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
+#. A1 review-state: automated_qa_only
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_legacy_gap
+msgid "Upgrade-only marker for historical batches that did not retain their source attachment."
+msgstr "Միայն թարմացման ժամանակ կիրառվող նշիչ՝ սկզբնաղբյուրի կցորդը չպահպանած պատմական փաթեթների համար։"
 
 #. module: a1_armsoft_import
 #. A1 provenance: reference-module-exact:current-a1-module-catalog

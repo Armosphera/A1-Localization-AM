@@ -16,6 +16,37 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A batch cannot supersede itself."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid ""
+"A meaningful supersession reason of at least 10 characters is required."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A source attachment is required for non-fixture import batches."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A staged raw row cannot be redirected to another batch."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A superseding batch is required."
+msgstr ""
+
+#. module: a1_armsoft_import
 #: model:ir.model,name:a1_armsoft_import.model_a1_armsoft_import_batch
 msgid "A1 Armsoft Daily Journal Import Batch"
 msgstr ""
@@ -67,15 +98,76 @@ msgid "Active"
 msgstr ""
 
 #. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_user_id
+msgid "Administrator who approved the corrected re-import supersession."
+msgstr ""
+
+#. module: a1_armsoft_import
 #. odoo-python
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
-msgid "All lines must have debit and credit account codes before validation."
+msgid ""
+"All rows need unique identities and required account codes before "
+"validation."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "An import issue cannot reference a row from another batch."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "An import issue code is required."
 msgstr ""
 
 #. module: a1_armsoft_import
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__source_system__armsoft
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__source_system__armsoft
 msgid "Armenian Software / Armsoft"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import batch evidence cannot be deleted."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import batch evidence cannot be duplicated."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import issues are immutable."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import issues cannot be deleted."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft import issues cannot be duplicated."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft source attachments are immutable."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Armsoft source attachments cannot be deleted."
 msgstr ""
 
 #. module: a1_armsoft_import
@@ -112,6 +204,12 @@ msgid "Blocking"
 msgstr ""
 
 #. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Both the original and superseding batches must be imported."
+msgstr ""
+
+#. module: a1_armsoft_import
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__csv
 msgid "CSV"
 msgstr ""
@@ -125,6 +223,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "Cannot validate an empty import batch."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__code
+msgid "Code"
 msgstr ""
 
 #. module: a1_armsoft_import
@@ -244,6 +347,26 @@ msgid "Errors"
 msgstr ""
 
 #. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_hash
+msgid "Evidence Hash"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_legacy_gap
+msgid "Evidence Legacy Gap"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_sealed_at
+msgid "Evidence Sealed At"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__field_name
+msgid "Field Name"
+msgstr ""
+
+#. module: a1_armsoft_import
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__file_data
 msgid "File Data"
 msgstr ""
@@ -257,6 +380,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__file_name
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_wizard__file_name
 msgid "File Name"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_error__fingerprint
+msgid "Fingerprint"
 msgstr ""
 
 #. module: a1_armsoft_import
@@ -301,6 +429,30 @@ msgstr ""
 #. module: a1_armsoft_import
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__import_date
 msgid "Import Date"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Import batch lifecycle fields are controlled by the evidence pipeline."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Import issue identity does not match its evidence batch."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Import issues can be created only by deterministic validation."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Import issues require a stable code and fingerprint."
 msgstr ""
 
 #. module: a1_armsoft_import
@@ -385,6 +537,12 @@ msgid "Lines"
 msgstr ""
 
 #. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Manual fixture batches require an explicit test-only source hash."
+msgstr ""
+
+#. module: a1_armsoft_import
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__source_system__manual_fixture
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__source_system__manual_fixture
 msgid "Manual test fixture"
@@ -438,12 +596,40 @@ msgstr ""
 #. module: a1_armsoft_import
 #. odoo-python
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Only a draft import batch can be validated."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Only an administrator may supersede import batches."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Only draft evidence can be sealed by the import pipeline."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "Only validated batches can be imported into reporting ledger."
 msgstr ""
 
 #. module: a1_armsoft_import
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__partner_code
 msgid "Partner Code"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__partner_name
+msgid "Partner Name"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__partner_tin
+msgid "Partner Tin"
 msgstr ""
 
 #. module: a1_armsoft_import
@@ -463,8 +649,50 @@ msgid "Quarantined"
 msgstr ""
 
 #. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw Armsoft rows can be attached only to unsealed draft batches."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid ""
+"Raw Armsoft rows can be created only by the controlled staging pipeline."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw Armsoft source rows are immutable."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw Armsoft source rows cannot be deleted."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw Armsoft source rows cannot be duplicated."
+msgstr ""
+
+#. module: a1_armsoft_import
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_line_raw__raw_payload
 msgid "Raw Payload"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Raw rows may be staged only before the batch evidence is sealed."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__supersession_reason
+msgid "Required audit reason for replacing this batch in reporting."
 msgstr ""
 
 #. module: a1_armsoft_import
@@ -475,7 +703,38 @@ msgstr ""
 #. module: a1_armsoft_import
 #. odoo-python
 #: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
-msgid "Row %(row)s missing required fields: %(fields)s"
+msgid "Row %(row)s has an invalid document date."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Row %(row)s has an invalid numeric value in %(field)s."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Row %(row)s has an invalid source-row identity."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid "Row %(row)s is missing required field %(field)s."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_hash
+msgid ""
+"SHA-256 seal over the source identity and complete normalized raw-row set."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Sealed Armsoft source attachments are immutable."
 msgstr ""
 
 #. module: a1_armsoft_import
@@ -505,6 +764,12 @@ msgid "Source file"
 msgstr ""
 
 #. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Source row %(row)s is duplicated."
+msgstr ""
+
+#. module: a1_armsoft_import
 #: model:ir.actions.act_window,name:a1_armsoft_import.a1_armsoft_import_wizard_action
 #: model:ir.ui.menu,name:a1_armsoft_import.a1_armsoft_import_wizard_menu
 #: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_import_wizard_form
@@ -514,6 +779,12 @@ msgstr ""
 #. module: a1_armsoft_import
 #: model_terms:ir.ui.view,arch_db:a1_armsoft_import.a1_armsoft_import_wizard_form
 msgid "Stage File"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Staged Armsoft batch evidence and lifecycle fields are immutable."
 msgstr ""
 
 #. module: a1_armsoft_import
@@ -527,8 +798,44 @@ msgid "Strict Accounts"
 msgstr ""
 
 #. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__superseded
+msgid "Superseded"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_at
+msgid "Superseded At"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_id
+msgid "Superseded By"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_user_id
+msgid "Superseded By User"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__supersession_reason
+msgid "Supersession Reason"
+msgstr ""
+
+#. module: a1_armsoft_import
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_mapping__target_field
 msgid "Target Field"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The batch evidence has not been sealed."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_id
+msgid "The corrected re-import that replaced this batch's reporting lines."
 msgstr ""
 
 #. module: a1_armsoft_import
@@ -544,6 +851,105 @@ msgid "The file contains no journal lines."
 msgstr ""
 
 #. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The immutable source attachment is missing."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The import batch cannot move from %(source)s to %(target)s."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The sealed batch evidence no longer matches its source rows."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The source attachment is empty."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The source attachment is not valid base64 data."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid ""
+"The source file could not be parsed as the selected journal format: "
+"%(error)s"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
+msgid ""
+"The source file was retained but contains rows requiring correction at "
+"source."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The stored source attachment is not valid base64 data."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The stored source attachment no longer matches its immutable hash."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch belongs to another company."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch has a different source system."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch must cover the same accounting date and period."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch must have a distinct source-file hash."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The supersession reason must not exceed 1000 characters."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The supplied source-file hash does not match the attachment."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.constraint,message:a1_armsoft_import.constraint_a1_armsoft_import_error_fingerprint_unique
+msgid "This deterministic import issue is already recorded."
+msgstr ""
+
+#. module: a1_armsoft_import
 #: model:ir.model.constraint,message:a1_armsoft_import.constraint_a1_armsoft_import_batch_file_hash_unique
 msgid "This file has already been imported or staged."
 msgstr ""
@@ -556,8 +962,29 @@ msgstr ""
 
 #. module: a1_armsoft_import
 #. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid ""
+"This upgraded legacy batch is missing its original source attachment and "
+"cannot be promoted."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Unexpected fields were supplied to the controlled batch transition."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
 #: code:addons/a1_armsoft_import/wizards/import_wizard.py:0
 msgid "Unsupported import format: %(format)s"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_legacy_gap
+msgid ""
+"Upgrade-only marker for historical batches that did not retain their source "
+"attachment."
 msgstr ""
 
 #. module: a1_armsoft_import

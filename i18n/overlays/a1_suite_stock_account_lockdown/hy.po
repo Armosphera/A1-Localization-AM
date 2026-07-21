@@ -12,34 +12,34 @@ msgstr ""
 "X-A1-Source-POT-SHA256: ea63e0f6457bdeb596034cbea0a45fec9bba57b5f64e0446638b2bab74b705f9\n"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: owner_reviewed_reference
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
 #: model:ir.model,name:a1_suite_stock_account_lockdown.model_a1_stock_lockdown_receipt
 msgid "A1 Stock Lockdown Installation Receipt"
-msgstr "A1 Stock Lockdown Installation Receipt"
+msgstr "A1 պահեստային հաշվառման արգելափակման տեղադրման անդորրագիր"
 
 #. module: a1_suite_stock_account_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: owner_reviewed_reference
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
 #: code:addons/a1_suite_stock_account_lockdown/hooks.py:0
 msgid "A1 Suite cannot enable the warehouse bridge because native-valued stock moves already exist."
-msgstr "A1 Suite cannot enable the warehouse bridge because native-valued stock moves already exist."
+msgstr "A1 Suite-ը չի կարող միացնել պահեստային կապակցիչը, քանի որ արդեն կան Odoo-ում գնահատված պահեստային շարժեր։"
 
 #. module: a1_suite_stock_account_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: owner_reviewed_reference
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
 #: code:addons/a1_suite_stock_account_lockdown/hooks.py:0
 msgid "A1 Suite cannot enable the warehouse bridge because pre-existing native stock valuation evidence was found. Review and remove the bridge outside the production database."
-msgstr "A1 Suite cannot enable the warehouse bridge because pre-existing native stock valuation evidence was found. Review and remove the bridge outside the production database."
+msgstr "A1 Suite-ը չի կարող միացնել պահեստային կապակցիչը, քանի որ հայտնաբերվել են Odoo-ի պահեստային գնահատման նախկին տվյալներ։ Ստուգեք և հեռացրեք կապակցիչը արտադրական տվյալների բազայից դուրս։"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: owner_reviewed_reference
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
 #: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__bootstrap_rows_sha256
 msgid "Bootstrap Rows SHA-256"
-msgstr "Bootstrap Rows SHA-256"
+msgstr "Սկզբնական տողերի SHA-256"
 
 #. module: a1_suite_stock_account_lockdown
 #. A1 provenance: reference-module-exact:rc1-exact-reference
@@ -70,11 +70,11 @@ msgid "ID"
 msgstr "Նույնացուցիչ"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: owner_reviewed_reference
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
 #: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__installed_at
 msgid "Installed At"
-msgstr "Installed At"
+msgstr "Տեղադրման ամսաթիվը"
 
 #. module: a1_suite_stock_account_lockdown
 #. A1 provenance: reference-module-exact:rc1-exact-reference
@@ -91,31 +91,31 @@ msgid "Last Updated on"
 msgstr "Վերջին թարմացման ամսաթիվ"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: owner_reviewed_reference
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
 #: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__source_module_version
 msgid "Odoo Stock Accounting Version"
-msgstr "Odoo Ստոկի հաշվապահական տարբերակ"
+msgstr "Odoo-ի պահեստային հաշվառման տարբերակը"
 
 #. module: a1_suite_stock_account_lockdown
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: owner_reviewed_reference
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
 #: model:ir.model.fields,field_description:a1_suite_stock_account_lockdown.field_a1_stock_lockdown_receipt__bootstrap_row_count
 msgid "Removed Bootstrap Rows"
-msgstr "Հեռացված Bootstrap տողեր"
+msgstr "Հեռացված սկզբնական տողերը"
 
 #. module: a1_suite_stock_account_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: owner_reviewed_reference
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
 #: code:addons/a1_suite_stock_account_lockdown/models/receipt.py:0
 msgid "Stock lockdown receipts are immutable."
-msgstr "Ստոկի կասեցման ընդունումները անփոփոխ են:"
+msgstr "Պահեստային հաշվառման արգելափակման անդորրագրերն անփոփոխելի են։"
 
 #. module: a1_suite_stock_account_lockdown
 #. odoo-python
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft
-#. A1 review-state: owner_reviewed_reference
+#. A1 provenance: current-a1-module-catalog
+#. A1 review-state: automated_qa_only
 #: code:addons/a1_suite_stock_account_lockdown/models/receipt.py:0
 msgid "Stock lockdown receipts are system-generated."
-msgstr "Ստոկի կասեցման ընդունումները համակարգային են:"
+msgstr "Պահեստային հաշվառման արգելափակման անդորրագրերը ստեղծվում են համակարգի կողմից։"

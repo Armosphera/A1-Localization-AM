@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Sealed the complete Armsoft file-import evidence boundary. Source attachments,
+  normalized raw rows, deterministic validation issues, source identity, and
+  lifecycle fields are now ORM-immutable even under `sudo`; an unforgeable
+  in-process capability limits assembly to the staging pipeline. A canonical
+  SHA-256 seal is verified before validation, reporting-ledger projection, or
+  supersession. Malformed rows and parse failures are retained and quarantined
+  with stable issue fingerprints instead of being discarded. The versioned
+  upgrade binds historical evidence and explicitly blocks promotion of legacy
+  batches whose original attachment is unavailable.
 - Added fail-closed supersession for corrected Armsoft reporting batches.
   Corrections may add, change, or remove source lines, but must match the exact
   company/source/date/period cycle and already have a complete reconciled

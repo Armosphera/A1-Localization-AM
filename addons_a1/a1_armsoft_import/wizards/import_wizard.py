@@ -6,25 +6,48 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from datetime import date, datetime
+from zipfile import BadZipFile
 
 from odoo import fields, models
 from odoo.exceptions import UserError
-
 
 _CANONICAL_ALIASES = {
     "source_row_no": ["source_row_no", "row_no", "row", "line", "line_no", "տող"],
     "journal_code": ["journal_code", "journal", "journalcode", "մատյան"],
     "document_no": ["document_no", "doc_no", "document", "document_number", "փաստաթուղթ"],
     "document_date": ["document_date", "doc_date", "date", "operation_date", "ամսաթիվ"],
-    "account_debit": ["account_debit", "debit_account", "debet_account", "dt_account", "debit", "debitaccount", "դեբետ"],
+    "account_debit": [
+        "account_debit",
+        "debit_account",
+        "debet_account",
+        "dt_account",
+        "debit",
+        "debitaccount",
+        "դեբետ",
+    ],
     "account_credit": ["account_credit", "credit_account", "kt_account", "credit", "creditaccount", "կրեդիտ"],
-    "debit_amount": ["debit_amount", "amount_debit", "debit_value", "dt_amount", "debit_sum", "debitamount", "դեբետ_գումար"],
-    "credit_amount": ["credit_amount", "amount_credit", "credit_value", "kt_amount", "credit_sum", "creditamount", "կրեդիտ_գումար"],
+    "debit_amount": [
+        "debit_amount",
+        "amount_debit",
+        "debit_value",
+        "dt_amount",
+        "debit_sum",
+        "debitamount",
+        "դեբետ_գումար",
+    ],
+    "credit_amount": [
+        "credit_amount",
+        "amount_credit",
+        "credit_value",
+        "kt_amount",
+        "credit_sum",
+        "creditamount",
+        "կրեդիտ_գումար",
+    ],
     "currency": ["currency", "currency_code", "ccy", "արժույթ"],
     "fx_rate": ["fx_rate", "rate", "exchange_rate", "փոխարժեք"],
     "partner_code": ["partner_code", "partner", "counterparty", "գործընկեր"],
-    "partner_name": ["partner_name", "partner_title", "counterparty_name",
-                     "գործընկերոջ_անուն", "անվանում"],
+    "partner_name": ["partner_name", "partner_title", "counterparty_name", "գործընկերոջ_անուն", "անվանում"],
     "partner_tin": ["partner_tin", "tin", "tax_id", "vat", "հվհհ"],
     "cost_center": ["cost_center", "costcenter", "ծախսակենտրոն"],
     "department": ["department", "dept", "բաժին"],
@@ -43,20 +66,28 @@ class A1ArmsoftImportWizard(models.TransientModel):
     _name = "a1.armsoft.import.wizard"
     _description = "A1 Daily Journal File Import Wizard"
 
-    source_system = fields.Selection([
-        ("armsoft", "Armenian Software / Armsoft"),
-        ("legacy_erp", "Legacy ERP/CRM"),
-        ("manual_fixture", "Manual test fixture"),
-    ], required=True, default="armsoft")
+    source_system = fields.Selection(
+        [
+            ("armsoft", "Armenian Software / Armsoft"),
+            ("legacy_erp", "Legacy ERP/CRM"),
+            ("manual_fixture", "Manual test fixture"),
+        ],
+        required=True,
+        default="armsoft",
+    )
     company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company)
     accounting_date = fields.Date(required=True, default=fields.Date.context_today)
     period = fields.Char(required=True)
-    input_format = fields.Selection([
-        ("auto", "Auto-detect"),
-        ("csv", "CSV"),
-        ("xml", "XML"),
-        ("xlsx", "XLSX"),
-    ], required=True, default="auto")
+    input_format = fields.Selection(
+        [
+            ("auto", "Auto-detect"),
+            ("csv", "CSV"),
+            ("xml", "XML"),
+            ("xlsx", "XLSX"),
+        ],
+        required=True,
+        default="auto",
+    )
     file_name = fields.Char(required=True)
     file_data = fields.Binary(required=True)
     strict_accounts = fields.Boolean(default=True)
@@ -72,57 +103,138 @@ class A1ArmsoftImportWizard(models.TransientModel):
         existing = self.env["a1.armsoft.import.batch"].search([("file_hash", "=", file_hash)], limit=1)
         if existing:
             raise UserError(self.env._("This file hash has already been staged/imported."))
-        rows = list(self._iter_rows(raw))
+        batch = self.env["a1.armsoft.import.batch"].create(
+            {
+                "source_system": self.source_system,
+                "company_id": self.company_id.id,
+                "file_name": self.file_name,
+                "file_data": self.file_data,
+                "file_hash": file_hash,
+                "accounting_date": self.accounting_date,
+                "period": self.period,
+            }
+        )
+        try:
+            rows = list(self._iter_rows(raw))
+        except (BadZipFile, ET.ParseError, UnicodeDecodeError, UserError, ValueError) as exc:
+            message = self.env._(
+                "The source file could not be parsed as the selected journal format: %(error)s",
+                error=type(exc).__name__,
+            )
+            batch._seal_evidence()
+            batch._quarantine("source_parse_error", message)
+            return self._batch_action(batch)
         if not rows:
-            raise UserError(self.env._("The file contains no journal lines."))
-        batch = self.env["a1.armsoft.import.batch"].create({
-            "source_system": self.source_system,
-            "company_id": self.company_id.id,
-            "file_name": self.file_name,
-            "file_data": self.file_data,
-            "file_hash": file_hash,
-            "accounting_date": self.accounting_date,
-            "period": self.period,
-            "imported_by": self.env.user.id,
-        })
+            batch._seal_evidence()
+            batch._quarantine("empty_source_file", self.env._("The file contains no journal lines."))
+            return self._batch_action(batch)
+
         line_values = []
-        errors = []
+        issue_specs = []
         for index, row in enumerate(rows, start=1):
             normalized = self._canonical_row(row)
-            missing = sorted(_REQUIRED - set(normalized))
-            if missing:
-                errors.append(self.env._(
-                    "Row %(row)s missing required fields: %(fields)s",
-                    row=index,
-                    fields=", ".join(missing),
-                ))
-                continue
-            line_values.append({
-                "batch_id": batch.id,
-                "source_row_no": int((normalized.get("source_row_no") or index)),
-                "journal_code": normalized.get("journal_code") or "",
-                "document_no": normalized.get("document_no") or "",
-                "document_date": self._parse_date(normalized.get("document_date")) or self.accounting_date,
-                "account_debit": self._normalize_account(normalized.get("account_debit")),
-                "account_credit": self._normalize_account(normalized.get("account_credit")),
-                "debit_amount": self._parse_amount(normalized.get("debit_amount")),
-                "credit_amount": self._parse_amount(normalized.get("credit_amount")),
-                "fx_rate": self._parse_amount(normalized.get("fx_rate") or "1"),
-                "partner_code": normalized.get("partner_code") or "",
-                "partner_name": normalized.get("partner_name") or "",
-                "partner_tin": normalized.get("partner_tin") or "",
-                "cost_center": normalized.get("cost_center") or "",
-                "department": normalized.get("department") or "",
-                "project": normalized.get("project") or "",
-                "memo": normalized.get("memo") or "",
-                "raw_payload": json.dumps(row, ensure_ascii=False, sort_keys=True, default=str),
-            })
-        if errors:
-            batch.status = "quarantined"
-            for message in errors:
-                self.env["a1.armsoft.import.error"].create({"batch_id": batch.id, "severity": "blocking", "message": message})
-        else:
-            self.env["a1.armsoft.import.line.raw"].create(line_values)
+            missing = sorted(field for field in _REQUIRED if not normalized.get(field))
+            for field_name in missing:
+                issue_specs.append(
+                    {
+                        "line_index": index - 1,
+                        "code": "missing_required_field",
+                        "field_name": field_name,
+                        "message": self.env._(
+                            "Row %(row)s is missing required field %(field)s.",
+                            row=index,
+                            field=field_name,
+                        ),
+                    }
+                )
+
+            source_row_no = index
+            try:
+                source_row_no = int(normalized.get("source_row_no") or index)
+            except (TypeError, ValueError):
+                issue_specs.append(
+                    {
+                        "line_index": index - 1,
+                        "code": "invalid_source_row",
+                        "field_name": "source_row_no",
+                        "message": self.env._("Row %(row)s has an invalid source-row identity.", row=index),
+                    }
+                )
+
+            document_date = self.accounting_date
+            try:
+                document_date = self._parse_date(normalized.get("document_date")) or self.accounting_date
+            except UserError:
+                issue_specs.append(
+                    {
+                        "line_index": index - 1,
+                        "code": "invalid_document_date",
+                        "field_name": "document_date",
+                        "message": self.env._("Row %(row)s has an invalid document date.", row=index),
+                    }
+                )
+
+            amounts = {}
+            for field_name, default in (
+                ("debit_amount", "0"),
+                ("credit_amount", "0"),
+                ("fx_rate", "1"),
+            ):
+                try:
+                    amounts[field_name] = self._parse_amount(normalized.get(field_name) or default)
+                except (TypeError, ValueError):
+                    amounts[field_name] = 1.0 if field_name == "fx_rate" else 0.0
+                    issue_specs.append(
+                        {
+                            "line_index": index - 1,
+                            "code": "invalid_amount",
+                            "field_name": field_name,
+                            "message": self.env._(
+                                "Row %(row)s has an invalid numeric value in %(field)s.",
+                                row=index,
+                                field=field_name,
+                            ),
+                        }
+                    )
+
+            line_values.append(
+                {
+                    "source_row_no": source_row_no,
+                    "journal_code": normalized.get("journal_code") or "",
+                    "document_no": normalized.get("document_no") or "",
+                    "document_date": document_date,
+                    "account_debit": self._normalize_account(normalized.get("account_debit")),
+                    "account_credit": self._normalize_account(normalized.get("account_credit")),
+                    "debit_amount": amounts["debit_amount"],
+                    "credit_amount": amounts["credit_amount"],
+                    "fx_rate": amounts["fx_rate"],
+                    "partner_code": normalized.get("partner_code") or "",
+                    "partner_name": normalized.get("partner_name") or "",
+                    "partner_tin": normalized.get("partner_tin") or "",
+                    "cost_center": normalized.get("cost_center") or "",
+                    "department": normalized.get("department") or "",
+                    "project": normalized.get("project") or "",
+                    "memo": normalized.get("memo") or "",
+                    "raw_payload": json.dumps(row, ensure_ascii=False, sort_keys=True, default=str),
+                }
+            )
+        lines = batch._stage_raw_lines(line_values)
+        batch._seal_evidence()
+        for issue in issue_specs:
+            batch._record_issue(
+                issue["code"],
+                issue["message"],
+                line=lines[issue["line_index"]],
+                field_name=issue["field_name"],
+            )
+        if issue_specs:
+            batch._transition_to_quarantine_notification(
+                self.env._("The source file was retained but contains rows requiring correction at source.")
+            )
+        return self._batch_action(batch)
+
+    @staticmethod
+    def _batch_action(batch):
         return {
             "type": "ir.actions.act_window",
             "res_model": "a1.armsoft.import.batch",
@@ -162,16 +274,16 @@ class A1ArmsoftImportWizard(models.TransientModel):
                     child_count += 1
                     tag = child.tag.split("}", 1)[-1] if "}" in child.tag else child.tag
                     row[tag] = child.text or ""
-                if child_count and _REQUIRED.issubset(set(self._canonical_row(row))):
+                if child_count and self._canonical_row(row):
                     yield row
             return
         if fmt == "xlsx":
             try:
                 from openpyxl import load_workbook  # type: ignore
             except Exception as exc:
-                raise UserError(self.env._(
-                    "XLSX import requires the optional Python dependency openpyxl on the Odoo server."
-                )) from exc
+                raise UserError(
+                    self.env._("XLSX import requires the optional Python dependency openpyxl on the Odoo server.")
+                ) from exc
             workbook = load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
             sheet = workbook[workbook.sheetnames[0]]
             rows = sheet.iter_rows(values_only=True)
@@ -182,7 +294,11 @@ class A1ArmsoftImportWizard(models.TransientModel):
             for values in rows:
                 if not values or not any(value not in (None, "") for value in values):
                     continue
-                yield {headers[index]: value for index, value in enumerate(values) if index < len(headers) and headers[index]}
+                yield {
+                    headers[index]: value
+                    for index, value in enumerate(values)
+                    if index < len(headers) and headers[index]
+                }
             return
         raise UserError(self.env._("Unsupported import format: %(format)s", format=fmt))
 

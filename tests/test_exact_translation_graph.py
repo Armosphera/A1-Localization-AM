@@ -515,6 +515,39 @@ def test_changed_a1_translation_does_not_inherit_owner_review(tmp_path):
     )
 
 
+def test_a1_module_catalog_wins_when_database_export_loses_shared_label(tmp_path):
+    root = tmp_path / "repo"
+    _manifest(root, "addons_a1", "a1_mod")
+    module_catalog = root / "addons_a1/a1_mod/i18n/hy.po"
+    module_catalog.parent.mkdir(parents=True)
+    module_catalog.write_bytes(_catalog("Partner Name", "Գործընկերոջ անվանում"))
+    matrix = root / "data/governance/odoo_install_matrix_v0.8.json"
+    matrix.parent.mkdir(parents=True)
+    matrix.write_text('{"install_order": ["a1_mod"]}\n', encoding="utf-8")
+    modules = root / "installed.txt"
+    modules.write_text("a1_mod\n", encoding="utf-8")
+    pot_archive = root / "pot.tgz"
+    native_archive = root / "native.tgz"
+    _archive(pot_archive, {"a1_mod/i18n/a1_mod.pot": _catalog("Partner Name")})
+    _archive(native_archive, {"a1_mod/i18n/hy_AM.po": _catalog("Partner Name")})
+
+    inventory = build(
+        argparse.Namespace(
+            root=root,
+            modules=modules,
+            pot_archive=pot_archive,
+            native_archive=native_archive,
+            odoo_image_id="sha256:test",
+            reference_root=None,
+        )
+    )
+
+    overlay = (root / "i18n/overlays/a1_mod/hy.po").read_text(encoding="utf-8")
+    assert inventory["totals"]["missing"] == 0
+    assert 'msgstr "Գործընկերոջ անվանում"' in overlay
+    assert "#. A1 provenance: current-a1-module-catalog" in overlay
+
+
 def test_conflicting_global_reference_is_not_silently_selected(tmp_path):
     root = tmp_path / "repo"
     matrix = root / "data/governance/odoo_install_matrix_v0.8.json"

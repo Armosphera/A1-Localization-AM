@@ -36,6 +36,15 @@ msgid "Amount Debit"
 msgstr "Դեբետային գումար"
 
 #. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,help:a1_finance_reporting_readonly.field_a1_finance_ledger_line__reporting_enabled
+msgid ""
+"Cleared when the source batch is superseded by a corrected re-import. The "
+"line is retained as evidence but must be excluded from every report, "
+"aggregate, and balance. Consumers that query this model directly (without "
+"joining the batch status) must filter on this flag."
+msgstr "Մաքրվում է, երբ սկզբնաղբյուրի փաթեթը փոխարինվում է ուղղված վերաներմուծմամբ։ Տողը պահպանվում է որպես ապացույց, սակայն պետք է բացառվի բոլոր հաշվետվություններից, հանրագումարներից և մնացորդներից։ Այս մոդելն անմիջապես հարցում կատարող սպառողները (առանց փաթեթի կարգավիճակին միանալու) պետք է զտեն ըստ այս դրոշակի։"
+
+#. module: a1_finance_reporting_readonly
 #: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__company_id
 msgid "Company"
 msgstr "Ընկերություն"
@@ -111,9 +120,31 @@ msgid "Official Coa Account"
 msgstr "Պաշտոնական հաշվային պլանի հաշիվ"
 
 #. module: a1_finance_reporting_readonly
+#. odoo-python
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "Only an administrator may withdraw superseded reporting rows."
+msgstr "Փոխարինված հաշվետվական տողերը կարող է դուրս բերել միայն ադմինիստրատորը։"
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "Only an imported batch can be withdrawn from reporting."
+msgstr "Հաշվետվություններից կարող է դուրս բերվել միայն ներմուծված փաթեթը։"
+
+#. module: a1_finance_reporting_readonly
 #: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__partner_code
 msgid "Partner Code"
 msgstr "Գործընկերոջ կոդ"
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__partner_name
+msgid "Partner Name"
+msgstr "Գործընկերոջ անվանում"
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__partner_tin
+msgid "Partner Tin"
+msgstr "Գործընկերոջ ՀՎՀՀ"
 
 #. module: a1_finance_reporting_readonly
 #: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__project
@@ -132,43 +163,14 @@ msgid "Reporting Account Code"
 msgstr "Հաշվետվական հաշվի կոդ"
 
 #. module: a1_finance_reporting_readonly
-#: model:ir.ui.menu,name:a1_finance_reporting_readonly.a1_finance_ledger_menu
-msgid "Reporting Ledger"
-msgstr "Հաշվետվական մատյան"
-
-#. module: a1_finance_reporting_readonly
-#. odoo-python
-#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
-msgid "Only an administrator may withdraw superseded reporting rows."
-msgstr "Փոխարինված հաշվետվական տողերը կարող է դուրս բերել միայն ադմինիստրատորը։"
-
-#. module: a1_finance_reporting_readonly
-#. odoo-python
-#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
-msgid "Only an imported batch can be withdrawn from reporting."
-msgstr "Հաշվետվություններից կարող է դուրս բերվել միայն ներմուծված փաթեթը։"
-
-#. module: a1_finance_reporting_readonly
 #: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__reporting_enabled
 msgid "Reporting Enabled"
 msgstr "Ներառված է հաշվետվություններում"
 
 #. module: a1_finance_reporting_readonly
-#: model:ir.model.fields,help:a1_finance_reporting_readonly.field_a1_finance_ledger_line__reporting_enabled
-msgid "Cleared when the source batch is superseded by a corrected re-import. The line is retained as evidence but must be excluded from every report, aggregate, and balance. Consumers that query this model directly (without joining the batch status) must filter on this flag."
-msgstr "Մաքրվում է, երբ սկզբնաղբյուրի փաթեթը փոխարինվում է ուղղված վերաներմուծմամբ։ Տողը պահպանվում է որպես ապացույց, սակայն պետք է բացառվի բոլոր հաշվետվություններից, հանրագումարներից և մնացորդներից։ Այս մոդելն անմիջապես հարցում կատարող սպառողները (առանց փաթեթի կարգավիճակին միանալու) պետք է զտեն ըստ այս դրոշակի։"
-
-#. module: a1_finance_reporting_readonly
-#. odoo-python
-#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
-msgid "The batch reporting projection has already been withdrawn."
-msgstr "Փաթեթի հաշվետվական արտապատկերումն արդեն դուրս է բերվել հաշվետվություններից։"
-
-#. module: a1_finance_reporting_readonly
-#. odoo-python
-#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
-msgid "The batch reporting projection is incomplete or does not match its immutable source lines."
-msgstr "Փաթեթի հաշվետվական արտապատկերումն ամբողջական չէ կամ չի համապատասխանում դրա անփոփոխելի սկզբնաղբյուր տողերին։"
+#: model:ir.ui.menu,name:a1_finance_reporting_readonly.a1_finance_ledger_menu
+msgid "Reporting Ledger"
+msgstr "Հաշվետվական մատյան"
 
 #. module: a1_finance_reporting_readonly
 #. odoo-python
@@ -201,6 +203,20 @@ msgstr "Աղբյուր փաթեթ"
 #: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__source_line_id
 msgid "Source Line"
 msgstr "Աղբյուր տող"
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "The batch reporting projection has already been withdrawn."
+msgstr "Փաթեթի հաշվետվական արտապատկերումն արդեն դուրս է բերվել հաշվետվություններից։"
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid ""
+"The batch reporting projection is incomplete or does not match its immutable"
+" source lines."
+msgstr "Փաթեթի հաշվետվական արտապատկերումն ամբողջական չէ կամ չի համապատասխանում դրա անփոփոխելի սկզբնաղբյուր տողերին։"
 
 #. module: a1_finance_reporting_readonly
 #: model:ir.model.constraint,message:a1_finance_reporting_readonly.constraint_a1_finance_ledger_line_immutable_hash_unique
