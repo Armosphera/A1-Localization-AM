@@ -15,9 +15,41 @@
         "streaming_first_audio_and_linux_matrix_evidence_missing",
         "gpl_corresponding_source_and_dependency_review_missing"
       ],
+      "provider_kind": "local_model_pending",
       "repository": "Hak5/AVoice-TTS",
       "runtime_commit": "3a66985f6d1fce958612535de6e24872f818eae6",
       "snapshot_sha": "57334fb2f041baad1a865c5ff441fc15508c94f3",
+      "status": "development_evaluation_only"
+    },
+    {
+      "candidate_id": "piper-gor-v3-evaluation",
+      "artifacts": {
+        "config_path": "v3/hy_AM-gor-medium.onnx.json",
+        "config_sha256": "955e32363a4636fa13ca6b0cf70d12ac2f2745470b026e0919cd33d5f82cb19c",
+        "model_path": "v3/hy_AM-gor-medium.onnx",
+        "model_sha256": "1c91fc33fecbbfc6b7921f9d11fd7487a859053a3a1987147f5c361155b89e7c"
+      },
+      "dataset_license": "model_card_gpl_2_0_dataset_lineage_not_documented",
+      "languages": [
+        "hy"
+      ],
+      "license": "GPL-2.0",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "training_data_lineage_evidence_missing",
+        "native_eastern_armenian_blind_listening_test_missing",
+        "finance_number_and_name_pronunciation_evidence_missing",
+        "naturalness_threshold_not_met_or_not_proven",
+        "gpl_corresponding_source_and_dependency_review_missing"
+      ],
+      "provider_kind": "piper_local",
+      "repository": "davit312/piper-TTS-Armenian",
+      "runtime": {
+        "license": "GPL-3.0-or-later",
+        "package": "piper-tts",
+        "version": "1.5.0"
+      },
+      "snapshot_sha": "9d44033fd58c903a3d21f6b3da7dc0a6b6e1df9f",
       "status": "development_evaluation_only"
     },
     {
@@ -34,6 +66,7 @@
         "latency_and_linux_matrix_evidence_missing",
         "exact_runtime_and_speaker_embedding_lock_missing"
       ],
+      "provider_kind": "local_model_pending",
       "repository": "Edmon02/speecht5_finetuned_voxpopuli_hy",
       "snapshot_sha": "a514db818fb546cfb4aecc3e4b603b796506c7a2",
       "status": "development_evaluation_only"
@@ -52,6 +85,7 @@
         "speaker_embedding_and_runtime_lock_missing",
         "streaming_first_audio_and_linux_matrix_evidence_missing"
       ],
+      "provider_kind": "local_model_pending",
       "repository": "Edmon02/TTS_NB_2",
       "snapshot_sha": "40dc4af445333d03c3654637c98e855a1f34dd4b",
       "status": "development_evaluation_only"
@@ -71,6 +105,7 @@
         "native_listening_and_latency_evidence_missing",
         "linux_matrix_evidence_missing"
       ],
+      "provider_kind": "local_model_pending",
       "repository": "ResembleAI/chatterbox",
       "snapshot_sha": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
       "status": "development_evaluation_only"
@@ -95,6 +130,67 @@
     }
   ],
   "customer_production_enabled": false,
+  "evaluation_priority": {
+    "managed": [
+      "azure-hy-am-neural-evaluation",
+      "eleven-v3-armenian-evaluation"
+    ],
+    "sovereign": [
+      "avoice-armenian-evaluation",
+      "piper-gor-v3-evaluation",
+      "edmon-tts-nb2-evaluation",
+      "edmon-speecht5-hy-evaluation"
+    ]
+  },
+  "managed_candidates": [
+    {
+      "candidate_id": "azure-hy-am-neural-evaluation",
+      "commercial_terms": "customer_azure_subscription_and_provider_terms_required",
+      "documentation": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support",
+      "languages": [
+        "hy"
+      ],
+      "license": "Microsoft-provider-terms",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "customer_provider_contract_and_region_missing",
+        "data_processing_retention_and_disclosure_approval_missing",
+        "native_eastern_armenian_blind_listening_test_missing",
+        "finance_number_and_name_pronunciation_evidence_missing",
+        "first_audio_latency_and_failure_evidence_missing",
+        "signed_customer_provider_activation_missing"
+      ],
+      "provider_kind": "azure_speech",
+      "status": "synthetic_evaluation_only",
+      "voice_ids": [
+        "hy-AM-AnahitNeural",
+        "hy-AM-HaykNeural"
+      ]
+    },
+    {
+      "candidate_id": "eleven-v3-armenian-evaluation",
+      "commercial_terms": "paid_plan_required_for_commercial_output",
+      "documentation": "https://elevenlabs.io/docs/overview/models",
+      "languages": [
+        "hy"
+      ],
+      "license": "ElevenLabs-provider-terms",
+      "model_id": "eleven_v3",
+      "production_eligible": false,
+      "promotion_blockers": [
+        "customer_paid_plan_and_commercial_terms_missing",
+        "enterprise_zero_retention_or_approved_retention_missing",
+        "customer_voice_identity_and_rights_missing",
+        "native_eastern_armenian_blind_listening_test_missing",
+        "finance_number_and_name_pronunciation_evidence_missing",
+        "first_audio_latency_and_failure_evidence_missing",
+        "signed_customer_provider_activation_missing"
+      ],
+      "provider_kind": "elevenlabs",
+      "status": "synthetic_evaluation_only",
+      "zero_retention_query_required": true
+    }
+  ],
   "production_defaults": {
     "ar": null,
     "en": null,
@@ -103,11 +199,13 @@
   },
   "production_promotion_requires": [
     "exact_artifact_and_runtime_hashes",
-    "commercial_redistribution_rights_evidence",
+    "commercial_redistribution_or_provider_rights_evidence",
     "native_eastern_armenian_blind_listening_test",
     "armenian_finance_and_number_pronunciation_gate",
     "four_language_latency_and_regression_evidence",
-    "linux_amd64_and_arm64_certification",
+    "linux_amd64_and_arm64_certification_for_local_routes",
+    "customer_privacy_region_and_retention_approval_for_managed_routes",
+    "signed_customer_provider_activation",
     "owner_signed_exact_successor_tuple"
   ],
   "quality_policy": {
@@ -123,7 +221,17 @@
     "robotic_fallback_allowed": false,
     "weekly_watch_may_activate": false
   },
-  "schema_version": 1,
+  "research_checked_at": "2026-07-21",
+  "runtime_controls": {
+    "allow_cross_language_fallback": false,
+    "audit_payload": "digest_only",
+    "managed_provider_requires_synthetic_scope": true,
+    "maximum_audio_bytes": 52428800,
+    "maximum_text_characters": 4000,
+    "secret_source": "mode_0600_regular_file_only",
+    "timeout_seconds": 30
+  },
+  "schema_version": 2,
   "service": "a1_voice_tts",
   "supported_languages": [
     "hy",

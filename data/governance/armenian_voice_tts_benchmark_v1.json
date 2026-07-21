@@ -1,0 +1,120 @@
+{
+  "corpus_id": "a1-eastern-armenian-business-tts-v1",
+  "language": "hy",
+  "license": "CC0-1.0",
+  "latency_measurement": "full_response_ms_not_streaming_first_audio",
+  "locale": "hy-AM-eastern",
+  "provenance": "A1-authored synthetic non-customer business utterances",
+  "quality_requirements": {
+    "maximum_critical_number_errors": 0,
+    "minimum_finance_pronunciation_accuracy": 0.98,
+    "minimum_native_listener_mean_score": 4.25,
+    "native_listening_required": true
+  },
+  "schema_version": 1,
+  "utterances": [
+    {
+      "critical_units": [
+        "192 000 դրամ"
+      ],
+      "domain": "supplier_payables",
+      "id": "payable_amount",
+      "text": "«Սփայկա» ՍՊԸ-ին վճարման ենթակա գումարը 192 000 դրամ է։"
+    },
+    {
+      "critical_units": [
+        "10.04.2026",
+        "B8030260210",
+        "6",
+        "32 000 դրամ"
+      ],
+      "domain": "source_document",
+      "id": "document_quantity_price",
+      "text": "10.04.2026-ի B8030260210 փաստաթուղթը ներառում է 6 տուփ՝ յուրաքանչյուրն 32 000 դրամ։"
+    },
+    {
+      "critical_units": [
+        "10013",
+        "3-ը 1-ում"
+      ],
+      "domain": "product_line",
+      "id": "product_code_and_name",
+      "text": "Ապրանքի կոդը 10013 է, անվանումը՝ «Փոշոտող իշամեղու՝ 3-ը 1-ում, պլաստիկ տուփով»։"
+    },
+    {
+      "critical_units": [
+        "714",
+        "1 250 400,50 դրամ"
+      ],
+      "domain": "general_ledger",
+      "id": "account_balance_with_luma",
+      "text": "Հաշիվ 714-ի մնացորդը 1 250 400,50 դրամ է։"
+    },
+    {
+      "critical_units": [
+        "87,5%"
+      ],
+      "domain": "budget_variance",
+      "id": "budget_execution_percentage",
+      "text": "2026 թվականի բյուջեի կատարողականը 87,5% է։"
+    },
+    {
+      "critical_units": [
+        "15 700 000 դրամ"
+      ],
+      "domain": "cash_flow",
+      "id": "net_cash_flow",
+      "text": "Դրամական միջոցների զուտ հոսքը 15 700 000 դրամ է։"
+    },
+    {
+      "critical_units": [
+        "3 200 000 դրամ"
+      ],
+      "domain": "tax",
+      "id": "vat_amount",
+      "text": "ԱԱՀ-ի գումարը 3 200 000 դրամ է։"
+    },
+    {
+      "critical_units": [
+        "01234567",
+        "750 000 դրամ"
+      ],
+      "domain": "counterparty_control",
+      "id": "taxpayer_identifier",
+      "text": "ՀՎՀՀ 01234567 ունեցող մատակարարին պետք է վճարել 750 000 դրամ։"
+    },
+    {
+      "critical_units": [
+        "31.12.2026"
+      ],
+      "domain": "reporting_period",
+      "id": "reporting_date",
+      "text": "Հաշվետու ժամանակաշրջանն ավարտվում է 31.12.2026-ին։"
+    },
+    {
+      "critical_units": [
+        "2,35"
+      ],
+      "domain": "financial_analysis",
+      "id": "current_ratio",
+      "text": "Ընթացիկ իրացվելիության գործակիցը 2,35 է։"
+    },
+    {
+      "critical_units": [
+        "24 500 000 դրամ",
+        "18 250 000 դրամ"
+      ],
+      "domain": "variance_analysis",
+      "id": "budget_actual_variance",
+      "text": "Բյուջեն 24 500 000 դրամ է, փաստացի ծախսը՝ 18 250 000 դրամ։"
+    },
+    {
+      "critical_units": [
+        "1 000 000 000 դրամ"
+      ],
+      "domain": "large_numbers",
+      "id": "one_billion_amd",
+      "text": "Վաճառքի տարեկան ծրագիրը 1 000 000 000 դրամ է։"
+    }
+  ]
+}

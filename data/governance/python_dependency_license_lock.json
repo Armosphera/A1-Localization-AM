@@ -9,9 +9,37 @@
       "license_expression": "Apache-2.0 OR BSD-3-Clause",
       "source": "https://pypi.org/project/cryptography/49.0.0/"
     },
+    "flatbuffers==25.12.19": {
+      "license_expression": "Apache-2.0",
+      "source": "https://pypi.org/project/flatbuffers/25.12.19/"
+    },
+    "numpy==2.5.1": {
+      "license_expression": "BSD-3-Clause",
+      "source": "https://pypi.org/project/numpy/2.5.1/"
+    },
+    "onnxruntime==1.27.0": {
+      "license_expression": "MIT",
+      "source": "https://pypi.org/project/onnxruntime/1.27.0/"
+    },
     "openpyxl==3.1.5": {
       "license_expression": "MIT",
       "source": "https://pypi.org/project/openpyxl/3.1.5/"
+    },
+    "packaging==26.2": {
+      "license_expression": "Apache-2.0 OR BSD-2-Clause",
+      "source": "https://pypi.org/project/packaging/26.2/"
+    },
+    "pathvalidate==3.3.1": {
+      "license_expression": "MIT",
+      "source": "https://pypi.org/project/pathvalidate/3.3.1/"
+    },
+    "piper-tts==1.5.0": {
+      "license_expression": "GPL-3.0-or-later",
+      "source": "https://pypi.org/project/piper-tts/1.5.0/"
+    },
+    "protobuf==7.35.1": {
+      "license_expression": "BSD-3-Clause",
+      "source": "https://pypi.org/project/protobuf/7.35.1/"
     },
     "pycparser==3.0": {
       "license_expression": "BSD-3-Clause",

@@ -1,0 +1,18 @@
+{
+  "routes": [
+    {
+      "candidate_id": "piper-gor-v3-evaluation",
+      "config_path": "/voices/hy_AM-gor-medium.onnx.json",
+      "config_sha256": "955e32363a4636fa13ca6b0cf70d12ac2f2745470b026e0919cd33d5f82cb19c",
+      "language": "hy",
+      "model_path": "/voices/hy_AM-gor-medium.onnx",
+      "model_sha256": "1c91fc33fecbbfc6b7921f9d11fd7487a859053a3a1987147f5c361155b89e7c",
+      "provider": "piper_local",
+      "voice_id": "hy_AM-gor-medium-v3"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "local_evaluation",
+  "selection_sha256": "9c22b329ebb3d2b885dff2766d2d611f23cc6e86cdb09bfc53b38231bc1fe790",
+  "service": "a1_voice_tts_runtime"
+}

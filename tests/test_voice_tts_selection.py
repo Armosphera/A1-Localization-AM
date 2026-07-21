@@ -27,10 +27,13 @@ def _candidate(tmp_path: Path, mutate) -> tuple[Path, Path]:
 
 def test_selection_is_checksummed_and_production_fail_closed(capsys):
     selection, checksum = load_selection(SELECTION, CHECKSUM)
-    assert checksum == "afb5c60c51b36b2ae4b4f3e00104dac151ef1a7bd9cd88bcf4309af3b6102b9b"
+    assert checksum == "9c22b329ebb3d2b885dff2766d2d611f23cc6e86cdb09bfc53b38231bc1fe790"
     assert selection["production_defaults"] == {"hy": None, "ru": None, "ar": None, "en": None}
     assert selection["quality_policy"]["armenian_release_blocking"] is True
     assert selection["quality_policy"]["robotic_fallback_allowed"] is False
+    assert selection["runtime_controls"]["allow_cross_language_fallback"] is False
+    assert selection["evaluation_priority"]["managed"][0] == "azure-hy-am-neural-evaluation"
+    assert selection["managed_candidates"][1]["model_id"] == "eleven_v3"
     assert main([]) == 0
     assert "production=false" in capsys.readouterr().out
 
@@ -41,8 +44,16 @@ def test_selection_is_checksummed_and_production_fail_closed(capsys):
         (lambda payload: payload.update({"customer_production_enabled": True}), "production_must_remain_disabled"),
         (lambda payload: payload["production_defaults"].update({"hy": "edmon-speecht5-hy-evaluation"}), "production_default_forbidden"),
         (lambda payload: payload["quality_policy"].update({"robotic_fallback_allowed": True}), "quality_policy_invalid"),
+        (
+            lambda payload: payload["runtime_controls"].update({"allow_cross_language_fallback": True}),
+            "runtime_controls_invalid",
+        ),
         (lambda payload: payload["candidates"][0].update({"production_eligible": True}), "uncertified_candidate_promoted"),
         (lambda payload: payload["candidates"][0].update({"snapshot_sha": "0" * 40}), "candidate_identity_not_approved"),
+        (
+            lambda payload: payload["managed_candidates"][0].update({"voice_ids": ["hy-AM-UnreviewedNeural"]}),
+            "managed_candidate_identity_not_approved",
+        ),
         (lambda payload: payload["commercially_blocked_models"][1].update({"commercial_default_allowed": True}), "blocked_model_invalid"),
     ],
 )

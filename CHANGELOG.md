@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Replaced the Armenian TTS sidecar's filename discovery and cross-language
+  fallback with an exact, checksum-bound Armenian runtime. The optional local
+  Piper evaluator now uses hash-only dependencies and model artifacts, a
+  deterministic finance-text normalizer, bounded provider adapters, hardened
+  non-root Linux `amd64`/`arm64` certification, and a 12-case native-listening
+  packet. Natural Eastern Armenian quality, training-data/commercial rights,
+  streaming latency, customer/provider controls, and a signed successor tuple
+  remain explicit production holds.
 - Fixed the hardened Odoo 19 on-prem launcher to override the official image's
   pre-set `ODOO_RC` before Odoo performs its early configuration load. Both
   initializer and server now preflight every mounted addon/vendor tree and bind

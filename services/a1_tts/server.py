@@ -1,159 +1,170 @@
 #!/usr/bin/env python3
-"""A1 TTS — loopback Piper text-to-speech sidecar (v0.1.0).
-
-Mirror of the a1_dictation STT sidecar, for voice-conversation mode. The
-gateway/addon posts text here, this service synthesizes it with a LOCAL
-Piper voice and returns wav. Nothing leaves the machine.
-
-Endpoints:
-  GET  /health                 -> {status, voices, loaded}
-  POST /speak?lang=hy          -> audio/wav
-       body: UTF-8 text (<= MAX_TEXT chars)
-
-Voice resolution: A1_TTS_VOICE_DIR (default the mounted /voices) holds
-`<code>-*.onnx` + `.onnx.json` pairs. lang -> the first voice whose file
-starts with the Piper locale for that language (hy->hy_AM, ru->ru_RU,
-ar->ar_JO, en->en_US); unknown language falls back to en, then to any voice.
-
-Binds loopback by default (A1_TTS_BIND=0.0.0.0 in the container, where the
-port is exposed only to the compose network + host loopback).
-"""
+"""A1 TTS loopback sidecar backed by the governed voice-selection runtime."""
 
 from __future__ import annotations
 
-import glob
-import io
 import json
 import os
-import re
 import threading
-import wave
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import urllib.parse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+from a1_voice_tts import TTSRuntime, VoiceTTSError
 
 BIND_HOST = os.environ.get("A1_TTS_BIND", "127.0.0.1")
 BIND_PORT = int(os.environ.get("A1_TTS_PORT", "8092"))
-VOICE_DIR = os.environ.get("A1_TTS_VOICE_DIR",
-                           str(Path.home() / ".cache/a1_dictation/piper-voices"))
-MAX_TEXT = 4000
-LANG_RE = re.compile(r"^[a-z]{2,3}$")
-LOCALE = {"hy": "hy_AM", "ru": "ru_RU", "ar": "ar_JO", "en": "en_US"}
+MAX_REQUEST_BYTES = 64 * 1024
+LANGUAGES = {"hy", "ru", "ar", "en"}
 
-_lock = threading.Lock()
-_voices: dict[str, object] = {}
-_index: dict[str, str] | None = None
+_state_lock = threading.Lock()
+_runtime: TTSRuntime | None = None
+_runtime_error: str | None = None
+_runtime_loaded = False
 
 
-def voice_index() -> dict[str, str]:
-    """Map Piper locale prefix -> onnx path, from the voice directory."""
-    global _index
-    if _index is None:
-        found: dict[str, str] = {}
-        for onnx in sorted(glob.glob(os.path.join(VOICE_DIR, "*.onnx"))):
-            name = os.path.basename(onnx)
-            locale = name.split("-")[0]  # e.g. hy_AM-gor-medium.onnx -> hy_AM
-            found.setdefault(locale, onnx)
-        _index = found
-    return _index
+def _repo_selection(server_path: Path | None = None) -> tuple[Path, Path]:
+    for root in (server_path or Path(__file__)).resolve().parents:
+        selection = root / "packaging/voice_tts_linux/selection.json"
+        checksum = root / "packaging/voice_tts_linux/selection.sha256"
+        if selection.is_file() and checksum.is_file():
+            return selection, checksum
+    return Path("/app/selection.json"), Path("/app/selection.sha256")
 
 
-def resolve_voice_path(lang: str | None) -> str | None:
-    index = voice_index()
-    if not index:
-        return None
-    locale = LOCALE.get(lang or "", "")
-    return index.get(locale) or index.get("en_US") or next(iter(index.values()))
+def load_runtime_from_environment(source: dict[str, str] | None = None) -> TTSRuntime:
+    values = os.environ if source is None else source
+    default_selection, default_checksum = _repo_selection()
+    selection_path = Path(values.get("A1_TTS_SELECTION_PATH", str(default_selection)))
+    selection_checksum = Path(values.get("A1_TTS_SELECTION_CHECKSUM_PATH", str(default_checksum)))
+    manifest_raw = values.get("A1_TTS_MANIFEST_PATH", "").strip()
+    checksum_raw = values.get("A1_TTS_MANIFEST_CHECKSUM_PATH", "").strip()
+    if not manifest_raw or not checksum_raw:
+        raise VoiceTTSError("runtime_manifest_not_configured")
+    return TTSRuntime.load(
+        selection_path=selection_path,
+        selection_checksum_path=selection_checksum,
+        manifest_path=Path(manifest_raw),
+        manifest_checksum_path=Path(checksum_raw),
+    )
 
 
-def get_voice(path: str):
-    with _lock:
-        if path not in _voices:
-            if os.environ.get("A1_TTS_FAKE") == "1":
-                class _Fake:
-                    def synthesize_wav(self, text, wf):
-                        wf.setnchannels(1)
-                        wf.setsampwidth(2)
-                        wf.setframerate(22050)
-                        wf.writeframes(b"\x00\x00" * 2205)  # 0.1 s silence
-                _voices[path] = _Fake()
-            else:
-                from piper import PiperVoice
-
-                _voices[path] = PiperVoice.load(path, path + ".json")
-        return _voices[path]
+def runtime_state() -> tuple[TTSRuntime | None, str | None]:
+    global _runtime, _runtime_error, _runtime_loaded
+    with _state_lock:
+        if not _runtime_loaded:
+            try:
+                _runtime = load_runtime_from_environment()
+            except VoiceTTSError as exc:
+                _runtime_error = exc.code
+            _runtime_loaded = True
+        return _runtime, _runtime_error
 
 
-def sanitize_lang(raw: str) -> str | None:
-    value = (raw or "").strip().lower()
-    return value if LANG_RE.fullmatch(value) else None
+def reset_runtime_for_tests() -> None:
+    global _runtime, _runtime_error, _runtime_loaded
+    with _state_lock:
+        _runtime = None
+        _runtime_error = None
+        _runtime_loaded = False
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "A1TTS/0.1.0"
+    server_version = "A1TTS/0.2.0"
 
     def _json(self, code: int, payload: dict) -> None:
-        body = json.dumps(payload, ensure_ascii=False).encode()
+        body = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(body)
 
-    def log_message(self, fmt, *args):  # value-free
-        print(f"{self.command} {self.path.split('?')[0]}", flush=True)
+    def log_message(self, fmt, *args):  # noqa: ANN001, ANN201, ARG002
+        print(f"{self.command} {self.path.split('?', 1)[0]}", flush=True)
 
-    def do_GET(self):
-        if self.path.split("?")[0] == "/health":
-            self._json(200, {"status": "ok",
-                             "voices": sorted(voice_index().keys()),
-                             "loaded": sorted(os.path.basename(p) for p in _voices)})
-        else:
-            self._json(404, {"error": "not found"})
+    def do_GET(self):  # noqa: N802
+        if self.path.split("?", 1)[0] != "/health":
+            self._json(404, {"error": "not_found"})
+            return
+        runtime, error = runtime_state()
+        if runtime is None:
+            status = "disabled" if error == "runtime_manifest_not_configured" else "misconfigured"
+            self._json(200 if status == "disabled" else 503, {"error": error, "status": status})
+            return
+        self._json(
+            200,
+            {
+                "languages": runtime.languages,
+                "manifest_sha256": runtime.manifest.sha256,
+                "scope": runtime.manifest.scope,
+                "selection_sha256": runtime.selection_sha256,
+                "status": "evaluation_ready",
+            },
+        )
 
-    def do_POST(self):
-        if self.path.split("?")[0] != "/speak":
-            self._json(404, {"error": "not found"})
+    def do_POST(self):  # noqa: N802
+        parsed = urllib.parse.urlsplit(self.path)
+        if parsed.path != "/speak":
+            self._json(404, {"error": "not_found"})
+            return
+        try:
+            query = urllib.parse.parse_qs(parsed.query, keep_blank_values=True, strict_parsing=True)
+        except ValueError:
+            self._json(400, {"error": "query_invalid"})
+            return
+        languages = query.get("lang", [])
+        if len(languages) != 1 or languages[0] not in LANGUAGES:
+            self._json(400, {"error": "language_unsupported"})
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
         except ValueError:
             length = 0
-        if length <= 0 or length > MAX_TEXT * 4:
-            self._json(413, {"error": "text size out of bounds"})
-            return
-        text = self.rfile.read(length).decode("utf-8", errors="replace").strip()
-        if not text:
-            self._json(400, {"error": "empty text"})
-            return
-        lang = None
-        for pair in self.path.partition("?")[2].split("&"):
-            if pair.startswith("lang="):
-                lang = sanitize_lang(pair[5:])
-        path = resolve_voice_path(lang)
-        if not path:
-            self._json(503, {"error": "no voice available"})
+        if not 0 < length <= MAX_REQUEST_BYTES:
+            self._json(413, {"error": "text_size_invalid"})
             return
         try:
-            voice = get_voice(path)
-            buffer = io.BytesIO()
-            with _lock, wave.open(buffer, "wb") as wav:
-                voice.synthesize_wav(text[:MAX_TEXT], wav)
-            audio = buffer.getvalue()
-        except Exception as error:  # noqa: BLE001 — report, never crash
-            self._json(500, {"error": type(error).__name__})
+            text = self.rfile.read(length).decode("utf-8", errors="strict")
+        except UnicodeError:
+            self._json(400, {"error": "text_encoding_invalid"})
             return
+        runtime, error = runtime_state()
+        if runtime is None:
+            self._json(503, {"error": error or "runtime_unavailable"})
+            return
+        classification = self.headers.get("X-A1-Data-Class", "operational").strip().lower()
+        try:
+            result = runtime.synthesize(text, language=languages[0], classification=classification)
+        except VoiceTTSError as exc:
+            status = 403 if exc.code in {"managed_customer_text_forbidden", "production_not_certified"} else 503
+            if exc.code in {
+                "data_classification_invalid",
+                "language_unsupported",
+                "normalized_text_too_large",
+                "tts_text_invalid",
+            }:
+                status = 400
+            self._json(status, {"error": exc.code})
+            return
+        receipt = result.receipt
         self.send_response(200)
-        self.send_header("Content-Type", "audio/wav")
-        self.send_header("Content-Length", str(len(audio)))
-        self.send_header("X-A1-Voice", os.path.basename(path))
+        self.send_header("Content-Type", receipt.content_type)
+        self.send_header("Content-Length", str(len(result.audio)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-A1-TTS-Candidate", receipt.candidate_id)
+        self.send_header("X-A1-TTS-Output-SHA256", receipt.output_sha256)
+        self.send_header("X-A1-TTS-Scope", receipt.scope)
         self.end_headers()
-        self.wfile.write(audio)
+        self.wfile.write(result.audio)
 
 
 def main() -> None:
-    server = HTTPServer((BIND_HOST, BIND_PORT), Handler)
-    print(f"a1-tts: listening on {BIND_HOST}:{BIND_PORT} "
-          f"voices={sorted(voice_index().keys())}", flush=True)
+    runtime, error = runtime_state()
+    state = "evaluation_ready" if runtime is not None else f"disabled:{error}"
+    server = ThreadingHTTPServer((BIND_HOST, BIND_PORT), Handler)
+    print(f"a1-tts: listening on {BIND_HOST}:{BIND_PORT} state={state}", flush=True)
     server.serve_forever()
 
 

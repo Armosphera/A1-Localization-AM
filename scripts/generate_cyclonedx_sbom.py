@@ -180,6 +180,48 @@ def main() -> int:
             components.append(component)
             existing_python[key] = component
 
+    # The optional local Armenian TTS evaluator is independently hash locked.
+    # It remains disabled in production, but any distributed image still owes
+    # complete dependency and GPL corresponding-source inventory.
+    voice_tts_requirements = root / 'services' / 'a1_tts' / 'requirements.lock'
+    if voice_tts_requirements.exists():
+        existing_python = {
+            (component['name'].casefold(), component['version']): component
+            for component in components
+            if str(component.get('purl', '')).startswith('pkg:pypi/')
+        }
+        for line in voice_tts_requirements.read_text(encoding='utf-8').splitlines():
+            if not line or line[0].isspace() or line.startswith('#') or '==' not in line:
+                continue
+            requirement = line.split(' \\', 1)[0]
+            name, version = requirement.split('==', 1)
+            locked = python_license_lock.get(f'{name}=={version}', {})
+            expression = locked.get('license_expression')
+            if not expression:
+                raise SystemExit(f'Voice TTS dependency license is missing: {name}=={version}')
+            properties = {
+                'a1:distribution_state': 'hash_locked_optional_evaluation_dependency',
+                'a1:required_by': 'a1_voice_tts_local_evaluator',
+            }
+            key = (name.casefold(), version)
+            if key in existing_python:
+                existing_python[key]['properties'].extend(
+                    {'name': property_name, 'value': value}
+                    for property_name, value in sorted(properties.items())
+                )
+                continue
+            component = comp(
+                name,
+                version,
+                'library',
+                expression,
+                voice_tts_requirements.relative_to(root).as_posix(),
+                f'pkg:pypi/{name}@{version}',
+                properties,
+            )
+            components.append(component)
+            existing_python[key] = component
+
     # MCP Node packages
     for pkg in sorted((root / 'mcp').glob('*/package.json')):
         data = read_json(pkg)
@@ -332,6 +374,34 @@ def main() -> int:
                         'a1:runtime_sha256': profile['runtime_sha256'],
                         'a1:runtime_size': str(profile['runtime_size']),
                     },
+                )
+            )
+
+    voice_tts_selection_path = root / 'packaging' / 'voice_tts_linux' / 'selection.json'
+    if voice_tts_selection_path.exists():
+        voice_tts_selection = read_json(voice_tts_selection_path)
+        for candidate in voice_tts_selection['candidates']:
+            repository = candidate.get('repository')
+            snapshot = candidate.get('snapshot_sha')
+            if not repository or not snapshot:
+                continue
+            properties = {
+                'a1:distribution_state': 'external_locked_evaluation_only',
+                'a1:model_repository': repository,
+                'a1:production_eligible': str(candidate['production_eligible']).lower(),
+                'a1:provider_kind': candidate['provider_kind'],
+            }
+            if candidate.get('artifacts'):
+                properties['a1:model_sha256'] = candidate['artifacts']['model_sha256']
+                properties['a1:config_sha256'] = candidate['artifacts']['config_sha256']
+            components.append(
+                comp(
+                    f"A1 Voice TTS candidate: {candidate['candidate_id']}",
+                    snapshot,
+                    'library',
+                    candidate['license'],
+                    voice_tts_selection_path.relative_to(root).as_posix(),
+                    extra_properties=properties,
                 )
             )
 

@@ -115,7 +115,10 @@ python3 -m py_compile \
   scripts/whatsapp_activation.py \
   scripts/voice_stt_linux.py \
   scripts/voice_stt_benchmark.py \
+  scripts/voice_tts_benchmark.py \
   scripts/validate_voice_tts_selection.py \
+  scripts/validate_voice_tts_runtime.py \
+  scripts/run_voice_tts_linux_certification.py \
   scripts/validate_voice_receptionist_selection.py \
   scripts/release_time.py \
   scripts/operator/capture_backup_drill.py \
@@ -132,6 +135,7 @@ python3 -m py_compile \
   connectors/a1_bank_readonly/a1_bank_readonly/*.py \
   services/a1_voice_stt/a1_voice_stt/*.py \
   services/a1_voice_tts/a1_voice_tts/*.py \
+  services/a1_tts/server.py \
   services/a1_voice_receptionist/a1_voice_receptionist/*.py \
   services/a1_copilot_gateway/a1_copilot_gateway/*.py \
   services/a1_agent/a1_agent/*.py \
@@ -157,6 +161,12 @@ echo "[A1] Fail-closed Armenian voice benchmark contract OK"
 
 python3 scripts/validate_voice_tts_selection.py >/tmp/a1_voice_tts_validate.log
 echo "[A1] Armenian-release-blocking TTS quality and commercial-rights selection OK"
+
+python3 scripts/validate_voice_tts_runtime.py >/tmp/a1_voice_tts_runtime_validate.log
+echo "[A1] Exact Armenian TTS runtime, benchmark, dependency, and no-fallback packaging OK"
+
+python3 scripts/run_voice_tts_linux_certification.py validate >/tmp/a1_voice_tts_linux_validate.log
+echo "[A1] Exact Armenian TTS dual-architecture development lock OK"
 
 python3 scripts/validate_voice_receptionist_selection.py >/tmp/a1_voice_receptionist_validate.log
 echo "[A1] Four-language voice receptionist provider and transport selection OK"
@@ -421,6 +431,10 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_voice_stt_linux.py \
     tests/test_voice_stt_benchmark.py \
     tests/test_voice_tts_selection.py \
+    tests/test_voice_tts_runtime.py \
+    tests/test_voice_tts_runtime_validator.py \
+    tests/test_voice_tts_linux_certification.py \
+    tests/test_a1_tts_server.py \
     tests/test_voice_receptionist.py \
     tests/test_voice_receptionist_linux.py \
     tests/test_component_install.py \
@@ -514,6 +528,10 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_voice_stt_linux.py \
     tests/test_voice_stt_benchmark.py \
     tests/test_voice_tts_selection.py \
+    tests/test_voice_tts_runtime.py \
+    tests/test_voice_tts_runtime_validator.py \
+    tests/test_voice_tts_linux_certification.py \
+    tests/test_a1_tts_server.py \
     tests/test_voice_receptionist.py \
     tests/test_voice_receptionist_linux.py \
     tests/test_component_install.py \

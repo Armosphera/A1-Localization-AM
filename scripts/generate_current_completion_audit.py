@@ -125,6 +125,8 @@ def load_state(root: Path) -> dict[str, Any]:
     voice = _read_json(root, "packaging/voice_stt_linux/lock.json")
     voice_benchmark = _read_json(root, "data/governance/armenian_voice_stt_benchmark_v1.json")
     voice_tts = _read_json(root, "packaging/voice_tts_linux/selection.json")
+    voice_tts_benchmark = _read_json(root, "data/governance/armenian_voice_tts_benchmark_v1.json")
+    voice_tts_development = _read_yaml(root, "release/voice_tts_development.yml")
     voice_receptionist = _read_json(root, "packaging/voice_receptionist_linux/selection.json")
     voice_receptionist_lock = _read_json(root, "packaging/voice_receptionist_linux/lock.json")
     wav_evaluation = _read_json(root, "data/governance/wav_am_evaluation_v1.json")
@@ -820,11 +822,43 @@ def load_state(root: Path) -> dict[str, Any]:
     )
     _require(
         voice_tts.get("service") == "a1_voice_tts"
+        and voice_tts.get("schema_version") == 2
         and voice_tts.get("customer_production_enabled") is False
         and voice_tts.get("production_defaults") == {"ar": None, "en": None, "hy": None, "ru": None}
         and voice_tts.get("quality_policy", {}).get("armenian_release_blocking") is True
-        and voice_tts.get("quality_policy", {}).get("robotic_fallback_allowed") is False,
+        and voice_tts.get("quality_policy", {}).get("robotic_fallback_allowed") is False
+        and voice_tts.get("runtime_controls", {}).get("allow_cross_language_fallback") is False
+        and voice_tts.get("runtime_controls", {}).get("managed_provider_requires_synthetic_scope") is True
+        and voice_tts.get("evaluation_priority", {}).get("managed")
+        == ["azure-hy-am-neural-evaluation", "eleven-v3-armenian-evaluation"]
+        and any(
+            candidate.get("candidate_id") == "piper-gor-v3-evaluation"
+            and candidate.get("runtime", {}).get("version") == "1.5.0"
+            and candidate.get("production_eligible") is False
+            for candidate in voice_tts.get("candidates", [])
+        )
+        and voice_tts_benchmark.get("corpus_id") == "a1-eastern-armenian-business-tts-v1"
+        and voice_tts_benchmark.get("locale") == "hy-AM-eastern"
+        and voice_tts_benchmark.get("latency_measurement")
+        == "full_response_ms_not_streaming_first_audio"
+        and len(voice_tts_benchmark.get("utterances", [])) == 12,
         "Armenian voice TTS selection is incomplete or over-claimed",
+    )
+    _require(
+        voice_tts_development.get("status") == "pass_dual_arch_linux_runtime_candidate_quality_hold"
+        and voice_tts_development.get("linux_certification", {}).get("status")
+        == "pass_dual_arch_linux_runtime_candidate"
+        and voice_tts_development.get("linux_certification", {}).get("platforms")
+        == ["linux/amd64", "linux/arm64"]
+        and voice_tts_development.get("linux_certification", {}).get("runtime_network") == "none"
+        and voice_tts_development.get("linux_certification", {}).get("quality_certified") is False
+        and voice_tts_development.get("linux_certification", {}).get("production_enabled") is False
+        and voice_tts_development.get("listening_packet", {}).get("status") == "NATIVE_REVIEW_REQUIRED"
+        and voice_tts_development.get("listening_packet", {}).get("item_count") == 12
+        and voice_tts_development.get("activation_gates", {}).get("all_currently_satisfied") is False
+        and voice_tts_development.get("quality_certified") is False
+        and voice_tts_development.get("production_enabled") is False,
+        "Armenian voice TTS Linux development evidence is incomplete or over-claimed",
     )
     _require(
         voice_receptionist.get("service") == "a1_voice_receptionist"
@@ -1149,6 +1183,8 @@ def load_state(root: Path) -> dict[str, Any]:
         "voice_benchmark": voice_benchmark,
         "voice_development": voice_development,
         "voice_tts": voice_tts,
+        "voice_tts_benchmark": voice_tts_benchmark,
+        "voice_tts_development": voice_tts_development,
         "voice_receptionist": voice_receptionist,
         "voice_receptionist_development": voice_receptionist_development,
         "voice_receptionist_lock": voice_receptionist_lock,
@@ -1318,9 +1354,9 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         ),
         (
             "Armenian voice TTS",
-            "FAIL-CLOSED SELECTION CONTRACT / NO PRODUCTION DEFAULT",
-            "Natural Eastern Armenian is release-blocking. Every production language slot remains empty until commercial rights, exact artifact/runtime locks, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 evidence pass; noncommercial and robotic fallbacks are forbidden.",
-            "`packaging/voice_tts_linux/selection.json`, `services/a1_voice_tts/README.md`",
+            "DUAL-ARCH LINUX RUNTIME CANDIDATE + 12-CASE NATIVE BENCHMARK / QUALITY HOLD",
+            "The exact Armenian-only Piper v3 route passes model-load synthesis on Linux amd64 and arm64 under network-none, read-only, non-root controls. The hash-only runtime, deterministic finance/date/code normalization, Azure Armenian and Eleven v3 synthetic comparison adapters, and a 12-case Eastern Armenian business listening packet are implemented. Cross-language and arbitrary installed-voice fallback are mechanically forbidden. The local voice remains unpromoted: training-data rights, completed native listening, finance pronunciation, real streaming first-audio latency, provider/customer controls, and a signed successor tuple remain mandatory.",
+            "`release/voice_tts_development.yml`, `packaging/voice_tts_linux/runtime-lock.json`, `data/governance/armenian_voice_tts_benchmark_v1.json`, `services/a1_voice_tts`, `services/a1_tts`",
         ),
         (
             "WAV.am Armenian speech provider candidate",
@@ -1599,7 +1635,7 @@ def render_gates(state: dict[str, Any]) -> str:
             "| WhatsApp | **PROVIDER DISABLED / CUSTOMER ACTIVATION HOLD** | Generic value-free Linux amd64/arm64 passes; exact WABA/phone registration, reviewed sender registry, privacy/retention, customer-site Linux/TLS/Unix-peer/egress proof, release tuple, secrets, and customer-bound Ed25519 production receipt remain required. |",
             "| Community Copilot / legal RAG | **EXACT ATE-2 ARM64-NATIVE + AMD64-EMULATED CANDIDATE / DEVELOPMENT BENCHMARK PASS / PRODUCTION HOLD** | The model-off Linux amd64/arm64 launcher matrix and lexical mode pass. The exact 2.26 GB snapshot is materialized outside Git; the frozen 51-case Armenian accounting/tax benchmark passes with unchanged labels and thresholds. Real-model indexing, deterministic Eastern Armenian transliteration, tax retrieval, and authority refusal pass natively on arm64 and functionally under amd64 emulation. ATE-2 remains ranking-only and its weights are not bundled. Commercial corpus rights, a reviewed production corpus, native amd64 evidence, expert review, customer policy, and signed provider tuple remain required. |",
             f"| Armenian voice STT | **QUALITY HOLD** | Exact model-load candidates PASS on `linux/amd64` and `linux/arm64`. The production lock still promotes zero architectures. `{state['voice']['release_status']}`; public FLEURS comparison cannot satisfy the missing consented business corpus or business-language quality gate. |",
-            "| Armenian voice TTS | **HOLD / NO DEFAULT** | Natural Eastern Armenian commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and Linux amd64/arm64 certification remain required. |",
+            "| Armenian voice TTS | **DUAL-ARCH LINUX RUNTIME CANDIDATE / QUALITY HOLD** | The exact Armenian-only Piper v3 runtime passes model-load synthesis on Linux amd64 and arm64 under hardened controls; managed synthetic comparators and a 12-case native-listening packet are implemented. Training-data/commercial rights, completed native listening, finance pronunciation, real streaming first-audio latency, provider/customer activation, and a signed successor tuple remain required. |",
             f"| Voice assistant / receptionist | **OPTIONAL HOLD** | {voice_gate} |",
             f"| Odoo Apps marketplace admission | **PASS** | Offline registry binds {state['marketplace']['summary']['admitted']} admitted free apps to exact OCA pins and records {state['marketplace']['summary']['rejected']} explicit rejections; no popularity-based auto-admission. |",
             f"| Expanded successor release | **{state['current_status']}** | "
@@ -1642,7 +1678,7 @@ def render_handoff(state: dict[str, Any]) -> str:
             f"{'valid' if state['promotion_attestation_valid'] else 'present but stale' if state['promotion_attestation_present'] else 'absent'}.",
             "- Customer-bound native Linux/ODBC evidence and a signed tuple for the Armsoft mirror; the generic value-free Armsoft matrix already passes both supported architectures.",
             "- Voice STT consented Armenian business-language quality certification and a signed deployment tuple; both supported Linux architectures currently pass only the non-promoting model-load candidate gate.",
-            "- Natural Eastern Armenian TTS has no production default; commercial rights, exact runtime, native listening, finance-number pronunciation, latency, and dual-architecture Linux evidence remain mandatory.",
+            "- Natural Eastern Armenian TTS now has an exact no-fallback runtime candidate that passes model-load synthesis on Linux amd64 and arm64 plus a 12-case business listening packet, but no production default; training-data/commercial rights, completed native listening, finance-number pronunciation, real streaming first-audio latency, provider/customer activation, and a signed successor tuple remain mandatory.",
             "- Armsoft online API/hybrid journal-line projection, complete reconciliation, scheduler activation, and per-customer certification.",
             "- Ameriabank agreement/sandbox, network-enabled launcher, secret-store, customer reconciliation, and provider-tuple controls; the generic provider-off Linux matrix already passes both architectures.",
             "- Telegram bot registration, private token custody, sender registry, privacy/retention review, sidecar certification, and per-customer activation evidence.",
