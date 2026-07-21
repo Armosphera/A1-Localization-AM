@@ -22,6 +22,15 @@ python3 scripts/run_odoo_runtime_uat.py --mode docker --evidence-dir data/eviden
 
 The Docker profile uses a disposable PostgreSQL volume and `odoo:19`. It mounts only A1/OCA addon folders and runtime UAT config.
 
+The compose file installs in two passes, following the production cutover
+runbook's controlled install order: a seed service installs
+`a1_suite_accounting_lockdown` first, which creates the module-policy
+guard (trigger plus `auto_install` sweep) on the virgin database; the main
+service then installs the full module set under that guard. A single-pass
+install would mark Odoo's auto-install closure before any A1 guard exists
+and bring up policy-disabled bridges such as `mrp_account`,
+`project_account`, and `project_stock_account`.
+
 ## Evidence review
 
 Required files:

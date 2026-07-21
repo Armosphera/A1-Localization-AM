@@ -129,9 +129,11 @@ class Bridge:
 
     def _voice_in(self, incoming: Incoming, identity: Identity) -> str:
         pref = self._prefs.voice_lang(incoming.chat_id)
+        chosen_engine = self._prefs.stt_engine(incoming.chat_id)
         try:
             audio = self._transport.file_bytes(incoming.voice_file_id)
-            transcript, detected = engine.transcribe(audio, pref)
+            transcript, detected, backend = engine.transcribe(
+                audio, pref, chosen_engine)
         except Exception:  # noqa: BLE001 — never crash the loop on audio
             self._audit(incoming.chat_id, "(voice)", "stt_error")
             self._safe_send(incoming.chat_id,
@@ -150,7 +152,11 @@ class Bridge:
                             "Ձայնի անվտանգության ստուգումը չհաստատեց տեքստը։")
             return ""
         self._reply_voice = engine.resolve_reply_lang(pref, detected)
-        self._safe_send(incoming.chat_id, f"🎧 «{transcript}»")
+        # Show which engine transcribed, so the choice is visible and a silent
+        # cloud fallback — or the refusal to send Armenian to the cloud — is
+        # legible. Armenian rides its own local fine-tune, not large-v3.
+        self._safe_send(incoming.chat_id,
+                        f"🎧 «{transcript}»  · {engine.stt_badge(backend, pref)}")
         return transcript
 
     def _safe_send(self, chat_id: int, text: str) -> None:
@@ -218,6 +224,7 @@ class Bridge:
             lines = ["Հասանելի հրամաններ / Your commands:",
                      "/ask <հարց> — հարցրու օգնականին",
                      "/lang hy|ru|en|ar|auto — ձայնի լեզուն",
+                     "/stt auto|local|chirp — ձայնի մոդել / STT engine",
                      "/status — վիճակ"]
             if "reporting" in roles:
                 lines[1:1] = ["/report — ֆինանսական ամփոփ",
@@ -233,6 +240,20 @@ class Bridge:
                         "Փոխել / change՝ /lang hy|ru|en|ar|auto")
             self._prefs.set_voice_lang(chat_id, choice)
             return f"✅ Ձայնի լեզուն՝ {choice}"
+        if command in {"stt", "engine"}:
+            choice = argument.strip().lower()
+            if choice not in engine.STT_ENGINES:
+                current = self._prefs.stt_engine(chat_id)
+                menu = "\n".join(
+                    f"{'▸' if key == current else '  '} /stt {key} — "
+                    f"{engine.STT_ENGINE_LABELS[key]}"
+                    for key in engine.STT_ENGINES)
+                return ("Ձայնի մոդել / Speech-to-text engine "
+                        f"(now: {current}):\n{menu}\n"
+                        "Հայերենը միշտ տեղական է / Armenian is always local.")
+            self._prefs.set_stt_engine(chat_id, choice)
+            return (f"✅ Ձայնի մոդել / STT engine՝ {choice} — "
+                    f"{engine.STT_ENGINE_LABELS[choice]}")
         if command in {"report", "partner"}:
             if "reporting" not in roles:
                 return "Այս հրամանի իրավունք չունեք։"
