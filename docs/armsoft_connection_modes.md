@@ -32,7 +32,7 @@ Today A1 has two independent source paths:
 |---|---|---|---|
 | Certified file intake | `a1_armsoft_import` | An owner uploads or drops a certified export. A1 hashes, validates, quarantines, approves, and projects it into the external reporting ledger. | Freshness depends on the export/drop schedule. |
 | Private database mirror | `a1_armsoft_mirror.ReadOnlySqlExtractor` | The worker connects to a private SQL Server source over ODBC with `ApplicationIntent=ReadOnly`, proves a dedicated object-scoped principal, performs incremental and correction-safe reads, and publishes only after full reconciliation. | The production worker is SQL-specific; the Odoo selector records a request but does not provision or activate a profile. |
-| Supported online API acquisition | `a1_armsoft_mirror.OnlineSyncRunner` | A network-isolated timer queues idempotent daily requests; a short-lived outbound worker fetches exact allowlisted datasets into the signed immutable inbox. A separate customer-bound hydrator can fetch one approved document by exact ISN and preserve its header and system-identified lines. Both paths remain signed and non-publishing. | Acquisition only. Production projection, reconciliation publication, and reporting cursor are absent. |
+| Supported online API acquisition | `a1_armsoft_mirror.OnlineSyncRunner` + `OnlineApplicationRepository` | A network-isolated timer queues idempotent daily requests; a short-lived outbound worker fetches exact allowlisted datasets into the signed immutable inbox. Verified bundles can be persisted as a complete, normalized, append-only application-plane staging cycle. A separate customer-bound hydrator can fetch one approved document by exact ISN and preserve its header and system-identified lines. Every path remains signed and non-publishing. | Acquisition scheduling does not yet invoke application staging automatically. Financial reconciliation publication and the production/reporting cursor are absent. |
 | Exact hybrid trace candidate | `a1_armsoft_mirror.reconcile_hybrid_document` | Signed REST detail evidence is checked against the authoritative SQL-normalized document, complete journal pair, raw lineage, and exact material row ID. An unfiltered REST transaction window is compared to SQL journals as a multiplicity-preserving control multiset. | Only storage-input and material-movement lines are contract-bound today. Candidate evidence never activates publication. |
 
 The current SQL worker is configured through owner-only files referenced by:
@@ -140,6 +140,9 @@ Customer-selected certified source adapter
               Immutable extraction bundle
                          |
                          v
+       immutable normalized application staging
+                         |
+                         v
        validation -> quarantine -> reconciliation
                          |
                     pass only
@@ -203,6 +206,27 @@ forensic disposition.
 The inbox is still an evidence boundary, not a publication mechanism. It does
 not create the PostgreSQL/Odoo staging projection, call MCP, run a language
 model, or publish reporting and P&L data.
+
+The optional `OnlineApplicationRepository` supplies the persistent local
+application-plane boundary without changing that rule. It is a separate
+owner-only mode-`0600` SQLite store, not the acquisition request database and
+not the SQL publication mirror. One cycle is bound to the exact profile,
+through-date, online/SQL/mapping contract hashes, and immutable signed-bundle
+set. It atomically retains normalized records, all issues on each source row,
+all 13 dataset dispositions, all 17 target-table dispositions, and collection
+integrity hashes. Identical replay returns the existing cycle; changed evidence
+under an existing cycle ID, profile drift, incomplete enabled datasets, or
+unsupported linkage stays quarantined. Its bounded coverage and unmapped
+queries expose reasons without returning unrestricted raw pages.
+
+`validated_nonpublishing` is deliberately not a completion or accounting
+status. It means only that the supplied signed dataset set is complete for the
+profile and its exact source-reference controls have no blocking issue. The
+repository hard-codes `financial_reconciliation_eligible=false`,
+`publication_eligible=false`, and `production_cursor_advanced=false`. Wiring
+the acquisition worker to this store, adding source-to-A1 financial
+reconciliation, and introducing a separately fenced production cursor remain
+future certified steps.
 
 The independent `VerifiedApiInboxStager` is the next fail-closed boundary. It
 requires the verified raw pages and exact customer profile, then recomputes the

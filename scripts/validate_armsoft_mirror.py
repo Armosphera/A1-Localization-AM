@@ -82,7 +82,7 @@ FORBIDDEN_MODELS = {
     "stock.quant",
     "stock.valuation.layer",
 }
-EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "c055f4b131c6e0ad9c37a5fc912643994e9a564c2629986874ce82b4a586a9a0"
+EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "30cdbb3ee82198f9d57b7cb955b2273a644e07fbe6bf8a84b1d31190b7bfad14"
 
 
 def _read(path: Path) -> str:
@@ -299,6 +299,15 @@ def validate() -> list[str]:
                 "quarantined_dataset_count": 4,
                 "online_target_table_inventory_count": 17,
                 "cross_dataset_reference_controls": True,
+                "application_staging_runtime": "a1_armsoft_mirror.OnlineApplicationRepository",
+                "application_staging_schema_version": 1,
+                "application_staging_append_only": True,
+                "application_staging_idempotent": True,
+                "application_staging_complete_dataset_inventory": True,
+                "application_staging_complete_target_inventory": True,
+                "application_staging_scheduler_wired": False,
+                "application_staging_financial_reconciliation_eligible": False,
+                "application_staging_publication_eligible": False,
                 "document_detail_contract": "connectors/a1_armsoft_mirror/online_document_detail_lock.json",
                 "document_detail_contract_sha256": (
                     document_contract.digest if document_contract is not None else None

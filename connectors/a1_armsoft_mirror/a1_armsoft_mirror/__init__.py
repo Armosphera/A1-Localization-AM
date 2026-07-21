@@ -66,6 +66,10 @@ from .online_api import (
     compare_hybrid_controls,
     require_hybrid_reconciliation,
 )
+from .online_application import (
+    OnlineApplicationCycleReceipt,
+    OnlineApplicationRepository,
+)
 from .online_document_detail import (
     AccountantDocumentDetailClient,
     AccountantDocumentDetailContract,
@@ -188,6 +192,8 @@ __all__ = [
     "OdbcSecret",
     "ONLINE_API",
     "OnlineAcquisitionSchedule",
+    "OnlineApplicationCycleReceipt",
+    "OnlineApplicationRepository",
     "OnlineActivationEvidencePaths",
     "OnlineActivationReceipt",
     "OnlineConnectorBinding",

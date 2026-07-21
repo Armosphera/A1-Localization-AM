@@ -63,6 +63,15 @@ connector:
     quarantined_dataset_count: 4
     online_target_table_inventory_count: 17
     cross_dataset_reference_controls: true
+    application_staging_runtime: a1_armsoft_mirror.OnlineApplicationRepository
+    application_staging_schema_version: 1
+    application_staging_append_only: true
+    application_staging_idempotent: true
+    application_staging_complete_dataset_inventory: true
+    application_staging_complete_target_inventory: true
+    application_staging_scheduler_wired: false
+    application_staging_financial_reconciliation_eligible: false
+    application_staging_publication_eligible: false
     document_detail_contract: connectors/a1_armsoft_mirror/online_document_detail_lock.json
     document_detail_contract_sha256: f2c3a5812116d1eb1f1a350acf298ac9d714d949640427eee917a3e58e438fe6
     document_detail_operation_count: 8
@@ -140,8 +149,8 @@ connector:
     driver: FreeTDS
     status: pass_value_free_native_linux_matrix
     lock_sha256: 959cd8f1470413af499b4fb16b6f294d01f0fe1c152c30a1dac49dcbe67d7c42
-    connector_tree_sha256: 5304786a19ca8e23ffc211c5d65024d0bccea329204594229aa3d62fb0a841eb
-    matrix_receipt_sha256: c055f4b131c6e0ad9c37a5fc912643994e9a564c2629986874ce82b4a586a9a0
+    connector_tree_sha256: 8172e0f37ace4a5d51d9d863cd04d0499e5c5d61d56bd050380149944c8c3bd1
+    matrix_receipt_sha256: 30cdbb3ee82198f9d57b7cb955b2273a644e07fbe6bf8a84b1d31190b7bfad14
     generic_value_free_matrix_evidence_present: true
     source_connection_attempted: false
     private_data_emitted: false

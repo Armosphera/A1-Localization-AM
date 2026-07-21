@@ -22,7 +22,12 @@ sorted SHA-256 checksums, and an Ed25519 signature. The inbox records but never
 advances the proposed cursor and has no Odoo, source-SQL, mirror-projection,
 MCP, or model execution path. A separate owner-local orchestration database may
 advance only an acquisition cursor after that signed receipt exists. Both
-candidates remain non-publishing. A checksummed mapping lock and independent
+candidates remain non-publishing. A separate owner-only application database
+can now persist complete normalized staging cycles, including every dataset and
+target-table disposition, exact row/content hashes, all deterministic issues,
+and an append-only audit trail. It never advances a production cursor and is
+not yet invoked automatically by the acquisition scheduler. A checksummed
+mapping lock and independent
 `VerifiedApiInboxStager` now reparse the signed original pages, recompute every
 request, row, cursor, projection, and bundle digest, and classify all 13 REST
 datasets. Five exact-identity datasets enter source-neutral candidate staging,
@@ -121,6 +126,21 @@ and storage references across supplied dataset bundles, reports missing or
 ambiguous directory rows with stable fingerprints, and records incomplete
 enabled-dataset coverage. It is explicitly not a financial reconciliation gate
 and can never mark a bundle publication-eligible.
+
+`OnlineApplicationRepository` is the restart-safe application-plane boundary
+for those results. It stores one immutable cycle for one exact profile, date,
+mapping lock, and signed evidence set in a mode-`0600` SQLite database under an
+owner-only directory. Every cycle inventories all 13 REST datasets and all 17
+trace tables; enabled datasets without signed evidence are `rejected`, disabled
+datasets are `excluded`, and unresolved rows retain every stable issue rather
+than collapsing to one error. Replaying identical evidence is idempotent;
+profile drift, evidence aliases, cycle-ID reuse, payload drift, symlinks, or
+unsafe permissions fail closed. Bounded `coverage()` and `unmapped_records()`
+queries expose only governed staging metadata and identities. The store has no
+Armsoft network client, Odoo model access, financial publication path, or
+production/reporting cursor. Its `validated_nonpublishing` state means only
+that signed evidence and source-reference controls passed; financial
+reconciliation remains a separate mandatory gate.
 
 The worker has a source-neutral extractor seam and an owner-only, secret-free
 selection profile. New configurations bind the selected mode and adapter to the

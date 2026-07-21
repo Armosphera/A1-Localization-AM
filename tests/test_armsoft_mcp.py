@@ -93,7 +93,47 @@ class TestArmsoftMcp(unittest.TestCase):
         self.assertEqual(supplier_trace["balance_key"], payable["entity_key"])
         self.assertTrue(reconciliation["passed"])
         self.assertEqual(unmapped["run_id"], self.result.run_id)
+        self.assertIsNone(status["online_application_staging"])
+        self.assertIsNone(unmapped["online_application_staging"])
         self.assertNotIn("raw_values", str(trace))
+
+    def test_owner_status_and_unmapped_can_include_online_application_staging(self):
+        online_application = mock.Mock()
+        online_application.latest_cycle.return_value = {
+            "cycle_id": "online-stage-synthetic",
+            "state": "quarantined",
+            "publication_eligible": False,
+        }
+        online_application.unmapped_records.return_value = {
+            "cycle_id": "online-stage-synthetic",
+            "state": "quarantined",
+            "records": [{"kind": "dataset", "dataset": "transactions"}],
+            "publication_eligible": False,
+        }
+        service = ArmsoftMirrorService(
+            policy=self.policy,
+            repository=self.repository,
+            online_application_repository=online_application,
+        )
+
+        status = service.sync_status()
+        unmapped = service.unmapped_records(limit=25)
+
+        self.assertEqual(
+            status["online_application_staging"]["cycle_id"],
+            "online-stage-synthetic",
+        )
+        self.assertFalse(status["online_application_staging"]["publication_eligible"])
+        self.assertIn("online-stage-synthetic", service._result_ids(status))
+        self.assertEqual(
+            unmapped["online_application_staging"]["records"][0]["dataset"],
+            "transactions",
+        )
+        online_application.latest_cycle.assert_called_once_with("synthetic-profile")
+        online_application.unmapped_records.assert_called_once_with(
+            "synthetic-profile",
+            limit=25,
+        )
 
     def test_sync_now_requires_confirmation_and_only_enqueues_idempotently(self):
         with self.assertRaises(RequestDenied):
