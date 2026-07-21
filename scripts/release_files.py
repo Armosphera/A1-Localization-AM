@@ -110,6 +110,12 @@ def iter_release_files(root: Path) -> Iterator[tuple[Path, PurePosixPath]]:
         yield path, relative
 
 
+def portable_source_mode(path: Path) -> int:
+    """Return the portable release mode while preserving executability."""
+    permissions = stat.S_IMODE(path.stat().st_mode)
+    return 0o755 if permissions & 0o111 else 0o644
+
+
 def sha256_bytes(payload: bytes) -> str:
     return hashlib.sha256(payload).hexdigest()
 

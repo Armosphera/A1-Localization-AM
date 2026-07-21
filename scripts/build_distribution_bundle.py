@@ -19,7 +19,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from a1_release_tuple import A1ReleaseTupleError, source_status_lines, validate_tuple
-from release_files import UnsafeReleasePath, iter_release_files, sha256_bytes, should_exclude
+from release_files import UnsafeReleasePath, iter_release_files, portable_source_mode, sha256_bytes, should_exclude
 from release_time import release_datetime, release_epoch
 
 PRODUCT = "A1 Suite, built on Odoo Community 19"
@@ -330,11 +330,6 @@ def _compression_for(path: PurePosixPath) -> int:
     return zipfile.ZIP_STORED if any(name.endswith(suffix) for suffix in ALREADY_COMPRESSED_SUFFIXES) else zipfile.ZIP_DEFLATED
 
 
-def _portable_source_mode(path: Path) -> int:
-    permissions = stat.S_IMODE(path.stat().st_mode)
-    return 0o755 if permissions & 0o111 else 0o644
-
-
 def build_bundle(
     root: Path,
     output: Path,
@@ -358,7 +353,7 @@ def build_bundle(
 
     payloads: dict[PurePosixPath, tuple[bytes, int]] = {}
     for source, relative in iter_release_files(root):
-        payloads[PurePosixPath("source") / relative] = (source.read_bytes(), _portable_source_mode(source))
+        payloads[PurePosixPath("source") / relative] = (source.read_bytes(), portable_source_mode(source))
 
     with tempfile.TemporaryDirectory(prefix="a1-distribution-") as temp:
         sbom = _generate_sbom(root, selected_version, Path(temp))
