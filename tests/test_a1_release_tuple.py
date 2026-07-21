@@ -204,6 +204,69 @@ def test_source_revision_ignores_evidence_only_commits(tmp_path: Path):
     ).stdout.strip()
 
 
+def test_source_revision_ignores_source_equivalent_merge_commit(tmp_path: Path):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.email", "a1@example.invalid"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.name", "A1 Test"], check=True)
+    (tmp_path / "source.txt").write_text("base\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "source.txt"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-qm", "base"], check=True)
+    base_branch = subprocess.run(
+        ["git", "-C", str(tmp_path), "branch", "--show-current"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+    subprocess.run(["git", "-C", str(tmp_path), "checkout", "-qb", "feature"], check=True)
+    (tmp_path / "source.txt").write_text("feature\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "source.txt"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-qm", "feature source"], check=True)
+    feature_commit = subprocess.run(
+        ["git", "-C", str(tmp_path), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+    subprocess.run(["git", "-C", str(tmp_path), "checkout", "-q", base_branch], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "merge", "--no-ff", "-qm", "merge feature", "feature"], check=True)
+    assert release_tuple.source_revision(tmp_path) == feature_commit
+
+
+def test_source_revision_retains_merge_with_combined_source_changes(tmp_path: Path):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.email", "a1@example.invalid"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.name", "A1 Test"], check=True)
+    (tmp_path / "source.txt").write_text("base\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "source.txt"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-qm", "base"], check=True)
+    base_branch = subprocess.run(
+        ["git", "-C", str(tmp_path), "branch", "--show-current"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+    subprocess.run(["git", "-C", str(tmp_path), "checkout", "-qb", "feature"], check=True)
+    (tmp_path / "source.txt").write_text("feature\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "source.txt"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-qm", "feature source"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "checkout", "-q", base_branch], check=True)
+    (tmp_path / "other.txt").write_text("main\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "other.txt"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-qm", "main source"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "merge", "--no-ff", "-qm", "merge feature", "feature"], check=True)
+    merge_commit = subprocess.run(
+        ["git", "-C", str(tmp_path), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+    assert release_tuple.source_revision(tmp_path) == merge_commit
+
+
 @pytest.mark.skipif(not (ROOT / release_tuple.TUPLE_PATH).is_file(), reason="successor tuple is issued after preflight")
 def test_current_successor_tuple_validates_against_the_exact_source():
     value = release_tuple.validate_tuple(root=ROOT)

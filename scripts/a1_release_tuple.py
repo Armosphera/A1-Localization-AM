@@ -197,6 +197,23 @@ def _git(root: Path, *arguments: str) -> str:
     return result.stdout.strip()
 
 
+def _source_scope_equal(root: Path, left: str, right: str, exclusions: list[str]) -> bool:
+    """Return whether two revisions have identical signed-source trees."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "diff", "--quiet", left, right, "--", ".", *exclusions],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LC_ALL": "C"},
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise A1ReleaseTupleError("Git signed-source comparison cannot be resolved") from exc
+    _require(result.returncode in {0, 1}, "Git signed-source comparison failed")
+    return result.returncode == 0
+
+
 def source_status_lines(root: Path) -> list[str]:
     """Return sorted Git status lines that affect the signed source identity."""
     excluded = {item.as_posix() for item in SOURCE_EXCLUSIONS}
@@ -229,6 +246,19 @@ def source_revision(root: Path) -> str:
     """Return the newest commit that changes the signed source identity."""
     exclusions = [f":(exclude){path.as_posix()}" for path in sorted(SOURCE_EXCLUSIONS, key=str)]
     revision = _git(root, "rev-list", "-1", "HEAD", "--", ".", *exclusions)
+    while REVISION_RE.fullmatch(revision) is not None:
+        revision_and_parents = _git(root, "rev-list", "--parents", "-n", "1", revision).split()
+        equivalent_parent = next(
+            (
+                parent
+                for parent in revision_and_parents[1:]
+                if _source_scope_equal(root, revision, parent, exclusions)
+            ),
+            None,
+        )
+        if equivalent_parent is None:
+            break
+        revision = _git(root, "rev-list", "-1", equivalent_parent, "--", ".", *exclusions)
     _require(REVISION_RE.fullmatch(revision) is not None, "Git signed-source revision is invalid")
     return revision
 
