@@ -45,6 +45,9 @@ FIELD_RE = re.compile(r"^(msgctxt|msgid|msgid_plural|msgstr(?:\[(\d+)\])?)\s+(.*
 PROVENANCE_PREFIX = "A1 provenance: "
 REVIEW_STATE_PREFIX = "A1 review-state: "
 APPROVED_REVIEW_STATES = {"human_reviewed", "owner_reviewed_reference"}
+SCOPE_EXACT = "exact"
+SCOPE_SUBSET = "subset"
+SCOPES = (SCOPE_EXACT, SCOPE_SUBSET)
 MODULE_NAME_RE = re.compile(r"[a-z0-9_]+")
 # Preserve the first H2-complete 129-module graph identity while removing the
 # export clock from future builds. The value has no translation semantics.
@@ -894,7 +897,38 @@ def refresh_overlay_inventory(root: Path, status: dict[str, Any]) -> dict[str, A
     return payload
 
 
-def validate(root: Path, modules_path: Path | None = None) -> dict[str, Any]:
+def _scope_modules(
+    graph_modules: list[str], modules_path: Path | None, scope: str
+) -> list[str]:
+    """The modules this validation run is answerable for.
+
+    ``exact`` is the release-integrity gate: the deployment must be the whole
+    certified graph. ``subset`` narrows the gate to what a database actually
+    installs, for importing into a deployment that runs a profile rather than
+    the full graph. Narrowing is not lowering — every scoped module still has
+    to satisfy every check below, and a module outside the certified graph is
+    refused outright because nothing certifies its translations.
+    """
+    if scope not in SCOPES:
+        raise TranslationGraphError(f"unsupported scope {scope!r}")
+    if modules_path is None:
+        return graph_modules
+    installed = load_modules(modules_path)
+    if scope == SCOPE_EXACT:
+        if graph_modules != installed:
+            raise TranslationGraphError("exact graph inventory does not match installed modules")
+        return graph_modules
+    uncertified = sorted(set(installed) - set(graph_modules))
+    if uncertified:
+        raise TranslationGraphError(
+            "installed modules outside the certified exact graph: " + ", ".join(uncertified)
+        )
+    return installed
+
+
+def validate(
+    root: Path, modules_path: Path | None = None, scope: str = SCOPE_EXACT
+) -> dict[str, Any]:
     inventory_path = root / "i18n" / "exact_pot" / "inventory.json"
     try:
         inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
@@ -905,9 +939,7 @@ def validate(root: Path, modules_path: Path | None = None) -> dict[str, Any]:
     module_records = inventory.get("modules")
     if not isinstance(module_records, dict):
         raise TranslationGraphError("exact graph module inventory is malformed")
-    modules = sorted(module_records)
-    if modules_path is not None and modules != load_modules(modules_path):
-        raise TranslationGraphError("exact graph inventory does not match installed modules")
+    modules = _scope_modules(sorted(module_records), modules_path, scope)
 
     issues: list[str] = []
     module_status: dict[str, dict[str, Any]] = {}
@@ -917,14 +949,28 @@ def validate(root: Path, modules_path: Path | None = None) -> dict[str, Any]:
         record = module_records[module]
         pot = root / "i18n" / "exact_pot" / f"{module}.pot"
         overlay = root / "i18n" / "overlays" / module / "hy.po"
-        if not pot.is_file() or sha256_file(pot) != record.get("pot_sha256"):
+        if pot.is_symlink():
+            issues.append(f"{module}: symbolic exact POT is forbidden")
+            continue
+        if not pot.is_file():
+            issues.append(f"{module}: missing exact POT")
+            continue
+        pot_sha256 = sha256_file(pot)
+        if pot_sha256 != record.get("pot_sha256"):
             issues.append(f"{module}: missing or drifted exact POT")
+            continue
+        if overlay.is_symlink():
+            issues.append(f"{module}: symbolic Armenian overlay is forbidden")
             continue
         if not overlay.is_file():
             issues.append(f"{module}: missing Armenian overlay")
             continue
+        overlay_sha256 = sha256_file(overlay)
         source = load_unique_entries(pot)
         target = load_unique_entries(overlay)
+        if sha256_file(pot) != pot_sha256 or sha256_file(overlay) != overlay_sha256:
+            issues.append(f"{module}: catalog changed during validation")
+            continue
         stale = sorted(set(target) - set(source))
         if stale:
             issues.append(f"{module}: {len(stale)} stale overlay identities")
@@ -959,6 +1005,7 @@ def validate(root: Path, modules_path: Path | None = None) -> dict[str, Any]:
         translated += translated_here
         module_status[module] = {
             "origin": record.get("origin"),
+            "overlay_sha256": overlay_sha256,
             "terms": terms,
             "translated": translated_here,
             "missing": terms - translated_here,
@@ -970,6 +1017,8 @@ def validate(root: Path, modules_path: Path | None = None) -> dict[str, Any]:
     status = {
         "schema_version": SCHEMA_VERSION,
         "graph_sha256": inventory.get("graph_sha256"),
+        "scope": scope,
+        "scoped_modules": modules,
         "modules": module_status,
         "totals": {
             "modules": len(modules),
@@ -1017,6 +1066,15 @@ def make_parser() -> argparse.ArgumentParser:
     validate_parser.add_argument("--modules", type=Path)
     validate_parser.add_argument("--json-out", type=Path)
     validate_parser.add_argument("--allow-incomplete", action="store_true")
+    validate_parser.add_argument(
+        "--scope",
+        choices=SCOPES,
+        default=SCOPE_EXACT,
+        help=(
+            "exact: --modules must equal the certified graph (default). "
+            "subset: --modules must be a subset of it, validated on its own terms."
+        ),
+    )
 
     phases_parser = subparsers.add_parser("install-phases")
     phases_parser.add_argument("--root", type=Path, default=Path.cwd())
@@ -1052,7 +1110,7 @@ def main(argv: list[str] | None = None) -> int:
             status = validate(args.root.resolve(), args.modules)
             status["build_provenance"] = inventory.get("provenance", {})
         else:
-            status = validate(args.root.resolve(), args.modules)
+            status = validate(args.root.resolve(), args.modules, getattr(args, "scope", SCOPE_EXACT))
         if getattr(args, "json_out", None):
             _write_json(args.json_out, status)
         _print_status(status)

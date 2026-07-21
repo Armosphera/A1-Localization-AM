@@ -16,6 +16,7 @@ from scripts.exact_translation_graph import (
     build,
     install_phases,
     parse_po,
+    sha256_file,
     validate,
     validate_installed_profile,
     validate_translation,
@@ -572,3 +573,140 @@ def test_installed_module_without_terms_is_explicitly_inventoried(tmp_path):
     assert inventory["modules"]["shell"]["source_export_state"] == "no_terms"
     assert inventory["modules"]["shell"]["terms"] == 0
     assert validate(root, modules)["complete"] is True
+
+
+def _scoped_graph(root: Path) -> Path:
+    """A 3-module graph where oca_mod is deliberately left untranslated."""
+    _manifest(root, "addons_a1", "a1_mod")
+    _manifest(root, "addons_oca/repo", "oca_mod")
+    matrix = root / "data/governance/odoo_install_matrix_v0.8.json"
+    matrix.parent.mkdir(parents=True)
+    matrix.write_text('{"install_order": ["a1_mod"]}\n', encoding="utf-8")
+    modules = root / "installed.txt"
+    modules.write_text("a1_mod\nbase\noca_mod\n", encoding="utf-8")
+    pot_archive = root / "pot.tgz"
+    _archive(
+        pot_archive,
+        {
+            "a1_mod/i18n/a1_mod.pot": _catalog("A1 label"),
+            "base/i18n/base.pot": _catalog("Save"),
+            "oca_mod/i18n/oca_mod.pot": _catalog("Needs review"),
+        },
+    )
+    native_archive = root / "native.tgz"
+    _archive(
+        native_archive,
+        {
+            "a1_mod/i18n/hy_AM.po": _catalog("A1 label", "A1 պիտակ"),
+            "base/i18n/hy_AM.po": _catalog("Save"),
+            "oca_mod/i18n/hy_AM.po": _catalog("Needs review"),
+        },
+    )
+    reference = root / "reference"
+    reference_po = reference / "i18n/overlays/other/hy.po"
+    reference_po.parent.mkdir(parents=True)
+    reference_po.write_bytes(_catalog("Save", "Պահպանել"))
+    build(
+        argparse.Namespace(
+            root=root,
+            modules=modules,
+            pot_archive=pot_archive,
+            native_archive=native_archive,
+            odoo_image_id="sha256:test",
+            reference_root=reference,
+        )
+    )
+    return modules
+
+
+def test_subset_scope_excludes_uninstalled_modules_from_the_gate(tmp_path):
+    """A module that is not installed cannot hold back a scoped import.
+
+    This is the whole point of the scoped path: the live databases install a
+    subset of the certified graph, and an incomplete module they never load
+    is irrelevant to what gets imported into them.
+    """
+    root = tmp_path / "repo"
+    _scoped_graph(root)
+
+    installed = root / "live_installed.txt"
+    installed.write_text("a1_mod\nbase\n", encoding="utf-8")
+
+    status = validate(root, installed, scope="subset")
+
+    assert status["scope"] == "subset"
+    assert status["scoped_modules"] == ["a1_mod", "base"]
+    assert status["totals"]["modules"] == 2
+    assert status["modules"]["base"]["overlay_sha256"] == sha256_file(
+        root / "i18n/overlays/base/hy.po"
+    )
+    assert status["issues"] == []
+    assert status["structurally_complete"] is True
+    # oca_mod is untranslated but not installed, so it must not appear.
+    assert "oca_mod" not in status["modules"]
+
+
+def test_exact_scope_remains_the_fail_closed_default(tmp_path):
+    """Scoping must be opt-in; the default equality gate is unchanged."""
+    root = tmp_path / "repo"
+    _scoped_graph(root)
+
+    installed = root / "live_installed.txt"
+    installed.write_text("a1_mod\nbase\n", encoding="utf-8")
+
+    with pytest.raises(TranslationGraphError, match="does not match installed modules"):
+        validate(root, installed)
+    with pytest.raises(TranslationGraphError, match="does not match installed modules"):
+        validate(root, installed, scope="exact")
+
+
+def test_subset_scope_refuses_modules_outside_the_certified_graph(tmp_path):
+    """An installed module with no certified overlay must fail closed."""
+    root = tmp_path / "repo"
+    _scoped_graph(root)
+
+    installed = root / "live_installed.txt"
+    installed.write_text("a1_mod\nbase\nrogue_mod\n", encoding="utf-8")
+
+    with pytest.raises(TranslationGraphError, match="rogue_mod"):
+        validate(root, installed, scope="subset")
+
+
+def test_subset_scope_still_holds_when_a_scoped_module_is_incomplete(tmp_path):
+    """Scoping narrows the gate; it does not lower it."""
+    root = tmp_path / "repo"
+    _scoped_graph(root)
+
+    installed = root / "live_installed.txt"
+    installed.write_text("a1_mod\nbase\noca_mod\n", encoding="utf-8")
+
+    status = validate(root, installed, scope="subset")
+
+    assert status["scoped_modules"] == ["a1_mod", "base", "oca_mod"]
+    assert status["structurally_complete"] is False
+    assert status["production_ready"] is False
+
+
+def test_subset_scope_refuses_a_symbolic_overlay(tmp_path):
+    root = tmp_path / "repo"
+    _scoped_graph(root)
+    installed = root / "live_installed.txt"
+    installed.write_text("a1_mod\nbase\n", encoding="utf-8")
+    overlay = root / "i18n/overlays/base/hy.po"
+    external = tmp_path / "external.po"
+    external.write_bytes(overlay.read_bytes())
+    overlay.unlink()
+    overlay.symlink_to(external)
+
+    status = validate(root, installed, scope="subset")
+
+    assert status["structurally_complete"] is False
+    assert status["issues"] == ["base: symbolic Armenian overlay is forbidden"]
+
+
+def test_unknown_scope_is_rejected(tmp_path):
+    root = tmp_path / "repo"
+    installed = _scoped_graph(root)
+
+    with pytest.raises(TranslationGraphError, match="unsupported scope"):
+        validate(root, installed, scope="everything")
