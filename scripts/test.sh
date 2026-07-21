@@ -444,7 +444,34 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_component_release.py \
     tests/test_whatsapp_bridge.py \
     tests/test_whatsapp_bridge_validator.py \
-    tests/test_whatsapp_linux_certification.py
+    tests/test_whatsapp_linux_certification.py \
+    tests/test_accounting_lockdown_offline.py \
+    tests/test_acquire_legal_source.py \
+    tests/test_acquire_legal_source_metadata.py \
+    tests/test_armsoft_connection_mode_onboarding.py \
+    tests/test_armsoft_online_hybrid_reconciliation.py \
+    tests/test_assemble_default_addons.py \
+    tests/test_backup_restore.py \
+    tests/test_bank_linux_certification.py \
+    tests/test_capture_legal_source_rights.py \
+    tests/test_ci_test_list_complete.py \
+    tests/test_dev_stack_runtime_config.py \
+    tests/test_extract_arlis_act.py \
+    tests/test_import_translation_overlays.py \
+    tests/test_legal_corpus_snapshot.py \
+    tests/test_legal_source_intake_policy.py \
+    tests/test_odoo_source_lock.py \
+    tests/test_onprem_deployment.py \
+    tests/test_onprem_runtime_mounts.py \
+    tests/test_repair_chrome_menu_translations.py \
+    tests/test_translation_h2_carryforward.py \
+    tests/test_translation_h2_packet.py \
+    tests/test_translation_h2_review_assistant.py \
+    tests/test_translation_report.py \
+    tests/test_translation_runtime_evidence.py \
+    tests/test_translation_runtime_pinning.py \
+    tests/test_validate_legal_source_acquisition.py \
+    tests/test_verify_menu_overlay_coverage.py
 elif python3 -m pytest --version >/dev/null 2>&1; then
   python3 -m pytest -q \
     tests/test_extract_arlis_coa.py \
@@ -544,7 +571,34 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_component_release.py \
     tests/test_whatsapp_bridge.py \
     tests/test_whatsapp_bridge_validator.py \
-    tests/test_whatsapp_linux_certification.py
+    tests/test_whatsapp_linux_certification.py \
+    tests/test_accounting_lockdown_offline.py \
+    tests/test_acquire_legal_source.py \
+    tests/test_acquire_legal_source_metadata.py \
+    tests/test_armsoft_connection_mode_onboarding.py \
+    tests/test_armsoft_online_hybrid_reconciliation.py \
+    tests/test_assemble_default_addons.py \
+    tests/test_backup_restore.py \
+    tests/test_bank_linux_certification.py \
+    tests/test_capture_legal_source_rights.py \
+    tests/test_ci_test_list_complete.py \
+    tests/test_dev_stack_runtime_config.py \
+    tests/test_extract_arlis_act.py \
+    tests/test_import_translation_overlays.py \
+    tests/test_legal_corpus_snapshot.py \
+    tests/test_legal_source_intake_policy.py \
+    tests/test_odoo_source_lock.py \
+    tests/test_onprem_deployment.py \
+    tests/test_onprem_runtime_mounts.py \
+    tests/test_repair_chrome_menu_translations.py \
+    tests/test_translation_h2_carryforward.py \
+    tests/test_translation_h2_packet.py \
+    tests/test_translation_h2_review_assistant.py \
+    tests/test_translation_report.py \
+    tests/test_translation_runtime_evidence.py \
+    tests/test_translation_runtime_pinning.py \
+    tests/test_validate_legal_source_acquisition.py \
+    tests/test_verify_menu_overlay_coverage.py
 else
   echo "pytest is a required validation dependency; refusing to report a partial test pass" >&2
   exit 1
