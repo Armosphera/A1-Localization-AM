@@ -23,6 +23,7 @@ from a1_whatsapp_bridge.activation import (
     canonical_json,
     load_activation,
 )
+from a1_whatsapp_bridge.cli import main as bridge_main
 from a1_whatsapp_bridge.registry import RegistryError, load_registry
 from a1_whatsapp_bridge.sender import (
     CloudAPISender,
@@ -47,6 +48,7 @@ PHONE_ID = "98765432101"
 SENDER_ID = "37499123456"
 MESSAGE_ID = "wamid.test-001"
 BODY = "Ո՞վ է պարտք մատակարարներին։"
+BRIDGE_VERSION = "0.2.0"
 
 
 def private_file(root: Path, name: str, payload: bytes, mode: int = 0o600) -> Path:
@@ -152,7 +154,7 @@ def activation_for(current_registry, *, scope: str = "production") -> Activation
         phone_number_id=PHONE_ID,
         identity_registry_sha256=current_registry.sha256,
         contract_sha256="a" * 64,
-        bridge_version="0.1.0",
+        bridge_version=BRIDGE_VERSION,
         peer_uid=100,
         issued_at=NOW_DT - dt.timedelta(days=1),
         expires_at=NOW_DT + dt.timedelta(days=30),
@@ -179,7 +181,7 @@ def signed_activation_files(root: Path, current_registry, *, scope: str = "produ
         "phone_number_id": PHONE_ID,
         "identity_registry_sha256": current_registry.sha256,
         "contract_sha256": "a" * 64,
-        "bridge_version": "0.1.0",
+        "bridge_version": BRIDGE_VERSION,
         "peer_uid": 100,
         "issued_at": (NOW_DT - dt.timedelta(days=1)).isoformat().replace("+00:00", "Z"),
         "expires_at": (NOW_DT + dt.timedelta(days=30)).isoformat().replace("+00:00", "Z"),
@@ -324,6 +326,56 @@ def test_production_server_accepts_only_signed_payload_from_bound_peer(
     ).accepted
 
 
+def test_production_server_rejects_bad_or_malformed_payload_without_persistence(
+    tmp_path: Path, short_socket_root: Path, monkeypatch, capsys
+):
+    current_registry = registry(tmp_path)
+    store = InboxStore(tmp_path / "inbox.sqlite3")
+    secret = b"test-app-secret-0123456789"
+    monkeypatch.setattr("a1_whatsapp_bridge.server.linux_peer_uid", lambda _connection: 100)
+    server = UnixWebhookServer(
+        short_socket_root / "webhook-reject.sock",
+        activation=activation_for(current_registry),
+        registry=current_registry,
+        verify_token="owner-token-1234",
+        app_secret=secret,
+        store=store,
+        production_mode=True,
+    )
+
+    def request(source: bytes, signature: str) -> bytes:
+        return unix_http_request(
+            server,
+            (
+                b"POST /whatsapp/webhook HTTP/1.1\r\nHost: local\r\nContent-Type: application/json\r\n"
+                + f"Content-Length: {len(source)}\r\nX-Hub-Signature-256: {signature}\r\n".encode()
+                + b"Connection: close\r\n\r\n"
+                + source
+            ),
+        )
+
+    try:
+        source = webhook_body(body="DO-NOT-PERSIST-BAD-SIGNATURE")
+        response = request(source, "sha256=" + "0" * 64)
+        assert response.startswith(b"HTTP/1.1 401")
+
+        malformed = json.loads(webhook_body(body="DO-NOT-PERSIST-MALFORMED"))
+        malformed["entry"][0]["changes"][0]["value"]["messages"][0]["from"] = "invalid-identity"
+        source = canonical_json(malformed)
+        signature = "sha256=" + hmac.new(secret, source, hashlib.sha256).hexdigest()
+        response = request(source, signature)
+        assert response.startswith(b"HTTP/1.1 400")
+        assert store.counts()["webhook_evidence"] == 0
+    finally:
+        server.server_close()
+        store.close()
+    persisted = (tmp_path / "inbox.sqlite3").read_bytes()
+    assert b"DO-NOT-PERSIST-BAD-SIGNATURE" not in persisted
+    assert b"DO-NOT-PERSIST-MALFORMED" not in persisted
+    assert b"invalid-identity" not in persisted
+    assert capsys.readouterr() == ("", "")
+
+
 def test_parser_rejects_ambiguous_json_and_conflicting_duplicate_identity():
     with pytest.raises(WebhookError, match="duplicate JSON key"):
         parse_webhook(
@@ -386,6 +438,20 @@ def test_store_is_idempotent_immutable_and_rejects_conflicting_message(tmp_path:
         evidence = store.connection.execute("SELECT * FROM message_evidence").fetchone()
         assert evidence["sender_sha256"] == hashlib.sha256(SENDER_ID.encode()).hexdigest()
         assert "sender_wa_id" not in set(evidence.keys())
+        webhook_evidence = store.connection.execute("SELECT * FROM webhook_evidence").fetchone()
+        assert webhook_evidence["raw_body_retained"] == 0
+        assert not store.connection.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'raw_webhook'"
+        ).fetchone()
+        assert store.privacy_status() == {
+            "journal_mode_delete": True,
+            "journal_sidecar_present": False,
+            "raw_body_retained": False,
+            "raw_webhook_table_present": False,
+            "secure_delete": True,
+            "shm_sidecar_present": False,
+            "wal_sidecar_present": False,
+        }
         with pytest.raises(sqlite3.IntegrityError, match="immutable evidence"):
             store.connection.execute("UPDATE message_evidence SET actor_id = 99")
 
@@ -416,12 +482,177 @@ def test_store_retention_and_lease_recovery_are_fail_closed(tmp_path: Path):
         assert store.state_for(MESSAGE_ID)["state"] == "delivery_unknown"
         counts = store.purge_expired(now=NOW + 8 * 86_400)
         assert counts["message_payload"] == 1
-        assert counts["raw_webhook"] == 1
+        assert counts["response_payload"] == 1
         assert store.counts()["message_evidence"] == 1
+        assert store.privacy_status()["raw_body_retained"] is False
     persisted = database.read_bytes()
     assert SENDER_ID.encode() not in persisted
     assert BODY.encode() not in persisted
     assert "Պատասխան".encode() not in persisted
+
+
+def test_unsupported_and_unregistered_identities_leave_hash_only_evidence(tmp_path: Path):
+    scenarios: list[tuple[str, bytes, object]] = []
+    current_registry = registry(tmp_path)
+
+    wrong_scope = json.loads(webhook_body(body="WRONG-SCOPE-PRIVATE-TEXT"))
+    wrong_scope["entry"][0]["id"] = "11111111111"
+    source = canonical_json(wrong_scope)
+    scenarios.append(("wrong-scope", source, current_registry))
+
+    source = webhook_body(body="UNSUPPORTED-PRIVATE-TEXT", message_type="image")
+    scenarios.append(("unsupported", source, current_registry))
+
+    other_root = tmp_path / "other-registry"
+    other_root.mkdir(mode=0o700)
+    other_registry_path = registry_file(other_root)
+    other_registry_payload = json.loads(other_registry_path.read_text())
+    other_registry_payload["identities"][0]["wa_id"] = "37499123457"
+    other_registry_path.write_bytes(canonical_json(other_registry_payload))
+    other_registry = load_registry(other_registry_path)
+    source = webhook_body(body="UNREGISTERED-PRIVATE-TEXT")
+    scenarios.append(("unregistered", source, other_registry))
+
+    for name, source, scenario_registry in scenarios:
+        root = tmp_path / name
+        root.mkdir(mode=0o700)
+        database = root / "inbox.sqlite3"
+        normalized = parse_webhook(source, business_account_id=WABA_ID, phone_number_id=PHONE_ID)
+        with InboxStore(database) as store:
+            result = store.ingest(source, normalized, scenario_registry, now=NOW)
+            assert result.admitted == 0
+            assert result.unsupported == 1
+            row = store.connection.execute("SELECT * FROM unsupported_evidence").fetchone()
+            assert row["sender_sha256"] == hashlib.sha256(SENDER_ID.encode()).hexdigest()
+            assert row["message_id_sha256"] == hashlib.sha256(MESSAGE_ID.encode()).hexdigest()
+            assert "message_id" not in set(row.keys())
+            assert store.connection.execute(
+                "SELECT raw_body_retained FROM webhook_evidence"
+            ).fetchone()[0] == 0
+            assert store.counts()["message_payload"] == 0
+        persisted = database.read_bytes()
+        assert source not in persisted
+        assert SENDER_ID.encode() not in persisted
+        assert b"+374 99 123456" not in persisted
+        assert b"PRIVATE-TEXT" not in persisted
+
+
+def test_legacy_raw_webhook_upgrade_scrubs_main_file_and_hashes_unsupported_identity(tmp_path: Path):
+    database = tmp_path / "legacy.sqlite3"
+    raw_marker = b"LEGACY-RAW-BODY-37499123456"
+    deleted_marker = "LEGACY-DELETED-BEFORE-SECURE-DELETE"
+    payload_sha256 = hashlib.sha256(raw_marker).hexdigest()
+    connection = sqlite3.connect(database)
+    connection.execute("PRAGMA secure_delete = OFF")
+    connection.execute("PRAGMA journal_mode = WAL")
+    connection.executescript(
+        """
+        CREATE TABLE webhook_evidence (
+            payload_sha256 TEXT PRIMARY KEY,
+            received_at INTEGER NOT NULL,
+            byte_count INTEGER NOT NULL,
+            message_count INTEGER NOT NULL,
+            status_count INTEGER NOT NULL,
+            unsupported_count INTEGER NOT NULL,
+            registry_sha256 TEXT NOT NULL
+        );
+        CREATE TABLE raw_webhook (
+            payload_sha256 TEXT PRIMARY KEY REFERENCES webhook_evidence(payload_sha256),
+            body BLOB NOT NULL,
+            expires_at INTEGER NOT NULL
+        );
+        CREATE TABLE unsupported_evidence (
+            payload_sha256 TEXT NOT NULL REFERENCES webhook_evidence(payload_sha256),
+            message_id TEXT NOT NULL,
+            sender_sha256 TEXT NOT NULL,
+            message_type TEXT NOT NULL,
+            reason TEXT NOT NULL,
+            PRIMARY KEY(payload_sha256, message_id, reason)
+        );
+        CREATE TABLE legacy_deleted(value TEXT);
+        """
+    )
+    connection.execute(
+        "INSERT INTO webhook_evidence VALUES (?, ?, ?, 0, 0, 1, ?)",
+        (payload_sha256, NOW, len(raw_marker), "a" * 64),
+    )
+    connection.execute("INSERT INTO raw_webhook VALUES (?, ?, ?)", (payload_sha256, raw_marker, NOW + 100))
+    connection.execute(
+        "INSERT INTO unsupported_evidence VALUES (?, ?, ?, 'unknown', 'provider_scope_mismatch')",
+        (payload_sha256, SENDER_ID, hashlib.sha256(SENDER_ID.encode()).hexdigest()),
+    )
+    connection.execute("INSERT INTO legacy_deleted VALUES (?)", (deleted_marker,))
+    connection.commit()
+    connection.execute("DELETE FROM legacy_deleted")
+    connection.commit()
+    connection.close()
+    database.chmod(0o600)
+
+    with InboxStore(database) as store:
+        assert store.privacy_status()["raw_webhook_table_present"] is False
+        row = store.connection.execute("SELECT * FROM unsupported_evidence").fetchone()
+        assert row["message_id_sha256"] == hashlib.sha256(SENDER_ID.encode()).hexdigest()
+        assert store.connection.execute(
+            "SELECT legacy_vacuum_complete FROM privacy_boundary"
+        ).fetchone()[0] == 1
+        migration = store.connection.execute(
+            "SELECT details_json FROM audit_event WHERE event_type = 'privacy_schema_migrated'"
+        ).fetchone()
+        assert json.loads(migration["details_json"]) == {
+            "legacy_raw_rows_removed": 1,
+            "unsupported_identifiers_hashed": 1,
+        }
+
+    persisted = database.read_bytes()
+    assert raw_marker not in persisted
+    assert deleted_marker.encode() not in persisted
+    assert SENDER_ID.encode() not in persisted
+    assert not any(Path(f"{database}{suffix}").exists() for suffix in ("-journal", "-shm", "-wal"))
+
+
+def test_privacy_status_fails_closed_when_a_sqlite_sidecar_exists(tmp_path: Path):
+    database = tmp_path / "inbox.sqlite3"
+    with InboxStore(database) as store:
+        sidecar = Path(f"{database}-wal")
+        sidecar.write_bytes(b"unexpected")
+        try:
+            with pytest.raises(StoreError, match="sidecar"):
+                store.privacy_status()
+        finally:
+            sidecar.unlink()
+
+
+def test_status_emits_value_free_privacy_boundary(tmp_path: Path, monkeypatch, capsys):
+    current_registry = registry(tmp_path)
+    database = tmp_path / "inbox.sqlite3"
+    with InboxStore(database):
+        pass
+    monkeypatch.setattr(
+        "a1_whatsapp_bridge.cli._load_common",
+        lambda _args, scope: (current_registry, activation_for(current_registry, scope=scope)),
+    )
+    placeholder = tmp_path / "placeholder"
+    result = bridge_main(
+        [
+            "status",
+            "--registry",
+            str(placeholder),
+            "--activation",
+            str(placeholder),
+            "--activation-public-key",
+            str(placeholder),
+            "--contract",
+            str(placeholder),
+            "--database",
+            str(database),
+        ]
+    )
+    assert result == 0
+    output = json.loads(capsys.readouterr().out)
+    assert output["status"] == "PASS"
+    assert output["privacy"]["raw_body_retained"] is False
+    assert output["privacy"]["wal_sidecar_present"] is False
+    assert "sender" not in json.dumps(output)
 
 
 def test_activation_is_exact_signed_scoped_and_current(tmp_path: Path):
@@ -432,7 +663,7 @@ def test_activation_is_exact_signed_scoped_and_current(tmp_path: Path):
         public_path,
         registry=current_registry,
         contract_sha256="a" * 64,
-        bridge_version="0.1.0",
+        bridge_version=BRIDGE_VERSION,
         required_scope="production",
         expected_peer_uid=100,
         now=NOW_DT,
@@ -447,7 +678,7 @@ def test_activation_is_exact_signed_scoped_and_current(tmp_path: Path):
             public_path,
             registry=current_registry,
             contract_sha256="a" * 64,
-            bridge_version="0.1.0",
+            bridge_version=BRIDGE_VERSION,
             required_scope="production",
             now=NOW_DT,
         )
@@ -462,7 +693,7 @@ def test_registration_receipt_cannot_start_production(tmp_path: Path):
             public_path,
             registry=current_registry,
             contract_sha256="a" * 64,
-            bridge_version="0.1.0",
+            bridge_version=BRIDGE_VERSION,
             required_scope="production",
             now=NOW_DT,
         )
@@ -504,7 +735,7 @@ def test_operator_issuer_binds_real_evidence_files_and_revalidates_output(tmp_pa
         output=output,
         customer_profile_id="synthetic-customer",
         peer_uid=100,
-        bridge_version="0.1.0",
+        bridge_version=BRIDGE_VERSION,
         issued_at=(NOW_DT - dt.timedelta(days=1)).isoformat().replace("+00:00", "Z"),
         expires_at=(NOW_DT + dt.timedelta(days=30)).isoformat().replace("+00:00", "Z"),
         evidence=evidence,
@@ -517,7 +748,7 @@ def test_operator_issuer_binds_real_evidence_files_and_revalidates_output(tmp_pa
         public_path,
         registry=current_registry,
         contract_sha256=hashlib.sha256(contract_path.read_bytes()).hexdigest(),
-        bridge_version="0.1.0",
+        bridge_version=BRIDGE_VERSION,
         required_scope="production",
         expected_peer_uid=100,
         now=NOW_DT,

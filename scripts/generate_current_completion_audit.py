@@ -301,7 +301,7 @@ def load_state(root: Path) -> dict[str, Any]:
     whatsapp_linux_lock = _read_json(root, "packaging/whatsapp_linux_cert/lock.json")
     whatsapp_linux_lock_sha256 = hashlib.sha256(whatsapp_linux_lock_path.read_bytes()).hexdigest()
     whatsapp_version = (root / "services/a1_whatsapp_bridge/VERSION").read_text(encoding="ascii").strip()
-    _require(whatsapp_version == "0.1.0", "WhatsApp bridge version is not the reviewed development candidate")
+    _require(whatsapp_version == "0.2.0", "WhatsApp bridge version is not the reviewed development candidate")
 
     version_path = root / "VERSION"
     _require(version_path.is_file(), "VERSION is missing")
@@ -1355,7 +1355,7 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         (
             "WhatsApp Cloud API copilot channel",
             "IMPLEMENTED DEVELOPMENT CANDIDATE / PROVIDER DISABLED",
-            f"Version `{state['whatsapp_version']}` verifies the raw HMAC before strict parsing, binds the exact WABA, phone, sender registry, A1 actor/company/role, preserves immutable evidence with bounded payload retention, runs the A1 Agent model-off in a separate worker, and never retries uncertain delivery. Meta Graph API `v25.0` is exact-pinned, and the value-free model-off native `linux/amd64` and `linux/arm64` matrix passes with a read-only, network-none, non-root runtime. No credential, customer registry, signed activation, public listener, provider call, or production enablement exists in the tracked tree; registration, customer-site Linux/egress certification, and production each remain customer-bound gates.",
+            f"Version `{state['whatsapp_version']}` verifies the raw HMAC before strict parsing, never persists the complete webhook body, hashes unsupported and unregistered identities, binds the exact WABA, phone, sender registry, A1 actor/company/role, and keeps only admitted normalized prompt/response payloads under bounded retention. SQLite DELETE journaling, secure deletion, no-sidecar checks, and legacy VACUUM provide a logical main-database overwrite guarantee without claiming physical erasure. The A1 Agent runs model-off in a separate worker and uncertain delivery is never retried. Meta Graph API `v25.0` is exact-pinned, and the value-free model-off native `linux/amd64` and `linux/arm64` matrix passes with a read-only, network-none, non-root runtime. No credential, customer registry, signed activation, public listener, provider call, or production enablement exists in the tracked tree; registration, customer-site Linux/egress certification, and production each remain customer-bound gates.",
             "`services/a1_whatsapp_bridge`, `release/whatsapp_bridge_development.yml`, `docs/runbooks/whatsapp_cloud_api_onboarding.md`",
         ),
         (

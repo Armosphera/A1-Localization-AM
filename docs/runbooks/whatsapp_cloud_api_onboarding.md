@@ -36,11 +36,11 @@ path outside the repository:
 
 ```bash
 make whatsapp-component-candidate \
-  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.1.0-candidate.zip
+  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.2.0-candidate.zip
 make whatsapp-component-validate \
-  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.1.0-candidate.zip
+  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.2.0-candidate.zip
 make whatsapp-component-restore \
-  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.1.0-candidate.zip \
+  WHATSAPP_COMPONENT_BUNDLE=/tmp/a1-whatsapp-bridge-0.2.0-candidate.zip \
   WHATSAPP_COMPONENT_RESTORE=/tmp/a1-whatsapp-bridge-restored
 ```
 
@@ -69,7 +69,7 @@ A production install accepts only an exact signed component release:
 ```bash
 make whatsapp-component-install \
   WHATSAPP_COMPONENT_INSTALL_ROOT=/opt/a1-suite/components/a1_whatsapp_bridge \
-  WHATSAPP_COMPONENT_BUNDLE=/owner-only/inbox/a1-whatsapp-bridge-0.1.0.zip
+  WHATSAPP_COMPONENT_BUNDLE=/owner-only/inbox/a1-whatsapp-bridge-0.2.0.zip
 ```
 
 The installer validates the pinned public-key hash, release signature, payload
@@ -186,15 +186,33 @@ example is disabled and contains no customer identity. Production rules:
 
 ## Operations and incidents
 
-- `status` prints table counts only; it emits no sender, prompt, response, token,
-  or provider message ID.
+- `status` prints table counts plus value-free secure-delete, DELETE-journal,
+  no-sidecar, and no-raw-body booleans; it emits no sender, prompt, response,
+  token, or provider message ID.
+- The exact webhook body is held in process memory only long enough to verify
+  its HMAC and normalize it. Nginx request buffering is disabled and its maximum
+  in-memory body buffer equals the accepted request maximum. The bridge stores
+  only the raw-body SHA-256, byte count, normalized counts, registry SHA-256,
+  and `raw_body_retained=false`.
+- Signed but wrong-scope, unsupported, or unregistered messages preserve only
+  hashed sender and message identifiers plus bounded reason/type tokens.
+  Bad-signature and malformed bodies create no inbox or quarantine record.
+- The inbox forbids WAL, uses SQLite `secure_delete=ON` with DELETE journaling,
+  and refuses to complete a privacy check while `-wal`, `-shm`, or `-journal`
+  sidecars exist. An upgraded legacy raw-body table is securely deleted,
+  dropped, and followed by `VACUUM` before the bridge opens.
+- A successful purge guarantees logical overwrite in the SQLite main database
+  after its DELETE-mode transaction commits. It does not make prior blocks
+  unrecoverable from APFS/copy-on-write storage, SSD wear-leveling, snapshots,
+  backups, swap, hibernation, or other host-level captures. Customer backup,
+  snapshot, and media-retirement policies must enforce those separate scopes.
 - A 429 response is retried with bounded delay, at most five times, without
   replanning the A1 Agent answer.
 - `delivery_unknown` is a stop state. Reconcile in Meta before an owner chooses
   whether a new, separately audited message is appropriate.
 - A conflicting replay, changed registry, invalid signature, wrong WABA/phone,
-  wrong Unix peer, expired receipt, unavailable raw payload, or model-backed
-  response fails closed.
+  wrong Unix peer, expired receipt, unavailable retained normalized payload, or
+  model-backed response fails closed.
 - Rotate a compromised token in Meta first, stop both bridge units, replace the
   private secret file, review audit hashes and delivery state, issue new
   activation evidence when bound facts changed, and then repeat production UAT.

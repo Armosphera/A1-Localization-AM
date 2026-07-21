@@ -11,8 +11,9 @@ dependencies.
 
 The runtime self-test verifies an ephemeral synthetic Ed25519 activation,
 raw-body HMAC, strict WABA/phone/contact/sender admission, privacy-minimized
-SQLite retention, the real model-off A1 Agent planner, worker identity context,
-and an injected no-network sender. No Meta endpoint is contacted.
+SQLite retention, hash-only raw-webhook receipts, DELETE-journal/no-WAL
+enforcement, the real model-off A1 Agent planner, worker identity context, and
+an injected no-network sender. No Meta endpoint is contacted.
 
 ```sh
 make whatsapp-linux-validate

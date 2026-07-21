@@ -1,6 +1,6 @@
 """Governed WhatsApp Cloud API bridge for A1 Suite."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .contracts import DeliveryStatus, Identity, InboundMessage, UnsupportedMessage, WebhookBatch
 from .registry import IdentityRegistry, RegistryError, load_registry

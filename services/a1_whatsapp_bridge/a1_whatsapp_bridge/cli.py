@@ -179,7 +179,16 @@ def main(argv: list[str] | None = None) -> int:
             raise StoreError("WhatsApp inbox does not exist")
         with InboxStore(args.database) as store:
             if args.command == "status":
-                print(json.dumps({"status": "PASS", "counts": store.counts()}, sort_keys=True))
+                print(
+                    json.dumps(
+                        {
+                            "counts": store.counts(),
+                            "privacy": store.privacy_status(),
+                            "status": "PASS",
+                        },
+                        sort_keys=True,
+                    )
+                )
                 return 0
             access_token = load_access_token(args.access_token_file)
             worker = build_worker(

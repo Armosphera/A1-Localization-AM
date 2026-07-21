@@ -29,7 +29,7 @@ from a1_whatsapp_bridge.linux_certification import (  # noqa: E402
 from scripts.run_whatsapp_linux_certification import validate_support_files  # noqa: E402
 
 HEX64_RE = re.compile(r"[0-9a-f]{64}\Z")
-EXPECTED_MATRIX_RECEIPT_SHA256 = "c03e15ddff03582146dd0315c1b41fa5ff425d868c33a20c6e90a88ea7b8c449"
+EXPECTED_MATRIX_RECEIPT_SHA256 = "cb5cde98b09558dd01826b70487b0c5d54cc0ad7f35c07e97575fef81ef85cee"
 
 
 def _yaml(path: Path) -> dict[str, Any]:

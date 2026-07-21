@@ -516,6 +516,12 @@ def _self_test() -> dict[str, bool]:
         sender = _NoNetworkSender()
         with InboxStore(database) as store:
             result = store.ingest(webhook_body, batch, registry, now=epoch)
+            privacy = store.privacy_status()
+            webhook_receipt = store.connection.execute(
+                "SELECT raw_body_retained FROM webhook_evidence WHERE payload_sha256 = ?",
+                (batch.payload_sha256,),
+            ).fetchone()
+            raw_body_absent_before_processing = webhook_body not in database.read_bytes()
             worker = BridgeWorker(
                 store=store,
                 registry=registry,
@@ -532,7 +538,19 @@ def _self_test() -> dict[str, bool]:
             retained["message_evidence"] == 1
             and retained["message_payload"] == 0
             and retained["response_payload"] == 0
-            and retained["raw_webhook"] == 0
+            and webhook_receipt
+            and webhook_receipt["raw_body_retained"] == 0
+            and raw_body_absent_before_processing
+            and privacy
+            == {
+                "journal_mode_delete": True,
+                "journal_sidecar_present": False,
+                "raw_body_retained": False,
+                "raw_webhook_table_present": False,
+                "secure_delete": True,
+                "shm_sidecar_present": False,
+                "wal_sidecar_present": False,
+            }
             and sender_id.encode() not in disk
             and inbound_text.encode() not in disk
             and outbound_text.encode() not in disk

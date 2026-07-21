@@ -2,7 +2,7 @@
   "schema_version": 1,
   "product": "A1 Suite, built on Odoo Community 19",
   "component": "a1_whatsapp_bridge",
-  "component_version": "0.1.0",
+  "component_version": "0.2.0",
   "status": "development_candidate_provider_disabled",
   "provider": "Meta WhatsApp Cloud API",
   "provider_api": {
@@ -50,13 +50,29 @@
     "database_mode": "0600",
     "immutable_evidence": true,
     "hash_chained_audit": true,
-    "raw_payload_retention_days_minimum": 1,
-    "raw_payload_retention_days_maximum": 30,
+    "raw_webhook_body_persisted": false,
+    "raw_webhook_receipt": "SHA-256, byte count, normalized counts, registry SHA-256, and raw_body_retained=false only",
+    "raw_body_memory_only_for_hmac_and_normalization": true,
+    "reverse_proxy_request_body_disk_buffering_forbidden": true,
+    "normalized_payload_retention_days_minimum": 1,
+    "normalized_payload_retention_days_maximum": 30,
     "retained_payloads_updateable": false,
     "retained_payloads_deletable_on_expiry": true,
     "plaintext_not_written_to_audit": true,
     "sender_and_recipient_plaintext_excluded_from_immutable_evidence": true,
-    "sqlite_secure_delete_required": true
+    "unsupported_message_and_sender_identifiers_hashed": true,
+    "sqlite_secure_delete_required": true,
+    "sqlite_journal_mode": "DELETE",
+    "wal_shm_and_lingering_journal_sidecars_forbidden": true,
+    "legacy_raw_webhook_migration": "secure delete, table drop, and VACUUM before acceptance",
+    "deletion_guarantee": "logically overwritten in the SQLite main database after a successful DELETE-mode commit; legacy migration also VACUUMs",
+    "physical_erasure_not_claimed_for": [
+      "APFS or other copy-on-write filesystems",
+      "SSD wear-leveling",
+      "filesystem snapshots",
+      "backups",
+      "host swap, hibernation, or memory capture outside the reviewed service profile"
+    ]
   },
   "agent_contract": {
     "engine": "services/a1_agent",

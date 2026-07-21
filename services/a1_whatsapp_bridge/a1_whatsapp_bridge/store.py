@@ -82,7 +82,7 @@ def _validate_error_code(code: str) -> str:
 
 
 class InboxStore:
-    """One customer-scoped WhatsApp inbox; raw values are never updated in place."""
+    """One customer-scoped WhatsApp inbox with hash-only webhook receipts."""
 
     def __init__(self, path: Path) -> None:
         self.path = Path(path).expanduser()
@@ -104,10 +104,11 @@ class InboxStore:
         try:
             os.chmod(self.path, 0o600)
             self.connection.execute("PRAGMA foreign_keys = ON")
-            self.connection.execute("PRAGMA journal_mode = DELETE")
             self.connection.execute("PRAGMA secure_delete = ON")
+            self.connection.execute("PRAGMA journal_mode = DELETE")
             self.connection.execute("PRAGMA synchronous = FULL")
             self._initialize()
+            self._verify_storage_boundary()
         except Exception:
             self.connection.close()
             raise
@@ -144,6 +145,48 @@ class InboxStore:
     def __exit__(self, *_args: object) -> None:
         self.close()
 
+    def _table_exists(self, table: str) -> bool:
+        row = self.connection.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (table,)
+        ).fetchone()
+        return row is not None
+
+    def _verify_storage_boundary(self) -> dict[str, bool | str]:
+        if self.connection.in_transaction:
+            raise StoreError("WhatsApp inbox storage boundary cannot be checked during a transaction")
+        journal_row = self.connection.execute("PRAGMA journal_mode").fetchone()
+        secure_row = self.connection.execute("PRAGMA secure_delete").fetchone()
+        journal_mode = str(journal_row[0]).casefold() if journal_row else ""
+        secure_delete = bool(secure_row and int(secure_row[0]) == 1)
+        sidecars = {
+            suffix: os.path.lexists(f"{self.path}{suffix}")
+            for suffix in ("-journal", "-shm", "-wal")
+        }
+        raw_table_present = self._table_exists("raw_webhook")
+        raw_flag_count = self.connection.execute(
+            "SELECT COUNT(*) FROM webhook_evidence WHERE raw_body_retained != 0"
+        ).fetchone()[0]
+        if journal_mode != "delete" or not secure_delete:
+            raise StoreError("WhatsApp inbox must use secure DELETE-journal storage")
+        if any(sidecars.values()):
+            raise StoreError("WhatsApp inbox left a journal, WAL, or shared-memory sidecar")
+        if raw_table_present or raw_flag_count:
+            raise StoreError("WhatsApp inbox contains durable raw webhook storage")
+        return {
+            "journal_mode_delete": True,
+            "journal_sidecar_present": sidecars["-journal"],
+            "raw_body_retained": False,
+            "raw_webhook_table_present": False,
+            "secure_delete": True,
+            "shm_sidecar_present": sidecars["-shm"],
+            "wal_sidecar_present": sidecars["-wal"],
+        }
+
+    def privacy_status(self) -> dict[str, bool | str]:
+        """Return bounded, value-free evidence for the local persistence boundary."""
+
+        return self._verify_storage_boundary()
+
     def _initialize(self) -> None:
         self.connection.executescript(
             """
@@ -154,12 +197,8 @@ class InboxStore:
                 message_count INTEGER NOT NULL CHECK(message_count >= 0),
                 status_count INTEGER NOT NULL CHECK(status_count >= 0),
                 unsupported_count INTEGER NOT NULL CHECK(unsupported_count >= 0),
-                registry_sha256 TEXT NOT NULL CHECK(length(registry_sha256) = 64)
-            );
-            CREATE TABLE IF NOT EXISTS raw_webhook (
-                payload_sha256 TEXT PRIMARY KEY REFERENCES webhook_evidence(payload_sha256),
-                body BLOB NOT NULL,
-                expires_at INTEGER NOT NULL CHECK(expires_at > 0)
+                registry_sha256 TEXT NOT NULL CHECK(length(registry_sha256) = 64),
+                raw_body_retained INTEGER NOT NULL DEFAULT 0 CHECK(raw_body_retained = 0)
             );
             CREATE TABLE IF NOT EXISTS message_evidence (
                 message_id TEXT PRIMARY KEY,
@@ -184,11 +223,11 @@ class InboxStore:
             );
             CREATE TABLE IF NOT EXISTS unsupported_evidence (
                 payload_sha256 TEXT NOT NULL REFERENCES webhook_evidence(payload_sha256),
-                message_id TEXT NOT NULL,
+                message_id_sha256 TEXT NOT NULL CHECK(length(message_id_sha256) = 64),
                 sender_sha256 TEXT NOT NULL CHECK(length(sender_sha256) = 64),
                 message_type TEXT NOT NULL,
                 reason TEXT NOT NULL,
-                PRIMARY KEY(payload_sha256, message_id, reason)
+                PRIMARY KEY(payload_sha256, message_id_sha256, reason)
             );
             CREATE TABLE IF NOT EXISTS delivery_status_evidence (
                 payload_sha256 TEXT NOT NULL REFERENCES webhook_evidence(payload_sha256),
@@ -230,8 +269,14 @@ class InboxStore:
                 previous_sha256 TEXT NOT NULL CHECK(length(previous_sha256) = 64),
                 event_sha256 TEXT NOT NULL UNIQUE CHECK(length(event_sha256) = 64)
             );
+            CREATE TABLE IF NOT EXISTS privacy_boundary (
+                singleton INTEGER PRIMARY KEY CHECK(singleton = 1),
+                schema_version INTEGER NOT NULL CHECK(schema_version = 2),
+                legacy_vacuum_complete INTEGER NOT NULL CHECK(legacy_vacuum_complete IN (0, 1))
+            );
             """
         )
+        self._migrate_privacy_schema()
         columns = {row[1] for row in self.connection.execute("PRAGMA table_info(message_state)")}
         if "delivery_status" not in columns:
             self.connection.execute("ALTER TABLE message_state ADD COLUMN delivery_status TEXT")
@@ -249,6 +294,7 @@ class InboxStore:
         unsupported_columns = {
             row[1] for row in self.connection.execute("PRAGMA table_info(unsupported_evidence)")
         }
+        webhook_columns = {row[1] for row in self.connection.execute("PRAGMA table_info(webhook_evidence)")}
         delivery_columns = {
             row[1] for row in self.connection.execute("PRAGMA table_info(delivery_status_evidence)")
         }
@@ -261,6 +307,9 @@ class InboxStore:
             or "sender_wa_id" in unsupported_columns
             or "recipient_sha256" not in delivery_columns
             or "recipient_wa_id" in delivery_columns
+            or "raw_body_retained" not in webhook_columns
+            or "message_id_sha256" not in unsupported_columns
+            or "message_id" in unsupported_columns
         ):
             raise StoreError("WhatsApp inbox schema predates the privacy-minimized candidate")
         for table in (
@@ -278,13 +327,140 @@ class InboxStore:
                 BEFORE DELETE ON {table} BEGIN SELECT RAISE(ABORT, 'immutable evidence'); END;
                 """
             )
-        for table in ("raw_webhook", "message_payload", "response_payload"):
+        for table in ("message_payload", "response_payload"):
             self.connection.executescript(
                 f"""
                 CREATE TRIGGER IF NOT EXISTS {table}_immutable_update
                 BEFORE UPDATE ON {table} BEGIN SELECT RAISE(ABORT, 'immutable retained payload'); END;
                 """
             )
+
+    def _migrate_privacy_schema(self) -> None:
+        webhook_columns = {row[1] for row in self.connection.execute("PRAGMA table_info(webhook_evidence)")}
+        unsupported_columns = {
+            row[1] for row in self.connection.execute("PRAGMA table_info(unsupported_evidence)")
+        }
+        legacy_unsupported = {
+            "message_id",
+            "message_type",
+            "payload_sha256",
+            "reason",
+            "sender_sha256",
+        }
+        current_unsupported = {
+            "message_id_sha256",
+            "message_type",
+            "payload_sha256",
+            "reason",
+            "sender_sha256",
+        }
+        if unsupported_columns not in (legacy_unsupported, current_unsupported):
+            raise StoreError("WhatsApp unsupported-evidence schema is unknown")
+        raw_table_present = self._table_exists("raw_webhook")
+        if raw_table_present:
+            raw_columns = {row[1] for row in self.connection.execute("PRAGMA table_info(raw_webhook)")}
+            if raw_columns != {"body", "expires_at", "payload_sha256"}:
+                raise StoreError("WhatsApp raw-webhook schema is unknown")
+        needs_migration = (
+            "raw_body_retained" not in webhook_columns
+            or unsupported_columns == legacy_unsupported
+            or raw_table_present
+        )
+        boundary = self.connection.execute(
+            "SELECT schema_version, legacy_vacuum_complete FROM privacy_boundary WHERE singleton = 1"
+        ).fetchone()
+        if boundary is not None and boundary["schema_version"] != 2:
+            raise StoreError("WhatsApp inbox privacy-boundary version is unsupported")
+        try:
+            if needs_migration:
+                self.connection.execute("BEGIN IMMEDIATE")
+                if "raw_body_retained" not in webhook_columns:
+                    self.connection.execute(
+                        """ALTER TABLE webhook_evidence ADD COLUMN raw_body_retained INTEGER NOT NULL
+                           DEFAULT 0 CHECK(raw_body_retained = 0)"""
+                    )
+                migrated_unsupported = 0
+                if unsupported_columns == legacy_unsupported:
+                    rows = self.connection.execute(
+                        """SELECT payload_sha256, message_id, sender_sha256, message_type, reason
+                           FROM unsupported_evidence"""
+                    ).fetchall()
+                    self.connection.execute(
+                        """CREATE TABLE unsupported_evidence_privacy_v2 (
+                               payload_sha256 TEXT NOT NULL REFERENCES webhook_evidence(payload_sha256),
+                               message_id_sha256 TEXT NOT NULL CHECK(length(message_id_sha256) = 64),
+                               sender_sha256 TEXT NOT NULL CHECK(length(sender_sha256) = 64),
+                               message_type TEXT NOT NULL,
+                               reason TEXT NOT NULL,
+                               PRIMARY KEY(payload_sha256, message_id_sha256, reason)
+                           )"""
+                    )
+                    for row in rows:
+                        self.connection.execute(
+                            """INSERT INTO unsupported_evidence_privacy_v2
+                               (payload_sha256, message_id_sha256, sender_sha256, message_type, reason)
+                               VALUES (?, ?, ?, ?, ?)""",
+                            (
+                                row["payload_sha256"],
+                                _digest(row["message_id"]),
+                                row["sender_sha256"],
+                                row["message_type"],
+                                row["reason"],
+                            ),
+                        )
+                    migrated_unsupported = len(rows)
+                    self.connection.execute("DROP TRIGGER IF EXISTS unsupported_evidence_immutable_update")
+                    self.connection.execute("DROP TRIGGER IF EXISTS unsupported_evidence_immutable_delete")
+                    self.connection.execute("DROP TABLE unsupported_evidence")
+                    self.connection.execute(
+                        "ALTER TABLE unsupported_evidence_privacy_v2 RENAME TO unsupported_evidence"
+                    )
+                removed_raw = 0
+                if raw_table_present:
+                    removed_raw = self.connection.execute("SELECT COUNT(*) FROM raw_webhook").fetchone()[0]
+                    self.connection.execute("DROP TRIGGER IF EXISTS raw_webhook_immutable_update")
+                    self.connection.execute("DELETE FROM raw_webhook")
+                    self.connection.execute("DROP TABLE raw_webhook")
+                self.connection.execute(
+                    """INSERT INTO privacy_boundary(singleton, schema_version, legacy_vacuum_complete)
+                       VALUES (1, 2, 0)
+                       ON CONFLICT(singleton) DO UPDATE SET
+                           schema_version = excluded.schema_version,
+                           legacy_vacuum_complete = excluded.legacy_vacuum_complete"""
+                )
+                self._audit(
+                    "privacy_schema_migrated",
+                    now=int(time.time()),
+                    message_id=None,
+                    details={
+                        "legacy_raw_rows_removed": removed_raw,
+                        "unsupported_identifiers_hashed": migrated_unsupported,
+                    },
+                )
+                self.connection.execute("COMMIT")
+                boundary = self.connection.execute(
+                    "SELECT schema_version, legacy_vacuum_complete FROM privacy_boundary WHERE singleton = 1"
+                ).fetchone()
+            elif boundary is None:
+                self.connection.execute(
+                    "INSERT INTO privacy_boundary VALUES (1, 2, 1)"
+                )
+                boundary = self.connection.execute(
+                    "SELECT schema_version, legacy_vacuum_complete FROM privacy_boundary WHERE singleton = 1"
+                ).fetchone()
+            if boundary is None or boundary["schema_version"] != 2:
+                raise StoreError("WhatsApp inbox privacy boundary is missing")
+            if boundary["legacy_vacuum_complete"] == 0:
+                self.connection.execute("VACUUM")
+                self.connection.execute(
+                    "UPDATE privacy_boundary SET legacy_vacuum_complete = 1 WHERE singleton = 1"
+                )
+        except (sqlite3.Error, StoreError) as exc:
+            if self.connection.in_transaction:
+                self.connection.execute("ROLLBACK")
+            if isinstance(exc, StoreError):
+                raise
+            raise StoreError("WhatsApp inbox privacy migration failed") from exc
 
     def _audit(self, event_type: str, *, now: int, message_id: str | None, details: dict[str, Any]) -> None:
         if not event_type or len(event_type) > 96:
@@ -409,31 +585,30 @@ class InboxStore:
                 len(batch.statuses),
                 len(batch.unsupported),
                 registry.sha256,
+                0,
             )
             if prior_webhook is None:
                 self.connection.execute(
                     """INSERT INTO webhook_evidence
                        (payload_sha256, received_at, byte_count, message_count, status_count,
-                        unsupported_count, registry_sha256) VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                        unsupported_count, registry_sha256, raw_body_retained)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
                     (batch.payload_sha256, received_at, *expected_webhook),
                 )
-                self.connection.execute(
-                    "INSERT INTO raw_webhook (payload_sha256, body, expires_at) VALUES (?, ?, ?)",
-                    (batch.payload_sha256, body, expires_at),
-                )
             elif tuple(prior_webhook[key] for key in (
-                "byte_count", "message_count", "status_count", "unsupported_count", "registry_sha256"
+                "byte_count", "message_count", "status_count", "unsupported_count", "registry_sha256",
+                "raw_body_retained",
             )) != expected_webhook:
                 raise StoreError("duplicate webhook evidence conflicts with its first receipt")
 
             for item in batch.unsupported:
                 self.connection.execute(
                     """INSERT OR IGNORE INTO unsupported_evidence
-                       (payload_sha256, message_id, sender_sha256, message_type, reason)
+                       (payload_sha256, message_id_sha256, sender_sha256, message_type, reason)
                        VALUES (?, ?, ?, ?, ?)""",
                     (
                         batch.payload_sha256,
-                        item.message_id,
+                        _digest(item.message_id),
                         _digest(item.sender_wa_id),
                         item.message_type,
                         item.reason,
@@ -465,9 +640,9 @@ class InboxStore:
                     unsupported_count += 1
                     self.connection.execute(
                         """INSERT OR IGNORE INTO unsupported_evidence
-                           (payload_sha256, message_id, sender_sha256, message_type, reason)
+                           (payload_sha256, message_id_sha256, sender_sha256, message_type, reason)
                            VALUES (?, ?, ?, 'text', 'sender_not_registered')""",
-                        (batch.payload_sha256, message.message_id, _digest(message.sender_wa_id)),
+                        (batch.payload_sha256, _digest(message.message_id), _digest(message.sender_wa_id)),
                     )
                     continue
                 expected = self._message_identity(message, identity, registry.sha256)
@@ -538,6 +713,7 @@ class InboxStore:
                 },
             )
             self.connection.execute("COMMIT")
+            self._verify_storage_boundary()
         except (sqlite3.Error, StoreError) as exc:
             if self.connection.in_transaction:
                 self.connection.execute("ROLLBACK")
@@ -921,16 +1097,19 @@ class InboxStore:
                 (timestamp, timestamp),
             )
             counts: dict[str, int] = {}
-            for table in ("response_payload", "message_payload", "raw_webhook"):
+            for table in ("response_payload", "message_payload"):
                 cursor = self.connection.execute(f"DELETE FROM {table} WHERE expires_at <= ?", (timestamp,))
                 counts[table] = cursor.rowcount
             if any(counts.values()):
                 self._audit("retention_purge", now=timestamp, message_id=None, details=counts)
             self.connection.execute("COMMIT")
+            self._verify_storage_boundary()
             return counts
-        except sqlite3.Error as exc:
+        except (sqlite3.Error, StoreError) as exc:
             if self.connection.in_transaction:
                 self.connection.execute("ROLLBACK")
+            if isinstance(exc, StoreError):
+                raise
             raise StoreError("WhatsApp retention purge failed") from exc
 
     def state_for(self, message_id: str) -> dict[str, Any] | None:
@@ -942,7 +1121,6 @@ class InboxStore:
             table: self.connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
             for table in (
                 "webhook_evidence",
-                "raw_webhook",
                 "message_evidence",
                 "message_payload",
                 "unsupported_evidence",

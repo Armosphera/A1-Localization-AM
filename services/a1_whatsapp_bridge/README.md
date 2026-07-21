@@ -12,7 +12,9 @@ The bridge has three separate planes:
    GET challenge. It cannot accept messages.
 2. A production Unix HTTP service verifies `X-Hub-Signature-256` over the exact
    raw body, checks the WABA, phone, contact, and sender registry, and persists
-   an immutable evidence receipt. It never calls the A1 Agent inline.
+   an immutable hash-only evidence receipt. The raw body exists only in process
+   memory for HMAC verification and normalization; it is never written to the
+   inbox or retained for replay. It never calls the A1 Agent inline.
 3. A one-shot worker revalidates the signed sender mapping, invokes the local
    model-off A1 Agent over its Unix gateway, preserves the response hash, and
    sends one bounded text response through the pinned Graph API contract.
@@ -26,9 +28,21 @@ The bridge has three separate planes:
   local database are untracked customer files with strict permissions.
 - Webhook payload and message identities are idempotent. A duplicate ID with
   different content or identity fails the whole transaction.
-- Raw bodies and prompt/response text are retained for 1-30 approved days and
-  can only be deleted on expiry. Their immutable hashes and hash-chained audit
-  records remain.
+- Raw webhook bodies are never retained. Rejected, unsupported, and
+  unregistered identities leave only SHA-256 evidence; malformed or
+  bad-signature requests leave no inbox record. Only an admitted allowlisted
+  sender and normalized prompt/response text enter the deletable payload tables
+  for 1-30 approved days. Their immutable hashes and hash-chained audit records
+  remain.
+- SQLite is forced to `journal_mode=DELETE`, `secure_delete=ON`, and
+  `synchronous=FULL`; WAL/SHM and lingering journal sidecars fail the privacy
+  check. Expiry therefore means logically overwritten in the SQLite main file
+  after the DELETE-mode transaction commits. A legacy raw-body table is
+  securely deleted, dropped, and followed by `VACUUM` during upgrade.
+- This is not a claim of physical erasure. Copy-on-write filesystems, SSD
+  wear-leveling, snapshots, backups, swap, hibernation, and storage outside the
+  reviewed service profile can retain older blocks or memory independently and
+  require their own lifecycle controls.
 - Only an explicit HTTP 429 is automatically retried. A timeout, transport
   failure, provider 5xx, malformed success response, or expired send lease is
   `delivery_unknown` and requires reconciliation before any manual resend.

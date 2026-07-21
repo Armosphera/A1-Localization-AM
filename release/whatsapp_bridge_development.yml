@@ -1,23 +1,27 @@
 component: a1_whatsapp_bridge
-component_version: 0.1.0
+component_version: 0.2.0
 product: A1 Suite, built on Odoo Community 19
 status: development_candidate_provider_disabled
 
 contract:
   path: data/governance/whatsapp_cloud_api_contract_v1.json
-  sha256: c0c456a973a38b1196bde69798a573e9c44d9db3757f3d047cf939afe841fdca
+  sha256: 0ac301ed0cac496d971ec64e815e662c39cbeac2747f00d69b13c623cf216446
   graph_api_version: v25.0
   provider: Meta WhatsApp Cloud API
 
 implemented_controls:
   - raw_body_hmac_sha256_before_parse
+  - raw_body_memory_only_and_hash_only_receipt
+  - reverse_proxy_request_body_disk_buffering_disabled
   - duplicate_key_and_nonfinite_json_rejection
   - exact_waba_phone_contact_and_sender_identity
   - customer_scoped_mode_0600_inbox
   - immutable_hash_evidence_and_hash_chained_audit
   - hashed_sender_recipient_evidence
+  - hashed_unsupported_message_identity
   - retention_deletion_without_evidence_rewrite
-  - sqlite_secure_delete
+  - sqlite_secure_delete_delete_journal_no_wal
+  - legacy_raw_webhook_drop_and_vacuum_migration
   - replay_idempotency_and_conflicting_duplicate_rejection
   - separate_model_off_agent_worker
   - explicit_rate_limit_retry_only
@@ -40,9 +44,9 @@ runtime:
 linux_certification:
   status: pass_model_off_native_linux_matrix
   lock: packaging/whatsapp_linux_cert/lock.json
-  lock_sha256: a09d15bdae420e7e9edceb37eb35ed55c9ba5fd75e2df733ded3e2429caaf468
-  runtime_tree_sha256: 6119a062f2ed78bf3753cc7b9c86491a64f069c4a59c8ba9544f990c0a6d2263
-  matrix_receipt_sha256: c03e15ddff03582146dd0315c1b41fa5ff425d868c33a20c6e90a88ea7b8c449
+  lock_sha256: 68c40eaf2a48a253975604066bbd722984adac184237decb841f42db0a552328
+  runtime_tree_sha256: 63df8c9e7a1ddbba04512922338a18751a146e19987d07b2ecf5eb915f8dc61f
+  matrix_receipt_sha256: cb5cde98b09558dd01826b70487b0c5d54cc0ad7f35c07e97575fef81ef85cee
   platforms: [linux/amd64, linux/arm64]
   generic_value_free_evidence_present: true
   build_network_used_for_pinned_inputs: true
@@ -59,7 +63,7 @@ component_bundle:
   schema_version: 1
   status: deterministic_unsigned_candidate
   policy: data/governance/whatsapp_component_bundle_policy_v1.json
-  policy_sha256: 7eecb9ba228a2b3349c41c60174fe544f9a350a0b9e0467a8b7c9fc4782508cb
+  policy_sha256: e53622644592fd05f2dee38d85efbe56893ac9125f3586d324dc9cc6584d62fb
   independently_updatable: true
   exact_source_and_restore_supported: true
   atomic_install_and_rollback_supported: true

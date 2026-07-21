@@ -1,5 +1,5 @@
 {
-  "archive_top": "a1-whatsapp-bridge-0.1.0-source",
+  "archive_top": "a1-whatsapp-bridge-0.2.0-source",
   "artifact_kind": "a1-optional-component-source-bundle",
   "component": "a1_whatsapp_bridge",
   "component_licenses": [
@@ -13,10 +13,10 @@
       "license_expression": "LGPL-3.0-only",
       "name": "a1_whatsapp_bridge",
       "source_path": "services/a1_whatsapp_bridge",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ],
-  "component_version": "0.1.0",
+  "component_version": "0.2.0",
   "customer_activation_holds": [
     "customer_bound_ed25519_production_activation",
     "customer_site_linux_tls_unix_peer_and_bounded_egress",

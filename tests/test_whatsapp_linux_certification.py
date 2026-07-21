@@ -154,7 +154,7 @@ def test_lock_binds_both_runtime_trees_dependencies_deployment_and_platforms():
 
 def test_public_release_is_exact_and_retains_customer_activation_holds():
     assert validate_development_lock() == []
-    assert EXPECTED_MATRIX_RECEIPT_SHA256 == "c03e15ddff03582146dd0315c1b41fa5ff425d868c33a20c6e90a88ea7b8c449"
+    assert EXPECTED_MATRIX_RECEIPT_SHA256 == "cb5cde98b09558dd01826b70487b0c5d54cc0ad7f35c07e97575fef81ef85cee"
 
 
 def test_static_validator_runs_as_a_standalone_documented_command():

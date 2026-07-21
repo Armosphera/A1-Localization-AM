@@ -97,7 +97,7 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
         _require(path.is_file() and not path.is_symlink(), f"required WhatsApp file is missing or linked: {relative}")
 
     version = (root / "services/a1_whatsapp_bridge/VERSION").read_text(encoding="ascii").strip()
-    _require(version == "0.1.0", "WhatsApp bridge version is not the reviewed candidate")
+    _require(version == "0.2.0", "WhatsApp bridge version is not the reviewed candidate")
     contract_path = root / CONTRACT
     contract = _json(contract_path)
     release = _yaml(root / RELEASE)
@@ -127,8 +127,19 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
     persistence = contract.get("persistence_contract", {})
     _require(
         persistence.get("sender_and_recipient_plaintext_excluded_from_immutable_evidence") is True
+        and persistence.get("unsupported_message_and_sender_identifiers_hashed") is True
+        and persistence.get("raw_webhook_body_persisted") is False
+        and persistence.get("raw_body_memory_only_for_hmac_and_normalization") is True
+        and persistence.get("reverse_proxy_request_body_disk_buffering_forbidden") is True
         and persistence.get("sqlite_secure_delete_required") is True,
         "privacy-minimized WhatsApp persistence is not required",
+    )
+    _require(
+        persistence.get("sqlite_journal_mode") == "DELETE"
+        and persistence.get("wal_shm_and_lingering_journal_sidecars_forbidden") is True
+        and persistence.get("legacy_raw_webhook_migration")
+        == "secure delete, table drop, and VACUUM before acceptance",
+        "WhatsApp SQLite privacy boundary is incomplete",
     )
     _require(outbound.get("network_or_server_uncertainty_retried") is False, "uncertain sends must not retry")
     _require(outbound.get("uncertain_delivery_state") == "delivery_unknown", "uncertain state is not fail-closed")
@@ -243,6 +254,10 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
     _require("location = /whatsapp/webhook" in nginx, "Nginx webhook path is not exact")
     _require("unix:/run/a1-suite-whatsapp/webhook.sock" in nginx, "Nginx does not use the reviewed Unix socket")
     _require("client_max_body_size 256k" in nginx, "Nginx payload bound drifted")
+    _require("client_body_buffer_size 256k" in nginx, "Nginx in-memory payload bound drifted")
+    _require("client_body_in_file_only off" in nginx, "Nginx may persist request bodies")
+    _require("client_body_in_single_buffer on" in nginx, "Nginx request body is not single-buffered")
+    _require("proxy_request_buffering off" in nginx, "Nginx request-body buffering is enabled")
     _require("access_log off" in nginx, "Nginx must not log the webhook verification-token query")
     _require("X-Forwarded-For $remote_addr" in nginx, "Nginx must not trust a caller-supplied proxy chain")
 
@@ -257,6 +272,9 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
         "delivery_unknown",
         "delivery_status_applied",
         "PRAGMA secure_delete = ON",
+        "PRAGMA journal_mode = DELETE",
+        "raw_body_retained",
+        "legacy_vacuum_complete",
         "model_use_forbidden",
         "Ed25519PublicKey",
         'GRAPH_API_VERSION = "v25.0"',
@@ -264,6 +282,11 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
         _require(required in source, f"reviewed WhatsApp control is missing: {required}")
     for forbidden in ("0.0.0.0", "privacy_waived", "password_override", "APPROVED_PRODUCTION = True"):
         _require(forbidden not in source, f"forbidden WhatsApp shortcut found: {forbidden}")
+    _require("CREATE TABLE IF NOT EXISTS raw_webhook" not in source, "raw webhook persistence was restored")
+    _require("INSERT INTO raw_webhook" not in source, "raw webhook persistence was restored")
+    _require("MemorySwapMax=0" in webhook_unit and "LimitCORE=0" in webhook_unit, "raw-body memory hardening is incomplete")
+    cli = (root / "services/a1_whatsapp_bridge/a1_whatsapp_bridge/cli.py").read_text(encoding="utf-8")
+    _require('"privacy": store.privacy_status()' in cli, "status omits the value-free privacy boundary")
 
     example = _json(root / "services/a1_whatsapp_bridge/identity-registry.example.json")
     identities = example.get("identities")

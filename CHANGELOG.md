@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Hardened the optional WhatsApp bridge 0.2.0 privacy boundary. Exact webhook
+  bodies now remain memory-only for HMAC and normalization while immutable
+  receipts preserve hashes and counts; unsupported and unregistered sender and
+  message identifiers are hash-only. Upgrades securely delete and drop the
+  legacy raw-body table, hash legacy unsupported IDs, and require a completed
+  `VACUUM`. DELETE journaling, `secure_delete`, no-sidecar checks, non-buffering
+  Nginx, no swap/core dumps, byte-level regression tests, and a new value-free
+  amd64/arm64 matrix bind the logical-overwrite guarantee without claiming
+  physical erasure from snapshots, backups, copy-on-write media, or SSDs.
 - Added Armsoft mirror connector 0.6.0 automatic acquisition-to-application
   staging. Each daily cycle is bound to the exact acquisition request IDs for
   every enabled dataset; a separate API-secret-free, network-disabled worker

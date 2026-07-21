@@ -43,5 +43,7 @@ IPAddressDeny=any
 LimitNOFILE=256
 TasksMax=8
 MemoryMax=256M
+MemorySwapMax=0
+LimitCORE=0
 
 # Deliberately no [Install] section. Enablement is an explicit customer activation action.
