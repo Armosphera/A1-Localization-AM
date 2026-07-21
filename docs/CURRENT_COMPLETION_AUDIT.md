@@ -5,7 +5,7 @@
 ## Executive conclusion
 
 - **Immutable v1.0.0 pilot baseline:** GO, with runtime intake PASS and archive SHA-256 `2146fde8c1738eb62e2c45532e2585200f921c5cd41533c3a991449388590795`.
-- **Current expanded development graph:** **SIGNED CANDIDATE / PRODUCTION HOLD** because the detached exact-candidate promotion attestation is absent; native Linux production-site backup/restore certification remains required; customer-bound optional connector, provider, and channel certifications remain required.
+- **Current expanded development graph:** **SIGNED CANDIDATE / PRODUCTION HOLD** because native Linux production-site backup/restore certification remains required; customer-bound optional connector, provider, and channel certifications remain required.
 - **Owner promotion review:** COMPLETE under the exact signed owner-authorized successor tuple; owner approval does not waive engineering, security, privacy, licensing, provider, customer, or site evidence.
 - The historical pilot GO does not approve later modules, translations, connectors, providers, or customer profiles.
 - Customer pilot evidence remains outside Git and is not transferable as another customer's certification.
@@ -33,7 +33,7 @@
 | Armenian H2 remaining reviewer decisions / occurrences | 0 / 0 |
 | Armenian H2 repeated decisions saved | 3,830 |
 | Current signed release tuple | VALID |
-| Detached promotion attestation | ABSENT |
+| Detached promotion attestation | VALID |
 | Full ARLIS COA candidate / unique codes / review items | 961 / 959 / 11 |
 | ARLIS H3 promoted rows / pending decisions | 961 / 0 |
 | ARLIS H3 workbook P0 / P1 / P2 / P3 | 21 / 76 / 661 / 203 |
@@ -46,7 +46,7 @@ Delivery state describes code and locked inputs. The production gate is independ
 
 | Requirement | Delivery state | Production gate | Evidence |
 |---|---|---|---|
-| Odoo Community 19 platform and default A1/OCA graph | **IMPLEMENTED** | The hardened digest-pinned on-prem profile passes its fail-closed lock. The signed successor candidate is present and valid; a detached exact-candidate install, clone-upgrade, bundle, and restore attestation remains a promotion-time gate. | `data/governance/odoo_install_matrix_v0.8.json`, `addons_oca/pins.yml`, `release/a1_suite_linux_development.yml`, `release/a1-suite-promotion-attestation.json`, `packaging/onprem/lock.json`, `packaging/a1_linux_release_cert/lock.json` |
+| Odoo Community 19 platform and default A1/OCA graph | **IMPLEMENTED** | The hardened digest-pinned on-prem profile passes its fail-closed lock. The signed successor candidate and exact-candidate install, clone-upgrade, and restore engineering gates are bound by the detached Ed25519 promotion attestation. A one-input fail-closed certifier is ready; an actual-backup restore receipt from the deployed native Linux site remains required. | `data/governance/odoo_install_matrix_v0.8.json`, `addons_oca/pins.yml`, `release/a1_suite_linux_development.yml`, `release/a1-suite-promotion-attestation.json`, `packaging/onprem/lock.json`, `packaging/a1_linux_release_cert/lock.json` |
 | Armenian UI and PDF localization | **PASS** | Exact owner-authorized H2 is complete: 11,606 decisions / 15,436 occurrences are applied; review pending is zero. | `i18n/coverage.json`, `data/review/translation_h2_completion.json`, `data/review/translation_h2_carryforward_manifest.json`, `scripts/apply_translation_h2_receipt.py` |
 | Armenian statutory COA reference and source mapping | **PASS / H3 COMPLETE** | All 961 exact rows, 19 source-corroborated changes, and 11 source anomalies are owner-authorized, hash-bound, validator-clean, and promoted into the reference seed. Review coverage retained P0/P1/P2/P3 tiers of 21/76/661/203. Native Odoo accounting remains unauthorized. | `data/review/arlis_39n_coa_h3_completion.json`, `scripts/promote_arlis_coa.py`, `addons_a1/a1_l10n_am_coa_reference` |
 | External-finance import, immutable reporting ledger, and accounting lockdown | **IMPLEMENTED** | Customer-source reconciliation and approval remain mandatory; native accounting and valuation writes stay blocked. | `addons_a1/a1_armsoft_import`, `addons_a1/a1_finance_reporting_readonly`, `addons_a1/a1_suite_accounting_lockdown` |
@@ -67,13 +67,12 @@ Delivery state describes code and locked inputs. The production gate is independ
 | Armenian-first voice assistant and receptionist | **MODEL-OFF MEDIA MATRIX PASS / PROVIDERS DISABLED** | The four-language deterministic control plane and exact Pipecat 1.5.0 plus self-hosted LiveKit 1.13.1 media candidate pass hardened model-off `linux/amd64` and `linux/arm64` certification. No model, provider, credentials, runtime network, mounts, ports, or direct tool authority were present. The exact graph has a valid signed successor candidate. Natural Eastern Armenian TTS and business quality, live four-language latency and interruption, customer TLS/TURN/telephony, privacy terms, and provider signature remain required. | `services/a1_voice_receptionist`, `release/voice_receptionist_development.yml`, `packaging/voice_receptionist_linux/lock.json`, `docs/future/VOICE_RECEPTIONIST_ARCHITECTURE_V0_3.md` |
 | Studio and general low-code tooling | **IMPLEMENTED GOVERNED BASELINE** | Owner-approved, hash-bound revisions create only multilingual scalar company-dependent fields on ten exact operational models. User code/XML, arbitrary automation, finance/identity models, type mutation, and context-forged activation fail closed; a generic builder remains deferred. | `addons_a1/a1_suite_configuration`, `docs/a1_governed_configuration.md` |
 | Free Odoo Apps marketplace additions | **CERTIFIED DISCOVERY BASELINE** | Popularity is discovery input, not admission evidence. 4 popular free OCA modules are exact-pin-bound: 2 default and 2 optional. 21 high-visibility candidates have explicit rejection evidence; every refresh must pass the same source, license, install, upgrade, translation, security, rollback, and finance-lockdown gates. | `data/governance/odoo_apps_marketplace_admission_v1.json`, `docs/odoo_apps_marketplace_admission.md`, `addons_oca/pins.yml` |
-| Signed on-premise distribution and update channel | **SIGNED CANDIDATE / PRODUCTION HOLD** | The v1.0.0 pilot artifact is immutable; the expanded current graph has a valid signed successor candidate, while its detached clean-promotion attestation remains required. | `data/governance/distribution_bundle_policy.json`, `docs/production_cutover_runbook_v1.0.md` |
+| Signed on-premise distribution and update channel | **SIGNED CANDIDATE / PRODUCTION HOLD** | The v1.0.0 pilot artifact is immutable and the expanded graph has a valid restore-tested successor candidate with detached promotion attestation; production still requires the native-Linux site receipt and the other signed holds. | `data/governance/distribution_bundle_policy.json`, `docs/production_cutover_runbook_v1.0.md` |
 
 ## Exact current blockers
 
-1. Issue and validate a detached `release/a1-suite-promotion-attestation.json` after the exact clean install, clone-upgrade, deterministic bundle, and destructive restore/rollback gates pass.
-2. The one-input fail-closed certifier is ready. Run `make a1-linux-production-certify A1_LINUX_BACKUP_DIR=/secure/path/to/actual-backup` on the deployed native Linux target and bind the owner-only receipt hash into H4.
-3. Certify optional Armsoft, banking, channel, copilot, and voice profiles separately per customer before activation.
+1. The one-input fail-closed certifier is ready. Run `make a1-linux-production-certify A1_LINUX_BACKUP_DIR=/secure/path/to/actual-backup` on the deployed native Linux target and bind the owner-only receipt hash into H4.
+2. Certify optional Armsoft, banking, channel, copilot, and voice profiles separately per customer before activation.
 
 ## Evidence boundary
 
