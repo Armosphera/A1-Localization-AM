@@ -22,12 +22,23 @@ WARNING_PATTERNS = [
     re.compile(r"\bWARNING\b"),
     re.compile(r"DeprecationWarning"),
 ]
-BLOCKED_RUNTIME_PATTERNS = [
+# Signals that must never appear anywhere in a UAT log, no matter which
+# logger emitted them: a live legacy endpoint or a credential dump is
+# disqualifying even inside an enforcement message.
+ABSOLUTE_BLOCKED_RUNTIME_PATTERNS = [
     re.compile(r"172\.16\.10\.111"),
     re.compile(r"LEGACY_ERP_PASSWORD\s*="),
+]
+# Signs of forbidden runtime *activity*. The A1 lockdown modules log the
+# mutations they PREVENT ("A1 accounting mutation blocked
+# model=account.move …"); such a line is evidence of enforcement, not of
+# activity, so lockdown loggers are exempt from these patterns — otherwise
+# the gate fails precisely because the guard demonstrably worked.
+ACTIVITY_BLOCKED_RUNTIME_PATTERNS = [
     re.compile(r"enterprise", re.I),
     re.compile(r"account\.move"),
 ]
+A1_LOCKDOWN_LOGGER_RE = re.compile(r"odoo\.addons\.a1_[a-zA-Z0-9_]*lockdown[a-zA-Z0-9_.]*:")
 MODULE_RE = re.compile(r"(?:Loading module|loading)\s+(a1_[a-zA-Z0-9_]+)\b", re.I)
 TEST_RE = re.compile(
     r"odoo\.addons\.(a1_[a-zA-Z0-9_]+\.tests\.[a-zA-Z0-9_]+):\s*(?:ok|Starting\s+[^.]+\.test_[^ ]+)",
@@ -47,7 +58,10 @@ def parse_log(path: Path) -> dict:
             errors.append({"line": idx, "text": line[:240]})
         elif any(p.search(line) for p in WARNING_PATTERNS):
             warnings.append({"line": idx, "text": line[:240]})
-        for pattern in BLOCKED_RUNTIME_PATTERNS:
+        blocked_patterns = list(ABSOLUTE_BLOCKED_RUNTIME_PATTERNS)
+        if not A1_LOCKDOWN_LOGGER_RE.search(line):
+            blocked_patterns += ACTIVITY_BLOCKED_RUNTIME_PATTERNS
+        for pattern in blocked_patterns:
             if pattern.search(line):
                 blocked.append({"line": idx, "pattern": pattern.pattern, "text": line[:160]})
         m = MODULE_RE.search(line)

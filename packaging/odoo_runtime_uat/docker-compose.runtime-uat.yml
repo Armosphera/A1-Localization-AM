@@ -16,11 +16,56 @@ services:
     networks:
       - a1_odoo_runtime_uat_net
 
+  # Pass 1 of the controlled install order (production cutover runbook,
+  # Phase 2): seed the accounting lockdown before anything that could
+  # satisfy a guarded bridge's auto_install condition. On a virgin database
+  # Odoo marks the auto-install closure before any A1 guard exists, so a
+  # single-pass install brings up mrp_account and friends past
+  # release/module_policy.yml. Installing a1_suite_accounting_lockdown first
+  # creates the DB-level trigger and sweeps existing auto_install flags; its
+  # own dependency closure carries no mrp/stock/project module, so no
+  # guarded bridge can auto-install during this pass.
+  odoo-seed-lockdown:
+    image: odoo:19
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+      PYTHONPATH: /opt/a1/vendor/python/openupgradelib-3.13.5-py2.py3-none-any.whl:/opt/a1/vendor/python/python_barcode-0.16.1-py3-none-any.whl
+      A1_RUNTIME_UAT: "true"
+      A1_DISABLE_LEGACY_LIVE_CONNECTORS: "true"
+    command:
+      - odoo
+      - -c
+      - /etc/odoo/odoo.conf
+      - -d
+      - a1_runtime_uat
+      - -i
+      - a1_suite_accounting_lockdown
+      - --without-demo
+      - --stop-after-init
+      - --log-level=info
+    volumes:
+      - ../../addons_a1:/mnt/extra-addons:ro
+      - ../../addons_oca:/mnt/oca-addons:ro
+      - ../../vendor/python:/opt/a1/vendor/python:ro
+      - ./odoo-runtime-uat.conf:/etc/odoo/odoo.conf:ro
+      - a1_odoo_runtime_uat_filestore:/var/lib/odoo
+    networks:
+      - a1_odoo_runtime_uat_net
+
+  # Pass 2: the full module set, installed under the seeded guard.
   odoo-runtime-uat:
     image: odoo:19
     depends_on:
       db:
         condition: service_healthy
+      odoo-seed-lockdown:
+        condition: service_completed_successfully
     environment:
       HOST: db
       USER: odoo

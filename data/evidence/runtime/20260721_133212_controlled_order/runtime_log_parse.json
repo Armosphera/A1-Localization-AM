@@ -1,0 +1,87 @@
+{
+  "schema_version": "0.9",
+  "ok": true,
+  "error_count": 0,
+  "warning_count": 11,
+  "errors": [],
+  "warnings": [
+    {
+      "line": 439,
+      "text": "odoo-seed-lockdown-1  | <string>:43: (WARNING/2) Block quote ends without a blank line; unexpected unindent."
+    },
+    {
+      "line": 1466,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 09:33:01,363 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.ir_model_access: A1 accounting lockdown stripped mutation permissions from ACL for account.move "
+    },
+    {
+      "line": 1467,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 09:33:01,363 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.ir_model_access: A1 accounting lockdown stripped mutation permissions from ACL for account.move.line "
+    },
+    {
+      "line": 1468,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 09:33:01,363 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.ir_model_access: A1 accounting lockdown stripped mutation permissions from ACL for account.move.line "
+    },
+    {
+      "line": 1716,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 09:33:06,949 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.ir_model_access: A1 accounting lockdown stripped mutation permissions from ACL for account.partial.reconcile "
+    },
+    {
+      "line": 1717,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 09:33:06,949 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.ir_model_access: A1 accounting lockdown stripped mutation permissions from ACL for account.journal "
+    },
+    {
+      "line": 1757,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 09:33:07,845 1 WARNING a1_runtime_uat odoo.addons.a1_suite_stock_account_lockdown.hooks: A1 stock-accounting bridge sealed; removed 0 verified bootstrap product values "
+    },
+    {
+      "line": 1885,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 09:33:13,058 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.move operation=unlink uid=2 "
+    },
+    {
+      "line": 1887,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 09:33:13,098 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=product.value operation=valuation uid=2 "
+    },
+    {
+      "line": 1888,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 09:33:13,102 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=product.product operation=valuation uid=2 "
+    },
+    {
+      "line": 1889,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 09:33:13,107 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=res.company operation=valuation uid=2 "
+    }
+  ],
+  "a1_modules_seen": [
+    "a1_l10n_am",
+    "a1_base_branding",
+    "a1_hy_translation_pack",
+    "a1_legacy_bridge",
+    "a1_l10n_am_coa_reference",
+    "a1_suite_approvals",
+    "a1_suite_budgeting",
+    "a1_armsoft_import",
+    "a1_finance_reporting_readonly",
+    "a1_security_lockdown",
+    "a1_suite_armsoft_trace",
+    "a1_suite_dynamic_cashflow",
+    "a1_suite_accounting_lockdown",
+    "a1_suite_pack_core_operations",
+    "a1_suite_pack_project_service",
+    "a1_suite_stock_account_lockdown",
+    "a1_suite_pack_sales_procurement_warehouse",
+    "a1_suite_pack_manufacturing"
+  ],
+  "post_install_tests_seen": [
+    "a1_legacy_bridge.tests.test_json2_staging",
+    "a1_suite_approvals.tests.test_approvals",
+    "a1_suite_budgeting.tests.test_budgeting",
+    "a1_suite_armsoft_trace.tests.test_armsoft_trace",
+    "a1_suite_dynamic_cashflow.tests.test_dynamic_cashflow",
+    "a1_suite_pack_core_operations.tests.test_core_operations_pack",
+    "a1_suite_pack_project_service.tests.test_project_service_pack",
+    "a1_suite_stock_account_lockdown.tests.test_stock_account_lockdown",
+    "a1_suite_pack_sales_procurement_warehouse.tests.test_sales_procurement_warehouse_pack",
+    "a1_suite_pack_manufacturing.tests.test_manufacturing_pack"
+  ],
+  "blocked_patterns_seen": [],
+  "lines_scanned": 1993
+}

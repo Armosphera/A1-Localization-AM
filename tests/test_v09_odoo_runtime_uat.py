@@ -39,7 +39,8 @@ def test_runtime_compose_is_local_disposable_and_blocks_legacy():
     assert "172.16.10.111" not in compose
     assert "enterprise" not in compose.lower()
 
-    assert compose.count("      - a1_odoo_runtime_uat_net") == 2
+    # db + lockdown seed pass + main runtime pass, all on the isolated net.
+    assert compose.count("      - a1_odoo_runtime_uat_net") == 3
     assert "      - --test-tags\n      - a1_install\n" in compose
     assert "post_install,-at_install,a1_install" not in compose
     runtime_conf = (
@@ -107,6 +108,42 @@ def test_runtime_parser_ignores_upstream_docutils_noise_but_catches_connection_f
     parsed = parse_log(log)
     assert parsed["ok"] is False
     assert parsed["error_count"] == 1
+
+
+def test_runtime_parser_treats_lockdown_enforcement_as_evidence_not_activity(tmp_path):
+    from scripts.parse_odoo_runtime_logs import parse_log
+
+    log = tmp_path / "runtime.log"
+    enforcement = (
+        "odoo-runtime-uat-1  | 2026-07-21 09:29:10,280 1 WARNING a1_runtime_uat "
+        "odoo.addons.a1_suite_accounting_lockdown.models.mixins: "
+        "A1 accounting mutation blocked model=account.move operation=create uid=2\n"
+    )
+    log.write_text(enforcement, encoding="utf-8")
+    parsed = parse_log(log)
+    assert parsed["ok"] is True
+    assert parsed["blocked_patterns_seen"] == []
+
+    # The same account.move signal from any non-lockdown logger is still
+    # forbidden runtime activity and must keep failing the gate.
+    activity = (
+        "odoo-runtime-uat-1  | 2026-07-21 09:29:10,280 1 INFO a1_runtime_uat "
+        "odoo.models.unlink: User #2 deleted account.move records\n"
+    )
+    log.write_text(activity, encoding="utf-8")
+    parsed = parse_log(log)
+    assert parsed["ok"] is False
+
+    # Absolute signals (live legacy endpoint, credential dumps) stay
+    # disqualifying even when a lockdown logger emits them.
+    absolute = (
+        "odoo-runtime-uat-1  | 2026-07-21 09:29:10,280 1 WARNING a1_runtime_uat "
+        "odoo.addons.a1_suite_accounting_lockdown.models.mixins: "
+        "A1 accounting mutation blocked origin=172.16.10.111\n"
+    )
+    log.write_text(absolute, encoding="utf-8")
+    parsed = parse_log(log)
+    assert parsed["ok"] is False
 
 
 def test_runtime_evidence_sample_validates():
