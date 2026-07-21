@@ -140,4 +140,10 @@ if [[ "${A1_TRANSLATION_RUNTIME_CERTIFY:-false}" == "true" ]]; then
     bash "${ROOT_DIR}/scripts/certify_translation_runtime.sh" "${DATABASE}"
 fi
 
+echo "[A1] Refreshing the exact-graph translation report"
+python3 "${ROOT_DIR}/scripts/generate_translation_coverage_report.py" \
+  --exact-graph \
+  --root "${ROOT_DIR}" \
+  --output "${ROOT_DIR}/docs/translation_coverage_exact_graph_generated.md"
+
 echo "[A1] Exact graph contains ${#installed_modules[@]} modules; artifacts are under i18n/"

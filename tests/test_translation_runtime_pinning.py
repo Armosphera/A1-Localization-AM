@@ -41,3 +41,13 @@ def test_translation_export_inspects_the_exact_configured_odoo_image() -> None:
 
     assert 'docker image inspect "${ODOO_IMAGE}"' in script
     assert "docker image inspect odoo:19" not in script
+
+
+def test_translation_update_refreshes_the_release_report_after_runtime_certification() -> None:
+    script = (ROOT / "scripts/update_translations.sh").read_text(encoding="utf-8")
+
+    runtime_index = script.index('bash "${ROOT_DIR}/scripts/certify_translation_runtime.sh"')
+    report_index = script.index('scripts/generate_translation_coverage_report.py')
+
+    assert report_index > runtime_index
+    assert '--output "${ROOT_DIR}/docs/translation_coverage_exact_graph_generated.md"' in script

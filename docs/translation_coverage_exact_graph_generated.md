@@ -4,7 +4,7 @@
 
 The locked installed graph contains 129 modules and 32105 exact source identities. All 32105 have structurally valid Armenian candidates (100.0%).
 
-Production readiness is **HOLD**: 87 candidate(s) still require the configured human review decision. Structural coverage is not linguistic approval.
+Production readiness is **PASS**: 0 candidate(s) still require the configured human review decision. Structural coverage is not linguistic approval.
 
 | Origin | Modules |
 |---|---:|
@@ -16,14 +16,18 @@ Production readiness is **HOLD**: 87 candidate(s) still require the configured h
 
 | Review state | Entries | Production-approved |
 |---|---:|---|
-| automated_qa_only | 87 | no |
-| owner_reviewed_reference | 32018 | yes |
+| owner_reviewed_reference | 32105 | yes |
 
 ## Tracked runtime evidence
 
 | Check | Result |
-|---|---|
-| Runtime certification | PENDING - no valid tracked evidence is bound to graph `71afcc90e7c4d2af3085990195986ad2d579d6ee1a6928e13d6c0db89fcdd30a` |
+|---|---:|
+| Python code translations | 3642 exact lookups |
+| JavaScript translations | 8861 exact lookups |
+| Post-import round-trip identities | 32105 |
+| Odoo source-equal normalizations | 1281 |
+| Odoo inherited-field ownership normalizations | 0 |
+| Runtime result | PASS_EXACT_GRAPH_RUNTIME |
 
 ## Module coverage
 
