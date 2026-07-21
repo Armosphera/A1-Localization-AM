@@ -23,6 +23,11 @@ def test_runtime_uat_matrix_declares_disposable_odoo19():
 def test_runtime_compose_is_local_disposable_and_blocks_legacy():
     compose_path = ROOT / "packaging/odoo_runtime_uat/docker-compose.runtime-uat.yml"
     compose = compose_path.read_text(encoding="utf-8")
+    install_matrix = json.loads(
+        (ROOT / "data/governance/odoo_install_matrix_v0.8.json").read_text(
+            encoding="utf-8"
+        )
+    )
     assert "image: odoo:19" in compose
     assert "image: postgres:15" in compose
     assert "--stop-after-init" in compose
@@ -38,6 +43,16 @@ def test_runtime_compose_is_local_disposable_and_blocks_legacy():
     assert "python_barcode-0.16.1-py3-none-any.whl" in compose
     assert "172.16.10.111" not in compose
     assert "enterprise" not in compose.lower()
+
+    command_lines = compose.splitlines()
+    install_flags = [
+        index for index, line in enumerate(command_lines) if line == "      - -i"
+    ]
+    assert len(install_flags) == 2
+    runtime_modules = (
+        command_lines[install_flags[-1] + 1].strip().removeprefix("- ").split(",")
+    )
+    assert runtime_modules == install_matrix["install_order"]
 
     # db + lockdown seed pass + main runtime pass, all on the isolated net.
     assert compose.count("      - a1_odoo_runtime_uat_net") == 3

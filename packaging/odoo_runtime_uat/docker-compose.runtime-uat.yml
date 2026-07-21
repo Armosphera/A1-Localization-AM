@@ -80,7 +80,7 @@ services:
       - -d
       - a1_runtime_uat
       - -i
-      - a1_l10n_am,a1_base_branding,a1_hy_translation_pack,a1_l10n_am_coa_reference,a1_armsoft_import,a1_finance_reporting_readonly,a1_suite_budgeting,a1_suite_dynamic_cashflow,a1_legacy_bridge,a1_security_lockdown,a1_suite_accounting_lockdown,a1_suite_stock_account_lockdown,a1_suite_armsoft_trace,a1_suite_approvals,a1_suite_pack_core_operations,a1_suite_pack_sales_procurement_warehouse,a1_suite_pack_manufacturing,a1_suite_pack_project_service
+      - a1_l10n_am,a1_base_branding,a1_hy_translation_pack,a1_l10n_am_coa_reference,a1_armsoft_import,a1_finance_reporting_readonly,a1_suite_budgeting,a1_suite_dynamic_cashflow,a1_legacy_bridge,a1_security_lockdown,a1_suite_accounting_lockdown,a1_suite_stock_account_lockdown,a1_suite_armsoft_trace,a1_suite_approvals,a1_suite_pack_core_operations,a1_suite_pack_sales_procurement_warehouse,a1_suite_pack_manufacturing,a1_suite_pack_project_service,a1_suite_documents_sign,a1_suite_configuration
       - --without-demo
       - --test-enable
       - --test-tags

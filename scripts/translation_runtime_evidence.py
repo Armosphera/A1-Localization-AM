@@ -24,6 +24,7 @@ TOOLCHAIN_FILES = (
     "scripts/certify_translation_runtime.sh",
     "scripts/translation_runtime_evidence.py",
     "packaging/odoo/Dockerfile.translation-runtime",
+    "packaging/odoo_runtime_uat/docker-compose.runtime-uat.yml",
     "packaging/odoo_runtime_uat/docker-compose.translation-export.yml",
     "packaging/odoo_runtime_uat/docker-compose.translation-runtime.yml",
     "packaging/odoo_runtime_uat/odoo-runtime-translation.conf",
@@ -194,11 +195,16 @@ def _runtime_state(root: Path, *, code_report_path: Path, roundtrip_report_path:
     normalized_entries = _require_nonnegative_int(
         roundtrip.get("source_equal_normalized_entries"), "roundtrip_normalized_count_invalid"
     )
+    ownership_normalized_entries = _require_nonnegative_int(
+        roundtrip.get("ownership_normalized_entries"),
+        "roundtrip_ownership_normalized_count_invalid",
+    )
     if (
         modules != translation["modules"]
         or expected_entries != translation["translated"]
         or compared_entries != translation["translated"]
         or normalized_entries > compared_entries
+        or ownership_normalized_entries > compared_entries
     ):
         raise TranslationRuntimeEvidenceError("roundtrip_totals_mismatch")
     return {
@@ -208,6 +214,7 @@ def _runtime_state(root: Path, *, code_report_path: Path, roundtrip_report_path:
         "roundtrip_compared_entries": compared_entries,
         "roundtrip_expected_entries": expected_entries,
         "roundtrip_report_sha256": sha256_file(roundtrip_path),
+        "ownership_normalized_entries": ownership_normalized_entries,
         "source_equal_normalized_entries": normalized_entries,
     }
 
@@ -303,12 +310,14 @@ def validate_manifest(
         "python_entries",
         "roundtrip_compared_entries",
         "roundtrip_expected_entries",
+        "ownership_normalized_entries",
         "source_equal_normalized_entries",
     ):
         _require_nonnegative_int(runtime.get(key), f"runtime_evidence_{key}_invalid")
     if (
         runtime["roundtrip_expected_entries"] != expected_static["translation"]["translated"]
         or runtime["roundtrip_compared_entries"] != expected_static["translation"]["translated"]
+        or runtime["ownership_normalized_entries"] > runtime["roundtrip_compared_entries"]
         or runtime["source_equal_normalized_entries"] > runtime["roundtrip_compared_entries"]
     ):
         raise TranslationRuntimeEvidenceError("runtime_evidence_totals_mismatch")

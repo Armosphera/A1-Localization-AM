@@ -26,6 +26,7 @@ Production readiness is **PASS**: 0 candidate(s) still require the configured hu
 | JavaScript translations | 8861 exact lookups |
 | Post-import round-trip identities | 32025 |
 | Odoo source-equal normalizations | 1286 |
+| Odoo inherited-field ownership normalizations | 30 |
 | Runtime result | PASS_EXACT_GRAPH_RUNTIME |
 
 ## Module coverage

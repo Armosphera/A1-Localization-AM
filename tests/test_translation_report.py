@@ -78,6 +78,7 @@ def test_exact_report_accepts_valid_tracked_runtime_evidence(tmp_path, monkeypat
                 "python_entries": 2,
                 "javascript_entries": 3,
                 "roundtrip_compared_entries": 1,
+                "ownership_normalized_entries": 0,
                 "source_equal_normalized_entries": 0,
             },
             "status": "PASS_EXACT_GRAPH_RUNTIME",

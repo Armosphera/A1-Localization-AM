@@ -142,6 +142,7 @@ def render_exact_graph(root: Path) -> str:
                 f"| JavaScript translations | {runtime['javascript_entries']} exact lookups |",
                 f"| Post-import round-trip identities | {runtime['roundtrip_compared_entries']} |",
                 (f"| Odoo source-equal normalizations | {runtime['source_equal_normalized_entries']} |"),
+                (f"| Odoo inherited-field ownership normalizations | {runtime['ownership_normalized_entries']} |"),
                 f"| Runtime result | {runtime_evidence['status']} |",
             ]
         )
