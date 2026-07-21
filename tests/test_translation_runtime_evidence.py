@@ -98,6 +98,7 @@ def _fixture(root: Path) -> tuple[Path, Path]:
             "issues": [],
             "modules": 1,
             "ok": True,
+            "ownership_normalized_entries": 0,
             "source_equal_normalized_entries": 1,
         },
     )
@@ -122,6 +123,11 @@ def test_build_and_validate_exact_value_free_runtime_evidence(tmp_path):
     assert payload["value_free"] is True
     assert payload["does_not_replace_linguistic_review"] is True
     assert payload["runtime"]["roundtrip_compared_entries"] == 3
+    assert payload["runtime"]["ownership_normalized_entries"] == 0
+    assert (
+        "packaging/odoo_runtime_uat/docker-compose.runtime-uat.yml"
+        in payload["toolchain_sha256"]
+    )
 
     code_path.unlink()
     roundtrip_path.unlink()
@@ -137,6 +143,7 @@ def test_build_and_validate_exact_value_free_runtime_evidence(tmp_path):
         lambda code, _roundtrip: code.update(ok=False),
         lambda code, _roundtrip: code.update(issues=["drift"]),
         lambda _code, roundtrip: roundtrip.update(compared_entries=2),
+        lambda _code, roundtrip: roundtrip.update(ownership_normalized_entries=4),
         lambda _code, roundtrip: roundtrip.update(source_equal_normalized_entries=4),
     ],
 )

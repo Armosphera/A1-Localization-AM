@@ -529,11 +529,11 @@ msgid "Activity Exception Decoration"
 msgstr "Գործունեության բացառության ձևավորում"
 
 #. module: project
-#. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa;a1-translator-v26;glossary:24ae28739e3a4611b830fee67a2898f4d54e7a4d4320f3aaaf61a69841685988;config:bafb797572e39e17c4fd189ac3de0a9a64423c4932d9ef704673e20a531954f8
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:project.mail_activity_plan_action_config_project_task_plan model:ir.ui.menu,name:project.mail_activity_plan_menu_config_project
 msgid "Activity Plans"
-msgstr "Գործունեության վիճակ"
+msgstr "Գործունեության պլաններ"
 
 #. module: project
 #. A1 provenance: reference-module-exact:ollama:batiai/qwen3.6-35b:iq4@497b90e17daae4c6c2d4df7800d991da9099554f3f2b9dbc18d9f7bec4e288aa:machine-draft

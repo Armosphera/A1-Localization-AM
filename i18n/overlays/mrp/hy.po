@@ -1058,11 +1058,11 @@ msgstr "Կցորդների քանակ"
 #. module: mrp
 #. odoo-javascript
 #. odoo-python
-#. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/mrp/models/mrp_bom.py:0 code:addons/mrp/static/src/components/bom_overview_line/mrp_bom_overview_line.js:0 code:addons/mrp/static/src/components/bom_overview_table/mrp_bom_overview_table.xml:0
 msgid "Attachments"
-msgstr "Միացվածքներ"
+msgstr "Կցվածներ"
 
 #. module: mrp
 #. A1 provenance: reference-module-exact:ollama-v20-revalidated-v28:b6c18b04d8db4e31c0eb1f2b162984237f52b50fc75ee0b668e995297f9bc0a0

@@ -4567,11 +4567,11 @@ msgstr "Ճապակների հասանելիություն"
 
 #. module: base
 #. odoo-python
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/base/models/res_users.py:0 model:ir.actions.act_window,name:base.ir_access_act model:ir.ui.menu,name:base.menu_ir_access_act model:res.groups,name:base.group_erp_manager model_terms:ir.ui.view,arch_db:base.ir_access_view_form model_terms:ir.ui.view,arch_db:base.ir_access_view_search model_terms:ir.ui.view,arch_db:base.ir_access_view_tree model_terms:ir.ui.view,arch_db:base.ir_access_view_tree_edition model_terms:ir.ui.view,arch_db:base.view_groups_form model_terms:ir.ui.view,arch_db:base.view_model_fields_form model_terms:ir.ui.view,arch_db:base.view_model_form model_terms:ir.ui.view,arch_db:base.view_rule_form model_terms:ir.ui.view,arch_db:base.view_users_form model_terms:ir.ui.view,arch_db:base.view_users_simple_form model_terms:ir.ui.view,arch_db:base.view_view_form
 msgid "Access Rights"
-msgstr "Իրավունքների անհամապատասխանություն"
+msgstr "Հասանելիության իրավունքներ"
 
 #. module: base
 #. odoo-python
@@ -7325,11 +7325,11 @@ msgid "Application"
 msgstr "Կիրառություն"
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:base.menu_translation_app
 msgid "Application Terms"
-msgstr "Կիրառության Պայմաններ"
+msgstr "Հավելվածի տերմիններ"
 
 #. module: base
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -7382,11 +7382,11 @@ msgid "Appraisals"
 msgstr "Գնահատումներ"
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base.open_module_tree model:ir.ui.menu,name:base.menu_apps model:ir.ui.menu,name:base.menu_management model_terms:ir.ui.view,arch_db:base.module_tree model_terms:ir.ui.view,arch_db:base.view_module_filter
 msgid "Apps"
-msgstr "Ծրագրեր"
+msgstr "Հավելվածներ"
 
 #. module: base
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -8229,11 +8229,11 @@ msgid "Asset"
 msgstr "Ակտիվ"
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base.action_asset model:ir.ui.menu,name:base.menu_action_asset model_terms:ir.ui.view,arch_db:base.asset_view_form model_terms:ir.ui.view,arch_db:base.asset_view_search model_terms:ir.ui.view,arch_db:base.asset_view_tree
 msgid "Assets"
-msgstr "Ակտիվներ"
+msgstr "Վեբ ռեսուրսներ"
 
 #. module: base
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -8385,11 +8385,11 @@ msgid "Attachment is not encoded in base64."
 msgstr "Պատկերանիշը base64 ձևով կոդավորված չէ։"
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base.action_attachment model:ir.ui.menu,name:base.menu_action_attachment model_terms:ir.ui.view,arch_db:base.view_attachment_form model_terms:ir.ui.view,arch_db:base.view_attachment_search model_terms:ir.ui.view,arch_db:base.view_attachment_tree
 msgid "Attachments"
-msgstr "Միացվածքներ"
+msgstr "Կցվածներ"
 
 #. module: base
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -10473,11 +10473,11 @@ msgid "Client Action"
 msgstr "Հաճախորդի գործողություն"
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base.ir_client_actions_report model:ir.ui.menu,name:base.menu_ir_client_actions_report model_terms:ir.ui.view,arch_db:base.view_client_action_tree
 msgid "Client Actions"
-msgstr "Հաճախորդի գործողություններ"
+msgstr "Կլիենտի գործողություններ"
 
 #. module: base
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -11930,11 +11930,11 @@ msgid "Custom Object"
 msgstr "Հատուկ օբյեկտ"
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:base.menu_administration_shortcut
 msgid "Custom Shortcuts"
-msgstr "Հատուկ կարճ հղումներ"
+msgstr "Անհատական դյուրանցումներ"
 
 #. module: base
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -19747,11 +19747,11 @@ msgid "Log out from all devices"
 msgstr "Դուրս գալ բոլոր սարքերից"
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base.ir_logging_all_act model:ir.model,name:base.model_ir_logging model:ir.ui.menu,name:base.ir_logging_all_menu
 msgid "Logging"
-msgstr "Մուտքագրում"
+msgstr "Լոգեր"
 
 #. module: base
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -20002,11 +20002,11 @@ msgid "Mail delivery failed via SMTP server '%(server)s'.\n%(exception_name)s: %
 msgstr "SMTP սերվերի միջոցով առաքումը ձախողվեց՝ «%(server)s'.\n%(exception_name)s: %(message)s"
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:base.menu_module_tree
 msgid "Main Apps"
-msgstr "Հիմնական կիրառություններ"
+msgstr "Հիմնական հավելվածներ"
 
 #. module: base
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -22515,11 +22515,11 @@ msgid "Outgoing Mail Server"
 msgstr "Դուրս եկող նամակների սերվեր"
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base.action_ir_mail_server_list model:ir.ui.menu,name:base.menu_mail_servers model_terms:ir.ui.view,arch_db:base.ir_mail_server_form model_terms:ir.ui.view,arch_db:base.ir_mail_server_list model_terms:ir.ui.view,arch_db:base.view_ir_mail_server_search
 msgid "Outgoing Mail Servers"
-msgstr "Դուրս եկող նամակների սերվերներ"
+msgstr "Ելքային էլ. փոստի սերվերներ"
 
 #. module: base
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -24374,11 +24374,11 @@ msgid "Profiles"
 msgstr "Պրոֆիլներ"
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:base.menu_ir_profile
 msgid "Profiling"
-msgstr "Վերլուծություն"
+msgstr "Պրոֆիլավորում"
 
 #. module: base
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -25092,11 +25092,11 @@ msgstr "Ձևաթղթի կանոն"
 
 #. module: base
 #. odoo-python
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/base/models/res_users.py:0 model:ir.actions.act_window,name:base.action_rule model:ir.model.fields,field_description:base.field_ir_model__rule_ids model:ir.ui.menu,name:base.menu_action_rule model_terms:ir.ui.view,arch_db:base.view_groups_form model_terms:ir.ui.view,arch_db:base.view_model_form model_terms:ir.ui.view,arch_db:base.view_rule_search model_terms:ir.ui.view,arch_db:base.view_rule_tree model_terms:ir.ui.view,arch_db:base.view_users_form
 msgid "Record Rules"
-msgstr "Ձևաթղթերի կանոններ"
+msgstr "Գրառումների կանոններ"
 
 #. module: base
 #. odoo-python
@@ -26543,18 +26543,18 @@ msgid "Scheduled Action"
 msgstr "Նախնական գործողություն"
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base.ir_cron_act model:ir.ui.menu,name:base.menu_ir_cron_act model_terms:ir.ui.view,arch_db:base.ir_cron_view_calendar model_terms:ir.ui.view,arch_db:base.ir_cron_view_search model_terms:ir.ui.view,arch_db:base.ir_cron_view_tree
 msgid "Scheduled Actions"
-msgstr "Նախնական գործողություններ"
+msgstr "Նախատեսված գործողություններ"
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base.ir_cron_trigger_action model:ir.ui.menu,name:base.ir_cron_trigger_menu
 msgid "Scheduled Actions Triggers"
-msgstr "Նախնական գործողությունների խթանիչներ"
+msgstr "Նախատեսված գործողությունների գործարկիչներ"
 
 #. module: base
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -27018,11 +27018,11 @@ msgid "Sequences"
 msgstr "Հաջորդականություններ"
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:base.next_id_5
 msgid "Sequences & Identifiers"
-msgstr "Հաջորդականություններ և նույնացուցիչներ"
+msgstr "Հաջորդականություններ և նույնականացուցիչներ"
 
 #. module: base
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -31605,11 +31605,11 @@ msgid "User %(user)s cannot be at the same time in exclusive groups %(groups)s."
 msgstr "Օգտատեր %(user)s միաժամանակ չեն կարող գտնվել բացառիկ խմբերում %(groups)s."
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:base.action_user_device model:ir.ui.menu,name:base.menu_action_user_device
 msgid "User Devices"
-msgstr "Օգտատերի սարքեր"
+msgstr "Օգտատերերի սարքեր"
 
 #. module: base
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
@@ -31697,11 +31697,11 @@ msgid "Users"
 msgstr "Օգտատերեր"
 
 #. module: base
-#. A1 provenance: reference-module-exact:reviewed-reference-module-exact
+#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.ui.menu,name:base.menu_users
 msgid "Users & Companies"
-msgstr "Օգտատերեր & Ընկերություններ"
+msgstr "Օգտատերեր և ընկերություններ"
 
 #. module: base
 #. A1 provenance: reference-module-exact:reviewed-reference-module-exact
