@@ -367,6 +367,7 @@ def test_production_output_preflight_rejects_insecure_or_existing_outputs(tmp_pa
     backup.mkdir()
     insecure = tmp_path / "insecure"
     insecure.mkdir(mode=0o755)
+    insecure.chmod(0o755)
     restore = insecure / "restore.json"
     receipt = insecure / "receipt.json"
 
