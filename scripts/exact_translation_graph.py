@@ -949,14 +949,28 @@ def validate(
         record = module_records[module]
         pot = root / "i18n" / "exact_pot" / f"{module}.pot"
         overlay = root / "i18n" / "overlays" / module / "hy.po"
-        if not pot.is_file() or sha256_file(pot) != record.get("pot_sha256"):
+        if pot.is_symlink():
+            issues.append(f"{module}: symbolic exact POT is forbidden")
+            continue
+        if not pot.is_file():
+            issues.append(f"{module}: missing exact POT")
+            continue
+        pot_sha256 = sha256_file(pot)
+        if pot_sha256 != record.get("pot_sha256"):
             issues.append(f"{module}: missing or drifted exact POT")
+            continue
+        if overlay.is_symlink():
+            issues.append(f"{module}: symbolic Armenian overlay is forbidden")
             continue
         if not overlay.is_file():
             issues.append(f"{module}: missing Armenian overlay")
             continue
+        overlay_sha256 = sha256_file(overlay)
         source = load_unique_entries(pot)
         target = load_unique_entries(overlay)
+        if sha256_file(pot) != pot_sha256 or sha256_file(overlay) != overlay_sha256:
+            issues.append(f"{module}: catalog changed during validation")
+            continue
         stale = sorted(set(target) - set(source))
         if stale:
             issues.append(f"{module}: {len(stale)} stale overlay identities")
@@ -991,6 +1005,7 @@ def validate(
         translated += translated_here
         module_status[module] = {
             "origin": record.get("origin"),
+            "overlay_sha256": overlay_sha256,
             "terms": terms,
             "translated": translated_here,
             "missing": terms - translated_here,

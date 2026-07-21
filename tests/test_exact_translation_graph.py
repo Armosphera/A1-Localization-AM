@@ -16,6 +16,7 @@ from scripts.exact_translation_graph import (
     build,
     install_phases,
     parse_po,
+    sha256_file,
     validate,
     validate_installed_profile,
     validate_translation,
@@ -636,6 +637,9 @@ def test_subset_scope_excludes_uninstalled_modules_from_the_gate(tmp_path):
     assert status["scope"] == "subset"
     assert status["scoped_modules"] == ["a1_mod", "base"]
     assert status["totals"]["modules"] == 2
+    assert status["modules"]["base"]["overlay_sha256"] == sha256_file(
+        root / "i18n/overlays/base/hy.po"
+    )
     assert status["issues"] == []
     assert status["structurally_complete"] is True
     # oca_mod is untranslated but not installed, so it must not appear.
@@ -681,6 +685,23 @@ def test_subset_scope_still_holds_when_a_scoped_module_is_incomplete(tmp_path):
     assert status["scoped_modules"] == ["a1_mod", "base", "oca_mod"]
     assert status["structurally_complete"] is False
     assert status["production_ready"] is False
+
+
+def test_subset_scope_refuses_a_symbolic_overlay(tmp_path):
+    root = tmp_path / "repo"
+    _scoped_graph(root)
+    installed = root / "live_installed.txt"
+    installed.write_text("a1_mod\nbase\n", encoding="utf-8")
+    overlay = root / "i18n/overlays/base/hy.po"
+    external = tmp_path / "external.po"
+    external.write_bytes(overlay.read_bytes())
+    overlay.unlink()
+    overlay.symlink_to(external)
+
+    status = validate(root, installed, scope="subset")
+
+    assert status["structurally_complete"] is False
+    assert status["issues"] == ["base: symbolic Armenian overlay is forbidden"]
 
 
 def test_unknown_scope_is_rejected(tmp_path):
