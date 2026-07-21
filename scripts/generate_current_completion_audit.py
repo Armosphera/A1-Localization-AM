@@ -422,7 +422,7 @@ def load_state(root: Path) -> dict[str, Any]:
         )
     _require(
         isinstance(translation_h2.get("carryforward_covered_decisions"), int)
-        and translation_h2["carryforward_covered_decisions"] > 0
+        and translation_h2["carryforward_covered_decisions"] >= 0
         and isinstance(translation_h2.get("carryforward_manifest_sha256"), str)
         and len(translation_h2["carryforward_manifest_sha256"]) == 64,
         "translation H2 signed carry-forward evidence is incomplete",

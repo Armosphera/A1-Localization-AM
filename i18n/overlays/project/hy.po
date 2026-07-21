@@ -529,7 +529,7 @@ msgid "Activity Exception Decoration"
 msgstr "Գործունեության բացառության ձևավորում"
 
 #. module: project
-#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
+#. A1 provenance: reference-module-exact:owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:project.mail_activity_plan_action_config_project_task_plan model:ir.ui.menu,name:project.mail_activity_plan_menu_config_project
 msgid "Activity Plans"

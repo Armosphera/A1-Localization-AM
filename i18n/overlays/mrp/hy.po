@@ -1058,7 +1058,7 @@ msgstr "Կցորդների քանակ"
 #. module: mrp
 #. odoo-javascript
 #. odoo-python
-#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
+#. A1 provenance: reference-module-exact:owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/mrp/models/mrp_bom.py:0 code:addons/mrp/static/src/components/bom_overview_line/mrp_bom_overview_line.js:0 code:addons/mrp/static/src/components/bom_overview_table/mrp_bom_overview_table.xml:0
 msgid "Attachments"

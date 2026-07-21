@@ -1074,7 +1074,7 @@ msgid "Activity Mixin"
 msgstr "Գործունեության միքսին"
 
 #. module: mail
-#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
+#. A1 provenance: reference-module-exact:owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:mail.mail_activity_action model:ir.ui.menu,name:mail.menu_mail_activities
 msgid "Activity Overview"
@@ -1088,7 +1088,7 @@ msgid "Activity Plan"
 msgstr "Գործունեության պլան"
 
 #. module: mail
-#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
+#. A1 provenance: reference-module-exact:owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:mail.mail_activity_plan_action model:ir.ui.menu,name:mail.menu_mail_activity_plan
 msgid "Activity Plans"
@@ -1137,7 +1137,7 @@ msgid "Activity Type Name"
 msgstr "Գործունեության տեսակի անուն"
 
 #. module: mail
-#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
+#. A1 provenance: reference-module-exact:owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:mail.mail_activity_type_action model:ir.ui.menu,name:mail.menu_mail_activity_type model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
 msgid "Activity Types"
@@ -4471,7 +4471,7 @@ msgid "Email Template Preview"
 msgstr "Էլ. ձևանմուշի նախադիտում"
 
 #. module: mail
-#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
+#. A1 provenance: reference-module-exact:owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:mail.action_email_template_tree_all model:ir.model,name:mail.model_mail_template model:ir.ui.menu,name:mail.menu_email_templates model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
 msgid "Email Templates"
@@ -5640,7 +5640,7 @@ msgid "ICE Server Configuration"
 msgstr "ICE Սերվերի Կարգավորումներ"
 
 #. module: mail
-#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
+#. A1 provenance: reference-module-exact:owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:mail.action_ice_servers model:ir.ui.menu,name:mail.ice_servers_menu
 msgid "ICE Servers"
@@ -7160,7 +7160,7 @@ msgid "Mail Failures"
 msgstr "Էլ. փոստի սխալներ"
 
 #. module: mail
-#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
+#. A1 provenance: reference-module-exact:owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:mail.mail_gateway_allowed_action model:ir.model,name:mail.model_mail_gateway_allowed model:ir.ui.menu,name:mail.mail_gateway_allowed_menu model_terms:ir.ui.view,arch_db:mail.mail_gateway_allowed_view_tree
 msgid "Mail Gateway Allowed"
@@ -10684,7 +10684,7 @@ msgid "Schedule an activity on selected records"
 msgstr "Պլանավորված ամսաթիվ"
 
 #. module: mail
-#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
+#. A1 provenance: reference-module-exact:owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:mail.model_ir_cron
 msgid "Scheduled Actions"
@@ -11865,7 +11865,7 @@ msgid "Subtype"
 msgstr "Անդրատեսակ"
 
 #. module: mail
-#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
+#. A1 provenance: reference-module-exact:owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:mail.action_view_message_subtype model:ir.ui.menu,name:mail.menu_message_subtype
 msgid "Subtypes"
@@ -13680,7 +13680,7 @@ msgid "User Setting"
 msgstr "Օգտատիրոչ կարգավորում"
 
 #. module: mail
-#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
+#. A1 provenance: reference-module-exact:owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.actions.act_window,name:mail.res_users_settings_action model:ir.ui.menu,name:mail.res_users_settings_menu model_terms:ir.ui.view,arch_db:mail.res_users_settings_view_form model_terms:ir.ui.view,arch_db:mail.res_users_settings_view_tree
 msgid "User Settings"

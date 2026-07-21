@@ -663,7 +663,7 @@ def _reference_option(
 
 
 def _a1_candidate_order(
-    native: PoEntry | None,
+    current: PoEntry | None,
     module_reference: tuple[PoEntry | None, str, str],
     global_reference: tuple[PoEntry | None, str, str],
 ) -> list[tuple[PoEntry | None, str, str]]:
@@ -674,18 +674,18 @@ def _a1_candidate_order(
     for option in references:
         entry = option[0]
         if (
-            native is not None
-            and native.translated
+            current is not None
+            and current.translated
             and entry is not None
             and entry.translated
-            and entry.translation == native.translation
+            and entry.translation == current.translation
         ):
             matching.append(option)
         else:
             remaining.append(option)
     return [
         *matching,
-        (native, "current-a1-module-catalog", "automated_qa_only"),
+        (current, "current-a1-module-catalog", "automated_qa_only"),
         *remaining,
     ]
 
@@ -760,13 +760,15 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
         source_entries = list(load_unique_entries(source_path).values())
         native_temp = catalog_from_archive(native_files, module, ["hy_AM.po", "hy.po"], work / "native")
         native = load_unique_entries(native_temp) if native_temp else {}
+        current_a1_path = root / "addons_a1" / module / "i18n" / "hy.po"
+        current_a1 = load_unique_entries(current_a1_path) if current_a1_path.is_file() else native
         exact_reference = reference_by_module.get(module, {})
         selected: dict[tuple[str, str, str], tuple[PoEntry, str, str]] = {}
 
         for source in source_entries:
             if origins[module] == "a1":
                 order = _a1_candidate_order(
-                    native.get(source.identity),
+                    current_a1.get(source.identity),
                     _reference_option(
                         exact_reference.get(source.identity),
                         "reference-module-exact",

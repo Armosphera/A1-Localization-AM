@@ -3255,7 +3255,7 @@ msgid "Attachment Count"
 msgstr "Կցորդների քանակ"
 
 #. module: account
-#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
+#. A1 provenance: reference-module-exact:owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:account.field_account_bank_statement__attachment_ids model:ir.model.fields,field_description:account.field_account_bank_statement_line__attachment_ids model:ir.model.fields,field_description:account.field_account_move__attachment_ids model:ir.model.fields,field_description:account.field_account_payment__attachment_ids
 msgid "Attachments"

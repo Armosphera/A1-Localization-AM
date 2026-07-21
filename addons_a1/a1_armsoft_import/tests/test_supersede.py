@@ -1,3 +1,5 @@
+import base64
+
 from odoo.exceptions import AccessError, UserError
 from odoo.tests.common import TransactionCase, tagged
 
@@ -18,26 +20,33 @@ class TestA1ArmsoftBatchSupersede(TransactionCase):
         period="2026-01",
     ):
         company = company or self.env.company
-        batch = self.env["a1.armsoft.import.batch"].create({
+        values = {
             "source_system": source_system,
             "company_id": company.id,
             "file_name": name,
-            "file_hash": f"hash-{name}",
             "accounting_date": accounting_date,
             "period": period,
-        })
-        for index, (doc, debit, credit, amount) in enumerate(lines, start=1):
-            self.env["a1.armsoft.import.line.raw"].create({
-                "batch_id": batch.id,
-                "source_row_no": index,
-                "document_no": doc,
-                "document_date": accounting_date,
-                "account_debit": debit,
-                "account_credit": credit,
-                "debit_amount": amount,
-                "credit_amount": amount,
-                "currency_id": company.currency_id.id,
-            })
+        }
+        if source_system == "manual_fixture":
+            values["file_hash"] = f"hash-{name}"
+        else:
+            values["file_data"] = base64.b64encode(f"source:{name}".encode())
+        batch = self.env["a1.armsoft.import.batch"].create(values)
+        batch._stage_raw_lines(
+            [
+                {
+                    "source_row_no": index,
+                    "document_no": doc,
+                    "document_date": accounting_date,
+                    "account_debit": debit,
+                    "account_credit": credit,
+                    "debit_amount": amount,
+                    "credit_amount": amount,
+                    "currency_id": company.currency_id.id,
+                }
+                for index, (doc, debit, credit, amount) in enumerate(lines, start=1)
+            ]
+        )
         if status in {"validated", "imported"}:
             batch.action_validate()
         if status == "imported":
@@ -45,9 +54,7 @@ class TestA1ArmsoftBatchSupersede(TransactionCase):
         return batch
 
     def _ledger(self, batch):
-        return self.env["a1.finance.ledger.line"].search(
-            [("source_batch_id", "=", batch.id)]
-        )
+        return self.env["a1.finance.ledger.line"].search([("source_batch_id", "=", batch.id)])
 
     def _assert_still_active(self, batch):
         self.assertEqual(batch.status, "imported")
@@ -147,20 +154,20 @@ class TestA1ArmsoftBatchSupersede(TransactionCase):
 
     def test_replacement_projection_must_reconcile_before_withdrawal(self):
         old = self._batch("projection-old.csv", [("D1", "111", "521", 10.0)], status="imported")
-        replacement = self._batch(
-            "projection-new.csv", [("D1", "111", "521", 20.0)], status="imported"
-        )
+        replacement = self._batch("projection-new.csv", [("D1", "111", "521", 20.0)], status="imported")
         source_line = replacement.line_ids[0]
-        self.env["a1.finance.ledger.line"].with_context(a1_importer=True).create({
-            "company_id": replacement.company_id.id,
-            "source_batch_id": replacement.id,
-            "source_line_id": source_line.id,
-            "accounting_date": replacement.accounting_date,
-            "entry_side": "debit",
-            "reporting_account_code": "999",
-            "amount_debit": 1.0,
-            "amount_credit": 0.0,
-        })
+        self.env["a1.finance.ledger.line"].with_context(a1_importer=True).create(
+            {
+                "company_id": replacement.company_id.id,
+                "source_batch_id": replacement.id,
+                "source_line_id": source_line.id,
+                "accounting_date": replacement.accounting_date,
+                "entry_side": "debit",
+                "reporting_account_code": "999",
+                "amount_debit": 1.0,
+                "amount_credit": 0.0,
+            }
+        )
 
         with self.assertRaisesRegex(UserError, "projection is incomplete"):
             old.action_supersede(replacement, self.REASON)
@@ -204,11 +211,13 @@ class TestA1ArmsoftBatchSupersede(TransactionCase):
     def test_non_admin_is_refused(self):
         old = self._batch("admin-old.csv", [("D1", "111", "521", 10.0)], status="imported")
         new = self._batch("admin-new.csv", [("D1", "111", "521", 12.0)], status="imported")
-        user = self.env["res.users"].create({
-            "name": "A1 Test Viewer",
-            "login": "a1-supersede-viewer",
-            "group_ids": [(6, 0, [self.env.ref("base.group_user").id])],
-        })
+        user = self.env["res.users"].create(
+            {
+                "name": "A1 Test Viewer",
+                "login": "a1-supersede-viewer",
+                "group_ids": [(6, 0, [self.env.ref("base.group_user").id])],
+            }
+        )
 
         with self.assertRaises(AccessError):
             old.with_user(user).action_supersede(new, self.REASON)

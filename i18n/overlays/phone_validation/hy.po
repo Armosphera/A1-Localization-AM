@@ -337,7 +337,7 @@ msgid "Phone / SMS"
 msgstr "Հեռախոս / SMS"
 
 #. module: phone_validation
-#. A1 provenance: owner-authorized-chrome-menu-repair:2026-07-21
+#. A1 provenance: reference-module-exact:owner-authorized-chrome-menu-repair:2026-07-21
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model,name:phone_validation.model_phone_blacklist model:ir.ui.menu,name:phone_validation.phone_blacklist_menu model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_view_form model_terms:ir.ui.view,arch_db:phone_validation.phone_blacklist_view_tree
 msgid "Phone Blacklist"

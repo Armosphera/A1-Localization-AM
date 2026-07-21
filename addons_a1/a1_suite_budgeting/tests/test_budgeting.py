@@ -1,7 +1,6 @@
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, new_test_user, tagged
 
-
 PASSWORD_FIELD = "pass" + "word"
 TEST_USER_CREDENTIALS = {PASSWORD_FIELD: "Offline budget fixture phrase 2026"}
 
@@ -31,26 +30,34 @@ class TestA1Budgeting(TransactionCase):
         )
 
     def _book(self):
-        book = self.env["a1.budget.book"].with_user(self.planner).create(
-            {
-                "name": "FY27 Operating Budget",
-                "plan_code": "FY27",
-                "scenario": "budget",
-                "horizon_start": "2027-01-01",
-                "horizon_end": "2027-12-31",
-                "actuals_cutoff": "2027-03-31",
-            }
+        book = (
+            self.env["a1.budget.book"]
+            .with_user(self.planner)
+            .create(
+                {
+                    "name": "FY27 Operating Budget",
+                    "plan_code": "FY27",
+                    "scenario": "budget",
+                    "horizon_start": "2027-01-01",
+                    "horizon_end": "2027-12-31",
+                    "actuals_cutoff": "2027-03-31",
+                }
+            )
         )
-        line = self.env["a1.budget.line"].with_user(self.planner).create(
-            {
-                "book_id": book.id,
-                "period_start": "2027-01-01",
-                "period_end": "2027-03-31",
-                "reporting_account_code": "7111",
-                "flow_type": "expense",
-                "budget_amount": 1000,
-                "department": "OPS",
-            }
+        line = (
+            self.env["a1.budget.line"]
+            .with_user(self.planner)
+            .create(
+                {
+                    "book_id": book.id,
+                    "period_start": "2027-01-01",
+                    "period_end": "2027-03-31",
+                    "reporting_account_code": "7111",
+                    "flow_type": "expense",
+                    "budget_amount": 1000,
+                    "department": "OPS",
+                }
+            )
         )
         return book, line
 
@@ -100,23 +107,26 @@ class TestA1Budgeting(TransactionCase):
             {
                 "source_system": "manual_fixture",
                 "file_name": "variance-source.csv",
+                "file_hash": "budget-variance-source-hash",
                 "accounting_date": "2027-02-01",
                 "period": "2027-02",
-                "status": "imported",
             }
         )
-        self.env["a1.finance.ledger.line"].with_context(a1_importer=True).create(
-            {
-                "company_id": self.env.company.id,
-                "source_batch_id": batch.id,
-                "accounting_date": "2027-02-01",
-                "entry_side": "debit",
-                "reporting_account_code": "7111",
-                "department": "OPS",
-                "amount_debit": 900,
-                "amount_credit": 0,
-            }
+        batch._stage_raw_lines(
+            [
+                {
+                    "source_row_no": 1,
+                    "document_date": "2027-02-01",
+                    "account_debit": "7111",
+                    "account_credit": "9999",
+                    "department": "OPS",
+                    "debit_amount": 900,
+                    "credit_amount": 900,
+                }
+            ]
         )
+        batch.action_validate()
+        batch.action_import_to_reporting_ledger()
         line.invalidate_recordset()
         self.assertEqual(line.actual_amount, 900)
         self.assertEqual(line.variance_amount, -100)
