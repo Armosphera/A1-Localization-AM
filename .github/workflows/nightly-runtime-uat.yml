@@ -1,0 +1,74 @@
+name: Nightly Odoo runtime UAT
+
+# The Docker runtime UAT is the only gate that actually installs the full
+# module graph and runs its post-install tests, and it is deliberately not
+# part of PR CI (it needs ~15 minutes and a Docker daemon). History showed
+# what that silence costs: the gate sat red and unexecuted from 2026-07-17
+# to 2026-07-21 while merges continued. This workflow runs it nightly
+# against main and on demand, uploads the evidence bundle as an artifact,
+# and fails loudly — it never commits evidence and never touches the
+# signed release surfaces, so it cannot invalidate the successor tuple.
+
+on:
+  schedule:
+    - cron: "30 22 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  runtime-uat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install validation dependencies
+        run: python3 -m pip install --requirement requirements.txt
+      - name: Materialize and verify exact OCA sources
+        run: |
+          make oca-fetch
+          make oca-check
+      - name: Run the Docker runtime UAT
+        run: python3 scripts/run_odoo_runtime_uat.py --mode docker --evidence-dir /tmp/nightly_uat
+      - name: Enforce the verdict and the coverage floor
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+          from pathlib import Path
+
+          d = Path("/tmp/nightly_uat")
+          manifest = json.loads((d / "runtime_evidence_manifest.json").read_text())
+          parse = json.loads((d / "runtime_log_parse.json").read_text())
+          problems = []
+          if manifest.get("exit_code") != 0:
+              problems.append(f"runtime exit_code={manifest.get('exit_code')}")
+          for name, ok in (manifest.get("checks") or {}).items():
+              if ok is not True:
+                  problems.append(f"check {name}={ok}")
+          if parse.get("error_count"):
+              problems.append(f"log errors={parse['error_count']}")
+
+          # A green run with fewer executed test classes is a coverage
+          # regression that exit codes cannot show (see the two-pass seed
+          # incident fixed in #23): enforce the known floor.
+          log = (d / "docker-compose.full.log").read_text(errors="replace")
+          classes = sorted(set(re.findall(r"Starting (Test[A-Za-z0-9_]+)\.", log)))
+          floor = 20
+          if len(classes) < floor:
+              problems.append(f"executed test classes {len(classes)} < floor {floor}: {classes}")
+
+          if problems:
+              print("NIGHTLY RUNTIME UAT: NOT GREEN")
+              for p in problems:
+                  print(" -", p)
+              sys.exit(1)
+          print(f"NIGHTLY RUNTIME UAT: GREEN ({len(classes)} test classes)")
+          PY
+      - name: Upload evidence bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-runtime-uat-${{ github.run_id }}
+          path: /tmp/nightly_uat/
+          retention-days: 14
