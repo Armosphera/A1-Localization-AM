@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Added fail-closed supersession for corrected Armsoft reporting batches.
+  Corrections may add, change, or remove source lines, but must match the exact
+  company/source/date/period cycle and already have a complete reconciled
+  replacement projection. Original batches and ledger rows remain immutable;
+  only a private administrator-only transition can withdraw old rows from
+  reporting, with a required reason and actor/timestamp audit trail. Generic
+  context overrides can no longer edit, re-enable, or delete ledger evidence.
 - Hardened the optional WhatsApp bridge 0.2.0 privacy boundary. Exact webhook
   bodies now remain memory-only for HMAC and normalization while immutable
   receipts preserve hashes and counts; unsupported and unregistered sender and

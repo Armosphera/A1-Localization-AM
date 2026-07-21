@@ -1,7 +1,8 @@
 import base64
 import hashlib
+
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tools.float_utils import float_compare
 
 
@@ -33,10 +34,25 @@ class A1ArmsoftImportBatch(models.Model):
         ("imported", "Imported"),
         ("quarantined", "Quarantined"),
         ("reversed", "Reversed"),
+        ("superseded", "Superseded"),
     ], default="draft", required=True, tracking=True)
     imported_by = fields.Many2one("res.users", readonly=True)
     line_ids = fields.One2many("a1.armsoft.import.line.raw", "batch_id")
     error_ids = fields.One2many("a1.armsoft.import.error", "batch_id")
+    superseded_by_id = fields.Many2one(
+        "a1.armsoft.import.batch", readonly=True, ondelete="restrict",
+        help="The corrected re-import that replaced this batch's reporting lines.",
+    )
+    superseded_at = fields.Datetime(readonly=True)
+    superseded_by_user_id = fields.Many2one(
+        "res.users",
+        readonly=True,
+        help="Administrator who approved the corrected re-import supersession.",
+    )
+    supersession_reason = fields.Text(
+        readonly=True,
+        help="Required audit reason for replacing this batch in reporting.",
+    )
 
     _file_hash_unique = models.Constraint(
         "UNIQUE (file_hash)",
@@ -133,6 +149,58 @@ class A1ArmsoftImportBatch(models.Model):
                     })
             batch.status = "imported"
             batch.imported_by = self.env.user
+
+    def action_supersede(self, replacement, reason):
+        """Retire this batch's reporting lines in favour of a corrected re-import.
+
+        Armsoft reissues corrected exports; an imported batch sometimes has to
+        stop being the reporting truth. Nothing is deleted — the batch, its raw
+        lines, and its ledger lines all remain as evidence. The batch moves to
+        the terminal ``superseded`` status, so it stops matching the
+        ``source_batch_id.status == "imported"`` filter reporting consumers use,
+        and its ledger lines are also withdrawn via ``reporting_enabled`` as a
+        direct line-level signal for consumers that query the ledger without
+        joining the batch. ("reversed" is deliberately NOT reused: a reversal
+        means a counter-entry was posted, which is a different event.)
+
+        Not a view button (it takes the replacement batch as an argument);
+        called from the approved import pipeline, Odoo shell, or server actions.
+        """
+        self.ensure_one()
+        if not self.env.user.has_group("base.group_system"):
+            raise AccessError(self.env._("Only an administrator may supersede import batches."))
+        if not replacement:
+            raise UserError(self.env._("A superseding batch is required."))
+        replacement.ensure_one()
+        normalized_reason = " ".join((reason or "").split())
+        if len(normalized_reason) < 10:
+            raise UserError(self.env._("A meaningful supersession reason of at least 10 characters is required."))
+        if len(normalized_reason) > 1000:
+            raise UserError(self.env._("The supersession reason must not exceed 1000 characters."))
+        if self.status != "imported" or replacement.status != "imported":
+            raise UserError(self.env._("Both the original and superseding batches must be imported."))
+        if replacement.id == self.id:
+            raise UserError(self.env._("A batch cannot supersede itself."))
+        if replacement.company_id != self.company_id:
+            raise UserError(self.env._("The superseding batch belongs to another company."))
+        if replacement.source_system != self.source_system:
+            raise UserError(self.env._("The superseding batch has a different source system."))
+        if replacement.period != self.period or replacement.accounting_date != self.accounting_date:
+            raise UserError(self.env._("The superseding batch must cover the same accounting date and period."))
+        if not self.file_hash or not replacement.file_hash or replacement.file_hash == self.file_hash:
+            raise UserError(self.env._("The superseding batch must have a distinct source-file hash."))
+
+        Ledger = self.env["a1.finance.ledger.line"]
+        Ledger._assert_complete_active_projection(replacement)
+        Ledger._withdraw_batch_for_supersession(self)
+        self.write({
+            "status": "superseded",
+            "superseded_by_id": replacement.id,
+            "superseded_at": fields.Datetime.now(),
+            "superseded_by_user_id": self.env.user.id,
+            "supersession_reason": normalized_reason,
+        })
+        return True
 
 
 class A1ArmsoftImportLineRaw(models.Model):

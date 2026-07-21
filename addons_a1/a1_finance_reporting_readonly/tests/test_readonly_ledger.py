@@ -1,5 +1,6 @@
 from odoo.exceptions import AccessError
 from odoo.tests.common import TransactionCase, tagged
+from odoo.tools.safe_eval import safe_eval
 
 
 @tagged("post_install", "-at_install", "a1_install")
@@ -30,3 +31,8 @@ class TestA1ReadonlyLedger(TransactionCase):
         ).with_context(lang="hy_AM")
 
         self.assertEqual(action.name, "Միայն ընթերցման հաշվետվական մատյան")
+
+    def test_reporting_action_excludes_withdrawn_evidence_by_default(self):
+        action = self.env.ref("a1_finance_reporting_readonly.a1_finance_ledger_action")
+
+        self.assertIn(("reporting_enabled", "=", True), safe_eval(action.domain))

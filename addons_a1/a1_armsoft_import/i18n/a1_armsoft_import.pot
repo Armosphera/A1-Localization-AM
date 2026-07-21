@@ -592,3 +592,103 @@ msgstr ""
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__xml
 msgid "XML"
 msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A batch cannot supersede itself."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A meaningful supersession reason of at least 10 characters is required."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A superseding batch is required."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_user_id
+msgid "Administrator who approved the corrected re-import supersession."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Both the original and superseding batches must be imported."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Only an administrator may supersede import batches."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__supersession_reason
+msgid "Required audit reason for replacing this batch in reporting."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__superseded
+msgid "Superseded"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_at
+msgid "Superseded At"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_id
+msgid "Superseded By"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_user_id
+msgid "Superseded By User"
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__supersession_reason
+msgid "Supersession Reason"
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch belongs to another company."
+msgstr ""
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_id
+msgid "The corrected re-import that replaced this batch's reporting lines."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch has a different source system."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch must cover the same accounting date and period."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch must have a distinct source-file hash."
+msgstr ""
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The supersession reason must not exceed 1000 characters."
+msgstr ""

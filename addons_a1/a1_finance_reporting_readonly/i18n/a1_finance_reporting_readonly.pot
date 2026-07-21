@@ -139,6 +139,40 @@ msgstr ""
 #. module: a1_finance_reporting_readonly
 #. odoo-python
 #: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "Only an administrator may withdraw superseded reporting rows."
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "Only an imported batch can be withdrawn from reporting."
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,field_description:a1_finance_reporting_readonly.field_a1_finance_ledger_line__reporting_enabled
+msgid "Reporting Enabled"
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#: model:ir.model.fields,help:a1_finance_reporting_readonly.field_a1_finance_ledger_line__reporting_enabled
+msgid "Cleared when the source batch is superseded by a corrected re-import. The line is retained as evidence but must be excluded from every report, aggregate, and balance. Consumers that query this model directly (without joining the batch status) must filter on this flag."
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "The batch reporting projection has already been withdrawn."
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
+msgid "The batch reporting projection is incomplete or does not match its immutable source lines."
+msgstr ""
+
+#. module: a1_finance_reporting_readonly
+#. odoo-python
+#: code:addons/a1_finance_reporting_readonly/models/ledger.py:0
 msgid "Reporting ledger is read-only. Use approved import pipeline."
 msgstr ""
 

@@ -592,3 +592,103 @@ msgstr "XLSX ներմուծման համար Odoo սերվերում անհրա�
 #: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_wizard__input_format__xml
 msgid "XML"
 msgstr "XML"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A batch cannot supersede itself."
+msgstr "Փաթեթը չի կարող փոխարինել ինքն իրեն։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A meaningful supersession reason of at least 10 characters is required."
+msgstr "Պահանջվում է փոխարինման առնվազն 10 նիշից բաղկացած բովանդակային պատճառ։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "A superseding batch is required."
+msgstr "Փոխարինող փաթեթը պարտադիր է։"
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_user_id
+msgid "Administrator who approved the corrected re-import supersession."
+msgstr "Ուղղված վերաներմուծմամբ փոխարինումը հաստատած ադմինիստրատորը։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Both the original and superseding batches must be imported."
+msgstr "Ե՛վ սկզբնական, և՛ փոխարինող փաթեթները պետք է ներմուծված լինեն։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "Only an administrator may supersede import batches."
+msgstr "Ներմուծման փաթեթները կարող է փոխարինել միայն ադմինիստրատորը։"
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__supersession_reason
+msgid "Required audit reason for replacing this batch in reporting."
+msgstr "Հաշվետվություններում այս փաթեթը փոխարինելու պարտադիր աուդիտային պատճառը։"
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields.selection,name:a1_armsoft_import.selection__a1_armsoft_import_batch__status__superseded
+msgid "Superseded"
+msgstr "Փոխարինված"
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_at
+msgid "Superseded At"
+msgstr "Փոխարինման ամսաթիվ"
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_id
+msgid "Superseded By"
+msgstr "Փոխարինող փաթեթ"
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_user_id
+msgid "Superseded By User"
+msgstr "Փոխարինումը հաստատած օգտվող"
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__supersession_reason
+msgid "Supersession Reason"
+msgstr "Փոխարինման պատճառ"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch belongs to another company."
+msgstr "Փոխարինող փաթեթը պատկանում է այլ կազմակերպության։"
+
+#. module: a1_armsoft_import
+#: model:ir.model.fields,help:a1_armsoft_import.field_a1_armsoft_import_batch__superseded_by_id
+msgid "The corrected re-import that replaced this batch's reporting lines."
+msgstr "Ուղղված վերաներմուծումը, որը փոխարինել է այս փաթեթի հաշվետվական տողերը։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch has a different source system."
+msgstr "Փոխարինող փաթեթն ունի այլ սկզբնաղբյուր համակարգ։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch must cover the same accounting date and period."
+msgstr "Փոխարինող փաթեթը պետք է ընդգրկի նույն հաշվապահական ամսաթիվը և ժամանակաշրջանը։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The superseding batch must have a distinct source-file hash."
+msgstr "Փոխարինող փաթեթը պետք է ունենա սկզբնաղբյուր ֆայլի տարբերվող հեշ։"
+
+#. module: a1_armsoft_import
+#. odoo-python
+#: code:addons/a1_armsoft_import/models/import_batch.py:0
+msgid "The supersession reason must not exceed 1000 characters."
+msgstr "Փոխարինման պատճառը չպետք է գերազանցի 1000 նիշը։"

@@ -12,6 +12,7 @@
                 <field name="project"/>
                 <field name="amount_debit"/>
                 <field name="amount_credit"/>
+                <field name="reporting_enabled" optional="hide"/>
                 <field name="immutable_hash" optional="hide"/>
             </list>
         </field>
@@ -20,6 +21,7 @@
         <field name="name">Read-Only Reporting Ledger</field>
         <field name="res_model">a1.finance.ledger.line</field>
         <field name="view_mode">list,form</field>
+        <field name="domain">[("reporting_enabled", "=", True)]</field>
         <field name="context">{'create': False}</field>
     </record>
     <menuitem id="a1_finance_ledger_menu" name="Reporting Ledger" parent="a1_l10n_am_coa_reference.a1_finance_menu" action="a1_finance_ledger_action" sequence="30"/>
