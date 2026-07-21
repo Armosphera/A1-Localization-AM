@@ -25,15 +25,23 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import re
 import shutil
 import subprocess
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
 from . import webtools
+
+log = logging.getLogger(__name__)
+
+# Reporting ledger model. Named early so Odoo.execute can invalidate the
+# dialect cache on ledger RPC failures without a forward reference.
+LEDGER = "a1.finance.ledger.line"
 
 OLLAMA_URL = os.environ.get("A1_BRIDGE_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
 OLLAMA_TIMEOUT = 120
@@ -270,6 +278,15 @@ class Odoo:
         return bool(self.base and self.db and self.key)
 
     def execute(self, model: str, method: str, **kwargs) -> object:
+        """JSON-2 RPC. Ledger failures drop the dialect cache for re-probe."""
+        try:
+            return self._json2(model, method, **kwargs)
+        except Exception:
+            if model == LEDGER:
+                invalidate_ledger_dialect()
+            raise
+
+    def _json2(self, model: str, method: str, **kwargs) -> object:
         request = urllib.request.Request(
             f"{self.base}/json/2/{model}/{method}",
             data=json.dumps(kwargs).encode(),
@@ -360,8 +377,6 @@ def ask_model_grounded(question: str, url: str, lang: str, model: str) -> str:
 
 # --- layer 2: governed data tools -------------------------------------------
 
-LEDGER = "a1.finance.ledger.line"
-
 
 class LedgerDialect:
     """Field names of whichever A1 reporting ledger this Odoo carries.
@@ -387,28 +402,76 @@ class LedgerDialect:
         return [("reporting_enabled", "=", True)] if self.reporting_flag else []
 
 
+# Schema probe caches. Addon upgrades under a live bridge can introduce
+# reporting_enabled (and optional analytics models); forever-caches then
+# silently scope /report, /ask and /partner against withdrawn evidence.
+# TTL re-probe + failure invalidation close that window without threads.
 _dialect: LedgerDialect | None = None
+_dialect_at: float | None = None  # None = empty or invalidated
 _models: set[str] | None = None
+_models_at: float | None = None
+
+
+def _now() -> float:
+    """Monotonic clock for TTL; tests monkeypatch this for determinism."""
+    return time.monotonic()
+
+
+def _schema_ttl_seconds() -> float:
+    """A1_BRIDGE_DIALECT_TTL_SECONDS (default 300). 0 = probe every call."""
+    raw = os.environ.get("A1_BRIDGE_DIALECT_TTL_SECONDS", "300")
+    try:
+        return max(0.0, float(raw))
+    except (TypeError, ValueError):
+        return 300.0
+
+
+def _cache_fresh(cached_at: float | None, ttl: float) -> bool:
+    if cached_at is None or ttl <= 0:
+        return False
+    return (_now() - cached_at) < ttl
+
+
+def invalidate_ledger_dialect() -> None:
+    """Mark the dialect cache stale so the next reader re-probes.
+
+    The previous dialect object is retained only for change-detection logging
+    (old reporting_enabled flag → new) after the re-probe succeeds.
+    """
+    global _dialect_at
+    _dialect_at = None
 
 
 def _available_models(odoo: Odoo) -> set[str]:
     """Which optional reporting models this instance actually installs."""
-    global _models
-    if _models is None:
-        rows = odoo.execute("ir.model", "search_read",
-                            domain=[("model", "like", "a1.finance.%")],
-                            fields=["model"])
-        _models = {r.get("model") for r in rows or []}
+    global _models, _models_at
+    ttl = _schema_ttl_seconds()
+    if _models is not None and _cache_fresh(_models_at, ttl):
+        return _models
+    rows = odoo.execute("ir.model", "search_read",
+                        domain=[("model", "like", "a1.finance.%")],
+                        fields=["model"])
+    _models = {r.get("model") for r in rows or []}
+    _models_at = _now()
     return _models
 
 
 def ledger_dialect(odoo: Odoo) -> LedgerDialect:
-    """Probe once per process; the schema cannot change under a live bridge."""
-    global _dialect
-    if _dialect is None:
-        names = set(odoo.execute(LEDGER, "fields_get",
-                                 attributes=["type"]) or {})
-        _dialect = LedgerDialect(names)
+    """Probe ledger schema; re-probe after TTL or a ledger execute failure."""
+    global _dialect, _dialect_at
+    ttl = _schema_ttl_seconds()
+    if _dialect is not None and _cache_fresh(_dialect_at, ttl):
+        return _dialect
+    names = set(odoo.execute(LEDGER, "fields_get",
+                             attributes=["type"]) or {})
+    new = LedgerDialect(names)
+    old = _dialect
+    if old is not None and old.reporting_flag != new.reporting_flag:
+        log.info(
+            "ledger dialect re-probe changed reporting_enabled %s → %s",
+            old.reporting_flag, new.reporting_flag)
+    _dialect = new
+    _dialect_at = _now()
     return _dialect
 
 
