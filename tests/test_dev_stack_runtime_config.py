@@ -110,15 +110,6 @@ def test_dev_stack_dbfilter_does_not_route_the_bootstrap_database() -> None:
     )
 
 
-@pytest.mark.xfail(
-    reason=(
-        "KNOWN DEFECT (uncommitted packaging/odoo/odoo.conf change): dbfilter '^a1_[a-z0-9_]+$' "
-        "does not route ODOO_DB from .env.example. Resolve by renaming the development databases "
-        "or by widening the filter while keeping the bootstrap database outside it, then delete "
-        "this marker."
-    ),
-    strict=False,
-)
 def test_dev_stack_dbfilter_routes_the_declared_odoo_database() -> None:
     options = _conf()
     dbfilter = options.get("dbfilter")
