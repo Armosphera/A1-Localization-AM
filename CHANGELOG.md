@@ -46,6 +46,10 @@
   packet. Natural Eastern Armenian quality, training-data/commercial rights,
   streaming latency, customer/provider controls, and a signed successor tuple
   remain explicit production holds.
+- Corrected the developer Odoo database filter so the documented `a1suite`
+  default and namespaced A1 test databases are routable while PostgreSQL's
+  maintenance database and the database selector remain unavailable. The
+  compose/config relationship now has an offline regression test.
 - Fixed the hardened Odoo 19 on-prem launcher to override the official image's
   pre-set `ODOO_RC` before Odoo performs its early configuration load. Both
   initializer and server now preflight every mounted addon/vendor tree and bind

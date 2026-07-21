@@ -399,6 +399,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_v10_release_candidate_pack.py \
     tests/test_release_package_reproducibility.py \
     tests/test_a1_linux_release_certification.py \
+    tests/test_dev_stack_packaging.py \
     tests/test_distribution_bundle.py \
     tests/test_rc1_operator_helpers.py \
     tests/test_armsoft_source_modes.py \
@@ -498,6 +499,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_v10_release_candidate_pack.py \
     tests/test_release_package_reproducibility.py \
     tests/test_a1_linux_release_certification.py \
+    tests/test_dev_stack_packaging.py \
     tests/test_distribution_bundle.py \
     tests/test_rc1_operator_helpers.py \
     tests/test_armsoft_source_modes.py \
