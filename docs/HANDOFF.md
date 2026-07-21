@@ -4,8 +4,8 @@
 
 - Canonical product identity: **A1 Suite, built on Odoo Community 19**.
 - Immutable v1.0.0 pilot baseline: GO and unchanged.
-- Expanded development graph: **HOLD**; it is not covered by the historical GO.
-- Owner promotion review: not proven by the current exact signed tuple.
+- Expanded development graph: **SIGNED CANDIDATE / PRODUCTION HOLD**; it is not covered by the historical GO.
+- Owner promotion review: COMPLETE under the exact signed owner-authorized successor tuple; all non-owner production gates remain independent.
 - Detached promotion attestation: absent or stale; exact-candidate engineering promotion is not attested.
 - Native Linux production-site certification: the one-input fail-closed certifier is ready; run `make a1-linux-production-certify A1_LINUX_BACKUP_DIR=/secure/path/to/actual-backup` on the deployed native Linux target. The actual-site receipt remains mandatory.
 - Exact translation graph: 32,025/32,025, H2 complete; 11,606 decisions cover 15,436 occurrences and pending is zero.
@@ -45,7 +45,7 @@ Run disposable Odoo clean-install and clone-upgrade gates only when preparing an
 
 ## Remaining release holds
 
-- Current signed release tuple: absent.
+- Current signed release tuple: valid for the exact graph.
 - Detached exact-candidate promotion attestation: absent.
 - Customer-bound native Linux/ODBC evidence and a signed tuple for the Armsoft mirror; the generic value-free Armsoft matrix already passes both supported architectures.
 - Voice STT consented Armenian business-language quality certification and a signed deployment tuple; both supported Linux architectures currently pass only the non-promoting model-load candidate gate.
