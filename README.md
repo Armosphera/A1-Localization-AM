@@ -66,6 +66,13 @@ bash scripts/test.sh
 docker compose up -d
 ```
 
+The developer stack creates PostgreSQL's `postgres` maintenance database only.
+Create initialized Odoo databases in the `a1_` namespace (for example,
+`a1_dev`) through the database manager or the install harness. The development
+`dbfilter` rejects maintenance and accidentally created shell databases, while
+the production on-premise renderer binds each site to its exact configured
+database name.
+
 The root `docker-compose.yml` remains a developer starter. The supported
 deployment baseline is `packaging/onprem/docker-compose.onprem.yml`: exact Odoo
 19 and PostgreSQL 16.14 digests, Docker secret files, read-only container roots,

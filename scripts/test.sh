@@ -377,6 +377,7 @@ if command -v pytest >/dev/null 2>&1; then
     tests/test_verify_odoo_code_translations.py \
     tests/test_product_identity.py \
     tests/test_product_languages.py \
+    tests/test_dev_database_routing.py \
     tests/test_current_completion_audit.py \
     tests/test_password_policy_supply_chain.py \
     tests/test_check_no_secrets.py \
@@ -475,6 +476,7 @@ elif python3 -m pytest --version >/dev/null 2>&1; then
     tests/test_verify_odoo_code_translations.py \
     tests/test_product_identity.py \
     tests/test_product_languages.py \
+    tests/test_dev_database_routing.py \
     tests/test_current_completion_audit.py \
     tests/test_password_policy_supply_chain.py \
     tests/test_check_no_secrets.py \

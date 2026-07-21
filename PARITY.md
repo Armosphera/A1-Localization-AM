@@ -23,4 +23,4 @@ The exact graph contains 129 modules: 20 A1, 14 default OCA, and 95 Odoo Communi
 | Armsoft connectivity | Selectable file, database, online API, or hybrid profile; online has signed acquisition scheduling plus a durable exact-request handoff to a network-disabled, secret-free, append-only application stager with complete dataset/table dispositions and bounded owner diagnostics. Full customer-wide reconciliation, production projection/cursor, and per-customer activation/certification remain pending. |
 | Bank cash-flow connectivity | Signed append-only projection, fail-closed customer/provider activation certifier, and provider-off Linux amd64/arm64 packaging pass; no production receipt exists and every live bank/customer tuple remains contract, sandbox, launcher, secret-store, reconciliation, and activation gated. |
 
-The current expanded profile is **SIGNED CANDIDATE / PRODUCTION HOLD** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.
+The current expanded profile is **HOLD** for promotion. See `docs/CURRENT_COMPLETION_AUDIT.md` and `GATES.md`.
