@@ -37,7 +37,7 @@ msgstr "Փորձնական նմուշ չհանդիսացող ներմուծմա�
 
 #. module: a1_armsoft_import
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "A staged raw row cannot be redirected to another batch."
@@ -445,7 +445,7 @@ msgid "Evidence Hash"
 msgstr "Ապացույցի հեշ"
 
 #. module: a1_armsoft_import
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: model:ir.model.fields,field_description:a1_armsoft_import.field_a1_armsoft_import_batch__evidence_legacy_gap
 msgid "Evidence Legacy Gap"
@@ -842,7 +842,7 @@ msgstr "Armsoft-ի չմշակված տողերը կարող են կցվել մի
 
 #. module: a1_armsoft_import
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "Raw Armsoft rows can be created only by the controlled staging pipeline."
@@ -881,7 +881,7 @@ msgstr "Չմշակված տվյալների փաթեթ"
 
 #. module: a1_armsoft_import
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "Raw rows may be staged only before the batch evidence is sealed."
@@ -1007,7 +1007,7 @@ msgstr "Նախապատրաստել ֆայլը"
 
 #. module: a1_armsoft_import
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "Staged Armsoft batch evidence and lifecycle fields are immutable."
@@ -1244,7 +1244,7 @@ msgstr "Այս հեշով ֆայլն արդեն նախապատրաստվել կ�
 
 #. module: a1_armsoft_import
 #. odoo-python
-#. A1 provenance: current-a1-module-catalog
+#. A1 provenance: reference-module-exact:current-a1-module-catalog
 #. A1 review-state: owner_reviewed_reference
 #: code:addons/a1_armsoft_import/models/import_batch.py:0
 msgid "This upgraded legacy batch is missing its original source attachment and cannot be promoted."
