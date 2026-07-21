@@ -25,11 +25,13 @@ def _load(monkeypatch, **env):
     return module
 
 
-def test_armenian_is_dropped_from_the_configured_language_set(monkeypatch):
-    # Even when the operator lists hy, it must not enter the eligible set.
+def test_armenian_and_auto_are_dropped_from_the_configured_language_set(monkeypatch):
+    # Even when the operator lists them, neither known Armenian nor an unknown
+    # language clip may enter the remote-eligible set.
     srv = _load(monkeypatch, A1_DICTATION_REMOTE_LANGS="hy,ru,en,ar,auto")
     assert "hy" not in srv.REMOTE_LANGS
-    assert frozenset({"ru", "en", "ar", "auto"}) == srv.REMOTE_LANGS
+    assert "auto" not in srv.REMOTE_LANGS
+    assert frozenset({"ru", "en", "ar"}) == srv.REMOTE_LANGS
 
 
 def test_armenian_is_refused_in_code_even_if_it_reaches_the_set(monkeypatch):
@@ -140,17 +142,16 @@ def test_empty_provider_text_falls_back(monkeypatch):
     assert srv.remote_transcribe(b"audio", "ru") is None
 
 
-def test_auto_omits_the_language_field(monkeypatch):
-    # "auto" means let the provider detect; we must not pin a language then.
+def test_auto_never_sends_unknown_audio_to_remote(monkeypatch):
+    # The clip may be Armenian, so provider-side language detection is too late
+    # to enforce the local-only boundary.
     srv = _load(monkeypatch,
                 A1_DICTATION_REMOTE_STT_URL="https://x/audio/transcriptions",
                 A1_DICTATION_REMOTE_LANGS="auto")
     srv._remote_key = "sk-test"
-    body, _boundary = srv._multipart(b"a", {"model": "m"})
-    assert b'name="model"' in body
-    # The public helper is exercised through remote_transcribe's field-building;
-    # here we assert the branch directly.
-    assert srv.remote_eligible("auto") is True
+    assert srv.remote_eligible("auto") is False
+    srv.REMOTE_LANGS = frozenset({"auto", "ru"})  # simulate bad live config
+    assert srv.remote_eligible("auto") is False
 
 
 # --- selectable engine (backend param) -------------------------------------
@@ -170,10 +171,11 @@ def test_backend_choice_cannot_override_the_armenian_exclusion(monkeypatch):
     srv = _load(monkeypatch,
                 A1_DICTATION_REMOTE_STT_URL="https://x/audio/transcriptions",
                 A1_DICTATION_REMOTE_LANGS="ru")
-    srv.REMOTE_LANGS = frozenset({"hy", "ru"})  # even if misconfigured
+    srv.REMOTE_LANGS = frozenset({"hy", "auto", "ru"})  # even if misconfigured
     srv._remote_key = "sk-test"
     for backend in ("auto", "remote", "local"):
         assert srv.use_remote(backend, "hy") is False
+        assert srv.use_remote(backend, "auto") is False
 
 
 def test_backend_remote_without_config_resolves_to_local(monkeypatch):

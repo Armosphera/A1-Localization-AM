@@ -59,12 +59,13 @@ VOICE_LANGS = ("hy", "ru", "en", "ar", "auto")
 # Selectable STT engine for non-Armenian voice. "local" is the on-machine
 # Whisper large-v3; "chirp" is the cloud Google Chirp 3; "auto" uses the cloud
 # when the sidecar has it configured and the local model otherwise. Armenian is
-# always transcribed locally by its fine-tune regardless of this choice — the
-# sidecar enforces that — so the engine only affects ru/en/ar/auto.
+# always transcribed locally by its fine-tune regardless of this choice. Auto
+# language detection also stays local because the clip may be Armenian, so the
+# cloud engine applies only to explicit eligible non-Armenian languages.
 STT_ENGINES = ("auto", "local", "chirp")
 STT_ENGINE_DEFAULT = os.environ.get("A1_BRIDGE_STT_ENGINE", "auto")
 STT_ENGINE_LABELS = {
-    "auto": "Auto (cloud if available, else local)",
+    "auto": "Auto (cloud only for an explicit non-Armenian language)",
     "local": "Whisper large-v3 (local, on-machine)",
     "chirp": "Google Chirp 3 (cloud)",
 }
