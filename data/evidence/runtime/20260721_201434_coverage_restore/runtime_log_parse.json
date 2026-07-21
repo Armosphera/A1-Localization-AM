@@ -1,0 +1,255 @@
+{
+  "schema_version": "0.9",
+  "ok": true,
+  "error_count": 0,
+  "warning_count": 64,
+  "errors": [],
+  "warnings": [
+    {
+      "line": 560,
+      "text": "odoo-seed-lockdown-1  | <string>:43: (WARNING/2) Block quote ends without a blank line; unexpected unindent."
+    },
+    {
+      "line": 1534,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:36,502 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.ir_model_access: A1 accounting lockdown stripped mutation permissions from ACL for account.move "
+    },
+    {
+      "line": 1535,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:36,502 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.ir_model_access: A1 accounting lockdown stripped mutation permissions from ACL for account.move.line "
+    },
+    {
+      "line": 1536,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:36,502 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.ir_model_access: A1 accounting lockdown stripped mutation permissions from ACL for account.move.line "
+    },
+    {
+      "line": 1784,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:43,930 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.ir_model_access: A1 accounting lockdown stripped mutation permissions from ACL for account.partial.reconcile "
+    },
+    {
+      "line": 1785,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:43,930 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.ir_model_access: A1 accounting lockdown stripped mutation permissions from ACL for account.journal "
+    },
+    {
+      "line": 1825,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:44,967 1 WARNING a1_runtime_uat odoo.addons.a1_suite_stock_account_lockdown.hooks: A1 stock-accounting bridge sealed; removed 0 verified bootstrap product values "
+    },
+    {
+      "line": 1949,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:48,829 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.move operation=post uid=2 "
+    },
+    {
+      "line": 1950,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:48,843 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.move.line operation=reconcile uid=2 "
+    },
+    {
+      "line": 1951,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:48,854 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.payment.register operation=payment uid=2 "
+    },
+    {
+      "line": 1952,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:48,865 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.move.reversal operation=reverse uid=2 "
+    },
+    {
+      "line": 1953,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:48,877 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.automatic.entry.wizard operation=automatic_entry uid=2 "
+    },
+    {
+      "line": 1954,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:48,908 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=validate.account.move operation=post uid=2 "
+    },
+    {
+      "line": 1955,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:48,919 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.resequence.wizard operation=resequence uid=2 "
+    },
+    {
+      "line": 1956,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:48,928 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.secure.entries.wizard operation=secure uid=2 "
+    },
+    {
+      "line": 1957,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:48,938 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=payment.refund.wizard operation=payment uid=2 "
+    },
+    {
+      "line": 1961,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:48,968 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.move operation=create uid=2 "
+    },
+    {
+      "line": 1963,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,454 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.move operation=create uid=7 "
+    },
+    {
+      "line": 1964,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,461 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.move operation=create uid=1 "
+    },
+    {
+      "line": 1966,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,482 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.account operation=create uid=2 "
+    },
+    {
+      "line": 1967,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,489 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.account operation=write uid=2 "
+    },
+    {
+      "line": 1968,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,495 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.account operation=unlink uid=2 "
+    },
+    {
+      "line": 1969,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,503 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.bank.statement operation=create uid=2 "
+    },
+    {
+      "line": 1970,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,511 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.bank.statement operation=write uid=2 "
+    },
+    {
+      "line": 1971,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,519 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.bank.statement operation=unlink uid=2 "
+    },
+    {
+      "line": 1972,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,527 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.bank.statement.line operation=create uid=2 "
+    },
+    {
+      "line": 1973,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,536 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.bank.statement.line operation=write uid=2 "
+    },
+    {
+      "line": 1974,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,543 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.bank.statement.line operation=unlink uid=2 "
+    },
+    {
+      "line": 1975,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,550 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.full.reconcile operation=create uid=2 "
+    },
+    {
+      "line": 1976,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,557 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.full.reconcile operation=write uid=2 "
+    },
+    {
+      "line": 1977,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,564 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.full.reconcile operation=unlink uid=2 "
+    },
+    {
+      "line": 1978,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,571 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.journal operation=create uid=2 "
+    },
+    {
+      "line": 1979,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,577 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.journal operation=write uid=2 "
+    },
+    {
+      "line": 1980,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,584 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.journal operation=unlink uid=2 "
+    },
+    {
+      "line": 1981,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,590 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.move operation=create uid=2 "
+    },
+    {
+      "line": 1982,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,602 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.move operation=unlink uid=2 "
+    },
+    {
+      "line": 1983,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,609 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.move.line operation=create uid=2 "
+    },
+    {
+      "line": 1984,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,616 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.move.line operation=write uid=2 "
+    },
+    {
+      "line": 1985,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,622 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.move.line operation=unlink uid=2 "
+    },
+    {
+      "line": 1986,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,629 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.partial.reconcile operation=create uid=2 "
+    },
+    {
+      "line": 1987,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,636 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.partial.reconcile operation=write uid=2 "
+    },
+    {
+      "line": 1988,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,643 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.partial.reconcile operation=unlink uid=2 "
+    },
+    {
+      "line": 1989,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,651 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.payment operation=create uid=2 "
+    },
+    {
+      "line": 1990,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,658 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.payment operation=write uid=2 "
+    },
+    {
+      "line": 1991,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,666 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.payment operation=unlink uid=2 "
+    },
+    {
+      "line": 1992,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,673 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.reconcile.model operation=create uid=2 "
+    },
+    {
+      "line": 1993,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,681 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.reconcile.model operation=write uid=2 "
+    },
+    {
+      "line": 1994,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,691 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.reconcile.model operation=unlink uid=2 "
+    },
+    {
+      "line": 1995,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,699 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.reconcile.model.line operation=create uid=2 "
+    },
+    {
+      "line": 1996,
+      "text": "odoo-runtime-uat-1    | 2026-07-21 16:15:49,706 1 WARNING a1_runtime_uat odoo.addons.a1_suite_accounting_lockdown.models.mixins: A1 accounting mutation blocked model=account.reconcile.model.line operation=write uid=2 "
+    }
+  ],
+  "a1_modules_seen": [
+    "a1_l10n_am",
+    "a1_l10n_am_coa_reference",
+    "a1_armsoft_import",
+    "a1_finance_reporting_readonly",
+    "a1_security_lockdown",
+    "a1_suite_accounting_lockdown",
+    "a1_base_branding",
+    "a1_hy_translation_pack",
+    "a1_legacy_bridge",
+    "a1_suite_documents_sign",
+    "a1_suite_approvals",
+    "a1_suite_configuration",
+    "a1_suite_budgeting",
+    "a1_suite_armsoft_trace",
+    "a1_suite_dynamic_cashflow",
+    "a1_suite_pack_core_operations",
+    "a1_suite_pack_project_service",
+    "a1_suite_stock_account_lockdown",
+    "a1_suite_pack_sales_procurement_warehouse",
+    "a1_suite_pack_manufacturing"
+  ],
+  "post_install_tests_seen": [
+    "a1_l10n_am.tests.test_armenian_language",
+    "a1_l10n_am_coa_reference.tests.test_coa_seed",
+    "a1_armsoft_import.tests.test_import_batch",
+    "a1_armsoft_import.tests.test_supersede",
+    "a1_finance_reporting_readonly.tests.test_readonly_ledger",
+    "a1_security_lockdown.tests.test_password_policy",
+    "a1_security_lockdown.tests.test_security_translations",
+    "a1_suite_accounting_lockdown.tests.test_accounting_lockdown",
+    "a1_legacy_bridge.tests.test_json2_staging",
+    "a1_suite_documents_sign.tests.test_documents_sign",
+    "a1_suite_approvals.tests.test_approvals",
+    "a1_suite_configuration.tests.test_configuration",
+    "a1_suite_budgeting.tests.test_budgeting",
+    "a1_suite_armsoft_trace.tests.test_armsoft_trace",
+    "a1_suite_dynamic_cashflow.tests.test_dynamic_cashflow",
+    "a1_suite_pack_core_operations.tests.test_core_operations_pack",
+    "a1_suite_pack_project_service.tests.test_project_service_pack",
+    "a1_suite_stock_account_lockdown.tests.test_stock_account_lockdown",
+    "a1_suite_pack_sales_procurement_warehouse.tests.test_sales_procurement_warehouse_pack",
+    "a1_suite_pack_manufacturing.tests.test_manufacturing_pack"
+  ],
+  "blocked_patterns_seen": [],
+  "lines_scanned": 2285
+}

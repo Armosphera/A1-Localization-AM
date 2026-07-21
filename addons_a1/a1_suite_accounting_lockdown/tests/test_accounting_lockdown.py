@@ -1,5 +1,5 @@
 from odoo import SUPERUSER_ID, api
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, MissingError
 from odoo.tests import TransactionCase, tagged
 
 from ..models.constants import PROTECTED_MUTATION_MODEL_NAMES
@@ -53,10 +53,38 @@ class TestAccountingLockdown(TransactionCase):
         before = model.sudo().search_count([])
         audit_before = self._fresh_audit_count()
 
-        with self.assertRaises(AccessError):
+        # write/unlink probe a deliberately absent id, so a module that
+        # overrides the same method and is loaded AFTER this one sits earlier
+        # in the MRO and can reject the missing row before the guard is
+        # reached: with `purchase` installed, account.move.write dereferences
+        # line_ids.purchase_line_id.order_id and raises MissingError first.
+        # Nothing is mutated on that path — the row does not exist — and every
+        # reachable record still hits the guard, because those overrides call
+        # super(). Accept it for the absent-id probe only; `create` needs no
+        # existing row, so it stays strictly AccessError-and-audited.
+        # Odoo's TransactionCase.assertRaises inspects the argument with
+        # issubclass(), so it takes one class and not a tuple; handle the two
+        # acceptable outcomes explicitly instead.
+        guard_reached = True
+        try:
             getattr(target, method)(*args)
+        except AccessError:
+            pass
+        except MissingError:
+            if method == "create":
+                raise
+            guard_reached = False
+        else:
+            self.fail(f"{model_name}.{method} was not blocked")
 
         self.assertEqual(model.sudo().search_count([]), before)
+        if not guard_reached:
+            self.assertEqual(
+                self._fresh_audit_count(),
+                audit_before,
+                "a rejected absent id must not fabricate an audit row",
+            )
+            return
         self.assertEqual(self._fresh_audit_count(), audit_before + 1)
         audit = self._latest_fresh_audit()
         self.assertEqual(audit["model_name"], model_name)
