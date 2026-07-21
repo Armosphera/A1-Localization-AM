@@ -421,3 +421,41 @@ def test_go_no_go_helper_has_no_force_override() -> None:
 
     assert proc.returncode == 0
     assert "--force" not in proc.stdout
+
+
+def test_runtime_intake_latest_orders_by_run_name_not_mtime(tmp_path: Path) -> None:
+    template = {
+        "operator": "<name>",
+        "run_timestamp_utc": "<timestamp>",
+        "inputs": {"zip_sha256": "<sha>"},
+        "result": "pending",
+    }
+    template_path = tmp_path / "data/release/rc1_runtime_evidence_intake_template.json"
+    template_path.parent.mkdir(parents=True)
+    template_path.write_text(json.dumps(template), encoding="utf-8")
+    older = tmp_path / "data/evidence/runtime/20260101_000000_older"
+    newer = tmp_path / "data/evidence/runtime/20260202_000000_newer"
+    for run_dir in (older, newer):
+        run_dir.mkdir(parents=True)
+        (run_dir / "runtime_evidence_manifest.json").write_text("{}\n", encoding="utf-8")
+    # A fresh clone does not preserve directory mtimes: simulate the worst
+    # case, where the filesystem claims the older run is the newest write.
+    # --latest must still pick the run the directory name says is newest.
+    os.utime(older, (1_700_000_000, 1_700_000_000))
+    os.utime(newer, (1_600_000_000, 1_600_000_000))
+    (tmp_path / "a1-suite-by-odoo-v1.0-rc1.zip").write_bytes(b"release")
+
+    proc = run_helper(
+        "fill_runtime_evidence_intake.py",
+        "--root",
+        str(tmp_path),
+        "--latest",
+        "--operator",
+        "Test Operator",
+        cwd=tmp_path.parent,
+    )
+
+    assert proc.returncode == 0, proc.stderr
+    expected = tmp_path / "data/release/rc1_runtime_evidence_intake_20260202_000000_newer.json"
+    assert expected.exists(), sorted(
+        p.name for p in (tmp_path / "data/release").iterdir())

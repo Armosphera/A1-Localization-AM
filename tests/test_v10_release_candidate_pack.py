@@ -1,5 +1,7 @@
 from pathlib import Path
+import importlib.util
 import json
+import os
 import subprocess
 import sys
 
@@ -69,3 +71,30 @@ def test_rc1_report_generator_refuses_to_overwrite_human_decisions(tmp_path):
     assert result.returncode == 2
     assert 'Refusing to overwrite human release decisions' in result.stderr
     assert out.read_text(encoding='utf-8') == original
+
+
+def test_latest_runtime_evidence_orders_by_bundle_name_not_mtime(tmp_path):
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    try:
+        spec = importlib.util.spec_from_file_location(
+            'generate_rc1_gate_report', ROOT / 'scripts/generate_rc1_gate_report.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    finally:
+        sys.path.remove(str(ROOT / 'scripts'))
+
+    runtime = tmp_path / 'data/evidence/runtime'
+    older = runtime / '20260101_000000_older_run'
+    newer = runtime / '20260202_000000_newer_run'
+    for bundle in (older, newer):
+        bundle.mkdir(parents=True)
+        (bundle / 'runtime_evidence_manifest.json').write_text('{}', encoding='utf-8')
+    # A fresh clone does not preserve mtimes, so on CI the filesystem may
+    # claim any bundle is the newest write. The report must attach the
+    # chronologically newest run — the one the directory name declares.
+    os.utime(older / 'runtime_evidence_manifest.json', (2_000_000_000, 2_000_000_000))
+    os.utime(newer / 'runtime_evidence_manifest.json', (1_000_000_000, 1_000_000_000))
+
+    selected = module.latest_runtime_evidence(tmp_path)
+    assert selected is not None
+    assert selected['directory'] == newer

@@ -78,7 +78,10 @@ def pick_latest_run(root: Path) -> Path:
         raise FileNotFoundError(f"no evidence dir at {results_dir}")
     runs = sorted(
         (p for p in results_dir.iterdir() if p.is_dir()),
-        key=lambda p: p.stat().st_mtime,
+        # By run-dir name, not mtime: names are timestamp-prefixed, so they
+        # order runs chronologically even on a fresh clone where checkout
+        # rewrote every mtime.
+        key=lambda p: p.name,
         reverse=True,
     )
     if not runs:

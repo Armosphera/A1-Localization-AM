@@ -40,7 +40,12 @@ def latest_runtime_evidence(root: Path) -> dict | None:
     candidates = list((root / "data/evidence/runtime").glob("*/runtime_evidence_manifest.json"))
     if not candidates:
         return None
-    manifest_path = max(candidates, key=lambda path: path.stat().st_mtime)
+    # Newest by evidence directory name, not filesystem mtime: bundles are
+    # timestamp-prefixed (YYYYMMDD[_HHMMSS], per the runtime UAT runbook), so
+    # the name orders runs chronologically on any clone. mtime does not
+    # survive a fresh checkout — CI would attach an arbitrary bundle and the
+    # gate report would stop being reproducible.
+    manifest_path = max(candidates, key=lambda path: path.parent.name)
     try:
         payload = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
