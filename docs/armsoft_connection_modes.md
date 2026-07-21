@@ -33,7 +33,7 @@ Today A1 has two independent source paths:
 | Certified file intake | `a1_armsoft_import` | An owner uploads or drops a certified export. A1 hashes, validates, quarantines, approves, and projects it into the external reporting ledger. | Freshness depends on the export/drop schedule. |
 | Private database mirror | `a1_armsoft_mirror.ReadOnlySqlExtractor` | The worker connects to a private SQL Server source over ODBC with `ApplicationIntent=ReadOnly`, proves a dedicated object-scoped principal, performs incremental and correction-safe reads, and publishes only after full reconciliation. | The production worker is SQL-specific; the Odoo selector records a request but does not provision or activate a profile. |
 | Supported online API acquisition | `a1_armsoft_mirror.OnlineSyncRunner` + `OnlineApplicationRepository` | A network-isolated timer queues idempotent daily requests; a short-lived outbound worker fetches exact allowlisted datasets into the signed immutable inbox. Verified bundles can be persisted as a complete, normalized, append-only application-plane staging cycle. A separate customer-bound hydrator can fetch one approved document by exact ISN and preserve its header and system-identified lines. Every path remains signed and non-publishing. | Acquisition scheduling does not yet invoke application staging automatically. Financial reconciliation publication and the production/reporting cursor are absent. |
-| Exact hybrid trace candidate | `a1_armsoft_mirror.reconcile_hybrid_document` | Signed REST detail evidence is checked against the authoritative SQL-normalized document, complete journal pair, raw lineage, and exact material row ID. An unfiltered REST transaction window is compared to SQL journals as a multiplicity-preserving control multiset. | Only storage-input and material-movement lines are contract-bound today. Candidate evidence never activates publication. |
+| Exact hybrid trace candidate | `a1_armsoft_mirror.reconcile_hybrid_document` | Signed REST detail evidence is checked against the authoritative SQL-normalized document, complete journal pair, raw lineage, exact numeric customer document-type route, and exact line row ID. An unfiltered REST transaction window is compared to SQL journals as a multiplicity-preserving control multiset. | Outbound invoice, storage-input, and material-movement lines are contract-bound candidates. Candidate evidence never activates publication. |
 
 The current SQL worker is configured through owner-only files referenced by:
 
@@ -108,7 +108,7 @@ The machine-readable contract is
 | `file_import` | Import an approved Armsoft XLSX/XML/other certified export manually or through a watched private inbox. | Any version with a certified export contract; disconnected sites. | Implemented. |
 | `database_mirror` | A1 regularly reads the customer-private Armsoft database with a dedicated read-only SQL principal. | Accountant 7/on-premise and exact certified schemas. | Implemented development candidate; customer certification required. |
 | `online_api` | A1 regularly pulls approved reports/directories through a vendor-supported API using a dedicated Armsoft user/key. | Accountant 9 cloud REST and future certified APIs. | Signed non-publishing acquisition candidate; customer entitlement and runtime evidence are required, while production mapping and reconciliation remain blocked. |
-| `hybrid` | Frequent online API pulls are checked against a separately certified SQL mirror or export control snapshot. | Customers needing low latency plus a stronger periodic tie-out. | Exact-key non-publishing candidate for storage-input and material-movement lines; customer dual-source certification, full coverage, production cursor, and reporting activation remain blocked. |
+| `hybrid` | Frequent online API pulls are checked against a separately certified SQL mirror or export control snapshot. | Customers needing low latency plus a stronger periodic tie-out. | Exact-key non-publishing candidate for customer-profile-mapped outbound invoice, storage-input, and material-movement lines; customer dual-source certification, full coverage, production cursor, and reporting activation remain blocked. |
 
 Accountant 9 officially documents a REST API key created by an administrator
 and bound to a selected Armsoft user. Some read/report calls use `POST`, so A1
@@ -213,7 +213,7 @@ owner-only mode-`0600` SQLite store, not the acquisition request database and
 not the SQL publication mirror. One cycle is bound to the exact profile,
 through-date, online/SQL/mapping contract hashes, and immutable signed-bundle
 set. It atomically retains normalized records, all issues on each source row,
-all 13 dataset dispositions, all 17 target-table dispositions, and collection
+all 13 dataset dispositions, all 18 target-table dispositions, and collection
 integrity hashes. Identical replay returns the existing cycle; changed evidence
 under an existing cycle ID, profile drift, incomplete enabled datasets, or
 unsupported linkage stays quarantined. Its bounded coverage and unmapped
@@ -240,7 +240,7 @@ is locked by `connectors/a1_armsoft_mirror/online_mapping_lock.json`:
 | `analytics-only` | account balances/turnover, material balances, partner balances | Reconciliation controls; never source transactions. |
 | `requires-review` | transactions, partner transactions, material operations, received items/services | Every row is quarantined with stable issues for missing exact journal or line keys. |
 
-The same mapping lock inventories all 17 SQL trace tables. In particular, the
+The same mapping lock inventories all 18 SQL trace tables. In particular, the
 REST transaction reports do not expose the certified SQL identity
 `(fBASE, fTRANS, fDBCR)`, and received item/service reports do not expose an
 exact `fROWNUM` plus typed material/service identity. Dates, document numbers,
@@ -274,11 +274,13 @@ P&L/reporting projection. Those remain separate reconciliation gates.
 
 The checksummed `online_hybrid_reconciliation_lock.json` supplies the next
 non-publishing boundary. SQL remains authoritative for journals and preserves
-the exact `(fBASE, fTRANS, fDBCR)` pair. For the two certified material routes,
-REST `documentIsn + rowId` must equal the SQL-normalized `fISN + fROWID`; raw
-lineage, line cardinality, item, quantity, price/cost, and amount controls must
-also pass. Dates, numbers, names, and amounts are controls only and never become
-linkage keys. Unsupported routes receive stable `requires-review` evidence.
+the exact `(fBASE, fTRANS, fDBCR)` pair. For outbound invoice, storage-input,
+and material-movement routes, REST `documentIsn + rowId` must equal the
+SQL-normalized `fISN + fROWID`; the exact customer profile must also map the
+numeric document type to that route. Raw lineage, line cardinality, item,
+quantity, unit, warehouse, price/cost, and amount controls must pass. Dates,
+numbers, names, and amounts are controls only and never become linkage keys.
+Unsupported routes receive stable `requires-review` evidence.
 An unfiltered, bounded `transactions` window is compared with SQL journals as a
 control multiset that preserves duplicate multiplicity and explicitly makes no
 REST row-identity claim. Both outputs retain
@@ -369,7 +371,7 @@ keeps the prior publication current.
 6. Package an owner-bound daily acquisition scheduler with secret-free enqueue, a short-lived outbound worker, and signed exact-state preflight. **Implemented disabled by default; it cannot publish.**
 7. Reconstruct verified inbox pages and classify all datasets. **Implemented as source-neutral, non-publishing staging; exact journal/line mirror mapping remains blocked on missing source keys.**
 8. Prove finance, supplier, document, item, quantity, unit, price, and warehouse coverage; unsupported domains remain unavailable.
-9. Implement hybrid control snapshots and cross-source reconciliation without row coalescing.
+9. Implement hybrid control snapshots and cross-source reconciliation without row coalescing. **Implemented for three exact-line routes as a non-publishing candidate; full route coverage remains gated.**
 10. Certify each customer/product/version/mode tuple on native Linux and sign its activation receipt.
 
 No online or hybrid option is shown as available until its exact adapter,
@@ -385,7 +387,7 @@ requests through the local gateway. The signed immutable inbox is implemented
 together with local request/lease/retry orchestration, a receipt-only
 acquisition cursor, signed non-publishing acquisition activation, and
 disabled-by-default systemd acquisition timers. Verified raw reconstruction and the complete
-13-dataset/17-table mapping inventory are also implemented. The next steps are
+13-dataset/18-table mapping inventory are also implemented. The next steps are
 vendor/customer proof for exact journal and line keys (or an approved SQL
 control route), complete REST-to-mirror reconciliation, customer-specific
 online entitlement and scheduler certification, a separate production cursor,

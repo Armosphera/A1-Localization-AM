@@ -84,7 +84,7 @@ def validate() -> list[str]:
         dispositions = [item.disposition for item in mapping.datasets.values()]
         if (
             len(mapping.datasets) != 13
-            or len(mapping.target_tables) != 17
+            or len(mapping.target_tables) != 18
             or dispositions.count("staged") != 5
             or dispositions.count("analytics-only") != 4
             or dispositions.count("requires-review") != 4
@@ -127,7 +127,9 @@ def validate() -> list[str]:
             if binding.disposition == "exact-hybrid-candidate"
         }
         if (
-            exact_routes != {"materials_movement", "storage_input_order"}
+            exact_routes != {"invoice", "materials_movement", "storage_input_order"}
+            or hybrid_contract.routes["invoice"].target_entity_type
+            != "outbound_invoice_line"
             or hybrid_contract.routes["storage_input_order"].target_entity_type
             != "material_receipt"
             or hybrid_contract.routes["materials_movement"].target_entity_type
@@ -233,7 +235,7 @@ def validate() -> list[str]:
         or inbox.get("staged_dataset_count") != 5
         or inbox.get("analytics_only_dataset_count") != 4
         or inbox.get("quarantined_dataset_count") != 4
-        or inbox.get("online_target_table_inventory_count") != 17
+        or inbox.get("online_target_table_inventory_count") != 18
         or inbox.get("cross_dataset_reference_controls") is not True
         or document_contract is None
         or inbox.get("document_detail_contract") != "connectors/a1_armsoft_mirror/online_document_detail_lock.json"
@@ -252,7 +254,7 @@ def validate() -> list[str]:
         or inbox.get("hybrid_reconciliation_contract")
         != "connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json"
         or inbox.get("hybrid_reconciliation_contract_sha256") != hybrid_contract.digest
-        or inbox.get("exact_hybrid_route_count") != 2
+        or inbox.get("exact_hybrid_route_count") != 3
         or inbox.get("exact_hybrid_document_linkage_candidate_present") is not True
         or inbox.get("exact_hybrid_transaction_multiset_control_present") is not True
         or inbox.get("financial_reconciliation_present") is not False

@@ -28,7 +28,7 @@ from .source import SqlSourceProfile
 COMPONENT_TUPLE = MappingProxyType(
     {
         "addon": "a1_suite_armsoft_trace:19.0.0.1.0",
-        "connector": "a1_armsoft_mirror:0.4.0",
+        "connector": "a1_armsoft_mirror:0.5.0",
         "service": "a1_armsoft_mcp:0.1.0",
     }
 )

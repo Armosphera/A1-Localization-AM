@@ -52,6 +52,16 @@
   not bundled. Rights-cleared reviewed production sources, expert review,
   native amd64 evidence, customer policy, and a signed provider tuple remain
   production holds.
+- Added Armsoft mirror connector 0.5.0 outbound invoice trace coverage.
+  `MTINVOICELIST` is now an immutable, count-reconciled source table whose
+  normalized lines preserve exact `(fISN, fROWID)` identities plus material or
+  service, unit, and warehouse links. The Accountant 9 invoice REST route can
+  produce a non-publishing hybrid candidate only when the exact customer
+  profile binds its numeric document type and every source-row/value control
+  reconciles. Outbound rows never enter journal, payable, P&L,
+  received-invoice, or product-total controls. The exact 0.5.0 connector tree
+  passes the value-free native Linux `amd64`/`arm64` matrix; customer-specific
+  live reconciliation and signed activation remain required.
 - Added Armsoft mirror connector 0.4.0 exact hybrid reconciliation. Signed,
   closed-session Accountant 9 REST evidence now binds to the same customer and
   exact SQL document, journal, and source-row identities; document types, raw

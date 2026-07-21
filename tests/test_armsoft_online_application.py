@@ -221,7 +221,7 @@ def test_complete_cycle_is_restart_safe_idempotent_and_nonpublishing(tmp_path):
     assert first.state == "validated_nonpublishing"
     assert first.dataset_count == 13
     assert first.present_dataset_count == 1
-    assert first.target_table_count == 17
+    assert first.target_table_count == 18
     assert first.record_count == 1
     assert first.issue_count == 0
     assert first.reference_controls_passed is True
@@ -235,7 +235,7 @@ def test_complete_cycle_is_restart_safe_idempotent_and_nonpublishing(tmp_path):
     assert coverage is not None
     assert coverage["integrity_verified"] is True
     assert len(coverage["datasets"]) == 13
-    assert len(coverage["target_tables"]) == 17
+    assert len(coverage["target_tables"]) == 18
     materials = next(item for item in coverage["datasets"] if item["dataset"] == "materials")
     documents = next(item for item in coverage["datasets"] if item["dataset"] == "documents")
     qntunit = next(item for item in coverage["target_tables"] if item["target_table"] == "QNTUNIT")

@@ -1,4 +1,4 @@
-# A1 Armsoft Source Mirror 0.4.0
+# A1 Armsoft Source Mirror 0.5.0
 
 **Status:** optional post-v1.0.0 development candidate; not production approved
 
@@ -33,9 +33,11 @@ request, row, cursor, projection, and bundle digest, and classify all 13 REST
 datasets. Five exact-identity datasets enter source-neutral candidate staging,
 four summary datasets remain analytics-only controls, and four journal/line
 datasets are quarantined because the API omits exact linkage keys. In hybrid
-mode, `online_hybrid_reconciliation_lock.json` permits two explicit line
-bindings only: storage-input `rowId` to `MTINCOMELIST.fROWID`, and material-
-movement `rowId` to `MTMOVELIST.fROWID`, both under the exact document ISN.
+mode, `online_hybrid_reconciliation_lock.json` permits three explicit line
+bindings only: customer-profile-mapped outbound invoice `rowId` to
+`MTINVOICELIST.fROWID`, storage-input `rowId` to `MTINCOMELIST.fROWID`, and
+material-movement `rowId` to `MTMOVELIST.fROWID`, all under the exact document
+ISN.
 The authoritative SQL graph must also supply at least one complete journal pair
 identified by `(fBASE, fTRANS, fDBCR)`. A separate unfiltered REST transaction-
 window multiset checks SQL journal controls without claiming REST row identity.
@@ -104,7 +106,7 @@ scheduler still cannot create
 a projection, advance a production cursor, or mark data publication-eligible.
 `scripts/armsoft_online_activation.py readiness` reports stable production
 blockers; API-only publication remains blocked on exact journal and line
-identities. Hybrid has document-level exact linkage for two routes, but full
+identities. Hybrid has document-level exact linkage for three routes, but full
 customer source-to-A1 reconciliation, the production cursor, and reporting
 activation remain blocked.
 
@@ -113,7 +115,7 @@ pages present and an exact customer profile binding. It independently verifies
 pagination completion, request hashes, strict JSON, row schemas, source
 identities, minimized content hashes, proposed cursors, and the complete API
 bundle digest. `online_mapping_lock.json` inventories every REST dataset and
-all 17 SQL trace tables. `documents`, `materials`, `partners`, `services`, and
+all 18 SQL trace tables. `documents`, `materials`, `partners`, `services`, and
 `storages` produce source-neutral candidate fields; they do not create SQL
 mirror or Odoo rows. Balance/turnover reports are controls only. Transactions,
 partner transactions, material operations, and received item/service rows are
@@ -130,7 +132,7 @@ and can never mark a bundle publication-eligible.
 `OnlineApplicationRepository` is the restart-safe application-plane boundary
 for those results. It stores one immutable cycle for one exact profile, date,
 mapping lock, and signed evidence set in a mode-`0600` SQLite database under an
-owner-only directory. Every cycle inventories all 13 REST datasets and all 17
+owner-only directory. Every cycle inventories all 13 REST datasets and all 18
 trace tables; enabled datasets without signed evidence are `rejected`, disabled
 datasets are `excluded`, and unresolved rows retain every stable issue rather
 than collapsing to one error. Replaying identical evidence is idempotent;
@@ -151,7 +153,7 @@ remain explicitly inferred as `database_mirror`. Run
 availability and denial reasons without loading credentials. Only the SQL
 database-mirror adapter is accepted by this worker today.
 
-The checksummed contract imports the minimum fields from 17 tables and records
+The checksummed contract imports the minimum fields from 18 tables and records
 a disposition and reason for every other known populated table. Unknown
 populated tables fail closed as `requires-review`. Exact source identities are
 preserved for every raw version; accepted raw and normalized versions are
@@ -177,6 +179,10 @@ mutable.
   exact invoice lines by `fISN` + `fROWNUM`, per-document invoice totals,
   per-document/item product totals, journal pairs, and document links all
   reconcile.
+- `MTINVOICELIST` outbound lines are count- and lineage-reconciled under exact
+  `(fISN, fROWID)` identities. They are operational trace evidence only and do
+  not contribute to journal, payable, P&L, received-invoice, or product-total
+  controls.
 - Paired journals preserve debit and credit currency identities and currency
   amounts separately. `fCURSUMM` is a side amount, not a shared journal-pair
   control; when both sides identify the same currency, unequal side amounts
@@ -211,7 +217,7 @@ Configuration and credentials are separate owner-only JSON files; both are
 outside Git. `SqlSourceProfile` binds the customer, exact visible product and
 version, source-database identity hash, and physical imported-schema hash.
 The production SQL principal receives database `VIEW DEFINITION`, object-level
-`SELECT` on the 17 imported tables only, and no database-wide `SELECT` or row
+`SELECT` on the 18 imported tables only, and no database-wide `SELECT` or row
 access to non-imported tables. It may not inherit any database role, including
 `db_datareader`, or hold server/database/object write permissions. Complete
 non-imported inventory uses catalog row counts; exact `COUNT_BIG`

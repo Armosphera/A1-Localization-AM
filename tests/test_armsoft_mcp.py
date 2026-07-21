@@ -86,7 +86,7 @@ class TestArmsoftMcp(unittest.TestCase):
 
         self.assertEqual(status["tool"], "a1.armsoft.sync_status")
         self.assertEqual(status["latest_publication"]["run_id"], self.result.run_id)
-        self.assertEqual(status["cursor_count"], 17)
+        self.assertEqual(status["cursor_count"], 18)
         self.assertTrue(status["latest_reconciliation"]["passed"])
         self.assertTrue(all("cursor_token" not in cursor for cursor in status["cursors"]))
         self.assertFalse(trace["amount_only_link_used"])

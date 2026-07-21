@@ -51,7 +51,7 @@ A checksummed `online_mapping_lock.json` and `VerifiedApiInboxStager` now close
 the next verification step without weakening that boundary. The stager reparses
 the signed original pages and independently recomputes request hashes,
 pagination, minimized rows, exact identities, cursors, projection digest, and
-the complete API bundle digest. It inventories all 13 REST datasets and all 17
+the complete API bundle digest. It inventories all 13 REST datasets and all 18
 SQL trace tables: five exact-identity directories/documents are source-neutral
 staging candidates, four summaries are analytics-only controls, and four
 journal/line reports are quarantined because they omit exact
@@ -74,7 +74,7 @@ acquisition scheduling, not publication or production synchronization.
 
 ## Imported source surface
 
-The checksummed contract imports 17 minimized tables:
+The checksummed contract imports 18 minimized tables:
 
 | Domain | Tables |
 |---|---|
@@ -82,7 +82,7 @@ The checksummed contract imports 17 minimized tables:
 | Journals and documents | `DOCUMENTS`, `ENTRIES` |
 | Counterparties | `PARTNERS`, `PARTIES` |
 | Product and service directories | `MATERIALS`, `SERVICES`, `QNTUNIT` |
-| Received documents | `RECEIVEDTAXINVOICELIST`, `RECEIVEDSERVICELIST` |
+| Received and outbound documents | `RECEIVEDTAXINVOICELIST`, `RECEIVEDSERVICELIST`, `MTINVOICELIST` |
 | Material trace | `MTHI`, `MTINCOMELIST`, `MTMOVELIST`, `STORAGE`, `LOCATIONS` |
 
 Every table in the observed populated source inventory also has one of
@@ -104,6 +104,8 @@ source identities include:
 - partner: `PARTNERS.fPARTID`;
 - material/service: `fMTID` / `fSERVID`;
 - received invoice line: `(fISN, fROWNUM)`;
+- outbound invoice line: `(fISN, fROWID)`, retaining `fROWNUM` as a secondary
+  control;
 - material receipt/movement line: `(fISN, fROWID)`, retaining `fROWNUM` as a
   secondary ambiguity control;
 - material history: `(fBASE, fTRANS, fROWID, fDBCR)`;
@@ -145,7 +147,7 @@ and [Armsoft treatment of draft/deleted documents](https://online.armsoft.am/acc
    database/principal permissions before reading business rows. Any inherited
    database role, including `db_datareader` or a custom role, fails closed.
 3. Start a serializable transaction, inventory every table through metadata,
-   exact-count only the 17 imported tables, and verify the full physical
+   exact-count only the 18 imported tables, and verify the full physical
    imported-schema hash. Production rejects database-wide `SELECT` and any
    row access to non-imported tables.
 4. Read `fTS` tables from the persisted rowversion cursor inclusively and
@@ -183,6 +185,9 @@ A publication requires exact equality for:
 - every opening balance plus journal delta to current balance dimension;
 - received-invoice totals;
 - product/service line totals;
+- exact outbound-invoice `(fISN, fROWID)` cardinality and immutable lineage,
+  without adding outbound rows to journal, payable, P&L, received-invoice, or
+  product-total controls;
 - document linkage cardinality;
 - exact financial-reporting eligibility for each document and linked child,
   where only registered source state `2` is eligible.

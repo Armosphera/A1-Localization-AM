@@ -32,6 +32,7 @@ REQUIRED_TRACE_TABLES = frozenset(
         "MATERIALS",
         "MTHI",
         "MTINCOMELIST",
+        "MTINVOICELIST",
         "MTMOVELIST",
         "PARTIES",
         "PARTNERS",
@@ -52,6 +53,7 @@ REQUIRED_TRACE_IDENTITIES = {
     "MATERIALS": ("fMTID",),
     "MTHI": ("fBASE", "fTRANS", "fROWID", "fDBCR"),
     "MTINCOMELIST": ("fISN", "fROWID"),
+    "MTINVOICELIST": ("fISN", "fROWID"),
     "MTMOVELIST": ("fISN", "fROWID"),
     "PARTIES": ("fPARTYBASE", "fPARTYROW"),
     "PARTNERS": ("fPARTID",),
@@ -67,6 +69,7 @@ REQUIRED_LINK_FIELDS = {
     "MATERIALS": frozenset({"fMTID"}),
     "MTHI": frozenset({"fBASE", "fTRANS", "fDBCR", "fMTID", "fROWID"}),
     "MTINCOMELIST": frozenset({"fISN", "fROWNUM", "fMTID", "fROWID"}),
+    "MTINVOICELIST": frozenset({"fISN", "fROWNUM", "fITEMTYPE", "fITEMID", "fROWID"}),
     "MTMOVELIST": frozenset({"fISN", "fROWNUM", "fMTID", "fROWID"}),
     "PARTIES": frozenset({"fPARTYBASE", "fPARTYROW", "fTRANS", "fPARTID", "fMTID"}),
     "PARTNERS": frozenset({"fPARTID"}),
@@ -76,6 +79,7 @@ REQUIRED_LINK_FIELDS = {
 REQUIRED_ROW_NUMBER_FIELDS = {
     "MTHI": "fROWID",
     "MTINCOMELIST": "fROWNUM",
+    "MTINVOICELIST": "fROWNUM",
     "MTMOVELIST": "fROWNUM",
     "PARTIES": "fPARTYROW",
     "RECEIVEDSERVICELIST": "fROWNUM",
@@ -138,7 +142,7 @@ class MirrorContract:
         if not isinstance(payload, dict) or payload.get("schema_version") != 1:
             raise ContractError("Armsoft mirror contract shape is invalid")
         if (
-            payload.get("mirror_version") != "0.1.0"
+            payload.get("mirror_version") != "0.2.0"
             or payload.get("source_family") != "armsoft-accountant-onprem-source-mirror"
             or payload.get("source_access") != "approved_read_only_only"
             or payload.get("armsoft_writes_permitted") is not False

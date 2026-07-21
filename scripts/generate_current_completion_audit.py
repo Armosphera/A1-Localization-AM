@@ -568,7 +568,7 @@ def load_state(root: Path) -> dict[str, Any]:
         and online_candidate.get("staged_dataset_count") == 5
         and online_candidate.get("analytics_only_dataset_count") == 4
         and online_candidate.get("quarantined_dataset_count") == 4
-        and online_candidate.get("online_target_table_inventory_count") == 17
+        and online_candidate.get("online_target_table_inventory_count") == 18
         and online_candidate.get("cross_dataset_reference_controls") is True
         and online_candidate.get("application_staging_runtime")
         == "a1_armsoft_mirror.OnlineApplicationRepository"
@@ -581,6 +581,7 @@ def load_state(root: Path) -> dict[str, Any]:
         and online_candidate.get("application_staging_financial_reconciliation_eligible") is False
         and online_candidate.get("application_staging_publication_eligible") is False
         and online_candidate.get("financial_reconciliation_present") is False
+        and online_candidate.get("exact_hybrid_route_count") == 3
         and online_candidate.get("acquisition_state_repository_present") is True
         and online_candidate.get("acquisition_cursor_advances_after_signed_inbox_only") is True
         and online_candidate.get("scheduler_present") is True
@@ -1307,7 +1308,7 @@ def _feature_rows(state: dict[str, Any]) -> list[tuple[str, str, str, str]]:
         (
             "Armsoft online API and explicit hybrid control mode",
             "NON-PUBLISHING DEVELOPMENT CANDIDATES",
-            f"API: `{modes['online_api']['availability']}` with an atomic signed raw-page inbox, receipt-only acquisition cursor, independent raw reconstruction, fail-closed source-neutral staging, and an owner-bound scheduler whose packaged services require both the activation marker and a current signed non-publishing acquisition receipt; hybrid: `{modes['hybrid']['availability']}`. An owner-only append-only application store now persists exact-profile staging cycles, normalized row/content hashes, every issue, all 13 dataset dispositions, and all 17 target-table dispositions with idempotent replay and bounded diagnostics. Five datasets stage exact-identity candidates, four remain analytics-only, and four are quarantined for missing linkage keys. The exact-hash document hydrator covers eight GET families. A separate contract now binds storage-input and material-movement `documentIsn + rowId` to the authoritative SQL mirror's `fISN + fROWID`, requires exact SQL `(fBASE, fTRANS, fDBCR)` journal evidence and immutable lineage, and provides an unfiltered transaction-window multiset control. Unsupported routes remain quarantined; all hybrid results remain non-publishing. The value-free connector matrix passes on Linux amd64/arm64 for this exact connector tree. Automatic acquisition-to-staging orchestration, full route coverage, customer-wide reconciliation, production cursor, reconciliation publication, and reporting activation remain blocked. No broad administrator account, silent fallback, or guessed nearest version is allowed; document types are never guessed, and owner review cannot waive engineering evidence.",
+            f"API: `{modes['online_api']['availability']}` with an atomic signed raw-page inbox, receipt-only acquisition cursor, independent raw reconstruction, fail-closed source-neutral staging, and an owner-bound scheduler whose packaged services require both the activation marker and a current signed non-publishing acquisition receipt; hybrid: `{modes['hybrid']['availability']}`. An owner-only append-only application store now persists exact-profile staging cycles, normalized row/content hashes, every issue, all 13 dataset dispositions, and all 18 target-table dispositions with idempotent replay and bounded diagnostics. Five datasets stage exact-identity candidates, four remain analytics-only, and four are quarantined for missing linkage keys. The exact-hash document hydrator covers eight GET families. A separate contract now binds customer-profile-mapped outbound invoice, storage-input, and material-movement `documentIsn + rowId` to the authoritative SQL mirror's `fISN + fROWID`, requires exact SQL `(fBASE, fTRANS, fDBCR)` journal evidence and immutable lineage, and provides an unfiltered transaction-window multiset control. Unsupported routes remain quarantined; all hybrid results remain non-publishing. The value-free connector matrix passes on Linux amd64/arm64 for this exact connector tree. Automatic acquisition-to-staging orchestration, full route coverage, customer-wide reconciliation, production cursor, reconciliation publication, and reporting activation remain blocked. No broad administrator account, silent fallback, or guessed nearest version is allowed; document types are never guessed, and owner review cannot waive engineering evidence.",
             "`connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json`, `docs/armsoft_connection_modes.md`, `data/governance/armsoft_source_modes_v1.json`",
         ),
         (

@@ -183,7 +183,7 @@ def test_mapping_contract_inventories_every_dataset_and_trace_table(tmp_path):
     online, mapping, _stager, _inbox, _private_key, _public_key = _runtime(tmp_path)
 
     assert set(mapping.datasets) == set(online.operations)
-    assert len(mapping.target_tables) == 17
+    assert len(mapping.target_tables) == 18
     assert sum(item.disposition == "staged" for item in mapping.datasets.values()) == 5
     assert sum(item.disposition == "analytics-only" for item in mapping.datasets.values()) == 4
     assert sum(item.disposition == "requires-review" for item in mapping.datasets.values()) == 4

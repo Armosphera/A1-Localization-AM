@@ -42,8 +42,9 @@ line ID. Publish the resulting `source_bundle` through `ImmutableApiInbox`,
 then use `VerifiedDocumentDetailStager` to rebuild it from signed raw evidence.
 This hydration is trace evidence only. In a certified hybrid profile,
 `reconcile_hybrid_document` may compare it with the already reconciled SQL
-mirror. It permits only the checksummed storage-input and material-movement
-route bindings, requires exact SQL document and `(fBASE, fTRANS, fDBCR)` journal
+mirror. It permits only the checksummed outbound-invoice, storage-input, and
+material-movement route bindings, requires the exact customer profile's numeric
+type-to-route mapping plus SQL document and `(fBASE, fTRANS, fDBCR)` journal
 evidence, validates raw lineage and full line cardinality, and treats amounts as
 controls rather than keys. Its passing output is still a non-publishing
 candidate certificate. Do not connect it to supplier balances, P&L, reports,
@@ -210,7 +211,7 @@ The source profile records only the exact customer/version binding:
 The separate ODBC secret contains the driver, private server, database,
 dedicated username, password, and TLS policy. Use verified TLS in production.
 The principal must have database `VIEW DEFINITION`, explicit object `SELECT`
-on the 17 imported tables only, and no database-wide `SELECT`. It must have no
+on the 18 imported tables only, and no database-wide `SELECT`. It must have no
 row access to any non-imported table and no database or object `INSERT`,
 `UPDATE`, `DELETE`, `ALTER`, `CONTROL`, database-role membership, `db_owner`,
 or `sysadmin`. This includes `db_datareader` and custom roles: use only direct
@@ -424,6 +425,10 @@ The first publication must also pass exact received-invoice line controls by
 `fISN` + `fROWNUM`, grouped invoice totals by source document, and grouped
 product totals by source document/item. Matching only global totals is not
 sufficient.
+
+Outbound `MTINVOICELIST` rows must independently pass exact `(fISN, fROWID)`
+cardinality and immutable-lineage controls. They are trace evidence only and
+must not change journal, payable, P&L, received-invoice, or product-total gates.
 
 The environment-driven worker has no ungated maintenance mode. Before the
 first publication it requires the one-time approval plus all six evidence

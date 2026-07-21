@@ -23,6 +23,7 @@ NORMALIZED_CARDINALITY = {
     "MATERIALS": "material",
     "MTHI": "material_history",
     "MTINCOMELIST": "material_receipt",
+    "MTINVOICELIST": "outbound_invoice_line",
     "MTMOVELIST": "material_movement",
     "PARTIES": "party",
     "PARTNERS": "partner",

@@ -20,6 +20,7 @@ from a1_armsoft_mirror import (
 from a1_armsoft_mirror.canonical import digest
 from a1_armsoft_mirror.online_document_detail import (
     AccountantDocumentDetailContract,
+    AccountantDocumentDetailProfile,
     project_document_detail_response,
 )
 
@@ -27,6 +28,18 @@ DOCUMENT_ISN = "11111111-2222-4333-8444-555555555555"
 DOCUMENT_ISN_UPPER = DOCUMENT_ISN.upper()
 PROFILE_ID = "synthetic-hybrid-profile"
 COMPANY_CODE = "SYNTHETIC-COMPANY"
+
+
+def _document_profile(route="storage_input_order", document_type="42"):
+    detail_contract = AccountantDocumentDetailContract.load()
+    return AccountantDocumentDetailProfile(
+        profile_id=PROFILE_ID,
+        profile_generation=1,
+        base_profile_sha256="a" * 64,
+        document_contract_sha256=detail_contract.digest,
+        document_type_routes={document_type: route},
+        maximum_lines_per_document=100,
+    )
 
 
 def _storage_input_response(*, second_amount=32000, second_quantity=1):
@@ -74,6 +87,7 @@ def _storage_input_response(*, second_amount=32000, second_quantity=1):
 
 def _hydration(route="storage_input_order", *, response=None, document_type="42"):
     detail_contract = AccountantDocumentDetailContract.load()
+    document_profile = _document_profile(route, document_type)
     operation = detail_contract.operations[route]
     raw_body = json.dumps(
         response or _storage_input_response(), ensure_ascii=False, separators=(",", ":")
@@ -104,7 +118,7 @@ def _hydration(route="storage_input_order", *, response=None, document_type="42"
         fetched_at="2026-07-20T05:00:00Z",
         request_parameters=MappingProxyType(
             {
-                "documentDetailProfileSha256": "b" * 64,
+                "documentDetailProfileSha256": document_profile.digest,
                 "documentIsn": DOCUMENT_ISN,
                 "documentType": document_type,
                 "route": route,
@@ -144,6 +158,7 @@ def _entity(entity_type, entity_key, payload):
         "journal": ("ENTRIES", "ENTRIES"),
         "material_movement": ("MTMOVELIST",),
         "material_receipt": ("MTINCOMELIST",),
+        "outbound_invoice_line": ("MTINVOICELIST",),
     }[entity_type]
     lineage = tuple(
         {
@@ -225,10 +240,111 @@ def _sql_entities(*, second_amount="32000", second_quantity="1", include_journal
     return tuple(entities)
 
 
+def _invoice_response():
+    return {
+        "isn": DOCUMENT_ISN,
+        "date": "2026-04-10",
+        "documentNumber": "SYN-INV-001",
+        "state": 2,
+        "currency": "AMD",
+        "totalAmount": 192000,
+        "customer": "SYN-CUSTOMER",
+        "customerName": "Synthetic Customer",
+        "customerAccount": "2211",
+        "storage": "MAIN",
+        "itemList": [
+            {
+                "rowId": 0,
+                "rowNumber": 1,
+                "type": 1,
+                "id": 10013,
+                "code": "SYN-ITEM-001",
+                "name": "Synthetic packaged item",
+                "unitAbbreviation": "box",
+                "quantity": 6,
+                "price": 32000,
+                "discountPercent": 0,
+                "amount": 192000,
+                "vat": False,
+                "incomeAccount": "6111",
+                "expenseAccount": "7111",
+                "storage": "MAIN",
+                "dealType": 1,
+            }
+        ],
+    }
+
+
+def _outbound_invoice_sql_entities(*, include_journal=True):
+    document_key = f"document:{DOCUMENT_ISN_UPPER}"
+    entities = [
+        _entity(
+            "document",
+            document_key,
+            {
+                "source_isn": DOCUMENT_ISN_UPPER,
+                "document_type": 77,
+                "document_state": 2,
+                "date": "2026-04-10",
+                "document_number": "SYN-INV-001",
+                "amount": "192000",
+            },
+        ),
+        _entity(
+            "outbound_invoice_line",
+            f"outbound_invoice_line:{DOCUMENT_ISN_UPPER}:0",
+            {
+                "document_key": document_key,
+                "source_row_id": 0,
+                "source_row_number": 1,
+                "source_item_type": 1,
+                "source_item_id": 10013,
+                "item_name": "Synthetic packaged item",
+                "unit_brief": "box",
+                "storage_code": "MAIN",
+                "quantity": "6",
+                "unit_price": "32000",
+                "discount": "0",
+                "amount": "192000",
+                "expense_account": "7111",
+                "income_account": "6111",
+                "amount_only_link_used": False,
+            },
+        ),
+    ]
+    if include_journal:
+        entities.append(
+            _entity(
+                "journal",
+                f"journal:{DOCUMENT_ISN_UPPER}:8",
+                {
+                    "document_key": document_key,
+                    "source_isn": DOCUMENT_ISN_UPPER,
+                    "source_base": DOCUMENT_ISN_UPPER,
+                    "source_trans": 8,
+                    "source_sides": [0, 1],
+                    "document_number": "SYN-INV-001",
+                    "date": "2026-04-10",
+                    "debit_account": "2211",
+                    "credit_account": "6111",
+                    "amount": "192000",
+                    "currency_amount": "192000",
+                    "financial_reporting_eligible": True,
+                    "amount_only_link_used": False,
+                },
+            )
+        )
+    return tuple(entities)
+
+
 def _reconcile_document(hydration, entities, **kwargs):
     return reconcile_hybrid_document(
         hydration,
         entities,
+        document_profile=kwargs.pop(
+            "document_profile",
+            _document_profile(hydration.route, hydration.document_type),
+        ),
         sql_profile_id=kwargs.pop("sql_profile_id", PROFILE_ID),
         sql_source_company_code=kwargs.pop("sql_source_company_code", COMPANY_CODE),
         **kwargs,
@@ -250,7 +366,8 @@ def test_hybrid_contract_is_complete_exact_and_nonpublishing():
     }
     assert {
         route for route, binding in contract.routes.items() if binding.disposition == "exact-hybrid-candidate"
-    } == {"materials_movement", "storage_input_order"}
+    } == {"invoice", "materials_movement", "storage_input_order"}
+    assert contract.routes["invoice"].target_entity_type == "outbound_invoice_line"
     assert contract.routes["storage_input_order"].target_entity_type == "material_receipt"
     assert contract.routes["storage_input_order"].api_identity_field == "sourceRowId"
 
@@ -441,36 +558,110 @@ def test_full_line_cardinality_rejects_extra_sql_line():
     assert "HYBRID_API_LINE_MISSING" in {issue.rule_code for issue in result.issues}
 
 
+def test_customer_profile_gated_outbound_invoice_links_exact_zero_row_id():
+    result = _reconcile_document(
+        _hydration("invoice", response=_invoice_response(), document_type="77"),
+        _outbound_invoice_sql_entities(),
+    )
+
+    assert result.disposition == "exact-hybrid-candidate"
+    assert result.candidate_projection_eligible is True
+    assert result.production_publication_eligible is False
+    assert result.issues == ()
+    assert len(result.line_links) == 1
+    assert result.line_links[0].target_entity_key == (
+        f"outbound_invoice_line:{DOCUMENT_ISN_UPPER}:0"
+    )
+
+
+def test_document_profile_digest_and_numeric_type_route_are_fail_closed():
+    hydration = _hydration("invoice", response=_invoice_response(), document_type="77")
+    wrong_profile = _document_profile("storage_input_order", "77")
+    parameters = dict(hydration.source_bundle.request_parameters)
+    parameters["documentDetailProfileSha256"] = wrong_profile.digest
+    rebound = replace(
+        hydration,
+        source_bundle=replace(
+            hydration.source_bundle,
+            request_parameters=MappingProxyType(parameters),
+        ),
+    )
+    with pytest.raises(ContractError, match="document type is not bound"):
+        _reconcile_document(
+            rebound,
+            _outbound_invoice_sql_entities(),
+            document_profile=wrong_profile,
+        )
+
+    tampered_parameters = dict(hydration.source_bundle.request_parameters)
+    tampered_parameters["documentDetailProfileSha256"] = "0" * 64
+    detached = replace(
+        hydration,
+        source_bundle=replace(
+            hydration.source_bundle,
+            request_parameters=MappingProxyType(tampered_parameters),
+        ),
+    )
+    with pytest.raises(ContractError, match="exact customer profile"):
+        _reconcile_document(detached, _outbound_invoice_sql_entities())
+
+    foreign_base_profile = replace(
+        _document_profile("invoice", "77"),
+        base_profile_sha256="c" * 64,
+    )
+    foreign_parameters = dict(hydration.source_bundle.request_parameters)
+    foreign_parameters["documentDetailProfileSha256"] = foreign_base_profile.digest
+    foreign_base = replace(
+        hydration,
+        source_bundle=replace(
+            hydration.source_bundle,
+            request_parameters=MappingProxyType(foreign_parameters),
+        ),
+    )
+    with pytest.raises(ContractError, match="exact customer profile"):
+        _reconcile_document(
+            foreign_base,
+            _outbound_invoice_sql_entities(),
+            document_profile=foreign_base_profile,
+        )
+
+    storage_hydration = _hydration()
+    limited_profile = replace(
+        _document_profile(),
+        maximum_lines_per_document=1,
+    )
+    limited_parameters = dict(storage_hydration.source_bundle.request_parameters)
+    limited_parameters["documentDetailProfileSha256"] = limited_profile.digest
+    limited = replace(
+        storage_hydration,
+        source_bundle=replace(
+            storage_hydration.source_bundle,
+            request_parameters=MappingProxyType(limited_parameters),
+        ),
+    )
+    with pytest.raises(ContractError, match="line count exceeds"):
+        _reconcile_document(
+            limited,
+            _sql_entities(),
+            document_profile=limited_profile,
+        )
+
+
 def test_unsupported_document_route_is_quarantined_without_guessing_a_target():
-    invoice = {
+    payment_order = {
         "isn": DOCUMENT_ISN,
         "date": "2026-04-10",
-        "documentNumber": "SYN-INV-001",
+        "documentNumber": "SYN-PAY-001",
         "state": 2,
         "currency": "AMD",
-        "totalAmount": 192000,
-        "customer": "SYN-CUSTOMER",
-        "customerName": "Synthetic Customer",
-        "customerAccount": "2211",
-        "storage": "MAIN",
-        "itemList": [
-            {
-                "rowId": 91,
-                "rowNumber": 1,
-                "type": 1,
-                "id": 10013,
-                "code": "SYN-ITEM-001",
-                "name": "Synthetic item",
-                "unitAbbreviation": "box",
-                "quantity": 6,
-                "price": 32000,
-                "amount": 192000,
-            }
-        ],
+        "amount": 192000,
+        "partnerCode": "SYN-CUSTOMER",
+        "receiverName": "Synthetic Customer",
+        "paymentAim": "Synthetic payment",
     }
 
     result = _reconcile_document(
-        _hydration("invoice", response=invoice, document_type="77"),
+        _hydration("payment_order", response=payment_order, document_type="78"),
         _sql_entities(),
     )
 

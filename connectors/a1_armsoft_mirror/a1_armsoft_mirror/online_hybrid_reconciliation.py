@@ -35,6 +35,7 @@ from .online_document_detail import (
     DEFAULT_DOCUMENT_DETAIL_DIGEST,
     DEFAULT_DOCUMENT_DETAIL_LOCK,
     AccountantDocumentDetailContract,
+    AccountantDocumentDetailProfile,
     DocumentDetailHydration,
 )
 
@@ -51,6 +52,7 @@ MAX_API_PAGE_BYTES = 20 * 1024 * 1024
 
 EXPECTED_ROUTE_IDENTITIES = MappingProxyType(
     {
+        "invoice": ("outbound_invoice_line", "sourceRowId", "source_row_id"),
         "materials_movement": ("material_movement", "sourceRowId", "source_row_id"),
         "storage_input_order": ("material_receipt", "sourceRowId", "source_row_id"),
     }
@@ -67,6 +69,29 @@ EXPECTED_TRANSACTION_FIELDS = (
 )
 EXPECTED_ROUTE_CONTROLS = MappingProxyType(
     {
+        "invoice": {
+            "header": {
+                "documentDate": ("date", "date"),
+                "documentNumber": ("document_number", "text"),
+                "documentState": ("document_state", "integer"),
+                "documentTotalAmount": ("amount", "decimal"),
+            },
+            "line": {
+                "discountPercent": ("discount", "decimal"),
+                "expenseAccount": ("expense_account", "text"),
+                "incomeAccount": ("income_account", "text"),
+                "itemId": ("source_item_id", "integer"),
+                "itemName": ("item_name", "text"),
+                "itemType": ("source_item_type", "integer"),
+                "lineAmount": ("amount", "decimal"),
+                "quantity": ("quantity", "decimal"),
+                "sourceRowId": ("source_row_id", "integer"),
+                "sourceRowNumber": ("source_row_number", "integer"),
+                "unit": ("unit_brief", "text"),
+                "unitPrice": ("unit_price", "decimal"),
+                "warehouseCode": ("storage_code", "text"),
+            },
+        },
         "materials_movement": {
             "header": {
                 "documentDate": ("date", "date"),
@@ -104,6 +129,7 @@ EXPECTED_LINEAGE_TABLES = MappingProxyType(
         "journal": ("ENTRIES", "ENTRIES"),
         "material_movement": ("MTMOVELIST",),
         "material_receipt": ("MTINCOMELIST",),
+        "outbound_invoice_line": ("MTINVOICELIST",),
     }
 )
 
@@ -225,7 +251,7 @@ class HybridReconciliationContract:
             not isinstance(payload, dict)
             or set(payload) != expected_top
             or payload.get("schema_version") != 1
-            or payload.get("contract_version") != "0.2.0"
+            or payload.get("contract_version") != "0.3.0"
             or payload.get("source_family")
             != "armsoft-accountant9-rest-over-authoritative-sql-mirror"
             or payload.get("online_contract_sha256") != online_contract.digest
@@ -291,7 +317,8 @@ class HybridReconciliationContract:
                 disposition != "exact-hybrid-candidate"
                 or (target_entity_type, api_identity_field, target_identity_field) != expected_identity
                 or api_identity_field not in document_contract.operations[route].line_field_map.values()
-                or target_entity_type not in {"material_receipt", "material_movement"}
+                or target_entity_type
+                not in {"material_receipt", "material_movement", "outbound_invoice_line"}
                 or not header_controls
                 or not line_controls
                 or api_identity_field not in line_controls
@@ -580,6 +607,7 @@ def reconcile_hybrid_document(
     hydration: DocumentDetailHydration,
     entities: Sequence[Entity],
     *,
+    document_profile: AccountantDocumentDetailProfile,
     sql_profile_id: str,
     sql_source_company_code: str,
     contract: HybridReconciliationContract | None = None,
@@ -603,11 +631,24 @@ def reconcile_hybrid_document(
         or hydration.source_bundle.source_company_code != sql_source_company_code
     ):
         raise ContractError("Armsoft hybrid document sources do not share the exact customer identity")
+    if (
+        not isinstance(document_profile, AccountantDocumentDetailProfile)
+        or document_profile.profile_id != sql_profile_id
+        or document_profile.base_profile_sha256 != hydration.source_bundle.profile_sha256
+        or document_profile.document_contract_sha256 != active.document_detail_contract_sha256
+        or hydration.source_bundle.request_parameters.get("documentDetailProfileSha256")
+        != document_profile.digest
+    ):
+        raise ContractError("Armsoft hybrid document evidence is not bound to the exact customer profile")
+    if hydration.line_count > document_profile.maximum_lines_per_document:
+        raise ContractError("Armsoft hybrid document line count exceeds the exact customer profile limit")
     route = active.routes.get(hydration.route)
     if route is None:
         raise ContractError("Armsoft hybrid document route is not contract-locked")
     document_isn = _canonical_isn(hydration.document_isn, field="documentIsn")
     document_type = str(integer(hydration.document_type, field="documentType", signed=False))
+    if document_profile.document_type_routes.get(document_type) != hydration.route:
+        raise ContractError("Armsoft hybrid document type is not bound to the requested route by the customer profile")
     if (
         hydration.source_bundle.request_parameters.get("documentIsn") != hydration.document_isn
         or str(hydration.source_bundle.request_parameters.get("documentType")) != document_type

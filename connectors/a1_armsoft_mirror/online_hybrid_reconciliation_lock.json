@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "contract_version": "0.2.0",
+  "contract_version": "0.3.0",
   "source_family": "armsoft-accountant9-rest-over-authoritative-sql-mirror",
   "online_contract_sha256": "5dd3fe14fe5e2e106c575127adfff8d6eb96e079ba1ed7f338f69fa4d7e6ff6d",
   "document_detail_contract_sha256": "f2c3a5812116d1eb1f1a350acf298ac9d714d949640427eee917a3e58e438fe6",
-  "sql_mirror_contract_sha256": "2d46e66021fd52e53b6b0a1d4b0fd0525ca2c1210924944507168fd6f244ef6a",
+  "sql_mirror_contract_sha256": "4c265f3d326af91ef327ef7821a86d49cb6c1053c35a2dd3de4aa9f54e9aebe6",
   "controls": {
     "amount_only_links_permitted": false,
     "api_only_finance_publication_permitted": false,
@@ -36,13 +36,32 @@
   },
   "routes": {
     "invoice": {
-      "disposition": "requires-review",
-      "reason": "The public invoice route does not by itself prove whether its lines correspond to the received-tax-invoice SQL table; a customer document-type certification is required.",
-      "target_entity_type": null,
-      "api_identity_field": null,
-      "target_identity_field": null,
-      "header_controls": {},
-      "line_controls": {}
+      "disposition": "exact-hybrid-candidate",
+      "reason": "An exact customer-profile numeric document type plus document ISN and system rowId bind the outgoing invoice API to normalized MTINVOICELIST rows; values are controls only.",
+      "target_entity_type": "outbound_invoice_line",
+      "api_identity_field": "sourceRowId",
+      "target_identity_field": "source_row_id",
+      "header_controls": {
+        "documentDate": {"target_field": "date", "value_kind": "date"},
+        "documentNumber": {"target_field": "document_number", "value_kind": "text"},
+        "documentState": {"target_field": "document_state", "value_kind": "integer"},
+        "documentTotalAmount": {"target_field": "amount", "value_kind": "decimal"}
+      },
+      "line_controls": {
+        "discountPercent": {"target_field": "discount", "value_kind": "decimal"},
+        "expenseAccount": {"target_field": "expense_account", "value_kind": "text"},
+        "incomeAccount": {"target_field": "income_account", "value_kind": "text"},
+        "itemId": {"target_field": "source_item_id", "value_kind": "integer"},
+        "itemName": {"target_field": "item_name", "value_kind": "text"},
+        "itemType": {"target_field": "source_item_type", "value_kind": "integer"},
+        "lineAmount": {"target_field": "amount", "value_kind": "decimal"},
+        "quantity": {"target_field": "quantity", "value_kind": "decimal"},
+        "sourceRowId": {"target_field": "source_row_id", "value_kind": "integer"},
+        "sourceRowNumber": {"target_field": "source_row_number", "value_kind": "integer"},
+        "unit": {"target_field": "unit_brief", "value_kind": "text"},
+        "unitPrice": {"target_field": "unit_price", "value_kind": "decimal"},
+        "warehouseCode": {"target_field": "storage_code", "value_kind": "text"}
+      }
     },
     "materials_kitting": {
       "disposition": "requires-review",

@@ -33,9 +33,9 @@ from a1_armsoft_mirror.linux_certification import (  # noqa: E402
 )
 
 EXPECTED_DISPOSITIONS = {
-    "analytics-only": 22,
+    "analytics-only": 21,
     "excluded": 32,
-    "imported": 17,
+    "imported": 18,
     "rejected": 4,
     "staged": 9,
 }
@@ -82,7 +82,7 @@ FORBIDDEN_MODELS = {
     "stock.quant",
     "stock.valuation.layer",
 }
-EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "30cdbb3ee82198f9d57b7cb955b2273a644e07fbe6bf8a84b1d31190b7bfad14"
+EXPECTED_VALUE_FREE_MATRIX_RECEIPT_SHA256 = "3f2746bada579b62b14a0737f21bd409e404251d355ea98ee3855e856931812a"
 
 
 def _read(path: Path) -> str:
@@ -211,9 +211,9 @@ def validate() -> list[str]:
         }:
             problems.append("development lock weakens the signed v1.0.0 boundary")
         if (
-            connector.get("version") != "0.4.0"
+            connector.get("version") != "0.5.0"
             or connector.get("contract_sha256") != contract.digest
-            or connector.get("imported_tables") != 17
+            or connector.get("imported_tables") != 18
             or connector.get("known_table_dispositions") != 84
             or connector.get("armsoft_writes") is not False
             or connector.get("native_odoo_accounting_writes") is not False
@@ -297,7 +297,7 @@ def validate() -> list[str]:
                 "staged_dataset_count": 5,
                 "analytics_only_dataset_count": 4,
                 "quarantined_dataset_count": 4,
-                "online_target_table_inventory_count": 17,
+                "online_target_table_inventory_count": 18,
                 "cross_dataset_reference_controls": True,
                 "application_staging_runtime": "a1_armsoft_mirror.OnlineApplicationRepository",
                 "application_staging_schema_version": 1,
@@ -328,7 +328,7 @@ def validate() -> list[str]:
                 "hybrid_reconciliation_contract_sha256": (
                     hybrid_contract.digest if hybrid_contract is not None else None
                 ),
-                "exact_hybrid_route_count": 2,
+                "exact_hybrid_route_count": 3,
                 "exact_hybrid_document_linkage_candidate_present": True,
                 "exact_hybrid_transaction_multiset_control_present": True,
                 "financial_reconciliation_present": False,
@@ -369,7 +369,7 @@ def validate() -> list[str]:
             "api_transaction_identity_claim": "control_multiset_only",
             "exact_document_isn_required": True,
             "exact_line_identity_required": True,
-            "supported_exact_line_routes": ["materials_movement", "storage_input_order"],
+            "supported_exact_line_routes": ["invoice", "materials_movement", "storage_input_order"],
             "unsupported_routes_quarantined": True,
             "source_lineage_required": True,
             "candidate_projection_only": True,

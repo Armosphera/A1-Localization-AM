@@ -1,7 +1,7 @@
 # Independently versioned post-v1.0.0 development lock. This file does not
 # rewrite the signed v1.0.0 tag, images, or owner decision.
 schema_version: 1
-recorded: "2026-07-17"
+recorded: "2026-07-21"
 release_boundary:
   base_tag: v1.0.0
   base_graph_changed: false
@@ -11,13 +11,13 @@ release_boundary:
 
 connector:
   name: a1_armsoft_mirror
-  version: 0.4.0
+  version: 0.5.0
   license: LGPL-3.0-only
   status: optional_development
   source_family: armsoft-accountant-onprem-source-mirror
   contract: connectors/a1_armsoft_mirror/contract_lock.json
-  contract_sha256: 2d46e66021fd52e53b6b0a1d4b0fd0525ca2c1210924944507168fd6f244ef6a
-  imported_tables: 17
+  contract_sha256: 4c265f3d326af91ef327ef7821a86d49cb6c1053c35a2dd3de4aa9f54e9aebe6
+  imported_tables: 18
   known_table_dispositions: 84
   source_access: approved_read_only_only
   armsoft_writes: false
@@ -54,14 +54,14 @@ connector:
     inbox_model_independent: true
     inbox_projection_created: false
     online_mapping_contract: connectors/a1_armsoft_mirror/online_mapping_lock.json
-    online_mapping_contract_sha256: 73b832da28fd15cfcad2c0c44ef1112ae5780cdf019ca8199f8f05ed63518245
+    online_mapping_contract_sha256: e5180a0b5b6ac9b13cd7eadcfb3795ef057dc6dd1c5e5c38f788a01c4144ccb1
     verified_staging_runtime: a1_armsoft_mirror.VerifiedApiInboxStager
     verified_raw_reconstruction: true
     source_neutral_staging_present: true
     staged_dataset_count: 5
     analytics_only_dataset_count: 4
     quarantined_dataset_count: 4
-    online_target_table_inventory_count: 17
+    online_target_table_inventory_count: 18
     cross_dataset_reference_controls: true
     application_staging_runtime: a1_armsoft_mirror.OnlineApplicationRepository
     application_staging_schema_version: 1
@@ -85,8 +85,8 @@ connector:
     document_detail_mirror_projection_present: false
     document_detail_journal_linkage_certified: false
     hybrid_reconciliation_contract: connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json
-    hybrid_reconciliation_contract_sha256: edd39c2aab4311cb0066d0cd941f07881c123b68c59b55df3da42e4f7c05d0bb
-    exact_hybrid_route_count: 2
+    hybrid_reconciliation_contract_sha256: f1df4e9168fb0a9df0a89a36c8d5968845704a7ff53278888c23077b5e5d0ae3
+    exact_hybrid_route_count: 3
     exact_hybrid_document_linkage_candidate_present: true
     exact_hybrid_transaction_multiset_control_present: true
     financial_reconciliation_present: false
@@ -120,12 +120,12 @@ connector:
     runtime: a1_armsoft_mirror.reconcile_hybrid_document
     transaction_control_runtime: a1_armsoft_mirror.reconcile_hybrid_transaction_controls
     contract: connectors/a1_armsoft_mirror/online_hybrid_reconciliation_lock.json
-    contract_sha256: edd39c2aab4311cb0066d0cd941f07881c123b68c59b55df3da42e4f7c05d0bb
+    contract_sha256: f1df4e9168fb0a9df0a89a36c8d5968845704a7ff53278888c23077b5e5d0ae3
     sql_journal_identity_authoritative: true
     api_transaction_identity_claim: control_multiset_only
     exact_document_isn_required: true
     exact_line_identity_required: true
-    supported_exact_line_routes: [materials_movement, storage_input_order]
+    supported_exact_line_routes: [invoice, materials_movement, storage_input_order]
     unsupported_routes_quarantined: true
     source_lineage_required: true
     candidate_projection_only: true
@@ -148,9 +148,9 @@ connector:
     matrix: [linux/amd64, linux/arm64]
     driver: FreeTDS
     status: pass_value_free_native_linux_matrix
-    lock_sha256: 959cd8f1470413af499b4fb16b6f294d01f0fe1c152c30a1dac49dcbe67d7c42
-    connector_tree_sha256: 8172e0f37ace4a5d51d9d863cd04d0499e5c5d61d56bd050380149944c8c3bd1
-    matrix_receipt_sha256: 30cdbb3ee82198f9d57b7cb955b2273a644e07fbe6bf8a84b1d31190b7bfad14
+    lock_sha256: 829a5aa8a8ebd0080e3db3c3c0b3d2cd5bc2496f947859999aac7e5115500fec
+    connector_tree_sha256: 6e50391926a78c5c34412193dfef0773ec16e57ad02ad803d8539589a2d6074e
+    matrix_receipt_sha256: 3f2746bada579b62b14a0737f21bd409e404251d355ea98ee3855e856931812a
     generic_value_free_matrix_evidence_present: true
     source_connection_attempted: false
     private_data_emitted: false
